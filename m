@@ -1,18 +1,25 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: supercollider: Emacs as dependency?
-Date: Sat, 11 Jun 2016 18:22:12 +0000
-Message-ID: <16150@nixpkgs.nixlore.dev>
+Subject: Re: supercollider: Emacs as dependency?
+Date: Sat, 11 Jun 2016 18:37:24 +0000
+Message-ID: <16150.c225382391@nixpkgs.nixlore.dev>
+In-Reply-To: <16150@nixpkgs.nixlore.dev>
+References: <16150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16150
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16150#issuecomment-225382391
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+From the supercollider expression:
 
-What the hell? "supercollider" has "emacs" as non-optional dependency? Is this sane?
+``` nix
+{ # ...
+  buildInputs = [ 
+    gcc libjack2 libsndfile fftw curl libXt qt readline ]
+    ++ optional useSCEL emacs;
+}
+```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16150
+Note the use of `optional`.
