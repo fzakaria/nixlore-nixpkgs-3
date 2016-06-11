@@ -1,29 +1,17 @@
-From: "cmpadden" <cmpadden@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Neovim does not build on OS X
-Date: Sat, 11 Jun 2016 19:20:57 +0000
-Message-ID: <16152@nixpkgs.nixlore.dev>
+Subject: Re: Script to convert a single user nix installation to a multi user one
+Date: Sat, 11 Jun 2016 19:22:02 +0000
+Message-ID: <16142.c225388652@nixpkgs.nixlore.dev>
+In-Reply-To: <16142@nixpkgs.nixlore.dev>
+References: <16142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16152
-X-GitHub-Login: cmpadden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16142#issuecomment-225388652
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+@matthewbauer Sure, that might be a more appropriate place for the finished script.
 
-`Neovim` does not build as the dependency `libmpack` is not supported on `x86_64-darwin`. With `allowBroken` set to true the `libmpack` dependency fails to build.
-### Steps to reproduce
-
-``` bash
-$ nix-env -i neovim
-```
-## Technical details
-- System: OS X Darwin 15.5.0 x86_64
-- Nix version: 1.11.2
-- Nixpkgs version: 16.09pre-git
-
-/cc @manveru @garbas
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16152
+I'm very much expecting this to change :)
