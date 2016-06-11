@@ -1,26 +1,25 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Script to convert a single user nix installation to a multi user one
-Date: Sat, 11 Jun 2016 13:59:35 +0000
-Message-ID: <16142@nixpkgs.nixlore.dev>
+Subject: sonic-pi does not build
+Date: Sat, 11 Jun 2016 14:27:39 +0000
+Message-ID: <16143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16142
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16143
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've spent a couple of days figuring out how to convert a single user nix installation on Ubuntu, there were a couple of fiddly issues so I've written instructions for this process.
+## Issue description
 
-@cleverca22 suggested to make this into a package then a user can `nix-env -iA nixpkgs.upgrade-to-multi-user && upgrade-to-multi-user` to switch to a multi user system.
+`sonic-pi` does not build. An update to the latest version (`2.10.0`, of course without modificating anything besides the hash and the version number) doesn't build either.
+### Steps to reproduce
 
-This issue is mainly to remind me to package this up in a neat, safe script and add it to nixpgs.
-
-The instructions are here https://gist.github.com/expipiplus1/e571ce88c608a1e83547c918591b149f
-
-I'd really value some feedback on these instructions, as I'm certain that there's room for improvement. 
-
-Testers would be super too :)
+`nix-shell -p sonic-pi [--cores 8 -j 16]`
+## Technical details
+- System: 16.09pre84107.be5b596 (Flounder)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: "16.09pre84674.fbde3a7"
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16142
+GitHub: https://github.com/NixOS/nixpkgs/issues/16143
