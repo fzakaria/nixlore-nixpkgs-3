@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Magic Python regexp breaks a script
-Date: Sat, 11 Jun 2016 11:14:41 +0000
-Message-ID: <16133.c225353557@nixpkgs.nixlore.dev>
-In-Reply-To: <16133@nixpkgs.nixlore.dev>
-References: <16133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoPackage: updated docs for goPackages after rework
+Date: Sat, 11 Jun 2016 11:41:47 +0000
+Message-ID: <16129.merged.1465645307@nixpkgs.nixlore.dev>
+In-Reply-To: <16129@nixpkgs.nixlore.dev>
+References: <16129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16133#issuecomment-225353557
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16129
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also https://github.com/NixOS/nixpkgs/issues/11168
+Merged into master as 4da067bf287ad62e69af37afb8158eff1e6c4f07.
