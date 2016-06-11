@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.neovim: 0.0.38 -> 0.1.7
-Date: Fri, 10 Jun 2016 13:18:32 +0000
-Message-ID: <15163.closed.1465564712@nixpkgs.nixlore.dev>
-In-Reply-To: <15163@nixpkgs.nixlore.dev>
-References: <15163@nixpkgs.nixlore.dev>
+Subject: Re: Missing WiFi driver while installing NixOS 16.03 on my Mac Mini 7,1
+Date: Sat, 11 Jun 2016 18:54:50 +0000
+Message-ID: <15162.c225385525@nixpkgs.nixlore.dev>
+In-Reply-To: <15162@nixpkgs.nixlore.dev>
+References: <15162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15163
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15162#issuecomment-225385525
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Any update on this?
