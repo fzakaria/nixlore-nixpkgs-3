@@ -1,15 +1,30 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catfish: 1.4.1 -> 1.4.2
-Date: Sat, 11 Jun 2016 19:33:02 +0000
-Message-ID: <16139.merged.1465673582@nixpkgs.nixlore.dev>
-In-Reply-To: <16139@nixpkgs.nixlore.dev>
-References: <16139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rethinkdb: 2.3.0 -> 2.3.4
+Date: Sat, 11 Jun 2016 19:34:16 +0000
+Message-ID: <16153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16139
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16153
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5347a118c25f20b49150150e59fe6168c0c8ff37.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16153
+base-commit: 22ae90ae90c1cf9da2d838e6194b253a27f916ef
