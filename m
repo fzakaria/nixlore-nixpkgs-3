@@ -1,15 +1,15 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "mboes" <mboes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/78] Rework goPackages
-Date: Sun, 12 Jun 2016 20:43:27 +0000
-Message-ID: <16017.c225459179@nixpkgs.nixlore.dev>
-In-Reply-To: <16017@nixpkgs.nixlore.dev>
-References: <16017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskell.lib.buildStackProject: allow passing in a custom GHC version.
+Date: Sun, 12 Jun 2016 22:59:31 +0000
+Message-ID: <15989.c225465678@nixpkgs.nixlore.dev>
+In-Reply-To: <15989@nixpkgs.nixlore.dev>
+References: <15989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017#issuecomment-225459179
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15989#issuecomment-225465678
+X-GitHub-Login: mboes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Documentation](http://hydra.nixos.org/build/36798894/download/1/nixpkgs/manual.html#sec-language-go)...
+@peti all Stack projects tracking current LTS and using `haskell.lib.buildStackProject` are essentially broken until this PR is merged, due to the default compiler changing to GHC 8 in recent Nixpkgs.
