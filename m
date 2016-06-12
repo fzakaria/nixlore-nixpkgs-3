@@ -1,31 +1,104 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] augeas: 1.2.0 -> 1.5.0
-Date: Sun, 12 Jun 2016 23:35:06 +0000
-Message-ID: <16110.c225467072@nixpkgs.nixlore.dev>
-In-Reply-To: <16110@nixpkgs.nixlore.dev>
-References: <16110@nixpkgs.nixlore.dev>
+Subject: there is about 80 gnome packages that use the wrong executable wrapper generator
+Date: Sun, 12 Jun 2016 23:41:16 +0000
+Message-ID: <16201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16110#issuecomment-225467072
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16201
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also tested OK on OSX
+## Issue description
 
-```
-Kraniums-MacBook-Pro:~ kranium$ uname -a
-Darwin Kraniums-MacBook-Pro.local 14.5.0 Darwin Kernel Version 14.5.0: Tue Sep  1 21:23:09 PDT 2015; root:xnu-2782.50.1~1/RELEASE_X86_64 x86_64
-Kraniums-MacBook-Pro:~ kranium$ nox-review pr 16110
-=== Reviewing PR 16110 : augeas: 1.2.0 -> 1.5.0
-==> Fetching base (master)
-==> Fetching PR
-==> Fetching extra history for merging
-==> Merging PR into base
-Building in /var/folders/lk/w3m5lzw94wj0hhtf9kxn45n40000gn/T/nox-review-mmrs224a: augeas
-/nix/store/xd47x015qbr2g09if9ib6107bhcx1dic-augeas-1.5.0
-Result in /var/folders/lk/w3m5lzw94wj0hhtf9kxn45n40000gn/T/nox-review-mmrs224a
-total 8
-lrwxr-xr-x  1 kranium  staff  56 Jun 13 07:29 result -> /nix/store/xd47x015qbr2g09if9ib6107bhcx1dic-augeas-1.5.0
-```
+a lot of the gnome packages use custom loops with custom shell vars instead instead of the `wrapGAppsHook`
+
+that handles correct setup
+## a list based on the unstable branch
+- [ ] pkgs/desktops/gnome-3/3.18/apps/evolution/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/apps/gedit/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/apps/glade/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/apps/gnome-boxes/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/apps/gnome-documents/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/apps/seahorse/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/apps/vinagre/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/baobab/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/empathy/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/evince/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/evolution-data-server/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/gcr/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/gnome-contacts/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/gnome-control-center/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/gnome-dictionary/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/gnome-font-viewer/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/gnome-online-miners/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/gnome-screenshot/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/gnome-session/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/gnome-settings-daemon/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/gnome-shell/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/gnome-system-log/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/gnome-system-monitor/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/gnome-user-share/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/gucharmap/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/libgnomekbd/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/mutter/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/sushi/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/totem/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/core/vino/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/devtools/anjuta/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/misc/california/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/misc/geary/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/misc/gitg/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/misc/gnome-tweak-tool/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/misc/gpaste/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/misc/pomodoro/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/apps/bijiben/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/apps/evolution/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/apps/gedit/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/apps/glade/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/apps/gnome-boxes/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/apps/gnome-documents/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/apps/seahorse/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/apps/vinagre/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/baobab/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/empathy/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/evince/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/evolution-data-server/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/gcr/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/gnome-bluetooth/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/gnome-contacts/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/gnome-control-center/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/gnome-dictionary/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/gnome-disk-utility/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/gnome-font-viewer/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/gnome-keyring/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/gnome-online-accounts/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/gnome-online-miners/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/gnome-screenshot/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/gnome-session/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/gnome-settings-daemon/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/gnome-shell/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/gnome-system-log/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/gnome-system-monitor/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/gnome-user-share/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/gucharmap/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/libgnomekbd/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/mutter/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/sushi/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/totem/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/tracker/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/core/vino/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/devtools/anjuta/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/misc/california/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/misc/geary/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/misc/gitg/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/misc/gnome-tweak-tool/default.nix
+- [ ] pkgs/desktops/gnome-3/3.18/apps/bijiben/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/misc/gpaste/default.nix
+- [ ] pkgs/desktops/gnome-3/3.20/misc/pomodoro/default.nix
+
+i started to fix some in #16196 (which gets me a working gnome online accounts in gnome 3.18, more to follow )
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16201
