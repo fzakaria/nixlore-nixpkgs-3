@@ -1,15 +1,19 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "Pitometsu" <Pitometsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mupdf: 1.8 -> 1.9
-Date: Sun, 12 Jun 2016 06:49:27 +0000
-Message-ID: <16160.c225413465@nixpkgs.nixlore.dev>
-In-Reply-To: <16160@nixpkgs.nixlore.dev>
-References: <16160@nixpkgs.nixlore.dev>
+Subject: w3m as an package downloader
+Date: Sun, 12 Jun 2016 07:05:24 +0000
+Message-ID: <16163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16160#issuecomment-225413465
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16163
+X-GitHub-Login: Pitometsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For Zathura, I found a patch in Aurlinx to fix the changed API. I have kept the patch as it is, since I was unsure the correct way to add a patch from outside the project.
+Feature request: option to setup program for loading packages
+I would prefer `w3m` because of:
+- ability continue downloading in case of network interruption
+- much nicer neat output.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16163
