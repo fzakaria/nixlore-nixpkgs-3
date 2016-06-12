@@ -1,54 +1,67 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] wxmaxima: 15.04.0 -> 16.04.2
-Date: Sun, 12 Jun 2016 19:59:10 +0000
-Message-ID: <16192.patch.13fbe4e76d9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] wxmaxima: apply darwin patch
+Date: Sun, 12 Jun 2016 19:59:11 +0000
+Message-ID: <16192.patch.a2dc24cf0312@nixpkgs.nixlore.dev>
 In-Reply-To: <16192@nixpkgs.nixlore.dev>
 References: <16192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16192/commits/13fbe4e76d9dc985ea3ac3b331c1404d46cd73e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16192/commits/a2dc24cf03123e6f694b7d930b575afd838e6dcf
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- uses fetchFromGitHub to obtain
+- patch allows “Darwin” builds to work unbundled
 ---
- .../science/math/wxmaxima/default.nix          | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ .../science/math/wxmaxima/darwin.patch        | 24 +++++++++++++++++++
+ .../science/math/wxmaxima/default.nix         |  5 ++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/science/math/wxmaxima/darwin.patch
 
+diff --git a/pkgs/applications/science/math/wxmaxima/darwin.patch b/pkgs/applications/science/math/wxmaxima/darwin.patch
+new file mode 100644
+index 000000000000..e48c2071035c
+--- /dev/null
++++ b/pkgs/applications/science/math/wxmaxima/darwin.patch
+@@ -0,0 +1,24 @@
++diff --git a/src/Dirstructure.cpp b/src/Dirstructure.cpp
++index 25df904..cf348be 100644
++--- a/src/Dirstructure.cpp
+++++ b/src/Dirstructure.cpp
++@@ -35,10 +35,6 @@ wxString Dirstructure::ResourcesDir()
++   else
++     exe = exe.Left(lastSlash + 1);
++   return exe;
++-#elif defined __WXMAC__
++-  wxString exe = wxStandardPaths::Get().GetExecutablePath();
++-  exe.Replace(wxT("MacOS/wxmaxima"), wxT("Resources/"));
++-  return exe;
++ #else
++   return Prefix()+wxT("/share/wxMaxima/");
++ #endif
++@@ -66,8 +62,6 @@ wxString Dirstructure::MaximaDefaultLocation()
++   wxFileName maxima(maximapath);
++   maxima.MakeAbsolute();
++   return maxima.GetFullPath();
++-#elif defined __WXMAC__
++-  return wxT("/Applications/Maxima.app");
++ #else
++   return wxT("maxima");
++ #endif
 diff --git a/pkgs/applications/science/math/wxmaxima/default.nix b/pkgs/applications/science/math/wxmaxima/default.nix
-index 2000a1e51170..ebbe55b10d30 100644
+index ebbe55b10d30..1af6b56ba947 100644
 --- a/pkgs/applications/science/math/wxmaxima/default.nix
 +++ b/pkgs/applications/science/math/wxmaxima/default.nix
-@@ -1,17 +1,25 @@
--{ stdenv, fetchurl, maxima, wxGTK, makeWrapper }:
-+{ stdenv, fetchFromGitHub, maxima, wxGTK, makeWrapper, autoconf, automake, texinfo, gettext }:
+@@ -18,6 +18,11 @@ stdenv.mkDerivation {
+     ./bootstrap
+   '';
  
- let
-   name    = "wxmaxima";
--  version = "15.04.0";
-+  version = "16.04.2";
- in
- stdenv.mkDerivation {
-   name = "${name}-${version}";
- 
--  src = fetchurl {
--    url = "mirror://sourceforge/${name}/wxMaxima/${version}/wxmaxima-${version}.tar.gz";
--    sha256 = "1fm47ah4aw5qdjqhkz67w5fwhy8yfffa5z896crp0d3hk2bh4180";
-+  src = fetchFromGitHub {
-+    owner = "andrejv";
-+    repo = "wxmaxima";
-+    rev = "Version-${version}";
-+    sha256 = "1sx1q4xgiz3v33s3960ki2d6c0daskxh6v2s26ihxqbf1awvhsgi";
-   };
- 
-+  preConfigure = ''
-+    ./bootstrap
-+  '';
++  patches = [
++    # needed to run wxmaxima outside of an app bundle
++    ./darwin.patch
++  ];
 +
-+  nativeBuildInputs = [ autoconf automake texinfo gettext ];
-+
+   nativeBuildInputs = [ autoconf automake texinfo gettext ];
+ 
    buildInputs = [wxGTK maxima makeWrapper];
- 
-   postInstall = ''
