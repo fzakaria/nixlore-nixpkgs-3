@@ -1,18 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Pitometsu" <Pitometsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: spellcheck
-Date: Sun, 12 Jun 2016 21:23:56 +0000
-Message-ID: <16198@nixpkgs.nixlore.dev>
+Subject: emacs-webkit
+Date: Sun, 12 Jun 2016 21:35:28 +0000
+Message-ID: <16199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16198
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16199
+X-GitHub-Login: Pitometsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are definitely not intentional:
+Package request.
+Would be fine to have [emacs-webkit](https://www.emacswiki.org/emacs/WebKit) packet an a NixOS derivation because of python/qt dependencies.
 
-https://github.com/NixOS/nixpkgs/search?utf8=✓&q=propogatedBuildInputs&type=Code
+@bendlas @ttuegel
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16198
+GitHub: https://github.com/NixOS/nixpkgs/issues/16199
