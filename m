@@ -1,73 +1,69 @@
 From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] zathura: Update mupdf dependency
-Date: Sun, 12 Jun 2016 03:42:47 +0000
-Message-ID: <16160.patch.82f2e7294176@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] jfbview: update mupdf 1.8 -> 1.9
+Date: Sun, 12 Jun 2016 03:42:48 +0000
+Message-ID: <16160.patch.b8a525a8b644@nixpkgs.nixlore.dev>
 In-Reply-To: <16160@nixpkgs.nixlore.dev>
 References: <16160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16160/commits/82f2e72941764436242a4c4409bbd9675e957cfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16160/commits/b8a525a8b644d9fc9961ca3ab3c4083b93987b2c
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/zathura/pdf-mupdf/config.patch         | 17 -----------------
- .../misc/zathura/pdf-mupdf/default.nix          | 12 +++++++-----
- 2 files changed, 7 insertions(+), 22 deletions(-)
- delete mode 100644 pkgs/applications/misc/zathura/pdf-mupdf/config.patch
+ pkgs/os-specific/linux/jfbview/default.nix    |  4 +++
+ .../os-specific/linux/jfbview/mupdf-1.9.patch | 28 +++++++++++++++++++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/jfbview/mupdf-1.9.patch
 
-diff --git a/pkgs/applications/misc/zathura/pdf-mupdf/config.patch b/pkgs/applications/misc/zathura/pdf-mupdf/config.patch
-deleted file mode 100644
-index 6445fab22989..000000000000
---- a/pkgs/applications/misc/zathura/pdf-mupdf/config.patch
-+++ /dev/null
-@@ -1,17 +0,0 @@
----- zathura-pdf-mupdf-0.2.7/config.mk
--+++ zathura-pdf-mupdf-0.2.7/config.mk
--@@ -32,10 +32,11 @@
-- OPENSSL_INC ?= $(shell pkg-config --cflags libcrypto)
-- OPENSSL_LIB ?= $(shell pkg-config --libs libcrypto)
-- 
---MUPDF_LIB ?= -lmupdf -lmujs
--+MUPDF_INC ?= $(shell pkg-config --cflags mupdf)
--+MUPDF_LIB ?= $(shell pkg-config --libs mupdf)
-- 
---INCS = ${GTK_INC} ${GIRARA_INC} ${OPENSSL_INC} ${ZATHURA_INC}
---LIBS = ${GTK_LIB} ${GIRARA_LIB} ${MUPDF_LIB} ${OPENSSL_LIB} -ljbig2dec -lopenjp2 -ljpeg
--+INCS = ${GTK_INC} ${GIRARA_INC} ${OPENSSL_INC} ${ZATHURA_INC} ${MUPDF_INC}
--+LIBS = ${GTK_LIB} ${GIRARA_LIB} ${OPENSSL_LIB} ${MUPDF_LIB} -ljbig2dec -ljpeg
-- 
-- # flags
-- CFLAGS += -std=c99 -fPIC -pedantic -Wall -Wno-format-zero-length $(INCS)
-diff --git a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
-index 2b74fc21b8c6..b8f75b7151f5 100644
---- a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
-+++ b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, pkgconfig, zathura_core, gtk, girara, mupdf, openssl }:
-+{ stdenv, lib, fetchurl, pkgconfig, zathura_core, gtk, girara, mupdf, openssl, libjpeg, jbig2dec, openjpeg, fetchpatch}:
+diff --git a/pkgs/os-specific/linux/jfbview/default.nix b/pkgs/os-specific/linux/jfbview/default.nix
+index 31ba5e1152c5..bad64a20cac7 100644
+--- a/pkgs/os-specific/linux/jfbview/default.nix
++++ b/pkgs/os-specific/linux/jfbview/default.nix
+@@ -31,6 +31,10 @@ stdenv.mkDerivation rec {
+     imlib2
+   ];
  
- stdenv.mkDerivation rec {
-   version = "0.3.0";
-@@ -9,13 +9,15 @@ stdenv.mkDerivation rec {
-     sha256 = "1j3j3wbp49walb19f0966qsnlqbd26wnsjpcxfbf021dav8vk327";
-   };
- 
--  buildInputs = [ pkgconfig zathura_core gtk girara openssl mupdf ];
-+  buildInputs = [ pkgconfig zathura_core gtk girara openssl mupdf libjpeg jbig2dec openjpeg ];
- 
-   makeFlags = [ "PREFIX=$(out)" "PLUGINDIR=$(out)/lib" ];
- 
--  patches = [
--    ./config.patch
--  ];
-+  patches = [(fetchpatch {
-+    name = "mupdf-1.9.patch";
-+    url = "https://git.archlinux.org/svntogit/community.git/plain/trunk/mupdf-1.9.patch?h=packages/zathura-pdf-mupdf";
-+    sha256 = "185wgg0z4b0z5aybcnnyvbs50h43imn5xz3nqmya4rk4v5bwy49y";
-+  })];
- 
-   meta = with lib; {
-     homepage = http://pwmt.org/projects/zathura/;
++  patches = [
++    ./mupdf-1.9.patch
++  ];
++
+   configurePhase = ''
+     # Hack. Probing (`ldconfig -p`) fails with ‘cannot execute binary file’.
+     # Overriding `OPENJP2 =` later works, but makes build output misleading:
+diff --git a/pkgs/os-specific/linux/jfbview/mupdf-1.9.patch b/pkgs/os-specific/linux/jfbview/mupdf-1.9.patch
+new file mode 100644
+index 000000000000..99d7377239bf
+--- /dev/null
++++ b/pkgs/os-specific/linux/jfbview/mupdf-1.9.patch
+@@ -0,0 +1,28 @@
++--- JFBView-0.5.2-src/Makefile	2016-06-11 23:27:54.969894750 -0700
+++++ JFBView-0.5.2-src/Makefile	2016-06-11 23:24:45.181142832 -0700
++@@ -134,13 +134,22 @@
++ 
++ .PHONY: detect_libopenjp2
++ detect_libopenjp2:
++-	$(eval OPENJP2 = $(shell ldconfig -p | grep -q libopenjp2 && echo 'openjp2' || echo 'openjpeg'))
+++	$(eval OPENJP2 = $(shell echo libopenjp2 | grep -q libopenjp2 && echo 'openjp2'  || echo 'openjpeg'))
++ 	@echo "OPENJP2 = $(OPENJP2)" >> $(CONFIG_MK)
++ 
++ # mupdf_version only depends on -lmupdf.
++ mupdf_version: mupdf_version.cpp
++-	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDLIBS) -lmupdf
++-
+++	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDLIBS) -lmupdf \
+++    -lpthread \
+++    -lform \
+++    -lncurses \
+++    -lfreetype \
+++    -lharfbuzz \
+++    -lz \
+++    -ljbig2dec \
+++    -ljpeg \
+++    -lmujs \
+++    -lopenjp2
++ endif
++ 
++ 
