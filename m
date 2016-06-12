@@ -1,15 +1,15 @@
-From: "Pitometsu" <Pitometsu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Additional binary caches for unusual flags
-Date: Sun, 12 Jun 2016 19:49:39 +0000
-Message-ID: <16190.c225456544@nixpkgs.nixlore.dev>
-In-Reply-To: <16190@nixpkgs.nixlore.dev>
-References: <16190@nixpkgs.nixlore.dev>
+Subject: Re: mkDerivation without an "out" output not possible
+Date: Sun, 12 Jun 2016 19:50:01 +0000
+Message-ID: <16182.c225456562@nixpkgs.nixlore.dev>
+In-Reply-To: <16182@nixpkgs.nixlore.dev>
+References: <16182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16190#issuecomment-225456544
-X-GitHub-Login: Pitometsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16182#issuecomment-225456562
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Surely, it's not so good to hardcode all the dependencies variants in package name. So is there any ideas for better solution (not implying to build whole the system from sources each time)?
+You can see the type groups and how to override them in http://hydra.nixos.org/job/nixpkgs/trunk/manual/latest/download/1/nixpkgs/manual.html#multiple-output-file-type-groups
