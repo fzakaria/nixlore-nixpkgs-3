@@ -1,16 +1,15 @@
-From: "qrilka" <qrilka@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Melpa refresh?
-Date: Sun, 12 Jun 2016 15:05:41 +0000
-Message-ID: <16174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] influxdb: 0.9.4 -> 0.13.0
+Date: Sun, 12 Jun 2016 15:06:02 +0000
+Message-ID: <16172.c225440787@nixpkgs.nixlore.dev>
+In-Reply-To: <16172@nixpkgs.nixlore.dev>
+References: <16172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16174
-X-GitHub-Login: qrilka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16172#issuecomment-225440787
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the policy of regenerating melpa-generated.nix? The current one is from 4th of June but I'd like to install `intero` and it's currently missing.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16174
+Well, you're right. I've created `libs.json` to have _backward compatible_ set of `goPackages` with all of its pros and cons. But now the decision to reuse dependencies should be left to package maintainers.
