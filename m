@@ -1,15 +1,33 @@
-From: "pwetzel" <pwetzel@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Squeezelite package and service init
-Date: Sun, 12 Jun 2016 02:12:00 +0000
-Message-ID: <16108.c225405457@nixpkgs.nixlore.dev>
-In-Reply-To: <16108@nixpkgs.nixlore.dev>
-References: <16108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Neovim darwin fixes
+Date: Sun, 12 Jun 2016 02:24:11 +0000
+Message-ID: <16159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16108#issuecomment-225405457
-X-GitHub-Login: pwetzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16159
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks very much for all the feedback! I believe I've incorporated everything that was raised.
+###### Motivation for this change
+
+These are all necessary to get nevoid to build.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16159
+base-commit: 8a49ef16f19144544a76d8eee179afef88253cac
