@@ -1,15 +1,20 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Pitometsu" <Pitometsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial: update source url
-Date: Sun, 12 Jun 2016 22:11:40 +0000
-Message-ID: <16185.merged.1465769500@nixpkgs.nixlore.dev>
-In-Reply-To: <16185@nixpkgs.nixlore.dev>
-References: <16185@nixpkgs.nixlore.dev>
+Subject: Re: emacs-webkit
+Date: Sun, 12 Jun 2016 22:17:28 +0000
+Message-ID: <16199.c225463891@nixpkgs.nixlore.dev>
+In-Reply-To: <16199@nixpkgs.nixlore.dev>
+References: <16199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16185
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16199#issuecomment-225463891
+X-GitHub-Login: Pitometsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24b118526564511ce155a3a9cbeded5e964010df.
+well, probably there should be two packages: python part and elisp part.
+python part may be included into derivation of elisp part, it's good because of encapsulation.
+
+---
+
+But on other hand elisp better to install locally (to `~/.emacs.d/...`). So if user use e.g. `el-get` to manage elisp packages, it wold better to avoid duplication, and install just python part system-wide, and elisp locally.
