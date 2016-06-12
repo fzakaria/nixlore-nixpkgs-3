@@ -1,16 +1,15 @@
-From: "YPares" <YPares@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell.lib.buildStackProject: allow passing in a custom GHC version.
-Date: Sun, 12 Jun 2016 15:13:00 +0000
-Message-ID: <15989.c225441791@nixpkgs.nixlore.dev>
-In-Reply-To: <15989@nixpkgs.nixlore.dev>
-References: <15989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/78] Rework goPackages
+Date: Sun, 12 Jun 2016 20:43:27 +0000
+Message-ID: <16017.c225459179@nixpkgs.nixlore.dev>
+In-Reply-To: <16017@nixpkgs.nixlore.dev>
+References: <16017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15989#issuecomment-225441791
-X-GitHub-Login: YPares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017#issuecomment-225459179
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@m Okay then,
-on Stack front, everything is ready. We are waiting for this PR to be merged, given that now it's necessary for us to be able to pass a GHC derivation to the shell.nix file
+[Documentation](http://hydra.nixos.org/build/36798894/download/1/nixpkgs/manual.html#sec-language-go)...
