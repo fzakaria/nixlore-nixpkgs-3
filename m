@@ -1,15 +1,15 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update mate themes
-Date: Sun, 12 Jun 2016 21:56:03 +0000
-Message-ID: <16186.c225462886@nixpkgs.nixlore.dev>
-In-Reply-To: <16186@nixpkgs.nixlore.dev>
-References: <16186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oath-toolkit: 2.4.1 -> 2.6.1
+Date: Sun, 12 Jun 2016 22:10:19 +0000
+Message-ID: <16154.merged.1465769419@nixpkgs.nixlore.dev>
+In-Reply-To: <16154@nixpkgs.nixlore.dev>
+References: <16154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16186#issuecomment-225462886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16154
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like mate-common is missing the `make install` target, according to travis
+Merged into master as 61032ce936a79df10c01762a20ac1ae077ffe29e.
