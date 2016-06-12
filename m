@@ -1,19 +1,33 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-online-accounts: use wrapGAppsHook instead of own fixup
-Date: Sun, 12 Jun 2016 18:26:15 +0000
-Message-ID: <16183.c225452368@nixpkgs.nixlore.dev>
-In-Reply-To: <16183@nixpkgs.nixlore.dev>
-References: <16183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mercurial: update source url
+Date: Sun, 12 Jun 2016 18:30:22 +0000
+Message-ID: <16185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16183#issuecomment-225452368
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16185
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for now i'djust like to test
+###### Motivation for this change
 
-would it make sense for gnome's `callPackage` to check if derivations that are indeed c packages use the common fixup hook ?
+The old download URL isn't reachable since a few weeks. The new one uses mercurials domain instead of selenics.
 
-my pr isnt against master, so there is no gnome 3.20 yet, is there a preference on proceeding?
+CC @edolstra.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16185
+base-commit: 852e9c309638c3e1c0e611c70a2b443d52455aca
