@@ -1,71 +1,28 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bgnet: init at 3.0.21
-Date: Sun, 12 Jun 2016 19:31:00 +0000
-Message-ID: <16187.patch.0da4bb869e25@nixpkgs.nixlore.dev>
-In-Reply-To: <16187@nixpkgs.nixlore.dev>
-References: <16187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] numix-gtk-theme: 2016-05-25 -> 2016-06-12
+Date: Sun, 12 Jun 2016 19:38:38 +0000
+Message-ID: <16188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16187/commits/0da4bb869e259f5e629ada1583af3dd927e7af8f
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16188
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/documentation/bgnet/default.nix | 32 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/data/documentation/bgnet/default.nix
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/data/documentation/bgnet/default.nix b/pkgs/data/documentation/bgnet/default.nix
-new file mode 100644
-index 000000000000..e205129db194
---- /dev/null
-+++ b/pkgs/data/documentation/bgnet/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, lib, fetchurl, python, zip, fop }:
-+
-+stdenv.mkDerivation rec {
-+  name = "bgnet-${version}";
-+  version = "3.0.21";
-+
-+  src = fetchurl {
-+    url = https://beej.us/guide/bgnet/bgnet.tgz;
-+    sha256 = "00ggr5prc5i3w9gaaw2sadfq6haq7lmh0vdilaxx8xz9z5znxvyv";
-+  };
-+
-+  buildInputs = [ python zip fop ];
-+
-+  preBuild = ''
-+    sed -i "s/#disable=1/disable=1/" bin/bgvalidate
-+    # build scripts need some love
-+    patchShebangs .
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out
-+    mv * $out/
-+  '';
-+
-+  meta = {
-+    description = "Beej’s Guide to Network Programming";
-+    homepage = https://beej.us/guide/bgnet/;
-+    license = lib.licenses.unfree;
-+
-+    maintainers = with lib.maintainers; [ profpatsch ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be51cff6fe5b..10dcf6e86e64 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10873,6 +10873,8 @@ let
- 
-   bakoma_ttf = callPackage ../data/fonts/bakoma-ttf { };
- 
-+  bgnet = callPackage ../data/documentation/bgnet { };
-+
-   cacert = callPackage ../data/misc/cacert { };
- 
-   caladea = callPackage ../data/fonts/caladea {};
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16188
+base-commit: 852e9c309638c3e1c0e611c70a2b443d52455aca
