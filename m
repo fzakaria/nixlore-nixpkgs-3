@@ -1,15 +1,16 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Pitometsu" <Pitometsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jwm: 1532 -> 1535
-Date: Sun, 12 Jun 2016 14:51:09 +0000
-Message-ID: <16166.merged.1465743069@nixpkgs.nixlore.dev>
-In-Reply-To: <16166@nixpkgs.nixlore.dev>
-References: <16166@nixpkgs.nixlore.dev>
+Subject: Re: w3m as an package downloader
+Date: Sun, 12 Jun 2016 15:04:46 +0000
+Message-ID: <16163.c225440587@nixpkgs.nixlore.dev>
+In-Reply-To: <16163@nixpkgs.nixlore.dev>
+References: <16163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16166
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16163#issuecomment-225440587
+X-GitHub-Login: Pitometsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6008d11fbbf738c9b80b24998e7d20c2b869acf4.
+https://github.com/NixOS/nix/issues/935
+Done.
