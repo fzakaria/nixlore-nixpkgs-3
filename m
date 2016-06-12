@@ -1,40 +1,43 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] numix-gtk-theme: 2016-05-25 -> 2016-06-12
-Date: Sun, 12 Jun 2016 19:38:41 +0000
-Message-ID: <16188.patch.37434a5eae7a@nixpkgs.nixlore.dev>
-In-Reply-To: <16188@nixpkgs.nixlore.dev>
-References: <16188@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] User shell config
+Date: Sun, 12 Jun 2016 19:39:34 +0000
+Message-ID: <16189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16188/commits/37434a5eae7a76c5ff8f504a23e4ffd5be3a5ba2
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16189
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/themes/numix-gtk-theme/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/themes/numix-gtk-theme/default.nix b/pkgs/misc/themes/numix-gtk-theme/default.nix
-index 4a37a16d5509..b8dac2540090 100644
---- a/pkgs/misc/themes/numix-gtk-theme/default.nix
-+++ b/pkgs/misc/themes/numix-gtk-theme/default.nix
-@@ -3,14 +3,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "2016-05-25";
-+  version = "2016-06-12";
-   name = "numix-gtk-theme-${version}";
- 
-   src = fetchFromGitHub {
-     repo = "numix-gtk-theme";
-     owner = "numixproject";
--    rev = "e99d167adf1310e110e17f8e7c2baf217c2402aa";
--    sha256 = "1418hf034b2bp32wqagbnn5y3i21h8v2ihjqakq2gaqd5fwg0f9g";
-+    rev = "1d941a15971f43fb2f5675c7059bf313b78797fc";
-+    sha256 = "14b1gl761acdza4bkqr6dvsblvi2wsph79j5jircxfd3wgvm756i";
-   };
- 
-   nativeBuildInputs = [ sass glib libxml2 gdk_pixbuf ];
+NixOS should automatically figure out the shell path based on the package that the user provides.
+
+This introduces a new passthru attribute that each package can use to designate their shell binary and accompanying changes in the nixos modules so that the user can simply set
+
+``` nix
+{
+  users.extraUsers.myuser.shell = pkgs.zsh;
+  # and
+  users.defaultUserShell = pkgs.tcsh;
+}
+```
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16189
+base-commit: 852e9c309638c3e1c0e611c70a2b443d52455aca
