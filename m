@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] influxdb: 0.9.4 -> 0.13.0
-Date: Sun, 12 Jun 2016 14:10:17 +0000
-Message-ID: <16172.c225437084@nixpkgs.nixlore.dev>
-In-Reply-To: <16172@nixpkgs.nixlore.dev>
-References: <16172@nixpkgs.nixlore.dev>
+Subject: Re: sonic-pi does not build
+Date: Sun, 12 Jun 2016 14:10:44 +0000
+Message-ID: <16143.c225437116@nixpkgs.nixlore.dev>
+In-Reply-To: <16143@nixpkgs.nixlore.dev>
+References: <16143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16172#issuecomment-225437084
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16143#issuecomment-225437116
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kamilchm like this ^?
+From my understanding, this happens because the linker cannot find the appropriate stdlib for cpp11... but I might be wrong here.
