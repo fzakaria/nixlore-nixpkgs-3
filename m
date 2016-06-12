@@ -1,20 +1,15 @@
-From: "Pitometsu" <Pitometsu@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs-webkit
-Date: Sun, 12 Jun 2016 22:17:28 +0000
-Message-ID: <16199.c225463891@nixpkgs.nixlore.dev>
-In-Reply-To: <16199@nixpkgs.nixlore.dev>
-References: <16199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlterm: init at 3.3.8
+Date: Sun, 12 Jun 2016 22:20:34 +0000
+Message-ID: <16151.merged.1465770034@nixpkgs.nixlore.dev>
+In-Reply-To: <16151@nixpkgs.nixlore.dev>
+References: <16151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16199#issuecomment-225463891
-X-GitHub-Login: Pitometsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16151
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-well, probably there should be two packages: python part and elisp part.
-python part may be included into derivation of elisp part, it's good because of encapsulation.
-
----
-
-But on other hand elisp better to install locally (to `~/.emacs.d/...`). So if user use e.g. `el-get` to manage elisp packages, it wold better to avoid duplication, and install just python part system-wide, and elisp locally.
+Merged into master as 04a8f4499e83f0f3675819176a37e1a1968745d0.
