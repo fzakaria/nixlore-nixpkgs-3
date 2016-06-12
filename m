@@ -1,15 +1,33 @@
-From: "Pitometsu" <Pitometsu@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Additional binary caches for unusual flags
-Date: Sun, 12 Jun 2016 19:52:21 +0000
-Message-ID: <16190.c225456689@nixpkgs.nixlore.dev>
-In-Reply-To: <16190@nixpkgs.nixlore.dev>
-References: <16190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i2p: 0.9.25 -> 0.9.26
+Date: Sun, 12 Jun 2016 19:52:49 +0000
+Message-ID: <16191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16190#issuecomment-225456689
-X-GitHub-Login: Pitometsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16191
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most annoying is big packages like firefox, chrome, libreoffice. And packages that are dependencies of lots others, like qt, gtk, ffmpeg, pulseaudio, jack.
+###### Motivation for this change
+
+maintenance
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16191
+base-commit: 852e9c309638c3e1c0e611c70a2b443d52455aca
