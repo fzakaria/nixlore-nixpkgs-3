@@ -1,28 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] numix-gtk-theme: 2016-05-25 -> 2016-06-12
-Date: Sun, 12 Jun 2016 19:38:38 +0000
-Message-ID: <16188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] numix-gtk-theme: 2016-05-25 -> 2016-06-12
+Date: Sun, 12 Jun 2016 19:38:39 +0000
+Message-ID: <16188.c225456053@nixpkgs.nixlore.dev>
+In-Reply-To: <16188@nixpkgs.nixlore.dev>
+References: <16188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16188
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16188#issuecomment-225456053
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16188
-base-commit: 852e9c309638c3e1c0e611c70a2b443d52455aca
+By analyzing the blame information on this pull request, we identified @taktoa, @jgeerds and @dezgeg to be potential reviewers
