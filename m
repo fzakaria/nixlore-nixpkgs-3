@@ -1,65 +1,42 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gksu: use nativeBuildInputs and wrapGAppsHook
-Date: Sun, 12 Jun 2016 11:29:03 +0000
-Message-ID: <16168.patch.106c5b58f105@nixpkgs.nixlore.dev>
-In-Reply-To: <16168@nixpkgs.nixlore.dev>
-References: <16168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRubyGem: don't set the GEM_HOME
+Date: Sun, 12 Jun 2016 12:30:38 +0000
+Message-ID: <16169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16168/commits/106c5b58f105f67c76b91b1b1da64977529b99e7
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16169
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gksu/default.nix | 25 ++++++++++++++-----------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/gksu/default.nix b/pkgs/applications/misc/gksu/default.nix
-index 61fd44925b71..2f19f830282c 100644
---- a/pkgs/applications/misc/gksu/default.nix
-+++ b/pkgs/applications/misc/gksu/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchurl, pkgconfig, makeWrapper, gtk, gnome3, libgksu,
--  intltool, libstartup_notification, gtk_doc
-+{ stdenv, fetchurl, pkgconfig, gtk, gnome3, libgksu,
-+  intltool, libstartup_notification, gtk_doc, wrapGAppsHook
- }:
- 
- stdenv.mkDerivation rec {
-@@ -12,6 +12,18 @@ stdenv.mkDerivation rec {
-     sha256 = "0npfanlh28daapkg25q4fncxd89rjhvid5fwzjaw324x0g53vpm1";
-   };
- 
-+  nativeBuildInputs = [
-+    pkgconfig intltool gtk_doc wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-+    gtk gnome3.gconf libstartup_notification gnome3.libgnome_keyring
-+  ];
-+
-+  propagatedBuildInputs = [
-+    libgksu
-+  ];
-+
-   patches = [
-     # https://savannah.nongnu.org/bugs/index.php?36127
-     ./gksu-2.0.2-glib-2.31.patch
-@@ -23,15 +35,6 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = "--disable-nautilus-extension";
- 
--  buildInputs = [
--    pkgconfig makeWrapper gtk gnome3.gconf intltool
--    libstartup_notification gnome3.libgnome_keyring gtk_doc
--  ];
--
--  propagatedBuildInputs = [
--    libgksu
--  ];
--
-   meta = {
-     description = "A graphical frontend for libgksu";
-     longDescription = ''
+The bundler package was unusable because of this.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+bundler for example needs to have the GEM_HOME being passed trough to
+function properly.
+
+For gems that are loading content dynamically, or can use plugins, use
+buildRubyGem.
+
+For executables that are wrapped in their own sealed thing use
+bundlerEnv.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16169
+base-commit: 9ef3a513793e42d828b823c7ecb1488ddc2b9706
