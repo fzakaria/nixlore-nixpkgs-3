@@ -1,47 +1,28 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?texlive.pdfpages_don=E2=80=99t_work_with_LuaTeX_(and_*do*_with_?= =?utf-8?q?pdflatex/xelatex)?=
-Date: Sun, 12 Jun 2016 20:00:13 +0000
-Message-ID: <16193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] paper-icon-theme: 2016-05-25 -> 2016-06-08, paper-gtk-theme: 2016-05-25 -> 2016-05-27
+Date: Sun, 12 Jun 2016 20:01:19 +0000
+Message-ID: <16194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16193
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16194
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-When using the `pdfpages` package and compiling with LuaTeX, I’m getting an error about `pdfpages` requiring at least pdfTeX version 1.00.
-
-However, when you run `pdflatex main.tex` or `xelatex main.tex` below, instead, everything works as expected.
-### Steps to reproduce
-
-```
-% cd $(mktemp -d)
-% nix-shell --pure -p 'texlive.combine { inherit (texlive) scheme-small luatex pdfpages; }'
-$ echo '\documentclass{article}\usepackage{pdfpages}\begin{document}\end{document}' > main.tex
-$ lualatex main.tex
-This is LuaTeX, Version beta-0.80.0 (Web2C 2015/NixOS.org) (rev 5238)
-[…]
-(/nix/store/hxd8khl8wplajji6x66zhrv4b5yggd1r-texlive-combined-2015/share/texmf/
-tex/latex/pdfpages/pppdftex.def
-
-! Package pdfpages Error: Package pdfpages requires at least
-(pdfpages)                pdfTeX version 1.00.
-
-[…]
-
-l.38          {Update your TeX distribution.}
-
-? X
-[…]
-(1)$
-```
-## Technical details
-- System: 16.09pre84674.fbde3a7 (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: "16.09pre84674.fbde3a7"
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16193
+GitHub: https://github.com/NixOS/nixpkgs/pull/16194
+base-commit: 852e9c309638c3e1c0e611c70a2b443d52455aca
