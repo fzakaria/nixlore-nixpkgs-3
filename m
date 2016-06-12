@@ -1,16 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs-webkit
-Date: Sun, 12 Jun 2016 21:54:28 +0000
-Message-ID: <16199.c225462810@nixpkgs.nixlore.dev>
-In-Reply-To: <16199@nixpkgs.nixlore.dev>
-References: <16199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update mate themes
+Date: Sun, 12 Jun 2016 21:56:03 +0000
+Message-ID: <16186.c225462886@nixpkgs.nixlore.dev>
+In-Reply-To: <16186@nixpkgs.nixlore.dev>
+References: <16186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16199#issuecomment-225462810
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16186#issuecomment-225462886
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From glancing at the package, it looks like it comes with its own python script, that just imports its dependecies from `PYTHONPATH`.
-It could live in `pkgs/applications/editors/emacs/emacs-modes/webkit/default.nix` and be defined by [buildPythonPackage](https://nixos.org/nixpkgs/manual/#ssec-build-python-package), right?
+It looks like mate-common is missing the `make install` target, according to travis
