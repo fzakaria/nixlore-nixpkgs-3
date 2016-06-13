@@ -1,15 +1,15 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to use the Yubikey Neo as a smartcard in GnuPG?
-Date: Mon, 13 Jun 2016 11:46:57 +0000
-Message-ID: <15960.closed.1465818417@nixpkgs.nixlore.dev>
-In-Reply-To: <15960@nixpkgs.nixlore.dev>
-References: <15960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xbanish service: init at 1.4
+Date: Mon, 13 Jun 2016 15:24:44 +0000
+Message-ID: <16023.merged.1465831484@nixpkgs.nixlore.dev>
+In-Reply-To: <16023@nixpkgs.nixlore.dev>
+References: <16023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15960
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16023
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 02a1408d9cecb80672aa4a8a14071ea36235e3a3.
