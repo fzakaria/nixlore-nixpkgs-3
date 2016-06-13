@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkDerivation without an "out" output not possible
-Date: Mon, 13 Jun 2016 08:35:34 +0000
-Message-ID: <16182.c225519723@nixpkgs.nixlore.dev>
-In-Reply-To: <16182@nixpkgs.nixlore.dev>
-References: <16182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix `gd` build on Darwin
+Date: Mon, 13 Jun 2016 08:36:57 +0000
+Message-ID: <16119.c225520016@nixpkgs.nixlore.dev>
+In-Reply-To: <16119@nixpkgs.nixlore.dev>
+References: <16119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16182#issuecomment-225519723
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16119#issuecomment-225520016
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And, there's actually that suggestion to setup these variables during nix evaluation already and always export some aliases, e.g. `.dev` and `.bin`, even if they do _not_ have separate outputs.
+@matthewbauer It looks like you're working on this, and your implementation is better. Will you merge it to master, if so I'll close this PR?
