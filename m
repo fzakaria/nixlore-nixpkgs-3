@@ -1,16 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] INGInious: provide a NixOS module
-Date: Mon, 13 Jun 2016 19:05:22 +0000
-Message-ID: <16086.c225677159@nixpkgs.nixlore.dev>
-In-Reply-To: <16086@nixpkgs.nixlore.dev>
-References: <16086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeWrapper: document invocation flags
+Date: Mon, 13 Jun 2016 19:07:32 +0000
+Message-ID: <16173.c225677693@nixpkgs.nixlore.dev>
+In-Reply-To: <16173@nixpkgs.nixlore.dev>
+References: <16173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16086#issuecomment-225677159
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16173#issuecomment-225677693
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@groxxda, I renamed local to backendType as you suggested. I could not do much about the indentation however, as it seems right to me.
-I also moved the docker-sync service to the section specific to the local backend.
+Please add this information to the Nixpkgs manual instead. Otherwise, every change to the documentation produces a mass-rebuild.
