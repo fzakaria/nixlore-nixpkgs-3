@@ -1,28 +1,33 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [texlive] Adding Gregorio
-Date: Mon, 13 Jun 2016 19:22:46 +0000
-Message-ID: <16215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meld: 3.14.0 -> 3.16.0
+Date: Mon, 13 Jun 2016 19:23:46 +0000
+Message-ID: <16216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16215
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16216
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I’d like to contribute a Nix expression for [Gregorio](http://gregorio-project.github.io/) — tools for beautifully typesetting Gregorian chant.
-
-It needs to plug itself into a TeX Live installation.
-
-I already have a working expression here — [`gregorio.nix` in michalrus/dotfiles@2183df5](https://github.com/michalrus/dotfiles/blob/2183df5384544d6e17f94da5fd44d41264b1c2b3/.nixos-config.symlink/pkgs/gregorio.nix) — but plugging into our `pkgs.texlive.combine` seems a bit… hacky (see the part in my [`notebook.nix`](https://github.com/michalrus/dotfiles/blob/2183df5384544d6e17f94da5fd44d41264b1c2b3/.nixos-config.symlink/notebook.nix#L94-L97) and the last lines of `gregorio.nix` above).
-
-@vcunat, how should I improve that and _where_ should `gregorio.tex` be put inside the `<nixpkgs>` tree?
-## Technical details
-- System: 16.09pre84674.fbde3a7 (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: "16.09pre84674.fbde3a7"
+Update meld to the last version.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16215
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16216
+base-commit: 8a37d9cb6d4fe0ecddde2746b8ae966f852709d2
