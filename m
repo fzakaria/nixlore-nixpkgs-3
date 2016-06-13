@@ -1,15 +1,33 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Cython: fix source link
-Date: Mon, 13 Jun 2016 21:20:03 +0000
-Message-ID: <16219.merged.1465852803@nixpkgs.nixlore.dev>
-In-Reply-To: <16219@nixpkgs.nixlore.dev>
-References: <16219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fixes #16181 - using bin output for Go services
+Date: Mon, 13 Jun 2016 21:34:22 +0000
+Message-ID: <16222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16219
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16222
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdc6690bafabf5efe82bd3de9d64cea97274e2ed.
+###### Motivation for this change
+
+Fixes #16181 - using bin output for Go services
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16222
+base-commit: bdc6690bafabf5efe82bd3de9d64cea97274e2ed
