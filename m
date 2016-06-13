@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: Fixed libiconv error
-Date: Mon, 13 Jun 2016 20:57:58 +0000
-Message-ID: <16211.merged.1465851478@nixpkgs.nixlore.dev>
-In-Reply-To: <16211@nixpkgs.nixlore.dev>
-References: <16211@nixpkgs.nixlore.dev>
+Subject: Re: TexLive: xindy is not available
+Date: Mon, 13 Jun 2016 21:00:07 +0000
+Message-ID: <16207.c225706872@nixpkgs.nixlore.dev>
+In-Reply-To: <16207@nixpkgs.nixlore.dev>
+References: <16207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16211
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16207#issuecomment-225706872
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be009c90ca5a6c9e10862e869923e4c6d96691be.
+Hmm, I'd think that `xindy.mem` would be the core/kernel, but it seems I'm mistaken. I know little about lisp implementation details.
