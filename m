@@ -1,31 +1,27 @@
-From: "Rahul Gopinath" <rahul@gopinath.org>
+From: "tdimiduk" <tdimiduk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mlterm: Disable darwin compilaton
-Date: Mon, 13 Jun 2016 01:38:12 +0000
-Message-ID: <16204.patch.b3edfdbe217d@nixpkgs.nixlore.dev>
-In-Reply-To: <16204@nixpkgs.nixlore.dev>
-References: <16204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emcee: init at 2.1
+Date: Mon, 13 Jun 2016 01:59:34 +0000
+Message-ID: <16128.c225475191@nixpkgs.nixlore.dev>
+In-Reply-To: <16128@nixpkgs.nixlore.dev>
+References: <16128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16204/commits/b3edfdbe217d401873f9e90d9099fc34ab34fec4
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16128#issuecomment-225475191
+X-GitHub-Login: tdimiduk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mlterm does not compile on darwin due to utmp.h not found.
----
- pkgs/applications/misc/mlterm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Great! Thanks!
 
-diff --git a/pkgs/applications/misc/mlterm/default.nix b/pkgs/applications/misc/mlterm/default.nix
-index cfcff9554e7d..80d0c136628e 100644
---- a/pkgs/applications/misc/mlterm/default.nix
-+++ b/pkgs/applications/misc/mlterm/default.nix
-@@ -33,6 +33,6 @@ stdenv.mkDerivation rec {
-     homepage = https://sourceforge.net/projects/mlterm/;
-     license = licenses.bsd2;
-     maintainers = [ maintainers.vrthra ];
--    platforms = with platforms; linux ++ darwin;
-+    platforms = with platforms; linux;
-   };
- }
+On Sun, Jun 12, 2016 at 7:06 PM, zimbatm notifications@github.com wrote:
+
+> Closed #16128 https://github.com/NixOS/nixpkgs/pull/16128.
+> 
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/16128#event-689840261, or mute
+> the thread
+> https://github.com/notifications/unsubscribe/AArz9K3cTbbz0ZJF4Ofq15Wx9OgJPlg3ks5qLJDfgaJpZM4IzNW3
+> .
