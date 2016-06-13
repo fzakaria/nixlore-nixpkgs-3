@@ -1,35 +1,31 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mlterm: Disable darwin compilaton
-Date: Mon, 13 Jun 2016 01:38:11 +0000
-Message-ID: <16204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mlterm: Disable darwin compilaton
+Date: Mon, 13 Jun 2016 01:38:12 +0000
+Message-ID: <16204.patch.b3edfdbe217d@nixpkgs.nixlore.dev>
+In-Reply-To: <16204@nixpkgs.nixlore.dev>
+References: <16204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16204/commits/b3edfdbe217d401873f9e90d9099fc34ab34fec4
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Failing hydra nightly on darwin
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
 Mlterm does not compile on darwin due to utmp.h not found.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/16204
-base-commit: 8a49ef16f19144544a76d8eee179afef88253cac
+ pkgs/applications/misc/mlterm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/mlterm/default.nix b/pkgs/applications/misc/mlterm/default.nix
+index cfcff9554e7d..80d0c136628e 100644
+--- a/pkgs/applications/misc/mlterm/default.nix
++++ b/pkgs/applications/misc/mlterm/default.nix
+@@ -33,6 +33,6 @@ stdenv.mkDerivation rec {
+     homepage = https://sourceforge.net/projects/mlterm/;
+     license = licenses.bsd2;
+     maintainers = [ maintainers.vrthra ];
+-    platforms = with platforms; linux ++ darwin;
++    platforms = with platforms; linux;
+   };
+ }
