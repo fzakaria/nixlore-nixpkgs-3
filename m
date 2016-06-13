@@ -1,15 +1,35 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "adnelson" <adnelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [texlive] Adding Gregorio
-Date: Mon, 13 Jun 2016 20:31:27 +0000
-Message-ID: <16215.c225699078@nixpkgs.nixlore.dev>
-In-Reply-To: <16215@nixpkgs.nixlore.dev>
-References: <16215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nix-serve: wrap binary with paths
+Date: Mon, 13 Jun 2016 20:34:01 +0000
+Message-ID: <16221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16215#issuecomment-225699078
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16221
+X-GitHub-Login: adnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh… :disappointed_relieved:
+###### Motivation for this change
+
+The `nix-serve` utility depends on binaries (e.g. `nix-store` and `bzip2`) that it doesn't wrap its binary with, and in some cases (`bzip2`) doesn't even declare as an input. This fixes that. 
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [X] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+@edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16221
+base-commit: 285aee3c1212a9b47d20644f846d0be6e3f16163
