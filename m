@@ -1,17 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkDerivation without an "out" output not possible
-Date: Mon, 13 Jun 2016 08:32:55 +0000
-Message-ID: <16182.c225519192@nixpkgs.nixlore.dev>
-In-Reply-To: <16182@nixpkgs.nixlore.dev>
-References: <16182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Wrap g apps hook
+Date: Mon, 13 Jun 2016 08:34:59 +0000
+Message-ID: <16196.c225519599@nixpkgs.nixlore.dev>
+In-Reply-To: <16196@nixpkgs.nixlore.dev>
+References: <16196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16182#issuecomment-225519192
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16196#issuecomment-225519599
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`foo` is correct but you apparently need to override multiple of them. In the linked docs there's a list with defaults, e.g. for `outputBin` the defaults are `bin` or `out`... so if you have neither you have to be explicit.
+Checking the travis output, `gnome-bluetooth` fails to build:
 
-For a general fix, we should improve the error message. And/or we might work out some other changes to support `out`-less derivations better; I didn't think those would be common &ndash; note that e.g. `--prefix` is always set to `$out` (even if that's expanded to empty string) and similar things that go against...
+```
+installing
+install flags: install    gsettingsschemadir=/nix/store/10s8hrw09y02sq0r9rmlskggn8nfqib2-gnome-bluetooth-3.18.2/share/gsettings-schemas/gnome-bluetooth-3.18.2/glib-2.0/schemas/
+make: *** No rule to make target 'install'.  Stop.
+builder for ‘/nix/store/brpvjc86wsqwg417a3y0jdrif7v67xr7-gnome-bluetooth-3.18.2.drv’ failed with exit code 2
+```
+
+Perhaps it's better to avoid `wrapGAppsHook` in gnome-bluetooth for now.
