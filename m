@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS services that depend on Go binaries need to be updated after #16017
-Date: Tue, 14 Jun 2016 14:19:18 +0000
-Message-ID: <16181.closed.1465913958@nixpkgs.nixlore.dev>
-In-Reply-To: <16181@nixpkgs.nixlore.dev>
-References: <16181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libxfce4ui: add libICE and libSM as propagated build inputs
+Date: Tue, 14 Jun 2016 14:40:16 +0000
+Message-ID: <16227.c225903149@nixpkgs.nixlore.dev>
+In-Reply-To: <16227@nixpkgs.nixlore.dev>
+References: <16227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16181
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16227#issuecomment-225903149
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Without propagating these dependencies other Xfce packages (like `garcon` and `xfwm4`) fail to compile.
