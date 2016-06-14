@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reduce Elm closure
-Date: Tue, 14 Jun 2016 16:50:39 +0000
-Message-ID: <15800.c225944066@nixpkgs.nixlore.dev>
-In-Reply-To: <15800@nixpkgs.nixlore.dev>
-References: <15800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux module: set TMUX_TMPDIR via environment instead of wrapper
+Date: Tue, 14 Jun 2016 19:45:47 +0000
+Message-ID: <15745.c225994584@nixpkgs.nixlore.dev>
+In-Reply-To: <15745@nixpkgs.nixlore.dev>
+References: <15745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15800#issuecomment-225944066
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15745#issuecomment-225994584
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar, `enableSharedExecutables = false;` helps only for packages that have no library components. Once a package provides a library, it invariable depends on the transitive closure of its dependencies -- which includes GHC. If the libraries aren't neeed by end-users, then it might make sense to remove them to mitigate this problem.
+Meh,... this changing back and forth broke my workflow the second time... I'm not judging you guys, but maybe we should have a look on backwards-compatibility when introducing these kind of changes, shouldn't we?
