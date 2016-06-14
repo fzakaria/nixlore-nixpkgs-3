@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Multiple outputs for haskell ecosystem
-Date: Tue, 14 Jun 2016 16:47:27 +0000
-Message-ID: <4504.c225943157@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jun 2016 19:09:01 +0000
+Message-ID: <4504.c225985035@nixpkgs.nixlore.dev>
 In-Reply-To: <4504@nixpkgs.nixlore.dev>
 References: <4504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4504#issuecomment-225943157
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4504#issuecomment-225985035
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far, Cabal used to implode when you tried to run builds that produce dynamic libraries only. Not sure how well recent version fare in that regard. Also, static libraries are very useful to produce binaries that don't depend on GHC at runtime.
+But if we do this split, that latter won't be an issue, right? Since having the runtime statically linked vs dynamically shouldn't make a huge difference in runtime deps (and will be much less wasteful if you have multiple binaries)
