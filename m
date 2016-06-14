@@ -1,33 +1,56 @@
-From: "artuuge" <artuuge@users.noreply.github.com>
+From: "artuuge" <artuuge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pycuda: init at 2016.1
-Date: Tue, 14 Jun 2016 23:03:08 +0000
-Message-ID: <16236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pytools: init at 2016.2.1
+Date: Tue, 14 Jun 2016 23:03:09 +0000
+Message-ID: <16236.patch.dd5a46f85d81@nixpkgs.nixlore.dev>
+In-Reply-To: <16236@nixpkgs.nixlore.dev>
+References: <16236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16236/commits/dd5a46f85d811f8b62dcd87d6f2a23a57b4f9c9c
 X-GitHub-Login: artuuge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-PyCUDA lets you access Nvidia's CUDA parallel computation API from Python.  
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16236
-base-commit: 06027595fcf802f2b8a8fc5bf29111d1ffac5c48
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7d7c4bc58aaa..098a133ea71c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7779,6 +7779,33 @@ in modules // {
+     };
+   };
+ 
++  pytools = buildPythonPackage rec { 
++    name = "pytools-${version}"; 
++    version = "2016.2.1"; 
++
++    src = pkgs.fetchFromGitHub {
++      owner = "inducer";
++      repo = "pytools";
++      rev = "e357a9de14d0ff5131284f369d220d8b439a7906";
++      sha256 = "0g5w1cira1bl9f2ji11cbr9daj947nrfydydymjp4bbxbpl2jnaq";
++    };
++
++    buildInputs = with self; [
++      decorator
++      appdirs
++      six
++      numpy
++    ];
++
++    meta = {
++      homepage = https://github.com/inducer/pytools/; 
++      description = "Miscellaneous Python lifesavers.";
++      license = licenses.mit;
++      maintainers = with maintainers; [ artuuge ];
++    };
++
++  };
++
+   radicale = buildPythonPackage rec {
+     name = "radicale-${version}";
+     namePrefix = "";
