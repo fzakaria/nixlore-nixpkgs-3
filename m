@@ -1,15 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] INGInious: provide a NixOS module
-Date: Tue, 14 Jun 2016 10:19:31 +0000
-Message-ID: <16086.c225840020@nixpkgs.nixlore.dev>
-In-Reply-To: <16086@nixpkgs.nixlore.dev>
-References: <16086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idea-community, idea-ultimate: 2016.1.2 -> 2016.1.3
+Date: Tue, 14 Jun 2016 10:29:29 +0000
+Message-ID: <16228.c225842135@nixpkgs.nixlore.dev>
+In-Reply-To: <16228@nixpkgs.nixlore.dev>
+References: <16228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16086#issuecomment-225840020
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16228#issuecomment-225842135
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis checks passed. I think this is ready to get merged, unless someone has more comments?
+Thanks, closed with 1f77d3cd09cf1fdc8d06e7616477bf1922fccb66
