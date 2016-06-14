@@ -1,61 +1,36 @@
-From: "artuuge" <artuuge@gmail.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] enable the tests only for python older than 3.5
-Date: Tue, 14 Jun 2016 23:03:11 +0000
-Message-ID: <16236.patch.1a55add4ca36@nixpkgs.nixlore.dev>
-In-Reply-To: <16236@nixpkgs.nixlore.dev>
-References: <16236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terra: 2016-01-06 -> 2016-06-09
+Date: Tue, 14 Jun 2016 23:46:48 +0000
+Message-ID: <16237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16236/commits/1a55add4ca363ba2099dcd8edf47684d212903da
-X-GitHub-Login: artuuge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16237
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycuda/default.nix | 3 +++
- pkgs/top-level/python-packages.nix                 | 3 +++
- 2 files changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pycuda/default.nix b/pkgs/development/python-modules/pycuda/default.nix
-index df507f9b6ad0..c8be20bbe0a9 100644
---- a/pkgs/development/python-modules/pycuda/default.nix
-+++ b/pkgs/development/python-modules/pycuda/default.nix
-@@ -11,6 +11,7 @@
- , python
- , mkDerivation
- , stdenv
-+, pythonOlder
- }:
- let
-   compyte = import ./compyte.nix {
-@@ -44,6 +45,8 @@ buildPythonPackage rec {
-     ln -s ${compyte} $out/${python.sitePackages}/pycuda/compyte 
-   '';
- 
-+  doCheck = pythonOlder "3.5";
-+
-   propagatedBuildInputs = [
-     numpy
-     pytools
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2411dcd105e0..b75b896d6b26 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7511,6 +7511,7 @@ in modules // {
-   pycuda = callPackage ../development/python-modules/pycuda rec {
-     cudatoolkit = pkgs.cudatoolkit75;
-     inherit (pkgs.stdenv) mkDerivation;
-+    inherit pythonOlder;
-   };
- 
-   python-axolotl = buildPythonPackage rec {
-@@ -7795,6 +7796,8 @@ in modules // {
-       sha256 = "0g5w1cira1bl9f2ji11cbr9daj947nrfydydymjp4bbxbpl2jnaq";
-     };
- 
-+    doCheck = pythonOlder "3.5";
-+
-     buildInputs = with self; [
-       decorator
-       appdirs
+clang_35 is broken on master, so therefore this was as well. Latest version updates to llvm/clang 3.8
+- llvmPackages_35 -> llvmPackages_38
+- multiple outputs
+- static llvm no longer needed
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16237
+base-commit: 552c2e5b089cb1c331452f1d2cc0eda006a801d6
