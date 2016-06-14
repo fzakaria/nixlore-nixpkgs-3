@@ -1,15 +1,15 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idea-community, idea-ultimate: 2016.1.2 -> 2016.1.3
-Date: Tue, 14 Jun 2016 10:29:29 +0000
-Message-ID: <16228.closed.1465900169@nixpkgs.nixlore.dev>
-In-Reply-To: <16228@nixpkgs.nixlore.dev>
-References: <16228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GHC: Split docs
+Date: Tue, 14 Jun 2016 10:32:43 +0000
+Message-ID: <16167.merged.1465900363@nixpkgs.nixlore.dev>
+In-Reply-To: <16167@nixpkgs.nixlore.dev>
+References: <16167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16228
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16167
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 39d657ec040fa31fdfe85ce3116abe8c64ab6519.
