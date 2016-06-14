@@ -1,17 +1,15 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TexLive: xindy is not available
-Date: Tue, 14 Jun 2016 09:21:51 +0000
-Message-ID: <16207.c225826307@nixpkgs.nixlore.dev>
-In-Reply-To: <16207@nixpkgs.nixlore.dev>
-References: <16207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libxfce4ui: add libICE and libSM as propagated build inputs
+Date: Tue, 14 Jun 2016 09:29:29 +0000
+Message-ID: <16227.c225828164@nixpkgs.nixlore.dev>
+In-Reply-To: <16227@nixpkgs.nixlore.dev>
+References: <16227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16207#issuecomment-225826307
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16227#issuecomment-225828164
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat no, I think you solved it! If I include clisp to my systemPackages, it works. I bet xindy could not find clisp when running.
-
-P.S.: You could use `xindy -V` instead of `--help` to check if it works.
+The Travis build failure seems to be unrelated to this PR. It works well locally for me.
