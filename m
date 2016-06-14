@@ -1,17 +1,33 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlterm: Disable darwin compilaton
-Date: Tue, 14 Jun 2016 02:11:35 +0000
-Message-ID: <16204.c225761484@nixpkgs.nixlore.dev>
-In-Reply-To: <16204@nixpkgs.nixlore.dev>
-References: <16204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmux: enable multiple outputs
+Date: Tue, 14 Jun 2016 06:46:38 +0000
+Message-ID: <16224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16204#issuecomment-225761484
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16224
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My rule of thumb is: does this set of source files introduce anything specific to either the Linux kernel or the Darwin kernel? That is, if I'm provided with a working version of each of my build inputs and a valid stdenv is there anything stopping you from building a working version of it? If not, you should use platforms.unix. Otherwise try to make an educated guess. Almost always what works on x86_64 will work on i686. One exception to that would be if you are having to use prebuilt blobs as a source that you know will only work for one architecture.
+###### Motivation for this change
 
-There's some other issues with compiler mismatches and bad code that for whatever reason breaks for some reason (clang vs gcc) but IMO that's the source's fault and not ours. There's not anything fundamental preventing a good build. It really doesn't hurt to generalize first and then set it more specific later like you're doing here.
+Split man pages into a separate output.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16224
+base-commit: 886c03ad2ec5fed59831bd552d34ba03327f2ac7
