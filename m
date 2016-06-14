@@ -1,116 +1,59 @@
-From: "William Casarin" <bill@casarin.me>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terra: 2016-01-06 -> 2016-06-09
-Date: Tue, 14 Jun 2016 23:46:49 +0000
-Message-ID: <16237.patch.a34ec656594a@nixpkgs.nixlore.dev>
-In-Reply-To: <16237@nixpkgs.nixlore.dev>
-References: <16237@nixpkgs.nixlore.dev>
+Subject: samsung cups drivers fail to build due tu cups/gcc package changes (multiple outputs)
+Date: Tue, 14 Jun 2016 23:49:37 +0000
+Message-ID: <16238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16237/commits/a34ec656594a01dcddc1e121f23d60b14aed835a
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16238
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* llvmPackages_35 -> llvmPackages_38
-* static llvm no longer needed
-* multiple outputs, this generates the following results:
-    - out/lib/terra.so
-    - bin/bin/terra
-    - dev/include/terra/*.h
-    - static/lib/libterra.a
+## Issue description
 
-Contributed with help from @joachifm
+In commit 5787ac63649e4e3f11b70f44fa66c7b304956c86 multiple outputs were introduced to cups.
+
+Because output "out" is not "default" one, driver cannot be build anymore. I'm not sure why but switching the order of outputs in cups breaks cups build. I tried to fix driver package and I used `{cups.out}` instead of `{cups}`, this helped partially.
+
+Looks like the same happened to some system libraries and samsung driver cannot find "libstdc++" anymore.
+
+```
+++ echo 'Patching ELF file: x86_64/smfpnetdiscovery'
+Patching ELF file: x86_64/smfpnetdiscovery
+++ patchelf --set-interpreter /nix/store/68gvzfvm4886b4ni6wfl1j5n9di69zid-glibc-2.23/lib/ld-linux-x86-64.so.2 --set-rpath /nix/store/zpg6x8x2a840nzrl3cq5mly1l7cvvkjy-cups-2.1.3/lib:/nix/store/bxn5llxrp47cxws5zj20nrwig28g6qw6-gcc-5.3.0/lib:/nix/store/6mmslibwczk3y4sdnxv5549pz9l1jcqq-gcc-wrapper-5.3.0/lib:/nix/store/65sxr06rmq3i96lmd8pclvc1jzyh1gc8-glibc-2.23-dev/lib x86_64/smfpnetdiscovery
+++ ldd x86_64/smfpnetdiscovery
+++ grep 'not found'
+    libstdc++.so.6 => not found
+++ exit 1
+```
+
+Original build command:
+
+```
+  32     my_patchelf \                                                               
+  33       --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \             
+  34       --set-rpath ${cups}/lib:$(cat $NIX_CC/nix-support/orig-cc)/lib:${stdenv.glibc}/lib \
+  35       - ${arch}/{pstosecps,rastertospl,smfpnetdiscovery}
+```
+
+I tried to fix it like (but without any luck):
+
+```
+    31     my_patchelf \                                                               
+    32       --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \             
+!   33       --set-rpath ${cups.out}/lib:$(cat $NIX_CC/nix-support/orig-cc)/lib:${stdenv.cc}/lib:${stdenv.glibc}/lib \
+    34       - ${arch}/{pstosecps,rastertospl,smfpnetdiscovery}
+```
+1. Should "out" be used as first output for backward compatibility?
+2. How to include libstdc++ properly?
+### Steps to reproduce
+
+nix-env -iA nixos.samsung-unified-linux-driver_1_00_37
+## Technical details
+- System:16.09pre84674.fbde3a7 
+- Nix version: 1.11.2
+- Nixpkgs version: 16.09pre85363.886c03a
+
 ---
- pkgs/development/compilers/terra/default.nix | 49 +++++++++++++-------
- pkgs/top-level/all-packages.nix              |  3 +-
- 2 files changed, 33 insertions(+), 19 deletions(-)
-
-diff --git a/pkgs/development/compilers/terra/default.nix b/pkgs/development/compilers/terra/default.nix
-index 3586e4c32e5f..4bee8ee4f357 100644
---- a/pkgs/development/compilers/terra/default.nix
-+++ b/pkgs/development/compilers/terra/default.nix
-@@ -1,37 +1,52 @@
--{ stdenv, lua, fetchFromGitHub, fetchurl, which, llvm, clang, ncurses }:
--
--let luajitArchive = "LuaJIT-2.0.4.tar.gz";
--    luajitSrc = fetchurl {
--      url = "http://luajit.org/download/${luajitArchive}";
--      sha256 = "0zc0y7p6nx1c0pp4nhgbdgjljpfxsb5kgwp4ysz22l1p2bms83v2";
--    };
--in stdenv.mkDerivation rec {
-+{ stdenv, fetchFromGitHub, fetchurl, which, llvmPackages, ncurses, lua }:
-+
-+let
-+  luajitArchive = "LuaJIT-2.0.4.tar.gz";
-+  luajitSrc = fetchurl {
-+    url = "http://luajit.org/download/${luajitArchive}";
-+    sha256 = "0zc0y7p6nx1c0pp4nhgbdgjljpfxsb5kgwp4ysz22l1p2bms83v2";
-+  };
-+in
-+
-+stdenv.mkDerivation rec {
-   name = "terra-git-${version}";
--  version = "2016-01-06";
-+  version = "2016-06-09";
- 
-   src = fetchFromGitHub {
-     owner = "zdevito";
-     repo = "terra";
--    rev = "914cb98b8adcd50b2ec8205ef5d6914d3547e281";
--    sha256 = "1q0dm9gkx2lh2d2sfgly6j5nw32qigmlj3phdvjp26bz99cvxq46";
-+    rev = "22696f178be8597af555a296db804dba820638ba";
-+    sha256 = "1c2i9ih331304bh31c5gh94fx0qa49rsn70pvczvdfhi8pmcms6g";
-   };
- 
--  patchPhase = ''
-+  outputs = [ "dev" "out" "bin" "static" ];
-+
-+  postPatch = ''
-     substituteInPlace Makefile --replace \
-       '-lcurses' '-lncurses'
-   '';
- 
--  configurePhase = ''
-+  preBuild = ''
-     mkdir -p build
-     cp ${luajitSrc} build/${luajitArchive}
-   '';
- 
-   installPhase = ''
--    mkdir -p $out
--    cp -r "release/"* $out
--  '';
-+    mkdir -pv $out/lib
-+    cp -v release/lib/terra.so $out/lib
-+
-+    mkdir -pv $bin/bin
-+    cp -v release/bin/terra $bin/bin
-+
-+    mkdir -pv $static/lib
-+    cp -v release/lib/libterra.a $static/lib
-+
-+    mkdir -pv $dev/include
-+    cp -rv release/include/terra $dev/include
-+  ''
-+  ;
- 
--  buildInputs = [ which lua llvm clang ncurses ];
-+  buildInputs = with llvmPackages; [ which lua llvm clang-unwrapped ncurses ];
- 
-   meta = with stdenv.lib; {
-     inherit (src.meta) homepage;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bf5d6273b08d..cf8d4e52d15b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5361,8 +5361,7 @@ in
-   tbb = callPackage ../development/libraries/tbb { };
- 
-   terra = callPackage ../development/compilers/terra {
--    llvm = llvmPackages_35.llvm.override { enableSharedLibraries = false; };
--    clang = clang_35;
-+    llvmPackages = llvmPackages_38;
-     lua = lua5_1;
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/16238
