@@ -1,15 +1,17 @@
-From: "svetlyak40wt" <svetlyak40wt@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs does not find my home directory on non-nixos (solution: install nscd)
-Date: Mon, 06 Jun 2016 12:28:59 +0000
-Message-ID: <12335.c223944703@nixpkgs.nixlore.dev>
-In-Reply-To: <12335@nixpkgs.nixlore.dev>
-References: <12335@nixpkgs.nixlore.dev>
+Subject: Re: Unable to set GTKLookAndFeel in Java (Swing) applications
+Date: Tue, 14 Jun 2016 12:43:21 +0000
+Message-ID: <12472.c225869124@nixpkgs.nixlore.dev>
+In-Reply-To: <12472@nixpkgs.nixlore.dev>
+References: <12472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12335#issuecomment-223944703
-X-GitHub-Login: svetlyak40wt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12472#issuecomment-225869124
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, installation of nscd really fixes the problem, but this is annoying.
+The problem here is that Java dynamically loads `libgtk-x11-2.0.so`, which it doesn't find on NixOS systems. Setting LD_LIBRARY_PATH to a directory that contains that file fixes the problem.
+
+We should probably wrap at least the Java executable to set that LD_LIBRARY_PATH.
