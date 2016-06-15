@@ -1,15 +1,24 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_mptcp: update 0.90 -> 0.90.1
-Date: Wed, 15 Jun 2016 21:08:48 +0000
-Message-ID: <16259.c226320772@nixpkgs.nixlore.dev>
-In-Reply-To: <16259@nixpkgs.nixlore.dev>
-References: <16259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Metasploit Update -- 3.3.1 -> 4.12.5
+Date: Wed, 15 Jun 2016 21:10:46 +0000
+Message-ID: <16256.c226321290@nixpkgs.nixlore.dev>
+In-Reply-To: <16256@nixpkgs.nixlore.dev>
+References: <16256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16259#issuecomment-226320772
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16256#issuecomment-226321290
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, BTW, the travis build for the kernel _will_ timeout ;).
+It looks like the install process is trying to fetch from rubygems directly. Try using bundix and the bundlerEnv to pre-fetch those dependencies instead as it's going to break in the sandboxing.
+
+```
+fatal: Not a git repository (or any of the parent directories): .git
+Fetching source index from https://rubygems.org/
+Retrying fetcher due to error (2/4): Bundler::HTTPError Could not fetch specs from https://rubygems.org/
+Retrying fetcher due to error (3/4): Bundler::HTTPError Could not fetch specs from https://rubygems.org/
+Retrying fetcher due to error (4/4): Bundler::HTTPError Could not fetch specs from https://rubygems.org/
+Could not fetch specs from https://rubygems.org/
+```
