@@ -1,66 +1,33 @@
-From: "Michiel Leenaars" <ml.software@leenaa.rs>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cutee: init -> 0.4.2
-Date: Wed, 15 Jun 2016 20:43:58 +0000
-Message-ID: <16257.patch.84873b15ab83@nixpkgs.nixlore.dev>
-In-Reply-To: <16257@nixpkgs.nixlore.dev>
-References: <16257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mimetic: init -> 0.9.8
+Date: Wed, 15 Jun 2016 20:55:08 +0000
+Message-ID: <16258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16257/commits/84873b15ab83967a2a45f1390717be659b04dc1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16258
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cutee/default.nix | 27 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/libraries/cutee/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/cutee/default.nix b/pkgs/development/libraries/cutee/default.nix
-new file mode 100644
-index 000000000000..eb19283caeaf
---- /dev/null
-+++ b/pkgs/development/libraries/cutee/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "cutee";
-+  version = "0.4.2";
-+  name = "${pname}-${version}";
-+
-+  src = fetchurl {
-+    url    = "http://www.codesink.org/download/${pname}-${version}.tar.gz";
-+    sha256 = "18bzvhzx8k24mpcim5669n3wg9hd0sfsxj8zjpbr24hywrlppgc2";
-+  };
-+
-+  buildFlags = "cutee";
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp cutee $out/bin
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "C++ Unit Testing Easy Environment";
-+    homepage    = http://codesink.org/cutee_unit_testing.html;
-+    license     = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ leenaars];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8148ccc178a2..d27e0cf6c73a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6823,6 +6823,8 @@ in
- 
-   cryptopp = callPackage ../development/libraries/crypto++ { };
- 
-+  cutee = callPackage ../development/libraries/cutee { };
-+
-   cwiid = callPackage ../development/libraries/cwiid { };
- 
-   cyrus_sasl = callPackage ../development/libraries/cyrus-sasl {
+Mimetic is a MIME library used by e.g. the Trojita IMAP client. It has an extensive test suite with cutee. It is a new addition to nixpkgs.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16258
+base-commit: 1265acc201e4637ba188a2194d7e3708b75e1a80
