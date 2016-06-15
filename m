@@ -1,15 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building wine now requires a custom gcc build
-Date: Wed, 15 Jun 2016 01:12:21 +0000
-Message-ID: <16235.c226062318@nixpkgs.nixlore.dev>
-In-Reply-To: <16235@nixpkgs.nixlore.dev>
-References: <16235@nixpkgs.nixlore.dev>
+Subject: Re: inline-c-cpp fails to build on OS X (missing stdc++)
+Date: Wed, 15 Jun 2016 01:53:15 +0000
+Message-ID: <16213.c226067351@nixpkgs.nixlore.dev>
+In-Reply-To: <16213@nixpkgs.nixlore.dev>
+References: <16213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16235#issuecomment-226062318
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16213#issuecomment-226067351
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I doubt that it could be replaced like this. WineWOW deals with multilib, so its compiler probably needs to aswell. I think the reason for hydra exclusion is size concerns.
+Darwin has it but it's called "libc++" instead of "libstdc++". They should be approximately compatible I think. Elsewhere we just replace libstdc++ with libc++ on Darwin. like in https://github.com/NixOS/nixpkgs/blob/22ae90ae90c1cf9da2d838e6194b253a27f916ef/pkgs/development/haskell-modules/configuration-common.nix#L236
+
+I wonder if there is a better way?
