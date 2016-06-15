@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e2tools: init -> 0.0.16
-Date: Wed, 15 Jun 2016 17:56:28 +0000
-Message-ID: <16246.merged.1466013388@nixpkgs.nixlore.dev>
-In-Reply-To: <16246@nixpkgs.nixlore.dev>
-References: <16246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eot-utilities: init -> 1.1
+Date: Wed, 15 Jun 2016 18:01:45 +0000
+Message-ID: <16248.c226269450@nixpkgs.nixlore.dev>
+In-Reply-To: <16248@nixpkgs.nixlore.dev>
+References: <16248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16248#issuecomment-226269450
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05c4ddb0dbe04e540d5daaa2be3de55ece96d4d2.
+If it's not too much trouble, would you please use `-` instead of `_` in file names, for the sake of consistency. Also, please settle on either `eot-utils` or `eot-tools` (both are used here). I think it'd make sense to use simply `eot-utilities` (that upstream uses the shorthand for their urls but not the source archive is kind of offensive ... :)
