@@ -1,25 +1,33 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "nshalman" <nshalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TexLive: xindy is not available
-Date: Wed, 15 Jun 2016 14:42:01 +0000
-Message-ID: <16207.c226208658@nixpkgs.nixlore.dev>
-In-Reply-To: <16207@nixpkgs.nixlore.dev>
-References: <16207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add new package "shfmt"
+Date: Wed, 15 Jun 2016 14:43:37 +0000
+Message-ID: <16247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16207#issuecomment-226208658
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16247
+X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My guess is that a shebang needs to be patched for clisp.
+###### Motivation for this change
 
-Could you help me getting to the build phase? I've tried with
-```
-nix-shell -E 'with import <nixpkgs> {}; texlive-xindy.bin-2015'
-```
-and
-```
-nix-shell -E 'with import <nixpkgs> {}; texlive.combine { inherit(texlive) scheme-basic xindy; }'
-```
-but no luck :(
+New package of a tool for consistently formatting shell scripts
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16247
+base-commit: ac92273faab57442f58dbaa0068aad7725e5ed8b
