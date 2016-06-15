@@ -1,15 +1,16 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "dvc94ch" <dvc94ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_haskell.packages.ghc801.ghcWithPackages_failed_with_"called?= =?utf-8?q?_without_required_argument_=E2=80=98bin-package-db=E2=80=99"?=
-Date: Wed, 15 Jun 2016 10:30:38 +0000
-Message-ID: <16179.closed.1465986638@nixpkgs.nixlore.dev>
-In-Reply-To: <16179@nixpkgs.nixlore.dev>
-References: <16179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musl service pack
+Date: Wed, 15 Jun 2016 10:33:41 +0000
+Message-ID: <16217.c226149966@nixpkgs.nixlore.dev>
+In-Reply-To: <16217@nixpkgs.nixlore.dev>
+References: <16217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16179
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16217#issuecomment-226149966
+X-GitHub-Login: dvc94ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+So what is the deal with libgcc? Should it be a separate package, or should libgcc_s.so be copied to `${musl}/lib` like in glibc?
+(If someone is curious why libgcc_s is needed, this is what I found http://refspecs.linuxbase.org/LSB_4.1.0/LSB-Core-generic/LSB-Core-generic/libgcc-s.html)
