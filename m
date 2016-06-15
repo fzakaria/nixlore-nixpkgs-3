@@ -1,15 +1,15 @@
-From: "joelmo" <joelmo@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Building wine now requires a custom gcc build
-Date: Tue, 14 Jun 2016 23:51:32 +0000
-Message-ID: <16235.c226050638@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jun 2016 01:12:21 +0000
+Message-ID: <16235.c226062318@nixpkgs.nixlore.dev>
 In-Reply-To: <16235@nixpkgs.nixlore.dev>
 References: <16235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16235#issuecomment-226050638
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16235#issuecomment-226062318
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that's because there is no wineWow buildt by hydra? don't know if it would help and work to replace wrapCCMulti, by pkgsi683.gcc49
+I doubt that it could be replaced like this. WineWOW deals with multilib, so its compiler probably needs to aswell. I think the reason for hydra exclusion is size concerns.
