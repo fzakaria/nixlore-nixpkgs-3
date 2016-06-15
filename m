@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ericbmerritt" <ericbmerritt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rakudo: 2016.01 -> 2016.04
-Date: Wed, 15 Jun 2016 19:07:36 +0000
-Message-ID: <16050.merged.1466017656@nixpkgs.nixlore.dev>
-In-Reply-To: <16050@nixpkgs.nixlore.dev>
-References: <16050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-container: fix allow alternative nixos paths
+Date: Wed, 15 Jun 2016 20:33:33 +0000
+Message-ID: <15967.c226311290@nixpkgs.nixlore.dev>
+In-Reply-To: <15967@nixpkgs.nixlore.dev>
+References: <15967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16050
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15967#issuecomment-226311290
+X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a689df205a0f61aaefb666f7ffeb6a90d4d6af6f.
+@lethalman You are probably correct. I use it exclusively for on the fly containers, but I could see good reasons for having it in the declarative containers as well.
