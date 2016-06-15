@@ -1,31 +1,30 @@
-From: "endian0A" <endian0A@users.noreply.github.com>
+From: "endian0A" <matthew.deren@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Metasploit Update -- 3.3.1 -> 4.12.5
-Date: Wed, 15 Jun 2016 20:10:28 +0000
-Message-ID: <16256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Added myself as a metasploit maintainer
+Date: Wed, 15 Jun 2016 20:10:29 +0000
+Message-ID: <16256.patch.a14f574ce318@nixpkgs.nixlore.dev>
+In-Reply-To: <16256@nixpkgs.nixlore.dev>
+References: <16256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16256/commits/a14f574ce3187765ab9b2c95d291ca84d072affc
 X-GitHub-Login: endian0A
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16256
-base-commit: a689df205a0f61aaefb666f7ffeb6a90d4d6af6f
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index f561972c9300..566a116966bc 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -119,6 +119,7 @@
+   elasticdog = "Aaron Bull Schaefer <aaron@elasticdog.com>";
+   elitak = "Eric Litak <elitak@gmail.com>";
+   ellis = "Ellis Whitehead <nixos@ellisw.net>";
++  endian0a = "Matthew Deren <matthew.deren@gmail.com>";
+   epitrochoid = "Mabry Cervin <mpcervin@uncg.edu>";
+   ericbmerritt = "Eric Merritt <eric@afiniate.com>";
+   ericsagnes = "Eric Sagnes <eric.sagnes@gmail.com>";
