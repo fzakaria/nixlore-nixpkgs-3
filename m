@@ -1,15 +1,15 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "endian0A" <endian0A@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt 5.6 applications SIGSEGV at start
-Date: Wed, 15 Jun 2016 19:58:14 +0000
-Message-ID: <16255.c226302045@nixpkgs.nixlore.dev>
-In-Reply-To: <16255@nixpkgs.nixlore.dev>
-References: <16255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Metasploit Update from 3.3.1 to 4.12.5
+Date: Wed, 15 Jun 2016 20:03:31 +0000
+Message-ID: <16251.closed.1466021011@nixpkgs.nixlore.dev>
+In-Reply-To: <16251@nixpkgs.nixlore.dev>
+References: <16251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16255#issuecomment-226302045
-X-GitHub-Login: rardiol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16251
+X-GitHub-Login: endian0A
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Problem fixed for me by nix-env -u --leq the package that was still using 5.6.0. thanks for the help
+Closed without merging.
