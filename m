@@ -1,25 +1,25 @@
-From: "ericbmerritt" <ericbmerritt@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Feature/beam package improvements
-Date: Wed, 15 Jun 2016 14:34:47 +0000
-Message-ID: <16122.c226206480@nixpkgs.nixlore.dev>
-In-Reply-To: <16122@nixpkgs.nixlore.dev>
-References: <16122@nixpkgs.nixlore.dev>
+Subject: Re: TexLive: xindy is not available
+Date: Wed, 15 Jun 2016 14:42:01 +0000
+Message-ID: <16207.c226208658@nixpkgs.nixlore.dev>
+In-Reply-To: <16207@nixpkgs.nixlore.dev>
+References: <16207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16122#issuecomment-226206480
-X-GitHub-Login: ericbmerritt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16207#issuecomment-226208658
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm 
+My guess is that a shebang needs to be patched for clisp.
 
-`ejabberd` seems to be failing because the hash to one of its deps has changed. A dep not managed by these beam packages. Its rebuilding because it does depend on elixir which we made a small change to. I could go and 'fix' the hash, but i am not the maintainer of ejabberd and have no idea what the expected behavior is. 
-
-What is the usual way to resolve this problem?
-
+Could you help me getting to the build phase? I've tried with
 ```
-output path ‘/nix/store/5hyiq0gm437day6dfb8dbdknbwd7ysg3-ejabberd-deps-16.04’ has r:sha256 hash ‘1iphn0p6gq79arsfr3dgjyypfvk0w8dvmwv9i7kxdzp0c61j8wcy’ when ‘0jrxd3v6p35wjrpw0jbb6m8nrm2lffhfgdcqmzcvsvjzji7nlkzx’ 
-was expected
-
+nix-shell -E 'with import <nixpkgs> {}; texlive-xindy.bin-2015'
 ```
+and
+```
+nix-shell -E 'with import <nixpkgs> {}; texlive.combine { inherit(texlive) scheme-basic xindy; }'
+```
+but no luck :(
