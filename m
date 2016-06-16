@@ -1,15 +1,26 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "yochai" <yochai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bonnie++: upgrade to 1.97 and make it work on OS X
-Date: Thu, 16 Jun 2016 19:24:42 +0000
-Message-ID: <16274.merged.1466105082@nixpkgs.nixlore.dev>
-In-Reply-To: <16274@nixpkgs.nixlore.dev>
-References: <16274@nixpkgs.nixlore.dev>
+Subject: calibre breaks kde 5 on unstable
+Date: Thu, 16 Jun 2016 20:18:02 +0000
+Message-ID: <16278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16274
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16278
+X-GitHub-Login: yochai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee412a775b157e5a5da0e1094d251cb5db39fb59.
+## Issue description
+
+Installing calibre breaks kde 5, after installing the program I wasn't able to login with sddm and kde 5.
+### Steps to reproduce
+
+Add calibre to the config file, rebuild, try to login with kde 5.
+## Technical details
+
+Using NixOS, 16.09.git.66964a5.
+
+Kde was built against 5.6.1 and calibre pulls in qt55, will that be the reason ?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16278
