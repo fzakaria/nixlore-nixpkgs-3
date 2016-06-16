@@ -1,15 +1,17 @@
-From: "adnelson" <adnelson@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nix-serve: wrap binary with paths
-Date: Thu, 16 Jun 2016 16:49:27 +0000
-Message-ID: <16221.c226544769@nixpkgs.nixlore.dev>
-In-Reply-To: <16221@nixpkgs.nixlore.dev>
-References: <16221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bonnie++: upgrade to 1.97 and make it work on OS X
+Date: Thu, 16 Jun 2016 17:08:51 +0000
+Message-ID: <16274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16221#issuecomment-226544769
-X-GitHub-Login: adnelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16274
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm not to complain or anything but you just overwrote most of my changes. If you had opinions on how formatting etc should have been done why didn't you put them in comments instead of just merging in your version?
+Sorry, I don’t have a Linux box handy right now, so didn’t test on Linux, but I assume it should work fine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16274
+base-commit: c5faa7c83d33a736f2e589ba464fd5f57fbd31bb
