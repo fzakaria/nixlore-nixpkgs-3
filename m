@@ -1,33 +1,33 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "Michael Fellinger" <m.fellinger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gemconfig: typhoeus needs curl
-Date: Thu, 16 Jun 2016 09:44:27 +0000
-Message-ID: <16269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gemconfig: typhoeus needs curl
+Date: Thu, 16 Jun 2016 09:44:28 +0000
+Message-ID: <16269.patch.e86e407ce95b@nixpkgs.nixlore.dev>
+In-Reply-To: <16269@nixpkgs.nixlore.dev>
+References: <16269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16269/commits/e86e407ce95bb28e78593dc1a8b4999512f34367
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Allow people to build bundlerEnv that references the typhoeus gem.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ruby-modules/gem-config/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16269
-base-commit: 9f2699fd303095ca76724c804b0d91c662da11b0
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index 580efc2278ec..95b5033cc9d2 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -153,6 +153,10 @@ in
+     ];
+   };
+ 
++  typhoeus = attrs: {
++    buildInputs = [ curl ];
++  };
++
+   tzinfo = attrs: {
+     dontBuild = false;
+     postPatch = ''
