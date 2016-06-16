@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Gx
-Date: Thu, 16 Jun 2016 13:24:38 +0000
-Message-ID: <16271.c226483638@nixpkgs.nixlore.dev>
-In-Reply-To: <16271@nixpkgs.nixlore.dev>
-References: <16271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim_configurable: googlecode -> github
+Date: Thu, 16 Jun 2016 13:32:13 +0000
+Message-ID: <16206.c226485591@nixpkgs.nixlore.dev>
+In-Reply-To: <16206@nixpkgs.nixlore.dev>
+References: <16206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16271#issuecomment-226483638
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16206#issuecomment-226485591
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @rardiol @kamilchm
+@ericsagnes Oh, you are right. I have missed that it's using `fetchzip` and not `fechgit` under the hood.
