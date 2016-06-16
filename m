@@ -1,15 +1,31 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ollieh" <ollieh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemconfig: rbnacl needs libsodium
-Date: Thu, 16 Jun 2016 17:33:49 +0000
-Message-ID: <16276.c226556997@nixpkgs.nixlore.dev>
-In-Reply-To: <16276@nixpkgs.nixlore.dev>
-References: <16276@nixpkgs.nixlore.dev>
+Subject: Synergy has no encryption plugin
+Date: Thu, 16 Jun 2016 17:51:50 +0000
+Message-ID: <16277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16276#issuecomment-226556997
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16277
+X-GitHub-Login: ollieh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @cstrahan, @aflatter and @vcunat to be potential reviewers
+## Issue description
+
+Synergy doesn't seem to have the encryption plugin installed, and there is no configuration options in the Synergy client or server services to enable encryption.
+@aszlig
+### Steps to reproduce
+
+`synergyc -f --enable-crypto SERVER_ADDRESS_GOES_HERE` results in the message "crypto disabled because of ns plugin not available", and the client does not connect to a SSL enabled server.
+## Technical details
+
+The version of synergy I have installed is `synergy-1.7.5`.
+- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+  16.09pre83100.25e3c09 (Flounder)
+- Nix version: (run `nix-env --version`)
+  1.11.2
+- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+  16.09pre83100.25e3c09
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16277
