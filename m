@@ -1,15 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python wheel package is "empty"
-Date: Thu, 16 Jun 2016 09:37:44 +0000
-Message-ID: <16243.closed.1466069864@nixpkgs.nixlore.dev>
-In-Reply-To: <16243@nixpkgs.nixlore.dev>
-References: <16243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gemconfig: typhoeus needs curl
+Date: Thu, 16 Jun 2016 09:44:27 +0000
+Message-ID: <16269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16243
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16269
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+###### Motivation for this change
+
+Allow people to build bundlerEnv that references the typhoeus gem.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16269
+base-commit: 9f2699fd303095ca76724c804b0d91c662da11b0
