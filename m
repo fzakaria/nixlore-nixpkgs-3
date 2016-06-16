@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Python: fix the wheel package
-Date: Thu, 16 Jun 2016 09:19:58 +0000
-Message-ID: <16267.c226432789@nixpkgs.nixlore.dev>
-In-Reply-To: <16267@nixpkgs.nixlore.dev>
-References: <16267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix #16243
+Date: Thu, 16 Jun 2016 09:20:13 +0000
+Message-ID: <16245.c226432843@nixpkgs.nixlore.dev>
+In-Reply-To: <16245@nixpkgs.nixlore.dev>
+References: <16245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16267#issuecomment-226432789
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16245#issuecomment-226432843
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd rather have this declared in Nix file so each package can disable conflict detection. Otherwise each time we add a package to the whitelist, we rebuild all python packages.
+We either need to pass the exceptions to `catch_conflicts.py` or simply add `wheel` there as exception. I say we go for the latter (see #16267).
