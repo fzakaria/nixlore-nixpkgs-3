@@ -1,15 +1,15 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mimetic: init -> 0.9.8
-Date: Thu, 16 Jun 2016 09:36:04 +0000
-Message-ID: <16258.c226436491@nixpkgs.nixlore.dev>
-In-Reply-To: <16258@nixpkgs.nixlore.dev>
-References: <16258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python: fix the wheel package
+Date: Thu, 16 Jun 2016 09:36:48 +0000
+Message-ID: <16267.c226436644@nixpkgs.nixlore.dev>
+In-Reply-To: <16267@nixpkgs.nixlore.dev>
+References: <16267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16258#issuecomment-226436491
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16267#issuecomment-226436644
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW: I was wondering where the sandboxing link (which is part of the default template for commits, see above) should lead, as there is no reference to nix.useSandbox I can find on that page ...
+Pushed in 9f2699fd303095ca76724c804b0d91c662da11b0
