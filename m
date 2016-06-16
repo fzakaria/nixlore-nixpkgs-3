@@ -1,34 +1,45 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Python: fix the wheel package
-Date: Thu, 16 Jun 2016 09:18:25 +0000
-Message-ID: <16267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Python: fix the wheel package
+Date: Thu, 16 Jun 2016 09:18:26 +0000
+Message-ID: <16267.patch.f270b02e74a8@nixpkgs.nixlore.dev>
+In-Reply-To: <16267@nixpkgs.nixlore.dev>
+References: <16267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16267/commits/f270b02e74a8411d84350cdcb42e23555295f034
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The wheel package could not be installed, now it can.
-This is an alternative to #16245.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/generic/catch_conflicts.py | 2 +-
+ pkgs/top-level/python-packages.nix                         | 2 ++
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16267
-base-commit: 1265acc201e4637ba188a2194d7e3708b75e1a80
+diff --git a/pkgs/development/python-modules/generic/catch_conflicts.py b/pkgs/development/python-modules/generic/catch_conflicts.py
+index 35512bb44d35..bb82900c65a9 100644
+--- a/pkgs/development/python-modules/generic/catch_conflicts.py
++++ b/pkgs/development/python-modules/generic/catch_conflicts.py
+@@ -9,7 +9,7 @@ for f in sys.path:
+     for req in pkg_resources.find_distributions(f):
+         if req not in packages[req.project_name]:
+             # some exceptions inside buildPythonPackage
+-            if req.project_name in ['setuptools', 'pip']:
++            if req.project_name in ['setuptools', 'pip', 'wheel']:
+                 continue
+             packages[req.project_name].append(req)
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8da5f111b7c2..df5b560adef3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -23607,6 +23607,8 @@ in modules // {
+ 
+     propagatedBuildInputs = with self; [ jsonschema ];
+ 
++    installFlags = [ "--ignore-installed" ];
++
+     meta = {
+       description = "A built-package format for Python";
+       license = with licenses; [ mit ];
