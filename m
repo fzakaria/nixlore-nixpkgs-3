@@ -1,38 +1,33 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: 0.13.4 -> 0.13.7
-Date: Fri, 17 Jun 2016 02:05:24 +0000
-Message-ID: <16283.patch.54e806e690bb@nixpkgs.nixlore.dev>
-In-Reply-To: <16283@nixpkgs.nixlore.dev>
-References: <16283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coturn: init at 4.5.0.3
+Date: Fri, 17 Jun 2016 03:08:52 +0000
+Message-ID: <16284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16283/commits/54e806e690bb3e124dff45ef31560cfac8f5501e
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16284
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncthing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 83e5f2bd3289..40b3cb6fcce5 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchgit, go }:
- 
- stdenv.mkDerivation rec {
--  version = "0.13.4";
-+  version = "0.13.7";
-   name = "syncthing-${version}";
- 
-   src = fetchgit {
-     url = https://github.com/syncthing/syncthing;
-     rev = "refs/tags/v${version}";
--    sha256 = "0aa0nqi0gmka5r5dzph4g51jlsy7w5q4ri8f4gy3qnma4pgp7pg2";
-+    sha256 = "0n1yqaaag4l30i6zqb74z6f800xjvj9zvprb12nl9xlm5swrwrkz";
-   };
- 
-   buildInputs = [ go ];
+This adds a package and NixOS module for the coturn STUN/TURN server, which is useful support infrastructure for services leveraging WebRTC.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16284
+base-commit: fb6b4860c759380f2a61dd36814f159004aea361
