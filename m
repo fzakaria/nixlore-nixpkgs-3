@@ -1,15 +1,15 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ld-wrapper.sh complaints about impure path when /nix is a symlink
-Date: Fri, 17 Jun 2016 22:01:30 +0000
-Message-ID: <16298.c226891952@nixpkgs.nixlore.dev>
-In-Reply-To: <16298@nixpkgs.nixlore.dev>
-References: <16298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassandra: Add 3.0
+Date: Fri, 17 Jun 2016 22:27:32 +0000
+Message-ID: <16254.c226896181@nixpkgs.nixlore.dev>
+In-Reply-To: <16254@nixpkgs.nixlore.dev>
+References: <16254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16298#issuecomment-226891952
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16254#issuecomment-226896181
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst Changing symlink to the bind mount fixed the problem for me, thanks! But still, since the symlinks are officially supported and the NIX_IGNORE_SYMLINK_STORE is documented, I think it should count as a bug...
+Sounds good to me, but I'll defer to maintainers @nckx @rushmorem
