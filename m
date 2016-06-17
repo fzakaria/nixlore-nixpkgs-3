@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urbit: 2015.09.26 -> 2016-06-02
-Date: Fri, 17 Jun 2016 19:58:48 +0000
-Message-ID: <16302.c226867241@nixpkgs.nixlore.dev>
-In-Reply-To: <16302@nixpkgs.nixlore.dev>
-References: <16302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Krb5 fix compilation for storages with +'es in the nix storage path
+Date: Fri, 17 Jun 2016 20:00:03 +0000
+Message-ID: <16291.c226867488@nixpkgs.nixlore.dev>
+In-Reply-To: <16291@nixpkgs.nixlore.dev>
+References: <16291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16302#issuecomment-226867241
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16291#issuecomment-226867488
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @wkennington to be a potential reviewer
+Upstream PR https://github.com/krb5/krb5/pull/467
