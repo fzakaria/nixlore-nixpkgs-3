@@ -1,15 +1,33 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "emosenkis" <emosenkis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Generate Hackage/LTS nix expressions on the fly rather than have them in the repo
-Date: Fri, 17 Jun 2016 14:59:39 +0000
-Message-ID: <16130.c226792795@nixpkgs.nixlore.dev>
-In-Reply-To: <16130@nixpkgs.nixlore.dev>
-References: <16130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Cantata: update homepage
+Date: Fri, 17 Jun 2016 15:06:18 +0000
+Message-ID: <16296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16130#issuecomment-226792795
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16296
+X-GitHub-Login: emosenkis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh no! That is a fatal flaw indeed :-(
+###### Motivation for this change
+
+Old homepage redirects to new homepage
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.mdCantata: update homepage).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16296
+base-commit: 592dcbc4bfbdd98ee2f22bdea1b895db337cb770
