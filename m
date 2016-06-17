@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Krb5 fix compilation for storages with +'es in the nix storage path
-Date: Fri, 17 Jun 2016 11:17:57 +0000
-Message-ID: <16291.c226744333@nixpkgs.nixlore.dev>
-In-Reply-To: <16291@nixpkgs.nixlore.dev>
-References: <16291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diff-so-fancy: init at 0.9.3
+Date: Fri, 17 Jun 2016 11:27:45 +0000
+Message-ID: <16290.merged.1466162865@nixpkgs.nixlore.dev>
+In-Reply-To: <16290@nixpkgs.nixlore.dev>
+References: <16290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16291#issuecomment-226744333
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16290
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @wkennington, @maggesi and @vcunat to be potential reviewers
+Merged into master as 0902fd29d0014515eecf4dde2b1f299059780e59.
