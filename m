@@ -1,17 +1,21 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xmonad no man page
-Date: Fri, 17 Jun 2016 09:54:06 +0000
-Message-ID: <16282.c226729276@nixpkgs.nixlore.dev>
-In-Reply-To: <16282@nixpkgs.nixlore.dev>
-References: <16282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Enhance gnupg experience on OS X
+Date: Fri, 17 Jun 2016 09:57:31 +0000
+Message-ID: <16286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16282#issuecomment-226729276
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16286
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to install xmonad in either your system environment (using `systemPackages` in configuration.nix) or your user environment (using `nix-env`) to get the man pages. Just having the path in the store is not enough, it also needs to be in your environment. 
+This set of changes, basically, has one goal: make gnupg work out of the box on OS X.
+1. `pinentry_mac` is now used instead of `pinentry` by default on Darwin.
+2. `gnupg` is built with the correct path to the `pinentry` binary.
 
-Not sure if this is a bug, you probably got into this situation by using `services.xserver.windowManager.enable = true` to enable xmonad, right? Perhaps we should add the man pages for xmonad to the system configuration in that module.
+I should point out that I did not test this changes on Linux but I expect them not to affect anything.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16286
+base-commit: 236a32069a50537620fc41e8867f106f21ca6239
