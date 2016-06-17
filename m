@@ -1,79 +1,65 @@
 From: "Kirill Elagin" <kirelagin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gnupg: Rename parameter x11Support -> guiSupport
-Date: Fri, 17 Jun 2016 09:57:32 +0000
-Message-ID: <16286.patch.62d9edb9b9c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gnupg: Variable path to pinentry
+Date: Fri, 17 Jun 2016 09:57:33 +0000
+Message-ID: <16286.patch.213dc2144357@nixpkgs.nixlore.dev>
 In-Reply-To: <16286@nixpkgs.nixlore.dev>
 References: <16286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16286/commits/62d9edb9b9c79c0ef4967d894edebb0dd74565ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16286/commits/213dc2144357761ccb0dda36b137e5aaea29283d
 X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because it is really about GUI in general, not X11 (e.g. OS X).
+This is needed for pinentry-mac which has the pinentry binary
+at an OS X-ish path.
 ---
- pkgs/tools/security/gnupg/20.nix | 6 +++---
- pkgs/tools/security/gnupg/21.nix | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/tools/security/gnupg/20.nix             | 3 ++-
+ pkgs/tools/security/gnupg/21.nix             | 3 ++-
+ pkgs/tools/security/pinentry-mac/default.nix | 4 ++++
+ 3 files changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/security/gnupg/20.nix b/pkgs/tools/security/gnupg/20.nix
-index 932bf508c2fa..2783031c7b57 100644
+index 2783031c7b57..fd79419d82ac 100644
 --- a/pkgs/tools/security/gnupg/20.nix
 +++ b/pkgs/tools/security/gnupg/20.nix
-@@ -3,13 +3,13 @@
- 
- # Each of the dependencies below are optional.
- # Gnupg can be built without them at the cost of reduced functionality.
--, pinentry ? null, x11Support ? true
-+, pinentry ? null, guiSupport ? true
- , openldap ? null, bzip2 ? null, libusb ? null, curl ? null
- }:
- 
- with stdenv.lib;
- 
--assert x11Support -> pinentry != null;
-+assert guiSupport -> pinentry != null;
- 
- stdenv.mkDerivation rec {
-   name = "gnupg-2.0.30";
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+@@ -35,7 +35,8 @@ stdenv.mkDerivation rec {
      patch gl/stdint_.h < ${./clang.patch}
    '';
  
--  configureFlags = optional x11Support "--with-pinentry-pgm=${pinentry}/bin/pinentry";
-+  configureFlags = optional guiSupport "--with-pinentry-pgm=${pinentry}/bin/pinentry";
+-  configureFlags = optional guiSupport "--with-pinentry-pgm=${pinentry}/bin/pinentry";
++  pinentryBinaryPath = pinentry.binaryPath or "bin/pinentry";
++  configureFlags = optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentryBinaryPath}";
  
    postConfigure = "substituteAllInPlace tools/gpgkey2ssh.c";
  
 diff --git a/pkgs/tools/security/gnupg/21.nix b/pkgs/tools/security/gnupg/21.nix
-index a6328a2140ef..a548088f1e5c 100644
+index a548088f1e5c..b7a71332e772 100644
 --- a/pkgs/tools/security/gnupg/21.nix
 +++ b/pkgs/tools/security/gnupg/21.nix
-@@ -3,14 +3,14 @@
- 
- # Each of the dependencies below are optional.
- # Gnupg can be built without them at the cost of reduced functionality.
--, pinentry ? null, x11Support ? true
-+, pinentry ? null, guiSupport ? true
- , adns ? null, gnutls ? null, libusb ? null, openldap ? null
- , readline ? null, zlib ? null, bzip2 ? null
- }:
- 
- with stdenv.lib;
- 
--assert x11Support -> pinentry != null;
-+assert guiSupport -> pinentry != null;
- 
- stdenv.mkDerivation rec {
-   name = "gnupg-${version}";
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+@@ -32,7 +32,8 @@ stdenv.mkDerivation rec {
      sed -i 's,"libpcsclite\.so[^"]*","${pcsclite}/lib/libpcsclite.so",g' scd/scdaemon.c
    ''; #" fix Emacs syntax highlighting :-(
  
--  configureFlags = optional x11Support "--with-pinentry-pgm=${pinentry}/bin/pinentry";
-+  configureFlags = optional guiSupport "--with-pinentry-pgm=${pinentry}/bin/pinentry";
+-  configureFlags = optional guiSupport "--with-pinentry-pgm=${pinentry}/bin/pinentry";
++  pinentryBinaryPath = pinentry.binaryPath or "bin/pinentry";
++  configureFlags = optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentryBinaryPath}";
  
    meta = with stdenv.lib; {
      homepage = http://gnupg.org;
+diff --git a/pkgs/tools/security/pinentry-mac/default.nix b/pkgs/tools/security/pinentry-mac/default.nix
+index faf8c613ea83..7116d1777d6d 100644
+--- a/pkgs/tools/security/pinentry-mac/default.nix
++++ b/pkgs/tools/security/pinentry-mac/default.nix
+@@ -17,6 +17,10 @@ stdenv.mkDerivation rec {
+     mv build/Release/pinentry-mac.app $out/Applications
+   '';
+ 
++  passthru = {
++    binaryPath = "Applications/pinentry-mac.app/Contents/MacOS/pinentry-mac";
++  };
++
+   meta = {
+     description = "Pinentry for GPG on Mac";
+     license = stdenv.lib.licenses.gpl2Plus;
