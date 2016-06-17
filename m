@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terra: 2016-01-06 -> 2016-06-09
-Date: Fri, 17 Jun 2016 14:23:19 +0000
-Message-ID: <16237.merged.1466173399@nixpkgs.nixlore.dev>
-In-Reply-To: <16237@nixpkgs.nixlore.dev>
-References: <16237@nixpkgs.nixlore.dev>
+Subject: Re: Generate Hackage/LTS nix expressions on the fly rather than have them in the repo
+Date: Fri, 17 Jun 2016 14:32:18 +0000
+Message-ID: <16130.c226784880@nixpkgs.nixlore.dev>
+In-Reply-To: <16130@nixpkgs.nixlore.dev>
+References: <16130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16237
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16130#issuecomment-226784880
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e3a674305c6e726d522d8541e162f55a73fb5c6.
+In my own experiments adapting this method to our Qt and KDE packages, I have discovered a possible fatal flaw. Hydra evaluates Nixpkgs in restricted mode, which prevents fetching during evaluation and prevents evaluating Nix expressions from the store. In other words, Hydra can never evaluate a package with an expression generated this way.
