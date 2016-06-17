@@ -1,20 +1,17 @@
 From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Document wrapGAppsHook
-Date: Fri, 17 Jun 2016 09:52:11 +0000
-Message-ID: <16285@nixpkgs.nixlore.dev>
+Subject: Re: xmonad no man page
+Date: Fri, 17 Jun 2016 09:54:06 +0000
+Message-ID: <16282.c226729276@nixpkgs.nixlore.dev>
+In-Reply-To: <16282@nixpkgs.nixlore.dev>
+References: <16282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16282#issuecomment-226729276
 X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just found out about wrapGAppsHook by examining a gnome package, but there really should be documentation about this in the Nixpkgs User Guide (a section about Gnome would be nice, which would show the right way to package GTK3 / GTK2 glib based apps).
+You need to install xmonad in either your system environment (using `systemPackages` in configuration.nix) or your user environment (using `nix-env`) to get the man pages. Just having the path in the store is not enough, it also needs to be in your environment. 
 
-Also, perhaps there are other things I missed that one should know when packaging Gnome Applications or GTK3/2 apps? 
-
-/cc @lethalman @jgeerds @DamienCassou Gnome maintainers
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16285
+Not sure if this is a bug, you probably got into this situation by using `services.xserver.windowManager.enable = true` to enable xmonad, right? Perhaps we should add the man pages for xmonad to the system configuration in that module.
