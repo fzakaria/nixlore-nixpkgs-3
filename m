@@ -1,21 +1,15 @@
-From: "Pitometsu" <Pitometsu@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xmonad no man page
-Date: Fri, 17 Jun 2016 00:50:03 +0000
-Message-ID: <16282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terra: 2016-01-06 -> 2016-06-09
+Date: Fri, 17 Jun 2016 00:58:22 +0000
+Message-ID: <16237.c226655281@nixpkgs.nixlore.dev>
+In-Reply-To: <16237@nixpkgs.nixlore.dev>
+References: <16237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16282
-X-GitHub-Login: Pitometsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16237#issuecomment-226655281
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ ls /nix/store/39c8vwxfbs9a3rba5ccbvcxc646q98ri-xmonad-0.12/share/man/man1/xmonad.1.gz
-/nix/store/39c8vwxfbs9a3rba5ccbvcxc646q98ri-xmonad-0.12/share/man/man1/xmonad.1.gz
-$ man 1 xmonad                                                                         
-No manual entry for xmonad in section 1
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16282
+@jb55 opened a pr against your branch at https://github.com/jb55/nixpkgs/pull/1
