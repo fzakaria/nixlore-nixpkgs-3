@@ -1,15 +1,34 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "binarin" <binarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove unecessary branching on old nix versions
-Date: Fri, 17 Jun 2016 10:13:52 +0000
-Message-ID: <16289.c226733204@nixpkgs.nixlore.dev>
-In-Reply-To: <16289@nixpkgs.nixlore.dev>
-References: <16289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diff-so-fancy: init at 0.9.3
+Date: Fri, 17 Jun 2016 10:40:34 +0000
+Message-ID: <16290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16289#issuecomment-226733204
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16290
+X-GitHub-Login: binarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra, @nbp and @shlevy to be potential reviewers
+###### Motivation for this change
+
+Add the script that was mentioned at GitHub blog -
+https://github.com/blog/2188-git-2-9-has-been-released :)
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16290
+base-commit: 95b896228dfd560b76ed149ed80e12f15c60bd2f
