@@ -2,14 +2,14 @@ From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: TexLive: biber is not available
 Date: Fri, 17 Jun 2016 20:18:17 +0000
-Message-ID: <16294.c226871357@nixpkgs.nixlore.dev>
+Message-ID: <16294.closed.1466194697@nixpkgs.nixlore.dev>
 In-Reply-To: <16294@nixpkgs.nixlore.dev>
 References: <16294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16294#issuecomment-226871357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16294
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, better not duplicate https://github.com/NixOS/nixpkgs/issues/10926.
+Closed.
