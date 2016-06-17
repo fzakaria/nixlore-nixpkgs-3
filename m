@@ -1,31 +1,17 @@
-From: "halfflat" <halfflat@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SIGTRAP in zathura-0.3.3 in print dialog.
-Date: Fri, 17 Jun 2016 09:58:51 +0000
-Message-ID: <16287@nixpkgs.nixlore.dev>
+Subject: Re: calibre breaks kde 5 on unstable
+Date: Fri, 17 Jun 2016 09:59:09 +0000
+Message-ID: <16278.c226730389@nixpkgs.nixlore.dev>
+In-Reply-To: <16278@nixpkgs.nixlore.dev>
+References: <16278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16287
-X-GitHub-Login: halfflat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16278#issuecomment-226730389
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Thank you for the report! :) 
 
-When issuing the ':print' command from within zathura, performing actions within the print dialog will cause zathura to crash with a trace trap.
-
-Printin
-### Steps to reproduce
-1. Open a pdf document with zathura.
-2. Bring up the print dialog, by typing `:print` followed by the return key,
-3. Select 'Print to File' (e.g. by pressing the tab key).
-4. Click on the text entry box with label 'File:'.
-
-zathura then exits with a trace trap.
-## Technical details
-- System: 16.03.931.2f1174b (Emu)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: 16.03.931.2f1174b
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16287
+Can you explain what exactly you mean with "I wasn't able to login"? What exactly did you see when you tried it? Just a black screen and then back to login screen again?
