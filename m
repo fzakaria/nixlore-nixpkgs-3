@@ -1,41 +1,40 @@
 From: "Marius Bakke" <m.bakke@warwick.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.ds4drv: 0.5.0 -> 0.5.1
-Date: Sat, 18 Jun 2016 17:06:15 +0000
-Message-ID: <16313.patch.52f7630dd791@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] evemu: 2.0.0 -> 2.4.0
+Date: Sat, 18 Jun 2016 17:06:16 +0000
+Message-ID: <16313.patch.14691b917ee7@nixpkgs.nixlore.dev>
 In-Reply-To: <16313@nixpkgs.nixlore.dev>
 References: <16313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16313/commits/52f7630dd791e3a418876c90879646f6801a8b80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16313/commits/14691b917ee74073171cc340a14767d579b898a4
 X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/tools/system/evemu/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7609662422f9..ebccf02fd678 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5664,10 +5664,14 @@ in modules // {
+diff --git a/pkgs/tools/system/evemu/default.nix b/pkgs/tools/system/evemu/default.nix
+index 2da9a7d035de..472f5585a1f1 100644
+--- a/pkgs/tools/system/evemu/default.nix
++++ b/pkgs/tools/system/evemu/default.nix
+@@ -4,14 +4,13 @@
  
-   ds4drv = buildPythonPackage rec {
-     name = "ds4drv-${version}";
--    version = "0.5.0";
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/d/ds4drv/${name}.tar.gz";
--      sha256 = "0dq2z1z09zxa6rn3v94vwqaaz29jwiydkss8hbjglixf20krmw3b";
-+    version = "0.5.1";
-+
-+    # PyPi only carries py3 wheel
-+    src = pkgs.fetchFromGitHub {
-+      owner = "chrippa";
-+      repo = "ds4drv";
-+      rev = "v${version}";
-+      sha256 = "0vinpla0apizzykcyfis79mrm1i6fhns83nkzw85svypdhkx2g8v";
-     };
+ stdenv.mkDerivation rec {
+   name = "evemu-${version}";
+-  version = "2.0.0";
++  version = "2.4.0";
  
-     propagatedBuildInputs = with self; [ evdev pyudev ];
+-  # We could have downloaded a release tarball from cgit, but it changes hash
+-  # each time it is downloaded :/
++  # freedesktop no longer provides tarballs
+   src = fetchgit {
+     url = git://git.freedesktop.org/git/evemu;
+     rev = "refs/tags/v${version}";
+-    sha256 = "0qv2ib3rb0wp881sfkzmhpkfc3nbrswdmll3087pmzpwd701g42l";
++    sha256 = "07iha13xrpf4z59rzl9cm2h1zkc5xhyipbd3ajd3c1d4hhpn9w9s";
+   };
+ 
+   buildInputs = [
