@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updated synergy to 1.7.6
-Date: Sat, 18 Jun 2016 20:28:42 +0000
-Message-ID: <16316.c226963247@nixpkgs.nixlore.dev>
-In-Reply-To: <16316@nixpkgs.nixlore.dev>
-References: <16316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] odp-dpdk: init at 1.8.0.0
+Date: Sat, 18 Jun 2016 20:30:08 +0000
+Message-ID: <16111.c226963304@nixpkgs.nixlore.dev>
+In-Reply-To: <16111@nixpkgs.nixlore.dev>
+References: <16111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16316#issuecomment-226963247
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16111#issuecomment-226963304
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @jgillich, @aszlig and @ecarreras to be potential reviewers
+Don't you rather want this to be merged into master than 16.03?
