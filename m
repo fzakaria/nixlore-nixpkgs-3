@@ -1,15 +1,15 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] influxdb: 0.9.4 -> 0.13.0
-Date: Sat, 18 Jun 2016 20:25:20 +0000
-Message-ID: <16172.c226963105@nixpkgs.nixlore.dev>
-In-Reply-To: <16172@nixpkgs.nixlore.dev>
-References: <16172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Gx
+Date: Sat, 18 Jun 2016 20:28:39 +0000
+Message-ID: <16271.c226963246@nixpkgs.nixlore.dev>
+In-Reply-To: <16271@nixpkgs.nixlore.dev>
+References: <16271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16172#issuecomment-226963105
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16271#issuecomment-226963246
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I reverted the merge. Please resubmit once it works. :)
+Not officially but I should have added myself as the maintainer. Also packages who are missing meta.platforms are not built by hydra.
