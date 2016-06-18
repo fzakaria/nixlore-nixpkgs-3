@@ -1,19 +1,34 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Pitometsu" <Pitometsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Overriding NixOS option definitions with my own
-Date: Sat, 18 Jun 2016 21:19:41 +0000
-Message-ID: <16311.c226965496@nixpkgs.nixlore.dev>
-In-Reply-To: <16311@nixpkgs.nixlore.dev>
-References: <16311@nixpkgs.nixlore.dev>
+Subject: Skype with qGtkStyle
+Date: Sat, 18 Jun 2016 21:25:24 +0000
+Message-ID: <16318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16311#issuecomment-226965496
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16318
+X-GitHub-Login: Pitometsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can clone nixpkgs and do whatever changes you would like (services are defined in `nixos/modules/services`) locally. Then you just rebuild the system specifying your version of nixpkgs with
+Can't get skype with gtk theme support.
+
+What I tried:
+``` nix
+  qt4 = pkgs.qt48Full.override { gtkStyle = true; };
+
+  skype = pkgs.stdenv.lib.overrideDerivation pkgs.skype (attrs: {
+    buildInputs = with pkgs.pkgsi686Linux; [gtk-engine-murrine gtk_engines] ++ attrs.buildInputs; # gnome.gtk gnome3.gtk gdk_pixbuf libcanberra_gtk3
+  });
 ```
-$ nixos-rebuild -I nixpkgs=<path-to-your-nixpkgs> switch
+---
+``` shell
+$ nixos-version
+16.09pre85363.886c03a (Flounder)
+$ nix-env --version
+nix-env (Nix) 1.11.2
+$ nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion 
+"16.09pre85363.886c03a"
 ```
-Now you can use the option you have added/modified.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16318
