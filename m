@@ -1,15 +1,24 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "philandstuff" <philandstuff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adapta-gtk-theme: Init at 3.21.2
-Date: Sat, 18 Jun 2016 11:39:16 +0000
-Message-ID: <16307.c226937073@nixpkgs.nixlore.dev>
-In-Reply-To: <16307@nixpkgs.nixlore.dev>
-References: <16307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] certificate-transparency: remove package
+Date: Sat, 18 Jun 2016 12:05:53 +0000
+Message-ID: <16308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16307#issuecomment-226937073
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16308
+X-GitHub-Login: philandstuff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @zimbatm, @edolstra and @peti to be potential reviewers
+###### Motivation for this change
+
+The package has been broken for months now.  The issue is due to linker
+flags for protobuf, but I can't work it out.
+
+I no longer use this package myself; and I suspect there is little
+appetite for keeping it.  So let's remove it and reduce the maintenance
+burden.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16308
+base-commit: bb084880effdd89ea132deb91626d56fe51dcf01
