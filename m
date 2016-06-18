@@ -1,44 +1,51 @@
 From: "Marius Bakke" <m.bakke@warwick.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.evdev: 0.4.7 -> 0.6.1
-Date: Sat, 18 Jun 2016 17:06:13 +0000
-Message-ID: <16313.patch.114574de54bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.pyudev: 0.16.1 -> 0.20.0
+Date: Sat, 18 Jun 2016 17:06:14 +0000
+Message-ID: <16313.patch.1a81b8623ee6@nixpkgs.nixlore.dev>
 In-Reply-To: <16313@nixpkgs.nixlore.dev>
 References: <16313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16313/commits/114574de54bb0f2c6b5a8ddcbdbff0d213a90717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16313/commits/1a81b8623ee65cebf1277365475f2ffb9bb88627
 X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/top-level/python-packages.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 014a28791006..5286ee52a268 100644
+index 5286ee52a268..7609662422f9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5786,18 +5786,17 @@ in modules // {
+@@ -18505,20 +18505,22 @@ in modules // {
  
- 
-   evdev = buildPythonPackage rec {
--    version = "0.4.7";
-+    version = "0.6.1";
-     name = "evdev-${version}";
--    disabled = isPy34;  # see http://bugs.python.org/issue21121
+   pyudev = buildPythonPackage rec {
+     name = "pyudev-${version}";
+-    version = "0.16.1";
++    version = "0.20.0";
  
      src = pkgs.fetchurl {
-       url = "mirror://pypi/e/evdev/${name}.tar.gz";
--      sha256 = "1mz8cfncpxc1wbk2nj7apl0ssqc0vfndysxchq3wabd9vzx5p71k";
-+      sha256 = "0fwaffw1ga7vqa28zy8kc1pycn9xddzw2knd6hd1kkp5c4acgcv7";
+       url = "mirror://pypi/p/pyudev/${name}.tar.gz";
+-      sha256 = "765d1c14bd9bd031f64e2612225621984cb2bbb8cbc0c03538bcc4c735ff1c95";
++      sha256 = "0al4cpg0m8n7cd06w94x3cx8mxaqg08bfv4r6a3pkgqxc74mpn0l";
      };
  
-     buildInputs = with self; [ pkgs.linuxHeaders ];
+     postPatch = ''
+-      sed -i -e '/udev_library_name/,/^ *libudev/ {
+-        s|CDLL([^,]*|CDLL("${pkgs.libudev.out}/lib/libudev.so.1"|p; d
+-      }' pyudev/_libudev.py
++      substituteInPlace src/pyudev/_ctypeslib/libudev.py --replace \
++        "find_library('udev')" "'${pkgs.systemd}/lib/libudev.so'"
+     '';
  
--    patchPhase = "sed -e 's#/usr/include/linux/input.h#${pkgs.linuxHeaders}/include/linux/input.h#' -i setup.py";
-+    setupPyBuildFlags = ["--evdev-headers ${pkgs.linuxHeaders}/include/linux/input.h:${pkgs.linuxHeaders}/include/linux/input-event-codes.h"];
+-    propagatedBuildInputs = with self; [ pkgs.udev ];
++    propagatedBuildInputs = with self; [ pkgs.udev six ];
++    buildInputs = with self; [ mock pyside pytest hypothesis docutils]; # required for tests
++
++    doCheck = false; # requires gccxml and a better udev hack
  
-     doCheck = false;
- 
+     meta = {
+       homepage = "http://pyudev.readthedocs.org/";
