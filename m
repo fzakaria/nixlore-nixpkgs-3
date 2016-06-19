@@ -1,39 +1,76 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix supercollider
-Date: Sun, 19 Jun 2016 18:36:44 +0000
-Message-ID: <16344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Build libjack2 for supercollider with same GCC
+Date: Sun, 19 Jun 2016 18:36:45 +0000
+Message-ID: <16344.patch.7f4d52e27ec9@nixpkgs.nixlore.dev>
+In-Reply-To: <16344@nixpkgs.nixlore.dev>
+References: <16344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16344/commits/7f4d52e27ec9ea9d06c3f992bfee96a9d7ae58d5
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes #15797 and maybe also #16143 
-
-My build is still in progress, but the error reported in #15797 wasn't thrown, so I guess this fixes it.
-
-Please suggest changes to the commits or how to do it in a clean way.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux (Debian)
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also remove trailing whitespace
 ---
+ .../interpreters/supercollider/default.nix         | 14 ++++++++------
+ pkgs/misc/jackaudio/default.nix                    |  4 ++--
+ 2 files changed, 10 insertions(+), 8 deletions(-)
 
-This PR is clearly not ready yet, as the commit messages and everything else looks rather ugly, but I'm opening it anyways, so people can argue and test out.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16344
-base-commit: a2ac3683ce9eb271a865f59a670e03d5ac236df9
+diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
+index f44347c61b74..be85cd248154 100644
+--- a/pkgs/development/interpreters/supercollider/default.nix
++++ b/pkgs/development/interpreters/supercollider/default.nix
+@@ -3,10 +3,12 @@
+ , libXt, qt, readline
+ , useSCEL ? false, emacs
+ }:
+-  
+-let optional = stdenv.lib.optional; in
+ 
+-stdenv.mkDerivation rec {  
++let optional = stdenv.lib.optional;
++ljack2 = libjack2.override { gcc = gcc; };
++in
++
++stdenv.mkDerivation rec {
+   name = "supercollider-3.6.6";
+ 
+   meta = {
+@@ -29,12 +31,12 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = ''
+     -DSC_WII=OFF
+-    -DSC_EL=${if useSCEL then "ON" else "OFF"} 
++    -DSC_EL=${if useSCEL then "ON" else "OFF"}
+   '';
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
+ 
+-  buildInputs = [ 
+-    gcc libjack2 libsndfile fftw curl libXt qt readline ]
++  buildInputs = [
++    gcc ljack2 libsndfile fftw curl libXt qt readline ]
+     ++ optional useSCEL emacs;
+ }
+diff --git a/pkgs/misc/jackaudio/default.nix b/pkgs/misc/jackaudio/default.nix
+index b5748c0f8328..66be12fbc43f 100644
+--- a/pkgs/misc/jackaudio/default.nix
++++ b/pkgs/misc/jackaudio/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, pkgconfig, python, makeWrapper
+-, bash, libsamplerate, libsndfile, readline
++, bash, libsamplerate, libsndfile, readline, gcc
+ 
+ # Optional Dependencies
+ , dbus ? null, pythonDBus ? null, libffado ? null, alsaLib ? null
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ pkgconfig python makeWrapper ];
+-  buildInputs = [
++  buildInputs = [ gcc
+     python
+ 
+     libsamplerate libsndfile readline
