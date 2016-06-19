@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mrobbetts" <mrobbetts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Clean up the inconsistent naming of themes
-Date: Sun, 19 Jun 2016 05:35:22 +0000
-Message-ID: <16328.c226980610@nixpkgs.nixlore.dev>
-In-Reply-To: <16328@nixpkgs.nixlore.dev>
-References: <16328@nixpkgs.nixlore.dev>
+Subject: Re: When creating a bridge interface, the bridge doesn't appear
+Date: Sun, 19 Jun 2016 05:43:09 +0000
+Message-ID: <16230.c226980822@nixpkgs.nixlore.dev>
+In-Reply-To: <16230@nixpkgs.nixlore.dev>
+References: <16230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16328#issuecomment-226980610
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16230#issuecomment-226980822
+X-GitHub-Login: mrobbetts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @romildo, @simonvandel and @taktoa to be potential reviewers
+@danbst, is that the real fix though? Since multi-user.target depends on network.target itself, isn't this expected to work without adding the extra relationship? It seems redundant I think, doesn't it?
