@@ -1,15 +1,35 @@
-From: "Pitometsu" <Pitometsu@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: WARNING **: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
-Date: Sun, 19 Jun 2016 05:47:49 +0000
-Message-ID: <16327.c226980912@nixpkgs.nixlore.dev>
-In-Reply-To: <16327@nixpkgs.nixlore.dev>
-References: <16327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elvish: init at 0.1
+Date: Sun, 19 Jun 2016 06:15:30 +0000
+Message-ID: <16329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16327#issuecomment-226980912
-X-GitHub-Login: Pitometsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16329
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: I don't use any DE, maybe this cause an issue.
+###### Motivation for this change
+
+A novel shell written in go.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+A novel unix shell written in go language.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16329
+base-commit: 9c5588e99f269a889739434c33421182e867b282
