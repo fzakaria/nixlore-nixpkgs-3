@@ -1,15 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell docs: now that hydra pushes directly to S3, it cant function as a binary cache
-Date: Sun, 19 Jun 2016 07:03:11 +0000
-Message-ID: <16322.c226982989@nixpkgs.nixlore.dev>
-In-Reply-To: <16322@nixpkgs.nixlore.dev>
-References: <16322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ninka: 1.1 -> 2.0-pre
+Date: Sun, 19 Jun 2016 07:07:51 +0000
+Message-ID: <16331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16322#issuecomment-226982989
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16331
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, mainly it's not needed as the binaries get into cache immediately. I picked it to 16.03 as well.
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Updating ninka to 2.0-pre
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16331
+base-commit: 410aad942fc82bbeb9c30a4fdf826ed33998a593
