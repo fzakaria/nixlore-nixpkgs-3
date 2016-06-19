@@ -1,45 +1,51 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bird: 1.5.0 -> 1.6.0
-Date: Sun, 19 Jun 2016 18:47:11 +0000
-Message-ID: <16345.patch.79c655c4c823@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bird6: bird build with IPv6 support
+Date: Sun, 19 Jun 2016 18:47:12 +0000
+Message-ID: <16345.patch.2f09407a913e@nixpkgs.nixlore.dev>
 In-Reply-To: <16345@nixpkgs.nixlore.dev>
 References: <16345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16345/commits/79c655c4c8237b1d8d9077337bdc218e10180895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16345/commits/2f09407a913ef7b4f7bd3b1c64e17f4d5de75ade
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/bird/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/bird/default.nix   | 5 +++--
+ pkgs/top-level/all-packages.nix | 1 +
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/bird/default.nix b/pkgs/servers/bird/default.nix
-index b73457293126..574f372a7f22 100644
+index 574f372a7f22..3180238c618b 100644
 --- a/pkgs/servers/bird/default.nix
 +++ b/pkgs/servers/bird/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, flex, bison, readline }:
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchurl, flex, bison, readline }:
++{ stdenv, fetchurl, flex, bison, readline
++, enableIPv6 ? false }:
  
  stdenv.mkDerivation rec {
--  name = "bird-1.5.0";
-+  name = "bird-1.6.0";
+   name = "bird-1.6.0";
+@@ -16,7 +17,7 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
-     url = "ftp://bird.network.cz/pub/bird/${name}.tar.gz";
--    sha256 = "0pbvq6rx4ww46vcdslpiplb5fwq3mqma83434q38kx959qjw9mbr";
-+    sha256 = "04qf07cb04xdjnq0qxj6y8iqwyszk1vyark9gn5v6wxcvqvzwgfv";
-   };
+   configureFlags = [
+     "--localstatedir /var"
+-  ];
++  ] ++ stdenv.lib.optional enableIPv6 "--enable-ipv6";
  
-   buildInputs = [ flex bison readline ];
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+   meta = {
      description = "BIRD Internet Routing Daemon";
-     homepage = http://bird.network.cz;
-     license = stdenv.lib.licenses.gpl2Plus;
--    maintainers = with stdenv.lib.maintainers; [viric];
-+    maintainers = with stdenv.lib.maintainers; [ viric fpletz ];
-     platforms  = stdenv.lib.platforms.linux;
-   };
- }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 63df5b3cce83..1b32b3b1c124 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9871,6 +9871,7 @@ in
+   bind = callPackage ../servers/dns/bind { };
+ 
+   bird = callPackage ../servers/bird { };
++  bird6 = bird.override { enableIPv6 = true; };
+ 
+   bosun = (callPackage ../servers/monitoring/bosun { }).bin // { outputs = [ "bin" ]; };
+   scollector = bosun;
