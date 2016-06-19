@@ -1,52 +1,46 @@
 From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] netsurf-libdom: init at 0.3.0
-Date: Sun, 19 Jun 2016 19:24:47 +0000
-Message-ID: <16347.patch.d716b0f68dee@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] netsurf-libnsbmp: init at 0.1.3
+Date: Sun, 19 Jun 2016 19:24:48 +0000
+Message-ID: <16347.patch.ec87aa51a630@nixpkgs.nixlore.dev>
 In-Reply-To: <16347@nixpkgs.nixlore.dev>
 References: <16347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16347/commits/d716b0f68dee2cae13013b9d0e9c94917560a7cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16347/commits/ec87aa51a630254edb5eed4afae388740476e111
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/netsurf/libdom/default.nix           | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/applications/misc/netsurf/libdom/default.nix
+ .../misc/netsurf/libnsbmp/default.nix         | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/applications/misc/netsurf/libnsbmp/default.nix
 
-diff --git a/pkgs/applications/misc/netsurf/libdom/default.nix b/pkgs/applications/misc/netsurf/libdom/default.nix
+diff --git a/pkgs/applications/misc/netsurf/libnsbmp/default.nix b/pkgs/applications/misc/netsurf/libnsbmp/default.nix
 new file mode 100644
-index 000000000000..9287ee9a0841
+index 000000000000..44f644e162b9
 --- /dev/null
-+++ b/pkgs/applications/misc/netsurf/libdom/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchurl, pkgconfig, expat
++++ b/pkgs/applications/misc/netsurf/libnsbmp/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchurl, pkgconfig
 +, buildsystem
-+, libparserutils
-+, libwapcaplet
-+, libhubbub
 +}:
 +
 +stdenv.mkDerivation rec {
 +
 +  name = "netsurf-${libname}-${version}";
-+  libname = "libdom";
-+  version = "0.3.0";
++  libname = "libnsbmp";
++  version = "0.1.3";
 +
 +  src = fetchurl {
 +    url = "http://download.netsurf-browser.org/libs/releases/${libname}-${version}-src.tar.gz";
-+    sha256 = "1kk6qbqagx5ypiy9kf0059iqdzyz8fqaw336vzhb5gnrzjw3wv4a";
++    sha256 = "0gmvzw1whh7553d6s98vr4ri2whjwrgggcq1z5b160gwjw20mzyy";
 +  };
 +
-+  buildInputs = [ pkgconfig expat
++  buildInputs = [ pkgconfig
 +    buildsystem
-+    libparserutils
-+    libwapcaplet
-+    libhubbub
 +  ];
 +
 +  makeFlags = [
@@ -56,21 +50,21 @@ index 000000000000..9287ee9a0841
 +
 +  meta = with stdenv.lib; {
 +    homepage = "http://www.netsurf-browser.org/";
-+    description = "Document Object Model library for netsurf browser";
++    description = "BMP Decoder for netsurf browser";
 +    license = licenses.gpl2;
 +    maintainers = [ maintainers.vrthra ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e7679b7b8248..7cfeaaf5dc16 100644
+index 7cfeaaf5dc16..e93241814f8f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2232,6 +2232,8 @@ in
+@@ -2234,6 +2234,8 @@ in
  
-     libhubbub = callPackage ../applications/misc/netsurf/libhubbub { };
+     libdom = callPackage ../applications/misc/netsurf/libdom { };
  
-+    libdom = callPackage ../applications/misc/netsurf/libdom { };
++    libnsbmp = callPackage ../applications/misc/netsurf/libnsbmp { };
 +
    });
  
