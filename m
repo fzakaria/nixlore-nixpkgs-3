@@ -1,37 +1,43 @@
-From: "Juri Grabowski" <git-commit@jugra.de>
+From: "artuuge" <artuuge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] new fvwm version 2.6.6, ftp is not available
-Date: Sun, 19 Jun 2016 09:11:27 +0000
-Message-ID: <16333.patch.22744fd55123@nixpkgs.nixlore.dev>
-In-Reply-To: <16333@nixpkgs.nixlore.dev>
-References: <16333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Theano-cuda: init at 0.8.2
+Date: Sun, 19 Jun 2016 09:31:09 +0000
+Message-ID: <16334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16333/commits/22744fd55123ec4e01d229124d52aebab4e328d1
-X-GitHub-Login: gratuxri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16334
+X-GitHub-Login: artuuge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/fvwm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/window-managers/fvwm/default.nix b/pkgs/applications/window-managers/fvwm/default.nix
-index 77263293847c..2385fd3c41fe 100644
---- a/pkgs/applications/window-managers/fvwm/default.nix
-+++ b/pkgs/applications/window-managers/fvwm/default.nix
-@@ -8,11 +8,11 @@
- assert gestures -> libstroke != null;
- 
- stdenv.mkDerivation rec {
--  name = "fvwm-2.6.5";
-+  name = "fvwm-2.6.6";
- 
-   src = fetchurl {
--    url = "ftp://ftp.fvwm.org/pub/fvwm/version-2/${name}.tar.bz2";
--    sha256 = "1ks8igvmzm0m0sra05k8xzc8vkqy3gv1qskl6davw1irqnarjm11";
-+    url = "https://github.com/fvwmorg/fvwm/releases/download/version-2_6_6/${name}.tar.gz";
-+    sha256 = "c5de085ff25b2128a401a80225481e63335f815f84eea139f80a5f66e606dc2c";
-   };
- 
-   buildInputs = [
+This is an extension of the existing python package `Theano-0.8.1` to add a functionality of running the code on an NVIDIA GPU. The minor upgrade to version 0.8.2 is required to provide compatibility with `libgpuarray--9998.0`. The `libgpuarray` package has a dependency on `clblas` which requires OpenCL 1.2. For this reason one needs to use `cudatoolkit-7.5` in place of `cudatoolkit-7.0`. 
+
+The package builds fine with `python-3.5`, but many unit tests on GPU encounter a `Cannot allocate memory problem` error. The tests if one installs the package as `python34Pacakges.Theano-cuda` pass successfully:
+
+``` bash
+nix-shell -p pkgs.python34Packages.Theano-cuda
+rm -rf ~/.theano
+theano-test
+```
+
+Note that the `cuDNN` part of the tests requires a GPU of compute capability >= 3.0. 
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16334
+base-commit: 0243ccfbffaffa8cac669f5b80c28ee4bb5334e6
