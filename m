@@ -1,15 +1,15 @@
-From: "mrobbetts" <mrobbetts@users.noreply.github.com>
+From: "Pitometsu" <Pitometsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: When creating a bridge interface, the bridge doesn't appear
-Date: Sun, 19 Jun 2016 05:43:09 +0000
-Message-ID: <16230.c226980822@nixpkgs.nixlore.dev>
-In-Reply-To: <16230@nixpkgs.nixlore.dev>
-References: <16230@nixpkgs.nixlore.dev>
+Subject: Re: WARNING **: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+Date: Sun, 19 Jun 2016 05:47:49 +0000
+Message-ID: <16327.c226980912@nixpkgs.nixlore.dev>
+In-Reply-To: <16327@nixpkgs.nixlore.dev>
+References: <16327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16230#issuecomment-226980822
-X-GitHub-Login: mrobbetts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16327#issuecomment-226980912
+X-GitHub-Login: Pitometsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst, is that the real fix though? Since multi-user.target depends on network.target itself, isn't this expected to work without adding the extra relationship? It seems redundant I think, doesn't it?
+FYI: I don't use any DE, maybe this cause an issue.
