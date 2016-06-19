@@ -1,15 +1,15 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-synapse: 0.14 -> 0.16
-Date: Sun, 19 Jun 2016 12:01:43 +0000
-Message-ID: <16239.c226993667@nixpkgs.nixlore.dev>
-In-Reply-To: <16239@nixpkgs.nixlore.dev>
-References: <16239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Gx
+Date: Sun, 19 Jun 2016 12:45:51 +0000
+Message-ID: <16271.c226995507@nixpkgs.nixlore.dev>
+In-Reply-To: <16271@nixpkgs.nixlore.dev>
+References: <16271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16239#issuecomment-226993667
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16271#issuecomment-226995507
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built locally. It works :)
+Fixed in da253439ed6399f8315ee30a7b8dd32d68c7d088
