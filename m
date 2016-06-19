@@ -1,15 +1,15 @@
-From: "mbakke" <mbakke@users.noreply.github.com>
+From: "aeosynth" <aeosynth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxkbcommon: set X11 locale directory
-Date: Sun, 19 Jun 2016 15:24:16 +0000
-Message-ID: <16340.c227003045@nixpkgs.nixlore.dev>
-In-Reply-To: <16340@nixpkgs.nixlore.dev>
-References: <16340@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox appliance doesn't start graphic environment
+Date: Sun, 19 Jun 2016 15:34:06 +0000
+Message-ID: <16321.c227003565@nixpkgs.nixlore.dev>
+In-Reply-To: <16321@nixpkgs.nixlore.dev>
+References: <16321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16340#issuecomment-227003045
-X-GitHub-Login: mbakke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16321#issuecomment-227003565
+X-GitHub-Login: aeosynth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis fails on downloading a cache, but would not have completed anyway due to the sheer amount of reverse dependencies.
+confirmed with `nixos-16.03.941.af412f2-x86_64-linux.ova`. there is no graphical login.
