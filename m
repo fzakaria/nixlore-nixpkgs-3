@@ -1,15 +1,17 @@
-From: "artuuge" <artuuge@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Theano-cuda: init at 0.8.2
-Date: Sun, 19 Jun 2016 23:29:10 +0000
-Message-ID: <16334.c227026962@nixpkgs.nixlore.dev>
-In-Reply-To: <16334@nixpkgs.nixlore.dev>
-References: <16334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Netsurf: init at 3.5
+Date: Sun, 19 Jun 2016 23:41:43 +0000
+Message-ID: <16347.c227027520@nixpkgs.nixlore.dev>
+In-Reply-To: <16347@nixpkgs.nixlore.dev>
+References: <16347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16334#issuecomment-227026962
-X-GitHub-Login: artuuge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16347#issuecomment-227027520
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's use `nix-prefetch-url` to register the cuDNN library in the nix store. I have switched the versions of `numpy` and `scipy` to the default selections and squashed the commits.
+@joachifm I have namespaced all the libs with `netsurf.` to reduce the namespace pollution at the toplevel. Is this what you meant?
+
+While these libraries are not currently used applications other than netsurf, they are actively developed, and may be used later. It would be nice to package them separately (like now) rather than have a single `netsurf` package.
