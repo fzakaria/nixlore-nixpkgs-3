@@ -1,23 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Container interface is not removed when declarative container is removed.
-Date: Sun, 19 Jun 2016 06:40:32 +0000
-Message-ID: <16330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell docs: now that hydra pushes directly to S3, it cant function as a binary cache
+Date: Sun, 19 Jun 2016 07:02:59 +0000
+Message-ID: <16322.merged.1466319779@nixpkgs.nixlore.dev>
+In-Reply-To: <16322@nixpkgs.nixlore.dev>
+References: <16322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16330
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16322
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Container interface is not removed when declarative container is removed. They are removed only after reboot
-### Steps to reproduce
-
-Add a declarative container `test-1`, rebuild systemd, remove container, rebuild system, observe `ve-test-1` in `ifconfig`.
-## Technical details
-- System: 16.03.946.256ebc4 (Emu)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16330
+Merged into master as 410aad942fc82bbeb9c30a4fdf826ed33998a593.
