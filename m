@@ -1,19 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Clean up the inconsistent naming of themes
-Date: Sun, 19 Jun 2016 11:33:17 +0000
-Message-ID: <16328.c226992515@nixpkgs.nixlore.dev>
-In-Reply-To: <16328@nixpkgs.nixlore.dev>
-References: <16328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-synapse: 0.14 -> 0.16
+Date: Sun, 19 Jun 2016 12:01:43 +0000
+Message-ID: <16239.c226993667@nixpkgs.nixlore.dev>
+In-Reply-To: <16239@nixpkgs.nixlore.dev>
+References: <16239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16328#issuecomment-226992515
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16239#issuecomment-226993667
+X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not know if there are conventions regarding naming directories and packages. I try to name the package following the same name used by its authors. And it is common to save the Nix expression for a package in a file named `default.nix` in a directory named with the package name.
-
-But I am still new to NixOS and there are many things regarding it that I do not know yet. Maybe more seasoned contributors have something to say about naming.
-
-cc @vcunat
+Built locally. It works :)
