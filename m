@@ -1,38 +1,47 @@
 From: "Ricardo Ardissone" <ricardo.ardissone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xonsh: 0.3.2 -> 0.3.4
-Date: Sun, 19 Jun 2016 20:18:44 +0000
-Message-ID: <16350.patch.4becee09ad0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.prompt_toolkit: move pygments to propagatedBuildInputs
+Date: Sun, 19 Jun 2016 20:18:45 +0000
+Message-ID: <16350.patch.8ab0ff15bd4c@nixpkgs.nixlore.dev>
 In-Reply-To: <16350@nixpkgs.nixlore.dev>
 References: <16350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16350/commits/4becee09ad0a4e9576239d859e612b7fa6c87b69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16350/commits/8ab0ff15bd4cb9b3d585c4a5266512eedf89760f
 X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/xonsh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/shells/xonsh/default.nix      | 2 +-
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/shells/xonsh/default.nix b/pkgs/shells/xonsh/default.nix
-index 395132bc2d82..91820f2709d3 100644
+index 91820f2709d3..b35e0c9d5ad4 100644
 --- a/pkgs/shells/xonsh/default.nix
 +++ b/pkgs/shells/xonsh/default.nix
-@@ -2,13 +2,13 @@
+@@ -31,7 +31,7 @@ python3Packages.buildPythonApplication rec {
+     HOME=$TMPDIR nosetests -x
+   '';
  
- python3Packages.buildPythonApplication rec {
-   name = "xonsh-${version}";
--  version = "0.3.2";
-+  version = "0.3.4";
+-  buildInputs = with python3Packages; [ glibcLocales nose pygments ];
++  buildInputs = with python3Packages; [ glibcLocales nose ];
+   propagatedBuildInputs = with python3Packages; [ ply prompt_toolkit ];
  
-   src = fetchFromGitHub {
-     owner = "scopatz";
-     repo = "xonsh";
-     rev = version;
--    sha256= "0cqfrpvkgzk0q3dykavqxwfqrx61y8rbzixmwcv8pfa9r2sya24q";
-+    sha256= "13inkj0vs8nqdghp3j19dardawfsdmcsfzsp77hlwavmw7sqjxzi";
-   };
+   meta = with stdenv.lib; {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 014a28791006..d96fa6e119d5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16891,8 +16891,8 @@ in modules // {
+       rm prompt_toolkit/win32_types.py
+     '';
  
-   ## The logo xonsh prints during build contains unicode characters, and this
+-    buildInputs = with self; [ jedi ipython pygments ];
+-    propagatedBuildInputs = with self; [ docopt six wcwidth ];
++    buildInputs = with self; [ jedi ipython ];
++    propagatedBuildInputs = with self; [ docopt six wcwidth pygments ];
+ 
+     meta = {
+       description = "Python library for building powerful interactive command lines";
