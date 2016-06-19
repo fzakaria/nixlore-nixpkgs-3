@@ -1,48 +1,33 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoPackage: include goDeps in nix-shell GOPATH
-Date: Sun, 19 Jun 2016 10:38:05 +0000
-Message-ID: <16297.c226990335@nixpkgs.nixlore.dev>
-In-Reply-To: <16297@nixpkgs.nixlore.dev>
-References: <16297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmus: 2.7.0 -> 2.7.1
+Date: Sun, 19 Jun 2016 11:19:52 +0000
+Message-ID: <16337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16297#issuecomment-226990335
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16337
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i've been playing with this and for some dependencies it seems to work! if i want to use a lib which is not already listed in `../../libs.json` in `nixpkgs` i don't see how to support that with this patch.
+###### Motivation for this change
 
-# example1
+Update cmus to the last version
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-i noticed this:
-- without having `"include": "../../libs.json",` in the `deps.json`, no error will appear, it just won't find any dependencies listed in `deps.json` later on. i would like to see an error here.
-- using `"include": "../../libs.json",`, in the `deps.json`, makes it find `golang.org/x/net`
-- using `"include": "../../../libs.json",` makes it fail with:
-  
-  ```
-  error: opening file ‘/home/joachim/Desktop/projects/nixos/nixpkgs/pkgs/development/libs.json’: No such file or directory
-  ```
+---
 
-# example2
-
-it seems to ignore some dependencies from `deps.json` file, which is located in the project directory.
-
-```
-[
-  {
-    "include": "../../libs.json",
-    "packages": [
-      "golang.org/x/net",
-      "asdofoasidioasdfiogolang.org/x/net/webfoo"
-    ]
-  }
-]
-```
-
-beucase there is never a failure for the above dependency `asdofoasidioasdfiogolang.org/x/net/webfoo`.
-
-# request
-- please show me how to use my own custom `libs.json` and `deps.json` extensions, which might be in the project directory where i run `nix-shell` from.
-- there should be an error message when a dependency listed in `packages` is not in the `nixpkgs`'s global `libs.json`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16337
+base-commit: 410aad942fc82bbeb9c30a4fdf826ed33998a593
