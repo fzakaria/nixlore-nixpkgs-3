@@ -1,29 +1,29 @@
 From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] netsurf-libnsbmp: init at 0.1.3
-Date: Sun, 19 Jun 2016 19:24:48 +0000
-Message-ID: <16347.patch.ec87aa51a630@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] netsurf-libnsgif: init at 0.1.3
+Date: Sun, 19 Jun 2016 19:24:49 +0000
+Message-ID: <16347.patch.b02f57204d48@nixpkgs.nixlore.dev>
 In-Reply-To: <16347@nixpkgs.nixlore.dev>
 References: <16347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16347/commits/ec87aa51a630254edb5eed4afae388740476e111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16347/commits/b02f57204d48ddd045fb6f08acd153a8f73de884
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/netsurf/libnsbmp/default.nix         | 32 +++++++++++++++++++
+ .../misc/netsurf/libnsgif/default.nix         | 30 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/applications/misc/netsurf/libnsbmp/default.nix
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/misc/netsurf/libnsgif/default.nix
 
-diff --git a/pkgs/applications/misc/netsurf/libnsbmp/default.nix b/pkgs/applications/misc/netsurf/libnsbmp/default.nix
+diff --git a/pkgs/applications/misc/netsurf/libnsgif/default.nix b/pkgs/applications/misc/netsurf/libnsgif/default.nix
 new file mode 100644
-index 000000000000..44f644e162b9
+index 000000000000..09ec6c6ecc34
 --- /dev/null
-+++ b/pkgs/applications/misc/netsurf/libnsbmp/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/applications/misc/netsurf/libnsgif/default.nix
+@@ -0,0 +1,30 @@
 +{ stdenv, fetchurl, pkgconfig
 +, buildsystem
 +}:
@@ -31,17 +31,15 @@ index 000000000000..44f644e162b9
 +stdenv.mkDerivation rec {
 +
 +  name = "netsurf-${libname}-${version}";
-+  libname = "libnsbmp";
++  libname = "libnsgif";
 +  version = "0.1.3";
 +
 +  src = fetchurl {
 +    url = "http://download.netsurf-browser.org/libs/releases/${libname}-${version}-src.tar.gz";
-+    sha256 = "0gmvzw1whh7553d6s98vr4ri2whjwrgggcq1z5b160gwjw20mzyy";
++    sha256 = "1a4z45gh0fw4iybf34fig725av25h31ffk0azi0snzh4130cklnk";
 +  };
 +
-+  buildInputs = [ pkgconfig
-+    buildsystem
-+  ];
++  buildInputs = [ buildsystem pkgconfig];
 +
 +  makeFlags = [
 +    "PREFIX=$(out)"
@@ -50,21 +48,21 @@ index 000000000000..44f644e162b9
 +
 +  meta = with stdenv.lib; {
 +    homepage = "http://www.netsurf-browser.org/";
-+    description = "BMP Decoder for netsurf browser";
++    description = "GIF Decoder for netsurf browser";
 +    license = licenses.gpl2;
 +    maintainers = [ maintainers.vrthra ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7cfeaaf5dc16..e93241814f8f 100644
+index e93241814f8f..3c298b1caf94 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2234,6 +2234,8 @@ in
+@@ -2236,6 +2236,8 @@ in
  
-     libdom = callPackage ../applications/misc/netsurf/libdom { };
+     libnsbmp = callPackage ../applications/misc/netsurf/libnsbmp { };
  
-+    libnsbmp = callPackage ../applications/misc/netsurf/libnsbmp { };
++    libnsgif = callPackage ../applications/misc/netsurf/libnsgif { };
 +
    });
  
