@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: Show bash backtrace on error
-Date: Sun, 19 Jun 2016 13:01:12 +0000
-Message-ID: <16315.c226996151@nixpkgs.nixlore.dev>
-In-Reply-To: <16315@nixpkgs.nixlore.dev>
-References: <16315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell docs: now that hydra pushes directly to S3, it cant function as a binary cache
+Date: Sun, 19 Jun 2016 13:21:18 +0000
+Message-ID: <16322.c226997009@nixpkgs.nixlore.dev>
+In-Reply-To: <16322@nixpkgs.nixlore.dev>
+References: <16322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16315#issuecomment-226996151
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16322#issuecomment-226997009
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So.. after compiling for all the night I figured that it's pretty much useless. We would have to re-structure the whole thing because bash doesn't show the backtrace withing a `eval`. Something we use pretty much all over the place.
+and the nix-cache-info file 404's
