@@ -1,15 +1,15 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2016.05.21.2 -> 2016.06.19.1
-Date: Sun, 19 Jun 2016 21:27:07 +0000
-Message-ID: <16338.c227021283@nixpkgs.nixlore.dev>
-In-Reply-To: <16338@nixpkgs.nixlore.dev>
-References: <16338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make fileSystems example literal.
+Date: Sun, 19 Jun 2016 21:27:44 +0000
+Message-ID: <16332.merged.1466371664@nixpkgs.nixlore.dev>
+In-Reply-To: <16332@nixpkgs.nixlore.dev>
+References: <16332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16338#issuecomment-227021283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16332
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, can you please fix the commit to follow the CONTRIBUTING.md pattern?
+Merged into master as 7795f11335383cafbf3d4526c49cdae94fe4de15.
