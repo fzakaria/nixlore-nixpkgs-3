@@ -1,23 +1,31 @@
-From: "paraseba" <paraseba@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: VirtualBox appliance doesn't start graphic environment
-Date: Sat, 18 Jun 2016 22:58:32 +0000
-Message-ID: <16321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell docs: now that hydra pushes directly to S3, it cant function as a binary cache
+Date: Sun, 19 Jun 2016 00:16:26 +0000
+Message-ID: <16322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16321
-X-GitHub-Login: paraseba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16322
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Importing the Virtualbox appliance from https://nixos.org/releases/nixos/latest-ova-x86_64-linux and importing it into Virtualbox doesn't work as expected. It should launch an X11 environment but the window manager fails to start.
-
-It's important because probably this is one of the main ways people give NixOS a try.
-### Steps to reproduce
-
-Follow the steps in https://nixos.org/nixos/download.html#virtualbox-appliances  start the VM. No graphic environment.
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16321
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16322
+base-commit: 20a8349d625814d6c7d9ad39f2b83a2a02e999f5
