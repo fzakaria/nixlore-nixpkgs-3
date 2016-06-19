@@ -1,15 +1,15 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] new fvwm version 2.6.6, ftp is not available
-Date: Sun, 19 Jun 2016 21:26:33 +0000
-Message-ID: <16333.c227021257@nixpkgs.nixlore.dev>
-In-Reply-To: <16333@nixpkgs.nixlore.dev>
-References: <16333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: 2016.05.21.2 -> 2016.06.19.1
+Date: Sun, 19 Jun 2016 21:27:07 +0000
+Message-ID: <16338.c227021283@nixpkgs.nixlore.dev>
+In-Reply-To: <16338@nixpkgs.nixlore.dev>
+References: <16338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16333#issuecomment-227021257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16338#issuecomment-227021283
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Hi, can you please fix the commit to follow the CONTRIBUTING.md pattern?
