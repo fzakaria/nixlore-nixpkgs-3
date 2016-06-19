@@ -1,17 +1,25 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Netsurf: init at 3.5
-Date: Sun, 19 Jun 2016 23:41:43 +0000
-Message-ID: <16347.c227027520@nixpkgs.nixlore.dev>
-In-Reply-To: <16347@nixpkgs.nixlore.dev>
-References: <16347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: Show bash backtrace on error
+Date: Sun, 19 Jun 2016 23:41:53 +0000
+Message-ID: <16315.c227027528@nixpkgs.nixlore.dev>
+In-Reply-To: <16315@nixpkgs.nixlore.dev>
+References: <16315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16347#issuecomment-227027520
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16315#issuecomment-227027528
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm I have namespaced all the libs with `netsurf.` to reduce the namespace pollution at the toplevel. Is this what you meant?
+Getting closer to something useful. Now I'm able to show some of the backtrace but it's not there yet. Maybe it could be activated only on `--trace` or something.
 
-While these libraries are not currently used applications other than netsurf, they are actively developed, and may be used later. It would be nice to package them separately (like now) rather than have a single `netsurf` package.
+```
+---------[ backtrace ]---------
+/nix/store/998ccxd13020l4sicm8j40nksi99ky6c-stdenv-linux-boot/setup:736 configurePhase()
+/nix/store/998ccxd13020l4sicm8j40nksi99ky6c-stdenv-linux-boot/setup:899 evalPhase()
+/nix/store/998ccxd13020l4sicm8j40nksi99ky6c-stdenv-linux-boot/setup:932 genericBuild()
+/nix/store/9krlzvny65gdc8s7kpb6lkx8cd02c25b-default-builder.sh:2 main()
+-------------------------------
+
+```
