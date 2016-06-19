@@ -1,15 +1,33 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: 2.1.1.0 -> 2.1.2.0, fixed Gradle link error
-Date: Sun, 19 Jun 2016 21:30:34 +0000
-Message-ID: <16325.merged.1466371834@nixpkgs.nixlore.dev>
-In-Reply-To: <16325@nixpkgs.nixlore.dev>
-References: <16325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-ethereum: init at 1.4.7
+Date: Sun, 19 Jun 2016 21:42:50 +0000
+Message-ID: <16353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16325
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16353
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53f421c0c4b4916426c369bfb996422209e6ebf7.
+###### Motivation for this change
+- #15376 initialized go-ethereum at 1.4.1 in `go-packages`
+- 08575ee deleted all go packages, including go-ethereum
+
+So now I'm adding go-ethereum back again (at a slightly higher version this time).
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16353
+base-commit: a48f1472f56b660e898e7c8e8475fbc390c64126
