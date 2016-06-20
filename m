@@ -1,15 +1,33 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add a module for Emacs daemon
-Date: Mon, 20 Jun 2016 10:41:27 +0000
-Message-ID: <16356.c227108628@nixpkgs.nixlore.dev>
-In-Reply-To: <16356@nixpkgs.nixlore.dev>
-References: <16356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texmaker: 4.4.1 -> 4.5
+Date: Mon, 20 Jun 2016 11:02:47 +0000
+Message-ID: <16359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16356#issuecomment-227108628
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16359
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was wondering if it would be helpful to add an option to set the `EDITOR` variable to an emacsclient wrapper script. Something like this: [b9cf774](https://github.com/rvl/nixpkgs/commit/b9cf774a7f5bf45a927cb61133d21fbb4110075d).
+###### Motivation for this change
+
+Update texmaker to the last version
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16359
+base-commit: aeef0b708998ad5624683a42cb31990084bc3c4e
