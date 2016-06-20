@@ -1,15 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "olejorgenb" <olejorgenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: go get x509: failed to load system roots and no roots provided
-Date: Wed, 15 Jun 2016 20:17:24 +0000
-Message-ID: <10875.c226306928@nixpkgs.nixlore.dev>
-In-Reply-To: <10875@nixpkgs.nixlore.dev>
-References: <10875@nixpkgs.nixlore.dev>
+Subject: Re: missing zsh completions
+Date: Mon, 20 Jun 2016 08:55:39 +0000
+Message-ID: <10572.c227085819@nixpkgs.nixlore.dev>
+In-Reply-To: <10572@nixpkgs.nixlore.dev>
+References: <10572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10875#issuecomment-226306928
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10572#issuecomment-227085819
+X-GitHub-Login: olejorgenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I actually have a patch to add SSL_CERT_FILE support to go but then decided it was too much work maintaining the patch. If you're interested it's at https://github.com/zimbatm/nixpkgs/commit/e5557a69d808f6532ef541510f4fdd4f6b380003 . Both go 1.4 and 1.5 are supported. I did it before go 1.6 so that would need to be adapted.
+```
+MANPATH=$(man --path)
+```
+
+is another workaround for the man completion. It would be nice to get the zsh completion function to use `man --path`  if the other means fail. (this is what bash does)
