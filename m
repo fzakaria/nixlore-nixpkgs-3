@@ -1,15 +1,20 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aria2: 1.23.0 -> 1.24.0
-Date: Mon, 20 Jun 2016 16:19:26 +0000
-Message-ID: <16362.c227192017@nixpkgs.nixlore.dev>
-In-Reply-To: <16362@nixpkgs.nixlore.dev>
-References: <16362@nixpkgs.nixlore.dev>
+Subject: Allow 'double dash' syntax for nix-shell command
+Date: Mon, 20 Jun 2016 16:27:19 +0000
+Message-ID: <16364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16362#issuecomment-227192017
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16364
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`autoreconfHook` can be in `nativeBuildInputs`.
+It would be nice to be able to do something like this: 
+
+`nix-shell -p my-package -- exe using -my --package` which is equivalent to `nix-shell -p my-package --command 'exe using -my --package'`
+
+There plenty of precedence for this in other packages, and even elsewhere in the nix ecosystem: `nixops ssh machineName -- some command -with --flags`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16364
