@@ -1,35 +1,69 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] GnuTLS: 3.4.11 -> 3.4.13 / GnuTLS35: init -> 3.5.1
-Date: Mon, 20 Jun 2016 12:52:48 +0000
-Message-ID: <16360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnutls: 3.4.11 -> 3.4.13
+Date: Mon, 20 Jun 2016 12:52:49 +0000
+Message-ID: <16360.patch.325dafe82b74@nixpkgs.nixlore.dev>
+In-Reply-To: <16360@nixpkgs.nixlore.dev>
+References: <16360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16360/commits/325dafe82b74cf7d1c4883cd1ba4909741672eb0
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-GnuTLS 3.5 is the new stable-next branch, which is appearing as a dependency. GnuTLS 3.4.13 is a bug fix release on the current stable branch, with security advisory GnuTLS-SA-2016-1 attached to it. 
-
-Note that a new test for GnuTLS requires the use of netstat for both, which is part of nettools. Therefore this is added as a dependency on generic.nix.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gnutls/3.4.nix     | 4 ++--
+ pkgs/development/libraries/gnutls/generic.nix | 8 ++++++--
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16360
-base-commit: 9c5588e99f269a889739434c33421182e867b282
+diff --git a/pkgs/development/libraries/gnutls/3.4.nix b/pkgs/development/libraries/gnutls/3.4.nix
+index 71c3010467ce..4882e5dda043 100644
+--- a/pkgs/development/libraries/gnutls/3.4.nix
++++ b/pkgs/development/libraries/gnutls/3.4.nix
+@@ -1,11 +1,11 @@
+ { callPackage, fetchurl, autoreconfHook, ... } @ args:
+ 
+ callPackage ./generic.nix (args // rec {
+-  version = "3.4.11";
++  version = "3.4.13";
+ 
+   src = fetchurl {
+     url = "ftp://ftp.gnutls.org/gcrypt/gnutls/v3.4/gnutls-${version}.tar.xz";
+-    sha256 = "1f4sbb38xab46h67a3pm6kybgrahjx3vbrn66qq3cbc2jngrrvvh";
++    sha256 = "0naqs9g5b577j1j7q55ma1vcn78jl2d98h3zrl5rh997wzl8cczx";
+   };
+ 
+   # This fixes some broken parallel dependencies
+diff --git a/pkgs/development/libraries/gnutls/generic.nix b/pkgs/development/libraries/gnutls/generic.nix
+index b54ea52b880b..3af07f4c6f9f 100644
+--- a/pkgs/development/libraries/gnutls/generic.nix
++++ b/pkgs/development/libraries/gnutls/generic.nix
+@@ -1,6 +1,6 @@
+ { lib, fetchurl, stdenv, zlib, lzo, libtasn1, nettle, pkgconfig, lzip
+ , guileBindings, guile, perl, gmp, autogen, libidn, p11_kit, unbound, libiconv
+-, tpmSupport ? false, trousers
++, tpmSupport ? false, trousers, nettools, bash
+ 
+ # Version dependent args
+ , version, src, patches ? [], postPatch ? "", nativeBuildInputs ? []
+@@ -29,7 +29,7 @@ stdenv.mkDerivation {
+   # for the actual fix.
+   enableParallelBuilding = !guileBindings;
+ 
+-  buildInputs = [ lzo lzip nettle libtasn1 libidn p11_kit zlib gmp autogen ]
++  buildInputs = [ lzo lzip nettle libtasn1 libidn p11_kit zlib gmp autogen nettools bash ]
+     ++ lib.optional (stdenv.isFreeBSD || stdenv.isDarwin) libiconv
+     ++ lib.optional (tpmSupport && stdenv.isLinux) trousers
+     ++ [ unbound ]
+@@ -37,6 +37,10 @@ stdenv.mkDerivation {
+ 
+   nativeBuildInputs = [ perl pkgconfig ] ++ nativeBuildInputs;
+ 
++  patchPhase = ''
++    patchShebangs .
++    '';
++
+   # XXX: Gnulib's `test-select' fails on FreeBSD:
+   # http://hydra.nixos.org/build/2962084/nixlog/1/raw .
+   doCheck = (!stdenv.isFreeBSD && !stdenv.isDarwin);
