@@ -1,33 +1,36 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] filezilla: 3.17.0.1 -> 3.18.0
-Date: Mon, 20 Jun 2016 20:51:37 +0000
-Message-ID: <16372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libfilezilla: 0.5.1 -> 0.5.3
+Date: Mon, 20 Jun 2016 20:51:38 +0000
+Message-ID: <16372.patch.baab0ff6d3ed@nixpkgs.nixlore.dev>
+In-Reply-To: <16372@nixpkgs.nixlore.dev>
+References: <16372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16372/commits/baab0ff6d3ed695c7a6343fb9d7ee63f02e6d16f
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update filezilla to the last version
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libfilezilla/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16372
-base-commit: fb6b4860c759380f2a61dd36814f159004aea361
+diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
+index 3e0310736dd3..7a039a813d8a 100644
+--- a/pkgs/development/libraries/libfilezilla/default.nix
++++ b/pkgs/development/libraries/libfilezilla/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libfilezilla-${version}";
+-  version = "0.5.1";
++  version = "0.5.3";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/project/filezilla/libfilezilla/${version}/${name}.tar.bz2";
+-    sha256 = "1ydpk6i5vjd78i0531cxlkjvlmvvrsfyc7hv7wx81ws3rkp5hnsq";
++    sha256 = "05z9d2pi8n8yl3dbwg2nw6bcvi0zzc9hkammm1mayfh7h4akqc0i";
+   };
+ 
+   meta = with stdenv.lib; {
