@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allow 'double dash' syntax for nix-shell command
-Date: Mon, 20 Jun 2016 16:28:12 +0000
-Message-ID: <16364.c227194486@nixpkgs.nixlore.dev>
-In-Reply-To: <16364@nixpkgs.nixlore.dev>
-References: <16364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: Update to latest stable, beta, and dev channels
+Date: Mon, 20 Jun 2016 16:47:53 +0000
+Message-ID: <16099.merged.1466441273@nixpkgs.nixlore.dev>
+In-Reply-To: <16099@nixpkgs.nixlore.dev>
+References: <16099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16364#issuecomment-227194486
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16099
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of course this might not make sense to do now while the tools are being rewritten in C++.
+Merged into master as 1f1f0f049b229bfe3a8be11fe4b964d33100c7e4.
