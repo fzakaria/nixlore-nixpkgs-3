@@ -1,62 +1,74 @@
-From: "Marc Scholten" <marc@pedigital.de>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sequel-pro: init at 1.1.2
-Date: Mon, 20 Jun 2016 17:07:10 +0000
-Message-ID: <16365.patch.d53756f35d5d@nixpkgs.nixlore.dev>
-In-Reply-To: <16365@nixpkgs.nixlore.dev>
-References: <16365@nixpkgs.nixlore.dev>
+Subject: siunitx in latex is broken
+Date: Mon, 20 Jun 2016 17:15:32 +0000
+Message-ID: <16366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16365/commits/d53756f35d5d9215150c21b878515980f3c4f3c5
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16366
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/sequelpro/default.nix | 25 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/misc/sequelpro/default.nix
+## Issue description
 
-diff --git a/pkgs/applications/misc/sequelpro/default.nix b/pkgs/applications/misc/sequelpro/default.nix
-new file mode 100644
-index 000000000000..4908769bef6e
---- /dev/null
-+++ b/pkgs/applications/misc/sequelpro/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchurl, undmg }:
-+
-+stdenv.mkDerivation rec {
-+  name = "sequel-pro-${version}";
-+  version = "1.1.2";
-+
-+  src = fetchurl {
-+    url = "https://github.com/sequelpro/sequelpro/releases/download/release-1.1.2/sequel-pro-1.1.2.dmg";
-+    sha256 = "1il7yc3f0yzxkra27bslnmka5ycxzx0q4m3xz2j9r7iyq5izsd3v";
-+  };
-+
-+  buildInputs = [ undmg ];
-+  installPhase = ''
-+    mkdir -p "$out/Applications/Sequel Pro.app"
-+    cp -R . "$out/Applications/Sequel Pro.app"
-+    chmod +x "$out/Applications/Sequel Pro.app/Contents/MacOS/Sequel Pro"
-+  '';
-+
-+  meta = {
-+    description = "MySQL database management for Mac OS X";
-+    homepage = http://www.sequelpro.com/;
-+    license = stdenv.lib.licenses.mit;
-+    platforms = stdenv.lib.platforms.darwin;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9fbc40ed4481..214bbc91b721 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17044,4 +17044,6 @@ in
-   imatix_gsl = callPackage ../development/tools/imatix_gsl {};
- 
-   iterm2 = callPackage ../applications/misc/iterm2 {};
-+
-+  sequelpro = callPackage ../applications/misc/sequelpro {};
- }
+`siunitx` in latex is broken (possible not `siunitx`, but `expl3` or even latex itself)
+```
+This is pdfTeX, Version 3.14159265-2.6-1.40.16 (TeX Live 2015/NixOS.org) (preloaded format=latex)
+ restricted \write18 enabled.
+entering extended mode
+(./repro.tex
+LaTeX2e <2014/05/01>
+Babel <3.9l> and hyphenation patterns for 81 languages loaded.
+
+(/nix/store/pr51dz57j6jd22jd8z54yb6jrclvdvfq-texlive-combined-full-2015/share/t
+exmf/tex/latex/base/article.cls
+Document Class: article 2014/09/29 v1.4h Standard LaTeX document class
+
+(/nix/store/pr51dz57j6jd22jd8z54yb6jrclvdvfq-texlive-combined-full-2015/share/t
+exmf/tex/latex/base/size10.clo))
+(/nix/store/pr51dz57j6jd22jd8z54yb6jrclvdvfq-texlive-combined-full-2015/share/t
+exmf/tex/latex/siunitx/siunitx.sty
+(/nix/store/pr51dz57j6jd22jd8z54yb6jrclvdvfq-texlive-combined-full-2015/share/t
+exmf/tex/latex/l3kernel/expl3.sty
+(/nix/store/pr51dz57j6jd22jd8z54yb6jrclvdvfq-texlive-combined-full-2015/share/t
+exmf/tex/latex/l3kernel/expl3-code.tex
+(/nix/store/pr51dz57j6jd22jd8z54yb6jrclvdvfq-texlive-combined-full-2015/share/t
+exmf/tex/latex/etex-pkg/etex.sty))
+(/nix/store/pr51dz57j6jd22jd8z54yb6jrclvdvfq-texlive-combined-full-2015/share/t
+exmf/tex/latex/l3kernel/l3unicode-data.def)
+(/nix/store/pr51dz57j6jd22jd8z54yb6jrclvdvfq-texlive-combined-full-2015/share/t
+exmf/tex/latex/l3kernel/l3dvips.def))
+
+LaTeX Warning: You have requested, on input line 16, version
+               `2015/09/11' of package expl3,
+               but only version
+               `2015/03/01 v5547 L3 programming layer (loader) '
+               is available.
+
+
+(/nix/store/pr51dz57j6jd22jd8z54yb6jrclvdvfq-texlive-combined-full-2015/share/t
+exmf/tex/latex/l3packages/xparse/xparse.sty)
+
+! Package siunitx Error: Support package expl3 too old
+```
+### Steps to reproduce
+``` tex
+\documentclass{article}
+\usepackage{siunitx}
+\begin{document}
+foo
+\end{document}
+```
+Then executing `latex repro.tex`  produce message above
+## Technical details
+
+nixos-version == 16.09.git.fd768f2 (Flounder)
+(master built from yesterday's snapshot)
+
+Also I know at lest one person who hit similiar problem on unstable (will ask him to reproduce and confirm).
+
+PS summoning @vcunat  to thread
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16366
