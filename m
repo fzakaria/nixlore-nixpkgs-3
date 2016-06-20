@@ -1,17 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adding a systemd user service for Emacs in NixOS
-Date: Mon, 20 Jun 2016 10:45:48 +0000
-Message-ID: <15807.c227109527@nixpkgs.nixlore.dev>
-In-Reply-To: <15807@nixpkgs.nixlore.dev>
-References: <15807@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice tests segfault on x86_64
+Date: Mon, 20 Jun 2016 11:13:59 +0000
+Message-ID: <15825.c227114749@nixpkgs.nixlore.dev>
+In-Reply-To: <15825@nixpkgs.nixlore.dev>
+References: <15825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15807#issuecomment-227109527
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15825#issuecomment-227114749
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I didn't do anything special yet. I have the impression allowing that would just duplicate `emacsWithPackages` features. But I really don't know. Any opinion?
-
-Yes, it does overlap a little. I am trying to find out if it's possible to make the configuration of emacs any simpler for newcomers. In this case, I think not.
+So looks like there's `libreoffice-still` in nixpkgs that's meant to be the more stable, stable version. Hydra doesn't build it though. If `fresh` crashes for everyone, maybe we should have hydra build `still` instead?
