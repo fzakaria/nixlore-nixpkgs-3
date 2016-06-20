@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xonsh 0.3.2 -> 0.3.4 and pygment
-Date: Mon, 20 Jun 2016 11:41:47 +0000
-Message-ID: <16350.closed.1466422907@nixpkgs.nixlore.dev>
-In-Reply-To: <16350@nixpkgs.nixlore.dev>
-References: <16350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxkbcommon: set X11 locale directory
+Date: Mon, 20 Jun 2016 11:45:26 +0000
+Message-ID: <16340.c227120376@nixpkgs.nixlore.dev>
+In-Reply-To: <16340@nixpkgs.nixlore.dev>
+References: <16340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16350
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16340#issuecomment-227120376
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Picked to staging. (to avoid pulling more master commits ATM)
