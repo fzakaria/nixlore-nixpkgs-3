@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hakuneko: 1.3.12 -> 1.4.1
-Date: Mon, 20 Jun 2016 08:29:31 +0000
-Message-ID: <16354.merged.1466411371@nixpkgs.nixlore.dev>
-In-Reply-To: <16354@nixpkgs.nixlore.dev>
-References: <16354@nixpkgs.nixlore.dev>
+Subject: Re: haskell: cache intermediate files
+Date: Mon, 20 Jun 2016 08:46:06 +0000
+Message-ID: <16336.c227083756@nixpkgs.nixlore.dev>
+In-Reply-To: <16336@nixpkgs.nixlore.dev>
+References: <16336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16354
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16336#issuecomment-227083756
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26d75c5d4d3bbc4d35cf07973fb21ac8f7cc19c8.
+That would be a tool like `ccache`, but for Haskell, I suppose. This seems a little out of the scope of Nix to be honest, and I don't believe that anyone would work on such a feature in the foreseeable future.
