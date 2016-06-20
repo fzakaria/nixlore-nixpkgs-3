@@ -1,15 +1,17 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_stumpwm:_Added_newer_version_of_stumpwm_from_it?= =?utf-8?q?s_git_repository_(alon=E2=80=A6?=
-Date: Mon, 20 Jun 2016 11:49:35 +0000
-Message-ID: <16310.c227121161@nixpkgs.nixlore.dev>
-In-Reply-To: <16310@nixpkgs.nixlore.dev>
-References: <16310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Clean up the inconsistent naming of themes
+Date: Mon, 20 Jun 2016 12:06:34 +0000
+Message-ID: <16328.c227124190@nixpkgs.nixlore.dev>
+In-Reply-To: <16328@nixpkgs.nixlore.dev>
+References: <16328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16310#issuecomment-227121161
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16328#issuecomment-227124190
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think `refs/tags/0.9.9` doesn't work. Running `% nix-prefetch-git https://github.com/stumpwm/stumpwm refs/tags/0.9.9` yields `0hmvbdk2yr5wrkiwn9dfzf65s4xc2qifj0sn6w2mghzp96cph79k` for me now.
+Hmm, the case doesn't seem clear to me, even from text around http://nixos.org/nixpkgs/manual/#sec-organisation Note that in most other directories we tend to use the full name, and in particular numix and paper have multiple entries in the hierarchy (gtk theme, icons, etc.).
+
+I suppose I'd leave the decision on maintainer(s) of these particular packages.
