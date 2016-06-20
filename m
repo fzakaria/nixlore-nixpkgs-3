@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texstudio: 2.9.4 -> 2.11.0
-Date: Mon, 20 Jun 2016 14:50:19 +0000
-Message-ID: <16363.c227165132@nixpkgs.nixlore.dev>
-In-Reply-To: <16363@nixpkgs.nixlore.dev>
-References: <16363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GCC: darwin support
+Date: Mon, 20 Jun 2016 14:59:00 +0000
+Message-ID: <16355.c227167897@nixpkgs.nixlore.dev>
+In-Reply-To: <16355@nixpkgs.nixlore.dev>
+References: <16355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16363#issuecomment-227165132
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16355#issuecomment-227167897
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @Chaddai and @abbradar to be potential reviewers
+Maybe? Darwin is using clang right now so I didn't think there would need to be a mass rebuild. Is that being caused by changing the builder.sh? Perhaps we could add a patchelf stub for Darwin.
