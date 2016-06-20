@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wget: apply patch for cve-2016-4971 vulnerability
-Date: Mon, 20 Jun 2016 18:33:12 +0000
-Message-ID: <16368.c227229090@nixpkgs.nixlore.dev>
-In-Reply-To: <16368@nixpkgs.nixlore.dev>
-References: <16368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GHC: Split docs
+Date: Mon, 20 Jun 2016 18:41:55 +0000
+Message-ID: <16167.c227231515@nixpkgs.nixlore.dev>
+In-Reply-To: <16167@nixpkgs.nixlore.dev>
+References: <16167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16368#issuecomment-227229090
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16167#issuecomment-227231515
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @dezgeg, @pikajude and @bjornfor to be potential reviewers
+@peti I don't have any specific plans yet. Building a vm image with `master` to test now.
