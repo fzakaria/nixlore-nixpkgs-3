@@ -1,19 +1,20 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bcftools: init at 1.3.1
-Date: Tue, 21 Jun 2016 21:01:43 +0000
-Message-ID: <16379.c227570597@nixpkgs.nixlore.dev>
-In-Reply-To: <16379@nixpkgs.nixlore.dev>
-References: <16379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix python LTI
+Date: Tue, 21 Jun 2016 21:08:29 +0000
+Message-ID: <16407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16379#issuecomment-227570597
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16407
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't worry @nckx. I hope have some time before the weekend for:
-- Linking both to htslib 
-- ncurses library optional for samtools because it is only required by the 'tview' subcommand and my mistake by adding it to bcftools also.
+@FRidh, someone updated python.mock right before you merged #16086.
+Thanks for your careful reviews.
 
-Regards
+This fixes lti again, by pinning mock at version 1.0.1.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16407
+base-commit: 8491cdff1b9cfbec07415c4ff5f800c704af95d8
