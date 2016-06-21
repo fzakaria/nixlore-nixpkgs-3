@@ -1,62 +1,32 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Apache Spark complains about missing libaudit
-Date: Tue, 21 Jun 2016 18:04:43 +0000
-Message-ID: <16403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] timewarrior: 2016-03-29 -> 0.9.5.alpha
+Date: Tue, 21 Jun 2016 19:07:23 +0000
+Message-ID: <16404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16403
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16404
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-I am trying to install Nix version of Apache Spark on RHEL 6.5. The install completed without any issues but trying to run it in nix-shell produces the following errors
-
-```
-$ nix-shell -p spark
-
-[nix-shell:/home/avorobi]$ spark-shell
-ls: error while loading shared libraries: libaudit.so.1: cannot open shared object file: No such file or directory
-grepwc: : error while loading shared librarieserror while loading shared libraries: : libaudit.so.1libaudit.so.1: : cannot open shared object filecannot open shared object file: : No s
-uch file or directoryNo such file or directory
-```
-
-I tried adding a path to libaudit to LD_LIBRARY_PATH but then spark-shell just exits:
-
-```
-[nix-shell:/home/avorobi]$ export LD_LIBRARY_PATH=/nix/store/i4dqap4cihxirg2yw487hgcnm0ql65c4-audit-2.4.4/lib
-
-[nix-shell:/home/avorobi]$ spark-shell
-
-[nix-shell:/home/avorobi]$ 
-```
-### Steps to reproduce
-
-```
-nix-shell -p spark
-spark-shell
-export LD_LIBRARY_PATH=/nix/store/i4dqap4cihxirg2yw487hgcnm0ql65c4-audit-2.4.4/lib
-spark-shell
-```
-## Technical details
-
-System: 
-$ lsb_release -a
-LSB Version: :base-4.0-amd64:base-4.0-noarch:core-4.0-amd64:core-4.0-noarch:graphics-4.0-amd64:graphics-4.0-noarch:printing-4.0-amd64:printing-4.0-noarch
-Distributor ID: RedHatEnterpriseServer
-Description: Red Hat Enterprise Linux Server release 6.7 (Santiago)
-Release: 6.7
-Codename: Santiago
-
-Nix version:
-$ nix-env --version
-nix-env (Nix) 1.11.2
-
-Nixpkgs version: 
-$ nix-instantiate --eval '' -A lib.nixpkgsVersion
-"16.09pre83147.df89584"
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux (debian)
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16403
+
+Not sure whether the `installPhase` is overridden correctly. ... `nix-build` worked and executing the `result/bin/timew` worked, so I guess this is fine...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16404
+base-commit: 6a61621cb4e93ff50b5dac7dc8900acc55184ed1
