@@ -1,18 +1,15 @@
-From: "jml" <jml@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python `magic` module broken on Darwin
-Date: Tue, 21 Jun 2016 08:03:13 +0000
-Message-ID: <16361.c227368786@nixpkgs.nixlore.dev>
-In-Reply-To: <16361@nixpkgs.nixlore.dev>
-References: <16361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add a module for Emacs daemon
+Date: Tue, 21 Jun 2016 08:20:25 +0000
+Message-ID: <16356.c227372430@nixpkgs.nixlore.dev>
+In-Reply-To: <16356@nixpkgs.nixlore.dev>
+References: <16356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16361#issuecomment-227368786
-X-GitHub-Login: jml
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16356#issuecomment-227372430
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ ls /nix/store/zya4z254w26sss2wdajbagjb6aw7g364-file-5.25/lib/
-libmagic.1.dylib  libmagic.dylib  libmagic.la
-```
+In the nixos test attached to this PR, the `waitForWindow` at the end seems ok but the screenshot is always black. Can somebody help me please?
