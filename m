@@ -1,19 +1,25 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] texlive: 2015 -> 2016
-Date: Tue, 21 Jun 2016 10:49:10 +0000
-Message-ID: <16391.c227405183@nixpkgs.nixlore.dev>
-In-Reply-To: <16391@nixpkgs.nixlore.dev>
-References: <16391@nixpkgs.nixlore.dev>
+Subject: pandoc-crossref fails because of missing dependency: template-haskell >=2.4 && <2.11
+Date: Tue, 21 Jun 2016 10:55:57 +0000
+Message-ID: <16393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16391#issuecomment-227405183
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16393
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: attribute ‘rotating’ missing, at /home/joko/playground/nixpkgs/pkgs/tools/typesetting/tex/dblatex/default.nix:4:26
-```
+## Issue description
 
-CTAN reports that "The pack­age is now part of the la­tex-graph­ics bun­dle" (Source: https://www.ctan.org/pkg/rotating?lang=en), is it ok to change this dependency ("rotating") with "graphics"?
+On lastest unstable channel, pandoc-crossref fails because of missing dependency: template-haskell >=2.4 && <2.11
+### Steps to reproduce
+
+nix-shell -p haskellPackages.pandoc-crossref
+## Technical details
+- System: 16.09pre85639.453086a (Flounder)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: "16.09pre85639.453086a"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16393
