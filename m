@@ -1,17 +1,33 @@
-From: "rbvermaa" <rbvermaa@users.noreply.github.com>
+From: "severen" <severen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aws help does not work. missing groff dependency
-Date: Tue, 21 Jun 2016 10:40:34 +0000
-Message-ID: <16390.c227403630@nixpkgs.nixlore.dev>
-In-Reply-To: <16390@nixpkgs.nixlore.dev>
-References: <16390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] adapta-gtk-theme: 3.21.2 -> 3.21.3.1
+Date: Tue, 21 Jun 2016 10:41:21 +0000
+Message-ID: <16392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16390#issuecomment-227403630
-X-GitHub-Login: rbvermaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16392
+X-GitHub-Login: severen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@moretea I can't reproduce this issue. Are you sure you just don't have a very old awscli (e.g. from pre nixpkgs 15.09) in your user profile or something?
+###### Motivation for this change
 
-I tried on both nixpkgs master and 16.03.
+New release of package.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X (N/A)
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16392
+base-commit: bc08bef615261dff66ddc0384398fd8565c778cf
