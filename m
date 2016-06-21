@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libmicrohttpd: 0.9.44 -> 0.9.50
-Date: Tue, 21 Jun 2016 09:00:00 +0000
-Message-ID: <16385.c227381432@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jun 2016 09:03:25 +0000
+Message-ID: <16385.c227382210@nixpkgs.nixlore.dev>
 In-Reply-To: <16385@nixpkgs.nixlore.dev>
 References: <16385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16385#issuecomment-227381432
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16385#issuecomment-227382210
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rebuild is rather large due to systemd depending on it.
+@vcunat What is the NixOS policy for components such as these? Should we wait for a major release instead of the patch updates to avoid mass rebuilds?
