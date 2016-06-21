@@ -1,15 +1,17 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screen: 4.3.1 -> 4.4.0
-Date: Tue, 21 Jun 2016 05:51:01 +0000
-Message-ID: <16378.c227346915@nixpkgs.nixlore.dev>
-In-Reply-To: <16378@nixpkgs.nixlore.dev>
-References: <16378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Remove misc dead code
+Date: Tue, 21 Jun 2016 06:56:16 +0000
+Message-ID: <16382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16378#issuecomment-227346915
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16382
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+"Tested" by grepping for dead identifiers or files :).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16382
+base-commit: 9c5588e99f269a889739434c33421182e867b282
