@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coturn: init at 4.5.0.3
-Date: Tue, 21 Jun 2016 10:59:29 +0000
-Message-ID: <16284.merged.1466506769@nixpkgs.nixlore.dev>
-In-Reply-To: <16284@nixpkgs.nixlore.dev>
-References: <16284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] texlive: 2015 -> 2016
+Date: Tue, 21 Jun 2016 11:02:18 +0000
+Message-ID: <16391.c227407725@nixpkgs.nixlore.dev>
+In-Reply-To: <16391@nixpkgs.nixlore.dev>
+References: <16391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16284
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16391#issuecomment-227407725
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e47786c0ea383a7e0bd0d3e166d575152cd4a0c.
+Thanks, dblatex fixed up. That hash error was likely due to some transient network error, if it disappeared (or some mirrors serve a newer version of that file already).
