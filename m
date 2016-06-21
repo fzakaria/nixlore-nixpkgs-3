@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] filezilla: 3.17.0.1 -> 3.18.0
-Date: Mon, 20 Jun 2016 23:27:36 +0000
-Message-ID: <16372.merged.1466465256@nixpkgs.nixlore.dev>
-In-Reply-To: <16372@nixpkgs.nixlore.dev>
-References: <16372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] factorio: Bump to 0.12.35
+Date: Tue, 21 Jun 2016 00:00:52 +0000
+Message-ID: <16369.merged.1466467252@nixpkgs.nixlore.dev>
+In-Reply-To: <16369@nixpkgs.nixlore.dev>
+References: <16369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16372
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16369
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5844bc63df73cd6119562ae19d6e4484da8f9a9f.
+Merged into master as b07051ce6c3ba3039c89b6755da279002b0c3ace.
