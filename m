@@ -1,31 +1,33 @@
-From: "khoi-nguyen" <khoi-nguyen@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Systemd v230 kills user processes
-Date: Tue, 21 Jun 2016 12:25:03 +0000
-Message-ID: <16395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trojita: init at 0.7
+Date: Tue, 21 Jun 2016 12:25:57 +0000
+Message-ID: <16396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16395
-X-GitHub-Login: khoi-nguyen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16396
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-The new systemd sets `KillUserProcesses` to `yes` by default, breaking applications like tmux and screen. It also breaks mosh.
-
-I can open a pull request if you want.
-### Steps to reproduce
-- Ssh into a NixOS machine with systemd v230;
-- Open a screen/tmux session;
-- Detach from the session and disconnect from ssh;
-- Reconnect to the machine via SSH;
-
-The tmux session should be gone.
-## Technical details
-- System: 16.09pre85572.20a8349 (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: "16.09pre85572.20a8349"
+A Qt mail client. 
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16395
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16396
+base-commit: 0a8e613cea27d4a32ea43e73c2b5bf0ebcb54211
