@@ -1,27 +1,15 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "moretea" <moretea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] texlive: 2015 -> 2016
-Date: Tue, 21 Jun 2016 11:08:16 +0000
-Message-ID: <16391.c227408872@nixpkgs.nixlore.dev>
-In-Reply-To: <16391@nixpkgs.nixlore.dev>
-References: <16391@nixpkgs.nixlore.dev>
+Subject: Re: aws help does not work. missing groff dependency
+Date: Tue, 21 Jun 2016 11:08:25 +0000
+Message-ID: <16390.c227408901@nixpkgs.nixlore.dev>
+In-Reply-To: <16390@nixpkgs.nixlore.dev>
+References: <16390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16391#issuecomment-227408872
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16390#issuecomment-227408901
+X-GitHub-Login: moretea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok, I'm missing xelatex (and xetex apparently). pdflatex is here, but my work is too dependent to the former.
-
-My relevant systemPackages are the following:
-
-```
-    (texlive.combine {
-     inherit (texlive) scheme-basic collection-bibtexextra collection-binextra
-     collection-fontsrecommended collection-genericextra
-     collection-genericrecommended collection-langgreek collection-latex
-     collection-latexextra collection-latexrecommended collection-metapost
-     collection-publishers collection-science collection-xetex xindy glossaries;
-    })
-```
+Ah yes, you're right. I should move to 100% user declarative environments some day. One step at a time to pure functional declarative nirvana :smile:
