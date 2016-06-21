@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice tests segfault on x86_64
-Date: Mon, 20 Jun 2016 22:49:13 +0000
-Message-ID: <15825.c227293216@nixpkgs.nixlore.dev>
-In-Reply-To: <15825@nixpkgs.nixlore.dev>
-References: <15825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: package "mfirstuc"
+Date: Tue, 21 Jun 2016 10:28:17 +0000
+Message-ID: <15829.c227401262@nixpkgs.nixlore.dev>
+In-Reply-To: <15829@nixpkgs.nixlore.dev>
+References: <15829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15825#issuecomment-227293216
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15829#issuecomment-227401262
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmmm the i686 build of `still` failed… http://hydra.nixos.org/build/36948212/nixlog/1/tail-reload
+See https://github.com/NixOS/nixpkgs/pull/16391
