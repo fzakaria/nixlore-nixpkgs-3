@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: install go binary to pwd/bin, then copy to out/bin
-Date: Tue, 21 Jun 2016 08:48:01 +0000
-Message-ID: <16388.c227378674@nixpkgs.nixlore.dev>
-In-Reply-To: <16388@nixpkgs.nixlore.dev>
-References: <16388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add a module for Emacs daemon
+Date: Tue, 21 Jun 2016 08:57:47 +0000
+Message-ID: <16356.c227380913@nixpkgs.nixlore.dev>
+In-Reply-To: <16356@nixpkgs.nixlore.dev>
+References: <16356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16388#issuecomment-227378674
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16356#issuecomment-227380913
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @brendanlong, @lethalman and @nathan7 to be potential reviewers
+@rvl thank you very much for your proposal, I merged it. I only slightly changed it to take care of https://github.com/rvl/nixpkgs/commit/b9cf774a7f5bf45a927cb61133d21fbb4110075d#commitcomment-17946739. My only problem with this patch is that if `defaultEditor` is set to `false`, `EDITOR` is set to the empty string instead of being untouched.
