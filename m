@@ -1,31 +1,31 @@
-From: "sheenobu" <sheenobu@users.noreply.github.com>
+From: "Sheena Artrip" <sheena.artrip@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] logstash: fix examples in service file
-Date: Tue, 21 Jun 2016 01:22:24 +0000
-Message-ID: <16381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] logstash: fix examples in service file
+Date: Tue, 21 Jun 2016 01:22:25 +0000
+Message-ID: <16381.patch.e5fc302b1a0e@nixpkgs.nixlore.dev>
+In-Reply-To: <16381@nixpkgs.nixlore.dev>
+References: <16381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16381/commits/e5fc302b1a0e4bdb7d39cdbfaa8bb2533610c355
 X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/logging/logstash.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16381
-base-commit: de0264ce1758245a19a56c06c088a9da42fc99e2
+diff --git a/nixos/modules/services/logging/logstash.nix b/nixos/modules/services/logging/logstash.nix
+index e019e6c3f237..2c3016d27df8 100644
+--- a/nixos/modules/services/logging/logstash.nix
++++ b/nixos/modules/services/logging/logstash.nix
+@@ -105,7 +105,7 @@ in
+             prune {
+               whitelist_names => [
+                 "type", "@timestamp", "@version",
+-                "MESSAGE", "PRIORITY", "SYSLOG_FACILITY",
++                "MESSAGE", "PRIORITY", "SYSLOG_FACILITY"
+               ]
+             }
+           }
