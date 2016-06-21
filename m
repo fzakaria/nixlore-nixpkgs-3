@@ -1,19 +1,28 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "fmu" <fmu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bcftools: init at 1.3.1
-Date: Tue, 21 Jun 2016 13:48:33 +0000
-Message-ID: <16379.c227445028@nixpkgs.nixlore.dev>
-In-Reply-To: <16379@nixpkgs.nixlore.dev>
-References: <16379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elixir: 1.2.8 -> 1.3
+Date: Tue, 21 Jun 2016 14:30:35 +0000
+Message-ID: <16397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16379#issuecomment-227445028
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16397
+X-GitHub-Login: fmu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> HTSlib also should to be added for providing by itself bgzip, htsfile, and tabix utilities? And if the answer is yes, both samtools and bcftools linked to it?
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [X] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-So `{sam,bcf}tools` currently build against a bundled copy of `htslib`? In that case, it would indeed be much nicer to to package `htslib` separately and use the `--with-htslib` to build the *tools against that instead of the bundled cruft.
-
-One last detail: when adding multiple commits like this, try to keep everything working in between. As it is now, you first add a package referencing `maintainers.mimadrid`, but that variable is only added in the next commit. Evaluation in between the two commits is broken, making e.g. `git bisect` more difficult.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16397
+base-commit: bc6b93511f21f9943b1c9a9b872717d507ab9070
