@@ -1,49 +1,33 @@
-From: "Guillaume Maudoux" <layus.on@gmail.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python-lti: pin mock dependency at 1.0.1
-Date: Tue, 21 Jun 2016 21:08:30 +0000
-Message-ID: <16407.patch.3b4a4428cae6@nixpkgs.nixlore.dev>
-In-Reply-To: <16407@nixpkgs.nixlore.dev>
-References: <16407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unbound: 1.5.8 -> 1.5.9
+Date: Tue, 21 Jun 2016 21:25:39 +0000
+Message-ID: <16408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16407/commits/3b4a4428cae65c2c8a923a156d8a10c6693f61e7
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16408
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e0669abd2186..2d61728a551b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6965,7 +6965,16 @@ in modules // {
-     };
-   };
- 
--  lti = let self' = (self.override {self = self';}) // {pytest = self.pytest_27;};
-+  lti = let
-+    self' = (self.override {self = self';}) // {pytest = self.pytest_27;};
-+    mock_1_0_1 = self'.mock.overrideDerivation (_: rec {
-+      name = "mock-1.0.1";
-+      propagatedBuildInputs = null;
-+      src = pkgs.fetchurl {
-+        url = "http://pypi.python.org/packages/source/m/mock/${name}.tar.gz";
-+        sha256 = "0kzlsbki6q0awf89rc287f3aj8x431lrajf160a70z0ikhnxsfdq";
-+      };
-+    });
-   in buildPythonPackage rec {
-     version = "0.4.1";
-     name = "PyLTI-${version}";
-@@ -6975,7 +6984,7 @@ in modules // {
-     propagatedBuildInputs = with self; [ httplib2 oauth oauth2 semantic-version ];
-     buildInputs = with self'; [
-       flask httpretty oauthlib pyflakes pytest pytestcache pytestcov covCore
--      pytestflakes pytestpep8 sphinx mock
-+      pytestflakes pytestpep8 sphinx mock_1_0_1
-     ];
- 
-     src = pkgs.fetchurl {
+Update to latest upstream version. 
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16408
+base-commit: 8491cdff1b9cfbec07415c4ff5f800c704af95d8
