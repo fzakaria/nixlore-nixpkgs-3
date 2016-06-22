@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome-desktop: fix adding printers with GNOME Control Center
-Date: Wed, 22 Jun 2016 10:22:14 +0000
-Message-ID: <16420.c227703587@nixpkgs.nixlore.dev>
-In-Reply-To: <16420@nixpkgs.nixlore.dev>
-References: <16420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] NetworkManager & plugins: upgrade to 1.2
+Date: Wed, 22 Jun 2016 11:55:53 +0000
+Message-ID: <16412.c227721289@nixpkgs.nixlore.dev>
+In-Reply-To: <16412@nixpkgs.nixlore.dev>
+References: <16412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16420#issuecomment-227703587
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16412#issuecomment-227721289
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works good too :-D
+cc @lethalman due to strong gnome dependency
