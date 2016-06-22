@@ -1,15 +1,30 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-tour: init at 0.0.1 - touf of nix for offline use
-Date: Tue, 21 Jun 2016 23:47:16 +0000
-Message-ID: <16288.merged.1466552836@nixpkgs.nixlore.dev>
-In-Reply-To: <16288@nixpkgs.nixlore.dev>
-References: <16288@nixpkgs.nixlore.dev>
+Subject: libav-11.7 fails to build on nixos-unstable
+Date: Wed, 22 Jun 2016 00:14:31 +0000
+Message-ID: <16411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16288
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16411
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe04ea79ddc33a612181050c1fb69c6f928b2f6c.
+## Issue description
+
+`nixos-rebuild switch` fails for me because libav 11.7, which I have in `environment.systemPackages`, fails to build.
+
+If I remove libav from `environment.systemPackages`, `nixos-rebuild switch` completes without error.
+### Steps to reproduce
+
+To reproduce libav's build failure:
+```
+$ nix-build '<nixpkgs>' -A libav
+```
+## Technical details
+- System: NixOS `16.09pre85639.453086a (Flounder)`
+- Nix version: `nix-env (Nix) 1.11.2`
+- Nixpkgs version: `"16.09pre85639.453086a"`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16411
