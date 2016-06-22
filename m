@@ -1,27 +1,33 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "mirrexagon" <mirrexagon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add a module for Emacs daemon
-Date: Wed, 22 Jun 2016 04:51:54 +0000
-Message-ID: <16356.c227642731@nixpkgs.nixlore.dev>
-In-Reply-To: <16356@nixpkgs.nixlore.dev>
-References: <16356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] textadept: 8.2 -> 8.7
+Date: Wed, 22 Jun 2016 05:26:39 +0000
+Message-ID: <16413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16356#issuecomment-227642731
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16413
+X-GitHub-Login: mirrexagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rvl do you have an idea how to make `systemctl --user daemon-reload` work for root? The current script fails with this output:
+###### Motivation for this change
 
-```
-machine: running command: systemctl --no-pager show 'multi-user.target'
-machine: exit status 0
-machine: must succeed: systemctl --user daemon-reload
-machine# Failed to connect to bus: No such file or directory
-machine: exit status 1
-machine: output: 
-error: command `systemctl --user daemon-reload' did not succeed (exit code 1)
-command `systemctl --user daemon-reload' did not succeed (exit code 1)
-cleaning up
-```
+Update to latest upstream.
+
+In doing so, I've quite heavily refactored the expression, to try and improve readability, and to make future updates easier - I've laid out the dependencies in a similar way to Textadept's Makefile, so it should be easier to copy updated dependencies from there when updating.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16413
+base-commit: 271443daa1edc05576d4844711c9f8a8e93b6ece
