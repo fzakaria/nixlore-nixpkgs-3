@@ -1,15 +1,33 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "bbarker" <bbarker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pianobar: 2015.11.22 -> 2016.06.02
-Date: Wed, 22 Jun 2016 16:35:04 +0000
-Message-ID: <16418.merged.1466613304@nixpkgs.nixlore.dev>
-In-Reply-To: <16418@nixpkgs.nixlore.dev>
-References: <16418@nixpkgs.nixlore.dev>
+Subject: Docker service is absent from nixpkgs?
+Date: Wed, 22 Jun 2016 16:38:15 +0000
+Message-ID: <16427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16418
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16427
+X-GitHub-Login: bbarker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9412ca345c992ed261e4fe1bbfc7bd2d6eab6c6.
+## Issue description
+
+There doesn't appear to be a docker unit (.service file) installed in NixOS.
+### Steps to reproduce
+```
+ sudo systemctl list-units
+```
+Observer the lack of 'docker'
+## Technical details
+- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+
+  16.03.948.a96c308 (Emu)
+- Nix version: (run `nix-env --version`)
+
+  nix-env (Nix) 1.11.2
+- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+
+  "16.03.948.a96c308"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16427
