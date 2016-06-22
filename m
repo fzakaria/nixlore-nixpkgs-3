@@ -1,23 +1,33 @@
-From: "Pitometsu" <Pitometsu@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Additional binary caches for unusual flags
-Date: Wed, 22 Jun 2016 18:11:19 +0000
-Message-ID: <16190.c227829929@nixpkgs.nixlore.dev>
-In-Reply-To: <16190@nixpkgs.nixlore.dev>
-References: <16190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 0.16.0 -> 0.16.1
+Date: Wed, 22 Jun 2016 18:29:37 +0000
+Message-ID: <16430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16190#issuecomment-227829929
-X-GitHub-Login: Pitometsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16430
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> of such options can be generated and discovered easier
+###### Motivation for this change
 
-It would be great!
+New bugfix release. Adding myself as a maintainer while I'm at it.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> it would require me to wait longer when upgrading packages.
+---
 
-Yeah. It's a main disadvantage: just few custom options and you forced to wait a lot till the whole system will build from sources. Currently there progress with qt5, as I know (ability set qtGtkStyle for qt5 applications without recompilation).
-
-Not sure how, but this somehow done in binary-based distributions (each flag implemented by little separate package).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16430
+base-commit: 152c72c022523b0a63a1e65ee50e1ac298e3ab18
