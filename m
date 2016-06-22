@@ -1,30 +1,26 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "iketiunn" <iketiunn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libav-11.7 fails to build on nixos-unstable
-Date: Wed, 22 Jun 2016 00:14:31 +0000
-Message-ID: <16411@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox appliance doesn't start graphic environment
+Date: Wed, 22 Jun 2016 01:35:28 +0000
+Message-ID: <16321.c227620047@nixpkgs.nixlore.dev>
+In-Reply-To: <16321@nixpkgs.nixlore.dev>
+References: <16321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16411
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16321#issuecomment-227620047
+X-GitHub-Login: iketiunn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Confirmed that, I install nixos as guest os on windows7 virtualbox5.0.22.
 
-`nixos-rebuild switch` fails for me because libav 11.7, which I have in `environment.systemPackages`, fails to build.
+When I upgrade to `16.03.931.2f1174b`, X11 is failed.
+but rollback to `16.03.902.a24903b`, it's fine again, some package might break.
 
-If I remove libav from `environment.systemPackages`, `nixos-rebuild switch` completes without error.
-### Steps to reproduce
+nix-channel information：
 
-To reproduce libav's build failure:
 ```
-$ nix-build '<nixpkgs>' -A libav
+~ $ sudo nix-channel --list
+nixos https://nixos.org/channels/nixos-16.03
+nixpkgs http://nixos.org/channels/nixpkgs-unstable
 ```
-## Technical details
-- System: NixOS `16.09pre85639.453086a (Flounder)`
-- Nix version: `nix-env (Nix) 1.11.2`
-- Nixpkgs version: `"16.09pre85639.453086a"`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16411
