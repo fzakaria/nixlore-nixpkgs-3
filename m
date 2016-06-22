@@ -1,15 +1,33 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "christopher-l" <christopher-l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker service is absent from nixpkgs?
-Date: Wed, 22 Jun 2016 16:55:06 +0000
-Message-ID: <16427.c227807235@nixpkgs.nixlore.dev>
-In-Reply-To: <16427@nixpkgs.nixlore.dev>
-References: <16427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify: 1.0.28.89 -> 1.0.32.94
+Date: Wed, 22 Jun 2016 17:02:47 +0000
+Message-ID: <16429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16427#issuecomment-227807235
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16429
+X-GitHub-Login: christopher-l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you enable the docker service module?
+###### Motivation for this change
+
+This version seems to be working again, as opposed to the one before.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@edolstra @ftrvxmtrx @sheenobu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16429
+base-commit: c9412ca345c992ed261e4fe1bbfc7bd2d6eab6c6
