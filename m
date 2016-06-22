@@ -1,27 +1,17 @@
-From: "spencerjanssen" <spencerjanssen@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Wrong shell in /etc/passwd for isNormalUser = false
-Date: Wed, 22 Jun 2016 16:43:00 +0000
-Message-ID: <16428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] texlive: 2015 -> 2016
+Date: Wed, 22 Jun 2016 16:43:35 +0000
+Message-ID: <16391.c227804026@nixpkgs.nixlore.dev>
+In-Reply-To: <16391@nixpkgs.nixlore.dev>
+References: <16391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16428
-X-GitHub-Login: spencerjanssen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16391#issuecomment-227804026
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+@vcunat: I see that they use SVN internally, can  fetchsvn give us more stable result? Or may be special downloader for TL stuff, derived from tlmgr?
 
-Users with `isNormalUser = false` have the shell `/nix/store/6xfli9pns0cjwb1fi8kh21fd33jbrwq4-shadow-4.2.1` but should have something like `/run/current-system/sw/bin/nologin`.  One result of this issue is that these users can't create forward-only SSH sessions.
-### Steps to reproduce
-
-`grep shadow /etc/passwd`
-## Technical details
-
-clever on #nixos found commit 31c158ad453547993095b9425a60697738fdac5d which introduced the issue.
-- System: `16.09.git.453086a (Flounder)`
-- Nix version: `nix-env (Nix) 1.11.2`
-- Nixpkgs version: 453086a15fc0db0c2bc17d98350b0632551cb0fe
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16428
+Another option is returning back to big tarball based snapshots, but use them as unpacked/fixed-output, and populate with symlinks.
