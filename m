@@ -1,33 +1,27 @@
-From: "bbarker" <bbarker@users.noreply.github.com>
+From: "spencerjanssen" <spencerjanssen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Docker service is absent from nixpkgs?
-Date: Wed, 22 Jun 2016 16:38:15 +0000
-Message-ID: <16427@nixpkgs.nixlore.dev>
+Subject: Wrong shell in /etc/passwd for isNormalUser = false
+Date: Wed, 22 Jun 2016 16:43:00 +0000
+Message-ID: <16428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16427
-X-GitHub-Login: bbarker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16428
+X-GitHub-Login: spencerjanssen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-There doesn't appear to be a docker unit (.service file) installed in NixOS.
+Users with `isNormalUser = false` have the shell `/nix/store/6xfli9pns0cjwb1fi8kh21fd33jbrwq4-shadow-4.2.1` but should have something like `/run/current-system/sw/bin/nologin`.  One result of this issue is that these users can't create forward-only SSH sessions.
 ### Steps to reproduce
-```
- sudo systemctl list-units
-```
-Observer the lack of 'docker'
+
+`grep shadow /etc/passwd`
 ## Technical details
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
 
-  16.03.948.a96c308 (Emu)
-- Nix version: (run `nix-env --version`)
-
-  nix-env (Nix) 1.11.2
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-
-  "16.03.948.a96c308"
+clever on #nixos found commit 31c158ad453547993095b9425a60697738fdac5d which introduced the issue.
+- System: `16.09.git.453086a (Flounder)`
+- Nix version: `nix-env (Nix) 1.11.2`
+- Nixpkgs version: 453086a15fc0db0c2bc17d98350b0632551cb0fe
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16427
+GitHub: https://github.com/NixOS/nixpkgs/issues/16428
