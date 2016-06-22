@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: add meta.platforms
-Date: Wed, 22 Jun 2016 19:00:40 +0000
-Message-ID: <16417.c227844278@nixpkgs.nixlore.dev>
-In-Reply-To: <16417@nixpkgs.nixlore.dev>
-References: <16417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify: 1.0.28.89 -> 1.0.32.94
+Date: Wed, 22 Jun 2016 19:06:45 +0000
+Message-ID: <16429.c227845880@nixpkgs.nixlore.dev>
+In-Reply-To: <16429@nixpkgs.nixlore.dev>
+References: <16429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16417#issuecomment-227844278
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16429#issuecomment-227845880
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also added on the 16.04 branch as d5c61f3e15a943babb083214bb34304834f721aa
+Hehe, it's not the first time I've seen someone use the "Ubuntu" version number instead of NixOS' (I've done it myself too). I think we should just sync up with Ubuntu on future releases ;-)
