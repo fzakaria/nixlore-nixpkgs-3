@@ -1,17 +1,31 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: 18.3 -> 18.3.4
-Date: Thu, 23 Jun 2016 02:22:37 +0000
-Message-ID: <16244.c227932687@nixpkgs.nixlore.dev>
-In-Reply-To: <16244@nixpkgs.nixlore.dev>
-References: <16244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jimtcl: 0.75 -> 0.76
+Date: Thu, 23 Jun 2016 02:56:15 +0000
+Message-ID: <16440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16244#issuecomment-227932687
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16440
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, one thing would be nice to change after all -- we try to avoid putting patches directly into Nixpkgs unless there's no stable URL for them at all. Try using `fetchpatch` and e.g. https://github.com/erlang/otp/pull/1023/commits/98b8650d22e94a5ff839170833f691294f6276d0.patch (append `.patch` to the commit link).
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-EDIT: fixed example: https://github.com/erlang/otp/commit/98b8650d22e94a5ff839170833f691294f6276d0.patch
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16440
+base-commit: 0167eef92e4365835ff8382f8f72eacc0f1b3b39
