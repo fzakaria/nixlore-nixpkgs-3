@@ -1,53 +1,46 @@
 From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libgcrypt: 1.7.0 -> 1.7.1
-Date: Thu, 23 Jun 2016 07:28:21 +0000
-Message-ID: <16446.patch.ec91698ace81@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libgpg-error: 1.21 -> 1.23
+Date: Thu, 23 Jun 2016 07:28:22 +0000
+Message-ID: <16446.patch.1ad68e58df9b@nixpkgs.nixlore.dev>
 In-Reply-To: <16446@nixpkgs.nixlore.dev>
 References: <16446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16446/commits/ec91698ace81dea98bdb210de3fc38ac999c6cf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16446/commits/1ad68e58df9b398640fe6e754247e0d437c01dc0
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libgcrypt/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/libgpg-error/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
-index dd57e74e1566..7a62011ddb4b 100644
---- a/pkgs/development/libraries/libgcrypt/default.nix
-+++ b/pkgs/development/libraries/libgcrypt/default.nix
-@@ -4,11 +4,11 @@ assert enableCapabilities -> stdenv.isLinux;
+diff --git a/pkgs/development/libraries/libgpg-error/default.nix b/pkgs/development/libraries/libgpg-error/default.nix
+index 9c4f3705b3ed..c15dcc4993df 100644
+--- a/pkgs/development/libraries/libgpg-error/default.nix
++++ b/pkgs/development/libraries/libgpg-error/default.nix
+@@ -1,11 +1,12 @@
+ { stdenv, fetchurl, gettext }:
  
  stdenv.mkDerivation rec {
-   name = "libgcrypt-${version}";
--  version = "1.7.0";
-+  version = "1.7.1";
+-  name = "libgpg-error-1.21";
++  name = "libgpg-error-${version}";
++  version = "1.23";
  
    src = fetchurl {
-     url = "mirror://gnupg/libgcrypt/${name}.tar.bz2";
--    sha256 = "14pspxwrqcgfklw3dgmywbxqwdzcym7fznfrqh9rk4vl8jkpxrmh";
-+    sha256 = "15bsdpihb8xvr2a6sh0ikzw9wdw3gdi4pl1vpr6wc48npzy9q3a5";
+     url = "mirror://gnupg/libgpg-error/${name}.tar.bz2";
+-    sha256 = "0kdq2cbnk84fr4jqcv689rlxpbyl6bda2cn6y3ll19v3mlydpnxp";
++    sha256 = "1alyjd6671drj92m0qi9943rfmf1sjjbzvmz97v4hh4cp5jpy33z";
    };
  
-   outputs = [ "dev" "out" "info" ];
-@@ -35,12 +35,12 @@ stdenv.mkDerivation rec {
+   postPatch = "sed '/BUILD_TIMESTAMP=/s/=.*/=1970-01-01T00:01+0000/' -i ./configure";
+@@ -41,7 +42,7 @@ stdenv.mkDerivation rec {
  
-   doCheck = true;
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = https://www.gnu.org/software/libgcrypt/;
-     description = "General-pupose cryptographic library";
--    license = lib.licenses.lgpl2Plus;
--    platforms = lib.platforms.all;
--    maintainers = [ lib.maintainers.wkennington ];
-+    license = licenses.lgpl2Plus;
-+    platforms = platforms.all;
-+    maintainers = [ maintainers.wkennington maintainers.vrthra ];
-     repositories.git = git://git.gnupg.org/libgcrypt.git;
+     license = licenses.lgpl2Plus;
+     platforms = platforms.all;
+-    maintainers = [ maintainers.fuuzetsu ];
++    maintainers = [ maintainers.fuuzetsu maintainers.vrthra ];
    };
  }
+ 
