@@ -1,23 +1,26 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "lo1tuma" <lo1tuma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add a module for Emacs daemon
-Date: Thu, 23 Jun 2016 09:15:57 +0000
-Message-ID: <16356.c227993975@nixpkgs.nixlore.dev>
-In-Reply-To: <16356@nixpkgs.nixlore.dev>
-References: <16356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sauce-connect: 4.3.14 -> 4.3.16
+Date: Thu, 23 Jun 2016 09:39:18 +0000
+Message-ID: <16449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16356#issuecomment-227993975
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16449
+X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > [...] and the --login part would be optional and configurable with some boolean.
-> 
-> what is exactly the impact of this option and how would users configure environment variables?
+###### Motivation for this change
+- Release notes [4.3.15](https://wiki.saucelabs.com/display/DOCS/2016/05/18/Sauce+Connect+4.3.15)
+- Release notes [4.3.16](https://wiki.saucelabs.com/display/DOCS/2016/05/27/Sauce+Connect+4.3.16)
 
-@rvl, @DamienCassou, true, it might be a power-user case… but I dunno.
+The latest version of sauceconnect contains several bug fixes and improvements regarding HTTP proxy.
+###### Things done
+- Built on platform(s)
+  - [x] OS X
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I’m using my dotfiles on several different systems (non-NixOS, but I like NixOS the most, obviously :heart_eyes_cat:). It is a common practice to set your “login” env vars (i.e. ones that _every_ application you’re running as your user sees) in your `~/.profile`.
-
-That’s why I think Emacs being one the most important applications used by a user, should also read `~/.profile` automatically. And that’s easily achievable with `$SHELL --login -c 'exec emacs'`, if you’re not starting it from a user session that has already read `~/.profile`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16449
+base-commit: b3bcb59bd5fddc3c0f74bbe120de561bbea29878
