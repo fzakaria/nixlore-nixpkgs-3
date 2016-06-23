@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add in PackageKit
-Date: Thu, 23 Jun 2016 01:32:23 +0000
-Message-ID: <15848.c227926003@nixpkgs.nixlore.dev>
-In-Reply-To: <15848@nixpkgs.nixlore.dev>
-References: <15848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive-bin: remove detecting of local directory from mktex*
+Date: Thu, 23 Jun 2016 03:48:27 +0000
+Message-ID: <15874.merged.1466653707@nixpkgs.nixlore.dev>
+In-Reply-To: <15874@nixpkgs.nixlore.dev>
+References: <15874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15848#issuecomment-227926003
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15874
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis errors are saying "no space left on device". But, it's still building find on my Linux box.
+Merged into master as 25ae14aa38ad4e5e715e487981f302a4fcb082b5.
