@@ -1,18 +1,17 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Automatically link OS X applications to ~/Applications
-Date: Thu, 23 Jun 2016 13:48:30 +0000
-Message-ID: <16455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv baseHash
+Date: Thu, 23 Jun 2016 13:51:13 +0000
+Message-ID: <16452.c228056279@nixpkgs.nixlore.dev>
+In-Reply-To: <16452@nixpkgs.nixlore.dev>
+References: <16452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16455
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16452#issuecomment-228056279
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, when installing macOS GUI applications like iTerm2 or Sequel Pro, you always have to manually symlink the applications from `~/.nix-profile/Applications` to `~/Applications`. This is bad user experience. E.g. homebrew cask can automatically do this for me.
+This function is a misnomer. `baseHash` implies it returns the hash, but it rather returns the name.
 
-Maybe we can find a way to do this automatically if the host OS is macOS. Let me know what you think about this idea :)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16455
+The equivalent Nix C++ function is called `storePathToName` BTW.
