@@ -1,23 +1,41 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add a module for Emacs daemon
-Date: Thu, 23 Jun 2016 12:56:46 +0000
-Message-ID: <16356.c228041302@nixpkgs.nixlore.dev>
-In-Reply-To: <16356@nixpkgs.nixlore.dev>
-References: <16356@nixpkgs.nixlore.dev>
+Subject: imagemagick cannot convert from pdf to png
+Date: Thu, 23 Jun 2016 13:23:55 +0000
+Message-ID: <16454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16356#issuecomment-228041302
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16454
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> and the --login part would be optional and configurable with some boolean
+## Issue description
 
-I'm not against adding a boolean for that, it doesn't cost much. @michalrus Could you please send me a patch? (that way _you_ have to explain the purpose of the boolean :-)).
+With `imagemagick` installed in the NixOS unstable, convertion from PDF to PNG (or other image formats) fails because `gs` cannot be found:
+```
+$ convert /tmp/a.pdf /tmp/b.png
+convert: no images defined `/tmp/b.png' @ error/convert.c/ConvertImageCommand/3252.
 
-> wondering if the `enabled` option should be split into something like `installed` and `enabled`.
+$ locate -r bin/gs$
+/nix/store/45iygd09ig723zczx4ys0mxr03sgfg4i-ghostscript-9.18/bin/gs
+/nix/store/c0q1dq2ahhsig95a9c5gwis29rzwmzg3-cups-progs/bin/gs
 
-I love this solution. Thanks
+$ export PATH=/nix/store/45iygd09ig723zczx4ys0mxr03sgfg4i-ghostscript-9.18/bin:$PATH
 
-Someone on IRC mentioned yesterday that systemctl support for user services was far from great and he recommended using XDG autostart instead (https://github.com/ttuegel/nixos-config/blob/master/programs/emacs.nix). Do you have an opinion about that?
+$ convert /tmp/a.pdf /tmp/b.png
+
+$ ls /tmp/b.png
+/tmp/b.png
+```
+Probably `imagemagick` needs a propagated runtime dependency on `ghostscript`.
+## Technical details
+- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+  `16.09pre85639.453086a (Flounder)`
+- Nix version: (run `nix-env --version`)
+  `nix-env (Nix) 1.11.2`
+- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+  `"16.09pre85639.453086a"`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16454
