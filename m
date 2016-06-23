@@ -1,38 +1,33 @@
-From: "Alexander Ried" <ried@mytum.de>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] network-manager-applet: remove unused dbus_glib dependency
-Date: Thu, 23 Jun 2016 21:20:11 +0000
-Message-ID: <16467.patch.a6a11b385217@nixpkgs.nixlore.dev>
-In-Reply-To: <16467@nixpkgs.nixlore.dev>
-References: <16467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtasn1: 1.4.7 -> 1.4.8
+Date: Thu, 23 Jun 2016 21:21:52 +0000
+Message-ID: <16468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16467/commits/a6a11b3852174e6c2c1940a8a67aa96546e1054b
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16468
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/network-manager-applet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/network-manager-applet/default.nix b/pkgs/tools/networking/network-manager-applet/default.nix
-index a24f350d3f0b..62a46c15bc84 100644
---- a/pkgs/tools/networking/network-manager-applet/default.nix
-+++ b/pkgs/tools/networking/network-manager-applet/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, intltool, pkgconfig, libglade, networkmanager, gnome3
--, libnotify, libsecret, dbus_glib, polkit, isocodes
-+, libnotify, libsecret, polkit, isocodes
- , mobile_broadband_provider_info, glib_networking, gsettings_desktop_schemas
- , makeWrapper, udev, libgudev, hicolor_icon_theme }:
- 
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   configureFlags = [ "--sysconfdir=/etc" ];
- 
-   buildInputs = [
--    gnome3.gtk libglade networkmanager libnotify libsecret dbus_glib gsettings_desktop_schemas
-+    gnome3.gtk libglade networkmanager libnotify libsecret gsettings_desktop_schemas
-     polkit isocodes makeWrapper udev libgudev gnome3.gconf gnome3.libgnome_keyring
-   ];
- 
+Version update.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16468
+base-commit: 9ef6dceca9c050c1b2477d6d7b28921afe06df2e
