@@ -1,17 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add a module for Emacs daemon
-Date: Thu, 23 Jun 2016 16:52:39 +0000
-Message-ID: <16356.c228112542@nixpkgs.nixlore.dev>
-In-Reply-To: <16356@nixpkgs.nixlore.dev>
-References: <16356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zstd: set meta.platforms to unix
+Date: Thu, 23 Jun 2016 17:32:56 +0000
+Message-ID: <16461.c228123426@nixpkgs.nixlore.dev>
+In-Reply-To: <16461@nixpkgs.nixlore.dev>
+References: <16461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16356#issuecomment-228112542
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16461#issuecomment-228123426
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-XDG autostart won't work when you're sshing into a server without a desktop environment. (Anyway in the long term I imagine `gnome-session`, etc will be replaced by the systemd user service manager.) An option could be added, but from the user's perspective that would be redundant. If the systemd user service works well enough, it doesn't matter how the emacs daemon is started.
-
-@michalrus, I checked your dotfiles. Which environment variables would you need in emacs which aren't better set through `environment.variables`?
+By analyzing the blame information on this pull request, we identified @nckx to be a potential reviewer
