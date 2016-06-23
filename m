@@ -1,17 +1,15 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv baseHash
-Date: Thu, 23 Jun 2016 14:35:57 +0000
-Message-ID: <16452.c228069988@nixpkgs.nixlore.dev>
-In-Reply-To: <16452@nixpkgs.nixlore.dev>
-References: <16452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zanshin: 0.2.1 -> 0.3.1
+Date: Thu, 23 Jun 2016 14:36:26 +0000
+Message-ID: <16375.merged.1466692586@nixpkgs.nixlore.dev>
+In-Reply-To: <16375@nixpkgs.nixlore.dev>
+References: <16375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16452#issuecomment-228069988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16375
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough, I just picker an alternative name to avoid breaking back-compat. Do you have any shorted name in mind by any chance ? `stripHash` is pretty much perfect in terms of shortness and meaning.
-
-If not I'll use `storePathToName`
+Merged into master as 7af9f90a323ec1b91f37304a9b3d59e5058d69ad.
