@@ -1,17 +1,15 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add a module for Emacs daemon
-Date: Thu, 23 Jun 2016 15:27:03 +0000
-Message-ID: <16356.c228087108@nixpkgs.nixlore.dev>
-In-Reply-To: <16356@nixpkgs.nixlore.dev>
-References: <16356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iTerm2: 2.1.4 -> 3.0.2 and refactoring
+Date: Thu, 23 Jun 2016 15:39:25 +0000
+Message-ID: <16459.c228091229@nixpkgs.nixlore.dev>
+In-Reply-To: <16459@nixpkgs.nixlore.dev>
+References: <16459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16356#issuecomment-228087108
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16459#issuecomment-228091229
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-does xdg autostart work without any Desktop Environment (say, with only i3 or xmonad installed)? Anyway I think the problems that it solves are exactly the same problems that are solved by running from inside a login shell (or is that not true)?
-
-also, doesn't using a login shell remove the need for `source ${config.system.build.setEnvironment}`?
+So this is using impure "xcodebuild". It's definitely better than just taking a binary blob but it would be nice if we could get "xcodebuild" as an input of this or else this will break in a sandbox. This is definitely untested ground and lots of other packages do it too (https://github.com/NixOS/nixpkgs/search?q=xcodebuild). But it's also definitely not kosher.
