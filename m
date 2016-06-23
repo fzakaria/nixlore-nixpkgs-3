@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autorandr: 4f5e2401ef -> 59f6aec0b
-Date: Thu, 23 Jun 2016 01:54:55 +0000
-Message-ID: <16439.c227929053@nixpkgs.nixlore.dev>
-In-Reply-To: <16439@nixpkgs.nixlore.dev>
-References: <16439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang: 18.3 -> 18.3.4
+Date: Thu, 23 Jun 2016 02:19:22 +0000
+Message-ID: <16244.c227932219@nixpkgs.nixlore.dev>
+In-Reply-To: <16244@nixpkgs.nixlore.dev>
+References: <16244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16439#issuecomment-227929053
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16244#issuecomment-227932219
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes https://github.com/NixOS/nixpkgs/issues/15466
+Don't bother updating `ejabberd` hash, it's unfortunately nondeterministic now (working on fixing that). LGTM, I'll try building `ejabberd` and merge if it's OK.
