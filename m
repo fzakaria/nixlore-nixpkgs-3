@@ -1,15 +1,35 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make default config an argument default instead of using null check
-Date: Thu, 23 Jun 2016 00:35:07 +0000
-Message-ID: <16416.c227917762@nixpkgs.nixlore.dev>
-In-Reply-To: <16416@nixpkgs.nixlore.dev>
-References: <16416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] disper: repair missing libXrandr and libX11 dependencies
+Date: Thu, 23 Jun 2016 00:41:00 +0000
+Message-ID: <16438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16416#issuecomment-227917762
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16438
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's fine; my preference here is pretty light. This is taken from @Mathnerd314's extra commits and my main motivation for splitting it out was to separate this bikeshed from the rest of the patch.
+###### Motivation for this change
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/16438)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16438
+base-commit: 49ea72c3f3c72331204e1404c3414b0c915574d3
