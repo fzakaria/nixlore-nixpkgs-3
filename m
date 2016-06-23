@@ -1,74 +1,63 @@
 From: "Chris Martin" <ch.martin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] secp256k1: init at 2016-05-30
-Date: Thu, 23 Jun 2016 18:51:12 +0000
-Message-ID: <16463.patch.9e041fd9befe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.secp256k1: init at 0.12.1
+Date: Thu, 23 Jun 2016 18:51:13 +0000
+Message-ID: <16463.patch.9f7871070e28@nixpkgs.nixlore.dev>
 In-Reply-To: <16463@nixpkgs.nixlore.dev>
 References: <16463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16463/commits/9e041fd9befe5091e49269c387b18f079f1a08e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16463/commits/9f7871070e28c63acb549ab953a70cab0cc95433
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/secp256k1/default.nix | 35 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/tools/security/secp256k1/default.nix
+ pkgs/top-level/python-packages.nix | 34 ++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
-diff --git a/pkgs/tools/security/secp256k1/default.nix b/pkgs/tools/security/secp256k1/default.nix
-new file mode 100644
-index 000000000000..f7a53469545f
---- /dev/null
-+++ b/pkgs/tools/security/secp256k1/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchFromGitHub, autoconf, automake, libtool, ... }:
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ac9c07ddc206..f533f4b53d3b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -21328,6 +21328,40 @@ in modules // {
+     };
+   };
+ 
++  secp256k1 = buildPythonPackage rec {
++    name = "secp256k1-${version}";
++    version = "0.12.1";
 +
-+stdenv.mkDerivation rec {
-+  name = "secp256k1-${version}";
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/s/secp256k1/${name}.tar.gz";
++      sha256 = "0zrjxvzxqm4bz2jcy8sras8jircgbs6dkrw8j3nc6jhvzlikwwxl";
++    };
 +
-+  # I can't find any version numbers, so we're just using the date
-+  # of the last commit.
-+  version = "2016-05-30";
++    buildInputs = [ pkgs.pkgconfig self.pytest_28 self.pytestrunner ];
++    propagatedBuildInputs = [ self.cffi pkgs.secp256k1 ];
 +
-+  src = fetchFromGitHub {
-+    owner = "bitcoin-core";
-+    repo = "secp256k1";
-+    rev = "b3be8521e694eaf45dd29baea035055183c42fe2";
-+    sha256 = "1pgsy72w87yxbiqn96hnm8alsfx3rj7d9jlzdsypyf6i1rf6w4bq";
-+  };
++    # Tests are not included in archive
++    doCheck = false;
 +
-+  buildInputs = [ autoconf automake libtool ];
-+
-+  configureFlags = [ "--enable-module-recovery" ];
-+
-+  preConfigure = "./autogen.sh";
-+
-+  meta = with stdenv.lib; {
-+    description = "Optimized C library for EC operations on curve secp256k1";
-+    longDescription = ''
-+      Optimized C library for EC operations on curve secp256k1.
-+      Part of Bitcoin Core. This library is a work in progress
-+      and is being used to research best practices. Use at your
-+      own risk.
++    preConfigure = ''
++      cp -r ${pkgs.secp256k1.src} libsecp256k1
++      touch libsecp256k1/autogen.sh
++      export INCLUDE_DIR=${pkgs.secp256k1}/include
++      export LIB_DIR=${pkgs.secp256k1}/lib
 +    '';
-+    homepage = https://github.com/bitcoin-core/secp256k1;
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ chris-martin ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dc47a12f10ad..9f64e1167fcb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3289,6 +3289,8 @@ in
- 
-   seccure = callPackage ../tools/security/seccure { };
- 
-+  secp256k1 = callPackage ../tools/security/secp256k1 { };
 +
-   securefs = callPackage ../tools/filesystems/securefs { };
- 
-   setroot = callPackage  ../tools/X11/setroot { };
++    checkPhase = ''
++      py.test tests
++    '';
++
++    meta = {
++      homepage = https://github.com/ludbb/secp256k1-py;
++      description = "Python FFI bindings for secp256k1";
++      license = with licenses; [ mit ];
++      maintainers = with maintainers; [ chris-martin ];
++    };
++  };
++
+   semantic-version = buildPythonPackage rec {
+     name = "semantic_version-2.4.2";
+     src = pkgs.fetchurl {
