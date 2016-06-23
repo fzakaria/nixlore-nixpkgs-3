@@ -1,35 +1,38 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mono44: Init at 4.4.1.0
-Date: Thu, 23 Jun 2016 21:19:24 +0000
-Message-ID: <16462.c228187146@nixpkgs.nixlore.dev>
-In-Reply-To: <16462@nixpkgs.nixlore.dev>
-References: <16462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] networkmanager: cleanup
+Date: Thu, 23 Jun 2016 21:20:08 +0000
+Message-ID: <16467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16462#issuecomment-228187146
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16467
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found that including this PR in its current state would break the build for the following packages:
+###### Motivation for this change
 
-```
-pdfmod-0.9.1
-Newtonsoft.Json-6.0.8
-EventStore-3.5.0
-Paket-1.18.2
-FSharp.AutoComplete-0.18.2
-hyena-0.5
-mono-zeroconf-0.9.0
-nant-2015-11-15
-gdata-sharp-2.2.0.0
-ExtCore-0.8.46
-FSharp.Compiler.Service-0.0.90
-openra-20160508
-fstar-0.9.2.0
-Deedle-1.2.0
-monodevelop-5.9.4.5
-```
+NetworkManager was updated in #16412 . 
+- Upstream dropped the dependency on avahi-autoipd
+- There were a few unused things in the expression
+- Upstream is working on replacing dbus_glib with gio's native dbus support. NM itself (and some plugins) can be built without dbus_glib. But if you want libnm-glib (deprecated) you still need dbus_glib. Since nm-applet still used libnm-glib we have to build the legacy api :disappointed:
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-(List obtained with `nox-review wip ...` and `nix-build --keep-going ...` with and without this PR.)
+---
+
+cc @obadz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16467
+base-commit: a48f1472f56b660e898e7c8e8475fbc390c64126
