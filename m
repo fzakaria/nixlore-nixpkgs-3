@@ -1,8 +1,8 @@
 From: "paspanag" <paspanag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: grub + efi broken
-Date: Thu, 23 Jun 2016 20:31:51 +0000
-Message-ID: <16374.closed.1466713911@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jun 2016 20:32:04 +0000
+Message-ID: <16374.reopened.1466713924@nixpkgs.nixlore.dev>
 In-Reply-To: <16374@nixpkgs.nixlore.dev>
 References: <16374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
