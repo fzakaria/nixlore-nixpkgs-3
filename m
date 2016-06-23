@@ -1,15 +1,15 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iTerm2: 2.1.4 -> 3.0.2 and refactoring
-Date: Thu, 23 Jun 2016 16:10:19 +0000
-Message-ID: <16459.c228100689@nixpkgs.nixlore.dev>
-In-Reply-To: <16459@nixpkgs.nixlore.dev>
-References: <16459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timewarrior: 2016-03-29 -> 0.9.5.alpha
+Date: Thu, 23 Jun 2016 16:19:36 +0000
+Message-ID: <16404.merged.1466698776@nixpkgs.nixlore.dev>
+In-Reply-To: <16404@nixpkgs.nixlore.dev>
+References: <16404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16459#issuecomment-228100689
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16404
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like there is already [an `xcode` package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/darwin/xcode/default.nix). Any reason why we cannot just use this?
+Merged into master as bc1a09c6ee95aa2f31d01e2237bdeaa45729f075.
