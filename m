@@ -1,72 +1,57 @@
 From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: referencing /dev/disk/by-partuuid/... in postBootCommands hangs after systemd updated from 220 to 225
-Date: Thu, 23 Jun 2016 15:52:40 +0000
-Message-ID: <16460.c228095447@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jun 2016 15:54:42 +0000
+Message-ID: <16460.c228096018@nixpkgs.nixlore.dev>
 In-Reply-To: <16460@nixpkgs.nixlore.dev>
 References: <16460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16460#issuecomment-228095447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16460#issuecomment-228096018
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My `configuration.nix` (simplified for debugging):
-
+My `hardware-configuration.nix`, which I edited a tiny bit: removing swap and moving fs options to `configuration.nix`:
 ```
-{config, pkgs, ...}:
+{ config, pkgs, ... }:
 
 {
   imports =
-  [
-    ./hardware-configuration.nix
-  ];
+    [ <nixpkgs/nixos/modules/installer/scan/not-detected.nix>
+    ];
 
-  boot =
-  {
-    initrd =
-    { luks.devices =
-      [
-        { device = "/dev/sdb2"; name = "SfricBtrSec"; }
-        { device = "/dev/sda2"; name = "KfricBtrSec"; }
-      ];
-      supportedFilesystems = [ "btrfs" ];
+  boot.initrd.availableKernelModules = [ "ahci" "ohci_pci" "ehci_pci" "pata_atiixp" "pata_jmicron" "firewire_ohci" "usbhid" ];
+  boot.kernelModules = [ "kvm-amd" ];
+  boot.extraModulePackages = [ ];
+
+  fileSystems."/" =
+    { device = "/dev/mapper/SfricBtrSec";
+      fsType = "btrfs";
+      #options = "subvol=nixos_root";
     };
 
-    loader.grub =
-    { device = "/dev/sdb";
-      enable = true;
+  fileSystems."/tmp" =
+    { device = "tmpfs";
+      fsType = "tmpfs";
     };
 
-    postBootCommands = "${pkgs.cryptsetup}/sbin/cryptsetup create -d /dev/urandom cswap /dev/disk/by-partuuid/1a2a682c-5001-4088-922e-70819ed67f37 && mkswap /dev/mapper/cswap && swapon /dev/mapper/cswap";
-  };
-
-  fileSystems =
-  {
-    # Filesystems mounted at boot are defined hardware-configuration.nix, but
-    # we add some extra options here.
-
-    # More space on tmpfs.
-    "/tmp".options = "size=16g";
-
-    # Options that will hopefully improve btrfs performance.
-    "/".options = "autodefrag,noatime,subvol=nixos_root";
-    "/home".options = "autodefrag,noatime,subvol=home";
-    "/btr".options = "autodefrag,noatime";
-  };
-
-  networking =
-  {
-    hostName = "angel-nixos";
-  };
-
-  services =
-  { openssh =
-    {
-      enable = true;
-      ports = [ 22 7549 ];
+  fileSystems."/home" =
+    { device = "/dev/mapper/SfricBtrSec";
+      fsType = "btrfs";
+      #options = "subvol=home";
     };
-  };
+
+  fileSystems."/btr" =
+    { device = "/dev/mapper/SfricBtrSec";
+      fsType = "btrfs";
+    };
+
+  fileSystems."/boot" =
+    { device = "/dev/disk/by-uuid/4a621c7a-c1f9-4ce1-a0e5-8acdde829dae";
+      fsType = "ext2";
+    };
+
+  nix.maxJobs = 3;
 }
 ```
