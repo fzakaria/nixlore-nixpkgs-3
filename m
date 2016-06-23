@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efl: 1.17.1 -> 1.17.2
-Date: Thu, 23 Jun 2016 13:34:09 +0000
-Message-ID: <16431.c228051119@nixpkgs.nixlore.dev>
-In-Reply-To: <16431@nixpkgs.nixlore.dev>
-References: <16431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-neo-manager: init at 1.4.0
+Date: Thu, 23 Jun 2016 13:39:25 +0000
+Message-ID: <16425.merged.1466689165@nixpkgs.nixlore.dev>
+In-Reply-To: <16425@nixpkgs.nixlore.dev>
+References: <16425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16431#issuecomment-228051119
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16425
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Travis failure (about disk space) is unrelated to this PR.
+Merged into master as 41ca3ba4a9e6c02ed5fdba78e173fe7c0e83a2c8.
