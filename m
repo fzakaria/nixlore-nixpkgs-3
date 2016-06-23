@@ -1,72 +1,29 @@
-From: "Rahul Gopinath" <rahul@gopinath.org>
+From: "Havvy" <Havvy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jimtcl: 0.75 -> 0.76
-Date: Thu, 23 Jun 2016 02:56:16 +0000
-Message-ID: <16440.patch.ffc05cf0288d@nixpkgs.nixlore.dev>
-In-Reply-To: <16440@nixpkgs.nixlore.dev>
-References: <16440@nixpkgs.nixlore.dev>
+Subject: npm link fails due to read-only fs
+Date: Thu, 23 Jun 2016 03:09:15 +0000
+Message-ID: <16441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16440/commits/ffc05cf0288d8042a1a8a1a299e31473825c9270
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16441
+X-GitHub-Login: Havvy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/jimtcl/default.nix           | 25 +++++++++++++------
- 1 file changed, 17 insertions(+), 8 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/interpreters/jimtcl/default.nix b/pkgs/development/interpreters/jimtcl/default.nix
-index c9f1231aa6a1..a67dc323601f 100644
---- a/pkgs/development/interpreters/jimtcl/default.nix
-+++ b/pkgs/development/interpreters/jimtcl/default.nix
-@@ -1,16 +1,17 @@
--{ stdenv, fetchgit, sqlite }:
-+{ stdenv, fetchFromGitHub, sqlite, readline, asciidoc, SDL, SDL_gfx }:
- 
- stdenv.mkDerivation {
--  name = "jimtcl-0.75-git";
-+  name = "jimtcl-0.76";
- 
--  src = fetchgit {
--    url = https://github.com/msteveb/jimtcl.git;
--    rev = "c4d4bf8bc104733db1f5992a27d88fbfca9ba882";
--    sha256 = "1dm1qmb35hlp0d4i15c78n8jmbv7nhz2cgbrjyn6fjy6cy67sq0r";
-+  src = fetchFromGitHub {
-+    owner = "msteveb";
-+    repo = "jimtcl";
-+    rev = "51f65c6d38fbf86e1f0b036ad336761fd2ab7fa0";
-+    sha256 = "00ldal1w9ysyfmx28xdcaz81vaazr1fqixxb2abk438yfpp1i9hq";
-   };
- 
-   buildInputs = [
--    sqlite
-+    sqlite readline asciidoc SDL SDL_gfx
-   ];
- 
-   configureFlags = [
-@@ -18,15 +19,23 @@ stdenv.mkDerivation {
-     "--with-ext=tree"
-     "--with-ext=binary"
-     "--with-ext=sqlite3"
-+    "--with-ext=readline"
-+    "--with-ext=sdl"
-     "--enable-utf8"
-     "--ipv6"
-   ];
- 
-+  preConfigurePhase = ''
-+    export CFLAGS=$(sdl-config --cflags)
-+    export LDFLAGS=$(sdl-config --libs)
-+  '';
-+
-+
-   meta = {
-     description = "An open source small-footprint implementation of the Tcl programming language";
-     homepage = http://jim.tcl.tk/;
-     license = stdenv.lib.licenses.bsd2;
-     platforms = stdenv.lib.platforms.all;
--    maintainers = with stdenv.lib.maintainers; [ dbohdan ];
-+    maintainers = with stdenv.lib.maintainers; [ dbohdan vrthra ];
-   };
- }
+The location that `npm link` tries to install symlinks into is inside of it's `/nix` installation directory which is unwritable, and thus fails. Specifically, when trying to link a package named `foo`, it tries to create a symlink at `/nix/store/<nodejs-nix-package-hash>-nodejs-<nodejs-version>/lib/node_modules/foo`.
+
+It should try writing (and reading) to somewhere else that's actually allowed to be written to.
+### Steps to reproduce
+
+Do `npm link` inside a node.js package.
+
+If you don't have a local node.js package:
+1. Install Node.js. (`nix-env -iA nixpkgs.nodejs`)
+2. Create a directory, and cd into it.
+3. `npm init` to create a package.json.
+4. `npm link`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16441
