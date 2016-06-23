@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zanshin: 0.2.1 -> 0.3.1
-Date: Thu, 23 Jun 2016 14:36:26 +0000
-Message-ID: <16375.merged.1466692586@nixpkgs.nixlore.dev>
-In-Reply-To: <16375@nixpkgs.nixlore.dev>
-References: <16375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datamash: 1.0.7 -> 1.1.0
+Date: Thu, 23 Jun 2016 14:44:45 +0000
+Message-ID: <16445.c228072843@nixpkgs.nixlore.dev>
+In-Reply-To: <16445@nixpkgs.nixlore.dev>
+References: <16445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16375
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16445#issuecomment-228072843
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7af9f90a323ec1b91f37304a9b3d59e5058d69ad.
+The commit message has to be rewritten to `1.0.7 -> 1.1.0`.
