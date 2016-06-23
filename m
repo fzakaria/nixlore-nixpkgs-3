@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texstudio: 2.9.4 -> 2.11.0
-Date: Thu, 23 Jun 2016 14:17:16 +0000
-Message-ID: <16363.merged.1466691436@nixpkgs.nixlore.dev>
-In-Reply-To: <16363@nixpkgs.nixlore.dev>
-References: <16363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] font-awesome-ttf: 4.5.0 -> 4.6.3
+Date: Thu, 23 Jun 2016 14:19:50 +0000
+Message-ID: <16456.merged.1466691590@nixpkgs.nixlore.dev>
+In-Reply-To: <16456@nixpkgs.nixlore.dev>
+References: <16456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16363
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16456
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0fe5dc90cafbb08d5a5d4969eebfe15ee2cc613.
+Merged into master as a1f3a0acda2fda88c5423099421343f3974c9aac.
