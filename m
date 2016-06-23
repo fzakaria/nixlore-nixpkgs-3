@@ -1,40 +1,31 @@
 From: "Stefan Junker" <mail@stefanjunker.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rkt: 1.9.0 -> 1.9.1
-Date: Thu, 23 Jun 2016 21:16:49 +0000
-Message-ID: <16466.patch.5f2d74684660@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rkt: remove incompatible stage1-host
+Date: Thu, 23 Jun 2016 21:16:50 +0000
+Message-ID: <16466.patch.c357a6a7ac5d@nixpkgs.nixlore.dev>
 In-Reply-To: <16466@nixpkgs.nixlore.dev>
 References: <16466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16466/commits/5f2d74684660d2c96573a82eb04dd4cc8d4c0c12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16466/commits/c357a6a7ac5defb4411a859b73e7a9a88dd348f7
 X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/rkt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/virtualization/rkt/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/virtualization/rkt/default.nix b/pkgs/applications/virtualization/rkt/default.nix
-index 7053479b42a5..0989c4c58aed 100644
+index 0989c4c58aed..2fee98ac4996 100644
 --- a/pkgs/applications/virtualization/rkt/default.nix
 +++ b/pkgs/applications/virtualization/rkt/default.nix
-@@ -11,7 +11,7 @@ let
-   stage1Flavours = [ "coreos" "fly" "host" ];
+@@ -8,7 +8,7 @@ let
+   coreosImageSystemdVersion = "229";
+ 
+   # TODO: track https://github.com/coreos/rkt/issues/1758 to allow "host" flavor.
+-  stage1Flavours = [ "coreos" "fly" "host" ];
++  stage1Flavours = [ "coreos" "fly" ];
  
  in stdenv.mkDerivation rec {
--  version = "1.9.0";
-+  version = "1.9.1";
-   name = "rkt-${version}";
-   BUILDDIR="build-${name}";
- 
-@@ -19,7 +19,7 @@ in stdenv.mkDerivation rec {
-       rev = "v${version}";
-       owner = "coreos";
-       repo = "rkt";
--      sha256 = "0vcvy98ch3lf28wk2kfmmr1rdlnikq7h7mx79n6vkplgjl4d7qf7";
-+      sha256 = "094pqxcn91g1s3f0ly3z2lb11s4q3dn99h8cr7lqalkd0gj9l4xg";
-   };
- 
-   stage1BaseImage = fetchurl {
+   version = "1.9.1";
