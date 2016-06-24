@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "uralbash" <uralbash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Redmine service fails to start
-Date: Thu, 23 Jun 2016 11:53:05 +0000
-Message-ID: <11560.c228027346@nixpkgs.nixlore.dev>
-In-Reply-To: <11560@nixpkgs.nixlore.dev>
-References: <11560@nixpkgs.nixlore.dev>
+Subject: Re: lxml header files location problem
+Date: Fri, 24 Jun 2016 19:43:12 +0000
+Message-ID: <11993.c228443066@nixpkgs.nixlore.dev>
+In-Reply-To: <11993@nixpkgs.nixlore.dev>
+References: <11993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11560#issuecomment-228027346
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11993#issuecomment-228443066
+X-GitHub-Login: uralbash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump. Is nobody is using Redmine on NixOS? (EDIT: I just tested on NixOS 16.03. Still broken.)
+@BernardNotarianni
+
+My `default.nix` for build `lxml` and `grab`:
+``` nix
+with import <nixpkgs> {}; {
+  pyEnv = stdenv.mkDerivation {
+    name = "py_libxml2_grab";
+    buildInputs = [ stdenv libxml2 libxslt curl ];
+    C_INCLUDE_PATH="${libxml2}/include/libxml2:${libxslt}/include/libxslt:${curl}/include/curl";
+  };
+}
+```
+Just use `nix-shell .` and then `pip install lxml grab`
