@@ -1,16 +1,19 @@
-From: "D01B0EB" <D01B0EB@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Can't run second Xorg session: Error compiling keymap (server-1)
-Date: Fri, 24 Jun 2016 11:56:46 +0000
-Message-ID: <16472.c228327308@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jun 2016 12:04:35 +0000
+Message-ID: <16472.c228328743@nixpkgs.nixlore.dev>
 In-Reply-To: <16472@nixpkgs.nixlore.dev>
 References: <16472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16472#issuecomment-228327308
-X-GitHub-Login: D01B0EB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16472#issuecomment-228328743
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible to run under non-root user?
-Thanks.
+I think under non-root user you have even less chances.
+
+You need either run it as a systemd service or find out whether it is
+possible to switch off this systemd misfeature or not have systemd as
+your PID 1.
