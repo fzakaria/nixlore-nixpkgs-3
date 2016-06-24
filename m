@@ -1,33 +1,36 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libinput: 1.3.2 -> 1.3.3
-Date: Fri, 24 Jun 2016 11:14:03 +0000
-Message-ID: <16473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libinput: 1.3.2 -> 1.3.3
+Date: Fri, 24 Jun 2016 11:14:04 +0000
+Message-ID: <16473.patch.4f41f475d190@nixpkgs.nixlore.dev>
+In-Reply-To: <16473@nixpkgs.nixlore.dev>
+References: <16473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16473/commits/4f41f475d19000e9b633ce2a2eaf207c2f049560
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream update: [changelog](https://lists.freedesktop.org/archives/wayland-devel/2016-June/029680.html)
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libinput/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16473
-base-commit: 01b3e545750cf69b8708ac67dd406218bd31d2d8
+diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
+index b04c146636d2..a8dc8f357a74 100644
+--- a/pkgs/development/libraries/libinput/default.nix
++++ b/pkgs/development/libraries/libinput/default.nix
+@@ -15,11 +15,11 @@ in
+ 
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+-  name = "libinput-1.3.2";
++  name = "libinput-1.3.3";
+ 
+   src = fetchurl {
+     url = "http://www.freedesktop.org/software/libinput/${name}.tar.xz";
+-    sha256 = "10x1jbz0kjww8ynndqxc4gkmammilwaxm1mf20ahz75mh43j6087";
++    sha256 = "1kmiv1mcrxniigdcs65w23897mczsx0hasxc6p13hjk58zzfvj1h";
+   };
+ 
+   outputs = [ "dev" "out" ];
