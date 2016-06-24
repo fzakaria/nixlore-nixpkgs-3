@@ -1,15 +1,38 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bcftools: init at 1.3.1
-Date: Fri, 24 Jun 2016 19:10:41 +0000
-Message-ID: <16379.c228435039@nixpkgs.nixlore.dev>
-In-Reply-To: <16379@nixpkgs.nixlore.dev>
-References: <16379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mbuffer: Disable build on Mac OS X and 20151002 -> 20160613
+Date: Fri, 24 Jun 2016 19:27:50 +0000
+Message-ID: <16481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16379#issuecomment-228435039
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16481
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's ready now.
+###### Motivation for this change
+
+mbuffer does not support Mac OS X, it was blocked by another lib before.
+update to newer version with a couple of bug fixes:
+
+Changelog 20160613:
+- fix: fix potential assertion triggered by interrupted system call
+- enhancement: ignore EINTR for I/O syscalls
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16481
+base-commit: fcd09235647cb18381be4147460036324bc056cb
