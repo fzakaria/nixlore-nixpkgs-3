@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ericbmerritt" <ericbmerritt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/geoip-updater: new service
-Date: Thu, 23 Jun 2016 07:56:14 +0000
-Message-ID: <16027.c227976749@nixpkgs.nixlore.dev>
-In-Reply-To: <16027@nixpkgs.nixlore.dev>
-References: <16027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-container: fix allow alternative nixos paths
+Date: Fri, 24 Jun 2016 14:07:02 +0000
+Message-ID: <15967.c228354977@nixpkgs.nixlore.dev>
+In-Reply-To: <15967@nixpkgs.nixlore.dev>
+References: <15967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16027#issuecomment-227976749
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15967#issuecomment-228354977
+X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess we can expose the updater script to the user (make a package), so it can be run manually.
+@lethalman I just added an additional change that makes containers quite a bit easier to use for testing configurations. Both of these should be backwards compatible.
