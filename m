@@ -1,17 +1,15 @@
-From: "luispedro" <luispedro@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim fails to enable syntax highlighting as non-root user
-Date: Thu, 23 Jun 2016 22:26:55 +0000
-Message-ID: <15805.c228204529@nixpkgs.nixlore.dev>
-In-Reply-To: <15805@nixpkgs.nixlore.dev>
-References: <15805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install: fix SSL certificate error
+Date: Fri, 24 Jun 2016 15:45:18 +0000
+Message-ID: <15579.c228381354@nixpkgs.nixlore.dev>
+In-Reply-To: <15579@nixpkgs.nixlore.dev>
+References: <15579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15805#issuecomment-228204529
-X-GitHub-Login: luispedro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15579#issuecomment-228381354
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see the same thing on nixos. The culprit seems to be a very long `XDG_DATA_DIRS` environmental variable.
-
-If `XDG_DATA_DIRS` is longer than 2955 characters on my system, I get the error above. Otherwise, I get syntax highlighting.
+Backport to 16.03?
