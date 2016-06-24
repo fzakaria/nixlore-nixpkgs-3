@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install: fix SSL certificate error
-Date: Fri, 24 Jun 2016 16:21:05 +0000
-Message-ID: <15579.c228391319@nixpkgs.nixlore.dev>
-In-Reply-To: <15579@nixpkgs.nixlore.dev>
-References: <15579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-utils: fix dependency on gnused in $PATH
+Date: Fri, 24 Jun 2016 18:25:42 +0000
+Message-ID: <15737.c228422814@nixpkgs.nixlore.dev>
+In-Reply-To: <15737@nixpkgs.nixlore.dev>
+References: <15737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15579#issuecomment-228391319
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15737#issuecomment-228422814
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, this change seems harmless even if there's no problem with 16.03 so let's just backport -- fcd09235647cb18381be4147460036324bc056cb
+@domenkozar Did you have a chance to look at this PR?
