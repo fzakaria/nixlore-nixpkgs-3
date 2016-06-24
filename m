@@ -1,16 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: referencing /dev/disk/by-partuuid/... in postBootCommands hangs after systemd updated from 220 to 225
-Date: Thu, 23 Jun 2016 23:17:16 +0000
-Message-ID: <16460.c228213550@nixpkgs.nixlore.dev>
-In-Reply-To: <16460@nixpkgs.nixlore.dev>
-References: <16460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davmail: 4.7.1 -> 4.7.2
+Date: Fri, 24 Jun 2016 00:01:47 +0000
+Message-ID: <16469.merged.1466726507@nixpkgs.nixlore.dev>
+In-Reply-To: <16469@nixpkgs.nixlore.dev>
+References: <16469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16460#issuecomment-228213550
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16469
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The config you posted boots in a vm for me. The problem sounds like it was in the state on your machine `/var` `/run`. You could try to move `/var`, do a nixos-install and if that solves the problem, recurse with `/var` subdirs, until the cuprit service is found.
-Turning up systemd's log level might also help: https://freedesktop.org/wiki/Software/systemd/Debugging/
+Merged into master as 4d4d608e378a735e4cf5af40e1f881c5e476e1f4.
