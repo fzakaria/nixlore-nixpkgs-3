@@ -1,17 +1,33 @@
-From: "kirushik" <kirushik@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcplay: init at 2.0
-Date: Fri, 24 Jun 2016 11:09:30 +0000
-Message-ID: <16471.c228318918@nixpkgs.nixlore.dev>
-In-Reply-To: <16471@nixpkgs.nixlore.dev>
-References: <16471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libinput: 1.3.2 -> 1.3.3
+Date: Fri, 24 Jun 2016 11:14:03 +0000
+Message-ID: <16473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16471#issuecomment-228318918
-X-GitHub-Login: kirushik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16473
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@groxxda Damn, my bad. That's what you're getting when writing code "from the top of your head", without actually testing it.
+###### Motivation for this change
 
-Is everything fine now from your standpoint, or do you want me to close it for now and reopen when I'll be able to make sure that everything is totally fine?
+Upstream update: [changelog](https://lists.freedesktop.org/archives/wayland-devel/2016-June/029680.html)
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16473
+base-commit: 01b3e545750cf69b8708ac67dd406218bd31d2d8
