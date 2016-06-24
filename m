@@ -1,19 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't run second Xorg session: Error compiling keymap (server-1)
-Date: Fri, 24 Jun 2016 12:04:35 +0000
-Message-ID: <16472.c228328743@nixpkgs.nixlore.dev>
-In-Reply-To: <16472@nixpkgs.nixlore.dev>
-References: <16472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add a module for Emacs daemon
+Date: Fri, 24 Jun 2016 12:15:34 +0000
+Message-ID: <16356.c228330720@nixpkgs.nixlore.dev>
+In-Reply-To: <16356@nixpkgs.nixlore.dev>
+References: <16356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16472#issuecomment-228328743
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16356#issuecomment-228330720
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think under non-root user you have even less chances.
+Ok guys. Here is a new version. The only thing I'm not happy with it the name of the editor `editor-emacs.sh`. Any suggestion?
 
-You need either run it as a systemd service or find out whether it is
-possible to switch off this systemd misfeature or not have systemd as
-your PID 1.
+If you are all ok with that PR, I will just merge it.
