@@ -1,15 +1,15 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mbuffer: Disable build on Mac OS X and 20151002 -> 20160613
-Date: Fri, 24 Jun 2016 19:32:06 +0000
-Message-ID: <16481.c228440369@nixpkgs.nixlore.dev>
-In-Reply-To: <16481@nixpkgs.nixlore.dev>
-References: <16481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bcftools: init at 1.3.1
+Date: Fri, 24 Jun 2016 20:15:49 +0000
+Message-ID: <16379.c228451251@nixpkgs.nixlore.dev>
+In-Reply-To: <16379@nixpkgs.nixlore.dev>
+References: <16379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16481#issuecomment-228440369
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16379#issuecomment-228451251
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a sane way to get this into master instead of release?
+LGTM. Thank you.
