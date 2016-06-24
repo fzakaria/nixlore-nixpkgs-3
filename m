@@ -1,21 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "kirushik" <kirushik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't run second Xorg session: Error compiling keymap (server-1)
-Date: Fri, 24 Jun 2016 11:02:03 +0000
-Message-ID: <16472.c228317616@nixpkgs.nixlore.dev>
-In-Reply-To: <16472@nixpkgs.nixlore.dev>
-References: <16472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcplay: init at 2.0
+Date: Fri, 24 Jun 2016 11:02:38 +0000
+Message-ID: <16471.c228317725@nixpkgs.nixlore.dev>
+In-Reply-To: <16471@nixpkgs.nixlore.dev>
+References: <16471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16472#issuecomment-228317616
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16471#issuecomment-228317725
+X-GitHub-Login: kirushik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The keyboard-compiling part is easy to fix, you just need
-```
-export XKB_BINDIR="$(nix-build '<nixpkgs>' --no-out-link -A xorg.xkbcomp)"/bin
-```
-But running Xorg as root will never work with the current NixOS because systemd.
+@groxxda Thanks for your clarifications, I've updated the `default.nix` to use `fetchFromGitHub`, rebased to the latest master and force-pushed (to keep the history intact).
 
-You need to make it a systemd service or whatever.
+Please have another look (and maybe double-check if it builds, if possible — as I won't have access to my NixOS machine till tomorrow unfortunately...)
