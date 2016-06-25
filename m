@@ -1,35 +1,29 @@
-From: "robgssp" <robgssp@users.noreply.github.com>
+From: "2chilled" <2chilled@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GCC wrapper fails inside FHSUserEnv
-Date: Sat, 25 Jun 2016 06:19:52 +0000
-Message-ID: <16487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rawtherapee: 4.0 -> 4.2
+Date: Sat, 25 Jun 2016 07:21:10 +0000
+Message-ID: <16488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16487
-X-GitHub-Login: robgssp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16488
+X-GitHub-Login: 2chilled
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-When `buildFHSUserEnv` is used to make an environment with gcc, the contained gcc doesn't work.
-### Steps to reproduce
-```
-$ nix-shell --pure -E 'with import <nixpkgs> {}; (buildFHSUserEnv { name = "test1"; multiPkgs = pkgs: [ pkgs.gcc ]; }).env'
-$$ echo 'int main() { return 0; }' > true.c
-$$ gcc true.c -o true
-/nix/store/kqy04h4bifynyvvd12r389zhrnkczjs8-binutils-2.26/bin/ld: cannot find crt1.o: No such file or directory
-/nix/store/kqy04h4bifynyvvd12r389zhrnkczjs8-binutils-2.26/bin/ld: cannot find crti.o: No such file or directory
-collect2: error: ld returned 1 exit status
-$$
-```
-## Technical details
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-  16.09pre84674.fbde3a7 (Flounder)
-- Nix version: (run `nix-env --version`)
-  nix-env (Nix) 1.11.2
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-  "16.09pre84674.fbde3a7"
+Want to use the hottest raw features
+###### Things done
+- [x] Tested using sandboxing
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16487
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16488
+base-commit: 125ffff089b6bd360c82cf986d8cc9b17fc2e8ac
