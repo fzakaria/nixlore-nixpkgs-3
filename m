@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-ant-tools.git-extras: 3.0.0 -> 4.1.0
-Date: Sat, 25 Jun 2016 22:18:07 +0000
-Message-ID: <16504.merged.1466893087@nixpkgs.nixlore.dev>
-In-Reply-To: <16504@nixpkgs.nixlore.dev>
-References: <16504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xonsh: 0.3.4 -> 0.4.1
+Date: Sat, 25 Jun 2016 22:59:21 +0000
+Message-ID: <16498.c228574748@nixpkgs.nixlore.dev>
+In-Reply-To: <16498@nixpkgs.nixlore.dev>
+References: <16498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16504
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16498#issuecomment-228574748
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de45c8d674e44583079b26f9215384a55c7bd60f.
+@garbas @rardiol I noticed the same errors in install test but that did not result in a failed build. But it seems to have something to do with the travis failure. I am investigating.
