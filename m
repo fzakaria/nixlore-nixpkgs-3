@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bviplus: Does not build
-Date: Fri, 24 Jun 2016 00:03:19 +0000
-Message-ID: <15270.closed.1466726599@nixpkgs.nixlore.dev>
-In-Reply-To: <15270@nixpkgs.nixlore.dev>
-References: <15270@nixpkgs.nixlore.dev>
+Subject: Re: libewf: build failure
+Date: Sat, 25 Jun 2016 17:00:36 +0000
+Message-ID: <15289.c228557904@nixpkgs.nixlore.dev>
+In-Reply-To: <15289@nixpkgs.nixlore.dev>
+References: <15289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15270
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15289#issuecomment-228557904
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Yes, this breaks the sleuthkit build at the moment.  However, sleuthkit doesn't work with the current libewf release...
