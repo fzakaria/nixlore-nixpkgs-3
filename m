@@ -1,15 +1,15 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chicken: 4.10.0 -> 4.11.0
-Date: Sat, 25 Jun 2016 18:53:54 +0000
-Message-ID: <16495.c228564792@nixpkgs.nixlore.dev>
-In-Reply-To: <16495@nixpkgs.nixlore.dev>
-References: <16495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jug: 1.2.1 -> 1.2.2
+Date: Sat, 25 Jun 2016 18:57:11 +0000
+Message-ID: <16497.merged.1466881031@nixpkgs.nixlore.dev>
+In-Reply-To: <16497@nixpkgs.nixlore.dev>
+References: <16497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16495#issuecomment-228564792
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16497
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I'm testing it now and will merge it afterwards.
+Merged into master as 651e5992c257d60f3a2d60584b93344019c4da48.
