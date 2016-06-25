@@ -1,33 +1,42 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "wedens" <wedens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fio: 2.9 -> 2.12
-Date: Sat, 25 Jun 2016 09:09:16 +0000
-Message-ID: <16489.patch.49902897f2b3@nixpkgs.nixlore.dev>
-In-Reply-To: <16489@nixpkgs.nixlore.dev>
-References: <16489@nixpkgs.nixlore.dev>
+Subject: Gtk applications error
+Date: Sat, 25 Jun 2016 09:39:08 +0000
+Message-ID: <16490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16489/commits/49902897f2b3aeb3bc8ac339aed78355b6e8cc7c
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16490
+X-GitHub-Login: wedens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/fio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/system/fio/default.nix b/pkgs/tools/system/fio/default.nix
-index 0ec141a7b356..2c051bb5e78c 100644
---- a/pkgs/tools/system/fio/default.nix
-+++ b/pkgs/tools/system/fio/default.nix
-@@ -1,8 +1,8 @@
- { stdenv, fetchFromGitHub, libaio, python, zlib }:
- 
- let
--  version = "2.9";
--  sha256 = "10x5b1f1pdsh33kqzc8yf2v4mijlmkh72lmh9za6kz7hb3hp1nvi";
-+  version = "2.12";
-+  sha256 = "1m0fx0x1v2375vyxhd2i12b9w1qy4yh75f6qhwlcr78himcsmpp9";
- in
- 
- stdenv.mkDerivation rec {
+I'm unable to run any gtk application (e.g. udiskie, libreoffice). It's always the same error:
+
+```
+~ ❯ udiskie --tray
+
+** (.udiskie-wrapped:998): WARNING **: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+
+(.udiskie-wrapped:998): GdkPixbuf-WARNING **: Cannot open pixbuf loader module file '/nix/store/7d19s135wzzy7xa9p12kw2y297s29p4q-librsvg-2.40.9-dev/lib/gdk-pixbuf-2.0/*/loaders.cache': No such file or directory
+
+This likely means that your installation is broken.
+Try running the command
+  gdk-pixbuf-query-loaders > /nix/store/7d19s135wzzy7xa9p12kw2y297s29p4q-librsvg-2.40.9-dev/lib/gdk-pixbuf-2.0/*/loaders.cache
+to make things work again for the time being.
+
+(.udiskie-wrapped:998): Gtk-WARNING **: Theme parsing error: gtk.css:3749:29: The style property GtkButton:inner-border is deprecated and shouldn't be used anymore. It will be removed in a future version
+
+(.udiskie-wrapped:998): Gtk-WARNING **: Could not load a pixbuf from /org/gtk/libgtk/icons/16x16/status/image-missing.png.
+This may indicate that pixbuf loaders or the mime database could not be found.
+**
+Gtk:ERROR:gtkiconhelper.c:493:ensure_surface_for_gicon: assertion failed: (destination)
+```
+## Technical details
+- System: 16.09pre85639.453086a (Flounder)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: 16.09pre85639.453086a
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16490
