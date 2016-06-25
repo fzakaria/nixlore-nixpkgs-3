@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mbuffer: Disable build on Mac OS X and 20151002 -> 20160613
-Date: Sat, 25 Jun 2016 02:23:22 +0000
-Message-ID: <16481.c228502298@nixpkgs.nixlore.dev>
-In-Reply-To: <16481@nixpkgs.nixlore.dev>
-References: <16481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autorandr: 4f5e2401ef -> 59f6aec0b
+Date: Sat, 25 Jun 2016 03:15:43 +0000
+Message-ID: <16439.c228505903@nixpkgs.nixlore.dev>
+In-Reply-To: <16439@nixpkgs.nixlore.dev>
+References: <16439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16481#issuecomment-228502298
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16439#issuecomment-228505903
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you'll need to open another pull request, this time based off of master. You should be able to rebase without issue and then you should squash those two commits before merging.
+@rycee Good question. This is actually the latest of the `legacy` branch which both doesn't use python, and does support disper. I'll add that as a comment once @edolstra sheds light on what the version string should be.
