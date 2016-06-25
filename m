@@ -1,15 +1,27 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autorandr: 4f5e2401ef -> 59f6aec0b
-Date: Sat, 25 Jun 2016 03:15:43 +0000
-Message-ID: <16439.c228505903@nixpkgs.nixlore.dev>
-In-Reply-To: <16439@nixpkgs.nixlore.dev>
-References: <16439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpxsee: init at 2.16
+Date: Sat, 25 Jun 2016 05:17:58 +0000
+Message-ID: <16486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16439#issuecomment-228505903
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16486
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rycee Good question. This is actually the latest of the `legacy` branch which both doesn't use python, and does support disper. I'll add that as a comment once @edolstra sheds light on what the version string should be.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16486
+base-commit: 125ffff089b6bd360c82cf986d8cc9b17fc2e8ac
