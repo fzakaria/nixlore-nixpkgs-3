@@ -1,15 +1,15 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] habitat: init at 0.7.0
-Date: Sat, 25 Jun 2016 19:59:30 +0000
-Message-ID: <16502.merged.1466884770@nixpkgs.nixlore.dev>
-In-Reply-To: <16502@nixpkgs.nixlore.dev>
-References: <16502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system-config-printer: update hash to really upgrade to 1.5.7
+Date: Sat, 25 Jun 2016 20:03:42 +0000
+Message-ID: <16483.c228567982@nixpkgs.nixlore.dev>
+In-Reply-To: <16483@nixpkgs.nixlore.dev>
+References: <16483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16502
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16483#issuecomment-228567982
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1683ee7efaa73beee57c44a81f236f700a9b7eb.
+I think it's a gtk theme thing that is not directly related to this PR. Removing the WIP label.
