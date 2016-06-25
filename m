@@ -1,42 +1,33 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gtk applications error
-Date: Sat, 25 Jun 2016 09:39:08 +0000
-Message-ID: <16490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] silver-searcher: 0.31.0 -> 0.32.0
+Date: Sat, 25 Jun 2016 09:53:08 +0000
+Message-ID: <16491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16490
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16491
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I'm unable to run any gtk application (e.g. udiskie, libreoffice). It's always the same error:
-
-```
-~ ❯ udiskie --tray
-
-** (.udiskie-wrapped:998): WARNING **: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
-
-(.udiskie-wrapped:998): GdkPixbuf-WARNING **: Cannot open pixbuf loader module file '/nix/store/7d19s135wzzy7xa9p12kw2y297s29p4q-librsvg-2.40.9-dev/lib/gdk-pixbuf-2.0/*/loaders.cache': No such file or directory
-
-This likely means that your installation is broken.
-Try running the command
-  gdk-pixbuf-query-loaders > /nix/store/7d19s135wzzy7xa9p12kw2y297s29p4q-librsvg-2.40.9-dev/lib/gdk-pixbuf-2.0/*/loaders.cache
-to make things work again for the time being.
-
-(.udiskie-wrapped:998): Gtk-WARNING **: Theme parsing error: gtk.css:3749:29: The style property GtkButton:inner-border is deprecated and shouldn't be used anymore. It will be removed in a future version
-
-(.udiskie-wrapped:998): Gtk-WARNING **: Could not load a pixbuf from /org/gtk/libgtk/icons/16x16/status/image-missing.png.
-This may indicate that pixbuf loaders or the mime database could not be found.
-**
-Gtk:ERROR:gtkiconhelper.c:493:ensure_surface_for_gicon: assertion failed: (destination)
-```
-## Technical details
-- System: 16.09pre85639.453086a (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: 16.09pre85639.453086a
+Update silver-searcher to the last version
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16490
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16491
+base-commit: 125ffff089b6bd360c82cf986d8cc9b17fc2e8ac
