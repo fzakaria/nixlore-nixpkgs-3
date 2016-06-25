@@ -1,41 +1,32 @@
-From: "Luis Pedro Coelho" <luis@luispedro.org>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jug: 1.2.1 -> 1.2.2
-Date: Sat, 25 Jun 2016 15:46:04 +0000
-Message-ID: <16497.patch.1ce3aae191da@nixpkgs.nixlore.dev>
-In-Reply-To: <16497@nixpkgs.nixlore.dev>
-References: <16497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xonsh: 0.3.4 -> 0.4.1
+Date: Sat, 25 Jun 2016 16:37:10 +0000
+Message-ID: <16498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16497/commits/1ce3aae191da898afca342d4e6f7e6be6fd9d236
-X-GitHub-Login: luispedro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16498
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bugfix release
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 32b8b52b4a51..ee2163f36e62 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6785,7 +6785,7 @@ in modules // {
-   };
- 
-   jug = buildPythonPackage rec {
--    version = "1.2.1";
-+    version = "1.2.2";
-     name = "jug-${version}";
-     buildInputs = with self; [ nose numpy ];
-     propagatedBuildInputs = with self; [
-@@ -6798,7 +6798,7 @@ in modules // {
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/J/Jug/Jug-${version}.tar.gz";
--      sha256 = "0sg3arfsmf1g4cqfdah3g6lqxj10v5780grlsaln6wj3yclp5gyx";
-+      sha256 = "1riski56b93i8fddgixmmrh6cbprwv44r5wnzcqg9khky1wkg4ls";
-     };
- 
-     meta = {
+---
+- Disable windows tests that get erroneously executed
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16498
+base-commit: de45c8d674e44583079b26f9215384a55c7bd60f
