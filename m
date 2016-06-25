@@ -1,32 +1,15 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xonsh: 0.3.4 -> 0.4.1
-Date: Sat, 25 Jun 2016 16:37:10 +0000
-Message-ID: <16498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xonsh: 0.3.4 -> 0.4.1
+Date: Sat, 25 Jun 2016 16:37:11 +0000
+Message-ID: <16498.c228555285@nixpkgs.nixlore.dev>
+In-Reply-To: <16498@nixpkgs.nixlore.dev>
+References: <16498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16498
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16498#issuecomment-228555285
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-- Disable windows tests that get erroneously executed
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16498
-base-commit: de45c8d674e44583079b26f9215384a55c7bd60f
+By analyzing the blame information on this pull request, we identified @rardiol, @garbas and @spwhitt to be potential reviewers
