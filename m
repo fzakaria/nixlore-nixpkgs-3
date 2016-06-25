@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binwalk: 2.0.1 -> 2.1.1
-Date: Sat, 25 Jun 2016 11:30:50 +0000
-Message-ID: <16494.c228534462@nixpkgs.nixlore.dev>
-In-Reply-To: <16494@nixpkgs.nixlore.dev>
-References: <16494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minecraft-server: 1.9.4 -> 1.10.2
+Date: Sat, 25 Jun 2016 11:34:29 +0000
+Message-ID: <16493.c228534704@nixpkgs.nixlore.dev>
+In-Reply-To: <16493@nixpkgs.nixlore.dev>
+References: <16493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16494#issuecomment-228534462
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16493#issuecomment-228534704
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @pSub to be a potential reviewer
+Sorry, realized only after testing and creating this pr, that minecraft 1.10.2 is out already
