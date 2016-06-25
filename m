@@ -1,37 +1,128 @@
-From: "carlsverre" <carlsverre@users.noreply.github.com>
+From: "Carl Sverre" <accounts@carlsverre.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sift: init at 0.8.0
-Date: Sat, 25 Jun 2016 18:13:21 +0000
-Message-ID: <16500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sift: init at 0.8.0
+Date: Sat, 25 Jun 2016 18:13:22 +0000
+Message-ID: <16500.patch.a12ec263fabd@nixpkgs.nixlore.dev>
+In-Reply-To: <16500@nixpkgs.nixlore.dev>
+References: <16500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16500/commits/a12ec263fabd1fa35fd1085c35a5d713b2d1e381
 X-GitHub-Login: carlsverre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I use sift as my primary search tool.  Personally, it is a joy to use and I find it as fast or faster than `git grep` in a lot of cases.  It also supports tons of features like easy file-type listings and so on.  Learn more at the site: https://sift-tool.org/
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
 sift is a fast and powerful alternative to grep.
 
 https://sift-tool.org
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/16500
-base-commit: f1683ee7efaa73beee57c44a81f236f700a9b7eb
+ lib/maintainers.nix                   |  1 +
+ pkgs/development/go-modules/libs.json | 18 ++++++++++++++++++
+ pkgs/tools/text/sift/default.nix      | 26 ++++++++++++++++++++++++++
+ pkgs/tools/text/sift/deps.json        | 10 ++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 5 files changed, 57 insertions(+)
+ create mode 100644 pkgs/tools/text/sift/default.nix
+ create mode 100644 pkgs/tools/text/sift/deps.json
+
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index a9c42cfef08b..e8ca1b9a8912 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -70,6 +70,7 @@
+   c0dehero = "CodeHero <codehero@nerdpol.ch>";
+   calrama = "Moritz Maxeiner <moritz@ucworks.org>";
+   campadrenalin = "Philip Horger <campadrenalin@gmail.com>";
++  carlsverre = "Carl Sverre <accounts@carlsverre.com>";
+   cdepillabout = "Dennis Gosnell <cdep.illabout@gmail.com>";
+   cfouche = "Chaddaï Fouché <chaddai.fouche@gmail.com>";
+   chaoflow = "Florian Friesdorf <flo@chaoflow.net>";
+diff --git a/pkgs/development/go-modules/libs.json b/pkgs/development/go-modules/libs.json
+index c7fcf72f1433..3dcd53a124be 100644
+--- a/pkgs/development/go-modules/libs.json
++++ b/pkgs/development/go-modules/libs.json
+@@ -1546,5 +1546,23 @@
+       "rev": "772320464101e904cd51198160eb4d489be9cc49",
+       "sha256": "1a8hnh2k3vc3prjhnz4rjbiwhqq6r3mi18h9cdb6fc6s6yzjc19j"
+     }
++  },
++  {
++    "goPackagePath": "github.com/svent/go-flags",
++    "fetch": {
++      "type": "git",
++      "url": "https://github.com/svent/go-flags",
++      "rev": "4bcbad344f0318adaf7aabc16929701459009aa3",
++      "sha256": "1gb416fgxl9gq4q6wsv3i2grq1mzbi7lvfvmfdqbxqbv9vizzh34"
++    }
++  },
++  {
++    "goPackagePath": "github.com/svent/go-nbreader",
++    "fetch": {
++      "type": "git",
++      "url": "https://github.com/svent/go-nbreader",
++      "rev": "7cef48da76dca6a496faa7fe63e39ed665cbd219",
++      "sha256": "0hw11jj5r3f6qwydg41nc3c6aadlbkhc1qpxra2609lis0qa9h4r"
++    }
+   }
+ ]
+diff --git a/pkgs/tools/text/sift/default.nix b/pkgs/tools/text/sift/default.nix
+new file mode 100644
+index 000000000000..459334e2b3c8
+--- /dev/null
++++ b/pkgs/tools/text/sift/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, lib, buildGoPackage, fetchFromGitHub }:
++
++buildGoPackage rec {
++  name = "sift-${version}";
++  version = "0.8.0";
++  rev = "v${version}";
++
++  goPackagePath = "github.com/svent/sift";
++
++  src = fetchFromGitHub {
++    inherit rev;
++    owner = "svent";
++    repo = "sift";
++    sha256 = "1nb042k420xr6000ipwhqn41vg8jfp6ghq4z7y1sjnndkrhclzm1";
++  };
++
++  goDeps = ./deps.json;
++
++  meta = with lib; {
++    description = "sift is a fast and powerful alternative to grep";
++    homepage = "https://sift-tool.org";
++    maintainers = [ maintainers.carlsverre ];
++    license = licenses.gpl3;
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/tools/text/sift/deps.json b/pkgs/tools/text/sift/deps.json
+new file mode 100644
+index 000000000000..649660353ad2
+--- /dev/null
++++ b/pkgs/tools/text/sift/deps.json
+@@ -0,0 +1,10 @@
++[
++  {
++    "include": "../../libs.json",
++    "packages": [
++        "github.com/svent/go-flags",
++        "github.com/svent/go-nbreader",
++        "golang.org/x/crypto"
++    ]
++  }
++]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2d998e348f84..852947d547f7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16827,6 +16827,8 @@ in
+ 
+   spectrojack = callPackage ../applications/audio/spectrojack { };
+ 
++  sift = callPackage ../tools/text/sift { };
++
+   xlockmore = callPackage ../misc/screensavers/xlockmore { };
+ 
+   xtrlock-pam = callPackage ../misc/screensavers/xtrlock-pam { };
