@@ -1,35 +1,41 @@
-From: "luispedro" <luispedro@users.noreply.github.com>
+From: "Luis Pedro Coelho" <luis@luispedro.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jug: 1.2.1 -> 1.2.2
-Date: Sat, 25 Jun 2016 15:46:03 +0000
-Message-ID: <16497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jug: 1.2.1 -> 1.2.2
+Date: Sat, 25 Jun 2016 15:46:04 +0000
+Message-ID: <16497.patch.1ce3aae191da@nixpkgs.nixlore.dev>
+In-Reply-To: <16497@nixpkgs.nixlore.dev>
+References: <16497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16497/commits/1ce3aae191da898afca342d4e6f7e6be6fd9d236
 X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update jug. This is a bugfix release.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
 bugfix release
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/16497
-base-commit: 9ef6dceca9c050c1b2477d6d7b28921afe06df2e
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 32b8b52b4a51..ee2163f36e62 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6785,7 +6785,7 @@ in modules // {
+   };
+ 
+   jug = buildPythonPackage rec {
+-    version = "1.2.1";
++    version = "1.2.2";
+     name = "jug-${version}";
+     buildInputs = with self; [ nose numpy ];
+     propagatedBuildInputs = with self; [
+@@ -6798,7 +6798,7 @@ in modules // {
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/J/Jug/Jug-${version}.tar.gz";
+-      sha256 = "0sg3arfsmf1g4cqfdah3g6lqxj10v5780grlsaln6wj3yclp5gyx";
++      sha256 = "1riski56b93i8fddgixmmrh6cbprwv44r5wnzcqg9khky1wkg4ls";
+     };
+ 
+     meta = {
