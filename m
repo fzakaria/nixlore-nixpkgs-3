@@ -1,15 +1,15 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtasn1: 1.4.7 -> 1.4.8
-Date: Sat, 25 Jun 2016 16:53:19 +0000
-Message-ID: <16468.c228557032@nixpkgs.nixlore.dev>
-In-Reply-To: <16468@nixpkgs.nixlore.dev>
-References: <16468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autorandr: 4f5e2401ef -> 59f6aec0b
+Date: Sat, 25 Jun 2016 16:53:43 +0000
+Message-ID: <16439.c228557096@nixpkgs.nixlore.dev>
+In-Reply-To: <16439@nixpkgs.nixlore.dev>
+References: <16439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16468#issuecomment-228557032
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16439#issuecomment-228557096
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm : fixed.
+Updated to use the commit date for the version, and added a comment about using the legacy version.
