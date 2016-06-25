@@ -1,15 +1,15 @@
-From: "severen" <severen@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] adapta-gtk-theme: 3.21.2 -> 3.21.3.1
-Date: Sat, 25 Jun 2016 08:18:52 +0000
-Message-ID: <16392.c228522649@nixpkgs.nixlore.dev>
-In-Reply-To: <16392@nixpkgs.nixlore.dev>
-References: <16392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expat: 2.1.1 -> 2.2.0
+Date: Sat, 25 Jun 2016 08:31:52 +0000
+Message-ID: <16477.merged.1466843512@nixpkgs.nixlore.dev>
+In-Reply-To: <16477@nixpkgs.nixlore.dev>
+References: <16477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16392#issuecomment-228522649
-X-GitHub-Login: severen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16477
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, maybe there's a problem with the packaging?
+Merged into staging as 964fd18676adf0afe5cabeb25fa693b0f4b08c60.
