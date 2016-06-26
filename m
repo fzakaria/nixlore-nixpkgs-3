@@ -1,17 +1,29 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iTerm2: 2.1.4 -> 3.0.2 and refactoring
-Date: Sun, 26 Jun 2016 05:01:58 +0000
-Message-ID: <16459.c228584491@nixpkgs.nixlore.dev>
-In-Reply-To: <16459@nixpkgs.nixlore.dev>
-References: <16459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xdo: 0.5 -> 0.5.3
+Date: Sun, 26 Jun 2016 06:59:52 +0000
+Message-ID: <16509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16459#issuecomment-228584491
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16509
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that looks helpful. There may be issues with incompatibility between the 10.9 and 10.11 SDKs but it's certainly more accessible than what was there previously. The assertion is definitely a good idea to try to make it predictable. It may be a good idea to add an assertion for the SDK version as well.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I've been trying to create a "free" Xcode-compatible SDK in Nix. Basically, I've just taken the bare minimum binaries and tried to trick xcbuild into accepting them. It's having issues accepting the right imports but I'm hoping in the future to get it to use the Nix frameworks. matthewbauer@64f6e2b13b2ca77f39d69e985472fe860de6a798
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16509
+base-commit: e0025044229388378b3a0686798bcffbe1f51640
