@@ -1,31 +1,53 @@
 From: "Jos van den Oever" <jos@vandenoever.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/24] kde5.kcontacts: init at 5.2.2
-Date: Sun, 26 Jun 2016 23:31:38 +0000
-Message-ID: <16537.patch.24b5c06aa22c@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/24] kde5.kdewebkit: init at 5.22.0
+Date: Sun, 26 Jun 2016 23:31:39 +0000
+Message-ID: <16537.patch.89848b78d886@nixpkgs.nixlore.dev>
 In-Reply-To: <16537@nixpkgs.nixlore.dev>
 References: <16537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16537/commits/24b5c06aa22cd54930d5a091037b2419df66904e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16537/commits/89848b78d88652566d5e8d88aabc0b4b45dcdb57
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/kde-5/applications-16.04/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/desktops/kde-5/frameworks-5.22/kdewebkit.nix | 15 +++++++++++++++
+ pkgs/desktops/kde-5/frameworks-5.24/default.nix   |  1 +
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/desktops/kde-5/frameworks-5.22/kdewebkit.nix
 
-diff --git a/pkgs/desktops/kde-5/applications-16.04/default.nix b/pkgs/desktops/kde-5/applications-16.04/default.nix
-index 888cbc42c6c5..c4300402e063 100644
---- a/pkgs/desktops/kde-5/applications-16.04/default.nix
-+++ b/pkgs/desktops/kde-5/applications-16.04/default.nix
-@@ -50,7 +50,7 @@ let
-     kcalcore = callPackage ./kcalcore.nix {};
-     kcalutils = callPackage ./kcalutils.nix {};
-     kcolorchooser = callPackage ./kcolorchooser.nix {};
--    kcontacts = callPackage ./kcontacts {};
-+    kcontacts = callPackage ./kcontacts.nix {};
-     kdegraphics-thumbnailers = callPackage ./kdegraphics-thumbnailers.nix {};
-     kdenetwork-filesharing = callPackage ./kdenetwork-filesharing.nix {};
-     kdgantt2 = callPackage ./kdgantt2.nix {};
+diff --git a/pkgs/desktops/kde-5/frameworks-5.22/kdewebkit.nix b/pkgs/desktops/kde-5/frameworks-5.22/kdewebkit.nix
+new file mode 100644
+index 000000000000..8f593544e2e6
+--- /dev/null
++++ b/pkgs/desktops/kde-5/frameworks-5.22/kdewebkit.nix
+@@ -0,0 +1,15 @@
++{ kdeFramework, lib
++, extra-cmake-modules
++, kconfig
++, kcoreaddons
++, kio
++, kparts
++, qt5
++}:
++
++kdeFramework {
++  name = "kdewebkit";
++  meta = { maintainers = [ lib.maintainers.ttuegel ]; };
++  nativeBuildInputs = [ extra-cmake-modules ];
++  buildInputs = [ kconfig kcoreaddons kio qt5.qtwebkit kparts ];
++}
+diff --git a/pkgs/desktops/kde-5/frameworks-5.24/default.nix b/pkgs/desktops/kde-5/frameworks-5.24/default.nix
+index 851c142fe2df..c3c816701daf 100644
+--- a/pkgs/desktops/kde-5/frameworks-5.24/default.nix
++++ b/pkgs/desktops/kde-5/frameworks-5.24/default.nix
+@@ -72,6 +72,7 @@ let
+     kdelibs4support = callPackage ./kdelibs4support {};
+     kdesignerplugin = callPackage ./kdesignerplugin.nix {};
+     kdesu = callPackage ./kdesu.nix {};
++    kdewebkit = callPackage ./kdewebkit.nix {};
+     kdnssd = callPackage ./kdnssd.nix {};
+     kdoctools = callPackage ./kdoctools {};
+     kemoticons = callPackage ./kemoticons.nix {};
