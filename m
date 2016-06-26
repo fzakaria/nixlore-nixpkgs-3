@@ -1,17 +1,15 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gtk applications error
-Date: Sun, 26 Jun 2016 16:34:55 +0000
-Message-ID: <16490.c228609808@nixpkgs.nixlore.dev>
-In-Reply-To: <16490@nixpkgs.nixlore.dev>
-References: <16490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] merkaartor: 0.18.1 -> 0.18.2
+Date: Sun, 26 Jun 2016 17:13:50 +0000
+Message-ID: <16520.merged.1466961230@nixpkgs.nixlore.dev>
+In-Reply-To: <16520@nixpkgs.nixlore.dev>
+References: <16520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16490#issuecomment-228609808
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16520
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I had this line `export GDK_PIXBUF_MODULE_FILE=$(echo ${pkgs.librsvg}/lib/gdk-pixbuf-2.0/*/loaders.cache)` that was supposed to "enable" svg icons.
-It worked for a while, then something had changed. 
-Now it should be `export GDK_PIXBUF_MODULE_FILE=$(echo ${pkgs.librsvg.out}/lib/gdk-pixbuf-2.0/*/loaders.cache)`
+Merged into master as 6664d8998c000d667dcf8379bded644c1c30764a.
