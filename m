@@ -1,37 +1,46 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "Jos van den Oever" <jos@vandenoever.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kdepim: init at 16.04.2
-Date: Sun, 26 Jun 2016 15:00:54 +0000
-Message-ID: <16519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] qtwebchannel init at 5.6.1-1
+Date: Sun, 26 Jun 2016 15:00:55 +0000
+Message-ID: <16519.patch.7aa1caa4d315@nixpkgs.nixlore.dev>
+In-Reply-To: <16519@nixpkgs.nixlore.dev>
+References: <16519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16519/commits/7aa1caa4d31569d222c96e01ec29a40dbea5178e
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add kdepim (kontact, kmail) to kde5.
-
-This patch is not yet ready. It does not even compile. There is a large issue: qtwebkit is required which was available until qt 5.6. Currently, NixPkgs master uses Qt 5.6 for KDE which makes it impossible to compile kdepim. Explicitly linking to qt55.qtwebkit does not work either.
-
-TODO: check licenses on the new packages.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/qt-5/5.6/default.nix      | 2 +-
+ pkgs/development/libraries/qt-5/5.6/qtwebchannel.nix | 7 +++++++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/qt-5/5.6/qtwebchannel.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16519
-base-commit: 45a066512e362eecb4cc2c2494f516b844179281
+diff --git a/pkgs/development/libraries/qt-5/5.6/default.nix b/pkgs/development/libraries/qt-5/5.6/default.nix
+index b5255b4bce1d..4a51e244a0d1 100644
+--- a/pkgs/development/libraries/qt-5/5.6/default.nix
++++ b/pkgs/development/libraries/qt-5/5.6/default.nix
+@@ -95,7 +95,7 @@ let
+       qttools = callPackage ./qttools.nix {};
+       qttranslations = callPackage ./qttranslations.nix {};
+       /* qtwayland = not packaged */
+-      /* qtwebchannel = not packaged */
++      qtwebchannel = callPackage ./qtwebchannel.nix {};
+       /* qtwebengine = not packaged */
+       qtwebsockets = callPackage ./qtwebsockets.nix {};
+       /* qtwinextras = not packaged */
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtwebchannel.nix b/pkgs/development/libraries/qt-5/5.6/qtwebchannel.nix
+new file mode 100644
+index 000000000000..fd7a3c52026e
+--- /dev/null
++++ b/pkgs/development/libraries/qt-5/5.6/qtwebchannel.nix
+@@ -0,0 +1,7 @@
++{ qtSubmodule, qtbase, qtdeclarative }:
++
++qtSubmodule {
++  name = "qtwebchannel";
++  qtInputs = [ qtbase qtdeclarative ];
++}
++
