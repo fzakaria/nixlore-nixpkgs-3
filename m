@@ -1,12 +1,12 @@
 From: "Jos van den Oever" <jos@vandenoever.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/24] kde5.kpimtextedit: init at 5.2.2
-Date: Sun, 26 Jun 2016 23:31:25 +0000
-Message-ID: <16537.patch.309cb8b20463@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/24] kde5.kidentitymanagement: init at 5.2.2
+Date: Sun, 26 Jun 2016 23:31:26 +0000
+Message-ID: <16537.patch.9a70ea164e92@nixpkgs.nixlore.dev>
 In-Reply-To: <16537@nixpkgs.nixlore.dev>
 References: <16537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16537/commits/309cb8b20463162de80bbb871470546df87e662c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16537/commits/9a70ea164e921400e94f4c13082eae9c4773ec74
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,44 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../kde-5/applications-16.04/default.nix      |  1 +
- .../kde-5/applications-16.04/kpimtextedit.nix | 32 +++++++++++++++++++
+ .../kidentitymanagement.nix                   | 32 +++++++++++++++++++
  2 files changed, 33 insertions(+)
- create mode 100644 pkgs/desktops/kde-5/applications-16.04/kpimtextedit.nix
+ create mode 100644 pkgs/desktops/kde-5/applications-16.04/kidentitymanagement.nix
 
 diff --git a/pkgs/desktops/kde-5/applications-16.04/default.nix b/pkgs/desktops/kde-5/applications-16.04/default.nix
-index 739cf4049bfd..9ccf96b41d57 100644
+index 9ccf96b41d57..9a3fba0948bc 100644
 --- a/pkgs/desktops/kde-5/applications-16.04/default.nix
 +++ b/pkgs/desktops/kde-5/applications-16.04/default.nix
 @@ -53,6 +53,7 @@ let
      kgpg = callPackage ./kgpg.nix { inherit (pkgs.kde4) kdepimlibs; };
      khelpcenter = callPackage ./khelpcenter.nix {};
      kholidays = callPackage ./kholidays.nix {};
-+    kpimtextedit = callPackage ./kpimtextedit.nix {};
++    kidentitymanagement = callPackage ./kidentitymanagement.nix {};
+     kpimtextedit = callPackage ./kpimtextedit.nix {};
      kio-extras = callPackage ./kio-extras.nix {};
      kompare = callPackage ./kompare.nix {};
-     konsole = callPackage ./konsole.nix {};
-diff --git a/pkgs/desktops/kde-5/applications-16.04/kpimtextedit.nix b/pkgs/desktops/kde-5/applications-16.04/kpimtextedit.nix
+diff --git a/pkgs/desktops/kde-5/applications-16.04/kidentitymanagement.nix b/pkgs/desktops/kde-5/applications-16.04/kidentitymanagement.nix
 new file mode 100644
-index 000000000000..3164adbddb67
+index 000000000000..6035f9264bea
 --- /dev/null
-+++ b/pkgs/desktops/kde-5/applications-16.04/kpimtextedit.nix
++++ b/pkgs/desktops/kde-5/applications-16.04/kidentitymanagement.nix
 @@ -0,0 +1,32 @@
 +{ extra-cmake-modules
-+, grantlee
++, kcompletion
 +, kcoreaddons
 +, kdeApp
-+, kdesignerplugin
 +, kemoticons
 +, kio
++, kpimtextedit
 +, ktextwidgets
++, kxmlgui
 +, lib
-+, sonnet
 +}:
 +
 +kdeApp {
-+  name = "kpimtextedit";
++  name = "kidentitymanagement";
 +  meta = {
-+    description = "Advanced text editor which provide advanced html feature.";
++    description = "Manage PIM identity";
 +    license = with lib.licenses; [ lgpl21Plus ];
 +    maintainers = with lib.maintainers; [ vandenoever ];
 +  };
@@ -59,12 +59,12 @@ index 000000000000..3164adbddb67
 +    extra-cmake-modules
 +  ];
 +  buildInputs = [
-+    grantlee
++    kcompletion
 +    kcoreaddons
-+    kdesignerplugin
 +    kemoticons
 +    kio
++    kpimtextedit
 +    ktextwidgets
-+    sonnet
++    kxmlgui
 +  ];
 +}
