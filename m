@@ -1,19 +1,60 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: mod management via nix
-Date: Sun, 26 Jun 2016 15:49:20 +0000
-Message-ID: <16516.c228607714@nixpkgs.nixlore.dev>
-In-Reply-To: <16516@nixpkgs.nixlore.dev>
-References: <16516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cron: Fix crontab(1) and cron job PATH
+Date: Sun, 26 Jun 2016 15:57:53 +0000
+Message-ID: <16522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16516#issuecomment-228607714
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16522
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I probably read that weeks ago and totally forgot about it. Yeah, that's probably superior for setting up mods for the graphical client, but the benefit of this way is that it also works for deploying a headless/dedicated server, and will make such deployments trivial once I make a few changes to the nixos module.
+###### Motivation for this change
 
-I mostly did this as an exercise after I saw that Factorio's mod fetching and dependency tracking were problems the nix package manager was perfectly suited to solving. With a little more polish and testing on Linux+nixpkgs, I think these changes help make a compelling case for the use of nixpkgs to expediently install Factorio + mods in Linux. My objective is to get it down to a simple .nixpkgs/config.nix + a couple one-liners to install everything.
+Fix bugs with crontab(1) invocation from unprivileged users and PATH during cron job execution.
 
-Come to think of it, I've no idea how many people actually use nix for Factorio. Is there any possibility of getting stats off of cache.nixos.org? Is the factorio package not cached because of the nonfree license though?
+Re #16518 
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Switch off HAVE_SAVED_UIDS since it activates a code path for temporary
+privilege dropping which does not work on NixOS.
+
+Vixie-cron's sources ship with two implementations. Unfortunately, the
+one activated by HAVE_SAVED_UIDS (using setuid()) does not work on
+NixOS. Saved UIDs work only if the program which is using them has the
+setuid bit set on its own executable, not if called from a setuid
+wrapper (as we do it in NixOS). The other implementation (using
+setreuid()) works without problems.
+
+Quote from
+http://stackoverflow.com/questions/8499296/realuid-saved-uid-effective-uid-whats-going-on:
+
+```
+If you're euid is root and you change the uid, the privileges gets
+dropped permanently.If effective user id is not root then saved user
+id is never touched and you can regain the root privilege back
+anytime you want in your program.
+```
+
+Also run cron jobs with a sane PATH as vixie-cron's default is not
+really usable on NixOS.
+
+Re #16518
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16522
+base-commit: 6284f603cefa0f25a7409170143615ce4725dcd4
