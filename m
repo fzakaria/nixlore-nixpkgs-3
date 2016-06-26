@@ -1,17 +1,17 @@
-From: "joelmo" <joelmo@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs config: apply module system
-Date: Sun, 26 Jun 2016 21:45:47 +0000
-Message-ID: <16531.c228624915@nixpkgs.nixlore.dev>
-In-Reply-To: <16531@nixpkgs.nixlore.dev>
-References: <16531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-completions: init at version 0.18.0
+Date: Sun, 26 Jun 2016 21:49:41 +0000
+Message-ID: <16512.c228625087@nixpkgs.nixlore.dev>
+In-Reply-To: <16512@nixpkgs.nixlore.dev>
+References: <16512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16531#issuecomment-228624915
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16512#issuecomment-228625087
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last sentence in the commit message motivates this change. If you can do all of that with the fix method in a convenient way, I am all for it. But it's unclear how to do that. The module system already works for NixOS, let's try it for nixpkgs.
+Tested and works for me. Thanks!
 
-For 2: this don't mean modules will be used for packaging. These are meant to define what's allowed  in the config. There is still the same way to use packageOverrides, only now it's easier to discover, read up how to use that.
+Sorry, but just found another small nitpick: The license "various" is unfortunately not very expressive. I understand why you picked it but I guess we can safely use at least `stdenv.lib.licenses.free` here as placeholder to mark it at least as "freeish". The completions that have a license seem to be MIT-style licensed which we can assume as a base for all contributions to the repo.
