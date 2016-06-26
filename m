@@ -1,12 +1,12 @@
 From: "Jos van den Oever" <jos@vandenoever.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/24] kde5.kidentitymanagement: init at 5.2.2
-Date: Sun, 26 Jun 2016 23:31:26 +0000
-Message-ID: <16537.patch.9a70ea164e92@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/24] kde5.kalarmcal: init at 5.2.2
+Date: Sun, 26 Jun 2016 23:31:27 +0000
+Message-ID: <16537.patch.7925a8c4cbc4@nixpkgs.nixlore.dev>
 In-Reply-To: <16537@nixpkgs.nixlore.dev>
 References: <16537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16537/commits/9a70ea164e921400e94f4c13082eae9c4773ec74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16537/commits/7925a8c4cbc423d90083a790e3309b046a4254b8
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,44 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../kde-5/applications-16.04/default.nix      |  1 +
- .../kidentitymanagement.nix                   | 32 +++++++++++++++++++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/desktops/kde-5/applications-16.04/kidentitymanagement.nix
+ .../kde-5/applications-16.04/kalarmcal.nix    | 36 +++++++++++++++++++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/desktops/kde-5/applications-16.04/kalarmcal.nix
 
 diff --git a/pkgs/desktops/kde-5/applications-16.04/default.nix b/pkgs/desktops/kde-5/applications-16.04/default.nix
-index 9ccf96b41d57..9a3fba0948bc 100644
+index 9a3fba0948bc..fc43be7b57ca 100644
 --- a/pkgs/desktops/kde-5/applications-16.04/default.nix
 +++ b/pkgs/desktops/kde-5/applications-16.04/default.nix
-@@ -53,6 +53,7 @@ let
-     kgpg = callPackage ./kgpg.nix { inherit (pkgs.kde4) kdepimlibs; };
-     khelpcenter = callPackage ./khelpcenter.nix {};
-     kholidays = callPackage ./kholidays.nix {};
-+    kidentitymanagement = callPackage ./kidentitymanagement.nix {};
-     kpimtextedit = callPackage ./kpimtextedit.nix {};
-     kio-extras = callPackage ./kio-extras.nix {};
-     kompare = callPackage ./kompare.nix {};
-diff --git a/pkgs/desktops/kde-5/applications-16.04/kidentitymanagement.nix b/pkgs/desktops/kde-5/applications-16.04/kidentitymanagement.nix
+@@ -44,6 +44,7 @@ let
+     gpgmepp = callPackage ./gpgmepp.nix {};
+     gwenview = callPackage ./gwenview.nix {};
+     kate = callPackage ./kate.nix {};
++    kalarmcal = callPackage ./kalarmcal.nix {};
+     kblog = callPackage ./kblog.nix {};
+     kcalc = callPackage ./kcalc.nix {};
+     kcalcore = callPackage ./kcalcore.nix {};
+diff --git a/pkgs/desktops/kde-5/applications-16.04/kalarmcal.nix b/pkgs/desktops/kde-5/applications-16.04/kalarmcal.nix
 new file mode 100644
-index 000000000000..6035f9264bea
+index 000000000000..dc261007ef79
 --- /dev/null
-+++ b/pkgs/desktops/kde-5/applications-16.04/kidentitymanagement.nix
-@@ -0,0 +1,32 @@
-+{ extra-cmake-modules
-+, kcompletion
-+, kcoreaddons
++++ b/pkgs/desktops/kde-5/applications-16.04/kalarmcal.nix
+@@ -0,0 +1,36 @@
++{ akonadi
++, boost
++, extra-cmake-modules
++, kcalcore
 +, kdeApp
-+, kemoticons
-+, kio
++, kdelibs4support
++, kdoctools
++, kholidays
++, kidentitymanagement
 +, kpimtextedit
-+, ktextwidgets
-+, kxmlgui
 +, lib
++, libical
 +}:
 +
 +kdeApp {
-+  name = "kidentitymanagement";
++  name = "kalarmcal";
 +  meta = {
-+    description = "Manage PIM identity";
++    description = "The KAlarm client library";
 +    license = with lib.licenses; [ lgpl21Plus ];
 +    maintainers = with lib.maintainers; [ vandenoever ];
 +  };
@@ -59,12 +61,14 @@ index 000000000000..6035f9264bea
 +    extra-cmake-modules
 +  ];
 +  buildInputs = [
-+    kcompletion
-+    kcoreaddons
-+    kemoticons
-+    kio
++    akonadi
++    boost
++    kcalcore
++    kdelibs4support
++    kdoctools
++    kholidays
++    kidentitymanagement
 +    kpimtextedit
-+    ktextwidgets
-+    kxmlgui
++    libical
 +  ];
 +}
