@@ -1,34 +1,35 @@
-From: "Alexander V. Nikolaev" <avn@avnik.info>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wineStable: 1.8.2 -> 1.8.3
-Date: Sun, 26 Jun 2016 22:15:11 +0000
-Message-ID: <16533.patch.962e365444cf@nixpkgs.nixlore.dev>
-In-Reply-To: <16533@nixpkgs.nixlore.dev>
-References: <16533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.dns: 1.12.0 -> 1.14.0
+Date: Sun, 26 Jun 2016 22:19:13 +0000
+Message-ID: <16534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16533/commits/962e365444cfa545b8e0a991d777d4b03c9b6efe
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16534
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/wine/sources.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
-index e0df1cf63bed..d124e296df90 100644
---- a/pkgs/misc/emulators/wine/sources.nix
-+++ b/pkgs/misc/emulators/wine/sources.nix
-@@ -6,9 +6,9 @@ let fetchurl = args@{url, sha256, ...}:
- in rec {
- 
-   stable = fetchurl rec {
--    version = "1.8.2";
-+    version = "1.8.3";
-     url = "mirror://sourceforge/wine/wine-${version}.tar.bz2";
--    sha256 = "0vsswlnaa9ndg1pais63c39xks519r9fhz0yq3q8fphly2nlyqji";
-+    sha256 = "0v3sq5zzj3z5pw1aicn7i03pgf41cr9fr0vg1sazwfxrmbvwvknp";
- 
-     ## see http://wiki.winehq.org/Gecko
-     gecko32 = fetchurl rec {
+Adds support for both python 2 & 3 from one codebase.
+
+This might break some packages that depend on the old python3 version module naming `dnspython3`.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16534
+base-commit: f8cd42c39ffd3fc069da61ffa915e98ed8564399
