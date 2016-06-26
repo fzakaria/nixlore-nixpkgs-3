@@ -1,40 +1,51 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf: 0.12.3 -> 0.13.2
-Date: Sun, 26 Jun 2016 13:57:21 +0000
-Message-ID: <16517.patch.5bf585806ebd@nixpkgs.nixlore.dev>
-In-Reply-To: <16517@nixpkgs.nixlore.dev>
-References: <16517@nixpkgs.nixlore.dev>
+Subject: vixie-cron: multiple issues with user crontabs
+Date: Sun, 26 Jun 2016 14:23:19 +0000
+Message-ID: <16518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16517/commits/5bf585806ebd17a5369aea4c9a6da29ed195dac7
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16518
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fzf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
-index eaf1f1869d6e..e8c8d9830c7b 100644
---- a/pkgs/tools/misc/fzf/default.nix
-+++ b/pkgs/tools/misc/fzf/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "fzf-${version}";
--  version = "0.12.2";
-+  version = "0.13.2";
-   rev = "${version}";
- 
-   goPackagePath = "github.com/junegunn/fzf";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "junegunn";
-     repo = "fzf";
--    sha256 = "02qqcnijv8z3736iczbx082yizpqk02g5k746k7sdgfkgyxydppk";
-+    sha256 = "12dr0wib2ajs64a8d3l3zmgj2y8rklkc3xrvgscxgiv29lrlmvfz";
-   };
- 
-   buildInputs = [ ncurses ];
+vixie-cron features a `crontab` command which allows unprivileged users to load their own crontabs. This facility seems to be broken in two ways under NixOS:
+1. `crontab mycrontab` is unable to install crontab but should to.
+2. Cron jobs are executed with a broken default PATH.
+## Steps to reproduce
+### Unable to install user crontab
+
+Calling `crontab mycrontab` results in a permission error:
+```
+[ckauhaus@crontest:~]$ crontab mycrontab 
+cannot chdir(/var/cron), bailing out.
+/var/cron: Permission denied
+```
+Funny enough, reading a user crontab via stdin works:
+```
+[ckauhaus@crontest:~]$ cat mycrontab | crontab -
+```
+### Inappropriate PATH during cron job execution
+
+Cron jobs are executed by default with `PATH=/usr/bin:/bin`. This means that only `/bin/sh` and `/usr/bin/env` are callable by default.
+
+Calling basic Linux utilities fails:
+```
+[ckauhaus@crontest:~]$ cat mycrontab
+* * * * * ( date; ls -l ) &>> /tmp/cron.out
+
+[ckauhaus@crontest:~]$ crontab - < mycrontab
+
+[ckauhaus@crontest:~]$ cat /tmp/cron.out
+/bin/sh: date: command not found
+/bin/sh: ls: command not found
+```
+## Technical details
+- System: 16.03.git.7312aafM (Emu)
+- Nix version: 1.11.2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16518
