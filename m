@@ -1,17 +1,35 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-completions: init at version 0.18.0
-Date: Sun, 26 Jun 2016 21:49:41 +0000
-Message-ID: <16512.c228625087@nixpkgs.nixlore.dev>
-In-Reply-To: <16512@nixpkgs.nixlore.dev>
-References: <16512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Gofish: Init at 1.2
+Date: Sun, 26 Jun 2016 22:06:25 +0000
+Message-ID: <16532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16512#issuecomment-228625087
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16532
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested and works for me. Thanks!
+###### Motivation for this change
 
-Sorry, but just found another small nitpick: The license "various" is unfortunately not very expressive. I understand why you picked it but I guess we can safely use at least `stdenv.lib.licenses.free` here as placeholder to mark it at least as "freeish". The completions that have a license seem to be MIT-style licensed which we can assume as a base for all contributions to the repo.
+Gofish is a lightweight Gopher server.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+TODO: install the NixOS system-dependent files.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16532
+base-commit: bc9657ec306e731dd998dba830d5f8c71fb5b731
