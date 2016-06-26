@@ -1,56 +1,17 @@
-From: "Rahul Gopinath" <rahul@gopinath.org>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcptrack: 1.4.2 -> 1.4.3
-Date: Sun, 26 Jun 2016 01:46:16 +0000
-Message-ID: <16508.patch.a7f7449ac9b9@nixpkgs.nixlore.dev>
-In-Reply-To: <16508@nixpkgs.nixlore.dev>
-References: <16508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iTerm2: 2.1.4 -> 3.0.2 and refactoring
+Date: Sun, 26 Jun 2016 05:01:58 +0000
+Message-ID: <16459.c228584491@nixpkgs.nixlore.dev>
+In-Reply-To: <16459@nixpkgs.nixlore.dev>
+References: <16459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16508/commits/a7f7449ac9b905ed1489736532fe07a6b5c9c042
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16459#issuecomment-228584491
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/misc/tcptrack/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+Yeah, that looks helpful. There may be issues with incompatibility between the 10.9 and 10.11 SDKs but it's certainly more accessible than what was there previously. The assertion is definitely a good idea to try to make it predictable. It may be a good idea to add an assertion for the SDK version as well.
 
-diff --git a/pkgs/development/tools/misc/tcptrack/default.nix b/pkgs/development/tools/misc/tcptrack/default.nix
-index a6e40a4809ab..b50aa088ac57 100644
---- a/pkgs/development/tools/misc/tcptrack/default.nix
-+++ b/pkgs/development/tools/misc/tcptrack/default.nix
-@@ -1,13 +1,14 @@
--{ stdenv, fetchurl, ncurses, libpcap }:
-+{ stdenv, fetchFromGitHub, ncurses, libpcap }:
- 
- stdenv.mkDerivation rec {
-   name = "tcptrack-${version}";
--  version = "1.4.2";
-+  version = "1.4.3";
- 
--  src = fetchurl {
--    # TODO: find better URL
--    url = http://pkgs.fedoraproject.org/repo/pkgs/tcptrack/tcptrack-1.4.2.tar.gz/dacf71a6b5310caf1203a2171b598610/tcptrack-1.4.2.tar.gz;
--    sha256 = "0jbh20kjaqdiasy5s9dk53dv4vpnbh31kqcmhwz9vi3qqzhv21v6";
-+  src = fetchFromGitHub {
-+    owner = "bchretien";
-+    repo = "tcptrack";
-+    rev = "d05fe08154ff1e46578e92be49e4cfa2c6543283";
-+    sha256 = "08lh3l67wn4kq9q0nfspc7rj0jvp9dzwjgxpvqliwcif8cy5mi45";
-   };
- 
-   buildInputs = [ ncurses libpcap ];
-@@ -15,10 +16,10 @@ stdenv.mkDerivation rec {
-   NIX_CFLAGS_COMPILE = "-Wno-error=cpp";
- 
-   meta = with stdenv.lib; {
-+    inherit (src.meta) homepage;
-     description = "libpcap based program for live TCP connection monitoring";
--    homepage = http://www.rhythm.cx/~steve/devel/tcptrack/; # dead link
-     license = licenses.lgpl21;
-     platforms = platforms.linux;
--    maintainers = [ maintainers.bjornfor ];
-+    maintainers = [ maintainers.bjornfor maintainers.vrthra ];
-   };
- }
+I've been trying to create a "free" Xcode-compatible SDK in Nix. Basically, I've just taken the bare minimum binaries and tried to trick xcbuild into accepting them. It's having issues accepting the right imports but I'm hoping in the future to get it to use the Nix frameworks. matthewbauer@64f6e2b13b2ca77f39d69e985472fe860de6a798
