@@ -1,15 +1,24 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ingydotnet" <ingydotnet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgdb: 0.6.7 -> 0.6.8
-Date: Sun, 26 Jun 2016 23:21:42 +0000
-Message-ID: <16536.c228629362@nixpkgs.nixlore.dev>
-In-Reply-To: <16536@nixpkgs.nixlore.dev>
-References: <16536@nixpkgs.nixlore.dev>
+Subject: Re: (question) How should I name a `git-hub` package when there's already one in nixpkgs?
+Date: Sun, 26 Jun 2016 23:23:56 +0000
+Message-ID: <16478.c228629473@nixpkgs.nixlore.dev>
+In-Reply-To: <16478@nixpkgs.nixlore.dev>
+References: <16478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16536#issuecomment-228629362
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16478#issuecomment-228629473
+X-GitHub-Login: ingydotnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @viric, @k0ral and @Fuuzetsu to be potential reviewers
+I might suggest putting `git-hub` in the front and then:
+- `git-hub-2`
+- `git-hub-alternate`
+- `git-hub-ingydotnet`
+- `git-hub-@ingydotnet`
+- `git-hub-<ingydotnet>`
+
+or somesuch. I have no idea what characters are supported, but `git-hub-@ingydotnet` definitely conveys that `ingydotnet` is a person.
+
+Just my 2 pennies...
