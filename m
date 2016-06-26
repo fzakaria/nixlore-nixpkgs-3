@@ -1,15 +1,21 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gephi: init at 0.9.1
-Date: Sun, 26 Jun 2016 20:40:00 +0000
-Message-ID: <16071.merged.1466973600@nixpkgs.nixlore.dev>
-In-Reply-To: <16071@nixpkgs.nixlore.dev>
-References: <16071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kdepim: init at 16.04.2
+Date: Sun, 26 Jun 2016 20:42:26 +0000
+Message-ID: <16519.c228621584@nixpkgs.nixlore.dev>
+In-Reply-To: <16519@nixpkgs.nixlore.dev>
+References: <16519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16071
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16519#issuecomment-228621584
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3832ebde8b32b8e2c5929ea955a98a17c43e2cd0.
+These packages need qtwebkit: kdepimlibs, messagelib, kdepim, libksieve. They might all work with
+
+```
+  cmakeFlags = [ "-DQTWEBENGINE_EXPERIMENTAL_OPTION=True" ];
+```
+
+but then qtwebengine is needed.
