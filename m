@@ -1,32 +1,24 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [RFC] fetchFromGitHub for release archives
-Date: Sun, 26 Jun 2016 11:02:02 +0000
-Message-ID: <16513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adapta-gtk-theme: 3.21.2 -> 3.21.3.1
+Date: Sun, 26 Jun 2016 11:03:51 +0000
+Message-ID: <16392.c228595776@nixpkgs.nixlore.dev>
+In-Reply-To: <16392@nixpkgs.nixlore.dev>
+References: <16392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16513
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16392#issuecomment-228595776
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+I got it a bit further (see 42e579622fc43d4e09df2921d89a2ff68271dacc). The "bundle exec" would use the version in the project instead of the provided-one. I also had to bump the version to solve encoding issues in the sass files.
 
-Currently `fetchFromGitHub` only allows fetching the source archive.
-Some programs (mainly those using autoconf) also provide a _release archive_ that includes a prebuilt configure script.
-
-So a packager has to choose to use either 
-- `fetchFromGitHub` and include `autoconf` / `autoreconfHook` plus possible some other dependencies
-- `fetchurl` and specify the github url for the _release archive_.
-
-It would be nice if we extended `fetchFromGitHub` to provide a way to download the _release archive_.
-
-The change should be fairly trivial and backward-compatible, I'm just wondering if I'm missing something and this is already possible or if this would be considered an improvement in which case I'll be happy to make the required changes and submit a PR.
+Now it's complaining that some files cannot be copied:
 
 ```
-nixpkgs $ ag -A5 'fetch(zip|url)' | grep github.\*/release | wc -l
-144
+cp: cannot stat './asset/assets-gtk3/calendar-day-selected@2.png': No such file or directory
+cp: cannot stat './asset/assets-gtk3/calendar-day-selected.png': No such file or directory
+cp: cannot stat './asset/assets-gtk3/checkbox-active-selectionmode@2.png': No such file or directory
+...
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16513
