@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add qtwebchannel and qtwebengine
-Date: Sun, 26 Jun 2016 22:34:42 +0000
-Message-ID: <16530.merged.1466980482@nixpkgs.nixlore.dev>
-In-Reply-To: <16530@nixpkgs.nixlore.dev>
-References: <16530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-completions: init at version 0.18.0
+Date: Sun, 26 Jun 2016 22:39:07 +0000
+Message-ID: <16512.c228627327@nixpkgs.nixlore.dev>
+In-Reply-To: <16512@nixpkgs.nixlore.dev>
+References: <16512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16530
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16512#issuecomment-228627327
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c78f9ad2f91019648bdcf5a911f86ea3a397d290.
+Perfect, thanks! :beers:
