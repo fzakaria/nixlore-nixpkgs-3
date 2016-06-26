@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Grsecurity does not work in virtualbox
-Date: Tue, 14 Jun 2016 01:59:21 +0000
-Message-ID: <6905.closed.1465869561@nixpkgs.nixlore.dev>
-In-Reply-To: <6905@nixpkgs.nixlore.dev>
-References: <6905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: ZFS auto-snapshot improvements
+Date: Sun, 26 Jun 2016 22:59:28 +0000
+Message-ID: <6846.c228628225@nixpkgs.nixlore.dev>
+In-Reply-To: <6846@nixpkgs.nixlore.dev>
+References: <6846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6905
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6846#issuecomment-228628225
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Looks fine to me. Anything keeping this from being merged?
