@@ -1,49 +1,36 @@
-From: "Kranium Gikos Mendoza" <kranium@gikos.net>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] merkaartor: 0.18.1 -> 0.18.2
-Date: Sun, 26 Jun 2016 15:31:18 +0000
-Message-ID: <16520.patch.d57672909972@nixpkgs.nixlore.dev>
-In-Reply-To: <16520@nixpkgs.nixlore.dev>
-References: <16520@nixpkgs.nixlore.dev>
+Subject: Eclipse with Marketplace does not work (glib gschemas error)
+Date: Sun, 26 Jun 2016 15:33:22 +0000
+Message-ID: <16521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16520/commits/d576729099728b2efa08baee0d3bb0f51c5ac537
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16521
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/merkaartor/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/misc/merkaartor/default.nix b/pkgs/applications/misc/merkaartor/default.nix
-index 5954316e50fe..3882f679cae4 100644
---- a/pkgs/applications/misc/merkaartor/default.nix
-+++ b/pkgs/applications/misc/merkaartor/default.nix
-@@ -1,15 +1,19 @@
--{ stdenv, fetchurl, qt4, qmake4Hook, boost, proj, gdal_1_11 }:
-+{ stdenv, fetchFromGitHub, qt4, qmake4Hook, boost, proj, gdal, sqlite, pkgconfig }:
- 
- stdenv.mkDerivation rec {
--  name = "merkaartor-0.18.1";
--  src = fetchurl {
--    url = "http://merkaartor.be/attachments/download/301/merkaartor-0.18.1.tar.bz2";
--    sha256 = "17qk45pmlxqigla1915dvn9pp91y85d2bkcaap4g3m8mk1crcsix";
-+  name = "merkaartor-${version}";
-+  version = "0.18.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "openstreetmap";
-+    repo = "merkaartor";
-+    rev = version;
-+    sha256 = "1a8kzrc9w0b2a2zgw9dbbi15jy9ynv6nf2sg3k4dbh7f1s2ajx9l";
-   };
- 
--  buildInputs = [ qt4 boost proj gdal_1_11 ];
-+  buildInputs = [ qt4 boost proj gdal sqlite ];
- 
--  nativeBuildInputs = [ qmake4Hook ];
-+  nativeBuildInputs = [ qmake4Hook pkgconfig ];
- 
-   meta = {
-     description = "An openstreetmap editor";
+Marketplace plugin does not work with eclipse.
+### Steps to reproduce
+1. Install eclipse (nix-env -iA nixos.eclipses.eclipse-platform)
+2. Run eclipse, install Marketplace addon
+3. Try to open Marketplace (Help -> Eclipse Marketplace) -> crash
+
+Error:
+
+```
+(Eclipse:14788): GLib-GIO-ERROR **: No GSettings schemas are installed on the system
+```
+
+There is no more errors/debug messages.
+
+I tried to install (nix-env -iA nixos.gnome3.gsettings_desktop_schemas) but it didn't help.
+## Technical details
+- System: NixOS: 16.09pre84674.fbde3a7 (Flounder)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: 16.09pre85363.886c03a
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16521
