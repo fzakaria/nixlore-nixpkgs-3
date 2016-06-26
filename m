@@ -1,36 +1,19 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Eclipse with Marketplace does not work (glib gschemas error)
-Date: Sun, 26 Jun 2016 15:33:22 +0000
-Message-ID: <16521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: mod management via nix
+Date: Sun, 26 Jun 2016 15:49:20 +0000
+Message-ID: <16516.c228607714@nixpkgs.nixlore.dev>
+In-Reply-To: <16516@nixpkgs.nixlore.dev>
+References: <16516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16521
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16516#issuecomment-228607714
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Oh, I probably read that weeks ago and totally forgot about it. Yeah, that's probably superior for setting up mods for the graphical client, but the benefit of this way is that it also works for deploying a headless/dedicated server, and will make such deployments trivial once I make a few changes to the nixos module.
 
-Marketplace plugin does not work with eclipse.
-### Steps to reproduce
-1. Install eclipse (nix-env -iA nixos.eclipses.eclipse-platform)
-2. Run eclipse, install Marketplace addon
-3. Try to open Marketplace (Help -> Eclipse Marketplace) -> crash
+I mostly did this as an exercise after I saw that Factorio's mod fetching and dependency tracking were problems the nix package manager was perfectly suited to solving. With a little more polish and testing on Linux+nixpkgs, I think these changes help make a compelling case for the use of nixpkgs to expediently install Factorio + mods in Linux. My objective is to get it down to a simple .nixpkgs/config.nix + a couple one-liners to install everything.
 
-Error:
-
-```
-(Eclipse:14788): GLib-GIO-ERROR **: No GSettings schemas are installed on the system
-```
-
-There is no more errors/debug messages.
-
-I tried to install (nix-env -iA nixos.gnome3.gsettings_desktop_schemas) but it didn't help.
-## Technical details
-- System: NixOS: 16.09pre84674.fbde3a7 (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: 16.09pre85363.886c03a
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16521
+Come to think of it, I've no idea how many people actually use nix for Factorio. Is there any possibility of getting stats off of cache.nixos.org? Is the factorio package not cached because of the nonfree license though?
