@@ -1,15 +1,15 @@
-From: "blueberry" <blueberry@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: transmission service broke after 15.09 -> 16.03 upgrade
-Date: Sat, 25 Jun 2016 16:22:38 +0000
-Message-ID: <15361.c228553813@nixpkgs.nixlore.dev>
-In-Reply-To: <15361@nixpkgs.nixlore.dev>
-References: <15361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arcanist: 20150817 -> 20160516
+Date: Sun, 26 Jun 2016 21:32:52 +0000
+Message-ID: <15505.c228624310@nixpkgs.nixlore.dev>
+In-Reply-To: <15505@nixpkgs.nixlore.dev>
+References: <15505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15361#issuecomment-228553813
-X-GitHub-Login: blueberry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15505#issuecomment-228624310
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-transmission:transmission, as far as I remember (now I cannot check because I've chowned it)
+Fixed the hashes and pushed as bc9657ec306e731dd998dba830d5f8c71fb5b731.
