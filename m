@@ -1,27 +1,15 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] merkaartor: 0.18.1 -> 0.18.2
-Date: Sun, 26 Jun 2016 15:31:17 +0000
-Message-ID: <16520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] merkaartor: 0.18.1 -> 0.18.2
+Date: Sun, 26 Jun 2016 15:31:18 +0000
+Message-ID: <16520.c228606881@nixpkgs.nixlore.dev>
+In-Reply-To: <16520@nixpkgs.nixlore.dev>
+References: <16520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16520
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16520#issuecomment-228606881
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16520
-base-commit: 4fb72b2fd3767c17e653b7804db141179fdf1aa4
+By analyzing the blame information on this pull request, we identified @7c6f434c, @abbradar and @michelk to be potential reviewers
