@@ -1,19 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: mod management via nix
-Date: Sun, 26 Jun 2016 19:34:08 +0000
-Message-ID: <16516.c228618177@nixpkgs.nixlore.dev>
-In-Reply-To: <16516@nixpkgs.nixlore.dev>
-References: <16516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustRegistry: 2016-05-28 to 2016-06-26
+Date: Sun, 26 Jun 2016 19:44:36 +0000
+Message-ID: <16529.merged.1466970276@nixpkgs.nixlore.dev>
+In-Reply-To: <16529@nixpkgs.nixlore.dev>
+References: <16529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16516#issuecomment-228618177
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16529
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The factorio package is not cached because there's no way to download it unless you supply a username and password. The headless package may be cached, so you could ask for that.
-
-I don't think the approach you're taking in this PR is maintainable, however. Who's going to keep them up to date?
-
-Plus, there's an official mod manager coming out soon. I'd suggest waiting until it does, then see if you can convert and import the dependency graph from that. Automatic updates are far more likely to stay updated than any kind of manually-written list.
+Merged into master as aaf28a1a7f90fe2242aeeacf965c96bc728588b9.
