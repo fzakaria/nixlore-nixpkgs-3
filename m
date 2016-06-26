@@ -1,31 +1,68 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unifdef: 2.6 -> 2.11
-Date: Sun, 26 Jun 2016 01:36:01 +0000
-Message-ID: <16507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unifdef: 2.6 -> 2.11
+Date: Sun, 26 Jun 2016 01:36:02 +0000
+Message-ID: <16507.patch.c6980b20e4c8@nixpkgs.nixlore.dev>
+In-Reply-To: <16507@nixpkgs.nixlore.dev>
+References: <16507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16507/commits/c6980b20e4c8bfaaf3df91b7e8e8cbc67fac12b3
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/misc/unifdef/default.nix            | 33 ++++++++++---------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16507
-base-commit: 1d07b748c9eafb672a0d4e2d75f894044d4b8364
+diff --git a/pkgs/development/tools/misc/unifdef/default.nix b/pkgs/development/tools/misc/unifdef/default.nix
+index 6e14673701c8..9ed8e2d34f36 100644
+--- a/pkgs/development/tools/misc/unifdef/default.nix
++++ b/pkgs/development/tools/misc/unifdef/default.nix
+@@ -1,27 +1,30 @@
+-{ fetchurl, stdenv }:
++{ stdenv, fetchFromGitHub }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "unifdef-2.6";
++  name = "unifdef-${version}";
++  version = "2.11";
+ 
+-  src = fetchurl {
+-    url    = "https://github.com/fanf2/unifdef/archive/${name}.tar.gz";
+-    sha256 = "1p5wr5ms9w8kijy9h7qs1mz36dlavdj6ngz2bks588w7a20kcqxj";
++  src = fetchFromGitHub {
++    owner = "fanf2";
++    repo = "unifdef";
++    rev = "8697cc11a1bb67c1153ecc556b880d1fdc4b4e00";
++    sha256 = "0d842m4zqbl5h8qiga1bp3vdirs01wd878rz0dkf32illkimmg0y";
+   };
+ 
+-  postUnpack = ''
+-    substituteInPlace $sourceRoot/unifdef.c \
+-      --replace '#include "version.h"' ""
+-
+-    substituteInPlace $sourceRoot/Makefile \
+-      --replace "unifdef.c: version.h" "unifdef.c:"
+-  '';
++  makeFlags = [
++    "prefix=$(out)"
++    "DESTDIR="
++  ];
+ 
+   preBuild = ''
+-    unset HOME
+-    export DESTDIR=$out
++  echo 'V="${name}"' > version.sh
+   '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
++    homepage = "http://dotat.at/prog/unifdef/";
+     description = "Selectively remove C preprocessor conditionals";
++    license = licenses.bsd2;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.vrthra ];
+   };
+ }
