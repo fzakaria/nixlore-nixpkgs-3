@@ -1,21 +1,15 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "k0001" <k0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kdepim: init at 16.04.2
-Date: Sun, 26 Jun 2016 20:42:26 +0000
-Message-ID: <16519.c228621584@nixpkgs.nixlore.dev>
-In-Reply-To: <16519@nixpkgs.nixlore.dev>
-References: <16519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpg-mpd: init at 0.7.4
+Date: Sun, 26 Jun 2016 20:44:33 +0000
+Message-ID: <16527.c228621696@nixpkgs.nixlore.dev>
+In-Reply-To: <16527@nixpkgs.nixlore.dev>
+References: <16527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16519#issuecomment-228621584
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16527#issuecomment-228621696
+X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These packages need qtwebkit: kdepimlibs, messagelib, kdepim, libksieve. They might all work with
-
-```
-  cmakeFlags = [ "-DQTWEBENGINE_EXPERIMENTAL_OPTION=True" ];
-```
-
-but then qtwebengine is needed.
+Fixed.
