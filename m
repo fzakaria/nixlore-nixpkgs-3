@@ -1,40 +1,30 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] travis: support nox 0.0.4 arguments
-Date: Mon, 27 Jun 2016 21:34:32 +0000
-Message-ID: <16563.patch.2892bbd07a90@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] travis: set GITHUB_TOKEN variable in .travis.yml
+Date: Mon, 27 Jun 2016 21:34:33 +0000
+Message-ID: <16563.patch.d40066b49bed@nixpkgs.nixlore.dev>
 In-Reply-To: <16563@nixpkgs.nixlore.dev>
 References: <16563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16563/commits/2892bbd07a909feb928ed5f61d1705adff4f279a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16563/commits/d40066b49bed6792b2911d4503f2ab49e37e005d
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the "slug" arguments and also the "token" argument. The slug
-argument provides the "owner_name/repo_name" format base repo to use for
-the pull request. The token argument provides the GitHub presonal access
-token to use for the requests to the GitHub API.
+This should allow for more builds per hour and less errors from nox-review.
 ---
- maintainers/scripts/travis-nox-review-pr.sh | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .travis.yml | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/maintainers/scripts/travis-nox-review-pr.sh b/maintainers/scripts/travis-nox-review-pr.sh
-index 791a50b0ae80..a992311436c5 100755
---- a/maintainers/scripts/travis-nox-review-pr.sh
-+++ b/maintainers/scripts/travis-nox-review-pr.sh
-@@ -32,7 +32,12 @@ while test -n "$1"; do
-             else
-                 echo "=== Building pull request #$TRAVIS_PULL_REQUEST"
- 
--                nix-shell --packages nox git --run "nox-review pr $TRAVIS_PULL_REQUEST" -I nixpkgs=$TRAVIS_BUILD_DIR
-+                token=""
-+                if [ -n "$GITHUB_TOKEN" ]; then
-+                    token="--token $GITHUB_TOKEN"
-+                fi
-+
-+                nix-shell --packages nox git --run "nox-review pr --slug $TRAVIS_REPO_SLUG $token $TRAVIS_PULL_REQUEST" -I nixpkgs=$TRAVIS_BUILD_DIR
-             fi
-             ;;
- 
+diff --git a/.travis.yml b/.travis.yml
+index 3e2a506c3b5c..e3386d5a6c29 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -16,3 +16,6 @@ matrix:
+           script: ./maintainers/scripts/travis-nox-review-pr.sh pr
+ git:
+     depth: 1
++env:
++    global:
++        - GITHUB_TOKEN=5edaaf1017f691ed34e7f80878f8f5fbd071603f
