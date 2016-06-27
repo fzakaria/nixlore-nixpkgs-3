@@ -1,15 +1,15 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kdepim: init at 16.04.2
-Date: Mon, 27 Jun 2016 08:24:36 +0000
-Message-ID: <16519.c228682900@nixpkgs.nixlore.dev>
-In-Reply-To: <16519@nixpkgs.nixlore.dev>
-References: <16519@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.semigroups missing build dependencies
+Date: Mon, 27 Jun 2016 08:35:53 +0000
+Message-ID: <16542.c228685177@nixpkgs.nixlore.dev>
+In-Reply-To: <16542@nixpkgs.nixlore.dev>
+References: <16542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16519#issuecomment-228682900
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16542#issuecomment-228685177
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes, continuing on #16537. Doing the whole kdepim in one go is very many packages and qtwebengine is required. While that is now enabled in master, it's still not working well. So I prefer to let people take a serious look at only the packages that do build fine. The downside is that, apart from akonadi, it is only libraries.
+According to http://hackage.haskell.org/package/semigroups-0.18.2/semigroups.cabal, the package needs additional build inputs only on pre 8.x compilers.
