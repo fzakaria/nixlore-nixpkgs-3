@@ -1,31 +1,15 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [merged] dolphin-emu: 4.0.2 -> 5.0
-Date: Mon, 27 Jun 2016 03:09:55 +0000
-Message-ID: <16543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [merged] dolphin-emu: 4.0.2 -> 5.0
+Date: Mon, 27 Jun 2016 03:09:56 +0000
+Message-ID: <16543.c228645507@nixpkgs.nixlore.dev>
+In-Reply-To: <16543@nixpkgs.nixlore.dev>
+References: <16543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16543
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16543#issuecomment-228645507
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16543
-base-commit: cae58e3d26d38d03f5d4dfeff095a74f26901b47
+By analyzing the blame information on this pull request, we identified @MP2E, @wkennington and @garbas to be potential reviewers
