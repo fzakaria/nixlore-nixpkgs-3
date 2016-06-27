@@ -1,22 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conky: added double buffer support
-Date: Mon, 27 Jun 2016 12:23:37 +0000
-Message-ID: <16515.c228730590@nixpkgs.nixlore.dev>
-In-Reply-To: <16515@nixpkgs.nixlore.dev>
-References: <16515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.dns: 1.12.0 -> 1.14.0
+Date: Mon, 27 Jun 2016 12:28:11 +0000
+Message-ID: <16534.c228731486@nixpkgs.nixlore.dev>
+In-Reply-To: <16534@nixpkgs.nixlore.dev>
+References: <16534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16515#issuecomment-228730590
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16534#issuecomment-228731486
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I've encountered this in a similar setup, but was to lazy to
-debug it. I just changed by background to black :]
-
-I think it should say
-
-`+, doubleBufferSupport ? x11Support`
-
-Other that that, looks good to me.
+Oh, yeah! Thanks, done.
