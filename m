@@ -1,100 +1,335 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] xcbuild: add name to platform.nix
-Date: Mon, 27 Jun 2016 01:44:24 +0000
-Message-ID: <16540.patch.25485ece2a35@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] xcbuild: Move extra specs to platform
+Date: Mon, 27 Jun 2016 01:44:25 +0000
+Message-ID: <16540.patch.0b6bfa49d5b6@nixpkgs.nixlore.dev>
 In-Reply-To: <16540@nixpkgs.nixlore.dev>
 References: <16540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16540/commits/25485ece2a3568fd84291ce4d600199c53754619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16540/commits/0b6bfa49d5b6c70ee2844c292044c35a39fabf96
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/xcbuild/platform.nix                     | 1 +
- .../os-specific/darwin/apple-source-releases/adv_cmds/xcode.nix | 2 +-
- .../darwin/apple-source-releases/basic_cmds/default.nix         | 2 +-
- .../darwin/apple-source-releases/developer_cmds/default.nix     | 2 +-
- .../darwin/apple-source-releases/network_cmds/default.nix       | 2 +-
- pkgs/tools/misc/contacts/default.nix                            | 2 +-
- 6 files changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/tools/xcbuild/developer.nix | 142 -------------------
+ pkgs/development/tools/xcbuild/platform.nix  | 139 ++++++++++++++++++
+ 2 files changed, 139 insertions(+), 142 deletions(-)
 
+diff --git a/pkgs/development/tools/xcbuild/developer.nix b/pkgs/development/tools/xcbuild/developer.nix
+index 05e05def2ac2..826571238de4 100644
+--- a/pkgs/development/tools/xcbuild/developer.nix
++++ b/pkgs/development/tools/xcbuild/developer.nix
+@@ -1,141 +1,5 @@
+ { stdenv, platform, toolchain, xcbuild, writeText }:
+ 
+-let
+-
+-  Tools = [
+-    {
+-      Identifier = "com.apple.build-tools.nmedit";
+-      Type = "Tool";
+-      Name = "Nmedit";
+-    }
+-    {
+-      Identifier = "com.apple.compilers.resource-copier";
+-      Type = "Tool";
+-      Name = "Resource Copier";
+-    }
+-    {
+-      Identifier = "com.apple.compilers.yacc";
+-      Type = "Tool";
+-      Name = "Yacc";
+-      InputFileTypes = [ "sourcecode.yacc" ];
+-      ExecDescription = "Yacc $(InputFile)";
+-    }
+-    {
+-      Identifier = "com.apple.compilers.lex";
+-      Type = "Tool";
+-      Name = "Lex";
+-      ExecDescription = "Lex $(InputFile)";
+-      InputFileTypes = [ "sourcecode.lex" ];
+-    }
+-  ];
+-
+-  Architectures = [
+-    {
+-		  Identifier = "Standard";
+-	    Type = "Architecture";
+-		  Name = "Standard Architectures (64-bit Intel)";
+-		  RealArchitectures = [ "x86_64" ];
+-      ArchitectureSetting = "ARCHS_STANDARD";
+-    }
+-    {
+-      Identifier = "Universal";
+-      Type = "Architecture";
+-      Name = "Universal (64-bit Intel)";
+-      RealArchitectures = [ "x86_64" ];
+-      ArchitectureSetting = "ARCHS_STANDARD_32_64_BIT";
+-    }
+-    {
+-      Identifier = "Native";
+-      Type = "Architecture";
+-      Name = "Native Architecture of Build Machine";
+-      ArchitectureSetting = "NATIVE_ARCH_ACTUAL";
+-    }
+-    {
+-      Identifier = "Standard64bit";
+-      Type = "Architecture";
+-      Name = "64-bit Intel";
+-      RealArchitectures = [ "x86_64" ];
+-      ArchitectureSetting = "ARCHS_STANDARD_64_BIT";
+-    }
+-    {
+-      Identifier = "x86_64";
+-      Type = "Architecture";
+-      Name = "Intel 64-bit";
+-    }
+-    {
+-      Identifier = "Standard_Including_64_bit";
+-      Type = "Architecture";
+-      Name = "Standard Architectures (including 64-bit)";
+-      RealArchitectures = [ "x86_64" ];
+-		  ArchitectureSetting = "ARCHS_STANDARD_INCLUDING_64_BIT";
+-    }
+-  ];
+-
+-  PackageTypes = [
+-    {
+-      Identifier = "com.apple.package-type.mach-o-executable";
+-      Type = "PackageType";
+-      Name = "Mach-O Executable";
+-      DefaultBuildSettings = {
+-        EXECUTABLE_NAME = "$(EXECUTABLE_PREFIX)$(PRODUCT_NAME)$(EXECUTABLE_VARIANT_SUFFIX)$(EXECUTABLE_SUFFIX)";
+-        EXECUTABLE_PATH = "$(EXECUTABLE_NAME)";
+-      };
+-      ProductReference = {
+-        FileType = "compiled.mach-o.executable";
+-        Name = "$(EXECUTABLE_NAME)";
+-      };
+-    }
+-    {
+-      Identifier = "com.apple.package-type.mach-o-objfile";
+-      Type = "PackageType";
+-      Name = "Mach-O Object File";
+-      DefaultBuildSettings = {
+-        EXECUTABLE_NAME = "$(EXECUTABLE_PREFIX)$(PRODUCT_NAME)$(EXECUTABLE_VARIANT_SUFFIX)$(EXECUTABLE_SUFFIX)";
+-        EXECUTABLE_PATH = "$(EXECUTABLE_NAME)";
+-      };
+-      ProductReference = {
+-        FileType = "compiled.mach-o.objfile";
+-        Name = "$(EXECUTABLE_NAME)";
+-      };
+-    }
+-    {
+-      Identifier = "com.apple.package-type.mach-o-dylib";
+-      Type = "PackageType";
+-      Name = "Mach-O Dynamic Library";
+-      DefaultBuildSettings = {
+-        EXECUTABLE_NAME = "$(EXECUTABLE_PREFIX)$(PRODUCT_NAME)$(EXECUTABLE_VARIANT_SUFFIX)$(EXECUTABLE_SUFFIX)";
+-        EXECUTABLE_PATH = "$(EXECUTABLE_NAME)";
+-      };
+-      ProductReference = {
+-        FileType = "compiled.mach-o.dylib";
+-        Name = "$(EXECUTABLE_NAME)";
+-      };
+-    }
+-  ];
+-
+-  ProductTypes = [
+-    {
+-      Identifier = "com.apple.product-type.tool";
+-      Type = "ProductType";
+-      Name = "Command-line Tool";
+-      PackageTypes = [ "com.apple.package-type.mach-o-executable" ];
+-    }
+-    {
+-      Identifier = "com.apple.product-type.objfile";
+-      Type = "ProductType";
+-      Name = "Object File";
+-      PackageTypes = [ "com.apple.package-type.mach-o-objfile" ];
+-    }
+-    {
+-      Identifier = "com.apple.product-type.library.dynamic";
+-      Type = "ProductType";
+-      Name = "Dynamic Library";
+-      PackageTypes = [ "com.apple.package-type.mach-o-dylib" ];
+-    }
+-  ];
+-
+-in
+-
+ stdenv.mkDerivation {
+   name = "Xcode.app";
+   buildInputs = [ xcbuild ];
+@@ -143,12 +7,6 @@ stdenv.mkDerivation {
+     mkdir -p $out/Contents/Developer/Library/Xcode/Specifications/
+     cp ${xcbuild}/Library/Xcode/Specifications/* $out/Contents/Developer/Library/Xcode/Specifications/
+ 
+-    cd $out/Contents/Developer/Library/Xcode/Specifications/
+-    plutil -convert xml1 -o Tools.xcspec ${writeText "Tools.xcspec" (builtins.toJSON Tools)}
+-    plutil -convert xml1 -o Architectures.xcspec ${writeText "Architectures.xcspec" (builtins.toJSON Architectures)}
+-    plutil -convert xml1 -o PackageTypes.xcspec ${writeText "PackageTypes.xcspec" (builtins.toJSON PackageTypes)}
+-    plutil -convert xml1 -o ProductTypes.xcspec ${writeText "ProductTypes.xcspec" (builtins.toJSON ProductTypes)}
+-
+     mkdir -p $out/Contents/Developer/Platforms/
+     cd $out/Contents/Developer/Platforms/
+     ln -s ${platform}
 diff --git a/pkgs/development/tools/xcbuild/platform.nix b/pkgs/development/tools/xcbuild/platform.nix
-index 491f1d6309f8..eea8ea5f9ebd 100644
+index eea8ea5f9ebd..c54f7f83e0ee 100644
 --- a/pkgs/development/tools/xcbuild/platform.nix
 +++ b/pkgs/development/tools/xcbuild/platform.nix
-@@ -5,6 +5,7 @@ let
-   Info = {
-     CFBundleIdentifier = platformName;
-     Type = "Platform";
-+    Name = "macosx";
+@@ -12,6 +12,138 @@ let
+     ProjectName = "OSXPlatformSupport";
    };
  
-   Version = {
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/xcode.nix b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/xcode.nix
-index 15160e02e149..7a8fdde69feb 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/xcode.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/xcode.nix
-@@ -10,7 +10,7 @@ appleDerivation {
-   # temporary install phase until xcodebuild has "install" support
-   installPhase = ''
-     mkdir -p $out/bin/
--    install adv_cmds-*/Build/Products/Release-*/* $out/bin/
-+    install adv_cmds-*/Build/Products/Release/* $out/bin/
++  Tools = [
++    {
++      Identifier = "com.apple.build-tools.nmedit";
++      Type = "Tool";
++      Name = "Nmedit";
++    }
++    {
++      Identifier = "com.apple.compilers.resource-copier";
++      Type = "Tool";
++      Name = "Resource Copier";
++    }
++    {
++      Identifier = "com.apple.compilers.yacc";
++      Type = "Tool";
++      Name = "Yacc";
++      InputFileTypes = [ "sourcecode.yacc" ];
++      ExecDescription = "Yacc $(InputFile)";
++    }
++    {
++      Identifier = "com.apple.compilers.lex";
++      Type = "Tool";
++      Name = "Lex";
++      ExecDescription = "Lex $(InputFile)";
++      InputFileTypes = [ "sourcecode.lex" ];
++    }
++  ];
++
++  Architectures = [
++    {
++		  Identifier = "Standard";
++	    Type = "Architecture";
++		  Name = "Standard Architectures (64-bit Intel)";
++		  RealArchitectures = [ "x86_64" ];
++      ArchitectureSetting = "ARCHS_STANDARD";
++    }
++    {
++      Identifier = "Universal";
++      Type = "Architecture";
++      Name = "Universal (64-bit Intel)";
++      RealArchitectures = [ "x86_64" ];
++      ArchitectureSetting = "ARCHS_STANDARD_32_64_BIT";
++    }
++    {
++      Identifier = "Native";
++      Type = "Architecture";
++      Name = "Native Architecture of Build Machine";
++      ArchitectureSetting = "NATIVE_ARCH_ACTUAL";
++    }
++    {
++      Identifier = "Standard64bit";
++      Type = "Architecture";
++      Name = "64-bit Intel";
++      RealArchitectures = [ "x86_64" ];
++      ArchitectureSetting = "ARCHS_STANDARD_64_BIT";
++    }
++    {
++      Identifier = "x86_64";
++      Type = "Architecture";
++      Name = "Intel 64-bit";
++    }
++    {
++      Identifier = "Standard_Including_64_bit";
++      Type = "Architecture";
++      Name = "Standard Architectures (including 64-bit)";
++      RealArchitectures = [ "x86_64" ];
++      ArchitectureSetting = "ARCHS_STANDARD_INCLUDING_64_BIT";
++    }
++  ];
++
++  PackageTypes = [
++    {
++      Identifier = "com.apple.package-type.mach-o-executable";
++      Type = "PackageType";
++      Name = "Mach-O Executable";
++      DefaultBuildSettings = {
++        EXECUTABLE_NAME = "$(EXECUTABLE_PREFIX)$(PRODUCT_NAME)$(EXECUTABLE_VARIANT_SUFFIX)$(EXECUTABLE_SUFFIX)";
++        EXECUTABLE_PATH = "$(EXECUTABLE_NAME)";
++      };
++      ProductReference = {
++        FileType = "compiled.mach-o.executable";
++        Name = "$(EXECUTABLE_NAME)";
++      };
++    }
++    {
++      Identifier = "com.apple.package-type.mach-o-objfile";
++      Type = "PackageType";
++      Name = "Mach-O Object File";
++      DefaultBuildSettings = {
++        EXECUTABLE_NAME = "$(EXECUTABLE_PREFIX)$(PRODUCT_NAME)$(EXECUTABLE_VARIANT_SUFFIX)$(EXECUTABLE_SUFFIX)";
++        EXECUTABLE_PATH = "$(EXECUTABLE_NAME)";
++      };
++      ProductReference = {
++        FileType = "compiled.mach-o.objfile";
++        Name = "$(EXECUTABLE_NAME)";
++      };
++    }
++    {
++      Identifier = "com.apple.package-type.mach-o-dylib";
++      Type = "PackageType";
++      Name = "Mach-O Dynamic Library";
++      DefaultBuildSettings = {
++        EXECUTABLE_NAME = "$(EXECUTABLE_PREFIX)$(PRODUCT_NAME)$(EXECUTABLE_VARIANT_SUFFIX)$(EXECUTABLE_SUFFIX)";
++        EXECUTABLE_PATH = "$(EXECUTABLE_NAME)";
++      };
++      ProductReference = {
++        FileType = "compiled.mach-o.dylib";
++        Name = "$(EXECUTABLE_NAME)";
++      };
++    }
++  ];
++
++  ProductTypes = [
++    {
++      Identifier = "com.apple.product-type.tool";
++      Type = "ProductType";
++      Name = "Command-line Tool";
++      PackageTypes = [ "com.apple.package-type.mach-o-executable" ];
++    }
++    {
++      Identifier = "com.apple.product-type.objfile";
++      Type = "ProductType";
++      Name = "Object File";
++      PackageTypes = [ "com.apple.package-type.mach-o-objfile" ];
++    }
++    {
++      Identifier = "com.apple.product-type.library.dynamic";
++      Type = "ProductType";
++      Name = "Dynamic Library";
++      PackageTypes = [ "com.apple.package-type.mach-o-dylib" ];
++    }
++  ];
++
+ in
  
-     for n in 1 8; do
-       mkdir -p $out/share/man/man$n
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/basic_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/basic_cmds/default.nix
-index 6f0ea955cf0a..07a13966efe6 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/basic_cmds/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/basic_cmds/default.nix
-@@ -6,7 +6,7 @@ appleDerivation rec {
-   # temporary install phase until xcodebuild has "install" support
-   installPhase = ''
-     mkdir -p $out/bin/
--    install basic_cmds-*/Build/Products/Release-*/* $out/bin/
-+    install basic_cmds-*/Build/Products/Release/* $out/bin/
+ stdenv.mkDerivation {
+@@ -24,6 +156,13 @@ stdenv.mkDerivation {
+     plutil -convert xml1 -o Info.plist ${writeText "Info.plist" (builtins.toJSON Info)}
+     plutil -convert xml1 -o version.plist ${writeText "version.plist" (builtins.toJSON Version)}
  
-     for n in 1; do
-       mkdir -p $out/share/man/man$n
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/default.nix
-index b58951423fec..67fbf83496ed 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/default.nix
-@@ -11,7 +11,7 @@ appleDerivation rec {
-   # temporary install phase until xcodebuild has "install" support
-   installPhase = ''
-     mkdir -p $out/bin/
--    install developer_cmds-*/Build/Products/Release-*/* $out/bin/
-+    install developer_cmds-*/Build/Products/Release/* $out/bin/
- 
-     for n in 1; do
-       mkdir -p $out/share/man/man$n
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
-index fe4d60e7ebe9..090a9d05fb87 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
-@@ -15,7 +15,7 @@ appleDerivation rec {
-   # temporary install phase until xcodebuild has "install" support
-   installPhase = ''
-     mkdir -p $out/bin/
--    install network_cmds-*/Build/Products/Release-*/* $out/bin/
-+    install network_cmds-*/Build/Products/Release/* $out/bin/
- 
-     for n in 1 5; do
-       mkdir -p $out/share/man/man$n
-diff --git a/pkgs/tools/misc/contacts/default.nix b/pkgs/tools/misc/contacts/default.nix
-index bd52f1bc0a49..5c91332463f0 100644
---- a/pkgs/tools/misc/contacts/default.nix
-+++ b/pkgs/tools/misc/contacts/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     mkdir -p $out/bin
--    cp ./contacts-*/Build/Products/Default-*/contacts $out/bin
-+    cp ./contacts-*/Build/Products/Default/contacts $out/bin
-   '';
- 
-   NIX_LDFLAGS = " -F${Foundation}/Library/Frameworks/ -F${AddressBook}/Library/Frameworks/";
++    mkdir -p $out/Developer/Library/Xcode/Specifications/
++    cd $out/Developer/Library/Xcode/Specifications/
++    plutil -convert xml1 -o Tools.xcspec ${writeText "Tools.xcspec" (builtins.toJSON Tools)}
++    plutil -convert xml1 -o Architectures.xcspec ${writeText "Architectures.xcspec" (builtins.toJSON Architectures)}
++    plutil -convert xml1 -o PackageTypes.xcspec ${writeText "PackageTypes.xcspec" (builtins.toJSON PackageTypes)}
++    plutil -convert xml1 -o ProductTypes.xcspec ${writeText "ProductTypes.xcspec" (builtins.toJSON ProductTypes)}
++
+     mkdir -p $out/Developer/SDKs/
+     cd $out/Developer/SDKs/
+     ln -s ${sdk}
