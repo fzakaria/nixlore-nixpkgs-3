@@ -1,15 +1,28 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] habitat: build from source
-Date: Mon, 27 Jun 2016 12:32:11 +0000
-Message-ID: <16550.merged.1467030731@nixpkgs.nixlore.dev>
-In-Reply-To: <16550@nixpkgs.nixlore.dev>
-References: <16550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] errbot: init at 4.2.2
+Date: Mon, 27 Jun 2016 12:36:54 +0000
+Message-ID: <16551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16550
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16551
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1aa2167f0af71915c2bfc4b270095d89cb1aa557.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16551
+base-commit: 1c0af40757c6bf9c15bd50888c79ff27682df7e1
