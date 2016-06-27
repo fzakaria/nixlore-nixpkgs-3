@@ -1,15 +1,27 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waf: 1.8.19 -> 1.9.0
-Date: Mon, 27 Jun 2016 08:57:01 +0000
-Message-ID: <16544.merged.1467017821@nixpkgs.nixlore.dev>
-In-Reply-To: <16544@nixpkgs.nixlore.dev>
-References: <16544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnucash: 2.6.9 -> 2.6.12
+Date: Mon, 27 Jun 2016 09:04:37 +0000
+Message-ID: <16546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16544
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16546
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d145777000aac94727efa6ecefa94a0a5210cb90.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16546
+base-commit: d145777000aac94727efa6ecefa94a0a5210cb90
