@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "seagreen" <seagreen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: package "mfirstuc"
-Date: Mon, 27 Jun 2016 15:19:57 +0000
-Message-ID: <15829.c228778149@nixpkgs.nixlore.dev>
-In-Reply-To: <15829@nixpkgs.nixlore.dev>
-References: <15829@nixpkgs.nixlore.dev>
+Subject: Re: `nix-shell -p haskellPackages.git` fails
+Date: Mon, 27 Jun 2016 22:03:57 +0000
+Message-ID: <15935.c228889973@nixpkgs.nixlore.dev>
+In-Reply-To: <15935@nixpkgs.nixlore.dev>
+References: <15935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15829#issuecomment-228778149
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15935#issuecomment-228889973
+X-GitHub-Login: seagreen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, right, I forgot some of the packages were updated unnaturally in 7abe192b so the set is rather inconsistent ATM and the `glossaries` version is probably without `mfirstuc` now.
+@peti Agreed this isn't nixpkgs fault, I reported it upstream here: https://github.com/vincenthz/hit/issues/33
