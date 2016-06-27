@@ -1,19 +1,30 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "Mayeu" <Mayeu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: referencing /dev/disk/by-partuuid/... in postBootCommands hangs after systemd updated from 220 to 225
-Date: Mon, 27 Jun 2016 15:34:27 +0000
-Message-ID: <16460.c228782694@nixpkgs.nixlore.dev>
-In-Reply-To: <16460@nixpkgs.nixlore.dev>
-References: <16460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elixir: 1.2.6 -> 1.3.0
+Date: Mon, 27 Jun 2016 16:22:16 +0000
+Message-ID: <16552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16460#issuecomment-228782694
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16552
+X-GitHub-Login: Mayeu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@groxxda, I left my machine overnight (after mashing the keyboard for 30 seconds) and it was still hung, so I don't think it's a matter of waiting. Also, I would expect cryptsetup to read at most a few KiB, though I couldn't find documentation of exactly how much it reads.
+###### Things done
+- [x] Tested using sandboxing: `nix-env --option build-use-sandbox true -f . -iA elixir`
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip --against master"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Has anyone gotten systemd-cryptsetup working with NixOS? Even if that works, there's a regression here I'd like to track down.
+---
 
-I think my next step, when I have some time, will be to put `dd if=/dev/urandom of=/dev/null count=...` into postBootCommands to test the theory that reading `/dev/urandom` hangs.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16552
+base-commit: 323eb0649929d1580ba1f8cc5812dba33f9e354b
