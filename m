@@ -1,31 +1,15 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waf: 1.8.19 -> 1.9.0
-Date: Mon, 27 Jun 2016 05:08:16 +0000
-Message-ID: <16544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waf: 1.8.19 -> 1.9.0
+Date: Mon, 27 Jun 2016 05:08:17 +0000
+Message-ID: <16544.c228655084@nixpkgs.nixlore.dev>
+In-Reply-To: <16544@nixpkgs.nixlore.dev>
+References: <16544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16544
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16544#issuecomment-228655084
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16544
-base-commit: cae58e3d26d38d03f5d4dfeff095a74f26901b47
+By analyzing the blame information on this pull request, we identified @tg-x to be a potential reviewer
