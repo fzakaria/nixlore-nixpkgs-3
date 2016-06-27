@@ -1,15 +1,15 @@
-From: "sheenobu" <sheenobu@users.noreply.github.com>
+From: "Sicaine" <Sicaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage2 - replace tmp.mount with tmpfs handling on bootup/activation
-Date: Sat, 25 Jun 2016 23:28:02 +0000
-Message-ID: <14778.c228575661@nixpkgs.nixlore.dev>
-In-Reply-To: <14778@nixpkgs.nixlore.dev>
-References: <14778@nixpkgs.nixlore.dev>
+Subject: Re: android-studio can't work with read-only sdk from nixstore
+Date: Mon, 27 Jun 2016 06:48:48 +0000
+Message-ID: <14903.c228666312@nixpkgs.nixlore.dev>
+In-Reply-To: <14903@nixpkgs.nixlore.dev>
+References: <14903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14778#issuecomment-228575661
-X-GitHub-Login: sheenobu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14903#issuecomment-228666312
+X-GitHub-Login: Sicaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any new thoughts on this? Possible candidate for inclusion in 16.09?
+Is it possible to fix this through the package itself or is the nix-shell the only solution?
