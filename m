@@ -1,49 +1,19 @@
-From: "joelmo" <joelmo@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs config: apply module system
-Date: Mon, 27 Jun 2016 15:30:14 +0000
-Message-ID: <16531.c228781411@nixpkgs.nixlore.dev>
-In-Reply-To: <16531@nixpkgs.nixlore.dev>
-References: <16531@nixpkgs.nixlore.dev>
+Subject: Re: referencing /dev/disk/by-partuuid/... in postBootCommands hangs after systemd updated from 220 to 225
+Date: Mon, 27 Jun 2016 15:34:27 +0000
+Message-ID: <16460.c228782694@nixpkgs.nixlore.dev>
+In-Reply-To: <16460@nixpkgs.nixlore.dev>
+References: <16460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16531#issuecomment-228781411
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16460#issuecomment-228782694
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change doesn't take it this far to deal with package function arguments. Everything works just as before, this is only more convenient to document.
+@groxxda, I left my machine overnight (after mashing the keyboard for 30 seconds) and it was still hung, so I don't think it's a matter of waiting. Also, I would expect cryptsetup to read at most a few KiB, though I couldn't find documentation of exactly how much it reads.
 
-@Ericson2314, some global options for nixpkgs are already used. See the options for the browsers, chromium/firefox, that fits into a browser module. And packageOverrides are still possible for fine grained control.
+Has anyone gotten systemd-cryptsetup working with NixOS? Even if that works, there's a regression here I'd like to track down.
 
-If Nix gets a type system I imagine the module system will eventually use that too, so I don't see how we can loose by trying the module system.
-
-There is also no plan for when the type system arrives to Nix. It would be useful to see a practical example/mock-up. I sense the most important properties are: optional typing, type checking, documentation ability. Given the lazy property, types need to be interpreted before type denotations?
-There are also some other features to consider: type mutability (extendable types), access control. I believe a type for Nix can be a set with optional instance methods.
-
-I made a sketch for the syntax, would this work?:
-```
-# Declaring a generic type
-type Optional<T> {
-  # Constructor 1 + documentation
-  new T val: { val = val; }
-
-  # Constructor 2, no argument
-  new: { val = null; }
-
-  # Instance method
-  isEmpty: val == null;
-}
-
-# Creating a instance
-{  hello = new Optional<String> "hello";
-}
-
-# Typed functions
-String a: b: { inherit a b; }
-{String a, b}: { inherit a b; }
-
-# Default arguments?
-{ Optional<String> x ? new "hello" }: 
-```
-I don't see any benefits with being able to denote type for attributes.
+I think my next step, when I have some time, will be to put `dd if=/dev/urandom of=/dev/null count=...` into postBootCommands to test the theory that reading `/dev/urandom` hangs.
