@@ -1,145 +1,103 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] xcbuild: fix toolchain on Linux
-Date: Mon, 27 Jun 2016 01:44:26 +0000
-Message-ID: <16540.patch.437bdc5e4bc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] xcbuild: update meta and comments
+Date: Mon, 27 Jun 2016 01:44:27 +0000
+Message-ID: <16540.patch.4685bd7853c4@nixpkgs.nixlore.dev>
 In-Reply-To: <16540@nixpkgs.nixlore.dev>
 References: <16540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16540/commits/437bdc5e4bc29baaaa3991e260e5ee40de8f3fa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16540/commits/4685bd7853c40ec970eaf722fcae993c10bb1b5d
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/xcbuild/toolchain.nix | 62 +++++++++++---------
- pkgs/development/tools/xcbuild/wrapper.nix   |  2 +-
- pkgs/top-level/all-packages.nix              |  1 +
- 3 files changed, 35 insertions(+), 30 deletions(-)
+ .../Librpcsvc/default.nix                      |  1 -
+ .../apple-source-releases/adv_cmds/xcode.nix   |  8 +++++++-
+ .../network_cmds/default.nix                   | 18 +++++++++++-------
+ pkgs/tools/misc/contacts/default.nix           |  1 +
+ 4 files changed, 19 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/tools/xcbuild/toolchain.nix b/pkgs/development/tools/xcbuild/toolchain.nix
-index e86536c45983..386f67a9d631 100644
---- a/pkgs/development/tools/xcbuild/toolchain.nix
-+++ b/pkgs/development/tools/xcbuild/toolchain.nix
-@@ -1,5 +1,5 @@
- {stdenv, writeText, toolchainName, xcbuild
--, cc, llvm, cctools, gcc, bootstrap_cmds, binutils
-+, llvm, cctools, gcc, bootstrap_cmds, binutils
- , yacc, flex, m4, unifdef, gperf, indent, ctags, makeWrapper}:
- 
- let
-@@ -13,7 +13,11 @@ in
- stdenv.mkDerivation {
-   name = "nixpkgs.xctoolchain";
-   buildInputs = [ xcbuild makeWrapper ];
--  propagatedBuildInputs = [ cc cctools llvm gcc bootstrap_cmds binutils yacc flex m4 unifdef gperf indent ];
-+
-+  propagatedBuildInputs = [ llvm gcc yacc flex m4 unifdef gperf indent ]
-+    ++ stdenv.lib.optionals stdenv.isDarwin [ cctools bootstrap_cmds binutils ];
-+  ## cctools should build on Linux but it doesn't currentl
-+
-   buildCommand = ''
-     mkdir -p $out
-     plutil -convert xml1 -o $out/ToolchainInfo.plist ${writeText "ToolchainInfo.plist" (builtins.toJSON ToolchainInfo)}
-@@ -25,33 +29,12 @@ stdenv.mkDerivation {
- 
-     mkdir -p $out/usr/bin
-     cd $out/usr/bin
--    ln -s ${cc}/bin/cpp
--    ln -s ${cc}/bin/c++
--    ln -s ${cc}/bin/cc
-+    ln -s ${stdenv.cc}/bin/cpp
-+    ln -s ${stdenv.cc}/bin/c++
-+    ln -s ${stdenv.cc}/bin/cc
-     ln -s c++ clang++
-     ln -s cc clang
- 
--    ln -s ${cctools}/bin/ar
--    ln -s ${cctools}/bin/as
--    ln -s ${cctools}/bin/nm
--    ln -s ${cctools}/bin/nmedit
--    ln -s ${cctools}/bin/ld
--    ln -s ${cctools}/bin/libtool
--    ln -s ${cctools}/bin/strings
--    ln -s ${cctools}/bin/strip
--    ln -s ${cctools}/bin/install_name_tool
--    ln -s ${cctools}/bin/bitcode_strip
--    ln -s ${cctools}/bin/codesign_allocate
--    ln -s ${cctools}/bin/dsymutil
--    ln -s ${cctools}/bin/dyldinfo
--    ln -s ${cctools}/bin/otool
--    ln -s ${cctools}/bin/unwinddump
--    ln -s ${cctools}/bin/size
--    ln -s ${cctools}/bin/segedit
--    ln -s ${cctools}/bin/pagestuff
--    ln -s ${cctools}/bin/ranlib
--    ln -s ${cctools}/bin/redo_prebinding
--
-     ln -s ${llvm}/bin/llvm-cov
-     ln -s ${llvm}/bin/llvm-dsymutil
-     ln -s ${llvm}/bin/llvm-dwarfdump
-@@ -74,14 +57,35 @@ stdenv.mkDerivation {
-     ln -s ${unifdef}/bin/unifdef
-     ln -s ${unifdef}/bin/unifdefall
- 
--    ln -s ${bootstrap_cmds}/bin/mig
--
-     ln -s ${gperf}/bin/gperf
-     ln -s ${gcc}/bin/gcov
-     ln -s ${gcc}/bin/mkdep
-     ln -s ${indent}/bin/indent
--    ln -s ${binutils}/bin/lipo
-     ln -s ${ctags}/bin/ctags
-+  '' + stdenv.lib.optionalString stdenv.isDarwin ''
-+    ln -s ${bootstrap_cmds}/bin/mig
-+    ln -s ${binutils}/bin/lipo
-+
-+    ln -s ${cctools}/bin/ar
-+    ln -s ${cctools}/bin/as
-+    ln -s ${cctools}/bin/nm
-+    ln -s ${cctools}/bin/nmedit
-+    ln -s ${cctools}/bin/ld
-+    ln -s ${cctools}/bin/libtool
-+    ln -s ${cctools}/bin/strings
-+    ln -s ${cctools}/bin/strip
-+    ln -s ${cctools}/bin/install_name_tool
-+    ln -s ${cctools}/bin/bitcode_strip
-+    ln -s ${cctools}/bin/codesign_allocate
-+    ln -s ${cctools}/bin/dsymutil
-+    ln -s ${cctools}/bin/dyldinfo
-+    ln -s ${cctools}/bin/otool
-+    ln -s ${cctools}/bin/unwinddump
-+    ln -s ${cctools}/bin/size
-+    ln -s ${cctools}/bin/segedit
-+    ln -s ${cctools}/bin/pagestuff
-+    ln -s ${cctools}/bin/ranlib
-+    ln -s ${cctools}/bin/redo_prebinding
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Librpcsvc/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Librpcsvc/default.nix
+index b20687b41593..512ec6253c78 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/Librpcsvc/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/Librpcsvc/default.nix
+@@ -17,7 +17,6 @@ appleDerivation rec {
    '';
- }
  
-diff --git a/pkgs/development/tools/xcbuild/wrapper.nix b/pkgs/development/tools/xcbuild/wrapper.nix
-index ef4ab245ec0c..2b01bdbb52b2 100644
---- a/pkgs/development/tools/xcbuild/wrapper.nix
-+++ b/pkgs/development/tools/xcbuild/wrapper.nix
-@@ -12,7 +12,7 @@ let
-   };
+   meta = with stdenv.lib; {
+-    description = "";
+     maintainers = with maintainers; [ matthewbauer ];
+     platforms   = platforms.darwin;
+     license     = licenses.apsl20;
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/xcode.nix b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/xcode.nix
+index 7a8fdde69feb..fedd49022380 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/xcode.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/xcode.nix
+@@ -1,7 +1,13 @@
+ { stdenv, appleDerivation, fetchurl, xcbuild, libcxx }:
  
-   toolchain = callPackage ./toolchain.nix {
--    inherit cctools bootstrap_cmds toolchainName xcbuild binutils;
-+    inherit cctools bootstrap_cmds toolchainName xcbuild binutils stdenv;
-   };
+ appleDerivation {
+-  # disable pkill from build
++
++  # pkill requires special private headers that are unavailable in
++  # NixPkgs. These ones are needed:
++  #  - xpc/xpxc.h
++  #  - os/base_private.h
++  #  - _simple.h
++  # We disable it here for now. TODO: build pkill inside adv_cmds
+   patchPhase = ''
+     substituteInPlace adv_cmds.xcodeproj/project.pbxproj \
+       --replace "FD201DC214369B4200906237 /* pkill.c in Sources */," ""
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
+index 090a9d05fb87..71acb833cc3f 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
+@@ -5,8 +5,10 @@ appleDerivation rec {
  
-   sdk = callPackage ./sdk.nix {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4f2a1d837952..2def672e6ad3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6435,6 +6435,7 @@ in
-   xcbuild  = callPackage ../development/tools/xcbuild/wrapper.nix {
-     inherit (darwin.apple_sdk.frameworks) CoreServices CoreGraphics ImageIO;
-     inherit (darwin) cctools bootstrap_cmds binutils;
-+    stdenv = clangStdenv;
-   };
+   NIX_CFLAGS_COMPILE = " -I./unbound -I${xnu}/Library/Frameworks/System.framework/Headers/ -D__APPLE_USE_RFC_2292 -DIPV6_DONTFRAG=14 -DINET6";
  
-   xmlindent = callPackage ../development/web/xmlindent {};
++  # "spray" requires some files that aren't compiling correctly in xcbuild.
++  # "rtadvd" seems to fail with some missing constants.
++  # We disable spray and rtadvd here for now.
+   patchPhase = ''
+-    # disable spray, rtadvd
+     substituteInPlace network_cmds.xcodeproj/project.pbxproj \
+       --replace "7294F0EA0EE8BAC80052EC88 /* PBXTargetDependency */," "" \
+       --replace "7216D34D0EE89FEC00AE70E4 /* PBXTargetDependency */," ""
+@@ -22,14 +24,16 @@ appleDerivation rec {
+       install */*.$n $out/share/man/man$n
+     done
+ 
+-    mkdir -p $out/etc/
+-    install rtadvd.tproj/rtadvd.conf ip6addrctl.tproj/ip6addrctl.conf $out/etc/
++    # TODO: patch files to load from $out/ instead of /usr/
+ 
+-    mkdir -p $out/local/OpenSourceVersions/
+-    install network_cmds.plist $out/local/OpenSourceVersions/
++    # mkdir -p $out/etc/
++    # install rtadvd.tproj/rtadvd.conf ip6addrctl.tproj/ip6addrctl.conf $out/etc/
+ 
+-    mkdir -p $out/System/Library/LaunchDaemons
+-    install kdumpd.tproj/com.apple.kdumpd.plist $out/System/Library/LaunchDaemons
++    # mkdir -p $out/local/OpenSourceVersions/
++    # install network_cmds.plist $out/local/OpenSourceVersions/
++
++    # mkdir -p $out/System/Library/LaunchDaemons
++    # install kdumpd.tproj/com.apple.kdumpd.plist $out/System/Library/LaunchDaemons
+  '';
+ 
+   meta = {
+diff --git a/pkgs/tools/misc/contacts/default.nix b/pkgs/tools/misc/contacts/default.nix
+index 5c91332463f0..d146cd93343e 100644
+--- a/pkgs/tools/misc/contacts/default.nix
++++ b/pkgs/tools/misc/contacts/default.nix
+@@ -16,6 +16,7 @@ stdenv.mkDerivation rec {
+     cp ./contacts-*/Build/Products/Default/contacts $out/bin
+   '';
+ 
++  ## FIXME: the framework setup hook isn't adding these correctly
+   NIX_LDFLAGS = " -F${Foundation}/Library/Frameworks/ -F${AddressBook}/Library/Frameworks/";
+ 
+   meta = with stdenv.lib; {
