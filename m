@@ -1,86 +1,100 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/19] network_cmds: init at 481.20.1
-Date: Mon, 27 Jun 2016 01:44:23 +0000
-Message-ID: <16540.patch.9f4658784144@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/19] xcbuild: add name to platform.nix
+Date: Mon, 27 Jun 2016 01:44:24 +0000
+Message-ID: <16540.patch.25485ece2a35@nixpkgs.nixlore.dev>
 In-Reply-To: <16540@nixpkgs.nixlore.dev>
 References: <16540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16540/commits/9f46587841448decbb1ec8e46076e36838f82c93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16540/commits/25485ece2a3568fd84291ce4d600199c53754619
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #16764
 ---
- .../darwin/apple-source-releases/default.nix  |  2 +
- .../network_cmds/default.nix                  | 39 +++++++++++++++++++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
+ pkgs/development/tools/xcbuild/platform.nix                     | 1 +
+ .../os-specific/darwin/apple-source-releases/adv_cmds/xcode.nix | 2 +-
+ .../darwin/apple-source-releases/basic_cmds/default.nix         | 2 +-
+ .../darwin/apple-source-releases/developer_cmds/default.nix     | 2 +-
+ .../darwin/apple-source-releases/network_cmds/default.nix       | 2 +-
+ pkgs/tools/misc/contacts/default.nix                            | 2 +-
+ 6 files changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-index 232c473ecb07..af17babac56a 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-@@ -35,6 +35,7 @@ let
-       libunwind     = "35.3";
-       Librpcsvc     = "26";
-       developer_cmds= "62";
-+      network_cmds  = "481.20.1";
-       basic_cmds    = "55";
-       adv_cmds      = "163";
-     };
-@@ -221,6 +222,7 @@ let
-     adv_cmds        = applePackage "adv_cmds/xcode.nix" "osx-10.11.6"    "12gbv35i09aij9g90p6b3x2f3ramw43qcb2gjrg8lzkzmwvcyw9q" {};
-     basic_cmds      = applePackage "basic_cmds"        "osx-10.11.6"     "0hvab4b1v5q2x134hdkal0rmz5gsdqyki1vb0dbw4py1bqf0yaw9" {};
-     developer_cmds  = applePackage "developer_cmds"    "osx-10.11.6"     "1r9c2b6dcl22diqf90x58psvz797d3lxh4r2wppr7lldgbgn24di" {};
-+    network_cmds    = applePackage "network_cmds"      "osx-10.11.6"     "0lhi9wz84qr1r2ab3fb4nvmdg9gxn817n5ldg7zw9gnf3wwn42kw" {};
+diff --git a/pkgs/development/tools/xcbuild/platform.nix b/pkgs/development/tools/xcbuild/platform.nix
+index 491f1d6309f8..eea8ea5f9ebd 100644
+--- a/pkgs/development/tools/xcbuild/platform.nix
++++ b/pkgs/development/tools/xcbuild/platform.nix
+@@ -5,6 +5,7 @@ let
+   Info = {
+     CFBundleIdentifier = platformName;
+     Type = "Platform";
++    Name = "macosx";
+   };
  
-     libsecurity_apple_csp      = libsecPackage "libsecurity_apple_csp"      "osx-10.7.5" "1ngyn1ik27n4x981px3kfd1z1n8zx7r5w812b6qfjpy5nw4h746w" {};
-     libsecurity_apple_cspdl    = libsecPackage "libsecurity_apple_cspdl"    "osx-10.7.5" "1svqa5fhw7p7njzf8bzg7zgc5776aqjhdbnlhpwmr5hmz5i0x8r7" {};
+   Version = {
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/xcode.nix b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/xcode.nix
+index 15160e02e149..7a8fdde69feb 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/xcode.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/xcode.nix
+@@ -10,7 +10,7 @@ appleDerivation {
+   # temporary install phase until xcodebuild has "install" support
+   installPhase = ''
+     mkdir -p $out/bin/
+-    install adv_cmds-*/Build/Products/Release-*/* $out/bin/
++    install adv_cmds-*/Build/Products/Release/* $out/bin/
+ 
+     for n in 1 8; do
+       mkdir -p $out/share/man/man$n
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/basic_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/basic_cmds/default.nix
+index 6f0ea955cf0a..07a13966efe6 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/basic_cmds/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/basic_cmds/default.nix
+@@ -6,7 +6,7 @@ appleDerivation rec {
+   # temporary install phase until xcodebuild has "install" support
+   installPhase = ''
+     mkdir -p $out/bin/
+-    install basic_cmds-*/Build/Products/Release-*/* $out/bin/
++    install basic_cmds-*/Build/Products/Release/* $out/bin/
+ 
+     for n in 1; do
+       mkdir -p $out/share/man/man$n
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/default.nix
+index b58951423fec..67fbf83496ed 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/default.nix
+@@ -11,7 +11,7 @@ appleDerivation rec {
+   # temporary install phase until xcodebuild has "install" support
+   installPhase = ''
+     mkdir -p $out/bin/
+-    install developer_cmds-*/Build/Products/Release-*/* $out/bin/
++    install developer_cmds-*/Build/Products/Release/* $out/bin/
+ 
+     for n in 1; do
+       mkdir -p $out/share/man/man$n
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
-new file mode 100644
-index 000000000000..fe4d60e7ebe9
---- /dev/null
+index fe4d60e7ebe9..090a9d05fb87 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
 +++ b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
-@@ -0,0 +1,39 @@
-+{ stdenv, appleDerivation, xcbuild, openssl, Librpcsvc, xnu, libpcap, developer_cmds }:
-+
-+appleDerivation rec {
-+  buildInputs = [ xcbuild openssl xnu Librpcsvc libpcap developer_cmds ];
-+
-+  NIX_CFLAGS_COMPILE = " -I./unbound -I${xnu}/Library/Frameworks/System.framework/Headers/ -D__APPLE_USE_RFC_2292 -DIPV6_DONTFRAG=14 -DINET6";
-+
-+  patchPhase = ''
-+    # disable spray, rtadvd
-+    substituteInPlace network_cmds.xcodeproj/project.pbxproj \
-+      --replace "7294F0EA0EE8BAC80052EC88 /* PBXTargetDependency */," "" \
-+      --replace "7216D34D0EE89FEC00AE70E4 /* PBXTargetDependency */," ""
-+  '';
-+
-+  # temporary install phase until xcodebuild has "install" support
-+  installPhase = ''
-+    mkdir -p $out/bin/
-+    install network_cmds-*/Build/Products/Release-*/* $out/bin/
-+
-+    for n in 1 5; do
-+      mkdir -p $out/share/man/man$n
-+      install */*.$n $out/share/man/man$n
-+    done
-+
-+    mkdir -p $out/etc/
-+    install rtadvd.tproj/rtadvd.conf ip6addrctl.tproj/ip6addrctl.conf $out/etc/
-+
-+    mkdir -p $out/local/OpenSourceVersions/
-+    install network_cmds.plist $out/local/OpenSourceVersions/
-+
-+    mkdir -p $out/System/Library/LaunchDaemons
-+    install kdumpd.tproj/com.apple.kdumpd.plist $out/System/Library/LaunchDaemons
-+ '';
-+
-+  meta = {
-+    platforms = stdenv.lib.platforms.darwin;
-+    maintainers = with stdenv.lib.maintainers; [ matthewbauer ];
-+  };
-+}
+@@ -15,7 +15,7 @@ appleDerivation rec {
+   # temporary install phase until xcodebuild has "install" support
+   installPhase = ''
+     mkdir -p $out/bin/
+-    install network_cmds-*/Build/Products/Release-*/* $out/bin/
++    install network_cmds-*/Build/Products/Release/* $out/bin/
+ 
+     for n in 1 5; do
+       mkdir -p $out/share/man/man$n
+diff --git a/pkgs/tools/misc/contacts/default.nix b/pkgs/tools/misc/contacts/default.nix
+index bd52f1bc0a49..5c91332463f0 100644
+--- a/pkgs/tools/misc/contacts/default.nix
++++ b/pkgs/tools/misc/contacts/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+ 
+   installPhase = ''
+     mkdir -p $out/bin
+-    cp ./contacts-*/Build/Products/Default-*/contacts $out/bin
++    cp ./contacts-*/Build/Products/Default/contacts $out/bin
+   '';
+ 
+   NIX_LDFLAGS = " -F${Foundation}/Library/Frameworks/ -F${AddressBook}/Library/Frameworks/";
