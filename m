@@ -1,15 +1,31 @@
 From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dvtm: allow user configuration
-Date: Mon, 27 Jun 2016 20:08:29 +0000
-Message-ID: <16560.c228860008@nixpkgs.nixlore.dev>
-In-Reply-To: <16560@nixpkgs.nixlore.dev>
-References: <16560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdp: 1.0.6 -> 1.0.7
+Date: Mon, 27 Jun 2016 20:31:20 +0000
+Message-ID: <16562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16560#issuecomment-228860008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16562
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm changed to using a string directly.
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16562
+base-commit: d5eec25ff97b0d21fe8f08b2a3d70ddf50d0fc87
