@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.semigroups missing build dependencies
-Date: Mon, 27 Jun 2016 08:35:53 +0000
-Message-ID: <16542.c228685177@nixpkgs.nixlore.dev>
-In-Reply-To: <16542@nixpkgs.nixlore.dev>
-References: <16542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: mod management via nix
+Date: Mon, 27 Jun 2016 08:49:18 +0000
+Message-ID: <16516.c228687901@nixpkgs.nixlore.dev>
+In-Reply-To: <16516@nixpkgs.nixlore.dev>
+References: <16516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16542#issuecomment-228685177
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16516#issuecomment-228687901
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to http://hackage.haskell.org/package/semigroups-0.18.2/semigroups.cabal, the package needs additional build inputs only on pre 8.x compilers.
+Yeah, maintenance is a problem. Pulling the dependencies and urls from whatever webservice the mod manager uses is a good idea I hadn't thought of. I'll resubmit when I have that and the nixos module integration working.
