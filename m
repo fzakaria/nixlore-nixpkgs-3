@@ -1,37 +1,38 @@
 From: "Rickard Nilsson" <rickynils@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/95] jetty: 9.3.9 -> 9.3.10
-Date: Tue, 28 Jun 2016 05:56:35 +0000
-Message-ID: <16567.patch.0084f7cf2bfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/95] bosun: 0.5.0-rc4 -> 0.5.0
+Date: Tue, 28 Jun 2016 05:56:36 +0000
+Message-ID: <16567.patch.00a3484a1bed@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/0084f7cf2bfc5536984edc116244ed9eb92026e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/00a3484a1bed6b5aad8cf519ada7c34fb441dab1
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/jetty/default.nix | 4 ++--
+ pkgs/servers/monitoring/bosun/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/jetty/default.nix b/pkgs/servers/http/jetty/default.nix
-index c9049259fb26..98ca50c5bc4a 100644
---- a/pkgs/servers/http/jetty/default.nix
-+++ b/pkgs/servers/http/jetty/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/servers/monitoring/bosun/default.nix b/pkgs/servers/monitoring/bosun/default.nix
+index ed8f14387eb6..d9af026dfb6a 100644
+--- a/pkgs/servers/monitoring/bosun/default.nix
++++ b/pkgs/servers/monitoring/bosun/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
-   name = "jetty-${version}";
--  version = "9.3.9.v20160517";
-+  version = "9.3.10.v20160621";
+ buildGoPackage rec {
+   name = "bosun";
+-  rev = "0.5.0-rc4";
++  rev = "0.5.0";
  
-   src = fetchurl {
-     url = "http://repo1.maven.org/maven2/org/eclipse/jetty/jetty-distribution/${version}/jetty-distribution-${version}.tar.gz";
-     name = "jetty-distribution-${version}.tar.gz";
--    sha256 = "0yqzcv4mj9wj8882jssf8ylh6s3jhgylrqxfggbn102dw05pppqs";
-+    sha256 = "0xqv7bp82i95gikma70kyi91nlgsj5zabzg59ly9ga4mqf5y0zbz";
+   src = fetchFromGitHub {
+     inherit rev;
+     owner = "bosun-monitor";
+     repo = "bosun";
+-    sha256 = "0cybhy5nshg3z2h5i6r8p9d0qihcnz8s8wh5cqf17ix17k31qans";
++    sha256 = "1qj97wiqj6awivvac1n00k0x8wdv4ambzdj4502nmmnr5rdbqq88";
    };
  
-   phases = [ "unpackPhase" "installPhase" ];
+   subPackages = [ "cmd/bosun" "cmd/scollector" ];
