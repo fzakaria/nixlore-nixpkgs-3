@@ -1,38 +1,33 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: 0.13.7 -> 0.13.9
-Date: Tue, 28 Jun 2016 11:51:57 +0000
-Message-ID: <16573.patch.e805a80633af@nixpkgs.nixlore.dev>
-In-Reply-To: <16573@nixpkgs.nixlore.dev>
-References: <16573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vips: 8.2.2 -> 8.3.1 and dependency nip2: 8.0 -> 8.3.0
+Date: Tue, 28 Jun 2016 11:54:13 +0000
+Message-ID: <16574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16573/commits/e805a80633af7c6c708deaeff4edde0668c7a1e6
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16574
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncthing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+- update to latest release
+- move away from goffice_0_8
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 40b3cb6fcce5..87d74aeafd87 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchgit, go }:
- 
- stdenv.mkDerivation rec {
--  version = "0.13.7";
-+  version = "0.13.9";
-   name = "syncthing-${version}";
- 
-   src = fetchgit {
-     url = https://github.com/syncthing/syncthing;
-     rev = "refs/tags/v${version}";
--    sha256 = "0n1yqaaag4l30i6zqb74z6f800xjvj9zvprb12nl9xlm5swrwrkz";
-+    sha256 = "1ah3a86rjfqlx4mqyvn8j3r806i65mzhs5xnfg4aakzmwpr5zpx0";
-   };
- 
-   buildInputs = [ go ];
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16574
+base-commit: 66ee7a4c46ac27c30d7a06981361b9c8b0a330af
