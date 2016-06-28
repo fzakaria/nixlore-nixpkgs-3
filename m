@@ -1,37 +1,68 @@
-From: "Kranium Gikos Mendoza" <kranium@gikos.net>
+From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/95] guvcview: 2.0.2 -> 2.0.4
-Date: Tue, 28 Jun 2016 05:56:45 +0000
-Message-ID: <16567.patch.d921cfa923f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/95] unifdef: 2.6 -> 2.11
+Date: Tue, 28 Jun 2016 05:56:46 +0000
+Message-ID: <16567.patch.9695840fcf51@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/d921cfa923f0541bd3b471839731e7e493e9e4fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/9695840fcf519c9b8318ed5ea3b121d04a53621e
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/guvcview/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../tools/misc/unifdef/default.nix            | 33 ++++++++++---------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/guvcview/default.nix b/pkgs/os-specific/linux/guvcview/default.nix
-index 40c9bdaaeacb..40af8c8553a1 100644
---- a/pkgs/os-specific/linux/guvcview/default.nix
-+++ b/pkgs/os-specific/linux/guvcview/default.nix
-@@ -5,12 +5,12 @@
- assert pulseaudioSupport -> libpulseaudio != null;
+diff --git a/pkgs/development/tools/misc/unifdef/default.nix b/pkgs/development/tools/misc/unifdef/default.nix
+index 6e14673701c8..9ed8e2d34f36 100644
+--- a/pkgs/development/tools/misc/unifdef/default.nix
++++ b/pkgs/development/tools/misc/unifdef/default.nix
+@@ -1,27 +1,30 @@
+-{ fetchurl, stdenv }:
++{ stdenv, fetchFromGitHub }:
  
  stdenv.mkDerivation rec {
--  version = "2.0.2";
-+  version = "2.0.4";
-   name = "guvcview-${version}";
+-  name = "unifdef-2.6";
++  name = "unifdef-${version}";
++  version = "2.11";
  
-   src = fetchurl {
-     url = "mirror://sourceforge/project/guvcview/source/guvcview-src-${version}.tar.gz";
--    sha256 = "1hnx6h2d3acwpw93ahj54nhizd6qrmylylq6qbjxvilbfprg6y34";
-+    sha256 = "18jg6dlqallpvjkb09dyn1v6prdmim4rrw22mhv8vdd9d18z83k7";
+-  src = fetchurl {
+-    url    = "https://github.com/fanf2/unifdef/archive/${name}.tar.gz";
+-    sha256 = "1p5wr5ms9w8kijy9h7qs1mz36dlavdj6ngz2bks588w7a20kcqxj";
++  src = fetchFromGitHub {
++    owner = "fanf2";
++    repo = "unifdef";
++    rev = "8697cc11a1bb67c1153ecc556b880d1fdc4b4e00";
++    sha256 = "0d842m4zqbl5h8qiga1bp3vdirs01wd878rz0dkf32illkimmg0y";
    };
  
-   buildInputs =
+-  postUnpack = ''
+-    substituteInPlace $sourceRoot/unifdef.c \
+-      --replace '#include "version.h"' ""
+-
+-    substituteInPlace $sourceRoot/Makefile \
+-      --replace "unifdef.c: version.h" "unifdef.c:"
+-  '';
++  makeFlags = [
++    "prefix=$(out)"
++    "DESTDIR="
++  ];
+ 
+   preBuild = ''
+-    unset HOME
+-    export DESTDIR=$out
++  echo 'V="${name}"' > version.sh
+   '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
++    homepage = "http://dotat.at/prog/unifdef/";
+     description = "Selectively remove C preprocessor conditionals";
++    license = licenses.bsd2;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.vrthra ];
+   };
+ }
