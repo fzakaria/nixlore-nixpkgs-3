@@ -1,17 +1,29 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] travis: split build into matrix of 3
-Date: Tue, 28 Jun 2016 06:22:21 +0000
-Message-ID: <16563.c228959116@nixpkgs.nixlore.dev>
-In-Reply-To: <16563@nixpkgs.nixlore.dev>
-References: <16563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd-logind: reload when logind.conf changed
+Date: Tue, 28 Jun 2016 07:08:07 +0000
+Message-ID: <16568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16563#issuecomment-228959116
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16568
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What surprises me is that in https://travis-ci.org/NixOS/nixpkgs/builds/140654568 the Darwin build worked fine, but in the subsequent ones it always fails, due to `payload['title']` apparently not having that key. Any idea what could be going on?
+###### Motivation for this change
 
-@madjar can you review this too?
+Reload systemctl-logind.service when /etc/systemd/logind.conf has been updated.
+###### Things done
+- Built on platform(s)
+  - [X] NixOS
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+That's all folks !
+
+This was noticed because #16021 did not reload the service.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16568
+base-commit: def310df459f649a4ce2df8b7ba19aa8e4d5af58
