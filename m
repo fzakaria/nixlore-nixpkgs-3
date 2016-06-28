@@ -1,15 +1,38 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Peter Hoeg" <peter@speartail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: 0.13.7 -> 0.13.9
+Subject: [PATCH 1/1] syncthing: 0.13.7 -> 0.13.9
 Date: Tue, 28 Jun 2016 11:51:57 +0000
-Message-ID: <16573.c229027097@nixpkgs.nixlore.dev>
+Message-ID: <16573.patch.e805a80633af@nixpkgs.nixlore.dev>
 In-Reply-To: <16573@nixpkgs.nixlore.dev>
 References: <16573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16573#issuecomment-229027097
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16573/commits/e805a80633af7c6c708deaeff4edde0668c7a1e6
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @kc1212 and @pshendry to be potential reviewers
+---
+ pkgs/applications/networking/syncthing/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+index 40b3cb6fcce5..87d74aeafd87 100644
+--- a/pkgs/applications/networking/syncthing/default.nix
++++ b/pkgs/applications/networking/syncthing/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchgit, go }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.13.7";
++  version = "0.13.9";
+   name = "syncthing-${version}";
+ 
+   src = fetchgit {
+     url = https://github.com/syncthing/syncthing;
+     rev = "refs/tags/v${version}";
+-    sha256 = "0n1yqaaag4l30i6zqb74z6f800xjvj9zvprb12nl9xlm5swrwrkz";
++    sha256 = "1ah3a86rjfqlx4mqyvn8j3r806i65mzhs5xnfg4aakzmwpr5zpx0";
+   };
+ 
+   buildInputs = [ go ];
