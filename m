@@ -1,38 +1,54 @@
-From: "Rickard Nilsson" <rickynils@gmail.com>
+From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/95] bosun: 0.5.0-rc4 -> 0.5.0
-Date: Tue, 28 Jun 2016 05:56:36 +0000
-Message-ID: <16567.patch.00a3484a1bed@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/95] xdo: 0.5 -> 0.5.3
+Date: Tue, 28 Jun 2016 05:56:37 +0000
+Message-ID: <16567.patch.0330c6fc1ca5@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/00a3484a1bed6b5aad8cf519ada7c34fb441dab1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/0330c6fc1ca5a83e6a4718775f33f89039b40c83
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/bosun/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/xdo/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/bosun/default.nix b/pkgs/servers/monitoring/bosun/default.nix
-index ed8f14387eb6..d9af026dfb6a 100644
---- a/pkgs/servers/monitoring/bosun/default.nix
-+++ b/pkgs/servers/monitoring/bosun/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/misc/xdo/default.nix b/pkgs/tools/misc/xdo/default.nix
+index 26a5b485bf61..ddcf6061ed8b 100644
+--- a/pkgs/tools/misc/xdo/default.nix
++++ b/pkgs/tools/misc/xdo/default.nix
+@@ -1,11 +1,14 @@
+-{ stdenv, fetchurl, libxcb, xcbutilwm }:
++{ stdenv, fetchFromGitHub, libxcb, xcbutilwm }:
  
- buildGoPackage rec {
-   name = "bosun";
--  rev = "0.5.0-rc4";
-+  rev = "0.5.0";
+ stdenv.mkDerivation rec {
+-   name = "xdo-0.5";
++   name = "xdo-${version}";
++   version = "0.5.3";
  
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "bosun-monitor";
-     repo = "bosun";
--    sha256 = "0cybhy5nshg3z2h5i6r8p9d0qihcnz8s8wh5cqf17ix17k31qans";
-+    sha256 = "1qj97wiqj6awivvac1n00k0x8wdv4ambzdj4502nmmnr5rdbqq88";
-   };
+-   src = fetchurl {
+-     url = "https://github.com/baskerville/xdo/archive/0.5.tar.gz";
+-     sha256 = "0sjnjs12i0gp1dg1m5jid4a3bg9am4qkf0qafyp6yn176yzcz1i6";
++   src = fetchFromGitHub {
++     owner = "baskerville";
++     repo = "xdo";
++     rev = version;
++     sha256 = "0gfrziil6xw6pkr8k8rn56ihy0333v6dlsw3dckib9hm7ikj0k2f";
+    };
  
-   subPackages = [ "cmd/bosun" "cmd/scollector" ];
+    prePatch = ''sed -i "s@/usr/local@$out@" Makefile'';
+@@ -14,9 +17,9 @@ stdenv.mkDerivation rec {
+ 
+    meta = {
+      description = "Small X utility to perform elementary actions on windows";
+-     homepage = https://github.com/baskerville/xdo;
++     inherit (src.meta) homepage;
+      maintainers = [ stdenv.lib.maintainers.meisternu ];
+-     license = "Custom";
++     license = stdenv.lib.licenses.bsd2;
+      platforms = stdenv.lib.platforms.linux;
+    };
+ }
