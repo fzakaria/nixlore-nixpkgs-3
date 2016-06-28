@@ -1,15 +1,15 @@
 From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unifdef: 2.6 -> 2.11
-Date: Tue, 28 Jun 2016 16:17:17 +0000
-Message-ID: <16507.c229100857@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jun 2016 16:17:31 +0000
+Message-ID: <16507.c229100937@nixpkgs.nixlore.dev>
 In-Reply-To: <16507@nixpkgs.nixlore.dev>
 References: <16507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16507#issuecomment-229100857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16507#issuecomment-229100937
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer @joachifm would it be better to revert this change?.
+@joachifm I agree.
