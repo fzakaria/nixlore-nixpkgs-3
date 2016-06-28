@@ -1,68 +1,65 @@
 From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/95] unifdef: 2.6 -> 2.11
-Date: Tue, 28 Jun 2016 05:56:46 +0000
-Message-ID: <16567.patch.9695840fcf51@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/95] xonsh: 0.3.4 -> 0.4.1
+Date: Tue, 28 Jun 2016 05:56:47 +0000
+Message-ID: <16567.patch.de693c2f8803@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/9695840fcf519c9b8318ed5ea3b121d04a53621e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/de693c2f88034b8a5514780aaf2a40b6e72400fb
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* Disable windows tests that get erroneously executed
 ---
- .../tools/misc/unifdef/default.nix            | 33 ++++++++++---------
- 1 file changed, 18 insertions(+), 15 deletions(-)
+ pkgs/shells/xonsh/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/unifdef/default.nix b/pkgs/development/tools/misc/unifdef/default.nix
-index 6e14673701c8..9ed8e2d34f36 100644
---- a/pkgs/development/tools/misc/unifdef/default.nix
-+++ b/pkgs/development/tools/misc/unifdef/default.nix
-@@ -1,27 +1,30 @@
--{ fetchurl, stdenv }:
-+{ stdenv, fetchFromGitHub }:
+diff --git a/pkgs/shells/xonsh/default.nix b/pkgs/shells/xonsh/default.nix
+index 92f7f20993f7..2f8c80264786 100644
+--- a/pkgs/shells/xonsh/default.nix
++++ b/pkgs/shells/xonsh/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
--  name = "unifdef-2.6";
-+  name = "unifdef-${version}";
-+  version = "2.11";
+ python3Packages.buildPythonApplication rec {
+   name = "xonsh-${version}";
+-  version = "0.3.4";
++  version = "0.4.1";
  
--  src = fetchurl {
--    url    = "https://github.com/fanf2/unifdef/archive/${name}.tar.gz";
--    sha256 = "1p5wr5ms9w8kijy9h7qs1mz36dlavdj6ngz2bks588w7a20kcqxj";
-+  src = fetchFromGitHub {
-+    owner = "fanf2";
-+    repo = "unifdef";
-+    rev = "8697cc11a1bb67c1153ecc556b880d1fdc4b4e00";
-+    sha256 = "0d842m4zqbl5h8qiga1bp3vdirs01wd878rz0dkf32illkimmg0y";
+   src = fetchFromGitHub {
+     owner = "scopatz";
+     repo = "xonsh";
+     rev = version;
+-    sha256= "13inkj0vs8nqdghp3j19dardawfsdmcsfzsp77hlwavmw7sqjxzi";
++    sha256= "1d5w307vgpqjimhfipkwsnh3lvvajva9fjl58sg9hh322qicm01g";
    };
  
--  postUnpack = ''
--    substituteInPlace $sourceRoot/unifdef.c \
--      --replace '#include "version.h"' ""
--
--    substituteInPlace $sourceRoot/Makefile \
--      --replace "unifdef.c: version.h" "unifdef.c:"
--  '';
-+  makeFlags = [
-+    "prefix=$(out)"
-+    "DESTDIR="
-+  ];
- 
-   preBuild = ''
--    unset HOME
--    export DESTDIR=$out
-+  echo 'V="${name}"' > version.sh
+   ## The logo xonsh prints during build contains unicode characters, and this
+@@ -23,6 +23,8 @@ python3Packages.buildPythonApplication rec {
+   patchPhase = ''
+     rm xonsh/winutils.py
+     sed -i -e "s|/bin/ls|${coreutils}/bin/ls|" tests/test_execer.py
++    sed -ie 's|test_win_ipconfig|_test_win_ipconfig|g' tests/test_execer.py
++    sed -ie 's|test_ipconfig|_test_ipconfig|g' tests/test_execer.py
+     rm tests/test_main.py
+     rm tests/test_man.py
+   '';
+@@ -31,14 +33,14 @@ python3Packages.buildPythonApplication rec {
+     HOME=$TMPDIR nosetests -x
    '';
  
--  meta = {
-+  meta = with stdenv.lib; {
-+    homepage = "http://dotat.at/prog/unifdef/";
-     description = "Selectively remove C preprocessor conditionals";
-+    license = licenses.bsd2;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.vrthra ];
+-  buildInputs = with python3Packages; [ glibcLocales nose ];
++  buildInputs = with python3Packages; [ glibcLocales nose pytest ];
+   propagatedBuildInputs = with python3Packages; [ ply prompt_toolkit ];
+ 
+   meta = with stdenv.lib; {
+     description = "A Python-ish, BASHwards-compatible shell";
+     homepage = "http://xonsh.org";
+     license = licenses.bsd3;
+-    maintainers = with maintainers; [ spwhitt garbas ];
++    maintainers = with maintainers; [ spwhitt garbas vrthra ];
+     platforms = platforms.all;
    };
- }
+ 
