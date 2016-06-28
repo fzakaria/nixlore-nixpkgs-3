@@ -1,16 +1,33 @@
-From: "joelmo" <joelmo@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stack overflow caused by `nixpkgs/.git/` directory
-Date: Tue, 28 Jun 2016 10:54:29 +0000
-Message-ID: <16570.c229016694@nixpkgs.nixlore.dev>
-In-Reply-To: <16570@nixpkgs.nixlore.dev>
-References: <16570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2016.06.19.1 -> 2016.06.27
+Date: Tue, 28 Jun 2016 11:07:30 +0000
+Message-ID: <16572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16570#issuecomment-229016694
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16572
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My answer was that I am able to build with the .git directory in the clone I have. I could have written "I can do this with the .git directory in my clone".
-Are you able to reproduce the behavior from a fresh clone?
+###### Motivation for this change
+
+Update youtube-dl to the last version
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16572
+base-commit: 66ee7a4c46ac27c30d7a06981361b9c8b0a330af
