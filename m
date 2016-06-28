@@ -1,15 +1,36 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] travis: split build into matrix of 3
-Date: Tue, 28 Jun 2016 16:25:28 +0000
-Message-ID: <16563.c229103317@nixpkgs.nixlore.dev>
-In-Reply-To: <16563@nixpkgs.nixlore.dev>
-References: <16563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs doc: add and clean some paragraphs
+Date: Tue, 28 Jun 2016 16:26:22 +0000
+Message-ID: <16579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16563#issuecomment-229103317
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16579
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nox-0.0.3 shold be in nixpkgs-unstable, right?
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+The quickstart chapter is renamed to packaging guide. Paragraphs
+regarding same topic in the guide and chapter about submitting changes
+have been rewritten. A new section about poilicies have been added. Both
+chapters are now indented.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16579
+base-commit: c90242e657d46704d2d1b581693ffbe1aac205e3
