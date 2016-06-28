@@ -1,54 +1,49 @@
 From: "Ruslan Babayev" <ruslan@babayev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] odp-dpdk: 1.8.0.0 -> 1.10.1.0
-Date: Tue, 28 Jun 2016 23:31:49 +0000
-Message-ID: <16585.patch.e08a2d36f6c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pktgen: 3.0.00 -> 3.0.04
+Date: Tue, 28 Jun 2016 23:31:50 +0000
+Message-ID: <16585.patch.86cabac308cd@nixpkgs.nixlore.dev>
 In-Reply-To: <16585@nixpkgs.nixlore.dev>
 References: <16585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16585/commits/e08a2d36f6c24ecb98d9d68b1eb5ea6068eebc16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16585/commits/86cabac308cd722c439dbdc00a817f6eec600f5e
 X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/odp-dpdk/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/pktgen/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/odp-dpdk/default.nix b/pkgs/os-specific/linux/odp-dpdk/default.nix
-index 85a6675ee907..faf57450ce13 100644
---- a/pkgs/os-specific/linux/odp-dpdk/default.nix
-+++ b/pkgs/os-specific/linux/odp-dpdk/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/os-specific/linux/pktgen/default.nix b/pkgs/os-specific/linux/pktgen/default.nix
+index 456e9a4679ce..fbc9a65d1d8d 100644
+--- a/pkgs/os-specific/linux/pktgen/default.nix
++++ b/pkgs/os-specific/linux/pktgen/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   name = "odp-dpdk-${version}";
--  version = "1.8.0.0";
-+  version = "1.10.1.0";
+   name = "pktgen-${version}";
+-  version = "3.0.00";
++  version = "3.0.04";
  
-   src = fetchgit {
-     url = "https://git.linaro.org/lng/odp-dpdk.git";
--    rev = "438a207a39bad213cdc03929452a8199caef5d8c";
--    sha256 = "0k4g5zbirbfdcgqz0nbn9san66y178qnigyvrr2apj3apzjjy7zv";
-+    rev = "0ed1ced007d98980f90604675083bf30c354e867";
-+    sha256 = "1kf090bizr0p0cxn525qpmypb5j86imvxrfpmwbl7vqqfh74j5ax";
+   src = fetchurl {
+     url = "http://dpdk.org/browse/apps/pktgen-dpdk/snapshot/pktgen-${version}.tar.gz";
+-    sha256 = "703f8bd615aa4ae3a3085055483f9889dda09d082abb58afd33c1ba7c766ea65";
++    sha256 = "0vrmbpl8zaal5zjwyzlx0y3d6jydfxdmf0psdj7ic37h5yh2iv2q";
    };
  
-   nativeBuildInputs = [ autoreconfHook bash ];
-@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ dpdk libpcap ];
+@@ -18,9 +18,9 @@ stdenv.mkDerivation rec {
  
-   patchPhase = ''
-     substituteInPlace scripts/git_hash.sh --replace /bin/bash /bin/sh
-+    substituteInPlace scripts/get_impl_str.sh --replace /bin/bash /bin/sh
-     echo -n ${version} > .scmversion
+   NIX_CFLAGS_COMPILE = [ "-march=core2" ];
+ 
+-  patchPhase = ''
+-    sed -i -e s:/usr/local:$out:g lib/lua/src/luaconf.h
+-    sed -i -e s:/usr/bin/lscpu:${utillinux}/bin/lscpu:g lib/common/wr_lscpu.h
++  postPatch = ''
++    substituteInPlace lib/lua/src/luaconf.h --replace /usr/local $out
++    substituteInPlace lib/common/wr_lscpu.h --replace /usr/bin/lscpu ${utillinux}/bin/lscpu
    '';
  
-@@ -26,7 +27,6 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-     "--with-platform=linux-dpdk"
-     "--disable-shared"
--    "--disable-shared-dpdk"
-     "--with-sdk-install-path=${dpdk}/${RTE_TARGET}"
-   ];
- 
+   installPhase = ''
