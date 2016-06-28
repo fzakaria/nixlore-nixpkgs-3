@@ -1,37 +1,34 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/95] virtmanager: 1.3.1 -> 1.4.0
-Date: Tue, 28 Jun 2016 05:57:16 +0000
-Message-ID: <16567.patch.7507748fec7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/95] php70: 7.0.7 -> 7.0.8 (security)
+Date: Tue, 28 Jun 2016 05:57:17 +0000
+Message-ID: <16567.patch.46d06a3f95ea@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/7507748fec7d4387ab735258bfae5dd43bf842cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/46d06a3f95eab8b9ca29a37e219e556fe427b8a5
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See https://secure.php.net/ChangeLog-7.php#7.0.8.
 ---
- pkgs/applications/virtualization/virt-manager/default.nix | 4 ++--
+ pkgs/development/interpreters/php/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
-index 9e04cdf3825d..1a0f8f936253 100644
---- a/pkgs/applications/virtualization/virt-manager/default.nix
-+++ b/pkgs/applications/virtualization/virt-manager/default.nix
-@@ -9,12 +9,12 @@ with pythonPackages;
- 
- buildPythonApplication rec {
-   name = "virt-manager-${version}";
--  version = "1.3.1";
-+  version = "1.4.0";
-   namePrefix = "";
- 
-   src = fetchurl {
-     url = "http://virt-manager.org/download/sources/virt-manager/${name}.tar.gz";
--    sha256 = "0lqd9ix7k4jswqzxarnvxfbq6rvpcm8rrc1if86nw67ms1dh2i36";
-+    sha256 = "1jnawqjmcqd2db78ngx05x7cxxn3iy1sb4qfgbwcn045qh6a8cdz";
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 2ca17b588aac..0b8005928a29 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -309,8 +309,8 @@ in {
    };
  
-   propagatedBuildInputs =
+   php70 = generic {
+-    version = "7.0.7";
+-    sha256 = "06ixiaqqndvancqy5xmnzpscd77z2ixv3yrsdq0r8avqqhjjjks7";
++    version = "7.0.8";
++    sha256 = "13bww8qz35crj3s2kzl50lqy28m83xms1qrz66qhf3j9i2ippp36";
+   };
+ 
+ }
