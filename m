@@ -1,55 +1,51 @@
 From: "Rahul Gopinath" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 76/95] toluapp: 1.0.92 -> 1.0.93 (#16539)
-Date: Tue, 28 Jun 2016 05:57:31 +0000
-Message-ID: <16567.patch.9d1c25875b7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 77/95] objconv: 1.0 -> 2.16 (#16538)
+Date: Tue, 28 Jun 2016 05:57:32 +0000
+Message-ID: <16567.patch.403685ac4875@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/9d1c25875b7a870e7966760a692b86a9a1257256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/403685ac487545e55d3ad9a8205e38c17dff4c54
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/toluapp/default.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/development/tools/misc/objconv/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/toluapp/default.nix b/pkgs/development/tools/toluapp/default.nix
-index 73a8b64ed22a..4ae814022d68 100644
---- a/pkgs/development/tools/toluapp/default.nix
-+++ b/pkgs/development/tools/toluapp/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, scons, lua }:
+diff --git a/pkgs/development/tools/misc/objconv/default.nix b/pkgs/development/tools/misc/objconv/default.nix
+index 154d66705d21..8e9825d72d8f 100644
+--- a/pkgs/development/tools/misc/objconv/default.nix
++++ b/pkgs/development/tools/misc/objconv/default.nix
+@@ -1,16 +1,25 @@
+ { stdenv, fetchFromGitHub }:
  
- stdenv.mkDerivation rec {
--  version = "1.0.92";
-+  version = "1.0.93";
-   name = "toluapp-${version}";
+-stdenv.mkDerivation {
+-  name = "objconv-1.0";
++stdenv.mkDerivation rec {
++  name = "objconv-${version}";
++  version = "2.16";
  
    src = fetchFromGitHub {
--    owner = "eddieringle";
-+    owner = "LuaDist";
-     repo  = "toluapp";
--    rev   = "b1e680dc486c17128a3c21f89db1693ff06c02b1";
--    sha256 = "1d1a9bll9825dg4mz71vwykvfd3s5zi2yvzbfsvlr3qz1l3zqfwb";
-+    rev   = "${version}";
-+    sha256 = "0zd55bc8smmgk9j4cf0jpibb03lgsvl0knpwhplxbv93mcdnw7s0";
+     owner  = "vertis";
+     repo   = "objconv";
+-    rev    = "01da9219e684360fd04011599805ee3e699bae96";
++    rev    = "${version}";
+     sha256 = "1by2bbrampwv0qy8vn4hhs49rykczyj7q8g373ym38da3c95bym2";
    };
  
-   buildInputs = [ lua scons ];
-@@ -26,8 +26,10 @@ stdenv.mkDerivation rec {
+   buildPhase = "c++ -o objconv -O2 src/*.cpp";
  
-   installPhase = ''scons install'';
- 
--  meta = {
--    license = stdenv.lib.licenses.mit;
+   installPhase = "mkdir -p $out/bin && mv objconv $out/bin";
++
 +  meta = with stdenv.lib; {
-+    description = "A tool to integrate C/Cpp code with Lua";
-+    homepage = http://www.codenix.com/~tolua/;
-+    license = licenses.mit;
++    description = "Used for converting object files between COFF/PE, OMF, ELF and Mach-O formats for all 32-bit and 64-bit x86 platforms.";
++    homepage = http://www.agner.org/optimize/;
++    license = licenses.gpl2;
 +    maintainers = with maintainers; [ vrthra ];
-   };
--
++  };
++
  }
