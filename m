@@ -1,42 +1,55 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/95] firmwareLinuxNonfree: 2016-01-26 -> 2016-05-18
-Date: Tue, 28 Jun 2016 05:57:23 +0000
-Message-ID: <16567.patch.443fbfaa31de@nixpkgs.nixlore.dev>
+Subject: [PATCH 69/95] libressl: 2.2.7 -> 2.2.9, 2.3.5 -> 2.3.6
+Date: Tue, 28 Jun 2016 05:57:24 +0000
+Message-ID: <16567.patch.63d0b86eefdd@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/443fbfaa31de8413d79edc4beac57b625e872869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/63d0b86eefdddb2140c686012dd98889b2ef5a57
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/firmware/firmware-linux-nonfree/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libressl/2.2.nix | 4 ++--
+ pkgs/development/libraries/libressl/2.3.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
-index 98bf27d3c4a2..992d42e2e126 100644
---- a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
-+++ b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/libraries/libressl/2.2.nix b/pkgs/development/libraries/libressl/2.2.nix
+index 280c2e6bc943..93d61b6a4bb6 100644
+--- a/pkgs/development/libraries/libressl/2.2.nix
++++ b/pkgs/development/libraries/libressl/2.2.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   name = "firmware-linux-nonfree-${version}";
--  version = "2016-01-26";
-+  version = "2016-05-18";
+   name = "libressl-${version}";
+-  version = "2.2.7";
++  version = "2.2.9";
  
-   # This repo is built by merging the latest versions of
-   # http://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git/
-@@ -14,8 +14,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "wkennington";
-     repo = "linux-firmware";
--    rev = "0922e78fc8431c2cc6585eb66e5b75f566644ac8";
--    sha256 = "07hv4kgbsxndhm1va6k6scy083886aap3naq1l4jdz7dnph4ir02";
-+    rev = "19495832c6899bd811874439376d513290773c31";
-+    sha256 = "1700a24sfw6xa3q3r8aa5wfhydgix83m57plpfirdmc9qr4isrr0";
+   src = fetchurl {
+     url    = "mirror://openbsd/LibreSSL/${name}.tar.gz";
+-    sha256 = "1kckv36dgvvjq1ap6ahxgma4hw57zp61xsp5vjvyza5vhfrnhb3y";
++    sha256 = "0i2cbkj07kcs2is8k8wirvywg4az3wk4s3q1slwp4qw3x9vz63vi";
    };
  
-   preInstall = ''
+   enableParallelBuilding = true;
+diff --git a/pkgs/development/libraries/libressl/2.3.nix b/pkgs/development/libraries/libressl/2.3.nix
+index 32869e0b4720..a143547ca04a 100644
+--- a/pkgs/development/libraries/libressl/2.3.nix
++++ b/pkgs/development/libraries/libressl/2.3.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libressl-${version}";
+-  version = "2.3.5";
++  version = "2.3.6";
+ 
+   src = fetchurl {
+     url    = "mirror://openbsd/LibreSSL/${name}.tar.gz";
+-    sha256 = "0fvmifz61zfq6byy4dh1qqdg9fpbdsyldjwx5hlcgg6ywxf2f9gl";
++    sha256 = "1yipsp1ici207nbminbf1knh252kzvqg036v0xpx0fw1wrwlg2im";
+   };
+ 
+   enableParallelBuilding = true;
