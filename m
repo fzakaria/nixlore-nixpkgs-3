@@ -1,36 +1,40 @@
-From: "Michiel Leenaars" <ml.software@leenaa.rs>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/95] libtasn1: 4.7 -> 4.8
-Date: Tue, 28 Jun 2016 05:56:50 +0000
-Message-ID: <16567.patch.726a70e63939@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/95] fzf: 0.12.3 -> 0.13.2
+Date: Tue, 28 Jun 2016 05:56:51 +0000
+Message-ID: <16567.patch.7d934924ca3c@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/726a70e6393927f7a68e2b354d7834470f1e34f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/7d934924ca3ccbe9746d1713e21d5a8e8c3e779e
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libtasn1/default.nix | 4 ++--
+ pkgs/tools/misc/fzf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libtasn1/default.nix b/pkgs/development/libraries/libtasn1/default.nix
-index 5ac8cc94d044..f8e7908314f9 100644
---- a/pkgs/development/libraries/libtasn1/default.nix
-+++ b/pkgs/development/libraries/libtasn1/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, perl, texinfo }:
+diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
+index eaf1f1869d6e..e8c8d9830c7b 100644
+--- a/pkgs/tools/misc/fzf/default.nix
++++ b/pkgs/tools/misc/fzf/default.nix
+@@ -2,7 +2,7 @@
  
- stdenv.mkDerivation rec {
--  name = "libtasn1-4.7";
-+  name = "libtasn1-4.8";
+ buildGoPackage rec {
+   name = "fzf-${version}";
+-  version = "0.12.2";
++  version = "0.13.2";
+   rev = "${version}";
  
-   src = fetchurl {
-     url = "mirror://gnu/libtasn1/${name}.tar.gz";
--    sha256 = "1j8iixynchziw1y39lnibyl5h81m4p78w3i4f28q2vgwjgf801x4";
-+    sha256 = "04y5m29pqmvkfdbppmsdifyx89v8xclxzklpfc7a1fkr9p4jz07s";
+   goPackagePath = "github.com/junegunn/fzf";
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     inherit rev;
+     owner = "junegunn";
+     repo = "fzf";
+-    sha256 = "02qqcnijv8z3736iczbx082yizpqk02g5k746k7sdgfkgyxydppk";
++    sha256 = "12dr0wib2ajs64a8d3l3zmgj2y8rklkc3xrvgscxgiv29lrlmvfz";
    };
  
-   outputs = [ "dev" "out" "docdev" ];
+   buildInputs = [ ncurses ];
