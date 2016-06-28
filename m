@@ -1,82 +1,54 @@
-From: "rushmorem" <rushmore@webenchanter.com>
+From: "Stefan Junker" <mail@stefanjunker.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/95] habitat: init at 0.7.0
-Date: Tue, 28 Jun 2016 05:56:29 +0000
-Message-ID: <16567.patch.725d555cc381@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/95] rkt: 1.8.0 -> 1.9.0
+Date: Tue, 28 Jun 2016 05:56:30 +0000
+Message-ID: <16567.patch.0cb1add16016@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/725d555cc381683ea2173525d270afbe20d108fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/0cb1add1601673b0b4a8e3d146f9e840c89d70c6
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/habitat/default.nix    | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/habitat/default.nix
+ pkgs/applications/virtualization/rkt/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/habitat/default.nix b/pkgs/applications/networking/cluster/habitat/default.nix
-new file mode 100644
-index 000000000000..56017a7862b3
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/habitat/default.nix
-@@ -0,0 +1,43 @@
-+{ stdenv, lib, fetchurl, fetchzip }:
-+
-+let
-+
-+  version = "0.7.0";
-+
-+  linux = rec {
-+    timestamp = "20160614230104";
-+    src = fetchurl {
-+      url = "https://dl.bintray.com/habitat/stable/linux/x86_64/hab-${version}-${timestamp}-x86_64-linux.tar.gz";
-+      sha256 = "1xaclcswvqxwvrxxjv2kabx6v14bp2pwi514gvrvs90sv5ysxh87";
-+    };
-+  };
-+
-+  darwin = rec {
-+    timestamp = "20160614231131";
-+    src = fetchzip {
-+      url = "https://dl.bintray.com/habitat/stable/darwin/x86_64/hab-${version}-${timestamp}-x86_64-darwin.zip";
-+      sha256 = "1v158a38qch7ax6yxsdd1n89z6gb6fsaj776v11y4i8p7yhcc3a9";
-+    };
-+  };
-+
-+in stdenv.mkDerivation rec {
-+  inherit version;
-+
-+  name = "habitat-${version}";
-+
-+  src = if stdenv.isDarwin then darwin.src else linux.src;
-+
-+  installPhase =
-+    ''
-+      mkdir -p $out/bin
-+      cp -v hab $out/bin
-+    '';
-+
-+  meta = with lib; {
-+    description = "An application automation framework";
-+    homepage = https://www.habitat.sh;
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.rushmorem ];
-+    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2d998e348f84..9d7df910f661 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1906,6 +1906,8 @@ in
+diff --git a/pkgs/applications/virtualization/rkt/default.nix b/pkgs/applications/virtualization/rkt/default.nix
+index e602688b8cef..7053479b42a5 100644
+--- a/pkgs/applications/virtualization/rkt/default.nix
++++ b/pkgs/applications/virtualization/rkt/default.nix
+@@ -4,14 +4,14 @@
+ let
+   # Always get the information from 
+   # https://github.com/coreos/rkt/blob/v${VERSION}/stage1/usr_from_coreos/coreos-common.mk
+-  coreosImageRelease = "1032.0.0";
++  coreosImageRelease = "1068.0.0";
+   coreosImageSystemdVersion = "229";
  
-   haveged = callPackage ../tools/security/haveged { };
+   # TODO: track https://github.com/coreos/rkt/issues/1758 to allow "host" flavor.
+   stage1Flavours = [ "coreos" "fly" "host" ];
  
-+  habitat = callPackage ../applications/networking/cluster/habitat { };
-+
-   hardlink = callPackage ../tools/system/hardlink { };
+ in stdenv.mkDerivation rec {
+-  version = "1.8.0";
++  version = "1.9.0";
+   name = "rkt-${version}";
+   BUILDDIR="build-${name}";
  
-   hashcat = callPackage ../tools/security/hashcat { };
+@@ -19,12 +19,12 @@ in stdenv.mkDerivation rec {
+       rev = "v${version}";
+       owner = "coreos";
+       repo = "rkt";
+-      sha256 = "0n4xjvvvkqk83npiqz13cv82lmnsqpzzyjc03lyz6svw2pdszmhd";
++      sha256 = "0vcvy98ch3lf28wk2kfmmr1rdlnikq7h7mx79n6vkplgjl4d7qf7";
+   };
+ 
+   stage1BaseImage = fetchurl {
+     url = "http://alpha.release.core-os.net/amd64-usr/${coreosImageRelease}/coreos_production_pxe_image.cpio.gz";
+-    sha256 = "1lmyhncvw5cby4nbpw6ryiki05wra90fsr6xnsdgi9yqqs6v2d1f";
++    sha256 = "06jawmjkhrrw9hsk98w5j6pxci17d46mvzbj52pslakacw60pbpp";
+   };
+ 
+   buildInputs = [
