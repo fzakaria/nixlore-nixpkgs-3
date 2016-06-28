@@ -1,51 +1,52 @@
-From: "Rahul Gopinath" <vrthra@users.noreply.github.com>
+From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 77/95] objconv: 1.0 -> 2.16 (#16538)
-Date: Tue, 28 Jun 2016 05:57:32 +0000
-Message-ID: <16567.patch.403685ac4875@nixpkgs.nixlore.dev>
+Subject: [PATCH 78/95] waf: 1.8.19 -> 1.9.0
+Date: Tue, 28 Jun 2016 05:57:33 +0000
+Message-ID: <16567.patch.2624334291ae@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/403685ac487545e55d3ad9a8205e38c17dff4c54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/2624334291ae98dfc7449147347097284296120c
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/objconv/default.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ .../development/tools/build-managers/waf/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/objconv/default.nix b/pkgs/development/tools/misc/objconv/default.nix
-index 154d66705d21..8e9825d72d8f 100644
---- a/pkgs/development/tools/misc/objconv/default.nix
-+++ b/pkgs/development/tools/misc/objconv/default.nix
-@@ -1,16 +1,25 @@
- { stdenv, fetchFromGitHub }:
+diff --git a/pkgs/development/tools/build-managers/waf/default.nix b/pkgs/development/tools/build-managers/waf/default.nix
+index 6956c97db50f..61184cb6ba1a 100644
+--- a/pkgs/development/tools/build-managers/waf/default.nix
++++ b/pkgs/development/tools/build-managers/waf/default.nix
+@@ -2,11 +2,11 @@
  
--stdenv.mkDerivation {
--  name = "objconv-1.0";
-+stdenv.mkDerivation rec {
-+  name = "objconv-${version}";
-+  version = "2.16";
+ stdenv.mkDerivation rec {
+   name = "waf-${version}";
+-  version = "1.8.19";
++  version = "1.9.0";
  
-   src = fetchFromGitHub {
-     owner  = "vertis";
-     repo   = "objconv";
--    rev    = "01da9219e684360fd04011599805ee3e699bae96";
-+    rev    = "${version}";
-     sha256 = "1by2bbrampwv0qy8vn4hhs49rykczyj7q8g373ym38da3c95bym2";
+   src = fetchurl {
+     url = "https://waf.io/waf-${version}.tar.bz2";
+-    sha256 = "e5df90556d1f70aca82bb5c5f46aa68d2377bae16b0db044eaa0559df8668c6f";
++    sha256 = "1sjpqzm2fzm8pxi3fwfinpsbw4z9040qkrzbg3lxik7ppsbjhn58";
    };
  
-   buildPhase = "c++ -o objconv -O2 src/*.cpp";
+   buildInputs = [ python2 ];
+@@ -21,11 +21,11 @@ stdenv.mkDerivation rec {
+     install waf $out
+   '';
  
-   installPhase = "mkdir -p $out/bin && mv objconv $out/bin";
-+
+-  meta = {
 +  meta = with stdenv.lib; {
-+    description = "Used for converting object files between COFF/PE, OMF, ELF and Mach-O formats for all 32-bit and 64-bit x86 platforms.";
-+    homepage = http://www.agner.org/optimize/;
-+    license = licenses.gpl2;
+     description = "Meta build system";
+     homepage    = "https://waf.io/";
+-    license     = lib.licenses.bsd3;
+-    platforms   = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ ];
++    license     = licenses.bsd3;
++    platforms   = platforms.all;
 +    maintainers = with maintainers; [ vrthra ];
-+  };
-+
+   };
  }
