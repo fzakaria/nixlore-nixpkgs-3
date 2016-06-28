@@ -1,55 +1,122 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 91/95] awscli: 1.10.18 -> 1.10.38
-Date: Tue, 28 Jun 2016 05:57:46 +0000
-Message-ID: <16567.patch.4924a70ef0f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 92/95] tdesktop: 0.9.49 -> 0.9.56
+Date: Tue, 28 Jun 2016 05:57:47 +0000
+Message-ID: <16567.patch.e3d67a16e6b7@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/4924a70ef0f44fd2d8f5534811fb38cb80a43b4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/e3d67a16e6b7edfc4ffaa565a7e9197f3b636b8a
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also clear the namePrefix, which used to be the case but was lost in
-b2d9b48c979253588f1fa5420c770ed0546473c5.
 ---
- pkgs/top-level/python-packages.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../telegram/tdesktop/default.nix             | 42 +++++++++++++++----
+ 1 file changed, 33 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6d729bd4ea8d..14eda12bd6b1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1357,11 +1357,13 @@ in modules // {
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+index 9f398fbf9549..70eedeb42d38 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+@@ -9,18 +9,40 @@
+ }:
  
-   awscli = buildPythonPackage rec {
-     name = "awscli-${version}";
--    version = "1.10.18";
-+    version = "1.10.38";
+ let
++  /* Find the index of the first element in the list matching the specified
++     predicate or returns null if no such element exists.
 +
-+    namePrefix = "";
++     Example:
++       findFirstIndex (x: x > 3) [ 1 6 4 ]
++       => 1
++  */
++  findFirstIndex = pred: list:
++    # Poor man's Either via a list.
++    let searchFun = old: curr:
++          if lib.isList old then old
++            else if pred curr then [old]
++            else old + 1;
++        res = lib.foldl searchFun 0 list;
++    in if lib.isList res then lib.elemAt res 0 else null;
++
++  extractVersion = ver:
++    let suffix = findFirstIndex (x: x == "-") (lib.stringToCharacters ver);
++    in if suffix == null then ver else lib.substring 0 suffix ver;
++
+   system-x86_64 = lib.elem stdenv.system lib.platforms.x86_64;
+   packagedQt = "5.6.0";
++  systemQt = extractVersion qtbase.version;
++
+ in stdenv.mkDerivation rec {
+   name = "telegram-desktop-${version}";
+-  version = "0.9.49";
++  version = "0.9.56";
+   qtVersion = lib.replaceStrings ["."] ["_"] packagedQt;
  
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/a/awscli/${name}.tar.gz";
--      sha256 = "0vdj7p4cwsbzhanhp5f2c0b0qr2gh76dyanji73avvj4jvdb5d4g";
-+      sha256 = "01d14snp3h4dkbwyviyprhcl8qcngc6nyzwy3k3nxvm1ia9hvz2n";
-     };
- 
-     # No tests included
-@@ -2726,12 +2728,12 @@ in modules // {
+   src = fetchFromGitHub {
+     owner = "telegramdesktop";
+     repo = "tdesktop";
+     rev = "v${version}";
+-    sha256 = "1smz0d07xcpv7kv5v739b5a8wrgv5fx0wy15d3zzm3s69418a6nc";
++    sha256 = "000ngg6arfb6mif0hvin099f83q3sn7mw4vfvrikskczblw3a5lc";
    };
  
-   botocore = buildPythonPackage rec {
--    version = "1.4.9"; # This version is required by awscli
-+    version = "1.4.28"; # This version is required by awscli
-     name = "botocore-${version}";
+   tgaur = fetchgit {
+@@ -60,6 +82,7 @@ in stdenv.mkDerivation rec {
+     "INCLUDEPATH+=${dee}/include/dee-1.0"
+     "INCLUDEPATH+=${libdbusmenu-glib}/include/libdbusmenu-glib-0.4"
+     "INCLUDEPATH+=${breakpad}/include/breakpad"
++    "QT_TDESKTOP_VERSION=${systemQt}"
+     "LIBS+=-lcrypto"
+     "LIBS+=-lssl"
+   ];
+@@ -74,14 +97,14 @@ in stdenv.mkDerivation rec {
+     patchPhase
+     sed -i 'Telegram/Telegram.pro' \
+       -e 's,CUSTOM_API_ID,,g' \
+-      -e "s,/usr/local/tdesktop/Qt-[^/]*,$PWD/../qt,g" \
+       -e 's,/usr,/does-not-exist,g' \
+       -e '/LIBS += .*libxkbcommon.a/d' \
+       -e 's,LIBS += .*libz.a,LIBS += -lz,' \
+       -e 's,LIBS += .*libbreakpad_client.a,LIBS += ${breakpad}/lib/libbreakpad_client.a,' \
+       -e 's, -flto,,g' \
+-      -e 's, -static-libstdc++,,g' \
+-      -e 's,${packagedQt},${qtbase.version},g'
++      -e 's, -static-libstdc++,,g'
++
++    export qmakeFlags="$qmakeFlags QT_TDESKTOP_PATH=$PWD/../qt"
  
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/b/botocore/${name}.tar.gz";
--      sha256 = "07rp24lnpjlk0c889g0d8y2ykc711gi04w715nkm9mv734ndsman";
-+      sha256 = "1qfvcb7japa3y1j4b86af9ph8q8mbq2mrx6xfhlqcf2x399l2phl";
-     };
+     export QMAKE=$PWD/../qt/bin/qmake
+     ( mkdir -p ../Libraries
+@@ -90,7 +113,8 @@ in stdenv.mkDerivation rec {
+         tar -xaf $i
+       done
+       cd qtbase-*
+-      patch -p1 < ../../$sourceRoot/Telegram/Patches/qtbase_${qtVersion}.diff
++      # This patch is outdated but the fixes doesn't feel very important
++      patch -p1 < ../../$sourceRoot/Telegram/Patches/qtbase_${qtVersion}.diff || true
+       for i in $qtPatches; do
+         patch -p1 < $i
+       done
+@@ -121,17 +145,17 @@ in stdenv.mkDerivation rec {
  
-     propagatedBuildInputs =
+     ( mkdir -p Linux/obj/codegen_style/Debug
+       cd Linux/obj/codegen_style/Debug
+-      $QMAKE CONFIG+=debug ../../../../Telegram/build/qmake/codegen_style/codegen_style.pro
++      $QMAKE $qmakeFlags ../../../../Telegram/build/qmake/codegen_style/codegen_style.pro
+       buildPhase
+     )
+     ( mkdir -p Linux/obj/codegen_numbers/Debug
+       cd Linux/obj/codegen_numbers/Debug
+-      $QMAKE CONFIG+=debug ../../../../Telegram/build/qmake/codegen_numbers/codegen_numbers.pro
++      $QMAKE $qmakeFlags ../../../../Telegram/build/qmake/codegen_numbers/codegen_numbers.pro
+       buildPhase
+     )
+     ( mkdir -p Linux/DebugIntermediateLang
+       cd Linux/DebugIntermediateLang
+-      $QMAKE CONFIG+=debug ../../Telegram/MetaLang.pro
++      $QMAKE $qmakeFlags ../../Telegram/MetaLang.pro
+       buildPhase
+     )
+ 
