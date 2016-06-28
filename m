@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2016.06.19.1 -> 2016.06.27
-Date: Tue, 28 Jun 2016 17:46:47 +0000
-Message-ID: <16572.merged.1467136007@nixpkgs.nixlore.dev>
-In-Reply-To: <16572@nixpkgs.nixlore.dev>
-References: <16572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] travis: split build into matrix of 3
+Date: Tue, 28 Jun 2016 17:58:16 +0000
+Message-ID: <16563.c229130235@nixpkgs.nixlore.dev>
+In-Reply-To: <16563@nixpkgs.nixlore.dev>
+References: <16563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16572
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16563#issuecomment-229130235
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec70f24ce4caedaff960465034400744732df8d3.
+Okay nixpkgs-unstable is still at 0.0.2. https://github.com/NixOS/nixpkgs-channels/blob/nixpkgs-unstable/pkgs/tools/package-management/nox/default.nix
