@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GCC wrapper fails inside FHSUserEnv
-Date: Tue, 28 Jun 2016 16:00:45 +0000
-Message-ID: <16487.c229095984@nixpkgs.nixlore.dev>
-In-Reply-To: <16487@nixpkgs.nixlore.dev>
-References: <16487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifdef: 2.6 -> 2.11
+Date: Tue, 28 Jun 2016 16:17:13 +0000
+Message-ID: <16507.c229100843@nixpkgs.nixlore.dev>
+In-Reply-To: <16507@nixpkgs.nixlore.dev>
+References: <16507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16487#issuecomment-229095984
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16507#issuecomment-229100843
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try adding `extraOutputsToInstall = [ "dev" ];` -- it's needed now to avoid pulling headers and static libraries for those who don't use them.
+Perhaps it's best to revert the update for now?
