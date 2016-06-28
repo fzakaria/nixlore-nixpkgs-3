@@ -1,36 +1,30 @@
-From: "Kranium Gikos Mendoza" <kranium@gikos.net>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 84/95] gnucash: 2.6.9 -> 2.6.12
-Date: Tue, 28 Jun 2016 05:57:39 +0000
-Message-ID: <16567.patch.5ce38caf96b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 85/95] pythonPackages.nipy: add matplotlib as a dependency
+Date: Tue, 28 Jun 2016 05:57:40 +0000
+Message-ID: <16567.patch.d71025d7f5dd@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/5ce38caf96b9e9016dc73fe62a9fcec385db63d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/d71025d7f5dda46919a15af9303541a8bd8751ac
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/gnucash/2.6.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/office/gnucash/2.6.nix b/pkgs/applications/office/gnucash/2.6.nix
-index 03af54f0ce14..4a997d08d832 100644
---- a/pkgs/applications/office/gnucash/2.6.nix
-+++ b/pkgs/applications/office/gnucash/2.6.nix
-@@ -13,11 +13,11 @@ Two cave-ats right now:
- */
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c28fba70b1d5..90b7f38dcad1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13714,6 +13714,7 @@ in modules // {
+     buildInputs = stdenv.lib.optional doCheck [ self.nose ];
  
- stdenv.mkDerivation rec {
--  name = "gnucash-2.6.9";
-+  name = "gnucash-2.6.12";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/gnucash/${name}.tar.bz2";
--    sha256 = "0iw25l1kv60cg6fd2vg11mcvzmjqnc5p9lp3rjy06ghkjfrn3and";
-+    sha256 = "0x84f07p30pwhriamv8ifljgw755cj87rc12jy1xddf47spyj7rp";
-   };
- 
-   buildInputs = [
+     propagatedBuildInputs = with self; [
++      matplotlib
+       nibabel
+       numpy
+       scipy
