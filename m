@@ -1,44 +1,37 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/95] iperf3: 3.1 -> 3.1.3
-Date: Tue, 28 Jun 2016 05:57:13 +0000
-Message-ID: <16567.patch.99d196e3a3dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/95] haproxy: 1.6.4 -> 1.6.5
+Date: Tue, 28 Jun 2016 05:57:14 +0000
+Message-ID: <16567.patch.6440872eb773@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/99d196e3a3dd1702a58333030d093641c6b5714e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/6440872eb773e10cd1cb87b3397c058024dc527f
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/iperf/3.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/haproxy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/iperf/3.nix b/pkgs/tools/networking/iperf/3.nix
-index 944989f47c34..7dc418cba574 100644
---- a/pkgs/tools/networking/iperf/3.nix
-+++ b/pkgs/tools/networking/iperf/3.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
+diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
+index 2e04ea194928..3f853ca303ec 100644
+--- a/pkgs/tools/networking/haproxy/default.nix
++++ b/pkgs/tools/networking/haproxy/default.nix
+@@ -2,12 +2,12 @@
  
  stdenv.mkDerivation rec {
--  name = "iperf-3.1";
-+  name = "iperf-3.1.3";
+   majorVersion = "1.6";
+-  version = "${majorVersion}.4";
++  version = "${majorVersion}.5";
+   name = "haproxy-${version}";
  
    src = fetchurl {
-     url = "http://downloads.es.net/pub/iperf/${name}.tar.gz";
--    sha256 = "0mp6bhfbkkcrdc2sl65k0g5x5csnccqrjk3bc3a0kjr5rqpa71a3";
-+    sha256 = "1gwmhm29zlp5grrpglmqj7vgx19s6xy33hk6hpbn8jnpn5lxpn30";
+     url = "http://haproxy.1wt.eu/download/${majorVersion}/src/${name}.tar.gz";
+-    sha256 = "0c6j1j30xw08zdlk149s9ghvwphhbiqadkacjyvfrs8z9xh3ryp5";
++    sha256 = "1pl5zsn12jjfss3cxzbqmxih4nf2gh8qf83qaayvpavli29zpcy4";
    };
  
-   postInstall = ''
-@@ -17,6 +17,6 @@ stdenv.mkDerivation rec {
-     description = "Tool to measure IP bandwidth using UDP or TCP";
-     platforms = platforms.unix;
-     license = "as-is";
--    maintainers = with maintainers; [ wkennington ];
-+    maintainers = with maintainers; [ wkennington fpletz ];
-   };
- }
+   buildInputs = [ openssl zlib ];
