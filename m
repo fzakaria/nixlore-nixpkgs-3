@@ -1,101 +1,54 @@
-From: "Rahul Gopinath" <rahul@gopinath.org>
+From: "seanparsons" <seanparsons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xsw: init at 0.1.2
-Date: Tue, 28 Jun 2016 20:39:01 +0000
-Message-ID: <16582.patch.cfe4ad243131@nixpkgs.nixlore.dev>
-In-Reply-To: <16582@nixpkgs.nixlore.dev>
-References: <16582@nixpkgs.nixlore.dev>
+Subject: react-flux can't be built with ghcjs.
+Date: Tue, 28 Jun 2016 22:38:33 +0000
+Message-ID: <16583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16582/commits/cfe4ad243131b744ed5406c54506fd49d01d85ff
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16583
+X-GitHub-Login: seanparsons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xsw/default.nix | 28 ++++++++++++++++++++++++++
- pkgs/applications/misc/xsw/parse.patch | 21 +++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  7 +++++++
- 3 files changed, 56 insertions(+)
- create mode 100644 pkgs/applications/misc/xsw/default.nix
- create mode 100644 pkgs/applications/misc/xsw/parse.patch
+## Issue description
 
-diff --git a/pkgs/applications/misc/xsw/default.nix b/pkgs/applications/misc/xsw/default.nix
-new file mode 100644
-index 000000000000..57ea8fe19218
---- /dev/null
-+++ b/pkgs/applications/misc/xsw/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchFromGitHub, pkgconfig, autoconf, automake, SDL, SDL_image, SDL_ttf, SDL_gfx, flex, bison }:
-+
-+stdenv.mkDerivation rec {
-+  name = "xsw-${version}";
-+  version = "0.1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "andrenho";
-+    repo = "xsw";
-+    rev = version;
-+    sha256 = "092vp61ngd2vscsvyisi7dv6qrk5m1i81gg19hyfl5qvjq5p0p8g";
-+  };
-+
-+  buildInputs = [ pkgconfig autoconf automake SDL SDL_image SDL_ttf SDL_gfx flex bison ];
-+
-+  patches = [
-+    ./parse.patch # Fixes compilation error by avoiding redundant definitions.
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    inherit (src.meta) homepage;
-+    description = "A slide show presentation tool";
-+
-+    platforms = platforms.unix;
-+    license  = licenses.gpl3;
-+    maintainers = [ maintainers.vrthra ];
-+  };
-+}
-diff --git a/pkgs/applications/misc/xsw/parse.patch b/pkgs/applications/misc/xsw/parse.patch
-new file mode 100644
-index 000000000000..6db6c14c26a7
---- /dev/null
-+++ b/pkgs/applications/misc/xsw/parse.patch
-@@ -0,0 +1,21 @@
-+The `%code` causes Color definition to be added in both parser.h and parser.c
-+causing duplicate definitions error. This ensures that once it has been included
-+as part of parser.h, it wont be redefined in parser.c
-+
-+--- xsw-0.1.2-src/src/parser.y	1969-12-31 16:00:01.000000000 -0800
-++++ xsw-0.1.2-src/src/parser.y	2016-06-28 13:21:35.707027770 -0700
-+@@ -38,7 +38,13 @@
-+ 
-+ %}
-+ 
-+-%code requires { typedef struct { unsigned char c; } Color; }
-++%code requires
-++{
-++#ifndef COLORDEF
-++#define COLORDEF
-++typedef struct { unsigned char c; } Color;
-++#endif
-++}
-+ 
-+ %token SLIDE COLON HIFEN TEXT X Y W H IMAGE SIZE SCALE TEMPLATE BACKGROUND FONT
-+ %token STYLE ALIGN EXPAND PLUS IMAGE_PATH
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 98da5f419933..f49e23ac856b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17079,6 +17079,13 @@ in
-     libpng = libpng12;
-   };
- 
-+  xsw = callPackage ../applications/misc/xsw {
-+   # Enable the next line to use this in terminal.
-+   # Note that it requires sixel capable terminals such as mlterm
-+   # or xterm -ti 340
-+   SDL = SDL_sixel;
-+  };
-+
-   xwiimote = callPackage ../misc/drivers/xwiimote {
-     bluez = pkgs.bluez5.override {
-       enableWiimote = true;
+If pulling in the react-flux package against ghcjs, the build fails because ghcjs-base can't be found.
+
+```
+these derivations will be built:
+  /nix/store/zmmn7fd0a9mi4his52v7ksm4ygdxdxmy-react-flux-1.0.5.drv
+  /nix/store/1qw0wswjbkbm25sk0phaw1gg8g79vyd4-ghcjs-0.2.0.drv
+building path(s) ‘/nix/store/gqngz36ldzdcy8v62h8ig6mbddnlgiid-react-flux-1.0.5’
+setupCompilerEnvironmentPhase
+Build with /nix/store/nbjpfp5bh2gjbv0zwgkwzz11pbzkssqq-ghcjs-0.2.0.
+unpacking sources
+unpacking source archive /nix/store/63lrjgqmwbn3b2pdr0rrnj28smdlzd13-react-flux-1.0.5.tar.gz
+source root is react-flux-1.0.5
+setting SOURCE_DATE_EPOCH to timestamp 1457627141 of file react-flux-1.0.5/test/spec/TodoSpec.hs
+patching sources
+compileBuildDriverPhase
+setupCompileFlags: -package-db=/tmp/nix-build-react-flux-1.0.5.drv-0/package.conf.d -j1
+[1 of 1] Compiling Main             ( Setup.hs, /tmp/nix-build-react-flux-1.0.5.drv-0/Main.o )
+Linking Setup ...
+configuring
+configureFlags: --verbose --prefix=/nix/store/gqngz36ldzdcy8v62h8ig6mbddnlgiid-react-flux-1.0.5 --libdir=$prefix/lib/$compiler --libsubdir=$pkgid --with-gcc=gcc --package-db=/tmp/nix-build-react-flux-1.0.5.drv-0/package.conf.d --ghc-option=-optl=-Wl,-rpath=/nix/store/gqngz36ldzdcy8v62h8ig6mbddnlgiid-react-flux-1.0.5/lib/ghcjs-0.2.0/react-flux-1.0.5 --enable-split-objs --disable-library-profiling --disable-executable-profiling --enable-shared --enable-library-vanilla --enable-executable-dynamic --disable-tests --with-hsc2hs=/nix/store/n962p1idgzh07wvhxam5r6icv894kj61-ghc-7.10.3/bin/hsc2hs --ghcjs
+Configuring react-flux-1.0.5...
+Setup: At least the following dependencies are missing:
+ghcjs-base -any
+builder for ‘/nix/store/zmmn7fd0a9mi4his52v7ksm4ygdxdxmy-react-flux-1.0.5.drv’ failed with exit code 1
+cannot build derivation ‘/nix/store/1qw0wswjbkbm25sk0phaw1gg8g79vyd4-ghcjs-0.2.0.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/1qw0wswjbkbm25sk0phaw1gg8g79vyd4-ghcjs-0.2.0.drv’ failed
+/run/current-system/sw/bin/nix-shell: failed to build all dependencies
+```
+
+Also because of this issue: https://github.com/NixOS/nixpkgs/issues/15916 It's not possible to use this with unstable either.
+### Steps to reproduce
+
+`nix-shell -p "haskell.packages.ghcjs.ghcWithPackages (p: with p; [ react-flux ])" --command ghcjs`
+## Technical details
+- System: 16.03.948.a96c308 (Emu)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: 16.03.948.a96c308
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16583
