@@ -1,49 +1,55 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 90/95] pythonPackages.dns: 1.12.0 -> 1.14.0 (#16534)
-Date: Tue, 28 Jun 2016 05:57:45 +0000
-Message-ID: <16567.patch.67fc05213585@nixpkgs.nixlore.dev>
+Subject: [PATCH 91/95] awscli: 1.10.18 -> 1.10.38
+Date: Tue, 28 Jun 2016 05:57:46 +0000
+Message-ID: <16567.patch.4924a70ef0f4@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/67fc05213585f70ba7ac95a176defe36d8e659e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/4924a70ef0f44fd2d8f5534811fb38cb80a43b4a
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds support for both python 2 & 3 from one codebase.
+Also clear the namePrefix, which used to be the case but was lost in
+b2d9b48c979253588f1fa5420c770ed0546473c5.
 ---
- pkgs/top-level/python-packages.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+ pkgs/top-level/python-packages.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 90b7f38dcad1..6d729bd4ea8d 100644
+index 6d729bd4ea8d..14eda12bd6b1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5390,19 +5390,15 @@ in modules // {
+@@ -1357,11 +1357,13 @@ in modules // {
  
-   dns = buildPythonPackage rec {
-     name = "dnspython-${version}";
--    version = "1.12.0";
-+    version = "1.14.0";
+   awscli = buildPythonPackage rec {
+     name = "awscli-${version}";
+-    version = "1.10.18";
++    version = "1.10.38";
++
++    namePrefix = "";
  
--    src = if isPy3k then pkgs.fetchurl {
--      url = "mirror://pypi/d/dnspython3/dnspython3-${version}.zip";
--      sha256 = "138wxj702vx6zni9g2y8dbgbpin95v6hk23rh2kwfr3q4130jqz9";
--    } else pkgs.fetchurl {
--      url = "mirror://pypi/d/dnspython/${name}.tar.gz";
--      sha256 = "0kvjlkp96qzh3j31szpjlzqbp02brixh4j4clnpw80b0hspq5yq3";
-+    src = pkgs.fetchurl {
-+      url = "mirror://pypi/d/dnspython/${name}.zip";
-+      sha256 = "1p1i46fyhxfic8mfh3gfckpn2pn7282xqabhihiqymrp4sa8ni91";
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/a/awscli/${name}.tar.gz";
+-      sha256 = "0vdj7p4cwsbzhanhp5f2c0b0qr2gh76dyanji73avvj4jvdb5d4g";
++      sha256 = "01d14snp3h4dkbwyviyprhcl8qcngc6nyzwy3k3nxvm1ia9hvz2n";
      };
  
--    # Not supported.
--    # See instead https://pypi.python.org/pypi/dnspython3/1.12.0
--    disabled = isPy3k;
-+    # needs networking for some tests
-+    doCheck = false;
+     # No tests included
+@@ -2726,12 +2728,12 @@ in modules // {
+   };
  
-     meta = {
-       description = "A DNS toolkit for Python 3.x";
+   botocore = buildPythonPackage rec {
+-    version = "1.4.9"; # This version is required by awscli
++    version = "1.4.28"; # This version is required by awscli
+     name = "botocore-${version}";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/b/botocore/${name}.tar.gz";
+-      sha256 = "07rp24lnpjlk0c889g0d8y2ykc711gi04w715nkm9mv734ndsman";
++      sha256 = "1qfvcb7japa3y1j4b86af9ph8q8mbq2mrx6xfhlqcf2x399l2phl";
+     };
+ 
+     propagatedBuildInputs =
