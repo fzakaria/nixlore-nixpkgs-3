@@ -1,41 +1,76 @@
-From: "rushmorem" <rushmore@webenchanter.com>
+From: =?utf-8?b?VGEnacWZIHNqIE/FmWl0?= <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/95] rustRegistry: 2016-05-28 to 2016-06-26
-Date: Tue, 28 Jun 2016 05:56:58 +0000
-Message-ID: <16567.patch.6f268aacd53b@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/95] gephi: init at 0.9.1 (#16071)
+Date: Tue, 28 Jun 2016 05:56:59 +0000
+Message-ID: <16567.patch.8f176fc004ef@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/6f268aacd53b31703d3e56c4b4990b5a01107c50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/8f176fc004eff2364313e4c2942620beadcdde2b
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/rust-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../science/misc/gephi/default.nix            | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/applications/science/misc/gephi/default.nix
 
-diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
-index 31eb3007daae..b4108957b8ee 100644
---- a/pkgs/top-level/rust-packages.nix
-+++ b/pkgs/top-level/rust-packages.nix
-@@ -7,15 +7,15 @@
- { runCommand, fetchFromGitHub, git }:
+diff --git a/pkgs/applications/science/misc/gephi/default.nix b/pkgs/applications/science/misc/gephi/default.nix
+new file mode 100644
+index 000000000000..6736ce758973
+--- /dev/null
++++ b/pkgs/applications/science/misc/gephi/default.nix
+@@ -0,0 +1,37 @@
++{stdenv, fetchurl, jdk}:
++
++with stdenv.lib;
++
++let version = "0.9.1"; in
++stdenv.mkDerivation {
++  name = "gephi-${version}";
++
++  src = fetchurl {
++    url = "https://github.com/gephi/gephi/releases/download/v${version}/gephi-${version}-linux.tar.gz";
++    sha256 = "f1d54157302df05a53b94e1518880c949c43ba4ab21e52d57f3edcbdaa06c7ee";
++  };
++
++  meta = {
++    inherit version;
++    description = "A platform for visualizing and manipulating large graphs";
++    homepage = https://gephi.org;
++    license = licenses.gpl3;
++    maintainers = [maintainers.taeer];
++    platforms = platforms.linux;
++  };
++
++  buildInputs = [jdk];
++
++  configurePhase = "
++    echo \"jdkhome=${jdk}\" >> etc/gephi.conf
++  ";
++
++  dontBuild = true;
++
++  installPhase = "
++    mkdir $out
++    for a in ./*; do
++      mv $a $out
++    done
++  ";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 51cbecd4759a..00f4e0f85db2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7080,6 +7080,8 @@ in
+   gecode_4 = callPackage ../development/libraries/gecode { };
+   gecode = self.gecode_4;
  
- let
--  version = "2016-05-28";
--  rev = "eb354be1bc4c368e4ed885bd126f625f371b4bfa";
-+  version = "2016-06-26";
-+  rev = "eb6b06424a5cdc5dd0f41f06cda69714b3a0577b";
++  gephi = callPackage ../applications/science/misc/gephi { };
++
+   gegl = callPackage ../development/libraries/gegl { };
  
-   src = fetchFromGitHub {
-       inherit rev;
- 
-       owner = "rust-lang";
-       repo = "crates.io-index";
--      sha256 = "1scbfraj2cgpi5q1bkhhj18jv58hkyl9pms8qnx3fvxs6yq68ba9";
-+      sha256 = "0iyqyyd5070whfgsg74bqk0f6rk7d2r4spb2ih9jy594ds2qinv4";
-   };
- 
- in
+   gegl_0_3 = callPackage ../development/libraries/gegl/3.0.nix { };
