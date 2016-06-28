@@ -1,38 +1,122 @@
-From: "kc1212" <kc1212@users.noreply.github.com>
+From: "Ram Kromberg" <ramkromberg@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 94/95] syncthing: 0.13.7 -> 0.13.9 (#16558)
-Date: Tue, 28 Jun 2016 05:57:49 +0000
-Message-ID: <16567.patch.84be86d5001c@nixpkgs.nixlore.dev>
+Subject: [PATCH 95/95] transgui: init at trunk-r986
+Date: Tue, 28 Jun 2016 05:57:50 +0000
+Message-ID: <16567.patch.c5a0e1baffca@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/84be86d5001c9e4ec45dcbec9feef7234938b792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/c5a0e1baffca0a1814475da5bf52b46b6c890ab8
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/syncthing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ lib/maintainers.nix                           |  1 +
+ .../networking/p2p/transgui/default.nix       | 70 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 73 insertions(+)
+ create mode 100644 pkgs/applications/networking/p2p/transgui/default.nix
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 40b3cb6fcce5..87d74aeafd87 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchgit, go }:
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index a06510ec21b1..fbd69eab8808 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -313,6 +313,7 @@
+   qknight = "Joachim Schiele <js@lastlog.de>";
+   ragge = "Ragnar Dahlen <r.dahlen@gmail.com>";
+   ralith = "Benjamin Saunders <ben.e.saunders@gmail.com>";
++  ramkromberg = "Ram Kromberg <ramkromberg@mail.com>";
+   rardiol = "Ricardo Ardissone <ricardo.ardissone@gmail.com>";
+   rasendubi = "Alexey Shmalko <rasen.dubi@gmail.com>";
+   raskin = "Michael Raskin <7c6f434c@mail.ru>";
+diff --git a/pkgs/applications/networking/p2p/transgui/default.nix b/pkgs/applications/networking/p2p/transgui/default.nix
+new file mode 100644
+index 000000000000..421fd9afb168
+--- /dev/null
++++ b/pkgs/applications/networking/p2p/transgui/default.nix
+@@ -0,0 +1,70 @@
++{ stdenv, fetchsvn, pkgconfig, makeDesktopItem, unzip, fpc, lazarus,
++libX11, glib, gtk, gdk_pixbuf, pango, atk, cairo, openssl }:
++
++stdenv.mkDerivation rec {
++  name = "transgui-5.0.1-svn-r${revision}";
++  revision = "986";
++
++  src = fetchsvn {
++    url = "https://svn.code.sf.net/p/transgui/code/trunk/";
++    rev = revision;
++    sha256 = "0z83hvlhllm6p1z4gkcfi1x3akgn2xkssnfhwp74qynb0n5362pi";
++  };
++
++  buildInputs = [
++    pkgconfig unzip fpc lazarus stdenv.cc
++    libX11 glib gtk gdk_pixbuf pango atk cairo openssl
++  ];
++
++  NIX_LDFLAGS = "
++    -L${stdenv.cc.cc.lib}/lib
++    -lX11 -lglib-2.0 -lgtk-x11-2.0 -lgdk-x11-2.0
++    -lgdk_pixbuf-2.0 -lpango-1.0 -latk-1.0 -lcairo -lc -lcrypto
++  ";
++
++  prePatch = ''
++    substituteInPlace restranslator.pas --replace /usr/ $out/
++  '';
++
++  makeFlags = [
++    "FPC=fpc"
++    "PP=fpc"
++    "INSTALL_PREFIX=$(out)"
++  ];
++
++  LCL_PLATFORM = "gtk2"; 
++
++  desktopItem = makeDesktopItem rec {
++    name = "transgui";
++    exec = name + " %U";
++    icon = name;
++    type = "Application";
++    comment = meta.description;
++    desktopName = "Transmission Remote GUI";
++    genericName = "BitTorrent Client";
++    categories = stdenv.lib.concatStringsSep ";" [
++      "Application" "Network" "FileTransfer" "P2P" "GTK"
++    ];
++    startupNotify = "true";
++    mimeType = stdenv.lib.concatStringsSep ";" [
++      "application/x-bittorrent" "x-scheme-handler/magnet"
++    ];
++  };
++
++  postInstall = ''
++    mkdir -p "$out/share/applications"
++    cp $desktopItem/share/applications/* $out/share/applications
++    mkdir -p "$out/share/icons/hicolor/48x48/apps"
++    cp transgui.png "$out/share/icons/hicolor/48x48/apps"
++    mkdir -p "$out/share/transgui"
++    cp -r "./lang" "$out/share/transgui" 
++  '';
++
++  meta = { 
++    description = "A cross platform front-end for the Transmission Bit-Torrent client";
++    homepage = https://sourceforge.net/p/transgui;
++    license = stdenv.lib.licenses.gpl2Plus;
++    maintainers = with stdenv.lib.maintainers; [ ramkromberg ];
++    platforms = stdenv.lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 98da5f419933..046931c9d490 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14510,6 +14510,8 @@ in
+   transmission-remote-cli = callPackage ../applications/networking/p2p/transmission-remote-cli {};
+   transmission_remote_gtk = callPackage ../applications/networking/p2p/transmission-remote-gtk {};
  
- stdenv.mkDerivation rec {
--  version = "0.13.7";
-+  version = "0.13.9";
-   name = "syncthing-${version}";
++  transgui = callPackage ../applications/networking/p2p/transgui { };
++
+   trayer = callPackage ../applications/window-managers/trayer { };
  
-   src = fetchgit {
-     url = https://github.com/syncthing/syncthing;
-     rev = "refs/tags/v${version}";
--    sha256 = "0n1yqaaag4l30i6zqb74z6f800xjvj9zvprb12nl9xlm5swrwrkz";
-+    sha256 = "1ah3a86rjfqlx4mqyvn8j3r806i65mzhs5xnfg4aakzmwpr5zpx0";
-   };
- 
-   buildInputs = [ go ];
+   tree = callPackage ../tools/system/tree {};
