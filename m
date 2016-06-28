@@ -1,37 +1,41 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "Luis Pedro Coelho" <luis@luispedro.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/95] modules/users-groups: add shell example
-Date: Tue, 28 Jun 2016 05:56:27 +0000
-Message-ID: <16567.patch.66d98ce94956@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/95] jug: 1.2.1 -> 1.2.2 (#16497)
+Date: Tue, 28 Jun 2016 05:56:28 +0000
+Message-ID: <16567.patch.980db88fbd89@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/66d98ce94956d05076953ed1f0e7c6b231366835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/980db88fbd89e370b719606e5d8fbbfa84e15fbc
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+bugfix release
 ---
- nixos/modules/config/users-groups.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index 277a4264137b..d92deb85d2a5 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -121,7 +121,13 @@ let
-         default = pkgs.nologin;
-         defaultText = "pkgs.nologin";
-         example = literalExample "pkgs.bashInteractive";
--        description = "The path to the user's shell.";
-+        description = ''
-+          The path to the user's shell. Can use shell derivations,
-+          like <literal>pkgs.bashInteractive</literal>. Don’t
-+          forget to enable your shell in
-+          <literal>programs</literal> if necessary,
-+          like <code>programs.zsh.enable = true;</code>.
-+        '';
-       };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 32b8b52b4a51..ee2163f36e62 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6785,7 +6785,7 @@ in modules // {
+   };
  
-       subUidRanges = mkOption {
+   jug = buildPythonPackage rec {
+-    version = "1.2.1";
++    version = "1.2.2";
+     name = "jug-${version}";
+     buildInputs = with self; [ nose numpy ];
+     propagatedBuildInputs = with self; [
+@@ -6798,7 +6798,7 @@ in modules // {
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/J/Jug/Jug-${version}.tar.gz";
+-      sha256 = "0sg3arfsmf1g4cqfdah3g6lqxj10v5780grlsaln6wj3yclp5gyx";
++      sha256 = "1riski56b93i8fddgixmmrh6cbprwv44r5wnzcqg9khky1wkg4ls";
+     };
+ 
+     meta = {
