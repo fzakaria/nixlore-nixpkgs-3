@@ -1,48 +1,33 @@
-From: "Ruslan Babayev" <ruslan@babayev.com>
+From: "abuibrahim" <abuibrahim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] pktgen: add withGtk build option
-Date: Tue, 28 Jun 2016 23:31:51 +0000
-Message-ID: <16585.patch.cc76292e3fd4@nixpkgs.nixlore.dev>
-In-Reply-To: <16585@nixpkgs.nixlore.dev>
-References: <16585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] dpdk: pktgen: odp-dpdk: upgrades
+Date: Tue, 28 Jun 2016 23:35:21 +0000
+Message-ID: <16586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16585/commits/cc76292e3fd497606ac458fdc95de5019accfc39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16586
 X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/pktgen/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/pktgen/default.nix b/pkgs/os-specific/linux/pktgen/default.nix
-index fbc9a65d1d8d..5154ccce1b49 100644
---- a/pkgs/os-specific/linux/pktgen/default.nix
-+++ b/pkgs/os-specific/linux/pktgen/default.nix
-@@ -1,4 +1,7 @@
--{ stdenv, fetchurl, dpdk, libpcap, utillinux }:
-+{ stdenv, fetchurl, dpdk, libpcap, utillinux
-+, pkgconfig
-+, gtk, withGtk ? false
-+}:
- 
- stdenv.mkDerivation rec {
-   name = "pktgen-${version}";
-@@ -9,10 +12,15 @@ stdenv.mkDerivation rec {
-     sha256 = "0vrmbpl8zaal5zjwyzlx0y3d6jydfxdmf0psdj7ic37h5yh2iv2q";
-   };
- 
--  buildInputs = [ dpdk libpcap ];
-+  nativeBuildInputs = stdenv.lib.optionals withGtk [ pkgconfig ];
-+
-+  buildInputs =
-+    [ dpdk libpcap ]
-+    ++ stdenv.lib.optionals withGtk [gtk];
- 
-   RTE_SDK = "${dpdk}";
-   RTE_TARGET = "x86_64-native-linuxapp-gcc";
-+  GUI = stdenv.lib.optionalString withGtk "true";
- 
-   enableParallelBuilding = true;
- 
+Upgrade pktgen and odp-dpdk to the latest. Cosmetic changes to dpdk.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16586
+base-commit: 1e159c7b2cdc7793a7e8034df845e439942bef83
