@@ -1,56 +1,72 @@
-From: "Rahul Gopinath" <rahul@gopinath.org>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/95] tcptrack: 1.4.2 -> 1.4.3
-Date: Tue, 28 Jun 2016 05:56:55 +0000
-Message-ID: <16567.patch.5aa3761a3c07@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/95] igv: init at 2.3.77
+Date: Tue, 28 Jun 2016 05:56:56 +0000
+Message-ID: <16567.patch.d8de2dc65cfd@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/5aa3761a3c076c0f9460f6c2b3ac797b7b7a4168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/d8de2dc65cfd2c767d8235ed26e86ffd4517f3d7
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/tools/misc/tcptrack/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ .../science/biology/igv/default.nix           | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/igv/default.nix
 
-diff --git a/pkgs/development/tools/misc/tcptrack/default.nix b/pkgs/development/tools/misc/tcptrack/default.nix
-index a6e40a4809ab..b50aa088ac57 100644
---- a/pkgs/development/tools/misc/tcptrack/default.nix
-+++ b/pkgs/development/tools/misc/tcptrack/default.nix
-@@ -1,13 +1,14 @@
--{ stdenv, fetchurl, ncurses, libpcap }:
-+{ stdenv, fetchFromGitHub, ncurses, libpcap }:
+diff --git a/pkgs/applications/science/biology/igv/default.nix b/pkgs/applications/science/biology/igv/default.nix
+new file mode 100644
+index 000000000000..3d0f7154e0e0
+--- /dev/null
++++ b/pkgs/applications/science/biology/igv/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchurl, unzip, jre }:
++
++stdenv.mkDerivation rec {
++  name = "igv-${version}";
++  version = "2.3.77";
++
++  src = fetchurl {
++    url = "http://data.broadinstitute.org/igv/projects/downloads/IGV_${version}.zip";
++    sha256 = "9d8c622649f9f02026e92fa44006bb57e897baad4359c8708ca9cdbb71f94bb5";
++  };
++
++  buildInputs = [ unzip jre ];
++
++  installPhase = ''
++    mkdir -pv $out/{share,bin}
++    cp -Rv * $out/share/
++
++    sed -i "s#prefix=.*#prefix=$out/share#g" $out/share/igv.sh
++    sed -i 's#java#${jre}/bin/java#g' $out/share/igv.sh
++
++    ln -s $out/share/igv.sh $out/bin/igv
++
++    chmod +x $out/bin/igv
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://www.broadinstitute.org/igv/";
++    description = "A visualization tool for interactive exploration of genomic datasets";
++    license = licenses.lgpl21;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.mimadrid ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 41d5c0c8e9f6..51cbecd4759a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16035,6 +16035,8 @@ in
  
- stdenv.mkDerivation rec {
-   name = "tcptrack-${version}";
--  version = "1.4.2";
-+  version = "1.4.3";
+   htslib = callPackage ../development/libraries/science/biology/htslib { };
  
--  src = fetchurl {
--    # TODO: find better URL
--    url = http://pkgs.fedoraproject.org/repo/pkgs/tcptrack/tcptrack-1.4.2.tar.gz/dacf71a6b5310caf1203a2171b598610/tcptrack-1.4.2.tar.gz;
--    sha256 = "0jbh20kjaqdiasy5s9dk53dv4vpnbh31kqcmhwz9vi3qqzhv21v6";
-+  src = fetchFromGitHub {
-+    owner = "bchretien";
-+    repo = "tcptrack";
-+    rev = "d05fe08154ff1e46578e92be49e4cfa2c6543283";
-+    sha256 = "08lh3l67wn4kq9q0nfspc7rj0jvp9dzwjgxpvqliwcif8cy5mi45";
-   };
++  igv = callPackage ../applications/science/biology/igv { };
++
+   neuron = callPackage ../applications/science/biology/neuron { };
  
-   buildInputs = [ ncurses libpcap ];
-@@ -15,10 +16,10 @@ stdenv.mkDerivation rec {
-   NIX_CFLAGS_COMPILE = "-Wno-error=cpp";
- 
-   meta = with stdenv.lib; {
-+    inherit (src.meta) homepage;
-     description = "libpcap based program for live TCP connection monitoring";
--    homepage = http://www.rhythm.cx/~steve/devel/tcptrack/; # dead link
-     license = licenses.lgpl21;
-     platforms = platforms.linux;
--    maintainers = [ maintainers.bjornfor ];
-+    maintainers = [ maintainers.bjornfor maintainers.vrthra ];
-   };
- }
+   neuron-mpi = appendToName "mpi" (neuron.override {
