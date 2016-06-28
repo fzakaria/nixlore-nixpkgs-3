@@ -1,37 +1,67 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Rahul Gopinath" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 74/95] php: fix hashes for 5.5 and 5.6
-Date: Tue, 28 Jun 2016 05:57:29 +0000
-Message-ID: <16567.patch.028a6e564e3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 75/95] cflow: 1.4 -> 1.5 (#16535)
+Date: Tue, 28 Jun 2016 05:57:30 +0000
+Message-ID: <16567.patch.c7df2f20a6ea@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/028a6e564e3d62ffd6a9b199c1f13bb7526226c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/c7df2f20a6eaaec406ea803c0982f65bd4f4987c
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/php/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/misc/cflow/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 60302c74e77b..a779f2300451 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -300,12 +300,12 @@ in {
+diff --git a/pkgs/development/tools/misc/cflow/default.nix b/pkgs/development/tools/misc/cflow/default.nix
+index c308c5c70199..8ec0ecd5785d 100644
+--- a/pkgs/development/tools/misc/cflow/default.nix
++++ b/pkgs/development/tools/misc/cflow/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, gettext, emacs }:
  
-   php55 = generic {
-     version = "5.5.37";
--    sha256 = "1fvipg3p8m61kym2ir589vi1l6zm0r95rd97z5s6sq6ylgxfv114";
-+    sha256 = "122xj115fjl6rqlxqqjzvh16fbm801yqcmfh9hn7zwfa8sz0wf6j";
+ stdenv.mkDerivation rec {
+-  name = "cflow-1.4";
++  name = "cflow-1.5";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/cflow/${name}.tar.bz2";
+-    sha256 = "1jkbq97ajcf834z68hbn3xfhiz921zhn39gklml1racf0kb3jzh3";
++    sha256 = "0yq33k5ap1zpnja64n89iai4zh018ffr72wki5a6mzczd880mr3g";
    };
  
-   php56 = generic {
-     version = "5.6.23";
--    sha256 = "1il8kwg3pak06i4fz09br7vjsxvwfgxcd95zyaf6kyjjrj08mnlh";
-+    sha256 = "1isq6pym20nwsf2j1jdz321vck9xd6g86q2b13vycxyjjq42ikgs";
-   };
+   patchPhase = ''
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
  
-   php70 = generic {
+   doCheck = true;
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Tool to analyze the control flow of C programs";
+ 
+     longDescription = ''
+@@ -39,11 +39,11 @@ stdenv.mkDerivation rec {
+       produced flowcharts in Emacs.
+     '';
+ 
+-    license = stdenv.lib.licenses.gpl3Plus;
++    license = licenses.gpl3Plus;
+ 
+     homepage = http://www.gnu.org/software/cflow/;
+ 
+-    maintainers = [ ];
++    maintainers = [ maintainers.vrthra ];
+ 
+     /* On Darwin, build fails with:
+ 
+@@ -52,6 +52,6 @@ stdenv.mkDerivation rec {
+              _argp_program_version$non_lazy_ptr in libcflow.a(argp-parse.o)
+        ld: symbol(s) not found
+      */
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = platforms.linux;
+   };
+ }
