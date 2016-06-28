@@ -1,33 +1,72 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/95] fio: 2.9 -> 2.12
-Date: Tue, 28 Jun 2016 05:56:16 +0000
-Message-ID: <16567.patch.83b16f9134c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/95] gpxsee: init at 2.16
+Date: Tue, 28 Jun 2016 05:56:17 +0000
+Message-ID: <16567.patch.314bcbfac155@nixpkgs.nixlore.dev>
 In-Reply-To: <16567@nixpkgs.nixlore.dev>
 References: <16567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/83b16f9134c06227a1bb56d0fac0e8a532c97ace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567/commits/314bcbfac15509c938169969008a177432cfeb77
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/fio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/gpxsee/default.nix | 33 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/applications/misc/gpxsee/default.nix
 
-diff --git a/pkgs/tools/system/fio/default.nix b/pkgs/tools/system/fio/default.nix
-index 0ec141a7b356..2c051bb5e78c 100644
---- a/pkgs/tools/system/fio/default.nix
-+++ b/pkgs/tools/system/fio/default.nix
-@@ -1,8 +1,8 @@
- { stdenv, fetchFromGitHub, libaio, python, zlib }:
+diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
+new file mode 100644
+index 000000000000..58575af462a2
+--- /dev/null
++++ b/pkgs/applications/misc/gpxsee/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchFromGitHub, qmakeHook }:
++
++stdenv.mkDerivation rec {
++  name = "gpxsee-${version}";
++  version = "2.16";
++
++  src = fetchFromGitHub {
++    owner = "tumic0";
++    repo = "GPXSee";
++    rev = version;
++    sha256 = "0xqmjh071my9klxlk5afx8r673zlknq84n7ain6mz9i8n9m1gviv";
++  };
++
++  nativeBuildInputs = [ qmakeHook ];
++  
++  patchPhase = ''
++    sed -i '/lang\/gpxsee_cs.qm/d' gpxsee.qrc
++  '';
++
++  preFixup = ''
++    mkdir -p $out/bin
++    cp GPXSee $out/bin
++  '';
++  
++  meta = with stdenv.lib; {
++    homepage = http://tumic.wz.cz/gpxsee;
++    description = "GPX viewer and analyzer";
++    license = licenses.gpl3;
++    maintainers = [ maintainers.womfoo ];
++    platforms = platforms.linux;
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6d606e24612a..164eefdc2728 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13027,6 +13027,8 @@ in
  
- let
--  version = "2.9";
--  sha256 = "10x5b1f1pdsh33kqzc8yf2v4mijlmkh72lmh9za6kz7hb3hp1nvi";
-+  version = "2.12";
-+  sha256 = "1m0fx0x1v2375vyxhd2i12b9w1qy4yh75f6qhwlcr78himcsmpp9";
- in
+   gpsprune = callPackage ../applications/misc/gpsprune { };
  
- stdenv.mkDerivation rec {
++  gpxsee = qt5.callPackage ../applications/misc/gpxsee { };
++
+   gtk2fontsel = callPackage ../applications/misc/gtk2fontsel {
+     inherit (gnome2) gtk;
+   };
