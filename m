@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gedit segfaults with gtk+-3.20.5 on nixos-unstable
-Date: Tue, 28 Jun 2016 15:42:47 +0000
-Message-ID: <16576.c229090190@nixpkgs.nixlore.dev>
-In-Reply-To: <16576@nixpkgs.nixlore.dev>
-References: <16576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk3: 3.20.5 -> 3.20.6 (staging)
+Date: Tue, 28 Jun 2016 16:00:29 +0000
+Message-ID: <16577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16576#issuecomment-229090190
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16577
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process is to commit mass rebuilds to the staging branch. You can create a PR against that.
+This should address the segfaulting issue in #16576 
+
+Too many dependencies to build locally - testing limited to gedit on my local machine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16577
+base-commit: f4792cdc0cffc0d1843f5d8bb3e458546646f67c
