@@ -1,15 +1,31 @@
-From: "joelmo" <joelmo@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Amarok not working with phonon + gstreamer + pulseaudio + kde5
-Date: Wed, 29 Jun 2016 17:13:12 +0000
-Message-ID: <16588.c229424131@nixpkgs.nixlore.dev>
-In-Reply-To: <16588@nixpkgs.nixlore.dev>
-References: <16588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zgv: init at 5.9
+Date: Wed, 29 Jun 2016 17:39:13 +0000
+Message-ID: <16602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16588#issuecomment-229424131
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16602
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not a amarok user but I see same issue here, actually not anything but the interface appears to be working.
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16602
+base-commit: 6eabbb87158e3a51ac5dbc9cff13b9b7cb6ca3b0
