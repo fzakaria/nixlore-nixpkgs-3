@@ -1,35 +1,36 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] biber: 2.4 -> 2.5
-Date: Wed, 29 Jun 2016 13:05:13 +0000
-Message-ID: <16597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] perlPackages.TextBibTeX: 0.71 -> 0.72
+Date: Wed, 29 Jun 2016 13:05:14 +0000
+Message-ID: <16597.patch.956da24281b8@nixpkgs.nixlore.dev>
+In-Reply-To: <16597@nixpkgs.nixlore.dev>
+References: <16597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16597/commits/956da24281b89dbd4a66efbdc3aaa39092a18b1d
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`biblatex` package of texlive-new 2016 requires `biber` v2.5.
-
-I have also added and updated some of `biber`'s requirements.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16597
-base-commit: 70e2438530f83420b410baa98d7d02c22b41c024
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 0184e5237732..062c8efe7fa2 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -12950,11 +12950,11 @@ let self = _self // overrides; _self = with self; {
+   };
+ 
+   TextBibTeX = buildPerlModule rec {
+-    name = "Text-BibTeX-0.71";
++    name = "Text-BibTeX-0.72";
+     buildInputs = [ ConfigAutoConf ExtUtilsLibBuilder ];
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/A/AM/AMBS/${name}.tar.gz";
+-      sha256 = "1jwi4yc4l1sf9pyc6qifcm493lwf8iggdjli7f9a9aqin1swh36d";
++      sha256 = "0vfnj9ygdjympc8hsf38nc4a1lq45qbq7v6z6mrnfgr3k198b6gw";
+     };
+     meta = {
+       description = "Interface to read and parse BibTeX files";
