@@ -1,15 +1,15 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elvish: init at 0.1
-Date: Wed, 29 Jun 2016 04:34:25 +0000
-Message-ID: <16329.c229253971@nixpkgs.nixlore.dev>
-In-Reply-To: <16329@nixpkgs.nixlore.dev>
-References: <16329@nixpkgs.nixlore.dev>
+Subject: Re: Gnome 3.20 and GDM have weird mouse behavior
+Date: Wed, 29 Jun 2016 05:52:16 +0000
+Message-ID: <16155.c229263081@nixpkgs.nixlore.dev>
+In-Reply-To: <16155@nixpkgs.nixlore.dev>
+References: <16155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16329#issuecomment-229253971
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16155#issuecomment-229263081
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems hydra [fails](https://hydra.nixos.org/build/37167906) due to a cycle in darwin. I have added PR #16589 to disable it in darwin.
+I've just created a bootable USB stick with Gnome **3.18.3** and the bug is present as well. I've never seen this bug on the Gnome 3.18.3 installed on my computer though. I'm lost.
