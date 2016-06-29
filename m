@@ -1,23 +1,59 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux>3.19.x fails to mount root ZFS on NVMe during stage 1
-Date: Mon, 20 Jun 2016 21:45:23 +0000
-Message-ID: <11003.c227279458@nixpkgs.nixlore.dev>
-In-Reply-To: <11003@nixpkgs.nixlore.dev>
-References: <11003@nixpkgs.nixlore.dev>
+Subject: Re: python: can not use imperatively installed packages as libraries
+Date: Wed, 29 Jun 2016 18:47:50 +0000
+Message-ID: <10597.c229451349@nixpkgs.nixlore.dev>
+In-Reply-To: <10597@nixpkgs.nixlore.dev>
+References: <10597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11003#issuecomment-227279458
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10597#issuecomment-229451349
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue right now.
+What some of you might be interested in is the following.
 
-I don't have an issue on 3 physical machines (laptop, pc).
-I have issues inside VM on XEN.
-- rootdelay didn't work for me
-- udev.event-timeout=120 didn't work for me
-- rd.udev.event-timeout=120 didn't work for me
+### Environment defined in separate `.nix` file
 
-If I boot machine and pass kernel param ``boot.shell_on_fail` and login, wait a moment and than "ctrl+d" it will load the system properly. So this might be some async/race condition here as mentioned.
+Say we have a `build.nix` with
+```
+with import <nixpkgs> {};
+with python35Packages;
+
+python.buildEnv.override rec {
+
+  extraLibs = [ numpy scipy ipython ];
+}
+```
+then you can install this into your profile with
+```
+nix-env -i -f build.nix
+```
+Now you have an interpreter with the packages that you added.
+
+### Environment defined in `~/.nixpkgs/config.nix`
+
+Define the environment
+```
+  packageOverrides = pkgs: with pkgs; {
+    blogEnv = python35Packages.python.buildEnv.override {
+      extraLibs = with python35Packages; [
+        pelican
+      ];
+    };
+  };
+```
+and install with
+```
+nix-env -iA nixos.blogEnv
+```
+Note that I'm using the attribute path here.
+
+In https://github.com/NixOS/nixpkgs/pull/15804 a shorter notation for adding packages to a Python environment was introduced, so now we can also write
+```
+blogEnv = python35.withPackages (ps: [ps.pelican]);
+```
+### Limitations
+
+As you might imagine there is one limitation here, and that's you can install only one environment at a time. You will notice the complaints about collisions when you try to install a second environment.
