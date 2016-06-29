@@ -1,28 +1,44 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vips: 8.2.2 -> 8.3.1 and dependency nip2: 8.0 -> 8.3.0
-Date: Wed, 29 Jun 2016 09:55:55 +0000
-Message-ID: <16574.c229311698@nixpkgs.nixlore.dev>
-In-Reply-To: <16574@nixpkgs.nixlore.dev>
-References: <16574@nixpkgs.nixlore.dev>
+Subject: Python: applications are affected by PYTHONPATH
+Date: Wed, 29 Jun 2016 10:00:13 +0000
+Message-ID: <16591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16574#issuecomment-229311698
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16591
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-travis is failing due to space issues
+## Issue description
 
-this builds locally on my machine
+pythonpath leaks into subprocesses all over the place
+### Steps to reproduce an example
+- `nix-env -i nox`
+- `nix-shell -p python27Packages.enum34`
+- `nox -h`
+```
+[nix-shell:~]$ nox -h
+Traceback (most recent call last):
+  File "/nix/store/6n255nladjbailvkkhs0ai0ls01iiphq-python2.7-enum34-1.0.4/lib/python2.7/site-packages/enum/__init__.py", line 371, in __getattr__
+    return cls._member_map_[name]
+KeyError: '_convert'
 
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/nix/store/wf1za4si6rl5y45kcxhslyjq9wywcakr-nox-0.0.3/bin/.nox-wrapped", line 8, in <module>
+    from nox.search import main
+  File "/nix/store/wf1za4si6rl5y45kcxhslyjq9wywcakr-nox-0.0.3/lib/python3.5/site-packages/nox/search.py", line 4, in <module>
+    import subprocess
+  File "/nix/store/q17rbyq94md0z91g289d5p8rc2q2b60c-python3-3.5.1/lib/python3.5/subprocess.py", line 364, in <module>
+    import signal
+  File "/nix/store/q17rbyq94md0z91g289d5p8rc2q2b60c-python3-3.5.1/lib/python3.5/signal.py", line 8, in <module>
+    _IntEnum._convert(
+  File "/nix/store/6n255nladjbailvkkhs0ai0ls01iiphq-python2.7-enum34-1.0.4/lib/python2.7/site-packages/enum/__init__.py", line 373, in __getattr__
+    raise AttributeError(name)
+AttributeError: _convert
 ```
-[nix-shell:~/git/github.com/womfoo/nixpkgs]$ nox-review wip
-Building in /run/user/2000/nox-review-x34pll9h: vips nip2
-/nix/store/zhbwij363a4j6j8cmg44m266pi30f617-vips-8.3.1
-/nix/store/7v2v0k0aj5j6i655p2nyxhi55h4wi59m-nip2-8.3.0
-Result in /run/user/2000/nox-review-x34pll9h
-total 0
-lrwxrwxrwx 1 kranium users 54 Jun 28 19:46 result -> /nix/store/zhbwij363a4j6j8cmg44m266pi30f617-vips-8.3.1
-lrwxrwxrwx 1 kranium users 54 Jun 28 19:46 result-2 -> /nix/store/7v2v0k0aj5j6i655p2nyxhi55h4wi59m-nip2-8.3.0
-```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16591
