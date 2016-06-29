@@ -1,77 +1,60 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zuki-themes: init at 2016-07-01
-Date: Wed, 29 Jun 2016 00:13:12 +0000
-Message-ID: <16587.patch.c4ce1eece0bb@nixpkgs.nixlore.dev>
-In-Reply-To: <16587@nixpkgs.nixlore.dev>
-References: <16587@nixpkgs.nixlore.dev>
+Subject: Amarok not working with phonon + gstreamer + pulseaudio + kde5
+Date: Wed, 29 Jun 2016 01:45:02 +0000
+Message-ID: <16588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16587/commits/c4ce1eece0bbed97fd4ad9e6c41c613f0469384e
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16588
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/themes/zuki/default.nix | 40 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/misc/themes/zuki/default.nix
+## Issue description
 
-diff --git a/pkgs/misc/themes/zuki/default.nix b/pkgs/misc/themes/zuki/default.nix
-new file mode 100644
-index 000000000000..73bc677854a1
---- /dev/null
-+++ b/pkgs/misc/themes/zuki/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, fetchFromGitHub, gnome3, gdk_pixbuf, gtk_engines, gtk-engine-murrine }:
-+
-+stdenv.mkDerivation rec {
-+  name = "zuki-themes-${version}";
-+  version = "${gnome3.version}.${date}";
-+  date = {
-+    "3.18" = "2016-06-21";
-+    "3.20" = "2016-07-01";
-+  }."${gnome3.version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "lassekongo83";
-+    repo = "zuki-themes";
-+    rev = {
-+      "3.18" = "5c83a847ad8fab0fe0b82ed2a7db429655ac9c10";
-+      "3.20" = "dda1726ac7b556df2ef9696e530f8c2eaa0aed37";
-+    }."${gnome3.version}";
-+    sha256 = {
-+      "3.18" = "1x9zrx5dqq8kivhqj5kjwhy4vwr899pri6jvwxbff5hibvyc7ipy";
-+      "3.20" = "0p7db8a2ni494vwp3b7av7d214fnynf6gr976qma6h9x4ck3phiz";
-+    }."${gnome3.version}";
-+  };
-+
-+  buildInputs = [ gdk_pixbuf gtk_engines gtk-engine-murrine ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    install -dm 755 $out/share/themes
-+    cp -va Zuki* $out/share/themes/
-+  '';
-+
-+  meta = {
-+    description = "A selection of themes for GTK3, gnome-shell and more";
-+    homepage = "https://github.com/lassekongo83/zuki-themes";
-+    license = stdenv.lib.licenses.gpl3;
-+    platforms = stdenv.lib.platforms.unix;
-+    maintainers = [ stdenv.lib.maintainers.romildo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e92927e9efee..d83c0a3cd238 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17241,4 +17241,6 @@ in
-   sequelpro = callPackage ../applications/misc/sequelpro {};
- 
-   maphosts = callPackage ../tools/networking/maphosts {};
-+
-+  zuki-themes = callPackage ../misc/themes/zuki { };
- }
+I can't seem to make Amarok play any music.  The initial symptom was that `PHONON_BACKEND_DEBUG=3 PHONON_SUBSYSTEM_DEBUG=1 amarok --debug` printed:
+
+```
+"Warning: You do not seem to have the base GStreamer plugins installed.
+All audio and video support has been disabled"
+Phonon::GStreamer::Backend: Failed to initialize GStreamer
+```
+
+... the play controls looked to be drawn incompletely (only a play button, no skip fwd/back, etc.), and the phonon settings dialog was completely empty.
+
+After some digging, I hit upon the distinction between `GST_PLUGIN_SYSTEM_PATH` and `GST_PLUGIN_SYSTEM_PATH_1_0`.  Only the latter was set in my environment, because I'm using kde5 and its nix expression (at `nixos/modules/services/x11/desktop-managers/kde5.nix`) only sets that.  However, amarok looked to be wanting the former since it depends on gstreamer-0.10:
+
+```
+$ nix-store -q --graph $(dirname $(dirname $(readlink -e $(type -p amarok)))) | grep 'gst.*->'
+"/nix/store/vf7n11vh8sksa70gp3l2bsvv3h3j0f3p-gst-plugins-base-0.10.36" -> "/nix/store/i8r91xw4b5bg0349kdc7hr4pc63cnxqf-qt-4.8.7" [color = "red"];
+"/nix/store/vj9jznlp4y6s2c3c8vnc7him20i6iiim-gstreamer-0.10.36" -> "/nix/store/i8r91xw4b5bg0349kdc7hr4pc63cnxqf-qt-4.8.7" [color = "green"];
+"/nix/store/vj9jznlp4y6s2c3c8vnc7him20i6iiim-gstreamer-0.10.36" -> "/nix/store/vf7n11vh8sksa70gp3l2bsvv3h3j0f3p-gst-plugins-base-0.10.36" [color = "burlywood"];
+```
+
+So I added this to `configuration.nix` (cribbed from `kde4.nix`):
+
+```
+environment.profileRelativeEnvVars = {
+  GST_PLUGIN_SYSTEM_PATH = [ "/lib/gstreamer-0.10" ];
+};
+```
+
+and added `gst_all.gstPluginsBase` to `environment.systemPackages`.  This instead yielded a crash in `Phonon::Gstreamer::MediaNode::linkMediaNodeList`.  Adding `gst_all.gstPluginsGood gst_all.gstPluginsBad gst_all.gstPluginsUgly` didn't help.  Flailing some more, I added `gstreamer`; that turned the crash into a hang: the amarok window appears but does not draw completely.
+
+At this point I _think_ that the problem is that `pkgs/development/libraries/phonon/backends/gstreamer.nix` depends on gstreamer 1.x, while amarok depends on gstreamer 0.x.  I tried tweaking the former to use `gst_all` instead of `gst_all_1`, but that produced a build failure:
+
+```
+-- Checking for module 'gstreamer-1.0'
+--   Package 'gstreamer-1.0' not found
+```
+
+It doesn't look easily possible to build amarok against `gst_all_1`, since its dependency comes indirectly via `qt`.
+
+I'm hoping for some help from @ttuegel, whose name is all over the relevant git logs.  :)
+## Technical details
+- System: `16.09.git.53c0a7d (Flounder)` (based on `nixos-unstable` @ 453086a)
+- Nix version: `nix-env (Nix) 1.11.2`
+- Nixpkgs version: `16.09.git.5431facM`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16588
