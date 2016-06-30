@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Generate Hackage/LTS nix expressions on the fly rather than have them in the repo
-Date: Thu, 30 Jun 2016 15:42:18 +0000
-Message-ID: <16130.c229699304@nixpkgs.nixlore.dev>
-In-Reply-To: <16130@nixpkgs.nixlore.dev>
-References: <16130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cron: Fix crontab(1) and cron job PATH
+Date: Thu, 30 Jun 2016 17:34:52 +0000
+Message-ID: <16522.c229732073@nixpkgs.nixlore.dev>
+In-Reply-To: <16522@nixpkgs.nixlore.dev>
+References: <16522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16130#issuecomment-229699304
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16522#issuecomment-229732073
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, restricted mode exists basically only for hydra, so if we want to allow evals to do arbitrary networking we should just remove networking from being gated by restricted mode.
+Looks good to me. Please squash the commits when you're ready to merge.
