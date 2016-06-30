@@ -1,48 +1,25 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "solson" <solson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zerotierone: use compile from the stdenv
-Date: Thu, 30 Jun 2016 09:35:08 +0000
-Message-ID: <16620.patch.cbe5813e8433@nixpkgs.nixlore.dev>
-In-Reply-To: <16620@nixpkgs.nixlore.dev>
-References: <16620@nixpkgs.nixlore.dev>
+Subject: Re: fish: NixOS module is broken because of /share/fish/vendor_completions.d
+Date: Thu, 30 Jun 2016 09:37:47 +0000
+Message-ID: <16614.c229611057@nixpkgs.nixlore.dev>
+In-Reply-To: <16614@nixpkgs.nixlore.dev>
+References: <16614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16620/commits/cbe5813e8433b76254f33a389f2bba6dd4b10253
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16614#issuecomment-229611057
+X-GitHub-Login: solson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/zerotierone/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+@Profpatsch Ah, nice example. Sorry for jumping to conclusions.
 
-diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
-index 69529e8ba734..55be87f6a887 100644
---- a/pkgs/tools/networking/zerotierone/default.nix
-+++ b/pkgs/tools/networking/zerotierone/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, openssl, lzo, zlib, gcc, iproute, ronn }:
-+{ stdenv, fetchurl, openssl, lzo, zlib, iproute, which, ronn }:
- 
- stdenv.mkDerivation rec {
-   version = "1.1.6";
-@@ -10,10 +10,6 @@ stdenv.mkDerivation rec {
-   };
- 
-   preConfigure = ''
--      substituteInPlace ./make-linux.mk \
--        --replace 'CC=$(shell which clang gcc cc 2>/dev/null | head -n 1)' "CC=${gcc}/bin/gcc";
--      substituteInPlace ./make-linux.mk \
--        --replace 'CXX=$(shell which clang++ g++ c++ 2>/dev/null | head -n 1)' "CC=${gcc}/bin/g++";
-       substituteInPlace ./osdep/LinuxEthernetTap.cpp \
-         --replace 'execlp("ip",' 'execlp("${iproute}/bin/ip",'
- 
-@@ -23,7 +19,7 @@ stdenv.mkDerivation rec {
-         --replace 'ronn -r' '${ronn}/bin/ronn -r'
-   '';
- 
--  buildInputs = [ openssl lzo zlib gcc iproute ronn ];
-+  buildInputs = [ openssl lzo zlib iproute which ronn ];
- 
-   installPhase = ''
-     install -Dt "$out/bin/" zerotier-one
+I minimized my error-inducing config and ended up with this, which you should be able to reproduce the problem with:
+``` sh
+nix-build -E '(import <nixpkgs/nixos> { configuration = { programs.fish.enable = true;  services.xserver = { enable = true; desktopManager.kde5.enable = true; }; }; }).vm'
+```
+I'm not sure yet what part of KDE5 triggers the problem.
+
+> What is the last commit where it still works? Has it worked at all in the past?
+
+Not sure. I haven't tested older versions of nixpkgs and I am new to NixOS.
