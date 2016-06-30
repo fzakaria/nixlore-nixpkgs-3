@@ -1,43 +1,33 @@
-From: "reckbo" <reckbo@users.noreply.github.com>
+From: "Meyermagic" <Meyermagic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python2.7-joblib-0.9.4 test fails on darwin
-Date: Thu, 30 Jun 2016 00:37:18 +0000
-Message-ID: <16611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libcommuni: Fix build (missing deps, configuration)
+Date: Thu, 30 Jun 2016 01:47:45 +0000
+Message-ID: <16612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16611
-X-GitHub-Login: reckbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16612
+X-GitHub-Login: Meyermagic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I'm trying to install joblib for python 2.7 on a Mac, but the threading and multiprocessing tests fail.
-
-```
-======================================================================
-ERROR: joblib.test.test_parallel.test_dispatch_multiprocessing('multiprocessing',)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/nix/store/frs7yp6ggv972r8784zyvxlf2nwbf9fx-python2.7-nose-1.3.7/lib/python2.7/site-packages/nose/case.py", line 197, in runTest
-    self.test(*self.arg)
-  File "/private/var/folders/v8/gwfh1xg96bxdw1pwwdv0k1r80000gn/T/nix-build-python2.7-joblib-0.9.4.drv-0/joblib-0.9.4/joblib/test/test_parallel.py", line 354, in check_dispatch_multiprocessing
-    manager = mp.Manager()
-  File "/nix/store/d3bfgbmvfghl0ii24rz7qawavzssi0cj-python-2.7.11/lib/python2.7/multiprocessing/__init__.py", line 99, in Manager
-    m.start()
-  File "/nix/store/d3bfgbmvfghl0ii24rz7qawavzssi0cj-python-2.7.11/lib/python2.7/multiprocessing/managers.py", line 528, in start
-    self._address = reader.recv()
-EOFError
-```
-### Steps to reproduce
-
-```
-nix-env -i python2.7-joblib-0.9.4
-```
-## Technical details
-- System: Darwin Kernel Version 13.4.0
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: "16.09pre83147.df89584"
+libcommuni broken on nixpkgs master with missing build dependency on "which", among other things.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16611
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16612
+base-commit: 156105c489f52695492c407b0c0ae606883d27c0
