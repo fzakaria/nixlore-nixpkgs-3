@@ -1,15 +1,15 @@
 From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libcommuni: Fix build (missing deps, configuration)
-Date: Thu, 30 Jun 2016 07:59:00 +0000
-Message-ID: <16612.closed.1467273540@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jun 2016 08:07:11 +0000
+Message-ID: <16612.c229590770@nixpkgs.nixlore.dev>
 In-Reply-To: <16612@nixpkgs.nixlore.dev>
 References: <16612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16612#issuecomment-229590770
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Tested locally and cherry picked onto master. Thanks!
