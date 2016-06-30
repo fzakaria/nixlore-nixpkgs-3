@@ -1,15 +1,21 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libcommuni: Fix build (missing deps, configuration)
-Date: Thu, 30 Jun 2016 08:07:11 +0000
-Message-ID: <16612.c229590770@nixpkgs.nixlore.dev>
-In-Reply-To: <16612@nixpkgs.nixlore.dev>
-References: <16612@nixpkgs.nixlore.dev>
+Subject: KDE: Optionally unlock kwallet on login
+Date: Thu, 30 Jun 2016 08:22:55 +0000
+Message-ID: <16616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16612#issuecomment-229590770
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16616
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested locally and cherry picked onto master. Thanks!
+## Issue description
+
+It's possible to automatically unlock kwallet when logging in. 
+https://wiki.archlinux.org/index.php/KDE_Wallet#Unlock_KDE_Wallet_automatically_on_login
+
+I add it here since it's on my to do list.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16616
