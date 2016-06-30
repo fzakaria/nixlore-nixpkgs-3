@@ -1,15 +1,15 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc 8.0.1 is actually ghc 8.0.0 in nixos-16.03
-Date: Thu, 30 Jun 2016 19:45:43 +0000
-Message-ID: <16629.c229767744@nixpkgs.nixlore.dev>
-In-Reply-To: <16629@nixpkgs.nixlore.dev>
-References: <16629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] restore rclone
+Date: Thu, 30 Jun 2016 20:51:11 +0000
+Message-ID: <16619.c229785056@nixpkgs.nixlore.dev>
+In-Reply-To: <16619@nixpkgs.nixlore.dev>
+References: <16619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16629#issuecomment-229767744
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16619#issuecomment-229785056
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, it's correct on master, just not in 16.03.
+updated with meta and default outputs kept.
