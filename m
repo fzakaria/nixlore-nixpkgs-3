@@ -1,181 +1,434 @@
 From: "Parnell Springmeyer" <parnell@digitalmentat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/78] setcap-wrapper: Addressing more PR feedback, unifying drvs, and cleaning up a bit
-Date: Fri, 01 Jul 2016 19:36:22 +0000
-Message-ID: <16654.patch.3fe7b1a4c97e@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/78] setcap-wrapper: Minor refactor
+Date: Fri, 01 Jul 2016 19:36:23 +0000
+Message-ID: <16654.patch.2f113ee90a8c@nixpkgs.nixlore.dev>
 In-Reply-To: <16654@nixpkgs.nixlore.dev>
 References: <16654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654/commits/3fe7b1a4c97ef0a098c0cd786386e2b547762983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654/commits/2f113ee90a8c97be2ccb70dc6738fe243dde1b84
 X-GitHub-Login: ixmatus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/wrappers/default.nix   | 62 +++++++++++--------
- .../security/wrappers/permissions-wrapper.c   | 25 ++++----
- .../security/wrappers/setcap-wrapper-drv.nix  | 37 -----------
- .../security/wrappers/setuid-wrapper-drv.nix  | 35 -----------
- 4 files changed, 48 insertions(+), 111 deletions(-)
- delete mode 100644 nixos/modules/security/wrappers/setcap-wrapper-drv.nix
- delete mode 100644 nixos/modules/security/wrappers/setuid-wrapper-drv.nix
+ nixos/modules/security/wrappers/default.nix   |   2 +-
+ .../security/wrappers/permissions-wrapper.c   | 220 ------------------
+ nixos/modules/security/wrappers/wrapper.c     | 220 ++++++++++++++++++
+ .../wireshark-lookup-dumpcap-in-path.patch    |   4 +-
+ 4 files changed, 223 insertions(+), 223 deletions(-)
+ delete mode 100644 nixos/modules/security/wrappers/permissions-wrapper.c
+ create mode 100644 nixos/modules/security/wrappers/wrapper.c
 
 diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
-index d12209b375b8..69b62d7b2ff2 100644
+index 69b62d7b2ff2..4d51796b676c 100644
 --- a/nixos/modules/security/wrappers/default.nix
 +++ b/nixos/modules/security/wrappers/default.nix
-@@ -3,17 +3,27 @@ let
+@@ -12,7 +12,7 @@ let
+     fi
  
-   inherit (config.security) wrapperDir;
+     gcc -Wall -O2 -DSOURCE_PROG=\"$source\" -DWRAPPER_DIR=\"${config.security.wrapperDir}\" \
+-        -lcap-ng -lcap ${./permissions-wrapper.c} -o $out/bin/${program}.wrapper -L ${pkgs.libcap.lib}/lib -L ${pkgs.libcap_ng}/lib \
++        -lcap-ng -lcap ${./wrapper.c} -o $out/bin/${program}.wrapper -L ${pkgs.libcap.lib}/lib -L ${pkgs.libcap_ng}/lib \
+         -I ${pkgs.libcap.dev}/include -I ${pkgs.libcap_ng}/include -I ${pkgs.linuxHeaders}/include
+   '';
  
--  isNotNull = v: if v != null || v != "" then true else false;
--
--  cfg = config.security.wrappers;
--
--  setcapWrappers = import ./setcap-wrapper-drv.nix {
--    inherit config lib pkgs;
--  };
--
--  setuidWrappers = import ./setuid-wrapper-drv.nix {
--    inherit config lib pkgs;
--  };
-+  wrappers  = config.security.wrappers;
-+  mkWrapper = { program, source ? null, ...}: ''
-+    if ! source=${if source != null then source else "$(readlink -f $(PATH=$WRAPPER_PATH type -tP ${program}))"}; then
-+        # If we can't find the program, fall back to the
-+        # system profile.
-+        source=/nix/var/nix/profiles/default/bin/${program}
-+    fi
-+
-+    gcc -Wall -O2 -DSOURCE_PROG=\"$source\" -DWRAPPER_DIR=\"${config.security.wrapperDir}\" \
-+        -lcap-ng -lcap ${./permissions-wrapper.c} -o $out/bin/${program}.wrapper -L ${pkgs.libcap.lib}/lib -L ${pkgs.libcap_ng}/lib \
-+        -I ${pkgs.libcap.dev}/include -I ${pkgs.libcap_ng}/include -I ${pkgs.linuxHeaders}/include
-+  '';
-+
-+  wrappedPrograms = pkgs.stdenv.mkDerivation {
-+    name         = "permissions-wrapper";
-+    unpackPhase  = "true";
-+    installPhase = ''
-+      mkdir -p $out/bin
-+      ${lib.concatMapStrings mkWrapper wrappers}
-+    '';
-+  }
- 
-   ###### Activation script for the setcap wrappers
-   mkSetcapProgram =
-@@ -23,8 +33,10 @@ let
-     , owner  ? "nobody"
-     , group  ? "nogroup"
-     ...
--    }: ''
--      cp ${setcapWrappers}/bin/${program}.wrapper $wrapperDir/${program}
-+    }: 
-+    assert (lib.versionAtLeast (lib.getVersion config.boot.kernelPackages.kernel) "4.3");
-+    ''
-+      cp ${wrappedPrograms}/bin/${program}.wrapper $wrapperDir/${program}
- 
-       # Prevent races
-       chmod 0000 $wrapperDir/${program}
-@@ -33,9 +45,6 @@ let
-       # Set desired capabilities on the file plus cap_setpcap so
-       # the wrapper program can elevate the capabilities set on
-       # its file into the Ambient set.
--      #
--      # Only set the capabilities though if we're being told to
--      # do so.
-       ${pkgs.libcap.out}/bin/setcap "cap_setpcap,${capabilities}" $wrapperDir/${program}
- 
-       # Set the executable bit
-@@ -53,7 +62,7 @@ let
-     , permissions ? "u+rx,g+x,o+x"
-     ...
-     }: ''
--      cp ${setuidWrappers}/bin/${program}.wrapper $wrapperDir/${program}
-+      cp ${wrappedPrograms}/bin/${program}.wrapper $wrapperDir/${program}
- 
-       # Prevent races
-       chmod 0000 $wrapperDir/${program}
-@@ -147,10 +156,10 @@ in
- 
-   ###### implementation
-   config = {
--    # Make sure our setcap-wrapper dir exports to the PATH env
--    # variable when initializing the shell
-+    # Make sure our wrapperDir exports to the PATH env variable when
-+    # initializing the shell
-     environment.extraInit = ''
--      # The permissions wrappers override other bin directories.
-+      # Wrappers override other bin directories.
-       export PATH="${wrapperDir}:$PATH"
-     '';
- 
-@@ -162,16 +171,17 @@ in
-             config.security.setuidPrograms)
-             ++ lib.mapAttrsToList
-                  (n: v: (if v ? "program" then v else v // {program=n;}))
--                 cfg.wrappers;
-+                 wrappers;
- 
--        wrapperPrograms =
-+        mkWrappedPrograms =
-           builtins.map
--            (s: if (s ? "setuid"  && s.setuid  == true) ||
-+            (s: if (s ? "capabilities")
-+                then mkSetcapProgram s
-+                else if 
-+                   (s ? "setuid"  && s.setuid  == true) ||
-                    (s ? "setguid" && s.setguid == true) ||
-                    (s ? "permissions")
-                 then mkSetuidProgram s
--                else if (s ? "capabilities")
--                then mkSetcapProgram s
-                 else ""
-             ) programs;
- 
-@@ -185,7 +195,7 @@ in
-           wrapperDir=$(mktemp --directory --tmpdir=${wrapperDir} wrappers.XXXXXXXXXX)
-           chmod a+rx $wrapperDir
- 
--          ${lib.concatStringsSep "\n" (builtins.filter isNotNull cfg.wrappers)}
-+          ${lib.concatStringsSep "\n" mkWrappedPrograms}
-         '';
-   };
- }
 diff --git a/nixos/modules/security/wrappers/permissions-wrapper.c b/nixos/modules/security/wrappers/permissions-wrapper.c
-index cb9d8d6b37b2..608bd3a378c7 100644
+deleted file mode 100644
+index 608bd3a378c7..000000000000
 --- a/nixos/modules/security/wrappers/permissions-wrapper.c
-+++ b/nixos/modules/security/wrappers/permissions-wrapper.c
-@@ -26,16 +26,6 @@ extern char **environ;
- static char * sourceProg = SOURCE_PROG;
- static char * wrapperDir = WRAPPER_DIR;
- 
--// Make sure we have the WRAPPER_TYPE macro specified at compile
--// time...
--#ifdef WRAPPER_SETCAP
--static char * wrapperType = "setcap";
--#elif defined WRAPPER_SETUID
--static char * wrapperType = "setuid";
--#else
--#error "Program must be compiled with either the WRAPPER_SETCAP or WRAPPER_SETUID macro"
--#endif
++++ /dev/null
+@@ -1,220 +0,0 @@
+-#include <stdlib.h>
+-#include <stdio.h>
+-#include <string.h>
+-#include <unistd.h>
+-#include <sys/types.h>
+-#include <sys/stat.h>
+-#include <fcntl.h>
+-#include <dirent.h>
+-#include <assert.h>
+-#include <errno.h>
+-#include <linux/capability.h>
+-#include <sys/capability.h>
+-#include <linux/prctl.h>
+-#include <sys/prctl.h>
+-#include <cap-ng.h>
 -
- // Update the capabilities of the running process to include the given
- // capability in the Ambient set.
- static void set_ambient_cap(cap_value_t cap)
-@@ -66,7 +56,7 @@ static int make_caps_ambient(const char *selfPath)
- 
-     if(!caps)
-     {
--        fprintf(stderr, "could not retreive the capability set for this file\n");
+-// Make sure assertions are not compiled out, we use them to codify
+-// invariants about this program and we want it to fail fast and
+-// loudly if they are violated.
+-#undef NDEBUG
+-
+-extern char **environ;
+-
+-// The SOURCE_PROG and WRAPPER_DIR macros are supplied at compile time
+-// for a security reason: So they cannot be changed at runtime.
+-static char * sourceProg = SOURCE_PROG;
+-static char * wrapperDir = WRAPPER_DIR;
+-
+-// Update the capabilities of the running process to include the given
+-// capability in the Ambient set.
+-static void set_ambient_cap(cap_value_t cap)
+-{
+-    capng_get_caps_process();
+-
+-    if (capng_update(CAPNG_ADD, CAPNG_INHERITABLE, (unsigned long) cap))
+-    {
+-        printf("cannot raise the capability into the Inheritable set\n");
+-        exit(1);
+-    }
+-
+-    capng_apply(CAPNG_SELECT_CAPS);
+-    
+-    if (prctl(PR_CAP_AMBIENT, PR_CAP_AMBIENT_RAISE, (unsigned long) cap, 0, 0))
+-    {
+-        perror("cannot raise the capability into the Ambient set\n");
+-        exit(1);
+-    }
+-}
+-
+-// Given the path to this program, fetch its configured capability set
+-// (as set by `setcap ... /path/to/file`) and raise those capabilities
+-// into the Ambient set.
+-static int make_caps_ambient(const char *selfPath)
+-{
+-    cap_t caps = cap_get_file(selfPath);
+-
+-    if(!caps)
+-    {
+-        fprintf(stderr, "no caps set or could not retrieve the caps for this file, not doing anything...\n");
+-        return 1;
+-    }
+-
+-    // We use `cap_to_text` and iteration over the tokenized result
+-    // string because, as of libcap's current release, there is no
+-    // facility for retrieving an array of `cap_value_t`'s that can be
+-    // given to `prctl` in order to lift that capability into the
+-    // Ambient set.
+-    //
+-    // Some discussion was had around shot-gunning all of the
+-    // capabilities we know about into the Ambient set but that has a
+-    // security smell and I deemed the risk of the current
+-    // implementation crashing the program to be lower than the risk
+-    // of a privilege escalation security hole being introduced by
+-    // raising all capabilities, even ones we didn't intend for the
+-    // program, into the Ambient set.
+-    //
+-    // `cap_t` which is returned by `cap_get_*` is an opaque type and
+-    // even if we could retrieve the bitmasks (which, as far as I can
+-    // tell we cannot) in order to get the `cap_value_t`
+-    // representation for each capability we would have to take the
+-    // total number of capabilities supported and iterate over the
+-    // sequence of integers up-to that maximum total, testing each one
+-    // against the bitmask ((bitmask >> n) & 1) to see if it's set and
+-    // aggregating each "capability integer n" that is set in the
+-    // bitmask.
+-    //
+-    // That, combined with the fact that we can't easily get the
+-    // bitmask anyway seemed much more brittle than fetching the
+-    // `cap_t`, transforming it into a textual representation,
+-    // tokenizing the string, and using `cap_from_name` on the token
+-    // to get the `cap_value_t` that we need for `prctl`. There is
+-    // indeed risk involved if the output string format of
+-    // `cap_to_text` ever changes but at this time the combination of
+-    // factors involving the below list have led me to the conclusion
+-    // that the best implementation at this time is reading then
+-    // parsing with *lots of documentation* about why we're doing it
+-    // this way.
+-    //
+-    // 1. No explicit API for fetching an array of `cap_value_t`'s or
+-    //    for transforming a `cap_t` into such a representation
+-    // 2. The risk of a crash is lower than lifting all capabilities
+-    //    into the Ambient set
+-    // 3. libcap is depended on heavily in the Linux ecosystem so
+-    //    there is a high chance that the output representation of
+-    //    `cap_to_text` will not change which reduces our risk that
+-    //    this parsing step will cause a crash
+-    //
+-    // The preferred method, should it ever be available in the
+-    // future, would be to use libcap API's to transform the result
+-    // from a `cap_get_*` into an array of `cap_value_t`'s that can
+-    // then be given to prctl.
+-    //
+-    // - Parnell
+-    ssize_t capLen;
+-    char* capstr = cap_to_text(caps, &capLen);
+-    cap_free(caps);
+-    
+-    // TODO: For now, we assume that cap_to_text always starts its
+-    // result string with " =" and that the first capability is listed
+-    // immediately after that. We should verify this.
+-    assert(capLen >= 2);
+-    capstr += 2;
+-
+-    char* saveptr = NULL;
+-    for(char* tok = strtok_r(capstr, ",", &saveptr); tok; tok = strtok_r(NULL, ",", &saveptr))
+-    {
+-      cap_value_t capnum;
+-      if (cap_from_name(tok, &capnum))
+-      {
+-          fprintf(stderr, "cap_from_name failed, skipping: %s\n", tok);
+-      }
+-      else if (capnum == CAP_SETPCAP)
+-      {
+-        // Check for the cap_setpcap capability, we set this on the
+-        // wrapper so it can elevate the capabilities to the Ambient
+-        // set but we do not want to propagate it down into the
+-        // wrapped program.
+-        //
+-        // TODO: what happens if that's the behavior you want
+-        // though???? I'm preferring a strict vs. loose policy here.
+-        fprintf(stderr, "cap_setpcap in set, skipping it\n");
+-      }
+-      else
+-      {
+-        set_ambient_cap(capnum);
+-        printf("raised %s into the Ambient capability set\n", tok);
+-      }
+-    }
+-    cap_free(capstr);
+-
+-    return 0;
+-}
+-
+-int main(int argc, char * * argv)
+-{
+-    // I *think* it's safe to assume that a path from a symbolic link
+-    // should safely fit within the PATH_MAX system limit. Though I'm
+-    // not positive it's safe...
+-    char selfPath[PATH_MAX];
+-    int selfPathSize = readlink("/proc/self/exe", selfPath, sizeof(selfPath) - 1);
+-
+-    assert(selfPathSize > 0);
+-
+-    // Assert we have room for the zero byte, this ensures the path
+-    // isn't being truncated because it's too big for the buffer.
+-    //
+-    // A better way to handle this might be to use something like the
+-    // whereami library (https://github.com/gpakosz/whereami) or a
+-    // loop that resizes the buffer and re-reads the link if the
+-    // contents are being truncated.
+-    assert(selfPathSize < sizeof(selfPath));
+-
+-    // Set the zero byte since readlink doesn't do that for us.
+-    selfPath[selfPathSize] = '\0';
+-
+-    // Make sure that we are being executed from the right location,
+-    // i.e., `safeWrapperDir'.  This is to prevent someone from creating
+-    // hard link `X' from some other location, along with a false
+-    // `X.real' file, to allow arbitrary programs from being executed
+-    // with elevated capabilities.
+-    int len = strlen(wrapperDir);
+-    if (len > 0 && '/' == wrapperDir[len - 1])
+-      --len;
+-    assert(!strncmp(selfPath, wrapperDir, len));
+-    assert('/' == wrapperDir[0]);
+-    assert('/' == selfPath[len]);
+-
+-    // Make *really* *really* sure that we were executed as
+-    // `selfPath', and not, say, as some other setuid program. That
+-    // is, our effective uid/gid should match the uid/gid of
+-    // `selfPath'.
+-    struct stat st;
+-    assert(lstat(selfPath, &st) != -1);
+-
+-    assert(!(st.st_mode & S_ISUID) || (st.st_uid == geteuid()));
+-    assert(!(st.st_mode & S_ISGID) || (st.st_gid == getegid()));
+-
+-    // And, of course, we shouldn't be writable.
+-    assert(!(st.st_mode & (S_IWGRP | S_IWOTH)));
+-
+-    struct stat stR;
+-    stat(sourceProg, &stR);
+-
+-    // Make sure the program we're wrapping is non-zero
+-    assert(stR.st_size > 0);
+-
+-    // Read the capabilities set on the file and raise them in to the
+-    // Ambient set so the program we're wrapping receives the
+-    // capabilities too!
+-    make_caps_ambient(selfPath);
+-
+-    execve(sourceProg, argv, environ);
+-    
+-    fprintf(stderr, "%s: cannot run `%s': %s\n",
+-        argv[0], sourceProg, strerror(errno));
+-
+-    exit(1);
+-}
+-
+-
+diff --git a/nixos/modules/security/wrappers/wrapper.c b/nixos/modules/security/wrappers/wrapper.c
+new file mode 100644
+index 000000000000..608bd3a378c7
+--- /dev/null
++++ b/nixos/modules/security/wrappers/wrapper.c
+@@ -0,0 +1,220 @@
++#include <stdlib.h>
++#include <stdio.h>
++#include <string.h>
++#include <unistd.h>
++#include <sys/types.h>
++#include <sys/stat.h>
++#include <fcntl.h>
++#include <dirent.h>
++#include <assert.h>
++#include <errno.h>
++#include <linux/capability.h>
++#include <sys/capability.h>
++#include <linux/prctl.h>
++#include <sys/prctl.h>
++#include <cap-ng.h>
++
++// Make sure assertions are not compiled out, we use them to codify
++// invariants about this program and we want it to fail fast and
++// loudly if they are violated.
++#undef NDEBUG
++
++extern char **environ;
++
++// The SOURCE_PROG and WRAPPER_DIR macros are supplied at compile time
++// for a security reason: So they cannot be changed at runtime.
++static char * sourceProg = SOURCE_PROG;
++static char * wrapperDir = WRAPPER_DIR;
++
++// Update the capabilities of the running process to include the given
++// capability in the Ambient set.
++static void set_ambient_cap(cap_value_t cap)
++{
++    capng_get_caps_process();
++
++    if (capng_update(CAPNG_ADD, CAPNG_INHERITABLE, (unsigned long) cap))
++    {
++        printf("cannot raise the capability into the Inheritable set\n");
++        exit(1);
++    }
++
++    capng_apply(CAPNG_SELECT_CAPS);
++    
++    if (prctl(PR_CAP_AMBIENT, PR_CAP_AMBIENT_RAISE, (unsigned long) cap, 0, 0))
++    {
++        perror("cannot raise the capability into the Ambient set\n");
++        exit(1);
++    }
++}
++
++// Given the path to this program, fetch its configured capability set
++// (as set by `setcap ... /path/to/file`) and raise those capabilities
++// into the Ambient set.
++static int make_caps_ambient(const char *selfPath)
++{
++    cap_t caps = cap_get_file(selfPath);
++
++    if(!caps)
++    {
 +        fprintf(stderr, "no caps set or could not retrieve the caps for this file, not doing anything...\n");
-         return 1;
-     }
- 
-@@ -171,6 +161,16 @@ int main(int argc, char * * argv)
- 
-     assert(selfPathSize > 0);
- 
++        return 1;
++    }
++
++    // We use `cap_to_text` and iteration over the tokenized result
++    // string because, as of libcap's current release, there is no
++    // facility for retrieving an array of `cap_value_t`'s that can be
++    // given to `prctl` in order to lift that capability into the
++    // Ambient set.
++    //
++    // Some discussion was had around shot-gunning all of the
++    // capabilities we know about into the Ambient set but that has a
++    // security smell and I deemed the risk of the current
++    // implementation crashing the program to be lower than the risk
++    // of a privilege escalation security hole being introduced by
++    // raising all capabilities, even ones we didn't intend for the
++    // program, into the Ambient set.
++    //
++    // `cap_t` which is returned by `cap_get_*` is an opaque type and
++    // even if we could retrieve the bitmasks (which, as far as I can
++    // tell we cannot) in order to get the `cap_value_t`
++    // representation for each capability we would have to take the
++    // total number of capabilities supported and iterate over the
++    // sequence of integers up-to that maximum total, testing each one
++    // against the bitmask ((bitmask >> n) & 1) to see if it's set and
++    // aggregating each "capability integer n" that is set in the
++    // bitmask.
++    //
++    // That, combined with the fact that we can't easily get the
++    // bitmask anyway seemed much more brittle than fetching the
++    // `cap_t`, transforming it into a textual representation,
++    // tokenizing the string, and using `cap_from_name` on the token
++    // to get the `cap_value_t` that we need for `prctl`. There is
++    // indeed risk involved if the output string format of
++    // `cap_to_text` ever changes but at this time the combination of
++    // factors involving the below list have led me to the conclusion
++    // that the best implementation at this time is reading then
++    // parsing with *lots of documentation* about why we're doing it
++    // this way.
++    //
++    // 1. No explicit API for fetching an array of `cap_value_t`'s or
++    //    for transforming a `cap_t` into such a representation
++    // 2. The risk of a crash is lower than lifting all capabilities
++    //    into the Ambient set
++    // 3. libcap is depended on heavily in the Linux ecosystem so
++    //    there is a high chance that the output representation of
++    //    `cap_to_text` will not change which reduces our risk that
++    //    this parsing step will cause a crash
++    //
++    // The preferred method, should it ever be available in the
++    // future, would be to use libcap API's to transform the result
++    // from a `cap_get_*` into an array of `cap_value_t`'s that can
++    // then be given to prctl.
++    //
++    // - Parnell
++    ssize_t capLen;
++    char* capstr = cap_to_text(caps, &capLen);
++    cap_free(caps);
++    
++    // TODO: For now, we assume that cap_to_text always starts its
++    // result string with " =" and that the first capability is listed
++    // immediately after that. We should verify this.
++    assert(capLen >= 2);
++    capstr += 2;
++
++    char* saveptr = NULL;
++    for(char* tok = strtok_r(capstr, ",", &saveptr); tok; tok = strtok_r(NULL, ",", &saveptr))
++    {
++      cap_value_t capnum;
++      if (cap_from_name(tok, &capnum))
++      {
++          fprintf(stderr, "cap_from_name failed, skipping: %s\n", tok);
++      }
++      else if (capnum == CAP_SETPCAP)
++      {
++        // Check for the cap_setpcap capability, we set this on the
++        // wrapper so it can elevate the capabilities to the Ambient
++        // set but we do not want to propagate it down into the
++        // wrapped program.
++        //
++        // TODO: what happens if that's the behavior you want
++        // though???? I'm preferring a strict vs. loose policy here.
++        fprintf(stderr, "cap_setpcap in set, skipping it\n");
++      }
++      else
++      {
++        set_ambient_cap(capnum);
++        printf("raised %s into the Ambient capability set\n", tok);
++      }
++    }
++    cap_free(capstr);
++
++    return 0;
++}
++
++int main(int argc, char * * argv)
++{
++    // I *think* it's safe to assume that a path from a symbolic link
++    // should safely fit within the PATH_MAX system limit. Though I'm
++    // not positive it's safe...
++    char selfPath[PATH_MAX];
++    int selfPathSize = readlink("/proc/self/exe", selfPath, sizeof(selfPath) - 1);
++
++    assert(selfPathSize > 0);
++
 +    // Assert we have room for the zero byte, this ensures the path
 +    // isn't being truncated because it's too big for the buffer.
 +    //
@@ -186,100 +439,72 @@ index cb9d8d6b37b2..608bd3a378c7 100644
 +    assert(selfPathSize < sizeof(selfPath));
 +
 +    // Set the zero byte since readlink doesn't do that for us.
-     selfPath[selfPathSize] = '\0';
- 
-     // Make sure that we are being executed from the right location,
-@@ -207,8 +207,7 @@ int main(int argc, char * * argv)
-     // Read the capabilities set on the file and raise them in to the
-     // Ambient set so the program we're wrapping receives the
-     // capabilities too!
--    if (strcmp(wrapperType, "setcap") == 0)
--        assert(!make_caps_ambient(selfPath));
++    selfPath[selfPathSize] = '\0';
++
++    // Make sure that we are being executed from the right location,
++    // i.e., `safeWrapperDir'.  This is to prevent someone from creating
++    // hard link `X' from some other location, along with a false
++    // `X.real' file, to allow arbitrary programs from being executed
++    // with elevated capabilities.
++    int len = strlen(wrapperDir);
++    if (len > 0 && '/' == wrapperDir[len - 1])
++      --len;
++    assert(!strncmp(selfPath, wrapperDir, len));
++    assert('/' == wrapperDir[0]);
++    assert('/' == selfPath[len]);
++
++    // Make *really* *really* sure that we were executed as
++    // `selfPath', and not, say, as some other setuid program. That
++    // is, our effective uid/gid should match the uid/gid of
++    // `selfPath'.
++    struct stat st;
++    assert(lstat(selfPath, &st) != -1);
++
++    assert(!(st.st_mode & S_ISUID) || (st.st_uid == geteuid()));
++    assert(!(st.st_mode & S_ISGID) || (st.st_gid == getegid()));
++
++    // And, of course, we shouldn't be writable.
++    assert(!(st.st_mode & (S_IWGRP | S_IWOTH)));
++
++    struct stat stR;
++    stat(sourceProg, &stR);
++
++    // Make sure the program we're wrapping is non-zero
++    assert(stR.st_size > 0);
++
++    // Read the capabilities set on the file and raise them in to the
++    // Ambient set so the program we're wrapping receives the
++    // capabilities too!
 +    make_caps_ambient(selfPath);
++
++    execve(sourceProg, argv, environ);
++    
++    fprintf(stderr, "%s: cannot run `%s': %s\n",
++        argv[0], sourceProg, strerror(errno));
++
++    exit(1);
++}
++
++
+diff --git a/pkgs/applications/networking/sniffers/wireshark/wireshark-lookup-dumpcap-in-path.patch b/pkgs/applications/networking/sniffers/wireshark/wireshark-lookup-dumpcap-in-path.patch
+index 3d38cf3b604d..549da5436e60 100644
+--- a/pkgs/applications/networking/sniffers/wireshark/wireshark-lookup-dumpcap-in-path.patch
++++ b/pkgs/applications/networking/sniffers/wireshark/wireshark-lookup-dumpcap-in-path.patch
+@@ -4,7 +4,7 @@ Date: Thu, 26 Nov 2015 21:03:35 +0100
+ Subject: [PATCH] Lookup dumpcap in PATH
  
-     execve(sourceProg, argv, environ);
-     
-diff --git a/nixos/modules/security/wrappers/setcap-wrapper-drv.nix b/nixos/modules/security/wrappers/setcap-wrapper-drv.nix
-deleted file mode 100644
-index 03dca5c9f42b..000000000000
---- a/nixos/modules/security/wrappers/setcap-wrapper-drv.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{ config, lib, pkgs, ... }:
--
--let  
--     cfg = config.security.wrappers;
--
--     # Produce a shell-code splice intended to be stitched into one of
--     # the build or install phases within the derivation.
--     mkSetcapWrapper = { program, source ? null, ...}: ''
--       if ! source=${if source != null then source else "$(readlink -f $(PATH=$PERMISSIONS_WRAPPER_PATH type -tP ${program}))"}; then
--         # If we can't find the program, fall back to the
--         # system profile.
--         source=/nix/var/nix/profiles/default/bin/${program}
--       fi
--
--       gcc -Wall -O2 -DWRAPPER_SETCAP=1 -DSOURCE_PROG=\"$source\" -DWRAPPER_DIR=\"${config.security.run-wrapperDir}\" \
--           -lcap-ng -lcap ${./permissions-wrapper.c} -o $out/bin/${program}.wrapper -L ${pkgs.libcap.lib}/lib -L ${pkgs.libcap_ng}/lib \
--           -I ${pkgs.libcap.dev}/include -I ${pkgs.libcap_ng}/include -I ${pkgs.linuxHeaders}/include
--     '';
--in
--
--# This is only useful for Linux platforms and a kernel version of
--# 4.3 or greater
--assert pkgs.stdenv.isLinux;
--assert lib.versionAtLeast (lib.getVersion config.boot.kernelPackages.kernel) "4.3";
--
--pkgs.stdenv.mkDerivation {
--  name         = "setcap-wrapper";
--  unpackPhase  = "true";
--  buildInputs  = [ pkgs.linuxHeaders ];
--  installPhase = ''
--    mkdir -p $out/bin
--
--    # Concat together all of our shell splices to compile
--    # binary wrapper programs for all configured setcap programs.
--    ${lib.concatMapStrings mkSetcapWrapper cfg.setcap}
--  '';
--}
-diff --git a/nixos/modules/security/wrappers/setuid-wrapper-drv.nix b/nixos/modules/security/wrappers/setuid-wrapper-drv.nix
-deleted file mode 100644
-index e08ae799bf40..000000000000
---- a/nixos/modules/security/wrappers/setuid-wrapper-drv.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{ config, lib, pkgs, ... }:
--
--let  
--     cfg = config.security.wrappers;
--
--     # Produce a shell-code splice intended to be stitched into one of
--     # the build or install phases within the derivation.
--     mkSetuidWrapper = { program, source ? null, ...}: ''
--       if ! source=${if source != null then source else "$(readlink -f $(PATH=$WRAPPER_PATH type -tP ${program}))"}; then
--           # If we can't find the program, fall back to the
--           # system profile.
--           source=/nix/var/nix/profiles/default/bin/${program}
--       fi
--
--       gcc -Wall -O2 -DWRAPPER_SETUID=1 -DSOURCE_PROG=\"$source\" -DWRAPPER_DIR=\"${config.security.run-wrapperDir}\" \
--           -lcap-ng -lcap ${./permissions-wrapper.c} -o $out/bin/${program}.wrapper -L ${pkgs.libcap.lib}/lib -L ${pkgs.libcap_ng}/lib \
--           -I ${pkgs.libcap.dev}/include -I ${pkgs.libcap_ng}/include -I ${pkgs.linuxHeaders}/include
--     '';
--in
--
--# This is only useful for Linux platforms and a kernel version of
--# 4.3 or greater
--assert pkgs.stdenv.isLinux;
--
--pkgs.stdenv.mkDerivation {
--  name         = "setuid-wrapper";
--  unpackPhase  = "true";
--  installPhase = ''
--    mkdir -p $out/bin
--
--    # Concat together all of our shell splices to compile
--    # binary wrapper programs for all configured setcap programs.
--    ${lib.concatMapStrings mkSetuidWrapper cfg.setuid}
--  '';
--}
+ NixOS patch: Look for dumpcap in PATH first, because there may be a
+-dumpcap permissions-wrapper that we want to use instead of the default
++dumpcap wrapper that we want to use instead of the default
+ non-setuid dumpcap binary.
+ 
+ Also change execv() to execvp() because we've set argv[0] to "dumpcap"
+@@ -27,7 +27,7 @@ index 970688e..49914d5 100644
+ -    exename = g_strdup_printf("%s/dumpcap", progfile_dir);
+ +    /*
+ +     * NixOS patch: Look for dumpcap in PATH first, because there may be a
+-+     * dumpcap permissions-wrapper that we want to use instead of the default
+++     * dumpcap wrapper that we want to use instead of the default
+ +     * non-setuid dumpcap binary.
+ +     */
+ +    if (system("command -v dumpcap >/dev/null") == 0) {
