@@ -1,27 +1,32 @@
-From: "gilligan" <gilligan@users.noreply.github.com>
+From: "Tobias Pflug" <tobias.pflug@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] galen: fix on nixos
-Date: Fri, 01 Jul 2016 14:45:03 +0000
-Message-ID: <16647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] galen: fix on nixos
+Date: Fri, 01 Jul 2016 14:45:04 +0000
+Message-ID: <16647.patch.6ed9cd9b00a6@nixpkgs.nixlore.dev>
+In-Reply-To: <16647@nixpkgs.nixlore.dev>
+References: <16647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16647/commits/6ed9cd9b00a6b0dfbb4986b75967e4cfa992ad9d
 X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes galen on NixOS. Since the phases were limited to exclude `configure` shebangs were not patched and thus the wrapper script from galen still had `/bin/bash` in it.
-###### Things done
-- Built on platform(s)
-  - [X] NixOS
-  - [X] OS X
-  - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+overwritten phases omitted patchShebangs from being called so
+the galen wrapper still contained `#!/usr/bin/bash`.
 ---
+ pkgs/development/tools/galen/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16647
-base-commit: 880475bbd5e935449c21396b210d184ab6dc174c
+diff --git a/pkgs/development/tools/galen/default.nix b/pkgs/development/tools/galen/default.nix
+index 3ee29f2267a5..4b02ece0962f 100644
+--- a/pkgs/development/tools/galen/default.nix
++++ b/pkgs/development/tools/galen/default.nix
+@@ -13,7 +13,6 @@ stdenv.mkDerivation rec {
+   };
+ 
+   buildInputs = [ unzip ];
+-  phases = [ "unpackPhase" "buildPhase" "installPhase" ];
+ 
+   buildPhase = ''
+   mkdir -p $out/bin
