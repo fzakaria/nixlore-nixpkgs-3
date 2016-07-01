@@ -1,82 +1,87 @@
 From: "Parnell Springmeyer" <parnell@digitalmentat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/78] Hmmm
-Date: Fri, 01 Jul 2016 19:36:13 +0000
-Message-ID: <16654.patch.f64b06a3e045@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/78] Derp
+Date: Fri, 01 Jul 2016 19:36:14 +0000
+Message-ID: <16654.patch.ce36b58e21e8@nixpkgs.nixlore.dev>
 In-Reply-To: <16654@nixpkgs.nixlore.dev>
 References: <16654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654/commits/f64b06a3e045c14110d9a7fcac9e4c8ee70ae8f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654/commits/ce36b58e21e8d15c1de0c300819b06e83a2a1c5a
 X-GitHub-Login: ixmatus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../security/permissions-wrappers/default.nix | 22 +++++++++----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ .../security/permissions-wrappers/default.nix    | 16 +++++++++++++---
+ .../permissions-wrappers/setcap-wrapper-drv.nix  |  2 +-
+ .../permissions-wrappers/setuid-wrapper-drv.nix  |  2 +-
+ 3 files changed, 15 insertions(+), 5 deletions(-)
 
 diff --git a/nixos/modules/security/permissions-wrappers/default.nix b/nixos/modules/security/permissions-wrappers/default.nix
-index 0ea465fbd787..bb5ffff8e275 100644
+index bb5ffff8e275..585e4a13be61 100644
 --- a/nixos/modules/security/permissions-wrappers/default.nix
 +++ b/nixos/modules/security/permissions-wrappers/default.nix
-@@ -23,11 +23,11 @@ let
-     , owner  ? "nobody"
-     , group  ? "nogroup"
-     }: ''
--      cp ${setcapWrappers}/bin/${program}.wrapper ${permissionsWrapperDir}/${program}
-+      cp ${setcapWrappers}/bin/${program}.wrapper $permissionsWrapperDir/${program}
+@@ -1,7 +1,7 @@
+ { config, lib, pkgs, ... }:
+ let
  
-       # Prevent races
--      chmod 0000 ${permissionsWrapperDir}/${program}
--      chown ${owner}.${group} ${permissionsWrapperDir}/${program}
-+      chmod 0000 $permissionsWrapperDir/${program}
-+      chown ${owner}.${group} $permissionsWrapperDir/${program}
+-  inherit (config.security) permissionsWrapperDir;
++  inherit (config.security) run-permissionsWrapperDir permissionsWrapperDir;
  
-       # Set desired capabilities on the file plus cap_setpcap so
-       # the wrapper program can elevate the capabilities set on
-@@ -35,10 +35,10 @@ let
-       #
-       # Only set the capabilities though if we're being told to
-       # do so.
--      ${pkgs.libcap.out}/bin/setcap "cap_setpcap,${capabilities}" ${permissionsWrapperDir}/${program}
-+      ${pkgs.libcap.out}/bin/setcap "cap_setpcap,${capabilities}" $permissionsWrapperDir/${program}
+   isNotNull = v: if v != null then true else false;
  
-       # Set the executable bit
--      chmod u+rx,g+x,o+x ${permissionsWrapperDir}/${program}
-+      chmod u+rx,g+x,o+x $permissionsWrapperDir/${program}
-     '';
+@@ -132,6 +132,16 @@ in
+       '';
+     };
  
-   ###### Activation script for the setuid wrappers
-@@ -51,13 +51,13 @@ let
-     , setgid ? false
-     , permissions ? "u+rx,g+x,o+x"
-     }: ''
--      cp ${setuidWrappers}/bin/${program}.wrapper ${permissionsWrapperDir}/${program}
-+      cp ${setuidWrappers}/bin/${program}.wrapper $permissionsWrapperDir/${program}
++    security.run-permissionsWrapperDir = lib.mkOption {
++      type        = lib.types.path;
++      default     = "/run/permissions-wrapper-dirs";
++      internal    = true;
++      description = ''
++        This option defines the run path to the permissions
++        wrappers. It should not be overriden.
++      '';
++    };
++
+   };
  
-       # Prevent races
--      chmod 0000 ${permissionsWrapperDir}/${program}
--      chown ${owner}.${group} ${permissionsWrapperDir}/${program}
-+      chmod 0000 $permissionsWrapperDir/${program}
-+      chown ${owner}.${group} $permissionsWrapperDir/${program}
  
--      chmod "u${if setuid then "+" else "-"}s,g${if setgid then "+" else "-"}s,${permissions}" ${permissionsWrapperDir}/${program}
-+      chmod "u${if setuid then "+" else "-"}s,g${if setgid then "+" else "-"}s,${permissions}" $permissionsWrapperDir/${program}
-     '';
- in
- {
-@@ -143,11 +143,11 @@ in
-     # variable when initializing the shell
-     environment.extraInit = ''
-     # The permissions wrappers override other bin directories.
--    export PATH="${config.security.permissionsWrapperDir}:$PATH"
-+    export PATH="${permissionsWrapperDir}:$PATH"
-     '';
+@@ -158,8 +168,8 @@ in
+           # programs to be wrapped.
+           PERMISSIONS_WRAPPER_PATH=${config.system.path}/bin:${config.system.path}/sbin
  
-     system.activationScripts.wrapper-dir = ''
--      mkdir -p "${config.security.permissionsWrapperDir}"
-+      mkdir -p "${permissionsWrapperDir}"
-     '';
+-          mkdir -p /run/permissions-wrapper-dirs
+-          permissionsWrapperDir=$(mktemp --directory --tmpdir=/run/permissions-wrapper-dirs permissions-wrappers.XXXXXXXXXX)
++          mkdir -p ${run-permissionsWrapperDir}
++          permissionsWrapperDir=$(mktemp --directory --tmpdir=${run-permissionsWrapperDir} permissions-wrappers.XXXXXXXXXX)
+           chmod a+rx $permissionsWrapperDir
  
-     ###### setcap activation script
+           ${lib.concatMapStrings configureSetcapWrapper (builtins.filter isNotNull cfg.setcap)}
+diff --git a/nixos/modules/security/permissions-wrappers/setcap-wrapper-drv.nix b/nixos/modules/security/permissions-wrappers/setcap-wrapper-drv.nix
+index 04cae3c84931..3ec9b829a949 100644
+--- a/nixos/modules/security/permissions-wrappers/setcap-wrapper-drv.nix
++++ b/nixos/modules/security/permissions-wrappers/setcap-wrapper-drv.nix
+@@ -12,7 +12,7 @@ let
+          source=/nix/var/nix/profiles/default/bin/${program}
+        fi
+ 
+-       gcc -Wall -O2 -DWRAPPER_SETCAP=1 -DSOURCE_PROG=\"$source\" -DWRAPPER_DIR=\"${config.security.permissionsWrapperDir}\" \
++       gcc -Wall -O2 -DWRAPPER_SETCAP=1 -DSOURCE_PROG=\"$source\" -DWRAPPER_DIR=\"${cfg.run-permissionsWrapperDir}\" \
+            -lcap-ng -lcap ${./permissions-wrapper.c} -o $out/bin/${program}.wrapper -L ${pkgs.libcap.lib}/lib -L ${pkgs.libcap_ng}/lib \
+            -I ${pkgs.libcap.dev}/include -I ${pkgs.libcap_ng}/include -I ${pkgs.linuxHeaders}/include
+      '';
+diff --git a/nixos/modules/security/permissions-wrappers/setuid-wrapper-drv.nix b/nixos/modules/security/permissions-wrappers/setuid-wrapper-drv.nix
+index 3bf3effb801a..97dc3c1b0e06 100644
+--- a/nixos/modules/security/permissions-wrappers/setuid-wrapper-drv.nix
++++ b/nixos/modules/security/permissions-wrappers/setuid-wrapper-drv.nix
+@@ -12,7 +12,7 @@ let
+          source=/nix/var/nix/profiles/default/bin/${program}
+        fi
+ 
+-       gcc -Wall -O2 -DWRAPPER_SETUID=1 -DSOURCE_PROG=\"$source\" -DWRAPPER_DIR=\"${config.security.permissionsWrapperDir}\" \
++       gcc -Wall -O2 -DWRAPPER_SETUID=1 -DSOURCE_PROG=\"$source\" -DWRAPPER_DIR=\"${cfg.run-permissionsWrapperDir}\" \
+            -lcap-ng -lcap ${./permissions-wrapper.c} -o $out/bin/${program}.wrapper -L ${pkgs.libcap.lib}/lib -L ${pkgs.libcap_ng}/lib \
+            -I ${pkgs.libcap.dev}/include -I ${pkgs.libcap_ng}/include -I ${pkgs.linuxHeaders}/include
+      '';
