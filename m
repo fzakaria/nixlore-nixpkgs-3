@@ -1,15 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document PR "9.needs" labels
-Date: Fri, 01 Jul 2016 05:36:47 +0000
-Message-ID: <12946.closed.1467351407@nixpkgs.nixlore.dev>
-In-Reply-To: <12946@nixpkgs.nixlore.dev>
-References: <12946@nixpkgs.nixlore.dev>
+Subject: Re: Python: build wheel in separate function
+Date: Fri, 01 Jul 2016 07:49:35 +0000
+Message-ID: <12887.c229880323@nixpkgs.nixlore.dev>
+In-Reply-To: <12887@nixpkgs.nixlore.dev>
+References: <12887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12946
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12887#issuecomment-229880323
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This could be a nice enhancement but doesn't necessarily need to be done, so I am closing this.
