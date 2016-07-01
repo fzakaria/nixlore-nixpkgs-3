@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/95] canceled
-Date: Fri, 01 Jul 2016 10:12:21 +0000
-Message-ID: <16567.c229910955@nixpkgs.nixlore.dev>
-In-Reply-To: <16567@nixpkgs.nixlore.dev>
-References: <16567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg 3 by default
+Date: Fri, 01 Jul 2016 10:20:47 +0000
+Message-ID: <16632.c229912511@nixpkgs.nixlore.dev>
+In-Reply-To: <16632@nixpkgs.nixlore.dev>
+References: <16632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16567#issuecomment-229910955
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16632#issuecomment-229912511
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RamKromberg: You can always force push (as long as the PR topic is mostly the same -- or else it's confusing).
+@bjornfor @dezgeg Squashed them.
