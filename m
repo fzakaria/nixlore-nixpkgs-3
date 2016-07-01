@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "moretea" <moretea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [meta] The perfect ruby development platforms
-Date: Wed, 29 Jun 2016 02:32:34 +0000
-Message-ID: <13945.c229240505@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jul 2016 09:31:28 +0000
+Message-ID: <13945.c229902137@nixpkgs.nixlore.dev>
 In-Reply-To: <13945@nixpkgs.nixlore.dev>
 References: <13945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13945#issuecomment-229240505
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13945#issuecomment-229902137
+X-GitHub-Login: moretea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been on vacation and it turns out that my wife doesn't think that doing Nix documentation on the laptop is "quality time together" even if I'm sitting right next to her, hence no progress yet. I take a stab at it this weekend.
+@peterhoeg ping me if you want some feedback! I've got some ruby experience, and offer to be your guinea pig for this.
