@@ -1,30 +1,34 @@
 From: "Parnell Springmeyer" <parnell@awakenetworks.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/78] installer: adding perl 'next if' skip command for setcap-wrappers dir
-Date: Fri, 01 Jul 2016 19:35:47 +0000
-Message-ID: <16654.patch.6fe93ae42add@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/78] boot: create setcap-wrappers dir as a tmpfs
+Date: Fri, 01 Jul 2016 19:35:48 +0000
+Message-ID: <16654.patch.12a23b3d9135@nixpkgs.nixlore.dev>
 In-Reply-To: <16654@nixpkgs.nixlore.dev>
 References: <16654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654/commits/6fe93ae42add1ac9174909a3b69e4c4cb2d82b33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654/commits/12a23b3d913573d6d7dbd202e00e4c6a1102d6fc
 X-GitHub-Login: ixmatus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/installer/tools/nixos-generate-config.pl | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/system/boot/stage-2-init.sh | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-index 5e576367eb2f..2190cac53d9e 100644
---- a/nixos/modules/installer/tools/nixos-generate-config.pl
-+++ b/nixos/modules/installer/tools/nixos-generate-config.pl
-@@ -329,6 +329,7 @@ foreach my $fs (read_file("/proc/self/mountinfo")) {
-     # Skip special filesystems.
-     next if in($mountPoint, "/proc") || in($mountPoint, "/dev") || in($mountPoint, "/sys") || in($mountPoint, "/run") || $mountPoint eq "/var/lib/nfs/rpc_pipefs";
-     next if $mountPoint eq "/var/setuid-wrappers";
-+    next if $mountPoint eq "/var/setcap-wrappers";
+diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
+index 704150e77d72..946897b1c433 100644
+--- a/nixos/modules/system/boot/stage-2-init.sh
++++ b/nixos/modules/system/boot/stage-2-init.sh
+@@ -141,6 +141,11 @@ if [ -n "@useHostResolvConf@" -a -e /etc/resolv.conf ]; then
+     cat /etc/resolv.conf | resolvconf -m 1000 -a host
+ fi
  
-     # Skip the optional fields.
-     my $n = 6; $n++ while $fields[$n] ne "-"; $n++;
++# Create /var/permissions-wrappers as a tmpfs.
++rm -rf /var/permissions-wrappers
++mkdir -m 0755 -p /var/permissions-wrappers
++mount -t tmpfs -o "mode=0755" tmpfs /var/permissions-wrappers
++
+ # Log the script output to /dev/kmsg or /run/log/stage-2-init.log.
+ # Only at this point are all the necessary prerequisites ready for these commands.
+ exec {logOutFd}>&1 {logErrFd}>&2
