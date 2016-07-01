@@ -1,19 +1,34 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Proposal: improve triaging workflow
-Date: Fri, 01 Jul 2016 10:46:33 +0000
-Message-ID: <16635.c229917126@nixpkgs.nixlore.dev>
-In-Reply-To: <16635@nixpkgs.nixlore.dev>
-References: <16635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] transgui: init at 5.0.1-svn-r986
+Date: Fri, 01 Jul 2016 10:57:46 +0000
+Message-ID: <16638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16635#issuecomment-229917126
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16638
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For example, in my opinion, while not being a blocker handling auto-generated data (#15480) should have higher priority than missing icons (#10419).
+###### Motivation for this change
 
-And that's what I think @domenkozar was referring to. It's an opinion, it's personal, it depends on who is affected, on who needs to do the work. Most labels we have describe a certain fact, e.g. that the issue is related to Python. Some not, like blocker, and with those you have to be a bit more careful then.
+https://github.com/NixOS/nixpkgs/pull/16567
+https://www.reddit.com/r/NixOS/comments/4owwga/transmission_remote_gui_transgui_package/
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-We should maybe emphasize more that those opening PR's or issues should cc maintainers. In the case of PR's we at least have the bot. It would help a lot if we had something like https://github.com/NixOS/nixpkgs/issues/13602.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16638
+base-commit: 14a42dba66bb6258e13724b8b3ebddffff2a4a2f
