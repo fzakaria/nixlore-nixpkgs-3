@@ -1,18 +1,30 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "cko" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg 3 by default
-Date: Fri, 01 Jul 2016 22:20:45 +0000
-Message-ID: <16632.c230059734@nixpkgs.nixlore.dev>
-In-Reply-To: <16632@nixpkgs.nixlore.dev>
-References: <16632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs-5_x: 5.11.1 -> 5.12.0
+Date: Fri, 01 Jul 2016 23:00:49 +0000
+Message-ID: <16657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16632#issuecomment-230059734
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16657
+X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but I meant I don't know what's the amount of transitive dependencies rebuilt as result of this PR
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Exactly 108.
-I diffed `nix-env -f ~/nixpkgs -qaP --drv-path` before and after and created a hydra build release for those packages with the changes on the headcounter hydra.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16657
+base-commit: 5356154366b9a7cbc2cc61c7a22ada604752ba38
