@@ -1,19 +1,17 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: urxvtc sometimes stops working
-Date: Fri, 01 Jul 2016 10:10:50 +0000
-Message-ID: <16115.c229910664@nixpkgs.nixlore.dev>
-In-Reply-To: <16115@nixpkgs.nixlore.dev>
-References: <16115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add a module for Emacs daemon
+Date: Fri, 01 Jul 2016 10:33:05 +0000
+Message-ID: <16356.c229914658@nixpkgs.nixlore.dev>
+In-Reply-To: <16356@nixpkgs.nixlore.dev>
+References: <16356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16115#issuecomment-229910664
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16356#issuecomment-229914658
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually is a "normal" urxvtd behaviour, it have some incompatibles between running version of `urxvtd` and current `urxvtc`.  (same problem occurend in debian after urxvt upgrade).
+`ec` looks non explicit enough to me (but that's exactly the name of my bash alias :-)). I propose `emacseditor` instead (just like `emacsclient`).
 
-Spawn new urxvtd is a fast and dirty solution.
-
-More precious solution may require patching of urxvtd -- quit daemon if all terminal sessions ends (and enter into this mode by signal). Then it allow using  systemd activation and signal current (old) instance of daemon on upgrades.
+If nobody complains, I will merge the current commits.
