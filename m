@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] errbot: init at 4.2.2
-Date: Fri, 01 Jul 2016 14:04:01 +0000
-Message-ID: <16551.merged.1467381841@nixpkgs.nixlore.dev>
-In-Reply-To: <16551@nixpkgs.nixlore.dev>
-References: <16551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cron: Fix crontab(1) and cron job PATH
+Date: Fri, 01 Jul 2016 22:11:38 +0000
+Message-ID: <16522.c230058541@nixpkgs.nixlore.dev>
+In-Reply-To: <16522@nixpkgs.nixlore.dev>
+References: <16522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16551
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16522#issuecomment-230058541
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e77eba305f09b18b54e8871d912ac9ffcf72bdc5.
+Merged. Thank you
