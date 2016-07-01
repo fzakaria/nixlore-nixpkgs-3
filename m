@@ -1,26 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Move nix upgrading instruction to nixpkgs manual
-Date: Fri, 01 Jul 2016 04:07:46 +0000
-Message-ID: <16634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Move nix upgrading instruction to nixpkgs manual
+Date: Fri, 01 Jul 2016 04:07:47 +0000
+Message-ID: <16634.c229849470@nixpkgs.nixlore.dev>
+In-Reply-To: <16634@nixpkgs.nixlore.dev>
+References: <16634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16634
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16634#issuecomment-229849470
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Address #13186
-ML thread: [How to upgrade when Nix is too old to evaluate nixpkgs](http://thread.gmane.org/gmane.linux.distributions.nixos/20811)
-
-As the wiki is read only and its information is outdated, nixpkgs manual seemed a natural alternative.
-
-Improvements and feedback are welcome.
-
-cc @garbas
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16634
-base-commit: 17e8032adb9b6ad8558594a19f6d13461d275b45
+By analyzing the blame information on this pull request, we identified @edolstra, @vcunat and @lethalman to be potential reviewers
