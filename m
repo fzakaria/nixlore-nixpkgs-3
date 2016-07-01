@@ -1,16 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Proposal: improve triaging workflow
-Date: Fri, 01 Jul 2016 06:49:42 +0000
-Message-ID: <16635.c229868098@nixpkgs.nixlore.dev>
-In-Reply-To: <16635@nixpkgs.nixlore.dev>
-References: <16635@nixpkgs.nixlore.dev>
+Subject: Re: ghc 8.0.1 is actually ghc 8.0.0 in nixos-16.03
+Date: Fri, 01 Jul 2016 06:55:46 +0000
+Message-ID: <16629.c229869209@nixpkgs.nixlore.dev>
+In-Reply-To: <16629@nixpkgs.nixlore.dev>
+References: <16629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16635#issuecomment-229868098
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16629#issuecomment-229869209
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another improvement, IMO, would be to force issuers to write proper test cases
-Like in https://github.com/NixOS/nixpkgs/issues/16614#issuecomment-229611057, but also pinning nixpkgs version.
+cc @peti
