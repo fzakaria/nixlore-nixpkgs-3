@@ -1,21 +1,27 @@
-From: "artuuge" <artuuge@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cpp_ethereum: init at 1.2.9
-Date: Fri, 01 Jul 2016 17:37:49 +0000
-Message-ID: <16600.c230005804@nixpkgs.nixlore.dev>
-In-Reply-To: <16600@nixpkgs.nixlore.dev>
-References: <16600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pgspecial: 1.4.0 -> 1.5.0
+Date: Fri, 01 Jul 2016 17:58:16 +0000
+Message-ID: <16653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16600#issuecomment-230005804
-X-GitHub-Login: artuuge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16653
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The OpenCL part is now made optional. One may enable the GPU support with one of the parameters: `withCUDA`, `withAMD`, or `withBeignet`. In case of CUDA, one should also provide the package `nvidia_x11` from `linuxPackages`. The header files are taken from `opencl-headers` in all three cases. 
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-In principle, one may use the header files from `{cudatoolkit75}/include` and `${beignet}/include` for CUDA and Beignet, respectively, but it is quite strange that files from `${amdappsdk}/include` are not compatible with its own toolkit ending up in a compilation error, so one has to use `opencl-headers` in this case.
-
-The package can be built with GUI support if one takes the most recent pull request for `qtwebengine`, but it might be necessary to setup the Qt environment for the run-time properly. It is best to keep GUI disabled by default.
-
-If `EVMJIT` is enabled, then to avoid a compilation error `llvm` should come from `llvmPackages_38`, and not from `llvmPackages`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16653
+base-commit: 7d67a4da99b1c83ae7c9405d8f35a9727778982e
