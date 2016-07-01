@@ -1,17 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "christianlask" <christianlask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Proposal: improve triaging workflow
-Date: Fri, 01 Jul 2016 07:53:38 +0000
-Message-ID: <16635.c229881031@nixpkgs.nixlore.dev>
-In-Reply-To: <16635@nixpkgs.nixlore.dev>
-References: <16635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neomutt: 20160530 -> 20160611
+Date: Fri, 01 Jul 2016 08:02:24 +0000
+Message-ID: <16636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16635#issuecomment-229881031
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16636
+X-GitHub-Login: christianlask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I generally open issues with things that need to or could be improved. These are not necessarily bugs, but we need a place to write those issues down as well. Some might fit in the Nixpkgs documentation, some not. 
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The question I think we should ask ourselves is what the issue tracker really is for. If it really is for issues as in bugs, then fine, kick out everything else. But not before we have a place for those items as well.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16636
+base-commit: 9050077cffa62e63e4d095e4f78c7ae41e2a59b0
