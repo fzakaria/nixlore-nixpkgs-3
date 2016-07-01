@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Generate Hackage/LTS nix expressions on the fly rather than have them in the repo
-Date: Fri, 01 Jul 2016 13:31:50 +0000
-Message-ID: <16130.c229947270@nixpkgs.nixlore.dev>
-In-Reply-To: <16130@nixpkgs.nixlore.dev>
-References: <16130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] errbot: init at 4.2.2
+Date: Fri, 01 Jul 2016 14:03:54 +0000
+Message-ID: <16551.c229955407@nixpkgs.nixlore.dev>
+In-Reply-To: <16551@nixpkgs.nixlore.dev>
+References: <16551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16130#issuecomment-229947270
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16551#issuecomment-229955407
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding import-from-derivation, we could allow substitution (but not building) in read-only mode. So if `nix-env -qa` encounters `import autoHackageSrc`, and the output of `autoHackageSrc` exists in the binary cache, it would be downloaded. Otherwise it would throw an exception (which `nix-env` should handle in some graceful way). That should cover most users.
+@groxxda I thought about it again and modified the code as you suggested. Also added the `disabled` flag. Thanks!
