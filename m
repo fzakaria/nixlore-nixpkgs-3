@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hashcat: 2.0.0 -> 3.0.0
-Date: Fri, 01 Jul 2016 08:40:09 +0000
-Message-ID: <16623.c229890425@nixpkgs.nixlore.dev>
-In-Reply-To: <16623@nixpkgs.nixlore.dev>
-References: <16623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Gtk : Enable wayland support on Linux
+Date: Fri, 01 Jul 2016 08:42:37 +0000
+Message-ID: <16617.merged.1467362557@nixpkgs.nixlore.dev>
+In-Reply-To: <16617@nixpkgs.nixlore.dev>
+References: <16617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16623#issuecomment-229890425
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16617
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't know, haven't tested OpenCL before. So it's not just "nix-env -i hashcat && hashcat" anymore?
+Merged into master as d756aee6f6f38fac8980627f670b8ffadb20fe53.
