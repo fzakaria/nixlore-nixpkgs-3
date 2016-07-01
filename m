@@ -1,16 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-vm-tools spams the logs
-Date: Tue, 14 Jun 2016 17:16:03 +0000
-Message-ID: <9262.c225951332@nixpkgs.nixlore.dev>
-In-Reply-To: <9262@nixpkgs.nixlore.dev>
-References: <9262@nixpkgs.nixlore.dev>
+Subject: Re: [emacs-24.5-mac-5.9] Error building on OS X El Capitan
+Date: Fri, 01 Jul 2016 11:29:17 +0000
+Message-ID: <9329.c229924201@nixpkgs.nixlore.dev>
+In-Reply-To: <9329@nixpkgs.nixlore.dev>
+References: <9329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9262#issuecomment-225951332
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9329#issuecomment-229924201
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wmertens just signed something :D 
-Will wait for the result.
+This is quite an old issue so I am closing this.
