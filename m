@@ -1,15 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Proposal: improve triaging workflow
-Date: Fri, 01 Jul 2016 09:15:54 +0000
-Message-ID: <16635.c229898897@nixpkgs.nixlore.dev>
-In-Reply-To: <16635@nixpkgs.nixlore.dev>
-References: <16635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Move nix upgrading instruction to nixpkgs manual
+Date: Fri, 01 Jul 2016 09:48:53 +0000
+Message-ID: <16634.c229906053@nixpkgs.nixlore.dev>
+In-Reply-To: <16634@nixpkgs.nixlore.dev>
+References: <16634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16635#issuecomment-229898897
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16634#issuecomment-229906053
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For priority labels we have `blocker`, I wouldn't really go further by micro-optimizing since the priority could differ a lot based on who the issue impacts the most.
+> It seems automatically using a new nix to do nixos-rebuild was added in 2014, if you follow the git log for nixos/modules/installer/tools/nixos-rebuild.sh. There have been some changes along the way, the last was just before the NixOS 16.03 release. Hopefully upgrades from (very) old installations will simply Just Work from now on :-D
+
+That's neat! So problem solved for NixOS users.
+
+What about non-NixOS Nix users, is there a similar mechanism?
