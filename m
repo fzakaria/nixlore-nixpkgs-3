@@ -1,15 +1,30 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchgit: doesn't update when modifying rev
-Date: Fri, 01 Jul 2016 13:53:35 +0000
-Message-ID: <16645.c229952704@nixpkgs.nixlore.dev>
-In-Reply-To: <16645@nixpkgs.nixlore.dev>
-References: <16645@nixpkgs.nixlore.dev>
+Subject: Python: buildEnv does not create symlinks to std library modules
+Date: Fri, 01 Jul 2016 14:06:48 +0000
+Message-ID: <16646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16645#issuecomment-229952704
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16646
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is because `fetchgit` returns a "fixed-output derivation", meaning its store path is determined only by the expected hash and the `name` attribute. When `rev` is `refs/tags/*`, `rev` is not included in `name` (see `urlToName` in `pkgs/build-support/fetchgit/default.nix`), so you don't get a rebuild.
+## Issue description
+
+While `python.buildEnv` correctly adds symbolic links to extra packages that are added with `extraLibs`, it doesn't actually add any symbolic links for the modules that were separated from the interpreter (python 2.7).
+### Steps to reproduce
+```
+$ nix-shell -E 'with import <nixpkgs> {}; with pkgs.pythonPackages; (python.withPackages (ps: with ps; [curses])).env' --run "python -c 'import curses'"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/nix/store/0jmc177zpy0wxqj852vcpapcg1ahk61v-python-2.7.11-env/lib/python2.7/curses/__init__.py", line 15, in <module>
+    from _curses import *
+ImportError: No module named _curses
+```
+I guess we need to set `passthru.pythonPath = [];`.
+
+cc @domenkozar @bennofs
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16646
