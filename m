@@ -1,15 +1,36 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird: 45.1.1 -> 45.2.0
-Date: Sat, 02 Jul 2016 10:27:00 +0000
-Message-ID: <16661.c230094982@nixpkgs.nixlore.dev>
-In-Reply-To: <16661@nixpkgs.nixlore.dev>
-References: <16661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] flashtool: 0.9.14.0 -> 0.9.22.3
+Date: Sat, 02 Jul 2016 10:43:50 +0000
+Message-ID: <16662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16661#issuecomment-230094982
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16662
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mimadrid, thanks for your PR! By analyzing the annotation information on this pull request, we identified @vcunat, @shlevy and @edolstra to be potential reviewers
+###### Motivation for this change
+- update to support newer phones
+- make the package more NixOS-like:
+  - [ ] replace the original FlashTool shellscript and use makeWrapper to recreate its functionality
+  - [ ] replace the bundled utilities by ones provided by NixOS, where applicable
+  - [ ] add new packages to NixOS (eg. unyaffs, XperiFirm,...) and use those, whenever possible
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16662
+base-commit: 3c87ec15c6adc55cc33b654cb3ce6491959caa02
