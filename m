@@ -1,15 +1,17 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "PierreR" <PierreR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/78] Rework goPackages
-Date: Thu, 30 Jun 2016 15:27:21 +0000
-Message-ID: <16017.c229694688@nixpkgs.nixlore.dev>
-In-Reply-To: <16017@nixpkgs.nixlore.dev>
-References: <16017@nixpkgs.nixlore.dev>
+Subject: Re: Haskell/Stack: terminfo library cannot be built because of missing ncurses
+Date: Sat, 02 Jul 2016 19:15:36 +0000
+Message-ID: <15995.c230117506@nixpkgs.nixlore.dev>
+In-Reply-To: <15995@nixpkgs.nixlore.dev>
+References: <15995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017#issuecomment-229694688
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15995#issuecomment-230117506
+X-GitHub-Login: PierreR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're right. I'll make a proposal PR with `deps.nix` and leave the package reuse at nix store level.
+While I understand that `stack --nix build` failure might be a `stack` related issue, I am currently in a situation where the simpler `stack build terminfo` (or `stack build --no-nix terminfo`) is failing with the same message ...
+
+Is there a workaround ?
