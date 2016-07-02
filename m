@@ -1,87 +1,92 @@
 From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opendoas: init at 0.3.2
-Date: Sat, 02 Jul 2016 19:12:28 +0000
-Message-ID: <16667.patch.219eba32d266@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] doas: add module
+Date: Sat, 02 Jul 2016 19:12:29 +0000
+Message-ID: <16667.patch.6967b81a45ff@nixpkgs.nixlore.dev>
 In-Reply-To: <16667@nixpkgs.nixlore.dev>
 References: <16667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16667/commits/219eba32d2668d786057fb986631b5670dfdab76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16667/commits/6967b81a45ffe96cd1cc9210961ad22295ed839f
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/opendoas/default.nix | 48 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/tools/security/opendoas/default.nix
+ nixos/modules/security/opendoas.nix | 67 +++++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+ create mode 100644 nixos/modules/security/opendoas.nix
 
-diff --git a/pkgs/tools/security/opendoas/default.nix b/pkgs/tools/security/opendoas/default.nix
+diff --git a/nixos/modules/security/opendoas.nix b/nixos/modules/security/opendoas.nix
 new file mode 100644
-index 000000000000..35ebffcdf3b7
+index 000000000000..2914aa00f4ab
 --- /dev/null
-+++ b/pkgs/tools/security/opendoas/default.nix
-@@ -0,0 +1,48 @@
-+{ stdenv, lib, fetchFromGitHub, coreutils, pamSupport ? "yes", pam , bison, sudo, utillinux }:
++++ b/nixos/modules/security/opendoas.nix
+@@ -0,0 +1,67 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  name = "opendoas-${version}";
-+  version = "0.3.2";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "Duncaen";
-+    repo = "OpenDoas";
-+    rev = "v${version}";
-+    sha256 = "1m3w6ky9pq79ha53fnz8fzc2758wnh2s5dcm6dcm0vj7lrr5a65b";
++let
++
++  cfg = config.security.opendoas;
++
++  inherit (pkgs) opendoas;
++
++in
++
++{
++
++  ###### interface
++
++  options = {
++
++    security.opendoas.enable = mkOption {
++      type = types.bool;
++      default = true;
++      description =
++        ''
++          Whether to enable the <command>doas</command> command, which
++          allows non-root users to execute commands as root.
++        '';
++    };
++
++    security.opendoas.configFile = mkOption {
++      type = types.lines;
++      # Note: if syntax errors are detected in this file, the NixOS
++      # configuration will fail to build.
++      description =
++        ''
++          This string contains the contents of the
++          <filename>doas.conf</filename> file.
++        '';
++    };
++
++    security.opendoas.extraConfig = mkOption {
++      type = types.lines;
++      default = "";
++      description = ''
++        Extra configuration text appended to <filename>doas.conf</filename>.
++      '';
++    };
 +  };
 +
-+  buildInputs = [ coreutils bison utillinux ] ++ lib.optionals (pamSupport != null) [ pam ];
 +
-+  makeFlags = [
-+    "BINOWN="
-+    "BINGRP="
-+    "DESTDIR="
-+    "BINDIR=$(out)/bin"
-+    "MANDIR=$(out)/share/man"
-+    "PAMDIR=$(out)/etc"
-+  ];
++  ###### implementation
 +
-+  configurePhase = "./configure --prefix=$out " + lib.optionalString (pamSupport == null) "--without-pam";
++  config = mkIf cfg.enable {
 +
-+  enableParallelBuilding = true;
++    security.opendoas.configFile =
++      ''
++        # Don't edit this file. Set the NixOS options ‘security.opendoas.configFile’
++        # or ‘security.opendoas.extraConfig’ instead.
 +
-+  postPatch = ''
-+    grep -lr '/s\?bin/' | xargs sed -i \
-+      -e 's|/bin/mount|${utillinux}/bin/mount|' \
-+      -e 's|/bin/umount|${utillinux}/bin/umount|' \
-+      -e 's|/bin/cp|${coreutils}/bin/cp|' \
-+      -e 's|/bin/mv|${coreutils}/bin/mv|' \
-+      -e 's|/bin/chown|${coreutils}/bin/chown|' \
-+      -e 's|/bin/date|${coreutils}/bin/date|' \
-+      -e 's|/usr/bin/sudo|/var/setuid-wrappers/sudo|'
-+  '';
++        ${cfg.extraConfig}
++      '';
 +
++    security.setuidPrograms = [ "doas" ];
 +
-+  meta = with stdenv.lib; {
-+    inherit (src.meta) homepage;
-+    description = "A command to run commands as root";
-+    license = licenses.bsd2;
-+    maintainers = [ maintainers.vrthra ];
-+    platforms = platforms.linux;
++    environment.systemPackages = [ opendoas ];
 +  };
++
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 98da5f419933..69fc4b2a523c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3444,6 +3444,8 @@ in
- 
-   sudo = callPackage ../tools/security/sudo { };
- 
-+  opendoas = callPackage ../tools/security/opendoas { };
-+
-   suidChroot = callPackage ../tools/system/suid-chroot { };
- 
-   sundtek = callPackage ../misc/drivers/sundtek { };
