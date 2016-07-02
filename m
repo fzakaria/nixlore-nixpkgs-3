@@ -1,15 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-logind: reload when logind.conf changed
-Date: Sat, 02 Jul 2016 22:39:32 +0000
-Message-ID: <16568.c230125422@nixpkgs.nixlore.dev>
-In-Reply-To: <16568@nixpkgs.nixlore.dev>
-References: <16568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opendoas: init at 0.3.2 (WIP)
+Date: Sat, 02 Jul 2016 22:53:24 +0000
+Message-ID: <16667.c230125900@nixpkgs.nixlore.dev>
+In-Reply-To: <16667@nixpkgs.nixlore.dev>
+References: <16667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16568#issuecomment-230125422
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16667#issuecomment-230125900
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated. Thanks @joachifm for the pointer.
+Getting things into /var/setuid-wrappers requires a NixOS option: `security.setuidPrograms` (or the more advanced `security.setuidOwners`).
