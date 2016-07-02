@@ -1,32 +1,32 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "Alexey Shmalko" <rasen.dubi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guake: add gconf to propagatedUserEnvPkgs
-Date: Sat, 02 Jul 2016 21:41:17 +0000
-Message-ID: <16670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guake: add gconf to propagatedUserEnvPkgs
+Date: Sat, 02 Jul 2016 21:41:18 +0000
+Message-ID: <16670.patch.2bd7855c4638@nixpkgs.nixlore.dev>
+In-Reply-To: <16670@nixpkgs.nixlore.dev>
+References: <16670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16670/commits/2bd7855c46386776a9f9f5b3c1efea47bf44ee14
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
 This fixes #15978.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/16670
-base-commit: cbcb23dcf6cdfa39fade072d9ed00fa430b6111b
+ pkgs/applications/misc/guake/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/misc/guake/default.nix b/pkgs/applications/misc/guake/default.nix
+index 6290f0827340..d0ec7b704ac4 100644
+--- a/pkgs/applications/misc/guake/default.nix
++++ b/pkgs/applications/misc/guake/default.nix
+@@ -30,6 +30,8 @@ let inputs = [ dbus gtk2 gconf python2 libutempter vte keybinder gnome3.gnome_co
+ 
+   buildInputs = inputs ++ (with python2Packages; [ pyGtkGlade pyxdg ]);
+ 
++  propagatedUserEnvPkgs = [ gconf.out ];
++
+   patchPhase = ''
+     patchShebangs .
+   '';
