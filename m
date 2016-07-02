@@ -1,100 +1,15 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildApplication
-Date: Sat, 02 Jul 2016 20:57:33 +0000
-Message-ID: <16668.patch.a38a7d213823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python: use buildEnv for application, remove PYTHONPATH wrapper
+Date: Sat, 02 Jul 2016 20:57:42 +0000
+Message-ID: <16668.c230121720@nixpkgs.nixlore.dev>
 In-Reply-To: <16668@nixpkgs.nixlore.dev>
 References: <16668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16668/commits/a38a7d213823c610643c102a4aa896fa19e0c6b9
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16668#issuecomment-230121720
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/python/build-application.nix | 32 +++++++++++++++++++
- .../python-modules/generic/default.nix        |  7 +++-
- pkgs/top-level/all-packages.nix               |  5 +++
- 3 files changed, 43 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/interpreters/python/build-application.nix
-
-diff --git a/pkgs/development/interpreters/python/build-application.nix b/pkgs/development/interpreters/python/build-application.nix
-new file mode 100644
-index 000000000000..1c86e4f0d22c
---- /dev/null
-+++ b/pkgs/development/interpreters/python/build-application.nix
-@@ -0,0 +1,32 @@
-+{stdenv}:
-+
-+{ package
-+}:
-+
-+let
-+  # Create Python environment with our package
-+  env = package.python.withPackages ( ps: with ps; [ package ]);
-+
-+in stdenv.mkDerivation rec {
-+  name = package.name;
-+
-+  unpackPhase = "true";
-+
-+  propagatedBuildInputs = [ env ];
-+
-+  # Create symbolic links to the scripts provided our package
-+  # However, we link to wrapped symbolic links in our environment
-+  installPhase = ''
-+    mkdir -p "$out/bin"
-+    if [ -d ${package}/bin ]; then
-+      for prg in ${package}/bin/*; do
-+        if [ -f "$prg" ]; then
-+          echo ${env}/bin/$(basename $prg)
-+          ln -t $out/bin -s ${env}/bin/$(basename $prg)
-+        fi
-+      done
-+    fi
-+  '';
-+}
-+
-+
-diff --git a/pkgs/development/python-modules/generic/default.nix b/pkgs/development/python-modules/generic/default.nix
-index 38d74e082445..82f9367669f7 100644
---- a/pkgs/development/python-modules/generic/default.nix
-+++ b/pkgs/development/python-modules/generic/default.nix
-@@ -129,6 +129,11 @@ python.stdenv.mkDerivation (builtins.removeAttrs attrs ["disabled" "doCheck"] //
-   # Python packages don't have a checkPhase, only an installCheckPhase
-   doCheck = false;
- 
-+  passthru = {
-+      name = name;
-+      python = python;
-+  };
-+
-   installPhase = attrs.installPhase or ''
-     runHook preInstall
- 
-@@ -143,7 +148,7 @@ python.stdenv.mkDerivation (builtins.removeAttrs attrs ["disabled" "doCheck"] //
-   '';
- 
-   postFixup = attrs.postFixup or ''
--    wrapPythonPrograms
-+#wrapPythonPrograms
-   '' + lib.optionalString catchConflicts ''
-     # check if we have two packages with the same name in closure and fail
-     # this shouldn't happen, something went wrong with dependencies specs
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d606e24612a..1191050d5aaa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5728,6 +5728,11 @@ in
-   python2Packages = python27Packages;
-   python3Packages = python35Packages;
- 
-+  buildApplication = callPackage ../development/interpreters/python/build-application.nix {};
-+
-+  tox = buildApplication { package = pythonPackages.tox; };
-+  ipython = buildApplication { package = pythonPackages.ipython; };
-+
-   python26 = callPackage ../development/interpreters/python/2.6 {
-     db = db47;
-     self = python26;
+@FRidh, thanks for your PR! By analyzing the annotation information on this pull request, we identified @domenkozar, @offlinehacker and @adnelson to be potential reviewers
