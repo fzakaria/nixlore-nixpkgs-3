@@ -1,15 +1,37 @@
-From: "DavidEGrayson" <DavidEGrayson@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-git: include date in standard output
-Date: Sat, 02 Jul 2016 20:06:08 +0000
-Message-ID: <16663.c230119594@nixpkgs.nixlore.dev>
-In-Reply-To: <16663@nixpkgs.nixlore.dev>
-References: <16663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Python: use buildEnv for application, remove PYTHONPATH wrapper
+Date: Sat, 02 Jul 2016 20:57:32 +0000
+Message-ID: <16668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16663#issuecomment-230119594
-X-GitHub-Login: DavidEGrayson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16668
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, @zimbatm, I updated this pull request.  I am using `pushd` and `popd` so that whole block of commands that fetches git information will be run in the correct directory.  I think this is nicer than using `-C "$dir"` because there will be less repetition, but I don't feel too strongly about it.
+###### Motivation for this change
+
+I got the following idea to make Python applications work, without wrapping all scripts with a wrapper that sets PYTHONPATH. In this PR I introduce a function that builds a `python.buildEnv` for the chosen Python application, and then another derivation that symlinks only the scripts of the application, but then via the `buildEnv`. This works because `python.buildEnv` sets `PYTHONHOME`.
+
+Eventually, I will want to put this function in the `passthru` of the interpreter.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+@RonnyPfannschmidt this might be of interest to you.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16668
+base-commit: cbcb23dcf6cdfa39fade072d9ed00fa430b6111b
