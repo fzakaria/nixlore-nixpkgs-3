@@ -1,35 +1,51 @@
-From: "Havvy" <Havvy@users.noreply.github.com>
+From: "Ryan Scheel (Havvy)" <ryan.havvy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtkLibs: remove by inlining into gnome2
-Date: Sat, 02 Jul 2016 12:11:55 +0000
-Message-ID: <16665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtkLibs: remove by inlining into gnome2
+Date: Sat, 02 Jul 2016 12:11:56 +0000
+Message-ID: <16665.patch.1ccf417fd379@nixpkgs.nixlore.dev>
+In-Reply-To: <16665@nixpkgs.nixlore.dev>
+References: <16665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16665/commits/1ccf417fd379387749d5d64e4376c5a314fd9350
 X-GitHub-Login: Havvy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I've been told that gtkLibs is useless since it hides dependencies. The only user of it in nixpkgs itself is gnome2. As such, inlining and removing it simplifies the overall structure a small amount.
-
-I don't actually know how to test this, but as it's a local refactoring, I couldn't imagine anything breaking, but those who know Nix more than me should probably weigh in there. If anything, my computer doesn't have the resources to build the entirety of gnome2 and everything that depends on it.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).  (I think?)
-
 ---
+ pkgs/top-level/all-packages.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16665
-base-commit: 24b3fa1ae6e140f10b14f357d54d525ad35cfda1
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8c686f54df71..e47f6d216b51 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7343,11 +7343,6 @@ in
+ 
+   gtkmathview = callPackage ../development/libraries/gtkmathview { };
+ 
+-  gtkLibs = {
+-    inherit (pkgs) glib glibmm atk atkmm cairo pango pangomm gdk_pixbuf gtk
+-      gtkmm;
+-  };
+-
+   glib = callPackage ../development/libraries/glib { };
+   glib-tested = self.glib.override { # checked version separate to break cycles
+     doCheck = true;
+@@ -15717,9 +15712,13 @@ in
+   gnome2 = callPackage ../desktops/gnome-2 {
+     callPackage = pkgs.newScope pkgs.gnome2;
+     self = pkgs.gnome2;
+-  }  // pkgs.gtkLibs // {
+-    # Backwards compatibility;
+-    inherit (pkgs) libsoup libwnck gtk_doc gnome_doc_utils;
++  } // {
++    inherit (pkgs)
++      # GTK Libs
++      glib glibmm atk atkmm cairo pango pangomm gdk_pixbuf gtk2 gtkmm
++
++      # Included for backwards compatibility
++      libsoup libwnck gtk_doc gnome_doc_utils;
+   };
+ 
+   gnome3_18 = recurseIntoAttrs (callPackage ../desktops/gnome-3/3.18 { });
