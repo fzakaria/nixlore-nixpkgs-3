@@ -1,15 +1,15 @@
-From: "aljce" <aljce@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Infinite Recurion when using haskell.lib.buildStackProject
-Date: Sat, 02 Jul 2016 13:28:07 +0000
-Message-ID: <16371.closed.1467466087@nixpkgs.nixlore.dev>
-In-Reply-To: <16371@nixpkgs.nixlore.dev>
-References: <16371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnumake: Allow guile extension language as an optional feature
+Date: Sat, 02 Jul 2016 17:31:17 +0000
+Message-ID: <16448.c230113109@nixpkgs.nixlore.dev>
+In-Reply-To: <16448@nixpkgs.nixlore.dev>
+References: <16448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16371
-X-GitHub-Login: aljce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16448#issuecomment-230113109
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@vcunat @nicknovitski Any idea how to proceed with this?
