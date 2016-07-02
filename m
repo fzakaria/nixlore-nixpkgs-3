@@ -1,24 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Infinite Recurion when using haskell.lib.buildStackProject
-Date: Sat, 02 Jul 2016 10:42:13 +0000
-Message-ID: <16371.c230095603@nixpkgs.nixlore.dev>
-In-Reply-To: <16371@nixpkgs.nixlore.dev>
-References: <16371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir: 1.2.6 -> 1.3.0
+Date: Sat, 02 Jul 2016 12:37:25 +0000
+Message-ID: <16552.merged.1467463045@nixpkgs.nixlore.dev>
+In-Reply-To: <16552@nixpkgs.nixlore.dev>
+References: <16552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16371#issuecomment-230095603
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16552
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can work around this by setting a ghc property:
-``` nix
-with import <nixpkgs> { };
-
-haskell.lib.buildStackProject {
-  name = "hello-example";
-  ghc = haskell.packages.ghc7103.ghc;
-  buildInputs = [ ];
-}
-```
+Merged into master as af9b7ba1e3b4c2e7ceca12a9e4036cc5ef9f940f.
