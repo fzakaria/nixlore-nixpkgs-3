@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package fhem (home automation server)
-Date: Sun, 03 Jul 2016 12:37:26 +0000
-Message-ID: <16675.c230151391@nixpkgs.nixlore.dev>
-In-Reply-To: <16675@nixpkgs.nixlore.dev>
-References: <16675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacefm: sudo and gksu fixes #15758 and license update
+Date: Sun, 03 Jul 2016 13:03:42 +0000
+Message-ID: <16650.c230152508@nixpkgs.nixlore.dev>
+In-Reply-To: <16650@nixpkgs.nixlore.dev>
+References: <16650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16675#issuecomment-230151391
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16650#issuecomment-230152508
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe the typical way to solve issues like this is by wrapping the program with PERL5LIB environment variable. See example here: https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/monitoring/munin/default.nix#L106-118.
+@RamKromberg tested? After last update: if its enabled and not installed to user space then it must work?
