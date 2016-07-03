@@ -1,66 +1,88 @@
 From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tie: init at 2.4
-Date: Sun, 03 Jul 2016 18:15:26 +0000
-Message-ID: <16679.patch.f3da2e5bac3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cweb: init at 22p
+Date: Sun, 03 Jul 2016 18:15:27 +0000
+Message-ID: <16679.patch.5dade2d2960a@nixpkgs.nixlore.dev>
 In-Reply-To: <16679@nixpkgs.nixlore.dev>
 References: <16679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16679/commits/f3da2e5bac3ee5376645819f623bd757723cab8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16679/commits/5dade2d2960a13a17e897c3aeea7a5827a7626de
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/tie/default.nix | 27 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/tools/misc/tie/default.nix
+ .../tools/misc/cwebbin/default.nix            | 49 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/cwebbin/default.nix
 
-diff --git a/pkgs/development/tools/misc/tie/default.nix b/pkgs/development/tools/misc/tie/default.nix
+diff --git a/pkgs/development/tools/misc/cwebbin/default.nix b/pkgs/development/tools/misc/cwebbin/default.nix
 new file mode 100644
-index 000000000000..11f2d62b76ca
+index 000000000000..5868663a459c
 --- /dev/null
-+++ b/pkgs/development/tools/misc/tie/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchurl }:
++++ b/pkgs/development/tools/misc/cwebbin/default.nix
+@@ -0,0 +1,49 @@
++{ stdenv, fetchFromGitHub, fetchurl, tie }:
 +
 +stdenv.mkDerivation rec {
-+  name = "tie-${version}";
-+  version = "2.4";
++  name = "cwebbin-${version}";
++  version = "22p";
 +
-+  src = fetchurl {
-+    url = "http://mirrors.ctan.org/web/tie/${name}.tar.gz";
-+    sha256 = "1m5952kdfffiz33p1jw0wv7dh272mmw28mpxw9v7lkb352zv4xsj";
++  src = fetchFromGitHub {
++    owner = "ascherer";
++    repo = "cwebbin";
++    rev = name;
++    sha256 = "0zf93016hm9i74i2v384rwzcw16y3hg5vc2mibzkx1rzvqa50yfr";
 +  };
 +
++  cweb = fetchurl {
++    url = https://www.ctan.org/tex-archive/web/c_cpp/cweb/cweb.tar.gz;
++    sha256 = "1hdzxfzaibnjxjzgp6d2zay8nsarnfy9hfq55hz1bxzzl23n35aj";
++  };
++
++  buildInputs = [ tie ];
++
++  makeFlags = [
++    "MACROSDIR=$(out)/share/texmf/tex/generic/cweb"
++    "CWEBINPUTS=$(out)/lib/cweb"
++    "DESTDIR=$(out)/bin"
++    "MANDIR=$(out)/share/man/man1"
++    "EMACSDIR=$(out)/share/emacs/site-lisp"
++    "CP=cp"
++    "RM=rm"
++    "PDFTEX=echo"
++  ];
++
 +  buildPhase = ''
-+    gcc tie.c -o tie
++    zcat ${cweb} | tar -xvpf -
++    make -f Makefile.unix boot $makeFlags
++    make -f Makefile.unix cautiously $makeFlags
 +  '';
 +
 +  installPhase = ''
-+    mkdir -p $out/bin
-+    cp tie $out/bin
++    mkdir -p $out/share/man/man1 $out/share/texmf/tex/generic $out/share/emacs $out/lib
++    make -f Makefile.unix install $makeFlags
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://www.ctan.org/tex-archive/web/tie;
-+    description = "Allow multiple web change files";
++    inherit (src.meta) homepage;
++    description = "Literate Programming in C/C++";
 +    platforms = with platforms; unix;
 +    maintainers = with maintainers; [ vrthra ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0606ceef866a..a1d1e2f10423 100644
+index a1d1e2f10423..71c6b424f7b5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3598,6 +3598,8 @@ in
+@@ -1220,6 +1220,8 @@ in
  
-   tinc = callPackage ../tools/networking/tinc { };
+   cutter = callPackage ../tools/networking/cutter { };
  
-+  tie = callPackage ../development/tools/misc/tie { };
++  cwebbin = callPackage ../development/tools/misc/cwebbin { };
 +
-   tinc_pre = callPackage ../tools/networking/tinc/pre.nix { };
+   cvs_fast_export = callPackage ../applications/version-management/cvs-fast-export { };
  
-   tiny8086 = callPackage ../applications/virtualization/8086tiny { };
+   dadadodo = callPackage ../tools/text/dadadodo { };
