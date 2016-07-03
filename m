@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseaudio: 8.0 -> 9.0
-Date: Sun, 03 Jul 2016 10:51:30 +0000
-Message-ID: <16674.c230147130@nixpkgs.nixlore.dev>
-In-Reply-To: <16674@nixpkgs.nixlore.dev>
-References: <16674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs doc: add and clean some paragraphs
+Date: Sun, 03 Jul 2016 11:32:00 +0000
+Message-ID: <16579.c230148703@nixpkgs.nixlore.dev>
+In-Reply-To: <16579@nixpkgs.nixlore.dev>
+References: <16579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16674#issuecomment-230147130
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16579#issuecomment-230148703
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@simonvandel, thanks for your PR! By analyzing the annotation information on this pull request, we identified @wkennington, @kragniz and @edolstra to be potential reviewers
+Would it be possible to leave the guidelines out of this for now? To me, these guidelines are not that helpful in the common case.
