@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: make ctrl-alt-del target configurable.
-Date: Sat, 02 Jul 2016 10:11:32 +0000
-Message-ID: <12612.c230094397@nixpkgs.nixlore.dev>
-In-Reply-To: <12612@nixpkgs.nixlore.dev>
-References: <12612@nixpkgs.nixlore.dev>
+Subject: Re: Document policy on `config` options
+Date: Sun, 03 Jul 2016 16:43:01 +0000
+Message-ID: <12596.c230162557@nixpkgs.nixlore.dev>
+In-Reply-To: <12596@nixpkgs.nixlore.dev>
+References: <12596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12612#issuecomment-230094397
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12596#issuecomment-230162557
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, somehow lost this one out of sight. I'm going to fix the PR now.
+I have suggested this https://github.com/NixOS/nixpkgs/pull/16531 which would apply the module system to make it easier to document, discover and type check options in nixpkgs config.
