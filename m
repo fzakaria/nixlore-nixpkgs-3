@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: update project homepage
-Date: Sun, 03 Jul 2016 19:32:52 +0000
-Message-ID: <16680.c230170939@nixpkgs.nixlore.dev>
-In-Reply-To: <16680@nixpkgs.nixlore.dev>
-References: <16680@nixpkgs.nixlore.dev>
+Subject: Re: fish: NixOS module is broken because of /share/fish/vendor_completions.d
+Date: Sun, 03 Jul 2016 19:42:04 +0000
+Message-ID: <16614.c230171362@nixpkgs.nixlore.dev>
+In-Reply-To: <16614@nixpkgs.nixlore.dev>
+References: <16614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16680#issuecomment-230170939
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16614#issuecomment-230171362
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rastus-vernon, thanks for your PR! By analyzing the annotation information on this pull request, we identified @aszlig, @wkennington and @chaoflow to be potential reviewers
+I've tried to do that yesterday but failed. I'll be busy during the week but will try again next weekend. 
+
+FWIW, my full config is available at [github](https://github.com/rasendubi/dotfiles/blob/master/nixos/configuration.nix) -- adding `programs.enable.fish = true;` breaks it for me.
