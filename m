@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maphosts: Don't provide bundler anymore
-Date: Sun, 03 Jul 2016 17:10:38 +0000
-Message-ID: <16676.c230163909@nixpkgs.nixlore.dev>
-In-Reply-To: <16676@nixpkgs.nixlore.dev>
-References: <16676@nixpkgs.nixlore.dev>
+Subject: Re: Package fhem (home automation server)
+Date: Sun, 03 Jul 2016 17:57:25 +0000
+Message-ID: <16675.c230166258@nixpkgs.nixlore.dev>
+In-Reply-To: <16675@nixpkgs.nixlore.dev>
+References: <16675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16676#issuecomment-230163909
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16675#issuecomment-230166258
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@Gomez: Great!
