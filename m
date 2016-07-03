@@ -1,15 +1,31 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package fhem (home automation server)
-Date: Sun, 03 Jul 2016 17:57:25 +0000
-Message-ID: <16675.c230166258@nixpkgs.nixlore.dev>
-In-Reply-To: <16675@nixpkgs.nixlore.dev>
-References: <16675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cweb: init at 22p
+Date: Sun, 03 Jul 2016 18:15:25 +0000
+Message-ID: <16679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16675#issuecomment-230166258
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16679
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gomez: Great!
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16679
+base-commit: 511caf32255eb97226c53b7c97e424fd180d8ae7
