@@ -1,26 +1,17 @@
-From: "cko" <cko@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-5_x: 5.11.1 -> 5.12.0
-Date: Sun, 03 Jul 2016 08:18:16 +0000
-Message-ID: <16657.c230141591@nixpkgs.nixlore.dev>
-In-Reply-To: <16657@nixpkgs.nixlore.dev>
-References: <16657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opendoas: init at 0.3.2 (WIP)
+Date: Sun, 03 Jul 2016 09:15:34 +0000
+Message-ID: <16667.c230143645@nixpkgs.nixlore.dev>
+In-Reply-To: <16667@nixpkgs.nixlore.dev>
+References: <16667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16657#issuecomment-230141591
-X-GitHub-Login: cko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16667#issuecomment-230143645
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis build failed becaus lack of disc space
+Correct. NixOS options cannot be set in nixpkgs packages.
 
-```
-unpacking source archive /nix/store/r0xx78akvbmdl9ssnsvhrz309hbz3kly-node-v5.12.0.tar.xz
-tar: node-v5.12.0/deps/openssl/openssl/apps/engine.c: Wrote only 9728 of 10240 bytes
-tar: node-v5.12.0/deps/openssl/openssl/apps/errstr.c: Cannot write: No space left on device
-tar: node-v5.12.0/deps/openssl/openssl/apps/gendh.c: Cannot write: No space left on device
-tar: node-v5.12.0/deps/openssl/openssl/apps/gendsa.c: Cannot write: No space left on device
-tar: node-v5.12.0/deps/openssl/openssl/apps/genpkey.c: Cannot write: No space left on device
-tar: node-v5.12.0/deps/openssl/openssl/apps/genrsa.c: Cannot write: No space left on device
-...
-```
+(Remember that nix allows unprivileged users to install software. Better not allow everyone to create setuid binaries accessible to everyone else on the system).
