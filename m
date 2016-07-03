@@ -1,17 +1,15 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacefm: sudo and gksu fixes #15758 and license update
-Date: Sat, 02 Jul 2016 22:54:59 +0000
-Message-ID: <16650.c230125942@nixpkgs.nixlore.dev>
-In-Reply-To: <16650@nixpkgs.nixlore.dev>
-References: <16650@nixpkgs.nixlore.dev>
+Subject: Re: fish: NixOS module is broken because of /share/fish/vendor_completions.d
+Date: Sun, 03 Jul 2016 00:12:14 +0000
+Message-ID: <16614.c230128266@nixpkgs.nixlore.dev>
+In-Reply-To: <16614@nixpkgs.nixlore.dev>
+References: <16614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16650#issuecomment-230125942
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16614#issuecomment-230128266
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the module to depend on the SpaceFM package as @jagajaga suggested and improved the documentations.
-
-@jagajaga @joachifm
+FYI: I have the same issue and I don't have kde5 enabled.
