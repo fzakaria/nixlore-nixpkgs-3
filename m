@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "prototux" <prototux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Allow customizing PS1 in myEnvFun subshell
-Date: Tue, 12 Apr 2016 17:05:33 +0000
-Message-ID: <5562.c209009254@nixpkgs.nixlore.dev>
-In-Reply-To: <5562@nixpkgs.nixlore.dev>
-References: <5562@nixpkgs.nixlore.dev>
+Subject: Re: PulseAudio: Disable flat volume?
+Date: Sun, 03 Jul 2016 07:34:17 +0000
+Message-ID: <5632.c230140061@nixpkgs.nixlore.dev>
+In-Reply-To: <5632@nixpkgs.nixlore.dev>
+References: <5632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5562#issuecomment-209009254
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5632#issuecomment-230140061
+X-GitHub-Login: prototux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does putting `export PS1="\\n\\$NIX_MYENV_NAME:[\\u@\\h:\\w] $ "` in a shellHook cover this use case?
+PA flat volumes are especially a problem with software that are kind of buggy, like uzbl (where audio jumps to a random volume in some cases). AFAIK, most distros doesn't follow upstream and disable flat volume by default. (Ubuntu, Arch, OpenSUSE, apparently, even Fedora disabled flat volumes) as it is considered a broken-by-design feature.
