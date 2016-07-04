@@ -1,15 +1,31 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cwebbin: ensure binaries go to the right destddir
-Date: Mon, 04 Jul 2016 17:19:28 +0000
-Message-ID: <16706.merged.1467652768@nixpkgs.nixlore.dev>
-In-Reply-To: <16706@nixpkgs.nixlore.dev>
-References: <16706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] edit: Init at 20160425
+Date: Mon, 04 Jul 2016 17:23:18 +0000
+Message-ID: <16707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16706
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16707
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89523c117b09eac8958db14ff68119dae17bf7b1.
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16707
+base-commit: 37e912d3faa06bfddccda39562aba2836e818b34
