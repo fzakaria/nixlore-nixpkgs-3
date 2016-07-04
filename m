@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strace: 4.11 -> 4.12
-Date: Mon, 04 Jul 2016 11:23:23 +0000
-Message-ID: <16695.closed.1467631403@nixpkgs.nixlore.dev>
-In-Reply-To: <16695@nixpkgs.nixlore.dev>
-References: <16695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libyamlcpp: 0.5.1 -> 0.5.3
+Date: Mon, 04 Jul 2016 11:38:17 +0000
+Message-ID: <16698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16695
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16698
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16698
+base-commit: a3581f802e276da17ad1c9ee553beec56c89b05b
