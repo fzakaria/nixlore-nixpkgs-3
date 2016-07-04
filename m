@@ -1,46 +1,31 @@
-From: "Rahul Gopinath" <rahul@gopinath.org>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] unifont_upper: 8.0.01 -> 9.0.01
-Date: Mon, 04 Jul 2016 17:35:10 +0000
-Message-ID: <16708.patch.adad54cb9181@nixpkgs.nixlore.dev>
-In-Reply-To: <16708@nixpkgs.nixlore.dev>
-References: <16708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bdf2psf: 1.137 -> 1.146
+Date: Mon, 04 Jul 2016 17:39:02 +0000
+Message-ID: <16709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16708/commits/adad54cb918179b67756058c8b2661efc7c8b6f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16709
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/unifont_upper/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/data/fonts/unifont_upper/default.nix b/pkgs/data/fonts/unifont_upper/default.nix
-index 7dff5f82a6e5..27440a2a95da 100644
---- a/pkgs/data/fonts/unifont_upper/default.nix
-+++ b/pkgs/data/fonts/unifont_upper/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "unifont_upper-${version}";
--  version = "8.0.01";
-+  version = "9.0.01";
- 
-   ttf = fetchurl {
--    url = "http://unifoundry.com/pub/unifont-8.0.01/font-builds/${name}.ttf";
--    sha256 = "0ffqm85bk345pnql1x0rbg0z31472y844xibb27njjg4avb21lga";
-+    url = "http://unifoundry.com/pub/unifont-9.0.01/font-builds/${name}.ttf";
-+    sha256 = "06b7na4vb2fjn0zn14bmarzn6vb3ndkysixc89kmb2cc24kfpix1";
-   };
- 
-   phases = "installPhase";
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
- 
-     # Basically GPL2+ with font exception.
-     license = http://unifoundry.com/LICENSE.txt;
--    maintainers = [ maintainers.mathnerd314 ];
-+    maintainers = [ maintainers.mathnerd314 maintainers.vrthra ];
-     platforms = platforms.all;
-   };
- }
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16709
+base-commit: 89523c117b09eac8958db14ff68119dae17bf7b1
