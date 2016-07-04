@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: android-studio can't work with read-only sdk from nixstore
-Date: Mon, 04 Jul 2016 11:46:25 +0000
-Message-ID: <14903.c230272406@nixpkgs.nixlore.dev>
+Date: Mon, 04 Jul 2016 12:20:04 +0000
+Message-ID: <14903.c230277928@nixpkgs.nixlore.dev>
 In-Reply-To: <14903@nixpkgs.nixlore.dev>
 References: <14903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14903#issuecomment-230272406
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14903#issuecomment-230277928
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phunehehe somehow :)
+@jagajaga I hoped that somehow doesn't involve invoking `apt-get` :)
