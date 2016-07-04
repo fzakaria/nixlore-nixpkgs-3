@@ -1,15 +1,27 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libyamlcpp: 0.5.1 -> 0.5.3
-Date: Mon, 04 Jul 2016 11:38:20 +0000
-Message-ID: <16698.c230271086@nixpkgs.nixlore.dev>
-In-Reply-To: <16698@nixpkgs.nixlore.dev>
-References: <16698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] utox: 0.9.0 -> 0.9.4
+Date: Mon, 04 Jul 2016 11:41:07 +0000
+Message-ID: <16699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16698#issuecomment-230271086
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16699
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@womfoo, thanks for your PR! By analyzing the annotation information on this pull request, we identified @cpages and @wkennington to be potential reviewers
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16699
+base-commit: a3581f802e276da17ad1c9ee553beec56c89b05b
