@@ -1,38 +1,31 @@
-From: "Kranium Gikos Mendoza" <kranium@gikos.net>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] utox: 0.9.0 -> 0.9.4
-Date: Mon, 04 Jul 2016 11:41:08 +0000
-Message-ID: <16699.patch.a89eee9da84f@nixpkgs.nixlore.dev>
-In-Reply-To: <16699@nixpkgs.nixlore.dev>
-References: <16699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nox: update to 0.0.4
+Date: Mon, 04 Jul 2016 11:42:10 +0000
+Message-ID: <16700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16699/commits/a89eee9da84f7a5389d84a8193a0774591095fdc
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16700
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/utox/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/applications/networking/instant-messengers/utox/default.nix b/pkgs/applications/networking/instant-messengers/utox/default.nix
-index 8fd653534e2a..227198ccd6b7 100644
---- a/pkgs/applications/networking/instant-messengers/utox/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/utox/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "utox-${version}";
--  version = "0.9.0";
-+  version = "0.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "GrayHatter";
-     repo = "uTox";
-     rev = "v${version}";
--    sha256 = "12l2821m4r8p3vmsqhqhfj60yhkl4w4xfy73cvy73qqw6xf2yam1";
-+    sha256 = "0kcz8idjsf3vc94ccxqkwnqdj5q1m8c720nsvixk25klzws2cshv";
-   };
- 
-   buildInputs = [ pkgconfig libtoxcore-dev dbus libvpx libX11 openal freetype
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16700
+base-commit: a3581f802e276da17ad1c9ee553beec56c89b05b
