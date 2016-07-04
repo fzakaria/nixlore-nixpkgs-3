@@ -1,15 +1,31 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] biber: 2.4 -> 2.5
-Date: Mon, 04 Jul 2016 09:23:04 +0000
-Message-ID: <16692.c230245779@nixpkgs.nixlore.dev>
-In-Reply-To: <16692@nixpkgs.nixlore.dev>
-References: <16692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdbm: 1.11 -> 1.12
+Date: Mon, 04 Jul 2016 09:29:39 +0000
+Message-ID: <16693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16692#issuecomment-230245779
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16693
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vrthra, thanks for your PR! By analyzing the annotation information on this pull request, we identified @ttuegel, @abbradar and @Fuuzetsu to be potential reviewers
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16693
+base-commit: 5efa4f801dfe437fbf1564dda565ed4cb85b3c91
