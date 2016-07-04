@@ -1,15 +1,21 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] orbitron: init at 20110526
-Date: Mon, 04 Jul 2016 07:20:10 +0000
-Message-ID: <16684.c230222116@nixpkgs.nixlore.dev>
-In-Reply-To: <16684@nixpkgs.nixlore.dev>
-References: <16684@nixpkgs.nixlore.dev>
+Subject: Re: tmuxinator and bundler fail
+Date: Mon, 04 Jul 2016 07:42:24 +0000
+Message-ID: <16648.c230225812@nixpkgs.nixlore.dev>
+In-Reply-To: <16648@nixpkgs.nixlore.dev>
+References: <16648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16684#issuecomment-230222116
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16648#issuecomment-230225812
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @joachifm, thanks for the review. I made the suggested edits. And did the same to iosevka font, which I had used as a template (did so in a separate commit).
+This should have been fixed with the last update of tmuxinator (#15870) on the unstable channel.
+
+Could you try it with the following command and check if it works?
+
+```
+$ nix-shell -p tmuxinator -I nixpkgs=https://github.com/NixOS/nixpkgs-channels/archive/nixos-unstable.tar.gz --pure
+```
