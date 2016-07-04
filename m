@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-git: remove extraneous output from JSON
-Date: Mon, 04 Jul 2016 12:22:12 +0000
-Message-ID: <16701.c230278323@nixpkgs.nixlore.dev>
-In-Reply-To: <16701@nixpkgs.nixlore.dev>
-References: <16701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perf-tools: 20150723 -> 20160418
+Date: Mon, 04 Jul 2016 12:26:05 +0000
+Message-ID: <16697.merged.1467635165@nixpkgs.nixlore.dev>
+In-Reply-To: <16697@nixpkgs.nixlore.dev>
+References: <16697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16701#issuecomment-230278323
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16697
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the other hand, I doubt it was intentional to print the "pushd" directory in the first place. Maybe just redirect to /dev/null to restore previous behaviour?
+Merged into master as 03fcbf631740a5469df63076ef0a982057d679ef.
