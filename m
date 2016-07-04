@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Konqueror location bar does not work
-Date: Sun, 03 Jul 2016 12:36:53 +0000
-Message-ID: <9645.c230151355@nixpkgs.nixlore.dev>
-In-Reply-To: <9645@nixpkgs.nixlore.dev>
-References: <9645@nixpkgs.nixlore.dev>
+Subject: Re: First-class Nix knowledge of reproducible builds
+Date: Mon, 04 Jul 2016 08:30:07 +0000
+Message-ID: <9731.c230234647@nixpkgs.nixlore.dev>
+In-Reply-To: <9731@nixpkgs.nixlore.dev>
+References: <9731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9645#issuecomment-230151355
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9731#issuecomment-230234647
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce the problem with kde4 baseapps on master when I don't have kde4 enabled system-wide. In that case it's probably missing some KIO or other plugin, but I don't think we ever had that with kde4.
+is somebody working on this? how would one go to use `nix-build --check` with `diffoscope`? to compare the outputs?
