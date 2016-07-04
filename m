@@ -1,17 +1,15 @@
-From: "paspanag" <paspanag@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grub + efi broken
-Date: Mon, 04 Jul 2016 17:45:03 +0000
-Message-ID: <16374.c230333312@nixpkgs.nixlore.dev>
-In-Reply-To: <16374@nixpkgs.nixlore.dev>
-References: <16374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musl service pack
+Date: Mon, 04 Jul 2016 20:45:58 +0000
+Message-ID: <16217.c230352385@nixpkgs.nixlore.dev>
+In-Reply-To: <16217@nixpkgs.nixlore.dev>
+References: <16217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16374#issuecomment-230333312
-X-GitHub-Login: paspanag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16217#issuecomment-230352385
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cransom, Thanks!
-
-I used efibootmgr, I'll try to make a fix and do a pull request. Seems to be only one command is needed to do the transition from systemd-boot to grub.
+@dvc94ch: Sounds like a good idea to me.
