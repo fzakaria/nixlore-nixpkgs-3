@@ -1,60 +1,33 @@
-From: "Rahul Gopinath" <rahul@gopinath.org>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] xorriso: 1.4.2 -> 1.4.4
-Date: Mon, 04 Jul 2016 08:32:39 +0000
-Message-ID: <16691.patch.9ac9be9c336b@nixpkgs.nixlore.dev>
-In-Reply-To: <16691@nixpkgs.nixlore.dev>
-References: <16691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] biber: 2.4 -> 2.5
+Date: Mon, 04 Jul 2016 09:22:53 +0000
+Message-ID: <16692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16691/commits/9ac9be9c336b863a6015a12824d9d1ec78f3a149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16692
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/cd-dvd/xorriso/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/cd-dvd/xorriso/default.nix b/pkgs/tools/cd-dvd/xorriso/default.nix
-index 8dd4c709b016..730f8a90ce2d 100644
---- a/pkgs/tools/cd-dvd/xorriso/default.nix
-+++ b/pkgs/tools/cd-dvd/xorriso/default.nix
-@@ -1,11 +1,11 @@
- { fetchurl, stdenv, libcdio, zlib, bzip2, readline, acl, attr }:
- 
- stdenv.mkDerivation rec {
--  name = "xorriso-1.4.2";
-+  name = "xorriso-1.4.4";
- 
-   src = fetchurl {
-     url = "mirror://gnu/xorriso/${name}.tar.gz";
--    sha256 = "1cq4a0904lnz6nygbgarnlq49cz4qnfdyvz90s3nfk5as7gbwhr8";
-+    sha256 = "1izv8dvwacyh432vv1rm6lyjrq0v205kyakfra6iwa146c9m9fgr";
-   };
- 
-   doCheck = true;
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libcdio zlib bzip2 readline attr ]
-     ++ stdenv.lib.optional stdenv.isLinux acl;
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "ISO 9660 Rock Ridge file system manipulator";
- 
-     longDescription =
-@@ -26,11 +26,11 @@ stdenv.mkDerivation rec {
-          filesystems.
-       '';
- 
--    license = stdenv.lib.licenses.gpl3Plus;
-+    license = licenses.gpl3Plus;
- 
-     homepage = http://www.gnu.org/software/xorriso/;
- 
--    maintainers = [ ];
--    platforms = stdenv.lib.platforms.unix;
-+    maintainers = [ maintainers.vrthra ];
-+    platforms = platforms.unix;
-   };
- }
+Upgrade biber and its dependencies, and ensure that almost all tests pass.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16692
+base-commit: 566c990f3322929c779ce74329eb7fe2f93917d1
