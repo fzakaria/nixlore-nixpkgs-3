@@ -1,33 +1,15 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cherrytree: 0.35.9 -> 0.37.1
-Date: Tue, 05 Jul 2016 21:02:08 +0000
-Message-ID: <16737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cherrytree: 0.35.9 -> 0.37.1
+Date: Tue, 05 Jul 2016 21:02:09 +0000
+Message-ID: <16737.c230602142@nixpkgs.nixlore.dev>
+In-Reply-To: <16737@nixpkgs.nixlore.dev>
+References: <16737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16737
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16737#issuecomment-230602142
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update cherrytree to the last version
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16737
-base-commit: 2dd009ec97239fd3d5e34d2c1ed600dbebce2f4e
+@mimadrid, thanks for your PR! By analyzing the annotation information on this pull request, we identified @AndersonTorres and @arno01 to be potential reviewers
