@@ -1,17 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: update ipfs to latest 0.4.x
-Date: Tue, 05 Jul 2016 16:31:19 +0000
-Message-ID: <16705.c230530540@nixpkgs.nixlore.dev>
-In-Reply-To: <16705@nixpkgs.nixlore.dev>
-References: <16705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysstat: 11.0.7 -> 11.2.5
+Date: Tue, 05 Jul 2016 17:53:58 +0000
+Message-ID: <16622.merged.1467741238@nixpkgs.nixlore.dev>
+In-Reply-To: <16622@nixpkgs.nixlore.dev>
+References: <16622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16705#issuecomment-230530540
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16622
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The last bit would be to create a fetcher for those.
-
-@zimbatm something like replace `curl` with https://github.com/ipfs/ipget in fetchurl?
+Merged into master as 2dd009ec97239fd3d5e34d2c1ed600dbebce2f4e.
