@@ -1,32 +1,19 @@
-From: "Eric Sagnes" <eric.sagnes@gmail.com>
+From: "ixmatus" <ixmatus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fontconfig-ultimate: fix wqy-zenhei-sharp priority
-Date: Tue, 05 Jul 2016 15:13:57 +0000
-Message-ID: <16730.patch.1723c011d1c9@nixpkgs.nixlore.dev>
-In-Reply-To: <16730@nixpkgs.nixlore.dev>
-References: <16730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/78] Adding setcap-wrapper functionality to Nix
+Date: Tue, 05 Jul 2016 15:24:37 +0000
+Message-ID: <16654.c230511491@nixpkgs.nixlore.dev>
+In-Reply-To: <16654@nixpkgs.nixlore.dev>
+References: <16654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16730/commits/1723c011d1c92804a27724230905ad90949247d7
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#issuecomment-230511491
+X-GitHub-Login: ixmatus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/fontconfig-ultimate/confd.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@edolstra that's a great idea. It was separated originally simply because we needed the feature and just wanted to inject it into our modules tree but now that you're saying this I definitely agree it should be unified.
 
-diff --git a/pkgs/development/libraries/fontconfig-ultimate/confd.nix b/pkgs/development/libraries/fontconfig-ultimate/confd.nix
-index 160fef5f07e5..31679aa08064 100644
---- a/pkgs/development/libraries/fontconfig-ultimate/confd.nix
-+++ b/pkgs/development/libraries/fontconfig-ultimate/confd.nix
-@@ -32,6 +32,9 @@ stdenv.mkDerivation {
- 
-     cp fontconfig_patches/fonts-settings/*.conf $out/etc/fonts/conf.d
- 
-+    # fix font priority issue https://github.com/bohoomil/fontconfig-ultimate/issues/173
-+    mv $out/etc/fonts/conf.d/{43,60}-wqy-zenhei-sharp.conf
-+
-     mkdir -p $out/etc/fonts/presets/{combi,free,ms}
-     cp fontconfig_patches/combi/*.conf $out/etc/fonts/presets/combi
-     cp fontconfig_patches/free/*.conf $out/etc/fonts/presets/free
+Additionally, we made significant improvements to the C wrapper program that the setuid C wrapper program should benefit from so I think it's very reasonable to merge these two features together.
+
+@edolstra would you like me to begin making those changes in this PR? Or close this one and open a new PR with the two features merged? I could also do them in a separate branch and open a PR _to this branch_ so we can review the changes required to merge to the features, then once approved approve this PR.
