@@ -1,34 +1,33 @@
-From: "dimatomp" <dimatomp@users.noreply.github.com>
+From: "HappyEnt" <HappyEnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: No way to install OpenJFX (JavaFX for OpenJDK) and use it for development
-Date: Tue, 05 Jul 2016 12:43:59 +0000
-Message-ID: <16727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mop: init at 0.2.0
+Date: Tue, 05 Jul 2016 12:45:12 +0000
+Message-ID: <16728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16727
-X-GitHub-Login: dimatomp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16728
+X-GitHub-Login: HappyEnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Subj. Currently there is no way to install it via `nix-env` (or I have not found it)
-### Steps to reproduce
-1. `nix-env -i openjdk idea-community`
-2. Run `idea-community`, open a JavaFX project
-3. Set project SDK path to `~/.nix-profile/lib/openjdk`
-4. Observe that idea fails to build the project or highlight javafx code
-## Technical details
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-
-16.03.973.8bf31d7 (Emu)
-- Nix version: (run `nix-env --version`)
-
-nix-env (Nix) 1.11.2
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-
-nixos-16.03: 16.03.973.8bf31d7
-nixos-unstable: 16.09pre85639.453086a
+Added new go-Package mop
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16727
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16728
+base-commit: 0efd18746abd338d670ab82fa0d9e5411fd53329
