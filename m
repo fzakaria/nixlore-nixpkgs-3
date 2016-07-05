@@ -1,15 +1,31 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dejagnu: 1.5.3 -> 1.6
-Date: Tue, 05 Jul 2016 00:45:14 +0000
-Message-ID: <16687.merged.1467679514@nixpkgs.nixlore.dev>
-In-Reply-To: <16687@nixpkgs.nixlore.dev>
-References: <16687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnurl: 7.35 -> 7.48
+Date: Tue, 05 Jul 2016 00:52:20 +0000
+Message-ID: <16715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16687
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16715
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6a641eb07b77778fe780ce465d0e3461420c0a5.
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16715
+base-commit: c6a641eb07b77778fe780ce465d0e3461420c0a5
