@@ -1,15 +1,35 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guake: add gconf to propagatedUserEnvPkgs
-Date: Tue, 05 Jul 2016 22:16:12 +0000
-Message-ID: <16670.merged.1467756972@nixpkgs.nixlore.dev>
-In-Reply-To: <16670@nixpkgs.nixlore.dev>
-References: <16670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zandronum: fix build
+Date: Tue, 05 Jul 2016 22:20:05 +0000
+Message-ID: <16739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16670
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16739
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 570da9662bb451b91df4d464f560c18f127c5fac.
+###### Motivation for this change
+
+Fixes #15994 by changing `restrict` variable
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Fixes #15994
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16739
+base-commit: 6d16ececdd4c59437c7a6db7ab1cb030e24d627e
