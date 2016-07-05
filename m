@@ -1,31 +1,15 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coreutils: use symlinks instead of shell wrapper
-Date: Tue, 05 Jul 2016 19:02:57 +0000
-Message-ID: <16733.patch.851ddedddea9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: don't use shell wrapper for env binary, this breaks shebangs
+Date: Tue, 05 Jul 2016 19:02:58 +0000
+Message-ID: <16733.c230571478@nixpkgs.nixlore.dev>
 In-Reply-To: <16733@nixpkgs.nixlore.dev>
 References: <16733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16733/commits/851ddedddea94bcebf37f872b8dca6b42ea43fd6
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16733#issuecomment-230571478
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/coreutils/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index 4ed43a189882..ea9ee271ebfd 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -3,7 +3,7 @@
- , selinuxSupport? false, libselinux ? null, libsepol ? null
- , autoconf, automake114x, texinfo
- , withPrefix ? false
--, singleBinary ? true # you can also pass "symlinks", for example
-+, singleBinary ? "symlinks" # you can also pass "shebangs" or false
- }:
- 
- assert aclSupport -> acl != null;
+@LnL7, thanks for your PR! By analyzing the annotation information on this pull request, we identified @vcunat, @wmertens and @viric to be potential reviewers
