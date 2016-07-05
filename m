@@ -1,32 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/pulseaudio: tcp streaming & zeroconf
-Date: Tue, 05 Jul 2016 18:28:46 +0000
-Message-ID: <16713.c230562059@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jul 2016 18:35:38 +0000
+Message-ID: <16713.c230563981@nixpkgs.nixlore.dev>
 In-Reply-To: <16713@nixpkgs.nixlore.dev>
 References: <16713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16713#issuecomment-230562059
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16713#issuecomment-230563981
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch: Is it stable for you? At one point I saw pulseaudio network sources/sinks in pavucontrol, but now they don't appear anymore. "avahi-browse -at" shows the services all the time though (good). When the network sinks/sources were available in pavucontrol, I still couldn't use them (i.e. to output sound).
+> At one point I saw pulseaudio network sources/sinks in pavucontrol, but now they don't appear anymore. "avahi-browse -at" shows the services all the time though (good). When the network sinks/sources were available in pavucontrol, I still couldn't use them (i.e. to output sound).
 
-It seems you've followed https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/Network/ by the book, so I don't understand what's wrong.
-
-Disclaimer: I haven't used this feature before (in any distro).
-
-I have two PCs on my network, rebuilt on this PR (on top of 0efd18746abd338d670ab82fa0d9e5411fd53329) with this config:
-
-```
-  hardware.pulseaudio = {
-    enable = true;
-    package = pkgs.pulseaudioFull;
-    zeroconf.discovery.enable = true;
-    zeroconf.publish.enable = true;
-    tcp.enable = true;
-    tcp.anonymousClients.allowAll = true;
-  };
-```
+Had the same thing yesterday, after a reboot it was working again. It’s probably an upstream bug; maybe it’s only a transient error when switching between systems. Sadly, the pulseaudio activation model is dubious at best, who knows what can go wrong when switching the implementation.
