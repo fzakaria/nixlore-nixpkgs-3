@@ -1,39 +1,33 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/pulseaudio: increase service restart time
-Date: Tue, 05 Jul 2016 00:08:23 +0000
-Message-ID: <16713.patch.8a6047a525e2@nixpkgs.nixlore.dev>
-In-Reply-To: <16713@nixpkgs.nixlore.dev>
-References: <16713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnunet: Fix build
+Date: Tue, 05 Jul 2016 00:12:18 +0000
+Message-ID: <16714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16713/commits/8a6047a525e206f07859666c21d4cc6a168c1481
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16714
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pulseaudio doesn’t like being restarted too quickly.
----
- nixos/modules/config/pulseaudio.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/config/pulseaudio.nix b/nixos/modules/config/pulseaudio.nix
-index 2939e67566c8..71ac3f9a72c4 100644
---- a/nixos/modules/config/pulseaudio.nix
-+++ b/nixos/modules/config/pulseaudio.nix
-@@ -237,6 +237,7 @@ in {
-             Type = "notify";
-             ExecStart = binaryNoDaemon;
-             Restart = "on-failure";
-+            RestartSec = "500ms";
-           };
-           environment = { DISPLAY = ":${toString config.services.xserver.display}"; };
-           restartIfChanged = true;
-@@ -276,6 +277,7 @@ in {
-           Type = "notify";
-           ExecStart = "${binaryNoDaemon} --log-level=${cfg.daemon.logLevel} --system -n --file=${myConfigFile}";
-           Restart = "on-failure";
-+          RestartSec = "500ms";
-         };
-       };
-     })
+Fixes #14969, caused due to a missing zlib env
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16714
+base-commit: 3f5d7c7e04aba62c14e78133465814925ba4883f
