@@ -1,67 +1,66 @@
 From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] totem: Add python3 dependencies for plugins
-Date: Wed, 06 Jul 2016 08:12:07 +0000
-Message-ID: <16747.patch.1ef27666233a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] grilo: 0.3.0 -> 0.3.1
+Date: Wed, 06 Jul 2016 08:12:08 +0000
+Message-ID: <16747.patch.a6be3de87245@nixpkgs.nixlore.dev>
 In-Reply-To: <16747@nixpkgs.nixlore.dev>
 References: <16747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16747/commits/1ef27666233ab90352a2a334efaea9e5c734b892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16747/commits/a6be3de87245b28213ace6f4288aa11e090e927e
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/3.20/core/totem/default.nix       | 29 +++++++++----------
- 1 file changed, 14 insertions(+), 15 deletions(-)
+ pkgs/desktops/gnome-3/3.20/core/grilo/default.nix   | 12 +++++++-----
+ pkgs/desktops/gnome-3/3.20/core/grilo/setup-hook.sh |  4 ++--
+ 2 files changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.20/core/totem/default.nix b/pkgs/desktops/gnome-3/3.20/core/totem/default.nix
-index eb490ad35d08..194b4aca4383 100644
---- a/pkgs/desktops/gnome-3/3.20/core/totem/default.nix
-+++ b/pkgs/desktops/gnome-3/3.20/core/totem/default.nix
-@@ -1,8 +1,8 @@
- { stdenv, intltool, fetchurl, gst_all_1
--, clutter_gtk, clutter-gst, pygobject3, shared_mime_info
--, pkgconfig, gtk3, glib
--, bash, makeWrapper, itstool, libxml2, dbus_glib
--, gnome3, librsvg, gdk_pixbuf, file }:
-+, clutter_gtk, clutter-gst, python3Packages, shared_mime_info
-+, pkgconfig, gtk3, glib, gobjectIntrospection
-+, bash, wrapGAppsHook, itstool, libxml2, dbus_glib
-+, gnome3, librsvg, gdk_pixbuf, file, tracker, nautilus }:
+diff --git a/pkgs/desktops/gnome-3/3.20/core/grilo/default.nix b/pkgs/desktops/gnome-3/3.20/core/grilo/default.nix
+index e178985c1785..0bae28387bb1 100644
+--- a/pkgs/desktops/gnome-3/3.20/core/grilo/default.nix
++++ b/pkgs/desktops/gnome-3/3.20/core/grilo/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, pkgconfig, file, intltool, glib
+-, libxml2, gnome3, gobjectIntrospection, libsoup }:
++, libxml2, gnome3, gobjectIntrospection, libsoup, python3Packages }:
  
  stdenv.mkDerivation rec {
-   inherit (import ./src.nix fetchurl) name src;
-@@ -18,21 +18,20 @@ stdenv.mkDerivation rec {
-   buildInputs = [ pkgconfig gtk3 glib intltool itstool libxml2 gnome3.grilo
-                   clutter_gtk clutter-gst gnome3.totem-pl-parser gnome3.grilo-plugins
-                   gst_all_1.gstreamer gst_all_1.gst-plugins-base
--                  gst_all_1.gst-plugins-good gst_all_1.gst-plugins-bad
--                  gnome3.libpeas pygobject3 shared_mime_info dbus_glib
-+                  gst_all_1.gst-plugins-good gst_all_1.gst-plugins-bad gst_all_1.gst-plugins-ugly gst_all_1.gst-libav
-+                  gnome3.libpeas shared_mime_info dbus_glib
-                   gdk_pixbuf gnome3.defaultIconTheme librsvg gnome3.gnome_desktop
--                  gnome3.gsettings_desktop_schemas makeWrapper file ];
-+                  gnome3.gsettings_desktop_schemas wrapGAppsHook file tracker nautilus ];
+-  major = "0.3";
+-  minor = "0";
++  major = "0.3"; # if you change this, also change ./setup-hook.sh
++  minor = "1";
+   name = "grilo-${major}.${minor}";
  
--  preFixup = ''
--    wrapProgram "$out/bin/totem" \
--      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
--      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0" \
--      --prefix GRL_PLUGIN_PATH : "${gnome3.grilo-plugins}/lib/grilo-0.2" \
--      --prefix XDG_DATA_DIRS : "${gnome3.gnome_themes_standard}/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
-+  patches = [ ./x86.patch ];
+   src = fetchurl {
+     url = "mirror://gnome/sources/grilo/${major}/${name}.tar.xz";
+-    sha256 = "0q5wcvnckpfks48hy0gvlfdmvqm67vnblm3912rssmkgc1ysil8z";
++    sha256 = "0k6d8drgh7inbpxqfa9m9dm4vrhfb9ifi5b88fn8q2ljqwfwdggb";
+   };
  
--  '';
-+  propagatedBuildInputs = [ gobjectIntrospection python3Packages.pylint python3Packages.pygobject ];
+   setupHook = ./setup-hook.sh;
+@@ -23,7 +23,9 @@ stdenv.mkDerivation rec {
+   '';
  
--  patches = [ ./x86.patch ];
-+  configureFlags = [ "--with-nautilusdir=$(out)/lib/nautilus/extensions-3.0" ];
+   buildInputs = [ pkgconfig file intltool glib libxml2 libsoup
+-                  gnome3.totem-pl-parser gobjectIntrospection ];
++                  gnome3.totem-pl-parser ];
 +
-+  GI_TYPELIB_PATH = "$out/lib/girepository-1.0";
-+
-+  wrapPrefixVariables = [ "PYTHONPATH" ];
++  propagatedBuildInputs = [ python3Packages.pygobject3 gobjectIntrospection ];
  
    meta = with stdenv.lib; {
-     homepage = https://wiki.gnome.org/Apps/Videos;
+     homepage = https://wiki.gnome.org/action/show/Projects/Grilo;
+diff --git a/pkgs/desktops/gnome-3/3.20/core/grilo/setup-hook.sh b/pkgs/desktops/gnome-3/3.20/core/grilo/setup-hook.sh
+index bc93dddec386..3291e38addb8 100644
+--- a/pkgs/desktops/gnome-3/3.20/core/grilo/setup-hook.sh
++++ b/pkgs/desktops/gnome-3/3.20/core/grilo/setup-hook.sh
+@@ -1,6 +1,6 @@
+ make_grilo_find_plugins() {
+-    if [ -d "$1"/lib/grilo-0.2 ]; then
+-        addToSearchPath GRL_PLUGIN_PATH "$1/lib/grilo-0.2"
++    if [ -d "$1"/lib/grilo-0.3 ]; then
++        addToSearchPath GRL_PLUGIN_PATH "$1/lib/grilo-0.3"
+     fi
+ }
+ 
