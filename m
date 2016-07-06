@@ -1,296 +1,497 @@
 From: "Artyom Shalkhakov" <artyom.shalkhakov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/23] gnustep: remove gnustep-startup
-Date: Wed, 06 Jul 2016 20:13:57 +0000
-Message-ID: <16762.patch.5db3f3ee6142@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/23] gnustep: cleanup
+Date: Wed, 06 Jul 2016 20:13:58 +0000
+Message-ID: <16762.patch.d39e5372dcae@nixpkgs.nixlore.dev>
 In-Reply-To: <16762@nixpkgs.nixlore.dev>
 References: <16762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16762/commits/5db3f3ee61428047dfe4cc2365814124af8dc52c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16762/commits/d39e5372dcaedd415f243b85adf5176a5c5511be
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing gnustep-startup (not needed anymore). Adding Gorm and
-ProjectCenter applications (these mostly work, provided the environment
-is set up manually).
----
- pkgs/applications/editors/gorm/default.nix    | 53 +++++++++--
- .../editors/projectcenter/default.nix         | 55 ++++++++++--
- .../projectcenter/fixup-preamble.patch        | 14 +++
- .../libraries/gnustep-startup/default.nix     | 89 -------------------
- pkgs/top-level/all-packages.nix               |  4 -
- 5 files changed, 108 insertions(+), 107 deletions(-)
- create mode 100644 pkgs/applications/editors/projectcenter/fixup-preamble.patch
- delete mode 100644 pkgs/development/libraries/gnustep-startup/default.nix
+Cleaning up. Adding GNUstep package builder for abstracting out GNUstep
+compilation specifics (with thanks to GitHub user lethalman).
 
-diff --git a/pkgs/applications/editors/gorm/default.nix b/pkgs/applications/editors/gorm/default.nix
-index ccd038534a78..fd0b88322cdb 100644
---- a/pkgs/applications/editors/gorm/default.nix
-+++ b/pkgs/applications/editors/gorm/default.nix
-@@ -1,5 +1,6 @@
--{ stdenv, fetchurl, gnustep_startup }:
--
-+{ buildEnv
-+, stdenv, fetchurl, gnustep_base, gnustep_make, gnustep_back, gnustep_gui
-+}:
+The rules for using build_gnustep_package are as simple: any
+GNUstep-based package that the package being compiled depends upon are
+to be put in [deps] (this is used for setting up a buildEnv), while
+other dependencies are put into [buildInputs] as usual.
+---
+ .../libraries/gnustep-back/default.nix        |  53 +-------
+ .../libraries/gnustep-base/default.nix        |  36 +----
+ .../libraries/gnustep-gui/default.nix         |  56 +-------
+ .../build-managers/gnustep-make/GNUstep.conf  | 126 ++++++++++++++++++
+ .../gnustep-make/build-gnustep-package.nix    |  44 ++++++
+ .../build-managers/gnustep-make/default.nix   |   5 +-
+ pkgs/top-level/all-packages.nix               |   8 +-
+ 7 files changed, 195 insertions(+), 133 deletions(-)
+ create mode 100644 pkgs/development/tools/build-managers/gnustep-make/GNUstep.conf
+ create mode 100644 pkgs/development/tools/build-managers/gnustep-make/build-gnustep-package.nix
+
+diff --git a/pkgs/development/libraries/gnustep-back/default.nix b/pkgs/development/libraries/gnustep-back/default.nix
+index e6691c8709d3..b19beb9d6901 100644
+--- a/pkgs/development/libraries/gnustep-back/default.nix
++++ b/pkgs/development/libraries/gnustep-back/default.nix
+@@ -3,6 +3,7 @@
+ , clang
+ , fetchurl
+ , gnustep_base, gnustep_make, gnustep_gui
++, gnustep_builder
+ , xlibs
+ , x11
+ , freetype
+@@ -12,58 +13,14 @@
  let
-   version = "1.2.18";
+   version = "0.24.0";
  in
-@@ -10,11 +11,49 @@ stdenv.mkDerivation rec {
-     url = "ftp://ftp.gnustep.org/pub/gnustep/dev-apps/gorm-${version}.tar.gz";
-     sha256 = "1vpzvmsnynlq5dv6rw9vbk1zzsim6z7b2kprrlm8dknyq0r1sdrq";
-   };
--
--  buildInputs = [ gnustep_startup ];
--  buildPhase = ''
--    . ${gnustep_startup}/System/Library/Makefiles/GNUstep.sh
--    make
-+  GNUSTEP_env = buildEnv {
-+    name = "gnustep-gorm-env";
-+    paths = [ gnustep_make gnustep_back gnustep_base gnustep_gui ];
-+    pathsToLink = [ "/bin" "/sbin" "/include" "/lib" "/share" ];
-+  };
-+  GNUSTEP_MAKEFILES = "${GNUSTEP_env}/share/GNUstep/Makefiles";
-+  GNUSTEP_INSTALLATION_DOMAIN = "SYSTEM";
-+  ADDITIONAL_CPPFLAGS = "-DGNUSTEP";
-+  
-+  buildInputs = [ gnustep_base gnustep_back gnustep_make gnustep_gui ];
-+  dontBuild = true;
-+  installPhase = ''
-+    export ADDITIONAL_INCLUDE_DIRS=${GNUSTEP_env}/include
-+    make \
-+      GNUSTEP_SYSTEM_APPS=$GNUSTEP_env/lib/GNUstep/Applications \
-+      GNUSTEP_SYSTEM_ADMIN_APPS=$GNUSTEP_env/lib/GNUstep/Applications \
-+      GNUSTEP_SYSTEM_WEB_APPS=$GNUSTEP_env/lib/GNUstep/WebApplications \
-+      GNUSTEP_SYSTEM_TOOLS=$GNUSTEP_env/bin \
-+      GNUSTEP_SYSTEM_ADMIN_TOOLS=$GNUSTEP_env/sbin \
-+      GNUSTEP_SYSTEM_LIBRARY=$GNUSTEP_env/lib/GNUstep \
-+      GNUSTEP_SYSTEM_HEADERS=$GNUSTEP_env/include \
-+      GNUSTEP_SYSTEM_LIBRARIES=$GNUSTEP_env/lib \
-+      GNUSTEP_SYSTEM_DOC=$GNUSTEP_env/share/GNUstep/Documentation \
-+      GNUSTEP_SYSTEM_DOC_MAN=$GNUSTEP_env/share/man \
-+      GNUSTEP_SYSTEM_DOC_INFO=$GNUSTEP_env/share/info \
-+      GNUSTEP_SYSTEM_LIBRARIES=$GNUSTEP_env/lib \
-+      messages=yes
-+    make install \
-+      GNUSTEP_INSTALLATION_DOMAIN=SYSTEM \
-+      GNUSTEP_SYSTEM_APPS=$out/lib/GNUstep/Applications \
-+      GNUSTEP_SYSTEM_ADMIN_APPS=$out/lib/GNUstep/Applications \
-+      GNUSTEP_SYSTEM_WEB_APPS=$out/lib/GNUstep/WebApplications \
-+      GNUSTEP_SYSTEM_TOOLS=$out/bin \
-+      GNUSTEP_SYSTEM_ADMIN_TOOLS=$out/sbin \
-+      GNUSTEP_SYSTEM_LIBRARY=$out/lib/GNUstep \
-+      GNUSTEP_SYSTEM_HEADERS=$out/include \
-+      GNUSTEP_SYSTEM_LIBRARIES=$out/lib \
-+      GNUSTEP_SYSTEM_DOC=$out/share/GNUstep/Documentation \
-+      GNUSTEP_SYSTEM_DOC_MAN=$out/share/man \
-+      GNUSTEP_SYSTEM_DOC_INFO=$out/share/info \
-+      GNUSTEP_SYSTEM_LIBRARIES=$out/lib \
-+      GNUSTEP_HEADERS=$out/include \
-+      DESTDIR_GNUSTEP_MAKEFILES=$out/share/GNUstep/Makefiles
-   '';
- 
-   meta = {
-diff --git a/pkgs/applications/editors/projectcenter/default.nix b/pkgs/applications/editors/projectcenter/default.nix
-index 2b403dffc705..56c4a0535c2b 100644
---- a/pkgs/applications/editors/projectcenter/default.nix
-+++ b/pkgs/applications/editors/projectcenter/default.nix
-@@ -1,5 +1,7 @@
--{ stdenv, fetchurl, gnustep_startup }:
--
-+{ buildEnv
-+, stdenv, fetchurl
-+, gnustep_base, gnustep_make, gnustep_back, gnustep_gui
-+}:
- let
-   version = "0.6.2";
- in
-@@ -9,12 +11,51 @@ stdenv.mkDerivation rec {
-     url = "ftp://ftp.gnustep.org/pub/gnustep/dev-apps/ProjectCenter-${version}.tar.gz";
-     sha256 = "0wwlbpqf541apw192jb633d634zkpjhcrrkd1j80y9hihphll465";
-   };
--  
--  buildInputs = [ gnustep_startup ];
- 
--  buildPhase = ''
--    . $gnustep_startup/GNUstep/System/Library/Makefiles/GNUstep.sh
--    make
-+  GNUSTEP_env = buildEnv {
-+    name = "gnustep-projectcenter-env";
-+    paths = [ gnustep_make gnustep_back gnustep_base gnustep_gui ];
-+    pathsToLink = [ "/bin" "/sbin" "/include" "/lib" "/share" ];
-+  };
-+  GNUSTEP_MAKEFILES = "${GNUSTEP_env}/share/GNUstep/Makefiles";
-+  GNUSTEP_INSTALLATION_DOMAIN = "SYSTEM";
-+  ADDITIONAL_CPPFLAGS = "-DGNUSTEP";
-+
-+  patches = [ ./fixup-preamble.patch ];
-+  buildInputs = [ gnustep_base gnustep_back gnustep_make gnustep_gui ];
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    export ADDITIONAL_INCLUDE_DIRS=${GNUSTEP_env}/include
-+    make \
-+      GNUSTEP_SYSTEM_APPS=$GNUSTEP_env/lib/GNUstep/Applications \
-+      GNUSTEP_SYSTEM_ADMIN_APPS=$GNUSTEP_env/lib/GNUstep/Applications \
-+      GNUSTEP_SYSTEM_WEB_APPS=$GNUSTEP_env/lib/GNUstep/WebApplications \
-+      GNUSTEP_SYSTEM_TOOLS=$GNUSTEP_env/bin \
-+      GNUSTEP_SYSTEM_ADMIN_TOOLS=$GNUSTEP_env/sbin \
-+      GNUSTEP_SYSTEM_LIBRARY=$GNUSTEP_env/lib/GNUstep \
-+      GNUSTEP_SYSTEM_HEADERS=$GNUSTEP_env/include \
-+      GNUSTEP_SYSTEM_LIBRARIES=$GNUSTEP_env/lib \
-+      GNUSTEP_SYSTEM_DOC=$GNUSTEP_env/share/GNUstep/Documentation \
-+      GNUSTEP_SYSTEM_DOC_MAN=$GNUSTEP_env/share/man \
-+      GNUSTEP_SYSTEM_DOC_INFO=$GNUSTEP_env/share/info \
-+      GNUSTEP_SYSTEM_LIBRARIES=$GNUSTEP_env/lib \
-+      messages=yes
-+    make install \
-+      GNUSTEP_INSTALLATION_DOMAIN=SYSTEM \
-+      GNUSTEP_SYSTEM_APPS=$out/lib/GNUstep/Applications \
-+      GNUSTEP_SYSTEM_ADMIN_APPS=$out/lib/GNUstep/Applications \
-+      GNUSTEP_SYSTEM_WEB_APPS=$out/lib/GNUstep/WebApplications \
-+      GNUSTEP_SYSTEM_TOOLS=$out/bin \
-+      GNUSTEP_SYSTEM_ADMIN_TOOLS=$out/sbin \
-+      GNUSTEP_SYSTEM_LIBRARY=$out/lib/GNUstep \
-+      GNUSTEP_SYSTEM_HEADERS=$out/include \
-+      GNUSTEP_SYSTEM_LIBRARIES=$out/lib \
-+      GNUSTEP_SYSTEM_DOC=$out/share/GNUstep/Documentation \
-+      GNUSTEP_SYSTEM_DOC_MAN=$out/share/man \
-+      GNUSTEP_SYSTEM_DOC_INFO=$out/share/info \
-+      GNUSTEP_SYSTEM_LIBRARIES=$out/lib \
-+      GNUSTEP_HEADERS=$out/include
-   '';
-   
-   meta = {
-diff --git a/pkgs/applications/editors/projectcenter/fixup-preamble.patch b/pkgs/applications/editors/projectcenter/fixup-preamble.patch
-new file mode 100644
-index 000000000000..3fe19a6a58b9
---- /dev/null
-+++ b/pkgs/applications/editors/projectcenter/fixup-preamble.patch
-@@ -0,0 +1,14 @@
-+diff -c ProjectCenter-0.6.2/GNUmakefile.preamble ProjectCenter-0.6.2.patched/GNUmakefile.preamble
-+--- ProjectCenter-0.6.2/GNUmakefile.preamble	2010-08-08 03:56:04.000000000 +0600
-++++ artyom/ProjectCenter-0.6.2.patched/GNUmakefile.preamble	2014-12-01 20:08:31.000000000 +0600
-+@@ -39,7 +39,7 @@
-+ ADDITIONAL_INCLUDE_DIRS += -I./ -I./Headers
-+ 
-+ # Additional LDFLAGS to pass to the linker
-+-ADDITIONAL_LDFLAGS += 
-++ADDITIONAL_LDFLAGS += -lgnustep-base -lgnustep-gui
-+ 
-+ # Additional library directories the linker should search
-+ ADDITIONAL_LIB_DIRS += -L./Framework/ProjectCenter.framework/$(GNUSTEP_TARGET_LDIR)
-+
-+Diff finished.  Mon Dec  1 20:08:50 2014
-diff --git a/pkgs/development/libraries/gnustep-startup/default.nix b/pkgs/development/libraries/gnustep-startup/default.nix
-deleted file mode 100644
-index d45fa8fda9b4..000000000000
---- a/pkgs/development/libraries/gnustep-startup/default.nix
-+++ /dev/null
-@@ -1,89 +0,0 @@
--{ stdenv, fetchurl, pkgconfig
--, aspell
--, cups
--, audiofile, portaudio
--, clang, libobjc2
--, gmp
--, libjpeg, libtiff, libpng, giflib, libungif
--, libxml2, libxslt, libiconv
--, libffi
--, gnutls, libgcrypt
--, icu
--, xlibs, x11
--, freetype
--, which
--}:
--
--let
--  version = "0.32.0";
--in
 -stdenv.mkDerivation rec {
--  name = "gnustep-core-${version}";
--
--  src = fetchurl {
--    url = "ftp://ftp.gnustep.org/pub/gnustep/core/gnustep-startup-${version}.tar.gz";
--    sha256 = "1f24lggaind43jhp6gy5zspljbha5l2gnys1ddxjdxkiwqfkznc6";
++gnustep_builder.mkDerivation rec {
+   name = "gnustep-back-${version}";
+   src = fetchurl {
+     url = "ftp://ftp.gnustep.org/pub/gnustep/core/gnustep-back-0.24.0.tar.gz";
+     sha256 = "0qixbilkkrqxrhhj9hnp7ygd5gs23b3qbbgk3gaxj73d0xqfvhjz";
+   };
+-  buildInputs = [ cairo clang freetype gnustep_base gnustep_make gnustep_gui pkgconfig x11 ];
+-  propagatedBuildInputs = [ ];
+-  GNUSTEP_env = buildEnv {
+-    name = "gnustep-back-env";
+-    paths = [ gnustep_make gnustep_base gnustep_gui ];
+-    pathsToLink = [ "/bin" "/sbin" "/include" "/lib" "/share" ];
 -  };
--
--  buildInputs = [ clang libobjc2 cups audiofile portaudio aspell libjpeg libtiff libpng giflib libungif libxml2 libxslt libiconv gnutls libgcrypt icu pkgconfig x11 libffi freetype which ];
--  # TODO: libobjc2 is a propagated (compile-time/runtime) dependency
--  propagatedBuildInputs = [ libobjc2 cups audiofile portaudio aspell libjpeg libtiff libpng giflib libungif libxml2 libxslt libgcrypt icu gmp libiconv gnutls icu libffi ];
--
--  buildPhase = ''
--    ./InstallGNUstep --batch --prefix=$out
--  '';
--
--  # TODO: add:
--  # . $out/System/Library/Makefiles/GNUstep.sh
--  # to bashrc prior to building any GNUstep package
--  # TODO: need a development environment for GNUstep packages
--  # - it would set various settings appropriately
--  # - similarly to what Python is doing
--  #   ~/proj/nix/nixpkgs/pkgs/top-level/python-packages.nix: wrapPython?
--  #   - buildPythonPackage: ~/proj/nix/nixpkgs/pkgs/development/python-modules/generic/default.nix
--  #
--  # TODO: could simply make the installPhase = "";
+-  GNUSTEP_MAKEFILES = "${GNUSTEP_env}/share/GNUstep/Makefiles";
+-  GNUSTEP_INSTALLATION_DOMAIN = "SYSTEM";
+-  ADDITIONAL_CPPFLAGS = "-DGNUSTEP";
+-  patches = [ ./fixup-tools.patch ];
+-  dontBuild = true;
 -  installPhase = ''
--    echo Do not forget to source $out/System/Library/Makefiles/GNUstep.sh!
+-    export ADDITIONAL_INCLUDE_DIRS=${GNUSTEP_env}/include
+-    ./configure
+-    make \
+-      GNUSTEP_SYSTEM_APPS=$GNUSTEP_env/lib/GNUstep/Applications \
+-      GNUSTEP_SYSTEM_ADMIN_APPS=$GNUSTEP_env/lib/GNUstep/Applications \
+-      GNUSTEP_SYSTEM_WEB_APPS=$GNUSTEP_env/lib/GNUstep/WebApplications \
+-      GNUSTEP_SYSTEM_TOOLS=$GNUSTEP_env/bin \
+-      GNUSTEP_SYSTEM_ADMIN_TOOLS=$GNUSTEP_env/sbin \
+-      GNUSTEP_SYSTEM_LIBRARY=$GNUSTEP_env/lib/GNUstep \
+-      GNUSTEP_SYSTEM_HEADERS=$GNUSTEP_env/include \
+-      GNUSTEP_SYSTEM_LIBRARIES=$GNUSTEP_env/lib \
+-      GNUSTEP_SYSTEM_DOC=$GNUSTEP_env/share/GNUstep/Documentation \
+-      GNUSTEP_SYSTEM_DOC_MAN=$GNUSTEP_env/share/man \
+-      GNUSTEP_SYSTEM_DOC_INFO=$GNUSTEP_env/share/info \
+-      GNUSTEP_SYSTEM_LIBRARIES=$GNUSTEP_env/lib \
+-      messages=yes
+-    make install \
+-      GNUSTEP_INSTALLATION_DOMAIN=SYSTEM \
+-      GNUSTEP_SYSTEM_APPS=$out/lib/GNUstep/Applications \
+-      GNUSTEP_SYSTEM_ADMIN_APPS=$out/lib/GNUstep/Applications \
+-      GNUSTEP_SYSTEM_WEB_APPS=$out/lib/GNUstep/WebApplications \
+-      GNUSTEP_SYSTEM_TOOLS=$out/bin \
+-      GNUSTEP_SYSTEM_ADMIN_TOOLS=$out/sbin \
+-      GNUSTEP_SYSTEM_LIBRARY=$out/lib/GNUstep \
+-      GNUSTEP_SYSTEM_HEADERS=$out/include \
+-      GNUSTEP_SYSTEM_LIBRARIES=$out/lib \
+-      GNUSTEP_SYSTEM_DOC=$out/share/GNUstep/Documentation \
+-      GNUSTEP_SYSTEM_DOC_MAN=$out/share/man \
+-      GNUSTEP_SYSTEM_DOC_INFO=$out/share/info \
+-      GNUSTEP_SYSTEM_LIBRARIES=$out/lib \
+-      GNUSTEP_HEADERS=$out/include \
+-      DESTDIR_GNUSTEP_MAKEFILES=$out/share/GNUstep/Makefiles
 -  '';
--
--  meta = {
--    description = "GNUstep is a free, object-oriented, cross-platform development environment that strives for simplicity and elegance. GNUstep is based on and strives to be completely compatible with the Cocoa specification developed by Apple (Previously NeXT Software, Inc.).";
--
--    longDescription = ''
--      GNUstep is...
--
--      ...an object-oriented tool development kit
--
--      GNUstep-make and GNUstep-base make up the core libraries contain
--      a complete system for writing non-graphic tools in Objective-C. The
--      make package allows you to setup a simple and powerful system for
--      building, installing and packaging your tools. The base package
--      includes all the classes necessary for writing an incredible array of
--      tools, from wrappers for system tools to tools for communicating with
--      web and other types of servers.
--
--      ...and a graphical development kit
--
--      The core libraries contain classes for developing a complete
--      graphical application for almost any purpose. Along with our
--      object-oriented, graphical development applications,
--      ProjectCenter and Gorm it's simple to write very complex
--      commercial applications in weeks or months, rather than years
--      (or often, never) in the case of other development environments.
--      
--      ...and a cross platform development environment
--
--      GNUstep can, currently, allow you to build applications on
--      GNU/Linux, Windows, FreeBSD, OpenBSD, NetBSD, Solaris and any
--      POSIX compliant UNIX based operating system.
--    '';
--
--    homepage = http://gnustep.org/;
--
--    license = stdenv.lib.licenses.lgpl2Plus;
--
--    maintainers = with stdenv.lib.maintainers; [ ashalkhakov ];
++  buildInputs = [ cairo clang freetype pkgconfig x11 ];
++  deps = [ gnustep_make gnustep_base gnustep_gui ];
+   meta = {
+     description = "GNUstep-back is a generic backend for GNUstep.";
+     
+@@ -72,6 +29,6 @@ stdenv.mkDerivation rec {
+     license = stdenv.lib.licenses.lgpl2Plus;
+ 
+     maintainers = with stdenv.lib.maintainers; [ ashalkhakov ];
 -    platforms = stdenv.lib.platforms.all;
++    platforms = stdenv.lib.platforms.linux;
+   };
+ }
+diff --git a/pkgs/development/libraries/gnustep-base/default.nix b/pkgs/development/libraries/gnustep-base/default.nix
+index 2df93e6bb8fe..7def6e6f8db1 100644
+--- a/pkgs/development/libraries/gnustep-base/default.nix
++++ b/pkgs/development/libraries/gnustep-base/default.nix
+@@ -1,5 +1,5 @@
+ { aspell, audiofile
+-, buildEnv
++, gnustep_builder
+ , clang, cups
+ , fetchurl
+ , gmp, gnustep_make, gnutls
+@@ -15,7 +15,7 @@
+ let
+   version = "1.24.7";
+ in
+-stdenv.mkDerivation rec {
++gnustep_builder.mkDerivation {
+   name = "gnustep-base-${version}";
+   src = fetchurl {
+     url = "ftp://ftp.gnustep.org/pub/gnustep/core/gnustep-base-1.24.7.tar.gz";
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     aspell audiofile
+     clang cups
+-    gmp gnustep_make gnutls
++    gmp gnutls
+     libffi
+     libjpeg libtiff libpng giflib libungif
+     libxml2 libxslt libiconv
+@@ -44,34 +44,8 @@ stdenv.mkDerivation rec {
+     icu
+     portaudio
+   ];
+-  GNUSTEP_env = buildEnv {
+-    name = "gnustep-make-env";
+-    paths = [ gnustep_make ];
 -  };
--}
+-  GNUSTEP_MAKEFILES = "${GNUSTEP_env}/share/GNUstep/Makefiles";
+-  GNUSTEP_INSTALLATION_DOMAIN = "SYSTEM";
++  deps = [ gnustep_make ];
+   patches = [ ./fixup-base-makefile-installdir.patch ];
+-  dontBuild = true;
+-  installPhase = ''
+-    ./configure --disable-importing-config-file
+-    make
+-    make install \
+-      GNUSTEP_INSTALLATION_DOMAIN=SYSTEM \
+-      GNUSTEP_SYSTEM_APPS=$out/lib/GNUstep/Applications \
+-      GNUSTEP_SYSTEM_ADMIN_APPS=$out/lib/GNUstep/Applications \
+-      GNUSTEP_SYSTEM_WEB_APPS=$out/lib/GNUstep/WebApplications \
+-      GNUSTEP_SYSTEM_TOOLS=$out/bin \
+-      GNUSTEP_SYSTEM_ADMIN_TOOLS=$out/sbin \
+-      GNUSTEP_SYSTEM_LIBRARY=$out/lib/GNUstep \
+-      GNUSTEP_SYSTEM_HEADERS=$out/include \
+-      GNUSTEP_SYSTEM_LIBRARIES=$out/lib \
+-      GNUSTEP_SYSTEM_DOC=$out/share/GNUstep/Documentation \
+-      GNUSTEP_SYSTEM_DOC_MAN=$out/share/man \
+-      GNUSTEP_SYSTEM_DOC_INFO=$out/share/info \
+-      GNUSTEP_SYSTEM_LIBRARIES=$out/lib \
+-      GNUSTEP_HEADERS=$out/include \
+-      DESTDIR_GNUSTEP_MAKEFILES=$out/share/GNUstep/Makefiles
+-  '';
+   meta = {
+     description = "GNUstep-base is an implementation of AppKit and Foundation libraries of OPENSTEP and Cocoa.";
+ 
+@@ -80,6 +54,6 @@ stdenv.mkDerivation rec {
+     license = stdenv.lib.licenses.lgpl2Plus;
+ 
+     maintainers = with stdenv.lib.maintainers; [ ashalkhakov ];
+-    platforms = stdenv.lib.platforms.all;
++    platforms = stdenv.lib.platforms.linux;
+   };
+ }
+diff --git a/pkgs/development/libraries/gnustep-gui/default.nix b/pkgs/development/libraries/gnustep-gui/default.nix
+index c27ad3105d5d..a4a84d4fa8c3 100644
+--- a/pkgs/development/libraries/gnustep-gui/default.nix
++++ b/pkgs/development/libraries/gnustep-gui/default.nix
+@@ -1,65 +1,23 @@
+-{ buildEnv
+-, clang
++{
++  clang
+ , fetchurl
+ , gnustep_base, gnustep_make
++, gnustep_builder
+ #, xlibs, x11, freetype
+ #, pkgconfig
+ , stdenv }:
+ let
+   version = "0.24.0";
+ in
+-stdenv.mkDerivation rec {
++gnustep_builder.mkDerivation rec {
+   name = "gnustep-gui-${version}";
+   src = fetchurl {
+     url = "ftp://ftp.gnustep.org/pub/gnustep/core/gnustep-gui-0.24.0.tar.gz";
+     sha256 = "0d6jzfcyacxjzrr2p398ysvs1akv1fcmngfzxxbfxa947miydjxg";
+   };
+-  buildInputs = [ clang gnustep_base gnustep_make ];
+-  propagatedBuildInputs = [ ];
+-  GNUSTEP_env = buildEnv {
+-    name = "gnustep-gui-env";
+-    paths = [ gnustep_make gnustep_base ];
+-    pathsToLink = [ "/bin" "/sbin" "/include" "/lib" "/share" ];
+-  };
+-  GNUSTEP_MAKEFILES = "${GNUSTEP_env}/share/GNUstep/Makefiles";
+-  GNUSTEP_INSTALLATION_DOMAIN = "SYSTEM";
+-  ADDITIONAL_CPPFLAGS = "-DGNUSTEP";
++  buildInputs = [ clang ];
++  deps = [ gnustep_base gnustep_make ];
+   patches = [ ./fixup-gui-makefile-installdir.patch ./fixup-gui-tools-preamble.patch ./fixup-gui-textconverters-preamble.patch ];
+-  dontBuild = true;
+-  installPhase = ''
+-    export ADDITIONAL_INCLUDE_DIRS=${GNUSTEP_env}/include
+-    ./configure
+-    make \
+-      GNUSTEP_SYSTEM_APPS=$GNUSTEP_env/lib/GNUstep/Applications \
+-      GNUSTEP_SYSTEM_ADMIN_APPS=$GNUSTEP_env/lib/GNUstep/Applications \
+-      GNUSTEP_SYSTEM_WEB_APPS=$GNUSTEP_env/lib/GNUstep/WebApplications \
+-      GNUSTEP_SYSTEM_TOOLS=$GNUSTEP_env/bin \
+-      GNUSTEP_SYSTEM_ADMIN_TOOLS=$GNUSTEP_env/sbin \
+-      GNUSTEP_SYSTEM_LIBRARY=$GNUSTEP_env/lib/GNUstep \
+-      GNUSTEP_SYSTEM_HEADERS=$GNUSTEP_env/include \
+-      GNUSTEP_SYSTEM_LIBRARIES=$GNUSTEP_env/lib \
+-      GNUSTEP_SYSTEM_DOC=$GNUSTEP_env/share/GNUstep/Documentation \
+-      GNUSTEP_SYSTEM_DOC_MAN=$GNUSTEP_env/share/man \
+-      GNUSTEP_SYSTEM_DOC_INFO=$GNUSTEP_env/share/info \
+-      GNUSTEP_SYSTEM_LIBRARIES=$GNUSTEP_env/lib \
+-      messages=yes
+-    make install \
+-      GNUSTEP_INSTALLATION_DOMAIN=SYSTEM \
+-      GNUSTEP_SYSTEM_APPS=$out/lib/GNUstep/Applications \
+-      GNUSTEP_SYSTEM_ADMIN_APPS=$out/lib/GNUstep/Applications \
+-      GNUSTEP_SYSTEM_WEB_APPS=$out/lib/GNUstep/WebApplications \
+-      GNUSTEP_SYSTEM_TOOLS=$out/bin \
+-      GNUSTEP_SYSTEM_ADMIN_TOOLS=$out/sbin \
+-      GNUSTEP_SYSTEM_LIBRARY=$out/lib/GNUstep \
+-      GNUSTEP_SYSTEM_HEADERS=$out/include \
+-      GNUSTEP_SYSTEM_LIBRARIES=$out/lib \
+-      GNUSTEP_SYSTEM_DOC=$out/share/GNUstep/Documentation \
+-      GNUSTEP_SYSTEM_DOC_MAN=$out/share/man \
+-      GNUSTEP_SYSTEM_DOC_INFO=$out/share/info \
+-      GNUSTEP_SYSTEM_LIBRARIES=$out/lib \
+-      GNUSTEP_HEADERS=$out/include \
+-      DESTDIR_GNUSTEP_MAKEFILES=$out/share/GNUstep/Makefiles
+-  '';
+   meta = {
+     description = "GNUstep-gui is a GUI class library of GNUstep.";
+     
+@@ -68,6 +26,6 @@ stdenv.mkDerivation rec {
+     license = stdenv.lib.licenses.lgpl2Plus;
+ 
+     maintainers = with stdenv.lib.maintainers; [ ashalkhakov ];
+-    platforms = stdenv.lib.platforms.all;
++    platforms = stdenv.lib.platforms.linux;
+   };
+ }
+diff --git a/pkgs/development/tools/build-managers/gnustep-make/GNUstep.conf b/pkgs/development/tools/build-managers/gnustep-make/GNUstep.conf
+new file mode 100644
+index 000000000000..f4e0e3b81629
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/gnustep-make/GNUstep.conf
+@@ -0,0 +1,126 @@
++# These GNUSTEP_*_ROOT variables are obsolete, and will be removed.
++#GNUSTEP_SYSTEM_ROOT=/nix/store/ky64z3j9l18wjcssb9pxnc792ihh3bvw-gnustep-make-2.6.6/System
++#GNUSTEP_LOCAL_ROOT=/nix/store/ky64z3j9l18wjcssb9pxnc792ihh3bvw-gnustep-make-2.6.6/Local
++#GNUSTEP_NETWORK_ROOT=/nix/store/ky64z3j9l18wjcssb9pxnc792ihh3bvw-gnustep-make-2.6.6/Network
++
++# The name of the user config file.  This file can override
++# some settings in this file.  Usually used by users that want
++# to install things into their GNUstep user domain and/or have
++# many such domains.
++GNUSTEP_USER_CONFIG_FILE=.GNUstep.conf
++
++# The name of the user directory, if any.  This is obsolete,
++# and will be removed.
++GNUSTEP_USER_DIR=GNUstep
++
++# The name of the user directory where defaults (eg, preferences) are
++# stored.  If it does not start with a '/', it will be considered
++# relative to the user home directory.
++GNUSTEP_USER_DEFAULTS_DIR=GNUstep/Defaults
++
++
++# This is where the gnustep-make Makefiles are installed.
++# Traditionally, this is /usr/GNUstep/System/Library/Makefiles
++GNUSTEP_MAKEFILES=@gnustepMakefiles@
++
++# This is where the user home directories are.  Only used to provide
++# NSUserDirectory in gnustep-base.  Never used anywhere else.
++GNUSTEP_SYSTEM_USERS_DIR=/home
++GNUSTEP_NETWORK_USERS_DIR=/home
++GNUSTEP_LOCAL_USERS_DIR=/home
++
++
++# This is where System GUI Applications get installed.
++# Traditionally it is /usr/GNUstep/System/Applications.
++GNUSTEP_SYSTEM_APPS=@systemApps@
++
++# This is where System GUI Applications that only the
++# Administrator can use get installed.
++# Traditionally it is /usr/GNUstep/System/Applications/Admin.
++GNUSTEP_SYSTEM_ADMIN_APPS=@systemAdminApps@
++
++# This is where System Web Applications (GSWeb, SOPE) get
++# installed.
++# Traditionally it is /usr/GNUstep/System/Library/WebApplications.
++GNUSTEP_SYSTEM_WEB_APPS=@systemWebApps@
++
++# This is where System Command-Line Tools get installed.
++# Traditionally it is /usr/GNUstep/System/Tools.
++GNUSTEP_SYSTEM_TOOLS=@systemTools@
++
++# This is where System Command-Line Tools that only the
++# Administrator can use get installed.  Important: this
++# should not be in the PATH of normal users.
++# Traditionally it is /usr/GNUstep/System/Tools/Admin.
++GNUSTEP_SYSTEM_ADMIN_TOOLS=@systemAdminTools@
++
++# This is where System resources get installed.  This directory will
++# contain a lot of executable code since *step traditionally likes to
++# bundle executables and resources together.
++# Traditionally it is /usr/GNUstep/System/Library.
++GNUSTEP_SYSTEM_LIBRARY=@systemLibrary@
++
++# This is where System headers get installed.  They are the
++# library .h headers.
++# Traditionally it is /usr/GNUstep/System/Library/Headers.
++GNUSTEP_SYSTEM_HEADERS=@systemHeaders@
++
++# This is where System libraries get installed.  By libraries we mean
++# the shared/static object files that you can link into programs.
++# Traditionally it is /usr/GNUstep/System/Library/Libraries.
++GNUSTEP_SYSTEM_LIBRARIES=@systemLibraries@
++
++# This is where System documentation get installed.  This is known
++# not to contain any executable, so we keep it separate.
++# Traditionally it is /usr/GNUstep/System/Library/Documentation.
++GNUSTEP_SYSTEM_DOC=@systemDoc@
++
++# This is where System man pages get installed.
++# Traditionally it is /usr/GNUstep/System/Library/Documentation/man.
++GNUSTEP_SYSTEM_DOC_MAN=@systemDocMan@
++
++# This is where System info pages get installed.
++# Traditionally it is /usr/GNUstep/System/Library/Documentation/info.
++GNUSTEP_SYSTEM_DOC_INFO=@systemDocInfo@
++
++
++GNUSTEP_NETWORK_APPS=@systemApps@
++GNUSTEP_NETWORK_ADMIN_APPS=@systemAdminApps@
++GNUSTEP_NETWORK_WEB_APPS=@systemWebApps@
++GNUSTEP_NETWORK_TOOLS=@systemTools@
++GNUSTEP_NETWORK_ADMIN_TOOLS=@systemAdminTools@
++GNUSTEP_NETWORK_LIBRARY=@systemLibrary@
++GNUSTEP_NETWORK_HEADERS=@systemHeaders@
++GNUSTEP_NETWORK_LIBRARIES=@systemLibraries@
++GNUSTEP_NETWORK_DOC=@systemDoc@
++GNUSTEP_NETWORK_DOC_MAN=@systemDocMan@
++GNUSTEP_NETWORK_DOC_INFO=@systemDocInfo@
++
++GNUSTEP_LOCAL_APPS=@systemApps@
++GNUSTEP_LOCAL_ADMIN_APPS=@systemAdminApps@
++GNUSTEP_LOCAL_WEB_APPS=@systemWebApps@
++GNUSTEP_LOCAL_TOOLS=@systemTools@
++GNUSTEP_LOCAL_ADMIN_TOOLS=@systemAdminTools@
++GNUSTEP_LOCAL_LIBRARY=@systemLibrary@
++GNUSTEP_LOCAL_HEADERS=@systemHeaders@
++GNUSTEP_LOCAL_LIBRARIES=@systemLibraries@
++GNUSTEP_LOCAL_DOC=@systemDoc@
++GNUSTEP_LOCAL_DOC_MAN=@systemDocMan@
++GNUSTEP_LOCAL_DOC_INFO=@systemDocInfo@
++
++# Important: settings in the User should normally be relative paths,
++# and will be interpreted as relative to the user's directory.  This
++# allows each user to have their own domain to install things.  You
++# can set them to be absolute, mostly if you want to disable them
++# by setting them equal to the ones in the Network domain.
++GNUSTEP_USER_DIR_APPS=GNUstep/Applications
++GNUSTEP_USER_DIR_ADMIN_APPS=GNUstep/Applications/Admin
++GNUSTEP_USER_DIR_WEB_APPS=GNUstep/WebApplications
++GNUSTEP_USER_DIR_TOOLS=GNUstep/Tools
++GNUSTEP_USER_DIR_ADMIN_TOOLS=GNUstep/Tools/Admin
++GNUSTEP_USER_DIR_LIBRARY=GNUstep/Library
++GNUSTEP_USER_DIR_HEADERS=GNUstep/Library/Headers
++GNUSTEP_USER_DIR_LIBRARIES=GNUstep/Library/Libraries
++GNUSTEP_USER_DIR_DOC=GNUstep/Library/Documentation
++GNUSTEP_USER_DIR_DOC_MAN=GNUstep/Library/Documentation/man
++GNUSTEP_USER_DIR_DOC_INFO=GNUstep/Library/Documentation/info
+diff --git a/pkgs/development/tools/build-managers/gnustep-make/build-gnustep-package.nix b/pkgs/development/tools/build-managers/gnustep-make/build-gnustep-package.nix
+new file mode 100644
+index 000000000000..8c106cc92423
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/gnustep-make/build-gnustep-package.nix
+@@ -0,0 +1,44 @@
++{ stdenv, gnustep_make, buildEnv}:
++
++with stdenv.lib;
++
++{
++  mkDerivation =
++    args @ { name, src, deps ? [], buildInputs, ... }:
++    let
++      GNUSTEP_env =
++	# buildEnv fails if there is only one path to symlink
++        if deps == null || length deps < 2 then gnustep_make
++	else buildEnv {
++          name = "gnustep-env-${name}";
++          paths = deps;
++          pathsToLink = [ "/bin" "/sbin" "/lib" "/include" "/share" ];
++	};
++    in
++      stdenv.mkDerivation (args // {
++        GNUSTEP_conf = gnustep_make.gnustepConfigTemplate;
++        inherit GNUSTEP_env;
++        GNUSTEP_MAKEFILES = "${GNUSTEP_env}/share/GNUstep/Makefiles";
++        GNUSTEP_INSTALLATION_DOMAIN = "SYSTEM";
++        buildInputs = args.buildInputs ++ deps;
++        preConfigure = ''
++	  cp $GNUSTEP_conf $(pwd)/GNUstep-build.conf
++          substituteInPlace $(pwd)/GNUstep-build.conf \
++      	       --subst-var-by gnustepMakefiles $GNUSTEP_MAKEFILES \
++      	       --subst-var-by systemApps "$GNUSTEP_env/lib/GNUstep/Applications" \
++      	       --subst-var-by systemAdminApps "$GNUSTEP_env/lib/GNUstep/Applications" \
++      	       --subst-var-by systemWebApps "$GNUSTEP_env/lib/GNUstep/WebApplications" \
++      	       --subst-var-by systemTools "$GNUSTEP_env/bin" \
++      	       --subst-var-by systemAdminTools "$GNUSTEP_env/sbin" \
++      	       --subst-var-by systemLibrary "$GNUSTEP_env/lib" \
++      	       --subst-var-by systemHeaders "$GNUSTEP_env/include" \
++      	       --subst-var-by systemLibraries "$GNUSTEP_env/lib" \
++      	       --subst-var-by systemDoc "$GNUSTEP_env/share/GNUstep/Documentation" \
++      	       --subst-var-by systemDocMan "$GNUSTEP_env/share/man" \
++      	       --subst-var-by systemDocInfo "$GNUSTEP_env/share/info"
++	  export GNUSTEP_CONFIG_FILE=$(pwd)/GNUstep-build.conf
++	  . $GNUSTEP_MAKEFILES/GNUstep.sh
++        '';
++	installFlags = "GNUSTEP_SYSTEM_APPS=\${out}/lib/GNUstep/Applications GNUSTEP_SYSTEM_ADMIN_APPS=\${out}/lib/GNUstep/Applications GNUSTEP_SYSTEM_WEB_APPS=\${out}/lib/GNUstep/WebApplications GNUSTEP_SYSTEM_TOOLS=\${out}/bin GNUSTEP_SYSTEM_ADMIN_TOOLS=\${out}/sbin GNUSTEP_SYSTEM_LIBRARY=\${out}/lib GNUSTEP_SYSTEM_HEADERS=\${out}/include GNUSTEP_SYSTEM_LIBRARIES=\${out}/lib GNUSTEP_SYSTEM_DOC=\${out}/share/GNUstep/Documentation GNUSTEP_SYSTEM_DOC_MAN=\${out}/share/man GNUSTEP_SYSTEM_DOC_INFO=\${out}/share/info GNUSTEP_SYSTEM_LIBRARIES=\${out}/lib GNUSTEP_HEADERS=\${out}/include DESTDIR_GNUSTEP_MAKEFILES=\${out}/share/GNUstep/Makefiles";
++        });
++}
+diff --git a/pkgs/development/tools/build-managers/gnustep-make/default.nix b/pkgs/development/tools/build-managers/gnustep-make/default.nix
+index a782526d5099..158411d30825 100644
+--- a/pkgs/development/tools/build-managers/gnustep-make/default.nix
++++ b/pkgs/development/tools/build-managers/gnustep-make/default.nix
+@@ -8,8 +8,9 @@ stdenv.mkDerivation rec {
+     url = "ftp://ftp.gnustep.org/pub/gnustep/core/gnustep-make-2.6.6.tar.gz";
+     sha256 = "07cqr8x17bia9w6clbmiv7ay6r9nplrjz2cyzinv4w7zfpc19vxw";
+   };
+-  configureFlags = "--with-layout=fhs-system";
++  configureFlags = "--with-installation-domain=SYSTEM";
+   buildInputs = [ clang which libobjc2 ];
++  gnustepConfigTemplate = ./GNUstep.conf;
+   meta = {
+     description = "GNUstep-make is a build manager for GNUstep.";
+ 
+@@ -18,6 +19,6 @@ stdenv.mkDerivation rec {
+     license = stdenv.lib.licenses.lgpl2Plus;
+ 
+     maintainers = with stdenv.lib.maintainers; [ ashalkhakov ];
+-    platforms = stdenv.lib.platforms.all;
++    platforms = stdenv.lib.platforms.linux;
+   };
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0e0ca28a652c..6dc478945c88 100644
+index 6dc478945c88..a07b7cc536ab 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7591,10 +7591,6 @@ in
+@@ -6444,10 +6444,12 @@ in
+   gnumake42 = callPackage ../development/tools/build-managers/gnumake/4.2 { };
+   gnumake = self.gnumake42;
  
-   gnome-sharp = callPackage ../development/libraries/gnome-sharp {};
+-  gnustep_back = callPackage ../development/libraries/gnustep-back { stdenv = clangStdenv; };
+-  gnustep_base = callPackage ../development/libraries/gnustep-base { stdenv = clangStdenv; giflib = giflib_4_1; };
++  gnustep_builder = import ../development/tools/build-managers/gnustep-make/build-gnustep-package.nix { stdenv = clangStdenv; inherit gnustep_make; inherit buildEnv; };
++
++  gnustep_back = callPackage ../development/libraries/gnustep-back { };
++  gnustep_base = callPackage ../development/libraries/gnustep-base { giflib = giflib_4_1; };
+   gnustep_make = callPackage ../development/tools/build-managers/gnustep-make { stdenv = clangStdenv; };
+-  gnustep_gui = callPackage ../development/libraries/gnustep-gui { stdenv = clangStdenv; };
++  gnustep_gui = callPackage ../development/libraries/gnustep-gui { };
  
--  gnustep_startup = callPackage ../development/libraries/gnustep-startup/default.nix {
--    stdenv = clangStdenv;
--    giflib = giflib_4_1;
--  };
-   gorm = callPackage ../applications/editors/gorm/default.nix {
-     stdenv = clangStdenv;
-   };
+   gob2 = callPackage ../development/tools/misc/gob2 { };
+ 
