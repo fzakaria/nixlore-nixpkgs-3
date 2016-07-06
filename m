@@ -1,46 +1,67 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] nixos stage-1: unconditionally mount /dev/pts
-Date: Wed, 06 Jul 2016 20:14:16 +0000
-Message-ID: <16763.patch.90ad879753c4@nixpkgs.nixlore.dev>
-In-Reply-To: <16763@nixpkgs.nixlore.dev>
-References: <16763@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/23] gnustep: attempt to fix osx building
+Date: Wed, 06 Jul 2016 20:14:17 +0000
+Message-ID: <16762.patch.49bb0aa25a71@nixpkgs.nixlore.dev>
+In-Reply-To: <16762@nixpkgs.nixlore.dev>
+References: <16762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16763/commits/90ad879753c476154e65667f8dec12cf5a6c89d4
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16762/commits/49bb0aa25a718742b5748fa70cd15320f09b2d1d
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Set with-layout=fhs. This should prevent OS X from having compat issues.
 ---
- nixos/modules/system/boot/initrd-ssh.nix  | 3 ---
- nixos/modules/system/boot/stage-1-init.sh | 2 ++
- 2 files changed, 2 insertions(+), 3 deletions(-)
+ pkgs/desktops/gnustep/make/default.nix | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/system/boot/initrd-ssh.nix b/nixos/modules/system/boot/initrd-ssh.nix
-index 3e2805a8c341..d0a4ce51148f 100644
---- a/nixos/modules/system/boot/initrd-ssh.nix
-+++ b/nixos/modules/system/boot/initrd-ssh.nix
-@@ -100,9 +100,6 @@ in
-     '';
- 
-     boot.initrd.network.postCommands = ''
--      mkdir /dev/pts
--      mount -t devpts devpts /dev/pts
+diff --git a/pkgs/desktops/gnustep/make/default.nix b/pkgs/desktops/gnustep/make/default.nix
+index 43530096b534..622505864971 100644
+--- a/pkgs/desktops/gnustep/make/default.nix
++++ b/pkgs/desktops/gnustep/make/default.nix
+@@ -1,25 +1,38 @@
+ { stdenv, fetchurl, clang, which, libobjc }:
++
+ let
+   version = "2.6.8";
+ in
++
+ stdenv.mkDerivation rec {
+   name = "gnustep-make-${version}";
++
+   src = fetchurl {
+     url = "ftp://ftp.gnustep.org/pub/gnustep/core/gnustep-make-${version}.tar.gz";
+     sha256 = "0r00439f7vrggdwv60n8p626gnyymhq968i5x9ad2i4v6g8x4gk0";
+   };
+-  configureFlags = "--with-installation-domain=SYSTEM";
++
++  configureFlags = [
++    "--with-layout=fhs-system"
++    "--disable-install-p"
++  ];
++
++  preConfigure = ''
++    configureFlags="$configureFlags --with-config-file=$out/etc/GNUstep/GNUstep.conf"
++  '';
++
++  makeFlags = [
++    "GNUSTEP_INSTALLATION_DOMAIN=SYSTEM"
++  ];
++
+   buildInputs = [ clang which libobjc ];
+   patches = [ ./fixup-paths.patch ];
+   setupHook = ./setup-hook.sh;
+   meta = {
+     description = "A build manager for GNUstep";
 -
-       echo '${cfg.shell}' > /etc/shells
-       echo 'root:x:0:0:root:/root:${cfg.shell}' > /etc/passwd
-       echo 'passwd: files' > /etc/nsswitch.conf
-diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-index 9bffcd31b9b4..055ad2e3e844 100644
---- a/nixos/modules/system/boot/stage-1-init.sh
-+++ b/nixos/modules/system/boot/stage-1-init.sh
-@@ -70,6 +70,8 @@ mount -t sysfs sysfs /sys
- mount -t devtmpfs -o "size=@devSize@" devtmpfs /dev
- mkdir -p /run
- mount -t tmpfs -o "mode=0755,size=@runSize@" tmpfs /run
-+mkdir /dev/pts
-+mount -t devpts devpts /dev/pts
- 
- # Log the script output to /dev/kmsg or /run/log/stage-1-init.log.
- mkdir -p /tmp
+     homepage = http://gnustep.org/;
+-
+     license = stdenv.lib.licenses.lgpl2Plus;
+-
+     maintainers = with stdenv.lib.maintainers; [ ashalkhakov matthewbauer ];
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = stdenv.lib.platforms.unix;
+   };
+ }
