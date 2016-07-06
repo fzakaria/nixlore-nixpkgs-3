@@ -1,67 +1,59 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/23] gnustep: attempt to fix osx building
+Subject: [PATCH 3/9] nixos stage-1: recursively process binaries and libraries
 Date: Wed, 06 Jul 2016 20:14:17 +0000
-Message-ID: <16762.patch.49bb0aa25a71@nixpkgs.nixlore.dev>
-In-Reply-To: <16762@nixpkgs.nixlore.dev>
-References: <16762@nixpkgs.nixlore.dev>
+Message-ID: <16763.patch.bd0ab027c1c8@nixpkgs.nixlore.dev>
+In-Reply-To: <16763@nixpkgs.nixlore.dev>
+References: <16763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16762/commits/49bb0aa25a718742b5748fa70cd15320f09b2d1d
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16763/commits/bd0ab027c1c83eb7c26ed50bcf0d77da0c31a1d8
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set with-layout=fhs. This should prevent OS X from having compat issues.
 ---
- pkgs/desktops/gnustep/make/default.nix | 23 ++++++++++++++++++-----
- 1 file changed, 18 insertions(+), 5 deletions(-)
+ nixos/modules/system/boot/stage-1.nix | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/gnustep/make/default.nix b/pkgs/desktops/gnustep/make/default.nix
-index 43530096b534..622505864971 100644
---- a/pkgs/desktops/gnustep/make/default.nix
-+++ b/pkgs/desktops/gnustep/make/default.nix
-@@ -1,25 +1,38 @@
- { stdenv, fetchurl, clang, which, libobjc }:
-+
- let
-   version = "2.6.8";
- in
-+
- stdenv.mkDerivation rec {
-   name = "gnustep-make-${version}";
-+
-   src = fetchurl {
-     url = "ftp://ftp.gnustep.org/pub/gnustep/core/gnustep-make-${version}.tar.gz";
-     sha256 = "0r00439f7vrggdwv60n8p626gnyymhq968i5x9ad2i4v6g8x4gk0";
-   };
--  configureFlags = "--with-installation-domain=SYSTEM";
-+
-+  configureFlags = [
-+    "--with-layout=fhs-system"
-+    "--disable-install-p"
-+  ];
-+
-+  preConfigure = ''
-+    configureFlags="$configureFlags --with-config-file=$out/etc/GNUstep/GNUstep.conf"
-+  '';
-+
-+  makeFlags = [
-+    "GNUSTEP_INSTALLATION_DOMAIN=SYSTEM"
-+  ];
-+
-   buildInputs = [ clang which libobjc ];
-   patches = [ ./fixup-paths.patch ];
-   setupHook = ./setup-hook.sh;
-   meta = {
-     description = "A build manager for GNUstep";
--
-     homepage = http://gnustep.org/;
--
-     license = stdenv.lib.licenses.lgpl2Plus;
--
-     maintainers = with stdenv.lib.maintainers; [ ashalkhakov matthewbauer ];
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = stdenv.lib.platforms.unix;
-   };
- }
+diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+index 5e6554324ca4..d031b8a2751b 100644
+--- a/nixos/modules/system/boot/stage-1.nix
++++ b/nixos/modules/system/boot/stage-1.nix
+@@ -81,9 +81,9 @@ let
+       # Copy ld manually since it isn't detected correctly
+       cp -pv ${pkgs.glibc.out}/lib/ld*.so.? $out/lib
+ 
+-      # Copy all of the needed libraries for the binaries
+-      for BIN in $(find $out/{bin,sbin} -type f); do
+-        echo "Copying libs for bin $BIN"
++      # Copy all of the needed libraries
++      find $out/bin $out/lib -type f | while read BIN; do
++        echo "Copying libs for executable $BIN"
+         LDD="$(ldd $BIN)" || continue
+         LIBS="$(echo "$LDD" | awk '{print $3}' | sed '/^$/d')"
+         for LIB in $LIBS; do
+@@ -104,13 +104,17 @@ let
+       stripDirs "lib bin" "-s"
+ 
+       # Run patchelf to make the programs refer to the copied libraries.
+-      for i in $out/bin/* $out/lib/*; do if ! test -L $i; then nuke-refs -e $out $i; fi; done
++      find $out/bin $out/lib -type f | while read i; do
++        if ! test -L $i; then
++          nuke-refs -e $out $i
++        fi
++      done
+ 
+-      for i in $out/bin/*; do
+-          if ! test -L $i; then
+-              echo "patching $i..."
+-              patchelf --set-interpreter $out/lib/ld*.so.? --set-rpath $out/lib $i || true
+-          fi
++      find $out/bin -type f | while read i; do
++        if ! test -L $i; then
++          echo "patching $i..."
++          patchelf --set-interpreter $out/lib/ld*.so.? --set-rpath $out/lib $i || true
++        fi
+       done
+ 
+       # Make sure that the patchelf'ed binaries still work.
