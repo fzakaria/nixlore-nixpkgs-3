@@ -1,47 +1,39 @@
-From: "Kranium Gikos Mendoza" <kranium@gikos.net>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyexcelerator: init at 0.6.4.1
-Date: Wed, 06 Jul 2016 11:34:18 +0000
-Message-ID: <16751.patch.fe89527cb160@nixpkgs.nixlore.dev>
-In-Reply-To: <16751@nixpkgs.nixlore.dev>
-References: <16751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] android-studio: repackage in an FHS environment
+Date: Wed, 06 Jul 2016 13:05:54 +0000
+Message-ID: <16752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16751/commits/fe89527cb1605a0b20a4535575aedf86c9702b69
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16752
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 79e418f0ca79..6338b5c3a2f7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17871,6 +17871,24 @@ in modules // {
-     };
-   };
- 
-+  pyexcelerator = buildPythonPackage rec {
-+    name = "pyexcelerator-${version}";
-+    version = "0.6.4.1";
-+
-+    src = pkgs.fetchurl {
-+      url = "mirror://pypi/p/pyexcelerator/${name}.tar.bz2";
-+      sha256 = "18rcnc9f71lj06h8nppnv6idzb7xfmh2rp1zfqayskcg686lilrb";
-+    };
-+
-+    disabled = isPy3k;
-+
-+    meta = {
-+      description = "library for generating Excel 97/2000/XP/2003 and OpenOffice Calc compatible spreadsheets.";
-+      homepage = "https://sourceforge.net/projects/pyexcelerator";
-+      license = licenses.bsdOriginal;
-+      maintainers = with maintainers; [ womfoo ];
-+    };
-+  };
- 
-   pyfeed = buildPythonPackage rec {
-     url = "http://www.blarg.net/%7Esteveha/pyfeed-0.7.4.tar.gz";
+Android (studio) can and wants to manage  its own packages. The [current packaging approach](https://github.com/NixOS/nixpkgs/blob/e945646be3a045948801ff7262bec11a7b9315b3/pkgs/applications/editors/idea/default.nix#L13) doesn't allow such management. As a result the package is unusable (see https://github.com/NixOS/nixpkgs/issues/8650 and https://github.com/NixOS/nixpkgs/issues/14903).
+
+@jagajaga has a [nix-shell configuration](https://github.com/NixOS/nixpkgs/issues/14903#issuecomment-213591942), which I have adapted into a package. The quality is pretty much "work for me", but hey, it works :)
+
+Oracle JDK is a nuisance to install (unfree and requires a manual download), but I got an [exception](https://gist.github.com/phunehehe/42c99feba91035103ae6ba14d4e0ed4d) with Open JDK and I have little clue how to continue that way.
+
+Would this be nearly good enough to replace the current package?
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16752
+base-commit: 9c381612ba78454b303470d3af7918440f580420
