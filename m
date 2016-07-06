@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-container doesn't have restart subcommand
-Date: Wed, 06 Jul 2016 14:22:06 +0000
-Message-ID: <16753.c230786834@nixpkgs.nixlore.dev>
-In-Reply-To: <16753@nixpkgs.nixlore.dev>
-References: <16753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyexcelerator: init at 0.6.4.1
+Date: Wed, 06 Jul 2016 14:27:09 +0000
+Message-ID: <16751.c230788592@nixpkgs.nixlore.dev>
+In-Reply-To: <16751@nixpkgs.nixlore.dev>
+References: <16751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16753#issuecomment-230786834
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16751#issuecomment-230788592
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I'll use this workaround, but leave issue open ("inconvenient" part).
+Pushed 851cd1e6af3eeec0b298563f8b584a4eee389a69
