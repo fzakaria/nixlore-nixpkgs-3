@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddclient service: use `environment.etc`
-Date: Wed, 06 Jul 2016 09:32:57 +0000
-Message-ID: <16352.c230724240@nixpkgs.nixlore.dev>
-In-Reply-To: <16352@nixpkgs.nixlore.dev>
-References: <16352@nixpkgs.nixlore.dev>
+Subject: Re: enlightenment and terminology can't find evas's generic loaders
+Date: Wed, 06 Jul 2016 17:59:39 +0000
+Message-ID: <16541.c230854115@nixpkgs.nixlore.dev>
+In-Reply-To: <16541@nixpkgs.nixlore.dev>
+References: <16541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16352#issuecomment-230724240
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16541#issuecomment-230854115
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any further problems with this PR? I think I'll merge it in a few days if nothing comes up.
+geany-with-vte has a really clean and simple solution for this problem that should work almost out of the box.
