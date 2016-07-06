@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: 18.3 -> 18.3.4
-Date: Wed, 06 Jul 2016 08:10:20 +0000
-Message-ID: <16244.c230706351@nixpkgs.nixlore.dev>
-In-Reply-To: <16244@nixpkgs.nixlore.dev>
-References: <16244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddclient service: use `environment.etc`
+Date: Wed, 06 Jul 2016 09:32:57 +0000
+Message-ID: <16352.c230724240@nixpkgs.nixlore.dev>
+In-Reply-To: <16352@nixpkgs.nixlore.dev>
+References: <16352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16244#issuecomment-230706351
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16352#issuecomment-230724240
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this is working on macOS 10.11.5 as well.
+Any further problems with this PR? I think I'll merge it in a few days if nothing comes up.
