@@ -1,33 +1,30 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "Ram Kromberg" <ramkromberg@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geany-with-vte: fix desktop shortcut and man pages
-Date: Wed, 06 Jul 2016 17:08:23 +0000
-Message-ID: <16759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geany-with-vte: fix desktop shortcut and man pages
+Date: Wed, 06 Jul 2016 17:08:24 +0000
+Message-ID: <16759.patch.e9c2acb852ac@nixpkgs.nixlore.dev>
+In-Reply-To: <16759@nixpkgs.nixlore.dev>
+References: <16759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16759/commits/e9c2acb852ac9e22c2ae388dce24d8a9a41ccc87
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-geany-with-vte lacked geany.desktop, share/icons/, the man pages, etc...
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/geany/with-vte.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16759
-base-commit: 05b3749bb2a8588746a5b13770145d4aea73e51e
+diff --git a/pkgs/applications/editors/geany/with-vte.nix b/pkgs/applications/editors/geany/with-vte.nix
+index ffffed1b8532..679125b5ec4e 100644
+--- a/pkgs/applications/editors/geany/with-vte.nix
++++ b/pkgs/applications/editors/geany/with-vte.nix
+@@ -2,5 +2,7 @@
+ let name = builtins.replaceStrings ["geany-"] ["geany-with-vte-"] geany.name;
+ in
+ runCommand "${name}" { nativeBuildInputs = [ makeWrapper ]; } "
++   mkdir -p $out
++   ln -s ${geany}/share $out
+    makeWrapper ${geany}/bin/geany $out/bin/geany --prefix LD_LIBRARY_PATH : ${gnome.vte}/lib
+ "
