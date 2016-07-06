@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] A couple of vulkan utilities
-Date: Tue, 05 Jul 2016 08:37:14 +0000
-Message-ID: <14404.c230419150@nixpkgs.nixlore.dev>
-In-Reply-To: <14404@nixpkgs.nixlore.dev>
-References: <14404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlangR18: 18.2 -> 18.3
+Date: Wed, 06 Jul 2016 07:42:53 +0000
+Message-ID: <14383.c230700920@nixpkgs.nixlore.dev>
+In-Reply-To: <14383@nixpkgs.nixlore.dev>
+References: <14383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14404#issuecomment-230419150
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14383#issuecomment-230700920
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that the driver's been updated. Can there be any progress made on this?
+Closing in favor of the strategy in #16244
