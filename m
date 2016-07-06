@@ -1,24 +1,25 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/swap: support for resizing swapfile
-Date: Wed, 06 Jul 2016 14:03:32 +0000
-Message-ID: <16755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/swap: support for resizing swapfile
+Date: Wed, 06 Jul 2016 14:03:33 +0000
+Message-ID: <16755.patch.b30852ed41f7@nixpkgs.nixlore.dev>
+In-Reply-To: <16755@nixpkgs.nixlore.dev>
+References: <16755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16755/commits/b30852ed41f7e6729de9a75a71a671ce7d03dff9
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Currently NixOS creates the swapfile (with the specified size) only if
 it doesn't already exist. Changing the swapfile size afterwards will not
 have any effect.
 
 This commit changes that so the swapfile will be recreated whenever
-swapDevices.*.size is changed, allowing both growing and shrinking the
-swapfile.
+swapDevices.*.size is changed (or more precisely, whenever the actual
+file size differs from the configured one), allowing both growing and
+shrinking the swapfile.
 
 The service unit has "restartIfChanged = false", so we don't have to
 worry about the swapfile being in use at the time this code is run (you
@@ -27,23 +28,36 @@ have to reboot for swapfile changes).
 fallocate doesn't shrink files, use truncate for that. truncate can also
 be used to grow files, but it creates "holes" in the file which doesn't
 work with swapfiles.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/swap.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-I've tested resizing (shrink/grow), removing the swapfile and watch it be recreated, checking that changing the configured swapfile size and doing "nixos-rebuild switch" doesn't mess up (as expected with "restartIfChanged = false").
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16755
-base-commit: 12c055240dcf2aec5f13ca1bfbae6a44e5cd42be
+diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
+index f0353c5a35ec..62b6e011713e 100644
+--- a/nixos/modules/config/swap.nix
++++ b/nixos/modules/config/swap.nix
+@@ -30,8 +30,7 @@ let
+         description = ''
+           If this option is set, ‘device’ is interpreted as the
+           path of a swapfile that will be created automatically
+-          with the indicated size (in megabytes) if it doesn't
+-          exist.
++          with the indicated size (in megabytes).
+         '';
+       };
+ 
+@@ -132,9 +131,13 @@ in
+             script =
+               ''
+                 ${optionalString (sw.size != null) ''
+-                  if [ ! -e "${sw.device}" ]; then
++                  currentSize=$(( $(stat -c "%s" "${sw.device}" 2>/dev/null || echo 0) / 1024 / 1024 ))
++                  if [ "${toString sw.size}" != "$currentSize" ]; then
+                     fallocate -l ${toString sw.size}M "${sw.device}" ||
+                       dd if=/dev/zero of="${sw.device}" bs=1M count=${toString sw.size}
++                    if [ "${toString sw.size}" -lt "$currentSize" ]; then
++                      truncate --size "${toString sw.size}M" "${sw.device}"
++                    fi
+                     chmod 0600 ${sw.device}
+                     ${optionalString (!sw.randomEncryption) "mkswap ${sw.realDevice}"}
+                   fi
