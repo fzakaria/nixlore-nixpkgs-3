@@ -1,81 +1,101 @@
-From: "Damien Cassou" <damien@cassou.me>
+From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] pidgin-im-gnome-shell-extension: init at 1.0
-Date: Wed, 06 Jul 2016 08:12:03 +0000
-Message-ID: <16747.patch.ed9f4e16f3b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] treewide: Make explicit that 'dev' output of glib is used
+Date: Wed, 06 Jul 2016 08:12:04 +0000
+Message-ID: <16747.patch.8cad701fc529@nixpkgs.nixlore.dev>
 In-Reply-To: <16747@nixpkgs.nixlore.dev>
 References: <16747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16747/commits/ed9f4e16f3b914c63ff0b939dc0df4a683d5f2ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16747/commits/8cad701fc529a641bac8d3255440ebf9943776b8
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/3.20/default.nix        |  2 +
- .../gnome-3/3.20/misc/pidgin/default.nix      | 42 +++++++++++++++++++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/desktops/gnome-3/3.20/misc/pidgin/default.nix
+ pkgs/desktops/gnome-3/3.20/apps/cheese/default.nix              | 2 +-
+ pkgs/desktops/gnome-3/3.20/apps/gnome-documents/default.nix     | 2 +-
+ pkgs/desktops/gnome-3/3.20/core/gnome-desktop/default.nix       | 2 +-
+ .../gnome-3/3.20/core/gnome-settings-daemon/default.nix         | 2 +-
+ pkgs/desktops/gnome-3/3.20/core/gnome-user-share/default.nix    | 2 +-
+ pkgs/desktops/gnome-3/3.20/misc/pidgin/default.nix              | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.20/default.nix b/pkgs/desktops/gnome-3/3.20/default.nix
-index 4e00db3962e2..fe122d75e975 100644
---- a/pkgs/desktops/gnome-3/3.20/default.nix
-+++ b/pkgs/desktops/gnome-3/3.20/default.nix
-@@ -385,6 +385,8 @@ let
+diff --git a/pkgs/desktops/gnome-3/3.20/apps/cheese/default.nix b/pkgs/desktops/gnome-3/3.20/apps/cheese/default.nix
+index db50656cf37a..b5f70d84e520 100644
+--- a/pkgs/desktops/gnome-3/3.20/apps/cheese/default.nix
++++ b/pkgs/desktops/gnome-3/3.20/apps/cheese/default.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
  
-   gpaste = callPackage ./misc/gpaste { };
+   enableParallelBuilding = true;
  
-+  pidgin-im-gnome-shell-extension = callPackage ./misc/pidgin { };
-+  
-   gtkhtml = callPackage ./misc/gtkhtml { };
+-  NIX_CFLAGS_COMPILE = "-I${glib}/include/gio-unix-2.0";
++  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
  
-   pomodoro = callPackage ./misc/pomodoro { };
+   meta = with stdenv.lib; {
+     homepage = https://wiki.gnome.org/Apps/Cheese;
+diff --git a/pkgs/desktops/gnome-3/3.20/apps/gnome-documents/default.nix b/pkgs/desktops/gnome-3/3.20/apps/gnome-documents/default.nix
+index 7f1f70114b7b..5daa7277f7b4 100644
+--- a/pkgs/desktops/gnome-3/3.20/apps/gnome-documents/default.nix
++++ b/pkgs/desktops/gnome-3/3.20/apps/gnome-documents/default.nix
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   preFixup = ''
+-    substituteInPlace $out/bin/gnome-documents --replace gapplication "${glib}/bin/gapplication"
++    substituteInPlace $out/bin/gnome-documents --replace gapplication "${glib.dev}/bin/gapplication"
+ 
+     gappsWrapperArgs+=(--run 'if [ -z "$XDG_CACHE_DIR" ]; then XDG_CACHE_DIR=$HOME/.cache; fi; if [ -w "$XDG_CACHE_DIR/.." ]; then mkdir -p "$XDG_CACHE_DIR/gnome-documents"; fi')
+   '';
+diff --git a/pkgs/desktops/gnome-3/3.20/core/gnome-desktop/default.nix b/pkgs/desktops/gnome-3/3.20/core/gnome-desktop/default.nix
+index bf0ccd0224ee..7265f09731fd 100644
+--- a/pkgs/desktops/gnome-3/3.20/core/gnome-desktop/default.nix
++++ b/pkgs/desktops/gnome-3/3.20/core/gnome-desktop/default.nix
+@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
+   inherit (import ./src.nix fetchurl) name src;
+ 
+   # this should probably be setuphook for glib
+-  NIX_CFLAGS_COMPILE = "-I${glib}/include/gio-unix-2.0";
++  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
+ 
+   enableParallelBuilding = true;
+ 
+diff --git a/pkgs/desktops/gnome-3/3.20/core/gnome-settings-daemon/default.nix b/pkgs/desktops/gnome-3/3.20/core/gnome-settings-daemon/default.nix
+index 99e1f596f184..2a93328d8ca0 100644
+--- a/pkgs/desktops/gnome-3/3.20/core/gnome-settings-daemon/default.nix
++++ b/pkgs/desktops/gnome-3/3.20/core/gnome-settings-daemon/default.nix
+@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
+   inherit (import ./src.nix fetchurl) name src;
+ 
+   # fatal error: gio/gunixfdlist.h: No such file or directory
+-  NIX_CFLAGS_COMPILE = "-I${glib}/include/gio-unix-2.0";
++  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
+ 
+   buildInputs = with gnome3;
+     [ intltool pkgconfig ibus gtk glib gsettings_desktop_schemas networkmanager
+diff --git a/pkgs/desktops/gnome-3/3.20/core/gnome-user-share/default.nix b/pkgs/desktops/gnome-3/3.20/core/gnome-user-share/default.nix
+index 49ad40912c66..31351194fb03 100644
+--- a/pkgs/desktops/gnome-3/3.20/core/gnome-user-share/default.nix
++++ b/pkgs/desktops/gnome-3/3.20/core/gnome-user-share/default.nix
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+   postInstall = ''
+     mkdir -p $out/share/gsettings-schemas/$name
+     mv $out/share/glib-2.0 $out/share/gsettings-schemas/$name
+-    ${glib}/bin/glib-compile-schemas $out/share/gsettings-schemas/$name/glib-2.0/schemas
++    ${glib.dev}/bin/glib-compile-schemas $out/share/gsettings-schemas/$name/glib-2.0/schemas
+   '';
+ 
+   preFixup = ''
 diff --git a/pkgs/desktops/gnome-3/3.20/misc/pidgin/default.nix b/pkgs/desktops/gnome-3/3.20/misc/pidgin/default.nix
-new file mode 100644
-index 000000000000..a2d8d1465795
---- /dev/null
+index a2d8d1465795..64f7920d9afc 100644
+--- a/pkgs/desktops/gnome-3/3.20/misc/pidgin/default.nix
 +++ b/pkgs/desktops/gnome-3/3.20/misc/pidgin/default.nix
-@@ -0,0 +1,42 @@
-+{ stdenv, fetchFromGitHub, glib }:
-+
-+stdenv.mkDerivation rec {
-+  version = "1.0";
-+  basename = "pidgin-im-gnome-shell-extension";
-+  name = "${basename}-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "muffinmad";
-+    repo = "${basename}";
-+    rev = "v${version}";
-+    sha256 = "0vj4w9qqx9gads24w3f6v6mfh5va28bp8rc4w7lz0vhp7njmy1yy";
-+  };
-+
-+  buildInputs = [ glib ];
-+
-+  configurePhase = "";
-+  buildPhase = "";
-+  installPhase = ''
-+    share_dir="$prefix/share"
-+    extensions_dir="$share_dir/gnome-shell/extensions/pidgin@muffinmad"
-+    mkdir -p "$extensions_dir"
-+    mv *.js metadata.json dbus.xml gnome-shell-extension-pidgin.pot "$extensions_dir"
-+
-+    schemas_dir="$share_dir/gsettings-schemas/${name}/glib-2.0/schemas"
-+    mkdir -p "$schemas_dir"
-+    mv schemas/* "$schemas_dir" # fix Emacs syntax highlighting: */
-+    ${glib}/bin/glib-compile-schemas "$schemas_dir"
-+
-+    locale_dir="$share_dir/locale"
-+    mkdir -p "$locale_dir"
-+    mv locale/* $locale_dir # fix Emacs syntax highlighting: */
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/muffinmad/pidgin-im-gnome-shell-extension;
-+    description = "Make Pidgin IM conversations appear in the Gnome Shell message tray";
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ DamienCassou ];
-+  };
-+}
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+     schemas_dir="$share_dir/gsettings-schemas/${name}/glib-2.0/schemas"
+     mkdir -p "$schemas_dir"
+     mv schemas/* "$schemas_dir" # fix Emacs syntax highlighting: */
+-    ${glib}/bin/glib-compile-schemas "$schemas_dir"
++    ${glib.dev}/bin/glib-compile-schemas "$schemas_dir"
+ 
+     locale_dir="$share_dir/locale"
+     mkdir -p "$locale_dir"
