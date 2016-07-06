@@ -1,15 +1,31 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solarus: init at 1.4.5
-Date: Wed, 06 Jul 2016 08:39:30 +0000
-Message-ID: <16743.c230712496@nixpkgs.nixlore.dev>
-In-Reply-To: <16743@nixpkgs.nixlore.dev>
-References: <16743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloc: 1.68 -> 1.70
+Date: Wed, 06 Jul 2016 09:10:37 +0000
+Message-ID: <16749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16743#issuecomment-230712496
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16749
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool. Top-notch quality.
+###### Motivation for this change
+
+Version bump.
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16749
+base-commit: 2fdfe6ed9fad6a20a3f26d785821cf88a3e916cb
