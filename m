@@ -1,22 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Solarus games
-Date: Wed, 06 Jul 2016 19:35:47 +0000
-Message-ID: <16760.c230882565@nixpkgs.nixlore.dev>
-In-Reply-To: <16760@nixpkgs.nixlore.dev>
-References: <16760@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/23] Add "gnustep" to nixpkgs
+Date: Wed, 06 Jul 2016 20:13:54 +0000
+Message-ID: <16762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16760#issuecomment-230882565
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16762
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In principle it would mean listing all licenses in the meta.licenses field.
+###### Motivation for this change
 
-Anyway, I don't think this can be included in Nixpkgs because
+This builds off of @ashalkhakov's work in #5197. This should be compatible with latest changes to nixpkgs and mergeable. That PR can be closed once this one is merged.
 
-> - Some graphics, sounds and names include content that belong to Nintendo.
->   We don't own this content.
+Basically, it adds "gnustep" as an attribute within nixpkgs as well as some basic apps.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-unless it is clear they're authorized to use this, in which case I would imagine there would be a license by Nintendo for it.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16762
+base-commit: 5a501bd828b19e9cef4589b3b9dc2852401a2882
