@@ -1,33 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slack: 2.0.3 -> 2.1.0
-Date: Thu, 07 Jul 2016 12:44:55 +0000
-Message-ID: <16773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: 2.0.3 -> 2.1.0
+Date: Thu, 07 Jul 2016 12:44:56 +0000
+Message-ID: <16773.c231066852@nixpkgs.nixlore.dev>
+In-Reply-To: <16773@nixpkgs.nixlore.dev>
+References: <16773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16773
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16773#issuecomment-231066852
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest version
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16773
-base-commit: 369f255e956b703ab5fb596df0917f8f280b30f6
+@NeQuissimus, thanks for your PR! By analyzing the annotation information on this pull request, we identified @greyson, @zimbatm and @abbradar to be potential reviewers
