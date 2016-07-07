@@ -1,24 +1,31 @@
-From: "amosbird" <amosbird@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to change all nix packages' RUNPATH to RPATH?
-Date: Thu, 07 Jul 2016 03:53:24 +0000
-Message-ID: <16767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gmp: 6.1.0 -> 6.1.1
+Date: Thu, 07 Jul 2016 04:54:08 +0000
+Message-ID: <16768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16767
-X-GitHub-Login: amosbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16768
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- I have customized toolchains that rely on `LD_LIBRARY_PATH` while I still want to use binaries from nix-env like cmake and ninja. 
-
-LSB Version:    :base-4.0-amd64:base-4.0-noarch:core-4.0-amd64:core-4.0-noarch:printing-4.0-amd64:printing-4.0-noarch
-Distributor ID: CentOS
-Description:    CentOS release 6.7 (Final)
-Release:    6.7
-Codename:   Final
-
-nix-env (Nix) 1.11.2
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16767
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16768
+base-commit: fe2468b88cbc586232a86aedf8e00facf8919219
