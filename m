@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] camlzip: 1.05 -> 1.06
-Date: Thu, 07 Jul 2016 13:29:13 +0000
-Message-ID: <16443.merged.1467898153@nixpkgs.nixlore.dev>
-In-Reply-To: <16443@nixpkgs.nixlore.dev>
-References: <16443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix supercollider
+Date: Thu, 07 Jul 2016 14:01:34 +0000
+Message-ID: <16344.c231086380@nixpkgs.nixlore.dev>
+In-Reply-To: <16344@nixpkgs.nixlore.dev>
+References: <16344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16443
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16344#issuecomment-231086380
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2ac3683ce9eb271a865f59a670e03d5ac236df9.
+Another week, nothing happened. Randomly pinging @svanderburg @pSub and @qknight now...
