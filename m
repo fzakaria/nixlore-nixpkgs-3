@@ -1,35 +1,61 @@
-From: "joepie91" <joepie91@users.noreply.github.com>
+From: "cheecheeo" <cheecheeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Modeline configuration?
-Date: Thu, 07 Jul 2016 22:31:11 +0000
-Message-ID: <16789@nixpkgs.nixlore.dev>
+Subject: Autojump fails "undefined symbol: _PyCodecInfo_GetIncrementalEncoder"
+Date: Thu, 07 Jul 2016 23:13:45 +0000
+Message-ID: <16790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16789
-X-GitHub-Login: joepie91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16790
+X-GitHub-Login: cheecheeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-After running into a strange incident with my GPU misreporting the resolution of my monitor over VGA, I've had to [manually configure a modeline](https://wiki.archlinux.org/index.php/xrandr#Adding_undetected_resolutions) to get to the correct (1680x1050) maximum resolution, rather than 1024x768. The relevant section in my `configuration.nix` now looks like this:
-
-``` nix
-  services.xserver = {
-    videoDrivers = ["intel"];
-    resolutions = [{ x = 1680; y = 1050; } { x = 1024; y = 768; }];
-    monitorSection = ''
-      Modeline "1680x1050" 146.25  1680 1784 1960 2240  1050 1053 1059 1089 -hsync +vsync
-      Option "PreferredMode" "1680x1050"
-    '';
-  };
+Autojump fails with an undefined symbol error.
+### Steps to reproduce
 ```
+% git log -p | grep commit | head -n 1
+commit a2ebf45b4708d6103c77734e04d9067e57ea5cd5
 
-Would it perhaps be an idea to have a separate configuration option in the `xserver` service for custom Modelines, potentially even using `cwt` to determine the parameters from the resolution? This would make the process of dealing with misdetections quite a bit less error-prone and more obvious.
+% cat bisect.sh 
+#!/usr/bin/env bash
+
+set -ex
+
+export NIXPKGS=${NIXPKGS:-$HOME/packages/nixpkgs}
+nix-env --file "$NIXPKGS" -iA autojump
+autojump --help
+
+% ./bisect.sh 
++ export NIXPKGS=/home/jchee/packages/nixpkgs
++ NIXPKGS=/home/jchee/packages/nixpkgs
++ nix-env --file /home/jchee/packages/nixpkgs -iA autojump
+replacing old ‘autojump-22.2.4’
+installing ‘autojump-22.2.4’
++ autojump --help
+Traceback (most recent call last):
+  File "/home/jchee/.nix-profile/bin/autojump", line 43, in <module>
+    from autojump_data import dictify
+  File "/nix/store/dr4sm5yc6wxddbdwvy59439p51fqyb4g-autojump-22.2.4/bin/autojump_data.py", line 10, in <module>
+    from tempfile import NamedTemporaryFile
+  File "/nix/store/crvgrgvya6ggj67qknbs6aq7lp03n9v1-python-2.7.11/lib/python2.7/tempfile.py", line 32, in <module>
+    import io as _io
+  File "/nix/store/crvgrgvya6ggj67qknbs6aq7lp03n9v1-python-2.7.11/lib/python2.7/io.py", line 51, in <module>
+    import _io
+ImportError: /nix/store/crvgrgvya6ggj67qknbs6aq7lp03n9v1-python-2.7.11/lib/python2.7/lib-dynload/_io.so: undefined symbol: _PyCodecInfo_GetIncrementalEncoder
+```
 ## Technical details
-- System: NixOS 16.03.1028.0546a4a (Emu)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: 16.03.1028.0546a4a
+- System: % lsb_release -a
+  LSB Version:    :base-4.0-amd64:base-4.0-noarch:core-4.0-amd64:core-4.0-noarch:graphics-4.0-amd64:graphics-4.0-noarch:printing-4.0-amd64:printing-4.0-noarch
+  Distributor ID: CentOS
+  Description:    CentOS release 6.6 (Final)
+  Release:        6.6
+  Codename:       Final
+- Nix version: % nix-env --version
+  nix-env (Nix) 1.11.2
+- Nixpkgs version: % nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
+  "16.09pre83147.df89584"
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16789
+GitHub: https://github.com/NixOS/nixpkgs/issues/16790
