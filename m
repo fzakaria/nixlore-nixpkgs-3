@@ -1,32 +1,15 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] systemd: use plymouth from system path
-Date: Thu, 07 Jul 2016 21:59:06 +0000
-Message-ID: <16788.patch.00e67f0df000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd patches for Plymouth
+Date: Thu, 07 Jul 2016 22:01:35 +0000
+Message-ID: <16788.c231220751@nixpkgs.nixlore.dev>
 In-Reply-To: <16788@nixpkgs.nixlore.dev>
 References: <16788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16788/commits/00e67f0df000268a0bd5cefb81f4c32068a33420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16788#issuecomment-231220751
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index e3a49e68dd3d..05cef1ffd505 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -97,7 +97,8 @@ stdenv.mkDerivation rec {
-           --replace /bin/echo ${coreutils}/bin/echo \
-           --replace /bin/cat ${coreutils}/bin/cat \
-           --replace /sbin/sulogin ${utillinux.bin}/sbin/sulogin \
--          --replace /usr/lib/systemd/systemd-fsck $out/lib/systemd/systemd-fsck
-+          --replace /usr/lib/systemd/systemd-fsck $out/lib/systemd/systemd-fsck \
-+          --replace /bin/plymouth /run/current-system/sw/bin/plymouth # To avoid dependency
-       done
- 
-       substituteInPlace src/journal/catalog.c \
+Ouch, I've posted it against `master` by mistake. Given that most likely this would be merged by one who would also merge systemd commits and update revision I expect this to be merged by hand, so let's leave it as is. Ping me if you want this to be re-created anyway!
