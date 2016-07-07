@@ -1,33 +1,15 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] systemd: update fork revision
-Date: Thu, 07 Jul 2016 21:59:04 +0000
-Message-ID: <16788.patch.1ac6f1fe2593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd patches for Plymouth
+Date: Thu, 07 Jul 2016 21:59:05 +0000
+Message-ID: <16788.c231220184@nixpkgs.nixlore.dev>
 In-Reply-To: <16788@nixpkgs.nixlore.dev>
 References: <16788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16788/commits/1ac6f1fe259346ea1d058436ab80c8c47703e101
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16788#issuecomment-231220184
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 0ba6c431c9f7..640e3db2a550 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -16,8 +16,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "systemd";
--    rev = "4ccee551f2ba8383c8b9bd06590a3cd1dfdf690f";
--    sha256 = "1i4my5z7f8g5bykv1vxyw1az66s087lfqrck79kdm4hgvb4lsk6y";
-+    rev = "81d5aaac06b43fd72f5ab02734a17cbfb55d1f5b";
-+    sha256 = "1ig7jwmvaa1r4qlngjpnvvvvxhmzbxr171d257q4ryf87l93g1an";
-   };
- 
-   patches = [ ./hwdb-location.diff ];
+@abbradar, thanks for your PR! By analyzing the annotation information on this pull request, we identified @vcunat, @edolstra and @lethalman to be potential reviewers
