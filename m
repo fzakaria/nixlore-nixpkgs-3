@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 2.0.3 -> 2.1.0
-Date: Thu, 07 Jul 2016 18:20:18 +0000
-Message-ID: <16773.c231163878@nixpkgs.nixlore.dev>
-In-Reply-To: <16773@nixpkgs.nixlore.dev>
-References: <16773@nixpkgs.nixlore.dev>
+Subject: Re: Keepnote: ImportError: /run/opengl-driver/lib/libEGL.so.1: undefined symbol: wl_proxy_marshal_constructor_versioned
+Date: Thu, 07 Jul 2016 18:22:20 +0000
+Message-ID: <16774.c231164431@nixpkgs.nixlore.dev>
+In-Reply-To: <16774@nixpkgs.nixlore.dev>
+References: <16774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16773#issuecomment-231163878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16774#issuecomment-231164431
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, unlucky: I'm still getting a segfault when trying to start it.
+I see no use to have two issues open when the underlying problem clearly seems to be the same.
