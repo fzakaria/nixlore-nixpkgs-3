@@ -1,43 +1,42 @@
-From: "D01B0EB" <D01B0EB@users.noreply.github.com>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Keepnote: ImportError: /run/opengl-driver/lib/libEGL.so.1: undefined symbol: wl_proxy_marshal_constructor_versioned
-Date: Thu, 07 Jul 2016 13:39:05 +0000
-Message-ID: <16774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] symbola: fix hash mismatch due to new upstream release
+Date: Thu, 07 Jul 2016 13:53:16 +0000
+Message-ID: <16775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16774
-X-GitHub-Login: D01B0EB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16775
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I have switched to nixos-unstable channel.
-So now keepnote not works.
-```
-==============================================
-KeepNote 0.7.8: Thu Jul  7 16:27:53 2016
-Traceback (most recent call last):
-  File "/nix/store/2d00d3z5hgnsy96h4sxkcgns8w2565rb-keepnote-0.7.8/bin/.keepnote-wrapped", line 438, in <module>
-    main(sys.argv)
-  File "/nix/store/2d00d3z5hgnsy96h4sxkcgns8w2565rb-keepnote-0.7.8/bin/.keepnote-wrapped", line 424, in main
-    start_gui(argv, options, args, cmd_exec)
-  File "/nix/store/2d00d3z5hgnsy96h4sxkcgns8w2565rb-keepnote-0.7.8/bin/.keepnote-wrapped", line 260, in start_gui
-    import keepnote.gui
-  File "/nix/store/2d00d3z5hgnsy96h4sxkcgns8w2565rb-keepnote-0.7.8/lib/python2.7/site-packages/keepnote/gui/__init__.py", line 42, in <module>
-    from gtk import gdk
-  File "/nix/store/b8vpvcskaj7swnl9hp7y7imc9njcib6b-python2.7-pygtk-2.24.0/lib/python2.7/site-packages/gtk-2.0/gtk/__init__.py", line 40, in <module>
-    from gtk import _gtk
-ImportError: /run/opengl-driver/lib/libEGL.so.1: undefined symbol: wl_proxy_marshal_constructor_versioned
-
-```
-### Steps to reproduce
-
-Run keepnote in nixos-unstable channel.
-## Technical details
-- System: 16.09pre85931.125ffff (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: "16.09pre85931.125ffff"
+Hash sum mismatches when installing the Symbola font package
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16774
+
+Upstream releases are made in-place, ie they update the same URL
+rather than creating a new one.
+
+Needs to be backported to 16.03 as well
+
+---
+
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/16775)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16775
+base-commit: a2ac3683ce9eb271a865f59a670e03d5ac236df9
