@@ -1,41 +1,31 @@
 From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pdfmod crashes on nixos-unstable
-Date: Thu, 07 Jul 2016 15:11:29 +0000
-Message-ID: <16777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdfmod: unbreak after multiple-outputs change
+Date: Thu, 07 Jul 2016 15:22:41 +0000
+Message-ID: <16778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16778
 X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps to reproduce
-```
-$ nix-env -i pdfmod
-installing ‘pdfmod-0.9.1’
+###### Motivation for this change
 
-$ pdfmod 
-
-Unhandled Exception:
-System.DllNotFoundException: libglib-2.0.so.0
-  at (wrapper managed-to-native) GLib.Marshaller:g_malloc (uintptr)
-  at GLib.Marshaller.StringToPtrGStrdup (System.String str) [0x00000] in <filename unknown>:0 
-  at Gdk.Global.set_ProgramClass (System.String value) [0x00000] in <filename unknown>:0 
-  at PdfMod.PdfMod.Main (System.String[] args) [0x00000] in <filename unknown>:0 
-[ERROR] FATAL UNHANDLED EXCEPTION: System.DllNotFoundException: libglib-2.0.so.0
-  at (wrapper managed-to-native) GLib.Marshaller:g_malloc (uintptr)
-  at GLib.Marshaller.StringToPtrGStrdup (System.String str) [0x00000] in <filename unknown>:0 
-  at Gdk.Global.set_ProgramClass (System.String value) [0x00000] in <filename unknown>:0 
-  at PdfMod.PdfMod.Main (System.String[] args) [0x00000] in <filename unknown>:0 
-```
-## Technical details
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-  16.09pre85931.125ffff (Flounder)
-- Nix version: (run `nix-env --version`)
-  nix-env (Nix) 1.11.2
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-  "16.09pre85931.125ffff"
+fixes #16777 
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16777
+GitHub: https://github.com/NixOS/nixpkgs/pull/16778
+base-commit: 599cf0fe504c6d46457f558468152994576661a7
