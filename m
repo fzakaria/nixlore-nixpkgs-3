@@ -1,17 +1,17 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: stack overflow caused by `nixpkgs/.git/` directory
-Date: Fri, 08 Jul 2016 12:27:28 +0000
-Message-ID: <16570.c231346861@nixpkgs.nixlore.dev>
+Date: Fri, 08 Jul 2016 12:36:33 +0000
+Message-ID: <16570.c231348472@nixpkgs.nixlore.dev>
 In-Reply-To: <16570@nixpkgs.nixlore.dev>
 References: <16570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16570#issuecomment-231346861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16570#issuecomment-231348472
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have encountered this issue, too. It comes and goes away as it pleases, seemingly related to various Git states. For example, I fixed it once with commiting staged changes.
+The culprit seems to be `commitIdFromGitRepo` -- if I fill [this binding](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/misc/version.nix#L12) with garbage the problem goes away!
 
-...and no idea what happens!
+EDIT: thanks to @dezgeg for pointing this function out!
