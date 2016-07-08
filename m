@@ -1,33 +1,58 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] systemd: update fork revision
-Date: Fri, 08 Jul 2016 12:58:52 +0000
-Message-ID: <16797.patch.1ac6f1fe2593@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] systemd: move hwdb patch to the fork itself
+Date: Fri, 08 Jul 2016 12:58:53 +0000
+Message-ID: <16797.patch.8bbfba48c47f@nixpkgs.nixlore.dev>
 In-Reply-To: <16797@nixpkgs.nixlore.dev>
 References: <16797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16797/commits/1ac6f1fe259346ea1d058436ab80c8c47703e101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16797/commits/8bbfba48c47f22e6e91becc6fcd90a8f48940ec9
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/systemd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/systemd/default.nix    |  2 --
+ .../linux/systemd/hwdb-location.diff          | 19 -------------------
+ 2 files changed, 21 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/systemd/hwdb-location.diff
 
 diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 0ba6c431c9f7..640e3db2a550 100644
+index 640e3db2a550..e3a49e68dd3d 100644
 --- a/pkgs/os-specific/linux/systemd/default.nix
 +++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -16,8 +16,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "systemd";
--    rev = "4ccee551f2ba8383c8b9bd06590a3cd1dfdf690f";
--    sha256 = "1i4my5z7f8g5bykv1vxyw1az66s087lfqrck79kdm4hgvb4lsk6y";
-+    rev = "81d5aaac06b43fd72f5ab02734a17cbfb55d1f5b";
-+    sha256 = "1ig7jwmvaa1r4qlngjpnvvvvxhmzbxr171d257q4ryf87l93g1an";
+@@ -20,8 +20,6 @@ stdenv.mkDerivation rec {
+     sha256 = "1ig7jwmvaa1r4qlngjpnvvvvxhmzbxr171d257q4ryf87l93g1an";
    };
  
-   patches = [ ./hwdb-location.diff ];
+-  patches = [ ./hwdb-location.diff ];
+-
+   /* gave up for now!
+   outputs = [ "out" "libudev" "doc" ]; # maybe: "dev"
+   # note: there are many references to ${systemd}/...
+diff --git a/pkgs/os-specific/linux/systemd/hwdb-location.diff b/pkgs/os-specific/linux/systemd/hwdb-location.diff
+deleted file mode 100644
+index 31e7a027f50d..000000000000
+--- a/pkgs/os-specific/linux/systemd/hwdb-location.diff
++++ /dev/null
+@@ -1,19 +0,0 @@
+-diff --git a/src/libsystemd/sd-hwdb/sd-hwdb.c b/src/libsystemd/sd-hwdb/sd-hwdb.c
+-index 06c9831..e74825c 100644
+---- a/src/libsystemd/sd-hwdb/sd-hwdb.c
+-+++ b/src/libsystemd/sd-hwdb/sd-hwdb.c
+-@@ -268,13 +268,8 @@ static int trie_search_f(sd_hwdb *hwdb, const char *search) {
+- }
+- 
+- static const char hwdb_bin_paths[] =
+--        "/etc/systemd/hwdb/hwdb.bin\0"
+-         "/etc/udev/hwdb.bin\0"
+--        "/usr/lib/systemd/hwdb/hwdb.bin\0"
+--#ifdef HAVE_SPLIT_USR
+--        "/lib/systemd/hwdb/hwdb.bin\0"
+--#endif
+--        UDEVLIBEXECDIR "/hwdb.bin\0";
+-+        ;
+- 
+- _public_ int sd_hwdb_new(sd_hwdb **ret) {
+-         _cleanup_hwdb_unref_ sd_hwdb *hwdb = NULL;
