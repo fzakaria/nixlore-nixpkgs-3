@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 5.0.20 -> 5.0.24
-Date: Fri, 08 Jul 2016 20:50:56 +0000
-Message-ID: <16803.c231469368@nixpkgs.nixlore.dev>
-In-Reply-To: <16803@nixpkgs.nixlore.dev>
-References: <16803@nixpkgs.nixlore.dev>
+Subject: Re: NixOS-16.03 under virtualbox: xorg: no screens found
+Date: Fri, 08 Jul 2016 20:56:17 +0000
+Message-ID: <16641.c231470568@nixpkgs.nixlore.dev>
+In-Reply-To: <16641@nixpkgs.nixlore.dev>
+References: <16641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16803#issuecomment-231469368
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16641#issuecomment-231470568
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer, thanks for your PR! By analyzing the annotation information on this pull request, we identified @7c6f434c, @edolstra and @aszlig to be potential reviewers
+I have this problem too so for testing GUI applications I'm doing port-forwarding and starting ssh with -X. I hope that this comment be useful for someone.
