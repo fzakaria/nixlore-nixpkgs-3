@@ -1,15 +1,15 @@
-From: "amosbird" <amosbird@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to change all nix packages' RUNPATH to RPATH?
-Date: Fri, 08 Jul 2016 06:48:56 +0000
-Message-ID: <16767.c231288001@nixpkgs.nixlore.dev>
-In-Reply-To: <16767@nixpkgs.nixlore.dev>
-References: <16767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpng: 1.2.55 > 1.2.56
+Date: Fri, 08 Jul 2016 06:53:28 +0000
+Message-ID: <16793.c231288622@nixpkgs.nixlore.dev>
+In-Reply-To: <16793@nixpkgs.nixlore.dev>
+References: <16793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16767#issuecomment-231288001
-X-GitHub-Login: amosbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16793#issuecomment-231288622
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I've cloned the `nixpkgs` repo and dropped the newdtags patch. After installing a brand new nix-env toolset, removing all the nix store and profiles, I did `nix-env -f /path/to/my/nixpkgs -i binutils`. It was compiling for a long time and finally gave me a confliction. What should I do?
+travis run out of room...
