@@ -1,23 +1,15 @@
-From: "edanaher" <edanaher@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pidgin-osd: init at 0.1.0
-Date: Fri, 08 Jul 2016 13:01:08 +0000
-Message-ID: <16792.c231353237@nixpkgs.nixlore.dev>
-In-Reply-To: <16792@nixpkgs.nixlore.dev>
-References: <16792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prosody: Revert 4a7d31a
+Date: Fri, 08 Jul 2016 13:10:54 +0000
+Message-ID: <16796.c231355190@nixpkgs.nixlore.dev>
+In-Reply-To: <16796@nixpkgs.nixlore.dev>
+References: <16796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16792#issuecomment-231353237
-X-GitHub-Login: edanaher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16796#issuecomment-231355190
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you have to use pidgin-with-plugins, as described by [the directions for OTR](https://nixos.org/wiki/Pidgin_with_OTR) (at least, that's what I did).  I installed to my user using nix-env, with the following in my .nixpkgs/config.nix:
-
-```
-  packageOverrides = pkgs: with pkgs; rec {
-    pidgin-with-plugins = pkgs.pidgin-with-plugins.override {
-      plugins = [ pidginotr pidginosd ];
-    };
-  };
-```
+Any reason why you inverted the quotes compared to the previous version?
