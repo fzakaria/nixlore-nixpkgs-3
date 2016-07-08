@@ -1,39 +1,35 @@
-From: "Gregor Kleen" <pngwjpgh@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] quoting produced unexpected results
-Date: Fri, 08 Jul 2016 12:41:20 +0000
-Message-ID: <16796.patch.4cc502959c90@nixpkgs.nixlore.dev>
-In-Reply-To: <16796@nixpkgs.nixlore.dev>
-References: <16796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] systemd patches for Plymouth
+Date: Fri, 08 Jul 2016 12:58:51 +0000
+Message-ID: <16797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16796/commits/4cc502959c90665b5ea741f14be21be292cda9f9
-X-GitHub-Login: gkleen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16797
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/xmpp/prosody/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
-index 45c42947c5a4..f78addcff1f0 100644
---- a/pkgs/servers/xmpp/prosody/default.nix
-+++ b/pkgs/servers/xmpp/prosody/default.nix
-@@ -46,12 +46,12 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-       cp $communityModules/mod_websocket/mod_websocket.lua $out/lib/prosody/modules/
-       wrapProgram $out/bin/prosody \
--        --set LUA_PATH '"${luaPath};"' \
--        --set LUA_CPATH '"${luaCPath};"'
-+        --set LUA_PATH "'${luaPath};'" \
-+        --set LUA_CPATH "'${luaCPath};'"
-       wrapProgram $out/bin/prosodyctl \
-         --add-flags '--config "/etc/prosody/prosody.cfg.lua"' \
--        --set LUA_PATH '"${luaPath};"' \
--        --set LUA_CPATH '"${luaCPath};"'
-+        --set LUA_PATH "'${luaPath};'" \
-+        --set LUA_CPATH "'${luaCPath};'"
-     '';
- 
-   meta = {
+This is a mass-rebuildy part of #16763 and also a small cleanup.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Reopened https://github.com/NixOS/nixpkgs/pull/16788 against staging.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16797
+base-commit: 2cf8cb7f46b08eb0a547243742711b3e88b63d12
