@@ -1,15 +1,24 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "cheecheeo" <cheecheeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pngpp: init at 0.2.9
-Date: Fri, 08 Jul 2016 22:09:48 +0000
-Message-ID: <16782.c231484801@nixpkgs.nixlore.dev>
-In-Reply-To: <16782@nixpkgs.nixlore.dev>
-References: <16782@nixpkgs.nixlore.dev>
+Subject: Re: Autojump fails "undefined symbol: _PyCodecInfo_GetIncrementalEncoder"
+Date: Fri, 08 Jul 2016 22:15:15 +0000
+Message-ID: <16790.c231485670@nixpkgs.nixlore.dev>
+In-Reply-To: <16790@nixpkgs.nixlore.dev>
+References: <16790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16782#issuecomment-231484801
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16790#issuecomment-231485670
+X-GitHub-Login: cheecheeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to @matthewbauer advice I've switched to the checks phase and done away with most of the ugly hacks.
+env paste: http://lpaste.net/169349
+
+```
+% LD_LIBRARY_PATH= /nix/store/crvgrgvya6ggj67qknbs6aq7lp03n9v1-python-2.7.11/bin/python -c "import io"
+
+% echo $?
+0
+```
+
+LD_LIBRARY_PATH looks broken to me.
