@@ -1,35 +1,36 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "Ram Kromberg" <ramkromberg@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpng: 1.2.55 > 1.2.56
-Date: Fri, 08 Jul 2016 06:16:46 +0000
-Message-ID: <16793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpng: 1.2.55 > 1.2.56 CVE-2015-8540
+Date: Fri, 08 Jul 2016 06:16:47 +0000
+Message-ID: <16793.patch.24f69f5a3258@nixpkgs.nixlore.dev>
+In-Reply-To: <16793@nixpkgs.nixlore.dev>
+References: <16793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16793/commits/24f69f5a32587e1541161dc795c70966b694834d
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[CVE-2015-8540](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2015-8540)
-
-Old package. Old bug. Not even sure whose using it anymore but if it's in the tree...
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libpng/12.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16793
-base-commit: a54eb3a49acc8c24ff1f31dd74964984aebb96fc
+diff --git a/pkgs/development/libraries/libpng/12.nix b/pkgs/development/libraries/libpng/12.nix
+index 01e90cb19132..e52f209dd3c9 100644
+--- a/pkgs/development/libraries/libpng/12.nix
++++ b/pkgs/development/libraries/libpng/12.nix
+@@ -3,11 +3,11 @@
+ assert !(stdenv ? cross) -> zlib != null;
+ 
+ stdenv.mkDerivation rec {
+-  name = "libpng-1.2.55";
++  name = "libpng-1.2.56";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/libpng/${name}.tar.xz";
+-    sha256 = "0zkra0b9lrpk2axassdgkqinmc2ba6b473sm52xbpyknaqs2fljy";
++    sha256 = "1ghd03p353x0vi4dk83n1nlldg11w7vqdk3f99rkgfb82ic59ki4";
+   };
+ 
+   outputs = [ "dev" "out" "man" ];
