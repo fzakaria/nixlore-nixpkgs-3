@@ -1,15 +1,15 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [security fix] matrix-synapse: 0.16.1 -> 0.16.1-r1
-Date: Fri, 08 Jul 2016 19:17:00 +0000
-Message-ID: <16798.c231448832@nixpkgs.nixlore.dev>
-In-Reply-To: <16798@nixpkgs.nixlore.dev>
-References: <16798@nixpkgs.nixlore.dev>
+Subject: Re: Autojump fails "undefined symbol: _PyCodecInfo_GetIncrementalEncoder"
+Date: Fri, 08 Jul 2016 19:18:54 +0000
+Message-ID: <16790.c231449277@nixpkgs.nixlore.dev>
+In-Reply-To: <16790@nixpkgs.nixlore.dev>
+References: <16790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16798#issuecomment-231448832
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16790#issuecomment-231449277
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any way we can get this critical security update rushed into the affected channels (unstable and 16.03)?
+Really no clues. Next: `/nix/store/crvgrgvya6ggj67qknbs6aq7lp03n9v1-python-2.7.11/bin/python -c "import io"`
