@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add a module for Emacs daemon
-Date: Fri, 08 Jul 2016 03:48:28 +0000
-Message-ID: <16356.c231268729@nixpkgs.nixlore.dev>
-In-Reply-To: <16356@nixpkgs.nixlore.dev>
-References: <16356@nixpkgs.nixlore.dev>
+Subject: Re: pandoc-crossref fails because of missing dependency: template-haskell >=2.4 && <2.11
+Date: Fri, 08 Jul 2016 15:45:59 +0000
+Message-ID: <16393.c231395380@nixpkgs.nixlore.dev>
+In-Reply-To: <16393@nixpkgs.nixlore.dev>
+References: <16393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16356#issuecomment-231268729
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16393#issuecomment-231395380
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@michalrus normally, this is taken care of by https://github.com/NixOS/nixpkgs/pull/16356/files#diff-754738b9bf80ce26b4b69e5e7216cb28R74. If you find any problem, please tell me.
+Pinging some haskellers now... @peti @kosmikus @ocharles @shlevy @jagajaga
