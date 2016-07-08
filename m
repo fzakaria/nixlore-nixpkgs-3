@@ -1,15 +1,15 @@
 From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librsvg: 2.40.9 -> 2.40.16 (WIP)
-Date: Fri, 08 Jul 2016 00:43:15 +0000
-Message-ID: <16735.c231247630@nixpkgs.nixlore.dev>
-In-Reply-To: <16735@nixpkgs.nixlore.dev>
-References: <16735@nixpkgs.nixlore.dev>
+Subject: Re: NixOS-16.03 under virtualbox: xorg: no screens found
+Date: Fri, 08 Jul 2016 01:36:18 +0000
+Message-ID: <16641.c231254549@nixpkgs.nixlore.dev>
+In-Reply-To: <16641@nixpkgs.nixlore.dev>
+References: <16641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16735#issuecomment-231247630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16641#issuecomment-231254549
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RamKromberg I will fix this bug the way you describe. But I think I will have to come back to this again later.
+For me, setting `virtualisation.virtualbox.guest.enable=false` and running `nixos-rebuild switch` did not fix the issue. Running `16.03.1028.0546a4a (Emu)` on VirtualBox `5.0.20-4.4.14`. The vboxmouse.so is entirely absent.
