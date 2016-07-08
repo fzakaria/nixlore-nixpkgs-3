@@ -1,15 +1,32 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Allow setting fonts and keymaps early in initrd
+Subject: [PATCH 2/4] kbd service: drop a comment now when we do restart vconsole setup
 Date: Fri, 08 Jul 2016 17:51:14 +0000
-Message-ID: <16801.c231426954@nixpkgs.nixlore.dev>
+Message-ID: <16801.patch.5622226d5b30@nixpkgs.nixlore.dev>
 In-Reply-To: <16801@nixpkgs.nixlore.dev>
 References: <16801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16801#issuecomment-231426954
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16801/commits/5622226d5b3043d5a6239b4c4f28e64fdbbaaba2
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar, thanks for your PR! By analyzing the annotation information on this pull request, we identified @edolstra, @wkennington and @MarcWeber to be potential reviewers
+---
+ nixos/modules/tasks/kbd.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/nixos/modules/tasks/kbd.nix b/nixos/modules/tasks/kbd.nix
+index 02721bb3bea2..c1087ce4783e 100644
+--- a/nixos/modules/tasks/kbd.nix
++++ b/nixos/modules/tasks/kbd.nix
+@@ -52,8 +52,7 @@ in
+       environment.systemPackages = [ pkgs.kbd ];
+ 
+       # Let systemd-vconsole-setup.service do the work of setting up the
+-      # virtual consoles.  FIXME: trigger a restart of
+-      # systemd-vconsole-setup.service if /etc/vconsole.conf changes.
++      # virtual consoles.
+       environment.etc = [ {
+         target = "vconsole.conf";
+         source = vconsoleConf;
