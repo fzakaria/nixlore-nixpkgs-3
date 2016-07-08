@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpng: 1.2.55 > 1.2.56
-Date: Fri, 08 Jul 2016 06:16:48 +0000
-Message-ID: <16793.c231283697@nixpkgs.nixlore.dev>
-In-Reply-To: <16793@nixpkgs.nixlore.dev>
-References: <16793@nixpkgs.nixlore.dev>
+Subject: Re: How to change all nix packages' RUNPATH to RPATH?
+Date: Fri, 08 Jul 2016 06:19:25 +0000
+Message-ID: <16767.c231284025@nixpkgs.nixlore.dev>
+In-Reply-To: <16767@nixpkgs.nixlore.dev>
+References: <16767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16793#issuecomment-231283697
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16767#issuecomment-231284025
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RamKromberg, thanks for your PR! By analyzing the annotation information on this pull request, we identified @vcunat, @urkud and @aszlig to be potential reviewers
+I don't think adding the option would help the conflicts (whatever those are exactly).
