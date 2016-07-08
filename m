@@ -1,15 +1,17 @@
-From: "timsears" <timsears@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS-16.03 under virtualbox: xorg: no screens found
-Date: Fri, 08 Jul 2016 05:37:18 +0000
-Message-ID: <16641.c231279136@nixpkgs.nixlore.dev>
-In-Reply-To: <16641@nixpkgs.nixlore.dev>
-References: <16641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librsvg: 2.40.9 -> 2.40.16 (WIP)
+Date: Fri, 08 Jul 2016 05:55:12 +0000
+Message-ID: <16735.c231281151@nixpkgs.nixlore.dev>
+In-Reply-To: <16735@nixpkgs.nixlore.dev>
+References: <16735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16641#issuecomment-231279136
-X-GitHub-Login: timsears
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16735#issuecomment-231281151
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ptival by "not work" I mean that X won't start on boot sending me to a console to log in. Can't start X after logging in either. The log errors look similar to those posted by basvandijk several days ago. The critical error seems to be "device not found". A nearly identical setup works fine under VMware Fusion.
+Sure thing.  I opened and closed the issue expecting this to be a slow and gradual process from the start.
+
+Thanks :)
