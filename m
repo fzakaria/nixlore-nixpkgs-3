@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flowlogs_reader: init at 1.0.0
-Date: Sat, 09 Jul 2016 17:11:42 +0000
-Message-ID: <16787.merged.1468084302@nixpkgs.nixlore.dev>
-In-Reply-To: <16787@nixpkgs.nixlore.dev>
-References: <16787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antimony: fix build and 0.8.0b -> 0.9.2
+Date: Sat, 09 Jul 2016 17:11:58 +0000
+Message-ID: <16814.merged.1468084318@nixpkgs.nixlore.dev>
+In-Reply-To: <16814@nixpkgs.nixlore.dev>
+References: <16814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16787
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16814
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f8a384b65cbe6c256f6b42ed7f35dcac7fca089.
+Merged into master as cb26996af3759997c450fbb3cb0c0cc121018048.
