@@ -1,15 +1,15 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antimony: fix build and 0.8.0b -> 0.9.2
-Date: Sat, 09 Jul 2016 16:43:34 +0000
-Message-ID: <16814.c231543407@nixpkgs.nixlore.dev>
-In-Reply-To: <16814@nixpkgs.nixlore.dev>
-References: <16814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg: make optional dependencies optional
+Date: Sat, 09 Jul 2016 16:47:48 +0000
+Message-ID: <16723.c231543602@nixpkgs.nixlore.dev>
+In-Reply-To: <16723@nixpkgs.nixlore.dev>
+References: <16723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16814#issuecomment-231543407
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16723#issuecomment-231543602
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your inputs. The package is a lot simpler now. Tested and rebased OK.
+As far as I've understood the discussion here we can close this, right? Feel free to reopen if not.
