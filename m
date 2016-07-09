@@ -1,17 +1,25 @@
-From: "dvc94ch" <dvc94ch@users.noreply.github.com>
+From: "khoi-nguyen" <khoi-nguyen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [WIP] Rust: 1.9.0 -> 1.10.0
-Date: Sat, 09 Jul 2016 15:28:33 +0000
-Message-ID: <16807.c231539872@nixpkgs.nixlore.dev>
-In-Reply-To: <16807@nixpkgs.nixlore.dev>
-References: <16807@nixpkgs.nixlore.dev>
+Subject: LUA_PATH and LUA_CPATH wrongly defined in prosodyctl
+Date: Sat, 09 Jul 2016 16:06:07 +0000
+Message-ID: <16816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16807#issuecomment-231539872
-X-GitHub-Login: dvc94ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16816
+X-GitHub-Login: khoi-nguyen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pinging @the-kenny because he's probably interested too and moves thing along... :)
+## Issue description
 
-some other cool stuff to be done is using cargo to actually build rustc and putting cargo packages into separate store paths instead of grouping them all into one. I won't be getting round to this since I'm currently working on other awesome projects, there so many of them!!
+Prosody on master doesn't start because the `LUA_PATH` and `LUA_CPATH` variables aren't declared properly in `bin/prosodyctl`. Since the variables contain `?`, the strings must be quoted.
+### Steps to reproduce
+
+Just install Prosody on unstable and try to start the service.
+## Technical details
+- System: 16.09pre85931.125ffff (Flounder)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: 16.09pre85931.125ffff
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16816
