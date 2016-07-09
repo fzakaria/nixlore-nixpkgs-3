@@ -1,33 +1,40 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] traceroute: 2.0.21 -> 2.1.0
-Date: Sat, 09 Jul 2016 11:10:34 +0000
-Message-ID: <16809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] traceroute: 2.0.21 -> 2.1.0
+Date: Sat, 09 Jul 2016 11:10:35 +0000
+Message-ID: <16809.patch.c1c2ede74030@nixpkgs.nixlore.dev>
+In-Reply-To: <16809@nixpkgs.nixlore.dev>
+References: <16809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16809/commits/c1c2ede740309761e3d39f4943084516ff01ce3a
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update traceroute to the last version
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/traceroute/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16809
-base-commit: b571a1a3732027983c4e00ea1dc5736f3ad9680c
+diff --git a/pkgs/tools/networking/traceroute/default.nix b/pkgs/tools/networking/traceroute/default.nix
+index d98c9996882d..3d3be5d4532c 100644
+--- a/pkgs/tools/networking/traceroute/default.nix
++++ b/pkgs/tools/networking/traceroute/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "traceroute-${version}";
+-  version = "2.0.21";
++  version = "2.1.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/traceroute/${name}.tar.gz";
+-    sha256 = "1q4n9s42nfcc4fmnwmrsiabvqrcaagiagmmqj9r5hfmi63pr7b7p";
++    sha256 = "3669d22a34d3f38ed50caba18cd525ba55c5c00d5465f2d20d7472e5d81603b6";
+   };
+ 
+-  makeFlags = "prefix=$(out)";
++  makeFlags = "prefix=$(out) LDFLAGS=-lm";
+ 
+   preConfigure = ''
+     sed -i 's@LIBS := \(.*\) -lm \(.*\)@LIBS := \1 \2@' Make.rules
