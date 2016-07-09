@@ -1,15 +1,19 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildEnv: don't create directory if it already exists
-Date: Sat, 09 Jul 2016 21:13:06 +0000
-Message-ID: <16821.c231556190@nixpkgs.nixlore.dev>
-In-Reply-To: <16821@nixpkgs.nixlore.dev>
-References: <16821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "virtualbox: 5.0.12 -> 5.0.20"
+Date: Sat, 09 Jul 2016 21:17:53 +0000
+Message-ID: <16822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16821#issuecomment-231556190
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16822
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, 2030 packages seem like a mass rebuild.
+###### Motivation for this change
+
+see issue #16641
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16822
+base-commit: f48d21551b08f57a4c5ef3ba0ed7439a3f96b574
