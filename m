@@ -1,35 +1,37 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "Ram Kromberg" <ramkromberg@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxcomp: update libpng dependency from 1.2 to 1.6 branch
-Date: Sat, 09 Jul 2016 13:19:52 +0000
-Message-ID: <16813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxcomp: update libpng dependency from 1.2 to 1.6 branch
+Date: Sat, 09 Jul 2016 13:19:53 +0000
+Message-ID: <16813.patch.66500f64db3a@nixpkgs.nixlore.dev>
+In-Reply-To: <16813@nixpkgs.nixlore.dev>
+References: <16813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16813/commits/66500f64db3aeb8c6dfc71ad92f172e982c6b171
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-update libpng dependency from 1.2 to 1.6 branch.
-
-The library compiled fine but there were no binaries to test.  I verified that the arch package (https://www.archlinux.org/packages/extra/x86_64/libxcomp/) and the debian package (http://packages.x2go.org/debian/dists/testing/main/binary-amd64/Packages) both used libpng 1.6.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libxcomp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16813
-base-commit: 7d94f57309a44d10e1009544734ce80a06a5a827
+diff --git a/pkgs/development/libraries/libxcomp/default.nix b/pkgs/development/libraries/libxcomp/default.nix
+index b19706c2c37d..4ed3014fbe99 100644
+--- a/pkgs/development/libraries/libxcomp/default.nix
++++ b/pkgs/development/libraries/libxcomp/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, autoreconfHook, libjpeg, libpng12, libX11, zlib }:
++{ stdenv, fetchurl, autoreconfHook, libjpeg, libpng, libX11, zlib }:
+ 
+ stdenv.mkDerivation rec {
+   name = "libxcomp-${version}";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     url = "http://code.x2go.org/releases/source/nx-libs/nx-libs-${version}-lite.tar.gz";
+   };
+ 
+-  buildInputs = [ libjpeg libpng12 libX11 zlib ];
++  buildInputs = [ libjpeg libpng libX11 zlib ];
+   nativeBuildInputs = [ autoreconfHook ];
+ 
+   preAutoreconf = ''
