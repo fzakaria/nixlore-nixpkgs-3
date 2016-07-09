@@ -1,19 +1,17 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "dvc94ch" <dvc94ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpng: 1.2.55 > 1.2.56
-Date: Sat, 09 Jul 2016 11:33:40 +0000
-Message-ID: <16793.c231529918@nixpkgs.nixlore.dev>
-In-Reply-To: <16793@nixpkgs.nixlore.dev>
-References: <16793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [WIP] Rust: 1.9.0 -> 1.10.0
+Date: Sat, 09 Jul 2016 11:38:26 +0000
+Message-ID: <16807.c231530117@nixpkgs.nixlore.dev>
+In-Reply-To: <16807@nixpkgs.nixlore.dev>
+References: <16807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16793#issuecomment-231529918
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16807#issuecomment-231530117
+X-GitHub-Login: dvc94ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I'll PR glmark2 off the new github repository with libpng 1.6 support. I'll look into the rest of them too when I'm done.
+@Ericson2314: I know it's confusing, but head is meant to be built by stable, this is not a mistake - even dough it says beta in stage0.txt
 
-glmarks2 PR up: https://github.com/NixOS/nixpkgs/pull/16812
-libxcomp PR up: https://github.com/NixOS/nixpkgs/pull/16813
-I think most, if not all the rest are unfree old packages... I'll keep looking for any exceptions but I doubt I'll bother with those.
+https://stackoverflow.com/questions/37549162/how-to-find-the-commit-of-rustc-used-to-bootstrap-rustc-master
