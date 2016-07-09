@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Add patch to fix CVE-2016-5829
-Date: Sat, 09 Jul 2016 22:07:44 +0000
-Message-ID: <16824.c231558469@nixpkgs.nixlore.dev>
-In-Reply-To: <16824@nixpkgs.nixlore.dev>
-References: <16824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildEnv: don't create directory if it already exists
+Date: Sat, 09 Jul 2016 22:12:50 +0000
+Message-ID: <16823.c231558693@nixpkgs.nixlore.dev>
+In-Reply-To: <16823@nixpkgs.nixlore.dev>
+References: <16823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16824#issuecomment-231558469
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16823#issuecomment-231558693
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz, thanks for your PR! By analyzing the annotation information on this pull request, we identified @tg-x, @joachifm and @zohl to be potential reviewers
+Please, wait before merging this. Seems that I found a better patch that fixes both this issue and https://github.com/NixOS/nixpkgs/issues/16741.
