@@ -1,17 +1,21 @@
-From: "coveralls" <coveralls@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [14.12] nixos: move kubernetes & fleet to services/cluster
-Date: Wed, 29 Jun 2016 12:52:53 +0000
-Message-ID: <5310.c229346503@nixpkgs.nixlore.dev>
-In-Reply-To: <5310@nixpkgs.nixlore.dev>
-References: <5310@nixpkgs.nixlore.dev>
+Subject: Re: Add Wayland Support
+Date: Sat, 09 Jul 2016 03:38:13 +0000
+Message-ID: <5071.c231512654@nixpkgs.nixlore.dev>
+In-Reply-To: <5071@nixpkgs.nixlore.dev>
+References: <5071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5310#issuecomment-229346503
-X-GitHub-Login: coveralls
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5071#issuecomment-231512654
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[![Coverage Status](https://coveralls.io/builds/6799805/badge)](https://coveralls.io/builds/6799805)
+Regd wayland and KDE:
 
-Changes Unknown when pulling **d88567ed08d1b30a59d04ec1a0c77791b4ff5b77 on offlinehacker:kubernetes_fleet_rename** into *\* on NixOS:release-14.12**.
+> If you want to give Plasma/Wayland a try I recommend to not just wait for Plasma 5.7 but also for frameworks 5.24.
+
+From: https://blog.martin-graesslin.com/blog/2016/06/wayland-in-plasma-5-7/
+
+Additionally, there is now work by the Debian guys to try and standardize the running of a graphical session via systemd which would also apply here: https://www.mail-archive.com/systemd-devel@lists.freedesktop.org/msg36573.html
