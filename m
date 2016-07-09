@@ -1,37 +1,50 @@
-From: "despairblue" <despairblue@users.noreply.github.com>
+From: "Danny Arnold" <despair.blue@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flow: 0.22.1 -> 0.28.0
-Date: Sat, 09 Jul 2016 23:31:04 +0000
-Message-ID: <16827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flow: 0.22.1 -> 0.28.0
+Date: Sat, 09 Jul 2016 23:31:05 +0000
+Message-ID: <16827.patch.13a15d122380@nixpkgs.nixlore.dev>
+In-Reply-To: <16827@nixpkgs.nixlore.dev>
+References: <16827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16827/commits/13a15d12238028e15a4ac918060145dc1ca74d0f
 X-GitHub-Login: despairblue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I needed an up to date version.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-  **No idea how.**
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-  **No idea how. I run `nix-env -i flow -f ../../../../../default.nix` to build and install it.**
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/analysis/flow/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-I'd be happy to fulfill the other tasks, I just need some guidance.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16827
-base-commit: 81810c664bc449d388eaa26b563a01b51406be90
+diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
+index e0802f9850bf..2cff523323f6 100644
+--- a/pkgs/development/tools/analysis/flow/default.nix
++++ b/pkgs/development/tools/analysis/flow/default.nix
+@@ -1,15 +1,15 @@
+-{ stdenv, fetchFromGitHub, lib, ocaml, libelf, cf-private, CoreServices }:
++{ stdenv, fetchFromGitHub, lib, ocaml, libelf, cf-private, CoreServices, git, mercurial }:
+ 
+ with lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.22.1";
++  version = "0.28.0";
+   name = "flow-${version}";
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "flow";
+     rev = "v${version}";
+-    sha256 = "11d04g8rvjv2q79pmrjjx8lmmm1ix8kih7wc0adln0ap5123ph46";
++    sha256 = "1xryv1366zc385r82r6n832xkaqcm63zs1baizl02qchfzfa3am2";
+   };
+ 
+   installPhase = ''
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     cp bin/flow $out/bin/
+   '';
+ 
+-  buildInputs = [ ocaml libelf ]
++  buildInputs = [ ocaml libelf git mercurial ] # git and mercurial are necessary because of https://github.com/facebook/flow/issues/1981
+     ++ optionals stdenv.isDarwin [ cf-private CoreServices ];
+ 
+   meta = with stdenv.lib; {
