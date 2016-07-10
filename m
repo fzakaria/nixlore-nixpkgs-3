@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 8.9.0 -> 9.2.0
-Date: Sun, 10 Jul 2016 01:21:56 +0000
-Message-ID: <16815.c231565204@nixpkgs.nixlore.dev>
-In-Reply-To: <16815@nixpkgs.nixlore.dev>
-References: <16815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildEnv: build the whole tree of directories to pathsToLink
+Date: Sun, 10 Jul 2016 01:41:03 +0000
+Message-ID: <16828.c231565736@nixpkgs.nixlore.dev>
+In-Reply-To: <16828@nixpkgs.nixlore.dev>
+References: <16828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16815#issuecomment-231565204
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16828#issuecomment-231565736
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:  Builds and runs fine for me.
+Awesome! `buildEnv` was in dire need of several fixes IMO. Thanks @rasendubi.
