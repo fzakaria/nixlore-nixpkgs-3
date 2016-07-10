@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Jookia" <Jookia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] KDE Plasma 5.7 and KDE Frameworks 5.24
-Date: Sun, 10 Jul 2016 22:01:02 +0000
-Message-ID: <16838.c231613447@nixpkgs.nixlore.dev>
-In-Reply-To: <16838@nixpkgs.nixlore.dev>
-References: <16838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srelay: init at 0.4.8b5
+Date: Sun, 10 Jul 2016 22:07:39 +0000
+Message-ID: <16833.c231613765@nixpkgs.nixlore.dev>
+In-Reply-To: <16833@nixpkgs.nixlore.dev>
+References: <16833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16838#issuecomment-231613447
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16833#issuecomment-231613765
+X-GitHub-Login: Jookia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vandenoever What font do you use for the clock Plasmoid? I don't see this problem with Deja Vu Sans.
+Updated to 0.4.8.b6
