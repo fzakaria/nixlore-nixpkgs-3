@@ -1,15 +1,33 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "brainrake" <brainrake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS-16.03 under virtualbox: xorg: no screens found
-Date: Sun, 10 Jul 2016 10:44:04 +0000
-Message-ID: <16641.c231582376@nixpkgs.nixlore.dev>
-In-Reply-To: <16641@nixpkgs.nixlore.dev>
-References: <16641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2016.07.03.1 -> 2016.07.09.2
+Date: Sun, 10 Jul 2016 10:56:12 +0000
+Message-ID: <16836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16641#issuecomment-231582376
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16836
+X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Downgrading virtualbox to 5.0.12 works for me.
+###### Motivation for this change
+
+youtube-dl stopped working, new version fixes it
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16836
+base-commit: 81810c664bc449d388eaa26b563a01b51406be90
