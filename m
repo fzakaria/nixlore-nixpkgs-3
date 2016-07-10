@@ -1,15 +1,15 @@
-From: "aklt" <aklt@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tmuxinator and bundler fail
-Date: Sat, 09 Jul 2016 23:49:36 +0000
-Message-ID: <16648.closed.1468108176@nixpkgs.nixlore.dev>
-In-Reply-To: <16648@nixpkgs.nixlore.dev>
-References: <16648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchMavenArtifact: init
+Date: Sun, 10 Jul 2016 00:13:06 +0000
+Message-ID: <16825.c231562947@nixpkgs.nixlore.dev>
+In-Reply-To: <16825@nixpkgs.nixlore.dev>
+References: <16825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16648
-X-GitHub-Login: aklt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16825#issuecomment-231562947
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+:+1:
