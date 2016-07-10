@@ -1,27 +1,35 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Bump leatherman: 0.7.0 -> 0.7.5 and sole dependency facter 3.1.6 -> 3.1.8
-Date: Sun, 10 Jul 2016 15:47:59 +0000
-Message-ID: <16840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] leatherman: 0.7.0 -> 0.7.5
+Date: Sun, 10 Jul 2016 15:48:00 +0000
+Message-ID: <16840.patch.00f35e6653a3@nixpkgs.nixlore.dev>
+In-Reply-To: <16840@nixpkgs.nixlore.dev>
+References: <16840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16840/commits/00f35e6653a30fc2c90db96d1f50ac3e04160575
 X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/16840
-base-commit: 5a245c24b0188c6fff933497545f6e84d9b024c0
+ pkgs/development/libraries/leatherman/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/leatherman/default.nix b/pkgs/development/libraries/leatherman/default.nix
+index bfb091f424a2..3dfc9e2990ec 100644
+--- a/pkgs/development/libraries/leatherman/default.nix
++++ b/pkgs/development/libraries/leatherman/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "leatherman-${version}";
+-  version = "0.7.0";
++  version = "0.7.5";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "1m37zcr11a2g08wbkpxgav97m2fr14in2zhdhhv5krci5i2grzd7";
++    sha256 = "103qzhjhgw7jh0xcaxag735wfm6q35xprq5wmdimfhhmmrmjr51g";
+     rev = version;
+     repo = "leatherman";
+     owner = "puppetlabs";
