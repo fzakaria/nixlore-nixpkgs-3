@@ -1,33 +1,22 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "timsears" <timsears@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?restartIfChanged_doesn=E2=80=99t_seem_to_work_for_user_services?=
-Date: Sun, 10 Jul 2016 23:23:54 +0000
-Message-ID: <16851@nixpkgs.nixlore.dev>
+Subject: Re: NixOS-16.03 under virtualbox: xorg: no screens found
+Date: Sun, 10 Jul 2016 23:34:09 +0000
+Message-ID: <16641.c231617656@nixpkgs.nixlore.dev>
+In-Reply-To: <16641@nixpkgs.nixlore.dev>
+References: <16641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16851
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16641#issuecomment-231617656
+X-GitHub-Login: timsears
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-e.g. for the following user service file:
+Based on @matthewbauer comment above I note the following found [here](https://www.virtualbox.org/wiki/Downloads)
 
-``` nix
-      systemd.user = {
-        services.pulseaudio = {
-          description = "PulseAudio Server";
-          # NixOS doesn't support "Also" so we bring it in manually
-          wantedBy = [ "default.target" ];
-          serviceConfig = {
-            Type = "notify";
-            ExecStart = binaryNoDaemon;
-            Restart = "on-failure";
-          };
-          restartIfChanged = true;
-        };
-```
+> Guest Additions update for Linux guests. 
+> After the 5.0.16 release, the Guest Additions were updated to support Linux guests with X.Org Server running without root privileges and to fix certain 3D acceleration-related issues. If you experience regressions, please report them in our bugtracker and try to use the 5.0.16 Additions:
 
-I would expect `journalctl --user -f` to output that `pulseaudio.service` was restarted if I change anything in the pulseaudio derivation, which it doesn’t. Neither does `sudo journalctl -f`.
+It looks like one might need to override `config.boot.kernelPackages` used in `nixpkgs/nixos/modules/virtualisation/virtualbox-guest.nix`. 
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16851
+Anybody have a suggestion on an easy way to do that?
