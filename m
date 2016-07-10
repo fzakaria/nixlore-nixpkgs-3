@@ -1,52 +1,44 @@
 From: "koral" <koral@mailoo.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] New package: pythonPackages.pysmi
-Date: Sun, 10 Jul 2016 18:35:18 +0000
-Message-ID: <16843.patch.c9deac5dde62@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.pysnmp: 4.2.5 -> 4.3.2
+Date: Sun, 10 Jul 2016 18:35:19 +0000
+Message-ID: <16843.patch.7da3f455cda0@nixpkgs.nixlore.dev>
 In-Reply-To: <16843@nixpkgs.nixlore.dev>
 References: <16843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16843/commits/c9deac5dde628011ce1d72f5f0849790b7ed8b42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16843/commits/7da3f455cda0b55ecdff72ad94b2946a832ceede
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ pkgs/top-level/python-packages.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1ff7e9b8d5ef..0ec8052e3f3c 100644
+index 0ec8052e3f3c..458590c317af 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18648,6 +18648,29 @@ in modules // {
-     };
-   });
+@@ -18672,15 +18672,18 @@ in modules // {
+   };
  
-+  pysmi = buildPythonPackage rec {
-+    version = "0.0.7";
-+    name = "pysmi-${version}";
-+
-+    src = pkgs.fetchurl {
-+      url = "mirror://pypi/p/pysmi/${name}.tar.gz";
-+      sha256 = "05h1lv2a687b9qjc399w6728ildx7majbn338a0c4k3gw6wnv7wr";
-+    };
-+
-+    # Tests require pysnmp, which in turn requires pysmi => infinite recursion
+   pysnmp = buildPythonPackage rec {
+-    version = "4.2.5";
++    version = "4.3.2";
+     name = "pysnmp-${version}";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/p/pysnmp/${name}.tar.gz";
+-      sha256 = "0zq7yx8732ad9dxpxqgpqyixj7kfwbvf402q7l5njkv0kbcnavn4";
++      sha256 = "0xw925f3p02vdpb3f0ls60qj59w44aiyfs3s0nhdr9vsy4fxhavw";
+     };
+ 
+-    propagatedBuildInputs = with self; [ pyasn1 pycrypto ];
++    # NameError: name 'mibBuilder' is not defined
 +    doCheck = false;
 +
-+    propagatedBuildInputs = with self; [ ply ];
-+
-+    meta = {
-+      homepage = http://pysmi.sf.net;
-+      description = "SNMP SMI/MIB Parser";
-+      license = licenses.bsd2;
-+      platforms = platforms.all;
-+      maintainers = with maintainers; [ koral ];
-+    };
-+  };
-+
-   pysnmp = buildPythonPackage rec {
-     version = "4.2.5";
-     name = "pysnmp-${version}";
++    propagatedBuildInputs = with self; [ pyasn1 pycrypto pysmi ];
+ 
+     meta = {
+       homepage = http://pysnmp.sf.net;
