@@ -1,15 +1,19 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchMavenArtifact: init
-Date: Sun, 10 Jul 2016 06:39:55 +0000
-Message-ID: <16825.c231573660@nixpkgs.nixlore.dev>
-In-Reply-To: <16825@nixpkgs.nixlore.dev>
-References: <16825@nixpkgs.nixlore.dev>
+Subject: Re: 32 bits builds?
+Date: Sun, 10 Jul 2016 06:48:04 +0000
+Message-ID: <16829.c231573880@nixpkgs.nixlore.dev>
+In-Reply-To: <16829@nixpkgs.nixlore.dev>
+References: <16829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16825#issuecomment-231573660
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16829#issuecomment-231573880
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please, squash your commits into one.
+```
+build-cores = 2
+build-max-jobs = 2
+build-users-group = nixbld
+```
