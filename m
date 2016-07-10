@@ -1,15 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "mythmon" <mythmon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "update-locatedb.service: Failed at step NAMESPACE spawning"
-Date: Mon, 04 Jul 2016 14:52:43 +0000
-Message-ID: <15083.c230307641@nixpkgs.nixlore.dev>
-In-Reply-To: <15083@nixpkgs.nixlore.dev>
-References: <15083@nixpkgs.nixlore.dev>
+Subject: Re: Atom: Module did not self-register
+Date: Sun, 10 Jul 2016 17:06:09 +0000
+Message-ID: <15267.c231599399@nixpkgs.nixlore.dev>
+In-Reply-To: <15267@nixpkgs.nixlore.dev>
+References: <15267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15083#issuecomment-230307641
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15267#issuecomment-231599399
+X-GitHub-Login: mythmon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce on current `nixos-unstable`; `locate` appears to be working fine and I see no "Failed at step NAMESPACE" errors in `journalctl -u update-locatedb.service`.
+@NeQuissimus did you find out what the problem was here? I think I'm running into a similar issue. Recording the solution here (if any) would be very helpful.
