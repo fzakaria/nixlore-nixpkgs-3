@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Jookia" <Jookia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 32 bits builds?
-Date: Sun, 10 Jul 2016 21:49:46 +0000
-Message-ID: <16829.c231612927@nixpkgs.nixlore.dev>
-In-Reply-To: <16829@nixpkgs.nixlore.dev>
-References: <16829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srelay: init at 0.4.8b5
+Date: Sun, 10 Jul 2016 21:57:46 +0000
+Message-ID: <16833.c231613296@nixpkgs.nixlore.dev>
+In-Reply-To: <16833@nixpkgs.nixlore.dev>
+References: <16833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16829#issuecomment-231612927
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16833#issuecomment-231613296
+X-GitHub-Login: Jookia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice to provide links to Hydra, but we don't have a negative binary caches (yet).
-
-> I don't really see why a release would exist
-
-We have a set of channel-critical builds that can block its update. It's not viable for any single failure to block the channel. Even now it's common that a channel won't update for a few weeks even though there are people trying to fix it up.
+I don't think so. I'll see if I can package 0.4.8b6.
