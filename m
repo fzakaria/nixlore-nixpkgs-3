@@ -1,33 +1,15 @@
-From: "frlan" <frlan@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geany: 1.27 -> 1.28
-Date: Sun, 10 Jul 2016 14:52:50 +0000
-Message-ID: <16839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geany: 1.27 -> 1.28
+Date: Sun, 10 Jul 2016 14:52:51 +0000
+Message-ID: <16839.c231592956@nixpkgs.nixlore.dev>
+In-Reply-To: <16839@nixpkgs.nixlore.dev>
+References: <16839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16839
-X-GitHub-Login: frlan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16839#issuecomment-231592956
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Geany just released new upstream version 1.28. 
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16839
-base-commit: 5a245c24b0188c6fff933497545f6e84d9b024c0
+@frlan, thanks for your PR! By analyzing the annotation information on this pull request, we identified @bbenoist, @domenkozar and @vcunat to be potential reviewers
