@@ -1,33 +1,32 @@
-From: "Jookia" <Jookia@users.noreply.github.com>
+From: "Jookia" <166291@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Fix Spidermonkey builds (on ARM)
-Date: Sun, 10 Jul 2016 23:02:09 +0000
-Message-ID: <16850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] Revert "spidermonkey: Disable tests on ARM"
+Date: Sun, 10 Jul 2016 23:02:10 +0000
+Message-ID: <16850.patch.8a5ccb1d0269@nixpkgs.nixlore.dev>
+In-Reply-To: <16850@nixpkgs.nixlore.dev>
+References: <16850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16850/commits/8a5ccb1d0269fdc3e2e1ab60f2b28fc71ec6e067
 X-GitHub-Login: Jookia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes all Spidermonkey builds on ARM. It's a bit controversial in that it uses GCC 4.9 for Spidermonkey 1.7 which stops MethodJIT from breaking. This bug was found in master a few days ago and the tests were disabled, which I suspect means we just have a broken Spidermonkey MethodJIT on ARM. Short of disabling it, this is the only way I could fix it.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit f9654a88e76703a80b8d1464f384bba21abeaf52.
 ---
+ pkgs/development/interpreters/spidermonkey/17.0.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16850
-base-commit: f57fe6c2f92f4390ebad951fc39d7324a47487a7
+diff --git a/pkgs/development/interpreters/spidermonkey/17.0.nix b/pkgs/development/interpreters/spidermonkey/17.0.nix
+index 5cd3ff0cca6b..cbe2c47594d4 100644
+--- a/pkgs/development/interpreters/spidermonkey/17.0.nix
++++ b/pkgs/development/interpreters/spidermonkey/17.0.nix
+@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  doCheck = !stdenv.isArm; # fails on v7 with "Alignment trap: not handling instruction" in kernel log
++  doCheck = true;
+   preCheck = ''
+     rm jit-test/tests/sunspider/check-date-format-tofte.js    # https://bugzil.la/600522
+ 
