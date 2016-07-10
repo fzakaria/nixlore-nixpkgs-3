@@ -1,44 +1,48 @@
 From: "koral" <koral@mailoo.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.pysnmp: 4.2.5 -> 4.3.2
-Date: Sun, 10 Jul 2016 18:35:19 +0000
-Message-ID: <16843.patch.7da3f455cda0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.glances: 2.4.2 -> 2.6.2
+Date: Sun, 10 Jul 2016 18:35:20 +0000
+Message-ID: <16843.patch.e70d30c5e13f@nixpkgs.nixlore.dev>
 In-Reply-To: <16843@nixpkgs.nixlore.dev>
 References: <16843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16843/commits/7da3f455cda0b55ecdff72ad94b2946a832ceede
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16843/commits/e70d30c5e13f4a613d9807f3d8e8e032c6f566e0
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0ec8052e3f3c..458590c317af 100644
+index 458590c317af..513cd7291917 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18672,15 +18672,18 @@ in modules // {
-   };
+@@ -10644,14 +10644,14 @@ in modules // {
  
-   pysnmp = buildPythonPackage rec {
--    version = "4.2.5";
-+    version = "4.3.2";
-     name = "pysnmp-${version}";
+   glances = buildPythonPackage rec {
+     name = "glances-${version}";
+-    version = "2.4.2";
++    version = "2.6.2";
+     disabled = isPyPy;
  
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/p/pysnmp/${name}.tar.gz";
--      sha256 = "0zq7yx8732ad9dxpxqgpqyixj7kfwbvf402q7l5njkv0kbcnavn4";
-+      sha256 = "0xw925f3p02vdpb3f0ls60qj59w44aiyfs3s0nhdr9vsy4fxhavw";
+     src = pkgs.fetchFromGitHub {
+       owner = "nicolargo";
+       repo = "glances";
+       rev = "v${version}";
+-      sha256 = "1ghx62z63yyf8wv4bcvfxwxs5mc7b4nrcss6lc1i5s0yjvzvyi6h";
++      sha256 = "0gysvx1yai303gb9ks5z3jy1qk7ilnwwy30l7gp3kyfbv2cifbb1";
      };
  
--    propagatedBuildInputs = with self; [ pyasn1 pycrypto ];
-+    # NameError: name 'mibBuilder' is not defined
-+    doCheck = false;
-+
-+    propagatedBuildInputs = with self; [ pyasn1 pycrypto pysmi ];
- 
+     doCheck = false;
+@@ -10666,6 +10666,8 @@ in modules // {
      meta = {
-       homepage = http://pysnmp.sf.net;
+       homepage = "http://nicolargo.github.io/glances/";
+       description = "Cross-platform curses-based monitoring tool";
++      license = licenses.lgpl2;
++      maintainers = with maintainers; [ koral ];
+     };
+   };
+ 
