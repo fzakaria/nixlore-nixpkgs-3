@@ -1,27 +1,33 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Replace unrar with unarchiver
-Date: Mon, 11 Jul 2016 21:47:41 +0000
-Message-ID: <16868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: add man page for nixos-version
+Date: Mon, 11 Jul 2016 22:08:46 +0000
+Message-ID: <16869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16868
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16869
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Nixpkgs ships with unrar. Unrar is not free software because the unrar license forbids reverse engineering of the rar compression algorithm.
-
-Until recently, no other software was able to uncompress RAR v2.9+ formats. (Edit: 7z can uncompress RAR files.)
-
-Since May 2016, TheUnarchiver supports RAR v5 files [1]. So now the command-line tool `unar` can be used instead of `unrar`.
-
-Other distros such as Debian already ship `unar` [2].
-
-[1] http://unarchiver.c3.cx/formats
-[2] https://packages.debian.org/jessie/unar
+closes #6474
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16868
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16869
+base-commit: 3df7f3cbc303a6c867245d5faa37a4989f0982eb
