@@ -1,38 +1,33 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kotlin: 1.0.2 -> 1.0.3
-Date: Mon, 11 Jul 2016 23:19:35 +0000
-Message-ID: <16872.patch.a0009e1ae5f6@nixpkgs.nixlore.dev>
-In-Reply-To: <16872@nixpkgs.nixlore.dev>
-References: <16872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] conky: 1.10.1 -> 1.10.3
+Date: Mon, 11 Jul 2016 23:19:54 +0000
+Message-ID: <16873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16872/commits/a0009e1ae5f68e19ee6dd3a61941d3c188fe2a62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16873
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/kotlin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
-index 871d4d568cd7..ba546f6f51fc 100644
---- a/pkgs/development/compilers/kotlin/default.nix
-+++ b/pkgs/development/compilers/kotlin/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, makeWrapper, jre, unzip }:
- 
- stdenv.mkDerivation rec {
--  version = "1.0.2";
-+  version = "1.0.3";
-   name = "kotlin-${version}";
- 
-   src = fetchurl {
--    url = "https://github.com/JetBrains/kotlin/releases/download/${version}/kotlin-compiler-${version}.zip";
--    sha256 = "1m3j1ca0kvryqarvpscrb9mvmsscd1sc8vfjsz03br6h2hwmnr3z";
-+    url = "https://github.com/JetBrains/kotlin/releases/download/v${version}/kotlin-compiler-${version}.zip";
-+    sha256 = "15ywjv46i2d7zgg2b3vdklc6agr62nvn0gkz7k9hql78ccfmyq9p";
-   };
- 
-   propagatedBuildInputs = [ jre ] ;
+Update to latest release
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16873
+base-commit: ec73d072aeb8b86a071efde74de422e9dd105455
