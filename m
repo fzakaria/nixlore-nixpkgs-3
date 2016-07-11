@@ -1,19 +1,31 @@
-From: "flosse" <flosse@users.noreply.github.com>
+From: "Jookia" <Jookia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustc/cargo outdated in nixos 16.03
-Date: Mon, 11 Jul 2016 00:13:33 +0000
-Message-ID: <16776.c231619470@nixpkgs.nixlore.dev>
-In-Reply-To: <16776@nixpkgs.nixlore.dev>
-References: <16776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dxx_rebirth: Mark license as nonfree.
+Date: Mon, 11 Jul 2016 01:35:15 +0000
+Message-ID: <16852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16776#issuecomment-231619470
-X-GitHub-Login: flosse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16852
+X-GitHub-Login: Jookia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What do you guys think of updating rustc and cargo on the stable release channel?
+###### Motivation for this change
 
-That would be really great!
+The actual license prohibits noncommercial use.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-But if this would be no option to others I'd be happy to know how I can use an up to date rust/cargo in conjunction with `buildRustPackage`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16852
+base-commit: a4dfa90139bdc1a37a99a24abd5a3410becb9102
