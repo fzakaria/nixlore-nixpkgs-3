@@ -1,15 +1,17 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bidirectional container access
-Date: Mon, 11 Jul 2016 12:22:09 +0000
-Message-ID: <16754.c231718784@nixpkgs.nixlore.dev>
-In-Reply-To: <16754@nixpkgs.nixlore.dev>
-References: <16754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-developer-bin: fix hashes
+Date: Mon, 11 Jul 2016 12:52:02 +0000
+Message-ID: <16860.c231725277@nixpkgs.nixlore.dev>
+In-Reply-To: <16860@nixpkgs.nixlore.dev>
+References: <16860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16754#issuecomment-231718784
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16860#issuecomment-231725277
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another approach, referring to https://github.com/systemd/systemd/issues/456#issuecomment-119077631, it sounds possible to have bidirectional access using `services.resolved.enable` with the right configuration.
+@taku0 for aurora channel builds are spinning every night, but features land every six weeks: "Firefox Developer Edition replaces the Aurora channel in the Firefox Release Process. Like Aurora, features will land in the Developer Edition every six weeks, after they have stabilized in Nightly builds." (https://developer.mozilla.org/en-US/Firefox/Developer_Edition)
+
+and :+1: on the on using the dated version of archive.mozilla.org, we'll fix that in the master
