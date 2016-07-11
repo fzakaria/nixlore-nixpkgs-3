@@ -1,33 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: add man page for nixos-version
-Date: Mon, 11 Jul 2016 22:08:46 +0000
-Message-ID: <16869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add man page for nixos-version
+Date: Mon, 11 Jul 2016 22:08:47 +0000
+Message-ID: <16869.c231880873@nixpkgs.nixlore.dev>
+In-Reply-To: <16869@nixpkgs.nixlore.dev>
+References: <16869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16869
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16869#issuecomment-231880873
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-closes #6474
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16869
-base-commit: 3df7f3cbc303a6c867245d5faa37a4989f0982eb
+@grahamc, thanks for your PR! By analyzing the annotation information on this pull request, we identified @edolstra, @eduarrrd and @domenkozar to be potential reviewers
