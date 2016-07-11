@@ -1,19 +1,33 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] KDE Plasma 5.7 and KDE Frameworks 5.24
-Date: Mon, 11 Jul 2016 19:51:22 +0000
-Message-ID: <16838.c231844628@nixpkgs.nixlore.dev>
-In-Reply-To: <16838@nixpkgs.nixlore.dev>
-References: <16838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] filezilla: 3.18.0 -> 3.19.0
+Date: Mon, 11 Jul 2016 20:09:04 +0000
+Message-ID: <16866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16838#issuecomment-231844628
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16866
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not build calamares because it is marked as broken.
+###### Motivation for this change
 
-```
-error: Package ‘calamares-1.0’ in ‘/home/home/nixpkgs/pkgs/tools/misc/calamares/default.nix:50’ is marked as broken, refusing to evaluate.
-```
+Update filezilla to the last version
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16866
+base-commit: f861e436117b3dc933d5c8b76e891fd2f5c6ac04
