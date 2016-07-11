@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feh: 2.15.4 -> 2.16.1
-Date: Mon, 11 Jul 2016 23:19:09 +0000
-Message-ID: <16871.c231894034@nixpkgs.nixlore.dev>
-In-Reply-To: <16871@nixpkgs.nixlore.dev>
-References: <16871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kotlin: 1.0.2 -> 1.0.3
+Date: Mon, 11 Jul 2016 23:19:34 +0000
+Message-ID: <16872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16871#issuecomment-231894034
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16872
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus, thanks for your PR! By analyzing the annotation information on this pull request, we identified @mbakke, @edolstra and @vcunat to be potential reviewers
+###### Motivation for this change
+
+Update to latest release
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16872
+base-commit: ec73d072aeb8b86a071efde74de422e9dd105455
