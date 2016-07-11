@@ -1,15 +1,28 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluejeans: 2.160.49.8 -> 2.160.63.8
-Date: Mon, 11 Jul 2016 09:00:18 +0000
-Message-ID: <16841.merged.1468227618@nixpkgs.nixlore.dev>
-In-Reply-To: <16841@nixpkgs.nixlore.dev>
-References: <16841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mate-icon-theme-faenza: 1.15.0 -> 1.15.1
+Date: Mon, 11 Jul 2016 09:38:01 +0000
+Message-ID: <16859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16841
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16859
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65ac26e28a9191cb95410832e2272a1fe1d910e9.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16859
+base-commit: 65ac26e28a9191cb95410832e2272a1fe1d910e9
