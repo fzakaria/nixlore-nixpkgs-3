@@ -1,15 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq: 8.5pl1 -> 8.5pl2
-Date: Mon, 11 Jul 2016 17:31:01 +0000
-Message-ID: <16863.c231805392@nixpkgs.nixlore.dev>
-In-Reply-To: <16863@nixpkgs.nixlore.dev>
-References: <16863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Novena platform support
+Date: Mon, 11 Jul 2016 17:39:55 +0000
+Message-ID: <16857.c231807994@nixpkgs.nixlore.dev>
+In-Reply-To: <16857@nixpkgs.nixlore.dev>
+References: <16857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16863#issuecomment-231805392
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16857#issuecomment-231807994
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good to me, trying now.
+https://www.crowdsupply.com/sutajio-kosagi/novena for context
