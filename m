@@ -1,15 +1,15 @@
-From: "simonvandel" <simonvandel@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde: frameworks 5.22 -> 5.24, plasma 5.6.5 -> 5.7.0
-Date: Tue, 12 Jul 2016 17:23:46 +0000
-Message-ID: <16890.closed.1468344226@nixpkgs.nixlore.dev>
-In-Reply-To: <16890@nixpkgs.nixlore.dev>
-References: <16890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] KDE Plasma 5.7 and KDE Frameworks 5.24
+Date: Tue, 12 Jul 2016 17:34:52 +0000
+Message-ID: <16838.c232120191@nixpkgs.nixlore.dev>
+In-Reply-To: <16838@nixpkgs.nixlore.dev>
+References: <16838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16890
-X-GitHub-Login: simonvandel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16838#issuecomment-232120191
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+:+1: Thanks!
