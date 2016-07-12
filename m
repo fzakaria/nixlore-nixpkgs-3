@@ -1,33 +1,36 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] i3lock: 2.7 -> 2.8
-Date: Tue, 12 Jul 2016 09:18:45 +0000
-Message-ID: <16880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] i3lock: 2.7 -> 2.8
+Date: Tue, 12 Jul 2016 09:18:46 +0000
+Message-ID: <16880.patch.bab3d4c3e0fe@nixpkgs.nixlore.dev>
+In-Reply-To: <16880@nixpkgs.nixlore.dev>
+References: <16880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16880/commits/bab3d4c3e0feb592c54fa9150d30b3b481008944
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update i3lock to the last version
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/window-managers/i3/lock.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16880
-base-commit: b5a95b181297da1f2bb720cc0f3338d16a8c4355
+diff --git a/pkgs/applications/window-managers/i3/lock.nix b/pkgs/applications/window-managers/i3/lock.nix
+index 56e0643811fa..d9ea14828ddd 100644
+--- a/pkgs/applications/window-managers/i3/lock.nix
++++ b/pkgs/applications/window-managers/i3/lock.nix
+@@ -2,11 +2,11 @@
+   pam, libX11, libev, cairo, libxkbcommon, libxkbfile }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "i3lock-2.7";
++  name = "i3lock-2.8";
+ 
+   src = fetchurl {
+     url = "http://i3wm.org/i3lock/${name}.tar.bz2";
+-    sha256 = "1qlgafbyqjpqdfs50f2y0xphn2jdigafkqqsmpikk97cs0z1i0k8";
++    sha256 = "028fc0f74df10826514d5a4ed38f6895935d1f5d47ca9fcffc64b076aaf6e2f4";
+   };
+ 
+   buildInputs = [ which pkgconfig libxcb xcbutilkeysyms xcbutilimage pam libX11
