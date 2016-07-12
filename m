@@ -1,21 +1,83 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Generate Hackage/LTS nix expressions on the fly rather than have them in the repo
-Date: Tue, 12 Jul 2016 14:21:13 +0000
-Message-ID: <16130.c232062508@nixpkgs.nixlore.dev>
-In-Reply-To: <16130@nixpkgs.nixlore.dev>
-References: <16130@nixpkgs.nixlore.dev>
+Subject: Re: Why can't Linux be built remotely?
+Date: Tue, 12 Jul 2016 16:53:30 +0000
+Message-ID: <16263.c232107838@nixpkgs.nixlore.dev>
+In-Reply-To: <16263@nixpkgs.nixlore.dev>
+References: <16263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16130#issuecomment-232062508
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16263#issuecomment-232107838
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra, I like this solution: 
+I just ran into this issue while using `nixops` to deploy a custom kernel to a virtual machine.  Here is the minimal reproducing `nixops` config that caused the problem:
 
-> Regarding import-from-derivation, we could allow substitution in read-only mode. So if `nix-env -qa` encounters `import autoHackageSrc`, and the output of `autoHackageSrc` exists in the binary cache, it would be downloaded.
+``` nix
+{ local = { config, pkgs, ... }: {
+    config.deployment.targetEnv = "virtualbox";
+    config.deployment.virtualbox.memorySize = 4096;
+    config.deployment.virtualbox.headless   = true;
+    config.boot.kernelPackages = pkgs.linuxPackages_4_4;
+    config.nixpkgs.config.packageOverrides = pkgs:
+    {
+        stdenv = pkgs.stdenv // {
+            platform = pkgs.stdenv.platform // {
+                kernelExtraConfig = "CMA y" ;
+           };
+        };
+    };
+  };
+}
+```
 
-`hydra.nixos.org` would build "auto-haskell.nix"  just like any other derivation, and once it has built that derivation, the rest of Nixpkgs can import it (on `hydra.nixors.org`), too.
+Here's the rough chain of events:
+- The host machine that you deploy from is OS X and the VM is Linux so `nixops` is smart and tries to build the Linux config and the Linux kernel on the VM using `nix`'s support for remote builds
+- The build for the Linux config on the VM succeeds
+- However, the VM does not support the `big-parallel` system feature required by the Linux kernel derivation so the VM refuses to build the Linux kernel
+- `nixops` then falls back to trying to build the Linux kernel locally on the host (OS X), failing with the exact same error described at the beginning of this issue
 
-The only complication is that we don't have one big fat "auto-haskell.nix" file, but instead we have several hundred small "cabal2nix-foo-x.y.nix" files, where "foo" is some Haskell package and "x.y" is some version number. To get all those files realized, we would have to assign a proper attribute to each of those expressions so that `packagePlatforms` discovers and builds it. This is not nearly as nice as the case where users can instantiate Haskell build expressions on the fly by writing `callHackage "foo" "1.0" {}` whereever they please. Unfortunatey, Hydra would not find those derivations and consequently would never build them.
+```
+error: a ‘x86_64-linux’ is required to build ‘/nix/store/...-linux-4.4.12.drv’, but I am a ‘x86_64-darwin’
+```
+
+I was able to work around this by:
+- Forking `pkgs/os-specific/linux/kernel/manual-config.nix` to `./manual-config-fork.nix` and deleting the `requiredSystemFeatures = [ "big-parallel" ];` line in my fork
+
+``` diff
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/tmp/test/manual-config.nix
+index 8da8f20..1cc8f7f 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/tmp/test/manual-config.nix
+@@ -194,8 +194,6 @@ let
+           $installFlags "''${installFlagsArray[@]}"
+       '');
+
+-      requiredSystemFeatures = [ "big-parallel" ];
+-
+       meta = {
+         description =
+           "The Linux kernel" +
+```
+- Adding the following `buildLinux` override to my original `nixops` config
+
+``` diff
+diff --git a/vbox.nix b/vbox2.nix
+index 1e209c5..1d34157 100644
+--- a/vbox.nix
++++ b/vbox2.nix
+@@ -5,6 +5,8 @@
+     config.boot.kernelPackages = pkgs.linuxPackages_4_4;
+     config.nixpkgs.config.packageOverrides = pkgs:
+     {
++        buildLinux = pkgs.callPackage ./manual-config-fork.nix {};
++
+         stdenv = pkgs.stdenv // {
+             platform = pkgs.stdenv.platform // {
+                 kernelExtraConfig = "CMA y" ;
+```
+
+With those two changes the Linux kernel now successfully builds on the VM instead of OS X.
+
+Would it be possible for `nix` output improved diagnostics about why it's not selecting remote build machines?  If people are okay with that proposal I might have time to contribute a pull request
