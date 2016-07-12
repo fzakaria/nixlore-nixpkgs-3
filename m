@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siege: 4.0.1 -> 4.0.2
-Date: Tue, 12 Jul 2016 05:32:19 +0000
-Message-ID: <16878.c231941403@nixpkgs.nixlore.dev>
-In-Reply-To: <16878@nixpkgs.nixlore.dev>
-References: <16878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feh: 2.15.4 -> 2.16.1
+Date: Tue, 12 Jul 2016 06:16:51 +0000
+Message-ID: <16871.merged.1468304211@nixpkgs.nixlore.dev>
+In-Reply-To: <16871@nixpkgs.nixlore.dev>
+References: <16871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16878#issuecomment-231941403
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16871
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@womfoo, thanks for your PR! By analyzing the annotation information on this pull request, we identified @danbst, @bjornfor and @ocharles to be potential reviewers
+Merged into master as e389f72403d1aa332642d667bc39d5a14cecb928.
