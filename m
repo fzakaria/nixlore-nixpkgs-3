@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "phanimahesh" <phanimahesh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: fix systemd dependency
-Date: Tue, 12 Jul 2016 06:44:56 +0000
-Message-ID: <16879.c231951460@nixpkgs.nixlore.dev>
-In-Reply-To: <16879@nixpkgs.nixlore.dev>
-References: <16879@nixpkgs.nixlore.dev>
+Subject: Re: Can not install texlive-full from nixpkgs
+Date: Tue, 12 Jul 2016 07:34:26 +0000
+Message-ID: <16876.c231961089@nixpkgs.nixlore.dev>
+In-Reply-To: <16876@nixpkgs.nixlore.dev>
+References: <16876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16879#issuecomment-231951460
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16876#issuecomment-231961089
+X-GitHub-Login: phanimahesh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Shados, thanks for your PR! By analyzing the annotation information on this pull request, we identified @vcunat, @rickynils and @copumpkin to be potential reviewers
+Oh, okay. thanks. Is anything preventing the deprecated derivation from being removed from the channel so that new users don't get it anymore?
