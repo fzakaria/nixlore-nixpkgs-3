@@ -1,15 +1,31 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "kragniz" <kragniz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsoup: 2.52.2 -> 2.54.1 & valaSupport
-Date: Tue, 12 Jul 2016 22:57:20 +0000
-Message-ID: <16897.c232206887@nixpkgs.nixlore.dev>
-In-Reply-To: <16897@nixpkgs.nixlore.dev>
-References: <16897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpv: 0.17.0 -> 0.18.1
+Date: Tue, 12 Jul 2016 22:59:57 +0000
+Message-ID: <16898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16897#issuecomment-232206887
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16898
+X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RamKromberg, thanks for your PR! By analyzing the annotation information on this pull request, we identified @gebner, @jwiegley and @vcunat to be potential reviewers
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16898
+base-commit: dde259dfb5a0787b28e260da7575079bbabad6c3
