@@ -1,17 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "butterflya" <butterflya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS-16.03 under virtualbox: xorg: no screens found
-Date: Tue, 12 Jul 2016 21:07:29 +0000
-Message-ID: <16641.c232181681@nixpkgs.nixlore.dev>
-In-Reply-To: <16641@nixpkgs.nixlore.dev>
-References: <16641@nixpkgs.nixlore.dev>
+Subject: Re: [Security] 16.03 ntpd vulnerable
+Date: Tue, 12 Jul 2016 21:18:47 +0000
+Message-ID: <16892.c232184709@nixpkgs.nixlore.dev>
+In-Reply-To: <16892@nixpkgs.nixlore.dev>
+References: <16892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16641#issuecomment-232181681
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16892#issuecomment-232184709
+X-GitHub-Login: butterflya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand why they need "modesetting" enabled all of a sudden... Maybe? this patch will fix things...
+@joachifm timesyncd doesn't appear to work in NixOS 16.03:
 
-https://github.com/NixOS/nixpkgs/compare/master...matthewbauer:patch-1
+`systemd-timedated[26384]: Failed to determine whether NTP is enabled: Too many levels of symbolic links`
