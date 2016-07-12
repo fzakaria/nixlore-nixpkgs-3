@@ -1,15 +1,15 @@
 From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feh: 2.15.4 -> 2.16.1
-Date: Tue, 12 Jul 2016 06:16:51 +0000
-Message-ID: <16871.merged.1468304211@nixpkgs.nixlore.dev>
-In-Reply-To: <16871@nixpkgs.nixlore.dev>
-References: <16871@nixpkgs.nixlore.dev>
+Subject: Re: Can not install texlive-full from nixpkgs
+Date: Tue, 12 Jul 2016 06:21:37 +0000
+Message-ID: <16876.c231947845@nixpkgs.nixlore.dev>
+In-Reply-To: <16876@nixpkgs.nixlore.dev>
+References: <16876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16876#issuecomment-231947845
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e389f72403d1aa332642d667bc39d5a14cecb928.
+`texLiveFull` is deprecated and AFAIK no longer maintained.  Please use `texlive.combined.scheme-full` if you want all of texlive.  You can also customize the new texlive packages to only include the packages you need, [see the manual for details](http://nixos.org/nixpkgs/manual/#sec-language-texlive).
