@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] travis: split build into matrix of 3
-Date: Tue, 12 Jul 2016 20:53:02 +0000
-Message-ID: <16563.c232177608@nixpkgs.nixlore.dev>
-In-Reply-To: <16563@nixpkgs.nixlore.dev>
-References: <16563@nixpkgs.nixlore.dev>
+Subject: Re: json-glib-1.2.0 not installing on Darwin
+Date: Tue, 12 Jul 2016 20:56:10 +0000
+Message-ID: <16615.c232178508@nixpkgs.nixlore.dev>
+In-Reply-To: <16615@nixpkgs.nixlore.dev>
+References: <16615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16563#issuecomment-232177608
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16615#issuecomment-232178508
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like Nix is now available in production on Travis so this should be okay to merge!
-
-https://travis-ci.org/matthewbauer/nixpkgs/jobs/144277096
+Notice that the store paths are the same, so you're not using the version in the nixpkgs checkout but the one picked up from `~/.nix-defexpr` in both instances.  When using `nix-env` you probably want to use `-f` not `NIX_PATH`.
