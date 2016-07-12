@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "atcol" <atcol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard: init at 20160708
-Date: Tue, 12 Jul 2016 08:11:18 +0000
-Message-ID: <16856.c231968818@nixpkgs.nixlore.dev>
-In-Reply-To: <16856@nixpkgs.nixlore.dev>
-References: <16856@nixpkgs.nixlore.dev>
+Subject: Re: NixOS-16.03 under virtualbox: xorg: no screens found
+Date: Tue, 12 Jul 2016 08:25:16 +0000
+Message-ID: <16641.c231971849@nixpkgs.nixlore.dev>
+In-Reply-To: <16641@nixpkgs.nixlore.dev>
+References: <16641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16856#issuecomment-231968818
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16641#issuecomment-231971849
+X-GitHub-Login: atcol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think splitting the kernel module and the command line tool into different store paths would make sense. That's also how @wkennington packaged it (https://github.com/triton/triton/blob/master/pkgs/all-pkgs/wireguard/default.nix & https://github.com/triton/triton/blob/master/pkgs/top-level/all-packages.nix#L2258-L2260) and how he's using it in hin config.
+Yes, that causes issues, but I rarely if ever have to do it. Once I'm in X I start using it normally. If I want to switch to a TTY I logout then use the "Console session" menu option.
