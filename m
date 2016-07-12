@@ -1,15 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Override options of modules (documentation wanted)
-Date: Tue, 12 Jul 2016 12:26:52 +0000
-Message-ID: <16884.c232032098@nixpkgs.nixlore.dev>
-In-Reply-To: <16884@nixpkgs.nixlore.dev>
-References: <16884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard: split module and tools
+Date: Tue, 12 Jul 2016 12:30:25 +0000
+Message-ID: <16883.c232032854@nixpkgs.nixlore.dev>
+In-Reply-To: <16883@nixpkgs.nixlore.dev>
+References: <16883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16884#issuecomment-232032098
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16883#issuecomment-232032854
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp probably knows the answer to this best
+Wow, thanks a lot for the quick fix. :beers:
+
+Just a small nitpick: I think keeping the nix files in `pkgs/os-specific/linux` makes more sense as it's purely Linux-only. That's also how other kernel modules with accompanying tools are packaged as far as I can see.
