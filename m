@@ -1,40 +1,48 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos release notes: document changes to grsecurity/PaX
-Date: Tue, 12 Jul 2016 18:34:53 +0000
-Message-ID: <16891.patch.edbaba6d3cf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixpkgs manual: document the paxctl setup-hook
+Date: Tue, 12 Jul 2016 18:34:54 +0000
+Message-ID: <16891.patch.c6ccc96397e8@nixpkgs.nixlore.dev>
 In-Reply-To: <16891@nixpkgs.nixlore.dev>
 References: <16891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16891/commits/edbaba6d3cf84ca86a6fb939ec6099f20c691ed6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16891/commits/c6ccc96397e8df77aff2c73d3457c1ecb99d3f8e
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-1609.xml | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ doc/stdenv.xml | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-1609.xml b/nixos/doc/manual/release-notes/rl-1609.xml
-index be175a54c232..0bea6cbbf2dd 100644
---- a/nixos/doc/manual/release-notes/rl-1609.xml
-+++ b/nixos/doc/manual/release-notes/rl-1609.xml
-@@ -45,9 +45,14 @@ following incompatible changes:</para>
- <para>Other notable improvements:</para>
+diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+index b075e0219a54..ee01dcf01df7 100644
+--- a/doc/stdenv.xml
++++ b/doc/stdenv.xml
+@@ -1319,6 +1319,25 @@ someVar=$(stripHash $name; echo $strippedName)
+     <envar>GST_PLUGIN_SYSTEM_PATH</envar> environment variable.</para></listitem>
+   </varlistentry>
  
- <itemizedlist>
--  <listitem>
--    <para>todo</para>
--  </listitem>
++  <varlistentry>
++    <term>paxctl</term>
++    <listitem><para>Defines the <varname>paxmark</varname> helper for
++    setting per-executable PaX flags on Linux (where it is available by
++    default; on all other platforms, <varname>paxmark</varname> is a no-op).
++    For example, to disable secure memory protections on the executable
++    <replaceable>foo</replaceable>:
++    <programlisting>
++      postFixup = ''
++        paxmark m $out/bin/<replaceable>foo</replaceable>
++      '';
++    </programlisting>
++    The <literal>m</literal> flag is the most common flag and is typically
++    required for applications that employ JIT compilation or otherwise need to
++    execute code generated at run-time.  Disabling PaX protections should be
++    considered a last resort: if possible, problematic features should be
++    disabled or patched to work with PaX.</para></listitem>
++  </varlistentry>
 +
-+  <listitem><para>Revamped grsecurity/PaX support.  There is now only a single
-+  general-purpose distribution kernel and the configuration interface has been
-+  streamlined.  Desktop users should be able to simply set
-+  <programlisting>security.grsecurity.enable = true</programlisting> to get
-+  a reasonably secure system without having to sacrifice too much
-+  functionality.  See <xref linkend="sec-grsecurity" /> for documentation
-+  </para></listitem>
+ </variablelist>
  
- </itemizedlist>
- 
+ </para>
