@@ -1,19 +1,31 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "kragniz" <kragniz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsoup: 2.52.2 -> 2.54.1 & valaSupport
-Date: Tue, 12 Jul 2016 23:32:46 +0000
-Message-ID: <16897.c232212864@nixpkgs.nixlore.dev>
-In-Reply-To: <16897@nixpkgs.nixlore.dev>
-References: <16897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxc: 2.0.1 -> 2.0.3
+Date: Tue, 12 Jul 2016 23:36:01 +0000
+Message-ID: <16899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16897#issuecomment-232212864
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16899
+X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-utput path â€˜/nix/store/21lmczprhsrk98fcvbxw47df41c3w4my-areca-7.5-src.tar.gzâ€™ has sha256 hash â€˜08c84k8c3plqdrkp8346px3anhnjfi11pxxrn6l7h25mpj5lp2l1â€™ when â€˜1q4ha9s96c1syplxm04bh1v1gvjq16l4pa8w25w95d2ywwvyq1xbâ€™ was expected
-```
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-[areca](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/backup/areca/default.nix)'s direct sourceforge link is broken... Partially since sourceforge is down right now but also because of https://github.com/NixOS/nixpkgs/issues/16900.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16899
+base-commit: dde259dfb5a0787b28e260da7575079bbabad6c3
