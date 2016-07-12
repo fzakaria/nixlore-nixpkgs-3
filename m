@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "butterflya" <butterflya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: json-glib-1.2.0 not installing on Darwin
-Date: Tue, 12 Jul 2016 20:56:10 +0000
-Message-ID: <16615.c232178508@nixpkgs.nixlore.dev>
-In-Reply-To: <16615@nixpkgs.nixlore.dev>
-References: <16615@nixpkgs.nixlore.dev>
+Subject: Re: [Security] 16.03 ntpd vulnerable
+Date: Tue, 12 Jul 2016 21:00:58 +0000
+Message-ID: <16892.c232179838@nixpkgs.nixlore.dev>
+In-Reply-To: <16892@nixpkgs.nixlore.dev>
+References: <16892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16615#issuecomment-232178508
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16892#issuecomment-232179838
+X-GitHub-Login: butterflya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notice that the store paths are the same, so you're not using the version in the nixpkgs checkout but the one picked up from `~/.nix-defexpr` in both instances.  When using `nix-env` you probably want to use `-f` not `NIX_PATH`.
+openntpd doesn't seem to have a version command line option. :/
