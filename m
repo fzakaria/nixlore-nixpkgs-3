@@ -1,17 +1,17 @@
-From: "butterflya" <butterflya@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [Security] 16.03 ntpd vulnerable
-Date: Tue, 12 Jul 2016 22:02:02 +0000
-Message-ID: <16892.c232195510@nixpkgs.nixlore.dev>
+Date: Tue, 12 Jul 2016 22:06:14 +0000
+Message-ID: <16892.c232196468@nixpkgs.nixlore.dev>
 In-Reply-To: <16892@nixpkgs.nixlore.dev>
 References: <16892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16892#issuecomment-232195510
-X-GitHub-Login: butterflya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16892#issuecomment-232196468
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz Chrony seems to have a worse track record than openntpd: https://www.cvedetails.com/vulnerability-list/vendor_id-10533/product_id-18821/Tuxfamily-Chrony.html 
+Oh, just remembered. I fixed that a few days ago ;) f57c4b5aac648c88807328576e5ce1575a472e7b
 
-I switched back to openntpd.
+Will be shipped with the next channel update.
