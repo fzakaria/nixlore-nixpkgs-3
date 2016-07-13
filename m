@@ -1,35 +1,47 @@
-From: "akavel" <akavel@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [WIP] systemd-bootchart part 2
-Date: Wed, 13 Jul 2016 18:48:57 +0000
-Message-ID: <16930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] stage-2: allow overriding init daemon
+Date: Wed, 13 Jul 2016 18:48:58 +0000
+Message-ID: <16930.patch.df9c91c3acb3@nixpkgs.nixlore.dev>
+In-Reply-To: <16930@nixpkgs.nixlore.dev>
+References: <16930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16930/commits/df9c91c3acb36afd3140e3416ef7ddca9b4090ba
 X-GitHub-Login: akavel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Extend PR #16902 with patches fixing broken rendering of the processes graph in systemd-bootchart.
-
-(I'm OK if my commit is moved to @abbradar's PR and "my" PR then closed; didn't know how to submit the commit otherwise on top of the previous PR.)
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/stage-2-init.sh | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16930
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
+index 4a7f073ea8ad..9874b082b659 100644
+--- a/nixos/modules/system/boot/stage-2-init.sh
++++ b/nixos/modules/system/boot/stage-2-init.sh
+@@ -2,6 +2,8 @@
+ 
+ systemConfig=@systemConfig@
+ 
++initDaemon=systemd
++
+ export HOME=/root
+ 
+ 
+@@ -82,6 +84,9 @@ for o in $(cat /proc/cmdline); do
+             set -- $(IFS==; echo $o)
+             resumeDevice=$2
+             ;;
++        init2=*)
++            set -- $(IFS==; echo $o)
++            initDaemon=$2
+     esac
+ done
+ 
+@@ -209,4 +214,4 @@ echo "starting systemd..."
+ PATH=/run/current-system/systemd/lib/systemd \
+     MODULE_DIR=/run/booted-system/kernel-modules/lib/modules \
+     LOCALE_ARCHIVE=/run/current-system/sw/lib/locale/locale-archive \
+-    exec systemd
++    exec $initDaemon
