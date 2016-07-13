@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] Merge pull request #1 from FRidh/aws
-Date: Wed, 13 Jul 2016 15:51:04 +0000
-Message-ID: <16924.patch.44410c70d8e9@nixpkgs.nixlore.dev>
-In-Reply-To: <16924@nixpkgs.nixlore.dev>
-References: <16924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos copySystemConfiguration: enable by default
+Date: Wed, 13 Jul 2016 15:55:08 +0000
+Message-ID: <16922.c232400353@nixpkgs.nixlore.dev>
+In-Reply-To: <16922@nixpkgs.nixlore.dev>
+References: <16922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16924/commits/44410c70d8e9b29c26c3848ab36d2ed15b6088ef
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16922#issuecomment-232400353
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 44410c70d8e9b29c26c3848ab36d2ed15b6088ef is a merge and has no patch of its own.]
+Indeed we cannot enable this option by default because `<nixos-config>` is not always used, e.g. in NixOps deployments.
