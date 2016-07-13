@@ -1,15 +1,15 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: 1.9.0 -> 1.10.0
-Date: Wed, 13 Jul 2016 21:56:55 +0000
-Message-ID: <16920.merged.1468447015@nixpkgs.nixlore.dev>
-In-Reply-To: <16920@nixpkgs.nixlore.dev>
-References: <16920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] systemd-bootchart
+Date: Wed, 13 Jul 2016 22:10:16 +0000
+Message-ID: <16902.c232501955@nixpkgs.nixlore.dev>
+In-Reply-To: <16902@nixpkgs.nixlore.dev>
+References: <16902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16920
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16902#issuecomment-232501955
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1bcfd740575d03b12c9be46f6fb3fdfa450b1da.
+Thanks! I'll cherry-pick your patch later into my tree. Let's leave your PR opened for cherry-picking and discussion (I don't know any better way with GitHub -- it wouldn't allow me to open you access just to this branch so the most simple way is to just keep them separate).
