@@ -1,37 +1,62 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] systemd-bootchart
-Date: Wed, 13 Jul 2016 00:40:24 +0000
-Message-ID: <16902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] stage-2: allow overriding init daemon
+Date: Wed, 13 Jul 2016 00:40:25 +0000
+Message-ID: <16902.patch.dcdd4f1c7117@nixpkgs.nixlore.dev>
+In-Reply-To: <16902@nixpkgs.nixlore.dev>
+References: <16902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16902/commits/dcdd4f1c71177c488b82bff79cb660edbd99e85c
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I was looking at possibility of implementing this as per [mailing list question](http://thread.gmane.org/gmane.linux.distributions.nixos/20984), became motivated, this and that and I ended up implementing most of the thing ~_^.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/stage-2-init.sh |  5 ++---
+ nixos/modules/system/boot/stage-2.nix     | 11 ++++++++++-
+ 2 files changed, 12 insertions(+), 4 deletions(-)
 
-TODO:
-- [x] Testing that it produces desired results (returned SVG seems suspicious to me because it shows no processes);
-- [ ] Ensuring that kernel config change is okay; let's ping Eelco once we've made sure that this actually works. FWIW, `SCHEDSTATS` is already enabled in Ubuntu (tested first-hand), Fedora (as per [this bug](https://bugzilla.redhat.com/show_bug.cgi?id=1013225)) and Arch ([config](https://git.archlinux.org/svntogit/packages.git/tree/trunk/config.x86_64?h=packages/linux)). People at Fedora's bugtracker suggest that there's no visible performance impact, and this generally seems useful.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16902
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
+index 4a7f073ea8ad..c28cd423cd88 100644
+--- a/nixos/modules/system/boot/stage-2-init.sh
++++ b/nixos/modules/system/boot/stage-2-init.sh
+@@ -206,7 +206,6 @@ exec {logOutFd}>&- {logErrFd}>&-
+ 
+ # Start systemd.
+ echo "starting systemd..."
+-PATH=/run/current-system/systemd/lib/systemd \
+-    MODULE_DIR=/run/booted-system/kernel-modules/lib/modules \
++MODULE_DIR=/run/booted-system/kernel-modules/lib/modules \
+     LOCALE_ARCHIVE=/run/current-system/sw/lib/locale/locale-archive \
+-    exec systemd
++    exec @stage2Init@
+diff --git a/nixos/modules/system/boot/stage-2.nix b/nixos/modules/system/boot/stage-2.nix
+index b67f42a017e6..6255951016d7 100644
+--- a/nixos/modules/system/boot/stage-2.nix
++++ b/nixos/modules/system/boot/stage-2.nix
+@@ -20,7 +20,7 @@ let
+     src = ./stage-2-init.sh;
+     shellDebug = "${pkgs.bashInteractive}/bin/bash";
+     isExecutable = true;
+-    inherit (config.boot) devShmSize runSize;
++    inherit (config.boot) devShmSize runSize stage2Init;
+     inherit (config.nix) readOnlyStore;
+     inherit (config.networking) useHostResolvConf;
+     ttyGid = config.ids.gids.tty;
+@@ -82,6 +82,15 @@ in
+         '';
+       };
+ 
++      stage2Init = mkOption {
++        default = "/run/current-system/systemd/lib/systemd/systemd";
++        type = types.str;
++        internal = true;
++        description = ''
++          Init daemon which is executed at the end of stage 2 init.
++        '';
++      };
++
+     };
+ 
+   };
