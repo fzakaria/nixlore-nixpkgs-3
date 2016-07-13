@@ -1,15 +1,17 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: 1.9.0 -> 1.10.0
-Date: Wed, 13 Jul 2016 13:18:24 +0000
-Message-ID: <16920.c232351783@nixpkgs.nixlore.dev>
-In-Reply-To: <16920@nixpkgs.nixlore.dev>
-References: <16920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: repackage in an FHS environment
+Date: Wed, 13 Jul 2016 13:22:53 +0000
+Message-ID: <16752.c232353015@nixpkgs.nixlore.dev>
+In-Reply-To: <16752@nixpkgs.nixlore.dev>
+References: <16752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16920#issuecomment-232351783
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16752#issuecomment-232353015
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to squash some of these commits later, just keeping them separate for review.
+> Searched the web and found that this works (Ubuntu + Nix): `_JAVA_OPTIONS='-Dawt.useSystemAAFontSettings=on -Dswing.aatext=true' android-studio`
+
+Hm, it fixes the text on the first window, but further on in the setup wizard there are elements without text. Annoying...
