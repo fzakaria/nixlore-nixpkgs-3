@@ -1,15 +1,30 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] systemd-bootchart part 2
-Date: Wed, 13 Jul 2016 22:40:58 +0000
-Message-ID: <16930.c232508076@nixpkgs.nixlore.dev>
-In-Reply-To: <16930@nixpkgs.nixlore.dev>
-References: <16930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zerotierone: 1.1.6 -> 1.1.12
+Date: Wed, 13 Jul 2016 22:47:46 +0000
+Message-ID: <16933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16930#issuecomment-232508076
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16933
+X-GitHub-Login: anderslundstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's perfectly fine. @akavel said they didn't know how, so I just provided the information.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- [x] Tested that `zerotier-one -v` gives `1.1.12`
+- [x] Tested that NixOS's zerotierone module works as expected
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16933
+base-commit: c1bcfd740575d03b12c9be46f6fb3fdfa450b1da
