@@ -1,31 +1,17 @@
-From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos copySystemConfiguration: enable by default
-Date: Wed, 13 Jul 2016 14:41:48 +0000
-Message-ID: <16922.patch.3fa7a9e06843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos copySystemConfiguration: enable by default
+Date: Wed, 13 Jul 2016 14:50:49 +0000
+Message-ID: <16922.c232379757@nixpkgs.nixlore.dev>
 In-Reply-To: <16922@nixpkgs.nixlore.dev>
 References: <16922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16922/commits/3fa7a9e06843cce21d704a822437578e738f6d2d
-X-GitHub-Login: ryantrinkle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16922#issuecomment-232379757
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/activation/top-level.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Your PR message contains useful information about why we should have this. IMHO, that belongs in the commit message as well. (Btw, if the commit started out with that message, github would automatically copy it to the PR message when you open the PR.)
 
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index 2d1b0ffb54ce..0763282534ec 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -175,7 +175,7 @@ in
- 
-     system.copySystemConfiguration = mkOption {
-       type = types.bool;
--      default = false;
-+      default = true;
-       description = ''
-         If enabled, copies the NixOS configuration file
-         (usually <filename>/etc/nixos/configuration.nix</filename>)
+How does it work for users with modularized configuration.nix? Does only the configuration.nix file itself get copied, or also all referenced files?
