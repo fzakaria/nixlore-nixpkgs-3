@@ -1,15 +1,15 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: repackage in an FHS environment
-Date: Wed, 13 Jul 2016 12:01:25 +0000
-Message-ID: <16752.c232334569@nixpkgs.nixlore.dev>
-In-Reply-To: <16752@nixpkgs.nixlore.dev>
-References: <16752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] manual: add chapter on Grsecurity/PaX
+Date: Wed, 13 Jul 2016 12:12:59 +0000
+Message-ID: <16891.c232336788@nixpkgs.nixlore.dev>
+In-Reply-To: <16891@nixpkgs.nixlore.dev>
+References: <16891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16752#issuecomment-232334569
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16891#issuecomment-232336788
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor I refer to my comment a year ago https://github.com/NixOS/nixpkgs/issues/8650#issuecomment-118617574 that I'm in favour of removing ANDROID_HOME from the wrapper. So far no one using android-studio has done so but it seems like it is the most appropriate change to get studio into a workable state, well that and passing oraclejdk.
+I wonder whether we should add a comment here about nixos following the dev branches only (due to grsecurity's closed stable approach)? I have a grsecurity kernel and I need to re-compile every few weeks.
