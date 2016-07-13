@@ -1,22 +1,15 @@
-From: "butterflya" <butterflya@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ddclient with ssl = true fails to connect
-Date: Wed, 13 Jul 2016 11:01:40 +0000
-Message-ID: <16914@nixpkgs.nixlore.dev>
+Subject: Re: NixOS-16.03 under virtualbox: xorg: no screens found
+Date: Wed, 13 Jul 2016 11:06:11 +0000
+Message-ID: <16641.c232324679@nixpkgs.nixlore.dev>
+In-Reply-To: <16641@nixpkgs.nixlore.dev>
+References: <16641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16914
-X-GitHub-Login: butterflya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16641#issuecomment-232324679
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-verify failed SSL connect attempt failed error:14090086:SSL routines:ssl3_get_server_certificate:certificate verify failed
-```
-
-Exact same configuration with ssl = false does work. 
-
-NixOS 16.03
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16914
+This patch fixes the issue (for me at least).
