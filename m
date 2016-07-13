@@ -1,33 +1,38 @@
-From: "HappyEnt" <HappyEnt@users.noreply.github.com>
+From: "Christian Richter" <mail@christian-richter.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kmymoney: 4.7.2 -> 4.8.0
-Date: Wed, 13 Jul 2016 16:03:34 +0000
-Message-ID: <16926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kmymoney: 4.7.2 -> 4.8.0
+Date: Wed, 13 Jul 2016 16:03:35 +0000
+Message-ID: <16926.patch.b8b5849d14c0@nixpkgs.nixlore.dev>
+In-Reply-To: <16926@nixpkgs.nixlore.dev>
+References: <16926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16926/commits/b8b5849d14c03d3e9906bede437297978ed01996
 X-GitHub-Login: HappyEnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- Update kmymoney to newest iteration.
-- Use proper kde mirrors instead of sourceforge.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/kmymoney/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16926
-base-commit: 5d0014801ecfad8f977b2b69b284b7043c564141
+diff --git a/pkgs/applications/office/kmymoney/default.nix b/pkgs/applications/office/kmymoney/default.nix
+index 8884c78e883d..ad590af3f161 100644
+--- a/pkgs/applications/office/kmymoney/default.nix
++++ b/pkgs/applications/office/kmymoney/default.nix
+@@ -3,11 +3,12 @@
+ , doxygen, aqbanking, gwenhywfar }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "kmymoney-4.7.2";
++  name = "kmymoney-${version}";
++  version = "4.8.0";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/kmymoney2/${name}.tar.xz";
+-    sha256 = "0g9rakjx7zmw4bf7m5516rrx0n3bl2by3nn24iiz9209yfgw5cmz";
++  url = "mirror://kde/stable/kmymoney/${version}/src/${name}.tar.xz";
++  sha256 = "1hlayhcmdfayma4hchv2bfyg82ry0h74hg4095d959mg19qkb9n2";
+   };
+ 
+   cmakeFlags = [
