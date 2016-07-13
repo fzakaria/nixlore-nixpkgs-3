@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocproxy: init at 1.50
-Date: Wed, 13 Jul 2016 14:17:59 +0000
-Message-ID: <16919.merged.1468419479@nixpkgs.nixlore.dev>
-In-Reply-To: <16919@nixpkgs.nixlore.dev>
-References: <16919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: make ctrl-alt-del target configurable.
+Date: Wed, 13 Jul 2016 14:24:03 +0000
+Message-ID: <16911.c232370979@nixpkgs.nixlore.dev>
+In-Reply-To: <16911@nixpkgs.nixlore.dev>
+References: <16911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16919
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16911#issuecomment-232370979
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2435933c0a2c8981992fa73a10523af4d15b96b.
+You can already start a shutdown by sending an ACPI shutdown event. At least, that works in VirtualBox.
