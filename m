@@ -1,21 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] android-studio: repackage in an FHS environment
-Date: Wed, 13 Jul 2016 11:41:24 +0000
-Message-ID: <16752.c232330930@nixpkgs.nixlore.dev>
+Date: Wed, 13 Jul 2016 11:42:24 +0000
+Message-ID: <16752.c232331093@nixpkgs.nixlore.dev>
 In-Reply-To: <16752@nixpkgs.nixlore.dev>
 References: <16752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16752#issuecomment-232330930
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16752#issuecomment-232331093
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand why the FHS userenv/chroot should make a difference as to where the SDK is located (in read-only nix store or not). The FHS chroot just appears to have a traditional filesystem layout, but that doesn't make every directory writeable.
+@bjornfor I have been playing a bit and my memory is coming back. Certain Android build tools are shipped as 32 bit binaries https://code.google.com/p/android/issues/detail?id=82711. I don't think it's possible to support that with a normal package, which was why I started this PR in the first place. I think the actual fix (multiPkgs) got lost in the various "improvements" I made :blush:
 
-I tried running existing android-studio with a modified expression, to remove $ANDROID_HOME (was: `ANDROID_HOME="${androidsdk}/libexec/android-sdk-linux/"`). Now I don't see any complaints about read only Nix store. Android studio simply suggests to use ~/Android/Sdk and downloads a bunch of stuff there. And then one time I have to specify that path manually during setup wizard.
+The "no text" problem went away with Oracle JDK 8, I guess it works on NixOS due to some supporting environment variables. But that doesn't matter anymore given the 32 bit binaries.
 
-(Of course, still fails to run mksdcard, but this PR doesn't change that.)
+For cleaning up state to test, be sure to remove `.android` and `.gradle` too.
 
-@edwtjo: Any thoughts on the ANDROID_HOME setting (a46065ce80ad92e722cd4a1b205e3e8231985c21)?
+I have a working thing that I should be able to push shortly.
