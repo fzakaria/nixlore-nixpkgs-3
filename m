@@ -1,31 +1,15 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform: 0.6.15 -> 0.6.16
-Date: Wed, 13 Jul 2016 16:34:49 +0000
-Message-ID: <16929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: 0.6.15 -> 0.6.16
+Date: Wed, 13 Jul 2016 16:34:50 +0000
+Message-ID: <16929.c232412008@nixpkgs.nixlore.dev>
+In-Reply-To: <16929@nixpkgs.nixlore.dev>
+References: <16929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16929
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16929#issuecomment-232412008
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-upgrade
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`) (there were none)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16929
-base-commit: 5d0014801ecfad8f977b2b69b284b7043c564141
+@siddharthist, thanks for your PR! By analyzing the annotation information on this pull request, we identified @kamilchm to be a potential reviewer
