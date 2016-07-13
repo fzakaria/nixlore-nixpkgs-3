@@ -1,56 +1,39 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "Tobias Geerinckx-Rice" <me@tobias.gr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] awscli: 1.10.38 -> 1.10.46
-Date: Wed, 13 Jul 2016 15:51:00 +0000
-Message-ID: <16924.patch.95c446c9deca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pythonPackages.boto3: 1.2.2 -> 1.3.1
+Date: Wed, 13 Jul 2016 15:51:01 +0000
+Message-ID: <16924.patch.5823592605f4@nixpkgs.nixlore.dev>
 In-Reply-To: <16924@nixpkgs.nixlore.dev>
 References: <16924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16924/commits/95c446c9decab15d566ae6b72c8bff23ace05351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16924/commits/5823592605f4564a20e65ce2cc664e6b587dd55f
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0fa00cce01c4924365a4e1d70e9bcec9ca2c0185)
+(cherry picked from commit b68f09a520371dd53fd1ab370935a2d8001700b3)
 ---
- pkgs/top-level/python-packages.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c81aadeb367f..8e9e75312d0b 100644
+index 8e9e75312d0b..1c6111bcc3ad 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1151,11 +1151,13 @@ in modules // {
+@@ -2348,13 +2348,13 @@ in modules // {
  
-   awscli = buildPythonPackage rec {
-     name = "awscli-${version}";
--    version = "1.10.18";
-+    version = "1.10.46";
-+
-+    namePrefix = "";
+   boto3 = buildPythonPackage rec {
+     name = "boto3-${version}";
+-    version = "1.2.2";
++    version = "1.3.1";
  
-     src = pkgs.fetchurl {
--      url = "https://pypi.python.org/packages/source/a/awscli/${name}.tar.gz";
--      sha256 = "0vdj7p4cwsbzhanhp5f2c0b0qr2gh76dyanji73avvj4jvdb5d4g";
-+      url = "mirror://pypi/a/awscli/${name}.tar.gz";
-+      sha256 = "1d2xjhdmjna9zxa4ybk7cjypib5yq2gd3w5fgpb4lfs6bh3mr554";
+     src = pkgs.fetchFromGitHub {
+       owner = "boto";
+       repo  = "boto3";
+       rev   = version;
+-      sha256 = "1w53lhhdzi29d31qzhflb5mcwb24mfrj4frv70w6qyn8vmqznnjy";
++      sha256 = "1rbwcslk9dgayrg3vy3m0bqj767hdy1aphy5wjgz925bsydgxdg6";
      };
  
-     # No tests included
-@@ -2382,12 +2384,12 @@ in modules // {
-   };
- 
-   botocore = buildPythonPackage rec {
--    version = "1.4.9"; # This version is required by awscli
-+    version = "1.4.36"; # This version is required by awscli
-     name = "botocore-${version}";
- 
-     src = pkgs.fetchurl {
--      url = "https://pypi.python.org/packages/source/b/botocore/${name}.tar.gz";
--      sha256 = "07rp24lnpjlk0c889g0d8y2ykc711gi04w715nkm9mv734ndsman";
-+      url = "mirror://pypi/b/botocore/${name}.tar.gz";
-+      sha256 = "0mkydnbbn0x97nfzwqia68zw2y5j7i9yzpq5kasvc80n2z999h39";
-     };
- 
-     propagatedBuildInputs =
+     propagatedBuildInputs = [ self.botocore
