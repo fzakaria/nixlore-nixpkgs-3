@@ -1,62 +1,89 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] stage-2: allow overriding init daemon
-Date: Wed, 13 Jul 2016 00:40:25 +0000
-Message-ID: <16902.patch.dcdd4f1c7117@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] systemd-bootchart: init at 230
+Date: Wed, 13 Jul 2016 00:40:26 +0000
+Message-ID: <16902.patch.4848aaf8693f@nixpkgs.nixlore.dev>
 In-Reply-To: <16902@nixpkgs.nixlore.dev>
 References: <16902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16902/commits/dcdd4f1c71177c488b82bff79cb660edbd99e85c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16902/commits/4848aaf8693f251c7778641fc1b4346050f74f05
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/stage-2-init.sh |  5 ++---
- nixos/modules/system/boot/stage-2.nix     | 11 ++++++++++-
- 2 files changed, 12 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/systemd/bootchart.nix | 50 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/systemd/bootchart.nix
 
-diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
-index 4a7f073ea8ad..c28cd423cd88 100644
---- a/nixos/modules/system/boot/stage-2-init.sh
-+++ b/nixos/modules/system/boot/stage-2-init.sh
-@@ -206,7 +206,6 @@ exec {logOutFd}>&- {logErrFd}>&-
- 
- # Start systemd.
- echo "starting systemd..."
--PATH=/run/current-system/systemd/lib/systemd \
--    MODULE_DIR=/run/booted-system/kernel-modules/lib/modules \
-+MODULE_DIR=/run/booted-system/kernel-modules/lib/modules \
-     LOCALE_ARCHIVE=/run/current-system/sw/lib/locale/locale-archive \
--    exec systemd
-+    exec @stage2Init@
-diff --git a/nixos/modules/system/boot/stage-2.nix b/nixos/modules/system/boot/stage-2.nix
-index b67f42a017e6..6255951016d7 100644
---- a/nixos/modules/system/boot/stage-2.nix
-+++ b/nixos/modules/system/boot/stage-2.nix
-@@ -20,7 +20,7 @@ let
-     src = ./stage-2-init.sh;
-     shellDebug = "${pkgs.bashInteractive}/bin/bash";
-     isExecutable = true;
--    inherit (config.boot) devShmSize runSize;
-+    inherit (config.boot) devShmSize runSize stage2Init;
-     inherit (config.nix) readOnlyStore;
-     inherit (config.networking) useHostResolvConf;
-     ttyGid = config.ids.gids.tty;
-@@ -82,6 +82,15 @@ in
-         '';
-       };
- 
-+      stage2Init = mkOption {
-+        default = "/run/current-system/systemd/lib/systemd/systemd";
-+        type = types.str;
-+        internal = true;
-+        description = ''
-+          Init daemon which is executed at the end of stage 2 init.
-+        '';
-+      };
+diff --git a/pkgs/os-specific/linux/systemd/bootchart.nix b/pkgs/os-specific/linux/systemd/bootchart.nix
+new file mode 100644
+index 000000000000..a489b9144f8c
+--- /dev/null
++++ b/pkgs/os-specific/linux/systemd/bootchart.nix
+@@ -0,0 +1,50 @@
++{ stdenv, fetchFromGitHub, autoconf, automake, intltool, pkgconfig, libtool
++, libxslt, docbook_xsl, docbook_xml_dtd_45, systemd }:
 +
++assert stdenv.isLinux;
++
++stdenv.mkDerivation rec {
++  version = "230";
++  name = "systemd-bootchart-${version}";
++
++  src = fetchFromGitHub {
++    owner = "systemd";
++    repo = "systemd-bootchart";
++    rev = "v${version}";
++    sha256 = "1dbscx7hsvn6a5rbjfmpskwnp0n2hpwdb8n85gssnlmxas7cw72f";
++  };
++
++  nativeBuildInputs = [
++    autoconf automake intltool pkgconfig libtool libxslt docbook_xsl
++    docbook_xml_dtd_45
++  ];
++
++  buildInputs = [ systemd ];
++
++  configureFlags = [
++    "--sysconfdir=/etc"
++    "--localstatedir=/var"
++    "--with-rootprefix=$(out)"
++  ];
++
++  NIX_CFLAGS_COMPILE = [
++    ''-UROOTLIBEXECDIR'' ''-DROOTLIBEXECDIR="/run/current-system/systemd/lib/systemd"''
++    ''-USYSTEMD_BINARY_PATH'' ''-DSYSTEMD_BINARY_PATH="/run/current-system/systemd/lib/systemd/systemd"''
++  ];
++
++  installFlags = [
++    "sysconfdir=$(out)/etc"
++  ];
++
++  preConfigure = ''
++    ./autogen.sh
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/systemd/systemd-bootchart";
++    description = "Boot performance graphing tool";
++    platforms = platforms.linux;
++    license = licenses.lgpl21Plus;
++    maintainers = with maintainers; [ abbradar ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6d606e24612a..a80c2a38712e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11369,6 +11369,8 @@ in
+       udev.lib = libudev.out; # ${systemd.udev.lib}/lib/libudev.*
      };
  
-   };
++  systemd-bootchart = callPackage ../os-specific/linux/systemd/bootchart.nix { };
++
+   # standalone cryptsetup generator for systemd
+   systemd-cryptsetup-generator = callPackage ../os-specific/linux/systemd/cryptsetup-generator.nix { };
+ 
