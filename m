@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: make ctrl-alt-del target configurable.
-Date: Wed, 13 Jul 2016 10:05:39 +0000
-Message-ID: <16911.c232312955@nixpkgs.nixlore.dev>
-In-Reply-To: <16911@nixpkgs.nixlore.dev>
-References: <16911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: repackage in an FHS environment
+Date: Wed, 13 Jul 2016 10:10:56 +0000
+Message-ID: <16752.c232314070@nixpkgs.nixlore.dev>
+In-Reply-To: <16752@nixpkgs.nixlore.dev>
+References: <16752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16911#issuecomment-232312955
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16752#issuecomment-232314070
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm Here is the new PR.
+^ I realize that might come across as harsh. As you can see in the top comment, my original intention was to ask whether this new package should replace the existing package.
