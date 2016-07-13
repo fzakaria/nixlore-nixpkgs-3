@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: Add deprecation banner to all pages
-Date: Wed, 13 Jul 2016 14:59:14 +0000
-Message-ID: <16918.c232382413@nixpkgs.nixlore.dev>
-In-Reply-To: <16918@nixpkgs.nixlore.dev>
-References: <16918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust: 1.9.0 -> 1.10.0
+Date: Wed, 13 Jul 2016 15:05:31 +0000
+Message-ID: <16920.c232384505@nixpkgs.nixlore.dev>
+In-Reply-To: <16920@nixpkgs.nixlore.dev>
+References: <16920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16918#issuecomment-232382413
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16920#issuecomment-232384505
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More than the front page (which I doubt many people check), it seems worth adding some sort of prominent banner to all pages. Without that, people hitting the wiki from google (I'd expect 99% of cases) won't notice the change. I know mediawiki supports banners because I see Jimmy Wales on it for a few weeks every year 😄
+I actually like having `beta` and `unstable` in nixpkgs. It's useful when you can't live without one of the unstable features. I'll take a look at them after this is merged. I'd rather not add the changes for these to this PR.
