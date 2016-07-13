@@ -1,17 +1,15 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replace unrar with unarchiver
-Date: Wed, 13 Jul 2016 09:54:01 +0000
-Message-ID: <16868.c232310281@nixpkgs.nixlore.dev>
-In-Reply-To: <16868@nixpkgs.nixlore.dev>
-References: <16868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emby: 3.0.5972 -> 3.0.5985
+Date: Wed, 13 Jul 2016 09:55:56 +0000
+Message-ID: <16893.c232310722@nixpkgs.nixlore.dev>
+In-Reply-To: <16893@nixpkgs.nixlore.dev>
+References: <16893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16868#issuecomment-232310281
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16893#issuecomment-232310722
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ark does not support using 7z for rar, but it does support using unar instead of unrar [1]. That's a good reason for packaging unar.
-
-[1] https://bugs.kde.org/show_bug.cgi?id=365594
+Both Travis builds failed. One due to "Cannot write: No space left on device" and the other due to "You have exceeded the GitHub API rate limit. Try again in about an hour."
