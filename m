@@ -1,33 +1,40 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git: 2.9.0 -> 2.9.1
-Date: Wed, 13 Jul 2016 13:45:54 +0000
-Message-ID: <16921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git: 2.9.0 -> 2.9.1
+Date: Wed, 13 Jul 2016 13:45:55 +0000
+Message-ID: <16921.patch.8c0931701810@nixpkgs.nixlore.dev>
+In-Reply-To: <16921@nixpkgs.nixlore.dev>
+References: <16921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16921/commits/8c09317018102b1d19ac7dea959427c2b53339c4
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update git to the last version
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-and-tools/git/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16921
-base-commit: f76a8fbbac1af6d2a8fc13b8038e996d9c80fda8
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index 5849f0ffd6f3..fa40f1a49a27 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -10,7 +10,7 @@
+ }:
+ 
+ let
+-  version = "2.9.0";
++  version = "2.9.1";
+   svn = subversionClient.override { perlBindings = true; };
+ in
+ 
+@@ -19,7 +19,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
+-    sha256 = "02dl8yvvl7m4zy39s0xmqr958ah7krvkv94lmx4vz3wl95wsj7zl";
++    sha256 = "18l2jb4bkp9ljz6p2aviwzxqyzza9z3v6h1pnkz7kjf1fay61zp8";
+   };
+ 
+   patches = [
