@@ -1,17 +1,33 @@
-From: "dvc94ch" <dvc94ch@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [WIP] Rust: 1.9.0 -> 1.10.0
-Date: Wed, 13 Jul 2016 11:16:29 +0000
-Message-ID: <16807.c232326502@nixpkgs.nixlore.dev>
-In-Reply-To: <16807@nixpkgs.nixlore.dev>
-References: <16807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marp: init at 0.0.8
+Date: Wed, 13 Jul 2016 11:18:25 +0000
+Message-ID: <16915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16807#issuecomment-232326502
-X-GitHub-Login: dvc94ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16915
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 and @the-kenny: Starting to look good!! :+1:
+###### Motivation for this change
 
-Thank you for updating the package!!
+https://yhatt.github.io/marp
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16915
+base-commit: c9b9619636e82ece9ce53696568d04cfb7365859
