@@ -1,33 +1,30 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "davidak" <git@davidak.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos-version: fix syntax error and add -h
-Date: Wed, 13 Jul 2016 02:52:52 +0000
-Message-ID: <16906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-version: fix syntax error
+Date: Wed, 13 Jul 2016 02:52:53 +0000
+Message-ID: <16906.patch.982cf56fd9d4@nixpkgs.nixlore.dev>
+In-Reply-To: <16906@nixpkgs.nixlore.dev>
+References: <16906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16906/commits/982cf56fd9d46700554e0fedafeea687651ffe4a
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-error while creating other issue
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/installer/tools/nixos-version.sh | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16906
-base-commit: d781bf94c1a0fadc75ea2ac2ed3534e831ec5462
+diff --git a/nixos/modules/installer/tools/nixos-version.sh b/nixos/modules/installer/tools/nixos-version.sh
+index e4e4f5c446c8..0a302bf5ccce 100644
+--- a/nixos/modules/installer/tools/nixos-version.sh
++++ b/nixos/modules/installer/tools/nixos-version.sh
+@@ -4,6 +4,7 @@ case "$1" in
+   --help)
+     exec man nixos-version
+     exit 1
++    ;;
+   --hash|--revision)
+     echo "@nixosRevision@"
+     ;;
