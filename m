@@ -1,23 +1,33 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] awscli: backport 1.10.1 -> 1.10.46 to 16.03
-Date: Wed, 13 Jul 2016 16:06:03 +0000
-Message-ID: <16924.c232403693@nixpkgs.nixlore.dev>
-In-Reply-To: <16924@nixpkgs.nixlore.dev>
-References: <16924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uemacs: init at 2014-12-08
+Date: Wed, 13 Jul 2016 16:10:35 +0000
+Message-ID: <16927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16924#issuecomment-232403693
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16927
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, on 16.03 and master, the following derivations don't build with or without this change:
+###### Motivation for this change
 
-```
-  /nix/store/vpnlj2p512lxwqdrgmrpr2xhd6p8pn5z-python2.7-boto3-1.2.2.drv
-  /nix/store/ir563abgahncw9zqz9gl4z4dpsw5f80f-python2.7-aws-shell-0.1.0.drv
-  /nix/store/j30snqmk0ya21yzl5pjkqzlr544895rf-python3.5-boto3-1.2.2.drv
-```
+Low on dependencies and quick to compile.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-but is triggering the travis failure. Because the problems exist in master, I definitely don't want to be fixing it in this PR.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16927
+base-commit: 54a15fb2e4272ce80dc30b153b77fe8089c8a7f3
