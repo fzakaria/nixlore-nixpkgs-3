@@ -1,15 +1,21 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos copySystemConfiguration: enable by default
-Date: Wed, 13 Jul 2016 15:55:08 +0000
-Message-ID: <16922.c232400353@nixpkgs.nixlore.dev>
-In-Reply-To: <16922@nixpkgs.nixlore.dev>
-References: <16922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] readme: add wiki deprecation notice
+Date: Wed, 13 Jul 2016 15:59:53 +0000
+Message-ID: <16925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16922#issuecomment-232400353
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16925
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed we cannot enable this option by default because `<nixos-config>` is not always used, e.g. in NixOps deployments.
+###### Motivation for this change
+
+See #16918 for context. The wiki is deprecated, we shouldn't link to it without a notice. 
+###### Things done
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16925
+base-commit: 5d0014801ecfad8f977b2b69b284b7043c564141
