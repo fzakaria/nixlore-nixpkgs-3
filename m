@@ -1,33 +1,30 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocproxy: init at 1.50
-Date: Wed, 13 Jul 2016 12:54:06 +0000
-Message-ID: <16919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers.nix: add joko
+Date: Wed, 13 Jul 2016 12:54:07 +0000
+Message-ID: <16919.patch.4f987e0e6019@nixpkgs.nixlore.dev>
+In-Reply-To: <16919@nixpkgs.nixlore.dev>
+References: <16919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16919/commits/4f987e0e6019c715da82f59f994ee544131cea08
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This package can be combined with `openconnect` and act as a proxy, so that only specific network activity is forwarded to openconnect.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16919
-base-commit: f76a8fbbac1af6d2a8fc13b8038e996d9c80fda8
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index ae06c524bde5..3d83a0a3a1c0 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -186,6 +186,7 @@
+   joamaki = "Jussi Maki <joamaki@gmail.com>";
+   joelmo = "Joel Moberg <joel.moberg@gmail.com>";
+   joelteon = "Joel Taylor <me@joelt.io>";
++  joko = "Ioannis Koutras <ioannis.koutras@gmail.com>";
+   jpbernardy = "Jean-Philippe Bernardy <jeanphilippe.bernardy@gmail.com>";
+   jraygauthier = "Raymond Gauthier <jraygauthier@gmail.com>";
+   juliendehos = "Julien Dehos <dehos@lisic.univ-littoral.fr>";
