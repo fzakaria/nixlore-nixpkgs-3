@@ -1,89 +1,84 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] systemd-bootchart: init at 230
-Date: Wed, 13 Jul 2016 18:48:59 +0000
-Message-ID: <16930.patch.d91d8962e81e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] bootchart service: init
+Date: Wed, 13 Jul 2016 18:49:00 +0000
+Message-ID: <16930.patch.fd0d04262495@nixpkgs.nixlore.dev>
 In-Reply-To: <16930@nixpkgs.nixlore.dev>
 References: <16930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16930/commits/d91d8962e81eaffbf7b442db52f6facd861bbcce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16930/commits/fd0d04262495a2e7bb1b8ef9909973cb1aa8eb78
 X-GitHub-Login: akavel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/systemd/bootchart.nix | 50 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/os-specific/linux/systemd/bootchart.nix
+ nixos/modules/module-list.nix           |  1 +
+ nixos/modules/system/boot/bootchart.nix | 46 +++++++++++++++++++++++++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 nixos/modules/system/boot/bootchart.nix
 
-diff --git a/pkgs/os-specific/linux/systemd/bootchart.nix b/pkgs/os-specific/linux/systemd/bootchart.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index be72c0ef29c0..8c35e5f198cf 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -503,6 +503,7 @@
+   ./services/x11/xserver.nix
+   ./system/activation/activation-script.nix
+   ./system/activation/top-level.nix
++  ./system/boot/bootchart.nix
+   ./system/boot/coredump.nix
+   ./system/boot/emergency-mode.nix
+   ./system/boot/initrd-network.nix
+diff --git a/nixos/modules/system/boot/bootchart.nix b/nixos/modules/system/boot/bootchart.nix
 new file mode 100644
-index 000000000000..b63f63654d11
+index 000000000000..2b28ed915793
 --- /dev/null
-+++ b/pkgs/os-specific/linux/systemd/bootchart.nix
-@@ -0,0 +1,50 @@
-+{ stdenv, fetchFromGitHub, autoconf, automake, intltool, pkgconfig, libtool
-+, libxslt, docbook_xsl, docbook_xml_dtd_42, docbook_xml_dtd_45, systemd }:
++++ b/nixos/modules/system/boot/bootchart.nix
+@@ -0,0 +1,46 @@
++{ config, lib, pkgs, ... }:
 +
-+assert stdenv.isLinux;
++with lib;
 +
-+stdenv.mkDerivation rec {
-+  version = "230";
-+  name = "systemd-bootchart-${version}";
++let
 +
-+  src = fetchFromGitHub {
-+    owner = "systemd";
-+    repo = "systemd-bootchart";
-+    rev = "v${version}";
-+    sha256 = "1dbscx7hsvn6a5rbjfmpskwnp0n2hpwdb8n85gssnlmxas7cw72f";
++  cfg = config.boot.bootchart;
++
++in
++
++{
++
++  options = {
++
++    boot.bootchart.enable = mkEnableOption "systemd-bootchart, boot performance analysis tool";
++
++    boot.bootchart.extraConfig = mkOption {
++      default = "";
++      type = types.lines;
++      example = "Samples=500";
++      description = ''
++        Extra config options for systemd-bootchart. See man bootchart.conf
++        for available options.
++      '';
++    };
++
 +  };
 +
-+  nativeBuildInputs = [
-+    autoconf automake intltool pkgconfig libtool libxslt docbook_xsl
-+    docbook_xml_dtd_42 docbook_xml_dtd_45
-+  ];
++  config = mkIf cfg.enable {
 +
-+  buildInputs = [ systemd ];
++    systemd.packages = [ pkgs.systemd-bootchart ];
 +
-+  configureFlags = [
-+    "--sysconfdir=/etc"
-+    "--localstatedir=/var"
-+    "--with-rootprefix=$(out)"
-+  ];
++    boot.kernelParams = [ "init2=${pkgs.systemd-bootchart}/lib/systemd/systemd-bootchart" ];
 +
-+  NIX_CFLAGS_COMPILE = [
-+    ''-UROOTLIBEXECDIR'' ''-DROOTLIBEXECDIR="/run/current-system/systemd/lib/systemd"''
-+    ''-USYSTEMD_BINARY_PATH'' ''-DSYSTEMD_BINARY_PATH="/run/current-system/systemd/lib/systemd/systemd"''
-+  ];
++    systemd.services.systemd-bootchart.wantedBy = [ "sysinit.target" ];
 +
-+  installFlags = [
-+    "sysconfdir=$(out)/etc"
-+  ];
++    environment.etc."systemd/bootchart.conf".text = ''
++      [Bootchart]
++      ${cfg.extraConfig}
++    '';
 +
-+  preConfigure = ''
-+    ./autogen.sh
-+  '';
++    system.requiredKernelConfig = [ config.lib.kernelConfig.isYes "SCHEDSTATS" ];
 +
-+  meta = with stdenv.lib; {
-+    homepage = "http://www.freedesktop.org/wiki/Software/systemd";
-+    description = "Boot performance graphing tool";
-+    platforms = platforms.linux;
-+    license = licenses.lgpl21Plus;
-+    maintainers = with maintainers; [ abbradar ];
 +  };
++
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d606e24612a..a80c2a38712e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11369,6 +11369,8 @@ in
-       udev.lib = libudev.out; # ${systemd.udev.lib}/lib/libudev.*
-     };
- 
-+  systemd-bootchart = callPackage ../os-specific/linux/systemd/bootchart.nix { };
-+
-   # standalone cryptsetup generator for systemd
-   systemd-cryptsetup-generator = callPackage ../os-specific/linux/systemd/cryptsetup-generator.nix { };
- 
