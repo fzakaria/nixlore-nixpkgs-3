@@ -1,37 +1,104 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Patrick Mahoney" <pat@polycrystal.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] awscli: backport 1.10.1 -> 1.10.46 to 16.03
-Date: Wed, 13 Jul 2016 15:50:58 +0000
-Message-ID: <16924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] awscli: 1.10.1 -> 1.10.18
+Date: Wed, 13 Jul 2016 15:50:59 +0000
+Message-ID: <16924.patch.ff1972cfa5c0@nixpkgs.nixlore.dev>
+In-Reply-To: <16924@nixpkgs.nixlore.dev>
+References: <16924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16924/commits/ff1972cfa5c00599035b853bbeaa1d3cc69a949a
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+And awscli dependencies:
 
-awscli on 16.03 is quite old, and doesn't support several new features from AWS.
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+botocore: 1.3.23 -> 1.4.9
+s3transfer: init at 0.0.1
+(cherry picked from commit f14bf70db4b90e3a1d854d8d23690260fd03292f)
 ---
+ pkgs/top-level/python-packages.nix | 42 +++++++++++++++++++++++++++---
+ 1 file changed, 38 insertions(+), 4 deletions(-)
 
----
-
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/16924)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16924
-base-commit: f0210311aab1173740b107ecc24fa45c0a732097
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7616264bde55..c81aadeb367f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1151,11 +1151,11 @@ in modules // {
+ 
+   awscli = buildPythonPackage rec {
+     name = "awscli-${version}";
+-    version = "1.10.1";
++    version = "1.10.18";
+ 
+     src = pkgs.fetchurl {
+       url = "https://pypi.python.org/packages/source/a/awscli/${name}.tar.gz";
+-      sha256 = "159c8nfcighlkcbdzck102cp06g7rpgbbvxpb73vjymgqrzqywvb";
++      sha256 = "0vdj7p4cwsbzhanhp5f2c0b0qr2gh76dyanji73avvj4jvdb5d4g";
+     };
+ 
+     # No tests included
+@@ -1164,6 +1164,7 @@ in modules // {
+     propagatedBuildInputs = with self; [
+       botocore
+       bcdoc
++      s3transfer
+       six
+       colorama
+       docutils
+@@ -2381,12 +2382,12 @@ in modules // {
+   };
+ 
+   botocore = buildPythonPackage rec {
+-    version = "1.3.23"; # This version is required by awscli
++    version = "1.4.9"; # This version is required by awscli
+     name = "botocore-${version}";
+ 
+     src = pkgs.fetchurl {
+       url = "https://pypi.python.org/packages/source/b/botocore/${name}.tar.gz";
+-      sha256 = "00iaapmy07zdhm2y23fk9igrskzdkix53j7g45lc5dg9nfyngq6j";
++      sha256 = "07rp24lnpjlk0c889g0d8y2ykc711gi04w715nkm9mv734ndsman";
+     };
+ 
+     propagatedBuildInputs =
+@@ -18947,6 +18948,39 @@ in modules // {
+     };
+   };
+ 
++  s3transfer = buildPythonPackage rec {
++    version = "0.0.1"; # This version is required by awscli
++    name = "s3transfer-${version}";
++
++    src = pkgs.fetchurl {
++      url = "https://pypi.python.org/packages/source/s/s3transfer/${name}.tar.gz";
++      sha256 = "0ma31zvv7gy240xgd1zw853lpzkdci6mapzpg3x4vycann6yvf9b";
++    };
++
++    foo = 1;
++
++    propagatedBuildInputs =
++      [ self.botocore
++      ] ++ stdenv.lib.optional (pythonOlder "3") self.futures;
++
++    buildInputs = with self; [ docutils mock nose coverage wheel unittest2 ];
++
++    checkPhase = ''
++      pushd s3transfer/tests
++      nosetests -v unit/ functional/
++      popd
++    '';
++
++    # version on pypi has no tests/ dir
++    doCheck = false;
++
++    meta = {
++      homepage = https://github.com/boto/s3transfer;
++      license = stdenv.lib.licenses.asl20;
++      description = "A library for managing Amazon S3 transfers";
++    };
++  };
++
+   seqdiag = buildPythonPackage rec {
+     name = "seqdiag-0.9.4";
+ 
