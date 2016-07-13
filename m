@@ -1,25 +1,34 @@
-From: "moretea" <moretea@users.noreply.github.com>
+From: "dvc94ch" <dvc94ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mesos slave URI fetcher chokes on .tgz
-Date: Wed, 13 Jul 2016 12:34:59 +0000
-Message-ID: <16917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [WIP] Rust: 1.9.0 -> 1.10.0
+Date: Wed, 13 Jul 2016 12:38:13 +0000
+Message-ID: <16807.c232342205@nixpkgs.nixlore.dev>
+In-Reply-To: <16807@nixpkgs.nixlore.dev>
+References: <16807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16917
-X-GitHub-Login: moretea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16807#issuecomment-232342205
+X-GitHub-Login: dvc94ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+@the-kenny: I think that's a good idea since you did most of the work.
+@Ericson2314: We can take turns criticizing his PR that's more fun anyway =P
 
-Apache Mesos' [fetcher implementation](https://github.com/apache/mesos/blob/ae0aee6e2bdecfe67a244cb5a5b343acaa2876d6/src/launcher/fetcher.cpp#L63-80) depends on several decompressors.
-### Steps to reproduce
+On Wed, Jul 13, 2016 at 2:24 PM, Moritz Ulrich notifications@github.com
+wrote:
 
-Follow the steps in https://github.com/moretea/nixpkgs-mesos-fetcher-fail/blob/master/README.md
-## Technical details
-- System: `unstable, 16.09pre85931.125ffff (Flounder)`
-- Nix version: `nix-env (Nix) 1.11.2`
-- Nixpkgs version: `"16.09pre85639.453086a"`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16917
+> I've got a working 1.10.0 compiler and 0.11.0 cargo locally. I'll test
+> the other packaged rust stuff, maybe bump rustRegistry and see if
+> everything works fine.
+> 
+> @Ericson2314 https://github.com/Ericson2314 is it okay for you if I
+> open another PR based on my branch? We can continue the discussion there.
+> 
+> —
+> You are receiving this because you commented.
+> Reply to this email directly, view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/16807#issuecomment-232339136, or mute
+> the thread
+> https://github.com/notifications/unsubscribe/AAtRr4zeSHnp-A545uTCovTwevbflzaLks5qVNjrgaJpZM4JIlL3
+> .
