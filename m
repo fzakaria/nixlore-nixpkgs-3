@@ -1,16 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "hce" <hce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix typo: s/propogate/propagate/
-Date: Thu, 14 Jul 2016 09:59:30 +0000
-Message-ID: <16946.c232621382@nixpkgs.nixlore.dev>
-In-Reply-To: <16946@nixpkgs.nixlore.dev>
-References: <16946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] commandergenius: init at 194beta
+Date: Thu, 14 Jul 2016 10:06:57 +0000
+Message-ID: <16948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16946#issuecomment-232621382
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16948
+X-GitHub-Login: hce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess I didn't read the entire commit since I didn't see the comments which is why I said 2 commits.
-If you change an expression, it needs a commit of its own.
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16948
+base-commit: 2ad0a84751c64ca30e06ea3d591660b841a3778f
