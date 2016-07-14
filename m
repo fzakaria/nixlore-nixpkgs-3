@@ -1,45 +1,45 @@
 From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/52] gettext: 0.19.7 -> 0.19.8
-Date: Thu, 14 Jul 2016 03:11:34 +0000
-Message-ID: <16939.patch.2dca0444fa05@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/52] gmp: 6.1.0 -> 6.1.1
+Date: Thu, 14 Jul 2016 03:11:35 +0000
+Message-ID: <16939.patch.70ef8a10eb80@nixpkgs.nixlore.dev>
 In-Reply-To: <16939@nixpkgs.nixlore.dev>
 References: <16939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16939/commits/2dca0444fa055d734b7404ab2e08ebed7c1e37ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16939/commits/70ef8a10eb80243e17b4c2b3f996285aefecd82d
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gettext/default.nix | 6 +++---
+ pkgs/development/libraries/gmp/6.x.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
-index 63eb086b0fb1..bf65e6947532 100644
---- a/pkgs/development/libraries/gettext/default.nix
-+++ b/pkgs/development/libraries/gettext/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/gmp/6.x.nix b/pkgs/development/libraries/gmp/6.x.nix
+index d17ac5b87607..32009406a738 100644
+--- a/pkgs/development/libraries/gmp/6.x.nix
++++ b/pkgs/development/libraries/gmp/6.x.nix
+@@ -3,11 +3,11 @@
+ with { inherit (stdenv.lib) optional optionalString; };
  
- stdenv.mkDerivation rec {
-   name = "gettext-${version}";
--  version = "0.19.7";
-+  version = "0.19.8";
+ let self = stdenv.mkDerivation rec {
+-  name = "gmp-6.1.0";
++  name = "gmp-6.1.1";
  
-   src = fetchurl {
-     url = "mirror://gnu/gettext/${name}.tar.gz";
--    sha256 = "0gy2b2aydj8r0sapadnjw8cmb8j2rynj28d5qs1mfa800njd51jk";
-+    sha256 = "13ylc6n3hsk919c7xl0yyibc3pfddzb53avdykn4hmk8g6yzd91x";
+   src = fetchurl { # we need to use bz2, others aren't in bootstrapping stdenv
+     urls = [ "mirror://gnu/gmp/${name}.tar.bz2" "ftp://ftp.gmplib.org/pub/${name}/${name}.tar.bz2" ];
+-    sha256 = "1s3kddydvngqrpc6i1vbz39raya2jdcl042wi0ksbszgjjllk129";
++    sha256 = "1mpzprdzkgfpdc1v2lf4dxlxps4x8bvmzvd8n1ri6gw9y9jrh458";
    };
-   patches = [ ./absolute-paths.diff ];
  
-@@ -78,7 +78,7 @@ stdenv.mkDerivation rec {
+   #outputs TODO: split $cxx due to libstdc++ dependency; maybe port to gmp5;
+@@ -73,7 +73,7 @@ let self = stdenv.mkDerivation rec {
+       '';
  
-     homepage = http://www.gnu.org/software/gettext/;
- 
--    maintainers = with lib.maintainers; [ zimbatm ];
-+    maintainers = with lib.maintainers; [ zimbatm vrthra ];
-     platforms = lib.platforms.all;
+     platforms = platforms.all;
+-    maintainers = [ maintainers.peti ];
++    maintainers = [ maintainers.peti maintainers.vrthra ];
    };
- }
+ };
+   in self
