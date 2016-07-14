@@ -1,19 +1,39 @@
-From: "phunehehe" <phunehehe@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: repackage in an FHS environment
-Date: Thu, 14 Jul 2016 07:26:58 +0000
-Message-ID: <16752.c232584371@nixpkgs.nixlore.dev>
-In-Reply-To: <16752@nixpkgs.nixlore.dev>
-References: <16752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: 0.6.15 -> 0.6.16
+Date: Thu, 14 Jul 2016 07:55:03 +0000
+Message-ID: <16929.c232590119@nixpkgs.nixlore.dev>
+In-Reply-To: <16929@nixpkgs.nixlore.dev>
+References: <16929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16752#issuecomment-232584371
-X-GitHub-Login: phunehehe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16929#issuecomment-232590119
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor I don't know enough about fonts to jump in that rabbit hole sorry :)
-The latest update has been tested from a clean state through installing components of the SDK and building an existing project.
-- An explicit `LD_LIBRARY_PATH` is used as stated above but I'm happy to put those into `targetPkgs` if that's desirable.
-- Same for the removal of `idea.android-studio`, though IMO it should be removed if it's unusable.
-- If at some point we can make it work with OpenJDK, having `android-studio` and `android-studio-nonfree` would make sense. I'd probably use the non-free version because it's recommended upstream, but I can understand having a choice is good.
+CI failures look unrelated:
+
+```
+You have exceeded the GitHub API rate limit. Try again in about an hour.
+```
+
+and
+
+```
+/nix/store/7gng3igf5gxhmb0d4hqq7k0xyip183x9-go-1.6.2/share/go/pkg/tool/linux_amd64/link: flushing $WORK/github.com/hashicorp/terraform/builtin/bins/provider-atlas/_obj/exe/a.out: write $WORK/github.com/hashicorp/terraform/builtin/bins/provider-atlas/_obj/exe/a.out: no space left on device
+
+parallel: Error: Output is incomplete. Cannot append to buffer file in /run/user/1001/nix-build-go1.6-terraform-0.6.16.drv-0. Is the disk full?
+
+parallel: Error: Change $TMPDIR with --tmpdir or use --compress.
+
+Warning: unable to close filehandle properly: No space left on device during global destruction.
+
+note: build failure may have been caused by lack of free disk space
+
+builder for ‘/nix/store/wwpll5hbnhcxb8fxsj80yy2z24mc4in8-go1.6-terraform-0.6.16.drv’ failed with exit code 255
+
+error: build of ‘/nix/store/wwpll5hbnhcxb8fxsj80yy2z24mc4in8-go1.6-terraform-0.6.16.drv’ failed
+
+The invocation of "nix-build -A terraform /home/travis/.nox/nixpkgs" failed
+```
