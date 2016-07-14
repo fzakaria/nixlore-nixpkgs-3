@@ -1,15 +1,15 @@
-From: "hce" <hce@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commandergenius: init at 194beta
-Date: Thu, 14 Jul 2016 10:38:03 +0000
-Message-ID: <16948.c232628888@nixpkgs.nixlore.dev>
-In-Reply-To: <16948@nixpkgs.nixlore.dev>
-References: <16948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust: 1.9.0 -> 1.10.0
+Date: Thu, 14 Jul 2016 11:02:15 +0000
+Message-ID: <16920.c232633837@nixpkgs.nixlore.dev>
+In-Reply-To: <16920@nixpkgs.nixlore.dev>
+References: <16920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16948#issuecomment-232628888
-X-GitHub-Login: hce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16920#issuecomment-232633837
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The checks seem to be failing due to the travis container being out of disk space... Anything I can do about that?
+:confetti_ball: :tada: :beers:
