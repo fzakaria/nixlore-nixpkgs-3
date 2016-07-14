@@ -1,36 +1,37 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/52] orc: bug-fix 0.4.24 -> 0.4.25
-Date: Thu, 14 Jul 2016 03:11:41 +0000
-Message-ID: <16939.patch.1eb4e1ab73f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/52] libpng: 1.6.21 -> 1.6.23
+Date: Thu, 14 Jul 2016 03:11:42 +0000
+Message-ID: <16939.patch.b993903ce8f1@nixpkgs.nixlore.dev>
 In-Reply-To: <16939@nixpkgs.nixlore.dev>
 References: <16939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16939/commits/1eb4e1ab73f0dd6394ddaf85e5f001356e031f3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16939/commits/b993903ce8f1958bae3617666ddeb4d683434ece
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/orc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libpng/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/orc/default.nix b/pkgs/development/compilers/orc/default.nix
-index 1488736a4808..057b51ce80c3 100644
---- a/pkgs/development/compilers/orc/default.nix
-+++ b/pkgs/development/compilers/orc/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
+diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
+index 71b7b2e18ef5..c1614a277e9c 100644
+--- a/pkgs/development/libraries/libpng/default.nix
++++ b/pkgs/development/libraries/libpng/default.nix
+@@ -3,11 +3,11 @@
+ assert zlib != null;
  
- stdenv.mkDerivation rec {
--  name = "orc-0.4.24";
-+  name = "orc-0.4.25";
- 
-   src = fetchurl {
-     url = "http://gstreamer.freedesktop.org/src/orc/${name}.tar.xz";
--    sha256 = "16ykgdrgxr6pfpy931p979cs68klvwmk3ii1k0a00wr4nn9x931k";
-+    sha256 = "1lak3hyvvb0w9avzmf0a8vayb7vqhj4m709q1czlhvgjb15dbcf1";
+ let
+-  version = "1.6.21";
+-  sha256 = "10r0xqasm8fi0dx95bpca63ab4myb8g600ypyndj2r4jxd4ii3vc";
++  version = "1.6.23";
++  sha256 = "1wb2j8sba6g2h4vmv4pwsp93q74qw4gyqqs4b7vfjmpcv9xix4kd";
+   patch_src = fetchurl {
+     url = "mirror://sourceforge/libpng-apng/libpng-${version}-apng.patch.gz";
+-    sha256 = "0wwcc52yzjaxvpfkicz20j7yzpy02hpnsm4jjlvw74gy4qjhx9vd";
++    sha256 = "1lvsn1kmarzpn269zgykjfmxq16zrdhpd1a75nzgclx97436x408";
    };
+   whenPatched = stdenv.lib.optionalString apngSupport;
  
-   outputs = [ "dev" "out" ];
