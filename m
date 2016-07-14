@@ -1,203 +1,244 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/52] gst-*: maintenance 1.8.1 -> 1.8.2
-Date: Thu, 14 Jul 2016 03:11:49 +0000
-Message-ID: <16939.patch.9f629280c631@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/52] libarchive: 3.1.2 -> 3.2.1 (security)
+Date: Thu, 14 Jul 2016 03:11:50 +0000
+Message-ID: <16939.patch.844748a9c9ce@nixpkgs.nixlore.dev>
 In-Reply-To: <16939@nixpkgs.nixlore.dev>
 References: <16939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16939/commits/9f629280c631be9a861b71e1a924907756d4ec0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16939/commits/844748a9c9ce7a12c9bf71aebd74f9e85919f4ca
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now I left *-vaapi out, as the jump would be larger,
-simple update isn't enough, and it's unreferenced in nixpkgs.
----
- pkgs/development/libraries/gstreamer/bad/default.nix      | 4 ++--
- pkgs/development/libraries/gstreamer/base/default.nix     | 4 ++--
- pkgs/development/libraries/gstreamer/core/default.nix     | 4 ++--
- pkgs/development/libraries/gstreamer/ges/default.nix      | 4 ++--
- pkgs/development/libraries/gstreamer/good/default.nix     | 4 ++--
- pkgs/development/libraries/gstreamer/libav/default.nix    | 4 ++--
- pkgs/development/libraries/gstreamer/ugly/default.nix     | 4 ++--
- pkgs/development/libraries/gstreamer/validate/default.nix | 4 ++--
- 8 files changed, 16 insertions(+), 16 deletions(-)
+Fixes at least:
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index d907450babb3..ffe21d437922 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -14,7 +14,7 @@ let
-   inherit (stdenv.lib) optional optionalString;
- in
- stdenv.mkDerivation rec {
--  name = "gst-plugins-bad-1.8.1";
-+  name = "gst-plugins-bad-1.8.2";
+  * CVE-2016-4300
+  * CVE-2016-4302
+  * CVE-2016-4809
+  * CVE-2016-5844
+---
+ .../libraries/libarchive/CVE-2013-0211.patch  |  30 ----
+ .../libraries/libarchive/CVE-2015-1197.patch  | 143 ------------------
+ .../libraries/libarchive/default.nix          |  16 +-
+ 3 files changed, 4 insertions(+), 185 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libarchive/CVE-2013-0211.patch
+ delete mode 100644 pkgs/development/libraries/libarchive/CVE-2015-1197.patch
+
+diff --git a/pkgs/development/libraries/libarchive/CVE-2013-0211.patch b/pkgs/development/libraries/libarchive/CVE-2013-0211.patch
+deleted file mode 100644
+index 5b1a9831063f..000000000000
+--- a/pkgs/development/libraries/libarchive/CVE-2013-0211.patch
++++ /dev/null
+@@ -1,30 +0,0 @@
+-From 22531545514043e04633e1c015c7540b9de9dbe4 Mon Sep 17 00:00:00 2001
+-From: Tim Kientzle <kientzle@acm.org>
+-Date: Fri, 22 Mar 2013 23:48:41 -0700
+-Subject: [PATCH] Limit write requests to at most INT_MAX. This prevents a
+- certain common programming error (passing -1 to write) from leading to other
+- problems deeper in the library.
+-
+----
+- libarchive/archive_write.c | 5 +++++
+- 1 file changed, 5 insertions(+)
+-
+-diff --git a/libarchive/archive_write.c b/libarchive/archive_write.c
+-index eede5e0..be85621 100644
+---- a/libarchive/archive_write.c
+-+++ b/libarchive/archive_write.c
+-@@ -673,8 +673,13 @@ static ssize_t
+- _archive_write_data(struct archive *_a, const void *buff, size_t s)
+- {
+- 	struct archive_write *a = (struct archive_write *)_a;
+-+	const size_t max_write = INT_MAX;
+-+
+- 	archive_check_magic(&a->archive, ARCHIVE_WRITE_MAGIC,
+- 	    ARCHIVE_STATE_DATA, "archive_write_data");
+-+	/* In particular, this catches attempts to pass negative values. */
+-+	if (s > max_write)
+-+		s = max_write;
+- 	archive_clear_error(&a->archive);
+- 	return ((a->format_write_data)(a, buff, s));
+- }
+-
+diff --git a/pkgs/development/libraries/libarchive/CVE-2015-1197.patch b/pkgs/development/libraries/libarchive/CVE-2015-1197.patch
+deleted file mode 100644
+index cb7be5f18cdb..000000000000
+--- a/pkgs/development/libraries/libarchive/CVE-2015-1197.patch
++++ /dev/null
+@@ -1,143 +0,0 @@
+-From 59357157706d47c365b2227739e17daba3607526 Mon Sep 17 00:00:00 2001
+-From: Alessandro Ghedini <alessandro@ghedini.me>
+-Date: Sun, 1 Mar 2015 12:07:45 +0100
+-Subject: [PATCH] Add ARCHIVE_EXTRACT_SECURE_NOABSOLUTEPATHS option
+-
+-This fixes a directory traversal in the cpio tool.
+----
+- cpio/bsdcpio.1                           |  3 ++-
+- cpio/cpio.c                              |  2 ++
+- libarchive/archive.h                     |  2 ++
+- libarchive/archive_write_disk.3          |  3 +++
+- libarchive/archive_write_disk_posix.c    | 14 +++++++++++---
+- libarchive/test/test_write_disk_secure.c | 23 +++++++++++++++++++++++
+- 6 files changed, 43 insertions(+), 4 deletions(-)
+-
+-diff --git a/cpio/bsdcpio.1 b/cpio/bsdcpio.1
+-index f966aa0..e52546e 100644
+---- a/cpio/bsdcpio.1
+-+++ b/cpio/bsdcpio.1
+-@@ -156,7 +156,8 @@ See above for description.
+- .It Fl Fl insecure
+- (i and p mode only)
+- Disable security checks during extraction or copying.
+--This allows extraction via symbolic links and path names containing
+-+This allows extraction via symbolic links, absolute paths,
+-+and path names containing
+- .Sq ..
+- in the name.
+- .It Fl J , Fl Fl xz
+-diff --git a/cpio/cpio.c b/cpio/cpio.c
+-index 0acde11..b267e9b 100644
+---- a/cpio/cpio.c
+-+++ b/cpio/cpio.c
+-@@ -171,6 +171,7 @@ main(int argc, char *argv[])
+- 	cpio->extract_flags |= ARCHIVE_EXTRACT_NO_OVERWRITE_NEWER;
+- 	cpio->extract_flags |= ARCHIVE_EXTRACT_SECURE_SYMLINKS;
+- 	cpio->extract_flags |= ARCHIVE_EXTRACT_SECURE_NODOTDOT;
+-+	cpio->extract_flags |= ARCHIVE_EXTRACT_SECURE_NOABSOLUTEPATHS;
+- 	cpio->extract_flags |= ARCHIVE_EXTRACT_PERM;
+- 	cpio->extract_flags |= ARCHIVE_EXTRACT_FFLAGS;
+- 	cpio->extract_flags |= ARCHIVE_EXTRACT_ACL;
+-@@ -256,6 +257,7 @@ main(int argc, char *argv[])
+- 		case OPTION_INSECURE:
+- 			cpio->extract_flags &= ~ARCHIVE_EXTRACT_SECURE_SYMLINKS;
+- 			cpio->extract_flags &= ~ARCHIVE_EXTRACT_SECURE_NODOTDOT;
+-+			cpio->extract_flags &= ~ARCHIVE_EXTRACT_SECURE_NOABSOLUTEPATHS;
+- 			break;
+- 		case 'L': /* GNU cpio */
+- 			cpio->option_follow_links = 1;
+-diff --git a/libarchive/archive.h b/libarchive/archive.h
+-index 1f0fc38..ef635ac 100644
+---- a/libarchive/archive.h
+-+++ b/libarchive/archive.h
+-@@ -649,6 +649,8 @@ __LA_DECL int archive_read_set_passphrase_callback(struct archive *,
+- /* Default: Do not use HFS+ compression if it was not compressed. */
+- /* This has no effect except on Mac OS v10.6 or later. */
+- #define	ARCHIVE_EXTRACT_HFS_COMPRESSION_FORCED	(0x8000)
+-+/* Default: Do not reject entries with absolute paths */
+-+#define ARCHIVE_EXTRACT_SECURE_NOABSOLUTEPATHS (0x10000)
+- 
+- __LA_DECL int archive_read_extract(struct archive *, struct archive_entry *,
+- 		     int flags);
+-diff --git a/libarchive/archive_write_disk.3 b/libarchive/archive_write_disk.3
+-index fa925cc..a2e7afa 100644
+---- a/libarchive/archive_write_disk.3
+-+++ b/libarchive/archive_write_disk.3
+-@@ -177,6 +177,9 @@ The default is to not refuse such paths.
+- Note that paths ending in
+- .Pa ..
+- always cause an error, regardless of this flag.
+-+.It Cm ARCHIVE_EXTRACT_SECURE_NOABSOLUTEPATHS
+-+Refuse to extract an absolute path.
+-+The default is to not refuse such paths.
+- .It Cm ARCHIVE_EXTRACT_SPARSE
+- Scan data for blocks of NUL bytes and try to recreate them with holes.
+- This results in sparse files, independent of whether the archive format
+-diff --git a/libarchive/archive_write_disk_posix.c b/libarchive/archive_write_disk_posix.c
+-index ab3bdac..c1290eb 100644
+---- a/libarchive/archive_write_disk_posix.c
+-+++ b/libarchive/archive_write_disk_posix.c
+-@@ -2509,8 +2509,9 @@ cleanup_pathname_win(struct archive_write_disk *a)
+- /*
+-  * Canonicalize the pathname.  In particular, this strips duplicate
+-  * '/' characters, '.' elements, and trailing '/'.  It also raises an
+-- * error for an empty path, a trailing '..' or (if _SECURE_NODOTDOT is
+-- * set) any '..' in the path.
+-+ * error for an empty path, a trailing '..', (if _SECURE_NODOTDOT is
+-+ * set) any '..' in the path or (if ARCHIVE_EXTRACT_SECURE_NOABSOLUTEPATHS
+-+ * is set) if the path is absolute.
+-  */
+- static int
+- cleanup_pathname(struct archive_write_disk *a)
+-@@ -2529,8 +2530,15 @@ cleanup_pathname(struct archive_write_disk *a)
+- 	cleanup_pathname_win(a);
+- #endif
+- 	/* Skip leading '/'. */
+--	if (*src == '/')
+-+	if (*src == '/') {
+-+		if (a->flags & ARCHIVE_EXTRACT_SECURE_NOABSOLUTEPATHS) {
+-+			archive_set_error(&a->archive, ARCHIVE_ERRNO_MISC,
+-+			                  "Path is absolute");
+-+			return (ARCHIVE_FAILED);
+-+		}
+-+
+- 		separator = *src++;
+-+	}
+- 
+- 	/* Scan the pathname one element at a time. */
+- 	for (;;) {
+-diff --git a/libarchive/test/test_write_disk_secure.c b/libarchive/test/test_write_disk_secure.c
+-index 31c5bfd..2c94206 100644
+---- a/libarchive/test/test_write_disk_secure.c
+-+++ b/libarchive/test/test_write_disk_secure.c
+-@@ -178,6 +178,29 @@ DEFINE_TEST(test_write_disk_secure)
+- 	assert(S_ISDIR(st.st_mode));
+- 	archive_entry_free(ae);
+- 
+-+	/*
+-+	 * Without security checks, we should be able to
+-+	 * extract an absolute path.
+-+	 */
+-+	assert((ae = archive_entry_new()) != NULL);
+-+	archive_entry_copy_pathname(ae, "/tmp/libarchive_test-test_write_disk_secure-absolute_path.tmp");
+-+	archive_entry_set_mode(ae, S_IFREG | 0777);
+-+	assert(0 == archive_write_header(a, ae));
+-+	assert(0 == archive_write_finish_entry(a));
+-+	assertFileExists("/tmp/libarchive_test-test_write_disk_secure-absolute_path.tmp");
+-+	assert(0 == unlink("/tmp/libarchive_test-test_write_disk_secure-absolute_path.tmp"));
+-+
+-+	/* But with security checks enabled, this should fail. */
+-+	assert(archive_entry_clear(ae) != NULL);
+-+	archive_entry_copy_pathname(ae, "/tmp/libarchive_test-test_write_disk_secure-absolute_path.tmp");
+-+	archive_entry_set_mode(ae, S_IFREG | 0777);
+-+	archive_write_disk_set_options(a, ARCHIVE_EXTRACT_SECURE_NOABSOLUTEPATHS);
+-+	failure("Extracting an absolute path should fail here.");
+-+	assertEqualInt(ARCHIVE_FAILED, archive_write_header(a, ae));
+-+	archive_entry_free(ae);
+-+	assert(0 == archive_write_finish_entry(a));
+-+	assertFileNotExists("/tmp/libarchive_test-test_write_disk_secure-absolute_path.tmp");
+-+
+- 	assertEqualInt(ARCHIVE_OK, archive_write_free(a));
+- 
+- 	/* Test the entries on disk. */
+diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
+index 55ff770f4bd9..0c5f900dd412 100644
+--- a/pkgs/development/libraries/libarchive/default.nix
++++ b/pkgs/development/libraries/libarchive/default.nix
+@@ -2,22 +2,14 @@
+ , sharutils }:
  
-   meta = with stdenv.lib; {
-     description = "Gstreamer Bad Plugins";
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+-  name = "libarchive-3.1.2";
++  name = "libarchive-${version}";
++  version = "3.2.1";
  
    src = fetchurl {
-     url = "${meta.homepage}/src/gst-plugins-bad/${name}.tar.xz";
--    sha256 = "1xa0r98vf0sxw6s90yysvfpzs9yl07xxdci0lv2c0kvkcgrmig8b";
-+    sha256 = "d7995317530c8773ec088f94d9320909d41da61996b801ebacce9a56af493f97";
+-    urls = [
+-      "http://pkgs.fedoraproject.org/repo/pkgs/libarchive/libarchive-3.1.2.tar.gz/efad5a503f66329bb9d2f4308b5de98a/${name}.tar.gz"
+-      "${meta.homepage}/downloads/${name}.tar.gz"
+-    ];
+-    sha256 = "0pixqnrcf35dnqgv0lp7qlcw7k13620qkhgxr288v7p4iz6ym1zb";
++    url = "${meta.homepage}/downloads/${name}.tar.gz";
++    sha256 = "1lngng84k1kkljl74q0cdqc3s82vn2kimfm02dgm4d6m7x71mvkj";
    };
  
-   outputs = [ "dev" "out" ];
-diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
-index ddb7f9957dcb..76f2662ec43c 100644
---- a/pkgs/development/libraries/gstreamer/base/default.nix
-+++ b/pkgs/development/libraries/gstreamer/base/default.nix
-@@ -4,7 +4,7 @@
- }:
+-  patches = [
+-    ./CVE-2013-0211.patch # https://github.com/libarchive/libarchive/commit/22531545
+-    ./CVE-2015-1197.patch # https://github.com/NixOS/nixpkgs/issues/6799
+-      # ^ it's CVE-2015-2304 specific to libarchive
+-  ];
+-
+   buildInputs = [ sharutils libxml2 zlib bzip2 openssl xz lzo ] ++
+     stdenv.lib.optionals stdenv.isLinux [ e2fsprogs attr acl ];
  
- stdenv.mkDerivation rec {
--  name = "gst-plugins-base-1.8.1";
-+  name = "gst-plugins-base-1.8.2";
- 
-   meta = {
-     description = "Base plugins and helper libraries";
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "${meta.homepage}/src/gst-plugins-base/${name}.tar.xz";
--    sha256 = "0vxd5w7r1jqp37cw5lhyc6vj2h6z8y9v3xarwd2c6rfjbjcdxa8m";
-+    sha256 = "9d7109c8fb0a5dec8edb17b0053c59a46aba7ddf48dc48ea822ebbbd4339d38d";
-   };
- 
-   outputs = [ "dev" "out" ];
-diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
-index 95d89b411c5c..43aec752054f 100644
---- a/pkgs/development/libraries/gstreamer/core/default.nix
-+++ b/pkgs/development/libraries/gstreamer/core/default.nix
-@@ -3,7 +3,7 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "gstreamer-1.8.1";
-+  name = "gstreamer-1.8.2";
- 
-   meta = {
-     description = "Open source multimedia framework";
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "${meta.homepage}/src/gstreamer/${name}.tar.xz";
--    sha256 = "01ribrzc4x9xlv6ci66w2svpqxywjc129m6f2xy9gp82jgxj4dss";
-+    sha256 = "9dbebe079c2ab2004ef7f2649fa317cabea1feb4fb5605c24d40744b90918341";
-   };
- 
-   outputs = [ "dev" "out" ];
-diff --git a/pkgs/development/libraries/gstreamer/ges/default.nix b/pkgs/development/libraries/gstreamer/ges/default.nix
-index fd1dd6724c35..836bcb6ce668 100644
---- a/pkgs/development/libraries/gstreamer/ges/default.nix
-+++ b/pkgs/development/libraries/gstreamer/ges/default.nix
-@@ -3,7 +3,7 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "gstreamer-editing-services-1.8.1";
-+  name = "gstreamer-editing-services-1.8.2";
- 
-   meta = with stdenv.lib; {
-     description = "Library for creation of audio/video non-linear editors";
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "${meta.homepage}/src/gstreamer-editing-services/${name}.tar.xz";
--    sha256 = "082h6r2kymgb78x6av5mxaszxlqnvr6afq935ackh914vb1anyw9";
-+    sha256 = "a1d57ff9461407cca1f6e7a9f31a5bdb73f73f33c488a3e3318b27e10a4332ae";
-   };
- 
-   outputs = [ "dev" "out" ];
-diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
-index c1846cad23c0..1bd80cfa1c7b 100644
---- a/pkgs/development/libraries/gstreamer/good/default.nix
-+++ b/pkgs/development/libraries/gstreamer/good/default.nix
-@@ -10,7 +10,7 @@ let
-   inherit (stdenv.lib) optionals optionalString;
- in
- stdenv.mkDerivation rec {
--  name = "gst-plugins-good-1.8.1";
-+  name = "gst-plugins-good-1.8.2";
- 
-   meta = with stdenv.lib; {
-     description = "Gstreamer Good Plugins";
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "${meta.homepage}/src/gst-plugins-good/${name}.tar.xz";
--    sha256 = "0wh9mpz3zj7vbdi3xn9gjncqal86kgxn9pdg5vl98y6n45wy20r1";
-+    sha256 = "8d7549118a3b7a009ece6bb38a05b66709c551d32d2adfd89eded4d1d7a23944";
-   };
- 
-   outputs = [ "dev" "out" ];
-diff --git a/pkgs/development/libraries/gstreamer/libav/default.nix b/pkgs/development/libraries/gstreamer/libav/default.nix
-index 82d64ae691f6..312a8a1d394f 100644
---- a/pkgs/development/libraries/gstreamer/libav/default.nix
-+++ b/pkgs/development/libraries/gstreamer/libav/default.nix
-@@ -9,7 +9,7 @@
- assert withSystemLibav -> libav != null;
- 
- stdenv.mkDerivation rec {
--  name = "gst-libav-1.8.1";
-+  name = "gst-libav-1.8.2";
- 
-   meta = {
-     homepage = "http://gstreamer.freedesktop.org";
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "${meta.homepage}/src/gst-libav/${name}.tar.xz";
--    sha256 = "0cw9nc0079vmdp5r8hrrmglb1bzvsxy298j6yg25l6skqc493924";
-+    sha256 = "b5f3c7a27b39b5f5c2f0bfd546b0c655020faf6b38d27b64b346c43e5ebf687a";
-   };
- 
-   outputs = [ "dev" "out" ];
-diff --git a/pkgs/development/libraries/gstreamer/ugly/default.nix b/pkgs/development/libraries/gstreamer/ugly/default.nix
-index bfb6b8319628..65490c7db244 100644
---- a/pkgs/development/libraries/gstreamer/ugly/default.nix
-+++ b/pkgs/development/libraries/gstreamer/ugly/default.nix
-@@ -5,7 +5,7 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "gst-plugins-ugly-1.8.1";
-+  name = "gst-plugins-ugly-1.8.2";
- 
-   meta = with stdenv.lib; {
-     description = "Gstreamer Ugly Plugins";
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "${meta.homepage}/src/gst-plugins-ugly/${name}.tar.xz";
--    sha256 = "1kj6jijhwdknv362mcnhjm7zbcbhs0i2m3pvsdz7w3g67fd6lrcf";
-+    sha256 = "9c5b33a2a98fc1d6d6c99a1b536b1fb2de45f53cc8bf8ab85a8b8141fed1a8ac";
-   };
- 
-   outputs = [ "dev" "out" ];
-diff --git a/pkgs/development/libraries/gstreamer/validate/default.nix b/pkgs/development/libraries/gstreamer/validate/default.nix
-index 47a401b9011c..a837a94eac7a 100644
---- a/pkgs/development/libraries/gstreamer/validate/default.nix
-+++ b/pkgs/development/libraries/gstreamer/validate/default.nix
-@@ -3,7 +3,7 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "gst-validate-1.8.1";
-+  name = "gst-validate-1.8.2";
- 
-   meta = {
-     description = "Integration testing infrastructure for the GStreamer framework";
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "${meta.homepage}/src/gst-validate/${name}.tar.xz";
--    sha256 = "1gycl6bbrf9ryis6wdinv4zi7552lz9izw4ram8xr8nc2k00icm9";
-+    sha256 = "33c5b585c5ca1659fe6c09fdf02e45d8132c0d386b405bf527b14ab481a0bafe";
-   };
- 
-   outputs = [ "dev" "out" ];
