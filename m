@@ -1,15 +1,15 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] habitat: add an option to run in an FHS chroot
-Date: Thu, 14 Jul 2016 02:42:08 +0000
-Message-ID: <16937.merged.1468464128@nixpkgs.nixlore.dev>
-In-Reply-To: <16937@nixpkgs.nixlore.dev>
-References: <16937@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild documentation doesn't mention all CLI options
+Date: Thu, 14 Jul 2016 02:44:15 +0000
+Message-ID: <16770.c232542419@nixpkgs.nixlore.dev>
+In-Reply-To: <16770@nixpkgs.nixlore.dev>
+References: <16770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16937
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16770#issuecomment-232542419
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 321f3be0894efe1228c771b6685a1fbf32307102.
+`-I` is another flag that I think is missing.
