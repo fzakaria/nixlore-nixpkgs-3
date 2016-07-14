@@ -1,37 +1,38 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "Ram Kromberg" <ramkromberg@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ansible: 1.9.4 -> 1.9.6 CVE-2016-3096
-Date: Thu, 14 Jul 2016 07:22:31 +0000
-Message-ID: <16943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ansible: 1.9.4 -> 1.9.6
+Date: Thu, 14 Jul 2016 07:22:32 +0000
+Message-ID: <16943.patch.e9ddfe3d4cf4@nixpkgs.nixlore.dev>
+In-Reply-To: <16943@nixpkgs.nixlore.dev>
+References: <16943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16943/commits/e9ddfe3d4cf4d62e3499a8ff0818727e65ac05a2
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/issues/16923
-
-[CVE-2016-3096](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-3096)
-
-Note: I tested it with `nix-shell -I nixpkgs=. -E 'with import <nixpkgs> {}; stdenv.mkDerivation { name = "foo"; buildInputs = [ python pythonPackages.ansible ]; }'` and verified _import ansible_ in python doesn't return a missing error.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16943
-base-commit: ce04ed0a9519f071ba734608300c5fafca01ac3a
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 08014b2de30d..8d6f465b4520 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -813,13 +813,13 @@ in modules // {
+   };
+ 
+   ansible = buildPythonPackage rec {
+-    version = "1.9.4";
++    version = "1.9.6";
+     name = "ansible-${version}";
+     disabled = isPy3k;
+ 
+     src = pkgs.fetchurl {
+       url = "https://releases.ansible.com/ansible/${name}.tar.gz";
+-      sha256 = "1qvgzb66nlyc2ncmgmqhzdk0x0p2px09967p1yypf5czwjn2yb4p";
++      sha256 = "0pgfh5z4w44sjgd77q6k769a5ipigjlm28zbpf2jhvz7n60kfxsh";
+     };
+ 
+     prePatch = ''
