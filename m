@@ -1,49 +1,32 @@
-From: "heilkn" <heilkn@users.noreply.github.com>
+From: "Konstantin Heil" <konst.heil@arcor.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] LiE: include forgotten file INFO.a by installation
-Date: Thu, 14 Jul 2016 12:30:49 +0000
-Message-ID: <16951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] LiE: include forgotten file INFO.a by installation
+Date: Thu, 14 Jul 2016 12:30:50 +0000
+Message-ID: <16951.patch.c0656fe0c124@nixpkgs.nixlore.dev>
+In-Reply-To: <16951@nixpkgs.nixlore.dev>
+References: <16951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16951/commits/c0656fe0c124326ea6f014d8b49fb9b0cebdffe3
 X-GitHub-Login: heilkn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Hello!
-
-Sorry for bringing this up again. During installation phase the file INFO.a was forgotten to be copied to $out. At the moment many builtin functions are not available rigth now. For example start lie
-% lie
-and then run
-
-> max_sub(B3)
-> this should not return an error but a list of sub algebras.
-
-@jagajaga 
-Please consider to merge heilkn:lie again.
-
-I'm sorry for the inconvenience.
-
-Kind regards
-
-Konstantin
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/math/LiE/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16951
-base-commit: 13160d9c10a0e1f77bf03e59fd9ee29b946cf9a5
+diff --git a/pkgs/applications/science/math/LiE/default.nix b/pkgs/applications/science/math/LiE/default.nix
+index 233f44b44cc8..b448b5114212 100644
+--- a/pkgs/applications/science/math/LiE/default.nix
++++ b/pkgs/applications/science/math/LiE/default.nix
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+     cp -v Lie.exe $out
+     cp -v lie $out/bin
+ 
+-    cp -v LEARN LEARN.ind $out
+-    cp -v INFO.ind INFO.[0-4] $out
++    cp -v LEARN* $out
++    cp -v INFO* $out
+   '';
+ }
