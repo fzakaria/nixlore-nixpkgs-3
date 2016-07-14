@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viber: 4.2.2.6 -> 6.0.1.5
-Date: Thu, 14 Jul 2016 12:39:22 +0000
-Message-ID: <16952.c232653678@nixpkgs.nixlore.dev>
-In-Reply-To: <16952@nixpkgs.nixlore.dev>
-References: <16952@nixpkgs.nixlore.dev>
+Subject: Re: Mesos slave URI fetcher chokes on .tgz
+Date: Thu, 14 Jul 2016 12:48:57 +0000
+Message-ID: <16917.c232655877@nixpkgs.nixlore.dev>
+In-Reply-To: <16917@nixpkgs.nixlore.dev>
+References: <16917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16952#issuecomment-232653678
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16917#issuecomment-232655877
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@binarin, thanks for your PR! By analyzing the annotation information on this pull request, we identified @jagajaga, @vcunat and @nckx to be potential reviewers
+As far as I can tell, the patch is already in place: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/cluster/mesos/default.nix#L60-L63
