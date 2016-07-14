@@ -1,31 +1,31 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "rushmorem" <rushmore@webenchanter.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] habitat: fix naming collision
-Date: Thu, 14 Jul 2016 03:41:47 +0000
-Message-ID: <16942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] habitat: fix naming collision
+Date: Thu, 14 Jul 2016 03:41:48 +0000
+Message-ID: <16942.patch.3b27257e9a19@nixpkgs.nixlore.dev>
+In-Reply-To: <16942@nixpkgs.nixlore.dev>
+References: <16942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16942/commits/3b27257e9a199679f0ffa164454b21822b4959ef
 X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/habitat/chroot-env.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16942
-base-commit: 321f3be0894efe1228c771b6685a1fbf32307102
+diff --git a/pkgs/applications/networking/cluster/habitat/chroot-env.nix b/pkgs/applications/networking/cluster/habitat/chroot-env.nix
+index 388477f96e85..7d6b3749904b 100644
+--- a/pkgs/applications/networking/cluster/habitat/chroot-env.nix
++++ b/pkgs/applications/networking/cluster/habitat/chroot-env.nix
+@@ -3,7 +3,7 @@
+ { habitat, libsodium, libarchive, openssl, buildFHSUserEnv }:
+ 
+ buildFHSUserEnv {
+-    name = "hab";
++    name = "habitat-sh";
+     targetPkgs = pkgs: [ habitat libsodium libarchive openssl ];
+     runScript = "bash";
+ }
