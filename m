@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "phanimahesh" <phanimahesh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ova test is holding back unstable release
-Date: Thu, 14 Jul 2016 12:09:27 +0000
-Message-ID: <16949.c232647613@nixpkgs.nixlore.dev>
-In-Reply-To: <16949@nixpkgs.nixlore.dev>
-References: <16949@nixpkgs.nixlore.dev>
+Subject: Re: temporary sourceforge sources are being used
+Date: Thu, 14 Jul 2016 12:12:57 +0000
+Message-ID: <16900.c232648396@nixpkgs.nixlore.dev>
+In-Reply-To: <16900@nixpkgs.nixlore.dev>
+References: <16900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16949#issuecomment-232647613
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16900#issuecomment-232648396
+X-GitHub-Login: phanimahesh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No objections, as long as it fixes this particular build.
+Is adding a travis check to prevent addition of sourceforge.net links a good idea?
