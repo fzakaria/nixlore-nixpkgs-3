@@ -1,15 +1,36 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: 1.9.0 -> 1.10.0
-Date: Thu, 14 Jul 2016 01:24:11 +0000
-Message-ID: <16920.c232532167@nixpkgs.nixlore.dev>
-In-Reply-To: <16920@nixpkgs.nixlore.dev>
-References: <16920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] habitat: add an option to run in an FHS chroot
+Date: Thu, 14 Jul 2016 02:10:25 +0000
+Message-ID: <16937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16920#issuecomment-232532167
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16937
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-head and beta are intentionally broken for the time being. If you need nightly try https://github.com/Ericson2314/nixos-configuration/blob/nixos/user/.nixpkgs/rust-nightly.nix for the time being.
+###### Motivation for this change
+
+`hab studio enter` as well as other `hab` commands that make use
+of the studio assume an FHS system when creating a chroot.
+
+See https://github.com/habitat-sh/habitat/issues/994
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16937
+base-commit: 48cf70c03e45bea5638d8b3959dfe6a009981b6d
