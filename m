@@ -1,15 +1,27 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] w3m: fix build on darwin
-Date: Thu, 14 Jul 2016 16:01:27 +0000
-Message-ID: <16955.merged.1468512087@nixpkgs.nixlore.dev>
-In-Reply-To: <16955@nixpkgs.nixlore.dev>
-References: <16955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] urweb: 20151220 -> 20160621
+Date: Thu, 14 Jul 2016 16:05:52 +0000
+Message-ID: <16960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16955
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16960
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb7d8822e9cb173cfcb1238cb9db5bd4784e4ea8.
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16960
+base-commit: cb7d8822e9cb173cfcb1238cb9db5bd4784e4ea8
