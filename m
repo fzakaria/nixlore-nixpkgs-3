@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Separate fix-point from config importing hacks and other impurities
-Date: Thu, 14 Jul 2016 09:15:24 +0000
-Message-ID: <16826.c232611303@nixpkgs.nixlore.dev>
-In-Reply-To: <16826@nixpkgs.nixlore.dev>
-References: <16826@nixpkgs.nixlore.dev>
+Subject: Re: `nixpkgs.python35Packages.pgcli` can not be installed
+Date: Thu, 14 Jul 2016 09:16:30 +0000
+Message-ID: <16945.reopened.1468487790@nixpkgs.nixlore.dev>
+In-Reply-To: <16945@nixpkgs.nixlore.dev>
+References: <16945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16826#issuecomment-232611303
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16945
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough. And why not put impure.nix in pkgs/top-level? With this PR pkgs/ would contain only folders and that lonely file.
+Reopened.
