@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: fix systemd dependency
-Date: Thu, 14 Jul 2016 13:26:43 +0000
-Message-ID: <16879.c232664650@nixpkgs.nixlore.dev>
-In-Reply-To: <16879@nixpkgs.nixlore.dev>
-References: <16879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerofree: 1.0.3 -> 1.0.4
+Date: Thu, 14 Jul 2016 13:38:14 +0000
+Message-ID: <16941.c232667599@nixpkgs.nixlore.dev>
+In-Reply-To: <16941@nixpkgs.nixlore.dev>
+References: <16941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16879#issuecomment-232664650
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16941#issuecomment-232667599
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Shados: I see the issue now. +1 for merge when you've added that above info to the commit message.
+Change looks good from my perspective. I can't merge it, though. :) 👍
