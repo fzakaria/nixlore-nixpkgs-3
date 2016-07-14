@@ -1,32 +1,35 @@
-From: "davidak" <git@davidak.de>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caddy service: fix nix store output path
-Date: Thu, 14 Jul 2016 20:10:08 +0000
-Message-ID: <16967.patch.d2164cfcdae1@nixpkgs.nixlore.dev>
-In-Reply-To: <16967@nixpkgs.nixlore.dev>
-References: <16967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fltk: darwin compatibility
+Date: Thu, 14 Jul 2016 20:25:29 +0000
+Message-ID: <16968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16967/commits/d2164cfcdae1a0315e5723cdf24e2c0572c0bbb9
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16968
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd[11376]: caddy.service: Failed at step EXEC spawning /nix/store/ghpcwj6paccc92l1gk7ykb6gf2i2w6fi-go1.6-caddy-0.8.3/bin/caddy: No such file or directory
----
- nixos/modules/services/web-servers/caddy.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/web-servers/caddy.nix b/nixos/modules/services/web-servers/caddy.nix
-index 0d2612aaa66b..b84431373bd1 100644
---- a/nixos/modules/services/web-servers/caddy.nix
-+++ b/nixos/modules/services/web-servers/caddy.nix
-@@ -33,7 +33,7 @@ in
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
-       serviceConfig = {
--        ExecStart = "${pkgs.caddy}/bin/caddy -conf=${configFile} -email=${cfg.email}";
-+        ExecStart = "${pkgs.caddy.bin}/bin/caddy -conf=${configFile} -email=${cfg.email}";
- 	Type = "simple";
- 	User = "caddy";
- 	Group = "caddy";
+fltk works great on darwing, the build just needed a bit of darwin-specific plumbing.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Verified that a sample FLTK program compiles and runs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16968
+base-commit: 6af0f57f91f5b87e10186f7d26a345cab565478c
