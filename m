@@ -1,74 +1,31 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: repackage in an FHS environment
-Date: Thu, 14 Jul 2016 15:31:51 +0000
-Message-ID: <16752.c232700738@nixpkgs.nixlore.dev>
-In-Reply-To: <16752@nixpkgs.nixlore.dev>
-References: <16752@nixpkgs.nixlore.dev>
+Subject: Re: ddclient with ssl = true fails to connect
+Date: Thu, 14 Jul 2016 15:39:22 +0000
+Message-ID: <16914.c232702972@nixpkgs.nixlore.dev>
+In-Reply-To: <16914@nixpkgs.nixlore.dev>
+References: <16914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16752#issuecomment-232700738
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16914#issuecomment-232702972
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, I tested the emulator. It needs this patch to work (on top of this PR):
+I am replying from Vietnam, with my smartphone, so please excuse terseness.
 
-``` patch
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index 2f45dd3..55e69c6 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -8,13 +8,19 @@
- , coreutils
- , fetchurl
- , findutils
-+, file
- , git
-+, glxinfo
- , gnugrep
- , gnutar
- , gzip
- , jdk
-+, libpulseaudio
-+, libX11
- , libXrandr
-+, pciutils
- , makeWrapper
-+, setxkbmap
- , stdenv
- , unzip
- , which
-@@ -51,11 +57,20 @@ let
-         # Runtime stuff
-         git
+This error alone can mean many things.
 
-+        # For android system emulator
-+        file
-+        pciutils
-+        glxinfo
-+
-       ]}" --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [
-         # aapt wants libz.so.1
-         zlib
-         # Support multiple monitors
-         libXrandr
-+
-+        # For android system emulator
-+        libpulseaudio
-+        libX11
-       ]}"
-     '';
-     src = fetchurl {
-@@ -68,6 +83,9 @@ let
-     name = "android-studio-fhs-env";
-     multiPkgs = pkgs: [
-       pkgs.stdenv.cc.cc.lib
-+
-+      # For android system emulator
-+      setxkbmap
-     ];
-   };
-```
+It could happen that the certificate _is_ invalid. Have you tried to access the underlying HTTPS URL ?
 
-(I guess that change is somewhat out of topic for this PR (or at least the current commit), but I thought I'd mention it.)
+Now, the issue could be related to changes in providing the default trust store location. You can read the PR and issues related to that. You posted into one I think.
+
+I assume you use NixOS.
+
+Could you check that
+1. You can reproduce the issue when running the service command in a shell (use systemd cat ddclient... )
+2. Verify the server certificate using openssl directly (use the openssl command and a good search engine _smile_)
+
+If, as I expect, you get the error with 1 but not with 2, then some perl module in the use chain is trying to outsmart another.
+
+could you also report all the environment variables containing SSL ? Like `env | grep SSL` ?
