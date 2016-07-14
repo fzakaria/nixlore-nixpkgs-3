@@ -1,19 +1,32 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: consider a torrent for build inputs
-Date: Thu, 14 Jul 2016 13:04:17 +0000
-Message-ID: <16953.c232659319@nixpkgs.nixlore.dev>
-In-Reply-To: <16953@nixpkgs.nixlore.dev>
-References: <16953@nixpkgs.nixlore.dev>
+Subject: journalctl refuses to read user logs
+Date: Thu, 14 Jul 2016 13:06:30 +0000
+Message-ID: <16954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16953#issuecomment-232659319
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16954
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We've discussed a `fetchTorrent` before but have mostly resisted because unless we build deep support for it into a persistent Nix daemon, `fetchTorrent` as we could implement today would be a terrible "torrent citizen", and would never seed.
+## Issue description
 
-Probably more promising is to build support for IPFS into Nix itself. See discussion at https://github.com/NixOS/nix/issues/859 and https://github.com/ipfs/notes/issues/51.
+Separate from the nixos approach, systemd has user-configurable units, which can be set up in ~/.config/systemd/user.
 
-Either way, I don't think most of the work would happen inside nixpkgs, so if you think the above issues don't cover what you want, I'd suggest posting more information on the Nix issue tracker rather than in here.
+These work. However, reading their logs does not; `journalctl --user-unit foo` fails with an ACL error:
+
+```
+Failed to search journal ACL: Operation not supported
+No journal files were opened due to insufficient permissions.
+```
+### Steps to reproduce
+
+Run `journalctl --user-unit foo`, as an arbitrary unprivileged user. You do not need to create the unit first.
+## Technical details
+- System: 16.03.1073.73e28bc (Emu)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: 16.03.1073.73e28bc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16954
