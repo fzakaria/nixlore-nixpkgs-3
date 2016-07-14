@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixpkgs.python35Packages.pgcli` can not be installed
-Date: Thu, 14 Jul 2016 09:27:25 +0000
-Message-ID: <16945.c232614107@nixpkgs.nixlore.dev>
-In-Reply-To: <16945@nixpkgs.nixlore.dev>
-References: <16945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible: 1.9.4 -> 1.9.6 CVE-2016-3096
+Date: Thu, 14 Jul 2016 09:31:12 +0000
+Message-ID: <16943.c232615048@nixpkgs.nixlore.dev>
+In-Reply-To: <16943@nixpkgs.nixlore.dev>
+References: <16943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16945#issuecomment-232614107
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16943#issuecomment-232615048
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phanimahesh I am looking into it now. There are some dependencies that have issues as well.
+thx. another sec update in route :)
