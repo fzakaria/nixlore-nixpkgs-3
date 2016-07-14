@@ -1,37 +1,94 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/52] sqlite: 3.12.2 -> 3.13.0
-Date: Thu, 14 Jul 2016 03:11:51 +0000
-Message-ID: <16939.patch.ba2eec97b502@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/52] plymouth: 0.9.0 -> 0.9.2
+Date: Thu, 14 Jul 2016 03:11:52 +0000
+Message-ID: <16939.patch.6e21246dc471@nixpkgs.nixlore.dev>
 In-Reply-To: <16939@nixpkgs.nixlore.dev>
 References: <16939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16939/commits/ba2eec97b5022848fffeb8c85303b7afe4690e82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16939/commits/6e21246dc471a01fe8e8107292b5067234d20595
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Use system-wide directories for various resources.
 ---
- pkgs/development/libraries/sqlite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/plymouth/default.nix | 40 ++++++++++++++-------
+ 1 file changed, 27 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 6dded64e0f54..1e59745b34a2 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -3,11 +3,11 @@
- assert interactive -> readline != null && ncurses != null;
+diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
+index 00d330ca955e..b1b1a4649ba9 100644
+--- a/pkgs/os-specific/linux/plymouth/default.nix
++++ b/pkgs/os-specific/linux/plymouth/default.nix
+@@ -1,27 +1,32 @@
+-{ stdenv, fetchurl, autoreconfHook, cairo, docbook_xsl, gtk
+-, libdrm, libpng, libxslt, makeWrapper, pango, pkgconfig, udev
++{ stdenv, fetchurl, autoreconfHook, pkgconfig, libxslt, docbook_xsl
++, gtk3, udev, systemd
+ }:
  
- stdenv.mkDerivation {
--  name = "sqlite-3.12.2";
-+  name = "sqlite-3.13.0";
+ stdenv.mkDerivation rec {
+   name = "plymouth-${version}";
+-  version = "0.9.0";
++  version = "0.9.2";
  
    src = fetchurl {
--    url = "http://sqlite.org/2016/sqlite-autoconf-3120200.tar.gz";
--    sha1 = "b43c2e7238e54c50b95fbbd85c48792f4f39af8c";
-+    url = "http://sqlite.org/2016/sqlite-autoconf-3130000.tar.gz";
-+    sha256 = "0sq88jbwsk48i41f7m7rkw9xvijq011nsbs7pl49s31inck70yg2";
+     url = "http://www.freedesktop.org/software/plymouth/releases/${name}.tar.bz2";
+-    sha256 = "0kfdwv179brg390ma003pmdqfvqlbybqiyp9fxrxx0wa19sjxqnk";
++    sha256 = "0zympsgy5bbfl2ag5nc1jxlshpx8r1s1yyjisanpx76g88hfh31g";
    };
  
-   outputs = [ "dev" "out" "bin" ];
+-  buildInputs = [
+-    autoreconfHook cairo docbook_xsl gtk libdrm libpng
+-    libxslt makeWrapper pango pkgconfig udev
++  nativeBuildInputs = [
++    autoreconfHook pkgconfig libxslt docbook_xsl
+   ];
+ 
+-  prePatch = ''
+-    sed -e "s#\$(\$PKG_CONFIG --variable=systemdsystemunitdir systemd)#$out/etc/systemd/system#g" \
+-      -i configure.ac
+-  '';
++  buildInputs = [
++    gtk3 udev systemd
++  ];
+ 
+   postPatch = ''
++    sed -i \
++      -e "s#\$(\$PKG_CONFIG --variable=systemdsystemunitdir systemd)#$out/etc/systemd/system#g" \
++      -e "s#plymouthplugindir=.*#plymouthplugindir=/etc/plymouth/plugins/#" \
++      -e "s#plymouththemedir=.*#plymouththemedir=/etc/plymouth/themes#" \
++      -e "s#plymouthpolicydir=.*#plymouthpolicydir=/etc/plymouth/#" \
++      configure.ac
++
+     configureFlags="
+       --prefix=$out
+       --bindir=$out/bin
+@@ -29,15 +34,24 @@ stdenv.mkDerivation rec {
+       --exec-prefix=$out
+       --libdir=$out/lib
+       --libexecdir=$out/lib
+-      --sysconfdir=$out/etc
++      --sysconfdir=/etc
+       --localstatedir=/var
+-      --with-log-viewer
++      --with-logo=/etc/plymouth/logo.png
++      --with-background-color=0x000000
++      --with-background-start-color-stop=0x000000
++      --with-background-end-color-stop=0x000000
++      --with-release-file=/etc/os-release
+       --without-system-root-install
+       --without-rhgb-compat-link
+       --enable-tracing
+       --enable-systemd-integration
+       --enable-pango
++      --enable-gdm-transition
+       --enable-gtk"
++
++    installFlags="
++      plymouthd_defaultsdir=$out/share/plymouth
++      plymouthd_confdir=$out/etc/plymouth"
+   '';
+ 
+   meta = with stdenv.lib; {
