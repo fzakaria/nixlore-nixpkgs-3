@@ -1,15 +1,18 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "knupfer" <knupfer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emem: 0.2.15 -> 0.2.16
-Date: Thu, 14 Jul 2016 12:53:34 +0000
-Message-ID: <16935.c232656861@nixpkgs.nixlore.dev>
-In-Reply-To: <16935@nixpkgs.nixlore.dev>
-References: <16935@nixpkgs.nixlore.dev>
+Subject: consider a torrent for build inputs
+Date: Thu, 14 Jul 2016 12:56:53 +0000
+Message-ID: <16953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16935#issuecomment-232656861
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16953
+X-GitHub-Login: knupfer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! (/^▽^)/
+In a lot of cases, upstream sources or releases become unavailable (e.g. grsecurity) or even get modified (e.g. texlive) which breaks the package in older versions of nixpkgs.
+
+It would be nice to duplicate the sources via a torrent. This doesn't involve any trust, because the hash of the sources is known beforehand and would allow older nixpkgs to work as long as someone uses the desired package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16953
