@@ -1,16 +1,31 @@
-From: "Jookia" <Jookia@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix Spidermonkey builds (on ARM)
-Date: Thu, 14 Jul 2016 00:03:49 +0000
-Message-ID: <16850.c232521612@nixpkgs.nixlore.dev>
-In-Reply-To: <16850@nixpkgs.nixlore.dev>
-References: <16850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emem: 0.2.15 -> 0.2.16
+Date: Thu, 14 Jul 2016 00:07:56 +0000
+Message-ID: <16935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16850#issuecomment-232521612
-X-GitHub-Login: Jookia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16935
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very interesting! Will this also address the other build failures? I had to fix
-multiple versions of Spidermonkey to get them to build.
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [.] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [.] Tested execution of all binary files (usually in `./result/bin/`)
+- [.] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16935
+base-commit: c1bcfd740575d03b12c9be46f6fb3fdfa450b1da
