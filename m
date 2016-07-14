@@ -1,15 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesos slave URI fetcher chokes on .tgz
-Date: Thu, 14 Jul 2016 12:48:57 +0000
-Message-ID: <16917.c232655877@nixpkgs.nixlore.dev>
-In-Reply-To: <16917@nixpkgs.nixlore.dev>
-References: <16917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emem: 0.2.15 -> 0.2.16
+Date: Thu, 14 Jul 2016 12:51:44 +0000
+Message-ID: <16935.merged.1468500704@nixpkgs.nixlore.dev>
+In-Reply-To: <16935@nixpkgs.nixlore.dev>
+References: <16935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16917#issuecomment-232655877
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16935
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I can tell, the patch is already in place: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/cluster/mesos/default.nix#L60-L63
+Merged into master as c787d2786e452ef10fd8e4e35563cf4677b65f24.
