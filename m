@@ -1,65 +1,48 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] nixos/swap: support for resizing swapfile
-Date: Fri, 15 Jul 2016 12:18:58 +0000
-Message-ID: <16985.patch.bd1d9ffa91bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] nixos/systemd: disable timer units with service
+Date: Fri, 15 Jul 2016 12:18:59 +0000
+Message-ID: <16985.patch.00dfa5b4e5c4@nixpkgs.nixlore.dev>
 In-Reply-To: <16985@nixpkgs.nixlore.dev>
 References: <16985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16985/commits/bd1d9ffa91bd21148e7480f343712ec96f7037c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16985/commits/00dfa5b4e5c4d1f1e8a06a490ff237fa7ae84665
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently NixOS creates the swapfile (with the specified size) only if
-it doesn't already exist. Changing the swapfile size afterwards will not
-have any effect.
+A disabled systemd service with a "startAt" attribute, like this:
 
-This commit changes that so the swapfile will be recreated whenever
-swapDevices.*.size is changed (or more precisely, whenever the actual
-file size differs from the configured one), allowing both growing and
-shrinking the swapfile.
+  systemd.services.foo-service = {
+    enable = false;
+    startAt = "*-*-* 05:15:00";
+    ...
+  };
 
-The service unit has "restartIfChanged = false", so we don't have to
-worry about the swapfile being in use at the time this code is run (you
-have to reboot for swapfile changes).
+will cause the following errors in the system journal:
 
-fallocate doesn't shrink files, use truncate for that. truncate can also
-be used to grow files, but it creates "holes" in the file which doesn't
-work with swapfiles.
+  systemd[1]: foo-service.timer: Refusing to start, unit to trigger not loaded.
+  systemd[1]: Failed to start foo-service.timer.
 
-(cherry picked from commit b30852ed41f7e6729de9a75a71a671ce7d03dff9)
+Fix it by not generating the corresponding timer unit when the service
+is disabled.
+
+(cherry picked from commit 2eb8aab42cf8623704904b41f4ffe9783bad7b07)
 ---
- nixos/modules/config/swap.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ nixos/modules/system/boot/systemd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
-index f0353c5a35ec..62b6e011713e 100644
---- a/nixos/modules/config/swap.nix
-+++ b/nixos/modules/config/swap.nix
-@@ -30,8 +30,7 @@ let
-         description = ''
-           If this option is set, ‘device’ is interpreted as the
-           path of a swapfile that will be created automatically
--          with the indicated size (in megabytes) if it doesn't
--          exist.
-+          with the indicated size (in megabytes).
-         '';
-       };
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index c5ee95f4c9a4..683cc7a4c7a6 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -747,7 +747,7 @@ in
+         { wantedBy = [ "timers.target" ];
+           timerConfig.OnCalendar = service.startAt;
+         })
+-        (filterAttrs (name: service: service.startAt != "") cfg.services);
++        (filterAttrs (name: service: service.enable && service.startAt != "") cfg.services);
  
-@@ -132,9 +131,13 @@ in
-             script =
-               ''
-                 ${optionalString (sw.size != null) ''
--                  if [ ! -e "${sw.device}" ]; then
-+                  currentSize=$(( $(stat -c "%s" "${sw.device}" 2>/dev/null || echo 0) / 1024 / 1024 ))
-+                  if [ "${toString sw.size}" != "$currentSize" ]; then
-                     fallocate -l ${toString sw.size}M "${sw.device}" ||
-                       dd if=/dev/zero of="${sw.device}" bs=1M count=${toString sw.size}
-+                    if [ "${toString sw.size}" -lt "$currentSize" ]; then
-+                      truncate --size "${toString sw.size}M" "${sw.device}"
-+                    fi
-                     chmod 0600 ${sw.device}
-                     ${optionalString (!sw.randomEncryption) "mkswap ${sw.realDevice}"}
-                   fi
+     # Generate timer units for all services that have a ‘startAt’ value.
+     systemd.user.timers =
