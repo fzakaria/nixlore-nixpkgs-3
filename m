@@ -1,24 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update gnupg21
-Date: Fri, 15 Jul 2016 22:21:55 +0000
-Message-ID: <16982.c233083340@nixpkgs.nixlore.dev>
-In-Reply-To: <16982@nixpkgs.nixlore.dev>
-References: <16982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update elm to 0.17.1
+Date: Fri, 15 Jul 2016 22:41:45 +0000
+Message-ID: <16996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16982#issuecomment-233083340
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16996
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like this deserves a mass-rebuild tag, there are about 3,800 packages being rebuilt.
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
 
-Reviewed 2 of 2 files at r1.
-Review status: all files reviewed at latest revision, all discussions resolved, some commit checks failed.
-
 ---
-
-_Comments from [Reviewable](https://reviewable.io:443/reviews/nixos/nixpkgs/16982#-:-KMkWqMNAhruAbAZHAuT:294218084)_
+GitHub: https://github.com/NixOS/nixpkgs/pull/16996
+base-commit: 5b6e3a3ed15289f45fd72b8f5d2c12c1a0a66433
