@@ -1,15 +1,32 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] travis: split build into matrix of 3
-Date: Fri, 15 Jul 2016 15:47:45 +0000
-Message-ID: <16563.merged.1468597665@nixpkgs.nixlore.dev>
-In-Reply-To: <16563@nixpkgs.nixlore.dev>
-References: <16563@nixpkgs.nixlore.dev>
+Subject: Re: Tests fail due to failure to download curl source
+Date: Fri, 15 Jul 2016 16:16:36 +0000
+Message-ID: <16983.c232997554@nixpkgs.nixlore.dev>
+In-Reply-To: <16983@nixpkgs.nixlore.dev>
+References: <16983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16563
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16983#issuecomment-232997554
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cde541236a076519ed83fd3b7ba1231779b84f93.
+The quick fix would be:
+
+```
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index 4a30cc1..6cd5592 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -206,6 +206,7 @@ let
+                 pkgs.docbook5
+                 pkgs.docbook5_xsl
+                 pkgs.unionfs-fuse
++                pkgs.lndir
+                 pkgs.ntp
+                 pkgs.nixos-artwork
+                 pkgs.perlPackages.XMLLibXML
+```
+
+But it might also be possible to change the code to use `buildEnv` instead of `symlinkJoin`.
