@@ -1,81 +1,73 @@
-From: "Ram Kromberg" <ramkromberg@mail.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnustep-make: 2.6.7 -> 2.6.8
-Date: Fri, 15 Jul 2016 10:01:50 +0000
-Message-ID: <16981.patch.7c3c92655bc9@nixpkgs.nixlore.dev>
-In-Reply-To: <16981@nixpkgs.nixlore.dev>
-References: <16981@nixpkgs.nixlore.dev>
+Subject: Re: Replace unrar with unarchiver
+Date: Fri, 15 Jul 2016 10:09:42 +0000
+Message-ID: <16868.c232913071@nixpkgs.nixlore.dev>
+In-Reply-To: <16868@nixpkgs.nixlore.dev>
+References: <16868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16981/commits/7c3c92655bc99a452775c524960471362f7a6c6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16868#issuecomment-232913071
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../build-managers/gnustep/make/default.nix   | 30 ++++++++++++++++---
- 1 file changed, 26 insertions(+), 4 deletions(-)
+@matthewbauer has been working towards proper support for objective-c Foundation libraries and gnustep-make making my PR redundant and my WIP package likely obsolete.
 
-diff --git a/pkgs/development/tools/build-managers/gnustep/make/default.nix b/pkgs/development/tools/build-managers/gnustep/make/default.nix
-index a58273e6086e..477a549327da 100644
---- a/pkgs/development/tools/build-managers/gnustep/make/default.nix
-+++ b/pkgs/development/tools/build-managers/gnustep/make/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl }:
- 
--let version = "2.6.7"; in
-+let version = "2.6.8"; in
- stdenv.mkDerivation rec {
-   name = "gnustep-make-${version}";
- 
-   src = fetchurl {
-     url = "http://ftpmain.gnustep.org/pub/gnustep/core/${name}.tar.gz";
--    sha256 = "1r2is23xdg4qirckb6bd4lynfwnnw5d9522wib3ndk1xgirmfaqi";
-+    sha256 = "0r00439f7vrggdwv60n8p626gnyymhq968i5x9ad2i4v6g8x4gk0";
-   };
- 
-   patchPhase = ''
-@@ -16,19 +16,41 @@ stdenv.mkDerivation rec {
-       --replace 'makedir = $(DESTDIR)' 'makedir = ' \
-       --replace 'mandir  = $(DESTDIR)' 'mandir  = '
- 
-+    substituteInPlace configure \
-+      --replace /Library/GNUstep "$out"
-+
-+  '' + stdenv.lib.optionalString stdenv.isDarwin ''
-+
-     substituteInPlace FilesystemLayouts/apple \
-       --replace /usr/local ""
- 
--    substituteInPlace configure \
--      --replace /Library/GNUstep "$out"
-+  '' + stdenv.lib.optionalString (!stdenv.isDarwin) ''
-+
-+    substituteInPlace FilesystemLayouts/fhs \
-+      --replace /usr/local "."
-+
-   '';
- 
-   installFlags = "DESTDIR=$(out)";
- 
-+  configureFlags =
-+    if stdenv.isLinux then [ "--with-layout=fhs" ]
-+    else [ "--with-layout=apple" ];
-+
-   postInstall = ''
-     mkdir -p $out/nix-support
-+
-+  '' + stdenv.lib.optionalString stdenv.isDarwin ''
-+
-     cat >$out/nix-support/setup-hook <<EOF
-       . $out/Library/GNUstep/Makefiles/GNUstep.sh
-     EOF
-+
-+  '' + stdenv.lib.optionalString (!stdenv.isDarwin) ''
-+
-+    cat >$out/nix-support/setup-hook <<EOF
-+      . $out/share/GNUstep/Makefiles/GNUstep.sh
-+    EOF
-+
-   '';
- }
+~~I've taken the first step into packaging this in https://github.com/NixOS/nixpkgs/pull/16981.~~
+
+~~Note however that what follows is quite hard for me to do without OSX to test things out:~~
+~~1, The build wants to use gcc for objective-c but that's isDarwin... I can force it with `( gcc.cc.override { langObjC = true; } )` in buildInputs or I can just use clang and edit the Makefile.~~
+~~2. The real tricky part is that I need the Foundation libraries but they're currently under an os-specific path.~~
+
+~~As it is, I won't touch this further without testing changes on both Darwin and Linux. Here's what I have so far if anyone wants to keep working on this:~~
+
+```
+{ stdenv, fetchurl, gnustep-make, unzip, clang, Foundation, libobjc }:
+
+stdenv.mkDerivation rec {
+  name = "${pname}-${version}";
+  pname = "unar";
+  version = "1.10.1";
+
+  src = fetchurl {
+    url = "http://unarchiver.c3.cx/downloads/${pname}${version}_src.zip";
+    sha256 = "0aq9zlar5vzr5qxphws8dm7ax60bsfsw77f4ciwa5dq5lla715j0";
+  };
+
+  buildInputs = [
+    gnustep-make unzip clang Foundation libobjc
+    # ( gcc.cc.override { langObjC = true; } ) #takes forever to compile. use clang instead.
+  ];
+
+  postPatch = ''
+    substituteInPlace Makefile.linux \
+      --replace "CC = gcc" "CC=clang" \
+      --replace "CXX = g++" "CXX=clang++" \
+      --replace "OBJCC = gcc" "OBJCC=clang" #\
+      #--replace "OBJCXX = g++" "OBJCXX=clang++"
+  '';
+
+  makefile = "Makefile.linux";
+
+  sourceRoot = "./The Unarchiver/XADMaster";
+
+  meta = with stdenv.lib; {
+    homepage = http://unarchiver.c3.cx/unarchiver;
+    description = "an archive unpacker program";
+    longDescription = ''
+      The Unarchiver is an archive unpacker program with support for the popular \
+      zip, RAR, 7z, tar, gzip, bzip2, LZMA, XZ, CAB, MSI, NSIS, EXE, ISO, BIN, \
+      and split file formats, as well as the old Stuffit, Stuffit X, DiskDouble, \
+      Compact Pro, Packit, cpio, compress (.Z), ARJ, ARC, PAK, ACE, ZOO, LZH, \
+      ADF, DMS, LZX, PowerPacker, LBR, Squeeze, Crunch, and other old formats. 
+    '';
+    license = licenses.lgpl21Plus;
+  };
+}
+
+```
+
+~~Make sure to cherry-pick the gnustep-make PR I submitted since gnustep-make is broken in linux without it.~~
+
+Good luck :)
