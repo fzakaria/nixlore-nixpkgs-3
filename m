@@ -1,17 +1,33 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] travis: split build into matrix of 3
-Date: Fri, 15 Jul 2016 15:03:44 +0000
-Message-ID: <16563.c232976555@nixpkgs.nixlore.dev>
-In-Reply-To: <16563@nixpkgs.nixlore.dev>
-References: <16563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shotwell: 0.22.0 -> 0.23.2
+Date: Fri, 15 Jul 2016 15:04:36 +0000
+Message-ID: <16989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16563#issuecomment-232976555
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16989
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, if we encrypt it, the variable will only be available to "trusted" builds. That excludes PR from a fork of nixpkgs which is what 99% of PRs to nixpkgs are. I decided to just make an account @nixtravis and create that personal token without any of the scopes so the damage done from it being public should be close to 0.
+###### Motivation for this change
 
-Without the API token, you get 60 requests/hour for each IP address. I think because Travis shares IP addresses it's hitting it much faster. Each GitHub token should get 6000 requests/hour so I think we should be okay sharing one for all Travis builds. We only need those when Nox builds pull requests so it shouldn't be an issue.
+Update shotwell to the last version
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16989
+base-commit: 9fc0347c9335f2b6ee62e098e44a00641b65b589
