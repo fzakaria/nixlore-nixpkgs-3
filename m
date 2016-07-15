@@ -1,38 +1,27 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scalafmt: 0.2.5 -> 0.2.11
-Date: Fri, 15 Jul 2016 08:45:13 +0000
-Message-ID: <16977.patch.3d4a32835e83@nixpkgs.nixlore.dev>
-In-Reply-To: <16977@nixpkgs.nixlore.dev>
-References: <16977@nixpkgs.nixlore.dev>
+Subject: Font looks different + really bad kerning
+Date: Fri, 15 Jul 2016 08:49:28 +0000
+Message-ID: <16978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16977/commits/3d4a32835e831bd9b8aa40edeb24392bb50b0b54
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16978
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/scalafmt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/tools/scalafmt/default.nix b/pkgs/development/tools/scalafmt/default.nix
-index 0a4855bdcb8d..e434f381067a 100644
---- a/pkgs/development/tools/scalafmt/default.nix
-+++ b/pkgs/development/tools/scalafmt/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, unzip, jre }:
- 
- stdenv.mkDerivation rec {
--  version = "0.2.5";
-+  version = "0.2.11";
-   baseName = "scalafmt";
-   name = "${baseName}-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/olafurpg/scalafmt/releases/download/v${version}/${baseName}.tar.gz";
--    sha256 = "07l95xdwgdbdfa91pg1sds82aw3c60gxzdcvdhhhk6a7zwrl73cp";
-+    sha256 = "044n00mhrdxij1kc8wplvni7pf8lnninxrsm9v41gicbk73cm2q8";
-   };
- 
-   unpackPhase = "tar xvzf $src";
+Somewhere between b5a95b1 and 6af0f57f91f5b87e10186f7d26a345cab565478c there is a commit that changes the default fonts on NixOS. Most text is just _different_ (I'd say, a bit less readable). But some text in the terminal (gnome-terminal) is completely borked (in regards to positioning):
+
+![selection_002](https://cloud.githubusercontent.com/assets/133602/16868593/c71b8420-4a78-11e6-8346-b84243b8c9b9.png)
+
+Look at how the 's' is drawn on top of the 'M'. And generally the positioning of glyphs is... not right!
+### Steps to reproduce
+
+Compare how fonts look in a few apps on nixpkgs b5a95b1 vs 6af0f57f91f5b87e10186f7d26a345cab565478c.
+## Technical details
+- System: x86_64-linux NixOS at master branch (6af0f57f91f5b87e10186f7d26a345cab565478c). No fonts.\* settings in my configuration.nix file (never had that). GNOME3 desktop and gnome-terminal.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16978
