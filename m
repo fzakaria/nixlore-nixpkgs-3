@@ -1,33 +1,31 @@
 From: "J Phani Mahesh" <phanimahesh@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] python:cgkit: switch sf downloads to mirror://
-Date: Fri, 15 Jul 2016 09:14:54 +0000
-Message-ID: <16980.patch.78714df16533@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] gammu: switch sf downloads to mirror://
+Date: Fri, 15 Jul 2016 09:14:55 +0000
+Message-ID: <16980.patch.5983baa18a21@nixpkgs.nixlore.dev>
 In-Reply-To: <16980@nixpkgs.nixlore.dev>
 References: <16980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16980/commits/78714df16533a0c09cffb4af2bda16924a1ae76a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16980/commits/5983baa18a21092a0b5ea10ab89e19bd862d035d
 X-GitHub-Login: phanimahesh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows fallback to all configured mirrors for sourceforge
-to download, instead of relying on just downloads.sourceforge.net
 ---
- pkgs/top-level/python-packages.nix | 2 +-
+ pkgs/applications/misc/gammu/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d39c8d85cdd2..6f94a8fa40b4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3308,7 +3308,7 @@ in modules // {
-     disabled = isPy3k;
+diff --git a/pkgs/applications/misc/gammu/default.nix b/pkgs/applications/misc/gammu/default.nix
+index fc88bb3e354f..6a18dee57b90 100644
+--- a/pkgs/applications/misc/gammu/default.nix
++++ b/pkgs/applications/misc/gammu/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+   version = "1.33.0";
  
-     src = pkgs.fetchurl {
--      url = "http://downloads.sourceforge.net/project/cgkit/cgkit/cgkit-${version}/cgkit-${version}-py2k.tar.gz";
-+      url = "mirror://sourceforge/project/cgkit/cgkit/cgkit-${version}/cgkit-${version}-py2k.tar.gz";
-       sha256 = "0vvllc42mdyma3c7yqhahs4bfxymm2kvmc4va7dxqr5x0rzh6rd6";
-     };
+   src = fetchurl {
+-    url = "http://sourceforge.net/projects/gammu/files/gammu/${version}/gammu-${version}.tar.xz";
++    url = "mirror://sourceforge/projects/gammu/files/gammu/${version}/gammu-${version}.tar.xz";
+     sha256 = "18gplx1v9d70k1q86d5i4n4dfpx367g34pj3zscppx126vwhv112";
+   };
  
