@@ -1,38 +1,37 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "Joachim Schiele" <js@lastlog.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] youtube-dl: 2016.02.13 -> 2016.04.06
-Date: Fri, 15 Jul 2016 12:19:00 +0000
-Message-ID: <16985.patch.1e70aaaffe0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] youtube-dl: version bump to 2016.04.19
+Date: Fri, 15 Jul 2016 12:19:01 +0000
+Message-ID: <16985.patch.e040c01aab01@nixpkgs.nixlore.dev>
 In-Reply-To: <16985@nixpkgs.nixlore.dev>
 References: <16985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16985/commits/1e70aaaffe0d0849cc7ffbd38f5b5f32dbe4eec4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16985/commits/e040c01aab01042f3cb2c7b753faa067aa21cf7b
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6111d5b48089d63ffb34ba6aa5547f39bc361b0c)
+(cherry picked from commit a021b6a61734f43e14e4c3d76099c36333d3287e)
 ---
- pkgs/tools/misc/youtube-dl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index a7bb5a3083d9..fa3fd2281daa 100644
+index fa3fd2281daa..9016e3dfc3f5 100644
 --- a/pkgs/tools/misc/youtube-dl/default.nix
 +++ b/pkgs/tools/misc/youtube-dl/default.nix
 @@ -12,11 +12,11 @@
  buildPythonApplication rec {
  
    name = "youtube-dl-${version}";
--  version = "2016.02.13";
-+  version = "2016.04.06";
+-  version = "2016.04.06";
++  version = "2016.04.19";
  
    src = fetchurl {
--    url = "http://yt-dl.org/downloads/${stdenv.lib.getVersion name}/${name}.tar.gz";
--    sha256 = "0d6ml6nas0pnp6is73fn326ayxkdmxvarzyr96qd6gyjm9icpdcb";
-+    url = "http://yt-dl.org/downloads/${version}/${name}.tar.gz";
-+    sha256 = "1kdrjwrn0x1wmvansvd2222gfqnld4zdihf2jwnz36112r1p8nhi";
+     url = "http://yt-dl.org/downloads/${version}/${name}.tar.gz";
+-    sha256 = "1kdrjwrn0x1wmvansvd2222gfqnld4zdihf2jwnz36112r1p8nhi";
++    sha256 = "09ba62900703a1439659a5394d802c7b03fd3a7b35d604e94a256ae9ccd1b6a0";
    };
  
    buildInputs = [ makeWrapper zip pandoc ];
