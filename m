@@ -1,58 +1,23 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adapta-gtk-theme: 3.21.2 -> 3.21.3.68
-Date: Fri, 15 Jul 2016 13:52:48 +0000
-Message-ID: <16988.patch.f4d845b47991@nixpkgs.nixlore.dev>
-In-Reply-To: <16988@nixpkgs.nixlore.dev>
-References: <16988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: repackage in an FHS environment
+Date: Fri, 15 Jul 2016 14:06:53 +0000
+Message-ID: <16752.c232959977@nixpkgs.nixlore.dev>
+In-Reply-To: <16752@nixpkgs.nixlore.dev>
+References: <16752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16988/commits/f4d845b47991d411a2cd102ed73c51743b1495e1
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16752#issuecomment-232959977
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/themes/adapta/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+Now that I take a closer look at it, my problem with font is a little different https://code.google.com/p/android/issues/detail?id=174496. I have not found anything close to a workaround. The "no text" problem described in https://github.com/NixOS/nixpkgs/pull/16752#issuecomment-232308332 was actually from the old/existing package, which I have given up on.
 
-diff --git a/pkgs/misc/themes/adapta/default.nix b/pkgs/misc/themes/adapta/default.nix
-index 96c43af84854..7fe968a582ba 100644
---- a/pkgs/misc/themes/adapta/default.nix
-+++ b/pkgs/misc/themes/adapta/default.nix
-@@ -1,13 +1,13 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, gtk-engine-murrine }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, sass, inkscape, glib, which, gtk-engine-murrine }:
- 
- stdenv.mkDerivation rec {
-   name = "adapta-gtk-theme-${version}";
--  version = "3.21.2";
-+  version = "3.21.3.68";
- 
-   meta = with stdenv.lib; {
-     description = "An adaptive GTK+ theme based on Material Design";
-     homepage = "https://github.com/tista500/Adapta";
--    license = licenses.gpl2;
-+    license = with licenses; [ gpl2 cc-by-sa-30 ];
-     platforms = platforms.linux;
-     maintainers = [ maintainers.SShrike ];
-   };
-@@ -15,13 +15,15 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "tista500";
-     repo = "Adapta";
--    rev = "c48da995abc46087c22b05d2cdb0975d10774641";
--    sha256 = "17w9nsrwqwgafswyvhc5h8ld2ggi96ix5fjv6yf1hfz3l1ln9qg7";
-+    rev = version;
-+    sha256 = "0wwsmsyxfdgsc7fj1kn4r9zsgs09prizwkjljmirwrfdm6j3387p";
-   };
- 
-   preferLocalBuild = true;
-   buildInputs = [ gtk-engine-murrine ];
--  nativeBuildInputs = [ autoreconfHook ];
-+  nativeBuildInputs = [ autoreconfHook sass inkscape glib.dev which ];
-+
-+  postPatch = "patchShebangs .";
- 
-   configureFlags = "--enable-chrome --disable-unity";
- }
+The latest update offers both android-studio-openjdk and android-studio-oraclejdk, with cleaned up dependencies and updated comments.
+
+I don't think the old path (idea.android-studio) should be kept, as this has little to do with the old setup.
+
+I tried to use the patch for the emulator, but run into [some driver issues](https://gist.github.com/phunehehe/3390ef17fae770f6028c7776a39fb641). As such I'm not comfortable putting it in under my name.
+
+Update about the font issue: https://github.com/NixOS/nixpkgs/pull/21462.
