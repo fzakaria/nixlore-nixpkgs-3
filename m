@@ -1,15 +1,15 @@
-From: "ixmatus" <ixmatus@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/78] Adding setcap-wrapper functionality to Nix
-Date: Fri, 15 Jul 2016 17:21:07 +0000
-Message-ID: <16654.c233013245@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jul 2016 17:28:27 +0000
+Message-ID: <16654.c233015083@nixpkgs.nixlore.dev>
 In-Reply-To: <16654@nixpkgs.nixlore.dev>
 References: <16654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#issuecomment-233013245
-X-GitHub-Login: ixmatus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#issuecomment-233015083
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay cool. Because I haven't had a response on how maintainers want the PR for merging setuid-wrapper and setcap-wrapper I'm just going to branch off of this branch and submit a PR for THIS branch.
+@ixmatus Both options seem fine to me. Please just go ahead. Thanks a lot for your work. :+1:
