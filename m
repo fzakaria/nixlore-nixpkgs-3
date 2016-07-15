@@ -1,38 +1,61 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] strace: 4.11 -> 4.12
-Date: Fri, 15 Jul 2016 12:18:55 +0000
-Message-ID: <16985.patch.ff2c69e1fd59@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] avahi: 0.6.31 -> 0.6.32
+Date: Fri, 15 Jul 2016 12:18:56 +0000
+Message-ID: <16985.patch.3480e79657a1@nixpkgs.nixlore.dev>
 In-Reply-To: <16985@nixpkgs.nixlore.dev>
 References: <16985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16985/commits/ff2c69e1fd591709eba6cfc4985734815a227186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16985/commits/3480e79657a128e4fdb2b773762625120e7dd33c
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a3581f802e276da17ad1c9ee553beec56c89b05b)
----
- pkgs/development/tools/misc/strace/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Bugfix release, backwards compatible:
 
-diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
-index 0232342bf843..dc01abd514fe 100644
---- a/pkgs/development/tools/misc/strace/default.nix
-+++ b/pkgs/development/tools/misc/strace/default.nix
-@@ -1,11 +1,12 @@
- { stdenv, fetchurl, perl, libunwind }:
+  https://github.com/lathiat/avahi/releases/tag/v0.6.32
+
+* Update src URL to github (the latest release is only available there).
+* Change "$(mkdir_p)" to "$(MKDIR_P)" in the patch to keep it working
+  (apply'able).
+
+(cherry picked from commit 79ed40cd698a9f61cfbc0322f70177784edb2df2)
+---
+ pkgs/development/libraries/avahi/default.nix               | 7 ++++---
+ .../libraries/avahi/no-mkdir-localstatedir.patch           | 2 +-
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
+index 199379ad401f..69f86e020c79 100644
+--- a/pkgs/development/libraries/avahi/default.nix
++++ b/pkgs/development/libraries/avahi/default.nix
+@@ -7,11 +7,12 @@
+ assert qt4Support -> qt4 != null;
  
  stdenv.mkDerivation rec {
--  name = "strace-4.11";
-+  name = "strace-${version}";
-+  version = "4.12";
+-  name = "avahi-0.6.31";
++  name = "avahi-${version}";
++  version = "0.6.32";
  
    src = fetchurl {
-     url = "mirror://sourceforge/strace/${name}.tar.xz";
--    sha256 = "0ll1rpjs441jac2689nga74qb49x1zkg8a2b7rzzchgrv1n5ysp8";
-+    sha256 = "51144b78cb9ba22211b95a5aafe0af3694c0d575b25975d80ca9dd4dfd7c1e59";
+-    url = "${meta.homepage}/download/${name}.tar.gz";
+-    sha256 = "0j5b5ld6bjyh3qhd2nw0jb84znq0wqai7fsrdzg7bpg24jdp2wl3";
++    url = "https://github.com/lathiat/avahi/releases/download/v${version}/avahi-${version}.tar.gz";
++    sha256 = "0m5l3ny9i2z1l27y4wm731c0zdkmfn6l1szbajx0ljjiblc92jfm";
    };
  
-   nativeBuildInputs = [ perl ];
+   patches = [ ./no-mkdir-localstatedir.patch ];
+diff --git a/pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch b/pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch
+index 76377d105707..a8a1878cc90e 100644
+--- a/pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch
++++ b/pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch
+@@ -6,7 +6,7 @@ Don't "mkdir $(localstatedir)" since we can't do it (/var).
+  	done
+  
+  install-data-local:
+--	test -z "$(localstatedir)/run" || $(mkdir_p) "$(DESTDIR)$(localstatedir)/run"
++-	test -z "$(localstatedir)/run" || $(MKDIR_P) "$(DESTDIR)$(localstatedir)/run"
+  
+  update-systemd:
+  	curl http://cgit.freedesktop.org/systemd/plain/src/sd-daemon.c > sd-daemon.c
