@@ -1,33 +1,37 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "Bryan Gardiner" <bog@khumba.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hoppy, qtah: add myself as maintainer
-Date: Fri, 15 Jul 2016 06:20:18 +0000
-Message-ID: <16974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hoppy, qtah: add myself as maintainer
+Date: Fri, 15 Jul 2016 06:20:19 +0000
+Message-ID: <16974.patch.5e685121e4be@nixpkgs.nixlore.dev>
+In-Reply-To: <16974@nixpkgs.nixlore.dev>
+References: <16974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16974/commits/5e685121e4befa2b5d83b991faf4221b37243531
 X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I am upstream, and NixOS is awesome to develop with.
-
-I've tested the `qtah-generator` binary, and this effectively tests Hoppy, but the rest of the Qtah packages don't build right now (they need system deps); I'm fixing that separately.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/16974
-base-commit: 0ad8d0b127bfbbb03c61776f4f913cd7a6b93f18
+ .../haskell-modules/configuration-hackage2nix.yaml        | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 976baab0aa47..b213780ff4b8 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -90,6 +90,14 @@ package-maintainers:
+   khumba:
+     - goatee
+     - goatee-gtk
++    - hoppy-docs
++    - hoppy-generator
++    - hoppy-runtime
++    - hoppy-std
++    - qtah-cpp-qt5
++    - qtah-examples
++    - qtah-generator
++    - qtah-qt5
+   psibi:
+     - path-pieces
+     - persistent
