@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Atom fails to launch with `Module did not self-register
-Date: Fri, 15 Jul 2016 13:43:50 +0000
-Message-ID: <16888.c232954145@nixpkgs.nixlore.dev>
-In-Reply-To: <16888@nixpkgs.nixlore.dev>
-References: <16888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.9.0 -> 2.9.1
+Date: Fri, 15 Jul 2016 13:52:46 +0000
+Message-ID: <16921.merged.1468590766@nixpkgs.nixlore.dev>
+In-Reply-To: <16921@nixpkgs.nixlore.dev>
+References: <16921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16888#issuecomment-232954145
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16921
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mythmon Do you have your configuration.nix somewhere? I wonder if we have some overlaps that could cause this. Mine is here: https://github.com/NeQuissimus/DevSetup/blob/master/ux305c.nix
+Merged into master as f402c6321aa3c6e56f5e1f1e36c4ad459c881309.
