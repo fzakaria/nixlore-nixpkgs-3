@@ -1,30 +1,23 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "polendri" <polendri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Hydra slaves disk full
-Date: Fri, 15 Jul 2016 22:12:32 +0000
-Message-ID: <16995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Terraria server service
+Date: Fri, 15 Jul 2016 22:20:16 +0000
+Message-ID: <16832.c233083129@nixpkgs.nixlore.dev>
+In-Reply-To: <16832@nixpkgs.nixlore.dev>
+References: <16832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16995
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16832#issuecomment-233083129
+X-GitHub-Login: polendri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+```
+error: opening directory ‘/tmp/nix-build-python3.5-pytest-2.9.2.drv-0/pytest-of-travis/pytest-0/testdir/test_cache_writefail_permissions0/.cache’: Permission denied
+```
 
-Hydra slaves' disks are often full. This causes build failures and test failures which hold back releases and waste maintainer's time.
+```
+error: opening directory ‘/private/var/folders/my/m6ynh3bn6tq06h7xr3js0z7r0000gn/T/nix-build-python3.5-pytest-2.9.2.drv-0/pytest-of-travis/pytest-0/testdir/test_cache_failure_warns0/.cache’: Permission denied
+```
 
-Opening this issue so that we can better understand the problem and hopefully resolve it.
-
-Question: what is the process that clears up disk space on Hydra slaves? Is there a periodic GC job with `max-freed = max { 0, target free space - actual free space }` ? When does it run and how much space does it attempt to free?
-
-Eventually the problem goes away, but I don't know if that's because someone with admin rights logged into the slave and runs some GC or whether the problem clears up automatically?
-
-What is the right long term solution to this problem? Is it a matter of getting funds for more build resources? Is there some software that needs to be written? Is there a setting that can be changed?
-
-https://hydra.nixos.org/build/37693558/nixlog/1#line-327
-
-cc @edolstra @vcunat @domenkozar @rbvermaa
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16995
+Yeah I don't see how that could be a result of these changes?
