@@ -1,48 +1,38 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] nixos/systemd: disable timer units with service
-Date: Fri, 15 Jul 2016 12:18:59 +0000
-Message-ID: <16985.patch.00dfa5b4e5c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] youtube-dl: 2016.02.13 -> 2016.04.06
+Date: Fri, 15 Jul 2016 12:19:00 +0000
+Message-ID: <16985.patch.1e70aaaffe0d@nixpkgs.nixlore.dev>
 In-Reply-To: <16985@nixpkgs.nixlore.dev>
 References: <16985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16985/commits/00dfa5b4e5c4d1f1e8a06a490ff237fa7ae84665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16985/commits/1e70aaaffe0d0849cc7ffbd38f5b5f32dbe4eec4
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A disabled systemd service with a "startAt" attribute, like this:
-
-  systemd.services.foo-service = {
-    enable = false;
-    startAt = "*-*-* 05:15:00";
-    ...
-  };
-
-will cause the following errors in the system journal:
-
-  systemd[1]: foo-service.timer: Refusing to start, unit to trigger not loaded.
-  systemd[1]: Failed to start foo-service.timer.
-
-Fix it by not generating the corresponding timer unit when the service
-is disabled.
-
-(cherry picked from commit 2eb8aab42cf8623704904b41f4ffe9783bad7b07)
+(cherry picked from commit 6111d5b48089d63ffb34ba6aa5547f39bc361b0c)
 ---
- nixos/modules/system/boot/systemd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/misc/youtube-dl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index c5ee95f4c9a4..683cc7a4c7a6 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -747,7 +747,7 @@ in
-         { wantedBy = [ "timers.target" ];
-           timerConfig.OnCalendar = service.startAt;
-         })
--        (filterAttrs (name: service: service.startAt != "") cfg.services);
-+        (filterAttrs (name: service: service.enable && service.startAt != "") cfg.services);
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index a7bb5a3083d9..fa3fd2281daa 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -12,11 +12,11 @@
+ buildPythonApplication rec {
  
-     # Generate timer units for all services that have a ‘startAt’ value.
-     systemd.user.timers =
+   name = "youtube-dl-${version}";
+-  version = "2016.02.13";
++  version = "2016.04.06";
+ 
+   src = fetchurl {
+-    url = "http://yt-dl.org/downloads/${stdenv.lib.getVersion name}/${name}.tar.gz";
+-    sha256 = "0d6ml6nas0pnp6is73fn326ayxkdmxvarzyr96qd6gyjm9icpdcb";
++    url = "http://yt-dl.org/downloads/${version}/${name}.tar.gz";
++    sha256 = "1kdrjwrn0x1wmvansvd2222gfqnld4zdihf2jwnz36112r1p8nhi";
+   };
+ 
+   buildInputs = [ makeWrapper zip pandoc ];
