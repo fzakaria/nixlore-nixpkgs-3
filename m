@@ -1,54 +1,65 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] nixos/grub: change state file device separator from ':' to ','
-Date: Fri, 15 Jul 2016 12:18:57 +0000
-Message-ID: <16985.patch.08f4bc4c34b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] nixos/swap: support for resizing swapfile
+Date: Fri, 15 Jul 2016 12:18:58 +0000
+Message-ID: <16985.patch.bd1d9ffa91bd@nixpkgs.nixlore.dev>
 In-Reply-To: <16985@nixpkgs.nixlore.dev>
 References: <16985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16985/commits/08f4bc4c34b2d48612f9ae5c8842ab9e062324d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16985/commits/bd1d9ffa91bd21148e7480f343712ec96f7037c3
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-':' is currently used as separator in /boot/grub/state for the list of
-devices GRUB should be installed to. The problem is that ':' itself may
-appear in a device path:
+Currently NixOS creates the swapfile (with the specified size) only if
+it doesn't already exist. Changing the swapfile size afterwards will not
+have any effect.
 
-  /dev/disk/by-id/usb-SanDisk_Cruzer_20043512300546C0B317-0:0
+This commit changes that so the swapfile will be recreated whenever
+swapDevices.*.size is changed (or more precisely, whenever the actual
+file size differs from the configured one), allowing both growing and
+shrinking the swapfile.
 
-With such a path, NixOS will install GRUB *every* time, because it
-thinks the configuration differs from the state file (due to the wrong
-list split). Fix it by using ',' as separator.
+The service unit has "restartIfChanged = false", so we don't have to
+worry about the swapfile being in use at the time this code is run (you
+have to reboot for swapfile changes).
 
-For existing systems with GRUB installed on multiple devices, this
-change means that GRUB will be installed one extra time.
+fallocate doesn't shrink files, use truncate for that. truncate can also
+be used to grow files, but it creates "holes" in the file which doesn't
+work with swapfiles.
 
-(cherry picked from commit aeb516c741a1156a66acafa14322b47c63cfd709)
+(cherry picked from commit b30852ed41f7e6729de9a75a71a671ce7d03dff9)
 ---
- nixos/modules/system/boot/loader/grub/install-grub.pl | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/config/swap.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-index b8ef02da4bc2..94d87b436065 100644
---- a/nixos/modules/system/boot/loader/grub/install-grub.pl
-+++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
-@@ -501,7 +501,7 @@ sub getEfiTarget {
- my @deviceTargets = getDeviceTargets();
- my $efiTarget = getEfiTarget();
- my $prevGrubState = readGrubState();
--my @prevDeviceTargets = split/:/, $prevGrubState->devices;
-+my @prevDeviceTargets = split/,/, $prevGrubState->devices;
+diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
+index f0353c5a35ec..62b6e011713e 100644
+--- a/nixos/modules/config/swap.nix
++++ b/nixos/modules/config/swap.nix
+@@ -30,8 +30,7 @@ let
+         description = ''
+           If this option is set, ‘device’ is interpreted as the
+           path of a swapfile that will be created automatically
+-          with the indicated size (in megabytes) if it doesn't
+-          exist.
++          with the indicated size (in megabytes).
+         '';
+       };
  
- my $devicesDiffer = scalar (List::Compare->new( '-u', '-a', \@deviceTargets, \@prevDeviceTargets)->get_symmetric_difference());
- my $nameDiffer = get("fullName") ne $prevGrubState->name;
-@@ -549,7 +549,7 @@ if ($requireNewInstall != 0) {
-     print FILE get("fullName"), "\n" or die;
-     print FILE get("fullVersion"), "\n" or die;
-     print FILE $efiTarget, "\n" or die;
--    print FILE join( ":", @deviceTargets ), "\n" or die;
-+    print FILE join( ",", @deviceTargets ), "\n" or die;
-     print FILE $efiSysMountPoint, "\n" or die;
-     close FILE or die;
- }
+@@ -132,9 +131,13 @@ in
+             script =
+               ''
+                 ${optionalString (sw.size != null) ''
+-                  if [ ! -e "${sw.device}" ]; then
++                  currentSize=$(( $(stat -c "%s" "${sw.device}" 2>/dev/null || echo 0) / 1024 / 1024 ))
++                  if [ "${toString sw.size}" != "$currentSize" ]; then
+                     fallocate -l ${toString sw.size}M "${sw.device}" ||
+                       dd if=/dev/zero of="${sw.device}" bs=1M count=${toString sw.size}
++                    if [ "${toString sw.size}" -lt "$currentSize" ]; then
++                      truncate --size "${toString sw.size}M" "${sw.device}"
++                    fi
+                     chmod 0600 ${sw.device}
+                     ${optionalString (!sw.randomEncryption) "mkswap ${sw.realDevice}"}
+                   fi
