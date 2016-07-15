@@ -1,38 +1,37 @@
 From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] youtube-dl: 2016.06.19.1 -> 2016.06.27
-Date: Fri, 15 Jul 2016 12:19:04 +0000
-Message-ID: <16985.patch.9ae9de9b56d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] youtube-dl: 2016.06.27 -> 2016.07.03.1
+Date: Fri, 15 Jul 2016 12:19:05 +0000
+Message-ID: <16985.patch.1513e65b66f9@nixpkgs.nixlore.dev>
 In-Reply-To: <16985@nixpkgs.nixlore.dev>
 References: <16985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16985/commits/9ae9de9b56d340ca84f0abd18219cf406412a698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16985/commits/1513e65b66f9523502f7717d86362c75b0fa4e13
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 654b978fa3f1ac79c08110ec5a224287ebd4aa8f)
+(cherry picked from commit aaa023c858d8f9d7397ac92c39d03c7e47805d95)
 ---
- pkgs/tools/misc/youtube-dl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index 0cda5c494f48..e532885c9042 100644
+index e532885c9042..f1c1992eaef7 100644
 --- a/pkgs/tools/misc/youtube-dl/default.nix
 +++ b/pkgs/tools/misc/youtube-dl/default.nix
 @@ -12,11 +12,11 @@
  buildPythonApplication rec {
  
    name = "youtube-dl-${version}";
--  version = "2016.06.19.1";
-+  version = "2016.06.27";
+-  version = "2016.06.27";
++  version = "2016.07.03.1";
  
    src = fetchurl {
--    url = "http://yt-dl.org/downloads/${version}/${name}.tar.gz";
--    sha256 = "223c496be84dd57ba9f7d6a132a2732b67c79c7e26e64ecae1439472c10d0d45";
-+    url = "https://yt-dl.org/downloads/${version}/${name}.tar.gz";
-+    sha256 = "1kwv20kmb0xnlpkbnsc27abw9cv0gkzbzwzzp4qw5mg3naqkmjvc";
+     url = "https://yt-dl.org/downloads/${version}/${name}.tar.gz";
+-    sha256 = "1kwv20kmb0xnlpkbnsc27abw9cv0gkzbzwzzp4qw5mg3naqkmjvc";
++    sha256 = "0qyi2g0i2gl04hqn587w0c5x1pnpkn6l07fhnbfpnqq7fyw1hndy";
    };
  
    buildInputs = [ makeWrapper zip pandoc ];
