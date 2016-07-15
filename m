@@ -1,17 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Font looks different + really bad kerning
-Date: Fri, 15 Jul 2016 14:21:00 +0000
-Message-ID: <16978.c232963823@nixpkgs.nixlore.dev>
-In-Reply-To: <16978@nixpkgs.nixlore.dev>
-References: <16978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] travis: split build into matrix of 3
+Date: Fri, 15 Jul 2016 14:22:10 +0000
+Message-ID: <16563.c232964240@nixpkgs.nixlore.dev>
+In-Reply-To: <16563@nixpkgs.nixlore.dev>
+References: <16563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16978#issuecomment-232963823
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16563#issuecomment-232964240
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For input method packages, I used dedicated packages for the `etc` [subfolders](https://github.com/NixOS/nixpkgs/blob/3e387c3e005c87566b5403d24c86f71f4945a79b/nixos/modules/i18n/input-method/default.nix#L6) and added the folders under `/etc/` via [`environment.pathsToLink`](https://github.com/NixOS/nixpkgs/blob/3e387c3e005c87566b5403d24c86f71f4945a79b/nixos/modules/config/system-path.nix#L106).
-
-Could a similar approach for `/etc/fonts` be a way to solve this problem?  (edit: and accessorily a way to fix #16983 too?)
+@matthewbauer also i'm seeing we're hitting quite few times Github API limit. Does each Github API token get its own limit or is this tied to the Github account?
