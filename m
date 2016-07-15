@@ -1,22 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wikicurses: init at 1.3
-Date: Fri, 15 Jul 2016 10:35:23 +0000
-Message-ID: <16916.c232918719@nixpkgs.nixlore.dev>
-In-Reply-To: <16916@nixpkgs.nixlore.dev>
-References: <16916@nixpkgs.nixlore.dev>
+Subject: Re: stack overflow caused by `nixpkgs/.git/` directory
+Date: Fri, 15 Jul 2016 10:35:57 +0000
+Message-ID: <16570.c232918816@nixpkgs.nixlore.dev>
+In-Reply-To: <16570@nixpkgs.nixlore.dev>
+References: <16570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16916#issuecomment-232918719
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16570#issuecomment-232918816
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know why you would get that error. It fails here with
+@DamienCassou: could you show the output of the following commands?
 
-```
-$ nix-shell -p wikicurses -I nixpkgs=.
-error: beautifulsoup-3.2.1 not supported for interpreter python3.5m
-```
+``` bash
+$ cat .git/HEAD 
+ref: refs/heads/obadz
 
-You need to use `beautifulsoup4` instead of `beautifulsoup`
+$ grep "$(cat .git/HEAD | cut -f 2- -d \  )" .git/packed-refs 
+4774831f80f877d70dc18c63762341a7d93ce15d refs/heads/obadz
+```
