@@ -1,12 +1,12 @@
 From: "J Phani Mahesh" <phanimahesh@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] mlterm: switch sf downloads to mirror://
-Date: Fri, 15 Jul 2016 09:14:51 +0000
-Message-ID: <16980.patch.7b8303a7dea4@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] xautoclick: switch sf downloads to mirror://
+Date: Fri, 15 Jul 2016 09:14:52 +0000
+Message-ID: <16980.patch.9fdcfb2a6349@nixpkgs.nixlore.dev>
 In-Reply-To: <16980@nixpkgs.nixlore.dev>
 References: <16980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16980/commits/7b8303a7dea4bdead8b08883b64fefee0a7fb26b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16980/commits/9fdcfb2a6349d253297fe46a0d9ad64c56bc6e0a
 X-GitHub-Login: phanimahesh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,19 +15,19 @@ Content-Transfer-Encoding: 8bit
 This allows fallback to all configured mirrors for sourceforge
 to download, instead of relying on just downloads.sourceforge.net
 ---
- pkgs/applications/misc/mlterm/default.nix | 2 +-
+ pkgs/applications/misc/xautoclick/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/mlterm/default.nix b/pkgs/applications/misc/mlterm/default.nix
-index 80d0c136628e..d9b03fd86e1d 100644
---- a/pkgs/applications/misc/mlterm/default.nix
-+++ b/pkgs/applications/misc/mlterm/default.nix
-@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
-   version = "3.3.8";
- 
+diff --git a/pkgs/applications/misc/xautoclick/default.nix b/pkgs/applications/misc/xautoclick/default.nix
+index 19d8a15fbfa0..1a71a2756d15 100644
+--- a/pkgs/applications/misc/xautoclick/default.nix
++++ b/pkgs/applications/misc/xautoclick/default.nix
+@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
+   version = "0.31";
+   name = "xautoclick-${version}";
    src = fetchurl {
--    url = "https://downloads.sourceforge.net/project/mlterm/01release/${name}/${name}.tar.gz";
-+    url = "mirror://sourceforge/project/mlterm/01release/${name}/${name}.tar.gz";
-     sha256 = "088pgxynzxxii7wdmjp2fdkxydirx4k05588zkhlzalkb5l8ji1i";
+-    url = "http://downloads.sourceforge.net/project/xautoclick/xautoclick/xautoclick-0.31/xautoclick-0.31.tar.gz";
++    url = "mirror://sourceforge/project/xautoclick/xautoclick/xautoclick-0.31/xautoclick-0.31.tar.gz";
+     sha256 = "0h522f12a7v2b89411xm51iwixmjp2mp90rnizjgiakx9ajnmqnm";
    };
- 
+   buildInputs = [ xorg.libX11 xorg.libXtst xorg.xinput xorg.libXi xorg.libXext pkgconfig ]
