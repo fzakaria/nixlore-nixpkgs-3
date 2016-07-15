@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zandronum fails to build on NixOS 16.03
-Date: Thu, 07 Jul 2016 10:22:52 +0000
-Message-ID: <15994.closed.1467886972@nixpkgs.nixlore.dev>
-In-Reply-To: <15994@nixpkgs.nixlore.dev>
-References: <15994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pysnmp: 4.2.5 -> 4.3.2 + new package pythonPackages.pysmi
+Date: Fri, 15 Jul 2016 10:23:38 +0000
+Message-ID: <16006.c232916768@nixpkgs.nixlore.dev>
+In-Reply-To: <16006@nixpkgs.nixlore.dev>
+References: <16006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15994
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16006#issuecomment-232916768
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged through https://github.com/NixOS/nixpkgs/pull/16843.
