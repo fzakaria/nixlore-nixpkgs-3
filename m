@@ -1,31 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update elm to 0.17.1
-Date: Fri, 15 Jul 2016 22:41:45 +0000
-Message-ID: <16996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update elm to 0.17.1
+Date: Fri, 15 Jul 2016 22:41:46 +0000
+Message-ID: <16996.c233086175@nixpkgs.nixlore.dev>
+In-Reply-To: <16996@nixpkgs.nixlore.dev>
+References: <16996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16996
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16996#issuecomment-233086175
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16996
-base-commit: 5b6e3a3ed15289f45fd72b8f5d2c12c1a0a66433
+@garbas, thanks for your PR! By analyzing the annotation information on this pull request, we identified @abbradar, @sjmackenzie and @codedmart to be potential reviewers
