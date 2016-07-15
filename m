@@ -1,61 +1,54 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] avahi: 0.6.31 -> 0.6.32
-Date: Fri, 15 Jul 2016 12:18:56 +0000
-Message-ID: <16985.patch.3480e79657a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] nixos/grub: change state file device separator from ':' to ','
+Date: Fri, 15 Jul 2016 12:18:57 +0000
+Message-ID: <16985.patch.08f4bc4c34b2@nixpkgs.nixlore.dev>
 In-Reply-To: <16985@nixpkgs.nixlore.dev>
 References: <16985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16985/commits/3480e79657a128e4fdb2b773762625120e7dd33c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16985/commits/08f4bc4c34b2d48612f9ae5c8842ab9e062324d4
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bugfix release, backwards compatible:
+':' is currently used as separator in /boot/grub/state for the list of
+devices GRUB should be installed to. The problem is that ':' itself may
+appear in a device path:
 
-  https://github.com/lathiat/avahi/releases/tag/v0.6.32
+  /dev/disk/by-id/usb-SanDisk_Cruzer_20043512300546C0B317-0:0
 
-* Update src URL to github (the latest release is only available there).
-* Change "$(mkdir_p)" to "$(MKDIR_P)" in the patch to keep it working
-  (apply'able).
+With such a path, NixOS will install GRUB *every* time, because it
+thinks the configuration differs from the state file (due to the wrong
+list split). Fix it by using ',' as separator.
 
-(cherry picked from commit 79ed40cd698a9f61cfbc0322f70177784edb2df2)
+For existing systems with GRUB installed on multiple devices, this
+change means that GRUB will be installed one extra time.
+
+(cherry picked from commit aeb516c741a1156a66acafa14322b47c63cfd709)
 ---
- pkgs/development/libraries/avahi/default.nix               | 7 ++++---
- .../libraries/avahi/no-mkdir-localstatedir.patch           | 2 +-
- 2 files changed, 5 insertions(+), 4 deletions(-)
+ nixos/modules/system/boot/loader/grub/install-grub.pl | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-index 199379ad401f..69f86e020c79 100644
---- a/pkgs/development/libraries/avahi/default.nix
-+++ b/pkgs/development/libraries/avahi/default.nix
-@@ -7,11 +7,12 @@
- assert qt4Support -> qt4 != null;
+diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
+index b8ef02da4bc2..94d87b436065 100644
+--- a/nixos/modules/system/boot/loader/grub/install-grub.pl
++++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
+@@ -501,7 +501,7 @@ sub getEfiTarget {
+ my @deviceTargets = getDeviceTargets();
+ my $efiTarget = getEfiTarget();
+ my $prevGrubState = readGrubState();
+-my @prevDeviceTargets = split/:/, $prevGrubState->devices;
++my @prevDeviceTargets = split/,/, $prevGrubState->devices;
  
- stdenv.mkDerivation rec {
--  name = "avahi-0.6.31";
-+  name = "avahi-${version}";
-+  version = "0.6.32";
- 
-   src = fetchurl {
--    url = "${meta.homepage}/download/${name}.tar.gz";
--    sha256 = "0j5b5ld6bjyh3qhd2nw0jb84znq0wqai7fsrdzg7bpg24jdp2wl3";
-+    url = "https://github.com/lathiat/avahi/releases/download/v${version}/avahi-${version}.tar.gz";
-+    sha256 = "0m5l3ny9i2z1l27y4wm731c0zdkmfn6l1szbajx0ljjiblc92jfm";
-   };
- 
-   patches = [ ./no-mkdir-localstatedir.patch ];
-diff --git a/pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch b/pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch
-index 76377d105707..a8a1878cc90e 100644
---- a/pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch
-+++ b/pkgs/development/libraries/avahi/no-mkdir-localstatedir.patch
-@@ -6,7 +6,7 @@ Don't "mkdir $(localstatedir)" since we can't do it (/var).
-  	done
-  
-  install-data-local:
---	test -z "$(localstatedir)/run" || $(mkdir_p) "$(DESTDIR)$(localstatedir)/run"
-+-	test -z "$(localstatedir)/run" || $(MKDIR_P) "$(DESTDIR)$(localstatedir)/run"
-  
-  update-systemd:
-  	curl http://cgit.freedesktop.org/systemd/plain/src/sd-daemon.c > sd-daemon.c
+ my $devicesDiffer = scalar (List::Compare->new( '-u', '-a', \@deviceTargets, \@prevDeviceTargets)->get_symmetric_difference());
+ my $nameDiffer = get("fullName") ne $prevGrubState->name;
+@@ -549,7 +549,7 @@ if ($requireNewInstall != 0) {
+     print FILE get("fullName"), "\n" or die;
+     print FILE get("fullVersion"), "\n" or die;
+     print FILE $efiTarget, "\n" or die;
+-    print FILE join( ":", @deviceTargets ), "\n" or die;
++    print FILE join( ",", @deviceTargets ), "\n" or die;
+     print FILE $efiSysMountPoint, "\n" or die;
+     close FILE or die;
+ }
