@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-containers: init package
-Date: Fri, 15 Jul 2016 09:20:39 +0000
-Message-ID: <16959.c232903493@nixpkgs.nixlore.dev>
-In-Reply-To: <16959@nixpkgs.nixlore.dev>
-References: <16959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lenmus: init at 5.4.1
+Date: Fri, 15 Jul 2016 09:36:58 +0000
+Message-ID: <16931.merged.1468575418@nixpkgs.nixlore.dev>
+In-Reply-To: <16931@nixpkgs.nixlore.dev>
+References: <16931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16959#issuecomment-232903493
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16931
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure why I'm pinged by the bot. I will now unsubscribe from this PR as I don't think I'm qualified enough to review this.
-
----
-
-Edit: Feel free to ping me again if you think I should review this.
+Merged into master as 641c535bd55c60ed911883aa518a884fc1a39e62.
