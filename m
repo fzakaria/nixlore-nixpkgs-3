@@ -1,24 +1,35 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: 0.13.2 -> 0.13.3
-Date: Sat, 16 Jul 2016 19:03:17 +0000
-Message-ID: <17013.c233145732@nixpkgs.nixlore.dev>
-In-Reply-To: <17013@nixpkgs.nixlore.dev>
-References: <17013@nixpkgs.nixlore.dev>
+Subject: Documentation of profiles inconsistent with implementation
+Date: Sat, 16 Jul 2016 19:06:17 +0000
+Message-ID: <17017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17013#issuecomment-233145732
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17017
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested locally, works. I noted fzf got a license: MIT. Would you add it to the meta data?
+Below is a valid profile:
+
+```
+file ~/.nix-profile                                                          
+/home/x/.nix-profile: symbolic link to `/nix/var/nix/profiles/x/default'
+```
+
+```
+nix-env --switch-profile /nix/var/nix/profiles/x
+```
+
+This, however is _not_ a valid profile (in the sense that there are no files there). 
+
+https://nixos.org/nix/manual/ claims in chapter 9 that /nix/var/nix/profiles/x should be a valid profile. 
+
+I never created `/nix/var/nix/profiles/x/default` manually or if I did I followed the manual.
+
+Whether or not the documentation is wrong or the implementation is wrong is not up to me.  
+
+I would like to see one of the two fixed.
 
 ---
-
-Reviewed 1 of 1 files at r1.
-Review status: all files reviewed at latest revision, all discussions resolved, some commit checks failed.
-
----
-
-_Comments from [Reviewable](https://reviewable.io:443/reviews/nixos/nixpkgs/17013#-:-KMp4gY7jPKoQt1Cy-bi:-1277107393)_
+GitHub: https://github.com/NixOS/nixpkgs/issues/17017
