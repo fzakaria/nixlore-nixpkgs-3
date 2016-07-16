@@ -1,15 +1,15 @@
-From: "maurer" <maurer@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some packages are missing source repositories
-Date: Sat, 16 Jul 2016 07:25:20 +0000
-Message-ID: <15558.c233117080@nixpkgs.nixlore.dev>
-In-Reply-To: <15558@nixpkgs.nixlore.dev>
-References: <15558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pulseaudio service: set DISPLAY
+Date: Sat, 16 Jul 2016 11:26:40 +0000
+Message-ID: <15840.merged.1468668400@nixpkgs.nixlore.dev>
+In-Reply-To: <15840@nixpkgs.nixlore.dev>
+References: <15840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15558#issuecomment-233117080
-X-GitHub-Login: maurer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15840
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #17002 (looks like google code went full archive and stopped supporting git cloning, but we didn't really need bitstring_git anyways)
+Merged into master as 8f43f111c08221ba2e46e7986a1c17a22f12a0d8.
