@@ -1,37 +1,29 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: youtube-dl updated too slowly for stable releases
-Date: Sat, 16 Jul 2016 20:04:50 +0000
-Message-ID: <17020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-utils: 0.27 -> 0.29
+Date: Sat, 16 Jul 2016 20:13:31 +0000
+Message-ID: <17015.c233148828@nixpkgs.nixlore.dev>
+In-Reply-To: <17015@nixpkgs.nixlore.dev>
+References: <17015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17020
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17015#issuecomment-233148828
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a problem which more distributions have, but given the rate of change of the youtube-dl project I see a major mismatch between what Nix wants to offer, which is stability and the inherent instabity of youtube-dl. 
-
-I would like to see youtube-dl built at least everyday (but preferably every release of the upstream project).
-
-One way to solve the larger problem of essentially executing arbitrary code on a machine would be to provide some small VM (docker/don't care) on which the program would be executed (such that there is no data being leaked into the VM environment). 
-
-I don't particularly care about the final solution you might pick in the end (one of them would be to consciously make the choice to not package it anymore).
-
-See below for an example interaction. 
-
+Looks like the `sed` replacement got too much:
 ```
-nix-env -i youtube-dl &&
-~/.nix-profile/bin/youtube-dl 'https://www.youtube.com/watch?v=ZBpkvR2-nQo2H'
+debug 1 "WARN: disk is larger than 2TB. additional space will go unu/nix/store/r3m6xxf11rr65pyvfjslvj8lawpxjwi0-gnused-4.2.2/bin/sed."
 ```
+Otherwise seems to work.
 
-results in a pile of errors (last one is)
-
-```
-AttributeError: 'module' object has no attribute 'sslwrap'
-```
-
-Nix 16.03 (Ubuntu 14.04.4 LTS)
+Unrelated to this PR: A bit weird we only expose growpart I think, when the upstream package provides several more.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/17020
+
+Review status: 0 of 2 files reviewed at latest revision, all discussions resolved, some commit checks failed.
+
+---
+
+_Comments from [Reviewable](https://reviewable.io:443/reviews/nixos/nixpkgs/17015#-:-KMpKhV5vGxVZDH_tcfs:1466609322)_
