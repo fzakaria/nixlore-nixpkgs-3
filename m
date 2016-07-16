@@ -1,15 +1,33 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dxx_rebirth: Mark license as nonfree.
-Date: Sat, 16 Jul 2016 12:06:51 +0000
-Message-ID: <16852.c233127352@nixpkgs.nixlore.dev>
-In-Reply-To: <16852@nixpkgs.nixlore.dev>
-References: <16852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ethtool: 4.5 -> 4.6
+Date: Sat, 16 Jul 2016 12:06:52 +0000
+Message-ID: <17010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16852#issuecomment-233127352
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17010
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What does prohibiting non-commercial use entail?
+###### Motivation for this change
+
+Update ethtool to the last version
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17010
+base-commit: a317a15b30d6dd2ce25f81474dfba744002ae7a8
