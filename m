@@ -1,15 +1,35 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_amarok:_set_MY=5FBASEDIR=5FVERSION_to_avoid_DEF?= =?utf-8?q?AULT=5FMYSQL=5FHOME_/not/a/rea=E2=80=A6?=
-Date: Sat, 16 Jul 2016 16:07:05 +0000
-Message-ID: <16578.c233137374@nixpkgs.nixlore.dev>
-In-Reply-To: <16578@nixpkgs.nixlore.dev>
-References: <16578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloud-utils: 0.27 -> 0.29
+Date: Sat, 16 Jul 2016 16:18:17 +0000
+Message-ID: <17015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16578#issuecomment-233137374
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17015
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's worthwhile to have this interim solution, yes.  Once there's a permanent fix in #15264 (or elsewhere), it can be rolled back.
+###### Motivation for this change
+
+Package update.
+
+Fixes #15736
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17015
+base-commit: 2eb6300b8752b269f6e4329f1ac84456e7312b04
