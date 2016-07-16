@@ -1,59 +1,36 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf: 0.13.2 -> 0.13.3
-Date: Sat, 16 Jul 2016 14:24:19 +0000
-Message-ID: <17013.patch.238b26a57abf@nixpkgs.nixlore.dev>
-In-Reply-To: <17013@nixpkgs.nixlore.dev>
-References: <17013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: Keep trying root import until it works
+Date: Sat, 16 Jul 2016 14:32:59 +0000
+Message-ID: <16901.c233133104@nixpkgs.nixlore.dev>
+In-Reply-To: <16901@nixpkgs.nixlore.dev>
+References: <16901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17013/commits/238b26a57abfabfbb30f6fa94cd45f40c0fdbea7
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16901#issuecomment-233133104
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fzf/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+Reviewed 1 of 1 files at r1.
+Review status: all files reviewed at latest revision, 1 unresolved discussion.
 
-diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
-index e8c8d9830c7b..6ba2b8817849 100644
---- a/pkgs/tools/misc/fzf/default.nix
-+++ b/pkgs/tools/misc/fzf/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "fzf-${version}";
--  version = "0.13.2";
-+  version = "0.13.3";
-   rev = "${version}";
- 
-   goPackagePath = "github.com/junegunn/fzf";
-@@ -11,13 +11,13 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "junegunn";
-     repo = "fzf";
--    sha256 = "12dr0wib2ajs64a8d3l3zmgj2y8rklkc3xrvgscxgiv29lrlmvfz";
-+    sha256 = "0mfrlb91akzrj0qpjpaa9bkp6m9z95z56glamry73qy21vbnj58m";
-   };
- 
-   buildInputs = [ ncurses ];
- 
-   goDeps = ./deps.json;
--  
-+
-   patchPhase = ''
-     sed -i -e "s|expand('<sfile>:h:h').'/bin/fzf'|'$bin/bin/fzf'|" plugin/fzf.vim
-     sed -i -e "s|expand('<sfile>:h:h').'/bin/fzf-tmux'|'$bin/bin/fzf-tmux'|" plugin/fzf.vim
-@@ -28,4 +28,11 @@ buildGoPackage rec {
-     mkdir -p $out/share/vim-plugins
-     ln -s $out/share/go/src/github.com/junegunn/fzf $out/share/vim-plugins/${name}
-   '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/junegunn/fzf;
-+    description = "A command-line fuzzy finder written in Go";
-+    license = licenses.mit;
-+    platforms = platforms.unix;
-+  };
- }
+---
+
+_[nixos/modules/tasks/filesystems/zfs.nix, line 239 [r1]](https://reviewable.io:443/reviews/nixos/nixpkgs/16901#-KMo6TPqc_k0HwDAKzxX-r1-239:-KMo6epjZjU_rmtFFGhw:-1261456103) ([raw file](https://github.com/nixos/nixpkgs/blob/1bd70e5d4bcec75f4461588910dfd0fdbc45fd9b/nixos/modules/tasks/filesystems/zfs.nix#L239)):_
+
+*Previously, Baughn (Svein Ove Aas) wrote…*
+> 1. Yep. I doubt it'd be a problem, but if desired I can drop them into an array and print all of them on failure.
+> 2. True. That's deliberate; it chops ~2 seconds off my boot sequence, and I don't _think_ it'd break anything, but I'll admit I could be wrong.
+> 3. I tested the overall code pretty thoroughly. What this line does is:
+>    - Redirect stderr to stdout (2>&1)
+>    - Put that output in $msg for later
+>    - And retry the import until it succeeds, of course.
+>
+> Variable assignments have the same return code as the code they're wrapping, if any.
+>
+> Seems fine. I use ZFS on my root drive, so I suppose I could test this in real life. My root drive though is 3 spinning disks, so not the NVMe problem. I can only provide evidence it doesn't break it :)
+
+---
+
+_Comments from [Reviewable](https://reviewable.io:443/reviews/nixos/nixpkgs/16901)_
