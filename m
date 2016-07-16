@@ -1,63 +1,28 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Haskell] Handle custom setup dependencies
-Date: Sat, 16 Jul 2016 00:28:47 +0000
-Message-ID: <16998@nixpkgs.nixlore.dev>
+Subject: tmux module's `keyMode` option changes standard key-bindings without warning
+Date: Sat, 16 Jul 2016 01:16:24 +0000
+Message-ID: <16999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16998
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16999
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disclaimer: my understanding of the issue might be wrong, in which case sorry for the noise.
 ## Issue description
 
-Haskell packages which rely on a custom `Setup.hs` to build (`build-type: Custom` in cabal file) may depend on non-haskell libraries. It seems that current haskell derivations cannot specify such dependencies: though there is the `libraryPkgconfigDepends` attribute, it isn't taken into account when executing `Setup.hs`. As far as I checked, there is no such thing as a `setupPkgconfigDepends` attribute.
-### Steps to reproduce
+The `tmux` NixOS module describes [(1)](https://github.com/NixOS/nixpkgs/blob/5404595b55eeefae69f2952a34dfc70e32523060/nixos/modules/programs/tmux.nix#L115) its `programs.tmux.keyMode` configuration option as:
 
-`gi-cairo` is a good example:
+> VI or Emacs style shortcuts.
 
-``` bash
-> cabal unpack gi-cairo-1.0.3
-```
+From that description, I supposed that it would set the normal tmux options for using Vi-like or Emacs-like key-commands (`mode-keys` and `status-keys`). It does do that [(2)](https://github.com/NixOS/nixpkgs/blob/5404595b55eeefae69f2952a34dfc70e32523060/nixos/modules/programs/tmux.nix#L27-L28), but it also sets additional, undocumented key-bindings [(3)](https://github.com/NixOS/nixpkgs/blob/5404595b55eeefae69f2952a34dfc70e32523060/nixos/modules/programs/tmux.nix#L30-L40), including some that override the standard bindings of `<prefix>l` (go to previous window) and `<prefix>L` (go to previous session).
 
-Then setup a local nix derivation using cabal2nix [as explained in the manual](https://nixos.org/nixpkgs/manual/#how-to-build-a-stand-alone-project) (I've observed the issue with both GHC 7.10.3 and 8.0.1). Due to https://github.com/NixOS/cabal2nix/issues/235, you might need to fix the derivation so that in the end it looks like this:
-
-``` nix
-{ mkDerivation, base, bytestring, cairo, containers
-, gobjectIntrospection, haskell-gi, haskell-gi-base, stdenv, text
-, transformers
-}:
-mkDerivation {
-  pname = "gi-cairo";
-  version = "1.0.3";
-  src = ./.;
-  libraryHaskellDepends = [
-    base bytestring containers haskell-gi haskell-gi-base text
-    transformers
-  ];
-  libraryPkgconfigDepends = [ cairo gobjectIntrospection ];
-  preConfigure = "export HASKELL_GI_GIR_SEARCH_PATH=${gobjectIntrospection.dev}/share/gir-1.0";
-  homepage = "https://github.com/haskell-gi/haskell-gi";
-  description = "Cairo bindings";
-  license = stdenv.lib.licenses.lgpl21;
-}
-```
-
-Then try and build it with `nix-build`, it should fail with the following error:
-
-```
-** (process:32612): WARNING **: Failed to load shared library 'libcairo-gobject.so.2' referenced by the typelib: libcairo-gobject.so.2: cannot open shared object file: No such file or directory
-Could not resolve symbol "cairo_gobject_context_get_type" in namespace "cairo"
-CallStack (from HasCallStack):
-error, called at lib/Data/GI/CodeGen/LibGIRepository.hs:136:8 in
-haskell-gi-0.18-8aZS3litRp8ES1uGR3vsBU:Data.GI.CodeGen.LibGIRepository
-builder for ‘/nix/store/793gqnz12k94wxsqjvywn7xjalahvgp7-gi-cairo-1.0.3.drv’ failed with exit code 1
-```
+While I confess I was remiss in not confirming my supposition and using the `keyMode` option without first fully comprehending its effects, I might suggest that either the changes it makes to key-bindings be documented in the option's description, or those changes be given their own configuration option.
 ## Technical details
-- System: NixOS 16.09.git.af25e01 (Flounder)
-- Nix version: 1.11.2
+- System: NixOS `16.09pre85931.125ffff (Flounder)`
+- Nix version: `nix-env (Nix) 1.11.2`
+- Nixpkgs version: `"16.09pre85931.125ffff"`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16998
+GitHub: https://github.com/NixOS/nixpkgs/issues/16999
