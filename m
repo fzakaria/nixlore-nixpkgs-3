@@ -1,35 +1,66 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "Kovacsics Robert (NixOS)" <kovirobi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tclx: init at 8.4.1
-Date: Sat, 16 Jul 2016 20:28:10 +0000
-Message-ID: <17021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tclx: init at 8.4.1
+Date: Sat, 16 Jul 2016 20:28:11 +0000
+Message-ID: <17021.patch.f4c34a834506@nixpkgs.nixlore.dev>
+In-Reply-To: <17021@nixpkgs.nixlore.dev>
+References: <17021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17021/commits/f4c34a834506f090e611bf3bb34c2494af5a407c
 X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding Tclx, because it is required for emacspeak, but I have no idea about Tcl packages so would suggest a review by someone who knows how these work. In particular, I found I needed to set "libPrefix" to empty string, instead of "tclx${version}"
-
-Required for #17022 
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [x] OS X
-  - [x] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/tclx/default.nix | 27 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/libraries/tclx/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17021
-base-commit: b4bae44f13ba9598209ae9e6a0bb5d4194bf79aa
+diff --git a/pkgs/development/libraries/tclx/default.nix b/pkgs/development/libraries/tclx/default.nix
+new file mode 100644
+index 000000000000..1cb063773998
+--- /dev/null
++++ b/pkgs/development/libraries/tclx/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchurl, tcl }:
++
++stdenv.mkDerivation rec {
++  name = "tclx-${version}.${patch}";
++  version = "8.4";
++  patch = "1";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/tclx/tclx${version}.${patch}.tar.bz2";
++    sha256 = "1v2qwzzidz0is58fd1p7wfdbscxm3ip2wlbqkj5jdhf6drh1zd59";
++  };
++
++  passthru = {
++    libPrefix = ""; # Using tclx${version} did not work
++  };
++
++  buildInputs = [ tcl ];
++
++  configureFlags = [ "--with-tcl=${tcl}/lib" "--exec-prefix=\${prefix}" ];
++
++  meta = {
++    homepage = http://tclx.sourceforge.net/;
++    description = "Tcl extensions";
++    license = stdenv.lib.licenses.tcltk;
++    maintainers = with stdenv.lib.maintainers; [ kovirobi ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6d606e24612a..bcef3e9a7263 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9227,6 +9227,8 @@ in
+ 
+   tcltls = callPackage ../development/libraries/tcltls { };
+ 
++  tclx = callPackage ../development/libraries/tclx { };
++
+   ntdb = callPackage ../development/libraries/ntdb {
+     python = python2;
+   };
