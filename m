@@ -1,33 +1,29 @@
-From: "Kranium Gikos Mendoza" <kranium@gikos.net>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nasty: add large file support also fixes i686 build as a side-effect
-Date: Sat, 16 Jul 2016 13:55:43 +0000
-Message-ID: <17011.patch.a0f599bf0b42@nixpkgs.nixlore.dev>
-In-Reply-To: <17011@nixpkgs.nixlore.dev>
-References: <17011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lightum: fix build against systemd-230
+Date: Sat, 16 Jul 2016 14:01:32 +0000
+Message-ID: <17012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17011/commits/a0f599bf0b4250332c0ee71b06c7ef3c7cc6a4a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17012
 X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/nasty/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/tools/security/nasty/default.nix b/pkgs/tools/security/nasty/default.nix
-index 35bbb3bae48d..fb078674ea74 100644
---- a/pkgs/tools/security/nasty/default.nix
-+++ b/pkgs/tools/security/nasty/default.nix
-@@ -9,6 +9,10 @@ stdenv.mkDerivation rec {
-     sha256 = "1dznlxr728k1pgy1kwmlm7ivyl3j3rlvkmq34qpwbwbj8rnja1vn";
-   };
- 
-+  # does not apply cleanly with patchPhase/fetchpatch
-+  # https://sources.debian.net/src/nasty/0.6-3/debian/patches/02_add_largefile_support.patch
-+  CFLAGS = "-D_FILE_OFFSET_BITS=64";
-+
-   buildInputs = [ gpgme ];
- 
-   installPhase = ''
+libsystemd-login is now merged into libsystemd (similar commit at 6f8d2d6)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17012
+base-commit: a317a15b30d6dd2ce25f81474dfba744002ae7a8
