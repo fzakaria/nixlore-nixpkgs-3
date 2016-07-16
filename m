@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "severen" <severen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Additional binary caches for unusual flags
-Date: Sat, 16 Jul 2016 10:52:36 +0000
-Message-ID: <16190.c233124937@nixpkgs.nixlore.dev>
-In-Reply-To: <16190@nixpkgs.nixlore.dev>
-References: <16190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adapta-gtk-theme: 3.21.2 -> 3.21.3.1
+Date: Sat, 16 Jul 2016 12:01:40 +0000
+Message-ID: <16392.c233127165@nixpkgs.nixlore.dev>
+In-Reply-To: <16392@nixpkgs.nixlore.dev>
+References: <16392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16190#issuecomment-233124937
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16392#issuecomment-233127165
+X-GitHub-Login: severen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So there just need ability to upload those packages to some cloud storage like Arch's AUR repository.
-
-We might best add a P2P service and substituter, e.g. via IPFS https://github.com/NixOS/nix/issues/859. It would likely need a substantial amount of work, unfortunately.
+#16988 has obsoleted this PR.
