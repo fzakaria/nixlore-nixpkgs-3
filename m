@@ -1,31 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: 1.8.16 -> 1.8.17p1
-Date: Sat, 16 Jul 2016 22:32:22 +0000
-Message-ID: <17024.c233154447@nixpkgs.nixlore.dev>
-In-Reply-To: <17024@nixpkgs.nixlore.dev>
-References: <17024@nixpkgs.nixlore.dev>
+Subject: Re: youtube-dl updated too slowly for stable releases
+Date: Sat, 16 Jul 2016 22:38:37 +0000
+Message-ID: <17020.c233154670@nixpkgs.nixlore.dev>
+In-Reply-To: <17020@nixpkgs.nixlore.dev>
+References: <17020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17024#issuecomment-233154447
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17020#issuecomment-233154670
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From https://www.sudo.ws/stable.html#1.8.17p1:
-```
-Fixed a bug introduced in 1.8.17 where the user's groups were not set on systems that don't use PAM.
-https://bugzilla.sudo.ws/show_bug.cgi?id=749
-```
-Built locally, works fine. Travis' failure seems to be due to mysqlworkbench not compiling.
-
-https://reviewable.io/lgtm.png
-
----
-
-Reviewed 1 of 1 files at r1.
-Review status: all files reviewed at latest revision, all discussions resolved, some commit checks failed.
-
----
-
-_Comments from [Reviewable](https://reviewable.io:443/reviews/nixos/nixpkgs/17024#-:-KMpnJ_wYHVuBtgXSVSV:1977373167)_
+I've been using youtube-dl quite frequently and it works just fine in the `master` branch. So probably all that would need to be done is to make sure new versions from `master` are  back-ported to `release-16.03` regularly -- or least more often that we do it right now. This is something you, @0xABAB, could actually help us with, i.e. by creating a PR every now and then.
