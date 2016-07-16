@@ -1,15 +1,33 @@
-From: "r-raymond" <r-raymond@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Owncloudclient build is failing on 16.03
-Date: Sat, 16 Jul 2016 21:40:10 +0000
-Message-ID: <17016.c233152419@nixpkgs.nixlore.dev>
-In-Reply-To: <17016@nixpkgs.nixlore.dev>
-References: <17016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sudo: 1.8.16 -> 1.8.17p1
+Date: Sat, 16 Jul 2016 21:48:36 +0000
+Message-ID: <17024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17016#issuecomment-233152419
-X-GitHub-Login: r-raymond
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17024
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO packages should not be distributed to compile with `-Werror`, which is really a development tool.
+###### Motivation for this change
+
+Update sudo to the last version
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17024
+base-commit: b4bae44f13ba9598209ae9e6a0bb5d4194bf79aa
