@@ -1,15 +1,33 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: youtube-dl updated too slowly for stable releases
-Date: Sat, 16 Jul 2016 22:38:37 +0000
-Message-ID: <17020.c233154670@nixpkgs.nixlore.dev>
-In-Reply-To: <17020@nixpkgs.nixlore.dev>
-References: <17020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sway: 0.7 -> 0.8
+Date: Sat, 16 Jul 2016 22:47:57 +0000
+Message-ID: <17026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17020#issuecomment-233154670
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17026
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been using youtube-dl quite frequently and it works just fine in the `master` branch. So probably all that would need to be done is to make sure new versions from `master` are  back-ported to `release-16.03` regularly -- or least more often that we do it right now. This is something you, @0xABAB, could actually help us with, i.e. by creating a PR every now and then.
+###### Motivation for this change
+
+upgrade! release notes here: https://github.com/SirCmpwn/sway/releases/tag/0.8
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17026
+base-commit: b4bae44f13ba9598209ae9e6a0bb5d4194bf79aa
