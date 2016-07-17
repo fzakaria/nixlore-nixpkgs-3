@@ -1,31 +1,31 @@
 From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] guitone: fix qmake4Hook build pass guitone.pro which was removed in 9a8a4b6
-Date: Sun, 17 Jul 2016 15:00:05 +0000
-Message-ID: <17043.patch.2d529cfebb72@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] multimon-ng: fix qmake4Hook build pass multimon-ng.pro which was removed in fbb9263
+Date: Sun, 17 Jul 2016 15:00:06 +0000
+Message-ID: <17043.patch.5609e0daa293@nixpkgs.nixlore.dev>
 In-Reply-To: <17043@nixpkgs.nixlore.dev>
 References: <17043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17043/commits/2d529cfebb720ebdbc4ca9b794887940c5ef0f5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17043/commits/5609e0daa293573c0d2f27c541fbca7d345e6942
 X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/guitone/default.nix | 2 ++
+ pkgs/applications/misc/multimon-ng/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/version-management/guitone/default.nix b/pkgs/applications/version-management/guitone/default.nix
-index 8731cbfde19b..8f8750b98c22 100644
---- a/pkgs/applications/version-management/guitone/default.nix
-+++ b/pkgs/applications/version-management/guitone/default.nix
-@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/misc/multimon-ng/default.nix b/pkgs/applications/misc/multimon-ng/default.nix
+index a9f0cb2511a4..8e39c258333a 100644
+--- a/pkgs/applications/misc/multimon-ng/default.nix
++++ b/pkgs/applications/misc/multimon-ng/default.nix
+@@ -16,6 +16,8 @@ stdenv.mkDerivation {
  
-   buildInputs = [ qt4 qmake4Hook pkgconfig graphviz ];
+   nativeBuildInputs = [ qmake4Hook ];
  
-+  qmakeFlags = [ "guitone.pro" ];
++  qmakeFlags = [ "multimon-ng.pro" ];
 +
-   meta = {
-     description = "Qt4 based GUI for monotone";
-     homepage = http://guitone.thomaskeller.biz;
+   installPhase = ''
+     mkdir -p $out/bin
+     cp multimon-ng $out/bin
