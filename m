@@ -1,15 +1,15 @@
-From: "epipping" <epipping@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ncurses: revived clang patch
-Date: Sun, 17 Jul 2016 13:29:14 +0000
-Message-ID: <10622.c233182043@nixpkgs.nixlore.dev>
+Date: Sun, 17 Jul 2016 14:01:42 +0000
+Message-ID: <10622.c233183487@nixpkgs.nixlore.dev>
 In-Reply-To: <10622@nixpkgs.nixlore.dev>
 References: <10622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10622#issuecomment-233182043
-X-GitHub-Login: epipping
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10622#issuecomment-233183487
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even though I already commented on commit f56a319e3ef1518274026d3350dfdca956a7ac1e, I'm not sure if anyone's seen it. This patch is what keeps ncurses 6.0 from compiling on darwin (macOS 10.11.6). It's rather obvious if you look at http://hydra.nixos.org/build/37537876/nixlog/1/raw. Vanilla 6.0 compiles fine.
+The patch was intended to fix compilation errors. If Clang can compile ncurses 6.0 without the patch, please delete the patch.
