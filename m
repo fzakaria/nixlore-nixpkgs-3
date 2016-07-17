@@ -1,15 +1,35 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Update some gnome packages
-Date: Sun, 17 Jul 2016 08:42:18 +0000
-Message-ID: <17030.c233171695@nixpkgs.nixlore.dev>
-In-Reply-To: <17030@nixpkgs.nixlore.dev>
-References: <17030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kde5.spectacle: use postInstall instead of postFixup
+Date: Sun, 17 Jul 2016 08:43:39 +0000
+Message-ID: <17031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17030#issuecomment-233171695
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17031
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @lethalman
+###### Motivation for this change
+
+Consistency with other KDE applications.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+The other KDE applications run wrapQtProgram in preFixup.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17031
+base-commit: ce103cae38c996f6620a931be89e2a40d174cdb9
