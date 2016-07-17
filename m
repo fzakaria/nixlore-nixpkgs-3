@@ -1,31 +1,17 @@
-From: "Kranium Gikos Mendoza" <kranium@gikos.net>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ppsspp: fix qmake4Hook build pass PPSSPPQt.pro which was removed in 34625f6
-Date: Sun, 17 Jul 2016 15:00:07 +0000
-Message-ID: <17043.patch.615d818964e9@nixpkgs.nixlore.dev>
-In-Reply-To: <17043@nixpkgs.nixlore.dev>
-References: <17043@nixpkgs.nixlore.dev>
+Subject: Re: Owncloudclient build is failing on 16.03
+Date: Sun, 17 Jul 2016 15:03:56 +0000
+Message-ID: <17016.c233186289@nixpkgs.nixlore.dev>
+In-Reply-To: <17016@nixpkgs.nixlore.dev>
+References: <17016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17043/commits/615d818964e9401726890c85735739742cd979af
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17016#issuecomment-233186289
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/ppsspp/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> The cc wrapper script could be extended to filter out -Werror.
 
-diff --git a/pkgs/misc/emulators/ppsspp/default.nix b/pkgs/misc/emulators/ppsspp/default.nix
-index 68fb71050780..3f02304c0d42 100644
---- a/pkgs/misc/emulators/ppsspp/default.nix
-+++ b/pkgs/misc/emulators/ppsspp/default.nix
-@@ -22,6 +22,8 @@ stdenv.mkDerivation rec{
-   buildInputs = [ zlib libpng pkgconfig qt4 qmake4Hook ]
-                 ++ (if withGamepads then [ SDL ] else [ ]);
- 
-+  qmakeFlags = [ "PPSSPPQt.pro" ];
-+
-   preConfigure = "cd Qt";
-   installPhase = "mkdir -p $out/bin && cp ppsspp $out/bin";
- 
+Adding more of such magic might be confusing, and we would have to ensure this does _not_ happen outside "standard nixpkgs builds", e.g. when run by user by hand or in a nix-shell.
