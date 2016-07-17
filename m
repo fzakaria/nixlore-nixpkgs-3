@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.pyqt5 is broken on master
-Date: Sun, 17 Jul 2016 18:13:33 +0000
-Message-ID: <17045.c233195543@nixpkgs.nixlore.dev>
-In-Reply-To: <17045@nixpkgs.nixlore.dev>
-References: <17045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk24x: 2.4.9 -> 2.4.11
+Date: Sun, 17 Jul 2016 18:25:18 +0000
+Message-ID: <16970.merged.1468779918@nixpkgs.nixlore.dev>
+In-Reply-To: <16970@nixpkgs.nixlore.dev>
+References: <16970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17045#issuecomment-233195543
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16970
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Normally qmake is found on your PATH.
-
-This is not correct. Qt specifies that it should be found from the environment variable `$QMAKE` first. I expect you need to pass `--qmake $QMAKE` to your configure script.
+Merged into master as a4c965ef1b016195d39a281fe602d54208f59672.
