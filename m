@@ -1,19 +1,33 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tests fail due to failure to download curl source
-Date: Sun, 17 Jul 2016 20:22:30 +0000
-Message-ID: <16983.c233201893@nixpkgs.nixlore.dev>
-In-Reply-To: <16983@nixpkgs.nixlore.dev>
-References: <16983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mendeley: fix sha
+Date: Sun, 17 Jul 2016 20:24:08 +0000
+Message-ID: <17049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16983#issuecomment-233201893
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17049
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eh, what? I'm unsure why would it need it. Still waiting for all things for the test to download...
+###### Motivation for this change
 
-For the record: you can try to run `nix-build -A tests.installer.luksroot.x86_64-linux nixos/release.nix` locally instead of pushing patches to look what Hydra does.
+Mendeley seems to have changed their package without changing the version.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-P.S.: here it is running locally, I'll post the results in a sec...
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17049
+base-commit: 08fe3950745412b79af0452133eea111c8cd2621
