@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.pyqt5 is broken on master
-Date: Sun, 17 Jul 2016 18:32:31 +0000
-Message-ID: <17045.c233196442@nixpkgs.nixlore.dev>
-In-Reply-To: <17045@nixpkgs.nixlore.dev>
-References: <17045@nixpkgs.nixlore.dev>
+Subject: Re: KDE: Optionally unlock kwallet on login
+Date: Sun, 17 Jul 2016 18:34:39 +0000
+Message-ID: <16616.c233196557@nixpkgs.nixlore.dev>
+In-Reply-To: <16616@nixpkgs.nixlore.dev>
+References: <16616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17045#issuecomment-233196442
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16616#issuecomment-233196557
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that is the correct qmake.
+Discussion on common PAM settings https://github.com/NixOS/nixpkgs/issues/17044
