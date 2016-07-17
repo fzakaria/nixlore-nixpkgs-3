@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Backports for stable
-Date: Sun, 17 Jul 2016 11:19:27 +0000
-Message-ID: <16985.merged.1468754367@nixpkgs.nixlore.dev>
-In-Reply-To: <16985@nixpkgs.nixlore.dev>
-References: <16985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: Use the default privilege separation dir (/var/empty)
+Date: Sun, 17 Jul 2016 11:28:44 +0000
+Message-ID: <17004.merged.1468754924@nixpkgs.nixlore.dev>
+In-Reply-To: <17004@nixpkgs.nixlore.dev>
+References: <17004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16985
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17004
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-16.03 as a0c4a3a714c8d93d5936294dac6e91018b649da3.
+Merged into master as 211bed46c4c455f0f2cfe6dfd36c8dc9a274258b.
