@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] reintroduce qmake .pro files after qmake4Hook changes
-Date: Sun, 17 Jul 2016 20:11:24 +0000
-Message-ID: <17043.merged.1468786284@nixpkgs.nixlore.dev>
-In-Reply-To: <17043@nixpkgs.nixlore.dev>
-References: <17043@nixpkgs.nixlore.dev>
+Subject: Re: Tests fail due to failure to download curl source
+Date: Sun, 17 Jul 2016 20:18:42 +0000
+Message-ID: <16983.c233201701@nixpkgs.nixlore.dev>
+In-Reply-To: <16983@nixpkgs.nixlore.dev>
+References: <16983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17043
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16983#issuecomment-233201701
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aefd8c420c00d97c22375b647e9053691fe4ba28.
+@abbradar, still doesn't work for me.
+
+I've pushed 08fe395 — shows that the luksroot test is attempting to download `libxml2`
