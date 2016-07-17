@@ -1,28 +1,30 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zexy: don't patchShebangs, breaks build
-Date: Sun, 17 Jul 2016 14:25:45 +0000
-Message-ID: <17039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zexy: don't patchShebangs, breaks build
+Date: Sun, 17 Jul 2016 14:25:46 +0000
+Message-ID: <17039.patch.00a61a420fe6@nixpkgs.nixlore.dev>
+In-Reply-To: <17039@nixpkgs.nixlore.dev>
+References: <17039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17039/commits/00a61a420fe6db169871a136b45f0a441e77e847
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [x] Tested using sandboxing
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/pd-plugins/zexy/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17039
-base-commit: 76e41640070feda4ff343dec1d9c0aa2ccc8921c
+diff --git a/pkgs/applications/audio/pd-plugins/zexy/default.nix b/pkgs/applications/audio/pd-plugins/zexy/default.nix
+index 68996e9e6e4c..7cd244c9ea4f 100644
+--- a/pkgs/applications/audio/pd-plugins/zexy/default.nix
++++ b/pkgs/applications/audio/pd-plugins/zexy/default.nix
+@@ -16,7 +16,6 @@ stdenv.mkDerivation rec {
+     for i in ${puredata}/include/pd/*; do
+       ln -s $i .
+     done
+-    patchShebangs
+     ./bootstrap.sh
+     ./configure --enable-lpt=no --prefix=$out
+   '';
