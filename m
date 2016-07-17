@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] path64: remove
-Date: Sun, 17 Jul 2016 19:09:01 +0000
-Message-ID: <16997.merged.1468782541@nixpkgs.nixlore.dev>
-In-Reply-To: <16997@nixpkgs.nixlore.dev>
-References: <16997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jags: 3.4.0 -> 4.1.0
+Date: Sun, 17 Jul 2016 19:14:13 +0000
+Message-ID: <16804.c233198549@nixpkgs.nixlore.dev>
+In-Reply-To: <16804@nixpkgs.nixlore.dev>
+References: <16804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16997
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16804#issuecomment-233198549
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3172c2a455c8b15f1ce26822688aebc588424112.
+I've made a second commit un-marking the relevant R packages.
