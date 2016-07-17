@@ -1,39 +1,40 @@
 From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] isso: module & init at 0.9.10 WIP
-Date: Sun, 17 Jul 2016 14:46:01 +0000
-Message-ID: <13587.c233185450@nixpkgs.nixlore.dev>
+Date: Sun, 17 Jul 2016 17:38:14 +0000
+Message-ID: <13587.c233193842@nixpkgs.nixlore.dev>
 In-Reply-To: <13587@nixpkgs.nixlore.dev>
 References: <13587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13587#issuecomment-233185450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13587#issuecomment-233193842
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch yes.
+The Umlauts are fine when i use it in [Nikola](https://getnikola.com/), maybe an encoding problem in your simple example website.
 
-![bildschirmfoto 2016-07-17 um 16 42 59](https://cloud.githubusercontent.com/assets/91113/16901236/d815aef6-4c3d-11e6-8213-e1173d5ea38c.png)
+Your config works also without the container and then the comments are persistent and every restart works!
 
-(only some Umlauts are broken in issos interface)
+The difference of our configs is:
 
-After a restart are the comments gone, also every second restart fails.
+your working config:
 
 ```
-[root@binary:~]# systemctl status container@isso.service
-● container@isso.service - Container 'isso'
-   Loaded: loaded (/nix/store/wssay3nkwsbqw7vr5w4dhgh9bldhzy23-unit-container-.service/container@.service; bad; vendor preset: enabled)
-   Active: inactive (dead)
-
-Jul 17 16:55:42 binary systemd[1]: container@isso.service: Main process exited, code=exited, status=1/FAILURE
-Jul 17 16:55:42 binary container isso[16360]: cat: /run/containers/isso.pid: No such file or directory
-Jul 17 16:55:42 binary systemd[1]: container@isso.service: Control process exited, code=exited status=1
-Jul 17 16:55:42 binary systemd[1]: Failed to start Container 'isso'.
-Jul 17 16:55:42 binary systemd[1]: container@isso.service: Unit entered failed state.
-Jul 17 16:55:42 binary systemd[1]: container@isso.service: Failed with result 'exit-code'.
-Jul 17 16:55:42 binary systemd[1]: container@isso.service: Service hold-off time over, scheduling restart.
-Jul 17 16:55:42 binary systemd[1]: Stopped Container 'isso'.
-Jul 17 16:55:42 binary systemd[1]: container@isso.service: Start request repeated too quickly.
-Jul 17 16:55:42 binary systemd[1]: Failed to start Container 'isso'.
+      otherConfig = {
+        server.listen = "http://localhost:9001";
+      };
 ```
+
+my try:
+
+```
+otherConfig = { server = { listen = "localhost:9090"; }; };
+```
+
+the error was the missing `http://`!
+
+please change that in the example of the module:
+`Example: { general = { log-file = "/var/lib/isso/isso.log"; } ; server = { listen = "localhost:8080"; } ; }`
+
+my whole config: https://github.com/davidak/nixos-config/commit/c8b6443b90bf9e073f662ec14946acf84a176455
