@@ -1,15 +1,15 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde5.spectacle: use postInstall instead of postFixup
-Date: Sun, 17 Jul 2016 10:46:55 +0000
-Message-ID: <17031.c233175989@nixpkgs.nixlore.dev>
-In-Reply-To: <17031@nixpkgs.nixlore.dev>
-References: <17031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Backports for stable
+Date: Sun, 17 Jul 2016 11:14:10 +0000
+Message-ID: <16985.c233176945@nixpkgs.nixlore.dev>
+In-Reply-To: <16985@nixpkgs.nixlore.dev>
+References: <16985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17031#issuecomment-233175989
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16985#issuecomment-233176945
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-works fine here with postInstall. Travis error is due to python not compiling.
+I threw in youtube-dl updates too. (I noticed it was broken (runtime) on release-16.03.)
