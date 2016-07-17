@@ -1,45 +1,35 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Adding an incorrect(?) fileSystem."/foo/bar" with fsType "bindfs" results in a killed SSH connection
-Date: Sun, 17 Jul 2016 19:32:09 +0000
-Message-ID: <17047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cnijfilter2: init at 5.30
+Date: Sun, 17 Jul 2016 19:41:29 +0000
+Message-ID: <17048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17047
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17048
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the properties I expect to hold is that if an SSH session is used during a configuration that after a `nixos-rebuild switch` this same SSH session is still working. 
+###### Motivation for this change
 
-That is, I would not expect the following to happen. 
+I tried printing with my brand new Canon PIXMA MG7720 using cups-bjnp and Gutenprint, but the printer just spews out an endless pile of papers with a thin, faint scratchy line at the bottom.
 
-```
-nixos-rebuild switch                                               
-building Nix...
-building the system configuration...
-these derivations will be built:
-  /nix/store/kq2zl5zngk0laps6j9x93fc6pmvmp9ps-etc-fstab.drv
-  /nix/store/ip1bgsr8bb71nxmhvnx8x0iiryavnb02-etc.drv
-  /nix/store/qrrdpdm6rciajdh3zbkar3a8vj1h2qx7-nixos-system-nixos-16.03.1083.d745044.drv
-building path(s) ‘/nix/store/c3mi1nj39ykpbfxjvs2akfch780gk0sf-etc-fstab’
-building path(s) ‘/nix/store/fqs8a3r47nnraa693q879qfbz9m59bvw-etc’
-building path(s) ‘/nix/store/42g9cvxv32hixmigimwf8z1v8kmjidsd-nixos-system-nixos-16.03.1083.d745044’
-updating GRUB 2 menu...
-activating the configuration...
-setting up /etc...
-A dependency job for local-fs.target failed. See 'journalctl -xe' for details.
-Job for multi-user.target canceled.
-Shared connection to foo.bar.org closed.
-```
+To fix that, I've packaged up cnijfilter2, which provides support for the following series:
 
-`journalctl -xe` isn't actually visible (which makes the error message rather silly), because I am locked out of the machine. 
+MG7500, MG6700, MG6600, MG5600, MG2900, MB2000, MB2300, iB4000, MB5000, MB5300, iP110, E450, MX490, E480, MG7700, MG6900, MG6800, MG5700, MG3600, G3000
 
-I am not sure whether local access is also broken (I can imagine that the other file systems are not mounted now) in this state. 
-
-Really "bad" configurations should by default not be possible. There are assertions for configurations where you don't have SSH keys for example too.
-
-Update: apparently mount says: `unknown filesytem type "bindfs"`
+I've confirmed that the drivers are working wonderfully with my MG7720.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/17047
+GitHub: https://github.com/NixOS/nixpkgs/pull/17048
+base-commit: 457460a86dc4e12aeece644ea3bee83cdc3d4e0a
