@@ -1,15 +1,46 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: Store SSH fingerprints as part of configuration
-Date: Mon, 18 Jul 2016 13:03:21 +0000
-Message-ID: <17064.c233321969@nixpkgs.nixlore.dev>
-In-Reply-To: <17064@nixpkgs.nixlore.dev>
-References: <17064@nixpkgs.nixlore.dev>
+Subject: environment.gnome3.excludePackages not working?
+Date: Mon, 18 Jul 2016 13:43:25 +0000
+Message-ID: <17065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17064#issuecomment-233321969
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17065
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Love the sarcasm. That probably works just fine. Thanks.
+## Issue description
+
+After reading the documentation[1], I thought adding
+
+```
+  environment.gnome3.excludePackages = with pkgs; [
+    gnome3.evolution
+  ];
+```
+
+would stop nixos-rebuild from building evolution. But apparently not:
+
+```
+$ sudo nixos-rebuild -I nixpkgs=. boot -Q
+building Nix...
+building the system configuration...
+these derivations will be built:
+...
+  /nix/store/9zvf3wml5zgh3gxzcj70wipsgh7x3nd9-evolution-3.18.4.drv
+...
+```
+
+I looked at the implementation, and it seems excludePackages only allows excluding packages in gnome3.optionalPackages. However, evolution _is_ in gnome3.optionalPackages.
+
+So what am I missing?
+
+[1] https://nixos.org/nixos/manual/options.html#opt-environment.gnome3.excludePackages
+## Technical details
+- System: NixOS: 16.03.git.a0c4a3a (Emu)
+- Nix version: 1.11.2
+- Nixpkgs version: a0c4a3a
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/17065
