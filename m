@@ -1,28 +1,34 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {make-tarball.nix,nixos/channel}: group similar files in the tarballs
-Date: Mon, 14 Dec 2026 17:54:14 +0000
-Message-ID: <599530.c7708614386@nixpkgs.nixlore.dev>
-In-Reply-To: <599530@nixpkgs.nixlore.dev>
-References: <599530@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] Update more gnome packages
+Date: Mon, 18 Jul 2016 07:01:33 +0000
+Message-ID: <17056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599530#issuecomment-7708614386
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17056
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 599530`
-Commit: `584ea950ed1f8e6aba188ead6fe0a205fb0e77a2`
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  ⏩ 2 packages blacklisted:
+I tried most of the binaries.
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+/cc @lethalman
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17056
+base-commit: 9cc70b419cc75bbf7f3224ad9f6848760adac1fd
