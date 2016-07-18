@@ -1,55 +1,33 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] newrelic-sysmond: use archive url
-Date: Mon, 18 Jul 2016 20:21:34 +0000
-Message-ID: <17077.patch.4d1c3bd14bca@nixpkgs.nixlore.dev>
-In-Reply-To: <17077@nixpkgs.nixlore.dev>
-References: <17077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] planner: init at 0.14.6
+Date: Mon, 18 Jul 2016 20:26:48 +0000
+Message-ID: <17078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17077/commits/4d1c3bd14bcae9424552cdeffce72955e6bec255
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17078
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../monitoring/newrelic-sysmond/default.nix     | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/monitoring/newrelic-sysmond/default.nix b/pkgs/servers/monitoring/newrelic-sysmond/default.nix
-index 8c19eebe2ac2..e9a9fcff2b93 100644
---- a/pkgs/servers/monitoring/newrelic-sysmond/default.nix
-+++ b/pkgs/servers/monitoring/newrelic-sysmond/default.nix
-@@ -1,12 +1,11 @@
- { stdenv, fetchurl }:
- 
--assert stdenv.system == "x86_64-linux";
--
- stdenv.mkDerivation rec {
--  name = "newrelic-sysmond-2.3.0.132";
-+  name = "newrelic-sysmond-${version}";
-+  version = "2.3.0.132";
- 
-   src = fetchurl {
--    url = "http://download.newrelic.com/server_monitor/release/newrelic-sysmond-2.3.0.132-linux.tar.gz";
-+    url = "http://download.newrelic.com/server_monitor/archive/${version}/newrelic-sysmond-${version}-linux.tar.gz";
-     sha256 = "0cdvffdsadfahfn1779zjfawz6l77awab3g9mw43vsba1568jh4f";
-   };
- 
-@@ -17,11 +16,11 @@ stdenv.mkDerivation rec {
-       $out/bin/nrsysmond
-   '';
- 
--  meta = {
--    homepage = http://newrelic.com/;
--
-+  meta = with stdenv.lib; {
-     description = "System-wide monitoring for newrelic";
--
--    license = stdenv.lib.licenses.unfree;
-+    homepage = http://newrelic.com/;
-+    license = licenses.unfree;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ lnl7 ];
-   };
- }
+I need to build a gantt chart.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17078
+base-commit: cf63016f0631de2c0e0564c29effe7e4d22f913d
