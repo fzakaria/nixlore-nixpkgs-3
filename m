@@ -1,54 +1,34 @@
-From: "Langston Barrett" <langston.barrett@gmail.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] doctl: init at 1.3.1
-Date: Mon, 18 Jul 2016 20:05:50 +0000
-Message-ID: <17075.patch.b2bbb776cc97@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] travis: remove stuff
+Date: Mon, 18 Jul 2016 20:05:51 +0000
+Message-ID: <17075.patch.5667383e4287@nixpkgs.nixlore.dev>
 In-Reply-To: <17075@nixpkgs.nixlore.dev>
 References: <17075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17075/commits/b2bbb776cc972ea8f71c0ab57df4aa454ece464d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17075/commits/5667383e42877ee1106cd3c6a812b60a7f5dc989
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/doctl/default.nix | 15 +++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/tools/doctl/default.nix
+ .travis.yml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/tools/doctl/default.nix b/pkgs/development/tools/doctl/default.nix
-new file mode 100644
-index 000000000000..2377d7f320de
---- /dev/null
-+++ b/pkgs/development/tools/doctl/default.nix
-@@ -0,0 +1,15 @@
-+{ stdenv, buildGoPackage, fetchFromGitHub }:
-+
-+buildGoPackage rec {
-+  name = "doctl-${version}";
-+  version = "1.3.1";
-+  rev = "a57555c195d06bc7aa5037af77fde0665ad1231f";
-+  goPackagePath = "github.com/digitalocean/doctl";
-+
-+  src = fetchFromGitHub {
-+    owner = "digitalocean";
-+    repo = "doctl";
-+    rev = "${rev}";
-+    sha256 = "03z652fw0a628gv666w8vpi05a4sdilvs1j5scjhcbi82zsbkvma";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4007eaf328f7..108558220a12 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6278,6 +6278,8 @@ in
- 
-   docutils = pythonPackages.docutils;
- 
-+  doctl = callPackage ../development/tools/doctl { };
-+
-   dot2tex = pythonPackages.dot2tex;
- 
-   doxygen = callPackage ../development/tools/documentation/doxygen {
+diff --git a/.travis.yml b/.travis.yml
+index 07e8006aa9ab..f1d0a96dd853 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -7,6 +7,11 @@ matrix:
+               - ./maintainers/scripts/travis-nox-review-pr.sh nixpkgs-verify nixpkgs-manual nixpkgs-tarball
+               - ./maintainers/scripts/travis-nox-review-pr.sh nixos-options nixos-manual
+         - os: linux
++          before_script:
++              - sudo apt-get -qqy purge build-essential chromium-browser 'llvm.*' 'postgresql.*' 'python.*' perl google-chrome-stable imagemagick ruby rsync subversion google-cloud-sdk 'emacs.*' w3m libxtst6 'erlang.*' qdbus 'qt.*' rabbitmq-server redis-server shared-mime-info sound-theme-freedesktop sphinxsearch 'sqlite3.*' tmux 'vim.*' 'x11.*' 'xfonts.*' xkb-data xml-core 'xorg.*' 'xserver.*' 'openjdk-.*' 'icedtea-.*' 'icedtea6-.*' 'libgnome.*' fonts-dejavu-core fonts-ubuntu-font-family-console 'oracle-java.*' 'mysql.*' firefox-locale-pt mingw32 manpages
++              - sudo apt-get -qqy autoremove
++              - sudo apt-get -qqy clean
++              - sudo rm -rf /opt/
+           sudo: required
+           dist: trusty
+           script: ./maintainers/scripts/travis-nox-review-pr.sh pr
