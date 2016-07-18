@@ -1,31 +1,17 @@
-From: "Daiderd Jordan" <daiderd.jordan@hgst.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages: dulwich disable tests on darwin
-Date: Mon, 18 Jul 2016 17:16:10 +0000
-Message-ID: <17071.patch.cb40b4aafdd6@nixpkgs.nixlore.dev>
-In-Reply-To: <17071@nixpkgs.nixlore.dev>
-References: <17071@nixpkgs.nixlore.dev>
+Subject: Re: Can't build with `linuxPackages_grsec_desktop_4_5`
+Date: Mon, 18 Jul 2016 17:18:03 +0000
+Message-ID: <17061.c233395612@nixpkgs.nixlore.dev>
+In-Reply-To: <17061@nixpkgs.nixlore.dev>
+References: <17061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17071/commits/cb40b4aafdd6593b9cddbd1b11c3d89ac2a7096f
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17061#issuecomment-233395612
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Could be 10ba79450b85a4cdb105b8ee18b62e75dc7f8ac7, it caused problems on master as well. This reminds me that I need to either update or mark grsec broken on the release, it's ancient at this point ... the branches have now diverged to the point that maintaining both is a bit of a chore, however.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b8eefafa4ad8..7bdf54917462 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9359,6 +9359,8 @@ in modules // {
-     # Only test dependencies
-     buildInputs = with self; [ pkgs.git gevent geventhttpclient pkgs.glibcLocales mock fastimport ];
- 
-+    doCheck = !stdenv.isDarwin;
-+
-     meta = {
-       description = "Simple Python implementation of the Git file formats and protocols";
-       homepage = http://samba.org/~jelmer/dulwich/;
+@danykey I recommend using grsec on unstable instead, but I'll look into at least updating the version.
