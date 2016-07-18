@@ -1,29 +1,36 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Stephen Whitmore" <stephen.whitmore@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] youtube-dl: 2016.07.09.2 -> 2016.07.17
-Date: Mon, 18 Jul 2016 16:58:09 +0000
-Message-ID: <17070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] youtube-dl: 2016.07.09.2 -> 2016.07.17
+Date: Mon, 18 Jul 2016 16:58:10 +0000
+Message-ID: <17070.patch.d8516b0fe339@nixpkgs.nixlore.dev>
+In-Reply-To: <17070@nixpkgs.nixlore.dev>
+References: <17070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17070/commits/d8516b0fe3396f5c18f00a81108957b4a872e737
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi -- my first NixOS PR. :wave:
-#### Motivation for this change
-
-youtube-dl stopped working. This new version seems to fix it.
-#### Things done
-- [ ] Tested using sandboxing (nix.useChroot on NixOS, or option build-use-chroot in nix.conf on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in ./result/bin/)
-- [x] Fits CONTRIBUTING.md
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/17070
-base-commit: 6f893694401fa3048eed94c865ed3f0038deac44
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index b6f55bdcc207..12ecf11517c7 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -12,11 +12,11 @@
+ buildPythonApplication rec {
+ 
+   name = "youtube-dl-${version}";
+-  version = "2016.07.09.2";
++  version = "2016.07.16";
+ 
+   src = fetchurl {
+     url = "https://yt-dl.org/downloads/${version}/${name}.tar.gz";
+-    sha256 = "0qs99ss1w22apx3n2173j5mly7h0ngfgkkgz07bn30235saf0fd3";
++    sha256 = "017x2hqc2bacypjmn9ac9f91y9y6afydl0z7dich5l627494hvfg";
+   };
+ 
+   buildInputs = [ makeWrapper zip pandoc ];
