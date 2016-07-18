@@ -1,30 +1,33 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "martingms" <martingms@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qtcreator unusable
-Date: Mon, 18 Jul 2016 07:50:43 +0000
-Message-ID: <17057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mypy-lang: 0.4.2 -> 0.4.3
+Date: Mon, 18 Jul 2016 08:35:20 +0000
+Message-ID: <17058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17057
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17058
+X-GitHub-Login: martingms
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Qt Creator segfaults when an attempt to open the options menu is made and cannot create new projects. It also doesn't seem to be able to open existing projects, with errors similar to the new project issue for qmake projects. This presents a serious obstacle to developing Qt applications on NixOS--even if you're not using it as an IDE, it's by far the easiest way to lay out a GUI. This occurs regardless of the presence of a DE.
-### Steps to reproduce
-#### Segfault
-1. `nix-env -iA nixos.qtcreator && qtcreator`
-2. Open the "Tools" menu and select "Options"
-#### Unable to create a new project
-1. `nix-env -iA nixos.qtcreator && qtcreator`
-2. Click "New Project," then "Choose," then "Next"
-3. Observe "No valid kits found." error
-## Technical details
-
-nixos-version is `16.09pre85931.125ffff`
-Issues reproduce on master. The segfault does not reproduce on 16.03, but issues creating a new project do.
+New version out, see [the official blog post](http://mypy-lang.blogspot.no/2016/07/mypy-043-released.html) for changelog.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/17057
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17058
+base-commit: d45802973fa3281fdf10c6dafa9b6889b64b5b2f
