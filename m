@@ -1,51 +1,38 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "cransom" <cransom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: calibre: build failure
-Date: Mon, 18 Jul 2016 22:57:07 +0000
-Message-ID: <17089.c233483860@nixpkgs.nixlore.dev>
-In-Reply-To: <17089@nixpkgs.nixlore.dev>
-References: <17089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smokeping: init at 2.6.11
+Date: Mon, 18 Jul 2016 23:10:16 +0000
+Message-ID: <17090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17089#issuecomment-233483860
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17090
+X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At latest nixpkgs-unstable the error log is different, so I'm not sure bisect shows correct result.
+###### Motivation for this change
 
-```
-rasen@Larry nixpkgs(nixpkgs-unstable|✔) % nix-build -A calibre
-these derivations will be built:
-  /nix/store/cdq0blq97933sqswc7nhfk9h0nsmxikz-python2.7-PyQt-5.5.1.drv
-  /nix/store/0jdy32xh2c2i7dn27ai5irrnlh1rqz3i-calibre-2.58.0.drv
-building path(s) ‘/nix/store/nnss4y3wqgdqxzkr8r9nix108pkkllz4-python2.7-PyQt-5.5.1’
-unpacking sources
-unpacking source archive /nix/store/c962n5b434y99k11rmmp4vg96nwp5kkl-PyQt-gpl-5.5.1.tar.gz
-source root is PyQt-gpl-5.5.1
-setting SOURCE_DATE_EPOCH to timestamp 1445773362 of file PyQt-gpl-5.5.1/doc/html/signals_slots.html
-patching sources
-configuring
-/nix/store/zwnvfqnrw11miv7h5az8rcbnqwmdzwrb-dbus-python-1.2.4/share:
-/nix/store/zwnvfqnrw11miv7h5az8rcbnqwmdzwrb-dbus-python-1.2.4/share/doc:
-/nix/store/zwnvfqnrw11miv7h5az8rcbnqwmdzwrb-dbus-python-1.2.4/share/doc/dbus-python:
-/nix/store/zwnvfqnrw11miv7h5az8rcbnqwmdzwrb-dbus-python-1.2.4/lib:
-/nix/store/zwnvfqnrw11miv7h5az8rcbnqwmdzwrb-dbus-python-1.2.4/lib/pkgconfig:
-/nix/store/zwnvfqnrw11miv7h5az8rcbnqwmdzwrb-dbus-python-1.2.4/lib/python2.7:
-/nix/store/zwnvfqnrw11miv7h5az8rcbnqwmdzwrb-dbus-python-1.2.4/lib/python2.7/site-packages:
-/nix/store/zwnvfqnrw11miv7h5az8rcbnqwmdzwrb-dbus-python-1.2.4/lib/python2.7/site-packages/dbus:
-/nix/store/zwnvfqnrw11miv7h5az8rcbnqwmdzwrb-dbus-python-1.2.4/lib/python2.7/site-packages/dbus/mainloop:
-/nix/store/zwnvfqnrw11miv7h5az8rcbnqwmdzwrb-dbus-python-1.2.4/include:
-/nix/store/zwnvfqnrw11miv7h5az8rcbnqwmdzwrb-dbus-python-1.2.4/include/dbus-1.0:
-/nix/store/zwnvfqnrw11miv7h5az8rcbnqwmdzwrb-dbus-python-1.2.4/include/dbus-1.0/dbus:
-Error: Failed to determine the detail of your Qt installation. Try again using
-the --verbose flag to see more detail about the problem.
-Querying qmake about your Qt installation...
-Determining the details of your Qt installation...
-/nix/store/517s8rgjl7yda8s3kfzlxnp0zapsix13-qtbase-5.5.1-dev/bin/qmake -o qtdetail.mk qtdetail.pro
-Could not find qmake configuration file linux-g++.
-Error processing project file: qtdetail.pro
-builder for ‘/nix/store/cdq0blq97933sqswc7nhfk9h0nsmxikz-python2.7-PyQt-5.5.1.drv’ failed with exit code 1
-cannot build derivation ‘/nix/store/0jdy32xh2c2i7dn27ai5irrnlh1rqz3i-calibre-2.58.0.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/0jdy32xh2c2i7dn27ai5irrnlh1rqz3i-calibre-2.58.0.drv’ failed
-```
+Smokeping is a handy service that uses some perl and rrdtool to get latency/loss information via various probes. Included here is the rest of the perl packaging for smokeping itself, a module, and a test to verify module and package defaults are working.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Includes a module for service setup and a test
+to verify functionality of both service and pkg.
+
+I didn't think about leaving the service/test/package commits separate when I rebased but I can part them back out if desired.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17090
+base-commit: febcd39afa6dff017290d3c56b7c545c8e05659b
