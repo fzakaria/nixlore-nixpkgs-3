@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "dvc94ch" <dvc94ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xl2tpd: add up/down scripts for xl2tpd
-Date: Mon, 18 Jul 2016 18:12:47 +0000
-Message-ID: <17037.c233411202@nixpkgs.nixlore.dev>
-In-Reply-To: <17037@nixpkgs.nixlore.dev>
-References: <17037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust: 1.9.0 -> 1.10.0
+Date: Mon, 18 Jul 2016 18:20:10 +0000
+Message-ID: <16920.c233413421@nixpkgs.nixlore.dev>
+In-Reply-To: <16920@nixpkgs.nixlore.dev>
+References: <16920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17037#issuecomment-233411202
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16920#issuecomment-233413421
+X-GitHub-Login: dvc94ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@igsha, I'm a bit confused about the fact that you're putting commands that are typically client side on the server-side config? Could you elaborate on what you're trying to do?
+@the-kenny: where there any complications? =)
