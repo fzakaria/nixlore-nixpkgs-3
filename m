@@ -1,24 +1,29 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS: Too limited interface for declarative user management
-Date: Mon, 18 Jul 2016 16:30:01 +0000
-Message-ID: <17069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2016.07.09.2 -> 2016.07.17
+Date: Mon, 18 Jul 2016 16:58:09 +0000
+Message-ID: <17070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17069
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17070
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This second conditional is not pure. 
+Hi -- my first NixOS PR. :wave:
+#### Motivation for this change
 
-```
- if ($u->{createHome} && ! -e $u->{home}) {
-```
-
-Obvious solution: add configuration options in order to be able to declare everything. In particular the owner of the homedir (which is not always the user), and the chmod bits. 
-
-In general, I would like to see people to be _very_ unassuming about what people might want to configure. As such, "defaults" are great, but hard-coding (which is providing defaults without escape hatches), is not.
+youtube-dl stopped working. This new version seems to fix it.
+#### Things done
+- [ ] Tested using sandboxing (nix.useChroot on NixOS, or option build-use-chroot in nix.conf on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in ./result/bin/)
+- [x] Fits CONTRIBUTING.md
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/17069
+GitHub: https://github.com/NixOS/nixpkgs/pull/17070
+base-commit: 6f893694401fa3048eed94c865ed3f0038deac44
