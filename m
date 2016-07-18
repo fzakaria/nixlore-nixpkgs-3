@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tests fail due to failure to download curl source
-Date: Mon, 18 Jul 2016 10:33:17 +0000
-Message-ID: <16983.c233295478@nixpkgs.nixlore.dev>
-In-Reply-To: <16983@nixpkgs.nixlore.dev>
-References: <16983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 0.13.9 -> 0.13.10
+Date: Mon, 18 Jul 2016 10:46:47 +0000
+Message-ID: <16912.merged.1468838807@nixpkgs.nixlore.dev>
+In-Reply-To: <16912@nixpkgs.nixlore.dev>
+References: <16912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16983#issuecomment-233295478
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16912
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@obadz NixOS builds and installs a manual for itself by default on a system. See `services.nixosManual.enable`. This option is enabled by default, and if we don't disable it in test configurations for installer tests, the installer attempts to build it for the test installation, too.
-
-P.S.: but I still don't have any idea what has changed now so that the test is broken. Bisect is still not finished ~_~
+Merged into master as 05274e53f8fc84df77ee64e853e73bd925eca819.
