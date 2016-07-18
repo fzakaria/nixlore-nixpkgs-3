@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Separate fix-point from config importing hacks and other impurities
-Date: Mon, 18 Jul 2016 13:28:59 +0000
-Message-ID: <16826.merged.1468848539@nixpkgs.nixlore.dev>
-In-Reply-To: <16826@nixpkgs.nixlore.dev>
-References: <16826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xl2tpd: add up/down scripts for xl2tpd
+Date: Mon, 18 Jul 2016 13:36:52 +0000
+Message-ID: <17037.c233330209@nixpkgs.nixlore.dev>
+In-Reply-To: <17037@nixpkgs.nixlore.dev>
+References: <17037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16826
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17037#issuecomment-233330209
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a95cc91cf2214711b485d02ded9cc8f9b564f66a.
+Agree with @edolstra re `pkgs.writeScript`. Also would I would not put it in `/etc`, would probably use another redirect instead?
