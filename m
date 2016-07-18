@@ -1,15 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: 6.2.2 -> 6.3.0
-Date: Mon, 18 Jul 2016 07:50:43 +0000
-Message-ID: <16975.c233257087@nixpkgs.nixlore.dev>
-In-Reply-To: <16975@nixpkgs.nixlore.dev>
-References: <16975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerotierone: 1.1.6 -> 1.1.12
+Date: Mon, 18 Jul 2016 09:13:14 +0000
+Message-ID: <16956.c233280559@nixpkgs.nixlore.dev>
+In-Reply-To: <16956@nixpkgs.nixlore.dev>
+References: <16956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16975#issuecomment-233257087
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16956#issuecomment-233280559
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seeks to work https://github.com/LnL7/nixpkgs/commit/c48341fe7456345253a503348390ec28722bc9f9
+I usually replace fetchurl when appropriate, surprised I didn't here.
+
+Regarding the hash changes, I think Github fixed the issue on their end. Also fetchFromGitHub ends-up accessing that same URL anyways so unless it has some cleanup builtin I don't think it makes much difference. The main benefit to fetchFromGitHub in my view is that it lets us select mirrors or fix the url in case github changes their mind.
