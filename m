@@ -1,21 +1,29 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtcreator unusable
-Date: Mon, 18 Jul 2016 18:36:34 +0000
-Message-ID: <17057.c233418170@nixpkgs.nixlore.dev>
-In-Reply-To: <17057@nixpkgs.nixlore.dev>
-References: <17057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slic3r: Add LWP for "Send to printer"
+Date: Mon, 18 Jul 2016 19:03:04 +0000
+Message-ID: <17072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17057#issuecomment-233418170
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17072
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think the "No valid kits found" error is by design. The qtcreator package doesn't bundle a Qt toolkit, you have to install that yourself.
+###### Motivation for this change
 
-Regardless of whether it's a feature on most distros, nothing I try (install qt5Full in the profile, launch from inside a Qt package's nix-shell) can get me past it. It's trying and failing to find something that NixOS needs to be able to point it at. Obviously Qt itself is available or it wouldn't be able to launch. It can even open and manipulate .ui files manually, just not projects.
+The current slic3r package does not have a dependency on the LWP module.
+###### Things done
 
-> Compared with release-16.03, running qtcreator on master gives these warnings:
+This patch adds a dependency on the LWP perl module so that Slic3r can
+make HTTP connections to Octoprint and send G-code to a remote printer.
+- [X] Tested using sandboxing
+  - Built on platform(s)
+    - [X] NixOS
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md]
 
-I think this is only a problem if you're running Gnome, or have otherwise somehow gotten qt5 to use the GTK style. Still a bug, certainly, but it doesn't reproduce in the no-DE case.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17072
+base-commit: a7202bf47d56861b43af1e174b68da3178ce9215
