@@ -1,54 +1,48 @@
 From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] doctl: init at 1.3.1
-Date: Mon, 18 Jul 2016 13:47:35 +0000
-Message-ID: <17066.patch.b2bbb776cc97@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] doctl: add meta attribute, @siddharthist as maintainer
+Date: Mon, 18 Jul 2016 13:47:36 +0000
+Message-ID: <17066.patch.083403ebe9d8@nixpkgs.nixlore.dev>
 In-Reply-To: <17066@nixpkgs.nixlore.dev>
 References: <17066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17066/commits/b2bbb776cc972ea8f71c0ab57df4aa454ece464d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17066/commits/083403ebe9d88bf5f180ba690f5f1025e969aaac
 X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/doctl/default.nix | 15 +++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/tools/doctl/default.nix
+ lib/maintainers.nix                      | 1 +
+ pkgs/development/tools/doctl/default.nix | 8 ++++++++
+ 2 files changed, 9 insertions(+)
 
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 3d83a0a3a1c0..689cd8043a7a 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -356,6 +356,7 @@
+   sheganinans = "Aistis Raulinaitis <sheganinans@gmail.com>";
+   shell = "Shell Turner <cam.turn@gmail.com>";
+   shlevy = "Shea Levy <shea@shealevy.com>";
++  siddharthist = "Langston Barrett <langston.barrett@gmail.com>"
+   simonvandel = "Simon Vandel Sillesen <simon.vandel@gmail.com>";
+   sjagoe = "Simon Jagoe <simon@simonjagoe.com>";
+   sjmackenzie = "Stewart Mackenzie <setori88@gmail.com>";
 diff --git a/pkgs/development/tools/doctl/default.nix b/pkgs/development/tools/doctl/default.nix
-new file mode 100644
-index 000000000000..2377d7f320de
---- /dev/null
+index 2377d7f320de..48ab40ece7b6 100644
+--- a/pkgs/development/tools/doctl/default.nix
 +++ b/pkgs/development/tools/doctl/default.nix
-@@ -0,0 +1,15 @@
-+{ stdenv, buildGoPackage, fetchFromGitHub }:
+@@ -12,4 +12,12 @@ buildGoPackage rec {
+     rev = "${rev}";
+     sha256 = "03z652fw0a628gv666w8vpi05a4sdilvs1j5scjhcbi82zsbkvma";
+   };
 +
-+buildGoPackage rec {
-+  name = "doctl-${version}";
-+  version = "1.3.1";
-+  rev = "a57555c195d06bc7aa5037af77fde0665ad1231f";
-+  goPackagePath = "github.com/digitalocean/doctl";
-+
-+  src = fetchFromGitHub {
-+    owner = "digitalocean";
-+    repo = "doctl";
-+    rev = "${rev}";
-+    sha256 = "03z652fw0a628gv666w8vpi05a4sdilvs1j5scjhcbi82zsbkvma";
++  meta = {
++    description = "A command line tool for DigitalOcean services";
++    homepage = "https://github.com/digitalocean/doctl";
++    license = stdenv.lib.licenses.apache2;
++    platforms = stdenv.lib.platforms.all;
++    maintainers = [ stdenv.lib.maintainers.siddharthist ];
 +  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4007eaf328f7..108558220a12 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6278,6 +6278,8 @@ in
- 
-   docutils = pythonPackages.docutils;
- 
-+  doctl = callPackage ../development/tools/doctl { };
-+
-   dot2tex = pythonPackages.dot2tex;
- 
-   doxygen = callPackage ../development/tools/documentation/doxygen {
+ }
