@@ -1,15 +1,29 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xl2tpd: add up/down scripts for xl2tpd
-Date: Mon, 18 Jul 2016 13:40:55 +0000
-Message-ID: <17037.c233331269@nixpkgs.nixlore.dev>
-In-Reply-To: <17037@nixpkgs.nixlore.dev>
-References: <17037@nixpkgs.nixlore.dev>
+Subject: Re: Tests fail due to failure to download curl source
+Date: Mon, 18 Jul 2016 13:42:32 +0000
+Message-ID: <16983.c233331719@nixpkgs.nixlore.dev>
+In-Reply-To: <16983@nixpkgs.nixlore.dev>
+References: <16983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17037#issuecomment-233331269
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16983#issuecomment-233331719
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In fact, maybe you can use `environment.etc` to set up the files?
+Oddly, this does not fix it:
+
+``` diff
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index e71168a..53ac5ac 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -215,6 +215,7 @@ let
+                 # curl's tarball, we see what it's trying to download
+                 pkgs.curl
+               ]
++              ++ (let manual = import ../../doc; in manual.nativeBuildInputs)
+               ++ optional (bootLoader == "grub" && grubVersion == 1) pkgs.grub
+               ++ optionals (bootLoader == "grub" && grubVersion == 2) [ pkgs.grub2 pkgs.grub2_efi ];
+```
