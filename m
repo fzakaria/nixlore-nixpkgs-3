@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix Spidermonkey builds (on ARM)
-Date: Mon, 18 Jul 2016 04:46:52 +0000
-Message-ID: <16850.c233228062@nixpkgs.nixlore.dev>
-In-Reply-To: <16850@nixpkgs.nixlore.dev>
-References: <16850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidgin-im-gnome-shell-extension: 1.0 -> 1.0.1
+Date: Mon, 18 Jul 2016 05:02:13 +0000
+Message-ID: <16908.merged.1468818133@nixpkgs.nixlore.dev>
+In-Reply-To: <16908@nixpkgs.nixlore.dev>
+References: <16908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16850#issuecomment-233228062
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16908
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changing the FPU flags made the tests work with GCC 5 again. So once I rebuild other parts of my system to check for any breakage, I will pick up the `185` and `31` fixes to go with that.
+Merged into master as a3a8ab60580f47f0162039f96a3fe7d0df1f3dd9.
