@@ -1,35 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos stage-1: wait for resume devices to appear
-Date: Tue, 19 Jul 2016 10:01:24 +0000
-Message-ID: <17100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos stage-1: wait for resume devices to appear
+Date: Tue, 19 Jul 2016 10:01:25 +0000
+Message-ID: <17100.c233586612@nixpkgs.nixlore.dev>
+In-Reply-To: <17100@nixpkgs.nixlore.dev>
+References: <17100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17100
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17100#issuecomment-233586612
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/8803
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
-Tested with `tests.hibernate.x86_64-linux`. This needs further testing: I can't test this in situations where the delay is actually needed.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17100
-base-commit: 045626475431758717d78109946993250f9c532f
+@abbradar, thanks for your PR! By analyzing the annotation information on this pull request, we identified @edolstra, @7c6f434c and @wmertens to be potential reviewers
