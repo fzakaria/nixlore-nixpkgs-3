@@ -1,25 +1,24 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gd: cherry-pick a temporary patch for darwin
-Date: Tue, 19 Jul 2016 06:46:46 +0000
-Message-ID: <17083.c233546131@nixpkgs.nixlore.dev>
-In-Reply-To: <17083@nixpkgs.nixlore.dev>
-References: <17083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] armadillo: Correct dependencies
+Date: Tue, 19 Jul 2016 07:09:49 +0000
+Message-ID: <17076.c233549716@nixpkgs.nixlore.dev>
+In-Reply-To: <17076@nixpkgs.nixlore.dev>
+References: <17076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17083#issuecomment-233546131
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17076#issuecomment-233549716
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This only produces the `dev` output, both `out` and `bin` are missing.
+Oh. Thanks for reviewing! I guess I was too optimistic in thinking that building on my darwin machine should be enough testing. I guess I will have to try it inside a NixOS VM. :-/
 
-I also ran into this, but `nix-prefetch-url` reports the expected sha. I'm not sure what could have caused that.
+Actually I'm a bit surprised that no OpenBlasConfig.cmake is available in the user-profile after a `nix-env -i openblasCompat`, which would remove the necessity of `FindOpenBlas.cmake`. This is provided by OpenBLAS already: https://github.com/xianyi/OpenBLAS/commit/fe7dcf98f3666388b75839c6b3e6656580dcd222
+@fpletz: Do you know if this is expected behaviour of `nix` to not install `...Config.cmake` files?
+I'm not sure why it worked on my machine then, but I suppose there was some leftover (brew) FindOpenBlas.cmake somewhere.
 
-```
-trying https://github.com/libgd/libgd/commit/502e4cd873c3b37b307b9f450ef827d40916c3d6.patch
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100  1593    0  1593    0     0   1864      0 --:--:-- --:--:-- --:--:--  3739
-output path ‘/nix/store/4pahqchza2xzhjdcgbqxfq4fcgm8p656-502e4cd873c3b37b307b9f450ef827d40916c3d6.patch’ has sha256 hash ‘0gawr2c4zr6cljnwzhdlxhz2mkbg0r5vzvr79dv6yf6fcj06awfs’ when ‘1nln93l1fjwsql419jkfbb66p29lm9d3f0vmcj968r7rnxcwvzil’ was expected
-```
+It seems to me there are a few options to resolve this:
+- Investigate why OpenBLASConfig.cmake is not installed by `nix-env -i openblas`
+- Add FindOpenBlas.cmake to the commit (I suppose this should not be necessary as none of the other openblas-dependees in nixpkgs needs it.)
+- Bump cmake to version 3.6.0, as the built-in `FindBLAS` can now find openBLAS (=> mass-rebuild?)
