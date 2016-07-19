@@ -1,15 +1,33 @@
-From: "binarin" <binarin@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino: 1.0.6 -> 1.6.9
-Date: Tue, 19 Jul 2016 21:17:16 +0000
-Message-ID: <17060.c233768840@nixpkgs.nixlore.dev>
-In-Reply-To: <17060@nixpkgs.nixlore.dev>
-References: <17060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vifm: 0.8.1 -> 0.8.2
+Date: Tue, 19 Jul 2016 21:18:28 +0000
+Message-ID: <17116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17060#issuecomment-233768840
-X-GitHub-Login: binarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17116
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+###### Motivation for this change
+
+Update vifm to the last version
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17116
+base-commit: c2656d6809804a2240c9178ef44aee8f57f73ac2
