@@ -1,15 +1,15 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Wayland Support
-Date: Sat, 16 Jul 2016 22:41:22 +0000
-Message-ID: <5071.c233154780@nixpkgs.nixlore.dev>
-In-Reply-To: <5071@nixpkgs.nixlore.dev>
-References: <5071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] GNUstep packages for NixOS
+Date: Tue, 19 Jul 2016 11:06:08 +0000
+Message-ID: <5197.c233600289@nixpkgs.nixlore.dev>
+In-Reply-To: <5197@nixpkgs.nixlore.dev>
+References: <5197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5071#issuecomment-233154780
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5197#issuecomment-233600289
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs has the sway window manager, which supports Wayland  + XWayland.
+Closing in favour of https://github.com/NixOS/nixpkgs/pull/16762
