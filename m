@@ -1,15 +1,15 @@
-From: "comonoid" <comonoid@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: transmission service broke after 15.09 -> 16.03 upgrade
-Date: Tue, 19 Jul 2016 18:39:22 +0000
-Message-ID: <15361.c233726491@nixpkgs.nixlore.dev>
-In-Reply-To: <15361@nixpkgs.nixlore.dev>
-References: <15361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm-general: Adds Darwin compatibilty
+Date: Tue, 19 Jul 2016 20:35:35 +0000
+Message-ID: <15423.c233757428@nixpkgs.nixlore.dev>
+In-Reply-To: <15423@nixpkgs.nixlore.dev>
+References: <15423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15361#issuecomment-233726491
-X-GitHub-Login: comonoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15423#issuecomment-233757428
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-blueberry: And when you restart transmission-daemon, it works?
+Does this problem still exist?
