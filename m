@@ -1,18 +1,16 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fftw: 3.3.4 -> 3.3.5
-Date: Tue, 19 Jul 2016 18:19:39 +0000
-Message-ID: <17112.c233720808@nixpkgs.nixlore.dev>
-In-Reply-To: <17112@nixpkgs.nixlore.dev>
-References: <17112@nixpkgs.nixlore.dev>
+Subject: Issue stats badges on readme.md don't load anymore
+Date: Tue, 19 Jul 2016 18:21:27 +0000
+Message-ID: <17114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17112#issuecomment-233720808
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17114
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor I agree an upstream release would be the best solution, but:
+The "build: passing" badge works fine, but that comes from travis. The other two (that displayed stats about our PR merge rate and issue close rate) fail to load on all my devices.
 
-@FRidh I asked @x42 on irc whether only audio pkgs would benefit, or if I should use this system wide.
-He said to use it system-wide.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/17114
