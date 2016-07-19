@@ -1,21 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python 2.7: 2.7.11 -> 2.7.12 available
-Date: Tue, 19 Jul 2016 08:26:20 +0000
-Message-ID: <17096@nixpkgs.nixlore.dev>
+Subject: rust{Beta,Unstable} is outdated
+Date: Tue, 19 Jul 2016 08:29:38 +0000
+Message-ID: <17097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17096
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17097
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-Python 2.7.12 was released on June 25th.
-https://www.python.org/downloads/
+Our packages for `rustBeta` and `rustUnstable` are outdated and don't seem to compile anymore.
 
-Note that some of the patches don't apply cleanly.
+I've worked on packaging current `beta`. Currently, `rustc` builds & works fine but `cargo` fails to build. I'm open for any suggestions/ideas.
+
+Current status is at https://github.com/the-kenny/nixpkgs/tree/rustc-beta-1.11.0
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/17096
+GitHub: https://github.com/NixOS/nixpkgs/issues/17097
