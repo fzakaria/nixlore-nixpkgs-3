@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Update datadog to 5.7.4
-Date: Tue, 19 Jul 2016 10:38:39 +0000
-Message-ID: <15400.c233594700@nixpkgs.nixlore.dev>
-In-Reply-To: <15400@nixpkgs.nixlore.dev>
-References: <15400@nixpkgs.nixlore.dev>
+Subject: Re: transmission service broke after 15.09 -> 16.03 upgrade
+Date: Tue, 19 Jul 2016 18:11:38 +0000
+Message-ID: <15361.c233718393@nixpkgs.nixlore.dev>
+In-Reply-To: <15361@nixpkgs.nixlore.dev>
+References: <15361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15400#issuecomment-233594700
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15361#issuecomment-233718393
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thedebugger still working on this?
+@blueberry: Has transmission caused any more issues for you on NixOS 16.03?
