@@ -1,15 +1,17 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: 1.9.0 -> 1.10.0
-Date: Tue, 19 Jul 2016 08:30:09 +0000
-Message-ID: <16920.c233565161@nixpkgs.nixlore.dev>
-In-Reply-To: <16920@nixpkgs.nixlore.dev>
-References: <16920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-containers: init package
+Date: Tue, 19 Jul 2016 08:50:21 +0000
+Message-ID: <16959.c233569808@nixpkgs.nixlore.dev>
+In-Reply-To: <16959@nixpkgs.nixlore.dev>
+References: <16959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16920#issuecomment-233565161
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16959#issuecomment-233569808
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking issue: https://github.com/NixOS/nixpkgs/issues/17097
+This broke travis tests: https://travis-ci.org/NixOS/nixpkgs/jobs/145759096
+
+Fixed with 6bcf1944494973029071411bb378d4262ce2a678.
