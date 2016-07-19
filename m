@@ -1,69 +1,25 @@
-From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt5ct: init at 0.24
-Date: Tue, 19 Jul 2016 03:46:55 +0000
-Message-ID: <17093.patch.fcfec7507b3d@nixpkgs.nixlore.dev>
-In-Reply-To: <17093@nixpkgs.nixlore.dev>
-References: <17093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gd: cherry-pick a temporary patch for darwin
+Date: Tue, 19 Jul 2016 06:46:46 +0000
+Message-ID: <17083.c233546131@nixpkgs.nixlore.dev>
+In-Reply-To: <17083@nixpkgs.nixlore.dev>
+References: <17083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17093/commits/fcfec7507b3db27d1f17091602057f510591bb97
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17083#issuecomment-233546131
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/qt5ct/default.nix | 30 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/tools/misc/qt5ct/default.nix
+This only produces the `dev` output, both `out` and `bin` are missing.
 
-diff --git a/pkgs/tools/misc/qt5ct/default.nix b/pkgs/tools/misc/qt5ct/default.nix
-new file mode 100644
-index 000000000000..dd94e379eed9
---- /dev/null
-+++ b/pkgs/tools/misc/qt5ct/default.nix
-@@ -0,0 +1,30 @@
-+{stdenv, fetchurl, qtbase, qtsvg, qttools, qmakeHook, makeQtWrapper}:
-+
-+stdenv.mkDerivation rec {
-+  name = "qt5ct-${version}";
-+  version = "0.24";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/qt5ct/qt5ct-${version}.tar.bz2";
-+    sha256 = "0k62nd945pbgkshycijzrgdyrwj5kcswk33slaj7hr7d6r7bmb6p";
-+  };
-+
-+  buildInputs = [ qtbase qtsvg ];
-+  nativeBuildInputs = [ makeQtWrapper qmakeHook qttools ];
-+
-+  preConfigure = ''
-+    qmakeFlags="$qmakeFlags PLUGINDIR=$out/lib/qt5/plugins/platformthemes/"
-+  '';
-+
-+  preFixup = ''
-+    wrapQtProgram $out/bin/qt5ct
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Qt5 Configuration Tool";
-+    homepage = https://www.opendesktop.org/content/show.php?content=168066;
-+    platforms = platforms.linux;
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ ralith ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d606e24612a..9a1759183dc9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8903,6 +8903,8 @@ in
- 
-   qt5 = self.qt56;
- 
-+  qt5ct = qt5.callPackage ../tools/misc/qt5ct { };
-+
-   qt5LibsFun = self: with self; {
- 
-     accounts-qt = callPackage ../development/libraries/accounts-qt { };
+I also ran into this, but `nix-prefetch-url` reports the expected sha. I'm not sure what could have caused that.
+
+```
+trying https://github.com/libgd/libgd/commit/502e4cd873c3b37b307b9f450ef827d40916c3d6.patch
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  1593    0  1593    0     0   1864      0 --:--:-- --:--:-- --:--:--  3739
+output path ‘/nix/store/4pahqchza2xzhjdcgbqxfq4fcgm8p656-502e4cd873c3b37b307b9f450ef827d40916c3d6.patch’ has sha256 hash ‘0gawr2c4zr6cljnwzhdlxhz2mkbg0r5vzvr79dv6yf6fcj06awfs’ when ‘1nln93l1fjwsql419jkfbb66p29lm9d3f0vmcj968r7rnxcwvzil’ was expected
+```
