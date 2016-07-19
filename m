@@ -1,15 +1,16 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "x42" <x42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issue stats badges on readme.md don't load anymore
-Date: Tue, 19 Jul 2016 18:23:51 +0000
-Message-ID: <17114.c233722033@nixpkgs.nixlore.dev>
-In-Reply-To: <17114@nixpkgs.nixlore.dev>
-References: <17114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fftw: 3.3.4 -> 3.3.5
+Date: Tue, 19 Jul 2016 18:30:18 +0000
+Message-ID: <17112.c233723914@nixpkgs.nixlore.dev>
+In-Reply-To: <17112@nixpkgs.nixlore.dev>
+References: <17112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17114#issuecomment-233722033
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17112#issuecomment-233723914
+X-GitHub-Login: x42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like http://www.issuestats.com/ is just down and has been for a couple of days? cc @jagajaga who I think originally added the stats badges.
+I meant system wide on _your_ system :)
+since your system is 99% an audio workstation.
