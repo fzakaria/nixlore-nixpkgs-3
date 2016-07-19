@@ -1,19 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSL certificates: figure out how libs/apps find them by default
-Date: Tue, 19 Jul 2016 08:21:06 +0000
-Message-ID: <8247.c233563167@nixpkgs.nixlore.dev>
-In-Reply-To: <8247@nixpkgs.nixlore.dev>
-References: <8247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add a NixOS module for Prometheus
+Date: Tue, 19 Jul 2016 11:12:03 +0000
+Message-ID: <8216.c233601618@nixpkgs.nixlore.dev>
+In-Reply-To: <8216@nixpkgs.nixlore.dev>
+References: <8216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8247#issuecomment-233563167
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8216#issuecomment-233601618
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any new on this?
-I just got bitten by it too.
-
-There's a couple of related issues, with various workarounds.
-What is the best solution for now?
+Closing, seems little value in keeping it open if nobody's working on it.
