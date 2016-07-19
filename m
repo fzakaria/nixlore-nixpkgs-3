@@ -1,15 +1,15 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doctl: init at 1.3.1
-Date: Tue, 19 Jul 2016 10:33:03 +0000
-Message-ID: <17066.c233593498@nixpkgs.nixlore.dev>
-In-Reply-To: <17066@nixpkgs.nixlore.dev>
-References: <17066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keybase-go: init at 1.0.16
+Date: Tue, 19 Jul 2016 10:34:51 +0000
+Message-ID: <17094.merged.1468924491@nixpkgs.nixlore.dev>
+In-Reply-To: <17094@nixpkgs.nixlore.dev>
+References: <17094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17066#issuecomment-233593498
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17094
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to all for the help & review!
+Merged into master as b54009fdfb7951bb5423c4fabcb28b70581b5ba8.
