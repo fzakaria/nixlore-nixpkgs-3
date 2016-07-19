@@ -1,39 +1,54 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fftw: 3.3.4 -> 3.3.5
-Date: Tue, 19 Jul 2016 17:46:51 +0000
-Message-ID: <17112.patch.b25aeb8e7f9c@nixpkgs.nixlore.dev>
-In-Reply-To: <17112@nixpkgs.nixlore.dev>
-References: <17112@nixpkgs.nixlore.dev>
+Subject: The R wrapper script generated fails to propagate environment variables.
+Date: Tue, 19 Jul 2016 17:53:37 +0000
+Message-ID: <17113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17112/commits/b25aeb8e7f9ce6d3c9a947f61cd90087fc69a645
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17113
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/fftw/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/libraries/fftw/default.nix b/pkgs/development/libraries/fftw/default.nix
-index a7a02521c69c..cf009599665e 100644
---- a/pkgs/development/libraries/fftw/default.nix
-+++ b/pkgs/development/libraries/fftw/default.nix
-@@ -4,14 +4,14 @@ with lib;
- 
- assert elem precision [ "single" "double" "long-double" "quad-precision" ];
- 
--let version = "3.3.4"; in
-+let version = "3.3.5"; in
- 
- stdenv.mkDerivation rec {
-   name = "fftw-${precision}-${version}";
- 
-   src = fetchurl {
-     url = "ftp://ftp.fftw.org/pub/fftw/fftw-${version}.tar.gz";
--    sha256 = "10h9mzjxnwlsjziah4lri85scc05rlajz39nqf3mbh4vja8dw34g";
-+    sha256 = "1kwbx92ps0r7s2mqy7lxbxanslxdzj7dp7r7gmdkzv1j8yqf3kwf";
-   };
- 
-   outputs = [ "dev" "out" "doc" ]; # it's dev-doc only
+In R, it is important to have access to one's environment variables, especially the value of `R_LIBS`. However, using the wrapped R script, this and other variables are lost.
+### Steps to reproduce
+
+Using the R installed with Nix
+```
+$ export R_LIBS=$HOME/.Rlibs
+$ R -q
+> Sys.getenv(c("R_LIBS"))
+[1] ""
+```
+Using R installed externally
+```
+$ export R_LIBS=$HOME/.Rlibs
+$ R -q
+> Sys.getenv(c("R_LIBS"))
+[1] "/home/rahul/.Rlibs"
+```
+## Technical details
+- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+```
+| lsb_release -a
+LSB Version:    :base-4.0-amd64:base-4.0-noarch:core-4.0-amd64:core-4.0-noarch:graphics-4.0-amd64:graphics-4.0-noarch:printing-4.0-amd64:printing-4.0-noarch
+Distributor ID: CentOS
+Description:    CentOS release 6.6 (Final)
+Release:        6.6
+Codename:       Final
+```
+- Nix version: (run `nix-env --version`)
+```
+| nix-env --version
+nix-env (Nix) 1.12pre4663_1b5b654
+```
+- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+```
+| nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
+"16.09pre-git"
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/17113
