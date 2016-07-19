@@ -1,19 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS-16.03 under virtualbox: xorg: no screens found
-Date: Tue, 19 Jul 2016 18:56:59 +0000
-Message-ID: <16641.c233731381@nixpkgs.nixlore.dev>
-In-Reply-To: <16641@nixpkgs.nixlore.dev>
-References: <16641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: don't use shell wrapper for env binary, this breaks shebangs
+Date: Tue, 19 Jul 2016 20:32:20 +0000
+Message-ID: <16733.c233756596@nixpkgs.nixlore.dev>
+In-Reply-To: <16733@nixpkgs.nixlore.dev>
+References: <16733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16641#issuecomment-233731381
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16733#issuecomment-233756596
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the job if you're looking for the .ova file:
-
-http://hydra.nixos.org/job/nixos/release-16.03/nixos.ova.x86_64-linux
-
-It's being blocked on a gnutls update right now: 94eec8fe776230850892db5897593bfaaa265b89
+It was in as b7c134358; I don't know why I didn't tag and close this.
