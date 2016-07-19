@@ -1,23 +1,17 @@
-From: "edude03" <edude03@users.noreply.github.com>
+From: "Nekroze" <Nekroze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Docker service not starting with ZFS storage driver.
-Date: Fri, 15 Jul 2016 19:11:46 +0000
-Message-ID: <10492.c233044676@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jul 2016 05:18:04 +0000
+Message-ID: <10492.c233534668@nixpkgs.nixlore.dev>
 In-Reply-To: <10492@nixpkgs.nixlore.dev>
 References: <10492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10492#issuecomment-233044676
-X-GitHub-Login: edude03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10492#issuecomment-233534668
+X-GitHub-Login: Nekroze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I tried the latter solution with a minor adjustment 
+I don't think it can be a part of the standard `docker.nix` purely because its a `ZFS` thing and there are multiple ways to do `ZFS` at the moment which may or may not involve a mount point for /var/lib/docker AFAIK.
 
-```
-systemd.services.docker.after = ["var-lib-docker.mount"];
-```
-
-_it wants an array of string_
-
-and it works. That said, I'm wondering if this should be part of the configuration for docker.nix, so that others don't run into this issue?
+Would be nice though, I am finding that I am increasingly needing to add an `After` parameter for `ZFS` mounts and I haven't even been using ZFS+NixOS as my daily driver for quite some time.
