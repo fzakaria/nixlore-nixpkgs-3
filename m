@@ -1,8 +1,8 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vifm: 0.8.1 -> 0.8.2
-Date: Tue, 19 Jul 2016 21:35:28 +0000
-Message-ID: <17116.closed.1468964128@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jul 2016 21:35:41 +0000
+Message-ID: <17116.merged.1468964141@nixpkgs.nixlore.dev>
 In-Reply-To: <17116@nixpkgs.nixlore.dev>
 References: <17116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 4ddaf12dc68552f6d0c0b70af3fb1b9bf48b60b4.
