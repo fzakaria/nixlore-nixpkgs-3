@@ -1,36 +1,35 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "cransom" <cransom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vifm: 0.8.1 -> 0.8.2
-Date: Tue, 19 Jul 2016 21:18:29 +0000
-Message-ID: <17116.patch.4ddaf12dc685@nixpkgs.nixlore.dev>
-In-Reply-To: <17116@nixpkgs.nixlore.dev>
-References: <17116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws_shell: 0.1.0 -> 0.1.1
+Date: Tue, 19 Jul 2016 21:20:55 +0000
+Message-ID: <17117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17116/commits/4ddaf12dc68552f6d0c0b70af3fb1b9bf48b60b4
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17117
+X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/vifm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/vifm/default.nix b/pkgs/applications/misc/vifm/default.nix
-index e5f3011e6bac..2e8f747e724c 100644
---- a/pkgs/applications/misc/vifm/default.nix
-+++ b/pkgs/applications/misc/vifm/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "vifm-${version}";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/project/vifm/vifm/${name}.tar.bz2";
--    sha256 = "0yf3xc4czdrcbvmhq7d4xkck5phrmxwybmnv1zdb56qg56baq64r";
-+    sha256 = "07r15kq7kjl3a41sd11ncpsii866xxps4f90zh3lv8jqcrv6silb";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Updates and a bug fix.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+This also fixes https://github.com/awslabs/aws-shell/issues/118
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17117
+base-commit: c2656d6809804a2240c9178ef44aee8f57f73ac2
