@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doctl: init at 1.3.1
-Date: Tue, 19 Jul 2016 10:30:38 +0000
-Message-ID: <17066.c233592972@nixpkgs.nixlore.dev>
-In-Reply-To: <17066@nixpkgs.nixlore.dev>
-References: <17066@nixpkgs.nixlore.dev>
+Subject: Re: hdf5: HDF5_z_LIBRARY (zlib) dependency not found during build depending on hdf5
+Date: Tue, 19 Jul 2016 10:32:49 +0000
+Message-ID: <17099.c233593445@nixpkgs.nixlore.dev>
+In-Reply-To: <17099@nixpkgs.nixlore.dev>
+References: <17099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17066#issuecomment-233592972
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17099#issuecomment-233593445
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built & tested locally. Squashed your commits and pushed to master.
+Just testing some other changes as well and then I'll push the change.
