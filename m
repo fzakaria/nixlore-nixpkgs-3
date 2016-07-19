@@ -1,15 +1,33 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "drets" <drets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vifm: 0.8.1 -> 0.8.2
-Date: Tue, 19 Jul 2016 21:35:41 +0000
-Message-ID: <17116.merged.1468964141@nixpkgs.nixlore.dev>
-In-Reply-To: <17116@nixpkgs.nixlore.dev>
-References: <17116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.jenkinsapi: init at 0.2.32
+Date: Tue, 19 Jul 2016 23:40:03 +0000
+Message-ID: <17118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17116
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17118
+X-GitHub-Login: drets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ddaf12dc68552f6d0c0b70af3fb1b9bf48b60b4.
+###### Motivation for this change
+
+I use it on my job
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [x] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (on 2.7 and 3.5)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17118
+base-commit: b3adffcd5681bbf579cd78da4e8698c683fb66cc
