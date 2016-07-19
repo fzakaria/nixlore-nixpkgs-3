@@ -1,20 +1,17 @@
-From: "Azulinho" <Azulinho@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pythonPackages.pygit2: 0.23.1 -> 0.24.0
-Date: Tue, 19 Jul 2016 11:25:25 +0000
-Message-ID: <15986.c233604243@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jul 2016 11:35:48 +0000
+Message-ID: <15986.c233606173@nixpkgs.nixlore.dev>
 In-Reply-To: <15986@nixpkgs.nixlore.dev>
 References: <15986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15986#issuecomment-233604243
-X-GitHub-Login: Azulinho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15986#issuecomment-233606173
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am done with it, I am now using my own fork on my deploys.
+I don't understand the hostility. And as far as I can see there was only one patch on the mailing list in the last few months that was probably merged right away because someone had some spare time. 
 
-I saw a bunch of people submitting their patch diffs to the mailling list and getting those merged straight away, so I don't see the point on having this workflow in place for github pull-requests.
-Following the steps listed at the top won't prevent derivation failures on the master branch, as 'work on my machine' changes that can cause breakage are fast-tracked from the mailling lists.
-
-Feel free to close this PR.
+Travis is broken quite a lot due to space issues or changes on master unrelated to PRs. It's the responsibility of both the submitter and the contributors to check why travis is failing and if it can be ignored or not. I don't know why your PR wasn't picked up by another contributor, I was just sifting through old pull requests to get them merged…
