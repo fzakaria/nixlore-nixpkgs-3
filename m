@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.rollup: init at 0.31.2
-Date: Tue, 19 Jul 2016 11:43:01 +0000
-Message-ID: <16432.merged.1468928581@nixpkgs.nixlore.dev>
-In-Reply-To: <16432@nixpkgs.nixlore.dev>
-References: <16432@nixpkgs.nixlore.dev>
+Subject: Re: Generate Hackage/LTS nix expressions on the fly rather than have them in the repo
+Date: Tue, 19 Jul 2016 20:30:40 +0000
+Message-ID: <16130.c233756154@nixpkgs.nixlore.dev>
+In-Reply-To: <16130@nixpkgs.nixlore.dev>
+References: <16130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16432
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16130#issuecomment-233756154
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47b2d50f833723a675f2b04aa448b26b5e5e6ca0.
+I'm closing this issue since we _can_ generate Hackage expressions on the fly, which is the subject of this ticket. Further discussion of the "how to build on Hydra" issue should take place at https://github.com/NixOS/nix/issues/954, IMHO.
