@@ -1,48 +1,40 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Markus Mueller" <john.subscriber@markus.institute>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] libvirt: enable zfs on linux
-Date: Wed, 20 Jul 2016 18:53:47 +0000
-Message-ID: <17128.patch.7fc9f27fcd5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] Fix Poezio dependencies according to requirements Py34+
+Date: Wed, 20 Jul 2016 18:53:48 +0000
+Message-ID: <17128.patch.d846ae99a13a@nixpkgs.nixlore.dev>
 In-Reply-To: <17128@nixpkgs.nixlore.dev>
 References: <17128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/7fc9f27fcd5eeca9758b57e3c4b649c7221aac55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/d846ae99a13aa1adde7d3f7a6f07a9db15e861ef
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libvirt/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
-index f671c5683711..fa8cd88b072b 100644
---- a/pkgs/development/libraries/libvirt/default.nix
-+++ b/pkgs/development/libraries/libvirt/default.nix
-@@ -4,7 +4,7 @@
- , iproute, iptables, readline, lvm2, utillinux, systemd, libpciaccess, gettext
- , libtasn1, ebtables, libgcrypt, yajl, pmutils, libcap_ng
- , dnsmasq, libnl, libpcap, libxslt, xhtml1, numad, numactl, perlPackages
--, curl, libiconv, gmp
-+, curl, libiconv, gmp, zfs
- , withXen ? false, xen ? null
- }:
- # if you update, also bump pythonPackages.libvirt or it will break
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-     libxslt xhtml1 perlPackages.XMLXPath curl libpcap
-   ] ++ stdenv.lib.optionals stdenv.isLinux [
-     libpciaccess devicemapper lvm2 utillinux systemd.udev.lib libcap_ng
--    libnl numad numactl
-+    libnl numad numactl zfs
-   ] ++ stdenv.lib.optionals (stdenv.isLinux && withXen) [
-     xen
-   ] ++ stdenv.lib.optionals stdenv.isDarwin [
-@@ -55,6 +55,7 @@ stdenv.mkDerivation rec {
-     "--with-macvtap"
-     "--with-virtualport"
-     "--with-init-script=redhat"
-+    "--with-storage-zfs"
-   ] ++ stdenv.lib.optionals stdenv.isDarwin [
-     "--with-init-script=none"
-   ];
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 187945632acb..b1900d520a85 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13245,7 +13245,7 @@ in modules // {
+     name = "slixmpp-${version}";
+     version = "1.1";
+ 
+-    disabled = (!isPy34);
++    disabled = pythonOlder "3.4";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/s/slixmpp/${name}.tar.gz";
+@@ -26468,7 +26468,7 @@ in modules // {
+     version = "0.9";
+ 
+     namePrefix = "";
+-    disabled = (!isPy34);
++    disabled = pythonOlder "3.4";
+ 
+     buildInputs = with self; [ pytest ];
+     propagatedBuildInputs = with self ; [ aiodns slixmpp pyinotify potr ];
