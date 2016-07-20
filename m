@@ -1,15 +1,31 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.jenkinsapi: init at 0.2.32
-Date: Tue, 19 Jul 2016 23:40:13 +0000
-Message-ID: <17118.c233798825@nixpkgs.nixlore.dev>
-In-Reply-To: <17118@nixpkgs.nixlore.dev>
-References: <17118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alpine: enable passfile
+Date: Wed, 20 Jul 2016 01:54:46 +0000
+Message-ID: <17119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17118#issuecomment-233798825
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17119
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drets, thanks for your PR! By analyzing the annotation information on this pull request, we identified @zimbatm, @edolstra and @vcunat to be potential reviewers
+###### Motivation for this change
+
+Allow e.g. google 2FA passwords to be saved in `.pinepwd`
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17119
+base-commit: 33a1d8080b50bdbf0143f4513db2fb4fe3acbd2e
