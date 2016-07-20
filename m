@@ -1,31 +1,43 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] Fix merge fail
-Date: Wed, 20 Jul 2016 18:54:51 +0000
-Message-ID: <17128.patch.57115d8353be@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] Fix merge fail
+Date: Wed, 20 Jul 2016 18:54:52 +0000
+Message-ID: <17128.patch.732a34759192@nixpkgs.nixlore.dev>
 In-Reply-To: <17128@nixpkgs.nixlore.dev>
 References: <17128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/57115d8353be24cd41675a004a8f0e9532f39034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/732a34759192cc936eece7ca08047d0af39e11b1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 0fed5d2b10f5..a5bfaa995eff 100644
+index a5bfaa995eff..61e1b2f15e59 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -250,7 +250,7 @@ self: super: {
-   gtk3 = pkgs.lib.overrideDerivation (super.gtk3.override { inherit (pkgs) gtk3; }) (drv: {
-     hardeningDisable = [ "fortify" ];
+@@ -48,9 +48,6 @@ self: super: {
+   epanet-haskell = super.epanet-haskell.overrideDerivation (drv: {
+     hardeningDisable = [ "format" ];
    });
--  gtk = addPkgconfigDepend (addBuildTool super.gtk self.gtk2hs-buildtools) pkgs.gtk) (drv: {
-+  gtk = pkgs.lib.overrideDerivation (addPkgconfigDepend (addBuildTool super.gtk self.gtk2hs-buildtools) pkgs.gtk) (drv: {
-     hardeningDisable = [ "fortify" ];
-   });
-   gtksourceview2 = (addPkgconfigDepend super.gtksourceview2 pkgs.gtk2).override { inherit (pkgs.gnome2) gtksourceview; };
+-  pango = super.pango.overrideDerivation (drv: {
+-    hardeningDisable = [ "fortify" ];
+-  });
+ 
+   # Use the default version of mysql to build this package (which is actually mariadb).
+   mysql = super.mysql.override { mysql = pkgs.mysql.lib; };
+@@ -1029,7 +1026,9 @@ self: super: {
+ 
+   # Tools that use gtk2hs-buildtools now depend on them in a custom-setup stanza
+   cairo = addBuildTool super.cairo self.gtk2hs-buildtools;
+-  pango = addBuildTool super.pango self.gtk2hs-buildtools;
++  pango = pkgs.lib.overrideDerivation (addBuildTool super.pango self.gtk2hs-buildtools) (drv: {
++    hardeningDisable = [ "fortify" ];
++  });
+ 
+   # esqueleto requires an older version of the persistent library, and
+   # corresponding versions of -template and -sqlite for for its test
