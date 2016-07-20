@@ -1,40 +1,40 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] linux-testing: 4.6-rc7 -> 4.7-rc1
-Date: Wed, 20 Jul 2016 18:54:36 +0000
-Message-ID: <17128.patch.c6feddf96390@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] thunderbird: 45.1.0 -> 45.1.1
+Date: Wed, 20 Jul 2016 18:54:37 +0000
+Message-ID: <17128.patch.11fc97d9c794@nixpkgs.nixlore.dev>
 In-Reply-To: <17128@nixpkgs.nixlore.dev>
 References: <17128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/c6feddf96390107ee6c1620ca384177568578f11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/11fc97d9c79435e54b978a9041182a6c03bbb438
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-testing.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
-index 2c4679bf147b..06fff295bddf 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, perl, buildLinux, ... } @ args:
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+index cd919566138c..09a5959890d7 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+@@ -13,7 +13,7 @@
+   enableOfficialBranding ? false
+ }:
  
- import ./generic.nix (args // rec {
--  version = "4.6-rc7";
--  modDirVersion = "4.6.0-rc7";
--  extraMeta.branch = "4.6";
-+  version = "4.7-rc1";
-+  modDirVersion = "4.7.0-rc1";
-+  extraMeta.branch = "4.7";
+-let version = "45.1.0"; in
++let version = "45.1.1"; in
+ let verName = "${version}"; in
+ 
+ stdenv.mkDerivation rec {
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/testing/linux-${version}.tar.xz";
--    sha256 = "1xlk0329plg1i2wnjmh4lq000q8hbh4vxyaqpa5rkbwmad20hzcc";
-+    sha256 = "17crymplxllibrpjgapr8a2saz7wl9l6zpn4wi4b62p74x3jxd3s";
+     url = "mirror://mozilla/thunderbird/releases/${verName}/source/thunderbird-${verName}.source.tar.xz";
+-    sha256 = "0293cwnqj4ys629ra87577c7snv4p8x2nbs1kzcnjpc96vjypsca";
++    sha256 = "13kiida7smgl3bz1hx88hdvi2mj4z5b726gcw7nndxml60y10z8h";
    };
  
-   features.iwlwifi = true;
+   buildInputs = # from firefox30Pkgs.xulrunner, without gstreamer and libvpx
