@@ -1,17 +1,36 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issue stats badges on readme.md don't load anymore
-Date: Wed, 20 Jul 2016 21:55:40 +0000
-Message-ID: <17114.c234096022@nixpkgs.nixlore.dev>
-In-Reply-To: <17114@nixpkgs.nixlore.dev>
-References: <17114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] badPath: resolve path before check
+Date: Wed, 20 Jul 2016 22:43:54 +0000
+Message-ID: <17132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17114#issuecomment-234096022
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17132
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know how useful these kind of badges are.. We have a lot of issues and pull requests that are left open for long periods of time. Some issues are addressed quickly but take a long time to resolve.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-What would be really cool is if someone could make some badges that incorporate information from Hydra regarding the last evaluation.
+---
+
+The issue was raised at https://github.com/NixOS/nixpkgs/issues/8676:
+paths like `//tmp/...` are reported as bad and paths like
+`/tmp/../bin/` are reported as good.
+
+Note that I have implemented the simplest solution and haven't thought much.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17132
+base-commit: d936272b79ec12b84ba3b03b6bdde6e390e835a9
