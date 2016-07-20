@@ -1,31 +1,30 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alpine: enable passfile
-Date: Wed, 20 Jul 2016 01:54:46 +0000
-Message-ID: <17119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alpine: enable passfile
+Date: Wed, 20 Jul 2016 01:54:47 +0000
+Message-ID: <17119.patch.8146058709bf@nixpkgs.nixlore.dev>
+In-Reply-To: <17119@nixpkgs.nixlore.dev>
+References: <17119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17119/commits/8146058709bf2317b29cd2fb6eee5ff009682c6a
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Allow e.g. google 2FA passwords to be saved in `.pinepwd`
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/17119
-base-commit: 33a1d8080b50bdbf0143f4513db2fb4fe3acbd2e
+ pkgs/applications/networking/mailreaders/alpine/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/mailreaders/alpine/default.nix b/pkgs/applications/networking/mailreaders/alpine/default.nix
+index 8e5e8d5a0de6..c0ae7a643ebf 100644
+--- a/pkgs/applications/networking/mailreaders/alpine/default.nix
++++ b/pkgs/applications/networking/mailreaders/alpine/default.nix
+@@ -23,6 +23,7 @@ stdenv.mkDerivation {
+   configureFlags = [
+     "--with-ssl-include-dir=${openssl.dev}/include/openssl"
+     "--with-tcl-lib=${tcl.libPrefix}"
++    "--with-passfile=.pinepwd"
+     ];
+   preConfigure = ''
+     export NIX_LDFLAGS="$NIX_LDFLAGS -lgcc_s"
