@@ -1,31 +1,32 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] subtitleeditor: disable format hardening
-Date: Wed, 20 Jul 2016 18:54:31 +0000
-Message-ID: <17128.patch.8f1e9d91bebe@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] maude: disable stackprotector hardening
+Date: Wed, 20 Jul 2016 18:54:32 +0000
+Message-ID: <17128.patch.2a5e64b69c83@nixpkgs.nixlore.dev>
 In-Reply-To: <17128@nixpkgs.nixlore.dev>
 References: <17128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/8f1e9d91bebe456beb31484eb9c76a21b8ccf906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/2a5e64b69c83592caf900cb0b7213235e96368de
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+segfaults during tests
 ---
- pkgs/applications/video/subtitleeditor/default.nix | 2 ++
+ pkgs/development/interpreters/maude/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/video/subtitleeditor/default.nix b/pkgs/applications/video/subtitleeditor/default.nix
-index c9655e2a4f27..e3cd242bd73c 100644
---- a/pkgs/applications/video/subtitleeditor/default.nix
-+++ b/pkgs/applications/video/subtitleeditor/default.nix
-@@ -41,6 +41,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/interpreters/maude/default.nix b/pkgs/development/interpreters/maude/default.nix
+index 3473a11e8198..e5281c48f93e 100644
+--- a/pkgs/development/interpreters/maude/default.nix
++++ b/pkgs/development/interpreters/maude/default.nix
+@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
  
-   doCheck = true;
+   buildInputs = [flex bison ncurses buddy tecla gmpxx libsigsegv makeWrapper];
  
-+  hardeningDisable = [ "format" ];
++  hardeningDisable = [ "stackprotector" ];
 +
-   patches = [ ./subtitleeditor-0.52.1-build-fix.patch ];
- 
    preConfigure = ''
+     configureFlagsArray=(
+       --datadir=$out/share/maude
