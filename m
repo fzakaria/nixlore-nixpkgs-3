@@ -1,15 +1,16 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSL certificates: figure out how libs/apps find them by default
-Date: Tue, 19 Jul 2016 14:54:32 +0000
-Message-ID: <8247.c233658693@nixpkgs.nixlore.dev>
-In-Reply-To: <8247@nixpkgs.nixlore.dev>
-References: <8247@nixpkgs.nixlore.dev>
+Subject: Re: Gnome forces keyring ssh info into SSH_AUTH_SOCK
+Date: Wed, 20 Jul 2016 23:47:13 +0000
+Message-ID: <8356.c234117885@nixpkgs.nixlore.dev>
+In-Reply-To: <8356@nixpkgs.nixlore.dev>
+References: <8356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8247#issuecomment-233658693
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8356#issuecomment-234117885
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you describe your specific issue, possibly in a new thread ? Link it to this thread, and tag me if needed. The current state should be OK for most use cases.
+when i put       `GPG_TTY=$(tty)` into `services.xserver.displayManager.sessionCommands` the variable contains "not a tty". how can i work around this?
+i am using slim + awesomewm
