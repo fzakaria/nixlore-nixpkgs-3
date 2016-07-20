@@ -1,37 +1,31 @@
-From: "Tristan Helmich" <tristan.helmich@gmail.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] graylog: 2.0.1 -> 2.0.2
-Date: Wed, 20 Jul 2016 18:54:17 +0000
-Message-ID: <17128.patch.4dca3bf3e33e@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] dar: disable format hardening
+Date: Wed, 20 Jul 2016 18:54:18 +0000
+Message-ID: <17128.patch.527a605ad731@nixpkgs.nixlore.dev>
 In-Reply-To: <17128@nixpkgs.nixlore.dev>
 References: <17128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/4dca3bf3e33ed67d0c7da5b8df15572fdbe6c0f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/527a605ad7313bb336b280ed0aae51b434b51389
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/graylog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/archivers/dar/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
-index 3613625b3a2f..fc56c58f138c 100644
---- a/pkgs/tools/misc/graylog/default.nix
-+++ b/pkgs/tools/misc/graylog/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl }:
+diff --git a/pkgs/tools/archivers/dar/default.nix b/pkgs/tools/archivers/dar/default.nix
+index 92a81f9e5d67..b64b6e4ca0a2 100644
+--- a/pkgs/tools/archivers/dar/default.nix
++++ b/pkgs/tools/archivers/dar/default.nix
+@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
--  version = "2.0.1";
-+  version = "2.0.2";
-   name = "graylog-${version}";
+   enableParallelBuilding = true;
  
-   src = fetchurl {
-     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
--    sha256 = "0i9nng361qnnws7jnk5m91nj5ifg4h78yayahsfjn37665rsrdga";
-+    sha256 = "08w8s33cfk7bi6g8wshqchhl0ayld647wvg4xngclc22d7l94rrm";
-   };
- 
-   dontBuild = true;
++  hardeningDisable = [ "format" ];
++
+   meta = {
+     homepage = http://dar.linux.free.fr/;
+     description = "Disk ARchiver, allows backing up files into indexed archives";
