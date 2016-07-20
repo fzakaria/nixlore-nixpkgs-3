@@ -1,32 +1,36 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Tristan Helmich" <tristan.helmich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] bittornado: remove from all-packages.nix
-Date: Wed, 20 Jul 2016 18:54:53 +0000
-Message-ID: <17128.patch.2fa67790de11@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] unifi: 4.8.15 -> 5.0.6
+Date: Wed, 20 Jul 2016 18:54:54 +0000
+Message-ID: <17128.patch.634696f83833@nixpkgs.nixlore.dev>
 In-Reply-To: <17128@nixpkgs.nixlore.dev>
 References: <17128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/2fa67790de112cbc15c5a3fe63b7f8398874e20e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/634696f838336a5eb61d86164eeaca94dc2ef31b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See 63b73234029df4e31d9a4c0788ce59847422e0eb.
 ---
- pkgs/top-level/all-packages.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/servers/unifi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 82b2f8473a1d..b3e29fb13899 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -936,8 +936,6 @@ in
-       UnicodeCollate UnicodeLineBreak URI XMLLibXMLSimple XMLLibXSLT XMLWriter;
+diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
+index 77acbc4b0ef1..2db79530e67e 100644
+--- a/pkgs/servers/unifi/default.nix
++++ b/pkgs/servers/unifi/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "unifi-controller-${version}";
+-  version = "4.8.15";
++  version = "5.0.6";
+ 
+   src = fetchurl {
+     url = "https://dl.ubnt.com/unifi/${version}/UniFi.unix.zip";
+-    sha256 = "1p77l2186mw32l59inyd79rpachcs634z891k1vqcwn9gm7a39r2";
++    sha256 = "0splrxgh1ppxnf4nynawbn8mwywqsvaib7m60wgnz4inpxhp3pp8";
    };
  
--  bittornado = callPackage ../tools/networking/p2p/bit-tornado { };
--
-   blueman = callPackage ../tools/bluetooth/blueman {
-     inherit (gnome3) dconf gsettings_desktop_schemas;
-     withPulseAudio = config.pulseaudio or true;
+   buildInputs = [ unzip ];
