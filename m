@@ -1,44 +1,42 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] sslscan: 1.11.0 -> 1.11.5
-Date: Wed, 20 Jul 2016 18:54:44 +0000
-Message-ID: <17128.patch.0be119223dc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] uhd: 3.9.3 -> 3.9.4
+Date: Wed, 20 Jul 2016 18:54:45 +0000
+Message-ID: <17128.patch.ee7fcb3efca7@nixpkgs.nixlore.dev>
 In-Reply-To: <17128@nixpkgs.nixlore.dev>
 References: <17128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/0be119223dc40a6dc0aaafd7a04797126ee4056e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/ee7fcb3efca7bcb482fed43452bbc155f440262c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/sslscan/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/tools/misc/uhd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/sslscan/default.nix b/pkgs/tools/security/sslscan/default.nix
-index dd124c4efe6d..50cc380b970e 100644
---- a/pkgs/tools/security/sslscan/default.nix
-+++ b/pkgs/tools/security/sslscan/default.nix
-@@ -2,18 +2,17 @@
+diff --git a/pkgs/development/tools/misc/uhd/default.nix b/pkgs/development/tools/misc/uhd/default.nix
+index 9c0d81cf0043..923a222a4334 100644
+--- a/pkgs/development/tools/misc/uhd/default.nix
++++ b/pkgs/development/tools/misc/uhd/default.nix
+@@ -9,7 +9,7 @@
  
  stdenv.mkDerivation rec {
-   name = "sslscan-${version}";
--  version = "1.11.0";
-+  version = "1.11.5";
+   name = "uhd-${version}";
+-  version = "3.9.3";
++  version = "3.9.4";
  
-   src = fetchurl {
-     url = "https://github.com/rbsec/sslscan/archive/${version}-rbsec.tar.gz";
--    sha256 = "19d6vpcihfqs35hni4vigcpqabbnd3sndr5wyvfsladgp40vz3b9";
-+    sha256 = "0mcg8hyx1r9sq716bw1r554fcsf512khgcms2ixxb1c31ng6lhq6";
+   # UHD seems to use three different version number styles: x.y.z, xxx_yyy_zzz
+   # and xxx.yyy.zzz. Hrmpf...
+@@ -17,8 +17,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "EttusResearch";
+     repo = "uhd";
+-    rev = "release_003_009_003";
+-    sha256 = "0nbm8nrjd0l8jj1wq0kkgd8pifzysdyc7pvraq16m0dc01mr638h";
++    rev = "release_003_009_004";
++    sha256 = "0q0sv0kff4m5cx4lmk1id6l61kky65lclzylm9hj1m9y3i31xly6";
    };
  
-   buildInputs = [ openssl ];
- 
-   installFlags = [
--    "BINPATH=$(out)/bin"
--    "MANPATH=$(out)/share/man"
-+    "PREFIX=$(out)"
-   ];
- 
-   meta = with stdenv.lib; {
+   enableParallelBuilding = true;
