@@ -1,23 +1,28 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig: 0.10.0 -> 0.11.0
-Date: Wed, 20 Jul 2016 16:25:28 +0000
-Message-ID: <17124.c234002668@nixpkgs.nixlore.dev>
-In-Reply-To: <17124@nixpkgs.nixlore.dev>
-References: <17124@nixpkgs.nixlore.dev>
+Subject: Unfree software is unintuitively hidden for new users
+Date: Wed, 20 Jul 2016 17:50:18 +0000
+Message-ID: <17126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17124#issuecomment-234002668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17126
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You possibly could. Do another fetchurl and in preBuild maybe or preConfigure `cp` it to where sysdig is expecting it to live.
+## Issue description
+
+New users try to install unfree software, search for it with `nix-env -qaP`, and find it missing. Some more enterprising users search nixpkgs on GitHub and find it is _definitely there_ but don't know how to find it.
+
+Example chat where this happened: https://botbot.me/freenode/nixos/2016-07-20/?msg=69976623&page=9
+
+Perhaps a way to improve this would be show the unfree software in the list, but with a note about it being unfree.
+### Steps to reproduce
+1. Be a new user who is evaluating NixOS/Nixpkgs
+2. Try to install hipchat
+3. Find it isn't in nix-env's list
+4. Confirm it is in nixpkgs via GitHub
+5. ??? until they find `{ allowUnfree = true; }` or ask in IRC
 
 ---
-
-Review status: all files reviewed at latest revision, 1 unresolved discussion, some commit checks broke.
-
----
-
-_Comments from [Reviewable](https://reviewable.io:443/reviews/nixos/nixpkgs/17124#-:-KN86p4PoB8AUx8x2TJx:-1051218068)_
+GitHub: https://github.com/NixOS/nixpkgs/issues/17126
