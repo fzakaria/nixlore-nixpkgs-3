@@ -1,73 +1,77 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] graphicsmagick137: remove, not referenced anymore
-Date: Wed, 20 Jul 2016 18:54:15 +0000
-Message-ID: <17128.patch.ab362c30199c@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] graphicsmagick: 1.3.21 -> 1.3.22, disable popen (security)
+Date: Wed, 20 Jul 2016 18:54:16 +0000
+Message-ID: <17128.patch.64b3e6ec9f56@nixpkgs.nixlore.dev>
 In-Reply-To: <17128@nixpkgs.nixlore.dev>
 References: <17128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/ab362c30199cd0cf4589bf32d6c046ab1fda85f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/64b3e6ec9f56fb1d7d847864475ccdc6a26f702d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+http://permalink.gmane.org/gmane.comp.security.oss.general/19669
 ---
- .../graphics/graphicsmagick/1.3.7.nix         | 32 -------------------
- pkgs/top-level/all-packages.nix               |  4 ---
- 2 files changed, 36 deletions(-)
- delete mode 100644 pkgs/applications/graphics/graphicsmagick/1.3.7.nix
+ .../graphics/graphicsmagick/default.nix          | 16 +++++++++++-----
+ .../graphics/graphicsmagick/disable-popen.patch  | 12 ++++++++++++
+ 2 files changed, 23 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/applications/graphics/graphicsmagick/disable-popen.patch
 
-diff --git a/pkgs/applications/graphics/graphicsmagick/1.3.7.nix b/pkgs/applications/graphics/graphicsmagick/1.3.7.nix
-deleted file mode 100644
-index 8b780647dfae..000000000000
---- a/pkgs/applications/graphics/graphicsmagick/1.3.7.nix
-+++ /dev/null
-@@ -1,32 +0,0 @@
--{stdenv, fetchurl, bzip2, freetype, graphviz, ghostscript
--, libjpeg, libpng, libtiff, libxml2, zlib, libtool
--, libX11}:
--
--let version = "1.3.7"; in
--
--stdenv.mkDerivation {
--  name = "graphicsmagick-${version}";
--
--  src = fetchurl {
--    url = "mirror://sourceforge/graphicsmagick/GraphicsMagick-${version}.tar.gz";
--    sha256 = "0bwyqqvajz0hi34gfbjvm9f78icxk3fb442mvn8q2rapmvfpfkgf";
--  };
--
--  configureFlags = "--enable-shared";
--
--  buildInputs =
--    [ libpng bzip2 freetype ghostscript graphviz libjpeg libtiff libX11 libxml2
--      zlib libtool
--    ];
--
--  postInstall = ''
--    sed -i 's/-ltiff.*'\'/\'/ $out/bin/*
--  '';
--
--  meta = {
--    homepage = http://www.graphicsmagick.org;
--    description = "Swiss army knife of image processing";
--    license = stdenv.lib.licenses.mit;
--    platforms = stdenv.lib.platforms.all;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ea62a291a903..83c49532ba5b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12828,10 +12828,6 @@ in
-   graphicsmagick = callPackage ../applications/graphics/graphicsmagick { };
-   graphicsmagick_q16 = callPackage ../applications/graphics/graphicsmagick { quantumdepth = 16; };
+diff --git a/pkgs/applications/graphics/graphicsmagick/default.nix b/pkgs/applications/graphics/graphicsmagick/default.nix
+index 95cfcaef01a2..63b88ee4fb94 100644
+--- a/pkgs/applications/graphics/graphicsmagick/default.nix
++++ b/pkgs/applications/graphics/graphicsmagick/default.nix
+@@ -1,22 +1,28 @@
+ {stdenv, fetchurl, bzip2, freetype, graphviz, ghostscript
+ , libjpeg, libpng, libtiff, libxml2, zlib, libtool, xz
+-, libX11, quantumdepth ? 8}:
++, libX11, libwebp, quantumdepth ? 8}:
  
--  graphicsmagick137 = callPackage ../applications/graphics/graphicsmagick/1.3.7.nix {
--    libpng = libpng12;
--  };
--
-   gtkpod = callPackage ../applications/audio/gtkpod {
-     gnome = gnome3;
-     inherit (gnome) libglade;
+-let version = "1.3.21"; in
++let version = "1.3.23"; in
+ 
+ stdenv.mkDerivation {
+   name = "graphicsmagick-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/graphicsmagick/GraphicsMagick-${version}.tar.xz";
+-    sha256 = "07rwpxy62r9m4r2cg6yll2nr698mxyvbji8vgsivcxhpk56k0ich";
++    sha256 = "03g6l2h8cmf231y1vma0z7x85070jm1ysgs9ppqcd3jj56jka9gx";
+   };
+ 
+-  configureFlags = "--enable-shared --with-quantum-depth=" + toString quantumdepth;
++  patches = [ ./disable-popen.patch ];
++
++  configureFlags = [
++    "--enable-shared"
++    "--with-quantum-depth=${toString quantumdepth}"
++    "--with-gslib=yes"
++  ];
+ 
+   buildInputs =
+     [ bzip2 freetype ghostscript graphviz libjpeg libpng libtiff libX11 libxml2
+-      zlib libtool
++      zlib libtool libwebp
+     ];
+ 
+   nativeBuildInputs = [ xz ];
+diff --git a/pkgs/applications/graphics/graphicsmagick/disable-popen.patch b/pkgs/applications/graphics/graphicsmagick/disable-popen.patch
+new file mode 100644
+index 000000000000..2cdb1f7e90f7
+--- /dev/null
++++ b/pkgs/applications/graphics/graphicsmagick/disable-popen.patch
+@@ -0,0 +1,12 @@
++http://permalink.gmane.org/gmane.comp.security.oss.general/19669
++
++--- a/magick/blob.c Sat Nov 07 14:49:16 2015 -0600
+++++ b/magick/blob.c Sun May 29 14:12:57 2016 -0500
++@@ -68,6 +68,7 @@
++ */
++ #define DefaultBlobQuantum  65541
++ 
+++#undef HAVE_POPEN
++ 
++ /*
++   Enum declarations.
