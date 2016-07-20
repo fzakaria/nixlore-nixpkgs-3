@@ -1,95 +1,83 @@
 From: "Tristan Helmich" <tristan.helmich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] sonarr: init at 2.0.0.4146
-Date: Wed, 20 Jul 2016 18:54:56 +0000
-Message-ID: <17128.patch.73009b25e269@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] sonarr service: initial service
+Date: Wed, 20 Jul 2016 18:54:57 +0000
+Message-ID: <17128.patch.20fe77a6d2d8@nixpkgs.nixlore.dev>
 In-Reply-To: <17128@nixpkgs.nixlore.dev>
 References: <17128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/73009b25e26998a015915effcf45fc8e4208bf29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/20fe77a6d2d82386acdeec3564073df28c213306
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sonarr/SQLite.dll.config.patch |  9 +++++
- pkgs/servers/sonarr/default.nix             | 39 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 3 files changed, 50 insertions(+)
- create mode 100644 pkgs/servers/sonarr/SQLite.dll.config.patch
- create mode 100644 pkgs/servers/sonarr/default.nix
+ nixos/modules/module-list.nix          |  1 +
+ nixos/modules/services/misc/sonarr.nix | 45 ++++++++++++++++++++++++++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 nixos/modules/services/misc/sonarr.nix
 
-diff --git a/pkgs/servers/sonarr/SQLite.dll.config.patch b/pkgs/servers/sonarr/SQLite.dll.config.patch
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 0c80ab5d0a93..453ca08eaec0 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -254,6 +254,7 @@
+   ./services/misc/ripple-data-api.nix
+   ./services/misc/rogue.nix
+   ./services/misc/siproxd.nix
++  ./services/misc/sonarr.nix
+   ./services/misc/spice-vdagentd.nix
+   ./services/misc/subsonic.nix
+   ./services/misc/sundtek.nix
+diff --git a/nixos/modules/services/misc/sonarr.nix b/nixos/modules/services/misc/sonarr.nix
 new file mode 100644
-index 000000000000..fc94c1e62654
+index 000000000000..ec1fd26c3c77
 --- /dev/null
-+++ b/pkgs/servers/sonarr/SQLite.dll.config.patch
-@@ -0,0 +1,9 @@
-+diff --git a/System.Data.SQLite.dll.config b/System.Data.SQLite.dll.config
-+new file mode 100644
-+index 0000000..fb8d8db
-+--- /dev/null
-++++ b/System.Data.SQLite.dll.config
-+@@ -0,0 +1,3 @@
-++<configuration>
-++  <dllmap dll="sqlite3" target="libsqlite3.so" os="linux"/>
-++</configuration>
-diff --git a/pkgs/servers/sonarr/default.nix b/pkgs/servers/sonarr/default.nix
-new file mode 100644
-index 000000000000..aad2e5db4260
---- /dev/null
-+++ b/pkgs/servers/sonarr/default.nix
-@@ -0,0 +1,39 @@
-+{ stdenv, fetchurl, mono, libmediainfo, sqlite, ... }:
++++ b/nixos/modules/services/misc/sonarr.nix
+@@ -0,0 +1,45 @@
++{ config, pkgs, lib, mono, ... }:
 +
-+stdenv.mkDerivation rec {
-+  name = "sonarr-${version}";
-+  version = "2.0.0.4146";
++with lib;
 +
-+  src = fetchurl {
-+    url = "http://download.sonarr.tv/v2/master/mono/NzbDrone.master.${version}.mono.tar.gz";
-+    sha256 = "0hw6yzb8l549mzjq7hnnv12rl13hslaxhqy6hny6ky55rh3fj27y";
++let
++  cfg = config.services.sonarr;
++in
++{
++  options = {
++    services.sonarr = {
++      enable = mkEnableOption "Sonarr";
++    };
 +  };
 +
-+  propagatedBuildInputs = [
-+    mono
-+    libmediainfo
-+    sqlite
-+  ];
++  config = mkIf cfg.enable {
++    systemd.services.sonarr = {
++      description = "Sonarr";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      preStart = ''
++        test -d /var/lib/sonarr/ || {
++          echo "Creating sonarr data directory in /var/lib/sonarr/"
++          mkdir -p /var/lib/sonarr/
++        }
++        chown -R sonarr /var/lib/sonarr/
++        chmod 0700 /var/lib/sonarr/
++      '';
 +
-+  patches = [
-+    ./SQLite.dll.config.patch
-+  ];
++      serviceConfig = {
++        Type = "simple";
++        User = "sonarr";
++        Group = "nogroup";
++        PermissionsStartOnly = "true";
++        ExecStart = "${pkgs.mono}/bin/mono ${pkgs.sonarr}/bin/NzbDrone.exe";
++        Restart = "on-failure";
++      };
++    };
 +
-+  postPatch = ''
-+    substituteInPlace System.Data.SQLite.dll.config --replace libsqlite3.so ${sqlite.out}/lib/libsqlite3.so
-+    substituteInPlace NzbDrone.Core.dll.config --replace libmediainfo.so ${libmediainfo}/lib/libmediainfo.so
-+  '';
++    users.extraUsers.sonarr = {
++      name = "sonarr";
++      home = "/var/lib/sonarr";
++    };
 +
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp -r * $out/bin
-+  '';
-+
-+  meta = {
-+    description = "Sonarr - Smart PVR for newsgroup and bittorrent users";
-+    homepage = https://sonarr.tv/;
-+    license = stdenv.lib.licenses.gpl3;
-+    maintainers = [ stdenv.lib.maintainers.fadenb ];
-+    platforms = stdenv.lib.platforms.all;
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b3e29fb13899..6a83ec0bc573 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3347,6 +3347,8 @@ in
- 
-   solvespace = callPackage ../applications/graphics/solvespace { };
- 
-+  sonarr = callPackage ../servers/sonarr { };
-+
-   sonata = callPackage ../applications/audio/sonata {
-     inherit (python3Packages) buildPythonApplication python isPy3k dbus pygobject3 mpd2;
-   };
