@@ -1,52 +1,92 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] nixos-install: fix SSL certificate error
-Date: Wed, 20 Jul 2016 18:53:38 +0000
-Message-ID: <17128.patch.7b5d1b0f83a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] runc: init at baf6536d
+Date: Wed, 20 Jul 2016 18:53:39 +0000
+Message-ID: <17128.patch.af6ef4f84fa2@nixpkgs.nixlore.dev>
 In-Reply-To: <17128@nixpkgs.nixlore.dev>
 References: <17128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/7b5d1b0f83a24dce8135b3098785eca5a9f79726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/af6ef4f84fa2f4fdbe7a0192c393b3b54203e9f0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/installer/tools/nixos-install.sh | 10 ++++------
- nixos/modules/installer/tools/tools.nix        |  1 +
- 2 files changed, 5 insertions(+), 6 deletions(-)
+ .../virtualization/runc/default.nix           | 51 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/applications/virtualization/runc/default.nix
 
-diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-index c23d7e5b509d..7962be137875 100644
---- a/nixos/modules/installer/tools/nixos-install.sh
-+++ b/nixos/modules/installer/tools/nixos-install.sh
-@@ -91,12 +91,10 @@ ln -s /run $mountPoint/var/run
- rm -f $mountPoint/etc/{resolv.conf,hosts}
- cp -Lf /etc/resolv.conf /etc/hosts $mountPoint/etc/
+diff --git a/pkgs/applications/virtualization/runc/default.nix b/pkgs/applications/virtualization/runc/default.nix
+new file mode 100644
+index 000000000000..4a0c55ff758d
+--- /dev/null
++++ b/pkgs/applications/virtualization/runc/default.nix
+@@ -0,0 +1,51 @@
++{ stdenv, fetchFromGitHub, md2man
++, go, libapparmor, apparmor-parser, libseccomp }:
++
++with stdenv.lib;
++
++stdenv.mkDerivation rec {
++  name = "runc-${rev}";
++  rev = "baf6536d";
++
++  src = fetchFromGitHub {
++    owner = "opencontainers";
++    repo = "runc";
++    rev = "${rev}";
++    sha256 = "09fm7f1k4lvx8v3crqb0cli1x2brlz8ka7f7qa8d2sb6ln58h7w7";
++  };
++  outputs = [ "out" "man" ];
++  buildInputs = [ md2man go libseccomp libapparmor apparmor-parser ];
++
++  makeFlags = ''BUILDTAGS+=seccomp BUILDTAGS+=apparmor'';
++
++  preBuild = ''
++    patchShebangs .
++    substituteInPlace libcontainer/apparmor/apparmor.go \
++      --replace /sbin/apparmor_parser ${apparmor-parser}/bin/apparmor_parser
++  '';
++
++  installPhase = ''
++    install -Dm755 runc $out/bin/runc
++
++    # Include contributed man pages
++    man/md2man-all.sh -q
++    manRoot="$man/share/man"
++    mkdir -p "$manRoot"
++    for manDir in man/man?; do
++      manBase="$(basename "$manDir")" # "man1"
++      for manFile in "$manDir"/*; do
++        manName="$(basename "$manFile")" # "docker-build.1"
++        mkdir -p "$manRoot/$manBase"
++        gzip -c "$manFile" > "$manRoot/$manBase/$manName.gz"
++      done
++    done
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://runc.io/;
++    description = "A CLI tool for spawning and running containers according to the OCI specification";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ offline ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7fda55102d7f..88477dee37ea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13916,6 +13916,10 @@ in
  
--if [ -e "$SSL_CERT_FILE" ]; then
--    cp -Lf "$SSL_CERT_FILE" "$mountPoint/tmp/ca-cert.crt"
--    export SSL_CERT_FILE=/tmp/ca-cert.crt
--    # For Nix 1.7
--    export CURL_CA_BUNDLE=/tmp/ca-cert.crt
--fi
-+cp -Lf "@cacert@" "$mountPoint/tmp/ca-cert.crt"
-+export SSL_CERT_FILE=/tmp/ca-cert.crt
-+# For Nix 1.7
-+export CURL_CA_BUNDLE=/tmp/ca-cert.crt
+   rubyripper = callPackage ../applications/audio/rubyripper {};
  
- if [ -n "$runChroot" ]; then
-     if ! [ -L $mountPoint/nix/var/nix/profiles/system ]; then
-diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-index b8fd9deaf1e4..d8622b510522 100644
---- a/nixos/modules/installer/tools/tools.nix
-+++ b/nixos/modules/installer/tools/tools.nix
-@@ -23,6 +23,7 @@ let
++  runc = callPackage ../applications/virtualization/runc {
++    md2man = goPackages.go-md2man;
++  };
++
+   rxvt = callPackage ../applications/misc/rxvt { };
  
-     inherit (pkgs) perl pathsFromGraph;
-     nix = config.nix.package.out;
-+    cacert = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
- 
-     nixClosure = pkgs.runCommand "closure"
-       { exportReferencesGraph = ["refs" config.nix.package.out]; }
+   # urxvt
