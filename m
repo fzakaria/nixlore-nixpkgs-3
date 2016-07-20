@@ -1,92 +1,78 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] runc: init at baf6536d
-Date: Wed, 20 Jul 2016 18:53:39 +0000
-Message-ID: <17128.patch.af6ef4f84fa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] containerd: init ad 0.2.1
+Date: Wed, 20 Jul 2016 18:53:40 +0000
+Message-ID: <17128.patch.bd090c9236ec@nixpkgs.nixlore.dev>
 In-Reply-To: <17128@nixpkgs.nixlore.dev>
 References: <17128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/af6ef4f84fa2f4fdbe7a0192c393b3b54203e9f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/bd090c9236ec1f71e42d8707cdddb90b83391904
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/runc/default.nix           | 51 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/applications/virtualization/runc/default.nix
+ .../virtualization/containerd/default.nix     | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/applications/virtualization/containerd/default.nix
 
-diff --git a/pkgs/applications/virtualization/runc/default.nix b/pkgs/applications/virtualization/runc/default.nix
+diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
 new file mode 100644
-index 000000000000..4a0c55ff758d
+index 000000000000..a08ad4cc6939
 --- /dev/null
-+++ b/pkgs/applications/virtualization/runc/default.nix
-@@ -0,0 +1,51 @@
-+{ stdenv, fetchFromGitHub, md2man
++++ b/pkgs/applications/virtualization/containerd/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv, fetchFromGitHub
 +, go, libapparmor, apparmor-parser, libseccomp }:
 +
 +with stdenv.lib;
 +
 +stdenv.mkDerivation rec {
-+  name = "runc-${rev}";
-+  rev = "baf6536d";
++  name = "containerd-${version}";
++  version = "0.2.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "opencontainers";
-+    repo = "runc";
-+    rev = "${rev}";
-+    sha256 = "09fm7f1k4lvx8v3crqb0cli1x2brlz8ka7f7qa8d2sb6ln58h7w7";
++    owner = "docker";
++    repo = "containerd";
++    rev = "v${version}";
++    sha256 = "07axhrvy45zwnsrvr2618227bzrnqdcjdl7j0mnrhvlryypiic0l";
 +  };
-+  outputs = [ "out" "man" ];
-+  buildInputs = [ md2man go libseccomp libapparmor apparmor-parser ];
++
++  buildInputs = [ go libapparmor libseccomp ];
 +
 +  makeFlags = ''BUILDTAGS+=seccomp BUILDTAGS+=apparmor'';
 +
 +  preBuild = ''
-+    patchShebangs .
-+    substituteInPlace libcontainer/apparmor/apparmor.go \
-+      --replace /sbin/apparmor_parser ${apparmor-parser}/bin/apparmor_parser
++    ln -s $(pwd) vendor/src/github.com/docker/containerd
++    substituteInPlace vendor/src/github.com/opencontainers/runc/libcontainer/apparmor/apparmor.go \
++        --replace /sbin/apparmor_parser ${apparmor-parser}/bin/apparmor_parser
 +  '';
 +
 +  installPhase = ''
-+    install -Dm755 runc $out/bin/runc
-+
-+    # Include contributed man pages
-+    man/md2man-all.sh -q
-+    manRoot="$man/share/man"
-+    mkdir -p "$manRoot"
-+    for manDir in man/man?; do
-+      manBase="$(basename "$manDir")" # "man1"
-+      for manFile in "$manDir"/*; do
-+        manName="$(basename "$manFile")" # "docker-build.1"
-+        mkdir -p "$manRoot/$manBase"
-+        gzip -c "$manFile" > "$manRoot/$manBase/$manName.gz"
-+      done
-+    done
++    mkdir -p $out/bin
++    cp bin/* $out/bin
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://runc.io/;
-+    description = "A CLI tool for spawning and running containers according to the OCI specification";
++    homepage = https://containerd.tools/;
++    description = "A daemon to control runC";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ offline ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7fda55102d7f..88477dee37ea 100644
+index 88477dee37ea..863dab748e33 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13916,6 +13916,10 @@ in
+@@ -12065,6 +12065,8 @@ in
+   conkeror-unwrapped = callPackage ../applications/networking/browsers/conkeror { };
+   conkeror = self.wrapFirefox conkeror-unwrapped { };
  
-   rubyripper = callPackage ../applications/audio/rubyripper {};
- 
-+  runc = callPackage ../applications/virtualization/runc {
-+    md2man = goPackages.go-md2man;
-+  };
++  containerd = callPackage ../applications/virtualization/containerd { };
 +
-   rxvt = callPackage ../applications/misc/rxvt { };
- 
-   # urxvt
+   csdp = callPackage ../applications/science/math/csdp {
+     liblapack = liblapackWithoutAtlas;
+   };
