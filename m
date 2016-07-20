@@ -1,31 +1,37 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "David Tulig" <david.tulig@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] openvpn: Fix build for systemd 230
-Date: Wed, 20 Jul 2016 18:54:00 +0000
-Message-ID: <17128.patch.c1acf0c901af@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] syncthing: 0.12.23 -> 0.12.25
+Date: Wed, 20 Jul 2016 18:54:01 +0000
+Message-ID: <17128.patch.3689bf3baa88@nixpkgs.nixlore.dev>
 In-Reply-To: <17128@nixpkgs.nixlore.dev>
 References: <17128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/c1acf0c901afbd23e1d72c0354f55d38d3021b07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/3689bf3baa8844eeb8f667917d1e943fed480c67
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fixes #15633
 ---
- pkgs/tools/networking/openvpn/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/top-level/go-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/openvpn/default.nix b/pkgs/tools/networking/openvpn/default.nix
-index cb66df416ae9..7aff46f60dbe 100644
---- a/pkgs/tools/networking/openvpn/default.nix
-+++ b/pkgs/tools/networking/openvpn/default.nix
-@@ -36,8 +36,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
+index 9e1851034c77..38ef5e258af0 100644
+--- a/pkgs/top-level/go-packages.nix
++++ b/pkgs/top-level/go-packages.nix
+@@ -3723,11 +3723,11 @@ let
+   };
  
-   enableParallelBuilding = true;
- 
--  NIX_LDFLAGS = optionalString stdenv.isLinux "-lsystemd-daemon"; # hacky
--
-   meta = {
-     description = "A robust and highly flexible tunneling application";
-     homepage = http://openvpn.net/;
+   syncthing = buildFromGitHub rec {
+-    version = "0.12.23";
++    version = "0.12.25";
+     rev = "v${version}";
+     owner = "syncthing";
+     repo = "syncthing";
+-    sha256 = "0v8343k670ncjfd25hzhyfi87cz46k57rmv6pf30v7iclfhpmy1s";
++    sha256 = "108w7gvm3nbbsgp3h5p84fj4ba0siaz932i7yyryly486gzvpm43";
+     buildFlags = [ "-tags noupgrade,release" ];
+     disabled = isGo14;
+     buildInputs = [
