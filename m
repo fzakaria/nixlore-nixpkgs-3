@@ -1,17 +1,17 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackage.ppx_blob: init at 0.2
-Date: Wed, 20 Jul 2016 21:55:19 +0000
-Message-ID: <17129.c234095938@nixpkgs.nixlore.dev>
-In-Reply-To: <17129@nixpkgs.nixlore.dev>
-References: <17129@nixpkgs.nixlore.dev>
+Subject: Re: Issue stats badges on readme.md don't load anymore
+Date: Wed, 20 Jul 2016 21:55:40 +0000
+Message-ID: <17114.c234096022@nixpkgs.nixlore.dev>
+In-Reply-To: <17114@nixpkgs.nixlore.dev>
+References: <17114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17129#issuecomment-234095938
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17114#issuecomment-234096022
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, the failure is because `ppx_tools` doesn't exist with ocaml `4.01` (because the `ppx` feature only exists in ocaml `4.02` or newer), so `ppx_tools` evaluates to nothing.
+I don't know how useful these kind of badges are.. We have a lot of issues and pull requests that are left open for long periods of time. Some issues are addressed quickly but take a long time to resolve.
 
-I guess I'll just add a `versionAtLeast` check to `ppx_blob`, like it was done for `ppx_tools`.
+What would be really cool is if someone could make some badges that incorporate information from Hydra regarding the last evaluation.
