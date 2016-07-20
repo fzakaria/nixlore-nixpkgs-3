@@ -1,39 +1,38 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] whois: 5.2.11 -> 5.2.12
-Date: Wed, 20 Jul 2016 18:54:41 +0000
-Message-ID: <17128.patch.ac60948169d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] screen-message: 0.23 -> 0.24
+Date: Wed, 20 Jul 2016 18:54:42 +0000
+Message-ID: <17128.patch.37eef27534f4@nixpkgs.nixlore.dev>
 In-Reply-To: <17128@nixpkgs.nixlore.dev>
 References: <17128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/ac60948169d2dd7dbb4c59278eeda87537485a93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/37eef27534f43620242acc27bdfdecd486f31a86
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/whois/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/X11/screen-message/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/whois/default.nix b/pkgs/tools/networking/whois/default.nix
-index cf755b354917..f7c94c1e72b6 100644
---- a/pkgs/tools/networking/whois/default.nix
-+++ b/pkgs/tools/networking/whois/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, perl, gettext }:
+diff --git a/pkgs/tools/X11/screen-message/default.nix b/pkgs/tools/X11/screen-message/default.nix
+index 87487442ada9..507fba90cc0e 100644
+--- a/pkgs/tools/X11/screen-message/default.nix
++++ b/pkgs/tools/X11/screen-message/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchgit, autoreconfHook, pkgconfig, gtk3 }:
  
- stdenv.mkDerivation rec {
--  version = "5.2.11";
-+  version = "5.2.12";
-   name = "whois-${version}";
+ stdenv.mkDerivation {
+-  name = "screen-message-0.23";
++  name = "screen-message-0.24";
  
-   src = fetchFromGitHub {
-     owner = "rfc1036";
-     repo = "whois";
-     rev = "v${version}";
--    sha256 = "0yjzssy1nfj314hqbhfjljpb74c5aqvx5pbpsba5qsx7rrwy7n4z";
-+    sha256 = "1cis7zwh0r1hqbl2wa3i2x1446nrhfqfd52b2lknfml64l08rnk5";
+   srcs = fetchgit {
+     url = "git://git.nomeata.de/darcs-mirror-screen-message.debian.git";
+-    rev = "refs/tags/0_23-1";
+-    sha256 = "fddddd28703676b2908af71cca7225e6c7bdb15b2fdfd67679cac129028a431c";
++    rev = "refs/tags/0_24-1";
++    sha256 = "fddddd28703677b2908af71cca7225e6c7bdb15b2fdfd67679cac129028a431c";
    };
  
-   buildInputs = [ perl gettext ];
+   buildInputs = [ autoreconfHook pkgconfig gtk3 ];
