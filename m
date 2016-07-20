@@ -1,39 +1,38 @@
-From: "Mayeu - Cast" <Mayeu@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] torbrowser: 5.5.5 -> 6.0
-Date: Wed, 20 Jul 2016 18:54:23 +0000
-Message-ID: <17128.patch.da4aacefa41d@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] libseccomp: 2.3.0 -> 2.3.1
+Date: Wed, 20 Jul 2016 18:54:24 +0000
+Message-ID: <17128.patch.5a377f51b8b1@nixpkgs.nixlore.dev>
 In-Reply-To: <17128@nixpkgs.nixlore.dev>
 References: <17128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/da4aacefa41d7a35d6631e21166312b165796b89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17128/commits/5a377f51b8b132a82a49ea51a2bfabe37c0265ff
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/tor/torbrowser.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libseccomp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/tor/torbrowser.nix b/pkgs/tools/security/tor/torbrowser.nix
-index c8f9c3dae970..2103f9ccad91 100644
---- a/pkgs/tools/security/tor/torbrowser.nix
-+++ b/pkgs/tools/security/tor/torbrowser.nix
-@@ -12,13 +12,13 @@ in
+diff --git a/pkgs/development/libraries/libseccomp/default.nix b/pkgs/development/libraries/libseccomp/default.nix
+index 63a60820e3fc..1023dcef472d 100644
+--- a/pkgs/development/libraries/libseccomp/default.nix
++++ b/pkgs/development/libraries/libseccomp/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, getopt }:
+ 
+-let version = "2.3.0"; in
++let version = "2.3.1"; in
  
  stdenv.mkDerivation rec {
-   name = "tor-browser-${version}";
--  version = "5.5.5";
-+  version = "6.0";
+   name = "libseccomp-${version}";
  
    src = fetchurl {
-     url = "https://archive.torproject.org/tor-package-archive/torbrowser/${version}/tor-browser-linux${if stdenv.is64bit then "64" else "32"}-${version}_en-US.tar.xz";
-     sha256 = if stdenv.is64bit then
--      "0k6v41j880fb4zdxk1v13kmizdaz5rwvi5lskdbdi68iml4p53gj" else
--      "04mqjmnxwa75yi8gmdwadkzrzikgxn08bkvr50zdm7id9fj4nkza";
-+      "09ad2x079kaw8q7xdklgkiw3j779ann1dnvbjpf7mlr5f54ijf7n" else
-+      "04pagchs4biw02b3wd86q1rxwsygsfagkippfsnhyykwhgy1r95m";
+     url = "https://github.com/seccomp/libseccomp/releases/download/v${version}/libseccomp-${version}.tar.gz";
+-    sha256 = "07chdgr87aayn6sjm94y6gisl4j6si1hr9cqhs09l9bqfnky6mnp";
++    sha256 = "0asnlkzqms520r0dra08dzcz5hh6hs7lkajfw9wij3vrd0hxsnzz";
    };
  
-   desktopItem = makeDesktopItem {
+   buildInputs = [ getopt ];
