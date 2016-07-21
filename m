@@ -1,21 +1,15 @@
-From: "j-hao" <j-hao@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tmux on build failure darwin
-Date: Thu, 21 Jul 2016 02:27:13 +0000
-Message-ID: <17092.c234139607@nixpkgs.nixlore.dev>
-In-Reply-To: <17092@nixpkgs.nixlore.dev>
-References: <17092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: Allow the user service to be enabled with systemctl
+Date: Thu, 21 Jul 2016 02:49:58 +0000
+Message-ID: <17136.merged.1469069398@nixpkgs.nixlore.dev>
+In-Reply-To: <17136@nixpkgs.nixlore.dev>
+References: <17136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17092#issuecomment-234139607
-X-GitHub-Login: j-hao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17136
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-change output order works for me:
-
-```
-outputs = [ "bin" "out" "man" ];
-```
-
-or change propagatedBuildOutputs like https://github.com/NixOS/nixpkgs/blob/3748cdc791b990ab6df6ee9f66f457f10cd5c949/pkgs/tools/system/awstats/default.nix#L18
+Merged into master as 267e362fbc41dffd0d978ab5c8d91668b5d7d8fc.
