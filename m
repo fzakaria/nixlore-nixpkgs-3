@@ -1,35 +1,33 @@
-From: "Christian Gram Kalhauge" <christian@kalhauge.dk>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Make the implementation clean
-Date: Thu, 21 Jul 2016 10:02:37 +0000
-Message-ID: <17145.patch.1a088053586c@nixpkgs.nixlore.dev>
-In-Reply-To: <17145@nixpkgs.nixlore.dev>
-References: <17145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] man-pages: 4.06 -> 4.07
+Date: Thu, 21 Jul 2016 10:08:33 +0000
+Message-ID: <17146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17145/commits/1a088053586cc41c54144175769427ac787fef0f
-X-GitHub-Login: kalhauge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17146
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/generic-builder.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 48467acbca66..5eb4e1fac83a 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -192,9 +192,9 @@ stdenv.mkDerivation ({
-         configureFlags+=" --extra-include-dirs=$p/include"
-       fi
-       if [ -d "$p/lib" ]; then
--        configureFlags+=" --extra-lib-dirs=$p/lib"${
--          stdenv.lib.optionalString stdenv.isDarwin
--            "; export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:$p/lib;"
-+        configureFlags+=" --extra-lib-dirs=$p/lib"
-+        ${ stdenv.lib.optionalString stdenv.isDarwin
-+            "export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:$p/lib"
-         }
-       fi
-     done
+Update man-pages to the last version
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17146
+base-commit: a78ecb0d3318d247dd27ae41cd4bd8a904fd61c8
