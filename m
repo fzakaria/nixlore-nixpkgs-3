@@ -1,15 +1,15 @@
-From: "michelk" <michelk@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] saga: 2.2.2 -> 2.3.1
-Date: Thu, 21 Jul 2016 06:37:04 +0000
-Message-ID: <17139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saga: 2.2.2 -> 2.3.1
+Date: Thu, 21 Jul 2016 06:37:05 +0000
+Message-ID: <17139.c234169360@nixpkgs.nixlore.dev>
+In-Reply-To: <17139@nixpkgs.nixlore.dev>
+References: <17139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17139
-X-GitHub-Login: michelk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17139#issuecomment-234169360
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17139
-base-commit: 212dd434ec8cc33aac19f298c208ae5715155032
+@michelk, thanks for your PR! By analyzing the annotation information on this pull request, we identified @zimbatm, @domenkozar and @pSub to be potential reviewers
