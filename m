@@ -1,15 +1,34 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "r-raymond" <r-raymond@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unfree software is unintuitively hidden for new users
-Date: Thu, 21 Jul 2016 09:41:44 +0000
-Message-ID: <17126.c234206119@nixpkgs.nixlore.dev>
-In-Reply-To: <17126@nixpkgs.nixlore.dev>
-References: <17126@nixpkgs.nixlore.dev>
+Subject: rspamd's sytemd unit has invalid RuntimeDirectory setting
+Date: Thu, 21 Jul 2016 09:43:34 +0000
+Message-ID: <17144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17126#issuecomment-234206119
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17144
+X-GitHub-Login: r-raymond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The real issue is that `nix-env -qa` searches are fundamentally broken and don't find literally thousands of useful packages that we have. This phenomenon is not limited to unfree software.
+## Issue description
+
+The systemd unit for rspamd specifies
+`RuntimeDirectory = /var/lib/rspamd`
+
+However, the documentation of `RuntimeDirectory` clearly states that
+1) All runtime directories need to be in /run
+2) Only relative paths are accepted
+
+This prevents the rspamd daemon from working correctly
+### Steps to reproduce
+
+Enable
+`services.rspamd.enable = true;`
+Check the created systemd file
+## Technical details
+- System: NixOS 16.03.1093.368214c (Emu)
+- Nix version:  1.11.2
+- Nixpkgs version: 16.03.1093.368214c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/17144
