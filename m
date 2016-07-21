@@ -1,39 +1,34 @@
 From: "Christian Gram Kalhauge" <christian@kalhauge.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] Reduce computation time for non-darwin users
-Date: Thu, 21 Jul 2016 10:02:35 +0000
-Message-ID: <17145.patch.de5a2ee03476@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] Change if to optionalString
+Date: Thu, 21 Jul 2016 10:02:36 +0000
+Message-ID: <17145.patch.9bca29d4efe6@nixpkgs.nixlore.dev>
 In-Reply-To: <17145@nixpkgs.nixlore.dev>
 References: <17145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17145/commits/de5a2ee03476180fef621a35d1efbdfdd4b1bb86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17145/commits/9bca29d4efe614e12578b8dbf1d60df94b517ab6
 X-GitHub-Login: kalhauge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/haskell-modules/generic-builder.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 2bcf6ee854f6..faca3f2dff17 100644
+index faca3f2dff17..48467acbca66 100644
 --- a/pkgs/development/haskell-modules/generic-builder.nix
 +++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -192,10 +192,12 @@ stdenv.mkDerivation ({
-         configureFlags+=" --extra-include-dirs=$p/include"
+@@ -193,10 +193,8 @@ stdenv.mkDerivation ({
        fi
        if [ -d "$p/lib" ]; then
--        configureFlags+=" --extra-lib-dirs=$p/lib"
--        if [[ ${ if stdenv.isDarwin then "yes" else "no"} = "yes" ]]; then
--          export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:$p/lib;
--        fi
-+        configureFlags+=" --extra-lib-dirs=$p/lib"${
-+          if stdenv.isDarwin then
-+            "; export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:$p/lib;"
-+          else
-+            ""
-+        }
+         configureFlags+=" --extra-lib-dirs=$p/lib"${
+-          if stdenv.isDarwin then
++          stdenv.lib.optionalString stdenv.isDarwin
+             "; export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:$p/lib;"
+-          else
+-            ""
+         }
        fi
      done
-     ${ghcCommand}-pkg --${packageDbFlag}="$packageConfDir" recache
