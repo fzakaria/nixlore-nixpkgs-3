@@ -1,31 +1,31 @@
-From: "j-hao" <j-hao@users.noreply.github.com>
+From: "Jun Hao" <jun_hao@aol.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmux: reorder outputs to avoid cycle reference on OSX. fix #17092
-Date: Thu, 21 Jul 2016 04:32:06 +0000
-Message-ID: <17138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmux: remove bin output to avoid cycle reference on OSX. fix #17092
+Date: Thu, 21 Jul 2016 04:32:07 +0000
+Message-ID: <17138.patch.5535d9439415@nixpkgs.nixlore.dev>
+In-Reply-To: <17138@nixpkgs.nixlore.dev>
+References: <17138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17138/commits/5535d9439415454abe00589bd7575b61e7fbb8db
 X-GitHub-Login: j-hao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [X] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/tmux/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17138
-base-commit: 838781ce8a2dc1f62689f2840ce45812862443a5
+diff --git a/pkgs/tools/misc/tmux/default.nix b/pkgs/tools/misc/tmux/default.nix
+index feff4b56ed72..ccecd819948a 100644
+--- a/pkgs/tools/misc/tmux/default.nix
++++ b/pkgs/tools/misc/tmux/default.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   name = "tmux-${version}";
+   version = "2.2";
+ 
+-  outputs = [ "out" "bin" "man" ];
++  outputs = [ "out" "man" ];
+ 
+   src = fetchFromGitHub {
+     owner = "tmux";
