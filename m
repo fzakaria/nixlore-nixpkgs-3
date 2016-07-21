@@ -1,34 +1,37 @@
-From: "Igor Pashev" <pashev.igor@gmail.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Merge nixpkgs.config.perlPackageOverrides
-Date: Thu, 21 Jul 2016 13:23:14 +0000
-Message-ID: <17148.patch.9e13853d55a1@nixpkgs.nixlore.dev>
-In-Reply-To: <17148@nixpkgs.nixlore.dev>
-References: <17148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weighttp: 0.3 -> 0.4
+Date: Thu, 21 Jul 2016 13:29:47 +0000
+Message-ID: <17149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17148/commits/9e13853d55a16c06dd12b0c9df30d7ad4aee6da5
-X-GitHub-Login: ip1981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17149
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/misc/nixpkgs.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-index 5eb38c510b48..7d50b8025bdd 100644
---- a/nixos/modules/misc/nixpkgs.nix
-+++ b/nixos/modules/misc/nixpkgs.nix
-@@ -21,6 +21,11 @@ let
-       packageOverrides = pkgs:
-         optCall lhs.packageOverrides pkgs //
-         optCall (attrByPath ["packageOverrides"] ({}) rhs) pkgs;
-+    } //
-+    optionalAttrs (lhs ? perlPackageOverrides) {
-+      perlPackageOverrides = pkgs:
-+        optCall lhs.perlPackageOverrides pkgs //
-+        optCall (attrByPath ["perlPackageOverrides"] ({}) rhs) pkgs;
-     };
- 
-   configType = mkOptionType {
+Fix the sha (https://github.com/NixOS/nixpkgs/pull/17133) but use `fetchgit` so it'll be more stable.
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cgit doesn't generate stable archives, so the SHA changed when there
+was a commit earlier this year. Using fetchgit in hopes of stabilizing
+the checked out sha.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17149
+base-commit: 77a9ab33a66bf2c3430b638f0aa9757f8842115e
