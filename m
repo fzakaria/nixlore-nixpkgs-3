@@ -1,15 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "cko" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile: 2.0.11 -> 2.0.12
-Date: Thu, 21 Jul 2016 21:37:57 +0000
-Message-ID: <17159.c234392052@nixpkgs.nixlore.dev>
-In-Reply-To: <17159@nixpkgs.nixlore.dev>
-References: <17159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb: parametrize default.nix to prepare packaging of 1.0
+Date: Thu, 21 Jul 2016 21:56:10 +0000
+Message-ID: <17161.c234396400@nixpkgs.nixlore.dev>
+In-Reply-To: <17161@nixpkgs.nixlore.dev>
+References: <17161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17159#issuecomment-234392052
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17161#issuecomment-234396400
+X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [travis job](https://travis-ci.org/NixOS/nixpkgs/jobs/146480360) shows that this PR tries to build 3807 derivations. This is probably due to `gnutls` that depends on `guile`.
+I would like to add an additional package for for 1.0.0-beta3 and keep duplications as little as possible.
