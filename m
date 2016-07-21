@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "j-hao" <j-hao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskell-ghc: fix darwin issue
-Date: Thu, 21 Jul 2016 11:06:57 +0000
-Message-ID: <17145.c234223496@nixpkgs.nixlore.dev>
-In-Reply-To: <17145@nixpkgs.nixlore.dev>
-References: <17145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: reorder outputs to avoid cycle reference on OSX. fix #17092
+Date: Thu, 21 Jul 2016 11:22:42 +0000
+Message-ID: <17138.c234226396@nixpkgs.nixlore.dev>
+In-Reply-To: <17138@nixpkgs.nixlore.dev>
+References: <17138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17145#issuecomment-234223496
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17138#issuecomment-234226396
+X-GitHub-Login: j-hao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti he did include an example: `haskellPackages.z3`
+Removed bin
