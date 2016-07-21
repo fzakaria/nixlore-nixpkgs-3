@@ -1,56 +1,54 @@
 From: =?utf-8?q?Th=C3=A9ophane_Hufschmitt?= <theophane.hufschmitt@polytechnique.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] ocamlPackages.ocp-build : 0.99.16-beta -> 0.99.17-beta
-Date: Thu, 21 Jul 2016 12:22:23 +0000
-Message-ID: <17147.patch.80078966ca7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] ocamlPackages.merlin : 2.3.1 -> 2.5.0
+Date: Thu, 21 Jul 2016 12:22:24 +0000
+Message-ID: <17147.patch.7bb3a04064c6@nixpkgs.nixlore.dev>
 In-Reply-To: <17147@nixpkgs.nixlore.dev>
 References: <17147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17147/commits/80078966ca7f623efbcf712195b6f3eec267115b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17147/commits/7bb3a04064c622628876a984531aa72c3f904152
 X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+For ocaml > 4.02 only
 ---
- .../tools/ocaml/ocp-build/default.nix         | 21 ++++++++++++-------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ pkgs/development/tools/ocaml/merlin/default.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/ocp-build/default.nix b/pkgs/development/tools/ocaml/ocp-build/default.nix
-index 5ae27b476b41..503616511e5b 100644
---- a/pkgs/development/tools/ocaml/ocp-build/default.nix
-+++ b/pkgs/development/tools/ocaml/ocp-build/default.nix
-@@ -1,20 +1,25 @@
--{ stdenv, fetchFromGitHub, ocaml, findlib, ncurses }:
-+{ stdenv, fetchFromGitHub, ocaml, findlib, ncurses, buildOcaml }:
+diff --git a/pkgs/development/tools/ocaml/merlin/default.nix b/pkgs/development/tools/ocaml/merlin/default.nix
+index 9538d8e1cc21..ed441ea8c10b 100644
+--- a/pkgs/development/tools/ocaml/merlin/default.nix
++++ b/pkgs/development/tools/ocaml/merlin/default.nix
+@@ -1,9 +1,19 @@
+-{ stdenv, fetchzip, ocaml, findlib, yojson, menhir
++{ stdenv, fetchzip, ocaml, findlib, yojson, menhir, lib
+ , withEmacsMode ? false, emacs }:
+ 
+ assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "4.00";
+ 
+-let version = "2.3.1"; in
 +let
-+  version = "1.99.17-beta";
++  version = if lib.versionOlder (lib.getVersion ocaml) "4.02.0"
++  then
++    "2.3.1"
++  else
++    "2.5.0";
++  hashes = {
++    "2.3.1" = "192jamcc7rmvadlqqsjkzsl6hlgwhg9my1qc89fxh1lmd4qdsrpn";
++    "2.5.0" = "1q09mnq4qmh6vfn45qxh2v81l364iazcpjs5dyczmlhln8b25bff";
++  };
 +in
-+buildOcaml {
  
--let version = "1.99.16-beta"; in
--
--stdenv.mkDerivation {
--
--  name = "ocp-build-${version}";
-+  name = "ocp-build";
-+  inherit version;
+ stdenv.mkDerivation {
  
-   src = fetchFromGitHub {
-     owner = "OCamlPro";
-     repo = "ocp-build";
-     rev = version;
--    sha256 = "1nkd7wlf1vrc4p20bs94vbkd970q2ag23csh9a897ka65rk08gvw";
-+    sha256 = "0k1gi5v9as5l8h5illgl5prsd5z1i14y5j2k920ay1a3rv697b02";
+@@ -11,7 +21,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchzip {
+     url = "https://github.com/the-lambda-church/merlin/archive/v${version}.tar.gz";
+-    sha256 = "192jamcc7rmvadlqqsjkzsl6hlgwhg9my1qc89fxh1lmd4qdsrpn";
++    sha256 = hashes."${version}";
    };
  
--  buildInputs = [ ocaml findlib ncurses ];
-+  buildInputs = [ ocaml ];
-+  propagatedBuildInputs = [ ncurses ];
-   preInstall = "mkdir -p $out/bin";
-+  preConfigure = ''
-+  export configureFlags="$configureFlags --with-metadir=$OCAMLFIND_DESTDIR"
-+  '';
- 
-   meta = with stdenv.lib; {
-     homepage = http://www.typerex.org/ocp-build.html;
+   buildInputs = [ ocaml findlib yojson menhir ]
