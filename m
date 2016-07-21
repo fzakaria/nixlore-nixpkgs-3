@@ -1,29 +1,31 @@
-From: "kalhauge" <kalhauge@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskell-ghc: fix darwin issue
-Date: Thu, 21 Jul 2016 12:17:06 +0000
-Message-ID: <17145.c234236514@nixpkgs.nixlore.dev>
-In-Reply-To: <17145@nixpkgs.nixlore.dev>
-References: <17145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] ocamlPackages : update some packages
+Date: Thu, 21 Jul 2016 12:22:22 +0000
+Message-ID: <17147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17145#issuecomment-234236514
-X-GitHub-Login: kalhauge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17147
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti and @LnL7, The semi-colons are there to separate the commands from each other. If the OS is darwin the command will look like:
+###### Motivation for this change
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-``` bash
-configureFlags+=" --extra-lib-dirs=$p/lib"; export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:$p/lib;
-```
+---
 
-It has therefore nothing to do with configureFlags, and therefor do not violate that assumption (but maybe some other).
-
-The reason why I do this is to interfere as little with non darwin users. The result of those runs will look like this:
-
-``` bash
-configureFlags+=" --extra-lib-dirs=$p/lib"
-```
-
-Which should not change the hash of the build script, so that we do not force non darwin users to recompile all of their libraries.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17147
+base-commit: 6c7fb932334a30ab976b5f909562296b5f46eba8
