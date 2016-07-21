@@ -1,67 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libidn: 1.32 -> 1.33 (for CVEs)
-Date: Thu, 21 Jul 2016 13:36:15 +0000
-Message-ID: <17141.c234254801@nixpkgs.nixlore.dev>
-In-Reply-To: <17141@nixpkgs.nixlore.dev>
-References: <17141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ocamlPackages : update some packages
+Date: Thu, 21 Jul 2016 14:00:09 +0000
+Message-ID: <17147.c234261876@nixpkgs.nixlore.dev>
+In-Reply-To: <17147@nixpkgs.nixlore.dev>
+References: <17147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17141#issuecomment-234254801
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17147#issuecomment-234261876
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes several CVEs I think we should consider backporting to 16.03, too.
-
-> API and ABI is backwards compatible with the previous version.
-- CVE-2016-6261
-- CVE-2015-8948
-- CVE-2016-6262
-- CVE-2016-6263
-
-from Andreas Stieger on oss-security:
-```
-Hello,
-
-The GNU libidn 1.33 release was announced with the following:
-
-https://lists.gnu.org/archive/html/help-libidn/2016-07/msg00009.html
-
-> ** libidn: Fix out-of-bounds stack read in idna_to_ascii_4i.
-> See tests/tst_toascii64oob.c for regression check (and the comment in
-> it how to use it).  Reported by Hanno Böck <address@hidden>.
-
-Test:
-http://git.savannah.gnu.org/cgit/libidn.git/commit/?id=9a1a7e15d0706634971364493fbb06e77e74726c
-Fix:
-http://git.savannah.gnu.org/cgit/libidn.git/commit/?id=f20ce1128fb7f4d33297eee307dddaf0f92ac72d
-Changelog:
-http://git.savannah.gnu.org/cgit/libidn.git/commit/?id=d4c533a5d975bf49090d3cd40acd230b8f79dd32
-Follow-up memory leak fix:
-http://git.savannah.gnu.org/cgit/libidn.git/commit/?id=11abd0e02c16f9e0b6944aea4ef0f2df44b42dd4
-
-> ** idn: Solve out-of-bounds-read when reading one zero byte as input.
-> Also replaced fgets with getline.  Reported by Hanno Böck <address@hidden>.
-
-Fix:
-http://git.savannah.gnu.org/cgit/libidn.git/commit/?id=570e68886c41c2e765e6218cb317d9a9a447a041
-Follow-up fix:
-http://git.savannah.gnu.org/cgit/libidn.git/commit/?id=5e3cb9c7b5bf0ce665b9d68f5ddf095af5c9ba60
-
-> ** libidn: stringprep_utf8_nfkc_normalize reject invalid UTF-8.
-> It was always documented to only accept UTF-8 data, but now it doesn't
-> crash when presented with such data.  Reported by Hanno Böck.
-
-Test / Fix:
-http://git.savannah.gnu.org/cgit/libidn.git/commit/?id=1fbee57ef3c72db2206dd87e4162108b2f425555
-Changelog:
-http://git.savannah.gnu.org/cgit/libidn.git/commit/?id=1d2413555dcd1fef26b80445a00a4637965a2df0
-
-Could CVEs please be assigned?
-
-Thanks,
-Andreas
-
-
-```
+Indeed, I was to eager to submit it upstream, I forgot that I did a dirty copy/paste.
