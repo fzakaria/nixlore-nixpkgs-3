@@ -1,15 +1,17 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gocd service: init at 16.5.0
-Date: Fri, 22 Jul 2016 07:03:12 +0000
-Message-ID: <16273.c234469855@nixpkgs.nixlore.dev>
-In-Reply-To: <16273@nixpkgs.nixlore.dev>
-References: <16273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tt-rss service: init at 16.3
+Date: Fri, 22 Jul 2016 07:55:33 +0000
+Message-ID: <16132.c234478567@nixpkgs.nixlore.dev>
+In-Reply-To: <16132@nixpkgs.nixlore.dev>
+References: <16132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16273#issuecomment-234469855
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16132#issuecomment-234478567
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@swarren83 just as a suggestion. to be sure nobody breaks gocd service you might want to write a simple nixos test for it. if you follow this example https://github.com/NixOS/nixpkgs/pull/17090 it would be easier
+Please note that I disabled the `nginx.virtualHost`-feature in f8ea8c7197943b1cc637bd8a796398111185bd1b. 
+
+We can re-enable it when https://github.com/NixOS/nixpkgs/pull/15862 is merged.
