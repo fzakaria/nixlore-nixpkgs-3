@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sct: Updated sha256 in default.nix
-Date: Fri, 22 Jul 2016 11:20:49 +0000
-Message-ID: <17163.c234519590@nixpkgs.nixlore.dev>
-In-Reply-To: <17163@nixpkgs.nixlore.dev>
-References: <17163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] new package: evilwm-1.1.1
+Date: Fri, 22 Jul 2016 11:21:00 +0000
+Message-ID: <17104.c234519618@nixpkgs.nixlore.dev>
+In-Reply-To: <17104@nixpkgs.nixlore.dev>
+References: <17104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17163#issuecomment-234519590
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17104#issuecomment-234519618
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hrm, it'd be good to have some more information, checksums are useless if we simply update them whenever they change unexpectedly. Now, in this case, we're dealing with an unversioned source file served over HTTP, so I guess it's futile to hope for a stable checksum. I looked at the source file, nothing obviously malicious.
+It looks like the darwin stdenv includes `gnused`, that probably happend with the changes to the stdenv a while back. However I still prefer `substituteInPlace` since it's a little more generic and easier to use with special characters.
+
+@joachifm using `sed -i -e 's/foo/bar' file.txt` would create a `file.txt-e` backup file.
