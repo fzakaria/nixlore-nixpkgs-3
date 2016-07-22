@@ -1,54 +1,47 @@
 From: "Stefan Junker" <mail@stefanjunker.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/51] rkt: 1.10.1 -> 1.11.0
-Date: Fri, 22 Jul 2016 12:49:56 +0000
-Message-ID: <17172.patch.07965106ae49@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/51] rkt: fix default stage1 location
+Date: Fri, 22 Jul 2016 12:49:57 +0000
+Message-ID: <17172.patch.f33394526aa4@nixpkgs.nixlore.dev>
 In-Reply-To: <17172@nixpkgs.nixlore.dev>
 References: <17172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/07965106ae49ff369845c34c7eda0bc28ab4a15f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/f33394526aa40e4628495ac5d1bd1c7f47a82145
 X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/rkt/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/virtualization/rkt/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/virtualization/rkt/default.nix b/pkgs/applications/virtualization/rkt/default.nix
-index 18e5d6dd4dbf..b2add237ae88 100644
+index b2add237ae88..e33ce9361adf 100644
 --- a/pkgs/applications/virtualization/rkt/default.nix
 +++ b/pkgs/applications/virtualization/rkt/default.nix
-@@ -4,14 +4,14 @@
- let
-   # Always get the information from 
-   # https://github.com/coreos/rkt/blob/v${VERSION}/stage1/usr_from_coreos/coreos-common.mk
--  coreosImageRelease = "1068.0.0";
-+  coreosImageRelease = "1097.0.0";
-   coreosImageSystemdVersion = "229";
+@@ -9,6 +9,7 @@ let
  
    # TODO: track https://github.com/coreos/rkt/issues/1758 to allow "host" flavor.
    stage1Flavours = [ "coreos" "fly" ];
++  stage1Dir = "lib/rkt/stage1-images";
  
  in stdenv.mkDerivation rec {
--  version = "1.10.1";
-+  version = "1.11.0";
-   name = "rkt-${version}";
-   BUILDDIR="build-${name}";
+   version = "1.11.0";
+@@ -41,6 +42,7 @@ in stdenv.mkDerivation rec {
+       --with-coreos-local-pxe-image-path=${stage1BaseImage}
+       --with-coreos-local-pxe-image-systemd-version=v${coreosImageSystemdVersion}
+       " else "" }
++      --with-stage1-default-location=$out/${stage1Dir}/stage1-${builtins.elemAt stage1Flavours 0}.aci
+     );
+   '';
  
-@@ -19,12 +19,12 @@ in stdenv.mkDerivation rec {
-       rev = "v${version}";
-       owner = "coreos";
-       repo = "rkt";
--      sha256 = "0hy6b0lyjsh0m1ca7hga31nybrbi9wpf8c59wbzvm1wlnqzsjkqi";
-+      sha256 = "05lm9grckbyjmv1292v00vw4h3nv6r7gmq04zhahcjyw7crx06sv";
-   };
+@@ -53,7 +55,7 @@ in stdenv.mkDerivation rec {
+     cp -Rv $BUILDDIR/target/bin/rkt $out/bin
  
-   stage1BaseImage = fetchurl {
-     url = "http://alpha.release.core-os.net/amd64-usr/${coreosImageRelease}/coreos_production_pxe_image.cpio.gz";
--    sha256 = "06jawmjkhrrw9hsk98w5j6pxci17d46mvzbj52pslakacw60pbpp";
-+    sha256 = "0dzp0vsjbipx8mcikrc5l7k3qjrg4y7h63r2nx6cycy7qhcmj85a";
-   };
+     mkdir -p $out/lib/rkt/stage1-images/
+-    cp -Rv $BUILDDIR/target/bin/stage1-*.aci $out/lib/rkt/stage1-images/
++    cp -Rv $BUILDDIR/target/bin/stage1-*.aci $out/${stage1Dir}/
  
-   buildInputs = [
+     wrapProgram $out/bin/rkt \
+       --prefix LD_LIBRARY_PATH : ${systemd}/lib \
