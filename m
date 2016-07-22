@@ -1,36 +1,44 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/51] stellarium: 0.14.2 -> 0.14.3
-Date: Fri, 22 Jul 2016 12:49:36 +0000
-Message-ID: <17172.patch.50d6c940e91c@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/51] gradm: fix build on i686
+Date: Fri, 22 Jul 2016 12:49:37 +0000
+Message-ID: <17172.patch.a381f6c67a48@nixpkgs.nixlore.dev>
 In-Reply-To: <17172@nixpkgs.nixlore.dev>
 References: <17172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/50d6c940e91c194e70eff89743310861cc235cb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/a381f6c67a48b362a9f25263e8e793591478d3b7
 X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/astronomy/stellarium/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a regression introduced by my update at e4b7b7b028e0ce724ea6e4bfad156b78d7ef7b8e
 
-diff --git a/pkgs/applications/science/astronomy/stellarium/default.nix b/pkgs/applications/science/astronomy/stellarium/default.nix
-index 6959a6d73dca..6f7d1b7b764f 100644
---- a/pkgs/applications/science/astronomy/stellarium/default.nix
-+++ b/pkgs/applications/science/astronomy/stellarium/default.nix
-@@ -3,11 +3,11 @@
- }:
+Turns out this was actually required to build the package on i686; without it,
+the build fails with
+
+```
+/nix/store/[...]-flex-2.6.0/lib/libfl.so: undefined reference to `yylex'
+```
+
+for some reason ... the easiest solution is to just use flex_2_5_35, which does
+build successfully.
+---
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 886b50c2710d..423fdd3e6315 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10856,7 +10856,9 @@ in
  
- stdenv.mkDerivation rec {
--  name = "stellarium-0.14.2";
-+  name = "stellarium-0.14.3";
+   gpm-ncurses = self.gpm.override { inherit ncurses; };
  
-   src = fetchurl {
-     url = "mirror://sourceforge/stellarium/${name}.tar.gz";
--    sha256 = "1xxil0rv61zc08znfv83cpsc47y1gjl2f3njhz0pn5zd8jpaa15a";
-+    sha256 = "1919wzlvhfxdxficbwhp31xlhm0571grgcmsfdp5y36z9yqwahfy";
-   };
+-  gradm = callPackage ../os-specific/linux/gradm { };
++  gradm = callPackage ../os-specific/linux/gradm {
++    flex = flex_2_5_35;
++  };
  
-   nativeBuildInputs = [ makeQtWrapper ];
+   hdparm = callPackage ../os-specific/linux/hdparm { };
+ 
