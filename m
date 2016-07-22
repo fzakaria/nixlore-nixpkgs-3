@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbox: 4.4.29 -> 6.4.14
-Date: Fri, 22 Jul 2016 22:51:55 +0000
-Message-ID: <17165.merged.1469227915@nixpkgs.nixlore.dev>
-In-Reply-To: <17165@nixpkgs.nixlore.dev>
-References: <17165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jp: init at 0.1.2
+Date: Fri, 22 Jul 2016 22:52:45 +0000
+Message-ID: <17131.merged.1469227965@nixpkgs.nixlore.dev>
+In-Reply-To: <17131@nixpkgs.nixlore.dev>
+References: <17131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17165
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17131
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d53dc00c3937c16960424d4f9814afe2639d5a8.
+Merged into master as 20a0be5aee8668f9aa7523fd7dd83c3dfc683211.
