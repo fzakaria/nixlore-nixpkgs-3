@@ -1,19 +1,33 @@
-From: "wmapp" <wmapp@users.noreply.github.com>
+From: "mstone" <mstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sct: Updated sha256 in default.nix
-Date: Fri, 22 Jul 2016 19:39:18 +0000
-Message-ID: <17163.c234636810@nixpkgs.nixlore.dev>
-In-Reply-To: <17163@nixpkgs.nixlore.dev>
-References: <17163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gd: 2.2.2 -> 2.2.3
+Date: Fri, 22 Jul 2016 19:41:29 +0000
+Message-ID: <17184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17163#issuecomment-234636810
-X-GitHub-Login: wmapp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17184
+X-GitHub-Login: mstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if you've read the blogpost, but as mentioned earlier this utility grew out of the authors frustration with redshift being too bloated to use as a simple temperature changer. It is considered feature complete and while no one but the original author can predict any future updates I would consider it pretty safe to say that this won't receive any more updates. 
+###### Motivation for this change
 
-Anyway. Something has to be done to a package that won't install. I've already forked the project and updated the package for personal use. The rest of my input regarding the issue is purely interest in the community. 
+gd-2.2.3 is a security update that also includes Darwin libtool fixes for NixOS, thereby allowing us to drop a patch.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I did not know about go-sct until now, but a quick glance reveals that it is indeed a re-write in go.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17184
+base-commit: 575e0e27b146ea20b4d5274ea496e5d838e39273
