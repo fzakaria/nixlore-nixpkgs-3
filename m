@@ -1,75 +1,55 @@
-From: "Andrew Miloradovsky" <miloradovsky@gmail.com>
+From: "Michael Stone" <mistone@akamai.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/51] guile-gnome-platform: 20150123 -> 2.16.4
-Date: Fri, 22 Jul 2016 12:49:27 +0000
-Message-ID: <17172.patch.eb24b8561a71@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/51] darwin: R: provide gettext and gfortran as buildInputs on Darwin.
+Date: Fri, 22 Jul 2016 12:49:28 +0000
+Message-ID: <17172.patch.9f35c5456faf@nixpkgs.nixlore.dev>
 In-Reply-To: <17172@nixpkgs.nixlore.dev>
 References: <17172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/eb24b8561a7132b1fa22d48461f5cded15cf9c06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/9f35c5456fafaa1517e56392e3e5307f48cb0172
 X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No more `git clone`. Fetch a tarball.
----
- lib/maintainers.nix                             |  1 +
- .../guile-modules/guile-gnome/default.nix       | 17 ++++++++---------
- 2 files changed, 9 insertions(+), 9 deletions(-)
+As discussed in #10623, many R modules fail to build on Darwin without the
+libraries and compilers provided by these packages.
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index c9fbdeb7bb56..ad83f9ee4fb0 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -433,4 +433,5 @@
-   zimbatm = "zimbatm <zimbatm@zimbatm.com>";
-   zohl = "Al Zohali <zohl@fmap.me>";
-   zoomulator = "Kim Simmons <zoomulator@gmail.com>";
-+  amiloradovsky = "Andrew Miloradovsky <miloradovsky@gmail.com>";
- }
-diff --git a/pkgs/development/guile-modules/guile-gnome/default.nix b/pkgs/development/guile-modules/guile-gnome/default.nix
-index c58e37da4a61..a70049094da7 100644
---- a/pkgs/development/guile-modules/guile-gnome/default.nix
-+++ b/pkgs/development/guile-modules/guile-gnome/default.nix
-@@ -1,15 +1,14 @@
--{ fetchgit, stdenv, guile, guile_lib, gwrap
-+{ fetchurl, stdenv, guile, guile_lib, gwrap
- , pkgconfig, gconf, glib, gnome_vfs, gtk
- , libglade, libgnome, libgnomecanvas, libgnomeui
- , pango, guileCairo, autoconf, automake, texinfo }:
- 
- stdenv.mkDerivation rec {
--  name = "guile-gnome-platform-20150123";
-+  name = "guile-gnome-platform-2.16.4";
- 
--  src = fetchgit {
--    url = "git://git.sv.gnu.org/guile-gnome.git";
--    rev = "0fcbe69797b9501b8f1283a78eb92bf43b08d080";
--    sha256 = "19nsxwhrmrs9n16sb99pgy6zp6zpvmsd285kcjb54y362li7yc83";
-+  src = fetchurl {
-+    url = "http://ftp.gnu.org/pub/gnu/guile-gnome/guile-gnome-platform/${name}.tar.gz";
-+    sha256 = "adabd48ed5993d8528fd604e0aa0d96ad81a61d06da6cdd68323572ad6c216c3";
+For more detail, please see comment:
+
+  https://github.com/NixOS/nixpkgs/pull/10623#issuecomment-172375342
+---
+ pkgs/development/r-modules/default.nix         | 1 +
+ pkgs/development/r-modules/generic-builder.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 92b3dc3c71ca..00f58aecb9ad 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -8,6 +8,7 @@ let
+   buildRPackage = pkgs.callPackage ./generic-builder.nix {
+     inherit R;
+     inherit (pkgs.darwin.apple_sdk.frameworks) Cocoa Foundation;
++    inherit (pkgs) gettext gfortran;
    };
  
-   buildInputs = [
-@@ -38,7 +37,7 @@ stdenv.mkDerivation rec {
-   # The test suite tries to open an X display, which fails.
-   doCheck = false;
+   # Generates package templates given per-repository settings
+diff --git a/pkgs/development/r-modules/generic-builder.nix b/pkgs/development/r-modules/generic-builder.nix
+index 62883af2c737..582b8aa44dc2 100644
+--- a/pkgs/development/r-modules/generic-builder.nix
++++ b/pkgs/development/r-modules/generic-builder.nix
+@@ -1,11 +1,11 @@
+-{ stdenv, R, libcxx, xvfb_run, utillinux, Cocoa, Foundation }:
++{ stdenv, R, libcxx, xvfb_run, utillinux, Cocoa, Foundation, gettext, gfortran }:
  
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "GNOME bindings for GNU Guile";
+ { name, buildInputs ? [], ... } @ attrs:
  
-     longDescription =
-@@ -51,8 +50,8 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation ({
+   buildInputs = buildInputs ++ [R] ++
+                 stdenv.lib.optionals attrs.requireX [utillinux xvfb_run] ++
+-                stdenv.lib.optionals stdenv.isDarwin [Cocoa Foundation];
++                stdenv.lib.optionals stdenv.isDarwin [Cocoa Foundation gettext gfortran];
  
-     homepage = http://www.gnu.org/software/guile-gnome/;
- 
--    license = stdenv.lib.licenses.gpl2Plus;
-+    license = licenses.gpl2Plus;
- 
--    maintainers = [ stdenv.lib.maintainers.taktoa ];
-+    maintainers = with maintainers; [ taktoa amiloradovsky ];
-   };
- }
+   NIX_CFLAGS_COMPILE =
+     stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
