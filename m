@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "amiloradovsky" <amiloradovsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin: R: provide gettext and gfortran as buildInputs on Darwin.
-Date: Fri, 22 Jul 2016 21:00:09 +0000
-Message-ID: <17183.merged.1469221209@nixpkgs.nixlore.dev>
-In-Reply-To: <17183@nixpkgs.nixlore.dev>
-References: <17183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evilwm: init at 1.1.1 (#17104)
+Date: Fri, 22 Jul 2016 21:05:49 +0000
+Message-ID: <17178.c234656614@nixpkgs.nixlore.dev>
+In-Reply-To: <17178@nixpkgs.nixlore.dev>
+References: <17178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17183
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17178#issuecomment-234656614
+X-GitHub-Login: amiloradovsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 649db354bf1ae7e7a5752564b7f2e9f5caf332a1.
+Speaking about the separate outputs, it doesn't really make any difference here; neither in the size of the binary, nor in the need for separate installation. What I'm trying to articulate is the more general argument -- that the obsession with removing documentation may cause a problems to the user (see examples above).
+
+Anyway, if anyone will say they need the separate outputs _everywhere_ -- I will add this.
