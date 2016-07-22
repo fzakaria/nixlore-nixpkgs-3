@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS installer: ata5 error "READ DMA EXT" failed on healthy disk
-Date: Fri, 15 Jul 2016 07:32:16 +0000
-Message-ID: <5474.closed.1468567936@nixpkgs.nixlore.dev>
-In-Reply-To: <5474@nixpkgs.nixlore.dev>
-References: <5474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add: XAPI (or Xenserver or XCP) + dependencies
+Date: Fri, 22 Jul 2016 23:20:22 +0000
+Message-ID: <5529.c234679850@nixpkgs.nixlore.dev>
+In-Reply-To: <5529@nixpkgs.nixlore.dev>
+References: <5529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5474
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5529#issuecomment-234679850
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+would you ,@ts468 (or somebody else), be interested in bringing this PR up to date with master?
