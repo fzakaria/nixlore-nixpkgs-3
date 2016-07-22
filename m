@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htop: 2.0.1 -> 2.0.2
-Date: Fri, 22 Jul 2016 22:05:07 +0000
-Message-ID: <17188.c234668434@nixpkgs.nixlore.dev>
-In-Reply-To: <17188@nixpkgs.nixlore.dev>
-References: <17188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] itstool: 1.2.0 -> 2.0.2
+Date: Fri, 22 Jul 2016 22:06:57 +0000
+Message-ID: <17189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17188#issuecomment-234668434
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17189
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mimadrid, thanks for your PR! By analyzing the annotation information on this pull request, we identified @nckx, @peti and @mitchty to be potential reviewers
+###### Motivation for this change
+
+Update itstool to the last version
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17189
+base-commit: 8593eb92e837b3806536211db01cefba2f45994b
