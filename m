@@ -1,100 +1,15 @@
-From: "Richard Zetterberg" <richard.zetterberg@googlemail.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Adds pkg-config file and headers
-Date: Fri, 22 Jul 2016 13:58:40 +0000
-Message-ID: <17173.patch.d9a0ac7cc368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libui: adds missing pkg-config file and headers
+Date: Fri, 22 Jul 2016 14:39:45 +0000
+Message-ID: <17173.c234561917@nixpkgs.nixlore.dev>
 In-Reply-To: <17173@nixpkgs.nixlore.dev>
 References: <17173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17173/commits/d9a0ac7cc3681876eb313647dcbd91a5545943ef
-X-GitHub-Login: rzetterberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17173#issuecomment-234561917
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libui/default.nix | 53 ++++++++++++--------
- pkgs/development/libraries/libui/libui.pc    | 11 ++++
- 2 files changed, 44 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/libraries/libui/libui.pc
-
-diff --git a/pkgs/development/libraries/libui/default.nix b/pkgs/development/libraries/libui/default.nix
-index 5fabd1275801..50c42f4f10b2 100644
---- a/pkgs/development/libraries/libui/default.nix
-+++ b/pkgs/development/libraries/libui/default.nix
-@@ -1,25 +1,38 @@
- { stdenv, fetchgit, cmake, pkgconfig, gtk3 }:
- 
--stdenv.mkDerivation rec {
--  version = "3.1.a";
--  name = "libui-${version}";
--  src  = fetchgit {
--    url    = "https://github.com/andlabs/libui.git";
--    rev    = "6ebdc96b93273c3cedf81159e7843025caa83058";
--    sha256 = "1lpbfa298c61aarlzgp7vghrmxg1274pzxh1j9isv8x758gk6mfn";
--  };
-+let
-+  shortName = "libui";
-+  version   = "3.1a";
-+in
-+  stdenv.mkDerivation rec {
-+    name = "${shortName}-${version}";
-+    src  = fetchgit {
-+      url    = "https://github.com/andlabs/libui.git";
-+      rev    = "6ebdc96b93273c3cedf81159e7843025caa83058";
-+      sha256 = "1lpbfa298c61aarlzgp7vghrmxg1274pzxh1j9isv8x758gk6mfn";
-+    };
- 
--  buildInputs = [ cmake pkgconfig gtk3 ];
-+    buildInputs = [ cmake pkgconfig gtk3 ];
- 
--  installPhase = ''
--    mkdir -p $out
--    mv ./out/libui.so.0 $out/libui.so.0
--  '';
-+    installPhase = ''
-+      mkdir -p $out/{include,lib}
-+      mkdir -p $out/lib/pkgconfig
- 
--  meta = with stdenv.lib; {
--    description = "Simple and portable (but not inflexible) GUI library in C that uses the native GUI technologies of each platform it supports.";
--    homepage    = https://github.com/andlabs/libui;
--    platforms   = platforms.linux;
--    license     = licenses.mit;
--  };
--}
-+      mv ./out/${shortName}.so.0 $out/lib/
-+      ln -s $out/lib/${shortName}.so.0 $out/lib/${shortName}.so
-+
-+      cp $src/ui.h $out/include
-+      cp $src/ui_unix.h $out/include
-+
-+      cp ${./libui.pc} $out/lib/pkgconfig/${shortName}.pc
-+      substituteInPlace $out/lib/pkgconfig/${shortName}.pc \
-+        --subst-var-by out $out \
-+        --subst-var-by version "${version}"
-+    '';
-+
-+    meta = {
-+      homepage    = https://github.com/andlabs/libui;
-+      description = "Simple and portable (but not inflexible) GUI library in C that uses the native GUI technologies of each platform it supports.";
-+      platforms   = stdenv.lib.platforms.linux;
-+    };
-+  }
-diff --git a/pkgs/development/libraries/libui/libui.pc b/pkgs/development/libraries/libui/libui.pc
-new file mode 100644
-index 000000000000..42ee86fb550f
---- /dev/null
-+++ b/pkgs/development/libraries/libui/libui.pc
-@@ -0,0 +1,11 @@
-+prefix=@out@
-+exec_prefix=${prefix}
-+libdir=${exec_prefix}/lib
-+includedir=${exec_prefix}/include
-+
-+Name: libui
-+Description: Simple and portable (but not inflexible) GUI library
-+Version: @version@
-+
-+Libs: -L${libdir} -lui
-+Cflags: -I${includedir}
+Dude, your issue description is spot-on. :fireworks: :+1: :heart_eyes_cat:
