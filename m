@@ -1,16 +1,15 @@
-From: "amiloradovsky" <amiloradovsky@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evilwm: init at 1.1.1 (#17104)
-Date: Fri, 22 Jul 2016 21:52:57 +0000
-Message-ID: <17178.c234666232@nixpkgs.nixlore.dev>
-In-Reply-To: <17178@nixpkgs.nixlore.dev>
-References: <17178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix and version bump Stellarium
+Date: Fri, 22 Jul 2016 21:57:56 +0000
+Message-ID: <17186.merged.1469224676@nixpkgs.nixlore.dev>
+In-Reply-To: <17186@nixpkgs.nixlore.dev>
+References: <17186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17178#issuecomment-234666232
-X-GitHub-Login: amiloradovsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17186
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm Thank you too! And you are welcome.
-Used it for more than a decade -- found no substitutes.
+Merged into master as 8593eb92e837b3806536211db01cefba2f45994b.
