@@ -1,44 +1,50 @@
-From: "Michael Stone" <mistone@akamai.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/51] gd: 2.2.2 -> 2.2.3
-Date: Fri, 22 Jul 2016 12:49:33 +0000
-Message-ID: <17172.patch.f6e72c99fa5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/51] stellarium: wrap binary using `wrapQtProgram`
+Date: Fri, 22 Jul 2016 12:49:34 +0000
+Message-ID: <17172.patch.91af6e611b38@nixpkgs.nixlore.dev>
 In-Reply-To: <17172@nixpkgs.nixlore.dev>
 References: <17172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/f6e72c99fa5d68ba74bfac8311ebd615c98801a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/91af6e611b38ab4f65ec0d0b1bb1750b5ae2c6a1
 X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes #13582 where Stellarium segfaults when starting.
 ---
- pkgs/development/libraries/gd/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ .../applications/science/astronomy/stellarium/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gd/default.nix b/pkgs/development/libraries/gd/default.nix
-index cf0ed7883a06..45055ce0e25c 100644
---- a/pkgs/development/libraries/gd/default.nix
-+++ b/pkgs/development/libraries/gd/default.nix
-@@ -13,19 +13,13 @@
+diff --git a/pkgs/applications/science/astronomy/stellarium/default.nix b/pkgs/applications/science/astronomy/stellarium/default.nix
+index 618a594c8cc5..6959a6d73dca 100644
+--- a/pkgs/applications/science/astronomy/stellarium/default.nix
++++ b/pkgs/applications/science/astronomy/stellarium/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, cmake, freetype, libpng, mesa, gettext, openssl, perl, libiconv
+-, qtscript, qtserialport, qttools
++, qtscript, qtserialport, qttools, makeQtWrapper
+ }:
  
  stdenv.mkDerivation rec {
-   name = "gd-${version}";
--  version = "2.2.2";
-+  version = "2.2.3";
- 
-   src = fetchurl {
-     url = "https://github.com/libgd/libgd/releases/download/${name}/libgd-${version}.tar.xz";
--    sha256 = "1311g5mva2xlzqv3rjqjc4jjkn5lzls4skvr395h633zw1n7b7s8";
-+    sha256 = "0g3xz8jpz1pl2zzmssglrpa9nxiaa7rmcmvgpbrjz8k9cyynqsvl";
+@@ -10,6 +10,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1xxil0rv61zc08znfv83cpsc47y1gjl2f3njhz0pn5zd8jpaa15a";
    };
  
--  # Address an incompatibility with Darwin's libtool
--  patches = stdenv.lib.optional stdenv.isDarwin (fetchpatch {
--    url = https://github.com/libgd/libgd/commit/502e4cd873c3b37b307b9f450ef827d40916c3d6.patch;
--    sha256 = "0gawr2c4zr6cljnwzhdlxhz2mkbg0r5vzvr79dv6yf6fcj06awfs";
--  });
--
-   # -pthread gets passed to clang, causing warnings
-   configureFlags = stdenv.lib.optional stdenv.isDarwin "--enable-werror=no";
++  nativeBuildInputs = [ makeQtWrapper ];
++
+   buildInputs = [
+     cmake freetype libpng mesa gettext openssl perl libiconv qtscript
+     qtserialport qttools
+@@ -17,6 +19,10 @@ stdenv.mkDerivation rec {
  
+   enableParallelBuilding = true;
+ 
++  postInstall = ''
++    wrapQtProgram "$out/bin/stellarium"
++  '';
++
+   meta = {
+     description = "Free open-source planetarium";
+     homepage = "http://stellarium.org/";
