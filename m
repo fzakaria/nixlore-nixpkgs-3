@@ -1,19 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "swarren83" <swarren83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs-webkit
-Date: Fri, 22 Jul 2016 13:13:34 +0000
-Message-ID: <16199.c234540157@nixpkgs.nixlore.dev>
-In-Reply-To: <16199@nixpkgs.nixlore.dev>
-References: <16199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gocd service: init at 16.5.0
+Date: Fri, 22 Jul 2016 13:51:26 +0000
+Message-ID: <16273.c234549173@nixpkgs.nixlore.dev>
+In-Reply-To: <16273@nixpkgs.nixlore.dev>
+References: <16273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16199#issuecomment-234540157
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16273#issuecomment-234549173
+X-GitHub-Login: swarren83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correction to my previous statement: Installing python packages to your profile will _not_ set `PYTHONPATH`. Instead you should define your dev-environment as a derivation and `nix-shell` into it.
-
-We might consider having `emacsWithPackages` pick up shell hooks in a generic way, since emacs is, in fact, a shell. For python this would facilitate a complete reuse of https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/generic/wrap.sh, which would put us in a good place compatibility-wise and possibly solve the same problem for other language environments, but it might lead to a lot of complexity and unforseeable bugs.
-
-An alternative would be to have `emacsWithPackages` add `(setenv "PYTHONPATH" ..)` and similar clauses to `site-start.el`, on a per-package basis, which would have only a local impact and facilitate custom fixes, but create more maintenance burden and lead to duplicate logic, that could get out of sync.
+@garbas thank you for providing this example.  I wrote tests for the agent and server but they are not robust.  Using the example I will be able to modify my tests to be more robust.
