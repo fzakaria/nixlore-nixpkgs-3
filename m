@@ -1,29 +1,55 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@speartail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dropbox: 4.4.29 -> 6.4.14
-Date: Fri, 22 Jul 2016 03:29:10 +0000
-Message-ID: <17165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dropbox: 4.4.29 -> 6.4.14
+Date: Fri, 22 Jul 2016 03:29:11 +0000
+Message-ID: <17165.patch.2a3b7bd409f7@nixpkgs.nixlore.dev>
+In-Reply-To: <17165@nixpkgs.nixlore.dev>
+References: <17165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17165/commits/2a3b7bd409f7a066ccc59985ce84bcbcd88f9e8c
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-1. New version
-2. I also dropped the reference to qtquick1 which threw a compilation error and dropbox seems to work fine without
-3. I have only tested the 64 bit version, but it's running fine here.
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/17165
-base-commit: 659a3bc89bb4b54b9a47c5a0a241ed2835c35c6b
+ pkgs/applications/networking/dropbox/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
+index e0fa18dcb42a..b47b2a83de89 100644
+--- a/pkgs/applications/networking/dropbox/default.nix
++++ b/pkgs/applications/networking/dropbox/default.nix
+@@ -3,7 +3,7 @@
+ , libdrm, libffi, libICE, libSM
+ , libX11, libXcomposite, libXext, libXmu, libXrender, libxcb
+ , libxml2, libxslt, ncurses, zlib
+-, qtbase, qtdeclarative, qtquick1, qtwebkit
++, qtbase, qtdeclarative, qtwebkit
+ }:
+ 
+ # this package contains the daemon version of dropbox
+@@ -23,11 +23,11 @@
+ let
+   # NOTE: When updating, please also update in current stable,
+   # as older versions stop working
+-  version = "4.4.29";
++  version = "6.4.14";
+   sha256 =
+     {
+-      "x86_64-linux" = "1ff01vqi9jiwhkqm81rh321bsz4brl11xal2xzm9gll7s2m8lz06";
+-      "i686-linux" = "0lwvvyxy5xyxh0b2g8a9bdy0y2hgpbak4n6q6b30167fvpj1ad1i";
++      "x86_64-linux" = "0wpdib3jf5bq4k8q5xv9g01fdcfjb4l903xjxn32rjw615s1q8bg";
++      "i686-linux" = "1lgc7ryp2mn230cfsbndn9ss71l378kib0lvs89rkn25d5zfgzn4";
+     }."${stdenv.system}" or (throw "system ${stdenv.system} not supported");
+ 
+   arch =
+@@ -45,7 +45,7 @@ let
+       libX11 libXcomposite libXext libXmu libXrender libxcb libxml2 libxslt
+       ncurses zlib
+ 
+-      qtbase qtdeclarative qtquick1 qtwebkit
++      qtbase qtdeclarative qtwebkit
+     ];
+ 
+   desktopItem = makeDesktopItem {
