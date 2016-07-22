@@ -1,15 +1,31 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: 2.26 -> 2.26.1
-Date: Fri, 22 Jul 2016 08:23:48 +0000
-Message-ID: <17167.closed.1469175828@nixpkgs.nixlore.dev>
-In-Reply-To: <17167@nixpkgs.nixlore.dev>
-References: <17167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs-6_x: 6.2.2 -> 6.3.1
+Date: Fri, 22 Jul 2016 08:26:27 +0000
+Message-ID: <17169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17167
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17169
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Upgrade nodejs-6_x from `6.2.2` to `6.3.1`
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [X] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17169
+base-commit: f8ea8c7197943b1cc637bd8a796398111185bd1b
