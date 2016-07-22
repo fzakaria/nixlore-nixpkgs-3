@@ -1,40 +1,33 @@
-From: "mstone" <mstone@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: darwin: go: go get -v golang.org/x/net/html fails
-Date: Fri, 22 Jul 2016 22:00:27 +0000
-Message-ID: <17187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] htop: 2.0.1 -> 2.0.2
+Date: Fri, 22 Jul 2016 22:05:05 +0000
+Message-ID: <17188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17187
-X-GitHub-Login: mstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17188
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-```
-go get -v golang.org/x/net/html
-```
-
-fails due to an apparent inability to load appropriate TLS CA certificates from the system certificate store as indicated by the error message:
-
-```
-Fetching https://golang.org/x/net/html?go-get=1
-https fetch failed: Get https://golang.org/x/net/html?go-get=1: x509: failed to load system roots and no roots provided
-package golang.org/x/net/html: unrecognized import path "golang.org/x/net/html" (https fetch: Get https://golang.org/x/net/html?go-get=1: x509: failed to load system roots and no roots provided)
-```
-### Steps to reproduce
-
-```
-go get -v golang.org/x/net/html 2>&1 | grep roots
-```
-## Technical details
-- System: OS X El Capitan (10.11.5)
-- Nix version: 1.11.2
-- Nixpkgs version: 16.09pre87131.292bfed
-## Notes
-
-This error was probably found by `TestSystemRoots()` which is disabled on Darwin by a `sed` command at https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/go/1.6.nix#L88.
+Update htop to the last version
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/17187
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17188
+base-commit: 8593eb92e837b3806536211db01cefba2f45994b
