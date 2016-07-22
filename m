@@ -1,55 +1,44 @@
-From: "Michael Stone" <mistone@akamai.com>
+From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/51] darwin: R: provide gettext and gfortran as buildInputs on Darwin.
-Date: Fri, 22 Jul 2016 12:49:28 +0000
-Message-ID: <17172.patch.9f35c5456faf@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/51] rakudo: 2016.04 -> 2016.07
+Date: Fri, 22 Jul 2016 12:49:29 +0000
+Message-ID: <17172.patch.5b6dcee3e61e@nixpkgs.nixlore.dev>
 In-Reply-To: <17172@nixpkgs.nixlore.dev>
 References: <17172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/9f35c5456fafaa1517e56392e3e5307f48cb0172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/5b6dcee3e61e946396a6b083d195397c08c696d9
 X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed in #10623, many R modules fail to build on Darwin without the
-libraries and compilers provided by these packages.
-
-For more detail, please see comment:
-
-  https://github.com/NixOS/nixpkgs/pull/10623#issuecomment-172375342
 ---
- pkgs/development/r-modules/default.nix         | 1 +
- pkgs/development/r-modules/generic-builder.nix | 4 ++--
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/rakudo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 92b3dc3c71ca..00f58aecb9ad 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -8,6 +8,7 @@ let
-   buildRPackage = pkgs.callPackage ./generic-builder.nix {
-     inherit R;
-     inherit (pkgs.darwin.apple_sdk.frameworks) Cocoa Foundation;
-+    inherit (pkgs) gettext gfortran;
+diff --git a/pkgs/development/interpreters/rakudo/default.nix b/pkgs/development/interpreters/rakudo/default.nix
+index 04e06d83d139..51b1bb85be68 100644
+--- a/pkgs/development/interpreters/rakudo/default.nix
++++ b/pkgs/development/interpreters/rakudo/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "rakudo-star-${version}";
+-  version = "2016.04";
++  version = "2016.07";
+ 
+   src = fetchurl {
+     url    = "http://rakudo.org/downloads/star/${name}.tar.gz";
+-    sha256 = "11xzgwy155xpagrn3gzg8vqnqgjxwar70a3gzzmc9sica5064pva";
++    sha256 = "0czx7w1chf108mpyps7k7nqq8cbsy1rbb87ajms9xj65l4ywg8ka";
    };
  
-   # Generates package templates given per-repository settings
-diff --git a/pkgs/development/r-modules/generic-builder.nix b/pkgs/development/r-modules/generic-builder.nix
-index 62883af2c737..582b8aa44dc2 100644
---- a/pkgs/development/r-modules/generic-builder.nix
-+++ b/pkgs/development/r-modules/generic-builder.nix
-@@ -1,11 +1,11 @@
--{ stdenv, R, libcxx, xvfb_run, utillinux, Cocoa, Foundation }:
-+{ stdenv, R, libcxx, xvfb_run, utillinux, Cocoa, Foundation, gettext, gfortran }:
- 
- { name, buildInputs ? [], ... } @ attrs:
- 
- stdenv.mkDerivation ({
-   buildInputs = buildInputs ++ [R] ++
-                 stdenv.lib.optionals attrs.requireX [utillinux xvfb_run] ++
--                stdenv.lib.optionals stdenv.isDarwin [Cocoa Foundation];
-+                stdenv.lib.optionals stdenv.isDarwin [Cocoa Foundation gettext gfortran];
- 
-   NIX_CFLAGS_COMPILE =
-     stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
+   buildInputs = [ icu zlib gmp readline perl ];
+@@ -22,6 +22,6 @@ stdenv.mkDerivation rec {
+     homepage    = "http://www.rakudo.org";
+     license     = licenses.artistic2;
+     platforms   = platforms.unix;
+-    maintainers = [ maintainers.thoughtpolice ];
++    maintainers = [ maintainers.thoughtpolice maintainers.vrthra ];
+   };
+ }
