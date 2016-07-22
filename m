@@ -1,77 +1,44 @@
-From: "Andrew Miloradovsky" <miloradovsky@gmail.com>
+From: "Michael Stone" <mistone@akamai.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/51] evilwm: init at 1.1.1 (#17104)
-Date: Fri, 22 Jul 2016 12:49:32 +0000
-Message-ID: <17172.patch.5d7db3912b7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/51] gd: 2.2.2 -> 2.2.3
+Date: Fri, 22 Jul 2016 12:49:33 +0000
+Message-ID: <17172.patch.f6e72c99fa5d@nixpkgs.nixlore.dev>
 In-Reply-To: <17172@nixpkgs.nixlore.dev>
 References: <17172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/5d7db3912b7e549eac5eea0c06622d204ecf2cc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/f6e72c99fa5d68ba74bfac8311ebd615c98801a4
 X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minimalist window manager for the X Window System
 ---
- .../window-managers/evilwm/default.nix        | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/applications/window-managers/evilwm/default.nix
+ pkgs/development/libraries/gd/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/evilwm/default.nix b/pkgs/applications/window-managers/evilwm/default.nix
-new file mode 100644
-index 000000000000..27f80023bb37
---- /dev/null
-+++ b/pkgs/applications/window-managers/evilwm/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchurl,  libX11, libXext, libXrandr, libXrender,
-+  xproto, xextproto, randrproto, renderproto, kbproto,  patches ? [] }:
-+
-+stdenv.mkDerivation rec {
-+  name = "evilwm-1.1.1";
-+
-+  src = fetchurl {
-+    url = "http://www.6809.org.uk/evilwm/${name}.tar.gz";
-+    sha256 = "79589c296a5915ee0bae1d231e8912601fc794d9f0a9cacb6b648ff9a5f2602a";
-+  };
-+
-+  buildInputs = [ libX11 libXext libXrandr libXrender
-+                  xproto xextproto randrproto renderproto kbproto ];
-+
-+  prePatch = ''substituteInPlace ./Makefile --replace /usr $out \
-+                                            --replace "CC = gcc" "#CC = gcc"'';
-+
-+  # Allow users set their own list of patches
-+  inherit patches;
-+
-+  meta = with stdenv.lib; {
-+    homepage = "http://www.6809.org.uk/evilwm/";
-+    description = "Minimalist window manager for the X Window System";
-+
-+    license = {
-+      shortName = "evilwm";
-+      fullName = "Custom, inherited from aewm and 9wm";
-+      url = http://www.6809.org.uk/evilwm/;
-+      free = true;
-+    };  # like BSD/MIT, but Share-Alike'y; See README.
-+
-+    maintainers = with maintainers; [ amiloradovsky ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 90d12b16ed54..886b50c2710d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12603,6 +12603,10 @@ in
-     patches = config.dwm.patches or [];
+diff --git a/pkgs/development/libraries/gd/default.nix b/pkgs/development/libraries/gd/default.nix
+index cf0ed7883a06..45055ce0e25c 100644
+--- a/pkgs/development/libraries/gd/default.nix
++++ b/pkgs/development/libraries/gd/default.nix
+@@ -13,19 +13,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gd-${version}";
+-  version = "2.2.2";
++  version = "2.2.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/libgd/libgd/releases/download/${name}/libgd-${version}.tar.xz";
+-    sha256 = "1311g5mva2xlzqv3rjqjc4jjkn5lzls4skvr395h633zw1n7b7s8";
++    sha256 = "0g3xz8jpz1pl2zzmssglrpa9nxiaa7rmcmvgpbrjz8k9cyynqsvl";
    };
  
-+  evilwm = callPackage ../applications/window-managers/evilwm {
-+    patches = config.evilwm.patches or [];
-+  };
-+
-   dzen2 = callPackage ../applications/window-managers/dzen2 { };
+-  # Address an incompatibility with Darwin's libtool
+-  patches = stdenv.lib.optional stdenv.isDarwin (fetchpatch {
+-    url = https://github.com/libgd/libgd/commit/502e4cd873c3b37b307b9f450ef827d40916c3d6.patch;
+-    sha256 = "0gawr2c4zr6cljnwzhdlxhz2mkbg0r5vzvr79dv6yf6fcj06awfs";
+-  });
+-
+   # -pthread gets passed to clang, causing warnings
+   configureFlags = stdenv.lib.optional stdenv.isDarwin "--enable-werror=no";
  
-   eaglemode = callPackage ../applications/misc/eaglemode { };
