@@ -1,17 +1,15 @@
-From: "polynomial" <polynomial@users.noreply.github.com>
+From: "wmapp" <wmapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql: fix replication tests
-Date: Fri, 22 Jul 2016 16:22:28 +0000
-Message-ID: <17174.c234589309@nixpkgs.nixlore.dev>
-In-Reply-To: <17174@nixpkgs.nixlore.dev>
-References: <17174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sct: Updated sha256 in default.nix
+Date: Fri, 22 Jul 2016 16:36:44 +0000
+Message-ID: <17163.c234592742@nixpkgs.nixlore.dev>
+In-Reply-To: <17163@nixpkgs.nixlore.dev>
+References: <17163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17174#issuecomment-234589309
-X-GitHub-Login: polynomial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17163#issuecomment-234592742
+X-GitHub-Login: wmapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @grahamc! Here is what I did:
-$ nix-build nixos/tests/mysql-replication.nix
-$ nix-build nixos/tests/mysql.nix
+Just chiming in to announce that I have a working and reliable package based on my fork hosted here on Github. In case any checksum problems should arise again or the blog becomes unavailable feel free to page me here and I'll send another pull request.
