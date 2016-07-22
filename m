@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbox: 4.4.29 -> 6.4.14
-Date: Fri, 22 Jul 2016 03:29:14 +0000
-Message-ID: <17165.c234446148@nixpkgs.nixlore.dev>
-In-Reply-To: <17165@nixpkgs.nixlore.dev>
-References: <17165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bully: new upstream
+Date: Fri, 22 Jul 2016 04:59:17 +0000
+Message-ID: <17166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17165#issuecomment-234446148
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17166
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg, thanks for your PR! By analyzing the annotation information on this pull request, we identified @bendlas, @ttuegel and @amiddelk to be potential reviewers
+Original upstream has gone away. No other changes.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17166
+base-commit: 659a3bc89bb4b54b9a47c5a0a241ed2835c35c6b
