@@ -1,15 +1,15 @@
 From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sct: Updated sha256 in default.nix
-Date: Fri, 22 Jul 2016 22:51:35 +0000
-Message-ID: <17163.c234675781@nixpkgs.nixlore.dev>
-In-Reply-To: <17163@nixpkgs.nixlore.dev>
-References: <17163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dropbox: 4.4.29 -> 6.4.14
+Date: Fri, 22 Jul 2016 22:51:55 +0000
+Message-ID: <17165.merged.1469227915@nixpkgs.nixlore.dev>
+In-Reply-To: <17165@nixpkgs.nixlore.dev>
+References: <17165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17163#issuecomment-234675781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17165
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wmapp could you point to your own fork for now? and you state in the readme from where you fork it. then we would have "stable" sha
+Merged into master as 9d53dc00c3937c16960424d4f9814afe2639d5a8.
