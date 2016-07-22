@@ -1,80 +1,46 @@
-From: "Christine Koppelt" <cko@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/51] influxdb: parametrize default.nix to prepare packaging of 1.0 (#17161)
-Date: Fri, 22 Jul 2016 12:49:48 +0000
-Message-ID: <17172.patch.27c0250d8df0@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/51] mysql: 5.5.49 -> 5.5.50 for CVEs (#17160)
+Date: Fri, 22 Jul 2016 12:49:49 +0000
+Message-ID: <17172.patch.1a9b438a2749@nixpkgs.nixlore.dev>
 In-Reply-To: <17172@nixpkgs.nixlore.dev>
 References: <17172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/27c0250d8df01c638a906ba5ae29ce598349466a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/1a9b438a2749283a40d6fe0741c80c2b3e4ad502
 X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/influxdb/default.nix | 12 +++---------
- pkgs/servers/nosql/influxdb/v0.nix      | 13 +++++++++++++
- pkgs/top-level/all-packages.nix         |  2 +-
- 3 files changed, 17 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/servers/nosql/influxdb/v0.nix
+Problems include buffer overflows, null pointer dereferences, and
+other bugfixes.
 
-diff --git a/pkgs/servers/nosql/influxdb/default.nix b/pkgs/servers/nosql/influxdb/default.nix
-index 9f119b3f1389..f0eb408cbc12 100644
---- a/pkgs/servers/nosql/influxdb/default.nix
-+++ b/pkgs/servers/nosql/influxdb/default.nix
-@@ -1,19 +1,13 @@
--{ lib, buildGoPackage, fetchFromGitHub }:
-+{ lib, buildGoPackage, fetchFromGitHub, src, version }:
+ - CVE-2016-3477
+ - CVE-2016-3521
+ - CVE-2016-3615
+ - CVE-2016-5440
+
+Details:
+https://dev.mysql.com/doc/relnotes/mysql/5.5/en/news-5-5-50.html
+---
+ pkgs/servers/sql/mysql/5.5.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/mysql/5.5.x.nix b/pkgs/servers/sql/mysql/5.5.x.nix
+index a714585c289a..29c82bfd1ff8 100644
+--- a/pkgs/servers/sql/mysql/5.5.x.nix
++++ b/pkgs/servers/sql/mysql/5.5.x.nix
+@@ -5,11 +5,11 @@
  
- buildGoPackage rec {
-   name = "influxdb-${version}";
--  version = "0.13.0";
+ stdenv.mkDerivation rec {
+   name = "mysql-${version}";
+-  version = "5.5.49";
++  version = "5.5.50";
  
-   goPackagePath = "github.com/influxdata/influxdb";
+   src = fetchurl {
+     url = "mirror://mysql/MySQL-5.5/${name}.tar.gz";
+-    sha256 = "07wy1qbxf3fxgi04v6cqs4ymi9hgsgabk218bxiwlsx706ds976d";
++    sha256 = "0lgr6badwnwbrzm6sbll4a25m02xfy85v4q6q0rq5cdjn745bb2y";
+   };
  
--  src = fetchFromGitHub {
--    owner = "influxdata";
--    repo = "influxdb";
--    rev = "v${version}";
--    sha256 = "0f7af5jb1f65qnslhc7zccml1qvk6xx5naczqfsf4s1zc556fdi4";
--  };
--
-   excludedPackages = "test";
-+  
-+  inherit src;
- 
-   # Generated with the `gdm2nix.rb` script and the `Godeps` file from the
-   # influxdb repo root.
-diff --git a/pkgs/servers/nosql/influxdb/v0.nix b/pkgs/servers/nosql/influxdb/v0.nix
-new file mode 100644
-index 000000000000..fca5f8ba622a
---- /dev/null
-+++ b/pkgs/servers/nosql/influxdb/v0.nix
-@@ -0,0 +1,13 @@
-+{ lib, buildGoPackage, fetchFromGitHub }@args:
-+
-+import ./default.nix (args // rec {
-+  
-+  version = "0.13.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "influxdata";
-+    repo = "influxdb";
-+    rev = "v${version}";
-+    sha256 = "0f7af5jb1f65qnslhc7zccml1qvk6xx5naczqfsf4s1zc556fdi4";
-+  };
-+}) 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d3aad36aa5c9..e2f3b800db2d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10369,7 +10369,7 @@ in
- 
-   riak = callPackage ../servers/nosql/riak/2.1.1.nix { };
- 
--  influxdb = (callPackage ../servers/nosql/influxdb { }).bin // { outputs = [ "bin" ]; };
-+  influxdb = (callPackage ../servers/nosql/influxdb/v0.nix { }).bin // { outputs = [ "bin" ]; };
- 
-   hyperdex = callPackage ../servers/nosql/hyperdex { };
- 
+   patches = if stdenv.isCygwin then [
