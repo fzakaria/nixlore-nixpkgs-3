@@ -1,44 +1,15 @@
-From: "Michael Stone" <mistone@akamai.com>
+From: "binarin" <binarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gd: 2.2.2 -> 2.2.3
-Date: Fri, 22 Jul 2016 19:19:22 +0000
-Message-ID: <17181.patch.91d07da35b39@nixpkgs.nixlore.dev>
-In-Reply-To: <17181@nixpkgs.nixlore.dev>
-References: <17181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino: 1.0.6 -> 1.6.9
+Date: Fri, 22 Jul 2016 19:20:03 +0000
+Message-ID: <17060.c234632457@nixpkgs.nixlore.dev>
+In-Reply-To: <17060@nixpkgs.nixlore.dev>
+References: <17060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17181/commits/91d07da35b396626b8d2272a6cafe9a0ce220f2a
-X-GitHub-Login: mstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17060#issuecomment-234632457
+X-GitHub-Login: binarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gd/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/libraries/gd/default.nix b/pkgs/development/libraries/gd/default.nix
-index cf0ed7883a06..45055ce0e25c 100644
---- a/pkgs/development/libraries/gd/default.nix
-+++ b/pkgs/development/libraries/gd/default.nix
-@@ -13,19 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "gd-${version}";
--  version = "2.2.2";
-+  version = "2.2.3";
- 
-   src = fetchurl {
-     url = "https://github.com/libgd/libgd/releases/download/${name}/libgd-${version}.tar.xz";
--    sha256 = "1311g5mva2xlzqv3rjqjc4jjkn5lzls4skvr395h633zw1n7b7s8";
-+    sha256 = "0g3xz8jpz1pl2zzmssglrpa9nxiaa7rmcmvgpbrjz8k9cyynqsvl";
-   };
- 
--  # Address an incompatibility with Darwin's libtool
--  patches = stdenv.lib.optional stdenv.isDarwin (fetchpatch {
--    url = https://github.com/libgd/libgd/commit/502e4cd873c3b37b307b9f450ef827d40916c3d6.patch;
--    sha256 = "0gawr2c4zr6cljnwzhdlxhz2mkbg0r5vzvr79dv6yf6fcj06awfs";
--  });
--
-   # -pthread gets passed to clang, causing warnings
-   configureFlags = stdenv.lib.optional stdenv.isDarwin "--enable-werror=no";
- 
+Aha, I see where the problem is. Will fix it in a few days.
