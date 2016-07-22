@@ -1,36 +1,36 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "Matthew Robbetts" <mrobbetts@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/51] osx-private-sdk: Fix hash (#17185)
-Date: Fri, 22 Jul 2016 12:49:45 +0000
-Message-ID: <17172.patch.d345e1364681@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/51] hostapd: 2.4 -> v2.5, fixes #17164
+Date: Fri, 22 Jul 2016 12:49:46 +0000
+Message-ID: <17172.patch.26b193009440@nixpkgs.nixlore.dev>
 In-Reply-To: <17172@nixpkgs.nixlore.dev>
 References: <17172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/d345e1364681f291c6c81e4fd3d572522aba451e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/26b1930094406c8bf68e709d0cbb545b9f394fe9
 X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- use fetchFromGitHub
 ---
- pkgs/os-specific/darwin/osx-private-sdk/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/hostapd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/osx-private-sdk/default.nix b/pkgs/os-specific/darwin/osx-private-sdk/default.nix
-index 1b8f37fdb8d1..c2c2aea54f8c 100644
---- a/pkgs/os-specific/darwin/osx-private-sdk/default.nix
-+++ b/pkgs/os-specific/darwin/osx-private-sdk/default.nix
-@@ -1,7 +1,8 @@
--{ stdenv, fetchgit }:
-+{ stdenv, fetchFromGitHub }:
+diff --git a/pkgs/os-specific/linux/hostapd/default.nix b/pkgs/os-specific/linux/hostapd/default.nix
+index 39982859712b..5053ef3d1d2f 100644
+--- a/pkgs/os-specific/linux/hostapd/default.nix
++++ b/pkgs/os-specific/linux/hostapd/default.nix
+@@ -3,11 +3,11 @@
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "hostapd-${version}";
+-  version = "2.4";
++  version = "2.5";
  
--fetchgit {
--  url = "https://github.com/samdmarshall/OSXPrivateSDK.git";
-+fetchFromGitHub {
-+  owner = "samdmarshall";
-+  repo = "OSXPrivateSDK";
-   rev = "f4d52b60e86b496abfaffa119a7d299562d99783";
--  sha256 = "0v1l11fqpqnzd5l2vq5c63jm1vrba56r06zpqnag87j5p1gic8lp";
-+  sha256 = "0bv0884yxpvk2ishxj8gdy1w6wb0gwfq55q5qjp0s8z0z7f63zqh";
- }
+   src = fetchurl {
+     url = "http://hostap.epitest.fi/releases/${name}.tar.gz";
+-    sha256 = "0zv5pnfrp6z7jjbskzgdb2rlmlbvdxmmis7ca94x5jy9s5mypq3g";
++    sha256 = "0jn77r39ysshkzihv5rjbdajqazci59v2yab4rn05my09najs9wf";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
