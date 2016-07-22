@@ -2,14 +2,14 @@ From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ghcjs broken
 Date: Fri, 22 Jul 2016 19:35:13 +0000
-Message-ID: <17176.c234635888@nixpkgs.nixlore.dev>
+Message-ID: <17176.closed.1469216113@nixpkgs.nixlore.dev>
 In-Reply-To: <17176@nixpkgs.nixlore.dev>
 References: <17176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17176#issuecomment-234635888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17176
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/issues/15916.
+Closed.
