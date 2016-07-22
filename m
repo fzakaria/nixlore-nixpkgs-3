@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sct: Updated sha256 in default.nix
-Date: Fri, 22 Jul 2016 11:45:04 +0000
-Message-ID: <17163.c234523330@nixpkgs.nixlore.dev>
-In-Reply-To: <17163@nixpkgs.nixlore.dev>
-References: <17163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dropbox: 4.4.29 -> 6.4.14
+Date: Fri, 22 Jul 2016 12:11:08 +0000
+Message-ID: <17165.c234527618@nixpkgs.nixlore.dev>
+In-Reply-To: <17165@nixpkgs.nixlore.dev>
+References: <17165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17163#issuecomment-234523330
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17165#issuecomment-234527618
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a file from this blog post http://www.tedunangst.com/flak/post/sct-set-color-temperature so it's not really "released" software ... it's close to being unsuitable for packaging IMO.
+I did this update yesterday and with current unstable-small, it builds even with the qtquick dependency. Though, it should be dropped anyway, if it's not necessary to build. Can somebody comment on why it was introduced and why it can be dropped now?
