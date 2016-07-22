@@ -1,36 +1,41 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "Josef Kemetmueller" <josef.kemetmueller@aon.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/51] postfix: 3.0.4 -> 3.1.1
-Date: Fri, 22 Jul 2016 12:49:59 +0000
-Message-ID: <17172.patch.0712f1ec59e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/51] openmpi: Remove libibverbs on unsupported platforms
+Date: Fri, 22 Jul 2016 12:50:00 +0000
+Message-ID: <17172.patch.6b149d9dc29e@nixpkgs.nixlore.dev>
 In-Reply-To: <17172@nixpkgs.nixlore.dev>
 References: <17172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/0712f1ec59e12d8ae4d01cf799e4879e65efa584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/6b149d9dc29e726afd62f2126d25b86b8b9a0471
 X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The libibverbs package is only available on Linux and FreeBSD, but
+openmpi can be used without it on platforms that don't support it.
 ---
- pkgs/servers/mail/postfix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/openmpi/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
-index d75e2e059353..008c8c90d1be 100644
---- a/pkgs/servers/mail/postfix/default.nix
-+++ b/pkgs/servers/mail/postfix/default.nix
-@@ -23,11 +23,11 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
+index c1333ff61714..9a97eaaff090 100644
+--- a/pkgs/development/libraries/openmpi/default.nix
++++ b/pkgs/development/libraries/openmpi/default.nix
+@@ -26,7 +26,8 @@ in stdenv.mkDerivation rec {
+   # https://www.open-mpi.org/community/lists/users/2015/11/28030.php
+   patches = [ ./nbc_copy.patch ];
  
-   name = "postfix-${version}";
+-  buildInputs = [ gfortran libibverbs ];
++  buildInputs = [ gfortran ]
++    ++ optional (stdenv.isLinux || stdenv.isFreeBSD) libibverbs;
  
--  version = "3.0.4";
-+  version = "3.1.1";
+   nativeBuildInputs = [ perl ];
  
-   src = fetchurl {
-     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${name}.tar.gz";
--    sha256 = "03msimdzxndm1nskljarws45wpqk020ckfcrmn1p3pxrfq8yh75q";
-+    sha256 = "10lrp8fyn38digih1sy7y4dm74szj1cvbyxmn68095ri8v1s9v9x";
+@@ -46,5 +47,6 @@ in stdenv.mkDerivation rec {
+     description = "Open source MPI-2 implementation";
+     longDescription = "The Open MPI Project is an open source MPI-2 implementation that is developed and maintained by a consortium of academic, research, and industry partners. Open MPI is therefore able to combine the expertise, technologies, and resources from all across the High Performance Computing community in order to build the best MPI library available. Open MPI offers advantages for system and software vendors, application developers and computer science researchers.";
+     maintainers = [ stdenv.lib.maintainers.mornfall ];
++    platforms = platforms.unix;
    };
- 
-   buildInputs = [ makeWrapper gnused db openssl cyrus_sasl icu pcre ]
+ }
