@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ddclient with ssl = true fails to connect
-Date: Fri, 22 Jul 2016 20:29:08 +0000
-Message-ID: <16914.c234648048@nixpkgs.nixlore.dev>
-In-Reply-To: <16914@nixpkgs.nixlore.dev>
-References: <16914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeRustPlatform: Remove `self` argument
+Date: Fri, 22 Jul 2016 23:10:34 +0000
+Message-ID: <16932.merged.1469229034@nixpkgs.nixlore.dev>
+In-Reply-To: <16932@nixpkgs.nixlore.dev>
+References: <16932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16914#issuecomment-234648048
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16932
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thanks!
+Merged into master as 307e8098c50b4b6dece915b60e909390e69de0bb.
