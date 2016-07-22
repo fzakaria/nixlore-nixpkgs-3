@@ -1,66 +1,40 @@
 From: "Miguel Madrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/51] shotwell: 0.23.2 -> 0.23.4 (#17190)
-Date: Fri, 22 Jul 2016 12:49:40 +0000
-Message-ID: <17172.patch.5d597a811be5@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/51] itstool: 1.2.0 -> 2.0.2 (#17189)
+Date: Fri, 22 Jul 2016 12:49:41 +0000
+Message-ID: <17172.patch.83bce01a1eef@nixpkgs.nixlore.dev>
 In-Reply-To: <17172@nixpkgs.nixlore.dev>
 References: <17172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/5d597a811be5b495b552854ca2fc215f0c013b86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/83bce01a1eefe51c10576c1d6afa880b2a7ed2f0
 X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/shotwell/default.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ pkgs/development/tools/misc/itstool/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/shotwell/default.nix b/pkgs/applications/graphics/shotwell/default.nix
-index e52eb045ffb8..21c05ee66f5e 100644
---- a/pkgs/applications/graphics/shotwell/default.nix
-+++ b/pkgs/applications/graphics/shotwell/default.nix
-@@ -1,19 +1,19 @@
- { fetchurl, stdenv, m4, glibc, gtk3, libexif, libgphoto2, libsoup, libxml2, vala, sqlite
- , webkitgtk, pkgconfig, gnome3, gst_all_1, which, udev, libgudev, libraw, glib, json_glib
- , gettext, desktop_file_utils, lcms2, gdk_pixbuf, librsvg, makeWrapper
--, gnome_doc_utils, hicolor_icon_theme }:
-+, gnome_doc_utils, hicolor_icon_theme, itstool }:
- 
- # for dependencies see http://www.yorba.org/projects/shotwell/install/
+diff --git a/pkgs/development/tools/misc/itstool/default.nix b/pkgs/development/tools/misc/itstool/default.nix
+index f97404f7a014..fa8002d4f6c7 100644
+--- a/pkgs/development/tools/misc/itstool/default.nix
++++ b/pkgs/development/tools/misc/itstool/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, python, libxml2Python }:
  
  stdenv.mkDerivation rec {
-   version = "${major}.${minor}";
-   major = "0.23";
--  minor = "2";
-+  minor = "4";
-   name = "shotwell-${version}";
+-  name = "itstool-1.2.0";
++  name = "itstool-2.0.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/shotwell/${major}/${name}.tar.xz";
--    sha256 = "d52caae4e3204f2f78e2eb828d955848ea6fef5c91d3ac6e9eb0b185c0490b39";
-+    sha256 = "1hnl0lxibklmr1cy95ij1b3jgvdsw4zlcja53ngfxvlsi2r2bbxi";
+     url = "http://files.itstool.org/itstool/${name}.tar.bz2";
+-    sha256 = "1akq75aflihm3y7js8biy7b5mw2g11vl8yq90gydnwlwp0zxdzj6";
++    sha256 = "bf909fb59b11a646681a8534d5700fec99be83bb2c57badf8c1844512227033a";
    };
  
-   NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/glib-2.0 -I${glib.out}/lib/glib-2.0/include";
-@@ -24,11 +24,6 @@ stdenv.mkDerivation rec {
-     patchShebangs .
-   '';
+-  buildInputs = [ python ];
++  buildInputs = [ python libxml2Python ];
  
--  postInstall = ''
--    mkdir -p $out/share/gsettings-schemas/$name
--    mv $out/share/glib-2.0 $out/share/gsettings-schemas/$name/
--  '';
--
-   preFixup = ''
-     wrapProgram "$out/bin/shotwell" \
-      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
-@@ -42,7 +37,7 @@ stdenv.mkDerivation rec {
-                   which udev libgudev gnome3.gexiv2 hicolor_icon_theme
-                   libraw json_glib gettext desktop_file_utils glib lcms2 gdk_pixbuf librsvg
-                   makeWrapper gnome_doc_utils gnome3.rest
--                  gnome3.defaultIconTheme ];
-+                  gnome3.defaultIconTheme itstool ];
- 
-   meta = with stdenv.lib; {
-     description = "Popular photo organizer for the GNOME desktop";
+   patchPhase =
+     ''
