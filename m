@@ -1,48 +1,36 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/51] nix-generate-from-cpan: clean up build inputs
-Date: Fri, 22 Jul 2016 12:49:35 +0000
-Message-ID: <17172.patch.e59db83a508b@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/51] stellarium: 0.14.2 -> 0.14.3
+Date: Fri, 22 Jul 2016 12:49:36 +0000
+Message-ID: <17172.patch.50d6c940e91c@nixpkgs.nixlore.dev>
 In-Reply-To: <17172@nixpkgs.nixlore.dev>
 References: <17172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/e59db83a508b3a93e0aa1ffda8bd22b2f7a21706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17172/commits/50d6c940e91c194e70eff89743310861cc235cb6
 X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In particular remove those build inputs that are already mentioned among
-the propagated build inputs. Fixes #10373.
 ---
- maintainers/scripts/nix-generate-from-cpan.pl | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/applications/science/astronomy/stellarium/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/scripts/nix-generate-from-cpan.pl b/maintainers/scripts/nix-generate-from-cpan.pl
-index 942cba792efa..2dda39fd12e1 100755
---- a/maintainers/scripts/nix-generate-from-cpan.pl
-+++ b/maintainers/scripts/nix-generate-from-cpan.pl
-@@ -395,15 +395,20 @@ my $meta = read_meta($pkg_path);
+diff --git a/pkgs/applications/science/astronomy/stellarium/default.nix b/pkgs/applications/science/astronomy/stellarium/default.nix
+index 6959a6d73dca..6f7d1b7b764f 100644
+--- a/pkgs/applications/science/astronomy/stellarium/default.nix
++++ b/pkgs/applications/science/astronomy/stellarium/default.nix
+@@ -3,11 +3,11 @@
+ }:
  
- DEBUG( "metadata: ", encode_json( $meta->as_struct ) ) if defined $meta;
+ stdenv.mkDerivation rec {
+-  name = "stellarium-0.14.2";
++  name = "stellarium-0.14.3";
  
-+my @runtime_deps = sort( uniq( get_deps( $cb, $meta, "runtime" ) ) );
-+INFO("runtime deps: @runtime_deps");
-+
- my @build_deps = sort( uniq(
-         get_deps( $cb, $meta, "configure" ),
-         get_deps( $cb, $meta, "build" ),
-         get_deps( $cb, $meta, "test" )
- ) );
--INFO("build deps: @build_deps");
+   src = fetchurl {
+     url = "mirror://sourceforge/stellarium/${name}.tar.gz";
+-    sha256 = "1xxil0rv61zc08znfv83cpsc47y1gjl2f3njhz0pn5zd8jpaa15a";
++    sha256 = "1919wzlvhfxdxficbwhp31xlhm0571grgcmsfdp5y36z9yqwahfy";
+   };
  
--my @runtime_deps = sort( uniq( get_deps( $cb, $meta, "runtime" ) ) );
--INFO("runtime deps: @runtime_deps");
-+# Filter out runtime dependencies since those are already handled.
-+my %in_runtime_deps = map { $_ => 1 } @runtime_deps;
-+@build_deps = grep { not $in_runtime_deps{$_} } @build_deps;
-+
-+INFO("build deps: @build_deps");
- 
- my $homepage = $meta ? $meta->resources->{homepage} : undef;
- INFO("homepage: $homepage") if defined $homepage;
+   nativeBuildInputs = [ makeQtWrapper ];
