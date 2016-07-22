@@ -1,23 +1,33 @@
-From: "swarren83" <swarren83@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gocd service: init at 16.5.0
-Date: Fri, 22 Jul 2016 20:14:30 +0000
-Message-ID: <16273.c234644728@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jul 2016 20:34:28 +0000
+Message-ID: <16273.c234649254@nixpkgs.nixlore.dev>
 In-Reply-To: <16273@nixpkgs.nixlore.dev>
 References: <16273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16273#issuecomment-234644728
-X-GitHub-Login: swarren83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16273#issuecomment-234649254
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There should not be any tabs. I manually spaced each file.  `waitUntilSucceeds` does not seem to ever succeed in the gocd-server test.  I am not sure why the service is not starting during the test.  I manually tested the gocd-server service using `curl -I localhost:8153/go` and received a Header response with 302.  Do you have any nixos tests debugging foo that I can try?
+Looking much better! I'll give this another test here.
 
-```
-curl -I localhost:8153/go
-HTTP/1.1 302 Found
-Date: Fri, 22 Jul 2016 20:28:03 GMT
-Location: http://localhost:8153/go/
-Content-Length: 0
-```
+---
+
+Reviewed 4 of 4 files at r6.
+Review status: all files reviewed at latest revision, 1 unresolved discussion.
+
+---
+
+_[nixos/tests/gocd-agent.nix, line 30 [r5]](https://reviewable.io:443/reviews/nixos/nixpkgs/16273#-KNJ1id5wPu9yvZRB482:-KNJJ0vaz3Y3UVlsxeUt:-322060204) ([raw file](https://github.com/nixos/nixpkgs/blob/e7b4a2d26bfa4899acaa2085a4780cc07f03e7f4/nixos/tests/gocd-agent.nix#L30)):_
+
+*Previously, swarren83 (Shawn Warren) wrote…*
+> Yes, I intend the test to check that the agent has registered.  I am thinking of capturing the json output from the curl and then checking fields for specific values.
+>
+> :thumbsup:  That sounds like a good test to me.
+
+---
+
+_Comments from [Reviewable](https://reviewable.io:443/reviews/nixos/nixpkgs/16273#-:-KNJJ9JopsO18Rz77yFa:789240002)_
