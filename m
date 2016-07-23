@@ -1,33 +1,33 @@
-From: "Jun Hao" <jun_hao@aol.com>
+From: "j-hao" <j-hao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harfbuzz-icu: symlink dylibs from harfbuzz on OSX
-Date: Sat, 23 Jul 2016 06:06:05 +0000
-Message-ID: <17197.patch.245db687329d@nixpkgs.nixlore.dev>
-In-Reply-To: <17197@nixpkgs.nixlore.dev>
-References: <17197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webkitgtk24x: fix libwebp missing library path on OSX
+Date: Sat, 23 Jul 2016 06:09:20 +0000
+Message-ID: <17198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17197/commits/245db687329de630466dbcb940e872c5a0983d7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17198
 X-GitHub-Login: j-hao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/harfbuzz/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-index 4d8f005bf88e..131dbbfd09cf 100644
---- a/pkgs/development/libraries/harfbuzz/default.nix
-+++ b/pkgs/development/libraries/harfbuzz/default.nix
-@@ -38,6 +38,10 @@ stdenv.mkDerivation {
-     rm "$out"/lib/libharfbuzz.* "$dev/lib/pkgconfig/harfbuzz.pc"
-     ln -s {'${harfbuzz.out}',"$out"}/lib/libharfbuzz.la
-     ln -s {'${harfbuzz.dev}',"$dev"}/lib/pkgconfig/harfbuzz.pc
-+    ${optionalString stdenv.isDarwin ''
-+      ln -s {'${harfbuzz.out}',"$out"}/lib/libharfbuzz.dylib
-+      ln -s {'${harfbuzz.out}',"$out"}/lib/libharfbuzz.0.dylib
-+    ''}
-   '';
- 
-   meta = with stdenv.lib; {
+Patch libwebp library path for webkitgtk24x on OSX. `-lwebp` is not enough for linker to find it. Also updated platforms to include darwin
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [X] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17198
+base-commit: e725c927d4a09ee116fe18f2f0718364678a321f
