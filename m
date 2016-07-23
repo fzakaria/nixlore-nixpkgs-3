@@ -1,15 +1,36 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `sound.enableMediaKeys` values in percent instead of hardware value
-Date: Sat, 23 Jul 2016 09:16:52 +0000
-Message-ID: <17068.c234708760@nixpkgs.nixlore.dev>
-In-Reply-To: <17068@nixpkgs.nixlore.dev>
-References: <17068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openmpi: Remove libibverbs on unsupported platforms
+Date: Sat, 23 Jul 2016 09:31:44 +0000
+Message-ID: <17200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17068#issuecomment-234708760
-X-GitHub-Login: laMudri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17200
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do make this an option, and default false for least surprise to upgrading users. I might do it myself if I get some spare time.
+###### Motivation for this change
+
+The infiniband library `libibverbs` is only supported on Linux and FreeBSD, but `openmpi` can be used without it on darwin or other platforms. So I remove this dependency on unsupported platforms.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+The libibverbs package is only available on Linux and FreeBSD, but
+openmpi can be used without it on platforms that don't support it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17200
+base-commit: 97c0bb6eb3d4c32949684f991b825758bdd8f63e
