@@ -1,15 +1,15 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wine: support on Darwin
-Date: Sat, 23 Jul 2016 19:52:39 +0000
-Message-ID: <8849.c234736805@nixpkgs.nixlore.dev>
-In-Reply-To: <8849@nixpkgs.nixlore.dev>
-References: <8849@nixpkgs.nixlore.dev>
+Subject: Re: qtox on master missing 99% of in-application icons
+Date: Sat, 23 Jul 2016 20:32:34 +0000
+Message-ID: <8648.c234738621@nixpkgs.nixlore.dev>
+In-Reply-To: <8648@nixpkgs.nixlore.dev>
+References: <8648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8849#issuecomment-234736805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8648#issuecomment-234738621
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) still the case?
+(triage) Is that still a problem?
