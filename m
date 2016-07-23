@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-appservice-irc: init at 0.3.1
-Date: Sat, 23 Jul 2016 17:39:42 +0000
-Message-ID: <17213.c234730616@nixpkgs.nixlore.dev>
-In-Reply-To: <17213@nixpkgs.nixlore.dev>
-References: <17213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xarchiver: 0.5.4.6 -> 0.5.4.7
+Date: Sat, 23 Jul 2016 18:42:09 +0000
+Message-ID: <17202.c234733547@nixpkgs.nixlore.dev>
+In-Reply-To: <17202@nixpkgs.nixlore.dev>
+References: <17202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17213#issuecomment-234730616
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17202#issuecomment-234733547
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ralith, thanks for your PR! By analyzing the annotation information on this pull request, we identified @edolstra, @bjornfor and @offlinehacker to be potential reviewers
+Builds for me, tested briefly. Thank you
