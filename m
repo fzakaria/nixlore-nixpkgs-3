@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Java 6 on Nix (and IcedTea build purity)
-Date: Sat, 23 Jul 2016 03:34:56 +0000
-Message-ID: <3645.closed.1469244896@nixpkgs.nixlore.dev>
-In-Reply-To: <3645@nixpkgs.nixlore.dev>
-References: <3645@nixpkgs.nixlore.dev>
+Subject: Re: nixos: networking does not restart successfully
+Date: Sat, 23 Jul 2016 03:36:52 +0000
+Message-ID: <3959.c234696731@nixpkgs.nixlore.dev>
+In-Reply-To: <3959@nixpkgs.nixlore.dev>
+References: <3959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3959#issuecomment-234696731
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I think it is worth assuming it is solved by now, and if not, they can open it up again :)
