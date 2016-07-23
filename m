@@ -1,24 +1,33 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "nathan-gs" <nathan-gs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v8: fix 4.5.107 build
-Date: Sat, 23 Jul 2016 15:23:34 +0000
-Message-ID: <17199.c234723816@nixpkgs.nixlore.dev>
-In-Reply-To: <17199@nixpkgs.nixlore.dev>
-References: <17199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix #9759 SSMTP sendmail wrapper
+Date: Sat, 23 Jul 2016 16:01:33 +0000
+Message-ID: <17206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17199#issuecomment-234723816
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17206
+X-GitHub-Login: nathan-gs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://reviewable.io/lgtm.png Built locally just fine, where current master does not. I'd say merge it, but I'll wait until Monday afternoon to give s someone who knows a bit more about it to look.
+###### Motivation for this change
+
+Fix #9759 in the same way as `services.postfix.setSendmail`.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
 
-Reviewed 1 of 1 files at r1.
-Review status: all files reviewed at latest revision, all discussions resolved.
-
 ---
-
-_Comments from [Reviewable](https://reviewable.io:443/reviews/nixos/nixpkgs/17199#-:-KNNLU4ZC1iJO5lyeE_Z:355546899)_
+GitHub: https://github.com/NixOS/nixpkgs/pull/17206
+base-commit: b56a379fb6537fc4329fbbf1e16eae21bfba2969
