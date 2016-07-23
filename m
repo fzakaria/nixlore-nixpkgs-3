@@ -1,41 +1,32 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rename mutableUsers to onlyDeclarative,
-Date: Sat, 23 Jul 2016 16:55:08 +0000
-Message-ID: <17210.patch.584f383efb74@nixpkgs.nixlore.dev>
-In-Reply-To: <17210@nixpkgs.nixlore.dev>
-References: <17210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] offlineimap: 6.7.0.2 -> 7.0.0
+Date: Sat, 23 Jul 2016 17:00:07 +0000
+Message-ID: <17211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17210/commits/584f383efb74342619551fc2a5c5254c20f43d78
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17211
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and reverse the relevant trues and falses
----
- nixos/modules/programs/shadow.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/nixos/modules/programs/shadow.nix b/nixos/modules/programs/shadow.nix
-index 2ff4462e6c64..664962a2e0f5 100644
---- a/nixos/modules/programs/shadow.nix
-+++ b/nixos/modules/programs/shadow.nix
-@@ -60,7 +60,7 @@ in
-   config = {
- 
-     environment.systemPackages =
--      lib.optional config.users.onlyDeclarative pkgs.shadow ++
-+      lib.optional (!config.users.onlyDeclarative) pkgs.shadow ++
-       lib.optional (types.shellPackage.check config.users.defaultUserShell)
-         config.users.defaultUserShell;
- 
-@@ -103,7 +103,7 @@ in
-       };
- 
-     security.setuidPrograms = [ "su" "chfn" ]
--      ++ lib.optionals config.users.onlyDeclarative
-+      ++ lib.optionals (!config.users.onlyDeclarative)
-       [ "passwd" "sg" "newgrp"
-         "newuidmap" "newgidmap" # new in shadow 4.2.x
-       ];
+---
+
+/cc @garbas
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17211
+base-commit: a7e50112c68ce7c81fde1d1a7d97272741f73d0d
