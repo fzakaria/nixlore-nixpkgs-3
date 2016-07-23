@@ -1,12 +1,12 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Samba server cannot find users when using the valid users field.
-Date: Sat, 23 Jul 2016 04:24:57 +0000
-Message-ID: <6816.c234698443@nixpkgs.nixlore.dev>
-In-Reply-To: <6816@nixpkgs.nixlore.dev>
-References: <6816@nixpkgs.nixlore.dev>
+Subject: Re: fetchgit: use leaveDotGit as input for the hash, i.e. rebuild if it changes
+Date: Sat, 23 Jul 2016 04:25:17 +0000
+Message-ID: <6700.c234698456@nixpkgs.nixlore.dev>
+In-Reply-To: <6700@nixpkgs.nixlore.dev>
+References: <6700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6816#issuecomment-234698443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6700#issuecomment-234698456
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
