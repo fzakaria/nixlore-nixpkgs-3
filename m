@@ -1,15 +1,15 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtual box service fail to start
-Date: Sat, 23 Jul 2016 05:01:47 +0000
-Message-ID: <8246.c234699685@nixpkgs.nixlore.dev>
-In-Reply-To: <8246@nixpkgs.nixlore.dev>
-References: <8246@nixpkgs.nixlore.dev>
+Subject: Re: Swap partition should be encrypted
+Date: Sat, 23 Jul 2016 05:02:11 +0000
+Message-ID: <8277.c234699702@nixpkgs.nixlore.dev>
+In-Reply-To: <8277@nixpkgs.nixlore.dev>
+References: <8277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8246#issuecomment-234699685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8277#issuecomment-234699702
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) Can be closed @vcunat
+(triage) Anyone who wants to implement this?
