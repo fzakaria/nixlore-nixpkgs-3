@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs-argon: init at 2.4.1, nodejs-4_1: renamed to nodejs-stable
-Date: Fri, 22 Jul 2016 23:33:53 +0000
-Message-ID: <11043.closed.1469230433@nixpkgs.nixlore.dev>
-In-Reply-To: <11043@nixpkgs.nixlore.dev>
-References: <11043@nixpkgs.nixlore.dev>
+Subject: Re: bundlerEnv hooks
+Date: Sat, 23 Jul 2016 19:07:12 +0000
+Message-ID: <10617.c234734698@nixpkgs.nixlore.dev>
+In-Reply-To: <10617@nixpkgs.nixlore.dev>
+References: <10617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11043
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10617#issuecomment-234734698
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+(triage) sorry for the silence, still a problem?
