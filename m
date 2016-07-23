@@ -1,15 +1,15 @@
-From: "mstone" <mstone@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: go: go get -v golang.org/x/net/html fails
-Date: Fri, 22 Jul 2016 23:45:42 +0000
-Message-ID: <17187.c234682960@nixpkgs.nixlore.dev>
-In-Reply-To: <17187@nixpkgs.nixlore.dev>
-References: <17187@nixpkgs.nixlore.dev>
+Subject: Re: rspamd's sytemd unit has invalid RuntimeDirectory setting
+Date: Sat, 23 Jul 2016 00:11:55 +0000
+Message-ID: <17144.c234685622@nixpkgs.nixlore.dev>
+In-Reply-To: <17144@nixpkgs.nixlore.dev>
+References: <17144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17187#issuecomment-234682960
-X-GitHub-Login: mstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17144#issuecomment-234685622
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mstone/nixpkgs/tree/darwin/workaround-buggy-go-fetchpemroots contains a workaround.
+From looking at the service module, I wonder whether `WorkingDirectory` was intended here. I also see a few other things that could be cleaned up, but I don't use this myself so I'm hesitant to do anything about it ...
