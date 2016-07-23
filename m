@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3 improvements
-Date: Thu, 21 Jul 2016 08:29:15 +0000
-Message-ID: <247.c234189825@nixpkgs.nixlore.dev>
-In-Reply-To: <247@nixpkgs.nixlore.dev>
-References: <247@nixpkgs.nixlore.dev>
+Subject: Re: Builders should use ${stdenv.shell} instead of /bin/sh
+Date: Sat, 23 Jul 2016 05:12:56 +0000
+Message-ID: <183.c234700054@nixpkgs.nixlore.dev>
+In-Reply-To: <183@nixpkgs.nixlore.dev>
+References: <183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247#issuecomment-234189825
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183#issuecomment-234700054
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas ahah good to hear, and you should try it too... you know, it only takes a nixos config row :D
+(triage) There’s still a lot of /bin/bash. Maybe an easy task for a beginning contributor? (Is there a tag for that?)
