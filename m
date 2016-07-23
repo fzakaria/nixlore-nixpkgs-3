@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "pippijn" <pippijn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: add findFirstIndex
-Date: Sat, 23 Jul 2016 06:42:26 +0000
-Message-ID: <16559.c234702986@nixpkgs.nixlore.dev>
-In-Reply-To: <16559@nixpkgs.nixlore.dev>
-References: <16559@nixpkgs.nixlore.dev>
+Subject: Re: ecryptfs: cannot see any files when mounting after upgrade
+Date: Sat, 23 Jul 2016 20:01:41 +0000
+Message-ID: <16766.c234737255@nixpkgs.nixlore.dev>
+In-Reply-To: <16766@nixpkgs.nixlore.dev>
+References: <16766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16559#issuecomment-234702986
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16766#issuecomment-234737255
+X-GitHub-Login: pippijn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the idea! I've implemented this now.
+I have this issue with NixOS version 16.03.1130.2568ee3 (Emu). How would I go about getting the fix in there?
