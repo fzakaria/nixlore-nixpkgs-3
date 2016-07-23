@@ -1,15 +1,15 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Export & Compare NixOS configurations.
-Date: Sat, 23 Jul 2016 05:03:33 +0000
-Message-ID: <7092.c234699747@nixpkgs.nixlore.dev>
-In-Reply-To: <7092@nixpkgs.nixlore.dev>
-References: <7092@nixpkgs.nixlore.dev>
+Subject: Re: Add a stdenv that doesn't depend on GCC
+Date: Sat, 23 Jul 2016 05:03:59 +0000
+Message-ID: <7118.c234699762@nixpkgs.nixlore.dev>
+In-Reply-To: <7118@nixpkgs.nixlore.dev>
+References: <7118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7092#issuecomment-234699747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7118#issuecomment-234699762
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) any new leads?
+(triage) was such a stdenv implemented in the meantime?
