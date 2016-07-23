@@ -1,15 +1,15 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nodejs language support, create documentation
-Date: Sat, 23 Jul 2016 03:50:48 +0000
-Message-ID: <6536.c234697256@nixpkgs.nixlore.dev>
-In-Reply-To: <6536@nixpkgs.nixlore.dev>
-References: <6536@nixpkgs.nixlore.dev>
+Subject: Re: CONFIG_IRQ_REMAP in default kernel configuration
+Date: Sat, 23 Jul 2016 04:55:39 +0000
+Message-ID: <6264.c234699464@nixpkgs.nixlore.dev>
+In-Reply-To: <6264@nixpkgs.nixlore.dev>
+References: <6264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6536#issuecomment-234697256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6264#issuecomment-234699464
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-being worked on, close @jagajaga
+(triage) updates?
