@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Default firewall drops Chromecast packets
-Date: Sun, 24 Apr 2016 19:55:27 +0000
-Message-ID: <3107.closed.1461527727@nixpkgs.nixlore.dev>
-In-Reply-To: <3107@nixpkgs.nixlore.dev>
-References: <3107@nixpkgs.nixlore.dev>
+Subject: Re: Read-only etc
+Date: Sat, 23 Jul 2016 01:44:17 +0000
+Message-ID: <3192.c234692092@nixpkgs.nixlore.dev>
+In-Reply-To: <3192@nixpkgs.nixlore.dev>
+References: <3192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3107
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3192#issuecomment-234692092
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+(triage) does anybody want to implement this?
