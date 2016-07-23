@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halide: init at 2015.10.22
-Date: Fri, 22 Jul 2016 23:54:01 +0000
-Message-ID: <11447.c234683868@nixpkgs.nixlore.dev>
-In-Reply-To: <11447@nixpkgs.nixlore.dev>
-References: <11447@nixpkgs.nixlore.dev>
+Subject: Re: Replace magic sed for Python argv[0] with a python wrapper.
+Date: Sat, 23 Jul 2016 19:33:44 +0000
+Message-ID: <11168.c234735927@nixpkgs.nixlore.dev>
+In-Reply-To: <11168@nixpkgs.nixlore.dev>
+References: <11168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11447#issuecomment-234683868
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11168#issuecomment-234735927
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@spwhitt ping
+(triage) was this solved?
