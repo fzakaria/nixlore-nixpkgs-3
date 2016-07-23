@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Segmentation fault: bzflag and Red Eclipse fail to run on non-NixOS, likely Mesa version mismatch
-Date: Sat, 23 Jul 2016 17:00:35 +0000
-Message-ID: <9840.closed.1469293235@nixpkgs.nixlore.dev>
-In-Reply-To: <9840@nixpkgs.nixlore.dev>
-References: <9840@nixpkgs.nixlore.dev>
+Subject: Re: dwarf-fortress: game doesn't resize viewport when window is resized
+Date: Sat, 23 Jul 2016 17:59:20 +0000
+Message-ID: <10027.c234731545@nixpkgs.nixlore.dev>
+In-Reply-To: <10027@nixpkgs.nixlore.dev>
+References: <10027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9840
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10027#issuecomment-234731545
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+(triage) So it’s an upstream issue? In that case I suggest we close.
