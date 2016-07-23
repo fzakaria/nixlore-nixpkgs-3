@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hexen fails to build; recipe for target 'm_misc.o' failed
-Date: Sat, 23 Jul 2016 14:59:09 +0000
-Message-ID: <9421.c234722544@nixpkgs.nixlore.dev>
-In-Reply-To: <9421@nixpkgs.nixlore.dev>
-References: <9421@nixpkgs.nixlore.dev>
+Subject: Re: Go 1.5 on OSX fails to build unable to locate sysctl
+Date: Sat, 23 Jul 2016 15:56:31 +0000
+Message-ID: <9437.c234725468@nixpkgs.nixlore.dev>
+In-Reply-To: <9437@nixpkgs.nixlore.dev>
+References: <9437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9421#issuecomment-234722544
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9437#issuecomment-234725468
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still doesn't build on x64.
+I don't have a mac anymore. Let's close this and see if it gets re-opened.
