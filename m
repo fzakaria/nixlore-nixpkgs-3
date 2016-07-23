@@ -1,79 +1,76 @@
 From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pluginUtils: init at V1.0
-Date: Sat, 23 Jul 2016 19:42:21 +0000
-Message-ID: <17215.patch.9a4ca362d4dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] lowShelfComp init at 0.5.1
+Date: Sat, 23 Jul 2016 19:42:22 +0000
+Message-ID: <17215.patch.16b4e3af654e@nixpkgs.nixlore.dev>
 In-Reply-To: <17215@nixpkgs.nixlore.dev>
 References: <17215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17215/commits/9a4ca362d4dd0ac7db87047e530c30fb6221c60a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17215/commits/16b4e3af654ef47ec08b6d0e0942b32b836cdfe3
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../audio/pluginUtils/default.nix             | 40 +++++++++++++++++++
+ .../audio/lowShelfComp/default.nix            | 37 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/applications/audio/pluginUtils/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/applications/audio/lowShelfComp/default.nix
 
-diff --git a/pkgs/applications/audio/pluginUtils/default.nix b/pkgs/applications/audio/pluginUtils/default.nix
+diff --git a/pkgs/applications/audio/lowShelfComp/default.nix b/pkgs/applications/audio/lowShelfComp/default.nix
 new file mode 100644
-index 000000000000..80334154524c
+index 000000000000..f50edff0c069
 --- /dev/null
-+++ b/pkgs/applications/audio/pluginUtils/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/applications/audio/lowShelfComp/default.nix
+@@ -0,0 +1,37 @@
 +{ stdenv, fetchFromGitHub, faust2jaqt, faust2lv2gui }:
 +stdenv.mkDerivation rec {
-+  name = "pluginUtils-${version}";
-+  version = "1.0";
++  name = "lowShelfComp-${version}";
++  version = "0.5.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "magnetophon";
-+    repo = "pluginUtils";
++    repo = "lowShelfComp";
 +    rev = "V${version}";
-+    sha256 = "0dv64cy5ip9sw8ppi3xff1y1vzxn212w1ryy5ipb5dq8rzk47djh";
++    sha256 = "0ip1rbvi91psvxvw49d90ljvhbh0b0lsjlpn0shp6w6if8izrlgv";
 +  };
 +
 +  buildInputs = [ faust2jaqt faust2lv2gui ];
 +
 +  buildPhase = ''
-+    for f in *.dsp
-+      do
-+    	  echo "Building lv2 for $f"
-+        faust2lv2 -vec -time -gui -t 99999 "$f"
-+    	  echo "Building jack standalone for $f"
-+        faust2jaqt -vec -time -t 99999 "$f"
-+      done
++    faust2jaqt -vec -time -t 99999 lowShelfComp.dsp
++    faust2lv2 -vec -time -gui -t 99999 lowShelfComp.dsp
++    faust2jaqt -vec -time -t 99999 lowShelfCompMono.dsp
++    faust2lv2 -vec -time -gui -t 99999 lowShelfCompMono.dsp
 +  '';
 +
 +  installPhase = ''
-+    rm -f *.dsp
-+    rm -f *.lib
-+    mkdir -p $out/lib/lv2
-+    mv *.lv2/ $out/lib/lv2
 +    mkdir -p $out/bin
-+    cp * $out/bin/
++    cp lowShelfComp $out/bin/
++    cp lowShelfCompMono $out/bin/
++    mkdir -p $out/lib/lv2
++    cp -r lowShelfComp.lv2/ $out/lib/lv2
++    cp -r lowShelfCompMono.lv2/ $out/lib/lv2
 +  '';
 +
 +  meta = {
-+    description = "Some simple utility lv2 plugins";
-+    homepage = https://github.com/magnetophon/pluginUtils;
++    description = "A multiband compressor made from shelving filters.";
++    homepage = https://github.com/magnetophon/lowShelfComp;
 +    license = stdenv.lib.licenses.gpl3;
 +    maintainers = [ stdenv.lib.maintainers.magnetophon ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 11c15d813577..b4efe2f40b7c 100644
+index b4efe2f40b7c..29fe48c4d66a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13972,6 +13972,8 @@ in
-      stdenv = stdenv_32bit;
-   };
+@@ -13693,6 +13693,8 @@ in
  
-+  pluginUtils = callPackage ../applications/audio/pluginUtils { };
+   lmms = callPackage ../applications/audio/lmms { };
+ 
++  lowShelfComp = callPackage ../applications/audio/lowShelfComp { };
 +
-   shotcut = qt5.callPackage ../applications/video/shotcut { };
+   loxodo = callPackage ../applications/misc/loxodo { };
  
-   smplayer = qt5.callPackage ../applications/video/smplayer { };
+   lrzsz = callPackage ../tools/misc/lrzsz { };
