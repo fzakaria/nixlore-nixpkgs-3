@@ -1,15 +1,21 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pwsafe: fix build and 0.95 -> 0.99
-Date: Sat, 23 Jul 2016 18:42:48 +0000
-Message-ID: <17195.merged.1469299368@nixpkgs.nixlore.dev>
-In-Reply-To: <17195@nixpkgs.nixlore.dev>
-References: <17195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openjdk7: replace vulnerable cups version
+Date: Sat, 23 Jul 2016 19:03:06 +0000
+Message-ID: <17214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17195
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17214
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06d1723c4e520d84be69a30b36e6d7c909e0fcf3.
+Fixes #7407.
+Also uses the nixpkgs version of cups, not a static one that is never
+maintained.
+
+I have no idea how to test this. openjdk7 builds just fine, but not sure what parts of it are horribly broken after the change. cc @domenkozar @falsifian
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17214
+base-commit: 06d1723c4e520d84be69a30b36e6d7c909e0fcf3
