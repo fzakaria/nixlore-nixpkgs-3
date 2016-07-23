@@ -1,15 +1,15 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perl: method to get the module directory
-Date: Sat, 23 Jul 2016 19:29:28 +0000
-Message-ID: <10350.c234735747@nixpkgs.nixlore.dev>
-In-Reply-To: <10350@nixpkgs.nixlore.dev>
-References: <10350@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.v8_3_16_14 fails to build on OSX (Mavricks) because GCC fails to build.
+Date: Sat, 23 Jul 2016 19:48:04 +0000
+Message-ID: <10168.c234736601@nixpkgs.nixlore.dev>
+In-Reply-To: <10168@nixpkgs.nixlore.dev>
+References: <10168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10350#issuecomment-234735747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10168#issuecomment-234736601
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) can be closed. @vcunat
+No response, can be closed.
