@@ -1,15 +1,16 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to disable gnome-keyring
-Date: Sat, 23 Jul 2016 04:43:01 +0000
-Message-ID: <7533.c234699074@nixpkgs.nixlore.dev>
-In-Reply-To: <7533@nixpkgs.nixlore.dev>
-References: <7533@nixpkgs.nixlore.dev>
+Subject: Re: passwd doesn't set the password in the installer.
+Date: Sat, 23 Jul 2016 07:04:25 +0000
+Message-ID: <7489.c234703786@nixpkgs.nixlore.dev>
+In-Reply-To: <7489@nixpkgs.nixlore.dev>
+References: <7489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7533#issuecomment-234699074
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7489#issuecomment-234703786
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) still a problem?
+Idk, I haven't installed in a while.
+Probably nothing changed yet though, exactly because this is an uncommon situation.
