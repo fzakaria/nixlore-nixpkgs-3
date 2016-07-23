@@ -1,17 +1,15 @@
-From: "nathan-gs" <nathan-gs@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSMTP (networking.defaultMailServer) does not supply "/var/setuid-wrappers/sendmail"
-Date: Sat, 23 Jul 2016 15:50:08 +0000
-Message-ID: <9759.c234725143@nixpkgs.nixlore.dev>
-In-Reply-To: <9759@nixpkgs.nixlore.dev>
-References: <9759@nixpkgs.nixlore.dev>
+Subject: Re: Segmentation fault: bzflag and Red Eclipse fail to run on non-NixOS, likely Mesa version mismatch
+Date: Sat, 23 Jul 2016 17:00:35 +0000
+Message-ID: <9840.c234728679@nixpkgs.nixlore.dev>
+In-Reply-To: <9840@nixpkgs.nixlore.dev>
+References: <9840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9759#issuecomment-234725143
-X-GitHub-Login: nathan-gs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9840#issuecomment-234728679
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, sounds like `services.mail.sendmailSetuidWrapper` will fix this. Maybe we should add some documentation to the `networking.defaultMailServer`.
-
-I'll add the doc.
+This is as fixed as it will ever be on the Nixpkgs side.
