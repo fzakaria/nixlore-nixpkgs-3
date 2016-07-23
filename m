@@ -1,31 +1,19 @@
-From: "Nathan Bijnens" <nathan@nathan.gs>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Fix #9759 SSMTP sendmail wrapper - cfg instead of full path
-Date: Sat, 23 Jul 2016 16:01:35 +0000
-Message-ID: <17206.patch.bb528e714d67@nixpkgs.nixlore.dev>
-In-Reply-To: <17206@nixpkgs.nixlore.dev>
-References: <17206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] CharacterCompressor 0.2 -> 0.3
+Date: Sat, 23 Jul 2016 16:17:53 +0000
+Message-ID: <17207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17206/commits/bb528e714d677f619db732fc66795bf0f6375204
-X-GitHub-Login: nathan-gs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17207
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/ssmtp.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/programs/ssmtp.nix b/nixos/modules/programs/ssmtp.nix
-index ee5ac02d1316..f5d1873cc5c8 100644
---- a/nixos/modules/programs/ssmtp.nix
-+++ b/nixos/modules/programs/ssmtp.nix
-@@ -129,7 +129,7 @@ in
- 
-     environment.systemPackages = [pkgs.ssmtp];
-     
--    services.mail.sendmailSetuidWrapper = mkIf networking.defaultMailServer.setSendmail {
-+    services.mail.sendmailSetuidWrapper = mkIf cfg.setSendmail {
-       program = "sendmail";
-       source = "${pkgs.ssmtp}/bin/sendmail";
-       setuid = false;
+ update. tested.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17207
+base-commit: a7e50112c68ce7c81fde1d1a7d97272741f73d0d
