@@ -1,31 +1,24 @@
-From: "Christine Koppelt" <cko@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] manual: prefix listToAttrs with builtins
-Date: Sat, 23 Jul 2016 14:40:57 +0000
-Message-ID: <17205.patch.f1fa7bb6e878@nixpkgs.nixlore.dev>
-In-Reply-To: <17205@nixpkgs.nixlore.dev>
-References: <17205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v8: fix 4.5.107 build
+Date: Sat, 23 Jul 2016 15:23:34 +0000
+Message-ID: <17199.c234723816@nixpkgs.nixlore.dev>
+In-Reply-To: <17199@nixpkgs.nixlore.dev>
+References: <17199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17205/commits/f1fa7bb6e878aa4c724e91e890d78f7d7843da85
-X-GitHub-Login: cko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17199#issuecomment-234723816
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://reviewable.io/lgtm.png Built locally just fine, where current master does not. I'd say merge it, but I'll wait until Monday afternoon to give s someone who knows a bit more about it to look.
 
-diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
-index e345aa4ca2b7..83dad5fd8dc7 100644
---- a/nixos/doc/manual/default.nix
-+++ b/nixos/doc/manual/default.nix
-@@ -143,7 +143,7 @@ in rec {
-       mkdir -p $dst
- 
-       cp ${builtins.toFile "options.json" (builtins.unsafeDiscardStringContext (builtins.toJSON
--        (listToAttrs (map (o: { name = o.name; value = removeAttrs o ["name" "visible" "internal"]; }) optionsList'))))
-+        (builtins.listToAttrs (map (o: { name = o.name; value = removeAttrs o ["name" "visible" "internal"]; }) optionsList'))))
-       } $dst/options.json
- 
-       mkdir -p $out/nix-support
+---
+
+Reviewed 1 of 1 files at r1.
+Review status: all files reviewed at latest revision, all discussions resolved.
+
+---
+
+_Comments from [Reviewable](https://reviewable.io:443/reviews/nixos/nixpkgs/17199#-:-KNNLU4ZC1iJO5lyeE_Z:355546899)_
