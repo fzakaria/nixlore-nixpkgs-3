@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "sheenobu" <sheenobu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "sassc" fails to build on pure-darwin: `ld: library not found for -lstdc++`
-Date: Sat, 23 Jul 2016 19:57:21 +0000
-Message-ID: <10595.c234737023@nixpkgs.nixlore.dev>
-In-Reply-To: <10595@nixpkgs.nixlore.dev>
-References: <10595@nixpkgs.nixlore.dev>
+Subject: Re: tmp.mount should not be started on `nixos-rebuild switch`
+Date: Sat, 23 Jul 2016 19:58:54 +0000
+Message-ID: <10670.c234737107@nixpkgs.nixlore.dev>
+In-Reply-To: <10670@nixpkgs.nixlore.dev>
+References: <10670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10595#issuecomment-234737023
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10670#issuecomment-234737107
+X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) does it still fail?
+It hasn't been merged yet and I'm not sure it will be. Too much disagreement on the specific solution followed by radio silence.
