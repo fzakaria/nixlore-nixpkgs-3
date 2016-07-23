@@ -1,15 +1,27 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manual: document you need root for container
-Date: Sat, 23 Jul 2016 04:30:02 +0000
-Message-ID: <17194.c234698645@nixpkgs.nixlore.dev>
-In-Reply-To: <17194@nixpkgs.nixlore.dev>
-References: <17194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pwsafe: fix build and 0.95 -> 0.99
+Date: Sat, 23 Jul 2016 04:42:10 +0000
+Message-ID: <17195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17194#issuecomment-234698645
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17195
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch, thanks for your PR! By analyzing the annotation information on this pull request, we identified @wlhlm to be a potential reviewer
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17195
+base-commit: 715e01cfc24e3f75dc581bb98d1ec1d6a51c19ca
