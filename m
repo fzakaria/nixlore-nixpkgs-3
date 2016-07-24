@@ -1,15 +1,20 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Assert when no window manager nor desktop manager are enabled.
-Date: Sat, 23 Jul 2016 22:11:51 +0000
-Message-ID: <11064.c234743450@nixpkgs.nixlore.dev>
-In-Reply-To: <11064@nixpkgs.nixlore.dev>
-References: <11064@nixpkgs.nixlore.dev>
+Subject: Re: defaultGateway not changed after nixos-rebuild switch
+Date: Sun, 24 Jul 2016 00:08:19 +0000
+Message-ID: <11176.c234748354@nixpkgs.nixlore.dev>
+In-Reply-To: <11176@nixpkgs.nixlore.dev>
+References: <11176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11064#issuecomment-234743450
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11176#issuecomment-234748354
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) I’m not sure if it’s a good idea to limit the users with an assert. How about inserting a warning and calling it a day?
+@Profpatsch yes.
+
+## Technical details
+- System: NixOS 16.09pre87354.d217279 (Flounder)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: "16.09pre87354.d217279" (nixos-unstable)
