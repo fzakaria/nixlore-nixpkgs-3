@@ -1,15 +1,35 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "jml" <jml@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sct: Updated sha256 in default.nix
-Date: Sun, 24 Jul 2016 10:08:50 +0000
-Message-ID: <17163.c234768744@nixpkgs.nixlore.dev>
-In-Reply-To: <17163@nixpkgs.nixlore.dev>
-References: <17163@nixpkgs.nixlore.dev>
+Subject: Re: No way to have Haskell executable (or test) depend on binary at runtime
+Date: Sun, 24 Jul 2016 10:10:11 +0000
+Message-ID: <17226.c234768783@nixpkgs.nixlore.dev>
+In-Reply-To: <17226@nixpkgs.nixlore.dev>
+References: <17226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17163#issuecomment-234768744
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17226#issuecomment-234768783
+X-GitHub-Login: jml
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would use your repo now, you can also add the original blog post or source to `meta.homepage` as an extra reference.
+Adding an `extended.nix` file with the following contents:
+``` nix
+{ pkgs ? import <nixpkgs> {} }:
+
+let
+  inherit (pkgs) haskell pstree;
+  example = pkgs.haskellPackages.callPackage ./. {};
+
+in haskell.lib.overrideCabal example (drv: {
+  buildDepends = [ pkgs.makeWrapper ];
+  postInstall = ''
+    wrapProgram "$out/bin/nix-haskell-example" \
+      --prefix PATH ":" "${pstree}/bin"
+  '';
+})
+```
+And building like this:
+``` command
+$ nix-build -E 'with (import <nixpkgs> {}).pkgs; haskellPackages.callPackage ./extended.nix {}'
+```
+Appears to work.
