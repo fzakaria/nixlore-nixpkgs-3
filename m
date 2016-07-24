@@ -1,15 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pfstools: 1.8.5 -> 2.0.5
-Date: Sun, 24 Jul 2016 13:56:47 +0000
-Message-ID: <17180.c234778744@nixpkgs.nixlore.dev>
-In-Reply-To: <17180@nixpkgs.nixlore.dev>
-References: <17180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emem: 0.2.20 -> 0.2.22
+Date: Sun, 24 Jul 2016 14:03:53 +0000
+Message-ID: <17230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17180#issuecomment-234778744
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17230
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This includes binaries and development headers, is it worth using multiple outputs here?
+###### Motivation for this change
+###### Things done
+- [✔] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [✔] NixOS
+  - [ ] OS X
+  - [✔] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [✔] Tested execution of all binary files (usually in `./result/bin/`)
+- [✔] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17230
+base-commit: 0050338610dc52adeed2318a1af5f67daabc1309
