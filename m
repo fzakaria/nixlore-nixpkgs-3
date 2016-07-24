@@ -1,27 +1,35 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "amiloradovsky" <amiloradovsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: epiphany: TLS/SSL support
-Date: Sun, 24 Jul 2016 00:05:38 +0000
-Message-ID: <17221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xmagnify: init at 0.1.0
+Date: Sun, 24 Jul 2016 00:45:52 +0000
+Message-ID: <17222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17221
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17222
+X-GitHub-Login: amiloradovsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I installed Epiphany on NixOS with XFCE but can't load pages with TLS encryption.
-### Steps to reproduce
-1. install epiphany on [this configuration](https://github.com/davidak/nixos-config/blob/29dbbb8f9e48f8351160956ef63469c7f8cfdbd6/default-desktop/configuration.nix)
-2. open a random website with TLS, for example https://nixos.org/
-3. get `TLS/SSL support not available; install glib-networking.`
-4. just installing `gnome3.glib_networking` doesn't help, it schould be a dependencie of epiphany
-## Technical details
-- System: NixOS 16.09pre87354.d217279 (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: "16.09pre87354.d217279" (nixos-unstable)
+To have a lightweight accessibility, or raster graphics editing, tool in the packages.
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/17221
+
+Tiny screen magnifier for X11
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17222
+base-commit: 50a981f2e44dea8dfa84313720b0074afacea392
