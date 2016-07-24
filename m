@@ -1,15 +1,20 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Idris won't find libgmp when linking compiled binaries
-Date: Sat, 23 Jul 2016 22:17:08 +0000
-Message-ID: <10450.c234743696@nixpkgs.nixlore.dev>
-In-Reply-To: <10450@nixpkgs.nixlore.dev>
-References: <10450@nixpkgs.nixlore.dev>
+Subject: Re: pantheon-terminal: window-size not saved
+Date: Sun, 24 Jul 2016 00:54:45 +0000
+Message-ID: <10171.c234749904@nixpkgs.nixlore.dev>
+In-Reply-To: <10171@nixpkgs.nixlore.dev>
+References: <10171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10450#issuecomment-234743696
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10171#issuecomment-234749904
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch No, not solved currently. But we need feedback from the Idris folks (@edwinb ?) on whether it's desired to have the compile time path to `gmp` passed from Idris itself or if we should wrap it ourselves.
+@Profpatsch yes. also more broken, it has no window decoration anymore.
+
+## Technical details
+- System: NixOS 16.09pre87354.d217279 (Flounder)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: "16.09pre87354.d217279" (nixos-unstable)
