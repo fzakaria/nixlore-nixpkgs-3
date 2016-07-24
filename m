@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "xterm: Enable DEC Locator Mode"
-Date: Sun, 24 Jul 2016 17:39:56 +0000
-Message-ID: <17234.c234790726@nixpkgs.nixlore.dev>
-In-Reply-To: <17234@nixpkgs.nixlore.dev>
-References: <17234@nixpkgs.nixlore.dev>
+Subject: Re: Something between 125ffff..d458029 broke xterm
+Date: Sun, 24 Jul 2016 17:40:30 +0000
+Message-ID: <17170.c234790754@nixpkgs.nixlore.dev>
+In-Reply-To: <17170@nixpkgs.nixlore.dev>
+References: <17170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17234#issuecomment-234790726
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17170#issuecomment-234790754
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vrthra I guess you wanted to comment this in #17238, not here.
-
-But yes, we can. I will fix the patch and as soon as hydra releases nixos unstable with it override my local xterm for it.
+Ouch, that doesn't seem to be of much help :(, could you add `|uniq -c | tail -n 1000`?
