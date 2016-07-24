@@ -1,27 +1,51 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "kalhauge" <kalhauge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gocd service: init at 16.5.0
-Date: Sun, 24 Jul 2016 19:23:02 +0000
-Message-ID: <16273.c234796582@nixpkgs.nixlore.dev>
-In-Reply-To: <16273@nixpkgs.nixlore.dev>
-References: <16273@nixpkgs.nixlore.dev>
+Subject: Re: Haskell Z3 package can't find libz3.dylib at run-time on Darwin
+Date: Sun, 24 Jul 2016 23:59:14 +0000
+Message-ID: <16357.c234811559@nixpkgs.nixlore.dev>
+In-Reply-To: <16357@nixpkgs.nixlore.dev>
+References: <16357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16273#issuecomment-234796582
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16357#issuecomment-234811559
+X-GitHub-Login: kalhauge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@swarren83 sorry for postmerge comment.
+I have created a pull-request with a fix. Temporarily anyone interested can use this snippet to fix it in their config.nix file (in `$HOME/.nixpkg/config.nix`).
 
-You configure Java Xms and Xmx as `heapSize` and `maxMemory`, but according to my java experience, these namings and descriptions are close to lie in some examples.
-- firstly, java heap size _can be_ larger than `heapSize` you configure, because jvm is free to increase heap size, and very unlikely to decrease. 
-- secondly, java process memory size _can be_ larger than `maxMemory`, because java process memory contains not only heap, but: stack memory, direct memory, GC internal memory, classloader memory and so on. All in all, it can grow (in my production use cases) up to 1.7 GB, though actual additional size hardly can be precomputed (usually because of unknown GC internal memory).
-
-So relying on `maxMemory` will be wrong in constrained resources scenarios.
-
-To fix this issue:
-- drop these options, include recommended defaults in examples, let the users configure them manually
-- rename heapSize -> initialJavaHeapSize, maxMemory -> maxJavaHeapMemory
-
-What do you think about this?
+``` nix
+{
+packageOverrides = let
+  z3hsk =
+    { mkDerivation, base, containers, hspec, mtl, QuickCheck, stdenv, z3}:
+    mkDerivation {
+      pname = "z3";
+      version = "4.1.0";
+      sha256 = "1vpmwizxcab1mlz7vp3hp72ddla7805jn0lq60fmkjgmj95ryvq9";
+      isLibrary = true;
+      isExecutable = true;
+      libraryHaskellDepends = [ base containers mtl ];
+      librarySystemDepends = [ z3 ];
+      testHaskellDepends = [ base hspec QuickCheck ];
+      preBuild = ''
+        export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:${z3}/lib
+      '';
+      homepage = "http://bitbucket.org/iago/z3-haskell";
+      description = "Bindings for the Z3 Theorem Prover";
+      license = stdenv.lib.licenses.bsd3;
+    };
+in super: let
+  self = super.pkgs;
+  z3 = self.haskellPackages.callPackage z3hsk { z3 = super.z3; };
+in {
+  myHaskellEnv = self.haskellPackages.ghcWithPackages
+    ( p: with p;
+      [ cabal-install 
+        z3
+      # ...ect
+      ]
+    );
+};
+}
+```
