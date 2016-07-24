@@ -1,31 +1,28 @@
-From: "jml" <jml@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No way to have Haskell executable (or test) depend on binary at runtime
-Date: Sun, 24 Jul 2016 09:39:18 +0000
-Message-ID: <17226.c234767580@nixpkgs.nixlore.dev>
-In-Reply-To: <17226@nixpkgs.nixlore.dev>
-References: <17226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enlightenment: 0.21.0 -> 0.21.1
+Date: Sun, 24 Jul 2016 09:59:49 +0000
+Message-ID: <17227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17226#issuecomment-234767580
-X-GitHub-Login: jml
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17227
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Saving that example as `extended.nix` and modifying it to the following:
-``` nix
-{ pkgs ? import <nixpkgs> {} }:
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-let
-  inherit (pkgs) haskell pstree;
-  example = pkgs.haskellPackages.callPackage ./. {};
-
-in haskell.lib.overrideCabal example (drv: {
-  propagatedBuildInputs = [ pstree ];
-})
-```
-And then running with:
-``` command
-$ nix-build -E 'with (import <nixpkgs> {}).pkgs; haskellPackages.callPackage ./extended.nix {}'
-error: anonymous function at /nix/store/phqb57liyaqm9jxlawk47y3d97whq2bv-nixpkgs-16.09pre83147.df89584/nixpkgs/pkgs/development/haskell-modules/generic-builder.nix:5:1 called with unexpected argument ‘propagatedBuildInputs’, at /nix/store/phqb57liyaqm9jxlawk47y3d97whq2bv-nixpkgs-16.09pre83147.df89584/nixpkgs/pkgs/development/haskell-modules/lib.nix:6:25
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17227
+base-commit: a18abd2aa34c44d089790f381be9061aa4b3c48a
