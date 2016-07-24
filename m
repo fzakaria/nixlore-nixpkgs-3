@@ -1,15 +1,15 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Something between 125ffff..d458029 broke xterm
-Date: Sun, 24 Jul 2016 18:12:04 +0000
-Message-ID: <17170.c234792521@nixpkgs.nixlore.dev>
-In-Reply-To: <17170@nixpkgs.nixlore.dev>
-References: <17170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emem: 0.2.20 -> 0.2.22
+Date: Sun, 24 Jul 2016 18:13:03 +0000
+Message-ID: <17230.merged.1469383983@nixpkgs.nixlore.dev>
+In-Reply-To: <17230@nixpkgs.nixlore.dev>
+References: <17230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17170#issuecomment-234792521
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17230
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you confirm if `set ft=mail` is the culprit? Does the crash occur if `set ft=mail` is not called? i.e If you open a non existing file outside mutt?
+Merged into master as 50a981f2e44dea8dfa84313720b0074afacea392.
