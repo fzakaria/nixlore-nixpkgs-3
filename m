@@ -1,20 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: defaultGateway not changed after nixos-rebuild switch
-Date: Sun, 24 Jul 2016 00:08:19 +0000
-Message-ID: <11176.c234748354@nixpkgs.nixlore.dev>
-In-Reply-To: <11176@nixpkgs.nixlore.dev>
-References: <11176@nixpkgs.nixlore.dev>
+Subject: Re: it seems jack1 cannot be used
+Date: Sun, 24 Jul 2016 07:57:20 +0000
+Message-ID: <11079.c234763637@nixpkgs.nixlore.dev>
+In-Reply-To: <11079@nixpkgs.nixlore.dev>
+References: <11079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11176#issuecomment-234748354
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11079#issuecomment-234763637
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch yes.
-
-## Technical details
-- System: NixOS 16.09pre87354.d217279 (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: "16.09pre87354.d217279" (nixos-unstable)
+(triage) any news on this issue?
