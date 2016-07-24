@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "jml" <jml@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-generate-from-cpan generates duplicate buildInputs
-Date: Sun, 24 Jul 2016 06:30:30 +0000
-Message-ID: <10373.c234760677@nixpkgs.nixlore.dev>
-In-Reply-To: <10373@nixpkgs.nixlore.dev>
-References: <10373@nixpkgs.nixlore.dev>
+Subject: Re: tmate fails to build on Darwin
+Date: Sun, 24 Jul 2016 09:11:40 +0000
+Message-ID: <10481.c234766470@nixpkgs.nixlore.dev>
+In-Reply-To: <10481@nixpkgs.nixlore.dev>
+References: <10481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10373#issuecomment-234760677
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10481#issuecomment-234766470
+X-GitHub-Login: jml
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem, thanks for the report!
+Not on nixpkgs 9c5588e99f269a889739434c33421182e867b282
