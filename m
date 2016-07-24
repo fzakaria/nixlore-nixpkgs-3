@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: live kernel patching using kexec
-Date: Sat, 23 Jul 2016 22:08:37 +0000
-Message-ID: <10726.c234743261@nixpkgs.nixlore.dev>
-In-Reply-To: <10726@nixpkgs.nixlore.dev>
-References: <10726@nixpkgs.nixlore.dev>
+Subject: Re: create virtual ip
+Date: Sun, 24 Jul 2016 00:45:27 +0000
+Message-ID: <10909.c234749589@nixpkgs.nixlore.dev>
+In-Reply-To: <10909@nixpkgs.nixlore.dev>
+References: <10909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10726#issuecomment-234743261
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10909#issuecomment-234749589
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) @sanidhya did you follow up on the packaging?
+that still don't work and we need a solution / documentation.
