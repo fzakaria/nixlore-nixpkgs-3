@@ -1,17 +1,34 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "xterm: Enable DEC Locator Mode"
-Date: Sun, 24 Jul 2016 16:57:56 +0000
-Message-ID: <17234.c234788418@nixpkgs.nixlore.dev>
-In-Reply-To: <17234@nixpkgs.nixlore.dev>
-References: <17234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xterm: Make dec-locator support optional
+Date: Sun, 24 Jul 2016 16:58:59 +0000
+Message-ID: <17238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17234#issuecomment-234788418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17238
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vrthra I'm pretty sure that i3 has nothing to do with it, actually - it simply spawns the xterm with the options I pass to it: `xterm -bg grey18 -fg grey90`.
+###### Motivation for this change
 
-I noted that I start xterm via i3 because I couldn't reproduce the issue with starting the xterm from another  xterm - could be coincidence, though. I do not believe that i3 has anything to do with it!
+As discussed in https://github.com/NixOS/nixpkgs/pull/17234, 
+Closes #17170 at least as far as I can tell.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17238
+base-commit: fda6e2f3446e57994386dc78bf9147661f1663a3
