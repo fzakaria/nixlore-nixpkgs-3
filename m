@@ -1,17 +1,20 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "thejh" <thejh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xl2tpd: add up/down scripts for xl2tpd
-Date: Mon, 25 Jul 2016 20:31:56 +0000
-Message-ID: <17037.c235075376@nixpkgs.nixlore.dev>
-In-Reply-To: <17037@nixpkgs.nixlore.dev>
-References: <17037@nixpkgs.nixlore.dev>
+Subject: Re: ecryptfs: cannot see any files when mounting after upgrade
+Date: Mon, 25 Jul 2016 20:41:51 +0000
+Message-ID: <16766.c235078147@nixpkgs.nixlore.dev>
+In-Reply-To: <16766@nixpkgs.nixlore.dev>
+References: <16766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17037#issuecomment-235075376
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16766#issuecomment-235078147
+X-GitHub-Login: thejh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@igsha, could you explain what your addition to `libredirect` is fixing? Did you get `pppd` errors without it and if so which errors?
+Ah, I hadn't heard of that until now (and github notifications are sent with mailing-list-ish headers, so your @-mention didn't show up in my normal inbox - I only stumbled over the github notification now).
 
-Also why did you need to add the `killall pppd`? Did you find lingering `pppd` processes? I'm concerned that this could kill `pppd`s that don't belong to `xl2tp`
+My fix is gone in upstream anyway, they decided to go with a less intrusive check in the mmap handler instead:
+
+http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/fs/ecryptfs?id=78c4e172412de5d0456dc00d2b34050aa0b683b5
+http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/fs/ecryptfs?id=f0fe970df3838c202ef6c07a4c2b36838ef0a88b
