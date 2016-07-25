@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Skype crashes when using qt4 built with gcc5.3. qt4-xml-patterns needs to be factored out. (was: Skype crash when starting in 16.03-beta)
-Date: Fri, 22 Jul 2016 14:10:56 +0000
-Message-ID: <14234.c234554253@nixpkgs.nixlore.dev>
-In-Reply-To: <14234@nixpkgs.nixlore.dev>
-References: <14234@nixpkgs.nixlore.dev>
+Subject: Re: okular cannot open PDF files outside of KDE
+Date: Mon, 25 Jul 2016 03:02:36 +0000
+Message-ID: <14390.c234826380@nixpkgs.nixlore.dev>
+In-Reply-To: <14390@nixpkgs.nixlore.dev>
+References: <14390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14234#issuecomment-234554253
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14390#issuecomment-234826380
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@obadz, thanks for the clarification!
+Is this still an issue? If so would it be possible to provide a minimal Nix config that reproduces the issue?
