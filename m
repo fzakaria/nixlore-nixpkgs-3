@@ -1,15 +1,15 @@
-From: "nathan-gs" <nathan-gs@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix #9759 SSMTP sendmail wrapper
-Date: Mon, 25 Jul 2016 20:11:28 +0000
-Message-ID: <17206.c235069759@nixpkgs.nixlore.dev>
-In-Reply-To: <17206@nixpkgs.nixlore.dev>
-References: <17206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] midori: 0.5.8 -> 0.5.11
+Date: Mon, 25 Jul 2016 20:23:12 +0000
+Message-ID: <17142.c235072888@nixpkgs.nixlore.dev>
+In-Reply-To: <17142@nixpkgs.nixlore.dev>
+References: <17142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17206#issuecomment-235069759
-X-GitHub-Login: nathan-gs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17142#issuecomment-235072888
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar @wmertens care for a review? :)
+@obadz No need for any changes. Ready to merge :)
