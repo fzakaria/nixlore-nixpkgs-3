@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin: add libobjc to buildInputs of pkgs.bundlerEnv
-Date: Mon, 25 Jul 2016 03:28:58 +0000
-Message-ID: <11685.c234828708@nixpkgs.nixlore.dev>
-In-Reply-To: <11685@nixpkgs.nixlore.dev>
-References: <11685@nixpkgs.nixlore.dev>
+Subject: Re: Package Apple's shell_cmds project
+Date: Mon, 25 Jul 2016 19:41:07 +0000
+Message-ID: <11707.c235061442@nixpkgs.nixlore.dev>
+In-Reply-To: <11707@nixpkgs.nixlore.dev>
+References: <11707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11685#issuecomment-234828708
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11707#issuecomment-235061442
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 you maybe have an example how to reproduce this?
+(triage) does `hostname` from `inetutils` work on Mac? Any volunteer to package `hostname` from `shell_cmds`?
