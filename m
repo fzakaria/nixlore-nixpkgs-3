@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `libev` and `python2.7-gevent` broken on darwin
-Date: Mon, 25 Jul 2016 03:20:11 +0000
-Message-ID: <7275.closed.1469416811@nixpkgs.nixlore.dev>
-In-Reply-To: <7275@nixpkgs.nixlore.dev>
-References: <7275@nixpkgs.nixlore.dev>
+Subject: Re: [python] ctypes.util.find_library should return full path to the library
+Date: Mon, 25 Jul 2016 11:05:01 +0000
+Message-ID: <7307.c234924539@nixpkgs.nixlore.dev>
+In-Reply-To: <7307@nixpkgs.nixlore.dev>
+References: <7307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7275
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7307#issuecomment-234924539
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+We haven't solved it universally yet.
