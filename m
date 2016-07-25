@@ -1,15 +1,15 @@
 From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v8: fix 4.5.107 build
-Date: Mon, 25 Jul 2016 04:02:16 +0000
-Message-ID: <17199.merged.1469419336@nixpkgs.nixlore.dev>
-In-Reply-To: <17199@nixpkgs.nixlore.dev>
-References: <17199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] v8: use 4.5.107 by default
+Date: Mon, 25 Jul 2016 04:02:17 +0000
+Message-ID: <17212.merged.1469419337@nixpkgs.nixlore.dev>
+In-Reply-To: <17212@nixpkgs.nixlore.dev>
+References: <17212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17212
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16bd51fc0d7ddec1039ea7fe4a3f737f4b06b08b.
+Merged into master as 781ed961eb47f869220a412c78bc32a163b5b5a5.
