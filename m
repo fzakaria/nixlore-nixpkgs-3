@@ -1,47 +1,31 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hasklig: 0.4 -> 0.9
-Date: Mon, 25 Jul 2016 19:15:51 +0000
-Message-ID: <17257.patch.f66f5421dda1@nixpkgs.nixlore.dev>
-In-Reply-To: <17257@nixpkgs.nixlore.dev>
-References: <17257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swig: 3.0.7 -> 3.0.10
+Date: Mon, 25 Jul 2016 19:16:12 +0000
+Message-ID: <17258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17257/commits/f66f5421dda189528c27c12ee42a4cd0a895750f
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17258
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/hasklig/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/data/fonts/hasklig/default.nix b/pkgs/data/fonts/hasklig/default.nix
-index d2de6f63be3a..3b5aff984e42 100644
---- a/pkgs/data/fonts/hasklig/default.nix
-+++ b/pkgs/data/fonts/hasklig/default.nix
-@@ -1,11 +1,12 @@
- {stdenv, fetchurl, unzip}:
- 
--stdenv.mkDerivation {
--  name = "hasklig-0.4";
-+stdenv.mkDerivation rec {
-+  name = "hasklig-${version}";
-+  version = "0.9";
- 
-   src = fetchurl {
--    url = "https://github.com/i-tu/Hasklig/releases/download/0.4/Hasklig-0.4.zip";
--    sha256 = "14j0zfapw6s6x5psp1rvx2i59rxdwb1jgwfgfhzhypr22qy40xi8";
-+    url = "https://github.com/i-tu/Hasklig/releases/download/${version}/Hasklig-${version}.zip";
-+    sha256 = "0rav55f6j1b8pqjgwvw52b92j2m630ampamlsiiym2xf684wnw2d";
-   };
- 
-   buildInputs = [ unzip ];
-@@ -24,6 +25,6 @@ stdenv.mkDerivation {
-     description = "A font with ligatures for Haskell code based off Source Code Pro";
-     license = licenses.ofl;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ davidrusu ];
-+    maintainers = with maintainers; [ davidrusu profpatsch ];
-   };
- }
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17258
+base-commit: b98e4b3aa4e3e30f3c010dbc82bf20ec1298f636
