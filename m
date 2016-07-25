@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] etc: remove obsolete directories
-Date: Mon, 25 Jul 2016 12:26:52 +0000
-Message-ID: <17042.c234939056@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jul 2016 12:33:47 +0000
+Message-ID: <17042.c234940463@nixpkgs.nixlore.dev>
 In-Reply-To: <17042@nixpkgs.nixlore.dev>
 References: <17042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17042#issuecomment-234939056
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17042#issuecomment-234940463
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rasendubi so I mean that I would like it if you verify symlinks for `/etc/static/`
+Oh, seems that I've missed that case. Thanks for pointing it out! I'll fix it later today.
