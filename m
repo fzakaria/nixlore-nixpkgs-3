@@ -1,15 +1,16 @@
 From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add and update DSP packages
-Date: Mon, 25 Jul 2016 06:44:04 +0000
-Message-ID: <17215.c234852933@nixpkgs.nixlore.dev>
-In-Reply-To: <17215@nixpkgs.nixlore.dev>
-References: <17215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rename mutableUsers to onlyDeclarative
+Date: Mon, 25 Jul 2016 06:48:51 +0000
+Message-ID: <17210.c234853866@nixpkgs.nixlore.dev>
+In-Reply-To: <17210@nixpkgs.nixlore.dev>
+References: <17210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17215#issuecomment-234852933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17210#issuecomment-234853866
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rasendubi If not in `all-packages`, where could they go?
+Pinging the interested people from #9192:
+@pSub, @bjornfor, @lethalman, @wmertens.
