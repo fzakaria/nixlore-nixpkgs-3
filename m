@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "a1russell" <a1russell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replace magic sed for Python argv[0] with a python wrapper.
-Date: Mon, 25 Jul 2016 11:06:32 +0000
-Message-ID: <11168.c234924803@nixpkgs.nixlore.dev>
-In-Reply-To: <11168@nixpkgs.nixlore.dev>
-References: <11168@nixpkgs.nixlore.dev>
+Subject: Re: `cannot coerce a set to a string` error when users.ldap.daemon.enable is false
+Date: Mon, 25 Jul 2016 19:01:18 +0000
+Message-ID: <11361.c235050956@nixpkgs.nixlore.dev>
+In-Reply-To: <11361@nixpkgs.nixlore.dev>
+References: <11361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11168#issuecomment-234924803
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11361#issuecomment-235050956
+X-GitHub-Login: a1russell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope.
+Yes.
