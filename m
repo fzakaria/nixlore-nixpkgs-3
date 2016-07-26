@@ -1,17 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incompatible services.phpfpm change
-Date: Tue, 26 Jul 2016 21:03:10 +0000
-Message-ID: <17253.c235404619@nixpkgs.nixlore.dev>
-In-Reply-To: <17253@nixpkgs.nixlore.dev>
-References: <17253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "phpfpm service: restructured pool configuration"
+Date: Tue, 26 Jul 2016 21:04:12 +0000
+Message-ID: <17285.c235404877@nixpkgs.nixlore.dev>
+In-Reply-To: <17285@nixpkgs.nixlore.dev>
+References: <17285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17253#issuecomment-235404619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17285#issuecomment-235404877
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, breaking has happened before and will happen in the future. I just want to minimize them.
-
-I've opened a PR to revert the phpfpm interface change: https://github.com/NixOS/nixpkgs/pull/17285
+CC @zohl, @rickynils.
