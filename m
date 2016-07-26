@@ -1,15 +1,27 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Ptival" <Ptival@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emby: 3.0.5986 -> 3.0.6000
-Date: Tue, 26 Jul 2016 20:37:57 +0000
-Message-ID: <17283.merged.1469565477@nixpkgs.nixlore.dev>
-In-Reply-To: <17283@nixpkgs.nixlore.dev>
-References: <17283@nixpkgs.nixlore.dev>
+Subject: grantpt failed: Operation not permitted
+Date: Tue, 26 Jul 2016 20:48:11 +0000
+Message-ID: <17284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17283
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17284
+X-GitHub-Login: Ptival
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74f9dc991ac265cf4d52b028518c72a7b52c2e50.
+## Issue description
+
+In the most recent nixos-unstable `16.09pre87431.3badad8`, when I tried to run `xfce4-terminal`, it would fail with the error `grantpt failed: Operation not permitted`.
+
+After a little bit of search I found this:
+http://lists.science.uu.nl/pipermail/nix-dev/2010-January/003752.html
+
+And resolved the issue by adding my user to the `tty` group.
+
+I would just like to people having the same issue to avoid having to search elsewhere than Github, so this issue is just a way for people to find this solution easily.
+
+Best.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/17284
