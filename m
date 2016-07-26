@@ -1,15 +1,23 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: okular cannot open PDF files outside of KDE
-Date: Mon, 25 Jul 2016 19:39:15 +0000
-Message-ID: <14390.c235060947@nixpkgs.nixlore.dev>
-In-Reply-To: <14390@nixpkgs.nixlore.dev>
-References: <14390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] A couple of vulkan utilities
+Date: Tue, 26 Jul 2016 22:16:14 +0000
+Message-ID: <14404.c235423094@nixpkgs.nixlore.dev>
+In-Reply-To: <14404@nixpkgs.nixlore.dev>
+References: <14404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14390#issuecomment-235060947
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14404#issuecomment-235423094
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is still an issue and the mentioned workaround works for me.
+Do you plan on revisiting this PR?
+
+---
+
+Review status: all files reviewed at latest revision, all discussions resolved, some commit checks pending.
+
+---
+
+_Comments from [Reviewable](https://reviewable.io:443/reviews/nixos/nixpkgs/14404#-:-KNdGrmcndNEw6PjYINr:546829910)_
