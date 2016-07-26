@@ -1,15 +1,15 @@
 From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs-source-code: init at 1.0.0
-Date: Tue, 26 Jul 2016 18:35:02 +0000
-Message-ID: <17273.merged.1469558102@nixpkgs.nixlore.dev>
+Date: Tue, 26 Jul 2016 18:35:45 +0000
+Message-ID: <17273.c235363208@nixpkgs.nixlore.dev>
 In-Reply-To: <17273@nixpkgs.nixlore.dev>
 References: <17273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17273#issuecomment-235363208
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a19caac3928fdba62dc76c14c65ca458ff68095.
+Thank you very much
