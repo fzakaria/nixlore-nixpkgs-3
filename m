@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-source-code: init at 1.0.0
-Date: Tue, 26 Jul 2016 18:35:45 +0000
-Message-ID: <17273.c235363208@nixpkgs.nixlore.dev>
-In-Reply-To: <17273@nixpkgs.nixlore.dev>
-References: <17273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add and update DSP packages
+Date: Tue, 26 Jul 2016 18:36:17 +0000
+Message-ID: <17215.c235363377@nixpkgs.nixlore.dev>
+In-Reply-To: <17215@nixpkgs.nixlore.dev>
+References: <17215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17273#issuecomment-235363208
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17215#issuecomment-235363377
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much
+and an upgrade, which is in fact also a bugfix.
