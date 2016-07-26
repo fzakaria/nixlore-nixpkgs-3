@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add and update DSP packages
-Date: Tue, 26 Jul 2016 18:36:17 +0000
-Message-ID: <17215.c235363377@nixpkgs.nixlore.dev>
-In-Reply-To: <17215@nixpkgs.nixlore.dev>
-References: <17215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust-packages: 2016-07-13 -> 2016-07-26
+Date: Tue, 26 Jul 2016 18:39:23 +0000
+Message-ID: <17281.c235364374@nixpkgs.nixlore.dev>
+In-Reply-To: <17281@nixpkgs.nixlore.dev>
+References: <17281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17215#issuecomment-235363377
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17281#issuecomment-235364374
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and an upgrade, which is in fact also a bugfix.
+I'm working on the transient dependencies.
