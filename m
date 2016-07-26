@@ -1,31 +1,15 @@
-From: "Kevin Cox" <kevincox@kevincox.ca>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] exa: Update dependencies.
-Date: Tue, 26 Jul 2016 18:16:32 +0000
-Message-ID: <17281.patch.1e7480640334@nixpkgs.nixlore.dev>
-In-Reply-To: <17281@nixpkgs.nixlore.dev>
-References: <17281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-source-code: init at 1.0.0
+Date: Tue, 26 Jul 2016 18:25:46 +0000
+Message-ID: <17273.c235360112@nixpkgs.nixlore.dev>
+In-Reply-To: <17273@nixpkgs.nixlore.dev>
+References: <17273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17281/commits/1e7480640334b7e3737c3cdbd784fa8a2a57fa46
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17273#issuecomment-235360112
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/exa/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/exa/default.nix b/pkgs/tools/misc/exa/default.nix
-index 14d1417e5a42..62f8d31ee7ea 100644
---- a/pkgs/tools/misc/exa/default.nix
-+++ b/pkgs/tools/misc/exa/default.nix
-@@ -6,7 +6,7 @@ buildRustPackage rec {
-   name = "exa-${version}";
-   version = "2016-04-20";
- 
--  depsSha256 = "0dm8zaxy29pfbq68ysssab9i06sj4azgi3vib9617rklg7w3hdmk";
-+  depsSha256 = "0nyrdl57nhr3lxqs3gaij3mdmlrm0z52qv6mznvgw0ziwqmlq5w1";
- 
-   src = fetchFromGitHub {
-     owner = "ogham";
+(Personally I'd prefer the separate output approach, but having tried it I realize it requires a bit more effort than this and wouldn't support the `emacsWithPackages` thing)
