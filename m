@@ -1,15 +1,33 @@
-From: "k0001" <k0001@users.noreply.github.com>
+From: "joehenry087" <joehenry087@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weighttp: fix sha256
-Date: Tue, 26 Jul 2016 01:46:56 +0000
-Message-ID: <17133.c235139203@nixpkgs.nixlore.dev>
-In-Reply-To: <17133@nixpkgs.nixlore.dev>
-References: <17133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Included darwin in supported platforms for lessc compiler.
+Date: Tue, 26 Jul 2016 01:47:34 +0000
+Message-ID: <17266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17133#issuecomment-235139203
-X-GitHub-Login: k0001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17266
+X-GitHub-Login: joehenry087
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @grahamc . Sorry I couldn't get to check your PR in time!
+###### Motivation for this change
+
+Needed to use lessc in a project and saw that the original expression only suppored linux. The expression works just fine for darwin as well though.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17266
+base-commit: 4aadb9beb345898c7f7b06090b163e7f3debea5a
