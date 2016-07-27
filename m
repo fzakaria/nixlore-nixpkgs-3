@@ -1,30 +1,50 @@
 From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] rustc: Re-enable doCheck on Darwin.
-Date: Wed, 27 Jul 2016 18:48:37 +0000
-Message-ID: <17316.patch.86326cbf5492@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] rustc-bootstrap: Use optionalString.
+Date: Wed, 27 Jul 2016 18:48:38 +0000
+Message-ID: <17316.patch.3324123eb7e4@nixpkgs.nixlore.dev>
 In-Reply-To: <17316@nixpkgs.nixlore.dev>
 References: <17316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17316/commits/86326cbf549205f3c9e2bc338cc69dc02239dc3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17316/commits/3324123eb7e4ee9cab9b53c9655971430f59ec2b
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/rust/rustc.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/rust/bootstrap.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index f67444eba62f..1bc001203e91 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -121,6 +121,6 @@ stdenv.mkDerivation {
-   '';
+diff --git a/pkgs/development/compilers/rust/bootstrap.nix b/pkgs/development/compilers/rust/bootstrap.nix
+index 7bbae9273b51..1ced865fc909 100644
+--- a/pkgs/development/compilers/rust/bootstrap.nix
++++ b/pkgs/development/compilers/rust/bootstrap.nix
+@@ -50,11 +50,11 @@ rec {
+       ./install.sh --prefix=$out \
+         --components=rustc,rust-std-${platform},rust-docs
  
-   # Disable doCheck on Darwin to work around upstream issue
--  doCheck = !stdenv.isDarwin;
-+  doCheck = true;
-   dontSetConfigureCross = true;
- }
+-      ${if needsPatchelf then ''
++      ${optionalString needsPatchelf ''
+         patchelf \
+           --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
+           "$out/bin/rustc"
+-      '' else ""}
++      ''}
+ 
+       # Do NOT, I repeat, DO NOT use `wrapProgram` on $out/bin/rustc
+       # (or similar) here. It causes strange effects where rustc loads
+@@ -77,11 +77,11 @@ rec {
+       ./install.sh --prefix=$out \
+         --components=cargo
+ 
+-      ${if needsPatchelf then ''
++      ${optionalString needsPatchelf ''
+         patchelf \
+           --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
+           "$out/bin/cargo"
+-      '' else ""}
++      ''}
+ 
+       wrapProgram "$out/bin/cargo" \
+         --suffix PATH : "${rustc}/bin"
