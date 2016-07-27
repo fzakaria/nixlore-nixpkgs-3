@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stack overflow caused by `nixpkgs/.git/` directory
-Date: Wed, 27 Jul 2016 15:27:28 +0000
-Message-ID: <16570.c235622176@nixpkgs.nixlore.dev>
-In-Reply-To: <16570@nixpkgs.nixlore.dev>
-References: <16570@nixpkgs.nixlore.dev>
+Subject: Re: Mesos slave URI fetcher chokes on .tgz
+Date: Wed, 27 Jul 2016 16:30:22 +0000
+Message-ID: <16917.c235642039@nixpkgs.nixlore.dev>
+In-Reply-To: <16917@nixpkgs.nixlore.dev>
+References: <16917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16570#issuecomment-235622176
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16917#issuecomment-235642039
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay! Thank you @obadz!
+BTW http://mesos.apache.org/blog/mesos-1-0-0-released/ :)
