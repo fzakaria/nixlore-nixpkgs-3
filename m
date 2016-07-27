@@ -1,15 +1,15 @@
-From: "RyanGlScott" <RyanGlScott@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linker errors in haskell.packages.ghc7103.generic-deriving
-Date: Wed, 27 Jul 2016 00:38:12 +0000
-Message-ID: <15916.c235448397@nixpkgs.nixlore.dev>
-In-Reply-To: <15916@nixpkgs.nixlore.dev>
-References: <15916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] docker: 1.10.3 -> 1.11.1
+Date: Wed, 27 Jul 2016 01:59:22 +0000
+Message-ID: <15593.c235459859@nixpkgs.nixlore.dev>
+In-Reply-To: <15593@nixpkgs.nixlore.dev>
+References: <15593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15916#issuecomment-235448397
-X-GitHub-Login: RyanGlScott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15593#issuecomment-235459859
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also released [`generic-deriving-1.10.7`](http://hackage.haskell.org/package/generic-deriving-1.10.7) to Hackage, which replaces the apostrophes in the offending modules with underscores to avoid this issue. I compiled it successfully with `--enable-split-objs`, so it seems to work.
+If there is no progress on this, I have a working build I can contribute and adjust to nixpkgs style somewhere this week.
