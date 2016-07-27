@@ -1,33 +1,15 @@
-From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghcjs: work around haskell/cabal#3494
-Date: Wed, 27 Jul 2016 18:36:27 +0000
-Message-ID: <17314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghcjs: work around haskell/cabal#3494
+Date: Wed, 27 Jul 2016 18:36:28 +0000
+Message-ID: <17314.c235678725@nixpkgs.nixlore.dev>
+In-Reply-To: <17314@nixpkgs.nixlore.dev>
+References: <17314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17314
-X-GitHub-Login: ryantrinkle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17314#issuecomment-235678725
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
-See also NixOS/nixpkgs#16144
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17314
-base-commit: 68de205c5b712b454c9c77985880e54fcdc8beac
+@ryantrinkle, thanks for your PR! By analyzing the annotation information on this pull request, we identified @cstrahan, @Ericson2314 and @pikajude to be potential reviewers
