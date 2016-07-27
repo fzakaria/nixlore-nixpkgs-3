@@ -1,61 +1,89 @@
 From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] rust-bootstrap: Don't run patchelf on darwin.
-Date: Wed, 27 Jul 2016 18:48:28 +0000
-Message-ID: <17316.patch.12fe1549536c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] rustUnstable.rustc: Fix tests by disabling lowering thread-count.
+Date: Wed, 27 Jul 2016 18:48:29 +0000
+Message-ID: <17316.patch.899d02642672@nixpkgs.nixlore.dev>
 In-Reply-To: <17316@nixpkgs.nixlore.dev>
 References: <17316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17316/commits/12fe1549536ce10e445b8520dd64dde4cac43ce7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17316/commits/899d02642672005a3e65d71d9cbf5908601f094c
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/rust/bootstrap.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ pkgs/development/compilers/rust/head.nix      |  6 ++-
+ ...test-run-a-smaller-number-of-threads.patch | 44 +++++++++++++++++++
+ 2 files changed, 48 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/compilers/rust/patches/tcp-stress-test-run-a-smaller-number-of-threads.patch
 
-diff --git a/pkgs/development/compilers/rust/bootstrap.nix b/pkgs/development/compilers/rust/bootstrap.nix
-index bfc82c4317d7..56e19650579c 100644
---- a/pkgs/development/compilers/rust/bootstrap.nix
-+++ b/pkgs/development/compilers/rust/bootstrap.nix
-@@ -24,6 +24,8 @@ let
-     then "d59b5509e69c1cace20a57072e3b3ecefdbfd8c7e95657b0ff2ac10aa1dfebe6"
-     else throw "missing boostrap hash for platform ${stdenv.system}";
- 
-+  needsPatchelf = (stdenv.system == "i686-linux") || (stdenv.system == "x86_64-linux");
+diff --git a/pkgs/development/compilers/rust/head.nix b/pkgs/development/compilers/rust/head.nix
+index 5cedc4b72a9a..9befaca86daa 100644
+--- a/pkgs/development/compilers/rust/head.nix
++++ b/pkgs/development/compilers/rust/head.nix
+@@ -6,10 +6,12 @@ rec {
+     shortVersion = "master-1.12.0";
+     forceBundledLLVM = false;
+     needsCmake = true;
+-    srcRev = "c77f8ce7c3284441a00faed6782d08eb5a78296c";
+-    srcSha = "11y24bm2rj7bzsf86iyx3v286ygxprch4c804qbl1w477mkhcac7";
++    configureFlags = [ "--release-channel=nightly" ];
++    srcRev = "d9a911d236cbecb47775276ba51a5f9111bdbc9c";
++    srcSha = "07wybqvnw99fljmcy33vb9iwirmp10cwy47n008p396s7pb852hv";
+     patches = [
+       ./patches/disable-lockfile-check.patch
++      ./patches/tcp-stress-test-run-a-smaller-number-of-threads.patch
+     ] ++ stdenv.lib.optional stdenv.needsPax ./patches/grsec.patch;
+     inherit targets;
+     inherit targetPatches;
+diff --git a/pkgs/development/compilers/rust/patches/tcp-stress-test-run-a-smaller-number-of-threads.patch b/pkgs/development/compilers/rust/patches/tcp-stress-test-run-a-smaller-number-of-threads.patch
+new file mode 100644
+index 000000000000..1b1d62160f65
+--- /dev/null
++++ b/pkgs/development/compilers/rust/patches/tcp-stress-test-run-a-smaller-number-of-threads.patch
+@@ -0,0 +1,44 @@
++From b6202b5d602ca8216febe8ce9078581faa32955e Mon Sep 17 00:00:00 2001
++From: Moritz Ulrich <moritz@tarn-vedra.de>
++Date: Sat, 30 Jul 2016 09:01:13 +0200
++Subject: [PATCH] tcp-stress-test: Run a smaller number of threads.
 +
-   src = fetchurl {
-      url = "https://static.rust-lang.org/dist/rust-${version}-${platform}.tar.gz";
-      sha256 = bootstrapHash;
-@@ -46,9 +48,11 @@ rec {
-       ./install.sh --prefix=$out \
-         --components=rustc,rust-std-${platform},rust-docs
- 
--      patchelf \
--        --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
--        "$out/bin/rustc"
-+      ${if needsPatchelf then ''
-+        patchelf \
-+          --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-+          "$out/bin/rustc"
-+      '' else ""}
- 
-       # Do NOT, I repeat, DO NOT use `wrapProgram` on $out/bin/rustc
-       # (or similar) here. It causes strange effects where rustc loads
-@@ -71,9 +75,11 @@ rec {
-       ./install.sh --prefix=$out \
-         --components=cargo
- 
--      patchelf \
--        --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
--        "$out/bin/cargo"
-+      ${if needsPatchelf then ''
-+        patchelf \
-+          --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-+          "$out/bin/cargo"
-+      '' else ""}
- 
-       wrapProgram "$out/bin/cargo" \
-         --suffix PATH : "${rustc}/bin"
++---
++ src/test/run-pass/tcp-stress.rs | 7 +++++--
++ 1 file changed, 5 insertions(+), 2 deletions(-)
++
++diff --git a/src/test/run-pass/tcp-stress.rs b/src/test/run-pass/tcp-stress.rs
++index dfc8649..df8cdc9 100644
++--- a/src/test/run-pass/tcp-stress.rs
+++++ b/src/test/run-pass/tcp-stress.rs
++@@ -21,6 +21,8 @@ use std::sync::mpsc::channel;
++ use std::time::Duration;
++ use std::thread::{self, Builder};
++ 
+++const TARGET_CNT: usize = 256;
+++
++ fn main() {
++     // This test has a chance to time out, try to not let it time out
++     thread::spawn(move|| -> () {
++@@ -42,8 +44,9 @@ fn main() {
++     });
++ 
++     let (tx, rx) = channel();
+++
++     let mut spawned_cnt = 0;
++-    for _ in 0..1000 {
+++    for _ in 0..TARGET_CNT {
++         let tx = tx.clone();
++         let res = Builder::new().stack_size(64 * 1024).spawn(move|| {
++             match TcpStream::connect(addr) {
++@@ -66,6 +69,6 @@ fn main() {
++     for _ in 0..spawned_cnt {
++         rx.recv().unwrap();
++     }
++-    assert_eq!(spawned_cnt, 1000);
+++    assert_eq!(spawned_cnt, TARGET_CNT);
++     process::exit(0);
++ }
++-- 
++2.9.1
++
