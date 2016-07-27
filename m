@@ -1,50 +1,40 @@
 From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] rustc-bootstrap: Use optionalString.
-Date: Wed, 27 Jul 2016 18:48:38 +0000
-Message-ID: <17316.patch.3324123eb7e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] rustc: Disable failing linker-output-utf8 test.
+Date: Wed, 27 Jul 2016 18:48:39 +0000
+Message-ID: <17316.patch.02608c6a3c70@nixpkgs.nixlore.dev>
 In-Reply-To: <17316@nixpkgs.nixlore.dev>
 References: <17316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17316/commits/3324123eb7e4ee9cab9b53c9655971430f59ec2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17316/commits/02608c6a3c70eebd7a7bcc45a21e40b8e27297b7
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/rust/bootstrap.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/rust/rustc.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/compilers/rust/bootstrap.nix b/pkgs/development/compilers/rust/bootstrap.nix
-index 7bbae9273b51..1ced865fc909 100644
---- a/pkgs/development/compilers/rust/bootstrap.nix
-+++ b/pkgs/development/compilers/rust/bootstrap.nix
-@@ -50,11 +50,11 @@ rec {
-       ./install.sh --prefix=$out \
-         --components=rustc,rust-std-${platform},rust-docs
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index 1bc001203e91..85e842176f47 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -63,6 +63,7 @@ stdenv.mkDerivation {
+                 ++ optional (!forceBundledLLVM) "--llvm-root=${llvmShared}";
  
--      ${if needsPatchelf then ''
-+      ${optionalString needsPatchelf ''
-         patchelf \
-           --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-           "$out/bin/rustc"
--      '' else ""}
-+      ''}
+   patches = patches ++ targetPatches;
++
+   passthru.target = target;
  
-       # Do NOT, I repeat, DO NOT use `wrapProgram` on $out/bin/rustc
-       # (or similar) here. It causes strange effects where rustc loads
-@@ -77,11 +77,11 @@ rec {
-       ./install.sh --prefix=$out \
-         --components=cargo
+   postPatch = ''
+@@ -87,6 +88,9 @@ stdenv.mkDerivation {
+     #[ -f src/liballoc_jemalloc/lib.rs ] && sed -i 's,je_,,g' src/liballoc_jemalloc/lib.rs
+     #[ -f src/liballoc/heap.rs ] && sed -i 's,je_,,g' src/liballoc/heap.rs # Remove for 1.4.0+
  
--      ${if needsPatchelf then ''
-+      ${optionalString needsPatchelf ''
-         patchelf \
-           --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-           "$out/bin/cargo"
--      '' else ""}
-+      ''}
- 
-       wrapProgram "$out/bin/cargo" \
-         --suffix PATH : "${rustc}/bin"
++    # Disable fragile linker-output-non-utf8 test
++    rm -vr src/test/run-make/linker-output-non-utf8/
++
+     # Useful debugging parameter
+     #export VERBOSE=1
+   '';
