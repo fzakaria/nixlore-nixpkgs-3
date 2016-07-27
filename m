@@ -1,15 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesos slave URI fetcher chokes on .tgz
-Date: Wed, 27 Jul 2016 13:58:00 +0000
-Message-ID: <16917.c235593138@nixpkgs.nixlore.dev>
-In-Reply-To: <16917@nixpkgs.nixlore.dev>
-References: <16917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Emacspeak add at 44
+Date: Wed, 27 Jul 2016 14:13:05 +0000
+Message-ID: <17022.c235597675@nixpkgs.nixlore.dev>
+In-Reply-To: <17022@nixpkgs.nixlore.dev>
+References: <17022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16917#issuecomment-235593138
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17022#issuecomment-235597675
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately I will miss MesosCon in Amsterdam but LinuxCon Europe in Berlin sound like a good place to have a :beer: :yum:
+@KoviRobi You need to set `EMACSLOADPATH` for the script so it Emacs can find your package.
