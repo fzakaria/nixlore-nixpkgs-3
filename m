@@ -1,15 +1,15 @@
-From: "moretea" <moretea@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesos: FIX #16917 Failed to extract tgz
-Date: Wed, 27 Jul 2016 08:57:50 +0000
-Message-ID: <17294.c235527736@nixpkgs.nixlore.dev>
-In-Reply-To: <17294@nixpkgs.nixlore.dev>
-References: <17294@nixpkgs.nixlore.dev>
+Subject: Re: lean's cmake discovers non-nix lua
+Date: Wed, 27 Jul 2016 09:14:20 +0000
+Message-ID: <17260.closed.1469610860@nixpkgs.nixlore.dev>
+In-Reply-To: <17260@nixpkgs.nixlore.dev>
+References: <17260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17294#issuecomment-235527736
-X-GitHub-Login: moretea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17260
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome! This explains why I got a `127` error status whatever I tried to do.
+Closed.
