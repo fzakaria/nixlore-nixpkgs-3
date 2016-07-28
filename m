@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mariadb 10.1.16 fails to build on master
-Date: Thu, 28 Jul 2016 20:33:19 +0000
-Message-ID: <17340.closed.1469737999@nixpkgs.nixlore.dev>
-In-Reply-To: <17340@nixpkgs.nixlore.dev>
-References: <17340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgxps: fix building
+Date: Thu, 28 Jul 2016 20:34:28 +0000
+Message-ID: <17348.c236016804@nixpkgs.nixlore.dev>
+In-Reply-To: <17348@nixpkgs.nixlore.dev>
+References: <17348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17340
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17348#issuecomment-236016804
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+LGTM. Thank you.
