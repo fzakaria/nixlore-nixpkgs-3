@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "rzetterberg" <rzetterberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rspam module: reference to RuntimeDirectory is invalid
-Date: Thu, 28 Jul 2016 05:08:50 +0000
-Message-ID: <17329.c235802282@nixpkgs.nixlore.dev>
-In-Reply-To: <17329@nixpkgs.nixlore.dev>
-References: <17329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libui: adds missing pkg-config file and headers
+Date: Thu, 28 Jul 2016 06:15:04 +0000
+Message-ID: <17173.c235808386@nixpkgs.nixlore.dev>
+In-Reply-To: <17173@nixpkgs.nixlore.dev>
+References: <17173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17329#issuecomment-235802282
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17173#issuecomment-235808386
+X-GitHub-Login: rzetterberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked your commit to master to get the mkEnableOption fix :beers: https://github.com/NixOS/nixpkgs/commit/65ef5d8f5b7d38aeae541df2933948cbb9ea6a5e
+@grahamc Thanks for the feedback! :+1: 
+
+Will keep that in mind next time I'm writing a package.
