@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Something between 125ffff..d458029 broke xterm
-Date: Thu, 28 Jul 2016 18:36:53 +0000
-Message-ID: <17170.c235985567@nixpkgs.nixlore.dev>
-In-Reply-To: <17170@nixpkgs.nixlore.dev>
-References: <17170@nixpkgs.nixlore.dev>
+Subject: Re: Bluetooth Plasmoid needs bluez-qt to be installed
+Date: Thu, 28 Jul 2016 18:44:40 +0000
+Message-ID: <17344.c235987751@nixpkgs.nixlore.dev>
+In-Reply-To: <17344@nixpkgs.nixlore.dev>
+References: <17344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17170#issuecomment-235985567
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17344#issuecomment-235987751
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vrthra Yes, the patch was nice but it wasn't related to the issue apparently.
+> I am getting the qml missing error unless I add bluez-qt to environment.systemPackages as well.
+
+That's really weird; `bluedevil` propagates its `bluez-qt` dependency to the user environment...
