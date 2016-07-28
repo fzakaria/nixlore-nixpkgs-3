@@ -1,19 +1,22 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sct: Updated sha256 in default.nix
-Date: Thu, 28 Jul 2016 14:51:01 +0000
-Message-ID: <17163.c235918489@nixpkgs.nixlore.dev>
-In-Reply-To: <17163@nixpkgs.nixlore.dev>
-References: <17163@nixpkgs.nixlore.dev>
+Subject: Packaging Gradle-based applications
+Date: Thu, 28 Jul 2016 14:52:40 +0000
+Message-ID: <17342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17163#issuecomment-235918489
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17342
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wmapp i guess you need to come up with your online "real name" :) i mean who will know it is not you. 
+## Issue description
 
-i think @edolstra has all the good intentions to keep the project healthy. i think there is no real reason to know real names for maintainers of packages. which is a different case then allowing somebody to commit to master, for that i think some "trust" needs to be established.
+I have a (closed) application that I'd like to package and place on my NixOS server. The application can be built using Gradle, however since Gradle downloads its dependencies online it is unable to be build using Nix as-is.
 
-i will bring it up on the mailing list and lets see what happens.
+It seemed all application that are based on Java/Ant/Maven/Gradle are being packaged based on binaries, instead of the source. Is this the recommended way to use Java-based applications on Nix?
+
+While trying to find a solution, I have found [mvn2nix-maven-plugin](https://github.com/NixOS/mvn2nix-maven-plugin), but it was unclear how to use it for other projects. Especially the ones built with Gradle.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/17342
