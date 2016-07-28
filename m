@@ -1,18 +1,20 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xorgserver / modesetting DDX built without Glamor support
-Date: Thu, 28 Jul 2016 03:08:36 +0000
-Message-ID: <17327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] KDE - systemsettings fails to show "Workspace theme" due to missing QTQuickControls dependency
+Date: Thu, 28 Jul 2016 03:19:42 +0000
+Message-ID: <17235.c235790110@nixpkgs.nixlore.dev>
+In-Reply-To: <17235@nixpkgs.nixlore.dev>
+References: <17235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17327
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17235#issuecomment-235790110
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, xorgserver is built without `--enable-glamor` + `epoxy` as a dependency, which are needed to enable Glamor support in the in-built modesetting DDX. This is unfortunate, as modesetting with Glamor behaves better than the intel DDX on a decent proportion of Intel hardware.
+When applying the patch in this PR to systemsettings.nix and making an equivalent change in kde-cli-tools.nix, the problem also disappears for me.
 
-I would submit a PR to fix this, but the Perl script used to generate `pkgs/servers/x11/xorg/default.nix` is pretty opaque to me.
+@ttuegel, are you sure you're not referring to qtquick1 that has gone away in qt 5.7 and not qtquickcontrols?
+http://doc.qt.io/qt-5/qtquickcontrols-overview.html
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/17327
+BTW, apologies for not opening an issue instead of using a halfbaked PR for discussions. That would have been the proper way to do it.
