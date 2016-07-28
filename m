@@ -1,17 +1,15 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: Verify that configuration is syntactically correct
-Date: Thu, 28 Jul 2016 12:20:49 +0000
-Message-ID: <17208.c235878454@nixpkgs.nixlore.dev>
-In-Reply-To: <17208@nixpkgs.nixlore.dev>
-References: <17208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yapf: init at 0.11.0
+Date: Thu, 28 Jul 2016 12:27:25 +0000
+Message-ID: <17335.merged.1469708845@nixpkgs.nixlore.dev>
+In-Reply-To: <17335@nixpkgs.nixlore.dev>
+References: <17335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17208#issuecomment-235878454
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17335
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I personally need this kind of check. Being able to optionally enable it with something like `services.nginx.testConfig = true` would be great. (Make it default to false to not further break working configs).
-
-If you think that's OK, I can make a PR for this right now ?
+Merged into master as 00278ef685beeb102c0f247251b08e4ae8db3443.
