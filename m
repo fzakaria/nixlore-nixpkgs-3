@@ -1,15 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add and update DSP packages
-Date: Thu, 28 Jul 2016 13:20:22 +0000
-Message-ID: <17215.c235892084@nixpkgs.nixlore.dev>
-In-Reply-To: <17215@nixpkgs.nixlore.dev>
-References: <17215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: Verify that configuration is syntactically correct
+Date: Thu, 28 Jul 2016 13:28:34 +0000
+Message-ID: <17208.c235894143@nixpkgs.nixlore.dev>
+In-Reply-To: <17208@nixpkgs.nixlore.dev>
+References: <17208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17215#issuecomment-235892084
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17208#issuecomment-235894143
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah. I just don't like `pluginUtils` being in all packages, as the name is way too generic.
+It doesn't work at all as long as you don't build on the same machine you're running nginx on, which we for example never do, either the machine config is build on hydra or the machine is deployed via nixops.
