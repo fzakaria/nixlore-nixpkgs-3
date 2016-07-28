@@ -1,17 +1,19 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: Verify that configuration is syntactically correct
-Date: Thu, 28 Jul 2016 12:50:31 +0000
-Message-ID: <17208.c235884856@nixpkgs.nixlore.dev>
-In-Reply-To: <17208@nixpkgs.nixlore.dev>
-References: <17208@nixpkgs.nixlore.dev>
+Subject: Re: WebKitGtk needs an update
+Date: Thu, 28 Jul 2016 13:00:59 +0000
+Message-ID: <17308.c235887405@nixpkgs.nixlore.dev>
+In-Reply-To: <17308@nixpkgs.nixlore.dev>
+References: <17308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17208#issuecomment-235884856
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17308#issuecomment-235887405
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What I have done works (if only for the fact that the test isn't perfect). By making the derivation that puts the config in the store fail, we make the whole build fail, which prevents switching.
+> One problem with webkitgtk is that it's a huge build
 
-Outside of the syntax test being imperfect due to nginx trying to load SSL files in a syntax test..., what's the problem with my approach ?
+Took my poor Q6600 potato 2hours of 99% cpu usage just to go through 15%... At that point I Ctrl+C and wrote this issue. :/
+
+If you look at the midori package, you'll note I've changed the webkit flag to off since I just couldn't bring myself to go through it all...
