@@ -1,15 +1,15 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scilab-bin: init at 5.5.2
-Date: Thu, 28 Jul 2016 04:46:43 +0000
-Message-ID: <9499.c235799899@nixpkgs.nixlore.dev>
+Date: Thu, 28 Jul 2016 14:43:09 +0000
+Message-ID: <9499.merged.1469716989@nixpkgs.nixlore.dev>
 In-Reply-To: <9499@nixpkgs.nixlore.dev>
 References: <9499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9499#issuecomment-235799899
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9499
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased.  This can be merged as is.  It works as far as I can tell (graphing, installing packages from ATOMS, Xcos, help pages).
+Merged into master as 154af9e67daccec2d008f512f5eb050703e6cd45.
