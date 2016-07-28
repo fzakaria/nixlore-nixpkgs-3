@@ -1,15 +1,31 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] rustcBeta: Fix build
-Date: Thu, 28 Jul 2016 08:54:08 +0000
-Message-ID: <17316.c235838013@nixpkgs.nixlore.dev>
-In-Reply-To: <17316@nixpkgs.nixlore.dev>
-References: <17316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update sqlalchemy and related
+Date: Thu, 28 Jul 2016 08:55:08 +0000
+Message-ID: <17332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17316#issuecomment-235838013
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17332
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer Can we just skip the `patchelf` calls on darwin? Could you try commenting them out and see if everything builds for you?
+###### Motivation for this change
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17332
+base-commit: 62ba6b07f23dc4149d754aa92fed9d9e844c77fd
