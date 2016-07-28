@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcl/tk: 8.6.4 -> 8.6.6
-Date: Thu, 28 Jul 2016 23:19:36 +0000
-Message-ID: <17354.c236053408@nixpkgs.nixlore.dev>
-In-Reply-To: <17354@nixpkgs.nixlore.dev>
-References: <17354@nixpkgs.nixlore.dev>
+Subject: Re: xorgserver / modesetting DDX built without Glamor support
+Date: Thu, 28 Jul 2016 23:21:51 +0000
+Message-ID: <17327.c236053798@nixpkgs.nixlore.dev>
+In-Reply-To: <17327@nixpkgs.nixlore.dev>
+References: <17327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17354#issuecomment-236053408
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17327#issuecomment-236053798
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vrthra, thanks for your PR! By analyzing the annotation information on this pull request, we identified @wkennington, @lethalman and @vcunat to be potential reviewers
+@vcunat Probably not? The modesetting DDX may support the hardware better than the intel one, but I don't think the lack of Glamor support would actively cause bugs. Glamor just provides 2D hardware acceleration.
