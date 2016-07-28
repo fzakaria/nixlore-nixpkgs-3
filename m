@@ -1,36 +1,33 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pythonPackages.sqlalchemy_1_0: 1.0.12 -> 1.0.14
-Date: Thu, 28 Jul 2016 08:55:11 +0000
-Message-ID: <17332.patch.c6a0d680d864@nixpkgs.nixlore.dev>
-In-Reply-To: <17332@nixpkgs.nixlore.dev>
-References: <17332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] timewarrior: 0.9.5.alpha -> 1.0.0.beta1
+Date: Thu, 28 Jul 2016 08:58:14 +0000
+Message-ID: <17333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17332/commits/c6a0d680d864151620f3a33e2a0044d21c06c6ab
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17333
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 84b3570bb385..2c89cf898f3f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -22309,11 +22309,11 @@ in modules // {
- 
-   sqlalchemy_1_0 = buildPythonPackage rec {
-     name = "SQLAlchemy-${version}";
--    version = "1.0.12";
-+    version = "1.0.14";
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/S/SQLAlchemy/${name}.tar.gz";
--      sha256 = "1l8qclhd0s90w3pvwhi5mjxdwr5j7gw7cjka2fx6f2vqmq7f4yb6";
-+      sha256 = "1cq52yyplvi1wrvrzn779l9sfsjb158a18xaqbn7z779q4wilkfs";
-     };
- 
-     buildInputs = with self; [ nose mock ]
+timewarrior got into 1.0.0 beta 1 today.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17333
+base-commit: 62ba6b07f23dc4149d754aa92fed9d9e844c77fd
