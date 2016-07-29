@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenJDK 7 out of date (probably vulnerable), references a vulnerable version of cups
-Date: Thu, 28 Jul 2016 01:23:21 +0000
-Message-ID: <7407.closed.1469669001@nixpkgs.nixlore.dev>
-In-Reply-To: <7407@nixpkgs.nixlore.dev>
-References: <7407@nixpkgs.nixlore.dev>
+Subject: Re: Add a stdenv that doesn't depend on GCC
+Date: Fri, 29 Jul 2016 03:44:52 +0000
+Message-ID: <7118.c236087708@nixpkgs.nixlore.dev>
+In-Reply-To: <7118@nixpkgs.nixlore.dev>
+References: <7118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7407
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7118#issuecomment-236087708
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Profpatsch nope 😢
