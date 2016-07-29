@@ -1,31 +1,15 @@
-From: "Roger Qiu" <roger.qiu@polycademy.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh: Added HELPDIR variable for interactive shells, as the help directory is distribution specific, and will be useful for using `run-help`
-Date: Fri, 29 Jul 2016 10:38:42 +0000
-Message-ID: <17363.patch.c0ff64c2e8bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: Added HELPDIR variable for interactive shells
+Date: Fri, 29 Jul 2016 10:38:43 +0000
+Message-ID: <17363.c236149453@nixpkgs.nixlore.dev>
 In-Reply-To: <17363@nixpkgs.nixlore.dev>
 References: <17363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17363/commits/c0ff64c2e8bd8fa9e751c835fb5b060a9f870463
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17363#issuecomment-236149453
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/zsh/zsh.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
-index b51104c16fa9..1b8b7a79593e 100644
---- a/nixos/modules/programs/zsh/zsh.nix
-+++ b/nixos/modules/programs/zsh/zsh.nix
-@@ -116,6 +116,8 @@ in
-         done
- 
-         ${if cfg.enableCompletion then "autoload -U compinit && compinit" else ""}
-+
-+        HELPDIR="${pkgs.zsh}/share/zsh/$ZSH_VERSION/help"
-       '';
- 
-     };
+@CMCDragonkai, thanks for your PR! By analyzing the annotation information on this pull request, we identified @oxij, @spwhitt and @edolstra to be potential reviewers
