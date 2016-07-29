@@ -1,42 +1,34 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.cereal: fix for pre-GHC 8.0
-Date: Fri, 29 Jul 2016 17:31:29 +0000
-Message-ID: <17367.patch.95528bfdcb09@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages.Glob: remove superfluous override
+Date: Fri, 29 Jul 2016 17:31:30 +0000
+Message-ID: <17367.patch.4741e9e051ad@nixpkgs.nixlore.dev>
 In-Reply-To: <17367@nixpkgs.nixlore.dev>
 References: <17367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17367/commits/95528bfdcb0919a36805b03fb206a1c651621c6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17367/commits/4741e9e051ada73c890fe997e26e7f991dc6061b
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The override is already in the 7.10.x file, and we’d like to explicitely
+override for every version that needs it.
 ---
- .../haskell-modules/configuration-ghc-7.10.x.nix            | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
-index 10f167dce0a6..66f7d4763b4a 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
-@@ -181,8 +181,6 @@ self: super: {
-   # lens-family-th >= 0.5.0.0 is GHC 8.0 only
-   lens-family-th = self.lens-family-th_0_4_1_0;
- 
--  # cereal must have `fail` in pre-ghc-8.0.x versions
--  cereal = addBuildDepend super.cereal self.fail;
- 
-   # The tests in vty-ui do not build, but vty-ui itself builds.
-   vty-ui = enableCabalFlag super.vty-ui "no-tests";
-@@ -210,6 +208,10 @@ self: super: {
-   intervals = addBuildDepends super.intervals (with self; [doctest QuickCheck]);
-   Glob_0_7_9 = addBuildDepends super.Glob_0_7_9 (with self; [semigroups]);
-   Glob = addBuildDepends super.Glob (with self; [semigroups]);
-+  # cereal must have `fail` in pre-ghc-8.0.x versions
-+  # also tests require bytestring>=0.10.8.1
-+  cereal = dontCheck (addBuildDepend super.cereal self.fail);
-+  cereal_0_5_2_0 = dontCheck (addBuildDepend super.cereal_0_5_2_0 self.fail);
- 
-   # Moved out from common as no longer the case for GHC8
-   ghc-mod = super.ghc-mod.override { cabal-helper = self.cabal-helper_0_6_3_1; };
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 45e74a8ad318..1cd4e15b4e91 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -946,9 +946,4 @@ self: super: {
+     url = "https://github.com/commercialhaskell/stack/commit/7f7f1a5f67f4ecdd1f3009495f1ff101dd38047e.patch";
+     sha256 = "1yh2g45mkfpwxq0vyzcbc4nbxh6wmb2xpp0k7r5byd8jicgvli29";
+   });
+-
+-  # Glob depends conditionally on semigroups for GHC < 8
+-  Glob = if pkgs.lib.versionAtLeast self.ghc.version "8.0"
+-    then super.Glob
+-    else addBuildDepend super.Glob self.semigroups;
+ }
