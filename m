@@ -1,15 +1,33 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] menhir: 20160303 -> 20160526
-Date: Fri, 29 Jul 2016 09:30:42 +0000
-Message-ID: <17343.merged.1469784642@nixpkgs.nixlore.dev>
-In-Reply-To: <17343@nixpkgs.nixlore.dev>
-References: <17343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: 2.9.1 -> 2.9.2
+Date: Fri, 29 Jul 2016 09:31:06 +0000
+Message-ID: <17358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17343
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17358
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24d1d19bd2f8f55f6740e9495d2b76c1218d2b7b.
+###### Motivation for this change
+
+Update git to the last version
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17358
+base-commit: 24d1d19bd2f8f55f6740e9495d2b76c1218d2b7b
