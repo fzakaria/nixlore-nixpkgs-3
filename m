@@ -1,42 +1,25 @@
-From: "Langston Barrett" <langston.barrett@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] add a default configuration for mopidy: ""
-Date: Sat, 30 Jul 2016 18:10:20 +0000
-Message-ID: <17385.patch.41310876ac1e@nixpkgs.nixlore.dev>
-In-Reply-To: <17385@nixpkgs.nixlore.dev>
-References: <17385@nixpkgs.nixlore.dev>
+Subject: Re: mopidy service requires configuration option, prints confusing error message when not present
+Date: Sat, 30 Jul 2016 18:19:38 +0000
+Message-ID: <17381.c236380897@nixpkgs.nixlore.dev>
+In-Reply-To: <17381@nixpkgs.nixlore.dev>
+References: <17381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17385/commits/41310876ac1ed79ddaf51b2174498a7a77663eb1
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17381#issuecomment-236380897
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/audio/mopidy.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+@siddharthist: Not like a build flag or anything like that. What you do is base your changes on the nixpkgs of your current system. That will minimize building.
 
-diff --git a/nixos/modules/services/audio/mopidy.nix b/nixos/modules/services/audio/mopidy.nix
-index 49d64a3127fc..029b14ab4726 100644
---- a/nixos/modules/services/audio/mopidy.nix
-+++ b/nixos/modules/services/audio/mopidy.nix
-@@ -47,6 +47,7 @@ in {
-       };
- 
-       configuration = mkOption {
-+        default = "";
-         type = types.lines;
-         description = ''
-           The configuration that Mopidy should use.
-@@ -70,11 +71,6 @@ in {
-   ###### implementation
- 
-   config = mkIf cfg.enable {
--    assertions = [
--      { assertion = cfg.configuration != "" && cfg.configuration != null;
--        message = "services.mopidy.configuration must be set";
--      }
--    ];
- 
-     systemd.services.mopidy = {
-       wantedBy = [ "multi-user.target" ];
+```
+$ nixos-version 
+16.09.git.c7860ca (Flounder)
+$ cd nixpkgs
+$ git checkout -b my-feature c7860ca
+[... edit, test, commit, push to github...]
+```
+
+EDIT: "git co" -> "git checkout"
