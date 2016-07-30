@@ -1,17 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib: add fileContents function
-Date: Sat, 30 Jul 2016 12:51:40 +0000
-Message-ID: <17357.c236363601@nixpkgs.nixlore.dev>
-In-Reply-To: <17357@nixpkgs.nixlore.dev>
-References: <17357@nixpkgs.nixlore.dev>
+Subject: Re: Deprecate lesstif: port motif to darwin and switch texlive to motif
+Date: Sat, 30 Jul 2016 12:52:02 +0000
+Message-ID: <17359.c236363615@nixpkgs.nixlore.dev>
+In-Reply-To: <17359@nixpkgs.nixlore.dev>
+References: <17359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17357#issuecomment-236363601
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17359#issuecomment-236363615
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should use this to extract `.version` at least :)
-
-It would make my life easier, since a lot of times I broke nixpkgs when bumping NixOS verison and introduced a newline.
+Ok. I'll add the removal of `Xm.h` and the bindings-patch to my commit.
