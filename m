@@ -1,26 +1,15 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemctl --user is broken
-Date: Fri, 29 Jul 2016 22:58:47 +0000
-Message-ID: <15653.c236314198@nixpkgs.nixlore.dev>
-In-Reply-To: <15653@nixpkgs.nixlore.dev>
-References: <15653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-up: init at 1.4.0
+Date: Sat, 30 Jul 2016 03:02:51 +0000
+Message-ID: <15751.c236336591@nixpkgs.nixlore.dev>
+In-Reply-To: <15751@nixpkgs.nixlore.dev>
+References: <15751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15653#issuecomment-236314198
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15751#issuecomment-236336591
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me:
-
-```
-~ > systemctl --user --no-pager
-UNIT                           LOAD   ACTIVE SUB     DESCRIPTION
-~ > nixos-version
-16.09pre85931.125ffff (Flounder)
-~ > nix-env --version 
-nix-env (Nix) 1.11.2
-```
-
-Can we close this?
+Thanks @FRidh for splitting out the `colorama` packages. This should be good to go now.
