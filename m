@@ -1,25 +1,29 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs search hanging the system
-Date: Sat, 30 Jul 2016 22:25:17 +0000
-Message-ID: <6515.c236393217@nixpkgs.nixlore.dev>
-In-Reply-To: <6515@nixpkgs.nixlore.dev>
-References: <6515@nixpkgs.nixlore.dev>
+Subject: Re: All stdenvs should have a generic libc attribute
+Date: Sat, 30 Jul 2016 22:36:54 +0000
+Message-ID: <6221.c236393656@nixpkgs.nixlore.dev>
+In-Reply-To: <6221@nixpkgs.nixlore.dev>
+References: <6221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6515#issuecomment-236393217
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6221#issuecomment-236393656
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@guyzmo Ah, there’s two ways I use:
-1. Install `nix-repl` and use auto-completion
-2. Use search-tool of your choice (`grep -r`, `ack`, `ag`)  on nixpkgs to find good candidates (tip: `packagename.=` as regex string)
+Well, I could do the scripting for the renames… not sure about the darwin
+build fixing.
 
-If we want to make that more end-user friendly:
-3. Write a small script that automates the second trick and prints possible matches.
-4. Write a caching package tool that only evaluates everything if that changed. Similar to `locate`. It should be easy, since is already added to the store and the backend for the tool could generate the indexing database in a nix expression.
+On Fri, Jul 29, 2016, 5:39 AM Daniel Peebles notifications@github.com
+wrote:
 
-I actually quite like the approach of 4.
-
-There’s also an [online search](https://nixos.org/nixos/packages.html), but I don’t particularly like that, since a) it doesn’t reflect the local nixpkgs and b) it needs network access.
+> Sounds right! You volunteering? 😄
+> 
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/6221#issuecomment-236087209, or mute
+> the thread
+> https://github.com/notifications/unsubscribe-auth/AADWluAsZw35uoXrJFh3nsat_bKqSaniks5qaXYKgaJpZM4DdQZ7
+> .
