@@ -1,44 +1,31 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?error:_attribute_=E2=80=98phonon-backend-gstreamer=E2=80=99_mis?= =?utf-8?q?sing?=
-Date: Sat, 30 Jul 2016 03:42:12 +0000
-Message-ID: <17374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing service: add syncthing-inotify
+Date: Sat, 30 Jul 2016 04:19:53 +0000
+Message-ID: <17320.c236340708@nixpkgs.nixlore.dev>
+In-Reply-To: <17320@nixpkgs.nixlore.dev>
+References: <17320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17320#issuecomment-236340708
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+FYI, this is not my decision, but this is what I would do:
 
-`nixos-rebuild` fails with
-`error: attribute ‘phonon-backend-gstreamer’ missing, at /home/peter/src/active/nixpkgs_unstable/nixos/modules/services/x11/desktop-managers/kde5.nix:151:9`
+Split this PR into 2:
+1. the package definition for syncthing-inotify (so we can get it upstream while we sort out the nixos module issue)
+2. the nixos service module.
 
-Removing that line makes it work.
+My personal preference is for @rnhmjoj's nixos module - it's cleaner.
 
-Cc: @ttuegel 
-### Steps to reproduce
-
-Minimal configuration that triggers the issue:
+Secondly, upstream syncthing and syncthing-inotify both carry their own systemd service files, so instead of manually defining all the services here, we should instead use those like this:
 
 ```
-{ pkgs, ... }:
-
-{
-  nix.useSandbox = true;
-
-  services.xserver = {
-    enable = true;
-    displayManager.sddm.enable = true;
-    desktopManager.kde5.enable = true;
-  };
-}
+config.systemd.packages = [ cfg.package ];
 ```
-## Technical details
-- NixOS: 16.09.git.0a4bdbfM (Flounder)
-- Nix: nix-env (Nix) 1.11.2
-- nixpkgs: 16.09pre86979.d458029
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/17374
+For reference, have a look here: https://github.com/peterhoeg/nixpkgs/blob/iio/nixos/modules/hardware/sensor/iio.nix
+
+This way we only have to override a few parts of the service definitions and can simply piggyback on any work that happens upstream.
