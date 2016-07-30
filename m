@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mopidy service requires configuration option, prints confusing error message when not present
-Date: Sat, 30 Jul 2016 19:23:01 +0000
-Message-ID: <17381.c236384904@nixpkgs.nixlore.dev>
-In-Reply-To: <17381@nixpkgs.nixlore.dev>
-References: <17381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing-inotify: init at 0.8.3
+Date: Sat, 30 Jul 2016 19:59:19 +0000
+Message-ID: <17383.merged.1469908759@nixpkgs.nixlore.dev>
+In-Reply-To: <17383@nixpkgs.nixlore.dev>
+References: <17383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17381#issuecomment-236384904
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17383
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siddharthist: Does mopidy work with that empty configuration?
+Merged into master as 255227780e481669c201960e77bda03ae392de1b.
