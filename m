@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xorg: switch to current glamor driver
-Date: Sat, 30 Jul 2016 14:46:07 +0000
-Message-ID: <17378.c236368994@nixpkgs.nixlore.dev>
-In-Reply-To: <17378@nixpkgs.nixlore.dev>
-References: <17378@nixpkgs.nixlore.dev>
+Subject: Re: It would be nice if fetchpatch had an "invert" parameter
+Date: Sat, 30 Jul 2016 14:46:45 +0000
+Message-ID: <17350.c236369028@nixpkgs.nixlore.dev>
+In-Reply-To: <17350@nixpkgs.nixlore.dev>
+References: <17350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17378#issuecomment-236368994
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17350#issuecomment-236369028
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, what kind of "feedback" do you need? (label) A couple of other people trying it out?
+:+1:
