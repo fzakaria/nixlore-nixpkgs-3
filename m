@@ -1,42 +1,33 @@
-From: "Christine Koppelt" <cko@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Redis: add entry to release notes
-Date: Sat, 30 Jul 2016 20:16:43 +0000
-Message-ID: <17387.patch.07ca9bd4bc7b@nixpkgs.nixlore.dev>
-In-Reply-To: <17387@nixpkgs.nixlore.dev>
-References: <17387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zam-plugins: 3.6 -> 3.7
+Date: Sat, 30 Jul 2016 20:29:45 +0000
+Message-ID: <17388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17387/commits/07ca9bd4bc7b7c57fbf628e60197cc8b7821404b
-X-GitHub-Login: cko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17388
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1609.xml | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/doc/manual/release-notes/rl-1609.xml b/nixos/doc/manual/release-notes/rl-1609.xml
-index 0bea6cbbf2dd..8dbf03ee42b4 100644
---- a/nixos/doc/manual/release-notes/rl-1609.xml
-+++ b/nixos/doc/manual/release-notes/rl-1609.xml
-@@ -33,12 +33,19 @@ has the following highlights: </para>
- following incompatible changes:</para>
- 
- <itemizedlist>
-+
-   <listitem>
-     <para>Shell aliases for systemd sub-commands
-     <link xlink:href="https://github.com/NixOS/nixpkgs/pull/15598">were dropped</link>:
-     <command>start</command>, <command>stop</command>,
-     <command>restart</command>, <command>status</command>.</para>
-   </listitem>
-+
-+  <listitem>
-+    <para>Redis now binds to 127.0.0.1 only instead of listening to all network interfaces. This is the default 
-+    behavior of Redis 3.2</para>
-+  </listitem>
-+
- </itemizedlist>
- 
- 
+update
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17388
+base-commit: 255227780e481669c201960e77bda03ae392de1b
