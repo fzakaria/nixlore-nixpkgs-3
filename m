@@ -1,38 +1,49 @@
 From: "Qingping Hou" <qihou@linkedin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] protobuf: remove new lines to keep style consistent
-Date: Sat, 30 Jul 2016 06:24:46 +0000
-Message-ID: <17375.patch.f6f186d1617e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] tensorflow: 0.8.0 -> 0.9.0
+Date: Sat, 30 Jul 2016 06:24:47 +0000
+Message-ID: <17375.patch.fab072db1eeb@nixpkgs.nixlore.dev>
 In-Reply-To: <17375@nixpkgs.nixlore.dev>
 References: <17375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17375/commits/f6f186d1617e4d5fe95e68b15c76b8a474da1cc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17375/commits/fab072db1eeb091ba2f71106e06658a4b5383ee3
 X-GitHub-Login: houqp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/protobuf/generic.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/protobuf/generic.nix b/pkgs/development/libraries/protobuf/generic.nix
-index d4b7c77a5fef..47f66c83ff5d 100644
---- a/pkgs/development/libraries/protobuf/generic.nix
-+++ b/pkgs/development/libraries/protobuf/generic.nix
-@@ -25,15 +25,12 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4c7f6308cbe1..3c2982d79653 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17754,6 +17754,7 @@ in modules // {
  
-   meta = {
-     description = "Protocol Buffers - Google's data interchange format";
--
-     longDescription =
-       '' Protocol Buffers are a way of encoding structured data in an
-          efficient yet extensible format.  Google uses Protocol Buffers for
-          almost all of its internal RPC protocols and file formats.
-       '';
--
-     license = "mBSD";
--
-     homepage = https://developers.google.com/protocol-buffers/;
-     platforms = stdenv.lib.platforms.unix;
-   };
+   protobuf = self.protobuf2_6;
+   protobuf3_0 = (self.protobufBuild pkgs.protobuf3_0).override { doCheck = false; };
++  protobuf3_0_0b2 = (self.protobufBuild pkgs.protobuf3_0_0b2).override { doCheck = false; };
+   protobuf2_6 = self.protobufBuild pkgs.protobuf2_6;
+   protobuf2_5 = self.protobufBuild pkgs.protobuf2_5;
+   protobufBuild = protobuf: buildPythonPackage rec {
+@@ -28848,15 +28849,15 @@ in modules // {
+ 
+   tensorflowNoGpuSupport = buildPythonPackage rec {
+     name = "tensorflow";
+-    version = "0.8.0";
++    version = "0.9.0";
+     format = "wheel";
+ 
+     src = pkgs.fetchurl {
+       url = "https://storage.googleapis.com/tensorflow/linux/cpu/tensorflow-${version}-cp27-none-linux_x86_64.whl";
+-      sha256 = "07lb6rknngq9bicd7z1q9caiqxlqn4fdx8q24s3rqvv9wi79szws";
++      sha256 = "15v7iyry8bmp5wcc1rr4bkp80f3887rl99zqf8pys5bad4gldbkh";
+     };
+ 
+-    propagatedBuildInputs = with self; [ numpy six protobuf3_0 pkgs.swig ];
++    propagatedBuildInputs = with self; [ numpy six protobuf3_0_0b2 pkgs.swig ];
+ 
+     preFixup = ''
+       RPATH="${stdenv.lib.makeLibraryPath [ pkgs.gcc.cc.lib pkgs.zlib ]}"
