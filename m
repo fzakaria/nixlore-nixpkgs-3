@@ -1,15 +1,42 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add a default value for services.mopidy.configuration
+Subject: [PATCH 2/2] add a default configuration for mopidy: ""
 Date: Sat, 30 Jul 2016 18:10:20 +0000
-Message-ID: <17385.c236380451@nixpkgs.nixlore.dev>
+Message-ID: <17385.patch.41310876ac1e@nixpkgs.nixlore.dev>
 In-Reply-To: <17385@nixpkgs.nixlore.dev>
 References: <17385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17385#issuecomment-236380451
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17385/commits/41310876ac1ed79ddaf51b2174498a7a77663eb1
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siddharthist, thanks for your PR! By analyzing the annotation information on this pull request, we identified @rickynils, @spwhitt and @aszlig to be potential reviewers
+---
+ nixos/modules/services/audio/mopidy.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/audio/mopidy.nix b/nixos/modules/services/audio/mopidy.nix
+index 49d64a3127fc..029b14ab4726 100644
+--- a/nixos/modules/services/audio/mopidy.nix
++++ b/nixos/modules/services/audio/mopidy.nix
+@@ -47,6 +47,7 @@ in {
+       };
+ 
+       configuration = mkOption {
++        default = "";
+         type = types.lines;
+         description = ''
+           The configuration that Mopidy should use.
+@@ -70,11 +71,6 @@ in {
+   ###### implementation
+ 
+   config = mkIf cfg.enable {
+-    assertions = [
+-      { assertion = cfg.configuration != "" && cfg.configuration != null;
+-        message = "services.mopidy.configuration must be set";
+-      }
+-    ];
+ 
+     systemd.services.mopidy = {
+       wantedBy = [ "multi-user.target" ];
