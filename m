@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xorg: switch to current glamor driver
-Date: Sat, 30 Jul 2016 14:36:34 +0000
-Message-ID: <17378.c236368522@nixpkgs.nixlore.dev>
-In-Reply-To: <17378@nixpkgs.nixlore.dev>
-References: <17378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kde5: fix extra-cmake-modules hooks
+Date: Sat, 30 Jul 2016 14:38:11 +0000
+Message-ID: <17380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17378#issuecomment-236368522
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17380
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  I tried to regenerate it using the perl script, but it looks like there have been manual changes in the meantime.
+The hooks are broken for a few packages.
 
-Yes, unfortunately a few of the items can't be generated. I typically regenerate and then omit those hunks.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17380
+base-commit: 78d82f33ac4a3e75c23c8759982b16c57f652b30
