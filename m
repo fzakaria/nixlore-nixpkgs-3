@@ -1,21 +1,27 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redis: 3.0.7 -> 3.2.2
-Date: Sun, 31 Jul 2016 05:43:23 +0000
-Message-ID: <17387.c236412218@nixpkgs.nixlore.dev>
-In-Reply-To: <17387@nixpkgs.nixlore.dev>
-References: <17387@nixpkgs.nixlore.dev>
+Subject: KDE5 test isn't enabled for nixpkgs-unstable
+Date: Sun, 31 Jul 2016 05:45:51 +0000
+Message-ID: <17393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17387#issuecomment-236412218
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17393
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the [release notes](http://download.redis.io/redis-stable/00-RELEASENOTES), there is a change in the configuration:
+## Issue description
 
-> - The default configuration file now binds to 127.0.0.1.
+I've tried to run KDE5. I've recently updated nixpkgs-unstable channel and got the following error:
 
-Previously, redis would listen to all addresses.  The nixos module doesn't override that "bind" flag (by default), so redis would stop listening on all addresses after the upgrade.
+```
+building Nix...
+building the system configuration...
+error: attribute ‘phonon-backend-gstreamer’ missing, at /nix/store/m1dmjkbbqhq14jwk892pn0mn2q845hf7-nixos-16.09pre87618.2fa9bd5/nixos/nixpkgs/nixos/modules/services/x11/desktop-managers/kde5.nix:151:9
+(use ‘--show-trace’ to show detailed location information)
+```
+## Technical details
+- System: 16.09pre87618.2fa9bd5 (Flounder)
 
-We should either change the nixos module to override the "bind" flag by default, or mention the change in the release notes.  I don't know enough about redis to pick the right default behavior.  cc maintainer @berdario
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/17393
