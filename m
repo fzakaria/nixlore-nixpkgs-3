@@ -1,17 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How do we avoid issue & PR rot? (was: [Nix-dev] Too many open issues)
-Date: Sun, 31 Jul 2016 20:11:27 +0000
-Message-ID: <17407.c236453750@nixpkgs.nixlore.dev>
-In-Reply-To: <17407@nixpkgs.nixlore.dev>
-References: <17407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] mariadb rework (WIP)
+Date: Sun, 31 Jul 2016 20:16:06 +0000
+Message-ID: <17413.c236453986@nixpkgs.nixlore.dev>
+In-Reply-To: <17413@nixpkgs.nixlore.dev>
+References: <17413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17407#issuecomment-236453750
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17413#issuecomment-236453986
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maintainers only look for patch correctness. As such, incorrect code is corrected with a new patch. The code base becomes a kind of wiki, a concept which has already been proven by Wikipedia.
-
-This also means we need a second process for ensuring code and functionality correctness for releases.
+This should've been filed against staging :-/ but I didn't expect this PR to be merged by the green button anyway.
