@@ -1,38 +1,90 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "Chris Martin" <ch.martin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fake wget
-Date: Sun, 31 Jul 2016 01:42:46 +0000
-Message-ID: <17392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fake-wget: init at 1.0
+Date: Sun, 31 Jul 2016 01:42:47 +0000
+Message-ID: <17392.patch.5bbe9ffb0f43@nixpkgs.nixlore.dev>
+In-Reply-To: <17392@nixpkgs.nixlore.dev>
+References: <17392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17392/commits/5bbe9ffb0f438acaff1d5eefb91790816bf09430
 X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I found myself needing a mock `wget` executable for a new package I'm working on to get its `configure` script working, and I discovered that several ad-hoc solutions for this already exist in the `preConfigure` phases of a few derivations in `nixpkgs`.
-
-Having a package for this removes a bit of duplicated code, but I think more significantly it makes life a little easier for authors of future packages that may find this useful (as I do in the package I'm currently working on), and provides a place to document the technique.
-###### Future work
-
-There is a slightly more complex variant of this in `xen` which, instead of just failing, implements `wget` in a mock way that copies files from a local cache. It may be useful to expand this at some point to include a behavior along those lines.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/fake-wget/default.nix  | 35 ++++++++++++++++++++
+ pkgs/tools/networking/fake-wget/fake-wget.sh |  8 +++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 3 files changed, 45 insertions(+)
+ create mode 100644 pkgs/tools/networking/fake-wget/default.nix
+ create mode 100644 pkgs/tools/networking/fake-wget/fake-wget.sh
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17392
-base-commit: 940a04de63ccdabdd0ece30604ef2f86bb032f4a
+diff --git a/pkgs/tools/networking/fake-wget/default.nix b/pkgs/tools/networking/fake-wget/default.nix
+new file mode 100644
+index 000000000000..e4e2946c30a1
+--- /dev/null
++++ b/pkgs/tools/networking/fake-wget/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, lib, ... }:
++
++stdenv.mkDerivation rec {
++
++  name = "fake-wget-1.0";
++
++  src = ./fake-wget.sh;
++
++  phases = [ "installPhase" ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp -v $src $out/bin/wget
++    chmod +x $out/bin/wget
++  '';
++
++  meta = {
++
++    description = "A fake wget implementation that does nothing";
++
++    longDescription = ''
++      Provides an executable called "wget" which prints a message and halts
++      with exit code 1. This is intended for use with builds where the
++      configure phase fails if it can't find wget, but where you want a
++      deterministic build where nothing should actually be fetched from the
++      network.
++    '';
++
++    license = with lib.licenses; [ free ];
++
++    maintainers = with lib.maintainers; [ chris-martin ];
++
++  };
++
++}
+diff --git a/pkgs/tools/networking/fake-wget/fake-wget.sh b/pkgs/tools/networking/fake-wget/fake-wget.sh
+new file mode 100644
+index 000000000000..7b6c120bd382
+--- /dev/null
++++ b/pkgs/tools/networking/fake-wget/fake-wget.sh
+@@ -0,0 +1,8 @@
++#!/usr/bin/env bash
++
++echo "fake-wget is refusing to execute this command:"
++echo ""
++echo "    wget $*"
++echo ""
++
++exit 1
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac96ea3448fc..ccdc7df17e53 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4062,6 +4062,8 @@ in
+     libpsl = null;
+   };
+ 
++  fake-wget = callPackage ../tools/networking/fake-wget {};
++
+   which = callPackage ../tools/system/which { };
+ 
+   wicd = callPackage ../tools/networking/wicd { };
