@@ -1,15 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [feature request] add a function to generate hydra channels to releaseTools
-Date: Sun, 31 Jul 2016 12:29:15 +0000
-Message-ID: <17356.c236427312@nixpkgs.nixlore.dev>
-In-Reply-To: <17356@nixpkgs.nixlore.dev>
-References: <17356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fftw: 3.3.4 -> 3.3.5
+Date: Sun, 31 Jul 2016 12:32:44 +0000
+Message-ID: <17112.c236427475@nixpkgs.nixlore.dev>
+In-Reply-To: <17112@nixpkgs.nixlore.dev>
+References: <17112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17356#issuecomment-236427312
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17112#issuecomment-236427475
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar Great! do you think it is ready to go in nixpkgs or does it need some more work?
+travis says [error: committing transaction: database or disk is full](https://travis-ci.org/NixOS/nixpkgs/jobs/148654512#L15777)!?!?
