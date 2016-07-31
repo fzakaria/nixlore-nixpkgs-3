@@ -1,35 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] rustcBeta: Fix build
-Date: Sun, 31 Jul 2016 23:27:33 +0000
-Message-ID: <17316.c236463392@nixpkgs.nixlore.dev>
-In-Reply-To: <17316@nixpkgs.nixlore.dev>
-References: <17316@nixpkgs.nixlore.dev>
+Subject: Re: How do we avoid issue & PR rot? (was: [Nix-dev] Too many open issues)
+Date: Sun, 31 Jul 2016 23:34:21 +0000
+Message-ID: <17407.c236463752@nixpkgs.nixlore.dev>
+In-Reply-To: <17407@nixpkgs.nixlore.dev>
+References: <17407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17316#issuecomment-236463392
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17407#issuecomment-236463752
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On our build machine:
+I don't like any of the two. Too complicated and we are not arch in terms of people time. Also most of PR and issues out there are either old or hard to apply, or the proposer didn't push enough for attention.
 
-```
-failures:
-    sys::ext::net::test::basic
-    sys::ext::net::test::iter
-    sys::ext::net::test::test_connect_unix_datagram
-    sys::ext::net::test::test_read_timeout
-    sys::ext::net::test::test_read_with_timeout
-    sys::ext::net::test::test_unix_datagram
-    sys::ext::net::test::test_unix_datagram_recv
-    sys::ext::net::test::test_unnamed_unix_datagram
-    sys::ext::net::test::timeouts
-    sys::ext::net::test::try_clone
-
-test result: FAILED. 739 passed; 10 failed; 2 ignored; 0 measured
-
-make: *** [/private/var/folders/d4/0bw6hrcd1s5962bw7k_k7mjc0000gn/T/nix-build-rustc-1.10.0.drv-0/rust-cfcb716/mk/tests.mk:423: tmp/check-stage2-T-x86_64-apple-darwin-H-x86_64-apple-darwin-std.ok] Error 101
-builder for ‘/nix/store/sabz2266nj3gkmm63zksbnjwi4qnsn5v-rustc-1.10.0.drv’ failed with exit code 2
-error: build of ‘/nix/store/sabz2266nj3gkmm63zksbnjwi4qnsn5v-rustc-1.10.0.drv’ failed
-```
+The real issue is lack of testing coverage. If all combinations were automatically tested, we wouldn't need so much time per PR. A process that works for an open source software doesn't necessarily work for an OS.
