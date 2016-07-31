@@ -1,15 +1,16 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supercollider: 3.6.6 -> 3.7.2
-Date: Sun, 31 Jul 2016 10:22:16 +0000
-Message-ID: <17395.c236422255@nixpkgs.nixlore.dev>
-In-Reply-To: <17395@nixpkgs.nixlore.dev>
-References: <17395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add and update DSP packages
+Date: Sun, 31 Jul 2016 10:30:01 +0000
+Message-ID: <17215.c236422558@nixpkgs.nixlore.dev>
+In-Reply-To: <17215@nixpkgs.nixlore.dev>
+References: <17215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17395#issuecomment-236422255
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17215#issuecomment-236422558
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon, thanks for your PR! By analyzing the annotation information on this pull request, we identified @matthiasbeyer, @henrytill and @lethalman to be potential reviewers
+After some further consideration, not all of these are ready for prime-time yet.
+Sorry for the noise.
