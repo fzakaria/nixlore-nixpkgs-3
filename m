@@ -1,17 +1,17 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] rustcBeta: Fix build
-Date: Sun, 31 Jul 2016 18:07:20 +0000
-Message-ID: <17316.c236446580@nixpkgs.nixlore.dev>
-In-Reply-To: <17316@nixpkgs.nixlore.dev>
-References: <17316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] qt57: add darwin support + add new modules
+Date: Sun, 31 Jul 2016 18:10:33 +0000
+Message-ID: <17328.c236446794@nixpkgs.nixlore.dev>
+In-Reply-To: <17328@nixpkgs.nixlore.dev>
+References: <17328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17316#issuecomment-236446580
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17328#issuecomment-236446794
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-^ Above builds fine on my NixOS instance. Please test the triage (`rustc`, `rustBeta.rustc`, `rustUnstable.rustc`) on your machines and especially on Darwin.
+> What's the difference between buildInputs and nativeBuildInputs when you're not cross-compiling?
 
-@garbas: Any results?
+None, except documenting which inputs may be retained as runtime dependencies. I don't know if it will cross-compile, but I inherited the package that way.
