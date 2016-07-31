@@ -1,50 +1,55 @@
 From: "Chris Martin" <ch.martin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] textadept: use fake-wget
-Date: Sun, 31 Jul 2016 01:42:48 +0000
-Message-ID: <17392.patch.93b84e5c88e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] handbrake: use fake-wget
+Date: Sun, 31 Jul 2016 01:42:49 +0000
+Message-ID: <17392.patch.9646f20adfbe@nixpkgs.nixlore.dev>
 In-Reply-To: <17392@nixpkgs.nixlore.dev>
 References: <17392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17392/commits/93b84e5c88e788deab37d1a8bce1a4e474bee882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17392/commits/9646f20adfbeb8cabc54877f387e7ddb78f0550d
 X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/textadept/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/applications/video/handbrake/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/editors/textadept/default.nix b/pkgs/applications/editors/textadept/default.nix
-index f412a9bada22..1529e2beb350 100644
---- a/pkgs/applications/editors/textadept/default.nix
-+++ b/pkgs/applications/editors/textadept/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchhg, fetchurl, fetchzip, gtk, glib, pkgconfig, unzip, ncurses, zip }:
-+{ stdenv, fetchhg, fetchurl, fetchzip, fake-wget, gtk, glib, pkgconfig, unzip, ncurses, zip }:
- let
-   # Textadept requires a whole bunch of external dependencies.
-   # The build system expects to be able to download them with wget.
-@@ -112,7 +112,7 @@ stdenv.mkDerivation rec {
-   name = "textadept-${version}";
+diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
+index 351cf5c5211b..33a98ddb3205 100644
+--- a/pkgs/applications/video/handbrake/default.nix
++++ b/pkgs/applications/video/handbrake/default.nix
+@@ -16,7 +16,7 @@
+ { stdenv, config, fetchurl,
+   python, pkgconfig, yasm,
+   autoconf, automake, libtool, m4,
+-  libass, libsamplerate, fribidi, libxml2, bzip2,
++  fake-wget, libass, libsamplerate, fribidi, libxml2, bzip2,
+   libogg, libtheora, libvorbis, libdvdcss, a52dec, fdk_aac,
+   lame, faac, ffmpeg, libdvdread, libdvdnav, libbluray,
+   mp4v2, mpeg2dec, x264, libmkv,
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
  
+   nativeBuildInputs = [ python pkgconfig yasm autoconf automake libtool m4 ];
    buildInputs = [
--    gtk glib pkgconfig unzip ncurses zip
-+    fake-wget gtk glib pkgconfig unzip ncurses zip
-   ];
+-    fribidi fontconfig freetype hicolor_icon_theme
++    fake-wget fribidi fontconfig freetype hicolor_icon_theme
+     libass libsamplerate libxml2 bzip2
+     libogg libtheora libvorbis libdvdcss a52dec libmkv fdk_aac
+     lame ffmpeg libdvdread libdvdnav libbluray mp4v2 mpeg2dec x264
+@@ -60,14 +60,6 @@ stdenv.mkDerivation rec {
+   patches = stdenv.lib.optional (! allowUnfree) ./disable-unfree.patch;
  
-   src = fetchhg {
-@@ -124,12 +124,6 @@ stdenv.mkDerivation rec {
    preConfigure = ''
-     cd src
- 
--    # Make a dummy wget.
+-    # Fake wget to prevent downloads
 -    mkdir wget
--    echo '#! ${stdenv.shell}' > wget/wget
--    chmod a+x wget/wget
--    export PATH="$PATH:$PWD/wget"
+-    echo "#!/bin/sh" > wget/wget
+-    echo "echo ===== Not fetching \$*" >> wget/wget
+-    echo "exit 1" >> wget/wget
+-    chmod +x wget/wget
+-    export PATH=$PATH:$PWD/wget
 -
-     ${get_deps}
- 
-     # Let the build system do whatever setup it needs to do with these files.
+     # Force using nixpkgs dependencies
+     sed -i '/MODULES += contrib/d' make/include/main.defs
+     sed -i '/PKG_CONFIG_PATH=/d' gtk/module.rules
