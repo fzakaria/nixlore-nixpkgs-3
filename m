@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scilab-bin: init at 5.5.2
-Date: Thu, 28 Jul 2016 14:43:09 +0000
-Message-ID: <9499.merged.1469716989@nixpkgs.nixlore.dev>
+Date: Sun, 31 Jul 2016 20:05:57 +0000
+Message-ID: <9499.c236453439@nixpkgs.nixlore.dev>
 In-Reply-To: <9499@nixpkgs.nixlore.dev>
 References: <9499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9499
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9499#issuecomment-236453439
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 154af9e67daccec2d008f512f5eb050703e6cd45.
+While I understand the pain of figuring out build rules for nix and therefore going the binary-route I'm a bit worried about the proliferation of pre-compiled downloads in nixpkgs, especially for Java (as is the case here).
+
+What do you think about adding an additional field to meta to mark binary-download packages? Then we could keep some stats?
