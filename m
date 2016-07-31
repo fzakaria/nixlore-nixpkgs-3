@@ -1,15 +1,16 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.47.1 -> 7.50.0
-Date: Sun, 31 Jul 2016 12:52:37 +0000
-Message-ID: <17152.c236428367@nixpkgs.nixlore.dev>
-In-Reply-To: <17152@nixpkgs.nixlore.dev>
-References: <17152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib: add fileContents function
+Date: Sun, 31 Jul 2016 13:14:50 +0000
+Message-ID: <17357.c236429301@nixpkgs.nixlore.dev>
+In-Reply-To: <17357@nixpkgs.nixlore.dev>
+References: <17357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17152#issuecomment-236428367
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17357#issuecomment-236429301
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might make sense to wait until hydra comes back up to see the extent of what was broken by this commit
+Added an example and refactored all the functions that I found.
+Please let me know if I forgot something.
