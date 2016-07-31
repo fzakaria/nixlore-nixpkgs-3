@@ -1,36 +1,41 @@
-From: "moretea" <moretea@users.noreply.github.com>
+From: "Maarten Hoogendoorn" <maarten@moretea.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vmTools.runInLinuxImage: add virtio_rng device
-Date: Sun, 31 Jul 2016 10:42:52 +0000
-Message-ID: <17396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vmTools.runInLinuxImage: add virtio_rng device
+Date: Sun, 31 Jul 2016 10:42:53 +0000
+Message-ID: <17396.patch.e809667b171d@nixpkgs.nixlore.dev>
+In-Reply-To: <17396@nixpkgs.nixlore.dev>
+References: <17396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17396/commits/e809667b171da294dc4e9ce98f0901cd33210835
 X-GitHub-Login: moretea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`/dev/random` blocked. See this [thread](http://lists.science.uu.nl/pipermail/nix-dev/2016-July/021088.html) on the mailing list. (cc @domenkozar)
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
 This allows the QEMU VM's to use the /dev/random device, by
 getting entropy from the host.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/17396
-base-commit: 5088f24dedd7a8905807ff7f5462020f2e5d8d78
+ pkgs/build-support/vm/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index fa7107bd7382..7ac1b2cc5194 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -2,7 +2,7 @@
+ , kernel ? pkgs.linux
+ , img ? "bzImage"
+ , rootModules ?
+-    [ "virtio_pci" "virtio_blk" "virtio_balloon" "ext4" "unix" "9p" "9pnet_virtio" "rtc_cmos" ]
++    [ "virtio_pci" "virtio_blk" "virtio_balloon" "virtio_rng" "ext4" "unix" "9p" "9pnet_virtio" "rtc_cmos" ]
+ }:
+ 
+ with pkgs;
+@@ -218,6 +218,7 @@ rec {
+     ${qemuProg} \
+       ${lib.optionalString (pkgs.stdenv.system == "x86_64-linux") "-cpu kvm64"} \
+       -nographic -no-reboot \
++      -device virtio-rng-pci \
+       -virtfs local,path=/nix/store,security_model=none,mount_tag=store \
+       -virtfs local,path=$TMPDIR/xchg,security_model=none,mount_tag=xchg \
+       -drive file=$diskImage,if=virtio,cache=unsafe,werror=report \
