@@ -1,27 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KDE5 test isn't enabled for nixpkgs-unstable
-Date: Sun, 31 Jul 2016 05:45:51 +0000
-Message-ID: <17393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] higan: 099 -> 100
+Date: Sun, 31 Jul 2016 05:46:35 +0000
+Message-ID: <17390.merged.1469943995@nixpkgs.nixlore.dev>
+In-Reply-To: <17390@nixpkgs.nixlore.dev>
+References: <17390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17393
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17390
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-I've tried to run KDE5. I've recently updated nixpkgs-unstable channel and got the following error:
-
-```
-building Nix...
-building the system configuration...
-error: attribute ‘phonon-backend-gstreamer’ missing, at /nix/store/m1dmjkbbqhq14jwk892pn0mn2q845hf7-nixos-16.09pre87618.2fa9bd5/nixos/nixpkgs/nixos/modules/services/x11/desktop-managers/kde5.nix:151:9
-(use ‘--show-trace’ to show detailed location information)
-```
-## Technical details
-- System: 16.09pre87618.2fa9bd5 (Flounder)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/17393
+Merged into master as b68b518c1a0b8f3874bece718a1250ab2d0a67fe.
