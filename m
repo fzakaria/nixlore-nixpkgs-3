@@ -1,26 +1,17 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde5: fix extra-cmake-modules hooks
-Date: Sun, 31 Jul 2016 14:19:49 +0000
-Message-ID: <17380.c236432489@nixpkgs.nixlore.dev>
-In-Reply-To: <17380@nixpkgs.nixlore.dev>
-References: <17380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.47.1 -> 7.50.0
+Date: Sun, 31 Jul 2016 14:42:02 +0000
+Message-ID: <17152.c236433669@nixpkgs.nixlore.dev>
+In-Reply-To: <17152@nixpkgs.nixlore.dev>
+References: <17152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17380#issuecomment-236432489
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17152#issuecomment-236433669
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok thanks!
+> I'm confident curl doesn't cause a mass rebuild.
 
-Yes hydra was down for a while :-(
-
-```
-2016-07-30 01:09:28 obadz niksnut, ikwildrpepper: http://hydra.nixos.org/ is down
-2016-07-30 15:45:18 obadz niksnut, ikwildrpepper: http://hydra.nixos.org/ still down
-2016-07-31 13:47:00 obadz niksnut, ikwildrpepper: http://hydra.nixos.org/ still down
-2016-07-31 15:08:32 obadz horray, hydra is back up!
-```
-
-(Times are BST)
+Now I see it does cause a nontrivial rebuild due to systemd indirectly depending on it. It wasn't the case about a year ago...
