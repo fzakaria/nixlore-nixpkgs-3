@@ -1,20 +1,33 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How do we avoid issue & PR rot? (was: [Nix-dev] Too many open issues)
-Date: Sun, 31 Jul 2016 19:53:26 +0000
-Message-ID: <17407.c236452773@nixpkgs.nixlore.dev>
-In-Reply-To: <17407@nixpkgs.nixlore.dev>
-References: <17407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: fix missing curses dependency
+Date: Sun, 31 Jul 2016 19:57:46 +0000
+Message-ID: <17412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17407#issuecomment-236452773
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17412
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@obadz There won't be a shortage:  
-`* A new Contributor who makes correct patches, who clearly understands the project goals, and the process SHOULD be invited to become a Maintainer.`
+###### Motivation for this change
 
-Also, patch correctness is dictated by the `2.3 Patch Requirements` section. Value judgements and code correctness is not patch correctness. Maintainers only look for patch correctness. As such, incorrect code is corrected with a new patch. The code base becomes a kind of wiki, a concept which has already been proven by Wikipedia.
+This allows the synapse_port_db tool to run.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-In other words, a maintainer can at a glance determine whether a patch correctness is satisfied and can hit the merge button within seconds. Hence PR staleness comes down to a fraction of what it currently is.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17412
+base-commit: d7f7ef4c2164897f2232c649f48f1a97305b7ecb
