@@ -1,427 +1,362 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] kde5.plasma: unwrap everything
-Date: Sun, 31 Jul 2016 14:49:46 +0000
-Message-ID: <17402.patch.795cfd578a4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] Add kdeEnv and kdeWrapper
+Date: Sun, 31 Jul 2016 14:49:47 +0000
+Message-ID: <17402.patch.c122f791c95d@nixpkgs.nixlore.dev>
 In-Reply-To: <17402@nixpkgs.nixlore.dev>
 References: <17402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17402/commits/795cfd578a4ec8c9b78b39cf60102904a23af993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17402/commits/c122f791c95db53a0d86d0dffc9e4a7b2fda12bd
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/kde-5/plasma/bluedevil.nix      | 16 +++++-------
- pkgs/desktops/kde-5/plasma/kde-cli-tools.nix  | 25 ++++++-------------
- pkgs/desktops/kde-5/plasma/kinfocenter.nix    | 11 ++------
- pkgs/desktops/kde-5/plasma/kmenuedit.nix      | 11 ++------
- pkgs/desktops/kde-5/plasma/kscreen.nix        | 10 ++------
- pkgs/desktops/kde-5/plasma/kscreenlocker.nix  |  5 +---
- pkgs/desktops/kde-5/plasma/ksshaskpass.nix    |  7 ++----
- pkgs/desktops/kde-5/plasma/ksysguard.nix      | 11 ++------
- pkgs/desktops/kde-5/plasma/kwin/default.nix   |  5 ----
- .../kde-5/plasma/plasma-desktop/default.nix   | 18 ++-----------
- .../kde-5/plasma/plasma-nm/default.nix        | 11 ++------
- .../plasma/plasma-workspace-wallpapers.nix    |  1 +
- .../kde-5/plasma/plasma-workspace/default.nix |  4 +--
- .../kde-5/plasma/polkit-kde-agent.nix         | 20 ++++-----------
- pkgs/desktops/kde-5/plasma/powerdevil.nix     |  5 +---
- pkgs/desktops/kde-5/plasma/systemsettings.nix |  3 ---
- 16 files changed, 36 insertions(+), 127 deletions(-)
+ .../kde-5/applications/dolphin-plugins.nix    |   4 +-
+ pkgs/desktops/kde-5/applications/dolphin.nix  |  47 +++----
+ .../libraries/kde-frameworks/default.nix      |  16 ++-
+ .../libraries/kde-frameworks/kde-env.nix      |  34 +++++
+ .../libraries/kde-frameworks/kde-wrapper.nix  |  47 +++++++
+ .../libraries/kde-frameworks/setup-hook.sh    | 117 +++++-------------
+ 6 files changed, 158 insertions(+), 107 deletions(-)
+ create mode 100644 pkgs/development/libraries/kde-frameworks/kde-env.nix
+ create mode 100644 pkgs/development/libraries/kde-frameworks/kde-wrapper.nix
 
-diff --git a/pkgs/desktops/kde-5/plasma/bluedevil.nix b/pkgs/desktops/kde-5/plasma/bluedevil.nix
-index 677a6ce961b9..1deef241a62f 100644
---- a/pkgs/desktops/kde-5/plasma/bluedevil.nix
-+++ b/pkgs/desktops/kde-5/plasma/bluedevil.nix
-@@ -1,22 +1,18 @@
--{ plasmaPackage, ecm, bluez-qt, kcoreaddons
--, kdbusaddons, kded, ki18n, kiconthemes, kio, knotifications
--, kwidgetsaddons, kwindowsystem, makeQtWrapper, plasma-framework
--, qtdeclarative, shared_mime_info
-+{
-+  plasmaPackage, ecm, shared_mime_info,
-+  bluez-qt, kcoreaddons, kdbusaddons, kded, ki18n, kiconthemes, kio,
-+  knotifications, kwidgetsaddons, kwindowsystem, plasma-framework, qtdeclarative
+diff --git a/pkgs/desktops/kde-5/applications/dolphin-plugins.nix b/pkgs/desktops/kde-5/applications/dolphin-plugins.nix
+index 500dd29c1009..e9932adc5dca 100644
+--- a/pkgs/desktops/kde-5/applications/dolphin-plugins.nix
++++ b/pkgs/desktops/kde-5/applications/dolphin-plugins.nix
+@@ -11,5 +11,7 @@ kdeApp {
+     maintainers = [ lib.maintainers.ttuegel ];
+   };
+   nativeBuildInputs = [ ecm kdoctools ];
+-  propagatedBuildInputs = [ dolphin kdelibs4support ki18n kio kxmlgui ];
++  propagatedBuildInputs = [
++    dolphin.unwrapped kdelibs4support ki18n kio kxmlgui
++  ];
+ }
+diff --git a/pkgs/desktops/kde-5/applications/dolphin.nix b/pkgs/desktops/kde-5/applications/dolphin.nix
+index 8145d948391f..27e4a38741e7 100644
+--- a/pkgs/desktops/kde-5/applications/dolphin.nix
++++ b/pkgs/desktops/kde-5/applications/dolphin.nix
+@@ -1,26 +1,31 @@
+ {
+-  kdeApp, lib,
++  kdeApp, lib, kdeWrapper,
+   ecm, kdoctools, makeQtWrapper,
+-  baloo, baloo-widgets, kactivities, kbookmarks, kcmutils, kcompletion, kconfig,
+-  kcoreaddons, kdelibs4support, kdbusaddons, kfilemetadata, ki18n, kiconthemes,
+-  kinit, kio, knewstuff, knotifications, kparts, ktexteditor, kwindowsystem,
+-  phonon, solid
++  baloo, baloo-widgets, dolphin-plugins, kactivities, kbookmarks, kcmutils,
++  kcompletion, kconfig, kcoreaddons, kdelibs4support, kdbusaddons,
++  kfilemetadata, ki18n, kiconthemes, kinit, kio, knewstuff, knotifications,
++  kparts, ktexteditor, kwindowsystem, phonon, solid
  }:
  
- plasmaPackage {
-   name = "bluedevil";
--  nativeBuildInputs = [
--    ecm makeQtWrapper shared_mime_info
--  ];
-+  nativeBuildInputs = [ ecm shared_mime_info ];
-   propagatedBuildInputs = [
-     bluez-qt ki18n kio kwindowsystem plasma-framework qtdeclarative kcoreaddons
-     kdbusaddons kded kiconthemes knotifications kwidgetsaddons
-   ];
--  propagatedUserEnvPkgs = [ bluez-qt ];
-+  propagatedUserEnvPkgs = [ bluez-qt.out ];
-   postInstall = ''
--    wrapQtProgram "$out/bin/bluedevil-wizard"
--    wrapQtProgram "$out/bin/bluedevil-sendfile"
-     # Fix the location of logic.js for the plasmoid
-     ln -s $out/share/plasma/plasmoids/org.kde.plasma.bluetooth/contents/code/logic.js $out/share/plasma/plasmoids/org.kde.plasma.bluetooth/contents/ui/logic.js
-   '';
-diff --git a/pkgs/desktops/kde-5/plasma/kde-cli-tools.nix b/pkgs/desktops/kde-5/plasma/kde-cli-tools.nix
-index e6216650c8af..33a7340cb85f 100644
---- a/pkgs/desktops/kde-5/plasma/kde-cli-tools.nix
-+++ b/pkgs/desktops/kde-5/plasma/kde-cli-tools.nix
-@@ -1,25 +1,14 @@
--{ plasmaPackage, ecm, kcmutils, kconfig
--, kdelibs4support, kdesu, kdoctools, ki18n, kiconthemes
--, kwindowsystem, makeQtWrapper, qtsvg, qtx11extras
-+{
-+  plasmaPackage, ecm,
-+  kcmutils, kconfig, kdelibs4support, kdesu, kdoctools, ki18n, kiconthemes,
-+  kwindowsystem, qtsvg, qtx11extras
- }:
- 
- plasmaPackage {
-   name = "kde-cli-tools";
+-kdeApp {
+-  name = "dolphin";
+-  meta = {
+-    license = with lib.licenses; [ gpl2 fdl12 ];
+-    maintainers = [ lib.maintainers.ttuegel ];
+-  };
 -  nativeBuildInputs = [ ecm kdoctools makeQtWrapper ];
-+  nativeBuildInputs = [ ecm kdoctools ];
-   propagatedBuildInputs = [
--    kdelibs4support ki18n kwindowsystem qtsvg qtx11extras kcmutils kconfig kdesu
--    kiconthemes
-+    kcmutils kconfig kdesu kdelibs4support ki18n kiconthemes kwindowsystem qtsvg
-+    qtx11extras
-   ];
--  postInstall = ''
--    wrapQtProgram "$out/bin/kmimetypefinder5"
--    wrapQtProgram "$out/bin/ksvgtopng5"
--    wrapQtProgram "$out/bin/ktraderclient5"
--    wrapQtProgram "$out/bin/kioclient5"
--    wrapQtProgram "$out/bin/kdecp5"
--    wrapQtProgram "$out/bin/keditfiletype5"
--    wrapQtProgram "$out/bin/kcmshell5"
--    wrapQtProgram "$out/bin/kdemv5"
--    wrapQtProgram "$out/bin/kstart5"
--    wrapQtProgram "$out/bin/kde-open5"
--  '';
- }
-diff --git a/pkgs/desktops/kde-5/plasma/kinfocenter.nix b/pkgs/desktops/kde-5/plasma/kinfocenter.nix
-index 1d2918ae27b0..dd9bdbd31bdf 100644
---- a/pkgs/desktops/kde-5/plasma/kinfocenter.nix
-+++ b/pkgs/desktops/kde-5/plasma/kinfocenter.nix
-@@ -1,23 +1,16 @@
- { plasmaPackage, ecm, kdoctools, kcmutils
- , kcompletion, kconfig, kconfigwidgets, kcoreaddons, kdbusaddons
- , kdeclarative, kdelibs4support, ki18n, kiconthemes, kio, kpackage
--, kservice, kwidgetsaddons, kxmlgui, libraw1394, makeQtWrapper
-+, kservice, kwidgetsaddons, kxmlgui, libraw1394
- , pciutils, solid
- }:
- 
- plasmaPackage {
-   name = "kinfocenter";
--  nativeBuildInputs = [
--    ecm
--    kdoctools
--    makeQtWrapper
+-  propagatedBuildInputs = [
+-    baloo baloo-widgets kactivities kbookmarks kcmutils kcompletion kconfig
+-    kcoreaddons kdelibs4support kdbusaddons kfilemetadata ki18n kiconthemes
+-    kinit kio knewstuff knotifications kparts ktexteditor kwindowsystem phonon
+-    solid
 -  ];
-+  nativeBuildInputs = [ ecm kdoctools ];
-   propagatedBuildInputs = [
-     kdeclarative kdelibs4support ki18n kio kcmutils kcompletion kconfig
-     kconfigwidgets kcoreaddons kdbusaddons kiconthemes kpackage kservice
-     kwidgetsaddons kxmlgui libraw1394 pciutils solid
-   ];
 -  postInstall = ''
--    wrapQtProgram "$out/bin/kinfocenter"
+-    wrapQtProgram "$out/bin/dolphin"
 -  '';
- }
-diff --git a/pkgs/desktops/kde-5/plasma/kmenuedit.nix b/pkgs/desktops/kde-5/plasma/kmenuedit.nix
-index 377f39076d98..3adb77a00517 100644
---- a/pkgs/desktops/kde-5/plasma/kmenuedit.nix
-+++ b/pkgs/desktops/kde-5/plasma/kmenuedit.nix
-@@ -1,18 +1,11 @@
- { plasmaPackage, ecm, kdoctools, ki18n, kxmlgui
--, kdbusaddons, kiconthemes, kio, sonnet, kdelibs4support, makeQtWrapper
-+, kdbusaddons, kiconthemes, kio, sonnet, kdelibs4support
- }:
- 
- plasmaPackage {
-   name = "kmenuedit";
--  nativeBuildInputs = [
--    ecm
--    kdoctools
--    makeQtWrapper
--  ];
-+  nativeBuildInputs = [ ecm kdoctools ];
-   propagatedBuildInputs = [
-     kdelibs4support ki18n kio sonnet kxmlgui kdbusaddons kiconthemes
-   ];
--  postInstall = ''
--    wrapQtProgram "$out/bin/kmenuedit"
--  '';
- }
-diff --git a/pkgs/desktops/kde-5/plasma/kscreen.nix b/pkgs/desktops/kde-5/plasma/kscreen.nix
-index 28e0f7af33d2..ecbd88c2146d 100644
---- a/pkgs/desktops/kde-5/plasma/kscreen.nix
-+++ b/pkgs/desktops/kde-5/plasma/kscreen.nix
-@@ -1,19 +1,13 @@
- { plasmaPackage, ecm, kconfig, kconfigwidgets
- , kdbusaddons, kglobalaccel, ki18n, kwidgetsaddons, kxmlgui
--, libkscreen, makeQtWrapper, qtdeclarative, qtgraphicaleffects
-+, libkscreen, qtdeclarative, qtgraphicaleffects
- }:
- 
- plasmaPackage {
-   name = "kscreen";
--  nativeBuildInputs = [
--    ecm
--    makeQtWrapper
--  ];
-+  nativeBuildInputs = [ ecm ];
-   propagatedBuildInputs = [
-     kglobalaccel ki18n libkscreen qtdeclarative qtgraphicaleffects kconfig
-     kconfigwidgets kdbusaddons kwidgetsaddons kxmlgui
-   ];
--  postInstall = ''
--    wrapQtProgram "$out/bin/kscreen-console"
--  '';
- }
-diff --git a/pkgs/desktops/kde-5/plasma/kscreenlocker.nix b/pkgs/desktops/kde-5/plasma/kscreenlocker.nix
-index 9a28a800a641..8fb5d9e708bc 100644
---- a/pkgs/desktops/kde-5/plasma/kscreenlocker.nix
-+++ b/pkgs/desktops/kde-5/plasma/kscreenlocker.nix
-@@ -5,10 +5,7 @@
- 
- plasmaPackage {
-   name = "kscreenlocker";
--  nativeBuildInputs = [
--    ecm
--    kdoctools
--  ];
-+  nativeBuildInputs = [ ecm kdoctools ];
-   propagatedBuildInputs = [
-     kdeclarative plasma-framework qtdeclarative kcmutils kcrash kdelibs4support
-     kglobalaccel kidletime kwayland libXcursor pam wayland
-diff --git a/pkgs/desktops/kde-5/plasma/ksshaskpass.nix b/pkgs/desktops/kde-5/plasma/ksshaskpass.nix
-index 0adfb6de238c..80b529a66685 100644
---- a/pkgs/desktops/kde-5/plasma/ksshaskpass.nix
-+++ b/pkgs/desktops/kde-5/plasma/ksshaskpass.nix
-@@ -1,12 +1,9 @@
- { plasmaPackage, ecm, kdoctools, kcoreaddons
--, ki18n, kwallet, kwidgetsaddons, makeQtWrapper
-+, ki18n, kwallet, kwidgetsaddons
- }:
- 
- plasmaPackage {
-   name = "ksshaskpass";
--  nativeBuildInputs = [ ecm kdoctools makeQtWrapper ];
-+  nativeBuildInputs = [ ecm kdoctools ];
-   propagatedBuildInputs = [ kcoreaddons ki18n kwallet kwidgetsaddons ];
--  postInstall = ''
--    wrapQtProgram "$out/bin/ksshaskpass"
--  '';
- }
-diff --git a/pkgs/desktops/kde-5/plasma/ksysguard.nix b/pkgs/desktops/kde-5/plasma/ksysguard.nix
-index 44335c5fa743..b0e94c6a5958 100644
---- a/pkgs/desktops/kde-5/plasma/ksysguard.nix
-+++ b/pkgs/desktops/kde-5/plasma/ksysguard.nix
-@@ -1,20 +1,13 @@
- { plasmaPackage, ecm, kdoctools, kconfig
- , kcoreaddons, kdelibs4support, ki18n, kitemviews, knewstuff
--, kiconthemes, libksysguard, makeQtWrapper
-+, kiconthemes, libksysguard
- }:
- 
- plasmaPackage {
-   name = "ksysguard";
--  nativeBuildInputs = [
--    ecm
--    kdoctools
--    makeQtWrapper
--  ];
-+  nativeBuildInputs = [ ecm kdoctools ];
-   propagatedBuildInputs = [
-     kconfig kcoreaddons kitemviews knewstuff kiconthemes libksysguard
-     kdelibs4support ki18n
-   ];
--  postInstall = ''
--    wrapQtProgram "$out/bin/ksysguardd"
--  '';
- }
-diff --git a/pkgs/desktops/kde-5/plasma/kwin/default.nix b/pkgs/desktops/kde-5/plasma/kwin/default.nix
-index 382ed3ef9393..d121ba84dd00 100644
---- a/pkgs/desktops/kde-5/plasma/kwin/default.nix
-+++ b/pkgs/desktops/kde-5/plasma/kwin/default.nix
-@@ -13,7 +13,6 @@ plasmaPackage {
-   nativeBuildInputs = [
-     ecm
-     kdoctools
--    makeQtWrapper
-   ];
-   propagatedBuildInputs = [
-     kactivities kdeclarative kglobalaccel ki18n kio kscreenlocker kwindowsystem
-@@ -25,8 +24,4 @@ plasmaPackage {
-   ];
-   patches = [ ./0001-qdiriterator-follow-symlinks.patch ];
-   cmakeFlags = [ "-DCMAKE_SKIP_BUILD_RPATH=OFF" ];
--  postInstall = ''
--    wrapQtProgram "$out/bin/kwin_x11"
--    wrapQtProgram "$out/bin/kwin_wayland"
--  '';
- }
-diff --git a/pkgs/desktops/kde-5/plasma/plasma-desktop/default.nix b/pkgs/desktops/kde-5/plasma/plasma-desktop/default.nix
-index 6b54dcd20d44..dc4e81ef4eaa 100644
---- a/pkgs/desktops/kde-5/plasma/plasma-desktop/default.nix
-+++ b/pkgs/desktops/kde-5/plasma/plasma-desktop/default.nix
-@@ -6,17 +6,13 @@
- , plasma-framework, plasma-workspace, qtdeclarative, qtx11extras
- , qtsvg, libXcursor, libXft, libxkbfile, xf86inputevdev
- , xf86inputsynaptics, xinput, xkeyboard_config, xorgserver
--, libcanberra_kde, libpulseaudio, makeQtWrapper, utillinux
-+, libcanberra_kde, libpulseaudio, utillinux
- , qtquickcontrols, ksysguard
- }:
- 
- plasmaPackage rec {
-   name = "plasma-desktop";
--  nativeBuildInputs = [
--    ecm
--    kdoctools
--    makeQtWrapper
--  ];
-+  nativeBuildInputs = [ ecm kdoctools ];
-   buildInputs = [
-     attica boost fontconfig kcmutils kdbusaddons kded kitemmodels knewstuff
-     knotifications knotifyconfig kwallet libcanberra_kde libXcursor
-@@ -42,14 +38,4 @@ plasmaPackage rec {
-     "-DEvdev_INCLUDE_DIRS=${xf86inputevdev.dev}/include/xorg"
-     "-DSynaptics_INCLUDE_DIRS=${xf86inputsynaptics}/include/xorg"
-   ];
--  postInstall = ''
--    wrapQtProgram "$out/bin/kaccess"
--    wrapQtProgram "$out/bin/solid-action-desktop-gen"
--    wrapQtProgram "$out/bin/knetattach"
--    wrapQtProgram "$out/bin/krdb"
--    wrapQtProgram "$out/bin/kapplymousetheme"
--    wrapQtProgram "$out/bin/kfontinst"
--    wrapQtProgram "$out/bin/kcm-touchpad-list-devices"
--    wrapQtProgram "$out/bin/kfontview"
--  '';
- }
-diff --git a/pkgs/desktops/kde-5/plasma/plasma-nm/default.nix b/pkgs/desktops/kde-5/plasma/plasma-nm/default.nix
-index 0deef373f4f7..b6d18dbf91d9 100644
---- a/pkgs/desktops/kde-5/plasma/plasma-nm/default.nix
-+++ b/pkgs/desktops/kde-5/plasma/plasma-nm/default.nix
-@@ -2,7 +2,7 @@
- , kcompletion, kconfigwidgets, kcoreaddons, kdbusaddons, kdeclarative
- , kdelibs4support, ki18n, kiconthemes, kinit, kio, kitemviews
- , knotifications, kservice, kwallet, kwidgetsaddons, kwindowsystem
--, kxmlgui, makeQtWrapper, mobile_broadband_provider_info
-+, kxmlgui, mobile_broadband_provider_info
- , modemmanager-qt, networkmanager-qt, openconnect, plasma-framework
- , qca-qt5, qtdeclarative, solid
- }:
-@@ -15,11 +15,7 @@ plasmaPackage {
-       inherit mobile_broadband_provider_info;
-     })
-   ];
--  nativeBuildInputs = [
--    ecm
--    kdoctools
--    makeQtWrapper
--  ];
-+  nativeBuildInputs = [ ecm kdoctools ];
-   propagatedBuildInputs = [
-     kdeclarative kdelibs4support ki18n kio kwindowsystem plasma-framework
-     qtdeclarative kcompletion kconfigwidgets kcoreaddons kdbusaddons kiconthemes
-@@ -27,7 +23,4 @@ plasmaPackage {
-     mobile_broadband_provider_info modemmanager-qt networkmanager-qt openconnect
-     qca-qt5 solid
-   ];
--  postInstall = ''
--    wrapQtProgram "$out/bin/kde5-nm-connection-editor"
--  '';
- }
-diff --git a/pkgs/desktops/kde-5/plasma/plasma-workspace-wallpapers.nix b/pkgs/desktops/kde-5/plasma/plasma-workspace-wallpapers.nix
-index da2a5b59d2d9..6ffdb17cbeab 100644
---- a/pkgs/desktops/kde-5/plasma/plasma-workspace-wallpapers.nix
-+++ b/pkgs/desktops/kde-5/plasma/plasma-workspace-wallpapers.nix
-@@ -4,6 +4,7 @@
- 
- plasmaPackage {
-   name = "plasma-workspace-wallpapers";
-+  outputs = [ "out" ];
-   nativeBuildInputs = [
-     ecm
-   ];
-diff --git a/pkgs/desktops/kde-5/plasma/plasma-workspace/default.nix b/pkgs/desktops/kde-5/plasma/plasma-workspace/default.nix
-index 39788a4d7c48..09bba4a709f7 100644
---- a/pkgs/desktops/kde-5/plasma/plasma-workspace/default.nix
-+++ b/pkgs/desktops/kde-5/plasma/plasma-workspace/default.nix
-@@ -14,9 +14,7 @@
- plasmaPackage {
-   name = "plasma-workspace";
- 
--  nativeBuildInputs = [
--    ecm kdoctools
--  ];
-+  nativeBuildInputs = [ ecm kdoctools ];
-   buildInputs = [
-     baloo kactivities kcmutils kconfig kcrash kdbusaddons kdeclarative
-     kdelibs4support kdesu kglobalaccel kidletime kjsembed knewstuff
-diff --git a/pkgs/desktops/kde-5/plasma/polkit-kde-agent.nix b/pkgs/desktops/kde-5/plasma/polkit-kde-agent.nix
-index 1016912de297..002c2bb10ff3 100644
---- a/pkgs/desktops/kde-5/plasma/polkit-kde-agent.nix
-+++ b/pkgs/desktops/kde-5/plasma/polkit-kde-agent.nix
-@@ -1,22 +1,12 @@
--{ plasmaPackage
--, ecm
--, ki18n
--, kwindowsystem
--, kdbusaddons
--, kwidgetsaddons
--, kcoreaddons
--, kcrash
--, kconfig
--, kiconthemes
--, knotifications
--, polkit-qt
++let
++  unwrapped =
++    kdeApp {
++      name = "dolphin";
++      meta = {
++        license = with lib.licenses; [ gpl2 fdl12 ];
++        maintainers = [ lib.maintainers.ttuegel ];
++      };
++      nativeBuildInputs = [ ecm kdoctools makeQtWrapper ];
++      propagatedBuildInputs = [
++        baloo baloo-widgets kactivities kbookmarks kcmutils kcompletion kconfig
++        kcoreaddons kdelibs4support kdbusaddons kfilemetadata ki18n kiconthemes
++        kinit kio knewstuff knotifications kparts ktexteditor kwindowsystem
++        phonon solid
++      ];
++    };
++in
++kdeWrapper unwrapped
 +{
-+  plasmaPackage, ecm,
-+  kcoreaddons, kconfig, kcrash, kdbusaddons, ki18n, kiconthemes, knotifications,
-+  kwidgetsaddons, kwindowsystem, polkit-qt
- }:
- 
- plasmaPackage {
-   name = "polkit-kde-agent";
--  nativeBuildInputs = [
--    ecm
--  ];
-+  nativeBuildInputs = [ ecm ];
-   propagatedBuildInputs = [
-     kdbusaddons kwidgetsaddons kcoreaddons kcrash kconfig ki18n kiconthemes
-     knotifications kwindowsystem polkit-qt
-diff --git a/pkgs/desktops/kde-5/plasma/powerdevil.nix b/pkgs/desktops/kde-5/plasma/powerdevil.nix
-index ba08fa86ef0c..c0c18a6eae6c 100644
---- a/pkgs/desktops/kde-5/plasma/powerdevil.nix
-+++ b/pkgs/desktops/kde-5/plasma/powerdevil.nix
-@@ -6,10 +6,7 @@
- 
- plasmaPackage {
-   name = "powerdevil";
--  nativeBuildInputs = [
--    ecm
--    kdoctools
--  ];
-+  nativeBuildInputs = [ ecm kdoctools ];
-   propagatedBuildInputs = [
-     kconfig kdbusaddons knotifyconfig solid udev bluez-qt kactivities kauth
-     kdelibs4support kglobalaccel ki18n kio kidletime kwayland libkscreen
-diff --git a/pkgs/desktops/kde-5/plasma/systemsettings.nix b/pkgs/desktops/kde-5/plasma/systemsettings.nix
-index 1e1c396a44d2..407d0e916264 100644
---- a/pkgs/desktops/kde-5/plasma/systemsettings.nix
-+++ b/pkgs/desktops/kde-5/plasma/systemsettings.nix
-@@ -11,7 +11,4 @@ plasmaPackage {
-     kcmutils kconfig kdbusaddons khtml ki18n kiconthemes kio kitemviews kservice
-     kwindowsystem kxmlgui qtquickcontrols
-   ];
--  postInstall = ''
--    wrapQtProgram "$out/bin/systemsettings5"
--  '';
++  targets = [ "bin/dolphin" ];
++  paths = [ dolphin-plugins ];
  }
+diff --git a/pkgs/development/libraries/kde-frameworks/default.nix b/pkgs/development/libraries/kde-frameworks/default.nix
+index 74e9df114f0b..d5164297161a 100644
+--- a/pkgs/development/libraries/kde-frameworks/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/default.nix
+@@ -24,7 +24,10 @@ let
+       let
+       in stdenv.mkDerivation (args // {
+ 
+-        outputs = args.outputs or [ "dev" "out" ];
++        outputs = args.outputs or [ "dev" "out" "bin" ];
++
++        propagatedUserEnvPkgs =
++          builtins.map lib.getBin (args.propagatedBuildInputs or []);
+ 
+         cmakeFlags =
+           (args.cmakeFlags or [])
+@@ -50,6 +53,17 @@ let
+         } // (args.meta or {});
+       });
+ 
++    kdeEnv = import ./kde-env.nix {
++      inherit (pkgs) stdenv lib;
++      inherit (pkgs.xorg) lndir;
++      inherit ecmNoHooks;
++    };
++
++    kdeWrapper = import ./kde-wrapper.nix {
++      inherit (pkgs) stdenv lib makeWrapper;
++      inherit kdeEnv;
++    };
++
+     attica = callPackage ./attica.nix {};
+     baloo = callPackage ./baloo.nix {};
+     bluez-qt = callPackage ./bluez-qt.nix {};
+diff --git a/pkgs/development/libraries/kde-frameworks/kde-env.nix b/pkgs/development/libraries/kde-frameworks/kde-env.nix
+new file mode 100644
+index 000000000000..f4ad528454b2
+--- /dev/null
++++ b/pkgs/development/libraries/kde-frameworks/kde-env.nix
+@@ -0,0 +1,34 @@
++{ stdenv, lib, lndir, ecmNoHooks }:
++
++name: pkgs:
++
++let
++  inherit (builtins.parseDrvName ecmNoHooks.name) version;
++in
++stdenv.mkDerivation {
++  name = "kde-env-${name}";
++  nativeBuildInputs = [ lndir ];
++  propagatedUserEnvPkgs = builtins.map lib.getBin pkgs;
++  unpackPhase = "true";
++  configurePhase = "runHook preConfigure; runHook postConfigure";
++  buildPhase = "true";
++  installPhase = ''
++    runHook preInstall
++
++    propagated=""
++    for i in $propagatedUserEnvPkgs; do
++        findInputs $i propagated propagated-user-env-packages
++    done
++
++    for tgt in bin etc/xdg lib/libexec lib/qt5 share; do
++        mkdir -p "$out/$tgt"
++        for p in $propagated; do
++            if [ -d "$p/$tgt" ]; then
++                lndir -silent "$p/$tgt" "$out/$tgt" >/dev/null 2>&1
++            fi
++        done
++    done
++
++    runHook postInstall
++  '';
++}
+diff --git a/pkgs/development/libraries/kde-frameworks/kde-wrapper.nix b/pkgs/development/libraries/kde-frameworks/kde-wrapper.nix
+new file mode 100644
+index 000000000000..3d0c104c9053
+--- /dev/null
++++ b/pkgs/development/libraries/kde-frameworks/kde-wrapper.nix
+@@ -0,0 +1,47 @@
++{ stdenv, lib, makeWrapper, kdeEnv }:
++
++drv:
++
++{ targets, paths }:
++
++let
++  env = kdeEnv drv.name ([ drv ] ++ paths);
++in
++stdenv.mkDerivation {
++  inherit (drv) name;
++
++  drv = lib.getBin drv;
++  inherit env targets;
++  passthru = { unwrapped = drv; };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  unpackPhase = "true";
++  configurePhase = "runHook preConfigure; runHook postConfigure";
++  buildPhase = "true";
++
++  installPhase = ''
++    for t in $targets; do
++        if [ -a "$drv/$t" ]; then
++            makeWrapper "$drv/$t" "$out/$t" \
++                --argv0 '"$0"' \
++                --suffix PATH : "$env/bin" \
++                --prefix XDG_CONFIG_DIRS : "$env/etc/xdg" \
++                --prefix XDG_DATA_DIRS : "$env/share" \
++                --set QML_IMPORT_PATH "$env/lib/qt5/imports" \
++                --set QML2_IMPORT_PATH "$env/lib/qt5/qml" \
++                --set QT_PLUGIN_PATH "$env/lib/qt5/plugins"
++        else
++            echo "no such file or directory: $drv/$t"
++            exit 1
++        fi
++    done
++
++    for s in applications dbus-1 desktop-directories icons mime polkit-1; do
++        if [ -d "$env/share/$s" ]; then
++            mkdir -p "$out/share"
++            ln -s "$env/share/$s" "$out/share/$s"
++        fi
++    done
++  '';
++}
+diff --git a/pkgs/development/libraries/kde-frameworks/setup-hook.sh b/pkgs/development/libraries/kde-frameworks/setup-hook.sh
+index 285ad5522533..a1638ca541be 100644
+--- a/pkgs/development/libraries/kde-frameworks/setup-hook.sh
++++ b/pkgs/development/libraries/kde-frameworks/setup-hook.sh
+@@ -1,60 +1,9 @@
+ _ecmSetXdgDirs() {
+     addToSearchPathOnce XDG_DATA_DIRS "$1/share"
+     addToSearchPathOnce XDG_CONFIG_DIRS "$1/etc/xdg"
+-    addToSearchPathOnce RUNTIME_XDG_CONFIG_DIRS "$1/etc/xdg"
+ }
+ 
+-_ecmSharePaths=( \
+-    "appdata" \
+-    "applications" \
+-    "config.cfg" \
+-    "dbus-1" \
+-    "desktop-directories" \
+-    "doc" \
+-    "icons" \
+-    "kconf_update" \
+-    "kservices5" \
+-    "kservicetypes5" \
+-    "knotifications5" \
+-    "kxmlgui5" \
+-    "locale" \
+-    "mime" \
+-    "polkit-1" \
+-    "sounds" \
+-    "templates" \
+-    "wallpapers" )
+-
+-_ecmPropagateNative() {
+-    local target
+-    for dir in ${_ecmSharePaths[@]}; do
+-        target=$(readlink -m "$1/share/$dir")
+-        if [ "$target" != "$1/share" ] && [ -d "$target" ]; then
+-            propagateOnce propagatedNativeBuildInputs "$1"
+-            if [ -z "$crossConfig" ]; then
+-                propagateOnce propagatedUserEnvPkgs "$1"
+-                addToSearchPathOnce RUNTIME_XDG_DATA_DIRS "$1/share"
+-            fi
+-            break
+-        fi
+-    done
+-}
+-
+-envHooks+=(_ecmSetXdgDirs _ecmPropagate)
+-
+-_ecmPropagate() {
+-    local target
+-    for dir in ${_ecmSharePaths[@]}; do
+-        target=$(readlink -m "$1/share/$dir")
+-        if [ "$target" != "$1/share" ] && [ -d "$target" ]; then
+-            propagateOnce propagatedBuildInputs "$1"
+-            propagateOnce propagatedUserEnvPkgs "$1"
+-            addToSearchPathOnce RUNTIME_XDG_DATA_DIRS "$1/share"
+-            break
+-        fi
+-    done
+-}
+-
+-crossEnvHooks+=(_ecmPropagate)
++envHooks+=(_ecmSetXdgDirs)
+ 
+ _ecmConfig() {
+     # Because we need to use absolute paths here, we must set *all* the paths.
+@@ -62,41 +11,41 @@ _ecmConfig() {
+     cmakeFlags+=" -DKDE_INSTALL_BINDIR=${!outputBin}/bin"
+     cmakeFlags+=" -DKDE_INSTALL_SBINDIR=${!outputBin}/sbin"
+     cmakeFlags+=" -DKDE_INSTALL_LIBDIR=${!outputLib}/lib"
+-    cmakeFlags+=" -DKDE_INSTALL_LIBEXECDIR=${!outputLib}/lib/libexec"
++    cmakeFlags+=" -DKDE_INSTALL_LIBEXECDIR=${!outputBin}/lib/libexec"
+     cmakeFlags+=" -DKDE_INSTALL_CMAKEPACKAGEDIR=${!outputDev}/lib/cmake"
+-    cmakeFlags+=" -DKDE_INSTALL_QTPLUGINDIR=${!outputLib}/lib/qt5/plugins"
+-    cmakeFlags+=" -DKDE_INSTALL_PLUGINDIR=${!outputLib}/lib/qt5/plugins"
+-    cmakeFlags+=" -DKDE_INSTALL_QTQUICKIMPORTSDIR=${!outputLib}/lib/qt5/imports"
+-    cmakeFlags+=" -DKDE_INSTALL_QMLDIR=${!outputLib}/lib/qt5/qml"
++    cmakeFlags+=" -DKDE_INSTALL_QTPLUGINDIR=${!outputBin}/lib/qt5/plugins"
++    cmakeFlags+=" -DKDE_INSTALL_PLUGINDIR=${!outputBin}/lib/qt5/plugins"
++    cmakeFlags+=" -DKDE_INSTALL_QTQUICKIMPORTSDIR=${!outputBin}/lib/qt5/imports"
++    cmakeFlags+=" -DKDE_INSTALL_QMLDIR=${!outputBin}/lib/qt5/qml"
+     cmakeFlags+=" -DKDE_INSTALL_INCLUDEDIR=${!outputInclude}/include"
+     cmakeFlags+=" -DKDE_INSTALL_LOCALSTATEDIR=/var"
+-    cmakeFlags+=" -DKDE_INSTALL_DATAROOTDIR=${!outputLib}/share"
+-    cmakeFlags+=" -DKDE_INSTALL_DATADIR=${!outputLib}/share"
+-    cmakeFlags+=" -DKDE_INSTALL_DOCBUNDLEDIR=${!outputLib}/share/doc/HTML"
+-    cmakeFlags+=" -DKDE_INSTALL_KCFGDIR=${!outputLib}/share/config.kcfg"
+-    cmakeFlags+=" -DKDE_INSTALL_KCONFUPDATEDIR=${!outputLib}/share/kconf_update"
+-    cmakeFlags+=" -DKDE_INSTALL_KSERVICES5DIR=${!outputLib}/share/kservices5"
+-    cmakeFlags+=" -DKDE_INSTALL_KSERVICETYPES5DIR=${!outputLib}/share/kservicetypes5"
+-    cmakeFlags+=" -DKDE_INSTALL_KXMLGUI5DIR=${!outputLib}/share/kxmlgui5"
+-    cmakeFlags+=" -DKDE_INSTALL_KNOTIFY5RCDIR=${!outputLib}/share/knotifications5"
+-    cmakeFlags+=" -DKDE_INSTALL_ICONDIR=${!outputLib}/share/icons"
+-    cmakeFlags+=" -DKDE_INSTALL_LOCALEDIR=${!outputLib}/share/locale"
+-    cmakeFlags+=" -DKDE_INSTALL_SOUNDDIR=${!outputLib}/share/sounds"
+-    cmakeFlags+=" -DKDE_INSTALL_TEMPLATEDIR=${!outputLib}/share/templates"
+-    cmakeFlags+=" -DKDE_INSTALL_WALLPAPERDIR=${!outputLib}/share/wallpapers"
+-    cmakeFlags+=" -DKDE_INSTALL_APPDIR=${!outputLib}/share/applications"
+-    cmakeFlags+=" -DKDE_INSTALL_DESKTOPDIR=${!outputLib}/share/desktop-directories"
+-    cmakeFlags+=" -DKDE_INSTALL_MIMEDIR=${!outputLib}/share/mime/packages"
+-    cmakeFlags+=" -DKDE_INSTALL_METAINFODIR=${!outputLib}/share/appdata"
+-    cmakeFlags+=" -DKDE_INSTALL_MANDIR=${!outputLib}/share/man"
+-    cmakeFlags+=" -DKDE_INSTALL_INFODIR=${!outputLib}/share/info"
+-    cmakeFlags+=" -DKDE_INSTALL_DBUSDIR=${!outputLib}/share/dbus-1"
+-    cmakeFlags+=" -DKDE_INSTALL_DBUSINTERFACEDIR=${!outputLib}/share/dbus-1/interfaces"
+-    cmakeFlags+=" -DKDE_INSTALL_DBUSSERVICEDIR=${!outputLib}/share/dbus-1/services"
+-    cmakeFlags+=" -DKDE_INSTALL_DBUSSYSTEMSERVICEDIR=${!outputLib}/share/dbus-1/system-services"
+-    cmakeFlags+=" -DKDE_INSTALL_SYSCONFDIR=${!outputLib}/etc"
+-    cmakeFlags+=" -DKDE_INSTALL_CONFDIR=${!outputLib}/etc/xdg"
+-    cmakeFlags+=" -DKDE_INSTALL_AUTOSTARTDIR=${!outputLib}/etc/xdg/autostart"
++    cmakeFlags+=" -DKDE_INSTALL_DATAROOTDIR=${!outputBin}/share"
++    cmakeFlags+=" -DKDE_INSTALL_DATADIR=${!outputBin}/share"
++    cmakeFlags+=" -DKDE_INSTALL_DOCBUNDLEDIR=${!outputBin}/share/doc/HTML"
++    cmakeFlags+=" -DKDE_INSTALL_KCFGDIR=${!outputBin}/share/config.kcfg"
++    cmakeFlags+=" -DKDE_INSTALL_KCONFUPDATEDIR=${!outputBin}/share/kconf_update"
++    cmakeFlags+=" -DKDE_INSTALL_KSERVICES5DIR=${!outputBin}/share/kservices5"
++    cmakeFlags+=" -DKDE_INSTALL_KSERVICETYPES5DIR=${!outputBin}/share/kservicetypes5"
++    cmakeFlags+=" -DKDE_INSTALL_KXMLGUI5DIR=${!outputBin}/share/kxmlgui5"
++    cmakeFlags+=" -DKDE_INSTALL_KNOTIFY5RCDIR=${!outputBin}/share/knotifications5"
++    cmakeFlags+=" -DKDE_INSTALL_ICONDIR=${!outputBin}/share/icons"
++    cmakeFlags+=" -DKDE_INSTALL_LOCALEDIR=${!outputBin}/share/locale"
++    cmakeFlags+=" -DKDE_INSTALL_SOUNDDIR=${!outputBin}/share/sounds"
++    cmakeFlags+=" -DKDE_INSTALL_TEMPLATEDIR=${!outputBin}/share/templates"
++    cmakeFlags+=" -DKDE_INSTALL_WALLPAPERDIR=${!outputBin}/share/wallpapers"
++    cmakeFlags+=" -DKDE_INSTALL_APPDIR=${!outputBin}/share/applications"
++    cmakeFlags+=" -DKDE_INSTALL_DESKTOPDIR=${!outputBin}/share/desktop-directories"
++    cmakeFlags+=" -DKDE_INSTALL_MIMEDIR=${!outputBin}/share/mime/packages"
++    cmakeFlags+=" -DKDE_INSTALL_METAINFODIR=${!outputBin}/share/appdata"
++    cmakeFlags+=" -DKDE_INSTALL_MANDIR=${!outputBin}/share/man"
++    cmakeFlags+=" -DKDE_INSTALL_INFODIR=${!outputBin}/share/info"
++    cmakeFlags+=" -DKDE_INSTALL_DBUSDIR=${!outputBin}/share/dbus-1"
++    cmakeFlags+=" -DKDE_INSTALL_DBUSINTERFACEDIR=${!outputBin}/share/dbus-1/interfaces"
++    cmakeFlags+=" -DKDE_INSTALL_DBUSSERVICEDIR=${!outputBin}/share/dbus-1/services"
++    cmakeFlags+=" -DKDE_INSTALL_DBUSSYSTEMSERVICEDIR=${!outputBin}/share/dbus-1/system-services"
++    cmakeFlags+=" -DKDE_INSTALL_SYSCONFDIR=${!outputBin}/etc"
++    cmakeFlags+=" -DKDE_INSTALL_CONFDIR=${!outputBin}/etc/xdg"
++    cmakeFlags+=" -DKDE_INSTALL_AUTOSTARTDIR=${!outputBin}/etc/xdg/autostart"
+ }
+ 
+ preConfigureHooks+=(_ecmConfig)
