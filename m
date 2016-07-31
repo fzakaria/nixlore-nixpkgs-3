@@ -1,16 +1,33 @@
-From: "cko" <cko@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redis: 3.0.7 -> 3.2.2
-Date: Sun, 31 Jul 2016 15:13:36 +0000
-Message-ID: <17387.c236435420@nixpkgs.nixlore.dev>
-In-Reply-To: <17387@nixpkgs.nixlore.dev>
-References: <17387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpuminer-multi: 20140723 -> 20160316, limit builds to linux
+Date: Sun, 31 Jul 2016 15:20:32 +0000
+Message-ID: <17403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17387#issuecomment-236435420
-X-GitHub-Login: cko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17403
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Travis Job seems to fail due to a timeout
-`The job exceeded the maximum time limit for jobs, and has been terminated.`
+###### Motivation for this change
+- bump to latest version
+- limit builds to linux (failed compiling on osx including previous versions)
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17403
+base-commit: 0d259f841b560acc1c5a2c9cbbd38614019bdba8
