@@ -1,15 +1,15 @@
-From: "phunehehe" <phunehehe@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] android-studio: repackage in an FHS environment
-Date: Sun, 31 Jul 2016 08:19:59 +0000
-Message-ID: <16752.c236417620@nixpkgs.nixlore.dev>
+Date: Sun, 31 Jul 2016 09:15:35 +0000
+Message-ID: <16752.c236419712@nixpkgs.nixlore.dev>
 In-Reply-To: <16752@nixpkgs.nixlore.dev>
 References: <16752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16752#issuecomment-236417620
-X-GitHub-Login: phunehehe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16752#issuecomment-236419712
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So... what's blocking here? I think this is the third time I'm rebasing to fix conflicts.
+@phunehehe: Oh, I guess I missed you comment from ~2 weeks ago. I didn't know you had updated the PR. I'll test locally and merge.
