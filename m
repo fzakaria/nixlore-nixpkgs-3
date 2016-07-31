@@ -1,17 +1,19 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-artwork: make the standard nixos grub background default
-Date: Sun, 31 Jul 2016 15:58:53 +0000
-Message-ID: <17405.c236438074@nixpkgs.nixlore.dev>
+Date: Sun, 31 Jul 2016 16:06:11 +0000
+Message-ID: <17405.c236438554@nixpkgs.nixlore.dev>
 In-Reply-To: <17405@nixpkgs.nixlore.dev>
 References: <17405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17405#issuecomment-236438074
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17405#issuecomment-236438554
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I actually like the Plasma artwork! But, I have no problem making the default adhere to the NixOS artwork better. My one request is to add a NixOS configuration option to use the stock artwork (if for no other reason than testing) like `services.xserver.desktopManager.kde5.stockArtwork` which would default to `false`, but disable the modifications if `true`.
+My intention is to have a single option that sets a background image which will then carry all the way through grub/systemd -> plymouth -> sddm -> kde for consistency. 
 
-As far as consistency, there _is_ a Plasma GRUB theme, but I haven't figured out how to apply it yet!
+I'll add in the setting you requested.
+
+Any thoughts on simply patching the provided themes instead of having a proper fork of them?
