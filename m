@@ -1,15 +1,15 @@
 From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] higan: 099 -> 100
-Date: Sun, 31 Jul 2016 05:46:35 +0000
-Message-ID: <17390.merged.1469943995@nixpkgs.nixlore.dev>
-In-Reply-To: <17390@nixpkgs.nixlore.dev>
-References: <17390@nixpkgs.nixlore.dev>
+Subject: Re: Chrome debs from which we extract flash fail to download
+Date: Sun, 31 Jul 2016 05:47:58 +0000
+Message-ID: <17389.c236412405@nixpkgs.nixlore.dev>
+In-Reply-To: <17389@nixpkgs.nixlore.dev>
+References: <17389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17389#issuecomment-236412405
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b68b518c1a0b8f3874bece718a1250ab2d0a67fe.
+See also #14961.
