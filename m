@@ -1,56 +1,68 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] kompare: use kdeWrapper
-Date: Sun, 31 Jul 2016 14:50:00 +0000
-Message-ID: <17402.patch.4805d008e433@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] konsole: use kdeWrapper
+Date: Sun, 31 Jul 2016 14:50:01 +0000
+Message-ID: <17402.patch.4e5dfd0d2a5a@nixpkgs.nixlore.dev>
 In-Reply-To: <17402@nixpkgs.nixlore.dev>
 References: <17402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17402/commits/4805d008e4333f0e9348ce52a8867352b47a2690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17402/commits/4e5dfd0d2a5a38c7e3580daa9adcad8d1265ce89
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/kde-5/applications/kompare.nix | 29 ++++++++++----------
- 1 file changed, 14 insertions(+), 15 deletions(-)
+ pkgs/desktops/kde-5/applications/konsole.nix | 38 ++++++++++----------
+ 1 file changed, 20 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/desktops/kde-5/applications/kompare.nix b/pkgs/desktops/kde-5/applications/kompare.nix
-index de2dd9338a2e..3b2143af615c 100644
---- a/pkgs/desktops/kde-5/applications/kompare.nix
-+++ b/pkgs/desktops/kde-5/applications/kompare.nix
-@@ -1,19 +1,18 @@
+diff --git a/pkgs/desktops/kde-5/applications/konsole.nix b/pkgs/desktops/kde-5/applications/konsole.nix
+index 1d12c671fa8e..bf3a497fefaa 100644
+--- a/pkgs/desktops/kde-5/applications/konsole.nix
++++ b/pkgs/desktops/kde-5/applications/konsole.nix
+@@ -1,25 +1,27 @@
  {
--  kdeApp, lib, ecm, kdoctools, makeQtWrapper,
+-  kdeApp, lib,
+-  ecm, kdoctools, makeQtWrapper,
 +  kdeApp, lib, kdeWrapper,
 +  ecm, kdoctools,
-   kparts, ktexteditor, kwidgetsaddons, libkomparediff2
+   kbookmarks, kcompletion, kconfig, kconfigwidgets, kcoreaddons, kguiaddons,
+   ki18n, kiconthemes, kinit, kdelibs4support, kio, knotifications,
+   knotifyconfig, kparts, kpty, kservice, ktextwidgets, kwidgetsaddons,
+   kwindowsystem, kxmlgui, qtscript
  }:
  
 -kdeApp {
--  name = "kompare";
+-  name = "konsole";
 -  meta = {
--    license = with lib.licenses; [ gpl2 ];
+-    license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
+-    maintainers = [ lib.maintainers.ttuegel ];
 -  };
--
 -  nativeBuildInputs = [ ecm kdoctools makeQtWrapper ];
--
--  propagatedBuildInputs = [ kparts ktexteditor kwidgetsaddons libkomparediff2 ];
--
+-  propagatedBuildInputs = [
+-    kdelibs4support ki18n kwindowsystem qtscript kbookmarks kcompletion kconfig
+-    kconfigwidgets kcoreaddons kguiaddons kiconthemes kinit kio knotifications
+-    knotifyconfig kparts kpty kservice ktextwidgets kwidgetsaddons kxmlgui
+-  ];
 -  postInstall = ''
--    wrapQtProgram "$out/bin/kompare"
+-    wrapQtProgram "$out/bin/konsole"
 -  '';
 -}
 +let
 +  unwrapped =
 +    kdeApp {
-+      name = "kompare";
-+      meta = { license = with lib.licenses; [ gpl2 ]; };
++      name = "konsole";
++      meta = {
++        license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
++        maintainers = [ lib.maintainers.ttuegel ];
++      };
 +      nativeBuildInputs = [ ecm kdoctools ];
 +      propagatedBuildInputs = [
-+        kparts ktexteditor kwidgetsaddons libkomparediff2
++        kdelibs4support ki18n kwindowsystem qtscript kbookmarks kcompletion
++        kconfig kconfigwidgets kcoreaddons kguiaddons kiconthemes kinit kio
++        knotifications knotifyconfig kparts kpty kservice ktextwidgets
++        kwidgetsaddons kxmlgui
 +      ];
 +    };
 +in
-+kdeWrapper unwrapped { targets = [ "bin/kompare" ]; }
++kdeWrapper unwrapped { targets = [ "bin/konsole" ]; }
