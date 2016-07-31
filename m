@@ -1,15 +1,17 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How do we avoid issue & PR rot? (was: [Nix-dev] Too many open issues)
-Date: Sun, 31 Jul 2016 19:07:53 +0000
-Message-ID: <17407.c236450392@nixpkgs.nixlore.dev>
-In-Reply-To: <17407@nixpkgs.nixlore.dev>
-References: <17407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.2.1 -> 2016-07-26
+Date: Sun, 31 Jul 2016 19:14:58 +0000
+Message-ID: <17306.c236450796@nixpkgs.nixlore.dev>
+In-Reply-To: <17306@nixpkgs.nixlore.dev>
+References: <17306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17407#issuecomment-236450392
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17306#issuecomment-236450796
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Proposal**: Adopt C4 completely, no differentiation between core and community: http://rfc.zeromq.org/spec:42/C4/
+Is there a specific reason for this? We usually prefer stable versions and betas to development-snapshots (which tend to get outdated very quickly).
+
+If it's useful, it might be worth to add a `ponyc-unstable` and keep the stable version around.
