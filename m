@@ -1,15 +1,31 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fake wget
-Date: Mon, 01 Aug 2016 20:10:08 +0000
-Message-ID: <17392.c236692611@nixpkgs.nixlore.dev>
-In-Reply-To: <17392@nixpkgs.nixlore.dev>
-References: <17392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lie: fix makefile
+Date: Mon, 01 Aug 2016 20:10:17 +0000
+Message-ID: <17433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17392#issuecomment-236692611
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17433
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rasendubi I think they both ought to fail, though. This is illustrative of why I think we'd be better off with a shared utility rather than ad-hoc solutions.
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17433
+base-commit: 26a2392594ad432883f9af06951e7b4c5e108eac
