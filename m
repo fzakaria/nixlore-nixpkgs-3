@@ -1,12 +1,12 @@
 From: "Mounium" <muoniurn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] flat-plat: init at 3.20.20160404
-Date: Mon, 01 Aug 2016 22:39:03 +0000
-Message-ID: <17440.patch.0ee4f709cdb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] flat-plat: init at 3.20.20160404
+Date: Mon, 01 Aug 2016 22:39:04 +0000
+Message-ID: <17440.patch.ebaa1f65ad29@nixpkgs.nixlore.dev>
 In-Reply-To: <17440@nixpkgs.nixlore.dev>
 References: <17440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17440/commits/0ee4f709cdb4bdd55150289a8b0840aa0e8919e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17440/commits/ebaa1f65ad291ca8e35eb1cf9272b2443ad6cc16
 X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Content-Transfer-Encoding: 8bit
 
 diff --git a/pkgs/misc/themes/flat-plat/default.nix b/pkgs/misc/themes/flat-plat/default.nix
 new file mode 100644
-index 000000000000..e894c985890d
+index 000000000000..f8072048de9e
 --- /dev/null
 +++ b/pkgs/misc/themes/flat-plat/default.nix
 @@ -0,0 +1,31 @@
@@ -49,7 +49,7 @@ index 000000000000..e894c985890d
 +  meta = {
 +    description = "A Material Design-like flat theme for GTK3, GTK2, and GNOME Shell";
 +    homepage = https://github.com/nana-4/Flat-Plat;
-+    licence = stdenv.lib.licences.gpl2;
++    licence = stdenv.lib.licenses.gpl2;
 +    maintainers = [ "Mounium <muoniurn@gmail.com>" ];
 +    platforms = stdenv.lib.platforms.all;
 +  };
