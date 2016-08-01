@@ -1,33 +1,30 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Justin Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acct: only build on linux
-Date: Mon, 01 Aug 2016 20:12:35 +0000
-Message-ID: <17434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acct: only build on linux
+Date: Mon, 01 Aug 2016 20:12:36 +0000
+Message-ID: <17434.patch.2ae5dbbf3b39@nixpkgs.nixlore.dev>
+In-Reply-To: <17434@nixpkgs.nixlore.dev>
+References: <17434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17434/commits/2ae5dbbf3b39c99e6e4217c5eb22ac49bd2a7522
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-"acct" doesn't build on Darwin platforms. From what I can tell, it's a Linux-only kernel feature, so I'm setting it to platforms.linux.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [x] OS X
-  - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/acct/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17434
-base-commit: 26a2392594ad432883f9af06951e7b4c5e108eac
+diff --git a/pkgs/tools/system/acct/default.nix b/pkgs/tools/system/acct/default.nix
+index c99d20d7953e..4263709fe9ab 100644
+--- a/pkgs/tools/system/acct/default.nix
++++ b/pkgs/tools/system/acct/default.nix
+@@ -25,6 +25,6 @@ stdenv.mkDerivation rec {
+     homepage = http://www.gnu.org/software/acct/;
+ 
+     maintainers = with maintainers; [ pSub ];
+-    platforms = with platforms; allBut cygwin;
++    platforms = platforms.linux;
+   };
+ }
