@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] rustcBeta: Fix build
-Date: Mon, 01 Aug 2016 11:04:15 +0000
-Message-ID: <17316.c236551883@nixpkgs.nixlore.dev>
-In-Reply-To: <17316@nixpkgs.nixlore.dev>
-References: <17316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdirsyncer: 0.11.2 -> 0.11.3
+Date: Mon, 01 Aug 2016 11:04:26 +0000
+Message-ID: <17421.c236551920@nixpkgs.nixlore.dev>
+In-Reply-To: <17421@nixpkgs.nixlore.dev>
+References: <17421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17316#issuecomment-236551883
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17421#issuecomment-236551920
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@the-kenny it would be nice to have some doInstallCheck tests to check if basic stuff works with rust.
+LGTM
