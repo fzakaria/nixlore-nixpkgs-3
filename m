@@ -1,23 +1,32 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How do we avoid issue & PR rot? (was: [Nix-dev] Too many open issues)
-Date: Mon, 01 Aug 2016 12:31:15 +0000
-Message-ID: <17407.c236567718@nixpkgs.nixlore.dev>
-In-Reply-To: <17407@nixpkgs.nixlore.dev>
-References: <17407@nixpkgs.nixlore.dev>
+Subject: Re: Deprecate lesstif: port motif to darwin and switch texlive to motif
+Date: Mon, 01 Aug 2016 12:51:41 +0000
+Message-ID: <17359.c236571757@nixpkgs.nixlore.dev>
+In-Reply-To: <17359@nixpkgs.nixlore.dev>
+References: <17359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17407#issuecomment-236567718
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17359#issuecomment-236571757
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The real issue is lack of testing coverage. If all combinations were automatically tested, we wouldn't need so much time per PR.
-> 
-> It would be amazing if nix contributors could invoke Hydra inside a PR by comment something like @Hydra, build this + release tests + testXYZ1 + testXYZ2 with Hydra responding with a URL containing the queued builds, the closure of what needs to get rebuilt, and the test results.
+> The "change to motif" part is the easier one, I think.
 
-I agree that better tooling (shouldn’t hydra integration into Github have been there months ago) would go a long way in making PRs easier. But until that I can’t see how we could do C4 without horribly breaking master a lot of times.
+I'm not sure which texlive package depends on motif. `texlive-bin-2014.20140926.35254/texk/xdvik/LESSTIF-BUGS` suggests to me we should at least try:
 
-> CI is an important part of C4 as it allows us to identify wrong patches. There are two ways to deal with correct patches that wont pass CI. First ask contributer to fix. Second if contributer does not respond revert which is like two clicks with github. Out of experience I can say that the second option hardly ever occurs.
+```
+texlive.combine { inherit (texlive) scheme-full scheme-gust xdvi; }
+texlive.combine { inherit (texlive) scheme-full scheme-gust seetexk; }
+texlive.combine { inherit (texlive) scheme-full scheme-gust xetexko; }
+texlive.combine { inherit (texlive) scheme-full scheme-gust luatexko; }
+```
 
-Since we don’t have **any** CI for PRs at the moment (Travis doesn’t work, nope), this won’t work. But of course it _is_ possible.
+As https://nixos.org/wiki/TexLive_HOWTO explains. However, https://github.com/NixOS/nixpkgs/pull/17347 is probably holding us back on the first one.
+
+Anyhow, even if I was sure this was all there is to it and that there's no need to get the texlive maintainers involved right up until PR time, I'd still prefer to at least wait until everything else is committed to master. Maybe even unstable...
+
+Still, if you'd like, nothing is stopping you from running with this.
+
+(EDIT) Admittedly, texlive-new is configured with "--without-x" so no one will even notice this change...
