@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdup: init at 1.1.15
-Date: Mon, 01 Aug 2016 14:21:12 +0000
-Message-ID: <17420.c236594287@nixpkgs.nixlore.dev>
-In-Reply-To: <17420@nixpkgs.nixlore.dev>
-References: <17420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grsecurity module: disable EFI runtime services by default
+Date: Mon, 01 Aug 2016 14:31:21 +0000
+Message-ID: <17425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17420#issuecomment-236594287
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17425
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-idk where the travis failure is coming from.
+Enabling EFI runtime services creates a RWX mapping to kernel land, providing a venue for injecting malicious code into the kernel.
+
+When grsecurity is enabled, we close this by default by disabling access to EFI runtime services, with an optional toggle to enable it if the user really needs it for some reason.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17425
+base-commit: 402a53736eab190dc08ea8c350568f0b16b8c9f8
