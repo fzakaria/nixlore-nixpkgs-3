@@ -1,31 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lie: fix makefile
-Date: Mon, 01 Aug 2016 20:10:17 +0000
-Message-ID: <17433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lie: fix makefile
+Date: Mon, 01 Aug 2016 20:10:18 +0000
+Message-ID: <17433.c236692660@nixpkgs.nixlore.dev>
+In-Reply-To: <17433@nixpkgs.nixlore.dev>
+References: <17433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17433
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17433#issuecomment-236692660
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17433
-base-commit: 26a2392594ad432883f9af06951e7b4c5e108eac
+@matthewbauer, thanks for your PR! By analyzing the annotation information on this pull request, we identified @heilkn to be a potential reviewer
