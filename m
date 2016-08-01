@@ -1,33 +1,31 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "Alexey Shmalko" <rasen.dubi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdb-multitarget: add to all-packages
-Date: Mon, 01 Aug 2016 22:19:09 +0000
-Message-ID: <17438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdb-multitarget: add to all-packages
+Date: Mon, 01 Aug 2016 22:19:10 +0000
+Message-ID: <17438.patch.622cb06a439f@nixpkgs.nixlore.dev>
+In-Reply-To: <17438@nixpkgs.nixlore.dev>
+References: <17438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17438/commits/622cb06a439faa8c9815556f9a415edecf3973e3
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tired of building it myself.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17438
-base-commit: 33166b74349892d6161d8fd7261e3bd97dc03871
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b1ee80f669e1..f226fbeef70f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6773,6 +6773,8 @@ in
+     target = crossSystem;
+   });
+ 
++  gdb-multitarget = lowPrio (gdb.override { multitarget = true; });
++
+   valgrind = callPackage ../development/tools/analysis/valgrind { };
+ 
+   valkyrie = callPackage ../development/tools/analysis/valkyrie { };
