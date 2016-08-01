@@ -1,15 +1,15 @@
-From: "Mounium" <Mounium@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] flat-plat: init at 3.20.20160404
-Date: Mon, 01 Aug 2016 22:39:05 +0000
-Message-ID: <17440.patch.40a6fb10fe6a@nixpkgs.nixlore.dev>
-In-Reply-To: <17440@nixpkgs.nixlore.dev>
-References: <17440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ansible2: 2.1.0.0 -> 2.1.1.0
+Date: Mon, 01 Aug 2016 22:40:13 +0000
+Message-ID: <17437.merged.1470091213@nixpkgs.nixlore.dev>
+In-Reply-To: <17437@nixpkgs.nixlore.dev>
+References: <17437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17440/commits/40a6fb10fe6a3105e7bcb3910dd8bf56627e62e3
-X-GitHub-Login: Mounium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17437
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 40a6fb10fe6a3105e7bcb3910dd8bf56627e62e3 is a merge and has no patch of its own.]
+Merged into master as b5884b06984500cd2979c804e5dbfa987a9c4ae7.
