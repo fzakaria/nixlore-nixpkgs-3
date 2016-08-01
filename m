@@ -1,24 +1,26 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Plasma closure size
+Subject: Re: How do we avoid issue & PR rot? (was: [Nix-dev] Too many open issues)
 Date: Mon, 01 Aug 2016 08:41:28 +0000
-Message-ID: <17402.c236522282@nixpkgs.nixlore.dev>
-In-Reply-To: <17402@nixpkgs.nixlore.dev>
-References: <17402@nixpkgs.nixlore.dev>
+Message-ID: <17407.c236522283@nixpkgs.nixlore.dev>
+In-Reply-To: <17407@nixpkgs.nixlore.dev>
+References: <17407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17402#issuecomment-236522282
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17407#issuecomment-236522283
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel I'm getting thousands of file collisions with this PR. All related to icons:
+> > In terms of build/test time, sure the faster the better but if it
+> > takes longer than an hour it shouldn't be a problem it will however
+> > delay your responsiveness. But that is probably no different right
+> > now.
+> 
+> As far as I understand, right there are not enough resources to build
+> all the PRs with the rate they come in without judgement-based 
+> aggregation (even if we consider only the throughput). 
 
-```
-collision between `/nix/store/mv2v338sqzzrkfnxnqj6d7b68qsmamf3-kcalc-16.04.3/share/icons/breeze/actions/16/dialog-tile-clones.svg' and `/nix/store/z84piy2h4n2b4sq00719kr0dcykiglrb-gwenview-16.04.3/share/icons/breeze/actions/16/dialog-tile-clones.svg'
-collision between `/nix/store/mv2v338sqzzrkfnxnqj6d7b68qsmamf3-kcalc-16.04.3/share/icons/breeze/actions/16/dialog-transform.svg' and `/nix/store/z84piy2h4n2b4sq00719kr0dcykiglrb-gwenview-16.04.3/share/icons/breeze/actions/16/dialog-transform.svg'
-collision between `/nix/store/mv2v338sqzzrkfnxnqj6d7b68qsmamf3-kcalc-16.04.3/share/icons/breeze/actions/16/dialog-xml-editor.svg' and `/nix/store/z84piy2h4n2b4sq00719kr0dcykiglrb-gwenview-16.04.3/share/icons/breeze/actions/16/dialog-xml-editor.svg'
-collision between `/nix/store/mv2v338sqzzrkfnxnqj6d7b68qsmamf3-kcalc-16.04.3/share/icons/breeze/actions/16/dirsync.svg' and `/nix/store/z84piy2h4n2b4sq00719kr0dcykiglrb-gwenview-16.04.3/share/icons/breeze/actions/16/dirsync.svg'
-collision between `/nix/store/mv2v338sqzzrkfnxnqj6d7b68qsmamf3-kcalc-16.04.3/share/icons/breeze/actions/16/distribute-horizontal-baseline.svg' and `/nix/store/z84piy2h4n2b4sq00719kr0dcykiglrb-gwenview-16.04.3/share/icons/breeze/actions/16/distribute-horizontal-baseline.svg'
-collision between `/nix/store/mv2v338sqzzrkfnxnqj6d7b68qsmamf3-kcalc-16.04.3/share/icons/breeze/actions/16/distribute-horizontal-center.svg' and `/nix/store/z84piy2h4n2b4sq00719kr0dcykiglrb-gwenview-16.04.3/share/icons/breeze/actions/16/distribute-horizontal-center.svg'
-```
+Maybe we should focus on this technical problem separately?
+
+Like making PR testing builds distributed, for example?
