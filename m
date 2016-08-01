@@ -1,21 +1,15 @@
-From: "bburdette" <bburdette@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grantpt failed: Operation not permitted
-Date: Mon, 01 Aug 2016 13:54:34 +0000
-Message-ID: <17284.c236586859@nixpkgs.nixlore.dev>
-In-Reply-To: <17284@nixpkgs.nixlore.dev>
-References: <17284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdup: init at 1.1.15
+Date: Mon, 01 Aug 2016 14:21:12 +0000
+Message-ID: <17420.c236594287@nixpkgs.nixlore.dev>
+In-Reply-To: <17420@nixpkgs.nixlore.dev>
+References: <17420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17284#issuecomment-236586859
-X-GitHub-Login: bburdette
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17420#issuecomment-236594287
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed this by adding the line 
-
-```
-    extraGroups= [ "tty" ];
-```
-
-to my user definition in /etc/nixos/configuration.nix
+idk where the travis failure is coming from.
