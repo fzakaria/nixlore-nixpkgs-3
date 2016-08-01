@@ -1,38 +1,17 @@
-From: "Aaron Bull Schaefer" <aaron@elasticdog.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.ansible2: 2.1.0.0 -> 2.1.1.0
-Date: Mon, 01 Aug 2016 21:28:02 +0000
-Message-ID: <17437.patch.90c3a3530e4c@nixpkgs.nixlore.dev>
-In-Reply-To: <17437@nixpkgs.nixlore.dev>
-References: <17437@nixpkgs.nixlore.dev>
+Subject: Re: Illegal Instruction: 4 on macOS 10.12 Sierra
+Date: Mon, 01 Aug 2016 21:51:41 +0000
+Message-ID: <17372.c236719164@nixpkgs.nixlore.dev>
+In-Reply-To: <17372@nixpkgs.nixlore.dev>
+References: <17372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17437/commits/90c3a3530e4c7ae4ea93169ce6623208a2333d8f
-X-GitHub-Login: elasticdog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17372#issuecomment-236719164
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I had to restore from backup to get work done, so I don't have access to the beta for the time being. I know that's not very helpful, but mainly I wanted to let you know that there's a probable issue coming with 10.12.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 06c94b727b5e..381d8c56b845 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -848,13 +848,13 @@ in modules // {
-   };
- 
-   ansible2 = buildPythonPackage rec {
--    version = "2.1.0.0";
-+    version = "2.1.1.0";
-     name = "ansible-${version}";
-     disabled = isPy3k;
- 
-     src = pkgs.fetchurl {
-       url = "http://releases.ansible.com/ansible/${name}.tar.gz";
--      sha256 = "1bfc2xiplpad6f2nwi48y0kps7xqnsll85dlz63cy8k5bysl6d20";
-+      sha256 = "12v7smivjz8d2skk5qxl83nmkxqxypjm8b7ld40sjfwj4g0kkrv1";
-     };
- 
-     prePatch = ''
+I may have a chance to try again using an external drive in the next week or two. If so, I'll follow up.
