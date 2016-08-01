@@ -1,15 +1,19 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "ibrahimsag" <ibrahimsag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] motif: Add support for darwin
-Date: Mon, 01 Aug 2016 10:00:20 +0000
-Message-ID: <17410.c236539737@nixpkgs.nixlore.dev>
-In-Reply-To: <17410@nixpkgs.nixlore.dev>
-References: <17410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: Verify that configuration is syntactically correct
+Date: Mon, 01 Aug 2016 10:15:21 +0000
+Message-ID: <17208.c236542856@nixpkgs.nixlore.dev>
+In-Reply-To: <17208@nixpkgs.nixlore.dev>
+References: <17208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17410#issuecomment-236539737
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17208#issuecomment-236542856
+X-GitHub-Login: ibrahimsag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested the linux end and everything works fine.
+can someone sketch the implementation of a pre-switch hook?
+can we at least run a command like the following, between `nixos-rebuild build` and `nixos-rebuild switch` manually?
+`> {$new_nginx_store_dir}/bin/nginx -t -c {$new_nginx_config_store_dir} -p /var/spool/nginx`
+
+Edit: question then becomes how do i get the new store directory values with `nix-store` or something similar?
