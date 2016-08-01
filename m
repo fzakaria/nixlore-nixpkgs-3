@@ -1,21 +1,30 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ZNC: 1.6.2 -> 1.6.3, push 2015-12-07 -> 2016-07-28, module refactor
-Date: Mon, 01 Aug 2016 10:29:17 +0000
-Message-ID: <17394.c236545454@nixpkgs.nixlore.dev>
-In-Reply-To: <17394@nixpkgs.nixlore.dev>
-References: <17394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rdup: init at 1.1.15
+Date: Mon, 01 Aug 2016 10:32:35 +0000
+Message-ID: <17420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17394#issuecomment-236545454
-X-GitHub-Login: schneefux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17420
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can these patches directly be fetched from Github or did they need some modifications to apply? We try to avoid bloating the nixpkgs repo with patches if possible.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I updated the package to the development version, that is easier.
+---
 
-> You should put autoreconfHook into nativeBuildInputs instead. You can then also remove the dependency on autoconf and automake.
-
-I did that, but now the build fails with `configure: error: cannot find install-sh, install.sh, or shtool in "." "./.." "./../.."`. How do I debug this?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17420
+base-commit: c90a43f4c53dcc56c556832e5d2d81772f473970
