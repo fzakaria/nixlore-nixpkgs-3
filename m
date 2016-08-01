@@ -1,31 +1,70 @@
-From: "Mounium" <Mounium@users.noreply.github.com>
+From: "Mounium" <muoniurn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] flat-plat: init at 3.20.20160404
-Date: Mon, 01 Aug 2016 22:39:02 +0000
-Message-ID: <17440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] flat-plat: init at 3.20.20160404
+Date: Mon, 01 Aug 2016 22:39:03 +0000
+Message-ID: <17440.patch.0ee4f709cdb4@nixpkgs.nixlore.dev>
+In-Reply-To: <17440@nixpkgs.nixlore.dev>
+References: <17440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17440/commits/0ee4f709cdb4bdd55150289a8b0840aa0e8919e0
 X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/themes/flat-plat/default.nix | 31 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/misc/themes/flat-plat/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17440
-base-commit: 26a2392594ad432883f9af06951e7b4c5e108eac
+diff --git a/pkgs/misc/themes/flat-plat/default.nix b/pkgs/misc/themes/flat-plat/default.nix
+new file mode 100644
+index 000000000000..e894c985890d
+--- /dev/null
++++ b/pkgs/misc/themes/flat-plat/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchurl, pkgs }:
++
++stdenv.mkDerivation rec {
++  name = "flat-plat-gtk-theme-${version}";
++  version = "3.20.20160404";
++
++  src = fetchurl {
++    url = "https://github.com/nana-4/Flat-Plat/releases/download/${version}/Flat-Plat-${version}.tar.gz";
++    md5 = "32716d645a2d4524dffba78c10b7d294";
++  };
++
++  buildInputs = [ pkgs.gnome3.gnome_themes_standard ];
++
++  preferLocalBuild = true;
++
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir -p $out/share/themes
++    cp -r .. $out/share/themes
++  '';
++
++  meta = {
++    description = "A Material Design-like flat theme for GTK3, GTK2, and GNOME Shell";
++    homepage = https://github.com/nana-4/Flat-Plat;
++    licence = stdenv.lib.licences.gpl2;
++    maintainers = [ "Mounium <muoniurn@gmail.com>" ];
++    platforms = stdenv.lib.platforms.all;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b1ee80f669e1..b7b9d1263534 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -795,6 +795,8 @@ in
+ 
+   filebench = callPackage ../tools/misc/filebench { };
+ 
++  flat-plat = callPackage ../misc/themes/flat-plat { };
++
+   fop = callPackage ../tools/typesetting/fop { };
+ 
+   fondu = callPackage ../tools/misc/fondu { };
