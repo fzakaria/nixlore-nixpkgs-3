@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "zarelit" <zarelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Declarative nginx module with ACME support
-Date: Mon, 01 Aug 2016 09:01:22 +0000
-Message-ID: <15862.c236526699@nixpkgs.nixlore.dev>
-In-Reply-To: <15862@nixpkgs.nixlore.dev>
-References: <15862@nixpkgs.nixlore.dev>
+Subject: Re: Cannot install NixOS on btrfs encrypted root
+Date: Mon, 01 Aug 2016 10:03:44 +0000
+Message-ID: <15786.c236540489@nixpkgs.nixlore.dev>
+In-Reply-To: <15786@nixpkgs.nixlore.dev>
+References: <15786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15862#issuecomment-236526699
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15786#issuecomment-236540489
+X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin sry, weekend was extremely busy and couldn't find any time to test this. i'm just deploying this to my server for a test and lets see if something is broken afterwards.
+@joachifm Sorry I hadn't enough time to retry so I installed nixos without btrfs.
