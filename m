@@ -1,23 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Gstreamer cleanup
-Date: Mon, 01 Aug 2016 09:34:48 +0000
-Message-ID: <17401.c236534050@nixpkgs.nixlore.dev>
-In-Reply-To: <17401@nixpkgs.nixlore.dev>
-References: <17401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib: add fileContents function
+Date: Mon, 01 Aug 2016 09:43:15 +0000
+Message-ID: <17357.c236535940@nixpkgs.nixlore.dev>
+In-Reply-To: <17357@nixpkgs.nixlore.dev>
+References: <17357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17401#issuecomment-236534050
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17357#issuecomment-236535940
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I had to wrap that. Right now I'm having the following issue when I start my shell:
+> I found another one at pkgs/top-level/make-tarball.nix:18
 
-```
-Package gstreamer-1.0 was not found in the pkg-config search path.
-Perhaps you should add the directory containing `gstreamer-1.0.pc'
-to the PKG_CONFIG_PATH environment variable
-No package 'gstreamer-1.0' found
-bash: /gst: No such file or directory
-```
+Nice catch, I added a commit for that and rebased on master because there was a conflict in the version module.
