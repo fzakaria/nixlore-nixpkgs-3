@@ -1,72 +1,32 @@
-From: "phunehehe" <phunehehe@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] android-studio: repackage in an FHS environment
-Date: Mon, 01 Aug 2016 04:48:12 +0000
-Message-ID: <16752.c236488749@nixpkgs.nixlore.dev>
+Date: Mon, 01 Aug 2016 10:24:12 +0000
+Message-ID: <16752.c236544480@nixpkgs.nixlore.dev>
 In-Reply-To: <16752@nixpkgs.nixlore.dev>
 References: <16752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16752#issuecomment-236488749
-X-GitHub-Login: phunehehe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16752#issuecomment-236544480
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor: Agree on the overriding, somehow it never occurred to me. The latest update addressed that.
+@phunehehe:
 
-As for `idea.android-studio`, I gave it another try with the patch below, but ran into 2 problems:
-- `nix-env -f . -i android-studio` can't find the package, resulting in `error: selector ‘android-studio’ matches no derivations`. This is not new, `master` has the same problem.
-- The override as described in the comment doesn't work anymore.
+> `nix-env -f . -i android-studio` can't find the package, resulting in error: selector ‘android-studio’ matches no derivations. This is not new, master has the same problem.
 
-Ideas? (No pun intended.)
+It works here (master, 5fbe282abd4d1f79bfa0963c37896c05e3e4c8e5):
 
 ```
-diff --git a/pkgs/applications/editors/idea/default.nix b/pkgs/applications/editors/idea/default.nix
-index c113b63..27d8bea 100644
---- a/pkgs/applications/editors/idea/default.nix
-+++ b/pkgs/applications/editors/idea/default.nix
-@@ -121,6 +121,19 @@ in
-
- {
-
-+  # Oracle JDK is recommended upstream, but unfree and requires a manual
-+  # download. OpenJDK is straightforward, but may suffer from compatibility
-+  # problems e.g. https://code.google.com/p/android/issues/detail?id=174496.
-+  # To use Oracle JDK add an override to ~/.nixpkgs/config.nix:
-+  # {
-+  #   packageOverrides = pkgs: {
-+  #     idea.android-studio = pkgs.idea.android-studio.override {
-+  #       jdk = pkgs.oraclejdk8;
-+  #     };
-+  #   };
-+  # }
-+  android-studio = callPackage ../android-studio { };
-+
-   clion = buildClion rec {
-     name = "clion-${version}";
-     version = "1.2.5";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3142a28..ffe0353 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12252,19 +12252,6 @@ in
-
-   amsn = callPackage ../applications/networking/instant-messengers/amsn { };
-
--  # Oracle JDK is recommended upstream, but unfree and requires a manual
--  # download. OpenJDK is straightforward, but may suffer from compatibility
--  # problems e.g. https://code.google.com/p/android/issues/detail?id=174496.
--  # To use Oracle JDK add an override to ~/.nixpkgs/config.nix:
--  # {
--  #   packageOverrides = pkgs: {
--  #     android-studio = pkgs.android-studio.override {
--  #       jdk = pkgs.oraclejdk8;
--  #     };
--  #   };
--  # }
--  android-studio = callPackage ../applications/editors/android-studio { };
--
-   antimony = qt5.callPackage ../applications/graphics/antimony {};
-
-   antiword = callPackage ../applications/office/antiword {};
+$ nix-env -f . -i android-studio
+installing ‘android-studio-2.1.2.0’
+these derivations will be built:
+  /nix/store/ry8cpv62slny6fvq9s2qz1x8v4r9a61l-sysimg-armeabi-v7a-23.drv
+  /nix/store/46pq0nn9fgkjigxz1l3d86cp7wwmq6p1-android-sdk-25.1.7.drv
+  /nix/store/1zcdmdg30y9xkca9jzyp4rv50iawq5bg-android-studio-2.1.2.0.drv
 ```
+
+> The override as described in the comment doesn't work anymore.
+
+That override is for `idea.android-studio` but the current PR uses `android-studio`. When overriding the correct attrpath, it works fine here.
