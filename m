@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE5 KPart terminal is not usable
+Subject: Re: [PATCH 0/3] Add missing Konsole kpart to various KDE applications
 Date: Tue, 02 Aug 2016 07:13:15 +0000
-Message-ID: <17419.closed.1470121995@nixpkgs.nixlore.dev>
-In-Reply-To: <17419@nixpkgs.nixlore.dev>
-References: <17419@nixpkgs.nixlore.dev>
+Message-ID: <17435.merged.1470121995@nixpkgs.nixlore.dev>
+In-Reply-To: <17435@nixpkgs.nixlore.dev>
+References: <17435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17435
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as f7a48fb80e3ce7afe6aa655e90e9aafc0525329f.
