@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flat-plat: init at 3.20.20160404
-Date: Tue, 02 Aug 2016 18:15:57 +0000
-Message-ID: <17440.c236993309@nixpkgs.nixlore.dev>
-In-Reply-To: <17440@nixpkgs.nixlore.dev>
-References: <17440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Haskell generic-builder: clean before configuring.
+Date: Tue, 02 Aug 2016 18:35:10 +0000
+Message-ID: <17439.c236999226@nixpkgs.nixlore.dev>
+In-Reply-To: <17439@nixpkgs.nixlore.dev>
+References: <17439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17440#issuecomment-236993309
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17439#issuecomment-236999226
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash the commits when you're ready.
+I  agree with @bennofs. We cannot run "clean" unconditionally because release tarballs sometimes contain architecture-independent files in `dist` (like happy parsers, etc.) that we would erase during the clean stage. `filterSource` is a much better solution for this issue.
