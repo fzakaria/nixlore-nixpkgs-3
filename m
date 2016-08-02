@@ -1,17 +1,19 @@
 From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Haskell generic-builder: clean before configuring.
-Date: Tue, 02 Aug 2016 08:47:30 +0000
-Message-ID: <17439.c236842795@nixpkgs.nixlore.dev>
-In-Reply-To: <17439@nixpkgs.nixlore.dev>
-References: <17439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] qt57: add darwin support + add new modules
+Date: Tue, 02 Aug 2016 08:56:43 +0000
+Message-ID: <17328.c236844872@nixpkgs.nixlore.dev>
+In-Reply-To: <17328@nixpkgs.nixlore.dev>
+References: <17328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17439#issuecomment-236842795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17328#issuecomment-236844872
 X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not think that this belongs into the generic builder. A better way is to use `builtins.filterSource (path: _: baseNameOf path != "dist" <old value of src>` for `src` for your nix expression. This has two added benefits:
-- nix will not rebuild if anything in dist changes
-- nix will not copy dist to the store (dist can often be quite large, so this saves a lot of time)
+@adolfogc That issue is about a greater refactoring of nixpkgs itself. For packages, the rule is currently as follows:
+- everything that should be build for the platform where the output is run should be in `buildInputs` (so libraries the output depends on, etc)
+- everything that should be build for the platform on which the _compile_ happens should be in `nativeBuildInputs` (so build tools, etc)
+
+This is what should be used for the time being. If that nixpkgs refactoring happens, then it will change, but since that is not yet the case, you should stick to the current meaning of these attributes.
