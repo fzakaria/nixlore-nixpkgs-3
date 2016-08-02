@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Playonlinux: ImportError: libgobject-2.0.so.0: cannot open shared object file: No such file or directory
-Date: Tue, 02 Aug 2016 11:43:19 +0000
-Message-ID: <16748.closed.1470138199@nixpkgs.nixlore.dev>
-In-Reply-To: <16748@nixpkgs.nixlore.dev>
-References: <16748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hfsevents: fix build
+Date: Tue, 02 Aug 2016 18:36:24 +0000
+Message-ID: <17046.c236999614@nixpkgs.nixlore.dev>
+In-Reply-To: <17046@nixpkgs.nixlore.dev>
+References: <17046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16748
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17046#issuecomment-236999614
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@gilligan, which branch / channel do you use? The hfsevents expression in `master` looks correct to me.
