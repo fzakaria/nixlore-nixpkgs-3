@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: su man page is from util-linux, not the su/shadow package.
-Date: Tue, 26 Jul 2016 18:35:11 +0000
-Message-ID: <4330.closed.1469558111@nixpkgs.nixlore.dev>
-In-Reply-To: <4330@nixpkgs.nixlore.dev>
-References: <4330@nixpkgs.nixlore.dev>
+Subject: Re: Get rid of builderDefsPackage
+Date: Tue, 02 Aug 2016 22:43:57 +0000
+Message-ID: <4210.c237071238@nixpkgs.nixlore.dev>
+In-Reply-To: <4210@nixpkgs.nixlore.dev>
+References: <4210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4330
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4210#issuecomment-237071238
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Only `pkgs/applications/networking/instant-messengers/oneteam/default.nix` and tex packages left.
