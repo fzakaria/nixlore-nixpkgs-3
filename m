@@ -1,35 +1,31 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "Chris Martin" <ch.martin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Truecrypt: fix source url
-Date: Tue, 02 Aug 2016 19:18:52 +0000
-Message-ID: <17456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] truecrypt: update source url
+Date: Tue, 02 Aug 2016 19:18:53 +0000
+Message-ID: <17456.patch.9c4b23ba11fe@nixpkgs.nixlore.dev>
+In-Reply-To: <17456@nixpkgs.nixlore.dev>
+References: <17456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17456/commits/9c4b23ba11fe6bc1f965195864fa85a3e3afb984
 X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The current URL for truecrypt is a 404. The first commit updates to a working URL. The file contents are identical.
-
-The second commit just changes the hash from sha1 to sha256. Both hashes are listed at the bottom of https://fossies.org/linux/misc/old/TrueCrypt-7.1a-Source.tar.gz/
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/truecrypt/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17456
-base-commit: 21f17d69f61e8239870bf97edf49e594198076a8
+diff --git a/pkgs/applications/misc/truecrypt/default.nix b/pkgs/applications/misc/truecrypt/default.nix
+index 19fa85b279c6..728bb6d4d633 100644
+--- a/pkgs/applications/misc/truecrypt/default.nix
++++ b/pkgs/applications/misc/truecrypt/default.nix
+@@ -49,7 +49,7 @@ stdenv.mkDerivation {
+   builder = ./builder.sh;
+ 
+   src = fetchurl {
+-    url = http://fossies.org/unix/misc/TrueCrypt-7.1a-Source.tar.gz;
++    url = https://fossies.org/linux/misc/old/TrueCrypt-7.1a-Source.tar.gz;
+     sha1 = "d43e0dbe05c04e316447d87413c4f74c68f5de24";
+   };
+ 
