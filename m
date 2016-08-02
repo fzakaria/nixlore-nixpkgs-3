@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Building mesa 12.0
-Date: Tue, 02 Aug 2016 15:32:11 +0000
-Message-ID: <17442.c236942223@nixpkgs.nixlore.dev>
+Date: Tue, 02 Aug 2016 15:48:23 +0000
+Message-ID: <17442.c236947667@nixpkgs.nixlore.dev>
 In-Reply-To: <17442@nixpkgs.nixlore.dev>
 References: <17442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17442#issuecomment-236942223
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17442#issuecomment-236947667
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! Could you also tell me what other solutions are?
-I noticed some package uses `pythonPath = [ ... ];` 
-I tried adding python and mako in the buildInputs and mako to pythonPath but it doesn't seem to work.
+`pythonPath` is used when creating wrappers for binaries. Since you don't produce any scripts that depend on Python modules that is irrelevant.
+
+The solution I referred to first is to export `PYTHONPATH` in say the `configurePhase`. If `PYTHONPATH` then contains the path to `Mako` then when `python` is invoked, it will find `Mako`.
