@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.4.3 -> 3.6.0
-Date: Tue, 02 Aug 2016 20:50:29 +0000
-Message-ID: <17111.c237039263@nixpkgs.nixlore.dev>
-In-Reply-To: <17111@nixpkgs.nixlore.dev>
-References: <17111@nixpkgs.nixlore.dev>
+Subject: Re: Run nixpkgs-lint in travis
+Date: Tue, 02 Aug 2016 21:12:52 +0000
+Message-ID: <17458.c237045722@nixpkgs.nixlore.dev>
+In-Reply-To: <17458@nixpkgs.nixlore.dev>
+References: <17458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17111#issuecomment-237039263
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17458#issuecomment-237045722
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps 3.6.1 straightaway?
+The ideal would be for the linter to only warn about lines you've touched, but that seems tricky.
+
+Then we can whittle down the overall number of lint errors and also make it hard to add new ones.
