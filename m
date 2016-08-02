@@ -1,30 +1,41 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@speartail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-up: 1.4.0 -> 1.4.1
-Date: Tue, 02 Aug 2016 12:00:00 +0000
-Message-ID: <17449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-up: 1.4.0 -> 1.4.1
+Date: Tue, 02 Aug 2016 12:00:01 +0000
+Message-ID: <17449.patch.9e919254043e@nixpkgs.nixlore.dev>
+In-Reply-To: <17449@nixpkgs.nixlore.dev>
+References: <17449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17449/commits/9e919254043ef52adc6b66a5c484b81a95a8ae13
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We are now fetching from pypi as they include tests - thanks @FRidh 
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17449
-base-commit: 450c866730df749ad928f3e70855ef7231c05a71
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6dd8d613d72a..21617202510e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6527,14 +6527,12 @@ in modules // {
+   };
+ 
+   git-up = buildPythonPackage rec {
+-    version = "1.4.0";
++    version = "1.4.1";
+     name = "git-up-${version}";
+ 
+-    src = pkgs.fetchFromGitHub {
+-      owner = "msiemens";
+-      repo = "PyGitUp";
+-      rev = "v${version}";
+-      sha256 = "1g7sxiqg6vxx2jlgg8pg9fqsk1xgvm80d7mcpw8i3mw7r835q4bi";
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/g/git-up/${name}.zip";
++      sha256 = "1nsdzjnla0926fzfsqnwyzg3f7g253n8lk4wgw8nj2rv0awbdmas";
+     };
+ 
+     buildInputs = with self; [ pkgs.git nose ];
