@@ -1,21 +1,30 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Invalid ELF header
-Date: Wed, 03 Aug 2016 02:51:43 +0000
-Message-ID: <17463.c237119868@nixpkgs.nixlore.dev>
-In-Reply-To: <17463@nixpkgs.nixlore.dev>
-References: <17463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kronometer: init at 2.1.0
+Date: Wed, 03 Aug 2016 02:52:18 +0000
+Message-ID: <17468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17463#issuecomment-237119868
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17468
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This sounds like an issue with 32-bit vs 64-bit incompatibility. Do you know whether you are on x86_64 or i686?
+###### Motivation for this change
 
-Also try running this:
+Refer to #17467 
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-nix-instantiate --eval -E 'builtins.currentSystem'
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17468
+base-commit: 5bf77fafb75d38046cb807545fdfc91c3241536d
