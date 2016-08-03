@@ -1,19 +1,37 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Factorio: 0.13.8 -> 0.13.13, mod support
-Date: Wed, 03 Aug 2016 20:18:05 +0000
-Message-ID: <17479.c237359157@nixpkgs.nixlore.dev>
-In-Reply-To: <17479@nixpkgs.nixlore.dev>
-References: <17479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gitlab: 8.5.12 -> 8.10.3, update module
+Date: Wed, 03 Aug 2016 20:34:41 +0000
+Message-ID: <17489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17479#issuecomment-237359157
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17489
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very cool :) Would be useful to have some documentation on how to use this (otherwise people always need to take a look at the nixpkgs source). Maybe a blog post or an entry to the nixpkgs manual.
+###### Motivation for this change
 
-> Until I work out a way to fetch the mods list using their API, transform it into derivations, and host the derivations as a channel usable by nixos-channel, this feature will only be useful to expert users. 
+Time to get Gitlab working again and update to newest version. :tada: 
 
-👍
+Migrated a medium installation from the old state of 16.03/master at version 8.5.12.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Fixes #14795.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17489
+base-commit: 6e1f80eb9ddf806e40f659e57db061eb2aac7aa8
