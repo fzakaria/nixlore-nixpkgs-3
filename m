@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: urxvtc sometimes stops working
-Date: Sat, 30 Jul 2016 18:08:47 +0000
-Message-ID: <16115.c236380384@nixpkgs.nixlore.dev>
-In-Reply-To: <16115@nixpkgs.nixlore.dev>
-References: <16115@nixpkgs.nixlore.dev>
+Subject: Re: nm-openvpn user
+Date: Wed, 03 Aug 2016 09:30:44 +0000
+Message-ID: <16401.c237189506@nixpkgs.nixlore.dev>
+In-Reply-To: <16401@nixpkgs.nixlore.dev>
+References: <16401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16115#issuecomment-236380384
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16401#issuecomment-237189506
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siddharthist Thanks, fixed now.
+The user hasn't appeared anymore for quite some time so I am closing this.
