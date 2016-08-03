@@ -1,41 +1,56 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Improvements to Hydra module
-Date: Wed, 03 Aug 2016 04:19:07 +0000
-Message-ID: <17469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hydra-module: honor user and group ids
+Date: Wed, 03 Aug 2016 04:19:08 +0000
+Message-ID: <17469.patch.128389b60c80@nixpkgs.nixlore.dev>
+In-Reply-To: <17469@nixpkgs.nixlore.dev>
+References: <17469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17469/commits/128389b60c801aa5cd7f2ca9e2ef28d9a1784f5e
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-## Honor ids
-
-Hydra related users were ignoring `uid` and `gid` defined in `nixos/modules/misc/ids.nix`.
-## buildMachinesFiles
-
-Currently `nix.buildMachines` remotes are listed in "Machine Status" and enabled in "Manage machines" but won't be used because `hydra.buildMachinesFiles` is empty by default.
-
-This adds `/etc/nix/machines` in the default `hydra.buildMachinesFiles` so remotes defined in`nix.buildMachines` are used without explicit configuration.
-
-cc @domenkozar 
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../services/continuous-integration/hydra/default.nix      | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17469
-base-commit: cc9547dcf99f63e1046b25b9273bbc4b3999b341
+diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
+index c8edfaf18537..3eed9ba89821 100644
+--- a/nixos/modules/services/continuous-integration/hydra/default.nix
++++ b/nixos/modules/services/continuous-integration/hydra/default.nix
+@@ -193,7 +193,9 @@ in
+ 
+   config = mkIf cfg.enable {
+ 
+-    users.extraGroups.hydra = { };
++    users.extraGroups.hydra = {
++      gid = config.ids.gids.hydra;
++    };
+ 
+     users.extraUsers.hydra =
+       { description = "Hydra";
+@@ -201,6 +203,7 @@ in
+         createHome = true;
+         home = baseDir;
+         useDefaultShell = true;
++        uid = config.ids.uids.hydra;
+       };
+ 
+     users.extraUsers.hydra-queue-runner =
+@@ -208,12 +211,14 @@ in
+         group = "hydra";
+         useDefaultShell = true;
+         home = "${baseDir}/queue-runner"; # really only to keep SSH happy
++        uid = config.ids.uids.hydra-queue-runner;
+       };
+ 
+     users.extraUsers.hydra-www =
+       { description = "Hydra web server";
+         group = "hydra";
+         useDefaultShell = true;
++        uid = config.ids.uids.hydra-www;
+       };
+ 
+     nix.trustedUsers = [ "hydra-queue-runner" ];
