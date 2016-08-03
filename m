@@ -1,251 +1,252 @@
 From: "Eric Litak" <elitak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] factorio: rudimentary mod support for factorio's nixos module
-Date: Wed, 03 Aug 2016 14:09:05 +0000
-Message-ID: <17479.patch.d33540734ffd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] factorio: sample mods
+Date: Wed, 03 Aug 2016 14:09:06 +0000
+Message-ID: <17479.patch.d76aa6e7e4ee@nixpkgs.nixlore.dev>
 In-Reply-To: <17479@nixpkgs.nixlore.dev>
 References: <17479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17479/commits/d33540734ffd5da87fc01fdc959463b77fc267bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17479/commits/d76aa6e7e4ee48832033495df99fa3584adb8029
 X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/games/factorio.nix | 48 +++++++++++++++++-----
- pkgs/games/factorio/default.nix           | 26 ++++++++++--
- pkgs/games/factorio/utils.nix             | 49 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 4 files changed, 111 insertions(+), 14 deletions(-)
- create mode 100644 pkgs/games/factorio/utils.nix
+ pkgs/games/factorio/mods.nix    | 213 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |   2 +
+ 2 files changed, 215 insertions(+)
+ create mode 100644 pkgs/games/factorio/mods.nix
 
-diff --git a/nixos/modules/services/games/factorio.nix b/nixos/modules/services/games/factorio.nix
-index 90834c5b2605..0369752997a7 100644
---- a/nixos/modules/services/games/factorio.nix
-+++ b/nixos/modules/services/games/factorio.nix
-@@ -4,14 +4,17 @@ with lib;
- 
- let
-   cfg = config.services.factorio;
-+  factorio = pkgs.factorio-headless;
-   name = "Factorio";
-   stateDir = "/var/lib/factorio";
-+  mkSavePath = name: "${stateDir}/saves/${name}.zip";
-   configFile = pkgs.writeText "factorio.conf" ''
-     use-system-read-write-data-directories=true
-     [path]
--    read-data=${pkgs.factorio-headless}/share/factorio/data
-+    read-data=${factorio}/share/factorio/data
-     write-data=${stateDir}
-   '';
-+  modDir = pkgs.factorio-mkModDirDrv cfg.mods;
- in
- {
-   options = {
-@@ -32,7 +35,8 @@ in
-         description = ''
-           The name of the savegame that will be used by the server.
- 
--          When not present in ${stateDir}/saves, it will be generated before starting the service.
-+          When not present in ${stateDir}/saves, a new map with default
-+          settings will be generated before starting the service.
-         '';
-       };
-       # TODO Add more individual settings as nixos-options?
-@@ -51,6 +55,26 @@ in
-           customizations.
-         '';
-       };
-+      mods = mkOption {
-+        type = types.listOf types.package;
-+        default = [];
-+        description = ''
-+          Mods the server should install and activate.
-+
-+          The derivations in this list must "build" the mod by simply copying
-+          the .zip, named correctly, into the output directory. Eventually,
-+          there will be a way to pull in the most up-to-date list of
-+          derivations via nixos-channel. Until then, this is for experts only.
-+        '';
-+      };
-+      autosave-interval = mkOption {
-+        type = types.nullOr types.int;
-+        default = null;
-+        example = 2;
-+        description = ''
-+          The time, in minutes, between autosaves.
-+        '';
-+      };
-     };
-   };
- 
-@@ -74,12 +98,14 @@ in
-       wantedBy      = [ "multi-user.target" ];
-       after         = [ "network.target" ];
- 
--      preStart = ''
--          test -e ${stateDir}/saves/${cfg.saveName}.zip || \
--            ${pkgs.factorio-headless}/bin/factorio         \
--              --config=${cfg.configFile}                   \
--              --create=${stateDir}/saves/${cfg.saveName}.zip
--      '';
-+      preStart = toString [
-+        "test -e ${stateDir}/saves/${cfg.saveName}.zip"
-+        "||"
-+        "${factorio}/bin/factorio"
-+          "--config=${cfg.configFile}"
-+          "--create=${mkSavePath cfg.saveName}"
-+          (optionalString (cfg.mods != []) "--mod-directory=${modDir}")
-+      ];
- 
-       serviceConfig = {
-         User = "factorio";
-@@ -90,10 +116,12 @@ in
-         PrivateTmp = true;
-         UMask = "0007";
-         ExecStart = toString [
--          "${pkgs.factorio-headless}/bin/factorio"
-+          "${factorio}/bin/factorio"
-           "--config=${cfg.configFile}"
-           "--port=${toString cfg.port}"
--          "--start-server=${stateDir}/saves/${cfg.saveName}.zip"
-+          "--start-server=${mkSavePath cfg.saveName}"
-+          (optionalString (cfg.mods != []) "--mod-directory=${modDir}")
-+          (optionalString (cfg.autosave-interval != null) "--autosave-interval ${toString cfg.autosave-interval}")
-         ];
-       };
-     };
-diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
-index ace8dc658f22..bb6cffdb1224 100644
---- a/pkgs/games/factorio/default.nix
-+++ b/pkgs/games/factorio/default.nix
-@@ -1,6 +1,8 @@
- { stdenv, callPackage, fetchurl, makeWrapper
- , alsaLib, libX11, libXcursor, libXinerama, libXrandr, libXi, mesa_noglu
-+, factorio-utils
- , releaseType
-+, mods ? []
- , username ? "" , password ? ""
- }:
- 
-@@ -54,14 +56,16 @@ let
-     fi
-   '';
- 
-+  modDir = factorio-utils.mkModDirDrv mods;
-+
-   base = {
-     name = "factorio-${releaseType}-${version}";
- 
-     src = fetch.${arch.inTar}.${releaseType};
- 
-+    preferLocalBuild = true;
-     dontBuild = true;
- 
--    # TODO detangle headless/normal mode wrapping, libs, etc.  test all urls 32/64/headless/gfx
-     installPhase = ''
-       mkdir -p $out/{bin,share/factorio}
-       cp -a data $out/share/factorio
-@@ -71,8 +75,6 @@ let
-         $out/bin/factorio
-     '';
- 
--    preferLocalBuild = true;
--
-     meta = {
-       description = "A game in which you build and maintain factories";
-       longDescription = ''
-@@ -112,7 +114,23 @@ let
-       wrapProgram $out/bin/factorio                                \
-         --prefix LD_LIBRARY_PATH : /run/opengl-driver/lib:$libPath \
-         --run "$out/share/factorio/update-config.sh"               \
--        --add-flags "-c \$HOME/.factorio/config.cfg"
-+        --add-flags "-c \$HOME/.factorio/config.cfg ${optionalString (mods != []) "--mod-directory=${modDir}"}"
-+
-+        # TODO Currently, every time a mod is changed/added/removed using the
-+        # modlist, a new derivation will take up the entire footprint of the
-+        # client. The only way to avoid this is to remove the mods arg from the
-+        # package function. The modsDir derivation will have to be built
-+        # separately and have the user specify it in the .factorio config or
-+        # right along side it using a symlink into the store I think i will
-+        # just remove mods for the client derivation entirely. this is much
-+        # cleaner and more useful for headless mode.
-+
-+        # TODO: trying to toggle off a mod will result in read-only-fs-error.
-+        # not much we can do about that except warn the user somewhere. In
-+        # fact, no exit will be clean, since this error will happen on close
-+        # regardless. just prints an ugly stacktrace but seems to be otherwise
-+        # harmless, unless maybe the user forgets and tries to use the mod
-+        # manager.
- 
-       install -m0644 <(cat << EOF
-       ${configBaseCfg}
-diff --git a/pkgs/games/factorio/utils.nix b/pkgs/games/factorio/utils.nix
+diff --git a/pkgs/games/factorio/mods.nix b/pkgs/games/factorio/mods.nix
 new file mode 100644
-index 000000000000..563ece6cb9c2
+index 000000000000..501665494ebf
 --- /dev/null
-+++ b/pkgs/games/factorio/utils.nix
-@@ -0,0 +1,49 @@
-+# This file provides a top-level function that will be used by both nixpkgs and nixos
-+# to generate mod directories for use at runtime by factorio.
-+{ stdenv }:
++++ b/pkgs/games/factorio/mods.nix
+@@ -0,0 +1,213 @@
++# This file is here for demo purposes only, populated with a small sampling of
++# mods. It will eventually be replaced by a nixos-channel that will provide
++# derivations for most or all of the mods tracked through the official mod
++# manager site.
++{ stdenv, fetchurl
++, factorio-utils
++, allRecommendedMods ? true
++, allOptionalMods ? false
++}:
 +with stdenv.lib;
-+{
-+  mkModDirDrv = mods: # a list of mod derivations
-+    let
-+      recursiveDeps = modDrv: [modDrv] ++ optionals (modDrv.deps == []) (map recursiveDeps modDrv.deps);
-+      modDrvs = unique (flatten (map recursiveDeps mods));
-+    in
-+    stdenv.mkDerivation {
-+      name = "factorio-mod-directory";
++let
++  modDrv = factorio-utils.modDrv { inherit allRecommendedMods allOptionalMods; };
++in
++rec {
 +
-+      preferLocalBuild = true;
-+      buildCommand = ''
-+        mkdir -p $out
-+        for modDrv in ${toString modDrvs}; do
-+          # NB: there will only ever be a single zip file in each mod derivation's output dir
-+          ln -s $modDrv/*.zip $out
-+        done
-+      '';
++  bobassembly = modDrv {
++    src = fetchurl {
++      urls = [
++        https://f.xor.us/factorio-mods/bobassembly_0.13.0.zip
++      ];
++      sha256 = "0c0m7sb45r37g882x0aq8mc82yhfh9j9h8g018d4s5pf93vzr6d1";
 +    };
++    deps = [ boblibrary ];
++    optionalDeps = [ bobconfig ];
++    recommendedDeps = [ bobplates ];
++  };
 +
-+    modDrv = { allRecommendedMods, allOptionalMods }:
-+      { src
-+      , name ? null
-+      , deps ? []
-+      , optionalDeps ? []
-+      , recommendedDeps ? []
-+      }: stdenv.mkDerivation {
++  bobconfig = modDrv {
++    src = fetchurl {
++      urls = [
++        https://f.xor.us/factorio-mods/bobconfig_0.13.1.zip
++      ];
++      sha256 = "0z4kmggm1slbr3qiy5xahc9nhdffllp21n9nv5gh1zbzv72sb1rp";
++    };
++  };
 +
-+        inherit src;
++  bobelectronics = modDrv {
++    src = fetchurl {
++      urls = [
++        https://f.xor.us/factorio-mods/bobelectronics_0.13.1.zip
++      ];
++      sha256 = "16sn5w33s0ckiwqxx7b2pcsqmhxbxjm2w4h4vd99hwpvdpjyav52";
++    };
++    deps = [ boblibrary ];
++    optionalDeps = [ bobconfig ];
++    recommendedDeps = [ bobplates ];
++  };
 +
-+        # Use the name of the zip, but endstrip ".zip" and possibly the querystring that gets left in by fetchurl
-+        name = replaceStrings ["_"] ["-"] (if name != null then name else removeSuffix ".zip" (head (splitString "?" src.name)));
++  bobenemies = modDrv {
++    src = fetchurl {
++      urls = [
++        https://f.xor.us/factorio-mods/bobenemies_0.13.1.zip
++      ];
++      sha256 = "1wnb5wsvh9aa3i9mj17f36ybbd13qima3iwshw60i6xkzzqfk44d";
++    };
++    optionalDeps = [ bobconfig ];
++  };
 +
-+        deps = deps ++ optionals allOptionalMods optionalDeps
-+                    ++ optionals allRecommendedMods recommendedDeps;
++  bobgreenhouse = modDrv {
++    src = fetchurl {
++      urls = [
++        https://f.xor.us/factorio-mods/bobgreenhouse_0.13.2.zip
++      ];
++      sha256 = "1ql26875dvz2lqln289jg1w6yjzsd0x0pqmd570jffwi5m320rrw";
++    };
++    deps = [ boblibrary ];
++    optionalDeps = [ bobconfig ];
++    recommendedDeps = [ bobplates ];
++  };
 +
-+        preferLocalBuild = true;
-+        buildCommand = ''
-+          mkdir -p $out
-+          srcBase=$(basename $src)
-+          srcBase=''${srcBase#*-}  # strip nix hash
-+          srcBase=''${srcBase%\?*} # strip querystring leftover from fetchurl
-+          cp $src $out/$srcBase
-+        '';
-+      };
++  bobinserters = modDrv {
++    src = fetchurl {
++      urls = [
++        https://f.xor.us/factorio-mods/bobinserters_0.13.3.zip
++      ];
++      sha256 = "0nys9zhaw0v3w2xzrhawr8g2hcxkzdmyqd4s8xm5bnbrgrq86g9z";
++    };
++    deps = [ boblibrary ];
++    optionalDeps = [ bobconfig ];
++    recommendedDeps = [ ];
++  };
++
++  boblibrary = modDrv {
++    src = fetchurl {
++      urls = [
++        https://f.xor.us/factorio-mods/boblibrary_0.13.1.zip
++      ];
++      sha256 = "04fybs626lzxf0p21jl8kakh2mddah7l9m57srk7a87jw5bj1zx8";
++    };
++  };
++
++  boblogistics = modDrv {
++    src = fetchurl {
++      urls = [
++        https://f.xor.us/factorio-mods/boblogistics_0.13.7.zip
++      ];
++      sha256 = "0c91zmyxwsmyv6vm6gp498vb7flqlcyzkbp9s5q1651hpyd378hx";
++    };
++    deps = [ boblibrary ];
++    optionalDeps = [ bobconfig ];
++    recommendedDeps = [ bobplates ];
++  };
++
++  bobmining = modDrv {
++    src = fetchurl {
++      urls = [
++        https://f.xor.us/factorio-mods/bobmining_0.13.1.zip
++      ];
++      sha256 = "1l7k3v4aizihppgi802fr5b8zbnq2h05c2bbsk5hds239qgxy80m";
++    };
++    deps = [ boblibrary ];
++    optionalDeps = [ bobconfig bobores bobplates ];
++  };
++
++  bobmodules = modDrv {
++    src = fetchurl {
++      urls = [
++        https://f.xor.us/factorio-mods/bobmodules_0.13.0.zip
++      ];
++      sha256 = "0ggd2gc4s5sbld7gyncbzdgq8gc00mvxjcfv7i2dchcrdzrlr556";
++    };
++    deps = [ boblibrary ];
++    optionalDeps = [ bobconfig ];
++    recommendedDeps = [ bobplates bobassembly bobelectronics ];
++  };
++
++  bobores = modDrv {
++    src = fetchurl {
++      urls = [
++        https://f.xor.us/factorio-mods/bobores_0.13.1.zip
++      ];
++      sha256 = "1rri70655kj77sdr3zgp56whmcl0gfjmw90jm7lj1jp8l1pdfzb9";
++    };
++    deps = [ boblibrary ];
++    optionalDeps = [ bobconfig ];
++  };
++
++  bobplates = modDrv {
++    src = fetchurl {
++      urls = [
++        https://f.xor.us/factorio-mods/bobplates_0.13.2.zip
++      ];
++      sha256 = "0iczpa26hflj17k84p4n6wz0pwhbbrfk86dgac4bfz28kqg58nj1";
++    };
++    deps = [ boblibrary ];
++    optionalDeps = [ bobconfig bobenemies ];
++    recommendedDeps = [ bobores bobtech ];
++  };
++
++  bobpower = modDrv {
++    src = fetchurl {
++      urls = [
++        https://f.xor.us/factorio-mods/bobpower_0.13.1.zip
++      ];
++      sha256 = "18sblnlvprrm2vzlczlki09yj9lr4y64808zrwmcasf7470skar3";
++    };
++    deps = [ boblibrary ];
++    optionalDeps = [ bobconfig ];
++    recommendedDeps = [ bobplates ];
++  };
++
++  bobrevamp = modDrv {
++    src = fetchurl {
++      urls = [
++        https://f.xor.us/factorio-mods/bobrevamp_0.13.0.zip
++      ];
++      sha256 = "0rkyf61clh8fjg72z9i7r4skvdzgd49ky6s0486xxljhbil4nxb7";
++    };
++    deps = [ boblibrary ];
++  };
++
++  bobtech = modDrv {
++    src = fetchurl {
++      urls = [
++        https://f.xor.us/factorio-mods/bobtech_0.13.0.zip
++      ];
++      sha256 = "0arc9kilxzdpapn3gh5h8269ssgsjxib4ny0qissq2sg95gxlsn0";
++    };
++    deps = [ boblibrary ];
++    optionalDeps = [ bobenemies ];
++  };
++
++  bobtechsave = modDrv {
++    src = fetchurl {
++      urls = [
++        https://f.xor.us/factorio-mods/bobtechsave_0.13.0.zip
++      ];
++      sha256 = "1vlv4sgdfd9ldjm8y79n95ms5k6x2i7khjc422lp9080m03v1hcl";
++    };
++  };
++
++  bobwarfare = modDrv {
++    src = fetchurl {
++      urls = [
++        https://f.xor.us/factorio-mods/bobwarfare_0.13.4.zip
++      ];
++      sha256 = "07wzn16i4r0qjm41wfyl17rrhry2vrph08a0kq8w5iy6qcbqqfd3";
++    };
++    deps = [ boblibrary ];
++    optionalDeps = [ boblibrary bobplates ];
++    recommendedDeps = [ bobtech ];
++  };
++
++  clock = modDrv {
++    src = fetchurl {
++      urls = [
++        https://f.xor.us/factorio-mods/clock_0.13.0.zip
++      ];
++      sha256 = "0nflywbj6p2kz2w9wff78vskzljrzaf32ib56k3z456d9y8mlxfd";
++    };
++  };
++
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ac96ea3448fc..a0611ff66589 100644
+index a0611ff66589..af43d3b3119f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -15594,6 +15594,8 @@ in
  
    factorio-headless = callPackage ../games/factorio { releaseType = "headless"; };
  
-+  factorio-utils = callPackage ../games/factorio/utils.nix { };
++  factorio-mods = callPackage ../games/factorio/mods.nix { };
 +
-   fairymax = callPackage ../games/fairymax {};
+   factorio-utils = callPackage ../games/factorio/utils.nix { };
  
-   fish-fillets-ng = callPackage ../games/fish-fillets-ng {};
+   fairymax = callPackage ../games/fairymax {};
