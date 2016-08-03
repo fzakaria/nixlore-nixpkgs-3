@@ -1,17 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Improvements to Hydra module
-Date: Wed, 03 Aug 2016 07:17:14 +0000
-Message-ID: <17469.c237161547@nixpkgs.nixlore.dev>
-In-Reply-To: <17469@nixpkgs.nixlore.dev>
-References: <17469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gentium: 1.504 -> 5.000
+Date: Wed, 03 Aug 2016 07:23:07 +0000
+Message-ID: <17472.c237162601@nixpkgs.nixlore.dev>
+In-Reply-To: <17472@nixpkgs.nixlore.dev>
+References: <17472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17469#issuecomment-237161547
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17472#issuecomment-237162601
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder why do we have to change the default comparing to upstream Hydra? https://github.com/NixOS/hydra/blob/master/hydra-module.nix#L168
-
-Pinning of uids will be unnecessary once https://github.com/NixOS/nixpkgs/issues/14148 is fixed, but let's do this for now.
+Merged in commit 4ba0912a9298667b7f40e199b9648897b5e7237a. Thanks for your contribution!
