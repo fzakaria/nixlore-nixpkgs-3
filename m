@@ -1,25 +1,44 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Improvements to Hydra module
-Date: Wed, 03 Aug 2016 07:28:31 +0000
-Message-ID: <17469.c237163572@nixpkgs.nixlore.dev>
-In-Reply-To: <17469@nixpkgs.nixlore.dev>
-References: <17469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add django 1 10
+Date: Wed, 03 Aug 2016 07:29:00 +0000
+Message-ID: <17473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17469#issuecomment-237163572
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17473
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose upstream Hydra has the same issue. 
+###### Motivation for this change
 
-```
-NIX_REMOTE_SYSTEMS = concatStringsSep ":" cfg.buildMachinesFiles;
-```
+Django 1.10 is [out](https://www.djangoproject.com/weblog/2016/aug/01/django-110-released/), this PR uses it as default django version.
 
-So if `buildMachinesFiles` is empty, `NIX_REMOTE_SYSTEMS` will be empty too.
+Some packages fail `nox-review wip`, but they were broken before this PR. Those are:
+- python27Packages.natsort
+- python27Packages.searx
+- python35Packages.natsort
+- python27Packages.python-etcd
+- python35Packages.filebrowser_safe
+- python35Packages.mezzanine
+- python35Packages.detox
+- python35Packages.gpsoauth
+- python35Packages.python-etcd
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-On the other hand, Hydra uses `/etc/nix/machines` when `NIX_REMOTE_SYSTEMS` is empty, see  https://github.com/NixOS/hydra/blob/master/src/lib/Hydra/Helper/Nix.pm#L306
+---
 
-So if I understand the code correctly, current default behavior is that Hydra web interface list machines defined in `/etc/nix/machines` but the builder will not use it as `NIX_REMOTE_SYSTEMS` is empty.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17473
+base-commit: 4ba0912a9298667b7f40e199b9648897b5e7237a
