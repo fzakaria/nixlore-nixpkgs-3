@@ -1,31 +1,30 @@
-From: "Mounium" <Mounium@users.noreply.github.com>
+From: "Mounium" <muoniurn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flat-plat: init at 3.20.20160404
-Date: Wed, 03 Aug 2016 09:00:32 +0000
-Message-ID: <17475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] added myself to maintainers.nix
+Date: Wed, 03 Aug 2016 09:00:33 +0000
+Message-ID: <17475.patch.8fcea0822e51@nixpkgs.nixlore.dev>
+In-Reply-To: <17475@nixpkgs.nixlore.dev>
+References: <17475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17475/commits/8fcea0822e51985fbfd8011f3dc588c7c55709ec
 X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17475
-base-commit: 2f791c7444d739b35dd7879dbc7e326ea3c9f17b
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 4fc3dbf06e93..7f6c823d68b9 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -259,6 +259,7 @@
+   moretea = "Maarten Hoogendoorn <maarten@moretea.nl>";
+   mornfall = "Petr Ročkai <me@mornfall.net>";
+   MostAwesomeDude = "Corbin Simpson <cds@corbinsimpson.com>";
++  mounium = "Katona László <muoniurn@gmail.com>";
+   MP2E = "Cray Elliott <MP2E@archlinux.us>";
+   mpscholten = "Marc Scholten <marc@mpscholten.de>";
+   msackman = "Matthew Sackman <matthew@wellquite.org>";
