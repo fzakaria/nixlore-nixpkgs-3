@@ -1,70 +1,82 @@
-From: "Myrl" <Myrl@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: gma500_gfx
-Date: Wed, 03 Aug 2016 23:34:24 +0000
-Message-ID: <14727.c237407593@nixpkgs.nixlore.dev>
+Date: Wed, 03 Aug 2016 23:57:18 +0000
+Message-ID: <14727.c237411451@nixpkgs.nixlore.dev>
 In-Reply-To: <14727@nixpkgs.nixlore.dev>
 References: <14727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14727#issuecomment-237407593
-X-GitHub-Login: Myrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14727#issuecomment-237411451
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah. I thought I was able to post the solution here. It doesn't support all
-PowerVRs OOTB, you need to recompile it.
+Yes, most probably. I’m now waiting for the kernel to recompile on my mom’s Intel™ Atom® running @ 1.6 GHz… Not really that convenient. :smiley:
 
-On Aug 4, 2016 2:30 AM, "Michal Rus" notifications@github.com wrote:
+Compare Debian:
+```
+m@debian% modinfo gma500_fgx
+filename:       /lib/modules/3.16.0-4-amd64/kernel/drivers/gpu/drm/gma500/gma500_gfx.ko
+license:        GPL
+description:    DRM driver for the Intel GMA500, GMA600, GMA3600, GMA3650
+author:         Alan Cox <alan@linux.intel.com> and others
+alias:          pci:v00008086d00000BEFsv*sd*bc*sc*i*
+alias:          pci:v00008086d00000BEEsv*sd*bc*sc*i*
+alias:          pci:v00008086d00000BEDsv*sd*bc*sc*i*
+alias:          pci:v00008086d00000BECsv*sd*bc*sc*i*
+alias:          pci:v00008086d00000BEBsv*sd*bc*sc*i*
+alias:          pci:v00008086d00000BEAsv*sd*bc*sc*i*
+alias:          pci:v00008086d00000BE9sv*sd*bc*sc*i*
+alias:          pci:v00008086d00000BE8sv*sd*bc*sc*i*
+alias:          pci:v00008086d00000BE7sv*sd*bc*sc*i*
+alias:          pci:v00008086d00000BE6sv*sd*bc*sc*i*
+alias:          pci:v00008086d00000BE5sv*sd*bc*sc*i*
+alias:          pci:v00008086d00000BE4sv*sd*bc*sc*i*
+alias:          pci:v00008086d00000BE3sv*sd*bc*sc*i*
+alias:          pci:v00008086d00000BE2sv*sd*bc*sc*i*
+alias:          pci:v00008086d00000BE1sv*sd*bc*sc*i*
+alias:          pci:v00008086d00000BE0sv*sd*bc*sc*i*
+alias:          pci:v00008086d00004108sv*sd*bc*sc*i*
+alias:          pci:v00008086d00004107sv*sd*bc*sc*i*
+alias:          pci:v00008086d00004106sv*sd*bc*sc*i*
+alias:          pci:v00008086d00004105sv*sd*bc*sc*i*
+alias:          pci:v00008086d00004104sv*sd*bc*sc*i*
+alias:          pci:v00008086d00004103sv*sd*bc*sc*i*
+alias:          pci:v00008086d00004102sv*sd*bc*sc*i*
+alias:          pci:v00008086d00004101sv*sd*bc*sc*i*
+alias:          pci:v00008086d00004100sv*sd*bc*sc*i*
+alias:          pci:v00008086d00008109sv*sd*bc*sc*i*
+alias:          pci:v00008086d00008108sv*sd*bc*sc*i*
+depends:        drm,drm_kms_helper,i2c-core,video,i2c-algo-bit
+intree:         Y
+vermagic:       3.16.0-4-amd64 SMP mod_unload modversions
+```
+with NixOS:
+```
+m@nixos% modinfo gma500_fgx
+filename:       /run/booted-system/kernel-modules/lib/modules//4.4.13/kernel/drivers/gpu/drm/gma500/gma500_gfx.ko.xz
+license:        GPL
+description:    DRM driver for the Intel GMA500, GMA600, GMA3600, GMA3650
+author:         Alan Cox <alan@linux.intel.com> and others
+alias:          pci:v00008086d00008109sv*sd*bc*sc*i*
+alias:          pci:v00008086d00008108sv*sd*bc*sc*i*
+depends:        drm,drm_kms_helper,i2c-core,video,i2c-algo-bit
+intree:         Y
+vermagic:       4.4.13 SMP mod_unload modversions
+```
+A _lot_ less aliases.
 
-> Same story here, on NixOS Stable, too.
->
-> gma500_gfx is not loaded on startup. Instead, i915 is. Blacklisting i915
-> and adding gma500_gfx to kernelModules does not help. i915 is still
-> loaded, as is gma500_gfx, but it is not visible in lspci -vv, see:
->
-> lspci -vv on NixOS 16.03:
->
-> 00:02.0 VGA compatible controller: Intel Corporation Atom Processor D2xxx/N2xxx Integrated Graphics Controller (rev 09) (prog-if 00 [VGA controller])
->         Subsystem: ASUSTeK Computer Inc. Device 100b
->         Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
->         Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
->         Latency: 0
->         Interrupt: pin A routed to IRQ 11
->         Region 0: Memory at dfc00000 (32-bit, non-prefetchable) [size=1M]
->         Region 1: I/O ports at f100 [size=8]
->         Expansion ROM at <unassigned> [disabled]
->         Capabilities: [d0] Power Management version 2
->                 Flags: PMEClk- DSI+ D1- D2- AuxCurrent=0mA PME(D0-,D1-,D2-,D3hot-,D3cold-)
->                 Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
->         Capabilities: [b0] Vendor Specific Information: Len=07 <?>
->         Capabilities: [90] MSI: Enable- Count=1/1 Maskable- 64bit-
->                 Address: 00000000  Data: 0000
->
-> The same command on Debian:
->
-> 00:02.0 VGA compatible controller: Intel Corporation Atom Processor D2xxx/N2xxx Integrated Graphics Controller (rev 09) (prog-if 00 [VGA controller])
->         Subsystem: ASUSTeK Computer Inc. Atom Processor D2xxx/N2xxx Integrated Graphics Controller
->         Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
->         Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
->         Latency: 0
->         Interrupt: pin A routed to IRQ 31
->         Region 0: Memory at dfc00000 (32-bit, non-prefetchable) [size=1M]
->         Region 1: I/O ports at f100 [size=8]
->         [virtual] Expansion ROM at 000c0000 [disabled] [size=128K]
->         Capabilities: [d0] Power Management version 2
->                 Flags: PMEClk- DSI+ D1- D2- AuxCurrent=0mA PME(D0-,D1-,D2-,D3hot-,D3cold-)
->                 Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
->         Capabilities: [b0] Vendor Specific Information: Len=07 <?>
->         Capabilities: [90] MSI: Enable+ Count=1/1 Maskable- 64bit-
->                 Address: fee0f00c  Data: 41a2
->         Kernel driver in use: gma500
->         Kernel modules: gma500_gfx
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/14727#issuecomment-237325725,
-> or mute the thread
-> https://github.com/notifications/unsubscribe-auth/AJMI5wNjE9tnngSB6DNxyR36jdnGSzKSks5qcN1mgaJpZM4IId1r
-> .
+In kernel config, the Debian above has:
+```
+CONFIG_DRM_GMA500=m
+CONFIG_DRM_GMA600=y
+CONFIG_DRM_GMA3600=y
+```
+… while we have:
+```
+CONFIG_DRM_GMA500=m
+# CONFIG_DRM_GMA600 is not set
+# CONFIG_DRM_GMA3600 is not set
+```
+I changed this, and am currently waiting. And waiting… And waiting… :smile_cat:
