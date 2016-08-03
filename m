@@ -1,31 +1,17 @@
-From: "Eric Sagnes" <eric.sagnes@gmail.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hydra-module: add default to buildMachinesFiles
-Date: Wed, 03 Aug 2016 04:19:09 +0000
-Message-ID: <17469.patch.338c425e081e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Improvements to Hydra module
+Date: Wed, 03 Aug 2016 05:16:53 +0000
+Message-ID: <17469.c237141783@nixpkgs.nixlore.dev>
 In-Reply-To: <17469@nixpkgs.nixlore.dev>
 References: <17469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17469/commits/338c425e081ef078749c5a68fa880347ac0bade6
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17469#issuecomment-237141783
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/continuous-integration/hydra/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Ah, so that's why our hydra was building only locally with the hydra module from nixpkgs. :frowning:
 
-diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
-index 3eed9ba89821..b1b3404add09 100644
---- a/nixos/modules/services/continuous-integration/hydra/default.nix
-+++ b/nixos/modules/services/continuous-integration/hydra/default.nix
-@@ -166,7 +166,7 @@ in
- 
-       buildMachinesFiles = mkOption {
-         type = types.listOf types.path;
--        default = [];
-+        default = [ "/etc/nix/machines" ];
-         example = [ "/etc/nix/machines" "/var/lib/hydra/provisioner/machines" ];
-         description = "List of files containing build machines.";
-       };
+Thanks a lot! Let's wait for some more feedback but big :+1: from me.
