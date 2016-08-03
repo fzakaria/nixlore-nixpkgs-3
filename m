@@ -1,17 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium won't start under a grsecurity kernel
-Date: Wed, 03 Aug 2016 16:23:33 +0000
-Message-ID: <17460.c237288385@nixpkgs.nixlore.dev>
-In-Reply-To: <17460@nixpkgs.nixlore.dev>
-References: <17460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] motif: Add support for darwin
+Date: Wed, 03 Aug 2016 16:31:44 +0000
+Message-ID: <17410.merged.1470241904@nixpkgs.nixlore.dev>
+In-Reply-To: <17410@nixpkgs.nixlore.dev>
+References: <17410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17460#issuecomment-237288385
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17410
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> IMPORTANT NOTE: The Linux SUID sandbox is almost but not completely removed. See https://bugs.chromium.org/p/chromium/issues/detail?id=598454 This page is mostly out-of-date.
-
-So, safe to remove globally from `nixpkgs` ?
+Merged into master as 70bf9314989b7714672f861b010bbfc824584ee7.
