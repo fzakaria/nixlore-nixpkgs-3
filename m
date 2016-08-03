@@ -1,15 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager[496]: <error> [1450947554.023776] [nm-modem.c:532] ppp_stage3_ip_config_start(): (ttyUSB2): error starting PPP: (1) Could not find "pppd" binary
-Date: Tue, 26 Jul 2016 20:44:14 +0000
-Message-ID: <11922.c235399286@nixpkgs.nixlore.dev>
-In-Reply-To: <11922@nixpkgs.nixlore.dev>
-References: <11922@nixpkgs.nixlore.dev>
+Subject: Re: gitlab doesn't work on non-NixOS host systems
+Date: Wed, 03 Aug 2016 20:31:29 +0000
+Message-ID: <11592.c237363274@nixpkgs.nixlore.dev>
+In-Reply-To: <11592@nixpkgs.nixlore.dev>
+References: <11592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11922#issuecomment-235399286
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11592#issuecomment-237363274
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) does this still happen?
+I don't think anyone has the time to fix Rails and Gitlab so that it works on every system with a non-writable Rails root directory. Either way some conventions would have to be defined and a lot of code from the NixOS module would somehow have to be converted to a package or environment - I don't think this is worth the hassle. Closing again.
