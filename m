@@ -1,15 +1,28 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "cmfwyp" <cmfwyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: 7.2p2 -> 7.3p1
-Date: Wed, 03 Aug 2016 23:33:17 +0000
-Message-ID: <17493.c237407418@nixpkgs.nixlore.dev>
-In-Reply-To: <17493@nixpkgs.nixlore.dev>
-References: <17493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos: set default for boot.tmpOnTmpfs to true
+Date: Wed, 03 Aug 2016 23:49:53 +0000
+Message-ID: <17494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17493#issuecomment-237407418
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17494
+X-GitHub-Login: cmfwyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aneeshusa, thanks for your PR! By analyzing the annotation information on this pull request, we identified @edolstra, @wkennington and @peti to be potential reviewers
+###### Motivation for this change
+
+Mounting /tmp as a tmpfs keeps /tmp clean on boot and diminishes disk usage, which in turn can save power and increase lifetime of SSD devices. It is the default behavior on Fedora, Arch Linux, and Ubuntu.
+###### Things done
+- [x] Tested on NixOS with the nixos-unstable channel.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+This currently uses the tmp.mount systemd unit, which has issues #14777 and #10670. It is perhaps preferable to wait for #14778 to be merged so that these issues are solved.
+
+Since this is an incompatible change, I added an item to the release notes for 16.09.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17494
+base-commit: 45c463d6f47c79d3ab2e67d005aae0a6e3634b3d
