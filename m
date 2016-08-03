@@ -1,15 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "cmfwyp" <cmfwyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: use --disable-setuid-sandbox by default
-Date: Wed, 03 Aug 2016 18:12:34 +0000
-Message-ID: <17485.c237321318@nixpkgs.nixlore.dev>
-In-Reply-To: <17485@nixpkgs.nixlore.dev>
-References: <17485@nixpkgs.nixlore.dev>
+Subject: Re: Run nixpkgs-lint in travis
+Date: Wed, 03 Aug 2016 18:38:27 +0000
+Message-ID: <17458.c237329779@nixpkgs.nixlore.dev>
+In-Reply-To: <17458@nixpkgs.nixlore.dev>
+References: <17458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17485#issuecomment-237321318
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17458#issuecomment-237329779
+X-GitHub-Login: cmfwyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The sandbox binary still was required even for namespace sandboxes, but I don't know if that's still the case. So if that's the case it would make sense to not even compile it in anymore.
+A simple solution is to check only the files modified. The list of files modified can be found with `git diff --numstat HEAD~1`. This means [nixpkgs-lint](https://github.com/NixOS/nixpkgs/blob/master/maintainers/scripts/nixpkgs-lint.pl) needs to accept an argument for a file to only check that file instead of checking all of Nixpkgs.
+
+Also, this might be a duplicate of #11265.
