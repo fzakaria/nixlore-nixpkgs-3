@@ -1,82 +1,21 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "cmfwyp" <cmfwyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gma500_gfx
-Date: Wed, 03 Aug 2016 23:57:18 +0000
-Message-ID: <14727.c237411451@nixpkgs.nixlore.dev>
-In-Reply-To: <14727@nixpkgs.nixlore.dev>
-References: <14727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stage2 - replace tmp.mount with tmpfs handling on bootup/activation
+Date: Thu, 04 Aug 2016 04:44:54 +0000
+Message-ID: <14778.c237451392@nixpkgs.nixlore.dev>
+In-Reply-To: <14778@nixpkgs.nixlore.dev>
+References: <14778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14727#issuecomment-237411451
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14778#issuecomment-237451392
+X-GitHub-Login: cmfwyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, most probably. I’m now waiting for the kernel to recompile on my mom’s Intel™ Atom® running @ 1.6 GHz… Not really that convenient. :smiley:
+@sheenobu
 
-Compare Debian:
-```
-m@debian% modinfo gma500_fgx
-filename:       /lib/modules/3.16.0-4-amd64/kernel/drivers/gpu/drm/gma500/gma500_gfx.ko
-license:        GPL
-description:    DRM driver for the Intel GMA500, GMA600, GMA3600, GMA3650
-author:         Alan Cox <alan@linux.intel.com> and others
-alias:          pci:v00008086d00000BEFsv*sd*bc*sc*i*
-alias:          pci:v00008086d00000BEEsv*sd*bc*sc*i*
-alias:          pci:v00008086d00000BEDsv*sd*bc*sc*i*
-alias:          pci:v00008086d00000BECsv*sd*bc*sc*i*
-alias:          pci:v00008086d00000BEBsv*sd*bc*sc*i*
-alias:          pci:v00008086d00000BEAsv*sd*bc*sc*i*
-alias:          pci:v00008086d00000BE9sv*sd*bc*sc*i*
-alias:          pci:v00008086d00000BE8sv*sd*bc*sc*i*
-alias:          pci:v00008086d00000BE7sv*sd*bc*sc*i*
-alias:          pci:v00008086d00000BE6sv*sd*bc*sc*i*
-alias:          pci:v00008086d00000BE5sv*sd*bc*sc*i*
-alias:          pci:v00008086d00000BE4sv*sd*bc*sc*i*
-alias:          pci:v00008086d00000BE3sv*sd*bc*sc*i*
-alias:          pci:v00008086d00000BE2sv*sd*bc*sc*i*
-alias:          pci:v00008086d00000BE1sv*sd*bc*sc*i*
-alias:          pci:v00008086d00000BE0sv*sd*bc*sc*i*
-alias:          pci:v00008086d00004108sv*sd*bc*sc*i*
-alias:          pci:v00008086d00004107sv*sd*bc*sc*i*
-alias:          pci:v00008086d00004106sv*sd*bc*sc*i*
-alias:          pci:v00008086d00004105sv*sd*bc*sc*i*
-alias:          pci:v00008086d00004104sv*sd*bc*sc*i*
-alias:          pci:v00008086d00004103sv*sd*bc*sc*i*
-alias:          pci:v00008086d00004102sv*sd*bc*sc*i*
-alias:          pci:v00008086d00004101sv*sd*bc*sc*i*
-alias:          pci:v00008086d00004100sv*sd*bc*sc*i*
-alias:          pci:v00008086d00008109sv*sd*bc*sc*i*
-alias:          pci:v00008086d00008108sv*sd*bc*sc*i*
-depends:        drm,drm_kms_helper,i2c-core,video,i2c-algo-bit
-intree:         Y
-vermagic:       3.16.0-4-amd64 SMP mod_unload modversions
-```
-with NixOS:
-```
-m@nixos% modinfo gma500_fgx
-filename:       /run/booted-system/kernel-modules/lib/modules//4.4.13/kernel/drivers/gpu/drm/gma500/gma500_gfx.ko.xz
-license:        GPL
-description:    DRM driver for the Intel GMA500, GMA600, GMA3600, GMA3650
-author:         Alan Cox <alan@linux.intel.com> and others
-alias:          pci:v00008086d00008109sv*sd*bc*sc*i*
-alias:          pci:v00008086d00008108sv*sd*bc*sc*i*
-depends:        drm,drm_kms_helper,i2c-core,video,i2c-algo-bit
-intree:         Y
-vermagic:       4.4.13 SMP mod_unload modversions
-```
-A _lot_ less aliases.
+> Still on the fence as fileSystem changes are applied during switch-to-configuration (correct me if I'm wrong, please) where /tmp is a place we don't want that to happen.
 
-In kernel config, the Debian above has:
-```
-CONFIG_DRM_GMA500=m
-CONFIG_DRM_GMA600=y
-CONFIG_DRM_GMA3600=y
-```
-… while we have:
-```
-CONFIG_DRM_GMA500=m
-# CONFIG_DRM_GMA600 is not set
-# CONFIG_DRM_GMA3600 is not set
-```
-I changed this, and am currently waiting. And waiting… And waiting… :smile_cat:
+Applying the configuration directly is what `nixos-rebuild switch` is supposed to do, though. The `nixos-rebuild boot` command can be used to set it up now but only activate the configuration on next boot. I think that if configuration changes can break the system, the system administrator should simply not use `nixos-rebuild switch` and should instead set the configuration to be activated on next boot. One rationale for this is that there are already plenty of ways to break things on a running system with `nixos-rebuild switch`.
+
+Removing tmp.mount from basic.target isn't an elegant solution, but it's still more elegant than duplicating the options specifically for tmp, and without removing tmp.mount from basic.target I would still prefer the fileSystems approach, which will work just fine as long as `nixos-rebuild boot` is used instead of `nixos-rebuild switch`.
