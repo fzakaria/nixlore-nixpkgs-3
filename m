@@ -1,36 +1,32 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "Michal Rus" <m@michalrus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Enable DRM_GMA600 and DRM_GMA3600 support in gma500_gfx kernel module
-Date: Thu, 04 Aug 2016 22:39:48 +0000
-Message-ID: <17519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Enable DRM_GMA600 and DRM_GMA3600 support in gma500_gfx kernel module
+Date: Thu, 04 Aug 2016 22:39:49 +0000
+Message-ID: <17519.patch.f9d58d66ba84@nixpkgs.nixlore.dev>
+In-Reply-To: <17519@nixpkgs.nixlore.dev>
+References: <17519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17519/commits/f9d58d66ba8494241584e018d3448b1dfb91f0f5
 X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Resolves #14727.
-
-Currently, our kernels are built with `gma500_gfx` module, but it doesn’t support the newer GMA600 and GMA3600 VGA controllers.
-
-On the other hand, these controllers are used in slow netbooks, so recompilation on those is not really… pleasant (12+ hours).
-
-Both Debian and ArchLinux set these options to `y`.
-
-Also: I’ve found mentions of these options already in 3.5, so, probably, no version guard is necessary.
-###### Things done
-- [x] Tested using sandboxing
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X — n/a
-  - [ ] Linux — ?
-- [ ] Tested compilation of all pkgs that depend on this change
-- [x] Tested execution of all binary files — not really all, but the recompiled kernel works on my mother’s netbook — including the GPU
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md). — I’m not sure how to go about kernel config?
-
+Resolves #14727
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/17519
-base-commit: 792f96fbc7d792157d14f34694774270420f6265
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 37e3859cd059..d68fdf667840 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -165,6 +165,8 @@ with stdenv.lib;
+   # Allow specifying custom EDID on the kernel command line
+   DRM_LOAD_EDID_FIRMWARE y
+   VGA_SWITCHEROO y # Hybrid graphics support
++  DRM_GMA600 y
++  DRM_GMA3600 y
+ 
+   # Sound.
+   SND_DYNAMIC_MINORS y
