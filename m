@@ -1,17 +1,25 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "jasom" <jasom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Factorio: 0.13.8 -> 0.13.13, mod support
-Date: Thu, 04 Aug 2016 17:53:34 +0000
-Message-ID: <17479.c237631004@nixpkgs.nixlore.dev>
-In-Reply-To: <17479@nixpkgs.nixlore.dev>
-References: <17479@nixpkgs.nixlore.dev>
+Subject: Re: chromium won't start under a grsecurity kernel
+Date: Thu, 04 Aug 2016 18:09:13 +0000
+Message-ID: <17460.c237635551@nixpkgs.nixlore.dev>
+In-Reply-To: <17460@nixpkgs.nixlore.dev>
+References: <17460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17479#issuecomment-237631004
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17460#issuecomment-237635551
+X-GitHub-Login: jasom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the example code :) Always good to have some examples.
+So to summarize this so far:
 
-Very excited about the factorio-mods channel. Good job so far 👍
+1) Without grsecurity Chromium is happy using user-namespaces sandbox
+
+2) With grsecurity, since user-namespaces doesn't work, it tries to fall back on the setuid sandbox
+
+3) The setuid sandbox is not installed as setuid bit set in nix, so it fails
+
+4) passing -disable-setuid-sandbox causes it to not try to start the setuid sandbox
+
+Is it possible to install the setuid sandbox still?  I think they keep it around in the chromium codebase for CrOS, but it might be hard to get it in a vanilla linux build
