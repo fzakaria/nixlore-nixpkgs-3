@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "Mounium" <Mounium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] varnish: fix localstatedir for varnish* tools
-Date: Thu, 04 Aug 2016 12:15:52 +0000
-Message-ID: <17508.c237535719@nixpkgs.nixlore.dev>
-In-Reply-To: <17508@nixpkgs.nixlore.dev>
-References: <17508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flat-plat: Made the theme actually discoverable
+Date: Thu, 04 Aug 2016 12:30:07 +0000
+Message-ID: <17505.c237538590@nixpkgs.nixlore.dev>
+In-Reply-To: <17505@nixpkgs.nixlore.dev>
+References: <17505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17508#issuecomment-237535719
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17505#issuecomment-237538590
+X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have access to a MacOS X machine, could please someone test compilation there.
+@joachifm Is it okay now?
