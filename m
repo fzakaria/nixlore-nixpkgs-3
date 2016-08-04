@@ -1,17 +1,19 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium won't start under a grsecurity kernel
-Date: Thu, 04 Aug 2016 16:07:12 +0000
-Message-ID: <17460.c237601155@nixpkgs.nixlore.dev>
-In-Reply-To: <17460@nixpkgs.nixlore.dev>
-References: <17460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elm: Constrain aeson-pretty to <0.8
+Date: Thu, 04 Aug 2016 16:08:23 +0000
+Message-ID: <17511.c237601531@nixpkgs.nixlore.dev>
+In-Reply-To: <17511@nixpkgs.nixlore.dev>
+References: <17511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17460#issuecomment-237601155
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17511#issuecomment-237601531
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the SUID sandbox is useless but a side effect of having it is that Chrome can use grsecurity features that it otherwise can't? 
+looks like a problem with "fsnotify" on darwin. anyway ... it is an improvement over current status. 
 
-But how is it than one is adequately sandboxed _without_ grsecurity? Does it get in the way?
+@bradediger if you have any knowledge of how to fix "fsnotify" for darwin that would be a nice next step to get elm working on different platforms
+
+maybe @peti will have some idea how to fix this.
