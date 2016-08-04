@@ -1,22 +1,31 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't Boot LiveCD ISO from USB
-Date: Thu, 04 Aug 2016 21:57:46 +0000
-Message-ID: <17496.c237696202@nixpkgs.nixlore.dev>
-In-Reply-To: <17496@nixpkgs.nixlore.dev>
-References: <17496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtksourceviewmm: init at 3.18.0
+Date: Thu, 04 Aug 2016 22:03:16 +0000
+Message-ID: <17518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17496#issuecomment-237696202
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17518
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you see device nodes for the hdd in /dev?
-what does `cat /proc/cmdline` show?
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`/dev/sdc1: DOS/MBR boot sector, code offset 0x58+2, OEM-ID "SYSLINUX", sectors/cluster 32, Media descriptor 0xf8, sectors/track 32, heads 255, hidden sectors 2, sectors 62844670 (volumes > 32 MB) , FAT (32 bit), sectors/FAT 15336, serial number 0xf5ca18e8, label: "NIXOS_ISO  "`
+---
 
-is that 2 extra spaces in your label?, why is it fat?
-
-the ISO file already has an MBR on it and can just boot if you dd it to a usb stick
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17518
+base-commit: 5e3eb476f5c3243e1a6f136cf10a0c2b13a88f38
