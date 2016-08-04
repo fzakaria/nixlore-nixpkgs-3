@@ -1,21 +1,28 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium won't start under a grsecurity kernel
-Date: Thu, 04 Aug 2016 10:32:48 +0000
-Message-ID: <17460.c237516274@nixpkgs.nixlore.dev>
-In-Reply-To: <17460@nixpkgs.nixlore.dev>
-References: <17460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tint2: 0.12.11 -> 0.12.12
+Date: Thu, 04 Aug 2016 10:33:48 +0000
+Message-ID: <17506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17460#issuecomment-237516274
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17506
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oddly, turning on `security.grsecurity.enable` makes Chromium report that it's not adequately sandbox.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-![image](https://cloud.githubusercontent.com/assets/3359345/17398860/d9818f7e-5a36-11e6-9f51-77e0a0952853.png)
-
-If `security.grsecurity.enable = false`, then Chromium is happy even with #17485.
-
-@jasom / @joachifm / @aszlig, any idea whether this is a red herring?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17506
+base-commit: ea9d390c1af028dcb8dfc630095ae7caafeba135
