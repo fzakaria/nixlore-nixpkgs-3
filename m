@@ -1,17 +1,23 @@
-From: "mfine" <mfine@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't Boot LiveCD ISO from USB
-Date: Thu, 04 Aug 2016 18:50:15 +0000
-Message-ID: <17496.c237647555@nixpkgs.nixlore.dev>
-In-Reply-To: <17496@nixpkgs.nixlore.dev>
-References: <17496@nixpkgs.nixlore.dev>
+Subject: Re: chromium won't start under a grsecurity kernel
+Date: Thu, 04 Aug 2016 18:52:36 +0000
+Message-ID: <17460.c237648237@nixpkgs.nixlore.dev>
+In-Reply-To: <17460@nixpkgs.nixlore.dev>
+References: <17460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17496#issuecomment-237647555
-X-GitHub-Login: mfine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17460#issuecomment-237648237
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar don't think it's booting with UEFI - I'm trying to switch over to UEFI in my bios but having difficulties.
+http://pastebin.com/azn0G2NU
 
-@jokogr the ISO is looking ok - I was able to boot off it on a third, different system.
+chrome-sandbox tries to close fd#7, chrome appears to leak it to all of its children
+and it doesnt search $PATH for it, so http://pastebin.com/x4JZ819r doesnt fix things
+
+one solution would be to modify the nix package to
+- move chrome-sandbox to a second output
+- symlink the old chrome-sandbox location to /var/setuid-wrappers/chrome-sandbox
+- install the setuid wrapper via nixos, even if chromium isnt installed (its only 23kb and is now its own output)
