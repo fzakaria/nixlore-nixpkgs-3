@@ -1,35 +1,39 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim: remove unused glib dependency
-Date: Thu, 04 Aug 2016 04:05:30 +0000
-Message-ID: <17499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim: remove unused glib dependency
+Date: Thu, 04 Aug 2016 04:05:31 +0000
+Message-ID: <17499.patch.98057e4ceffd@nixpkgs.nixlore.dev>
+In-Reply-To: <17499@nixpkgs.nixlore.dev>
+References: <17499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17499/commits/98057e4ceffdb5cbeb009c85c7ee696001bb2a89
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 As far as I can tell, neovim has never required glib to build.
 The neovim libtermkey does include a demo-glib.c example, but that is
 optional.
-
-@nckx You added this dependency in https://github.com/NixOS/nixpkgs/commit/af15a201e1884f00f064e4eacf18f1b99b8aa04c, do you remember why?
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/17499
-base-commit: 6e1f80eb9ddf806e40f659e57db061eb2aac7aa8
+ pkgs/applications/editors/neovim/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index 15bd695aafc8..a01dd7a8d846 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cmake, gettext, glib, libmsgpack, libtermkey
++{ stdenv, fetchFromGitHub, cmake, gettext, libmsgpack, libtermkey
+ , libtool, libuv, luajit, luaPackages, man, ncurses, perl, pkgconfig
+ , unibilium, makeWrapper, vimUtils, xsel
+ 
+@@ -72,7 +72,6 @@ let
+     enableParallelBuilding = true;
+ 
+     buildInputs = [
+-      glib
+       libtermkey
+       libuv
+       libmsgpack
