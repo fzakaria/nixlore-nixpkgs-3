@@ -1,19 +1,17 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling persistent user instance systemd
-Date: Wed, 03 Aug 2016 20:41:23 +0000
-Message-ID: <3702.c237366270@nixpkgs.nixlore.dev>
-In-Reply-To: <3702@nixpkgs.nixlore.dev>
-References: <3702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Install runtime executables for k3b.
+Date: Thu, 04 Aug 2016 02:44:59 +0000
+Message-ID: <3729.c237437503@nixpkgs.nixlore.dev>
+In-Reply-To: <3729@nixpkgs.nixlore.dev>
+References: <3729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3702#issuecomment-237366270
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3729#issuecomment-237437503
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I understand it, systemd requires services tout declare somehow their intent to linger after user sessions. The current fix is not a solution. It is required to give some time to upstream packages (like gnu screen where the discussion is tough) to adapt to systemd. Afterwards, we will probably return to systemd default.
+I couldn't find any documentation about this anywhere else, so I'm putting in here in case it helps others.  If you get errors from k3b that cdrecord doesn't have the right permissions, the fix is to add `cdrtools` to your `environment.systemPackages`, then set `security.setuidPrograms = [ "cdrecord" ]`.  Finally, in the k3b settings dialog, under programs, select the `/var/setuid-wrappers/cdrecord` option under "cdrecord" and click "Set Default".
 
-For override, see comment in https://github.com/NixOS/nixpkgs/commit/93c160fabc0e3b5fb3d997c840ef86a68f4bce00#commitcomment-18503557
-
-That being said, my personal opinion is that user processes should terminate nicely when the user logs out. It feels like systemd trying to fix the task of the login manager here.
+Is there any way to make the `k3b` package spit this info out on stdout when it's installed?
