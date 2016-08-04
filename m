@@ -1,15 +1,15 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Haskell generic-builder: clean before configuring.
-Date: Thu, 04 Aug 2016 13:22:38 +0000
-Message-ID: <17439.closed.1470316958@nixpkgs.nixlore.dev>
-In-Reply-To: <17439@nixpkgs.nixlore.dev>
-References: <17439@nixpkgs.nixlore.dev>
+Subject: Re: chromium won't start under a grsecurity kernel
+Date: Thu, 04 Aug 2016 13:24:23 +0000
+Message-ID: <17460.c237551411@nixpkgs.nixlore.dev>
+In-Reply-To: <17460@nixpkgs.nixlore.dev>
+References: <17460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17439
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17460#issuecomment-237551411
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@obadz perhaps check the system log to see if chromium is making calls that are getting rejected by grsecurity? That could help diagnose what to enable/disable to make it happy again.
