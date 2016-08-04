@@ -1,15 +1,19 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "bradediger" <bradediger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install: add options --closure, --dont-copy-channel and --dont-set-root-password
-Date: Thu, 04 Aug 2016 15:23:36 +0000
-Message-ID: <17236.closed.1470324216@nixpkgs.nixlore.dev>
-In-Reply-To: <17236@nixpkgs.nixlore.dev>
-References: <17236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elm: Constrain aeson-pretty to <0.8
+Date: Thu, 04 Aug 2016 15:32:28 +0000
+Message-ID: <17511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17236
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17511
+X-GitHub-Login: bradediger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixes compilation error in elm 0.17.1 by locking `aeson-pretty` to <0.8. This is [fixed upstream](https://github.com/elm-lang/elm-compiler/commit/eae9303fbed6ec929478315035fbe2e354e865e5) but they have not issued a new release yet.
+
+Fixes #17424.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17511
+base-commit: 037d9c6cab17a5dc28ed01c6b96c74e55cee57bc
