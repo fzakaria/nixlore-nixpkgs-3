@@ -1,15 +1,17 @@
-From: "Mounium" <Mounium@users.noreply.github.com>
+From: "ocamlpro-Hufschmitt" <ocamlpro-Hufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flat-plat: Made the theme actually discoverable
-Date: Thu, 04 Aug 2016 12:30:07 +0000
-Message-ID: <17505.c237538590@nixpkgs.nixlore.dev>
-In-Reply-To: <17505@nixpkgs.nixlore.dev>
-References: <17505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ocamlPackages : update some packages
+Date: Thu, 04 Aug 2016 12:46:16 +0000
+Message-ID: <17147.c237542030@nixpkgs.nixlore.dev>
+In-Reply-To: <17147@nixpkgs.nixlore.dev>
+References: <17147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17505#issuecomment-237538590
-X-GitHub-Login: Mounium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17147#issuecomment-237542030
+X-GitHub-Login: ocamlpro-Hufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm Is it okay now?
+I rebased onto master to fix a conflict.
+
+Is this PR ok to be merged ?
