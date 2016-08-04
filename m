@@ -1,34 +1,16 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "Christian Kauhaus" <kc@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] varnish: fix localstatedir for varnish* tools
-Date: Thu, 04 Aug 2016 12:11:40 +0000
-Message-ID: <17508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] varnish: fix localstatedir for varnish* tools
+Date: Thu, 04 Aug 2016 12:11:41 +0000
+Message-ID: <17508.patch.bb2268a11762@nixpkgs.nixlore.dev>
+In-Reply-To: <17508@nixpkgs.nixlore.dev>
+References: <17508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17508/commits/bb2268a11762a0530930d2aa430319250484e0f2
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-Fix the problem stated in #7495 - varnish\* tools are not able to access a running varnish server in the default configuration. Although it is possible to specify the path to the statedir on the command line on each invocation, users expect that tools just work when sticking to the defaults.
-
-Updated both package and options defaults so that they match.
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [X] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
 
 The varnish tools (varnishstat, varnishlog, ...) tried to load the VSM
 file from a spurious var directory in the Nix store. Fix the default so
@@ -43,7 +25,44 @@ Notes:
   on startup anyway.
 
 Fixes #7495
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/17508
-base-commit: ea9d390c1af028dcb8dfc630095ae7caafeba135
+ nixos/modules/services/web-servers/varnish/default.nix | 5 ++++-
+ pkgs/servers/varnish/default.nix                       | 2 ++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-servers/varnish/default.nix b/nixos/modules/services/web-servers/varnish/default.nix
+index 364f6c68faca..61df43ec2352 100644
+--- a/nixos/modules/services/web-servers/varnish/default.nix
++++ b/nixos/modules/services/web-servers/varnish/default.nix
+@@ -28,7 +28,7 @@ with lib;
+       };
+ 
+       stateDir = mkOption {
+-        default = "/var/spool/varnish";
++        default = "/var/spool/varnish/${config.networking.hostName}";
+         description = "
+           Directory holding all state for Varnish to run.
+         ";
+@@ -46,6 +46,9 @@ with lib;
+         mkdir -p ${cfg.stateDir}
+         chown -R varnish:varnish ${cfg.stateDir}
+       '';
++      postStop = ''
++        rm -rf ${cfg.stateDir}
++      '';
+       path = [ pkgs.gcc ];
+       serviceConfig.ExecStart = "${pkgs.varnish}/sbin/varnishd -a ${cfg.http_address} -f ${pkgs.writeText "default.vcl" cfg.config} -n ${cfg.stateDir} -u varnish";
+       serviceConfig.Type = "forking";
+diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
+index 358afb3dfb36..fb3331768014 100644
+--- a/pkgs/servers/varnish/default.nix
++++ b/pkgs/servers/varnish/default.nix
+@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [ pcre libxslt groff ncurses pkgconfig readline python
+     pythonPackages.docutils];
+ 
++  buildFlags = "localstatedir=/var/spool";
++
+   meta = {
+     description = "Web application accelerator also known as a caching HTTP reverse proxy";
+     homepage = "https://www.varnish-cache.org";
