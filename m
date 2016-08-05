@@ -1,15 +1,31 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 5.0.20 -> 5.1.2 (and guest additions)
-Date: Fri, 05 Aug 2016 15:26:50 +0000
-Message-ID: <17502.c237881045@nixpkgs.nixlore.dev>
-In-Reply-To: <17502@nixpkgs.nixlore.dev>
-References: <17502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wraith: 1.4.6 -> 1.4.7, fixes build
+Date: Fri, 05 Aug 2016 16:06:39 +0000
+Message-ID: <17541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17502#issuecomment-237881045
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17541
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to hold off on this for a bit because our current Vagrant version (1.8.4) doesn't support Virtualbox 5.1.x. Vagrant 1.8.5 is out, but has [a serious bug](https://github.com/mitchellh/vagrant/issues/7610) that has been fixed in master and is slated for the next release (1.8.6), which I'd like to wait for.
+###### Motivation for this change
+- update to latest release
+- patch ./configure script for openssl multiple-outputs
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17541
+base-commit: 632f9060f1257f3cb45df2a64709cd48efa4238c
