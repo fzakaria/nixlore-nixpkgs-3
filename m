@@ -1,12 +1,12 @@
 From: "Jean-Luc Jox" <jeanluc.jox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] Paragraph reflow for email
-Date: Fri, 05 Aug 2016 05:16:21 +0000
-Message-ID: <17522.patch.e257c8ac419d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] par: init at 1.5.2
+Date: Fri, 05 Aug 2016 05:16:22 +0000
+Message-ID: <17522.patch.9fc4b65759f0@nixpkgs.nixlore.dev>
 In-Reply-To: <17522@nixpkgs.nixlore.dev>
 References: <17522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17522/commits/e257c8ac419ddc3007ceedf682b7b03ae756d378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17522/commits/9fc4b65759f05e0d1e2fc09609a96e2a64ab16df
 X-GitHub-Login: jljox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
