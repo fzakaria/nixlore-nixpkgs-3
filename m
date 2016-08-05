@@ -1,17 +1,19 @@
-From: "Ptival" <Ptival@users.noreply.github.com>
+From: "TikhonJelvis" <TikhonJelvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xserver: fix #16641 again, undoing part of 07fc652
-Date: Fri, 05 Aug 2016 16:45:55 +0000
-Message-ID: <17487.c237901378@nixpkgs.nixlore.dev>
-In-Reply-To: <17487@nixpkgs.nixlore.dev>
-References: <17487@nixpkgs.nixlore.dev>
+Subject: Re: Haskell package Glob (0.7.10) not building on OS X
+Date: Fri, 05 Aug 2016 16:54:31 +0000
+Message-ID: <17520.c237903395@nixpkgs.nixlore.dev>
+In-Reply-To: <17520@nixpkgs.nixlore.dev>
+References: <17520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17487#issuecomment-237901378
-X-GitHub-Login: Ptival
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17520#issuecomment-237903395
+X-GitHub-Login: TikhonJelvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gebner I closed it because my change was too specific and I am not sure I understand enough to write the correct fix. Also, I'm not sure how I would go about removing my commit from this PR and keeping only yours.
+Related issue on the Glob package: https://github.com/Deewiant/glob/issues/5
 
-I can reopen it or do whatever is needed though, I keep on following what happens here. :-)
+Here's Deewiant's (the package author) comment on it:
+
+> Could be related to the recent [b61dabe](https://github.com/Deewiant/glob/commit/b61dabe27cc39fb164d20fd3abfe70b21699c6de) where Utils.hs was added explicitly to the list of modules in the test suite. I don't know why it's causing an issue for you though. I would guess it's a Nix-specific thing.
