@@ -1,24 +1,28 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: IBus Doesn't Work with Gnome
-Date: Fri, 05 Aug 2016 11:53:57 +0000
-Message-ID: <17277.c237831848@nixpkgs.nixlore.dev>
-In-Reply-To: <17277@nixpkgs.nixlore.dev>
-References: <17277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.containers: 0.16 -> 0.18
+Date: Fri, 05 Aug 2016 12:38:11 +0000
+Message-ID: <17533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17277#issuecomment-237831848
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17533
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kintaro I added a PR (#17532) that should fix the issue.
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The reason is that gnome3 module install `pkgs.ibus` in path and this conflicts with the `ibus-with-plugins` package installed by the ibus module.
-
-Until the PR is merged a workaround is to run `ibus-setup` from `ibus-with-plugins` package.
-It is possible with some shell-fu:
-
-```
-$ $(nixos-option i18n.inputMethod.package | sed -n 2p | sed 's/"//g')/bin/ibus-setup
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17533
+base-commit: 1664279f0e710fcc331b9d0b5102d4561e8ef22c
