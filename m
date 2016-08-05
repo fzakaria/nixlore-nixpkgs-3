@@ -1,15 +1,33 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us: Broken URL, latest version depends on unpackaged qt56.webengine
-Date: Fri, 05 Aug 2016 13:55:31 +0000
-Message-ID: <17524.c237856671@nixpkgs.nixlore.dev>
-In-Reply-To: <17524@nixpkgs.nixlore.dev>
-References: <17524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oh-my-zsh: 2016-07-15 -> 2016-08-01
+Date: Fri, 05 Aug 2016 13:59:07 +0000
+Message-ID: <17537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17524#issuecomment-237856671
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17537
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@k0001
+###### Motivation for this change
+
+Update to latest revision
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17537
+base-commit: 1664279f0e710fcc331b9d0b5102d4561e8ef22c
