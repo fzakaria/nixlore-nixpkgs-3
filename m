@@ -1,21 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "k0001" <k0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium won't start under a grsecurity kernel
-Date: Fri, 05 Aug 2016 20:00:04 +0000
-Message-ID: <17460.c237948306@nixpkgs.nixlore.dev>
-In-Reply-To: <17460@nixpkgs.nixlore.dev>
-References: <17460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Haskell generic-builder: clean before configuring.
+Date: Fri, 05 Aug 2016 20:12:18 +0000
+Message-ID: <17439.c237951023@nixpkgs.nixlore.dev>
+In-Reply-To: <17439@nixpkgs.nixlore.dev>
+References: <17439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17460#issuecomment-237948306
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17439#issuecomment-237951023
+X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Continuing conversation from https://github.com/NixOS/nixpkgs/commit/d6528a1b7fad8bdcd5f9ff8cc11565e6c4a1747a#commitcomment-18543799)
-
-This still doesn't work for me :-(
-
-I copy the sandbox binary out of the nix store, `chown 0.0, chmod u+s` and `export CHROME_DEVEL_SANDBOX=$PWD/chrome-sandbox` and invoke the `/nix/store/6h7p0j2c4ammzy4c4jphk8a2brhdkryi-chromium-52.0.2743.116/libexec/chromium/chromium` and `chrome://sandbox` still doesn't report the SUID Sandbox as Yes :-(
-
-Running out of ideas…
+Thanks for your feedback on this. I've been using `filterSource` myself, but I was looking for a more general solution. In any case, I agree that maybe `./Setup.hs clean` is to agressive, considering @peti's comment.
