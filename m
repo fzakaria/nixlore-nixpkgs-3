@@ -1,15 +1,25 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jljox" <jljox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kodi derivation not building
-Date: Fri, 05 Aug 2016 03:56:37 +0000
-Message-ID: <17516.closed.1470369397@nixpkgs.nixlore.dev>
-In-Reply-To: <17516@nixpkgs.nixlore.dev>
-References: <17516@nixpkgs.nixlore.dev>
+Subject: par derivation
+Date: Fri, 05 Aug 2016 05:14:26 +0000
+Message-ID: <17521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17516
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17521
+X-GitHub-Login: jljox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## Issue description
+
+I need the par utility so that I can work on Haskell projects using Vim.
+### Steps to reproduce
+
+N/A
+## Technical details
+- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+- Nix version: (run `nix-env --version`)
+- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/17521
