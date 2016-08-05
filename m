@@ -1,38 +1,33 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "frontsideair" <frontsideair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-zsh: 2016-07-15 -> 2016-08-01
-Date: Fri, 05 Aug 2016 13:59:08 +0000
-Message-ID: <17537.patch.43fd03a6df96@nixpkgs.nixlore.dev>
-In-Reply-To: <17537@nixpkgs.nixlore.dev>
-References: <17537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] Link `.bin` on node module installation
+Date: Fri, 05 Aug 2016 14:12:25 +0000
+Message-ID: <17538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17537/commits/43fd03a6df962a8f7985b786fa5e15411f584061
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17538
+X-GitHub-Login: frontsideair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/oh-my-zsh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/shells/oh-my-zsh/default.nix b/pkgs/shells/oh-my-zsh/default.nix
-index 5bb3b1de7edc..ac72de119b3a 100644
---- a/pkgs/shells/oh-my-zsh/default.nix
-+++ b/pkgs/shells/oh-my-zsh/default.nix
-@@ -7,12 +7,12 @@
- 
- stdenv.mkDerivation rec {
-   name = "oh-my-zsh-git-${version}";
--  version = "2016-07-15";
-+  version = "2016-08-01";
- 
-   src = fetchgit {
-     url = "https://github.com/robbyrussell/oh-my-zsh";
--    rev = "96a2092e377139fbcd95d7b7ac703b740daa22f6";
--    sha256 = "0v3hzpfj98mfz0y06qch2hf14iz0vpb9pfysw8hc4mnp0jzh5vz1";
-+    rev = "f5537241a4fe7f48a5f7f49fff52db9f0247a5cd";
-+    sha256 = "0g8wqq3m2qvacxwz6k2zir8vg80fbxccwxpcfs1ypcwp3689fjhk";
-   };
- 
-   phases = "installPhase";
+To fix issue #17535 
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17538
+base-commit: 9a668ec58be6a432cd080656177b5c71e45db36f
