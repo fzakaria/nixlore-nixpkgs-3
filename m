@@ -1,21 +1,15 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: 2.10.4 -> 2.10.9
-Date: Fri, 05 Aug 2016 09:11:31 +0000
-Message-ID: <17492.c237802033@nixpkgs.nixlore.dev>
-In-Reply-To: <17492@nixpkgs.nixlore.dev>
-References: <17492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.50.0 -> 7.50.1
+Date: Fri, 05 Aug 2016 09:25:39 +0000
+Message-ID: <17486.c237804846@nixpkgs.nixlore.dev>
+In-Reply-To: <17486@nixpkgs.nixlore.dev>
+References: <17486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17492#issuecomment-237802033
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17486#issuecomment-237804846
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Travis fails because of what looks like a networking error.
-
-I'm guessing travis will fail regardless since the build will take too long.
-
-> I don't think this should need to go through staging.
-
-I tend to agree seeing how no one can/will compile & test it unless it's available in binary form. Well, it's called unstable for a reason... :D
+@garbas that's why I merged, because master is broken anyway. Reverting won't help much since there are other mass rebuilds...
