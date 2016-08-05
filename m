@@ -1,19 +1,15 @@
-From: "TikhonJelvis" <TikhonJelvis@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell package Glob (0.7.10) not building on OS X
-Date: Fri, 05 Aug 2016 16:54:31 +0000
-Message-ID: <17520.c237903395@nixpkgs.nixlore.dev>
-In-Reply-To: <17520@nixpkgs.nixlore.dev>
-References: <17520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2016-07-15 -> 2016-08-01
+Date: Fri, 05 Aug 2016 17:02:00 +0000
+Message-ID: <17537.merged.1470416520@nixpkgs.nixlore.dev>
+In-Reply-To: <17537@nixpkgs.nixlore.dev>
+References: <17537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17520#issuecomment-237903395
-X-GitHub-Login: TikhonJelvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17537
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related issue on the Glob package: https://github.com/Deewiant/glob/issues/5
-
-Here's Deewiant's (the package author) comment on it:
-
-> Could be related to the recent [b61dabe](https://github.com/Deewiant/glob/commit/b61dabe27cc39fb164d20fd3abfe70b21699c6de) where Utils.hs was added explicitly to the list of modules in the test suite. I don't know why it's causing an issue for you though. I would guess it's a Nix-specific thing.
+Merged into master as 71606efc7118f2f76ed92dc57c11897798c3017c.
