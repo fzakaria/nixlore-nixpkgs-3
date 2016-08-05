@@ -1,15 +1,15 @@
 From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: 2016-07-15 -> 2016-08-01
-Date: Fri, 05 Aug 2016 17:02:00 +0000
-Message-ID: <17537.merged.1470416520@nixpkgs.nixlore.dev>
-In-Reply-To: <17537@nixpkgs.nixlore.dev>
-References: <17537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wraith: 1.4.6 -> 1.4.7, fixes build
+Date: Fri, 05 Aug 2016 17:04:02 +0000
+Message-ID: <17541.merged.1470416642@nixpkgs.nixlore.dev>
+In-Reply-To: <17541@nixpkgs.nixlore.dev>
+References: <17541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17541
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71606efc7118f2f76ed92dc57c11897798c3017c.
+Merged into master as 19158a60cf26749ff2e26f7a949a20364d802026.
