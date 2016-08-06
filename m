@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: use --disable-setuid-sandbox by default
-Date: Sat, 06 Aug 2016 09:44:26 +0000
-Message-ID: <17485.closed.1470476666@nixpkgs.nixlore.dev>
-In-Reply-To: <17485@nixpkgs.nixlore.dev>
-References: <17485@nixpkgs.nixlore.dev>
+Subject: Re: chromium won't start under a grsecurity kernel
+Date: Sat, 06 Aug 2016 09:50:41 +0000
+Message-ID: <17460.c238015640@nixpkgs.nixlore.dev>
+In-Reply-To: <17460@nixpkgs.nixlore.dev>
+References: <17460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17485
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17460#issuecomment-238015640
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@obadz cool, great work. Looking forward to trying this out.
