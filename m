@@ -1,32 +1,42 @@
-From: "arconix" <arconix@mailinator.com>
+From: "spiderbit" <spiderbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpuminer-multi: disable on 686-linux
-Date: Sat, 06 Aug 2016 13:13:42 +0000
-Message-ID: <17558.patch.0c298f6ab76f@nixpkgs.nixlore.dev>
-In-Reply-To: <17558@nixpkgs.nixlore.dev>
-References: <17558@nixpkgs.nixlore.dev>
+Subject: mesa's vdpau is broken
+Date: Sat, 06 Aug 2016 13:25:12 +0000
+Message-ID: <17559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17558/commits/0c298f6ab76fff0710b9d11a02a3a3f34c1f7ece
-X-GitHub-Login: arconix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17559
+X-GitHub-Login: spiderbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream bug lucasjones/cpuminer-multi#27
----
- pkgs/tools/misc/cpuminer-multi/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## Issue description
 
-diff --git a/pkgs/tools/misc/cpuminer-multi/default.nix b/pkgs/tools/misc/cpuminer-multi/default.nix
-index 9c8a54b5545c..f35da52081bc 100644
---- a/pkgs/tools/misc/cpuminer-multi/default.nix
-+++ b/pkgs/tools/misc/cpuminer-multi/default.nix
-@@ -27,6 +27,7 @@ stdenv.mkDerivation rec {
-     homepage = https://github.com/wolf9466/cpuminer-multi;
-     license = licenses.gpl2;
-     maintainers = [ maintainers.ehmry ];
--    platforms = platforms.linux;
-+    # does not build on i686 https://github.com/lucasjones/cpuminer-multi/issues/27
-+    platforms = [ "x86_64-linux" ]; 
-   };
- }
+```
+$ DISPLAY=:0 vdpauinfo
+display: :0   screen: 0
+Failed to open VDPAU backend libvdpau_r600.so: cannot open shared object file: No such file or directory
+Error creating VDPAU device: 1
+```
+### Excepted result
+
+vdpauinfo and other apps find the libvdpau_r600.so file and vdpau is working.
+### Steps to reproduce
+1. in config:
+
+```
+  environment.systemPackages = with pkgs; [
+    libvdpau-va-gl vaapiVdpau glxinfo vdpauinfo
+  ];
+  hardware.opengl.enable = true;
+  hardware.opengl.extraPackages = [ pkgs.libvdpau-va-gl pkgs.vaapiVdpau pkgs.vaapiIntel];
+  services.xserver.videoDrivers = [ "ati" ];
+```
+1. nixos-rebuild switch (--upgrade)
+2. optionaly restart display-manager
+3. DISPLAY=:0 vdpauinfo
+## Technical details
+- System: latest nixos-unstable
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/17559
