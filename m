@@ -1,40 +1,35 @@
-From: "Eschguy" <Eschguy@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 2.19.3 -> 3.1.0
-Date: Mon, 14 Dec 2026 17:51:36 +0000
-Message-ID: <600960.c7708540283@nixpkgs.nixlore.dev>
-In-Reply-To: <600960@nixpkgs.nixlore.dev>
-References: <600960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] syncthing: 0.12.25 -> 0.14.3 (backport to 16.03)
+Date: Sat, 06 Aug 2016 12:27:04 +0000
+Message-ID: <17556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#issuecomment-7708540283
-X-GitHub-Login: Eschguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17556
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ❌ 1 package failed to build:
->
->     * pocket-id.tests.pocket-id
-```
-machineSqlite # qemu-system-x86_64: terminating on signal 15 from pid 45 (/nix/store/phzh0ymkfypfmmcgcdmj6rhd73iypiax-python3-3.14.10/bin/python3.14)
-machineSqlite # [2026-12-14T17:42:18Z INFO  virtiofsd] Client disconnected, shutting down
-machineSqlite # [2026-12-14T17:42:18Z INFO  virtiofsd] Client disconnected, shutting down
-machineSqlite # [2026-12-14T17:42:18Z INFO  virtiofsd] Client disconnected, shutting down
-[7.54s] (finished: cleanup, in 0.05 seconds)
-Traceback (most recent call last):
-  File "/nix/store/drcmvvdmym85fp5s07x21rca7kwdbg4q-nixos-test-driver-1.1/bin/.nixos-test-driver-wrapped", line 9, in <module>
-    sys.exit(main())
-             ~~~~^^
-  File "/nix/store/drcmvvdmym85fp5s07x21rca7kwdbg4q-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/__init__.py", line 196, in main
-    driver.run_tests()
-    ~~~~~~~~~~~~~~~~^^
-  File "/nix/store/drcmvvdmym85fp5s07x21rca7kwdbg4q-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/driver.py", line 466, in run_tests
-    self.test_script()
-    ~~~~~~~~~~~~~~~~^^
-  File "/nix/store/drcmvvdmym85fp5s07x21rca7kwdbg4q-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/driver.py", line 424, in test_script
-    exec(self.tests, symbols, None)
-    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 5, in <module>
-AssertionError
-```
-@gepbird @ymstnt Would you be able to look at the test to see why it's failing?
+###### Motivation for this change
+
+Closes #17509
+
+As discussed in #17509, newer versions of Syncthing have been released which render the client in release-16.03 (0.12.25) incompatible with them. This PR cherry-picks the necessary commits to ensure the client interoperability.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17556
+base-commit: 9cb194cfa449c43f63185a25c8d10307aea3b358
