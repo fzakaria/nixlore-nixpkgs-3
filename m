@@ -1,24 +1,35 @@
-From: "mstone" <mstone@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin: WWWCurl: fix CURL_DID_MEMORY_FUNC_TYPEDEFS build error
-Date: Fri, 05 Aug 2016 23:52:53 +0000
-Message-ID: <17548.c237991412@nixpkgs.nixlore.dev>
-In-Reply-To: <17548@nixpkgs.nixlore.dev>
-References: <17548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs-doc: add patches to coding conventions
+Date: Sat, 06 Aug 2016 00:09:12 +0000
+Message-ID: <17549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17548#issuecomment-237991412
-X-GitHub-Login: mstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17549
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The travis build above failed building go-1.6.2 with the following test failure:
+###### Motivation for this change
 
-```
---- FAIL: TestGetfsstat (0.00s)
-    syscall_bsd_test.go:31: an empty Statfs_t struct was returned
-```
+This add a short section about patches in the coding conventions section of nixpkgs manual.
 
-which https://github.com/golang/go/issues/16245#issuecomment-230351353 suggests might be due to a bad interaction between file system mount options and go's expectations. 
+See commit contents for details.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-However, since I cannot reproduce the problem locally, I am not sure how to proceed.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17549
+base-commit: af8b7d3a28009569c90901008b78bd339fe57927
