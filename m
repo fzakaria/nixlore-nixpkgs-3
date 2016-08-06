@@ -1,15 +1,15 @@
 From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: chromium won't start under a grsecurity kernel
-Date: Sat, 06 Aug 2016 09:30:09 +0000
-Message-ID: <17460.closed.1470475809@nixpkgs.nixlore.dev>
+Date: Sat, 06 Aug 2016 09:31:08 +0000
+Message-ID: <17460.c238014912@nixpkgs.nixlore.dev>
 In-Reply-To: <17460@nixpkgs.nixlore.dev>
 References: <17460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17460#issuecomment-238014912
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Also merging in 231ed9e which splits out the sandbox as a separate output from the main Chromium output
