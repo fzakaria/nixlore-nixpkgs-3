@@ -1,15 +1,15 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Factorio: 0.13.8 -> 0.13.13, mod support
-Date: Sat, 06 Aug 2016 12:00:25 +0000
-Message-ID: <17479.c238020001@nixpkgs.nixlore.dev>
-In-Reply-To: <17479@nixpkgs.nixlore.dev>
-References: <17479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-doc: add patches to coding conventions
+Date: Sat, 06 Aug 2016 12:52:45 +0000
+Message-ID: <17549.c238021974@nixpkgs.nixlore.dev>
+In-Reply-To: <17549@nixpkgs.nixlore.dev>
+References: <17549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17479#issuecomment-238020001
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17549#issuecomment-238021974
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. I will add more features in a later PR.
+I'd also add that only larger patches should be retrieved online. It's preferred to commit them, since they often disappear/change.
