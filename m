@@ -1,30 +1,55 @@
-From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
+From: "jokogr" <ioannis.koutras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] maintainers.nix: add joko
-Date: Sat, 06 Aug 2016 12:27:11 +0000
-Message-ID: <17556.patch.73d54728ca8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] syncthing: 0.14.0 -> 0.14.2 (#17274)
+Date: Sat, 06 Aug 2016 12:27:12 +0000
+Message-ID: <17556.patch.22bb834b59bd@nixpkgs.nixlore.dev>
 In-Reply-To: <17556@nixpkgs.nixlore.dev>
 References: <17556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17556/commits/73d54728ca8abc6537cadc59dff071e3d064b6cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17556/commits/22bb834b59bd0124cf54f1430b88585d9e797e42
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* Update syncthing from 0.14.0 to 0.14.2
+* Use fetchFromGitHub instead of fetchgit
+* Add joko to package maintainers
 ---
- lib/maintainers.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../applications/networking/syncthing/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 8def6eaf761e..922a36ec9db6 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -166,6 +166,7 @@
-   joamaki = "Jussi Maki <joamaki@gmail.com>";
-   joelmo = "Joel Moberg <joel.moberg@gmail.com>";
-   joelteon = "Joel Taylor <me@joelt.io>";
-+  joko = "Ioannis Koutras <ioannis.koutras@gmail.com>";
-   jpbernardy = "Jean-Philippe Bernardy <jeanphilippe.bernardy@gmail.com>";
-   jraygauthier = "Raymond Gauthier <jraygauthier@gmail.com>";
-   jwiegley = "John Wiegley <johnw@newartisans.com>";
+diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+index 95503c6a8669..f398b40c7599 100644
+--- a/pkgs/applications/networking/syncthing/default.nix
++++ b/pkgs/applications/networking/syncthing/default.nix
+@@ -1,13 +1,14 @@
+-{ stdenv, fetchgit, go }:
++{ stdenv, fetchFromGitHub, go }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.14.0";
++  version = "0.14.2";
+   name = "syncthing-${version}";
+ 
+-  src = fetchgit {
+-    url = https://github.com/syncthing/syncthing;
+-    rev = "refs/tags/v${version}";
+-    sha256 = "15l3q3r6i3q95i474winswx4y149b5ic7xhpnj52s78fxd4va2q2";
++  src = fetchFromGitHub {
++    owner = "syncthing";
++    repo = "syncthing";
++    rev = "v${version}";
++    sha256 = "0is4f1r3im2bbmbca9fafzxffikxaf86vd6f851831fk5wi4pzw9";
+   };
+ 
+   buildInputs = [ go ];
+@@ -34,7 +35,7 @@ stdenv.mkDerivation rec {
+     homepage = https://www.syncthing.net/;
+     description = "Open Source Continuous File Synchronization";
+     license = stdenv.lib.licenses.mpl20;
+-    maintainers = with stdenv.lib.maintainers; [pshendry];
++    maintainers = with stdenv.lib.maintainers; [ pshendry joko ];
+     platforms = with stdenv.lib.platforms; linux ++ freebsd ++ openbsd ++ netbsd;
+   };
+ }
