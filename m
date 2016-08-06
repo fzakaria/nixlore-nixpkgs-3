@@ -1,15 +1,15 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: IBus input methods having no effect in GTK2
-Date: Sat, 06 Aug 2016 21:17:56 +0000
-Message-ID: <11558.c238049213@nixpkgs.nixlore.dev>
-In-Reply-To: <11558@nixpkgs.nixlore.dev>
-References: <11558@nixpkgs.nixlore.dev>
+Subject: Re: Transparent VM-based cross-platform evaluation of nixpkgs
+Date: Sat, 06 Aug 2016 21:20:50 +0000
+Message-ID: <12039.c238049323@nixpkgs.nixlore.dev>
+In-Reply-To: <12039@nixpkgs.nixlore.dev>
+References: <12039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11558#issuecomment-238049213
-X-GitHub-Login: laMudri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12039#issuecomment-238049323
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you post your `/etc/nixos/configuration.nix`? Also, I don't remember whether the big changes to input method configuration happened before or after 16.03, so I'll look that up.
+Standard cross-compilation works, but many packages need tweaks for particular platform combinations. For a couple of months I worked on linux -> mingw cross for some packages, and I think I saw some changes for linux -> darwin as well, but it might've rotten a bit...
