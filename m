@@ -1,18 +1,19 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bump digikam to 5.1
-Date: Sat, 06 Aug 2016 08:41:47 +0000
-Message-ID: <17552@nixpkgs.nixlore.dev>
+Subject: Re: chromium won't start under a grsecurity kernel
+Date: Sat, 06 Aug 2016 08:41:52 +0000
+Message-ID: <17460.c238013111@nixpkgs.nixlore.dev>
+In-Reply-To: <17460@nixpkgs.nixlore.dev>
+References: <17460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17552
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17460#issuecomment-238013111
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Digikam 5.0 got released. Packaging-wise that's not a simple version bump as digikam removed most of its KDE4 dependencies and ported to Qt5. For reference https://quickgit.kde.org/?p=digikam-software-compilation.git&a=blob&f=DEPENDENCIES
+So to recap, with 987f887 & `grsecurity.enable = true`, I get:
 
-As 4.12 isn't really usable for me, I am offering 0.1 Bitcoin (~56$ ATM) as reward for the pull request that closes this issue, claimable till 2016/10/01. Please let me know if offers like these are inappropriate on the issue tracker.
+![image](https://cloud.githubusercontent.com/assets/3359345/17455753/eaea3e62-5bb9-11e6-81f7-9614395cb777.png)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/17552
+Is that sufficient? And can we do better?
