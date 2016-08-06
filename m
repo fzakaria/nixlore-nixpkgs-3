@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing service: add syncthing-inotify
-Date: Sat, 06 Aug 2016 15:20:18 +0000
-Message-ID: <17320.merged.1470496818@nixpkgs.nixlore.dev>
-In-Reply-To: <17320@nixpkgs.nixlore.dev>
-References: <17320@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.GLUT missing freeglut binding
+Date: Sat, 06 Aug 2016 15:23:20 +0000
+Message-ID: <17547.closed.1470497000@nixpkgs.nixlore.dev>
+In-Reply-To: <17547@nixpkgs.nixlore.dev>
+References: <17547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17320
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17547
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as adeab67bd80c7dc2d94152f3231c5940ae10a337.
+Closed.
