@@ -1,21 +1,27 @@
-From: "arconix" <arconix@users.noreply.github.com>
+From: "spiderbit" <spiderbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: compiz broken in unstable
-Date: Sat, 06 Aug 2016 13:35:09 +0000
-Message-ID: <17561@nixpkgs.nixlore.dev>
+Subject: Re: mesa's vdpau is broken
+Date: Sat, 06 Aug 2016 13:38:03 +0000
+Message-ID: <17559.c238023703@nixpkgs.nixlore.dev>
+In-Reply-To: <17559@nixpkgs.nixlore.dev>
+References: <17559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17561
-X-GitHub-Login: arconix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17559#issuecomment-238023703
+X-GitHub-Login: spiderbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-last successful build was in 2016-03-06
+```
+$ DISPLAY=:0 vainfo
+libva info: VA-API version 0.39.0
+libva info: va_getDriverName() returns 0
+libva info: Trying to open /run/opengl-driver/lib/dri/r600_drv_video.so
+```
 
-https://hydra.nixos.org/job/nixpkgs/trunk/compiz.i686-linux
-https://hydra.nixos.org/job/nixpkgs/trunk/compiz.x86_64-linux
+```
+$ ls /run/opengl-driver/lib/dri/r*
+r200_dri.so      r300_dri.so      r600_dri.so      radeon_dri.so    radeonsi_dri.so  
+```
 
-cc @7c6f434c
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/17561
+does the vainfo and vdpauinfo tools refer to the wrong files?
