@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cron does not execute /etc/crontab
-Date: Fri, 05 Aug 2016 18:58:08 +0000
-Message-ID: <15373.c237934585@nixpkgs.nixlore.dev>
-In-Reply-To: <15373@nixpkgs.nixlore.dev>
-References: <15373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: reintroduce sshd uid (fixes #10088)
+Date: Sat, 06 Aug 2016 06:45:12 +0000
+Message-ID: <15391.c238009270@nixpkgs.nixlore.dev>
+In-Reply-To: <15391@nixpkgs.nixlore.dev>
+References: <15391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15373#issuecomment-237934585
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15391#issuecomment-238009270
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you verify if the cron service is running? (`systemctl status cron`)
+I no longer use duosec so this will have to go to the backburner. Closing PR.
