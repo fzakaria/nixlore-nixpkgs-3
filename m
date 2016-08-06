@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build system with `boot.plymouth.enable = true`
-Date: Sat, 06 Aug 2016 11:54:04 +0000
-Message-ID: <17513.c238019763@nixpkgs.nixlore.dev>
-In-Reply-To: <17513@nixpkgs.nixlore.dev>
-References: <17513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Factorio: 0.13.8 -> 0.13.13, mod support
+Date: Sat, 06 Aug 2016 12:00:25 +0000
+Message-ID: <17479.c238020001@nixpkgs.nixlore.dev>
+In-Reply-To: <17479@nixpkgs.nixlore.dev>
+References: <17479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17513#issuecomment-238019763
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17479#issuecomment-238020001
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just returned from a trip and hack on [ICFPC](https://icfpc2016.blogspot.ru/) now -- will look during the next week.
+Yes. I will add more features in a later PR.
