@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghcWithHoogle broken
-Date: Sat, 06 Aug 2016 09:06:38 +0000
-Message-ID: <17540.c238013988@nixpkgs.nixlore.dev>
-In-Reply-To: <17540@nixpkgs.nixlore.dev>
-References: <17540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsidplayfp: init at 1.8.6
+Date: Sat, 06 Aug 2016 09:11:15 +0000
+Message-ID: <17542.c238014165@nixpkgs.nixlore.dev>
+In-Reply-To: <17542@nixpkgs.nixlore.dev>
+References: <17542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17540#issuecomment-238013988
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17542#issuecomment-238014165
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hoogle update to version 5 may have caused this.
+> What is the use case for disabling the docs?
+
+It's for maintenance. If I can't compile it fast enough, I won't update the package when a new version is released.
