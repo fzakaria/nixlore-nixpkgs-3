@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dejavu-fonts: 2.35 -> 2.37, simplify build process
-Date: Sat, 06 Aug 2016 08:25:18 +0000
-Message-ID: <17523.closed.1470471918@nixpkgs.nixlore.dev>
-In-Reply-To: <17523@nixpkgs.nixlore.dev>
-References: <17523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 11.2.2 -> 12.0.1
+Date: Sat, 06 Aug 2016 08:35:39 +0000
+Message-ID: <17495.c238012940@nixpkgs.nixlore.dev>
+In-Reply-To: <17495@nixpkgs.nixlore.dev>
+References: <17495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17523
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17495#issuecomment-238012940
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+There's a regression: llvm reference is retained from the main output after this PR. EDIT: it's apparently because some parts of drivers get to `$out` instead of `$drivers`.
