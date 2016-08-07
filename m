@@ -1,51 +1,75 @@
 From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] asn1ate: init at unstable-201608010
-Date: Sun, 07 Aug 2016 15:48:23 +0000
-Message-ID: <17579.patch.19f2556773af@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] asn2quickder: init at 0.7RC1
+Date: Sun, 07 Aug 2016 15:48:24 +0000
+Message-ID: <17579.patch.651beb059257@nixpkgs.nixlore.dev>
 In-Reply-To: <17579@nixpkgs.nixlore.dev>
 References: <17579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17579/commits/19f2556773afb86dc5c213b678cd22ffa37f3721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17579/commits/651beb0592578156fb668c8f0eee074febb1afff
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ .../tools/asn2quickder/default.nix            | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/tools/asn2quickder/default.nix
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e160c3d6a475..52531d62103a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1160,6 +1160,28 @@ in modules // {
-     };
-   };
- 
-+ asn1ate = buildPythonPackage rec {
-+  pname = "asn1ate";
-+  date = "20160810";
-+  name = "${pname}-unstable-${date}";
+diff --git a/pkgs/development/tools/asn2quickder/default.nix b/pkgs/development/tools/asn2quickder/default.nix
+new file mode 100644
+index 000000000000..69051714ab4c
+--- /dev/null
++++ b/pkgs/development/tools/asn2quickder/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchFromGitHub, pythonPackages, makeWrapper }:
 +
-+  src = pkgs.fetchFromGitHub {
-+    sha256 = "04pddr1mh2v9qq8fg60czwvjny5qwh4nyxszr3qc4bipiiv2xk9w";
-+    rev = "c56104e8912400135509b584d84423ee05a5af6b";
-+    owner = "kimgr";
-+    repo = pname;
++stdenv.mkDerivation rec {
++  pname = "asn2quickder";
++  name = "${pname}-${version}";
++  version = "0.7-RC1";
++
++  src = fetchFromGitHub {
++    sha256 = "0ynajhbml28m4ipbj5mscjcv6g1a7frvxfimxh813rhgl0w3sgq8";
++    rev = "version-${version}";
++    owner = "vanrein";
++    repo = "${pname}";
 +  };
 +
-+  propagatedBuildInputs = with self; [ pyparsing ];
++  propagatedBuildInputs = with pythonPackages; [ pyparsing makeWrapper ];
++
++  patchPhase = with pythonPackages; ''
++    substituteInPlace Makefile \
++      --replace '..' '..:$(DESTDIR)/${python.sitePackages}:${pythonPackages.pyparsing}/${python.sitePackages}' \
++    '';
++
++  installPhase = ''
++    mkdir -p $out/${pythonPackages.python.sitePackages}/
++    mkdir -p $out/bin $out/lib $out/sbin $out/man
++    make DESTDIR=$out PREFIX=/ all
++    make DESTDIR=$out PREFIX=/ install
++    '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Python library for translating ASN.1 into other forms";
++    description = "An ASN.1 compiler with a backend for Quick DER";
++    homepage = https://github.com/vanrein/asn2quickder;
 +    license = licenses.bsd3;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ leenaars ];
 +  };
-+};
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b5dcd8b29724..856910628647 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5718,6 +5718,8 @@ in
+   apacheKafka_0_9 = callPackage ../servers/apache-kafka { majorVersion = "0.9"; };
+   apacheKafka_0_10 = callPackage ../servers/apache-kafka { majorVersion = "0.10"; };
+ 
++  asn2quickder = callPackage ../development/tools/asn2quickder {};
 +
-   atomiclong = buildPythonPackage rec {
-     version = "0.1.1";
-     name = "atomiclong-${version}";
+   astyle = callPackage ../development/tools/misc/astyle { };
+ 
+   electron = callPackage ../development/tools/electron { };
