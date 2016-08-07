@@ -1,21 +1,25 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] texlive-new: fix wrong xdvi md5.run
-Date: Sun, 07 Aug 2016 08:12:06 +0000
-Message-ID: <17347.c238069875@nixpkgs.nixlore.dev>
+Date: Sun, 07 Aug 2016 08:26:53 +0000
+Message-ID: <17347.c238070403@nixpkgs.nixlore.dev>
 In-Reply-To: <17347@nixpkgs.nixlore.dev>
 References: <17347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17347#issuecomment-238069875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17347#issuecomment-238070403
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Makes me wonder what the cause is of the hash change.
+> I couldn't generate font because there is no `mktexmf` tool in `texlive-new` from `scheme-full`
 
-Upstream changes even archived files in-place; long thread: https://github.com/NixOS/nixpkgs/issues/10026#issuecomment-207384934
+@igsha: that shouldn't be happening (when including any scheme), and I can't reproduce it on master.
 
-More thorough solution WIP: #16391.
+```
+$ nix-build -Q -A texlive.combined.scheme-full
+$ ls ./result/bin/mktex*
+./result/bin/mktexfmt@  ./result/bin/mktexlsr*  ./result/bin/mktexmf*  ./result/bin/mktexpk*  ./result/bin/mktextfm*
+```
 
-Some updates of individual packages introduced problems, but that seems less likely in xdvi case.
+I suspect you don't know about the docs: http://nixos.org/nixpkgs/manual/#sec-language-texlive
