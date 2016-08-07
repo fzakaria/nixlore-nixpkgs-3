@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-utils: 0.27 -> 0.29
-Date: Sun, 07 Aug 2016 02:07:27 +0000
-Message-ID: <17015.c238058915@nixpkgs.nixlore.dev>
-In-Reply-To: <17015@nixpkgs.nixlore.dev>
-References: <17015@nixpkgs.nixlore.dev>
+Subject: Re: Hydra slaves disk full
+Date: Sun, 07 Aug 2016 11:38:17 +0000
+Message-ID: <16995.c238077641@nixpkgs.nixlore.dev>
+In-Reply-To: <16995@nixpkgs.nixlore.dev>
+References: <16995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17015#issuecomment-238058915
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16995#issuecomment-238077641
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jokogr ping
+The central machine fails to evaluate again, due to out-of-disk. (Maybe it's just bad luck; I don't know.)
