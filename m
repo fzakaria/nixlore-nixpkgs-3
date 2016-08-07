@@ -1,25 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jljox" <jljox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive-new: fix wrong xdvi md5.run
-Date: Sun, 07 Aug 2016 08:26:53 +0000
-Message-ID: <17347.c238070403@nixpkgs.nixlore.dev>
-In-Reply-To: <17347@nixpkgs.nixlore.dev>
-References: <17347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] par: init at 1.5.2
+Date: Sun, 07 Aug 2016 11:08:48 +0000
+Message-ID: <17522.c238076439@nixpkgs.nixlore.dev>
+In-Reply-To: <17522@nixpkgs.nixlore.dev>
+References: <17522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17347#issuecomment-238070403
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17522#issuecomment-238076439
+X-GitHub-Login: jljox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I couldn't generate font because there is no `mktexmf` tool in `texlive-new` from `scheme-full`
-
-@igsha: that shouldn't be happening (when including any scheme), and I can't reproduce it on master.
-
-```
-$ nix-build -Q -A texlive.combined.scheme-full
-$ ls ./result/bin/mktex*
-./result/bin/mktexfmt@  ./result/bin/mktexlsr*  ./result/bin/mktexmf*  ./result/bin/mktexpk*  ./result/bin/mktextfm*
-```
-
-I suspect you don't know about the docs: http://nixos.org/nixpkgs/manual/#sec-language-texlive
+Using fetchpatch to retrieve the patch instead of a copy referenced from the git repo.
