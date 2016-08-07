@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kronometer: init at 2.1.0
-Date: Sun, 07 Aug 2016 02:51:58 +0000
-Message-ID: <17468.c238060114@nixpkgs.nixlore.dev>
-In-Reply-To: <17468@nixpkgs.nixlore.dev>
-References: <17468@nixpkgs.nixlore.dev>
+Subject: Re: Where is latexmk?
+Date: Sun, 07 Aug 2016 07:53:47 +0000
+Message-ID: <17550.c238069194@nixpkgs.nixlore.dev>
+In-Reply-To: <17550@nixpkgs.nixlore.dev>
+References: <17550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17468#issuecomment-238060114
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17550#issuecomment-238069194
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @FRidh .
+Yes, that's because upstream updated archived files in-place; some smaller schemes are still likely to work. There's WIP to improve that: #16391.
