@@ -1,17 +1,26 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "arconix" <arconix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "stack --nix" can't link postgresql-simple in recent versions of Nixpkgs
-Date: Sun, 07 Aug 2016 13:28:34 +0000
-Message-ID: <17575.c238082367@nixpkgs.nixlore.dev>
-In-Reply-To: <17575@nixpkgs.nixlore.dev>
-References: <17575@nixpkgs.nixlore.dev>
+Subject: gazebo{6,7}(-headless) broken in unstable
+Date: Sun, 07 Aug 2016 14:44:17 +0000
+Message-ID: <17578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17575#issuecomment-238082367
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17578
+X-GitHub-Login: arconix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that the build succeeds when stack is not used, set up according to the instructions in the [Nixpkgs Manual](https://nixos.org/nixpkgs/manual/#how-to-build-a-stand-alone-project).
+https://hydra.nixos.org/job/nixpkgs/pr-12895/gazeboSimulator.gazebo6-headless.i686-linux
+https://hydra.nixos.org/job/nixpkgs/pr-12895/gazeboSimulator.gazebo6-headless.x86_64-linux
+https://hydra.nixos.org/job/nixpkgs/pr-12895/gazeboSimulator.gazebo6.i686-linux
+https://hydra.nixos.org/job/nixpkgs/pr-12895/gazeboSimulator.gazebo6.x86_64-linux
 
-Here is a gist containing the two configurations: https://gist.github.com/rvl/568cfe42ce13b026b9d2355c6e328e3f
+https://hydra.nixos.org/job/nixpkgs/pr-12895/gazeboSimulator.gazebo7-headless.i686-linux
+https://hydra.nixos.org/job/nixpkgs/pr-12895/gazeboSimulator.gazebo7-headless.x86_64-linux
+https://hydra.nixos.org/job/nixpkgs/pr-12895/gazeboSimulator.gazebo7.i686-linux
+https://hydra.nixos.org/job/nixpkgs/pr-12895/gazeboSimulator.gazebo7.x86_64-linux
+
+cc @therealpxc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/17578
