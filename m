@@ -1,15 +1,15 @@
-From: "rail" <rail@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use absolute paths in i3lock-fancy
-Date: Sun, 07 Aug 2016 01:52:58 +0000
-Message-ID: <17569.c238058519@nixpkgs.nixlore.dev>
-In-Reply-To: <17569@nixpkgs.nixlore.dev>
-References: <17569@nixpkgs.nixlore.dev>
+Subject: Re: i3lock-fancy: use absolute paths for getopt and fc-match
+Date: Sun, 07 Aug 2016 02:04:43 +0000
+Message-ID: <17570.c238058827@nixpkgs.nixlore.dev>
+In-Reply-To: <17570@nixpkgs.nixlore.dev>
+References: <17570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17569#issuecomment-238058519
-X-GitHub-Login: rail
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17570#issuecomment-238058827
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this should address https://github.com/NixOS/nixpkgs/issues/17570
+i guess we can close this now.
