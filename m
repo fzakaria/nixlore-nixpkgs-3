@@ -1,26 +1,17 @@
-From: "arconix" <arconix@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gazebo{6,7}(-headless) broken in unstable
-Date: Sun, 07 Aug 2016 14:44:17 +0000
-Message-ID: <17578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hello: Removes doCheck = false
+Date: Sun, 07 Aug 2016 15:18:03 +0000
+Message-ID: <17573.c238088245@nixpkgs.nixlore.dev>
+In-Reply-To: <17573@nixpkgs.nixlore.dev>
+References: <17573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17578
-X-GitHub-Login: arconix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17573#issuecomment-238088245
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/job/nixpkgs/pr-12895/gazeboSimulator.gazebo6-headless.i686-linux
-https://hydra.nixos.org/job/nixpkgs/pr-12895/gazeboSimulator.gazebo6-headless.x86_64-linux
-https://hydra.nixos.org/job/nixpkgs/pr-12895/gazeboSimulator.gazebo6.i686-linux
-https://hydra.nixos.org/job/nixpkgs/pr-12895/gazeboSimulator.gazebo6.x86_64-linux
+It's strange, as the only other change to that file was apparently unintentional and reverted in 2a28bc6691.
 
-https://hydra.nixos.org/job/nixpkgs/pr-12895/gazeboSimulator.gazebo7-headless.i686-linux
-https://hydra.nixos.org/job/nixpkgs/pr-12895/gazeboSimulator.gazebo7-headless.x86_64-linux
-https://hydra.nixos.org/job/nixpkgs/pr-12895/gazeboSimulator.gazebo7.i686-linux
-https://hydra.nixos.org/job/nixpkgs/pr-12895/gazeboSimulator.gazebo7.x86_64-linux
-
-cc @therealpxc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/17578
+Let me set it to `true` again; it's better to run the tests.
