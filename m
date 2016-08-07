@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cleanSource: filter out also nix result symlinks
-Date: Sat, 06 Aug 2016 18:53:18 +0000
-Message-ID: <16120.merged.1470509598@nixpkgs.nixlore.dev>
-In-Reply-To: <16120@nixpkgs.nixlore.dev>
-References: <16120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] traceSeq, traceValSeq, deprecate strict
+Date: Sun, 07 Aug 2016 01:49:05 +0000
+Message-ID: <16506.merged.1470534545@nixpkgs.nixlore.dev>
+In-Reply-To: <16506@nixpkgs.nixlore.dev>
+References: <16506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16120
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16506
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39e689e316899c26166913b32474a4573b97edf8.
+Merged into master as d21981c2a8419df79e96e3edded7c5008634f251.
