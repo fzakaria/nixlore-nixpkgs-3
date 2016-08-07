@@ -1,38 +1,33 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.netcdf4: 1.2.1 -> 1.2.4
-Date: Sun, 07 Aug 2016 20:19:10 +0000
-Message-ID: <17581.patch.9f1713e2aee3@nixpkgs.nixlore.dev>
-In-Reply-To: <17581@nixpkgs.nixlore.dev>
-References: <17581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geeqie: 1.2.3 -> 1.3
+Date: Sun, 07 Aug 2016 21:40:35 +0000
+Message-ID: <17582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17581/commits/9f1713e2aee329bdaae27a1957db9b462b997be5
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17582
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9fe5a47a9e61..c58971560fdf 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7438,13 +7438,13 @@ in modules // {
- 
-   netcdf4 = buildPythonPackage rec {
-     name = "netCDF4-${version}";
--    version = "1.2.1";
-+    version = "1.2.4";
- 
-     disabled = isPyPy;
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/n/netCDF4/${name}.tar.gz";
--      sha256 = "0wzg73zyjjhns4209vrcvh71gs392d16ynz76x3pl1xg2by723iy";
-+      sha256 = "0lakjix9dhc26f33f03c13ffwspqcrk5j3mnnjczwxbb23ppwwx6";
-     };
- 
-     propagatedBuildInputs = with self ; [
+Bring geeqie up to the most current version released by upstream. On my system, the problems listed https://github.com/NixOS/nixpkgs/pull/14715 (https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=762257 and https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=765437) seem to be fixed for me. 
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17582
+base-commit: f6eae2efab68638259f27e0c56c3534155063543
