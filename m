@@ -1,75 +1,77 @@
 From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] asn2quickder: init at 0.7RC1
-Date: Sun, 07 Aug 2016 15:48:24 +0000
-Message-ID: <17579.patch.651beb059257@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] quickder: init at 1.0-RC1
+Date: Sun, 07 Aug 2016 15:48:25 +0000
+Message-ID: <17579.patch.08011fa2af20@nixpkgs.nixlore.dev>
 In-Reply-To: <17579@nixpkgs.nixlore.dev>
 References: <17579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17579/commits/651beb0592578156fb668c8f0eee074febb1afff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17579/commits/08011fa2af20b3993cf868c791de3b1dae46f733
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/asn2quickder/default.nix            | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/tools/asn2quickder/default.nix
+ .../libraries/quickder/default.nix            | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/libraries/quickder/default.nix
 
-diff --git a/pkgs/development/tools/asn2quickder/default.nix b/pkgs/development/tools/asn2quickder/default.nix
+diff --git a/pkgs/development/libraries/quickder/default.nix b/pkgs/development/libraries/quickder/default.nix
 new file mode 100644
-index 000000000000..69051714ab4c
+index 000000000000..2ee3a61aacfc
 --- /dev/null
-+++ b/pkgs/development/tools/asn2quickder/default.nix
-@@ -0,0 +1,36 @@
-+{ stdenv, fetchFromGitHub, pythonPackages, makeWrapper }:
++++ b/pkgs/development/libraries/quickder/default.nix
+@@ -0,0 +1,38 @@
++{ stdenv, fetchFromGitHub, fetchurl, hexio, python, which, asn2quickder, bash }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "asn2quickder";
++  pname = "quickder";
 +  name = "${pname}-${version}";
-+  version = "0.7-RC1";
++  version = "1.0-RC1";
 +
 +  src = fetchFromGitHub {
-+    sha256 = "0ynajhbml28m4ipbj5mscjcv6g1a7frvxfimxh813rhgl0w3sgq8";
++    sha256 = "05gw5dqkw3l8kwwm0044zpxhcp7sxicx9wxbfyr49c91403p870w";
 +    rev = "version-${version}";
 +    owner = "vanrein";
-+    repo = "${pname}";
++    repo = "quick-der";
 +  };
 +
-+  propagatedBuildInputs = with pythonPackages; [ pyparsing makeWrapper ];
++  buildInputs = [ which asn2quickder bash ];
 +
-+  patchPhase = with pythonPackages; ''
++  patchPhase = ''
 +    substituteInPlace Makefile \
-+      --replace '..' '..:$(DESTDIR)/${python.sitePackages}:${pythonPackages.pyparsing}/${python.sitePackages}' \
++      --replace 'lib tool test rfc' 'lib test rfc'
++    substituteInPlace ./rfc/Makefile \
++      --replace 'ASN2QUICKDER_CMD = ' 'ASN2QUICKDER_CMD = ${asn2quickder}/bin/asn2quickder #'
 +    '';
 +
++  installFlags = "ASN2QUICKDER_DIR=${asn2quickder}/bin ASN2QUICKDER_CMD=${asn2quickder}/bin/asn2quickder";
 +  installPhase = ''
-+    mkdir -p $out/${pythonPackages.python.sitePackages}/
-+    mkdir -p $out/bin $out/lib $out/sbin $out/man
++    mkdir -p $out/lib $out/man
 +    make DESTDIR=$out PREFIX=/ all
 +    make DESTDIR=$out PREFIX=/ install
 +    '';
 +
 +  meta = with stdenv.lib; {
-+    description = "An ASN.1 compiler with a backend for Quick DER";
-+    homepage = https://github.com/vanrein/asn2quickder;
-+    license = licenses.bsd3;
++    description = "Quick (and Easy) DER, a Library for parsing ASN.1";
++    homepage = https://github.com/vanrein/quick-der;
++    license = licenses.bsd2;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ leenaars ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b5dcd8b29724..856910628647 100644
+index 856910628647..d99a313dc08f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5718,6 +5718,8 @@ in
-   apacheKafka_0_9 = callPackage ../servers/apache-kafka { majorVersion = "0.9"; };
-   apacheKafka_0_10 = callPackage ../servers/apache-kafka { majorVersion = "0.10"; };
+@@ -8884,6 +8884,8 @@ in
  
-+  asn2quickder = callPackage ../development/tools/asn2quickder {};
+   quesoglc = callPackage ../development/libraries/quesoglc { };
+ 
++  quickder = callPackage ../development/libraries/quickder {};
 +
-   astyle = callPackage ../development/tools/misc/astyle { };
+   quicksynergy = callPackage ../applications/misc/quicksynergy { };
  
-   electron = callPackage ../development/tools/electron { };
+   qwt = callPackage ../development/libraries/qwt {};
