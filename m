@@ -1,15 +1,15 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XFCE is slow and missing icons in current unstable channel
-Date: Fri, 29 Jul 2016 03:56:55 +0000
-Message-ID: <15174.closed.1469764615@nixpkgs.nixlore.dev>
-In-Reply-To: <15174@nixpkgs.nixlore.dev>
-References: <15174@nixpkgs.nixlore.dev>
+Subject: Re: Add a guard to prevent `NIXPKGS_CONFIG` from leaking into `nixos-rebuild`/hydra farm builds
+Date: Sun, 07 Aug 2016 18:41:37 +0000
+Message-ID: <15230.c238100105@nixpkgs.nixlore.dev>
+In-Reply-To: <15230@nixpkgs.nixlore.dev>
+References: <15230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15174
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15230#issuecomment-238100105
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@obadz That sounds good to be, do you have time to open a PR?
