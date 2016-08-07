@@ -1,15 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg: add extra darwin framework for 3.1
-Date: Sun, 07 Aug 2016 19:21:10 +0000
-Message-ID: <17577.c238102529@nixpkgs.nixlore.dev>
-In-Reply-To: <17577@nixpkgs.nixlore.dev>
-References: <17577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.netcdf4: 1.2.1 -> 1.2.4
+Date: Sun, 07 Aug 2016 20:19:09 +0000
+Message-ID: <17581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17577#issuecomment-238102529
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17581
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer the `gmu` failure is unrelated since it's caused by a 404, did you run into an issue?
+###### Motivation for this change
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17581
+base-commit: f6eae2efab68638259f27e0c56c3534155063543
