@@ -1,31 +1,38 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.netcdf4: 1.2.1 -> 1.2.4
-Date: Sun, 07 Aug 2016 20:19:09 +0000
-Message-ID: <17581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.netcdf4: 1.2.1 -> 1.2.4
+Date: Sun, 07 Aug 2016 20:19:10 +0000
+Message-ID: <17581.patch.9f1713e2aee3@nixpkgs.nixlore.dev>
+In-Reply-To: <17581@nixpkgs.nixlore.dev>
+References: <17581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17581/commits/9f1713e2aee329bdaae27a1957db9b462b997be5
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [x] OS X
-  - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17581
-base-commit: f6eae2efab68638259f27e0c56c3534155063543
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9fe5a47a9e61..c58971560fdf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7438,13 +7438,13 @@ in modules // {
+ 
+   netcdf4 = buildPythonPackage rec {
+     name = "netCDF4-${version}";
+-    version = "1.2.1";
++    version = "1.2.4";
+ 
+     disabled = isPyPy;
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/n/netCDF4/${name}.tar.gz";
+-      sha256 = "0wzg73zyjjhns4209vrcvh71gs392d16ynz76x3pl1xg2by723iy";
++      sha256 = "0lakjix9dhc26f33f03c13ffwspqcrk5j3mnnjczwxbb23ppwwx6";
+     };
+ 
+     propagatedBuildInputs = with self ; [
