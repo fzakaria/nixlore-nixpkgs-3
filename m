@@ -1,32 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs25pre: Removes doCheck = false
-Date: Sun, 07 Aug 2016 07:05:54 +0000
-Message-ID: <17574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs25pre: Removes doCheck = false
+Date: Sun, 07 Aug 2016 07:05:55 +0000
+Message-ID: <17574.c238067575@nixpkgs.nixlore.dev>
+In-Reply-To: <17574@nixpkgs.nixlore.dev>
+References: <17574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17574
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17574#issuecomment-238067575
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
-Fixes #13573. This package builds fine without this line now.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17574
-base-commit: 216ae3141a48544969ea094dc21071b3822b353b
+@DamienCassou, thanks for your PR! By analyzing the annotation information on this pull request, we identified @jwiegley, @binarin and @NicolasPetton to be potential reviewers
