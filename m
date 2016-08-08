@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build system with `boot.plymouth.enable = true`
-Date: Mon, 08 Aug 2016 12:54:35 +0000
-Message-ID: <17513.c238226566@nixpkgs.nixlore.dev>
-In-Reply-To: <17513@nixpkgs.nixlore.dev>
-References: <17513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xtreemfs: fix build
+Date: Mon, 08 Aug 2016 13:24:17 +0000
+Message-ID: <17551.merged.1470662657@nixpkgs.nixlore.dev>
+In-Reply-To: <17551@nixpkgs.nixlore.dev>
+References: <17551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17513#issuecomment-238226566
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17551
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I sense hidden parameters D: To make sure we are on the same page: try commit 4fb05dc8b9bee1d25005269c12e388558d39d3cd (tested it right now, latest master ATM). Do you have `build-use-sandbox = true`?
+Merged into master as 34086084fc951dbcfe921cac2b90ffa41b4d6d29.
