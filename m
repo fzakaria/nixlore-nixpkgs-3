@@ -1,19 +1,32 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: set default for boot.tmpOnTmpfs to true
-Date: Mon, 08 Aug 2016 14:23:09 +0000
-Message-ID: <17494.c238253294@nixpkgs.nixlore.dev>
-In-Reply-To: <17494@nixpkgs.nixlore.dev>
-References: <17494@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build system with `boot.plymouth.enable = true`
+Date: Mon, 08 Aug 2016 14:27:13 +0000
+Message-ID: <17513.c238254527@nixpkgs.nixlore.dev>
+In-Reply-To: <17513@nixpkgs.nixlore.dev>
+References: <17513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17494#issuecomment-238253294
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17513#issuecomment-238254527
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cmfwyp Subjectively that would be a bigger problem on NixOS because it's the main platform for overall Nix development and also for Hydra hosts, which together (anecdotally!) account for almost all "big" builds in the Linux/Nix world.
+Here is the error from the last iteration of [this loop](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/stage-1.nix#L85) with `set -x`:
 
-That said, I also do like `/tmp` more for storing builds precisely because of its FHS semantics (they are not needed to be "persistent"). Also, speed and disk wear concerns for small builds are important too.
+```
+++ LINK=libpthread-2.23.so
+++ '[' LINK:0:1 '!=' / ']'
++++ dirname /nix/store/98s2znxww6x7h2ch7cj1w5givahxmdna-glibc-2.23/lib/libpthread.so.0
+++ LINK=/nix/store/98s2znxww6x7h2ch7cj1w5givahxmdna-glibc-2.23/lib/libpthread-2.23.so
+++ LIB=/nix/store/98s2znxww6x7h2ch7cj1w5givahxmdna-glibc-2.23/lib/libpthread-2.23.so
++++ basename /nix/store/98s2znxww6x7h2ch7cj1w5givahxmdna-glibc-2.23/lib/libpthread-2.23.so
+++ '[' '!' -f /nix/store/prfgx4c19m2j30cszr5cl1z9m3jz9kf5-extra-utils/lib/libpthread-2.23.so ']'
++++ readlink /nix/store/98s2znxww6x7h2ch7cj1w5givahxmdna-glibc-2.23/lib/libpthread-2.23.so
+++ '[' '' '!=' '' ']'
+++ read BIN
++ exitHandler
++ exitCode=1
+```
 
-I'm not sure how this problem should be solved. For some prior experience, on Arch Linux `/tmp` is used for builds by `yaourt` which is a popular tool for building and installing packages from source. I needed to remount `/tmp` or move build to somewhere enough times for me to remember (but not really frequently) when I had 2 and later 4GB of RAM.
+It looks to me like the call to `find` is failing which causes `read BIN` to fail because of `set +o pipefail`.
