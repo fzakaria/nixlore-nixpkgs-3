@@ -1,33 +1,15 @@
-From: "Rok Garbas" <rok@garbas.si>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs: ensure that all scripts in nodejs have proper shebangs
-Date: Mon, 08 Aug 2016 14:19:41 +0000
-Message-ID: <17594.patch.ae233e6054bd@nixpkgs.nixlore.dev>
-In-Reply-To: <17594@nixpkgs.nixlore.dev>
-References: <17594@nixpkgs.nixlore.dev>
+Subject: Re: Division of packages outputs
+Date: Mon, 08 Aug 2016 14:29:07 +0000
+Message-ID: <17593.c238255126@nixpkgs.nixlore.dev>
+In-Reply-To: <17593@nixpkgs.nixlore.dev>
+References: <17593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17594/commits/ae233e6054bdd16b4b994418bf254220782fa34e
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17593#issuecomment-238255126
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/nodejs.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index f0f4d71e3912..c10fe99f74a9 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -40,6 +40,10 @@ in stdenv.mkDerivation {
-     sed -i 's/raise.*No Xcode or CLT version detected.*/version = "7.0.0"/' tools/gyp/pylib/gyp/xcode_emulation.py
-   '';
- 
-+  postInstall = ''
-+    PATH=$out/bin:$PATH patchShebangs $out
-+  '';
-+
-   patches = stdenv.lib.optionals stdenv.isDarwin [ ./no-xcode.patch ];
- 
-   buildInputs = extraBuildInputs
+Perhaps you want `lib.getDev` and `lib.getOutput` in general (that said it's not really convenient to use it instead of `.dev` everywhere -- there were talks of making `.dev`, `.bin` and others present in all packages and point to the real output but no code).
