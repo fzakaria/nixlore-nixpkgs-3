@@ -1,30 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: timewarrior: manpages not installed properly
-Date: Mon, 08 Aug 2016 08:01:01 +0000
-Message-ID: <17591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamspeak_client: 3.0.19.3 -> 3.0.19.4
+Date: Mon, 08 Aug 2016 08:22:46 +0000
+Message-ID: <17576.merged.1470644566@nixpkgs.nixlore.dev>
+In-Reply-To: <17576@nixpkgs.nixlore.dev>
+References: <17576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17591
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17576
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**I post this as issue because I do not know how to fix it**
-## Issue description
-
-``` bash
-man timew
-```
-
-results in not found.
-### Steps to reproduce
-
-See above
-## Technical details
-- System: 16.09pre87999.20f009d (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: "16.09pre87999.20f009d"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/17591
+Merged into master as ebda79230b13fece6f7de712fb80e6d2ced68d53.
