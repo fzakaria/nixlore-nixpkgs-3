@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geeqie: 1.2.3 -> 1.3
-Date: Mon, 08 Aug 2016 09:06:15 +0000
-Message-ID: <17582.merged.1470647175@nixpkgs.nixlore.dev>
-In-Reply-To: <17582@nixpkgs.nixlore.dev>
-References: <17582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss: 3.23 -> 3.24
+Date: Mon, 08 Aug 2016 10:11:26 +0000
+Message-ID: <17588.merged.1470651086@nixpkgs.nixlore.dev>
+In-Reply-To: <17588@nixpkgs.nixlore.dev>
+References: <17588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17582
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17588
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8fbb6fa5ccb6c825bcb23aad127439127eb4c0c.
+Merged into master as 2d71df18d3dcb1e70552308af781b8e7b5c0bb37.
