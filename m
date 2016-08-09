@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs python repl isn't very terminal-friendly
-Date: Tue, 09 Aug 2016 08:01:23 +0000
-Message-ID: <17607.c238481755@nixpkgs.nixlore.dev>
-In-Reply-To: <17607@nixpkgs.nixlore.dev>
-References: <17607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vagrant: use libarchive lib from Nix
+Date: Tue, 09 Aug 2016 10:01:48 +0000
+Message-ID: <17597.merged.1470736908@nixpkgs.nixlore.dev>
+In-Reply-To: <17597@nixpkgs.nixlore.dev>
+References: <17597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17607#issuecomment-238481755
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17597
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should include readline by default. I've been long wanting to do that, but never had the time.
+Merged into master as 746b591c684f4a69f85dd49c05961892a3ac2b4b.
