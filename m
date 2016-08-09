@@ -1,38 +1,37 @@
 From: "obadz" <obadz-git@obadz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos-{generate-config/install/rebuild/manpages}: expose from nixpkgs for non-NixOS users
-Date: Tue, 09 Aug 2016 16:27:46 +0000
-Message-ID: <17616.patch.50592153ff43@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/installer.nix: include the nixos manual rather than it's dependencies
+Date: Tue, 09 Aug 2016 16:27:47 +0000
+Message-ID: <17616.patch.6900476b05e0@nixpkgs.nixlore.dev>
 In-Reply-To: <17616@nixpkgs.nixlore.dev>
 References: <17616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17616/commits/50592153ff4304b493b7a408f4a0cf8ed06a45bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17616/commits/6900476b05e02d588bf2da16ef9fffd6842482e4
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ nixos/tests/installer.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d89c076a14ad..b945ced7cfb6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17188,6 +17188,15 @@ in
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index 1df2c651f9bc..1f9407151294 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -203,13 +203,10 @@ let
+             # need must be included in the VM.
+             system.extraDependencies = with pkgs;
+               [ sudo
+-                libxml2.bin
+-                libxslt.bin
+-                docbook5
+-                docbook5_xsl
+                 unionfs-fuse
+                 ntp
+                 nixos-artwork
++                nixos-manpages
+                 perlPackages.XMLLibXML
+                 perlPackages.ListCompare
  
-   nixos-container = callPackage ../tools/virtualization/nixos-container { };
- 
-+  nixos-default-config = import ../../nixos { inherit system; configuration = { }; };
-+
-+  inherit (nixos-default-config.config.system.build)
-+    nixos-generate-config
-+    nixos-install
-+    nixos-rebuild;
-+
-+  nixos-manpages = nixos-default-config.config.system.build.manual.manpages;
-+
-   norwester-font = callPackage ../data/fonts/norwester  {};
- 
-   nut = callPackage ../applications/misc/nut { };
