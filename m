@@ -1,20 +1,15 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Datefudge
-Date: Tue, 09 Aug 2016 14:09:24 +0000
-Message-ID: <16610.c238564643@nixpkgs.nixlore.dev>
-In-Reply-To: <16610@nixpkgs.nixlore.dev>
-References: <16610@nixpkgs.nixlore.dev>
+Subject: Re: Libffi not found in Vagrant when trying to install plugins
+Date: Tue, 09 Aug 2016 15:27:40 +0000
+Message-ID: <16837.closed.1470756460@nixpkgs.nixlore.dev>
+In-Reply-To: <16837@nixpkgs.nixlore.dev>
+References: <16837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16610#issuecomment-238564643
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16837
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat, @matthewbauer: 
-
-It was indeed a rights issue. Fixed. Should be ready to merge now. 
-I've tested successfully on Debian and NixOS.
-
-Should I try to reenable this test in GnuTLS?
+Closed.
