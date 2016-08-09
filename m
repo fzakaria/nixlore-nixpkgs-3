@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add wscat, a tool for accessing web sockets
-Date: Tue, 09 Aug 2016 20:59:25 +0000
-Message-ID: <17618.merged.1470776365@nixpkgs.nixlore.dev>
-In-Reply-To: <17618@nixpkgs.nixlore.dev>
-References: <17618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vagrant: FIX #16837 vagrant plugin install
+Date: Tue, 09 Aug 2016 21:00:20 +0000
+Message-ID: <17614.c238689671@nixpkgs.nixlore.dev>
+In-Reply-To: <17614@nixpkgs.nixlore.dev>
+References: <17614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17618
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17614#issuecomment-238689671
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88f3d043b63551377ecb7a6f50469e8c6cbe15f1.
+@kamilchm Looking forward to your PR :) I like to use `overrideDerivation` locally when I need to get something working quickly, and then upstream it later with a little cleanup.
