@@ -1,15 +1,15 @@
-From: "maximvl" <maximvl@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The URL mentioned in default.nix when Nix is too old is broken
-Date: Mon, 08 Aug 2016 18:05:09 +0000
-Message-ID: <15344.c238324542@nixpkgs.nixlore.dev>
-In-Reply-To: <15344@nixpkgs.nixlore.dev>
-References: <15344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Just strip everything by default, fully tested version :-)
+Date: Tue, 09 Aug 2016 14:04:19 +0000
+Message-ID: <15339.c238563131@nixpkgs.nixlore.dev>
+In-Reply-To: <15339@nixpkgs.nixlore.dev>
+References: <15339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15344#issuecomment-238324542
-X-GitHub-Login: maximvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15339#issuecomment-238563131
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got error message on old system with Nix, went to wiki page, tried it's commands, they failed, installed Nix from scratch, then found this thread. This experience is really confusing for me as a user, please do something with misleading message.
+@vcunat I just rebased everything and fixed some merge conflict. I know this is getting tedious, but could you give it another try ?
