@@ -1,23 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs python repl isn't very terminal-friendly
-Date: Tue, 09 Aug 2016 06:37:37 +0000
-Message-ID: <17607.c238466411@nixpkgs.nixlore.dev>
-In-Reply-To: <17607@nixpkgs.nixlore.dev>
-References: <17607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Revert "http-parser: Broken on Pure Darwin"
+Date: Tue, 09 Aug 2016 06:41:33 +0000
+Message-ID: <17609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17607#issuecomment-238466411
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17609
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default `python` is a stripped version. All packages that use `buildPythonPackage` also depend on this version. 
+###### Motivation for this change
 
-> It's also kind of awkward to have the distinction, because if I do nix-shell -p pythonPackages.boto3 pythonFull I end up with no readline, but nix-shell -p pythonFull pythonPackages.boto3 gives me a version with readline.
+The reverted commit prevents evaluation of `http-parser` on Darwin because it doesn't work on `pure-darwin`. While it looks like a good idea to disable this, it prevents the whole `node` as well as the whole `rust` infrastructure from evaluating on Darwin, even if people don't use `pure-darwin`.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I guess the `setupHook` together with `PYTHONPATH` being evaluated from left to right is responsible for that.
+---
 
-> I do want the overall default experience to be good for people coming from other systems
-
-Do we want `python` to refer to a full version of Python by default, or do we want to point it to something that is sufficient for most users and especially sufficient for most other packages that depend on Python, and taking into account the closure size?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17609
+base-commit: c31f05e063bdb3152f4cdd6ef2e18ee0b9ec0532
