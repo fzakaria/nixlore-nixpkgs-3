@@ -1,15 +1,37 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Properly fix nixos-version --hash when building from Git
-Date: Tue, 09 Aug 2016 15:38:26 +0000
-Message-ID: <17610.merged.1470757106@nixpkgs.nixlore.dev>
-In-Reply-To: <17610@nixpkgs.nixlore.dev>
-References: <17610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Update pysftp
+Date: Tue, 09 Aug 2016 15:46:11 +0000
+Message-ID: <17615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17610
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17615
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b9d9eded15e13079b1f0fef059ecb25bfb308c4.
+###### Motivation for this change
+
+The following packages fail to build when running `nox-review wip`, but they also fail to build on master:
+- python35Packages.fdroidserver
+- mysqlWorkbench
+- buildbot
+- python27Packages.sqlalchemy_migrate_0_7
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17615
+base-commit: f8fad62c8e8ea4ec80a5836318fc5c87f0f9fee5
