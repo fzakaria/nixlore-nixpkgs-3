@@ -1,15 +1,33 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "ibrahimsag" <ibrahimsag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Properly fix nixos-version --hash when building from Git
-Date: Tue, 09 Aug 2016 14:32:32 +0000
-Message-ID: <17610.c238571992@nixpkgs.nixlore.dev>
-In-Reply-To: <17610@nixpkgs.nixlore.dev>
-References: <17610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update marathon to v1.1.1
+Date: Tue, 09 Aug 2016 14:33:52 +0000
+Message-ID: <17612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17610#issuecomment-238571992
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17612
+X-GitHub-Login: ibrahimsag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason I'm using `.git-revision` is that it also works with the nixpkgs channels, see `nixos/lib/make-channel.nix`, which don't contain the `.git` directory. What is your problem with the `.git-revision` file in the root directory? We already have had `.version-suffix` following the same principle.
+###### Motivation for this change
+
+version update.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17612
+base-commit: 397a17aef9e6c213cc2b3adc2c2ca3db76b213cb
