@@ -1,28 +1,33 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Expose nixos-tools (nixos-{generate-config, install, option, rebuild}) into nixpkgs
-Date: Tue, 09 Aug 2016 18:14:46 +0000
-Message-ID: <17616.c238641694@nixpkgs.nixlore.dev>
-In-Reply-To: <17616@nixpkgs.nixlore.dev>
-References: <17616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rkt: 1.11.0 -> 1.12.0
+Date: Tue, 09 Aug 2016 18:48:14 +0000
+Message-ID: <17620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17616#issuecomment-238641694
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17620
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@obadz That will cause `nix-env -qa` to evaluate a NixOS system configuration, which probably adds some significant overhead.
+###### Motivation for this change
 
-Another issue is that the nixos-\* tools were not written with the intent to be portable to other Linux distributions. I don't really look forward to having to support arbitrary other systems. 
+version bump
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-If the goal is to support installing from inside another distribution, a better approach might be to use the system tarball (see `modules/installer/cd-dvd/system-tarball.nix`), which could be extended with some script to easily chroot into the tarball. So installation would be something like:
+---
 
-```
-$ curl http://.../nixos.tar.xz | tar xf -
-$ nixos-*/enter-chroot
-[root@...]# ls /
-/nix /mnt /proc ...
-[root@...]# nixos-generate-config
-[root@...]# nixos-install
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17620
+base-commit: 200571116408cd85a688c779b17d8516ea417d12
