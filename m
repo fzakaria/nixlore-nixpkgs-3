@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update atom
-Date: Tue, 09 Aug 2016 14:25:49 +0000
-Message-ID: <17611.c238569737@nixpkgs.nixlore.dev>
-In-Reply-To: <17611@nixpkgs.nixlore.dev>
-References: <17611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Properly fix nixos-version --hash when building from Git
+Date: Tue, 09 Aug 2016 14:32:32 +0000
+Message-ID: <17610.c238571992@nixpkgs.nixlore.dev>
+In-Reply-To: <17610@nixpkgs.nixlore.dev>
+References: <17610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17611#issuecomment-238569737
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17610#issuecomment-238571992
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@despairblue, thanks for your PR! By analyzing the annotation information on this pull request, we identified @offlinehacker, @abbradar and @travisbhartwell to be potential reviewers
+The reason I'm using `.git-revision` is that it also works with the nixpkgs channels, see `nixos/lib/make-channel.nix`, which don't contain the `.git` directory. What is your problem with the `.git-revision` file in the root directory? We already have had `.version-suffix` following the same principle.
