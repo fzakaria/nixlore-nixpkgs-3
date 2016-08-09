@@ -1,30 +1,15 @@
-From: "ibrahimsag" <ibrahimsag@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update marathon to v1.1.1
-Date: Tue, 09 Aug 2016 20:15:02 +0000
-Message-ID: <17612.c238676644@nixpkgs.nixlore.dev>
-In-Reply-To: <17612@nixpkgs.nixlore.dev>
-References: <17612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkt: 1.11.0 -> 1.12.0
+Date: Tue, 09 Aug 2016 20:23:05 +0000
+Message-ID: <17620.merged.1470774185@nixpkgs.nixlore.dev>
+In-Reply-To: <17620@nixpkgs.nixlore.dev>
+References: <17620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17612#issuecomment-238676644
-X-GitHub-Login: ibrahimsag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17620
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it hasn't run more for much. i will keep this thread posted.
-
-On Tuesday, 9 August 2016, Kevin Cox notifications@github.com wrote:
-
-> There isn't much to complain about but I'll try to deploy it soon.
-> @ibrahimsag https://github.com/ibrahimsag have you been running this
-> for a while? I like to run it for at least a couple of days before merging
-> it in.
-> 
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/17612#issuecomment-238674630, or mute
-> the thread
-> https://github.com/notifications/unsubscribe-auth/ACMJQSleP9PY03m_xKZbHEmEC-rQ4aJoks5qeN4OgaJpZM4JgJIe
-> .
+Merged into master as 918b11e64c99d094f8b91e87f7b7c6b11851ce55.
