@@ -1,15 +1,23 @@
-From: "a1russell" <a1russell@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] syncthing: 0.12.25 -> 0.14.3 (backport to 16.03)
-Date: Tue, 09 Aug 2016 12:27:16 +0000
-Message-ID: <17556.c238537408@nixpkgs.nixlore.dev>
-In-Reply-To: <17556@nixpkgs.nixlore.dev>
-References: <17556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Properly fix nixos-version --hash when building from Git
+Date: Tue, 09 Aug 2016 12:33:30 +0000
+Message-ID: <17610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17556#issuecomment-238537408
-X-GitHub-Login: a1russell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17610
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for doing this, @jokogr!
+First of all sorry for not reviewing #17218 in the first place.
+
+The changes here IMHO follow a better approach by using the .git directory directly for fetching the hash rather than placing an additional `.git-revision` file beneath it containing the same redundant information.
+
+@bennofs: Can you test whether these changes work for you as well?
+
+Cc: @Profpatsch
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17610
+base-commit: b0b0a45bb1277e77528a0216a0f697540ef659a6
