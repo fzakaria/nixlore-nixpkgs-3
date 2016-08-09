@@ -1,32 +1,41 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "Kamil Chmielewski" <kamil.chm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vagrant: FIX #16837 vagrant plugin install
-Date: Tue, 09 Aug 2016 15:10:24 +0000
-Message-ID: <17614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vagrant: FIX #16837 vagrant plugin install
+Date: Tue, 09 Aug 2016 15:10:25 +0000
+Message-ID: <17614.patch.5d5b2d3f8f34@nixpkgs.nixlore.dev>
+In-Reply-To: <17614@nixpkgs.nixlore.dev>
+References: <17614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17614/commits/5d5b2d3f8f341c31a5da2ada182f8a2a9bb9935c
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixed https://github.com/NixOS/nixpkgs/issues/16837 for me.
-There are few more things to patch there, like `grep` and `bash` but I didn't encounter any problems with them while installing `vagrant-hostmanager`.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/vagrant/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17614
-base-commit: b0b0a45bb1277e77528a0216a0f697540ef659a6
+diff --git a/pkgs/development/tools/vagrant/default.nix b/pkgs/development/tools/vagrant/default.nix
+index ae1dbe4462cf..e84387271356 100644
+--- a/pkgs/development/tools/vagrant/default.nix
++++ b/pkgs/development/tools/vagrant/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, dpkg, curl, libarchive, openssl, ruby, buildRubyGem, libiconv
+-, libxml2, libxslt, makeWrapper }:
++, libxml2, libxslt, coreutils, makeWrapper }:
+ 
+ assert stdenv.system == "x86_64-linux" || stdenv.system == "i686-linux";
+ 
+@@ -96,6 +96,11 @@ stdenv.mkDerivation rec {
+     cp -r opt "$out"
+     cp -r usr/bin "$out"
+     wrapProgram "$out/bin/vagrant" --prefix LD_LIBRARY_PATH : "$out/opt/vagrant/embedded/lib"
++
++    substituteInPlace $out/opt/vagrant/embedded/lib/ruby/2.2.0/x86_64-linux/rbconfig.rb \
++      --replace '"/bin/mkdir' '"${coreutils}/bin/mkdir'
++    substituteInPlace $out/opt/vagrant/embedded/lib/ruby/2.2.0/x86_64-linux/rbconfig.rb \
++      --replace "'/usr/bin/install" "'${coreutils}/bin/install"
+   '';
+ 
+   preFixup = ''
