@@ -1,33 +1,31 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "cmfwyp" <cmfwyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixpkgs python repl isn't very terminal-friendly
-Date: Tue, 09 Aug 2016 03:43:13 +0000
-Message-ID: <17607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calibre: add desktop entry files
+Date: Tue, 09 Aug 2016 03:46:12 +0000
+Message-ID: <17608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17607
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17608
+X-GitHub-Login: cmfwyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I can't use standard terminal keys in the `python` from nixpkgs.
-### Steps to reproduce
-1. `nix-shell -p python`
-2. `python`
-3. Enter `5 + 5`
-4. Press the up arrow.
-5. Weep when you see `^[[A`
-6. Press the left arrow
-7. Weep when you see `^[[D`
-8. Press ctrl-A
-9. Weep when you see `^A`
-## Technical details
-
-I tried it on darwin nixpkgs and on NixOS:
-- NixOS version: 16.03pre73316.93d8671 (Emu)
-- Darwin Nixpkgs version: 16.09pre87549.8a1e7cd
+Calibre was missing a `.desktop` file.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/17607
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17608
+base-commit: d9c368a1404587d84cf3f34fa9a375b9e1914d8c
