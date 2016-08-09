@@ -1,33 +1,37 @@
-From: "ibrahimsag" <ibrahimsag@users.noreply.github.com>
+From: =?utf-8?q?ibrahim_Sa=C4=9F=C4=B1ro=C4=9Flu?= <ibrahimsag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update marathon to v1.1.1
-Date: Tue, 09 Aug 2016 14:33:52 +0000
-Message-ID: <17612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] marathon: 0.15.3 -> v1.1.1
+Date: Tue, 09 Aug 2016 14:33:53 +0000
+Message-ID: <17612.patch.1b8dfb47e2d8@nixpkgs.nixlore.dev>
+In-Reply-To: <17612@nixpkgs.nixlore.dev>
+References: <17612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17612/commits/1b8dfb47e2d88a452872be5148f444db2298143c
 X-GitHub-Login: ibrahimsag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-version update.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/marathon/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17612
-base-commit: 397a17aef9e6c213cc2b3adc2c2ca3db76b213cb
+diff --git a/pkgs/applications/networking/cluster/marathon/default.nix b/pkgs/applications/networking/cluster/marathon/default.nix
+index 11c275c9f490..f737d4e04bd5 100644
+--- a/pkgs/applications/networking/cluster/marathon/default.nix
++++ b/pkgs/applications/networking/cluster/marathon/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "marathon-${version}";
+-  version = "0.15.3";
++  version = "1.1.1";
+ 
+   src = fetchurl {
+-    url = "https://downloads.mesosphere.io/marathon/v${version}/marathon-${version}.tgz";
+-    sha256 = "1br4k596sjp4cf5l2nyaqhlsfdr443n08fvdyf4kilhr803x2rjq";
++    url = "https://downloads.mesosphere.com/marathon/v${version}/marathon-${version}.tgz";
++    sha256 = "35a80401383f6551c45c676beed30b3c1af6d3ad027f44735c208abe8eaca93d";
+   };
+ 
+   buildInputs = [ makeWrapper jdk mesos ];
