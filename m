@@ -1,33 +1,31 @@
-From: "fkz" <fkz@users.noreply.github.com>
+From: "Fabian Schmitthenner" <development@schmitthenner.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fix typo
-Date: Tue, 09 Aug 2016 18:50:09 +0000
-Message-ID: <17621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix typo
+Date: Tue, 09 Aug 2016 18:50:10 +0000
+Message-ID: <17621.patch.03e137c92bc5@nixpkgs.nixlore.dev>
+In-Reply-To: <17621@nixpkgs.nixlore.dev>
+References: <17621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17621/commits/03e137c92bc53d46f16ba687b5a3b9e7762a49d6
 X-GitHub-Login: fkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-this is clearly a typo. see also NixOS/nix#1017 and NixOS/nix#836  for why this even compiles.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/vessel/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17621
-base-commit: 200571116408cd85a688c779b17d8516ea417d12
+diff --git a/pkgs/games/vessel/default.nix b/pkgs/games/vessel/default.nix
+index f85fd267485d..34b9a606fb96 100644
+--- a/pkgs/games/vessel/default.nix
++++ b/pkgs/games/vessel/default.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+       message = goBuyItNow;
+       name = "${name}-bin";
+       sha256 = "1vpwcrjiln2mx43h7ib3jnccyr3chk7a5x2bw9kb4lw8ycygvg96";
+-    } else throw "unsupported platform ${stdenv.s:ystem} only i686-linux supported for now.";
++    } else throw "unsupported platform ${stdenv.system} only i686-linux supported for now.";
+ 
+   phases = "installPhase";
+   ld_preload = ./isatty.c;
