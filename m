@@ -1,40 +1,33 @@
-From: "Stefan Junker" <mail@stefanjunker.de>
+From: "fkz" <fkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rkt: 1.11.0 -> 1.12.0
-Date: Tue, 09 Aug 2016 18:48:15 +0000
-Message-ID: <17620.patch.dd2074a493ec@nixpkgs.nixlore.dev>
-In-Reply-To: <17620@nixpkgs.nixlore.dev>
-References: <17620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix typo
+Date: Tue, 09 Aug 2016 18:50:09 +0000
+Message-ID: <17621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17620/commits/dd2074a493ec5722099911ba465b31aa9688bab6
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17621
+X-GitHub-Login: fkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/rkt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/rkt/default.nix b/pkgs/applications/virtualization/rkt/default.nix
-index e33ce9361adf..f5a6991dc80f 100644
---- a/pkgs/applications/virtualization/rkt/default.nix
-+++ b/pkgs/applications/virtualization/rkt/default.nix
-@@ -12,7 +12,7 @@ let
-   stage1Dir = "lib/rkt/stage1-images";
- 
- in stdenv.mkDerivation rec {
--  version = "1.11.0";
-+  version = "1.12.0";
-   name = "rkt-${version}";
-   BUILDDIR="build-${name}";
- 
-@@ -20,7 +20,7 @@ in stdenv.mkDerivation rec {
-       rev = "v${version}";
-       owner = "coreos";
-       repo = "rkt";
--      sha256 = "05lm9grckbyjmv1292v00vw4h3nv6r7gmq04zhahcjyw7crx06sv";
-+      sha256 = "0fkjhmssxyx2q699zcif5fvnpcs50l9pqrvy680dw670wsl3b7s7";
-   };
- 
-   stage1BaseImage = fetchurl {
+this is clearly a typo. see also NixOS/nix#1017 and NixOS/nix#836  for why this even compiles.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17621
+base-commit: 200571116408cd85a688c779b17d8516ea417d12
