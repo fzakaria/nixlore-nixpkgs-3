@@ -1,60 +1,35 @@
-From: "nyarly" <nyarly@users.noreply.github.com>
+From: "lfam" <lfam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Maven can't be used directly
-Date: Mon, 08 Aug 2016 23:16:40 +0000
-Message-ID: <17603@nixpkgs.nixlore.dev>
+Subject: services.nginx.config not working as described
+Date: Tue, 09 Aug 2016 00:24:05 +0000
+Message-ID: <17604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17603
-X-GitHub-Login: nyarly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17604
+X-GitHub-Login: lfam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-Using nixpkg.maven, the `mvn` command doesn't work - it cannot find java.lang by default.
+The variable `services.nginx.config` is described as "Verbatim nginx.conf configuration." I have used this variable for a while without any problems.
 
-Digging into this, the `mvn` wrapper sets a JAVA_HOME environment variable incorrectly.
+However, something changed recently that caused there to be a second "http" block added to the generated /nix/store/...-nginx.conf, which causes the nginx service to fail in the configuration verification invoked in the nginx systemd unit's `ExecStartPre` field.
 ### Steps to reproduce
 
-What I'm doing (which is hardly minimal...) is:
+Use the nixos "unstable" channel corresponding to Git revision 20f009d56df9a0e5f224761ba48aa4142564753e.
 
-`git clone git@github.com:HubSpot/Singularity.git`
-create default.nix like:
+Pass a valid nginx configuration file to `services.nginx.config`, enable `services.nginx`, and rebuild the system. `systemctl status nginx` should demonstrate that the service has failed like this:
 ```
-{ pkgs ? import <nixpkgs> {} }:
-let
-  inherit (pkgs) stdenv maven;
-in stdenv.mkDerivation {
-  name = "singularity";
-  src = ./.;
-  buildInputs = [
-    maven
-  ];
-}
+nginx[14176]: nginx: [emerg] "http" directive is duplicate in /nix/store/...-nginx.conf:70
 ```
-```
-nix-shell
-mvn compile
-```
-Result is that the build fails pretty early with 'cannot find java.lang in classpath`
-
-More directly, compare:
-```
-echo $JAVA_HOME
-```
-to
-```
-cat $(which mvn)
-```
-(note that the enviroment variable has an extra `lib/openjdk`
 ## Technical details
 - System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-  NixOS: `16.03.847.8688c17 (Emu)`
+  16.09pre87999.20f009d (Flounder)
 - Nix version: (run `nix-env --version`)
-  `nix-env (Nix) 1.11.2`
+  nix-env (Nix) 1.11.2
 - Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-  `16.03.847.8688c17`
+  "16.09pre87999.20f009d"
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/17603
+GitHub: https://github.com/NixOS/nixpkgs/issues/17604
