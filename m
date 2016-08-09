@@ -1,33 +1,31 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Revert "http-parser: Broken on Pure Darwin"
-Date: Tue, 09 Aug 2016 06:41:33 +0000
-Message-ID: <17609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "http-parser: Broken on Darwin"
+Date: Tue, 09 Aug 2016 06:41:34 +0000
+Message-ID: <17609.patch.179fe458446e@nixpkgs.nixlore.dev>
+In-Reply-To: <17609@nixpkgs.nixlore.dev>
+References: <17609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17609/commits/179fe458446e3ef283fac8de48a47a15a27f2ed9
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The reverted commit prevents evaluation of `http-parser` on Darwin because it doesn't work on `pure-darwin`. While it looks like a good idea to disable this, it prevents the whole `node` as well as the whole `rust` infrastructure from evaluating on Darwin, even if people don't use `pure-darwin`.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [x] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit ea14f5c86dd1e28e4cf367c311353efb713e1a9e.
 ---
+ pkgs/development/libraries/http-parser/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17609
-base-commit: c31f05e063bdb3152f4cdd6ef2e18ee0b9ec0532
+diff --git a/pkgs/development/libraries/http-parser/default.nix b/pkgs/development/libraries/http-parser/default.nix
+index df3f68b12493..e8a8ecee95e4 100644
+--- a/pkgs/development/libraries/http-parser/default.nix
++++ b/pkgs/development/libraries/http-parser/default.nix
+@@ -42,6 +42,6 @@ in stdenv.mkDerivation {
+     homepage = https://github.com/joyent/http-parser;
+ 
+     license = stdenv.lib.licenses.mit;
+-    platforms = stdenv.lib.platforms.linux; # Broken on pure-darwin, wants xcode
++    platforms = stdenv.lib.platforms.unix;
+   };
+ }
