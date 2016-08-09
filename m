@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Expose nixos-tools (nixos-{generate-config, install, option, rebuild}) into nixpkgs
-Date: Tue, 09 Aug 2016 16:37:10 +0000
-Message-ID: <17616.c238611908@nixpkgs.nixlore.dev>
-In-Reply-To: <17616@nixpkgs.nixlore.dev>
-References: <17616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "http-parser: Broken on Pure Darwin"
+Date: Tue, 09 Aug 2016 16:54:12 +0000
+Message-ID: <17609.c238617010@nixpkgs.nixlore.dev>
+In-Reply-To: <17609@nixpkgs.nixlore.dev>
+References: <17609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17616#issuecomment-238611908
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17609#issuecomment-238617010
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:-1: on this as it's already possible to build these tools, e.g. `nix-build nixos/ -A config.system.build.nixos-install`, and they really don't belong in the `pkgs` tree (which is not intended as a place to store source code of packages).
+It's not building in Hydra: http://hydra.nixos.org/build/38320273/nixlog/1/raw
