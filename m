@@ -1,42 +1,71 @@
 From: "Matthew" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] wikicurses: fix build error
-Date: Tue, 09 Aug 2016 21:59:38 +0000
-Message-ID: <17623.patch.7833781b43af@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] uksmtools: delete
+Date: Tue, 09 Aug 2016 21:59:39 +0000
+Message-ID: <17623.patch.0540e567a8b5@nixpkgs.nixlore.dev>
 In-Reply-To: <17623@nixpkgs.nixlore.dev>
 References: <17623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17623/commits/7833781b43afa258d22c76076bb0c510ad5c433b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17623/commits/0540e567a8b5df8f4ca7441e480578530e50657f
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would error when a config file was missing. This patch comes from
-github and can be removed once 4b944ac339312b642c6dc5d6b5a2f7be7503218f
-is included in a release.
----
- pkgs/applications/misc/wikicurses/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Sources are not available from GitHub anymore and it appears to be
+unmantained. A request was sent to the AUR mailing list to delete it on
+May 26, 2016:
 
-diff --git a/pkgs/applications/misc/wikicurses/default.nix b/pkgs/applications/misc/wikicurses/default.nix
-index 54e56785071d..2b11ccf58379 100644
---- a/pkgs/applications/misc/wikicurses/default.nix
-+++ b/pkgs/applications/misc/wikicurses/default.nix
-@@ -9,6 +9,16 @@ pythonPackages.buildPythonApplication rec {
-     sha256 = "1yxgafk1sczg1xi2p6nhrvr3hchp7ydw98n48lp3qzwnryn1kxv8";
-   };
+https://lists.archlinux.org/pipermail/aur-requests/2016-May/011706.html
+---
+ pkgs/os-specific/linux/uksmtools/default.nix | 27 --------------------
+ pkgs/top-level/all-packages.nix              |  2 --
+ 2 files changed, 29 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/uksmtools/default.nix
+
+diff --git a/pkgs/os-specific/linux/uksmtools/default.nix b/pkgs/os-specific/linux/uksmtools/default.nix
+deleted file mode 100644
+index 4efc2d42f2be..000000000000
+--- a/pkgs/os-specific/linux/uksmtools/default.nix
++++ /dev/null
+@@ -1,27 +0,0 @@
+-{ stdenv, fetchgit, cmake }:
+-
+-stdenv.mkDerivation rec {
+-  name = "uksmtools-${version}";
+-  version = "2015-09-25";
+-
+-  # This project uses git submodules, which fetchFromGitHub doesn't support:
+-  src = fetchgit {
+-    sha256 = "1nj53f24qjp0d87fzrz0y72rmv6lhxyiaqrsbd9v423h5zpmkrnj";
+-    rev = "9f59a3a0b494b758aa91d7d8fa04e21b5e6463c0";
+-    url = "https://github.com/pfactum/uksmtools.git";
+-  };
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  enableParallelBuilding = true;
+-
+-  doCheck = false;
+-
+-  meta = with stdenv.lib; {
+-    description = "Tools to control Linux UKSM (Ultra Kernel Same-page Merging)";
+-    homepage = https://github.com/pfactum/uksmtools/;
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ nckx ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ef0fb1b27412..94971809b088 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11756,8 +11756,6 @@ in
  
-+  patches = [
-+    # This is necessary to build without a config file.
-+    # It can be safely removed after updating to wikicurses to 1.4
-+    # or when commit 4b944ac339312b642c6dc5d6b5a2f7be7503218f is included
-+    (fetchurl {
-+      url = "https://github.com/ids1024/wikicurses/commit/4b944ac339312b642c6dc5d6b5a2f7be7503218f.patch";
-+      sha256 = "0ii4b0c4hb1zdhcpp4ij908mfy5b8khpm1l7xr7lp314lfhsg9as";
-+    })
-+  ];
-+
-   propagatedBuildInputs = with pythonPackages; [ urwid beautifulsoup4 lxml ];
+   udisks_glue = callPackage ../os-specific/linux/udisks-glue { };
  
-   meta = {
+-  uksmtools = callPackage ../os-specific/linux/uksmtools { };
+-
+   untie = callPackage ../os-specific/linux/untie { };
+ 
+   upower = callPackage ../os-specific/linux/upower { };
