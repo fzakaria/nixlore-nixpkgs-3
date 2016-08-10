@@ -1,38 +1,44 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: standardize multi-versioning suffix pattern in all-packages.nix
-Date: Wed, 10 Aug 2016 07:33:21 +0000
-Message-ID: <17625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] concatMap: reimplement using foldl'
+Date: Wed, 10 Aug 2016 08:13:08 +0000
+Message-ID: <17626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17625
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17626
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Using the following example:
+```
+$ cat benchconcatmap.nix
+with (import <nixpkgs/lib>);
 
-There are currently multiple different ways packages with multiple versions in `all-packages.nix` are named.
+flatten (
+     concatMap (a:
+       concatMap (b:
+         concatMap (c:
+           concatMap (d:
+             [d]
+           ) (range 1 40)
+         ) (range 1 40)
+       ) (range 1 20)
+     ) (range 1 8))
+```
+Previous implementation of concatMap took ~70s and ~400MB of ram
+to evaluate on my machine.
 
-As this can be is confusing, it would be better to have a common pattern for versions suffixes.
+Now it takes ~0.5s and ~350MB of ram.
 
-Non exhaustive list:
-### packageVVV
-- php55
-- python33
-- perl520
-- ghc801
-- erlangR18
-- gcc49
-- jdk7
-### package_V_V
-- ruby_1_9
-- scala_2_11
-- ocaml_3_08_0
-- guile_2_1
-### other patterns
-- package-V_x: nodejs-6_x
-- packageV_V: lua5_0
+That's a very nice improvement to CPU usage, apprently previous
+implementation was O(n^2). I have no idea why Nix takes 350MB of ram
+for 244k integers though.
+
+Note: new implementation doesn't flatten the list if it's nested more than once. I think current implementation is more correct and aligned with what one might expect.
+
+cc @edolstra @nbp
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/17625
+GitHub: https://github.com/NixOS/nixpkgs/pull/17626
+base-commit: b57a20b88995cdf773a77ab86d65bf3922cbe105
