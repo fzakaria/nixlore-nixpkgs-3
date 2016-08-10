@@ -1,31 +1,31 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireguard: require Linux >= 4.1 for module build
-Date: Wed, 10 Aug 2016 14:48:19 +0000
-Message-ID: <17632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireguard: require Linux >= 4.1 for module build
+Date: Wed, 10 Aug 2016 14:48:20 +0000
+Message-ID: <17632.patch.d55c77e51052@nixpkgs.nixlore.dev>
+In-Reply-To: <17632@nixpkgs.nixlore.dev>
+References: <17632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17632/commits/d55c77e510521467f326302ff1c6201c729a2f09
 X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-stop hydra from building the wireguard module for unsupported kernels
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/17632
-base-commit: 5ccfe7e8f281dd93b0e34b53a463149e0859ff17
+ pkgs/os-specific/linux/wireguard/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
+index df94d17012e2..0fda5d6b9d55 100644
+--- a/pkgs/os-specific/linux/wireguard/default.nix
++++ b/pkgs/os-specific/linux/wireguard/default.nix
+@@ -1,5 +1,8 @@
+ { stdenv, fetchgit, libmnl, kernel ? null }:
+ 
++# module requires Linux >= 4.1 https://www.wireguard.io/install/#kernel-requirements
++assert kernel != null -> stdenv.lib.versionAtLeast kernel.version "4.1";
++
+ let
+   name = "wireguard-unstable-${version}";
+ 
