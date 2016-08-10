@@ -1,52 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfsprogs: propagate libuuid
-Date: Wed, 10 Aug 2016 18:23:30 +0000
-Message-ID: <17640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfsprogs: propagate libuuid
+Date: Wed, 10 Aug 2016 18:23:31 +0000
+Message-ID: <17640.patch.02bbafdd8b92@nixpkgs.nixlore.dev>
+In-Reply-To: <17640@nixpkgs.nixlore.dev>
+References: <17640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17640/commits/02bbafdd8b92b723230e58fc8da96b4e2f943883
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-libxfs is broken without access to libuuid. Like from building ceph in http://hydra.nixos.org/build/38385720/nixlog/1.
-```
-configure: WARNING: xfs/xfs.h: present but cannot be compiled
-configure: WARNING: xfs/xfs.h:     check for missing prerequisite headers?
-configure: WARNING: xfs/xfs.h: see the Autoconf documentation
-configure: WARNING: xfs/xfs.h:     section "Present But Cannot Be Compiled"
-configure: WARNING: xfs/xfs.h: proceeding with the compiler's result
-configure: WARNING:     ## ----------------------------------------- ##
-configure: WARNING:     ## Report this to ceph-devel@vger.kernel.org ##
-configure: WARNING:     ## ----------------------------------------- ##
-```
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
-see also #17633
-
----
-
 Before, this would fail because libuuid needed to be available.
-```
-> echo '#include <xfs/xfs.h>' | cc -E -
-```
 
+> echo '#include <xfs/xfs.h>' | cc -E -
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/17640
-base-commit: 26d25774fae5b60c0c5ddbf37bae163c9569e4ff
+ pkgs/tools/filesystems/xfsprogs/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/filesystems/xfsprogs/default.nix b/pkgs/tools/filesystems/xfsprogs/default.nix
+index 1ac11c9e5412..96e7931f14c8 100644
+--- a/pkgs/tools/filesystems/xfsprogs/default.nix
++++ b/pkgs/tools/filesystems/xfsprogs/default.nix
+@@ -24,7 +24,8 @@ stdenv.mkDerivation rec {
+     ./4.3.0-sharedlibs.patch
+   ];
+ 
+-  buildInputs = [ gettext libuuid readline ];
++  propagatedBuildInputs = [ libuuid ];
++  buildInputs = [ gettext readline ];
+ 
+   outputs = [ "dev" "out" "bin" ]; # TODO: review xfs
+ 
