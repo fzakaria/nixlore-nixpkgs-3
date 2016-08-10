@@ -1,17 +1,32 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "swarren83" <swarren83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] concatMap: reimplement using foldl'
-Date: Wed, 10 Aug 2016 17:09:09 +0000
-Message-ID: <17626.c238935044@nixpkgs.nixlore.dev>
-In-Reply-To: <17626@nixpkgs.nixlore.dev>
-References: <17626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gocd-server: 16.6.0-3590 -> 16.7.0-3819
+Date: Wed, 10 Aug 2016 18:07:17 +0000
+Message-ID: <17637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17626#issuecomment-238935044
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17637
+X-GitHub-Login: swarren83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin if I understand correctly, `++` is O(n) and together in a recursive call it means O(n*n). 
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Related: what's the big O notation of `//`?
+---
+
+Bump gocd-server version and update sha256 checksum.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17637
+base-commit: 221f7f18c150f92e6772c0b912c56692e1da519e
