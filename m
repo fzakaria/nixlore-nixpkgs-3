@@ -1,56 +1,25 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "teburd" <teburd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gocd-agent / gocd-server: Reduce test memory requirements so Hydra builds
-Date: Wed, 10 Aug 2016 20:24:18 +0000
-Message-ID: <17647.patch.5d2980aa8ed0@nixpkgs.nixlore.dev>
-In-Reply-To: <17647@nixpkgs.nixlore.dev>
-References: <17647@nixpkgs.nixlore.dev>
+Subject: Gnome 3.20 Seahorse or Terminal SSH agent broken
+Date: Wed, 10 Aug 2016 20:27:15 +0000
+Message-ID: <17648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17647/commits/5d2980aa8ed04e45cb43a8b34375bb44157c214d
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17648
+X-GitHub-Login: teburd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/gocd-agent.nix  | 2 +-
- nixos/tests/gocd-server.nix | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## Issue description
 
-diff --git a/nixos/tests/gocd-agent.nix b/nixos/tests/gocd-agent.nix
-index b1282acdb044..5cadff089950 100644
---- a/nixos/tests/gocd-agent.nix
-+++ b/nixos/tests/gocd-agent.nix
-@@ -19,7 +19,7 @@ import ./make-test.nix ({ pkgs, ...} : {
-     gocd_agent =
-       { config, pkgs, ... }:
-       {
--        virtualisation.memorySize = 2048;
-+        virtualisation.memorySize = 2046;
-         services.gocd-agent = {
-           enable = true;
-         };
-diff --git a/nixos/tests/gocd-server.nix b/nixos/tests/gocd-server.nix
-index 6ec5bfb4dbb9..b473d4ad61c7 100644
---- a/nixos/tests/gocd-server.nix
-+++ b/nixos/tests/gocd-server.nix
-@@ -2,7 +2,7 @@
- #   1. GoCD server starts
- #   2. GoCD server responds
- 
--import ./make-test.nix ({ pkgs, ...} : 
-+import ./make-test.nix ({ pkgs, ...} :
- 
- {
-   name = "gocd-server";
-@@ -13,8 +13,8 @@ import ./make-test.nix ({ pkgs, ...} :
- nodes = {
-   gocd_server =
-     { config, pkgs, ... }:
--    { 
--      virtualisation.memorySize = 2048;
-+    {
-+      virtualisation.memorySize = 2046;
-       services.gocd-server.enable = true;
-     };
- };
+Seahorse appears to not store passphrases for ssh keys (this works well on other distros) such that whenever ssh'ing to a remote host for the first connect, even with the keyring unlocked, I have to enter my ssh key passphrase
+### Steps to reproduce
+
+Create an ssh key with passphrase using ssh-keygen, attempt to ssh to a remote host using key auth after your keyring is already open and has the ssh-key listed, get a pop up asking for the ssh key passphrase
+## Technical details
+- System:  16.09pre88063.43da8b1 (Flounder)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: "16.09pre88063.43da8b1"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/17648
