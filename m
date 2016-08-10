@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Service Jenkins fails to start (timeout, killed by systemd)
-Date: Mon, 08 Aug 2016 08:03:21 +0000
-Message-ID: <14991.c238167551@nixpkgs.nixlore.dev>
-In-Reply-To: <14991@nixpkgs.nixlore.dev>
-References: <14991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manual: automatically generate modules documentation
+Date: Wed, 10 Aug 2016 10:11:45 +0000
+Message-ID: <15025.c238824314@nixpkgs.nixlore.dev>
+In-Reply-To: <15025@nixpkgs.nixlore.dev>
+References: <15025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14991#issuecomment-238167551
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15025#issuecomment-238824314
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try `systemd.services.jenkins.postStart = lib.mkForce "";`.
+@ericsagnes Nothing more to say besides **Thanks You** !
