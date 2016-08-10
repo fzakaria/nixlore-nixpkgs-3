@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Misc. hydra fixes
-Date: Wed, 10 Aug 2016 09:35:44 +0000
-Message-ID: <17623.merged.1470821744@nixpkgs.nixlore.dev>
-In-Reply-To: <17623@nixpkgs.nixlore.dev>
-References: <17623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] concatMap: reimplement using foldl'
+Date: Wed, 10 Aug 2016 09:39:32 +0000
+Message-ID: <17626.c238816407@nixpkgs.nixlore.dev>
+In-Reply-To: <17626@nixpkgs.nixlore.dev>
+References: <17626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17623
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17626#issuecomment-238816407
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 111d7a2af4d57adde6f91a60cbb024575d018d34.
+@edolstra I was just digging into that, thanks. But shouldn't map+flatten mean two loops either way?
+
+I'm clearly missing something as my implementation is indeed slower and takes triple the ram.
