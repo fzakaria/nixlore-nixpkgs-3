@@ -1,15 +1,31 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Provide correct instructions how to upgrade Nix without nixpkgs.
-Date: Wed, 10 Aug 2016 14:41:57 +0000
-Message-ID: <17631.c238888428@nixpkgs.nixlore.dev>
-In-Reply-To: <17631@nixpkgs.nixlore.dev>
-References: <17631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireguard: require Linux >= 4.1 for module build
+Date: Wed, 10 Aug 2016 14:48:19 +0000
+Message-ID: <17632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17631#issuecomment-238888428
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17632
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing dependency on wiki is exactly one step to that goal :) Fully agreed.
+###### Motivation for this change
+
+stop hydra from building the wireguard module for unsupported kernels
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17632
+base-commit: 5ccfe7e8f281dd93b0e34b53a463149e0859ff17
