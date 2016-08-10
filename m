@@ -1,17 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support for vmTools with custom NIX_STORE_DIR
-Date: Tue, 09 Aug 2016 20:05:29 +0000
-Message-ID: <15908.c238674049@nixpkgs.nixlore.dev>
-In-Reply-To: <15908@nixpkgs.nixlore.dev>
-References: <15908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Python-gnutls fixed + various new python libraries
+Date: Wed, 10 Aug 2016 08:49:52 +0000
+Message-ID: <15949.merged.1470818992@nixpkgs.nixlore.dev>
+In-Reply-To: <15949@nixpkgs.nixlore.dev>
+References: <15949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15908#issuecomment-238674049
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15949
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you be able to submit a patch? Most people don't have an alternative path for their nix store so finding someone to help you might be hard.
-
-The fix should be fairly simple, just changing `/nix/store` with the proper variable. However I can't seem to find this available in the nixpkgs scripts. Maybe worth asking in nix-dev.
+Merged into master as b57a20b88995cdf773a77ab86d65bf3922cbe105.
