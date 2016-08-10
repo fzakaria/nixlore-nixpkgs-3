@@ -1,17 +1,15 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "Mounium" <Mounium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bump digikam to 5.1
-Date: Wed, 10 Aug 2016 11:13:04 +0000
-Message-ID: <17552.c238836736@nixpkgs.nixlore.dev>
-In-Reply-To: <17552@nixpkgs.nixlore.dev>
-References: <17552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fehlstart: init at 9f4342d7
+Date: Wed, 10 Aug 2016 11:58:58 +0000
+Message-ID: <17530.c238845444@nixpkgs.nixlore.dev>
+In-Reply-To: <17530@nixpkgs.nixlore.dev>
+References: <17530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17552#issuecomment-238836736
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17530#issuecomment-238845444
+X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat: Thanks for the clarification!
-
-If I may update the bounty, digikam 5.1 just saw the light of day, see https://www.digikam.org/node/756. Packaging-wise, it should be the same as 5.0.
+@the-kenny I am terrible at C programming, but nonetheless here is my first trial, which unfortunately doesn't build on Travis, but it does build on my computer. Any idea why may it be so?
