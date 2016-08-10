@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: 3.9.6 -> 3.9.8
-Date: Wed, 10 Aug 2016 13:00:48 +0000
-Message-ID: <17628.merged.1470834048@nixpkgs.nixlore.dev>
-In-Reply-To: <17628@nixpkgs.nixlore.dev>
-References: <17628@nixpkgs.nixlore.dev>
+Subject: Re: Maven can't be used directly
+Date: Wed, 10 Aug 2016 13:11:18 +0000
+Message-ID: <17603.c238861706@nixpkgs.nixlore.dev>
+In-Reply-To: <17603@nixpkgs.nixlore.dev>
+References: <17603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17628
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17603#issuecomment-238861706
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8755d26b5ee086a05760af80c5c0eb36bec51ec.
+hmmm, I see the same issue.
+It has nothing to do with nix-shell itself at least because I do Java development every day and can't build Singularity at work either...
+Very strange... Fixing Maven may actually do the trick but it is curious how I can build pretty much anything BUT this project :D
