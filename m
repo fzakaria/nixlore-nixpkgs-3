@@ -1,33 +1,15 @@
-From: "nightkr" <nightkr@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] playonlinux: 4.2.9 -> 4.2.10
-Date: Thu, 11 Aug 2016 00:25:17 +0000
-Message-ID: <17655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playonlinux: 4.2.9 -> 4.2.10
+Date: Thu, 11 Aug 2016 00:25:18 +0000
+Message-ID: <17655.c239044516@nixpkgs.nixlore.dev>
+In-Reply-To: <17655@nixpkgs.nixlore.dev>
+References: <17655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17655
-X-GitHub-Login: nightkr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17655#issuecomment-239044516
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Keeping PlayOnLinux up to date
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17655
-base-commit: c66ca712b9c4af60477b7582f73a14ab975ffda7
+@teozkr, thanks for your PR! By analyzing the annotation information on this pull request, we identified @a1russell, @abbradar and @Denommus to be potential reviewers
