@@ -1,26 +1,31 @@
-From: "aklt" <aklt@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rox-filer: init at 2.11
-Date: Thu, 11 Aug 2016 19:39:53 +0000
-Message-ID: <17650.c239268649@nixpkgs.nixlore.dev>
-In-Reply-To: <17650@nixpkgs.nixlore.dev>
-References: <17650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dico: 2.2 -> 2.3
+Date: Thu, 11 Aug 2016 19:46:08 +0000
+Message-ID: <17672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17650#issuecomment-239268649
-X-GitHub-Login: aklt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17672
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have made a better build now also including generating the docs with xsltproc
-(reaslly slow) but I cannot figure out a problem when I install the package.
+###### Motivation for this change
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I do `nix-build -A rox-filer` and when the build is complete I install with `nix-env -f . -iA -r rox-filer`
-and run the `rox` command to see if it works as expected.  When doing this I can see that I
-consistently get a previous build without the new updates I added.  Strange.
+---
 
-I have tried doing `nix-collect-garbage -d` but I can see that `/nix/store` contains two different
-versions of rox-filer, one is the one pointed to by the result symlink and the other is the old build
-I think.
-
-How can I get rid of this old build.  I must be doing something wrong.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17672
+base-commit: a97df891fee47f9eda8145f2485c0d7673916fde
