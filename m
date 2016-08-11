@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package 'hoauth2-0.5.4.0' is broken
-Date: Thu, 11 Aug 2016 14:28:10 +0000
-Message-ID: <17652.c239177379@nixpkgs.nixlore.dev>
-In-Reply-To: <17652@nixpkgs.nixlore.dev>
-References: <17652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pyopenssl: 0.15.1 -> 16.0.0
+Date: Thu, 11 Aug 2016 14:29:57 +0000
+Message-ID: <17641.c239177953@nixpkgs.nixlore.dev>
+In-Reply-To: <17641@nixpkgs.nixlore.dev>
+References: <17641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17652#issuecomment-239177379
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17641#issuecomment-239177953
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's see if we can get you on `ghc8` with something like this: https://github.com/obadz/nixpkgs/commit/bce3672234c13643e2885cc3be6cfcaedc16ffb1
+Hydra is done. Its only the two packages I mentioned before that need to be fixed. When that is done this can be merged.
