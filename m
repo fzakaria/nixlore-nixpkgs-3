@@ -1,17 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pyopenssl: 0.15.1 -> 16.0.0
-Date: Thu, 11 Aug 2016 16:52:43 +0000
-Message-ID: <17641.c239221277@nixpkgs.nixlore.dev>
-In-Reply-To: <17641@nixpkgs.nixlore.dev>
-References: <17641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] manuskript: init at 0.3.0
+Date: Thu, 11 Aug 2016 17:28:20 +0000
+Message-ID: <17668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17641#issuecomment-239221277
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17668
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, if those two packages aren't updatable, you can probably just apply this commit as patch:
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-pyca/pyopenssl@f8b29ba
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17668
+base-commit: 07c44b81c3c50ac55fdde82aa7a761aa6e758fd6
