@@ -1,33 +1,33 @@
-From: "thufschmitt" <thufschmitt@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9ophane_Hufschmitt?= <theophane.hufschmitt@polytechnique.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Timewarrior : fix manpages installation
-Date: Thu, 11 Aug 2016 15:42:01 +0000
-Message-ID: <17667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] timewarrior : fix manpages installation
+Date: Thu, 11 Aug 2016 15:42:02 +0000
+Message-ID: <17667.patch.6be4c2f7dcb1@nixpkgs.nixlore.dev>
+In-Reply-To: <17667@nixpkgs.nixlore.dev>
+References: <17667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17667/commits/6be4c2f7dcb12b8e90472a2dd78bd66c71b2e3f4
 X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix #17591
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/timewarrior/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17667
-base-commit: 256394be60fb95a2fd7cf03b66388cba15da0203
+diff --git a/pkgs/applications/misc/timewarrior/default.nix b/pkgs/applications/misc/timewarrior/default.nix
+index f49e6321caed..8d75940db8b7 100644
+--- a/pkgs/applications/misc/timewarrior/default.nix
++++ b/pkgs/applications/misc/timewarrior/default.nix
+@@ -14,8 +14,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ];
+ 
+   installPhase = ''
+-    mkdir -p $out/{bin,share}
+-    cp -rv doc/man $out/share/
++    mkdir -p $out/{bin,share/man/man1}
++    cp -rv doc/man/*.1 $out/share/man/man1
+     cp src/timew $out/bin/
+   '';
+ 
