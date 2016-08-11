@@ -1,8 +1,8 @@
 From: "myguidingstar-zz" <myguidingstar-zz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/22] fcitx-unikey: init at 0.2.5
-Date: Thu, 11 Aug 2016 13:22:24 +0000
-Message-ID: <17660.reopened.1470921744@nixpkgs.nixlore.dev>
+Date: Thu, 11 Aug 2016 13:22:38 +0000
+Message-ID: <17660.closed.1470921758@nixpkgs.nixlore.dev>
 In-Reply-To: <17660@nixpkgs.nixlore.dev>
 References: <17660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
