@@ -1,28 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "mrobbetts" <mrobbetts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Hardened compiler flags by default
-Date: Wed, 10 Aug 2016 07:39:53 +0000
-Message-ID: <12895.c238789585@nixpkgs.nixlore.dev>
+Date: Thu, 11 Aug 2016 19:19:37 +0000
+Message-ID: <12895.c239263236@nixpkgs.nixlore.dev>
 In-Reply-To: <12895@nixpkgs.nixlore.dev>
 References: <12895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895#issuecomment-238789585
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895#issuecomment-239263236
+X-GitHub-Login: mrobbetts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz and me have reserved time on friday to write a blog post on this topic and finish the documentation. Functionality-wise this should be ready now, although having someone test KDE and Gnome would be nice as all of us run i3 or xmonad. (cc @ttuegel, @lethalman)
+@globin, that's exactly what I wanted. Thanks!
 
-For all wanting to test if hardening is enabled:
-
-```
-$ nix-build -A checksec -A nginx                  
-/nix/store/rcjz7dhblnrkkj032mhjbvbmcz5x60n1-checksec-1.5
-/nix/store/007k91wd18x4gddx5gm0s8zvc30ww945-nginx-1.10.1
-$ ./result/bin/checksec --dir `readlink ./result-2`/bin/
-RELRO           STACK CANARY      NX            PIE             RPATH      RUNPATH      FILE
-Full RELRO      Canary found      NX enabled    PIE enabled     No RPATH   RUNPATH      /nix/store/007k91wd18x4gddx5gm0s8zvc30ww945-nginx-1.10.1/bin/nginx
-```
-
-Mind that nginx has `PIE` enabled additionally, that will vary accross binaries, but the other flags should match.
+A related question: is whether an executable has `PIE` enabled (for example) just a matter of NixOS policy? For example, I've noticed that my installation of apache doesn't have it, but running `checksec` on the apache installed on my Gentoo-hardened machine does have it (so I am assuming it is not insane for this package). Once this branch is merged, will such things have to just be considered over time on a package-by-package basis?
