@@ -1,127 +1,90 @@
 From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/22] libgit2: Disable Security.framework transport on Darwin.
-Date: Thu, 11 Aug 2016 09:09:50 +0000
-Message-ID: <17660.patch.3cfe3ab6b686@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/22] cargo: Force usage of pkgs.cacert.
+Date: Thu, 11 Aug 2016 09:09:51 +0000
+Message-ID: <17660.patch.57a690fbe4fc@nixpkgs.nixlore.dev>
 In-Reply-To: <17660@nixpkgs.nixlore.dev>
 References: <17660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17660/commits/3cfe3ab6b686e3ec633323d8df8b70e782c56cdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17660/commits/57a690fbe4fc046b8e7d59d0657d99451b9784e9
 X-GitHub-Login: myguidingstar-zz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When used by cargo, `libgit2` crashes with a Segmentation Fault on
-Darwin. This crash is somehow connected to the `Security.framework`
-native to Darwin, and while being easy to reproduce, is very hard to
-track down.
-
-This commit introduces a patch to `libgit2` which disables the
-troublesome transport and instead depends on `libcurl`. The patch also
-adds support for `SSL_CERT_FILE` to `libgit2`.
-
-Upstream tracking issue is
-https://github.com/libgit2/libgit2/issues/3885.
 ---
- pkgs/development/libraries/git2/default.nix   | 14 ++++-
- .../git2/disable-security.framework.patch     | 58 +++++++++++++++++++
- 2 files changed, 70 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/libraries/git2/disable-security.framework.patch
+ pkgs/development/compilers/rust/cargo.nix   | 19 ++++++++++++++-----
+ pkgs/development/compilers/rust/default.nix | 13 +++++++++----
+ 2 files changed, 23 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/git2/default.nix b/pkgs/development/libraries/git2/default.nix
-index 7aaac299b0e3..0a0c5858917f 100644
---- a/pkgs/development/libraries/git2/default.nix
-+++ b/pkgs/development/libraries/git2/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, cmake, zlib, python, libssh2, openssl, http-parser, libiconv }:
-+{ stdenv, fetchurl, pkgconfig, cmake, zlib, python, libssh2, openssl, curl, http-parser, libiconv }:
+diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
+index fc4bf732cf6b..537764ebca2b 100644
+--- a/pkgs/development/compilers/rust/cargo.nix
++++ b/pkgs/development/compilers/rust/cargo.nix
+@@ -1,6 +1,7 @@
+ { stdenv, fetchgit, file, curl, pkgconfig, python, openssl, cmake, zlib
+-, makeWrapper, libiconv, cacert, rustPlatform, rustc
+-, version, srcRev, srcSha, depsSha256 }:
++, makeWrapper, libiconv, cacert, rustPlatform, rustc, libgit2
++, version, srcRev, srcSha, depsSha256
++, patches ? []}:
  
- stdenv.mkDerivation (rec {
-   version = "0.24.1";
-@@ -10,10 +10,20 @@ stdenv.mkDerivation (rec {
-     sha256 = "0rw80480dx2f6a2wbb1bwixygg1iwq3r7vwhxdmkkf4lpxd35jhd";
+ rustPlatform.buildRustPackage rec {
+   name = "cargo-${version}";
+@@ -13,11 +14,14 @@ rustPlatform.buildRustPackage rec {
    };
  
-+  # TODO: `cargo` (rust's package manager) surfaced a serious bug in
-+  # libgit2 when the `Security.framework` transport is used on Darwin.
-+  # The upstream issue is tracked at
-+  # https://github.com/libgit2/libgit2/issues/3885 - feel free to
-+  # remove this patch as soon as it's resolved (i.E. when cargo is
-+  # working fine without this patch)
-+  patches = stdenv.lib.optionals stdenv.isDarwin [
-+    ./disable-security.framework.patch
-+  ];
-+
-   cmakeFlags = "-DTHREADSAFE=ON";
+   inherit depsSha256;
++  inherit patches;
  
-   nativeBuildInputs = [ cmake python pkgconfig ];
--  buildInputs = [ zlib libssh2 openssl http-parser ];
-+  buildInputs = [ zlib libssh2 openssl http-parser curl ];
+   passthru.rustc = rustc;
  
-   meta = {
-     description = "The Git linkable library";
-diff --git a/pkgs/development/libraries/git2/disable-security.framework.patch b/pkgs/development/libraries/git2/disable-security.framework.patch
-new file mode 100644
-index 000000000000..ce6a008b1c4c
---- /dev/null
-+++ b/pkgs/development/libraries/git2/disable-security.framework.patch
-@@ -0,0 +1,58 @@
-+From fbc2ea65406236a740b8734dd41dc5ddbc24f8c9 Mon Sep 17 00:00:00 2001
-+From: mulrich <mulrich@entwicklerheld.local>
-+Date: Mon, 8 Aug 2016 15:36:07 +0200
-+Subject: [PATCH] disable security.framework
+-  buildInputs = [ file curl pkgconfig python openssl cmake zlib makeWrapper ]
+-    ++ stdenv.lib.optional stdenv.isDarwin libiconv;
++  buildInputs = [ file curl pkgconfig python openssl cmake zlib makeWrapper libgit2 ]
++    ++ stdenv.lib.optionals stdenv.isDarwin [ libiconv ];
 +
-+---
-+ CMakeLists.txt    | 7 +++----
-+ src/curl_stream.c | 9 ++++++++-
-+ 2 files changed, 11 insertions(+), 5 deletions(-)
++  LIBGIT2_SYS_USE_PKG_CONFIG=1;
+ 
+   configurePhase = ''
+     ./configure --enable-optimize --prefix=$out --local-cargo=${rustPlatform.rust.cargo}/bin/cargo
+@@ -37,9 +41,14 @@ rustPlatform.buildRustPackage rec {
+        "$out/lib/rustlib/uninstall.sh" \
+        "$out/lib/rustlib/manifest-cargo"
+ 
++    # NOTE: We override the `http.cainfo` option usually specified in
++    # `.cargo/config`. This is an issue when users want to specify
++    # their own certificate chain as environment variables take
++    # precedence
+     wrapProgram "$out/bin/cargo" \
+       --suffix PATH : "${rustc}/bin" \
+-      --run "export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt" \
++      --set CARGO_HTTP_CAINFO "${cacert}/etc/ssl/certs/ca-bundle.crt" \
++      --set SSL_CERT_FILE "${cacert}/etc/ssl/certs/ca-bundle.crt" \
+       ${stdenv.lib.optionalString stdenv.isDarwin ''--suffix DYLD_LIBRARY_PATH : "${rustc}/lib"''}
+   '';
+ 
+diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
+index adabdd71a1dd..bfab4453a349 100644
+--- a/pkgs/development/compilers/rust/default.nix
++++ b/pkgs/development/compilers/rust/default.nix
+@@ -23,10 +23,15 @@ rec {
+   };
+ 
+   cargo = callPackage ./cargo.nix rec {
+-    version = "0.11.0";
+-    srcRev = "refs/tags/${version}";
+-    srcSha = "0ic2093bmwiw6vl2l9yhip87ni6dbz7dhrizy9wdx61229k16hc4";
+-    depsSha256 = "0690sgn6fcay7sazlmrbbn4jbhnvmznrpz5z3rvkbaifkjrg4w6d";
++    # TODO: We're temporarily tracking master here as Darwin needs the
++    # `http.cainfo` option from .cargo/config which isn't released
++    # yet.
 +
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 93a9e47..331e148 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -49,7 +49,8 @@ ENDIF()
-+ 
-+ IF(${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
-+ 	SET( USE_ICONV ON )
-+-	FIND_PACKAGE(Security)
-++	# FIND_PACKAGE(Security)
-++  SET(SECURITY_FOUND "NO")
-+ 	FIND_PACKAGE(CoreFoundation REQUIRED)
-+ ENDIF()
-+ 
-+@@ -87,9 +88,7 @@ IF(MSVC)
-+ 	OPTION(MSVC_CRTDBG "Enable CRTDBG memory leak reporting" OFF)
-+ ENDIF()
-+ 
-+-IF (NOT ${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
-+-	OPTION( USE_OPENSSL                     "Link with and use openssl library"             ON )
-+-ENDIF()
-++OPTION( USE_OPENSSL                     "Link with and use openssl library"             ON )
-+ 
-+ CHECK_STRUCT_HAS_MEMBER ("struct stat" st_mtim "sys/types.h;sys/stat.h"
-+ 	HAVE_STRUCT_STAT_ST_MTIM LANGUAGE C)
-+diff --git a/src/curl_stream.c b/src/curl_stream.c
-+index 98de187..a8a9f4c 100644
-+--- a/src/curl_stream.c
-++++ b/src/curl_stream.c
-+@@ -309,7 +309,14 @@ int git_curl_stream_new(git_stream **out, const char *host, const char *port)
-+ 	curl_easy_setopt(handle, CURLOPT_HTTPPROXYTUNNEL, 1);
-+ 	curl_easy_setopt(handle, CURLOPT_PROXYAUTH, CURLAUTH_ANY);
-+ 
-+-	/* curl_easy_setopt(handle, CURLOPT_VERBOSE, 1); */
-++  const char* cainfo = getenv("SSL_CERT_FILE");
-++  if(cainfo != NULL) {
-++    curl_easy_setopt(handle, CURLOPT_CAINFO, cainfo);
-++  }
-++
-++  /*
-++	curl_easy_setopt(handle, CURLOPT_VERBOSE, 1);
-++  */
-+ 
-+ 	st->parent.version = GIT_STREAM_VERSION;
-+ 	st->parent.encrypted = 0; /* we don't encrypt ourselves */
-+-- 
-+2.3.8 (Apple Git-58)
++    version = "master-2016-07-25";
++    srcRev = "f09ef68cc47956ccc5f99212bdcdd15298c400a0";
++    srcSha = "1r6q9jd0fl6mzhwkvrrcv358q2784hg51dfpy28xgh4n61m7c155";
++    depsSha256 = "1p1ygabg9k9b0azm0mrx8asjzdi35c5zw53iysba198lli6bhdl4";
 +
+     inherit rustc; # the rustc that will be wrapped by cargo
+     inherit rustPlatform; # used to build cargo
+   };
