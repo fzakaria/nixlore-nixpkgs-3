@@ -1,15 +1,33 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "nightkr" <nightkr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rox-filer: init at 2.11
-Date: Thu, 11 Aug 2016 00:09:11 +0000
-Message-ID: <17650.c239042181@nixpkgs.nixlore.dev>
-In-Reply-To: <17650@nixpkgs.nixlore.dev>
-References: <17650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] playonlinux: 4.2.9 -> 4.2.10
+Date: Thu, 11 Aug 2016 00:25:17 +0000
+Message-ID: <17655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17650#issuecomment-239042181
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17655
+X-GitHub-Login: nightkr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at rox desktop now, I think it should go in as /pkgs/desktops/rox/filer/. Ideally, we can package the window manager later on and include it in there.
+###### Motivation for this change
+
+Keeping PlayOnLinux up to date
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17655
+base-commit: c66ca712b9c4af60477b7582f73a14ab975ffda7
