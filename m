@@ -1,21 +1,36 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "myguidingstar-zz" <myguidingstar-zz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add documentation about writing NixOS documentation
-Date: Thu, 11 Aug 2016 08:55:45 +0000
-Message-ID: <17622.c239106422@nixpkgs.nixlore.dev>
-In-Reply-To: <17622@nixpkgs.nixlore.dev>
-References: <17622@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/22] fcitx-unikey: init at 0.2.5
+Date: Thu, 11 Aug 2016 09:09:42 +0000
+Message-ID: <17660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17622#issuecomment-239106422
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17660
+X-GitHub-Login: myguidingstar-zz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the pointers @thatdocslady.
+###### Motivation for this change
 
-I wasn't aware of the wiki article that you wrote. I will make another draft with that information included.
+Fcitx Input method Engine for Vietnamese language
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Unfortunately the wiki in general was already quite out of date, even before it got locked to prevent spammers. I'm keen to help move articles/topic guides into the manual.
+---
 
-The problems with information duplicated between nixpkgs/nixos manuals could be addressed with cross-refererencing. But I'm not sure how to cross-reference between docbooks.
+For code review: This new package is mostly identical to an existing one:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/inputmethods/fcitx-engines/fcitx-hangul/default.nix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17660
+base-commit: 40f6d7ea5d20c35a949c74f02af2b8be4057227f
