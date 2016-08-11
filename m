@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "cheecheeo" <cheecheeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_mptcp: 0.90.1 -> 0.91 (kernel 3.18 -> 4.1)
-Date: Thu, 11 Aug 2016 20:54:57 +0000
-Message-ID: <17675.c239289358@nixpkgs.nixlore.dev>
-In-Reply-To: <17675@nixpkgs.nixlore.dev>
-References: <17675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shc: init at 3.9.3
+Date: Thu, 11 Aug 2016 20:57:34 +0000
+Message-ID: <17669.c239290089@nixpkgs.nixlore.dev>
+In-Reply-To: <17669@nixpkgs.nixlore.dev>
+References: <17669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17675#issuecomment-239289358
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17669#issuecomment-239290089
+X-GitHub-Login: cheecheeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@layus, thanks for your PR! By analyzing the annotation information on this pull request, we identified @edolstra to be a potential reviewer
+@lancelotsix Thanks for taking a look. I've added a license to meta, any other comments?
