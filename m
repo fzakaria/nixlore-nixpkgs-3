@@ -1,86 +1,74 @@
-From: "Mikael Brockman" <mikael@brockman.se>
+From: "Daniel Brockman" <daniel@brockman.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] unclutter-xfixes: init at 1.2
-Date: Thu, 11 Aug 2016 19:32:54 +0000
-Message-ID: <17670.patch.56ca4b47e5f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] parity: init at 1.3.0
+Date: Thu, 11 Aug 2016 19:32:55 +0000
+Message-ID: <17670.patch.ad2008237341@nixpkgs.nixlore.dev>
 In-Reply-To: <17670@nixpkgs.nixlore.dev>
 References: <17670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17670/commits/56ca4b47e5f2cce99615032f957886695651e3a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17670/commits/ad20082373413ab67a9ebccdb115295950a30618
 X-GitHub-Login: dbrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/unclutter-xfixes/default.nix | 47 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/tools/misc/unclutter-xfixes/default.nix
+ pkgs/applications/altcoins/default.nix |  2 ++
+ pkgs/applications/altcoins/parity.nix  | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  1 +
+ 3 files changed, 25 insertions(+)
+ create mode 100644 pkgs/applications/altcoins/parity.nix
 
-diff --git a/pkgs/tools/misc/unclutter-xfixes/default.nix b/pkgs/tools/misc/unclutter-xfixes/default.nix
+diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
+index 8e25f01c1bda..08d3a6498d43 100644
+--- a/pkgs/applications/altcoins/default.nix
++++ b/pkgs/applications/altcoins/default.nix
+@@ -27,6 +27,8 @@ rec {
+   namecoin  = callPackage ./namecoin.nix  { inherit namecoind; };
+   namecoind = callPackage ./namecoind.nix { };
+ 
++  parity = callPackage ./parity.nix { };
++
+   primecoin  = callPackage ./primecoin.nix { withGui = true; };
+   primecoind = callPackage ./primecoin.nix { withGui = false; };
+ 
+diff --git a/pkgs/applications/altcoins/parity.nix b/pkgs/applications/altcoins/parity.nix
 new file mode 100644
-index 000000000000..ee9d38f02bb7
+index 000000000000..b15052f886cb
 --- /dev/null
-+++ b/pkgs/tools/misc/unclutter-xfixes/default.nix
-@@ -0,0 +1,47 @@
-+{ stdenv, fetchFromGitHub,
-+  xlibsWrapper, libev, libXi, libXfixes,
-+  pkgconfig, asciidoc, libxslt, docbook_xsl }:
++++ b/pkgs/applications/altcoins/parity.nix
+@@ -0,0 +1,22 @@
++{ stdenv, fetchurl, rustPlatform }:
 +
-+let version = "1.2"; in
++with rustPlatform;
 +
-+stdenv.mkDerivation {
-+  name = "unclutter-xfixes";
-+  version = version;
-+  
-+  src = fetchFromGitHub {
-+    owner = "Airblader";
-+    repo = "unclutter-xfixes";
-+    rev = "v${version}";
-+    sha256 = "1pw567mj7mq5kr8mqnyrvy7jj62qfg6zgqfyzz21nncslddnjzg8";
++buildRustPackage rec {
++  name = "parity-${version}";
++  version = "1.3.0";
++
++  src = fetchurl {
++    url = "https://github.com/ethcore/parity/archive/v${version}.tar.gz";
++    sha256 = "07n2s29iyjp112shq1mphy1mglb829q3jblk06i6abba234c7dm2";
 +  };
 +
-+  nativeBuildInputs = [pkgconfig];
-+  buildInputs = [
-+    xlibsWrapper libev libXi libXfixes
-+    asciidoc libxslt docbook_xsl
-+  ];
++  depsSha256 = "0zaldalxpxxmwni93n05rfj6xfpyvbfqhyj01szc74nf3v5q04y6";
 +
-+  preBuild = ''
-+    # The Makefile calls git only to discover the package version,
-+    # but that doesn't work right in the build environment,
-+    # so we fake it.
-+    git() { echo v${version}; }
-+    export -f git
-+  '';
-+
-+  preInstall = ''
-+    export DESTDIR=$out PREFIX=/bin MANDIR=/man/man1
-+  '';
-+  
-+  postInstall = ''
-+    mv $out/usr/bin $out/bin
-+    mv $out/usr/share/man $out/man
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Rewrite of unclutter using the X11 Xfixes extension";
-+    platforms = platforms.unix;
-+    license = stdenv.lib.licenses.mit;
++  meta = {
++    description = "Fast, light, robust Ethereum implementation";
++    homepage = http://ethcore.io/parity;
++    license = stdenv.lib.licenses.gpl3;
 +    inherit version;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cb7e147e6c6b..e568caa455bd 100644
+index e568caa455bd..c5a7241d5099 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3993,6 +3993,8 @@ in
+@@ -12327,6 +12327,7 @@ in
+   bitcoin-xt = self.altcoins.bitcoin-xt;
  
-   unclutter = callPackage ../tools/misc/unclutter { };
+   go-ethereum = self.altcoins.go-ethereum;
++  parity = self.altcoins.parity;
  
-+  unclutter-xfixes = callPackage ../tools/misc/unclutter-xfixes { };
-+
-   unbound = callPackage ../tools/networking/unbound { };
- 
-   units = callPackage ../tools/misc/units { };
+   aumix = callPackage ../applications/audio/aumix {
+     gtkGUI = false;
