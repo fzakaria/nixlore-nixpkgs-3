@@ -1,76 +1,75 @@
-From: "Jean-Luc Jox" <jeanluc.jox@gmail.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/22] par: init at 1.5.2
-Date: Thu, 11 Aug 2016 09:10:00 +0000
-Message-ID: <17660.patch.526291231b4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/22] thc-hydra: 7.5 -> 8.2
+Date: Thu, 11 Aug 2016 09:10:01 +0000
+Message-ID: <17660.patch.1d726ace0ccf@nixpkgs.nixlore.dev>
 In-Reply-To: <17660@nixpkgs.nixlore.dev>
 References: <17660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17660/commits/526291231b4f57386b841c8ff148546ae1e4ce62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17660/commits/1d726ace0ccfe7d707be8aff9871f19e6102fd21
 X-GitHub-Login: myguidingstar-zz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issue #17521
 ---
- pkgs/tools/text/par/default.nix | 36 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/tools/text/par/default.nix
+ pkgs/tools/security/thc-hydra/default.nix | 34 +++++++++++++++--------
+ 1 file changed, 23 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/tools/text/par/default.nix b/pkgs/tools/text/par/default.nix
-new file mode 100644
-index 000000000000..c7a686201b0d
---- /dev/null
-+++ b/pkgs/tools/text/par/default.nix
-@@ -0,0 +1,36 @@
-+{stdenv, fetchurl, fetchpatch}:
-+
-+stdenv.mkDerivation {
-+  name = "par-1.52";
-+
-+  src = fetchurl {
-+    url = http://www.nicemice.net/par/Par152.tar.gz;
-+    sha256 = "33dcdae905f4b4267b4dc1f3efb032d79705ca8d2122e17efdecfd8162067082";
-+  };
-+
-+  patches = [
-+    # A patch by Jérôme Pouiller that adds support for multibyte
-+    # charsets (like UTF-8), plus Debian packaging.
-+    (fetchpatch {
-+      url = "http://sysmic.org/dl/par/par-1.52-i18n.4.patch";
-+      sha256 = "0alw44lf511jmr38jnh4j0mpp7vclgy0grkxzqf7q158vzdb6g23";
-+    })
-+  ];
-+
-+  buildPhase = ''make -f protoMakefile'';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp par $out/bin
-+
-+    mkdir -p $out/share/man/man1
-+    cp  par.1 $out/share/man/man1
+diff --git a/pkgs/tools/security/thc-hydra/default.nix b/pkgs/tools/security/thc-hydra/default.nix
+index a06754cb58d2..3130e65984ac 100644
+--- a/pkgs/tools/security/thc-hydra/default.nix
++++ b/pkgs/tools/security/thc-hydra/default.nix
+@@ -1,29 +1,41 @@
+-{ stdenv, fetchurl, pkgconfig, openssl, libidn, ncurses, pcre, libssh, postgresql92 }:
++{ stdenv, lib, fetchurl, zlib, openssl, ncurses, libidn, pcre, libssh, libmysql, postgresql
++, withGUI ? false, makeWrapper, pkgconfig, gtk2 }:
+ 
+-with stdenv.lib;
++let
++  makeDirs = output: subDir: pkgs: lib.concatStringsSep " " (map (path: lib.getOutput output path + "/" + subDir) pkgs);
+ 
+-stdenv.mkDerivation rec {
++in stdenv.mkDerivation rec {
+   name = "thc-hydra-${version}";
+-  version = "7.5";
++  version = "8.2";
+ 
+   src = fetchurl {
+     url = "http://www.thc.org/releases/hydra-${version}.tar.gz";
+-    sha256 = "1dhavbn2mcm6c2c1qw29ipbpmczax3vhhlxzwn49c8cq471yg4vj";
++    sha256 = "1i2a5glmrxdjr80gfppx6wgakflcpj3ksgng212fjzhxr9m4k24y";
+   };
+ 
+   preConfigure = ''
+-   substituteInPlace configure --replace "\$LIBDIRS" "${openssl.out}/lib ${pcre.out}/lib ${libssh.out}/lib ${postgresql92.lib}/lib"
+-   substituteInPlace configure --replace "\$INCDIRS" "${openssl.dev}/include ${pcre.dev}/include ${libssh.dev}/include ${postgresql92}/include"
++    substituteInPlace configure \
++      --replace "\$LIBDIRS" "${makeDirs "lib" "lib" buildInputs}" \
++      --replace "\$INCDIRS" "${makeDirs "dev" "include" buildInputs}" \
++      --replace "/usr/include/math.h" "${stdenv.glibc.dev}/include/math.h" \
++      --replace "libcurses.so" "libncurses.so" \
++      --replace "-lcurses" "-lncurses"
+   '';
+ 
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ openssl libidn ncurses pcre libssh ];
++  nativeBuildInputs = lib.optionals withGUI [ pkgconfig makeWrapper ];
++  buildInputs = [ zlib openssl ncurses libidn pcre libssh libmysql postgresql ]
++                ++ lib.optional withGUI gtk2;
+ 
+-  meta = {
++  postInstall = lib.optionalString withGUI ''
++    wrapProgram $out/bin/xhydra \
++      --add-flags --hydra-path --add-flags "$out/bin/hydra"
 +  '';
 +
-+
-+  meta = {
-+    homepage = http://www.nicemice.net/par/;
-+    description = "Paragraph reflow for email";
-+    platforms = stdenv.lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e5c24d53901e..b98163ab4c3e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4223,6 +4223,8 @@ in
- 
-   zimwriterfs = callPackage ../tools/text/zimwriterfs { };
- 
-+  par = callPackage ../tools/text/par { };
-+
-   zip = callPackage ../tools/archivers/zip { };
- 
-   zkfuse = callPackage ../tools/filesystems/zkfuse { };
++  meta = with stdenv.lib; {
+     description = "A very fast network logon cracker which support many different services";
+     license = licenses.agpl3;
+     homepage = https://www.thc.org/thc-hydra/;
+     maintainers = with maintainers; [offline];
+-    platforms = platforms.unix;
++    platforms = platforms.linux;
+   };
+ }
