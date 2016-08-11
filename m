@@ -1,62 +1,86 @@
-From: "Daniel Brockman" <daniel@brockman.se>
+From: "Mikael Brockman" <mikael@brockman.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] solc: init at 0.3.6
-Date: Thu, 11 Aug 2016 19:32:53 +0000
-Message-ID: <17670.patch.35898b45a500@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] unclutter-xfixes: init at 1.2
+Date: Thu, 11 Aug 2016 19:32:54 +0000
+Message-ID: <17670.patch.56ca4b47e5f2@nixpkgs.nixlore.dev>
 In-Reply-To: <17670@nixpkgs.nixlore.dev>
 References: <17670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17670/commits/35898b45a50092f70be20dc7ad468c9f52780a6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17670/commits/56ca4b47e5f2cce99615032f957886695651e3a2
 X-GitHub-Login: dbrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/solc/default.nix | 23 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/compilers/solc/default.nix
+ pkgs/tools/misc/unclutter-xfixes/default.nix | 47 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/tools/misc/unclutter-xfixes/default.nix
 
-diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
+diff --git a/pkgs/tools/misc/unclutter-xfixes/default.nix b/pkgs/tools/misc/unclutter-xfixes/default.nix
 new file mode 100644
-index 000000000000..bf451495d131
+index 000000000000..ee9d38f02bb7
 --- /dev/null
-+++ b/pkgs/development/compilers/solc/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchFromGitHub, boost, cmake, jsoncpp }:
++++ b/pkgs/tools/misc/unclutter-xfixes/default.nix
+@@ -0,0 +1,47 @@
++{ stdenv, fetchFromGitHub,
++  xlibsWrapper, libev, libXi, libXfixes,
++  pkgconfig, asciidoc, libxslt, docbook_xsl }:
 +
-+stdenv.mkDerivation rec {
-+  version = "0.3.6";
-+  name = "solc-${version}";
++let version = "1.2"; in
 +
++stdenv.mkDerivation {
++  name = "unclutter-xfixes";
++  version = version;
++  
 +  src = fetchFromGitHub {
-+    owner = "ethereum";
-+    repo = "solidity";
++    owner = "Airblader";
++    repo = "unclutter-xfixes";
 +    rev = "v${version}";
-+    sha256 = "1cynqwy8wr63l3l4wv9z6shhcy6lq0q8pbsh3nav0dg9qgj9sg57";
++    sha256 = "1pw567mj7mq5kr8mqnyrvy7jj62qfg6zgqfyzz21nncslddnjzg8";
 +  };
 +
-+  buildInputs = [ boost cmake jsoncpp ];
++  nativeBuildInputs = [pkgconfig];
++  buildInputs = [
++    xlibsWrapper libev libXi libXfixes
++    asciidoc libxslt docbook_xsl
++  ];
 +
-+  meta = {
-+    description = "Compiler for Ethereum smart contract language Solidity";
-+    longDescription = "This package also includes `lllc', the LLL compiler.";
-+    homepage = https://github.com/ethereum/solidity;
-+    license = stdenv.lib.licenses.gpl3;
++  preBuild = ''
++    # The Makefile calls git only to discover the package version,
++    # but that doesn't work right in the build environment,
++    # so we fake it.
++    git() { echo v${version}; }
++    export -f git
++  '';
++
++  preInstall = ''
++    export DESTDIR=$out PREFIX=/bin MANDIR=/man/man1
++  '';
++  
++  postInstall = ''
++    mv $out/usr/bin $out/bin
++    mv $out/usr/share/man $out/man
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Rewrite of unclutter using the X11 Xfixes extension";
++    platforms = platforms.unix;
++    license = stdenv.lib.licenses.mit;
 +    inherit version;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 796400d3568e..cb7e147e6c6b 100644
+index cb7e147e6c6b..e568caa455bd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5545,6 +5545,8 @@ in
-             then callPackage ../development/compilers/smlnj { }
-             else callPackage_i686 ../development/compilers/smlnj { };
+@@ -3993,6 +3993,8 @@ in
  
-+  solc = callPackage ../development/compilers/solc { };
+   unclutter = callPackage ../tools/misc/unclutter { };
+ 
++  unclutter-xfixes = callPackage ../tools/misc/unclutter-xfixes { };
 +
-   sqldeveloper = callPackage ../development/tools/database/sqldeveloper { };
+   unbound = callPackage ../tools/networking/unbound { };
  
-   squeak = callPackage ../development/compilers/squeak { };
+   units = callPackage ../tools/misc/units { };
