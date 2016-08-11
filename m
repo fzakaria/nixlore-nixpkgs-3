@@ -1,40 +1,71 @@
-From: "Moritz Ulrich" <moritz@tarn-vedra.de>
+From: =?utf-8?q?Ho=C3=A0ng_Minh_Th=E1=BA=AFng?= <p@banphim.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/22] rustc: Disable failing linker-output-utf8 test.
-Date: Thu, 11 Aug 2016 09:09:57 +0000
-Message-ID: <17660.patch.02608c6a3c70@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/22] fcitx-unikey: init at 0.2.5
+Date: Thu, 11 Aug 2016 09:09:58 +0000
+Message-ID: <17660.patch.7bb8f054b619@nixpkgs.nixlore.dev>
 In-Reply-To: <17660@nixpkgs.nixlore.dev>
 References: <17660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17660/commits/02608c6a3c70eebd7a7bcc45a21e40b8e27297b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17660/commits/7bb8f054b61942775b2f6231c85289b0eb36846c
 X-GitHub-Login: myguidingstar-zz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/rust/rustc.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../fcitx-engines/fcitx-unikey/default.nix    | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/inputmethods/fcitx-engines/fcitx-unikey/default.nix
 
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index 1bc001203e91..85e842176f47 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -63,6 +63,7 @@ stdenv.mkDerivation {
-                 ++ optional (!forceBundledLLVM) "--llvm-root=${llvmShared}";
- 
-   patches = patches ++ targetPatches;
+diff --git a/pkgs/tools/inputmethods/fcitx-engines/fcitx-unikey/default.nix b/pkgs/tools/inputmethods/fcitx-engines/fcitx-unikey/default.nix
+new file mode 100644
+index 000000000000..b2cd71d1816e
+--- /dev/null
++++ b/pkgs/tools/inputmethods/fcitx-engines/fcitx-unikey/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchurl, cmake, fcitx, gettext, pkgconfig }:
 +
-   passthru.target = target;
- 
-   postPatch = ''
-@@ -87,6 +88,9 @@ stdenv.mkDerivation {
-     #[ -f src/liballoc_jemalloc/lib.rs ] && sed -i 's,je_,,g' src/liballoc_jemalloc/lib.rs
-     #[ -f src/liballoc/heap.rs ] && sed -i 's,je_,,g' src/liballoc/heap.rs # Remove for 1.4.0+
- 
-+    # Disable fragile linker-output-non-utf8 test
-+    rm -vr src/test/run-make/linker-output-non-utf8/
++stdenv.mkDerivation rec {
++  name = "fcitx-unikey-${version}";
++  version = "0.2.5";
 +
-     # Useful debugging parameter
-     #export VERBOSE=1
-   '';
++  src = fetchurl {
++    url = "http://download.fcitx-im.org/fcitx-unikey/${name}.tar.xz";
++    sha256 = "063vc29v7ycaai98v3z4q319sv9sm91my17pmhblw1vifxnw02wf";
++  };
++
++  buildInputs = [ cmake fcitx gettext pkgconfig ];
++
++  preInstall = ''
++    substituteInPlace src/cmake_install.cmake \
++      --replace ${fcitx} $out
++    substituteInPlace data/cmake_install.cmake \
++      --replace ${fcitx} $out
++  '';
++  
++  meta = with stdenv.lib; {
++    isFcitxEngine = true;
++    homepage      = "https://github.com/fcitx/fcitx-unikey";
++    downloadPage  = "http://download.fcitx-im.org/fcitx-table-other/";
++    description   = "Fcitx wrapper for unikey";
++    license       = licenses.gpl3Plus;
++    platforms     = platforms.linux;
++    maintainers   = with maintainers; [ ericsagnes ];
++  };
++
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eea96fdc3c42..69be375f297a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1528,6 +1528,8 @@ in
+ 
+     hangul = callPackage ../tools/inputmethods/fcitx-engines/fcitx-hangul { };
+ 
++    unikey = callPackage ../tools/inputmethods/fcitx-engines/fcitx-unikey { };
++    
+     m17n = callPackage ../tools/inputmethods/fcitx-engines/fcitx-m17n { };
+ 
+     mozc = callPackage ../tools/inputmethods/fcitx-engines/fcitx-mozc {
