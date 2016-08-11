@@ -1,49 +1,26 @@
-From: "Anthony Cowley" <acowley@gmail.com>
+From: "aklt" <aklt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvm-3.8: build shared library on darwin
-Date: Thu, 11 Aug 2016 19:33:36 +0000
-Message-ID: <17671.patch.aedb3fcc8705@nixpkgs.nixlore.dev>
-In-Reply-To: <17671@nixpkgs.nixlore.dev>
-References: <17671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rox-filer: init at 2.11
+Date: Thu, 11 Aug 2016 19:39:53 +0000
+Message-ID: <17650.c239268649@nixpkgs.nixlore.dev>
+In-Reply-To: <17650@nixpkgs.nixlore.dev>
+References: <17650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17671/commits/aedb3fcc87051158878a272fff43f9672bf80388
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17650#issuecomment-239268649
+X-GitHub-Login: aklt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Enable the shared library build on darwin by default to match other
-  platforms.
+I have made a better build now also including generating the docs with xsltproc
+(reaslly slow) but I cannot figure out a problem when I install the package.
 
-- Fix the dylib file's name in the store
+I do `nix-build -A rox-filer` and when the build is complete I install with `nix-env -f . -iA -r rox-filer`
+and run the `rox` command to see if it works as expected.  When doing this I can see that I
+consistently get a previous build without the new updates I added.  Strange.
 
-- Symlink a versioned name as some tooling expects this.
----
- pkgs/development/compilers/llvm/3.8/llvm.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+I have tried doing `nix-collect-garbage -d` but I can see that `/nix/store` contains two different
+versions of rox-filer, one is the one pointed to by the result symlink and the other is the old build
+I think.
 
-diff --git a/pkgs/development/compilers/llvm/3.8/llvm.nix b/pkgs/development/compilers/llvm/3.8/llvm.nix
-index fb8266480326..fc29d00a5245 100644
---- a/pkgs/development/compilers/llvm/3.8/llvm.nix
-+++ b/pkgs/development/compilers/llvm/3.8/llvm.nix
-@@ -14,7 +14,7 @@
- , compiler-rt_src
- , libcxxabi
- , debugVersion ? false
--, enableSharedLibraries ? !stdenv.isDarwin
-+, enableSharedLibraries ? true
- }:
- 
- let
-@@ -69,6 +69,11 @@ in stdenv.mkDerivation rec {
-     paxmark m bin/{lli,llvm-rtdyld}
-   '';
- 
-+  postInstall = stdenv.lib.optionalString (stdenv.isDarwin && enableSharedLibraries) ''
-+    install_name_tool -id $out/lib/libLLVM.dylib $out/lib/libLLVM.dylib
-+    ln -s $out/lib/libLLVM.dylib $out/lib/libLLVM-${version}.dylib
-+  '';
-+
-   enableParallelBuilding = true;
- 
-   passthru.src = src;
+How can I get rid of this old build.  I must be doing something wrong.
