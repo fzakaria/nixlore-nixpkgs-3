@@ -1,15 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "aklt" <aklt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix perl package CatalystXScriptServerStarman (and indirectly, hydra)
-Date: Thu, 11 Aug 2016 20:21:31 +0000
-Message-ID: <17673.c239280020@nixpkgs.nixlore.dev>
-In-Reply-To: <17673@nixpkgs.nixlore.dev>
-References: <17673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rox-filer: init at 2.11
+Date: Thu, 11 Aug 2016 20:30:06 +0000
+Message-ID: <17650.c239282441@nixpkgs.nixlore.dev>
+In-Reply-To: <17650@nixpkgs.nixlore.dev>
+References: <17650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17673#issuecomment-239280020
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17650#issuecomment-239282441
+X-GitHub-Login: aklt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's wait a day or two on the upstream. Otherwise, +1
+Please disregard my above comment/question, it turned out to be a simple fix
+and I think this is ready to merge.
