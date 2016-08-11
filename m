@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoPackage: remove Go deps file `libs.json`
-Date: Thu, 11 Aug 2016 21:28:33 +0000
-Message-ID: <17677.c239298513@nixpkgs.nixlore.dev>
-In-Reply-To: <17677@nixpkgs.nixlore.dev>
-References: <17677@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs python repl isn't very terminal-friendly
+Date: Thu, 11 Aug 2016 21:43:04 +0000
+Message-ID: <17607.c239302257@nixpkgs.nixlore.dev>
+In-Reply-To: <17607@nixpkgs.nixlore.dev>
+References: <17607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17677#issuecomment-239298513
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17607#issuecomment-239302257
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kamilchm, thanks for your PR! By analyzing the annotation information on this pull request, we identified @schneefux, @carlsverre and @vrthra to be potential reviewers
+@domenkozar what's the downside? All python packages gain a slightly smaller runtime closure?
