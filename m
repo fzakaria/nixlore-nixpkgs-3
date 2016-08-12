@@ -1,33 +1,32 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/43] libomxil-bellagio: disable on Darwin
-Date: Fri, 12 Aug 2016 05:22:55 +0000
-Message-ID: <17685.patch.483a480ceaf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/43] libsecret: fix darwin build
+Date: Fri, 12 Aug 2016 05:22:56 +0000
+Message-ID: <17685.patch.de914d019007@nixpkgs.nixlore.dev>
 In-Reply-To: <17685@nixpkgs.nixlore.dev>
 References: <17685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17685/commits/483a480ceaf92736043223237441ace081dde4f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17685/commits/de914d019007e9aaafb2eda8b5307f5e1339e664
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't find any information on this for Darwin. It appears to be
-Linux-only.
+darwin needs the -lintl flag
 ---
- pkgs/development/libraries/libomxil-bellagio/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/libsecret/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/libomxil-bellagio/default.nix b/pkgs/development/libraries/libomxil-bellagio/default.nix
-index 24e46c0802b2..6328494c17ee 100644
---- a/pkgs/development/libraries/libomxil-bellagio/default.nix
-+++ b/pkgs/development/libraries/libomxil-bellagio/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-     homepage = http://sourceforge.net/projects/omxil/;
-     description = "An opensource implementation of the Khronos OpenMAX Integration Layer API to access multimedia components";
-     license = licenses.lgpl21;
--    platforms = platforms.all;
-+    platforms = platforms.linux;
-     maintainers = with maintainers; [ wkennington ];
+diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
+index bb8d971d6d41..8495650f02cb 100644
+--- a/pkgs/development/libraries/libsecret/default.nix
++++ b/pkgs/development/libraries/libsecret/default.nix
+@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1cychxc3ff8fp857iikw0n2s13s2mhw2dn1mr632f7w3sn6vvrww";
    };
- }
+ 
++  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-lintl";
++
+   propagatedBuildInputs = [ glib ];
+   nativeBuildInputs = [ pkgconfig intltool libxslt docbook_xsl ];
+   buildInputs = [ libgcrypt gobjectIntrospection ];
