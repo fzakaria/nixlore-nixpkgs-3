@@ -1,15 +1,17 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsidplayfp: init at 1.8.6
-Date: Fri, 12 Aug 2016 15:11:54 +0000
-Message-ID: <17542.c239473191@nixpkgs.nixlore.dev>
-In-Reply-To: <17542@nixpkgs.nixlore.dev>
-References: <17542@nixpkgs.nixlore.dev>
+Subject: Re: Problem when trying to package nuitka
+Date: Fri, 12 Aug 2016 15:13:41 +0000
+Message-ID: <17529.c239473724@nixpkgs.nixlore.dev>
+In-Reply-To: <17529@nixpkgs.nixlore.dev>
+References: <17529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17542#issuecomment-239473191
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17529#issuecomment-239473724
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz Thanks!
+I've fixed it by not creating any wrapper; we don't need them anyway.
+
+The issue seems solved, and there is a working (though not tested very well) Nuitka in Nixpkgs now.
