@@ -1,41 +1,32 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/43] mosquitto: use cmake for darwin
-Date: Fri, 12 Aug 2016 05:23:00 +0000
-Message-ID: <17685.patch.0c6a79a2d0df@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/43] nload: disable darwin build
+Date: Fri, 12 Aug 2016 05:23:01 +0000
+Message-ID: <17685.patch.b9d9cea3c792@nixpkgs.nixlore.dev>
 In-Reply-To: <17685@nixpkgs.nixlore.dev>
 References: <17685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17685/commits/0c6a79a2d0df96a952b6ec317ee391fe38cba389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17685/commits/b9d9cea3c7926d406854efeffba85d90c0dc868e
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makefile says this:
-
-Please compile using CMake on Mac OS X.
+doesn't work on Darwin
 ---
- pkgs/servers/mqtt/mosquitto/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/nload/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/mqtt/mosquitto/default.nix b/pkgs/servers/mqtt/mosquitto/default.nix
-index 0dacaf4cfe47..be7947a03d6c 100644
---- a/pkgs/servers/mqtt/mosquitto/default.nix
-+++ b/pkgs/servers/mqtt/mosquitto/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, openssl, libuuid }:
-+{ stdenv, fetchurl, openssl, libuuid, cmake }:
- 
- stdenv.mkDerivation rec {
-   pname = "mosquitto";
-@@ -11,7 +11,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1imw5ps0cqda41b574k8hgz9gdr8yy58f76fg8gw14pdnvf3l7sr";
+diff --git a/pkgs/applications/networking/nload/default.nix b/pkgs/applications/networking/nload/default.nix
+index f3faa0128bb5..879461c8acd5 100644
+--- a/pkgs/applications/networking/nload/default.nix
++++ b/pkgs/applications/networking/nload/default.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = http://www.roland-riegel.de/nload/index.html;
+     license = stdenv.lib.licenses.gpl2;
+-    platforms = stdenv.lib.platforms.unix;
++    platforms = stdenv.lib.platforms.linux;
+     maintainers = [ stdenv.lib.maintainers.devhell ];
    };
- 
--  buildInputs = [ openssl libuuid ];
-+  buildInputs = [ openssl libuuid ]
-+    ++ stdenv.lib.optional stdenv.isDarwin cmake;
- 
-   makeFlags = [
-     "DESTDIR=$(out)"
+ }
