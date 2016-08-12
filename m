@@ -1,58 +1,32 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/43] erlangR16: fix darwin build
-Date: Fri, 12 Aug 2016 05:22:40 +0000
-Message-ID: <17685.patch.fa4b1ee68a23@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/43] boringssl: fix darwin build
+Date: Fri, 12 Aug 2016 05:22:41 +0000
+Message-ID: <17685.patch.58eb27f5ed9c@nixpkgs.nixlore.dev>
 In-Reply-To: <17685@nixpkgs.nixlore.dev>
 References: <17685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17685/commits/fa4b1ee68a23a61867a11b1d08b096d57a92cfb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17685/commits/58eb27f5ed9c3f0b9c3b76a73a18efc413e61239
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add -Wno-error to make clang happy. Seems impossible to keep both gcc and clang happy.
 ---
- pkgs/development/interpreters/erlang/R16.nix | 6 ++++--
- pkgs/top-level/all-packages.nix              | 4 +++-
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/boringssl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/erlang/R16.nix b/pkgs/development/interpreters/erlang/R16.nix
-index 7323fafaf97a..c49b479d6f5b 100644
---- a/pkgs/development/interpreters/erlang/R16.nix
-+++ b/pkgs/development/interpreters/erlang/R16.nix
-@@ -2,7 +2,8 @@
- , gnused, gawk, makeWrapper
- , odbcSupport ? false, unixODBC ? null
- , wxSupport ? false, mesa ? null, wxGTK ? null, xorg ? null
--, enableDebugInfo ? false }:
-+, enableDebugInfo ? false
-+, Carbon ? null, Cocoa ? null }:
+diff --git a/pkgs/development/libraries/boringssl/default.nix b/pkgs/development/libraries/boringssl/default.nix
+index 778c368f0f1c..3a5378212987 100644
+--- a/pkgs/development/libraries/boringssl/default.nix
++++ b/pkgs/development/libraries/boringssl/default.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
  
- assert wxSupport -> mesa != null && wxGTK != null && xorg != null;
- assert odbcSupport -> unixODBC != null;
-@@ -23,7 +24,8 @@ stdenv.mkDerivation rec {
-   buildInputs =
-     [ perl gnum4 ncurses openssl makeWrapper
-     ] ++ optional wxSupport [ mesa wxGTK xorg.libX11 ]
--      ++ optional odbcSupport [ unixODBC ];
-+      ++ optional odbcSupport [ unixODBC ]
-+      ++ optional stdenv.isDarwin [ Carbon Cocoa ];
+   buildInputs = [ cmake perl go ];
+   enableParallelBuilding = true;
+-  NIX_CFLAGS_COMPILE = "-Wno-error=cpp";
++  NIX_CFLAGS_COMPILE = "-Wno-error";
  
-   patchPhase = '' sed -i "s@/bin/rm@rm@" lib/odbc/configure erts/configure '';
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 57872d6156fa..b273674794b2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5666,7 +5666,9 @@ in
- 
-   clooj = callPackage ../development/interpreters/clojure/clooj.nix { };
- 
--  erlangR16 = callPackage ../development/interpreters/erlang/R16.nix { };
-+  erlangR16 = callPackage ../development/interpreters/erlang/R16.nix {
-+    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
-+  };
-   erlangR16_odbc = callPackage ../development/interpreters/erlang/R16.nix { odbcSupport = true; };
-   erlangR17 = callPackage ../development/interpreters/erlang/R17.nix {
-     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
+   installPhase = ''
+     mkdir -p $out/bin $out/include $out/lib
