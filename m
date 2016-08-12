@@ -1,40 +1,33 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/43] odt2txt: fix darwin build
-Date: Fri, 12 Aug 2016 05:23:03 +0000
-Message-ID: <17685.patch.2ecb5ddea718@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/43] tm: fix darwin build
+Date: Fri, 12 Aug 2016 05:23:04 +0000
+Message-ID: <17685.patch.1138b5dc7e12@nixpkgs.nixlore.dev>
 In-Reply-To: <17685@nixpkgs.nixlore.dev>
 References: <17685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17685/commits/2ecb5ddea71817ce87838a699ea23d15eafe1c11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17685/commits/1138b5dc7e121ddd2e51fe4c613271df60328a5a
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- needs libiconv in ld flags on clang
 ---
- pkgs/tools/text/odt2txt/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/tools/system/tm/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/text/odt2txt/default.nix b/pkgs/tools/text/odt2txt/default.nix
-index b7134bf8e47c..85f0f24b3874 100644
---- a/pkgs/tools/text/odt2txt/default.nix
-+++ b/pkgs/tools/text/odt2txt/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, zlib }:
-+{ stdenv, fetchurl, zlib, libiconv }:
+diff --git a/pkgs/tools/system/tm/default.nix b/pkgs/tools/system/tm/default.nix
+index a297f9371001..3326f535b5f6 100644
+--- a/pkgs/tools/system/tm/default.nix
++++ b/pkgs/tools/system/tm/default.nix
+@@ -6,7 +6,9 @@ stdenv.mkDerivation {
  
- stdenv.mkDerivation rec {
-   name = "odt2txt-0.4";
-@@ -10,7 +10,9 @@ stdenv.mkDerivation rec {
+   installPhase=''make install "PREFIX=$out"'';
  
-   configurePhase="export makeFlags=\"DESTDIR=$out\"";
+-  patchPhase = ''sed -i 's@/usr/bin/install@install@g' Makefile'';
++  patchPhase = ''
++    sed -i 's@/usr/bin/install@install@g ; s/gcc/cc/g' Makefile
++  '';
  
--  buildInputs = [ zlib ];
-+  buildInputs = [ zlib libiconv ];
-+
-+  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-liconv";
- 
-   meta = {
-     description = "Simple .odt to .txt converter";
+   crossAttrs = {
+     makeFlags = "CC=${stdenv.cross.config}-gcc";
