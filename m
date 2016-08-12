@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix documentation typo in lib/strings.nix
-Date: Fri, 12 Aug 2016 08:30:11 +0000
-Message-ID: <17684.merged.1470990611@nixpkgs.nixlore.dev>
-In-Reply-To: <17684@nixpkgs.nixlore.dev>
-References: <17684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Add Parity (Ethereum client)
+Date: Fri, 12 Aug 2016 08:44:03 +0000
+Message-ID: <17670.c239393065@nixpkgs.nixlore.dev>
+In-Reply-To: <17670@nixpkgs.nixlore.dev>
+References: <17670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17684
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17670#issuecomment-239393065
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a0b7eb5f255d55c5822d4f52e4d6f491452c793.
+It's generally a good idea to keep the sandbox enabled during builds. If your package doesn't build with sandboxing enabled, it usually has some kind of impurity.
