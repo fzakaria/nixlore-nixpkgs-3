@@ -1,31 +1,31 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/43] setroot: fix darwin build
-Date: Fri, 12 Aug 2016 05:23:11 +0000
-Message-ID: <17685.patch.62ca3dd4b62f@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/43] sl: fix darwin build
+Date: Fri, 12 Aug 2016 05:23:12 +0000
+Message-ID: <17685.patch.94ad63a1aafa@nixpkgs.nixlore.dev>
 In-Reply-To: <17685@nixpkgs.nixlore.dev>
 References: <17685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17685/commits/62ca3dd4b62f99aa62e696bb739177e8ca6923fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17685/commits/94ad63a1aafaacf65b3296be35831931cb757544
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/setroot/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/misc/sl/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/X11/setroot/default.nix b/pkgs/tools/X11/setroot/default.nix
-index 74e0ed8d029c..81b888ccb783 100644
---- a/pkgs/tools/X11/setroot/default.nix
-+++ b/pkgs/tools/X11/setroot/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libX11 imlib2 ]
-     ++ stdenv.lib.optional enableXinerama libXinerama;
+diff --git a/pkgs/tools/misc/sl/default.nix b/pkgs/tools/misc/sl/default.nix
+index d21143f56e23..7a5ceb204496 100644
+--- a/pkgs/tools/misc/sl/default.nix
++++ b/pkgs/tools/misc/sl/default.nix
+@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
  
--  buildFlags = if enableXinerama then "xinerama=1" else "xinerama=0";
-+  buildFlags = "CC=cc " + (if enableXinerama then "xinerama=1" else "xinerama=0");
+   buildInputs = [ ncurses ];
  
-   installFlags = "DESTDIR=$(out) PREFIX=";
- 
++  buildFlags = [ "CC=cc" ];
++
+   installPhase = ''
+     mkdir -p $out/bin $out/share/man/man1
+     cp sl $out/bin
