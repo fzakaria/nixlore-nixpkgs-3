@@ -1,17 +1,33 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "dbrock" <dbrock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcitx-unikey: init at 0.2.5
-Date: Fri, 12 Aug 2016 10:38:09 +0000
-Message-ID: <17664.c239415231@nixpkgs.nixlore.dev>
-In-Reply-To: <17664@nixpkgs.nixlore.dev>
-References: <17664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kbfs: add to all-packages.nix
+Date: Fri, 12 Aug 2016 10:46:56 +0000
+Message-ID: <17689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17664#issuecomment-239415231
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17689
+X-GitHub-Login: dbrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@myguidingstar I don't have merging rights, so let's wait for someone with them to merge this PR. It shouldn't take long.
+###### Motivation for this change
 
-The package works fine and  as far as I am concerned it is OK to merge and a nice addition to NixOS input methods.
+This package seems to work fine... not sure why it is not included?
+
+https://github.com/keybase/kbfs
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17689
+base-commit: 532b2222965377e77ed884c463ee2751fb51dba3
