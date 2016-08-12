@@ -1,55 +1,40 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/43] nspr: fix darwin build
-Date: Fri, 12 Aug 2016 05:23:02 +0000
-Message-ID: <17685.patch.a79ff78ec421@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/43] odt2txt: fix darwin build
+Date: Fri, 12 Aug 2016 05:23:03 +0000
+Message-ID: <17685.patch.2ecb5ddea718@nixpkgs.nixlore.dev>
 In-Reply-To: <17685@nixpkgs.nixlore.dev>
 References: <17685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17685/commits/a79ff78ec42149964218e4196a34660cabfa7e15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17685/commits/2ecb5ddea71817ce87838a699ea23d15eafe1c11
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- needs CoreServices
+- needs libiconv in ld flags on clang
 ---
- pkgs/development/libraries/nspr/default.nix | 5 ++++-
- pkgs/top-level/all-packages.nix             | 4 +++-
- 2 files changed, 7 insertions(+), 2 deletions(-)
+ pkgs/tools/text/odt2txt/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
-index 23f7ffb0ce89..e8ba9c7ec54f 100644
---- a/pkgs/development/libraries/nspr/default.nix
-+++ b/pkgs/development/libraries/nspr/default.nix
-@@ -1,4 +1,5 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl
-+, CoreServices ? null }:
+diff --git a/pkgs/tools/text/odt2txt/default.nix b/pkgs/tools/text/odt2txt/default.nix
+index b7134bf8e47c..85f0f24b3874 100644
+--- a/pkgs/tools/text/odt2txt/default.nix
++++ b/pkgs/tools/text/odt2txt/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, zlib }:
++{ stdenv, fetchurl, zlib, libiconv }:
  
- let version = "4.12"; in
+ stdenv.mkDerivation rec {
+   name = "odt2txt-0.4";
+@@ -10,7 +10,9 @@ stdenv.mkDerivation rec {
  
-@@ -27,6 +28,8 @@ stdenv.mkDerivation {
-     moveToOutput share "$dev" # just aclocal
-   '';
+   configurePhase="export makeFlags=\"DESTDIR=$out\"";
  
-+  buildInputs = [] ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
+-  buildInputs = [ zlib ];
++  buildInputs = [ zlib libiconv ];
 +
-   enableParallelBuilding = true;
++  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-liconv";
  
    meta = {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cebcea53caab..cd813e3dcefa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8868,7 +8868,9 @@ in
- 
-   non = callPackage ../applications/audio/non { };
- 
--  nspr = callPackage ../development/libraries/nspr { };
-+  nspr = callPackage ../development/libraries/nspr {
-+    inherit (darwin.apple_sdk.frameworks) CoreServices;
-+  };
- 
-   nss = lowPrio (callPackage ../development/libraries/nss { });
-   nssTools = nss.tools;
+     description = "Simple .odt to .txt converter";
