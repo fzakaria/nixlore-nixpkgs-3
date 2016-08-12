@@ -1,32 +1,31 @@
-From: "Fernando J Pando" <fernando.pando@stelligent.com>
+From: "mythmon" <mythmon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] setuptools-trial fix
-Date: Fri, 12 Aug 2016 16:33:43 +0000
-Message-ID: <17699.patch.80ee343ec1ea@nixpkgs.nixlore.dev>
-In-Reply-To: <17699@nixpkgs.nixlore.dev>
-References: <17699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-bin: Add libxcb to build inputs
+Date: Fri, 12 Aug 2016 16:45:46 +0000
+Message-ID: <17700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17699/commits/80ee343ec1eae2936346d9469a7c799f7a94fe27
-X-GitHub-Login: nand0p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17700
+X-GitHub-Login: mythmon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 69f82f2603ce..5246a57b7064 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -21870,8 +21870,7 @@ in modules // {
-     };
-     buildInputs = with self; [ pytest virtualenv pytestrunner pytest-virtualenv ];
-     propagatedBuildInputs = with self; [ twisted pathlib2 ];
--    doCheck = !isPy3k;
--    # fixture 'virtualenv' not found
-+    patchPhase = '' sed -i '12,$d' tests/test_main.py '';
-     meta = {
-       description = "Setuptools plugin that makes unit tests execute with trial instead of pyunit.";
-       homepage = "https://github.com/rutsky/setuptools-trial";
+This is needed for future versions of Firefox, and makes external packaging of prerelease versions of Firefox much easier.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17700
+base-commit: b2efe2babd741e9fb07078f0ddf828e5af63cefa
