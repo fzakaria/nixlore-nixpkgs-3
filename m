@@ -1,31 +1,74 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich" <tristan.helmich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uftp: init at 4.9.2
-Date: Fri, 12 Aug 2016 11:50:23 +0000
-Message-ID: <17690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uftp: init at 4.9.2
+Date: Fri, 12 Aug 2016 11:50:24 +0000
+Message-ID: <17690.patch.d09b797fd719@nixpkgs.nixlore.dev>
+In-Reply-To: <17690@nixpkgs.nixlore.dev>
+References: <17690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17690/commits/d09b797fd719004efdedcec6316fd747d7650da5
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/uftp/default.nix   | 35 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/servers/uftp/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17690
-base-commit: b1817fa8a3e8379fb35bff0a55b417ceb5acafab
+diff --git a/pkgs/servers/uftp/default.nix b/pkgs/servers/uftp/default.nix
+new file mode 100644
+index 000000000000..32dcb98b20ea
+--- /dev/null
++++ b/pkgs/servers/uftp/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, fetchurl, openssl }:
++
++stdenv.mkDerivation rec {
++  name = "uftp-${version}";
++  version = "4.9.2";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/uftp-multicast/source-tar/uftp-${version}.tar.gz";
++    sha256 = "0pra2sm8rdscyqkagi2v99az1vxbcch47wkdnz9wv4qg1x5phpmr";
++  };
++
++  buildInputs = [
++    openssl
++  ];
++
++  outputs = [ "out" "doc" ];
++
++  patchPhase = ''
++    substituteInPlace makefile --replace gcc cc
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin $doc/share/man/man1
++    cp {uftp,uftpd,uftp_keymgt,uftpproxyd} $out/bin/
++    cp {uftp.1,uftpd.1,uftp_keymgt.1,uftpproxyd.1} $doc/share/man/man1
++  '';
++
++  meta = {
++    description = "Encrypted UDP based FTP with multicast";
++    homepage = http://uftp-multicast.sourceforge.net/;
++    license = stdenv.lib.licenses.gpl3;
++    maintainers = [ stdenv.lib.maintainers.fadenb ];
++    platforms = with stdenv.lib.platforms; linux ++ darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a45b521fb8d4..0ee0e6289d2d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3973,6 +3973,8 @@ in
+ 
+   uemacs = callPackage ../applications/editors/uemacs { };
+ 
++  uftp = callPackage ../servers/uftp { };
++
+   uhttpmock = callPackage ../development/libraries/uhttpmock { };
+ 
+   uim = callPackage ../tools/inputmethods/uim {
