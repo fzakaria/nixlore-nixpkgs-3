@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] Darwin misc. fixes
-Date: Fri, 12 Aug 2016 14:15:00 +0000
-Message-ID: <17685.c239457665@nixpkgs.nixlore.dev>
-In-Reply-To: <17685@nixpkgs.nixlore.dev>
-References: <17685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] caddy: 0.8.3 -> 0.9
+Date: Fri, 12 Aug 2016 14:15:21 +0000
+Message-ID: <17680.c239457781@nixpkgs.nixlore.dev>
+In-Reply-To: <17680@nixpkgs.nixlore.dev>
+References: <17680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17685#issuecomment-239457665
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17680#issuecomment-239457781
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat it looks like jemalloc is not being built correctly
+I have pushed a working version of `caddy v0.9.0` to https://github.com/rushmorem/caddy. I planned to submit a pull request later but since one is already open here, why bother.
