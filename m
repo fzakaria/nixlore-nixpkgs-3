@@ -1,12 +1,12 @@
 From: "Fernando J Pando" <fernando.pando@stelligent.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] execnet: 1.1 -> 1.4.1
-Date: Fri, 12 Aug 2016 16:33:37 +0000
-Message-ID: <17699.patch.484bfd95eb9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] isort: 4.2.2 -> 4.2.5
+Date: Fri, 12 Aug 2016 16:33:38 +0000
+Message-ID: <17699.patch.ee9fdd80559e@nixpkgs.nixlore.dev>
 In-Reply-To: <17699@nixpkgs.nixlore.dev>
 References: <17699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17699/commits/484bfd95eb9b2a826eb3933e495e3a09b2358890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17699/commits/ee9fdd80559efd607f15eaa6f0cc113deaf3dfe6
 X-GitHub-Login: nand0p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,48 +16,38 @@ Tested on Linux
 - python 2.7
 - python 3.5
 ---
- pkgs/top-level/python-packages.nix | 25 +++++++++++++++++--------
- 1 file changed, 17 insertions(+), 8 deletions(-)
+ pkgs/top-level/python-packages.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e0d61afdc6c4..e323bca414c4 100644
+index e323bca414c4..dd6f007c3c08 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6225,20 +6225,29 @@ in modules // {
-     };
+@@ -12186,20 +12186,20 @@ in modules // {
    };
  
--
-   execnet = buildPythonPackage rec {
--    name = "execnet-1.1";
+   isort = buildPythonPackage rec {
+-    name = "isort-4.2.2";
 -
 +    name = "${pname}-${version}";
-+    pname = "execnet";
-+    version = "1.4.1";
++    pname = "isort";
++    version = "4.2.5";
      src = pkgs.fetchurl {
--      url = "mirror://pypi/e/execnet/${name}.zip";
--      sha256 = "fa1d8bd6b6d2282ff4df474b8ac687e1775bff4fc6462b219a5f89d5e9e6908c";
-+      url = "mirror://pypi/e/${pname}/${name}.tar.gz";
-+      sha256 = "1rpk1vyclhg911p3hql0m0nrpq7q7mysxnaaw6vs29cpa6kx8vgn";
+-      url = "mirror://pypi/i/isort/${name}.tar.gz";
+-      sha256 = "0xqxnkli3j69mj1m0i1r9n68bfkdxfcgxi602lqgy491m21q1rpj";
++      url = "mirror://pypi/i/${pname}/${name}.tar.gz";
++      sha256 = "0p7a6xaq7zxxq5vr5gizshnsbk2afm70apg97xwfdxiwyi201cjn";
      };
 -
--    doCheck = !isPy3k;  # failures..
+     buildInputs = with self; [ mock pytest ];
 -
-+    buildInputs = with self; [ pytest setuptools_scm ];
-+    propagatedBuildInputs = with self; [ apipkg ];
-+    # remove vbox tests
-+    patchPhase = ''
-+      rm -v testing/test_termination.py
-+      rm -v testing/test_channel.py
-+      rm -v testing/test_xspec.py
-+      rm -v testing/test_gateway.py
-+    '';
-+    checkPhase = '' py.test testing '';
++    checkPhase = '' ${python.interpreter} -m unittest discover '';
      meta = {
-       description = "Rapid multi-Python deployment";
-       license = licenses.gpl2;
-+      homepage = "http://codespeak.net/execnet";
-+      maintainers = with maintainers; [ nand0p ];
+       description = "A Python utility / library to sort Python imports";
+       homepage = https://github.com/timothycrosley/isort;
+       license = licenses.mit;
+-      maintainers = with maintainers; [ couchemar ];
++      maintainers = with maintainers; [ couchemar nand0p ];
      };
    };
  
