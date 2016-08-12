@@ -1,21 +1,29 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "nand0p" <nand0p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnupg: Fix gpgsm linking for gnupg 2.1.14
-Date: Fri, 12 Aug 2016 16:27:09 +0000
-Message-ID: <17642.c239493147@nixpkgs.nixlore.dev>
-In-Reply-To: <17642@nixpkgs.nixlore.dev>
-References: <17642@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] buildbot9 and plugins
+Date: Fri, 12 Aug 2016 16:33:29 +0000
+Message-ID: <17699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17642#issuecomment-239493147
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17699
+X-GitHub-Login: nand0p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good! One alternative that I've seen in other packages is:
+Adds buildbot9 (v0.9.0rc2) and plugins.  Exposes the following at top level:
 
 ```
-NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-lintl";
+buildbot
+buildbot-worker
+buildbot-ui
+buildbot-full
+buildbot-plugins
 ```
 
-The patch works just as well though.
+This also includes assorted python dependencies, as well as the build worker and a couple of common plugins
+
+@bjornfor @domenkozar @lancelotsix @copumpkin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17699
+base-commit: 43a5d30e00380b74f290cb93af67333b484665b2
