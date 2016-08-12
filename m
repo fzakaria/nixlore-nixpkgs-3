@@ -1,20 +1,33 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] caddy: 0.8.3 -> 0.9
-Date: Fri, 12 Aug 2016 12:31:36 +0000
-Message-ID: <17680.c239433809@nixpkgs.nixlore.dev>
-In-Reply-To: <17680@nixpkgs.nixlore.dev>
-References: <17680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diff-so-fancy: 0.10.1 -> 0.11.1
+Date: Fri, 12 Aug 2016 12:34:52 +0000
+Message-ID: <17691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17680#issuecomment-239433809
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17691
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i had to update net to fix:
+###### Motivation for this change
 
-```
-# github.com/lucas-clemente/quic-go/h2quic
-go/src/github.com/lucas-clemente/quic-go/h2quic/request.go:24: h.IsPseudo undefined (type "golang.org/x/net/http2/hpack".HeaderField has no field or method IsPseudo)
-```
+Update diff-so-fancy to the last version
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17691
+base-commit: 4412bcc135aa3b8cda570b807953780d39e076f2
