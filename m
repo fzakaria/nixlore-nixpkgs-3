@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcode-intel: 20150121 -> 20160714
-Date: Fri, 12 Aug 2016 20:04:41 +0000
-Message-ID: <17703.c239546730@nixpkgs.nixlore.dev>
-In-Reply-To: <17703@nixpkgs.nixlore.dev>
-References: <17703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Update gnome3.20 packages august
+Date: Fri, 12 Aug 2016 20:38:15 +0000
+Message-ID: <17687.c239553859@nixpkgs.nixlore.dev>
+In-Reply-To: <17687@nixpkgs.nixlore.dev>
+References: <17687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17703#issuecomment-239546730
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17687#issuecomment-239553859
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@womfoo, thanks for your PR! By analyzing the annotation information on this pull request, we identified @wkennington, @amiddelk and @edolstra to be potential reviewers
+Great, feel free to merge for these changes, no need for my review. :+1:
