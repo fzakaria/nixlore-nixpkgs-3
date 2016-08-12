@@ -1,25 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] caddy: 0.8.3 -> 0.9
-Date: Fri, 12 Aug 2016 11:46:36 +0000
-Message-ID: <17680.c239426244@nixpkgs.nixlore.dev>
-In-Reply-To: <17680@nixpkgs.nixlore.dev>
-References: <17680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdds: 0.12.1 -> 1.2.1
+Date: Fri, 12 Aug 2016 11:49:00 +0000
+Message-ID: <17619.c239426609@nixpkgs.nixlore.dev>
+In-Reply-To: <17619@nixpkgs.nixlore.dev>
+References: <17619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17680#issuecomment-239426244
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17619#issuecomment-239426609
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it work after that?
-You're right about an example in the readme. I tried to imitate `godep` in `go2nix` where you do `godep save` inside you project -> https://github.com/tools/godep#how-to-use-godep-with-a-new-project
-In your case, you should to:
-
-```
-go get github.com/lucas-clemente/quic-go
-cd $GOPATH/src/github.com/mholt/caddy
-go2nix save
-```
-
-This should produce deps.json for you.
+Not needed anymore because the commits https://github.com/NixOS/nixpkgs/commit/01b3f3d00b970d23d3696f1d14eafeb260e7d46e, https://github.com/NixOS/nixpkgs/commit/6536d6fe9c193ca25e440075ae84ac4efffae5da and https://github.com/NixOS/nixpkgs/commit/bb4884bb3205e36d9ff67be33638728fd6c6fccc do the version bumping.
