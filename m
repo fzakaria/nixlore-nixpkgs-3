@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nginx and Acme dependency.
-Date: Fri, 12 Aug 2016 17:11:44 +0000
-Message-ID: <17686.c239504366@nixpkgs.nixlore.dev>
-In-Reply-To: <17686@nixpkgs.nixlore.dev>
-References: <17686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoPackage: remove Go deps file `libs.json`
+Date: Fri, 12 Aug 2016 17:13:29 +0000
+Message-ID: <17677.merged.1471022009@nixpkgs.nixlore.dev>
+In-Reply-To: <17677@nixpkgs.nixlore.dev>
+References: <17677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17686#issuecomment-239504366
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17677
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ibrahimsag Are you on 16.03? This is fixed in master and will be fixed in 16.09. We now generate self-signed certificates for bootstrapping.
+Merged into master as c2302f2f450d31c870d13f3e75e2a43bd8249966.
