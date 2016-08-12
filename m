@@ -1,43 +1,17 @@
-From: "Daniel Brockman" <daniel@brockman.se>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] solc: add maintainer @dbrock
-Date: Fri, 12 Aug 2016 10:33:45 +0000
-Message-ID: <17688.patch.6999aad15826@nixpkgs.nixlore.dev>
-In-Reply-To: <17688@nixpkgs.nixlore.dev>
-References: <17688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fcitx-unikey: init at 0.2.5
+Date: Fri, 12 Aug 2016 10:38:09 +0000
+Message-ID: <17664.c239415231@nixpkgs.nixlore.dev>
+In-Reply-To: <17664@nixpkgs.nixlore.dev>
+References: <17664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17688/commits/6999aad15826ed7d8ab973f94b129b93c28ce02d
-X-GitHub-Login: dbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17664#issuecomment-239415231
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix                         | 1 +
- pkgs/development/compilers/solc/default.nix | 1 +
- 2 files changed, 2 insertions(+)
+@myguidingstar I don't have merging rights, so let's wait for someone with them to merge this PR. It shouldn't take long.
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 7f6c823d68b9..6be346ad9bfa 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -99,6 +99,7 @@
-   davidak = "David Kleuker <post@davidak.de>";
-   davidrusu = "David Rusu <davidrusu.me@gmail.com>";
-   dbohdan = "Danyil Bohdan <danyil.bohdan@gmail.com>";
-+  dbrock = "Daniel Brockman <daniel@brockman.se>";
-   deepfire = "Kosyrev Serge <_deepfire@feelingofgreen.ru>";
-   demin-dmitriy = "Dmitriy Demin <demindf@gmail.com>";
-   DerGuteMoritz = "Moritz Heidkamp <moritz@twoticketsplease.de>";
-diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
-index bf451495d131..463481a15476 100644
---- a/pkgs/development/compilers/solc/default.nix
-+++ b/pkgs/development/compilers/solc/default.nix
-@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
-     longDescription = "This package also includes `lllc', the LLL compiler.";
-     homepage = https://github.com/ethereum/solidity;
-     license = stdenv.lib.licenses.gpl3;
-+    maintainers = [ stdenv.lib.maintainers.dbrock ];
-     inherit version;
-   };
- }
+The package works fine and  as far as I am concerned it is OK to merge and a nice addition to NixOS input methods.
