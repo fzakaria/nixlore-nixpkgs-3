@@ -1,32 +1,37 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/43] boringssl: fix darwin build
-Date: Fri, 12 Aug 2016 05:22:41 +0000
-Message-ID: <17685.patch.58eb27f5ed9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/43] dclxvi: fix darwin build
+Date: Fri, 12 Aug 2016 05:22:42 +0000
+Message-ID: <17685.patch.7afc589d7d45@nixpkgs.nixlore.dev>
 In-Reply-To: <17685@nixpkgs.nixlore.dev>
 References: <17685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17685/commits/58eb27f5ed9c3f0b9c3b76a73a18efc413e61239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17685/commits/7afc589d7d4560180cbb8f9b037b452c4f84db8b
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add -Wno-error to make clang happy. Seems impossible to keep both gcc and clang happy.
 ---
- pkgs/development/libraries/boringssl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/dclxvi/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/libraries/boringssl/default.nix b/pkgs/development/libraries/boringssl/default.nix
-index 778c368f0f1c..3a5378212987 100644
---- a/pkgs/development/libraries/boringssl/default.nix
-+++ b/pkgs/development/libraries/boringssl/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/dclxvi/default.nix b/pkgs/development/libraries/dclxvi/default.nix
+index 6207f3d20382..f7d7eee91edf 100644
+--- a/pkgs/development/libraries/dclxvi/default.nix
++++ b/pkgs/development/libraries/dclxvi/default.nix
+@@ -12,6 +12,14 @@ stdenv.mkDerivation {
  
-   buildInputs = [ cmake perl go ];
-   enableParallelBuilding = true;
--  NIX_CFLAGS_COMPILE = "-Wno-error=cpp";
-+  NIX_CFLAGS_COMPILE = "-Wno-error";
+   buildFlags = [ "libdclxvipairing.so" ];
  
++  patchPhase = ''
++    substituteInPlace Makefile \
++      --replace "gcc" "cc"
++  '' + stdenv.lib.optionalString stdenv.isDarwin ''
++    substituteInPlace Makefile \
++      --replace "-soname=libdclxvipairing.so" "-install_name,libdclxvipairing.so"
++  '';
++
    installPhase = ''
-     mkdir -p $out/bin $out/include $out/lib
+     mkdir -p $out/{include,lib}
+     find . -name \*.h -exec cp {} $out/include \;
