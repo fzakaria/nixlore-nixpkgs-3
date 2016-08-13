@@ -1,35 +1,36 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich" <tristan.helmich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emby: 3.0.6030 -> 3.0.6060
-Date: Sat, 13 Aug 2016 10:13:51 +0000
-Message-ID: <17710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emby: 3.0.6030 -> 3.0.6060
+Date: Sat, 13 Aug 2016 10:13:52 +0000
+Message-ID: <17710.patch.7143f0aeb087@nixpkgs.nixlore.dev>
+In-Reply-To: <17710@nixpkgs.nixlore.dev>
+References: <17710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17710/commits/7143f0aeb0877696b3c4be8a1f22a0fc08244abe
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release available (new features + bugfixes)
-https://github.com/MediaBrowser/Emby/releases/tag/3.0.6050
-https://github.com/MediaBrowser/Emby/releases/tag/3.0.6060
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/emby/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17710
-base-commit: 5164b2dec37c6911bea79f40b73ec2535db89a58
+diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
+index 1cad76bbf203..899c4a13502b 100644
+--- a/pkgs/servers/emby/default.nix
++++ b/pkgs/servers/emby/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "emby-${version}";
+-  version = "3.0.6030";
++  version = "3.0.6060";
+ 
+   src = fetchurl {
+     url = "https://github.com/MediaBrowser/Emby/archive/${version}.tar.gz";
+-    sha256 = "14fmgb8pwj11n57c1rm002ylwqapdqywbpsv7z6skairbaf6ny09";
++    sha256 = "1s895198x3kiqfznhp56vj67wld9fgh2wd7k8hw69mrasby0kmp3";
+   };
+ 
+   propagatedBuildInputs = with pkgs; [
