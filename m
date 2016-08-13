@@ -1,15 +1,27 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm-3.8: build shared library on darwin
-Date: Fri, 12 Aug 2016 21:30:08 +0000
-Message-ID: <17671.c239564567@nixpkgs.nixlore.dev>
-In-Reply-To: <17671@nixpkgs.nixlore.dev>
-References: <17671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hwdata: 0.276 -> 0.291
+Date: Sat, 13 Aug 2016 02:12:58 +0000
+Message-ID: <17705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17671#issuecomment-239564567
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17705
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andrewrk Can you suggest anyone else to take a look? cc @pikajude @copumpkin
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17705
+base-commit: f279b253d5250c1001f2baf383a3c353ec66233a
