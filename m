@@ -1,10 +1,12 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "c74d" <8573dd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dmenu: Fix scripts to run commands by store paths
-Date: Sat, 13 Aug 2016 10:07:09 +0000
-Message-ID: <17709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dmenu: Fix scripts to run commands by store paths
+Date: Sat, 13 Aug 2016 10:07:10 +0000
+Message-ID: <17709.patch.33d6328290e7@nixpkgs.nixlore.dev>
+In-Reply-To: <17709@nixpkgs.nixlore.dev>
+References: <17709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17709/commits/33d6328290e7ddc91e6caef4baf5252206151218
 X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,7 +31,21 @@ This commit fixes the package to also patch the invocation of
 `dmenu_path` to invoke those programs by their full store paths.
 
 I have tested this change on NixOS.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/17709
-base-commit: 5164b2dec37c6911bea79f40b73ec2535db89a58
+ pkgs/applications/misc/dmenu/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/dmenu/default.nix b/pkgs/applications/misc/dmenu/default.nix
+index b0879599833b..1dc9fe5e2026 100644
+--- a/pkgs/applications/misc/dmenu/default.nix
++++ b/pkgs/applications/misc/dmenu/default.nix
+@@ -13,7 +13,8 @@ stdenv.mkDerivation rec {
+   inherit patches;
+ 
+   postPatch = ''
+-    sed -ri -e 's!\<(dmenu|stest)\>!'"$out/bin"'/&!g' dmenu_run
++    sed -ri -e 's!\<(dmenu|dmenu_path|stest)\>!'"$out/bin"'/&!g' dmenu_run
++    sed -ri -e 's!\<stest\>!'"$out/bin"'/&!g' dmenu_path
+   '';
+ 
+   preConfigure = ''
