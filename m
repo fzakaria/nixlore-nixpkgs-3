@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "coveralls" <coveralls@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Poor signal-to-noise ratio in nix build log
-Date: Sat, 06 Aug 2016 09:18:11 +0000
-Message-ID: <5723.c238014408@nixpkgs.nixlore.dev>
-In-Reply-To: <5723@nixpkgs.nixlore.dev>
-References: <5723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Upgrade Jansson to 2.7
+Date: Sat, 13 Aug 2016 03:31:01 +0000
+Message-ID: <5881.c239599447@nixpkgs.nixlore.dev>
+In-Reply-To: <5881@nixpkgs.nixlore.dev>
+References: <5881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5723#issuecomment-238014408
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5881#issuecomment-239599447
+X-GitHub-Login: coveralls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new `nix` command is silent by default https://github.com/NixOS/nix/commit/ca9de88a51c, but we still don't officially recommend using that tool.
+[![Coverage Status](https://coveralls.io/builds/7433746/badge)](https://coveralls.io/builds/7433746)
+
+Changes Unknown when pulling **ca2143ee29ef28f8d276e9f3520c71ce1e0d6d86 on puffnfresh:feature/upgrade-jansson** into *\* on NixOS:master**.
