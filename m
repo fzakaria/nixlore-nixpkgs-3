@@ -1,61 +1,56 @@
 From: "Marius Bakke" <mbakke@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] xcbutilxrm: init at 1.0
-Date: Sat, 13 Aug 2016 20:38:33 +0000
-Message-ID: <17719.patch.ab53f39faec0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rofi: 1.1.0 -> 1.2.0
+Date: Sat, 13 Aug 2016 20:38:34 +0000
+Message-ID: <17719.patch.c2013ac1d68b@nixpkgs.nixlore.dev>
 In-Reply-To: <17719@nixpkgs.nixlore.dev>
 References: <17719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17719/commits/ab53f39faec020ac49ab51ac1953adfe5a93a87b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17719/commits/c2013ac1d68b13ee89a9eff0e74ee490d5366d87
 X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/x11/xorg/xcb-util-xrm.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/servers/x11/xorg/xcb-util-xrm.nix
+ pkgs/applications/misc/rofi/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/xcb-util-xrm.nix b/pkgs/servers/x11/xorg/xcb-util-xrm.nix
-new file mode 100644
-index 000000000000..9eb8add6856e
---- /dev/null
-+++ b/pkgs/servers/x11/xorg/xcb-util-xrm.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchurl, pkgconfig, m4, libxcb, xcbutil, libX11 }:
-+
-+stdenv.mkDerivation rec {
-+  version = "1.0";
-+  name = "xcb-util-xrm-${version}";
-+
-+  src = fetchurl {
-+    url = "https://github.com/Airblader/xcb-util-xrm/releases/download/v${version}/${name}.tar.bz2";
-+    sha256 = "1h5vxwpd37dqfw9yj1l4zd9c5dj30r3g0szgysr6kd7xrqgaq04l";
-+  };
-+
-+  buildInputs = [ pkgconfig m4 libxcb xcbutil ]
-+    ++ stdenv.lib.optional doCheck [ libX11 ];
+diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
+index 491f09943b54..d6ff999b23d4 100644
+--- a/pkgs/applications/misc/rofi/default.nix
++++ b/pkgs/applications/misc/rofi/default.nix
+@@ -1,15 +1,14 @@
+-{ stdenv, fetchurl, autoreconfHook, pkgconfig, libX11, libxkbcommon, pango
+-, cairo, glib, libxcb, xcbutil, xcbutilwm, libstartup_notification
+-, i3Support ? false, i3
++{ stdenv, fetchurl, autoreconfHook, pkgconfig, libxkbcommon, pango
++, cairo, glib, libxcb, xcbutil, xcbutilwm, xcbutilxrm, libstartup_notification
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.1.0";
++  version = "1.2.0";
+   name = "rofi-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/DaveDavenport/rofi/releases/download/${version}/${name}.tar.xz";
+-    sha256 = "1l8vl0mh7i0b1ycifqpg6392f5i4qxlv003m126skfk6fnlfq8hn";
++    sha256 = "0xxx0xpxhrhlhi2axq9867zqrhwqavc1qrr833k1xr0pvm5m0aqc";
+   };
+ 
+   preConfigure = ''
+@@ -18,9 +17,10 @@ stdenv.mkDerivation rec {
+     sed -i 's/~root/~nobody/g' test/helper-expand.c
+   '';
+ 
+-  buildInputs = [ autoreconfHook pkgconfig libX11 libxkbcommon pango
+-    cairo libstartup_notification libxcb xcbutil xcbutilwm
+-  ] ++ stdenv.lib.optional i3Support i3;
++  buildInputs = [ autoreconfHook pkgconfig libxkbcommon pango cairo
++    libstartup_notification libxcb xcbutil xcbutilwm xcbutilxrm
++  ];
 +  doCheck = true;
-+
-+  meta = with stdenv.lib; {
-+    description = "XCB utility functions for the X resource manager";
-+    homepage = https://github.com/Airblader/xcb-util-xrm;
-+    license = licenses.mit; # X11 variant
-+    platforms = with platforms; unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c0c95a56c039..224558f8774b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9755,6 +9755,8 @@ in
-   xcb-util-cursor = xorg.xcbutilcursor;
-   xcb-util-cursor-HEAD = callPackage ../development/libraries/xcb-util-cursor/HEAD.nix { };
  
-+  xcbutilxrm = callPackage ../servers/x11/xorg/xcb-util-xrm.nix { };
-+
-   xdo = callPackage ../tools/misc/xdo { };
- 
-   xineLib = callPackage ../development/libraries/xine-lib {
+   meta = with stdenv.lib; {
+     description = "Window switcher, run dialog and dmenu replacement";
