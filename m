@@ -1,27 +1,15 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tini: fix build
-Date: Sat, 13 Aug 2016 06:35:34 +0000
-Message-ID: <17707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tini: fix build
+Date: Sat, 13 Aug 2016 06:35:35 +0000
+Message-ID: <17707.c239605635@nixpkgs.nixlore.dev>
+In-Reply-To: <17707@nixpkgs.nixlore.dev>
+References: <17707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17707
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17707#issuecomment-239605635
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17707
-base-commit: f279b253d5250c1001f2baf383a3c353ec66233a
+@womfoo, thanks for your PR! By analyzing the annotation information on this pull request, we identified @datakurre to be a potential reviewer
