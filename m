@@ -1,31 +1,15 @@
-From: "Marius Bakke" <mbakke@fastmail.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] maintainers.nix: update own email address
-Date: Sat, 13 Aug 2016 20:38:35 +0000
-Message-ID: <17719.patch.b5bd862f243e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rofi: 1.1.0 -> 1.2.0
+Date: Sat, 13 Aug 2016 20:38:42 +0000
+Message-ID: <17719.c239640414@nixpkgs.nixlore.dev>
 In-Reply-To: <17719@nixpkgs.nixlore.dev>
 References: <17719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17719/commits/b5bd862f243e799108c530976f69089940c6f115
-X-GitHub-Login: mbakke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17719#issuecomment-239640414
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 7f6c823d68b9..8971e6047d64 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -240,7 +240,7 @@
-   mathnerd314 = "Mathnerd314 <mathnerd314.gph+hs@gmail.com>";
-   matthiasbeyer = "Matthias Beyer <mail@beyermatthias.de>";
-   maurer = "Matthew Maurer <matthew.r.maurer+nix@gmail.com>";
--  mbakke = "Marius Bakke <ymse@tuta.io>";
-+  mbakke = "Marius Bakke <mbakke@fastmail.com>";
-   matthewbauer = "Matthew Bauer <mjbauer95@gmail.com>";
-   mbe = "Brandon Edens <brandonedens@gmail.com>";
-   mboes = "Mathieu Boespflug <mboes@tweag.net>";
+@mbakke, thanks for your PR! By analyzing the annotation information on this pull request, we identified @garbas and @dezgeg to be potential reviewers
