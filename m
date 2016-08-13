@@ -1,26 +1,17 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BCC tries to link against wrong kernel
-Date: Sat, 13 Aug 2016 09:32:27 +0000
-Message-ID: <17683.c239612115@nixpkgs.nixlore.dev>
-In-Reply-To: <17683@nixpkgs.nixlore.dev>
-References: <17683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] varnish: Fix compile-time state dir.
+Date: Sat, 13 Aug 2016 09:33:21 +0000
+Message-ID: <17654.c239612161@nixpkgs.nixlore.dev>
+In-Reply-To: <17654@nixpkgs.nixlore.dev>
+References: <17654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17683#issuecomment-239612115
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17654#issuecomment-239612161
+X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm unfamiliar with BCC but kernel modules are usually enabled in /etc/nixos/(hardware-)configuration.nix
+#17508 might very well fix this, but I can't test it in my testbed right now because #17641 isn't merged.
 
-i.e.
-
-```
-  boot.kernelModules = [ "wl" ];
-  boot.extraModulePackages = [ config.boot.kernelPackages.broadcom_sta ];
-```
-
-If BCC does not come with modules (didn't notice one), then sticking `config.boot.kernelPackages.bcc` in `environment.systemPackages` might be enough.
-
-cc @ragnard
+In particular, I am concerned that without patching the configure-time flags and not just the build-time flags, we end up with an inconsistent path story which works for Varnish's own tools like `varnishhist` but not Varnish library users like `collectd`. I'd need to test to ensure that that works.
