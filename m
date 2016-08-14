@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: 0.14.3 -> 0.14.4
-Date: Sun, 14 Aug 2016 11:30:19 +0000
-Message-ID: <17723.merged.1471174219@nixpkgs.nixlore.dev>
-In-Reply-To: <17723@nixpkgs.nixlore.dev>
-References: <17723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rofi: 1.1.0 -> 1.2.0
+Date: Sun, 14 Aug 2016 11:31:17 +0000
+Message-ID: <17719.c239668791@nixpkgs.nixlore.dev>
+In-Reply-To: <17719@nixpkgs.nixlore.dev>
+References: <17719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17723
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17719#issuecomment-239668791
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6172662676cb10b37ea2a57d2b04bc0599e546dd.
+@mbakke :+1: for the change. please get that `doCheck = true;` line out and we're ready to merge.
+
+also if you're an active nixos and rofi user add yourself to the maintainers section of rofi as well.
