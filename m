@@ -1,15 +1,15 @@
 From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx-engines.table-other: fix build for cmake 3.6
-Date: Sun, 14 Aug 2016 11:29:26 +0000
-Message-ID: <17721.c239668725@nixpkgs.nixlore.dev>
-In-Reply-To: <17721@nixpkgs.nixlore.dev>
-References: <17721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 0.14.3 -> 0.14.4
+Date: Sun, 14 Aug 2016 11:30:19 +0000
+Message-ID: <17723.merged.1471174219@nixpkgs.nixlore.dev>
+In-Reply-To: <17723@nixpkgs.nixlore.dev>
+References: <17723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17721#issuecomment-239668725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17723
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry merged this to early, the hash is wrong and it doesn't build after fixing that, due to the patch not applying.
+Merged into master as 6172662676cb10b37ea2a57d2b04bc0599e546dd.
