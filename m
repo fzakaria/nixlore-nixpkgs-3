@@ -1,61 +1,78 @@
 From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] go-bindata-assetfs: init at 20160814
-Date: Sun, 14 Aug 2016 07:39:04 +0000
-Message-ID: <17726.patch.f5cbe490d228@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] drone: init at 0.5-20160813
+Date: Sun, 14 Aug 2016 07:39:05 +0000
+Message-ID: <17726.patch.a1a360b46411@nixpkgs.nixlore.dev>
 In-Reply-To: <17726@nixpkgs.nixlore.dev>
 References: <17726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17726/commits/f5cbe490d2285027ff9a0d99c711593b7449a63b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17726/commits/a1a360b464110a59e231c94c5fd2846b5a84d789
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/go-bindata-assetfs/default.nix      | 22 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/tools/go-bindata-assetfs/default.nix
+ .../continuous-integration/drone/default.nix  | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/tools/continuous-integration/drone/default.nix
 
-diff --git a/pkgs/development/tools/go-bindata-assetfs/default.nix b/pkgs/development/tools/go-bindata-assetfs/default.nix
+diff --git a/pkgs/development/tools/continuous-integration/drone/default.nix b/pkgs/development/tools/continuous-integration/drone/default.nix
 new file mode 100644
-index 000000000000..249fc21cdfe4
+index 000000000000..3569f8215dac
 --- /dev/null
-+++ b/pkgs/development/tools/go-bindata-assetfs/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, buildGoPackage, fetchFromGitHub }:
++++ b/pkgs/development/tools/continuous-integration/drone/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv, fetchFromGitHub, buildGoPackage, go-bindata, go-bindata-assetfs }:
 +
 +buildGoPackage rec {
-+  name = "go-bindata-assetfs-${version}";
-+  version = "20160814-${rev}";
-+  rev = "e1a2a7e";
-+  goPackagePath = "github.com/elazarl/go-bindata-assetfs";
++  name = "drone.io-${version}";
++  version = "0.5-20160813-${stdenv.lib.strings.substring 0 7 revision}";
++  revision = "e82ddd002276deb1741eca5345260ff1c2059abb";
++  goPackagePath = "github.com/drone/drone";
++
++  extraSrcs = [ 
++    {
++      goPackagePath = "github.com/drone/drone-ui";
++      src = fetchFromGitHub {
++        owner = "drone";
++        repo = "drone-ui";
++        rev = "43bdae89a59c4d26e24f80f65748b9f78f1df0a9";
++        sha256 = "0k0kg07nkk595yk10n1fym3x8wlgn34n3f4mb237gqp8hhlnp5ra";
++      };
++    }
++  ];
++  nativeBuildInputs = [ go-bindata go-bindata-assetfs ];
++
++  preBuild = ''
++    go generate github.com/drone/drone/server/template
++    go generate github.com/drone/drone/store/datastore/ddl
++  '';
 +
 +  src = fetchFromGitHub {
-+    inherit rev;
-+    owner = "elazarl";
-+    repo = "go-bindata-assetfs";
-+    sha256 = "0b6q8h9fwpgpkvml1j87wq9174g7px1dmskhm884drpvswda2djk";
++    owner = "drone";
++    repo = "drone";
++    rev = revision;
++    sha256 = "11ld8dzjn4g7wbfm4xqr3ih2dqaqqa8rdnw7m7d3sd78w7r7s3gs";
 +  };
 +
 +  meta = with stdenv.lib; {
-+    description = "Serve embedded files from jteeuwen/go-bindata";
-+    license = licenses.bsd2;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ avnik ];
++    maintainer = with maintainers; [ avnik ];
++    license = licenses.asl20;
++    description = "Continuous Integration platform built on container technology";
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 31d0cd2c1507..e9185892f4be 100644
+index e9185892f4be..3e1a714695bb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11242,6 +11242,8 @@ in
+@@ -1430,6 +1430,8 @@ in
  
-   go-bindata = callPackage ../development/tools/go-bindata { };
+   driftnet = callPackage ../tools/networking/driftnet {};
  
-+  go-bindata-assetfs = callPackage ../development/tools/go-bindata-assetfs { };
++  drone = callPackage ../development/tools/continuous-integration/drone { };
 +
-   gocode = callPackage ../development/tools/gocode { };
+   dropbear = callPackage ../tools/networking/dropbear { };
  
-   kgocode = callPackage ../applications/misc/kgocode {
+   dtach = callPackage ../tools/misc/dtach { };
