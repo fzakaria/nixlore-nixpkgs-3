@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building util-linux-2.28 on a grsecurity kernel fails at chmod
-Date: Sun, 14 Aug 2016 18:15:53 +0000
-Message-ID: <17501.c239687948@nixpkgs.nixlore.dev>
-In-Reply-To: <17501@nixpkgs.nixlore.dev>
-References: <17501@nixpkgs.nixlore.dev>
+Subject: Re: exec -a broken on coreutils
+Date: Sun, 14 Aug 2016 22:49:55 +0000
+Message-ID: <17267.c239702640@nixpkgs.nixlore.dev>
+In-Reply-To: <17267@nixpkgs.nixlore.dev>
+References: <17267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17501#issuecomment-239687948
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17267#issuecomment-239702640
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mrobbetts did you try the workaround I suggested? It should allow the build to proceed. I don't know if it makes sense to patch the build, as it's only a problem on grsecurity enabled systems.
+If someone can point me towards what the 'single-binary coreutils build' is, I'd like to investigate why that change would have broken this feature.
