@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: 0.8.3 -> 0.9.0
-Date: Sun, 14 Aug 2016 20:23:15 +0000
-Message-ID: <17736.c239694667@nixpkgs.nixlore.dev>
-In-Reply-To: <17736@nixpkgs.nixlore.dev>
-References: <17736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine: 1.9.14 -> 1.9.16
+Date: Sun, 14 Aug 2016 20:27:18 +0000
+Message-ID: <17724.merged.1471206438@nixpkgs.nixlore.dev>
+In-Reply-To: <17724@nixpkgs.nixlore.dev>
+References: <17724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17736#issuecomment-239694667
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17724
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also works on OS X 10.10.5, thank you!
+Merged into master as 9330472a38456cc540a3343e052d244ca5794b14.
