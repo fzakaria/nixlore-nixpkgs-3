@@ -1,19 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btfs: 2.10 -> 2.11
-Date: Sun, 14 Aug 2016 20:52:52 +0000
-Message-ID: <17737.c239696041@nixpkgs.nixlore.dev>
-In-Reply-To: <17737@nixpkgs.nixlore.dev>
-References: <17737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheKafka: 0.9.0.1 -> 0.10.0.1
+Date: Sun, 14 Aug 2016 20:52:58 +0000
+Message-ID: <17739.c239696048@nixpkgs.nixlore.dev>
+In-Reply-To: <17739@nixpkgs.nixlore.dev>
+References: <17739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17737#issuecomment-239696041
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17739#issuecomment-239696048
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
-
-> Should I remove libtorrentRasterbar_1_09?
-
-Removed in dd3142a14e056f23601f792adf58464d6eb5c2f5.
+@mbbx6spp, thanks for your PR! By analyzing the annotation information on this pull request, we identified @ragnard, @benley and @polynomial to be potential reviewers
