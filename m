@@ -1,23 +1,15 @@
-From: "apriori" <apriori@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kernel panic: nixos 16.03 (also 16.09 pre) minimal, livecd 64bit while starting systemd-udevd
-Date: Sun, 14 Aug 2016 17:49:29 +0000
-Message-ID: <17735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/43] Darwin misc. fixes
+Date: Sun, 14 Aug 2016 17:50:19 +0000
+Message-ID: <17685.c239686724@nixpkgs.nixlore.dev>
+In-Reply-To: <17685@nixpkgs.nixlore.dev>
+References: <17685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17735
-X-GitHub-Login: apriori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17685#issuecomment-239686724
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-While just booting the iso image, my notebook, an hp spectre x360 with an i7-6500U, the kernel panics on startup of systemd-udevd in cpu_idle. The screen turns black and the keyboard leds blink indicating the kernel panic.
-### Steps to reproduce
-
-Boot with kernel param "systemd.confirm_spawn=true"
-## Technical details
-- Nix version: 16.03, 16.09 pre
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/17735
+I'm looking at the `jemalloc` issue. It seems that `mariadb` is looking for `malloc_stats_print` but that `libjemalloc` sticks `je_` prefix on its symbols by default (on Darwin at least) so `mariadb` fails to find the symbol. Anyone know what's up with that, and why it doesn't seem to affect linux?
