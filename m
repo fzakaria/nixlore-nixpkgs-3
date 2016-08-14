@@ -1,258 +1,205 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] kmod: add patch to allow searching for modules in several directories
-Date: Sun, 14 Aug 2016 20:00:06 +0000
-Message-ID: <17738.patch.131fca0a85c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] treewide: replace several /sbin paths by /bin
+Date: Sun, 14 Aug 2016 20:00:07 +0000
+Message-ID: <17738.patch.1afd25067687@nixpkgs.nixlore.dev>
 In-Reply-To: <17738@nixpkgs.nixlore.dev>
 References: <17738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17738/commits/131fca0a85c6a2f7912061f8f3e57f582fb94f38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17738/commits/1afd2506768760a6a55d23c47dc064f732f27807
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kmod/default.nix      |  30 ++--
- pkgs/os-specific/linux/kmod/module-dir.patch | 151 +++++++++++++++----
- 2 files changed, 145 insertions(+), 36 deletions(-)
+ .../openafs-client/default.nix                |  2 +-
+ nixos/modules/virtualisation/qemu-vm.nix      | 26 +++++++++----------
+ .../tools/misc/lttng-tools/default.nix        |  2 +-
+ .../linux/kernel/manual-config.nix            |  4 +--
+ pkgs/os-specific/linux/kmod/aggregator.nix    |  2 +-
+ .../networking/network-manager/default.nix    |  2 +-
+ .../network-manager/openconnect.nix           |  6 ++---
+ .../networking/network-manager/openvpn.nix    |  6 ++---
+ .../tools/networking/network-manager/vpnc.nix |  6 ++---
+ 9 files changed, 28 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kmod/default.nix b/pkgs/os-specific/linux/kmod/default.nix
-index 12449a0a7dda..58b0b9883512 100644
---- a/pkgs/os-specific/linux/kmod/default.nix
-+++ b/pkgs/os-specific/linux/kmod/default.nix
-@@ -1,25 +1,37 @@
--{ stdenv, fetchurl, xz, zlib, pkgconfig, libxslt }:
-+{ stdenv, lib, fetchurl, autoreconfHook, xz, zlib, pkgconfig, libxslt }:
+diff --git a/nixos/modules/services/network-filesystems/openafs-client/default.nix b/nixos/modules/services/network-filesystems/openafs-client/default.nix
+index 61c66bb88357..891f41c8dcdc 100644
+--- a/nixos/modules/services/network-filesystems/openafs-client/default.nix
++++ b/nixos/modules/services/network-filesystems/openafs-client/default.nix
+@@ -80,7 +80,7 @@ in
+       preStart = ''
+         mkdir -p -m 0755 /afs
+         mkdir -m 0700 -p ${cfg.cacheDirectory}
+-        ${pkgs.kmod}/sbin/insmod ${openafsPkgs}/lib/openafs/libafs-*.ko || true
++        ${pkgs.kmod}/bin/insmod ${openafsPkgs}/lib/openafs/libafs-*.ko || true
+         ${openafsPkgs}/sbin/afsd -confdir ${afsConfig} -cachedir ${cfg.cacheDirectory} ${if cfg.sparse then "-dynroot-sparse" else "-dynroot"} -fakestat -afsdb
+         ${openafsPkgs}/bin/fs setcrypt ${if cfg.crypt then "on" else "off"}
+       '';
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index b77b319f4a28..777ee31e4dcc 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -135,13 +135,13 @@ let
+         }
+         ''
+           # Create a /boot EFI partition with 40M
+-          ${pkgs.gptfdisk}/sbin/sgdisk -G /dev/vda
+-          ${pkgs.gptfdisk}/sbin/sgdisk -a 1 -n 1:34:2047 -c 1:"BIOS Boot Partition" -t 1:ef02 /dev/vda
+-          ${pkgs.gptfdisk}/sbin/sgdisk -a 512 -N 2 -c 2:"EFI System" -t 2:ef00 /dev/vda
+-          ${pkgs.gptfdisk}/sbin/sgdisk -A 1:set:1 /dev/vda
+-          ${pkgs.gptfdisk}/sbin/sgdisk -A 2:set:2 /dev/vda
+-          ${pkgs.gptfdisk}/sbin/sgdisk -h 2 /dev/vda
+-          ${pkgs.gptfdisk}/sbin/sgdisk -C /dev/vda
++          ${pkgs.gptfdisk}/bin/sgdisk -G /dev/vda
++          ${pkgs.gptfdisk}/bin/sgdisk -a 1 -n 1:34:2047 -c 1:"BIOS Boot Partition" -t 1:ef02 /dev/vda
++          ${pkgs.gptfdisk}/bin/sgdisk -a 512 -N 2 -c 2:"EFI System" -t 2:ef00 /dev/vda
++          ${pkgs.gptfdisk}/bin/sgdisk -A 1:set:1 /dev/vda
++          ${pkgs.gptfdisk}/bin/sgdisk -A 2:set:2 /dev/vda
++          ${pkgs.gptfdisk}/bin/sgdisk -h 2 /dev/vda
++          ${pkgs.gptfdisk}/bin/sgdisk -C /dev/vda
+           ${pkgs.utillinux}/bin/sfdisk /dev/vda -A 2
+           . /sys/class/block/vda2/uevent
+           mknod /dev/vda2 b $MAJOR $MINOR
+@@ -151,11 +151,11 @@ let
+           ${pkgs.mtools}/bin/mlabel -i /dev/vda2 ::boot
  
--stdenv.mkDerivation rec {
--  name = "kmod-22";
-+let
-+  systems = [ "current-system" "booted-system" ];
-+  modulesDirs = lib.concatMapStringsSep ":" (x: "/run/${x}/kernel-modules/lib/modules") systems;
-+
-+in stdenv.mkDerivation rec {
-+  name = "kmod-${version}";
-+  version = "22";
+           # Mount /boot; load necessary modules first.
+-          ${pkgs.kmod}/sbin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/nls/nls_cp437.ko.xz || true
+-          ${pkgs.kmod}/sbin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/nls/nls_iso8859-1.ko.xz || true
+-          ${pkgs.kmod}/sbin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/fat/fat.ko.xz || true
+-          ${pkgs.kmod}/sbin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/fat/vfat.ko.xz || true
+-          ${pkgs.kmod}/sbin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/efivarfs/efivarfs.ko.xz || true
++          ${pkgs.kmod}/bin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/nls/nls_cp437.ko.xz || true
++          ${pkgs.kmod}/bin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/nls/nls_iso8859-1.ko.xz || true
++          ${pkgs.kmod}/bin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/fat/fat.ko.xz || true
++          ${pkgs.kmod}/bin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/fat/vfat.ko.xz || true
++          ${pkgs.kmod}/bin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/efivarfs/efivarfs.ko.xz || true
+           mkdir /boot
+           mount /dev/vda2 /boot
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/kernel/kmod/${name}.tar.xz";
-     sha256 = "10lzfkmnpq6a43a3gkx7x633njh216w0bjwz31rv8a1jlgg1sfxs";
-   };
+@@ -370,7 +370,7 @@ in
+     boot.initrd.extraUtilsCommands =
+       ''
+         # We need mke2fs in the initrd.
+-        copy_bin_and_libs ${pkgs.e2fsprogs}/sbin/mke2fs
++        copy_bin_and_libs ${pkgs.e2fsprogs}/bin/mke2fs
+       '';
  
--  buildInputs = [ pkgconfig libxslt xz /* zlib */ ];
-+  nativeBuildInputs = [ autoreconfHook pkgconfig libxslt ];
-+  buildInputs = [ xz /* zlib */ ];
+     boot.initrd.postDeviceCommands =
+diff --git a/pkgs/development/tools/misc/lttng-tools/default.nix b/pkgs/development/tools/misc/lttng-tools/default.nix
+index 627a51916cb8..827c1d0e67f8 100644
+--- a/pkgs/development/tools/misc/lttng-tools/default.nix
++++ b/pkgs/development/tools/misc/lttng-tools/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ popt libuuid liburcu lttng-ust libxml2 ];
  
--  configureFlags = [ "--sysconfdir=/etc" "--with-xz" /* "--with-zlib" */ ];
-+  configureFlags = [
-+    "--sysconfdir=/etc"
-+    "--with-xz"
-+    "--with-modulesdirs=${modulesDirs}"
-+    # "--with-zlib"
-+  ];
+   prePatch = ''
+-    sed -e "s|/sbin/modprobe|${kmod}/sbin/modprobe|g" \
++    sed -e "s|/sbin/modprobe|${kmod}/bin/modprobe|g" \
+         -i src/bin/lttng-sessiond/modprobe.c
+   '';
  
-   patches = [ ./module-dir.patch ];
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 8da8f20eae27..c5a4ba2b18ad 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -93,7 +93,7 @@ let
+             echo "stripping FHS paths in \`$mf'..."
+             sed -i "$mf" -e 's|/usr/bin/||g ; s|/bin/||g ; s|/sbin/||g'
+         done
+-        sed -i Makefile -e 's|= depmod|= ${kmod}/sbin/depmod|'
++        sed -i Makefile -e 's|= depmod|= ${kmod}/bin/depmod|'
+       '';
  
-   postInstall = ''
--    ln -s kmod $out/bin/lsmod
--    mkdir -p $out/sbin
--    for prog in rmmod insmod modinfo modprobe depmod; do
--      ln -sv $out/bin/kmod $out/sbin/$prog
-+    for prog in rmmod insmod lsmod modinfo modprobe depmod; do
-+      ln -sv $out/bin/kmod $out/bin/$prog
-     done
-+
-+    # Backwards compatibility
-+    ln -s bin $out/sbin
+       configurePhase = ''
+@@ -188,7 +188,7 @@ let
+         find -empty -type d -delete
+ 
+         # Remove reference to kmod
+-        sed -i Makefile -e 's|= ${kmod}/sbin/depmod|= depmod|'
++        sed -i Makefile -e 's|= ${kmod}/bin/depmod|= depmod|'
+       '' else optionalString installsFirmware ''
+         make firmware_install $makeFlags "''${makeFlagsArray[@]}" \
+           $installFlags "''${installFlagsArray[@]}"
+diff --git a/pkgs/os-specific/linux/kmod/aggregator.nix b/pkgs/os-specific/linux/kmod/aggregator.nix
+index 161af38ff608..88069ba4bf13 100644
+--- a/pkgs/os-specific/linux/kmod/aggregator.nix
++++ b/pkgs/os-specific/linux/kmod/aggregator.nix
+@@ -21,7 +21,7 @@ buildEnv {
+       # kernel version number, otherwise depmod will use `uname -r'.
+       if test -w $out/lib/modules/$kernelVersion; then
+           rm -f $out/lib/modules/$kernelVersion/modules.*
+-          ${kmod}/sbin/depmod -b $out -a $kernelVersion
++          ${kmod}/bin/depmod -b $out -a $kernelVersion
+       fi
+     '';
+ }
+diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
+index 66a261c7cf64..dcaf339782b5 100644
+--- a/pkgs/tools/networking/network-manager/default.nix
++++ b/pkgs/tools/networking/network-manager/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     substituteInPlace configure --replace /usr/bin/uname ${coreutils}/bin/uname
+     substituteInPlace configure --replace /usr/bin/file ${file}/bin/file
+     substituteInPlace src/devices/nm-device.c --replace /usr/bin/ping ${inetutils}/bin/ping
+-    substituteInPlace src/NetworkManagerUtils.c --replace /sbin/modprobe /run/current-system/sw/sbin/modprobe
++    substituteInPlace src/NetworkManagerUtils.c --replace /sbin/modprobe /run/current-system/sw/bin/modprobe
+     substituteInPlace data/84-nm-drivers.rules \
+       --replace /bin/sh ${stdenv.shell}
+     substituteInPlace data/85-nm-unmanaged.rules \
+diff --git a/pkgs/tools/networking/network-manager/openconnect.nix b/pkgs/tools/networking/network-manager/openconnect.nix
+index 43eb681be295..b1b24bceb576 100644
+--- a/pkgs/tools/networking/network-manager/openconnect.nix
++++ b/pkgs/tools/networking/network-manager/openconnect.nix
+@@ -23,10 +23,10 @@ stdenv.mkDerivation rec {
+ 
+   preConfigure = ''
+      substituteInPlace "configure" \
+-       --replace "/sbin/sysctl" "${procps}/sbin/sysctl"
++       --replace "/sbin/sysctl" "${procps}/bin/sysctl"
+      substituteInPlace "src/nm-openconnect-service.c" \
+-       --replace "/usr/sbin/openconnect" "${openconnect}/sbin/openconnect" \
+-       --replace "/sbin/modprobe" "${kmod}/sbin/modprobe"
++       --replace "/usr/sbin/openconnect" "${openconnect}/bin/openconnect" \
++       --replace "/sbin/modprobe" "${kmod}/bin/modprobe"
    '';
  
    meta = {
-diff --git a/pkgs/os-specific/linux/kmod/module-dir.patch b/pkgs/os-specific/linux/kmod/module-dir.patch
-index 0c4ab4bd4c44..f7432e3756e9 100644
---- a/pkgs/os-specific/linux/kmod/module-dir.patch
-+++ b/pkgs/os-specific/linux/kmod/module-dir.patch
-@@ -1,7 +1,46 @@
--diff -ru -x '*~' kmod-17-orig/libkmod/libkmod.c kmod-17/libkmod/libkmod.c
----- kmod-17-orig/libkmod/libkmod.c	2014-04-01 12:40:37.161940089 +0200
--+++ kmod-17/libkmod/libkmod.c	2014-04-17 13:47:15.871441987 +0200
--@@ -201,7 +201,7 @@
-+diff --git a/Makefile.am b/Makefile.am
-+index d4eeb7e..5c9f603 100644
-+--- a/Makefile.am
-++++ b/Makefile.am
-+@@ -19,6 +19,7 @@ AM_CPPFLAGS = \
-+ 	-include $(top_builddir)/config.h \
-+ 	-I$(top_srcdir) \
-+ 	-DSYSCONFDIR=\""$(sysconfdir)"\" \
-++	-DMODULESDIRS=\""$(shell echo $(modulesdirs) | $(SED) 's|:|\\",\\"|g')"\" \
-+ 	${zlib_CFLAGS}
-+ 
-+ AM_CFLAGS = $(OUR_CFLAGS)
-+diff --git a/configure.ac b/configure.ac
-+index 23510c8..66490cf 100644
-+--- a/configure.ac
-++++ b/configure.ac
-+@@ -202,6 +202,12 @@ GTK_DOC_CHECK([1.14],[--flavour no-tmpl-flat])
-+ ], [
-+ AM_CONDITIONAL([ENABLE_GTK_DOC], false)])
-+ 
-++AC_ARG_WITH([modulesdirs],
-++	AS_HELP_STRING([--with-modulesdirs=DIRS], [Kernel modules directories, separated by :]),
-++	[],
-++	[with_modulesdirs=/lib/modules])
-++AC_SUBST([modulesdirs], [$with_modulesdirs])
-++
-+ 
-+ #####################################################################
-+ # Default CFLAGS and LDFLAGS
-+diff --git a/libkmod/libkmod.c b/libkmod/libkmod.c
-+index 69fe431..d37da32 100644
-+--- a/libkmod/libkmod.c
-++++ b/libkmod/libkmod.c
-+@@ -206,12 +206,15 @@ static int log_priority(const char *priority)
-+ 	return 0;
-+ }
-+ 
-+-static const char *dirname_default_prefix = "/lib/modules";
-++static const char *dirname_default_prefixes[] = {
-++	MODULESDIRS,
-++	NULL
-++};
-+ 
-  static char *get_kernel_release(const char *dirname)
-  {
-  	struct utsname u;
-@@ -10,51 +49,109 @@ diff -ru -x '*~' kmod-17-orig/libkmod/libkmod.c kmod-17/libkmod/libkmod.c
-  
-  	if (dirname != NULL)
-  		return path_make_absolute_cwd(dirname);
--@@ -209,7 +209,10 @@
-+@@ -219,8 +222,42 @@ static char *get_kernel_release(const char *dirname)
-  	if (uname(&u) < 0)
-  		return NULL;
-  
- -	if (asprintf(&p, "%s/%s", dirname_default_prefix, u.release) < 0)
--+	if ((dirname_prefix = getenv("MODULE_DIR")) == NULL)
--+		dirname_prefix = dirname_default_prefix;
-+-		return NULL;
-++	if ((dirname_prefix = getenv("MODULE_DIR")) != NULL) {
-++		if(asprintf(&p, "%s/%s", dirname_prefix, u.release) < 0)
-++			return NULL;
-++	} else {
-++		size_t i;
-++		char buf[PATH_MAX];
- +
--+	if (asprintf(&p, "%s/%s", dirname_prefix, u.release) < 0)
-- 		return NULL;
-++		for (i = 0; dirname_default_prefixes[i] != NULL; i++) {
-++			int plen;
-++			struct stat dirstat;
-++
-++			plen = snprintf(buf, sizeof(buf), "%s/%s", dirname_default_prefixes[i], u.release);
-++			if (plen < 0)
-++				return NULL;
-++			else if (plen >= PATH_MAX)
-++				continue;
-++
-++			if (dirname_default_prefixes[i + 1] != NULL) {
-++				if (stat(buf, &dirstat) < 0) {
-++					if (errno == ENOENT)
-++						continue;
-++					else
-++						return NULL;
-++				}
-++
-++				if (!S_ISDIR(dirstat.st_mode))
-++					continue;
-++			}
-++
-++			p = malloc(plen + 1);
-++			if (p == NULL)
-++				return NULL;
-++			memcpy(p, buf, plen + 1);
-++			break;
-++		}
-++	}
-  
-  	return p;
--diff -ru -x '*~' kmod-17-orig/tools/static-nodes.c kmod-17/tools/static-nodes.c
----- kmod-17-orig/tools/static-nodes.c	2013-12-17 22:05:42.159047316 +0100
--+++ kmod-17/tools/static-nodes.c	2014-04-17 13:51:17.945974320 +0200
--@@ -159,6 +159,7 @@
-+ }
-+diff --git a/tools/static-nodes.c b/tools/static-nodes.c
-+index 8d2356d..2ed306d 100644
-+--- a/tools/static-nodes.c
-++++ b/tools/static-nodes.c
-+@@ -29,10 +29,11 @@
-+ #include <unistd.h>
-+ #include <sys/stat.h>
-+ #include <sys/types.h>
-+-#include <sys/utsname.h>
-+ 
-+ #include <shared/util.h>
-+ 
-++#include <libkmod/libkmod.h>
-++
-+ #include "kmod.h"
-+ 
-+ struct static_nodes_format {
-+@@ -154,8 +155,8 @@ static void help(void)
-+ 
-+ static int do_static_nodes(int argc, char *argv[])
-+ {
-+-	struct utsname kernel;
-+ 	char modules[PATH_MAX], buf[4096];
-++	struct kmod_ctx *ctx;
-+ 	const char *output = "/dev/stdout";
-  	FILE *in = NULL, *out = NULL;
-  	const struct static_nodes_format *format = &static_nodes_format_human;
-- 	int r, ret = EXIT_SUCCESS;
--+	char *dirname_prefix;
-+@@ -206,22 +207,25 @@ static int do_static_nodes(int argc, char *argv[])
-+ 		}
-+ 	}
-  
-- 	for (;;) {
-- 		int c, idx = 0, valid;
--@@ -211,16 +212,19 @@
-+-	if (uname(&kernel) < 0) {
-+-		fputs("Error: uname failed!\n", stderr);
-++	ctx = kmod_new(NULL, NULL);
-++	if (ctx == NULL) {
-++		fprintf(stderr, "Error: failed to create kmod context\n");
-+ 		ret = EXIT_FAILURE;
-  		goto finish;
-  	}
-- 
-+-
- -	snprintf(modules, sizeof(modules), "/lib/modules/%s/modules.devname", kernel.release);
--+	if ((dirname_prefix = getenv("MODULE_DIR")) == NULL)
--+		dirname_prefix = "/lib/modules";
--+
--+	snprintf(modules, sizeof(modules), "%s/%s/modules.devname", dirname_prefix, kernel.release);
-++	if (snprintf(modules, sizeof(modules), "%s/modules.devname", kmod_get_dirname(ctx)) < 0) {
-++		fprintf(stderr, "Error: path to modules.devname is too long\n");
-++		ret = EXIT_FAILURE;
-++		goto finish;
-++	}
-++	kmod_unref(ctx);
-  	in = fopen(modules, "re");
-  	if (in == NULL) {
-  		if (errno == ENOENT) {
- -			fprintf(stderr, "Warning: /lib/modules/%s/modules.devname not found - ignoring\n",
- -				kernel.release);
--+			fprintf(stderr, "Warning: %s/%s/modules.devname not found - ignoring\n",
--+				dirname_prefix, kernel.release);
-++			fprintf(stderr, "Warning: %s not found - ignoring\n", modules);
-  			ret = EXIT_SUCCESS;
-  		} else {
- -			fprintf(stderr, "Error: could not open /lib/modules/%s/modules.devname - %m\n",
- -				kernel.release);
--+			fprintf(stderr, "Error: could not open %s/%s/modules.devname - %m\n",
--+				dirname_prefix, kernel.release);
-++			fprintf(stderr, "Error: could not open %s - %m\n", modules);
-  			ret = EXIT_FAILURE;
-  		}
-  		goto finish;
+diff --git a/pkgs/tools/networking/network-manager/openvpn.nix b/pkgs/tools/networking/network-manager/openvpn.nix
+index 34e3a3e2959a..6fd1a666f0e8 100644
+--- a/pkgs/tools/networking/network-manager/openvpn.nix
++++ b/pkgs/tools/networking/network-manager/openvpn.nix
+@@ -27,10 +27,10 @@ stdenv.mkDerivation rec {
+      substituteInPlace "configure" \
+        --replace "/sbin/sysctl" "${procps}/sbin/sysctl"
+      substituteInPlace "src/nm-openvpn-service.c" \
+-       --replace "/sbin/openvpn" "${openvpn}/sbin/openvpn" \
+-       --replace "/sbin/modprobe" "${kmod}/sbin/modprobe"
++       --replace "/sbin/openvpn" "${openvpn}/bin/openvpn" \
++       --replace "/sbin/modprobe" "${kmod}/bin/modprobe"
+      substituteInPlace "properties/auth-helpers.c" \
+-       --replace "/sbin/openvpn" "${openvpn}/sbin/openvpn"
++       --replace "/sbin/openvpn" "${openvpn}/bin/openvpn"
+   '';
+ 
+   meta = {
+diff --git a/pkgs/tools/networking/network-manager/vpnc.nix b/pkgs/tools/networking/network-manager/vpnc.nix
+index 97b2001d7592..b760fe6e4f7d 100644
+--- a/pkgs/tools/networking/network-manager/vpnc.nix
++++ b/pkgs/tools/networking/network-manager/vpnc.nix
+@@ -24,10 +24,10 @@ stdenv.mkDerivation rec {
+ 
+   preConfigure = ''
+      substituteInPlace "configure" \
+-       --replace "/sbin/sysctl" "${procps}/sbin/sysctl"
++       --replace "/sbin/sysctl" "${procps}/bin/sysctl"
+      substituteInPlace "src/nm-vpnc-service.c" \
+-       --replace "/sbin/vpnc" "${vpnc}/sbin/vpnc" \
+-       --replace "/sbin/modprobe" "${kmod}/sbin/modprobe"
++       --replace "/sbin/vpnc" "${vpnc}/bin/vpnc" \
++       --replace "/sbin/modprobe" "${kmod}/bin/modprobe"
+   '';
+ 
+   meta = {
