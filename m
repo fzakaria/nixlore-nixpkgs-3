@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 11.2.2 -> 12.0.1
-Date: Sun, 14 Aug 2016 10:40:17 +0000
-Message-ID: <17495.c239666896@nixpkgs.nixlore.dev>
-In-Reply-To: <17495@nixpkgs.nixlore.dev>
-References: <17495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-3: remove ibus from corePackages
+Date: Sun, 14 Aug 2016 11:47:08 +0000
+Message-ID: <17532.c239669391@nixpkgs.nixlore.dev>
+In-Reply-To: <17532@nixpkgs.nixlore.dev>
+References: <17532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17495#issuecomment-239666896
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17532#issuecomment-239669391
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thanks!
+Closing because this is not enough to fix the ibus problem.
