@@ -1,15 +1,29 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpfpm: allow old config format as well
-Date: Mon, 15 Aug 2016 12:41:26 +0000
-Message-ID: <17754.merged.1471264886@nixpkgs.nixlore.dev>
-In-Reply-To: <17754@nixpkgs.nixlore.dev>
-References: <17754@nixpkgs.nixlore.dev>
+Subject: Mark as broken or remove keybase node.js client
+Date: Mon, 15 Aug 2016 12:49:20 +0000
+Message-ID: <17755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17754
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17755
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dacc3fa98575caee3d2a5f27dfad9a8e35041382.
+## Issue description
+
+The old node.js client is not working anymore: every command fails with this error:
+
+```
+error: Upgrade is required! Please download v1.0.16 from https://keybase.io/download -- now with KBFS!
+```
+### Steps to reproduce
+
+Try running : `keybase sign -m 'test'`
+
+---
+
+I think `keybase-go` should just replace `keybase`. Is there any reason while it's still there?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/17755
