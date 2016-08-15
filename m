@@ -1,15 +1,21 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "nand0p" <nand0p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transcribe: init at 8.40
-Date: Mon, 15 Aug 2016 16:52:14 +0000
-Message-ID: <17758.c239858009@nixpkgs.nixlore.dev>
-In-Reply-To: <17758@nixpkgs.nixlore.dev>
-References: <17758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Buildbot: 0.8.12 -> 0.8.14
+Date: Mon, 15 Aug 2016 16:57:01 +0000
+Message-ID: <17761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17758#issuecomment-239858009
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17761
+X-GitHub-Login: nand0p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m not really sure from the log, why this PR has failed on Travis. :smiley: Any help?
+Buildbot: 0.8.12 -> 0.8.14
+
+Current Buildbot8 package is broken.  This commit fixes it.
+- Built on Linux
+- Tested execution of all binary files
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17761
+base-commit: ef15f01a43eecf374705ca9cec46c95867f61239
