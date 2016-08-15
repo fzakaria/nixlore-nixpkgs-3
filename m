@@ -1,17 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "adnelson" <adnelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Buildbot: 0.8.12 -> 0.8.14
-Date: Mon, 15 Aug 2016 17:15:11 +0000
-Message-ID: <17761.c239864568@nixpkgs.nixlore.dev>
-In-Reply-To: <17761@nixpkgs.nixlore.dev>
-References: <17761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] wrapPythonProgram: use site.addsitedir instead of PYTHONPATH
+Date: Mon, 15 Aug 2016 17:38:06 +0000
+Message-ID: <17749.c239870866@nixpkgs.nixlore.dev>
+In-Reply-To: <17749@nixpkgs.nixlore.dev>
+References: <17749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17761#issuecomment-239864568
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17749#issuecomment-239870866
+X-GitHub-Login: adnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @lancelotsix 
-
-Also see #17699
+This LGTM and would fix some issues I've had. Agreed that a better solution would be nice.
