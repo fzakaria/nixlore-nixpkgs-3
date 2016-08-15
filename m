@@ -1,15 +1,29 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] Darwin misc. fixes
-Date: Mon, 15 Aug 2016 13:12:28 +0000
-Message-ID: <17685.c239798100@nixpkgs.nixlore.dev>
-In-Reply-To: <17685@nixpkgs.nixlore.dev>
-References: <17685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitwig-studio: init at 1.3.12
+Date: Mon, 15 Aug 2016 13:22:20 +0000
+Message-ID: <17756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17685#issuecomment-239798100
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17756
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, we do set it. Maybe an implicit `CC=$(CC)` in `makeFlags`, or something...
+###### Motivation for this change
+
+It’s a nice DAW. However, proprietary.
+###### Things done
+- [x] Tested using sandboxing
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change — _none do_
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  - `libexec/bin32/BitwigPluginHost32` does not launch, but that is expected, as we don’t have multilib.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17756
+base-commit: dacc3fa98575caee3d2a5f27dfad9a8e35041382
