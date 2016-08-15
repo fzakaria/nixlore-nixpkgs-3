@@ -1,31 +1,19 @@
-From: "clacke" <clacke@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: boost155 broken on darwin/OSX
-Date: Mon, 15 Aug 2016 15:34:40 +0000
-Message-ID: <17759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add NixOS modules search logic into libkmod
+Date: Mon, 15 Aug 2016 15:50:12 +0000
+Message-ID: <17738.c239840443@nixpkgs.nixlore.dev>
+In-Reply-To: <17738@nixpkgs.nixlore.dev>
+References: <17738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17759
-X-GitHub-Login: clacke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17738#issuecomment-239840443
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Since 2016-01-18 (see https://github.com/NixOS/nixpkgs/commit/a3dcb3051#commitcomment-15482351 ), boost-1.55.0 does not compile on x86_64-darwin.
-### Steps to reproduce
-```
-$ bash <(curl http://hydra.nixos.org/build/30727396/reproduce)
-```
-or just try to build `nixpkgs.boost155`.
-## Technical details
-- System: OSX 10.11.6 (15G31)
-- Nix version: 1.11.2
-- Nixpkgs version: 16.09pre88539.21df40f
-## Relevant log output
-```
-clang -cc1as: error: unknown target triple 'unknown-apple-macosx10.7.0', please use -triple or -arch
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/17759
+@shlevy I like this less than what I have proposed, that's why:
+1. I think we want to go away from setting `MODULES_DIR` everywhere -- it's error-prone and it's a constant after all. That means hardcoding it, and because it's really a constant it's a good idea in my opinion;
+2. Simultaneously, we want to save an ability of `kmod` nixpkgs package to work with `/lib/modules` on non-NixOS system;
+3. Therefore, we would need to implement the same logic in `kmod` -- try one path first, then if it's not found fall back to another (`/lib/modules`);
+4. When it's done it makes no sense to make a union of directories when `kmod` can already search them in order.
