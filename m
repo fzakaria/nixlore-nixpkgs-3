@@ -1,20 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add NixOS modules search logic into libkmod
-Date: Mon, 15 Aug 2016 14:09:07 +0000
-Message-ID: <17738.c239811032@nixpkgs.nixlore.dev>
-In-Reply-To: <17738@nixpkgs.nixlore.dev>
-References: <17738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update marathon to v1.1.1
+Date: Mon, 15 Aug 2016 14:13:05 +0000
+Message-ID: <17612.merged.1471270385@nixpkgs.nixlore.dev>
+In-Reply-To: <17612@nixpkgs.nixlore.dev>
+References: <17612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17738#issuecomment-239811032
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17612
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've done a new patch that does just that (renamed the variable to `MODULES_PATH` to have `PATH` in name but this is up to discussion), but I'm not sure now where exactly do we want it set.
-1. We want it set for systemd itself in stage-1;
-2. We want it set for all sessions;
-3. We want it set for several daemons.
-
-I very much don't like duplication of a long magical string `"/run/current-system/kernel-modules/lib/modules:/run/booted-system/kernel-modules/lib/modules"` everywhere. How should I proceed to at least minimize this duplication? Currently everyone sets it by themselves if needed (and inconsistently, too).
+Merged into master as 9ff4501c55ea1467278324a6111b338a19d211cb.
