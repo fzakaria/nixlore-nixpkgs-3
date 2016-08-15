@@ -1,15 +1,17 @@
-From: "adnelson" <adnelson@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wrapPythonProgram: use site.addsitedir instead of PYTHONPATH
-Date: Mon, 15 Aug 2016 17:38:06 +0000
-Message-ID: <17749.c239870866@nixpkgs.nixlore.dev>
-In-Reply-To: <17749@nixpkgs.nixlore.dev>
-References: <17749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.{warn, info}: add simple helpers
+Date: Mon, 15 Aug 2016 17:55:23 +0000
+Message-ID: <17762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17749#issuecomment-239870866
-X-GitHub-Login: adnelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17762
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This LGTM and would fix some issues I've had. Agreed that a better solution would be nice.
+Add two simple functions, `lib.warn` and `lib.info`, in an attempt to move towards https://github.com/NixOS/nix/issues/749.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17762
+base-commit: ef15f01a43eecf374705ca9cec46c95867f61239
