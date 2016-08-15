@@ -1,15 +1,15 @@
-From: "nand0p" <nand0p@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Buildbot: 0.8.12 -> 0.8.14
-Date: Mon, 15 Aug 2016 22:42:57 +0000
-Message-ID: <17761.c239951432@nixpkgs.nixlore.dev>
-In-Reply-To: <17761@nixpkgs.nixlore.dev>
-References: <17761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add NixOS modules search logic into libkmod
+Date: Mon, 15 Aug 2016 23:08:59 +0000
+Message-ID: <17738.merged.1471302539@nixpkgs.nixlore.dev>
+In-Reply-To: <17738@nixpkgs.nixlore.dev>
+References: <17738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17761#issuecomment-239951432
-X-GitHub-Login: nand0p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17738
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-will wait for https://github.com/NixOS/nixpkgs/pull/17699/files to merge and rebase
+Merged into staging as b067b5301104c7d09d86d69febaa423a49ce14c0.
