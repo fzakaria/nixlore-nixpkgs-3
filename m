@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: Fix failing build
-Date: Mon, 15 Aug 2016 20:55:59 +0000
-Message-ID: <17764.c239926452@nixpkgs.nixlore.dev>
-In-Reply-To: <17764@nixpkgs.nixlore.dev>
-References: <17764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add NixOS modules search logic into libkmod
+Date: Mon, 15 Aug 2016 21:21:25 +0000
+Message-ID: <17738.c239932995@nixpkgs.nixlore.dev>
+In-Reply-To: <17738@nixpkgs.nixlore.dev>
+References: <17738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17764#issuecomment-239926452
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17738#issuecomment-239932995
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@knedlsepp, thanks for your PR! By analyzing the annotation information on this pull request, we identified @juliendehos to be a potential reviewer
+After a discussion and review from @shlevy (thank you again very much) I've updated this PR with a new patch. As a highlight, `kmod` now has `--with-modulesdirs` configure option which allows us to drop the distro-specific patch.
