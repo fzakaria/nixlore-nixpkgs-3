@@ -1,30 +1,31 @@
 From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] Readd --retry 3
-Date: Mon, 15 Aug 2016 14:30:01 +0000
-Message-ID: <17757.patch.a26d9e3ba868@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] Leverage lib.release
+Date: Mon, 15 Aug 2016 14:30:02 +0000
+Message-ID: <17757.patch.5a232b0f5b71@nixpkgs.nixlore.dev>
 In-Reply-To: <17757@nixpkgs.nixlore.dev>
 References: <17757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17757/commits/a26d9e3ba8680865fea4b2cb906e7de954f3aa27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17757/commits/5a232b0f5b71814bdf60c757c4edd2b535bff487
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchurl/builder.sh | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/build-support/fetchurl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
-index 530864742f60..f9bc8b602f4c 100644
---- a/pkgs/build-support/fetchurl/builder.sh
-+++ b/pkgs/build-support/fetchurl/builder.sh
-@@ -12,6 +12,7 @@ curl=(
-     curl
-     --location
-     --max-redirs 20
-+    --retry 3
-     --disable-epsv
-     --cookie-jar cookies
-     --insecure
+diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+index f74465be9b43..88d89feb8232 100644
+--- a/pkgs/build-support/fetchurl/default.nix
++++ b/pkgs/build-support/fetchurl/default.nix
+@@ -133,7 +133,7 @@ stdenvNoCC.mkDerivation {
+ 
+   impureEnvVars = impureEnvVars ++ netrcImpureEnvVars;
+ 
+-  nixpkgsVersion = lib.fileContents ../../../.version;
++  nixpkgsVersion = lib.release;
+ 
+   # Doing the download on a remote machine just duplicates network
+   # traffic, so don't do that.
