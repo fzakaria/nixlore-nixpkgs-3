@@ -1,68 +1,61 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mattermost: init at 3.3.0
-Date: Mon, 15 Aug 2016 01:21:41 +0000
-Message-ID: <17743.patch.34bb3a193faf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] matterircd: init at 0.9.0
+Date: Mon, 15 Aug 2016 01:21:42 +0000
+Message-ID: <17743.patch.d2840f94f422@nixpkgs.nixlore.dev>
 In-Reply-To: <17743@nixpkgs.nixlore.dev>
 References: <17743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17743/commits/34bb3a193faf32927b9d29ab101fd48f43b72b89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17743/commits/d2840f94f4224f41ef46bdd83ec91fe1004a4f95
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mattermost/default.nix | 29 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/servers/mattermost/default.nix
+ pkgs/servers/mattermost/matterircd.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  1 +
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/servers/mattermost/matterircd.nix
 
-diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
+diff --git a/pkgs/servers/mattermost/matterircd.nix b/pkgs/servers/mattermost/matterircd.nix
 new file mode 100644
-index 000000000000..977df3967554
+index 000000000000..f3b20add96d9
 --- /dev/null
-+++ b/pkgs/servers/mattermost/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchurl }:
++++ b/pkgs/servers/mattermost/matterircd.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildGoPackage, fetchFromGitHub }:
 +
-+stdenv.mkDerivation rec {
-+  name = "mattermost-${version}";
-+  version = "3.3.0";
++buildGoPackage rec {
++  name = "matterircd-${version}";
++  version = "0.9.0";
 +
-+  src = fetchurl {
-+    url = "https://releases.mattermost.com/${version}/mattermost-team-${version}-linux-amd64.tar.gz";
-+    sha256 = "16mp75hv4lzkj99lj18c5vyqsmk9kqk5r81hirq41fgb6bdqx509";
++  src = fetchFromGitHub {
++    owner = "42wim";
++    repo = "matterircd";
++    rev = "v${version}";
++    sha256 = "1sh34vwi8ycmdsgpzqwa7gcjzb0rn46aig6n40hxy6q1lk2l6m3c";
 +  };
 +
-+  installPhase = ''
-+    mkdir -p $out
-+    mv * $out/
-+    ln -s ./platform $out/bin/mattermost-platform
-+  '';
-+
-+  postFixup = ''
-+    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/bin/platform
-+  '';
++  goPackagePath = "github.com/42vim/matterircd";
 +
 +  meta = with stdenv.lib; {
-+    description = "Open-Source, self-hosted Slack-alternative";
-+    homepage = "https://www.mattermost.org";
-+    license = with licenses; [ agpl3 asl20 ];
++    inherit (src.meta) homepage;
++    description = "Minimal IRC server bridge to Mattermost";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ fpletz ];
-+    platforms = [ "x86_64-linux" ];
++    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d7ef90c69e05..5f989b74031e 100644
+index 5f989b74031e..b81579682655 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10297,6 +10297,8 @@ in
- 
+@@ -10298,6 +10298,7 @@ in
    mailman = callPackage ../servers/mail/mailman { };
  
-+  mattermost = callPackage ../servers/mattermost { };
-+
+   mattermost = callPackage ../servers/mattermost { };
++  matterircd = callPackage ../servers/mattermost/matterircd.nix { };
+ 
    mediatomb = callPackage ../servers/mediatomb {
      spidermonkey = spidermonkey_185;
-   };
