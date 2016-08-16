@@ -1,42 +1,53 @@
-From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] swt: Add libXt
-Date: Tue, 16 Aug 2016 22:20:20 +0000
-Message-ID: <17783.patch.25da414a9058@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] opencascade: fix build
+Date: Tue, 16 Aug 2016 22:20:21 +0000
+Message-ID: <17783.patch.5aa587d1f51b@nixpkgs.nixlore.dev>
 In-Reply-To: <17783@nixpkgs.nixlore.dev>
 References: <17783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/25da414a90584e2da69cb1f9f2f124d5f2c4c379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/5aa587d1f51b212ff9cbf6416c4017f3d7e0c2f3
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what change made this to be required. It was probably
-propagated by something previously.
-
-(cherry picked from commit 6ee4fd834fd45eed252de0f43033ffa0bfa19b9e)
+(cherry picked from commit 3d0c9ba59932643778f1bfa3d6adce2db72703d2)
 ---
- pkgs/development/libraries/java/swt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/opencascade/default.nix           | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/java/swt/default.nix b/pkgs/development/libraries/java/swt/default.nix
-index 454190ebdfb0..52d235c6a443 100644
---- a/pkgs/development/libraries/java/swt/default.nix
-+++ b/pkgs/development/libraries/java/swt/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, unzip, jdk, pkgconfig, gtk
--, libXtst, libXi, mesa, webkit, libsoup, xorg
-+, libXt, libXtst, libXi, mesa, webkit, libsoup, xorg
- , pango, gdk_pixbuf, glib
- }:
+diff --git a/pkgs/development/libraries/opencascade/default.nix b/pkgs/development/libraries/opencascade/default.nix
+index 8a7f9970e657..51581bca382d 100644
+--- a/pkgs/development/libraries/opencascade/default.nix
++++ b/pkgs/development/libraries/opencascade/default.nix
+@@ -9,16 +9,25 @@ stdenv.mkDerivation rec {
  
-@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
+   buildInputs = [ cmake mesa tcl tk file libXmu qt4 freetype ];
  
-   sourceRoot = ".";
+-  preUnpack = ''
+-    sourceRoot=`pwd`/ros/adm/cmake
+-    cmakeFlags="$cmakeFlags -DINSTALL_DIR=$out -D3RDPARTY_TCL_DIR=${tcl} -D3RDPARTY_FREETYPE_DIR=${freetype.dev}"
+-  '';
++  sourceRoot = "ros/adm/cmake";
++
++  cmakeFlags = [
++    "-D3RDPARTY_TCL_DIR=${tcl}"
++    "-D3RDPARTY_FREETYPE_DIR=${freetype.dev}"
++
++    # Not used on Linux but must be defined during configuration.
++    "-D3RDPARTY_FREETYPE_DLL=${freetype.dev}"
++  ];
  
--  buildInputs = [ unzip jdk pkgconfig gtk libXtst libXi mesa webkit libsoup ];
-+  buildInputs = [ unzip jdk pkgconfig gtk libXt libXtst libXi mesa webkit libsoup ];
+   # https://bugs.freedesktop.org/show_bug.cgi?id=83631
+   NIX_CFLAGS_COMPILE = "-DGLX_GLXEXT_LEGACY";
  
-   NIX_LFLAGS = (map (x: "-L${lib.getLib x}/lib") [ xorg.libX11 pango gdk_pixbuf glib ]) ++
-     [ "-lX11" "-lpango-1.0" "-lgdk_pixbuf-2.0" "-lglib-2.0" ];
+   hardeningDisable = [ "format" ];
+ 
++  preConfigure = ''
++    cmakeFlags="$cmakeFlags -DINSTALL_DIR=$out"
++  '';
++
+   postInstall = ''
+     mv $out/inc $out/include
+     mkdir -p $out/share/doc/${name}
