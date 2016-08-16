@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wrapPythonProgram: use site.addsitedir instead of PYTHONPATH
-Date: Tue, 16 Aug 2016 19:04:57 +0000
-Message-ID: <17749.c240204871@nixpkgs.nixlore.dev>
-In-Reply-To: <17749@nixpkgs.nixlore.dev>
-References: <17749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cxxtools: init at 2.2.1
+Date: Tue, 16 Aug 2016 19:32:25 +0000
+Message-ID: <17777.c240212291@nixpkgs.nixlore.dev>
+In-Reply-To: <17777@nixpkgs.nixlore.dev>
+References: <17777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17749#issuecomment-240204871
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17777#issuecomment-240212291
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ironically this doesn't solve my own problem with `gajim` because it has custom code setting `PYTHONPATH`. I think of refactoring `wrap.sh` so that it can be called for individual Python files -- this would allow people to use this patcher in more ways, hopefully avoiding setting anything my themselves. To avoid two mass-rebuilds I'll try to do it this evening so that it can (hopefully) be merged simultaneously.
+The tntnet framework is a set of 3 libraries: cxxtools (generic C++ library), tntdb (C++ database access library) and tntnet (C++ web application framework). I think these libraries deserve their own packages hence this first PR. Zimreader includes an older version of tntnet/cxxtools and doesn't include tntdb.
