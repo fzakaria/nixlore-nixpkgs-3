@@ -1,41 +1,36 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "Ram Kromberg" <ramkromberg@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pillow: 3.2 -> 3.3
-Date: Tue, 16 Aug 2016 11:38:57 +0000
-Message-ID: <17773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pillow: 3.2 -> 3.3
+Date: Tue, 16 Aug 2016 11:38:58 +0000
+Message-ID: <17773.patch.6edb3851f99f@nixpkgs.nixlore.dev>
+In-Reply-To: <17773@nixpkgs.nixlore.dev>
+References: <17773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17773/commits/6edb3851f99f7056e719bbaab7adb5b0a0273d80
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tested with `nix-shell -I nixpkgs=. -E 'with import <nixpkgs> {}; stdenv.mkDerivation { name = "foo"; buildInputs = [ python3 python3Packages.pillow ]; }'` and:
-```
-[nix-shell:~/nixpkgs]$ python3
-Python 3.5.2 (default, Jun 25 2016, 21:38:40)
-[GCC 5.4.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> from PIL import Image
->>>
-```
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17773
-base-commit: 38f306f492e21140d2888c9b6de20d4a5c925387
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b064618520ab..7e9d37a95f1a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17494,11 +17494,11 @@ in modules // {
+   };
+ 
+   pillow = buildPythonPackage rec {
+-    name = "Pillow-3.2.0";
++    name = "Pillow-3.3.0";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/P/Pillow/${name}.tar.gz";
+-      sha256 = "0jkqjnqj3bz3cwrvbw6q1zy6dn0c328r6v20k7m0lj0c45bs1c34";
++      sha256 = "1lfc197rj4b4inib9b0q0g3rsi204gywfrnk38yk8kssi2f7q7h3";
+     };
+ 
+     # Check is disabled because of assertion errors, see
