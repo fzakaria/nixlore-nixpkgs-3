@@ -1,67 +1,90 @@
-From: "Julien Dehos" <dehos@lisic.univ-littoral.fr>
+From: "Mikael Brockman" <mikael@brockman.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] cppcms: init at 1.0.5
-Date: Tue, 16 Aug 2016 12:48:18 +0000
-Message-ID: <17778.patch.ae3f43a2f300@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] unclutter-xfixes: init at 1.2
+Date: Tue, 16 Aug 2016 12:48:19 +0000
+Message-ID: <17778.patch.df554b6e1551@nixpkgs.nixlore.dev>
 In-Reply-To: <17778@nixpkgs.nixlore.dev>
 References: <17778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/ae3f43a2f3002c8cf3345abaefd40bbc52af8417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/df554b6e15519859ff4ef354825c5f03d5d6f265
 X-GitHub-Login: s1lvester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/cppcms/default.nix | 28 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/libraries/cppcms/default.nix
+ pkgs/tools/misc/unclutter-xfixes/default.nix | 51 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/tools/misc/unclutter-xfixes/default.nix
 
-diff --git a/pkgs/development/libraries/cppcms/default.nix b/pkgs/development/libraries/cppcms/default.nix
+diff --git a/pkgs/tools/misc/unclutter-xfixes/default.nix b/pkgs/tools/misc/unclutter-xfixes/default.nix
 new file mode 100644
-index 000000000000..063d07e35243
+index 000000000000..dd13a0d9adce
 --- /dev/null
-+++ b/pkgs/development/libraries/cppcms/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchurl, cmake, pcre, zlib, python, openssl }:
++++ b/pkgs/tools/misc/unclutter-xfixes/default.nix
+@@ -0,0 +1,51 @@
++{ stdenv, fetchFromGitHub,
++  xlibsWrapper, libev, libXi, libXfixes,
++  pkgconfig, asciidoc, libxslt, docbook_xsl }:
 +
-+stdenv.mkDerivation rec {
-+  name = "cppcms";
-+  version = "1.0.5";
++let version = "1.2"; in
 +
-+  src = fetchurl {
-+      url = "mirror://sourceforge/cppcms/${name}-${version}.tar.bz2";
-+      sha256 = "0r8qyp102sq4lw8xhrjhan0dnslhsmxj4zs9jzlw75yagfbqbdl4";
++stdenv.mkDerivation {
++  name = "unclutter-xfixes-${version}";
++  version = version;
++  
++  src = fetchFromGitHub {
++    owner = "Airblader";
++    repo = "unclutter-xfixes";
++    rev = "v${version}";
++    sha256 = "1pw567mj7mq5kr8mqnyrvy7jj62qfg6zgqfyzz21nncslddnjzg8";
 +  };
 +
-+  enableParallelBuilding = true;
-+
-+  buildInputs = [ cmake pcre zlib python openssl ];
-+
-+  cmakeFlags = [
-+    "--no-warn-unused-cli"
++  nativeBuildInputs = [pkgconfig];
++  buildInputs = [
++    xlibsWrapper libev libXi libXfixes
++    asciidoc libxslt docbook_xsl
 +  ];
 +
++  postPatch = ''
++    substituteInPlace Makefile --replace "CC = gcc" "CC = cc"
++  '';
++
++  preBuild = ''
++    # The Makefile calls git only to discover the package version,
++    # but that doesn't work right in the build environment,
++    # so we fake it.
++    git() { echo v${version}; }
++    export -f git
++  '';
++
++  preInstall = ''
++    export DESTDIR=$out MANDIR=/man/man1
++  '';
++  
++  postInstall = ''
++    mv $out/usr/bin $out/bin
++    mv $out/usr/share/man $out/man
++  '';
++
 +  meta = with stdenv.lib; {
-+    homepage = "http://cppcms.com";
-+    description = "High Performance C++ Web Framework";
-+    platforms = platforms.linux ;
-+    license = licenses.lgpl3;
-+    maintainers = [ maintainers.juliendehos ];
++    description = "Rewrite of unclutter using the X11 Xfixes extension";
++    platforms = platforms.unix;
++    license = stdenv.lib.licenses.mit;
++    inherit version;
 +  };
 +}
-+
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a31d65140687..efa04c344dc8 100644
+index efa04c344dc8..9a3037337df4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7094,6 +7094,8 @@ in
+@@ -3994,6 +3994,8 @@ in
  
-   cpp-netlib = callPackage ../development/libraries/cpp-netlib { };
+   unclutter = callPackage ../tools/misc/unclutter { };
  
-+  cppcms = callPackage ../development/libraries/cppcms { };
++  unclutter-xfixes = callPackage ../tools/misc/unclutter-xfixes { };
 +
-   cppunit = callPackage ../development/libraries/cppunit { };
+   unbound = callPackage ../tools/networking/unbound { };
  
-   cpputest = callPackage ../development/libraries/cpputest { };
+   units = callPackage ../tools/misc/units { };
