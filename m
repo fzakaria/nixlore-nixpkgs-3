@@ -1,85 +1,75 @@
-From: "Michiel Leenaars" <ml.software@leenaa.rs>
+From: "Stefan Junker" <mail@stefanjunker.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] argus: init at 3.0.8.2
-Date: Tue, 16 Aug 2016 12:48:14 +0000
-Message-ID: <17778.patch.78138531209d@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] manuskript: init at 0.3.0
+Date: Tue, 16 Aug 2016 12:48:15 +0000
+Message-ID: <17778.patch.bde47dc2fae3@nixpkgs.nixlore.dev>
 In-Reply-To: <17778@nixpkgs.nixlore.dev>
 References: <17778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/78138531209d9acf6ee259534dcc8b69f9ed1dae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/bde47dc2fae3ebc3e8b603baabef061af2729ff6
 X-GitHub-Login: s1lvester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/argus/default.nix | 46 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/tools/networking/argus/default.nix
+ .../editors/manuskript/default.nix            | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/editors/manuskript/default.nix
 
-diff --git a/pkgs/tools/networking/argus/default.nix b/pkgs/tools/networking/argus/default.nix
+diff --git a/pkgs/applications/editors/manuskript/default.nix b/pkgs/applications/editors/manuskript/default.nix
 new file mode 100644
-index 000000000000..673f98e2f3ad
+index 000000000000..93813152a164
 --- /dev/null
-+++ b/pkgs/tools/networking/argus/default.nix
-@@ -0,0 +1,46 @@
-+{ stdenv, fetchurl, libpcap, bison, flex, cyrus_sasl, tcp_wrappers,
-+  pkgconfig, procps, which, wget, lsof, net_snmp, bash, perl }:
++++ b/pkgs/applications/editors/manuskript/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, zlib, fetchFromGitHub, python3Packages }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "argus";
-+  version = "3.0.8.2";
-+  name = "${pname}-${version}";
++python3Packages.buildPythonApplication rec {
++  name = "manuskript";
++  version = "0.3.0";
 +
-+  src = fetchurl {
-+    url = "http://qosient.com/argus/src/${name}.tar.gz";
-+    sha256 = "1zzf688dbbcb5z2r9v1p28rddns6znzx35nc05ygza6lp7aknkna";
++  src = fetchFromGitHub {
++    repo = name;
++    owner = "olivierkes";
++    rev = version;
++    sha256 = "0bqxc4a8kyi6xz1zs0dp85wxl9h4v8lzc6073bbcsn1zg4y59ys7";
 +  };
 +
-+  buildInputs = [ libpcap pkgconfig bison cyrus_sasl tcp_wrappers flex ];
-+  propagatedBuildInputs = [ procps which wget lsof net_snmp ];
++  propagatedBuildInputs = [
++    python3Packages.pyqt5
++    python3Packages.lxml
++    zlib
++  ];
 +
-+  patchPhase = ''
-+     substituteInPlace events/argus-extip.pl \
-+       --subst-var-by PERLBIN ${perl}/bin/perl
-+    substituteInPlace events/argus-lsof.pl \
-+      --replace "\`which lsof\`" "\"${lsof}/bin/lsof\"" \
-+      --subst-var-by PERLBIN ${perl}/bin/perl
-+    substituteInPlace events/argus-vmstat.sh \
-+      --replace vm_stat ${procps}/bin/vmstat
-+    substituteInPlace events/argus-snmp.sh \
-+      --replace /usr/bin/snmpget ${net_snmp}/bin/snmpget \
-+      --replace /usr/bin/snmpwalk ${net_snmp}/bin/snmpwalk
++  buildPhase = '''';
++
++  installPhase = ''
++    mkdir -p $out
++    cp -av * $out/
 +  '';
 +
-+  meta = with stdenv.lib; {
-+    description = "Audit Record Generation and Utilization System for networks";
-+    longDescription = ''The Argus Project is focused on developing all
-+    aspects of large scale network situtational awareness derived from
-+    network activity audit. Argus, itself, is next-generation network
-+    flow technology, processing packets, either on the wire or in
-+    captures, into advanced network flow data. The data, its models,
-+    formats, and attributes are designed to support Network
-+    Operations, Performance and Security Management. If you need to
-+    know what is going on in your network, right now or historically,
-+    you will find Argus a useful tool. '';
-+    homepage = http://qosient.com/argus;
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ leenaars ];
-+    platforms = platforms.linux;
++  doCheck = false;
++
++  meta = {
++    description = "A open-source tool for writers";
++    homepage = http://www.theologeek.ch/manuskript;
++    license = stdenv.lib.licenses.gpl3;
++    maintainers = [ stdenv.lib.maintainers.steveej ];
++    platforms = stdenv.lib.platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df188b3db20f..54deca4cf696 100644
+index 54deca4cf696..b4331e6dcf46 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -422,6 +422,8 @@ in
+@@ -13345,6 +13345,8 @@ in
  
-   apitrace = qt55.callPackage ../applications/graphics/apitrace {};
+   linssid = qt5.callPackage ../applications/networking/linssid { };
  
-+  argus = callPackage ../tools/networking/argus {};
++  manuskript = callPackage ../applications/editors/manuskript { };
 +
-   argtable = callPackage ../tools/misc/argtable {};
+   mi2ly = callPackage ../applications/audio/mi2ly {};
  
-   argyllcms = callPackage ../tools/graphics/argyllcms {};
+   praat = callPackage ../applications/audio/praat { };
