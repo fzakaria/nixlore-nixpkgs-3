@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: 0.14.3 -> 0.14.4 (#17723) (backport to 16.03)
-Date: Tue, 16 Aug 2016 12:52:24 +0000
-Message-ID: <17776.merged.1471351944@nixpkgs.nixlore.dev>
-In-Reply-To: <17776@nixpkgs.nixlore.dev>
-References: <17776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Mattermost service
+Date: Tue, 16 Aug 2016 12:54:25 +0000
+Message-ID: <17743.merged.1471352065@nixpkgs.nixlore.dev>
+In-Reply-To: <17743@nixpkgs.nixlore.dev>
+References: <17743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17743
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-16.03 as baf46b99e33005348fdbd083366c330be4b373f3.
+Merged into master as 35654b7fc1df73f08a7c96d2753e04984c99a979.
