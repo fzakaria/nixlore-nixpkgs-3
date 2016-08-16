@@ -1,19 +1,28 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wrapPythonProgram: use site.addsitedir instead of PYTHONPATH
-Date: Tue, 16 Aug 2016 09:42:29 +0000
-Message-ID: <17749.c240055341@nixpkgs.nixlore.dev>
-In-Reply-To: <17749@nixpkgs.nixlore.dev>
-References: <17749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protobuf: 3.0.0-beta-3.1 -> 3.0.0
+Date: Tue, 16 Aug 2016 10:12:05 +0000
+Message-ID: <17772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17749#issuecomment-240055341
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17772
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for me this is a quick improvement over currently (for me) broken way how we handle python binaries. i got bitten by this bug many times and in all my projects i've been using `--set` instead of `--prefix` for exactly this reason.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-this PR wont fix everything in python but it for sure will make python stuff more reproducible across machines.
-
-i would like to merge this, but i would also like some comments on this subject from @domenkozar and @bennofs
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17772
+base-commit: 6d75bf842bd89fb531412a83b31c93af2a10d428
