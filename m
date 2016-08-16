@@ -1,65 +1,40 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] Initial version of nixBufferBuilders.withPackages.
-Date: Tue, 16 Aug 2016 22:20:15 +0000
-Message-ID: <17783.patch.50e3737c1af2@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] webkitgtk24: build in parallel until #18312
+Date: Tue, 16 Aug 2016 22:20:16 +0000
+Message-ID: <17783.patch.2ef4e9e9d5c7@nixpkgs.nixlore.dev>
 In-Reply-To: <17783@nixpkgs.nixlore.dev>
 References: <17783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/50e3737c1af2f28fad9e0a246abcba5f83724a2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/2ef4e9e9d5c754fe091ec5087b885f2be98fb3a7
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This builds elisp to setup an emacs buffer with the packages given
-available. See shlevy/nix-buffer for more information.
-
-Currently only modifies $PATH.
-
-(cherry picked from commit 05c132486d8cfae600bbfe8c9ac5d799b298afed)
 ---
- pkgs/build-support/emacs/buffer.nix | 20 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/build-support/emacs/buffer.nix
+ pkgs/development/libraries/webkitgtk/2.4.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/emacs/buffer.nix b/pkgs/build-support/emacs/buffer.nix
-new file mode 100644
-index 000000000000..2f7f536d5e75
---- /dev/null
-+++ b/pkgs/build-support/emacs/buffer.nix
-@@ -0,0 +1,20 @@
-+# Functions to build elisp files to locally configure emcas buffers.
-+# See https://github.com/shlevy/nix-buffer
-+
-+{ runCommand }:
-+
-+{
-+  withPackages = pkgs: runCommand "dir-locals.el" { inherit pkgs; } ''
-+    echo        "(make-local-variable 'process-environment)" >> $out
-+    echo        "(setenv \"PATH\" (concat" >> $out
-+    for pkg in $pkgs; do
-+      echo        "                \"$pkg/bin:$pkg/sbin\"" >> $out
-+    done
-+    echo          "                (getenv \"PATH\")))" >> $out
-+    echo -n       "(setq-local exec-path (append '(" >> $out
-+    for pkg in $pkgs; do
-+      echo -en  "\n                                \"$pkg/bin\" \"$pkg/sbin\"" >> $out
-+    done
-+    echo -e   ")\\n                              exec-path))" >> $out
-+  '';
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f1ea7ce3c743..8a3d9eabe6d7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -285,6 +285,8 @@ in
-       inherit kernel rootModules allowMissing;
-     };
+diff --git a/pkgs/development/libraries/webkitgtk/2.4.nix b/pkgs/development/libraries/webkitgtk/2.4.nix
+index 39c0eed0a543..1db47827abe5 100644
+--- a/pkgs/development/libraries/webkitgtk/2.4.nix
++++ b/pkgs/development/libraries/webkitgtk/2.4.nix
+@@ -47,6 +47,8 @@ stdenv.mkDerivation rec {
+   configureFlags = with stdenv.lib; [
+     "--disable-geolocation"
+     "--disable-jit"
++    # needed for parallel building
++    "--enable-dependency-tracking"
+     (optionalString enableIntrospection "--enable-introspection")
+   ] ++ optional withGtk2 [
+     "--with-gtk=2.0"
+@@ -86,7 +88,6 @@ stdenv.mkDerivation rec {
+     (if withGtk2 then gtk2 else gtk3)
+   ];
  
-+  nixBufferBuilders = import ../build-support/emacs/buffer.nix { inherit (pkgs) runCommand; };
-+
-   pathsFromGraph = ../build-support/kernel/paths-from-graph.pl;
+-  # Still fails with transient errors in version 2.4.9.
+-  enableParallelBuilding = false;
++  enableParallelBuilding = true;
  
-   srcOnly = args: callPackage ../build-support/src-only args;
+ }
