@@ -1,31 +1,32 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] unclutter: fix darwin build
-Date: Tue, 16 Aug 2016 12:47:58 +0000
-Message-ID: <17778.patch.f1d91631babe@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] yeshup: only build on linux
+Date: Tue, 16 Aug 2016 12:47:59 +0000
+Message-ID: <17778.patch.4cad0772ca23@nixpkgs.nixlore.dev>
 In-Reply-To: <17778@nixpkgs.nixlore.dev>
 References: <17778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/f1d91631babe73525a82a3c58996a3cce89b6904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/4cad0772ca2307b7fb856ef21aac0782210bcf72
 X-GitHub-Login: s1lvester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It uses the linux-only sys/prctl.h header.
 ---
- pkgs/tools/misc/unclutter/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/system/yeshup/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/unclutter/default.nix b/pkgs/tools/misc/unclutter/default.nix
-index d8731f764b33..a8468f8387f2 100644
---- a/pkgs/tools/misc/unclutter/default.nix
-+++ b/pkgs/tools/misc/unclutter/default.nix
-@@ -9,6 +9,8 @@ stdenv.mkDerivation {
+diff --git a/pkgs/tools/system/yeshup/default.nix b/pkgs/tools/system/yeshup/default.nix
+index 806d6cc5b945..8cea90b6758d 100644
+--- a/pkgs/tools/system/yeshup/default.nix
++++ b/pkgs/tools/system/yeshup/default.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [xlibsWrapper];
- 
-+  buildFlags = [ "CC=cc" ];
-+
-   installPhase = ''
-     mkdir -pv "$out/bin"
-     mkdir -pv "$out/share/man/man1"
+   meta = with stdenv.lib; {
+     homepage = https://github.com/RhysU/yeshup;
+-    platforms = platforms.all;
++    platforms = platforms.linux;
+     license = licenses.cc-by-sa-30; # From Stackoverflow answer
+     maintainers = with maintainers; [ obadz ];
+   };
