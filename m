@@ -1,44 +1,44 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] hackage-packages.nix: fix syntax error
-Date: Tue, 16 Aug 2016 12:48:25 +0000
-Message-ID: <17778.patch.867fc71d58b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] crawl: fix build
+Date: Tue, 16 Aug 2016 12:48:26 +0000
+Message-ID: <17778.patch.c21342656164@nixpkgs.nixlore.dev>
 In-Reply-To: <17778@nixpkgs.nixlore.dev>
 References: <17778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/867fc71d58b01c346335a73f417c300a802ddce0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/c213426561642110171e1bc3d285a187643b4046
 X-GitHub-Login: s1lvester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/hackage-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/games/crawl/crawl_purify.patch | 2 +-
+ pkgs/games/crawl/default.nix        | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 8a6737be8b7a..606add41f046 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -110584,18 +110584,18 @@ self: {
-      }) {};
+diff --git a/pkgs/games/crawl/crawl_purify.patch b/pkgs/games/crawl/crawl_purify.patch
+index bae82bebfb7a..0e2d335adac2 100644
+--- a/pkgs/games/crawl/crawl_purify.patch
++++ b/pkgs/games/crawl/crawl_purify.patch
+@@ -7,7 +7,7 @@ index b7e2fbf..5ff23db 100644
+  
+  ifndef CROSSHOST
+ -	SQLITE_INCLUDE_DIR := /usr/include
+-+	SQLITE_INCLUDE_DIR := ${sqlite.dev}/include
+++	SQLITE_INCLUDE_DIR := ${sqlite}/include
+  else
+  	# This is totally wrong, works only with some old-style setups, and
+  	# on some architectures of Debian/new FHS multiarch -- excluding, for
+diff --git a/pkgs/games/crawl/default.nix b/pkgs/games/crawl/default.nix
+index edaa3ef1fccf..186768617f77 100644
+--- a/pkgs/games/crawl/default.nix
++++ b/pkgs/games/crawl/default.nix
+@@ -30,6 +30,7 @@ stdenv.mkDerivation rec {
+       patchShebangs $i
+     done
+     patchShebangs util/gen-mi-enum
++    rm -rf contrib
+   '';
  
-   "llvm-ffi" = callPackage
--    ({ mkDerivation, base, enumset, llvm-3.7 }:
-+    ({ mkDerivation, base, enumset, llvm }:
-      mkDerivation {
-        pname = "llvm-ffi";
-        version = "3.7.0";
-        sha256 = "1d9f2ef4df9d031422b0ad887bcb3bbea041f61e8b105a583e6496168cea83f7";
-        libraryHaskellDepends = [ base enumset ];
--       libraryPkgconfigDepends = [ llvm-3.7 ];
-+       libraryPkgconfigDepends = [ llvm ];
-        homepage = "http://haskell.org/haskellwiki/LLVM";
-        description = "FFI bindings to the LLVM compiler toolkit";
-        license = stdenv.lib.licenses.bsd3;
-        hydraPlatforms = stdenv.lib.platforms.none;
--     }) {"llvm-3.7" = null;};
-+     }) {"llvm" = null;};
- 
-   "llvm-ffi-tools" = callPackage
-     ({ mkDerivation, base, bytestring, containers, regex-posix
+   makeFlags = [ "prefix=$(out)" "FORCE_CC=gcc" "FORCE_CXX=g++" "HOSTCXX=g++"
