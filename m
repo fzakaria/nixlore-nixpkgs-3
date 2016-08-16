@@ -1,39 +1,67 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "Julien Dehos" <dehos@lisic.univ-littoral.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] syncthing: 0.14.4 -> 0.14.5
-Date: Tue, 16 Aug 2016 12:48:17 +0000
-Message-ID: <17778.patch.929e4b376934@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] cppcms: init at 1.0.5
+Date: Tue, 16 Aug 2016 12:48:18 +0000
+Message-ID: <17778.patch.ae3f43a2f300@nixpkgs.nixlore.dev>
 In-Reply-To: <17778@nixpkgs.nixlore.dev>
 References: <17778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/929e4b376934baa0cd150c452817e4c38e1312e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/ae3f43a2f3002c8cf3345abaefd40bbc52af8417
 X-GitHub-Login: s1lvester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/syncthing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/cppcms/default.nix | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/libraries/cppcms/default.nix
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index bd156680d4bf..276550e3afd1 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, go }:
+diff --git a/pkgs/development/libraries/cppcms/default.nix b/pkgs/development/libraries/cppcms/default.nix
+new file mode 100644
+index 000000000000..063d07e35243
+--- /dev/null
++++ b/pkgs/development/libraries/cppcms/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchurl, cmake, pcre, zlib, python, openssl }:
++
++stdenv.mkDerivation rec {
++  name = "cppcms";
++  version = "1.0.5";
++
++  src = fetchurl {
++      url = "mirror://sourceforge/cppcms/${name}-${version}.tar.bz2";
++      sha256 = "0r8qyp102sq4lw8xhrjhan0dnslhsmxj4zs9jzlw75yagfbqbdl4";
++  };
++
++  enableParallelBuilding = true;
++
++  buildInputs = [ cmake pcre zlib python openssl ];
++
++  cmakeFlags = [
++    "--no-warn-unused-cli"
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = "http://cppcms.com";
++    description = "High Performance C++ Web Framework";
++    platforms = platforms.linux ;
++    license = licenses.lgpl3;
++    maintainers = [ maintainers.juliendehos ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a31d65140687..efa04c344dc8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7094,6 +7094,8 @@ in
  
- stdenv.mkDerivation rec {
--  version = "0.14.4";
-+  version = "0.14.5";
-   name = "syncthing-${version}";
+   cpp-netlib = callPackage ../development/libraries/cpp-netlib { };
  
-   src = fetchFromGitHub {
-     owner = "syncthing";
-     repo = "syncthing";
-     rev = "v${version}";
--    sha256 = "0i1pgwy7vn2hfcqa7dvrrc40hzrzn47alvnxm058f2hhxjis3fdw";
-+    sha256 = "172ca3xgc3dp9yiqm3fmq696615jnclgfg521sh5mk78na1r4mgz";
-   };
++  cppcms = callPackage ../development/libraries/cppcms { };
++
+   cppunit = callPackage ../development/libraries/cppunit { };
  
-   buildInputs = [ go ];
+   cpputest = callPackage ../development/libraries/cpputest { };
