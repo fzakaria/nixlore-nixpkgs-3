@@ -1,31 +1,42 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] geany: fix darwin build
-Date: Tue, 16 Aug 2016 12:47:20 +0000
-Message-ID: <17778.patch.8596fd36e16b@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] gpicview: fix darwin build
+Date: Tue, 16 Aug 2016 12:47:21 +0000
+Message-ID: <17778.patch.09d8d2373800@nixpkgs.nixlore.dev>
 In-Reply-To: <17778@nixpkgs.nixlore.dev>
 References: <17778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/8596fd36e16b4240f6c2c2c4af90dbef8d81dedb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/09d8d237380035b3a383fe6563e4c35972963a67
 X-GitHub-Login: s1lvester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/geany/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/graphics/gpicview/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/geany/default.nix b/pkgs/applications/editors/geany/default.nix
-index cd93a4ed0e8f..961c7ba04619 100644
---- a/pkgs/applications/editors/geany/default.nix
-+++ b/pkgs/applications/editors/geany/default.nix
-@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0nha21rbdhl10vdpaq8d5v5fszvggl1xar555pvrnvm2y443ffpp";
+diff --git a/pkgs/applications/graphics/gpicview/default.nix b/pkgs/applications/graphics/gpicview/default.nix
+index 4d01bbd126b3..7e11c9dea3a7 100644
+--- a/pkgs/applications/graphics/gpicview/default.nix
++++ b/pkgs/applications/graphics/gpicview/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, intltool, pkgconfig, gtk2 }:
++{ stdenv, fetchurl, intltool, pkgconfig, gtk2, fetchpatch }:
+ 
+ stdenv.mkDerivation {
+   name = "gpicview-0.2.4";
+@@ -8,6 +8,13 @@ stdenv.mkDerivation {
+     sha256 = "1svcy1c8bgk0pl12yhyv16h2fl52x5vzzcv57z6qdcv5czgvgglr";
    };
  
-+  NIX_LDFLAGS = if stdenv.isDarwin then "-lintl" else null;
++  patches = [
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/nonas/debian-clang/master/buildlogs/gpicview/gpicview-0.2.4/debian/patches/clang_FTBFS_Wreturn-type.patch";
++      sha256 = "02dm966bplnv10knpdx7rlpjipk884156ggd9ij05zhza0jl8xcs";
++    })
++  ];
 +
-   buildInputs = [ gtk2 which pkgconfig intltool file ];
- 
-   doCheck = true;
+   meta = with stdenv.lib; {
+     description = "A simple and fast image viewer for X";
+     homepage    = http://lxde.sourceforge.net/gpicview/;
