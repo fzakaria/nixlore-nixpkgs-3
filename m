@@ -1,90 +1,65 @@
-From: "Mikael Brockman" <mikael@brockman.se>
+From: "Julien Dehos" <dehos@lisic.univ-littoral.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] unclutter-xfixes: init at 1.2
-Date: Tue, 16 Aug 2016 12:48:19 +0000
-Message-ID: <17778.patch.df554b6e1551@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] cppdb: init at 0.3.1
+Date: Tue, 16 Aug 2016 12:48:20 +0000
+Message-ID: <17778.patch.4f427b519b94@nixpkgs.nixlore.dev>
 In-Reply-To: <17778@nixpkgs.nixlore.dev>
 References: <17778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/df554b6e15519859ff4ef354825c5f03d5d6f265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/4f427b519b94296455903a71b93b9c1c5a634f00
 X-GitHub-Login: s1lvester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/unclutter-xfixes/default.nix | 51 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/tools/misc/unclutter-xfixes/default.nix
+ pkgs/development/libraries/cppdb/default.nix | 26 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/libraries/cppdb/default.nix
 
-diff --git a/pkgs/tools/misc/unclutter-xfixes/default.nix b/pkgs/tools/misc/unclutter-xfixes/default.nix
+diff --git a/pkgs/development/libraries/cppdb/default.nix b/pkgs/development/libraries/cppdb/default.nix
 new file mode 100644
-index 000000000000..dd13a0d9adce
+index 000000000000..68fcb2ba25b7
 --- /dev/null
-+++ b/pkgs/tools/misc/unclutter-xfixes/default.nix
-@@ -0,0 +1,51 @@
-+{ stdenv, fetchFromGitHub,
-+  xlibsWrapper, libev, libXi, libXfixes,
-+  pkgconfig, asciidoc, libxslt, docbook_xsl }:
++++ b/pkgs/development/libraries/cppdb/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchurl, cmake, sqlite, libmysql, postgresql, unixODBC }:
 +
-+let version = "1.2"; in
++stdenv.mkDerivation rec {
++  name = "cppdb";
++  version = "0.3.1";
 +
-+stdenv.mkDerivation {
-+  name = "unclutter-xfixes-${version}";
-+  version = version;
-+  
-+  src = fetchFromGitHub {
-+    owner = "Airblader";
-+    repo = "unclutter-xfixes";
-+    rev = "v${version}";
-+    sha256 = "1pw567mj7mq5kr8mqnyrvy7jj62qfg6zgqfyzz21nncslddnjzg8";
++  src = fetchurl {
++      url = "mirror://sourceforge/cppcms/${name}-${version}.tar.bz2";
++      sha256 = "0blr1casmxickic84dxzfmn3lm7wrsl4aa2abvpq93rdfddfy3nn";
 +  };
 +
-+  nativeBuildInputs = [pkgconfig];
-+  buildInputs = [
-+    xlibsWrapper libev libXi libXfixes
-+    asciidoc libxslt docbook_xsl
-+  ];
++  enableParallelBuilding = true;
 +
-+  postPatch = ''
-+    substituteInPlace Makefile --replace "CC = gcc" "CC = cc"
-+  '';
++  buildInputs = [ cmake sqlite libmysql postgresql unixODBC ];
 +
-+  preBuild = ''
-+    # The Makefile calls git only to discover the package version,
-+    # but that doesn't work right in the build environment,
-+    # so we fake it.
-+    git() { echo v${version}; }
-+    export -f git
-+  '';
-+
-+  preInstall = ''
-+    export DESTDIR=$out MANDIR=/man/man1
-+  '';
-+  
-+  postInstall = ''
-+    mv $out/usr/bin $out/bin
-+    mv $out/usr/share/man $out/man
-+  '';
++  cmakeFlags = [ "--no-warn-unused-cli" ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Rewrite of unclutter using the X11 Xfixes extension";
-+    platforms = platforms.unix;
-+    license = stdenv.lib.licenses.mit;
-+    inherit version;
++    homepage = "http://cppcms.com/sql/cppdb/";
++    description = "C++ Connectivity library that supports MySQL, PostgreSQL, Sqlite3 databases and generic ODBC drivers";
++    platforms = platforms.linux ;
++    license = licenses.boost;
++    maintainers = [ maintainers.juliendehos ];
 +  };
 +}
++
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index efa04c344dc8..9a3037337df4 100644
+index 9a3037337df4..1884164a6b50 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3994,6 +3994,8 @@ in
+@@ -7094,6 +7094,8 @@ in
  
-   unclutter = callPackage ../tools/misc/unclutter { };
+   ctpl = callPackage ../development/libraries/ctpl { };
  
-+  unclutter-xfixes = callPackage ../tools/misc/unclutter-xfixes { };
++  cppdb = callPackage ../development/libraries/cppdb { };
 +
-   unbound = callPackage ../tools/networking/unbound { };
+   cpp-netlib = callPackage ../development/libraries/cpp-netlib { };
  
-   units = callPackage ../tools/misc/units { };
+   cppcms = callPackage ../development/libraries/cppcms { };
