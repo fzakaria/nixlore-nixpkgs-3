@@ -1,52 +1,56 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] fox: fix darwin build
-Date: Tue, 16 Aug 2016 12:47:25 +0000
-Message-ID: <17778.patch.40fd0f9a655c@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] gegl: fix darwin build
+Date: Tue, 16 Aug 2016 12:47:26 +0000
+Message-ID: <17778.patch.6fb3ab1e932b@nixpkgs.nixlore.dev>
 In-Reply-To: <17778@nixpkgs.nixlore.dev>
 References: <17778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/40fd0f9a655caae8bfe4478aba162b8c365f9eba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/6fb3ab1e932b0ab822eb056423e849e67eaf9631
 X-GitHub-Login: s1lvester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/fox/default.nix | 6 ++++--
- pkgs/top-level/all-packages.nix            | 1 +
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gegl/default.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix             | 4 +++-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/fox/default.nix b/pkgs/development/libraries/fox/default.nix
-index 2d44444ab40d..78c8b8645290 100644
---- a/pkgs/development/libraries/fox/default.nix
-+++ b/pkgs/development/libraries/fox/default.nix
-@@ -1,4 +1,5 @@
--{ stdenv, fetchurl, xlibsWrapper, libpng, libjpeg, libtiff, zlib, bzip2, libXcursor, libXrandr, libXft }:
-+{ stdenv, fetchurl, xlibsWrapper, libpng, libjpeg, libtiff, zlib, bzip2, libXcursor, libXrandr, libXft
-+, CoreServices ? null }:
+diff --git a/pkgs/development/libraries/gegl/default.nix b/pkgs/development/libraries/gegl/default.nix
+index 70b731f56dd1..b54b3a38e764 100644
+--- a/pkgs/development/libraries/gegl/default.nix
++++ b/pkgs/development/libraries/gegl/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv, fetchurl, pkgconfig, glib, babl, libpng, cairo, libjpeg
+-, librsvg, pango, gtk, bzip2, intltool }:
++, librsvg, pango, gtk, bzip2, intltool
++, OpenGL ? null }:
  
- let
-   version = "1.7.9";
-@@ -12,7 +13,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1jb9368xsin3ppdf6979n5s7in3s9klbxqbwcp0z8misjixl7nzg";
-   };
+ stdenv.mkDerivation rec {
+   name = "gegl-0.2.0";
+@@ -21,7 +22,8 @@ stdenv.mkDerivation rec {
  
--  buildInputs = [ libpng xlibsWrapper libjpeg libtiff zlib bzip2 libXcursor libXrandr libXft ];
-+  buildInputs = [ libpng xlibsWrapper libjpeg libtiff zlib bzip2 libXcursor libXrandr libXft ]
-+    ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
+   NIX_LDFLAGS = if stdenv.isDarwin then "-lintl" else null;
  
-   doCheck = true;
+-  buildInputs = [ babl libpng cairo libjpeg librsvg pango gtk bzip2 intltool ];
++  buildInputs = [ babl libpng cairo libjpeg librsvg pango gtk bzip2 intltool ]
++    ++ stdenv.lib.optional stdenv.isDarwin OpenGL;
+ 
+   nativeBuildInputs = [ pkgconfig ];
  
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a72b10bd4485..aedcfd06649a 100644
+index aedcfd06649a..8f3767b6ab33 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1619,6 +1619,7 @@ in
+@@ -7320,7 +7320,9 @@ in
  
-   fox = callPackage ../development/libraries/fox/default.nix {
-     libpng = libpng12;
-+    inherit (darwin.apple_sdk.frameworks) CoreServices;
-   };
+   gephi = callPackage ../applications/science/misc/gephi { };
  
-   fox_1_6 = callPackage ../development/libraries/fox/fox-1.6.nix { };
+-  gegl = callPackage ../development/libraries/gegl { };
++  gegl = callPackage ../development/libraries/gegl {
++    inherit (darwin.apple_sdk.frameworks) OpenGL;
++  };
+ 
+   gegl_0_3 = callPackage ../development/libraries/gegl/3.0.nix { };
+ 
