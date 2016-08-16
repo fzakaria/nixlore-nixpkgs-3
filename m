@@ -1,34 +1,32 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] pythonPackages.service-identity: fix tests
-Date: Tue, 16 Aug 2016 22:19:29 +0000
-Message-ID: <17783.patch.08c44340b97e@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] quantumminigolf: update SDL_ttf include
+Date: Tue, 16 Aug 2016 22:19:30 +0000
+Message-ID: <17783.patch.699caea9b002@nixpkgs.nixlore.dev>
 In-Reply-To: <17783@nixpkgs.nixlore.dev>
 References: <17783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/08c44340b97ec808e46a3f0ef09496bb818e8907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/699caea9b0021b0e87bc23c315fe0e961d16982a
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e4bc2e60a0a0d5fe6a25b02ec24d54102fcb8fbf)
+(cherry picked from commit 47bb8abd08a2ef8a3c88faeb9be38646c66157ab)
 ---
- pkgs/top-level/python-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/games/quantumminigolf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b3844ccfb8e6..758f2d2cc4ca 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -27533,6 +27533,10 @@ in modules // {
-     buildInputs = with self; [
-       pytest
-     ];
-+
-+    checkPhase = ''
-+      py.test
-+    '';
+diff --git a/pkgs/games/quantumminigolf/default.nix b/pkgs/games/quantumminigolf/default.nix
+index 1b0755077965..1a8cbbea5f9c 100644
+--- a/pkgs/games/quantumminigolf/default.nix
++++ b/pkgs/games/quantumminigolf/default.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation {
+     inherit (s) url sha256;
    };
+   preBuild = ''
+-    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${SDL.dev}/include/SDL"
++    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${SDL.dev}/include/SDL -I${SDL_ttf}/include/SDL"
  
-   signedjson = buildPythonPackage rec {
+     sed -re 's@"(gfx|fonts|tracks)/@"'"$out"'/share/quantumminigolf/\1/@g' -i *.cpp
+   '';
