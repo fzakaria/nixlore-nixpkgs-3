@@ -1,17 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: initrd can't boot system without video out (stage-1-init dies)
-Date: Tue, 16 Aug 2016 02:29:38 +0000
-Message-ID: <17765.c239985304@nixpkgs.nixlore.dev>
-In-Reply-To: <17765@nixpkgs.nixlore.dev>
-References: <17765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install: cleanups & improvements to run on non-NixOS systems
+Date: Tue, 16 Aug 2016 02:45:33 +0000
+Message-ID: <17768.c239987183@nixpkgs.nixlore.dev>
+In-Reply-To: <17768@nixpkgs.nixlore.dev>
+References: <17768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17765#issuecomment-239985304
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17768#issuecomment-239987183
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is almost certainly something in the kernel configuration, since everything works fine over serial on ARMv6 and ARMv7 simply by passing `console=ttyS0,115200n8` or the like.
+> Installing NixOS now works from a Ubuntu host (using --closure).
 
-My guess would go to `devtmpfs` not being enabled.
+So basically, on the target machine, you would install nix, `nix-copy-closure` the appropriate system closure to the Ubuntu machine, mount the target root filesystem, and run `nixos-install`? But why wouldn't nix be able to build a system closure with a `configuration.nix` on the Ubuntu machine?
