@@ -1,56 +1,54 @@
 From: "obadz" <obadz-git@obadz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] perlPackages.DBDSQLite: placate DBIxClass test failure
-Date: Tue, 16 Aug 2016 22:19:05 +0000
-Message-ID: <17783.patch.68670cbf2733@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] netatalk: fix build (broken since closure-size)
+Date: Tue, 16 Aug 2016 22:19:06 +0000
+Message-ID: <17783.patch.ef8e0d6535e9@nixpkgs.nixlore.dev>
 In-Reply-To: <17783@nixpkgs.nixlore.dev>
 References: <17783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/68670cbf273335f993b02185756fa29af199abda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/ef8e0d6535e9f898f9b322ed46ed6b88c32fed4b
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-… by using an older version of SQLite.
+Helps with #18209
 
-Mentioned in #18209 and #18083
-
-(cherry picked from commit 89fc959922808de9375b7d7113ee0127cd75b9e9)
+(cherry picked from commit d95a29a01aa5ca83b51221eb77d0aeb488fca970)
 ---
- pkgs/top-level/perl-packages.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ pkgs/tools/filesystems/netatalk/default.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 39324e9e96ac..047fc874a022 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -3544,7 +3544,19 @@ let self = _self // overrides; _self = with self; {
+diff --git a/pkgs/tools/filesystems/netatalk/default.nix b/pkgs/tools/filesystems/netatalk/default.nix
+index f842b8ae1338..0214afce6d45 100644
+--- a/pkgs/tools/filesystems/netatalk/default.nix
++++ b/pkgs/tools/filesystems/netatalk/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, pkgconfig, db, libgcrypt, avahi, libiconv, pam, openssl, acl }:
++{ fetchurl, stdenv, pkgconfig, db, libgcrypt, avahi, libiconv, pam, openssl, acl, ed, glibc }:
  
-   DBDSQLite = import ../development/perl-modules/DBD-SQLite {
-     inherit stdenv fetchurl buildPerlPackage DBI;
--    inherit (pkgs) sqlite;
-+    # inherit (pkgs) sqlite;
+ stdenv.mkDerivation rec{
+   name = "netatalk-3.1.7";
+@@ -19,6 +19,22 @@ stdenv.mkDerivation rec{
+     "--localstatedir=/var/lib"
+   ];
+ 
++  # Expose librpcsvc to the linker for afpd
++  # Fixes errors that showed up when closure-size was merged:
++  # afpd-nfsquota.o: In function `callaurpc':
++  # netatalk-3.1.7/etc/afpd/nfsquota.c:78: undefined reference to `xdr_getquota_args'
++  # netatalk-3.1.7/etc/afpd/nfsquota.c:78: undefined reference to `xdr_getquota_rslt'
++  postConfigure = ''
++    ${ed}/bin/ed -v etc/afpd/Makefile << EOF
++    /^afpd_LDADD
++    /am__append_2
++    a
++      ${glibc.static}/lib/librpcsvc.a \\
++    .
++    w
++    EOF
++  '';
 +
-+    # Workaround to address DBIxClass test failure.
-+    # https://rt.cpan.org/Public/Bug/Display.html?id=117271#txn-1662798
-+    # https://github.com/NixOS/nixpkgs/pull/18083#issuecomment-243408430
-+    sqlite = pkgs.sqlite.overrideDerivation (_: {
-+      name = "sqlite-3.13.0";
-+
-+      src = fetchurl {
-+        url = "http://sqlite.org/2016/sqlite-autoconf-3130000.tar.gz";
-+        sha256 = "0sq88jbwsk48i41f7m7rkw9xvijq011nsbs7pl49s31inck70yg2";
-+      };
-+    });
-   };
+   enableParallelBuilding = true;
  
-   DBDmysql = import ../development/perl-modules/DBD-mysql {
-@@ -3578,6 +3590,7 @@ let self = _self // overrides; _self = with self; {
- 
-   DBIxClass = buildPerlPackage rec {
-     name = "DBIx-Class-0.082840";
-+    # UPGRADE Note: Please remove workaround in DBDSQLite above
-     src = fetchurl {
-       url = "mirror://cpan/authors/id/R/RI/RIBASUSHI/${name}.tar.gz";
-       sha256 = "4049afd175e315ebcab945b19030aec40bcec46cc5611b0286a5a267ca7181ef";
+   meta = {
