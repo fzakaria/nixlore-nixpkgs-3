@@ -1,33 +1,38 @@
 From: "cmfwyp" <cmfwyp@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] freetype: remove -fno-strict-aliasing
-Date: Tue, 16 Aug 2016 06:24:37 +0000
-Message-ID: <17770.patch.259a19bcc23f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] freetype: add a long description
+Date: Tue, 16 Aug 2016 06:24:38 +0000
+Message-ID: <17770.patch.5dc20e9604e7@nixpkgs.nixlore.dev>
 In-Reply-To: <17770@nixpkgs.nixlore.dev>
 References: <17770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17770/commits/259a19bcc23f3523d18c95c7891bbd7759b9f738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17770/commits/5dc20e9604e719e01998d902599e46e88686870f
 X-GitHub-Login: cmfwyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The strict aliasing violations this was meant to fix were already
-fixed in FreeType.
 ---
- pkgs/development/libraries/freetype/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/libraries/freetype/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
-index 0548d1433b75..39a71aea3194 100644
+index 39a71aea3194..6c4586a24833 100644
 --- a/pkgs/development/libraries/freetype/default.nix
 +++ b/pkgs/development/libraries/freetype/default.nix
-@@ -46,8 +46,6 @@ stdenv.mkDerivation rec {
+@@ -64,7 +64,14 @@ stdenv.mkDerivation rec {
  
-   configureFlags = "--disable-static --bindir=$(dev)/bin";
- 
--  # from Gentoo, see https://bugzilla.redhat.com/show_bug.cgi?id=506840
--  NIX_CFLAGS_COMPILE = "-fno-strict-aliasing";
-   # The asm for armel is written with the 'asm' keyword.
-   CFLAGS = optionalString stdenv.isArm "-std=gnu99";
- 
+   meta = with stdenv.lib; {
+     description = "A font rendering engine";
+-    homepage = http://www.freetype.org/;
++    longDescription = ''
++      FreeType is a portable and efficient library for rendering fonts. It
++      supports TrueType, Type 1, CFF fonts, and WOFF, PCF, FNT, BDF and PFR
++      fonts. It has a bytecode interpreter and has an automatic hinter called
++      autofit which can be used instead of hinting instructions included in
++      fonts.
++    '';
++    homepage = https://www.freetype.org/;
+     license = licenses.gpl2Plus; # or the FreeType License (BSD + advertising clause)
+     #ToDo: encumbered = useEncumberedCode;
+     platforms = platforms.all;
