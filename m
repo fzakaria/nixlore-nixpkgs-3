@@ -1,47 +1,32 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] gcc46: remove unused package
-Date: Tue, 16 Aug 2016 12:48:43 +0000
-Message-ID: <17778.patch.87d17ca93a8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] folly: fix license
+Date: Tue, 16 Aug 2016 12:48:44 +0000
+Message-ID: <17778.patch.bc275b14041c@nixpkgs.nixlore.dev>
 In-Reply-To: <17778@nixpkgs.nixlore.dev>
 References: <17778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/87d17ca93a8eae3ba6b3fb97b8c02c01666855e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/bc275b14041c664fb0b970aa3c082c792fdfc989
 X-GitHub-Login: s1lvester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes #17977.
 ---
- pkgs/top-level/all-packages.nix | 18 ------------------
- 1 file changed, 18 deletions(-)
+ pkgs/development/libraries/folly/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4e17fd62cc85..7974243d7dcc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4497,24 +4497,6 @@ in
-     libcCross = if crossSystem != null then libcCross else null;
-   }));
- 
--  gcc46 = lowPrio (wrapCC (callPackage ../development/compilers/gcc/4.6 {
--    inherit noSysDirs;
--
--    ppl = null;
--    cloog = null;
--
--    # bootstrapping a profiled compiler does not work in the sheevaplug:
--    # http://gcc.gnu.org/bugzilla/show_bug.cgi?id=43944
--    profiledCompiler = false;
--
--    # When building `gcc.crossDrv' (a "Canadian cross", with host == target
--    # and host != build), `cross' must be null but the cross-libc must still
--    # be passed.
--    cross = null;
--    libcCross = if crossSystem != null then libcCross else null;
--    texinfo = texinfo413;
--  }));
--
-   gcc48 = lowPrio (wrapCC (callPackage ../development/compilers/gcc/4.8 {
-     inherit noSysDirs;
- 
+diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
+index f4ab12e3c7f1..af8b1cb87373 100644
+--- a/pkgs/development/libraries/folly/default.nix
++++ b/pkgs/development/libraries/folly/default.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "An open-source C++ library developed and used at Facebook";
+     homepage = https://github.com/facebook/folly;
+-    license = licenses.mit;
++    license = licenses.asl20;
+     # 32bit is not supported: https://github.com/facebook/folly/issues/103
+     platforms = [ "x86_64-linux" ];
+     maintainers = with maintainers; [ abbradar ];
