@@ -1,56 +1,53 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] gegl: fix darwin build
-Date: Tue, 16 Aug 2016 12:47:26 +0000
-Message-ID: <17778.patch.6fb3ab1e932b@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] glew110: fix darwin build
+Date: Tue, 16 Aug 2016 12:47:27 +0000
+Message-ID: <17778.patch.d9d4e9050389@nixpkgs.nixlore.dev>
 In-Reply-To: <17778@nixpkgs.nixlore.dev>
 References: <17778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/6fb3ab1e932b0ab822eb056423e849e67eaf9631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/d9d4e9050389fe41bc9515a0042d3f0935f646f7
 X-GitHub-Login: s1lvester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gegl/default.nix | 6 ++++--
- pkgs/top-level/all-packages.nix             | 4 +++-
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/glew/1.10.nix | 4 +++-
+ pkgs/top-level/all-packages.nix          | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gegl/default.nix b/pkgs/development/libraries/gegl/default.nix
-index 70b731f56dd1..b54b3a38e764 100644
---- a/pkgs/development/libraries/gegl/default.nix
-+++ b/pkgs/development/libraries/gegl/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchurl, pkgconfig, glib, babl, libpng, cairo, libjpeg
--, librsvg, pango, gtk, bzip2, intltool }:
-+, librsvg, pango, gtk, bzip2, intltool
-+, OpenGL ? null }:
+diff --git a/pkgs/development/libraries/glew/1.10.nix b/pkgs/development/libraries/glew/1.10.nix
+index 8f153baf6cd5..9d5ded5be15e 100644
+--- a/pkgs/development/libraries/glew/1.10.nix
++++ b/pkgs/development/libraries/glew/1.10.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchurl, mesa_glu, x11, libXmu, libXi }:
++{ stdenv, fetchurl, mesa_glu, x11, libXmu, libXi
++, AGL ? null }:
  
- stdenv.mkDerivation rec {
-   name = "gegl-0.2.0";
-@@ -21,7 +22,8 @@ stdenv.mkDerivation rec {
+ with stdenv.lib;
  
-   NIX_LDFLAGS = if stdenv.isDarwin then "-lintl" else null;
+@@ -12,6 +13,7 @@ stdenv.mkDerivation rec {
  
--  buildInputs = [ babl libpng cairo libjpeg librsvg pango gtk bzip2 intltool ];
-+  buildInputs = [ babl libpng cairo libjpeg librsvg pango gtk bzip2 intltool ]
-+    ++ stdenv.lib.optional stdenv.isDarwin OpenGL;
+   nativeBuildInputs = [ x11 libXmu libXi ];
+   propagatedNativeBuildInputs = [ mesa_glu ]; # GL/glew.h includes GL/glu.h
++  buildInputs = [] ++ optionals stdenv.isDarwin [ AGL ];
  
-   nativeBuildInputs = [ pkgconfig ];
- 
+   patchPhase = ''
+     sed -i 's|lib64|lib|' config/Makefile.linux
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aedcfd06649a..8f3767b6ab33 100644
+index 8f3767b6ab33..3d3ce91b5afd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7320,7 +7320,9 @@ in
+@@ -7375,7 +7375,9 @@ in
+   gle = callPackage ../development/libraries/gle { };
  
-   gephi = callPackage ../applications/science/misc/gephi { };
- 
--  gegl = callPackage ../development/libraries/gegl { };
-+  gegl = callPackage ../development/libraries/gegl {
-+    inherit (darwin.apple_sdk.frameworks) OpenGL;
+   glew = callPackage ../development/libraries/glew { };
+-  glew110 = callPackage ../development/libraries/glew/1.10.nix { };
++  glew110 = callPackage ../development/libraries/glew/1.10.nix {
++    inherit (darwin.apple_sdk.frameworks) AGL;
 +  };
  
-   gegl_0_3 = callPackage ../development/libraries/gegl/3.0.nix { };
- 
+   glfw = self.glfw3;
+   glfw2 = callPackage ../development/libraries/glfw/2.x.nix { };
