@@ -1,53 +1,45 @@
-From: "Thomas Tuegel" <ttuegel@gmail.com>
+From: "obadz" <obadz-git@obadz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] kdelibs: remove setup hook
-Date: Tue, 16 Aug 2016 12:48:27 +0000
-Message-ID: <17778.patch.e58cbbfa1816@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] nixos-install: remove manifest related stuff
+Date: Tue, 16 Aug 2016 12:48:28 +0000
+Message-ID: <17778.patch.65c7e7811802@nixpkgs.nixlore.dev>
 In-Reply-To: <17778@nixpkgs.nixlore.dev>
 References: <17778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/e58cbbfa18166cebb0c5f0b18ee6667f8b44e14d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/65c7e78118029a20b8b8e6577d2df2e2f3a2355f
 X-GitHub-Login: s1lvester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #17346.
-
-The kdelibs setup hook unnecessarily propagates kdelibs into the system
-environment, leading to KDE 4 services running in a KDE 5 session.
 ---
- pkgs/desktops/kde-5/applications/kdelibs/default.nix   |  2 --
- pkgs/desktops/kde-5/applications/kdelibs/setup-hook.sh | 10 ----------
- 2 files changed, 12 deletions(-)
- delete mode 100644 pkgs/desktops/kde-5/applications/kdelibs/setup-hook.sh
+ nixos/modules/installer/tools/nixos-install.sh | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-diff --git a/pkgs/desktops/kde-5/applications/kdelibs/default.nix b/pkgs/desktops/kde-5/applications/kdelibs/default.nix
-index 4ddc25ba6443..b93aea764a35 100644
---- a/pkgs/desktops/kde-5/applications/kdelibs/default.nix
-+++ b/pkgs/desktops/kde-5/applications/kdelibs/default.nix
-@@ -36,8 +36,6 @@ kdeApp {
-     "-DKDE_DEFAULT_HOME=.kde"
-   ];
+diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+index 3b3a7bd27fe8..62ea98c4676c 100644
+--- a/nixos/modules/installer/tools/nixos-install.sh
++++ b/nixos/modules/installer/tools/nixos-install.sh
+@@ -136,7 +136,6 @@ fi
+ mkdir -m 0755 -p \
+     $mountPoint/nix/var/nix/gcroots \
+     $mountPoint/nix/var/nix/temproots \
+-    $mountPoint/nix/var/nix/manifests \
+     $mountPoint/nix/var/nix/userpool \
+     $mountPoint/nix/var/nix/profiles \
+     $mountPoint/nix/var/nix/db \
+@@ -201,14 +200,6 @@ p=@nix@/libexec/nix/substituters
+ export NIX_SUBSTITUTERS=$p/copy-from-other-stores.pl:$p/download-from-binary-cache.pl
  
--  setupHook = ./setup-hook.sh;
+ 
+-# Make manifests available in the chroot.
+-rm -f $mountPoint/nix/var/nix/manifests/*
+-for i in /nix/var/nix/manifests/*.nixmanifest; do
+-    chroot $mountPoint @nix@/bin/nix-store -r "$(readlink -f "$i")" > /dev/null
+-    cp -pd "$i" $mountPoint/nix/var/nix/manifests/
+-done
 -
-   meta = {
-     platforms = lib.platforms.linux;
-     homepage = "http://www.kde.org";
-diff --git a/pkgs/desktops/kde-5/applications/kdelibs/setup-hook.sh b/pkgs/desktops/kde-5/applications/kdelibs/setup-hook.sh
-deleted file mode 100644
-index e0a75dc8acd0..000000000000
---- a/pkgs/desktops/kde-5/applications/kdelibs/setup-hook.sh
-+++ /dev/null
-@@ -1,10 +0,0 @@
--addQt4Plugins() {
--  if [[ -d "$1/lib/qt4/plugins" ]]; then
--      propagatedUserEnvPkgs+=" $1"
--  fi
 -
--  if [[ -d "$1/lib/kde4/plugins" ]]; then
--      propagatedUserEnvPkgs+=" $1"
--  fi
--}
--envHooks+=(addQt4Plugins)
+ if [ -z "$closure" ]; then
+     # Get the absolute path to the NixOS/Nixpkgs sources.
+     nixpkgs="$(readlink -f $(nix-instantiate --find-file nixpkgs))"
