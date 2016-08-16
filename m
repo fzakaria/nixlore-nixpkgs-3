@@ -1,45 +1,33 @@
-From: "Kranium Gikos Mendoza" <kranium@gikos.net>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] k3d: 0.8.0.3 -> 0.8.0.5
-Date: Tue, 16 Aug 2016 22:19:16 +0000
-Message-ID: <17783.patch.b78ea7bad36e@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] trigger-rally: fix build
+Date: Tue, 16 Aug 2016 22:19:17 +0000
+Message-ID: <17783.patch.8e3ea885e09a@nixpkgs.nixlore.dev>
 In-Reply-To: <17783@nixpkgs.nixlore.dev>
 References: <17783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/b78ea7bad36e4d536ae441713c967c0a2ea3c371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/8e3ea885e09a261b7d54c8a609f535e4dfc18290
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ed1fcd1b029c79bcce28cb166ad643b27ceb4c87)
----
- pkgs/applications/graphics/k3d/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+Previously failed due to not finding `SDL.h`.
 
-diff --git a/pkgs/applications/graphics/k3d/default.nix b/pkgs/applications/graphics/k3d/default.nix
-index f204114a5813..f5987684c002 100644
---- a/pkgs/applications/graphics/k3d/default.nix
-+++ b/pkgs/applications/graphics/k3d/default.nix
-@@ -1,14 +1,16 @@
--{ stdenv, fetchurl, unzip, ftgl, glew, asciidoc
-+{ stdenv, fetchFromGitHub, unzip, ftgl, glew, asciidoc
- , cmake, mesa, zlib, python, expat, libxml2, libsigcxx, libuuid, freetype
- , libpng, boost, doxygen, cairomm, pkgconfig, imagemagick, libjpeg, libtiff
- , gettext, intltool, perl, gtkmm, glibmm, gtkglext, pangox_compat, libXmu }:
+(cherry picked from commit 72f455362c765a2b6de52a3103bec4fbcbc680dc)
+---
+ pkgs/games/trigger/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/games/trigger/default.nix b/pkgs/games/trigger/default.nix
+index 382edb6908b4..9f7a1844f9ee 100644
+--- a/pkgs/games/trigger/default.nix
++++ b/pkgs/games/trigger/default.nix
+@@ -14,6 +14,7 @@ stdenv.mkDerivation rec {
+     sed s,/usr/local,$out, -i bin/*defs
  
- stdenv.mkDerivation rec {
--  version = "0.8.0.3";
-+  version = "0.8.0.5";
-   name = "k3d-${version}";
--  src = fetchurl {
--    url = "https://github.com/K-3D/k3d/archive/${name}.zip";
--    sha256 = "09ywwvlk8hh1357pnal96kc40ma4jq7776hqk0609rgz13s6babp";
-+  src = fetchFromGitHub {
-+    owner = "K-3D";
-+    repo = "k3d";
-+    rev = name;
-+    sha256 = "0q05d51vhnmrq887n15frpwkhx8w7n20h2sc1lpr338jzpryihb3";
-   };
-   
-   cmakeFlags = "-DK3D_BUILD_DOCS=false -DK3D_BUILD_GUIDE=false";
+     cd src
++    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${SDL.dev}/include/SDL"
+     export makeFlags="$makeFlags prefix=$out"
+   '';
+ 
