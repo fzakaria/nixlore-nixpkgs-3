@@ -1,53 +1,48 @@
 From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] pythonPackages.pybluez: init at unstable-20160819
-Date: Tue, 16 Aug 2016 12:48:07 +0000
-Message-ID: <17778.patch.8ed4b72f3736@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] pythonPackages.pyfantom: init at unstable-2013-12-18
+Date: Tue, 16 Aug 2016 12:48:08 +0000
+Message-ID: <17778.patch.5309207f75a8@nixpkgs.nixlore.dev>
 In-Reply-To: <17778@nixpkgs.nixlore.dev>
 References: <17778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/8ed4b72f3736c70b0faebde8c6b29f033ca192eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/5309207f75a8ee7e8d28cdced23d180658677dec
 X-GitHub-Login: s1lvester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a08ed83e8b83..eb2a001bb57a 100644
+index eb2a001bb57a..b972b75b6bdd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7857,6 +7857,30 @@ in modules // {
+@@ -18689,6 +18689,25 @@ in modules // {
      };
    };
  
-+   pybluez = buildPythonPackage rec {
-+    version = "unstable-20160819";
-+    pname = "pybluez";
-+    name = "${pname}-${version}";
++  pyfantom = buildPythonPackage rec {
++     name = "pyfantom-${version}";
++     version = "unstable-2013-12-18";
 +
-+    propagatedBuildInputs = with self; [ pkgs.bluez ];
++     src = pkgs.fetchgit {
++       url = "http://git.ni.fr.eu.org/pyfantom.git";
++       sha256 = "1m53n8bxslq5zmvcf7i1xzsgq5bdsf1z529br5ypmj5bg0s86j4q";
++     };
 +
-+    src = pkgs.fetchFromGitHub {
-+      owner = "karulis";
-+      repo = "${pname}";
-+      rev = "a0b226a61b166e170d48539778525b31e47a4731";
-+      sha256 = "104dm5ngfhqisv1aszdlr3szcav2g3bhsgzmg4qfs09b3i5zj047";
-+    };
++     # No tests included
++     doCheck = false;
 +
-+    # the tests do not pass
-+    doCheck = false;
++     meta = {
++       homepage = http://pyfantom.ni.fr.eu.org/;
++       description = "Wrapper for the LEGO Mindstorms Fantom Driver";
++       license = licenses.gpl2;
++     };
++   };
 +
-+    meta = {
-+      description = "Bluetooth Python extension module";
-+      license = licenses.gpl2;
-+      maintainers = with maintainers; [ leenaars ];
-+    };
-+  };
-+
-   pycares = buildPythonPackage rec {
-     name = "pycares-${version}";
-     version = "1.0.0";
+   pyfeed = buildPythonPackage rec {
+     url = "http://www.blarg.net/%7Esteveha/pyfeed-0.7.4.tar.gz";
+     name = stdenv.lib.nameFromURL url ".tar";
