@@ -1,36 +1,50 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] ncmpcpp: 0.7.4 -> 0.7.5
-Date: Tue, 16 Aug 2016 12:48:41 +0000
-Message-ID: <17778.patch.68ecd345f689@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] freeswitch: 1.2.3 -> 1.6.9
+Date: Tue, 16 Aug 2016 12:48:42 +0000
+Message-ID: <17778.patch.88afd6a9502c@nixpkgs.nixlore.dev>
 In-Reply-To: <17778@nixpkgs.nixlore.dev>
 References: <17778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/68ecd345f689868aa0140e07b27beb8da9d3ca85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/88afd6a9502c8d97bcfdde6be055a3a5c79e3500
 X-GitHub-Login: s1lvester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/ncmpcpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/sip/freeswitch/default.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/audio/ncmpcpp/default.nix b/pkgs/applications/audio/ncmpcpp/default.nix
-index 528a0dcda05e..6643b4475d35 100644
---- a/pkgs/applications/audio/ncmpcpp/default.nix
-+++ b/pkgs/applications/audio/ncmpcpp/default.nix
-@@ -15,11 +15,11 @@ assert taglibSupport -> (taglib != null);
- with stdenv.lib;
+diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
+index efa70875549f..1c5c1aef4cd5 100644
+--- a/pkgs/servers/sip/freeswitch/default.nix
++++ b/pkgs/servers/sip/freeswitch/default.nix
+@@ -1,16 +1,20 @@
+-{ fetchurl, stdenv, ncurses, curl, pkgconfig, gnutls, readline, openssl, perl, libjpeg
+-, libzrtpcpp, gcc48 }:
++{ fetchurl, stdenv, ncurses, curl, pkgconfig, gnutls, readline
++, openssl, perl, sqlite, libjpeg, libzrtpcpp, speex, pcre
++, ldns, libedit, yasm, which, lua, libopus, libsndfile }:
+ 
  stdenv.mkDerivation rec {
-   name = "ncmpcpp-${version}";
--  version = "0.7.4";
-+  version = "0.7.5";
+-  name = "freeswitch-1.2.3";
++  name = "freeswitch-1.6.9";
  
    src = fetchurl {
-     url = "http://ncmpcpp.rybczak.net/stable/${name}.tar.bz2";
--    sha256 = "0qqy3w2vw3i9rxz0z8n0plmwwfv6gzrxip86l894l1xbvzqja16p";
-+    sha256 = "0zg084m06y7dd8ccy6aq9hx8q7qi2s5kl0br5139hrmk40q68kvy";
+-    url = http://files.freeswitch.org/freeswitch-1.2.3.tar.bz2;
+-    sha256 = "0kfvn5f75c6r6yp18almjz9p6llvpm66gpbxcjswrg3ddgbkzg0k";
++    url = "http://files.freeswitch.org/freeswitch-releases/${name}.tar.bz2";
++    sha256 = "0g0x4m8rb2ybpxwrszb4w37rb10v9fbszm7l2skjakf4dx0gw5i7";
    };
  
-   configureFlags = [ "BOOST_LIB_SUFFIX=" ]
+-  buildInputs = [ ncurses curl pkgconfig gnutls readline openssl perl libjpeg
+-    libzrtpcpp gcc48 ];
++  buildInputs = [
++    ncurses curl pkgconfig gnutls readline openssl perl libjpeg
++    sqlite libzrtpcpp pcre speex ldns libedit yasm which lua libopus
++    libsndfile
++  ];
+ 
+   NIX_CFLAGS_COMPILE = "-Wno-error=cpp";
+ 
