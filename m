@@ -1,15 +1,15 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Plasma widget installer needs GPG
-Date: Tue, 16 Aug 2016 19:35:16 +0000
-Message-ID: <10979.c240213042@nixpkgs.nixlore.dev>
-In-Reply-To: <10979@nixpkgs.nixlore.dev>
-References: <10979@nixpkgs.nixlore.dev>
+Subject: Re: KDE Menu Favourites - Entries not updated when there's an updated to the programs
+Date: Tue, 16 Aug 2016 19:38:59 +0000
+Message-ID: <10579.c240213990@nixpkgs.nixlore.dev>
+In-Reply-To: <10579@nixpkgs.nixlore.dev>
+References: <10579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10979#issuecomment-240213042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10579#issuecomment-240213990
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) has this been fixed?
+(triage) sorry for the silence, is this still a problem?
