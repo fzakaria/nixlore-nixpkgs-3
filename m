@@ -1,19 +1,18 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install: cleanups & improvements to run on non-NixOS systems
-Date: Tue, 16 Aug 2016 03:11:27 +0000
-Message-ID: <17768.c239990318@nixpkgs.nixlore.dev>
-In-Reply-To: <17768@nixpkgs.nixlore.dev>
-References: <17768@nixpkgs.nixlore.dev>
+Subject: Handle -nostdinc++ properly in cc-wrapper.sh
+Date: Tue, 16 Aug 2016 03:26:59 +0000
+Message-ID: <17769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17768#issuecomment-239990318
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17769
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But why wouldn't nix be able to build a system closure with a configuration.nix on the Ubuntu machine?
+I'm running into an awkward situation when trying to shift the darwin stdenv to use llvm 3.8 (all part of the broader darwin renovation effort). Basically `libc++abi` passes `-nostdinc++` to its build, because it manually passes in the `libc++` headers by hand in some way that pleases it more. Unfortunately, our `libc++` setup hook still goes and appends its `-isystem` parameter, which then messes up the build due to some nasty interaction between `#include_next` and double-include prevention.
 
-It would, just not inside the chroot. You don't need `nix-copy-closure`.
+cc @shlevy @abbradar @vcunat as people who might know how best to handle this. I'd post how to reproduce this situation but it's in the stdenv bootstrap and involves two separate nixpkgs trees, so it's not the most pleasant situation to reproduce/test in.
 
-Run `nix-build '<nixpkgs/nixos>' -A system` then `sudo nixos-install --closure /nix/store/…` on the output of that…
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/17769
