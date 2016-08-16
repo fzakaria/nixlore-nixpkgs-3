@@ -1,36 +1,29 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "obadz" <obadz-git@obadz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] pythonPackages.pyparsing: 2.1.4 -> 2.1.8
-Date: Tue, 16 Aug 2016 12:48:30 +0000
-Message-ID: <17778.patch.478a884ff783@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] deleted: nixos/modules/virtualisation/qemu-opts (file likely checked in by accident)
+Date: Tue, 16 Aug 2016 12:48:31 +0000
+Message-ID: <17778.patch.1f50a76e3972@nixpkgs.nixlore.dev>
 In-Reply-To: <17778@nixpkgs.nixlore.dev>
 References: <17778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/478a884ff7837bae41aab3f5a014130e17264b08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/1f50a76e3972636b71b5906e9c558b2fc34e2b0e
 X-GitHub-Login: s1lvester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/virtualisation/qemu-opts | 4 ----
+ 1 file changed, 4 deletions(-)
+ delete mode 100644 nixos/modules/virtualisation/qemu-opts
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5ea3c8421d44..b7254dff0e02 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19180,11 +19180,11 @@ in modules // {
- 
-   pyparsing = buildPythonPackage rec {
-     name = "pyparsing-${version}";
--    version = "2.1.4";
-+    version = "2.1.8";
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/p/pyparsing/${name}.tar.gz";
--      sha256 = "0z3rn5cl22kglrvlkfbdjgrp7s443k6k4hcr5awlj3dmg7m4s8x9";
-+      sha256 = "0sy5fxhsvhf0fwk9h6nqlhn1lsjpdmg41jziw5z814rlkydqd903";
-     };
- 
-     # Not everything necessary to run the tests is included in the distribution
+diff --git a/nixos/modules/virtualisation/qemu-opts b/nixos/modules/virtualisation/qemu-opts
+deleted file mode 100644
+index f06a5136608a..000000000000
+--- a/nixos/modules/virtualisation/qemu-opts
++++ /dev/null
+@@ -1,4 +0,0 @@
+-          -device virtio-serial \
+-          -chardev socket,id=charconsole0,path=/tmp/nixos-socket,server,nowait \
+-          #-device virtconsole,chardev=charconsole0,id=console0 \
+-          -device virtserialport,chardev=chardev=charconsole0,id=serial0
