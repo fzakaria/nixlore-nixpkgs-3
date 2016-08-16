@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "aklt" <aklt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add NixOS modules search logic into libkmod
-Date: Mon, 15 Aug 2016 23:08:59 +0000
-Message-ID: <17738.merged.1471302539@nixpkgs.nixlore.dev>
-In-Reply-To: <17738@nixpkgs.nixlore.dev>
-References: <17738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rox-filer: init at 2.11
+Date: Tue, 16 Aug 2016 00:03:42 +0000
+Message-ID: <17650.c239965701@nixpkgs.nixlore.dev>
+In-Reply-To: <17650@nixpkgs.nixlore.dev>
+References: <17650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17738
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17650#issuecomment-239965701
+X-GitHub-Login: aklt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b067b5301104c7d09d86d69febaa423a49ce14c0.
+Ah bummer, but thanks for trying.  I will see if I can get the sandbox working here.
