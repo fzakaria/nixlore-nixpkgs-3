@@ -1,127 +1,56 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] Merge #17838: postgresql: Fix use with extensions
-Date: Tue, 16 Aug 2016 22:19:08 +0000
-Message-ID: <17783.patch.93e3dabbfe6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] ut2004demo: show on x86_64-linux as well
+Date: Tue, 16 Aug 2016 22:19:09 +0000
+Message-ID: <17783.patch.3a0033efe29b@nixpkgs.nixlore.dev>
 In-Reply-To: <17783@nixpkgs.nixlore.dev>
 References: <17783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/93e3dabbfe6e881d48423162eea8ed5684c1c9eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/3a0033efe29b46658c6b01705e5e9a929886d201
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 02217bf69723a2d66ad2076de01056415d3876b3)
----
- .../modules/services/databases/postgresql.nix |  4 ++-
- nixos/tests/postgis.nix                       | 30 +++++++++++++++++++
- pkgs/servers/sql/postgresql/default.nix       |  1 +
- .../specify_pkglibdir_at_runtime.patch        | 29 ++++++++++++++++++
- 4 files changed, 63 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/postgis.nix
- create mode 100644 pkgs/servers/sql/postgresql/specify_pkglibdir_at_runtime.patch
+Fixes #18213. Also add a fast mirror; hopefully the URL is persistent.
 
-diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-index 9988fc6e63be..24ef4637ec98 100644
---- a/nixos/modules/services/databases/postgresql.nix
-+++ b/nixos/modules/services/databases/postgresql.nix
-@@ -11,12 +11,14 @@ let
-     if cfg.extraPlugins == [] then pg
-     else pkgs.buildEnv {
-       name = "postgresql-and-plugins-${(builtins.parseDrvName pg.name).version}";
--      paths = [ pg ] ++ cfg.extraPlugins;
-+      paths = [ pg pg.lib ] ++ cfg.extraPlugins;
-+      buildInputs = [ pkgs.makeWrapper ];
-       postBuild =
-         ''
-           mkdir -p $out/bin
-           rm $out/bin/{pg_config,postgres,pg_ctl}
-           cp --target-directory=$out/bin ${pg}/bin/{postgres,pg_config,pg_ctl}
-+          wrapProgram $out/bin/postgres --set NIX_PGLIBDIR $out/lib
-         '';
+(cherry picked from commit 9cd2b2bcb4f52f514b36dfbd2fee309e2eee3509)
+---
+ pkgs/games/ut2004demo/default.nix | 10 +++++++++-
+ pkgs/top-level/all-packages.nix   |  2 +-
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/ut2004demo/default.nix b/pkgs/games/ut2004demo/default.nix
+index 13f770eab2bc..27b81edf630b 100644
+--- a/pkgs/games/ut2004demo/default.nix
++++ b/pkgs/games/ut2004demo/default.nix
+@@ -7,7 +7,15 @@ let {
+   raw = stdenv.mkDerivation {
+     name = "ut2004-demo-3120";
+     src = fetchurl {
+-      url = http://ftp.gameaholic.com/pub/demos/ut2004-lnx-demo-3120.run.bz2;
++      urls = [
++        ("http://store.node-10.ds-servers.com/file/BcFLgoIgAADQA7kw0qZctDAF+4cj"
++          + "mbnDMFOJTAyM0-cejkEIuDvQ6Uv9ZbvcWMnRmXXxhA0LyvzoKdvsnXne0D1DGTLiR0"
++          + "I1CmM2M-E5ryH-tD3yweCXyNyH1WGI3Wh09ja29mHtzGF1rxEyhRfQ7ggCKdfCrhvz"
++          + "H9oTJXSCAtGuSKdVDhe6tNtrqa151MIircZtRLPxQcGmJ+n3-iUeWYgHuqbmrK4ur7"
++          + "Qcy6QrAhYa+e5jcfYjgPF3VGsw4qx+0ilxJUCiuYCX2H8A6X3rxJILa26w3O425W2G"
++          + "kHPiQWrhFT8cIOyqSr8+dMO5Xi5-/ut2004-lnx-demo-3120.run.bz2")
++        http://ftp.gameaholic.com/pub/demos/ut2004-lnx-demo-3120.run.bz2
++      ];
+       sha256 = "1lravfkb1gsallqqird5dcbz42vwjg36m1qk76nmmnyyyghwqnli";
      };
+     builder = ./builder.sh;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ed7bb3611f06..586e4d2a889c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16070,7 +16070,7 @@ in
  
-diff --git a/nixos/tests/postgis.nix b/nixos/tests/postgis.nix
-new file mode 100644
-index 000000000000..1dba5c363c09
---- /dev/null
-+++ b/nixos/tests/postgis.nix
-@@ -0,0 +1,30 @@
-+import ./make-test.nix ({ pkgs, ...} : {
-+  name = "postgis";
-+  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ lsix ];
-+  };
-+
-+  nodes = {
-+    master =
-+      { pkgs, config, ... }:
-+
-+      {
-+        services.postgresql = let mypg = pkgs.postgresql95; in {
-+            enable = true;
-+            package = mypg;
-+            extraPlugins = [ (pkgs.postgis.override { postgresql = mypg; }).v_2_2_1 ];
-+            initialScript =  pkgs.writeText "postgresql-init.sql"
-+          ''
-+          CREATE ROLE postgres WITH superuser login createdb;
-+          '';
-+          };
-+      };
-+  };
-+
-+  testScript = ''
-+    startAll;
-+    $master->waitForUnit("postgresql");
-+    $master->sleep(10); # Hopefully this is long enough!!
-+    $master->succeed("sudo -u postgres psql -c 'CREATE EXTENSION postgis;'");
-+  '';
-+})
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index b58ca5f44b9c..c0e97dab8125 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -33,6 +33,7 @@ let
-       [ (if lib.versionAtLeast version "9.4" then ./disable-resolve_symlinks-94.patch else ./disable-resolve_symlinks.patch)
-         ./less-is-more.patch
-         ./hardcode-pgxs-path.patch
-+        ./specify_pkglibdir_at_runtime.patch
-       ];
+   ue4demos = recurseIntoAttrs (callPackage ../games/ue4demos { });
  
-     installTargets = [ "install-world" ];
-diff --git a/pkgs/servers/sql/postgresql/specify_pkglibdir_at_runtime.patch b/pkgs/servers/sql/postgresql/specify_pkglibdir_at_runtime.patch
-new file mode 100644
-index 000000000000..fe95d2ee99f0
---- /dev/null
-+++ b/pkgs/servers/sql/postgresql/specify_pkglibdir_at_runtime.patch
-@@ -0,0 +1,29 @@
-+diff -ur postgresql-9.5.3-orig/src/port/path.c postgresql-9.5.3/src/port/path.c
-+--- postgresql-9.5.3-orig/src/port/path.c	2016-05-09 22:50:23.000000000 +0200
-++++ postgresql-9.5.3/src/port/path.c	2016-08-29 22:44:10.507377613 +0200
-+@@ -714,7 +714,11 @@
-+ void
-+ get_lib_path(const char *my_exec_path, char *ret_path)
-+ {
-+-	make_relative_path(ret_path, LIBDIR, PGBINDIR, my_exec_path);
-++	char const * const nix_pglibdir = getenv("NIX_PGLIBDIR");
-++	if(nix_pglibdir == NULL)
-++		make_relative_path(ret_path, LIBDIR, PGBINDIR, my_exec_path);
-++	else
-++		make_relative_path(ret_path, nix_pglibdir, PGBINDIR, my_exec_path);
-+ }
-+ 
-+ /*
-+@@ -723,7 +727,11 @@
-+ void
-+ get_pkglib_path(const char *my_exec_path, char *ret_path)
-+ {
-+-	make_relative_path(ret_path, PKGLIBDIR, PGBINDIR, my_exec_path);
-++	char const * const nix_pglibdir = getenv("NIX_PGLIBDIR");
-++	if(nix_pglibdir == NULL)
-++		make_relative_path(ret_path, PKGLIBDIR, PGBINDIR, my_exec_path);
-++	else
-++		make_relative_path(ret_path, nix_pglibdir, PGBINDIR, my_exec_path);
-+ }
-+ 
-+ /*
+-  ut2004demo = callPackage ../games/ut2004demo { };
++  ut2004demo = callPackage_i686 ../games/ut2004demo { };
+ 
+   vapor = callPackage ../games/vapor { love = love_0_8; };
+ 
