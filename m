@@ -1,39 +1,20 @@
-From: "swarren83" <swarren83@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incorrect Home Directory Permissions
-Date: Mon, 15 Aug 2016 14:32:23 +0000
-Message-ID: <10888.c239817151@nixpkgs.nixlore.dev>
-In-Reply-To: <10888@nixpkgs.nixlore.dev>
-References: <10888@nixpkgs.nixlore.dev>
+Subject: Re: [Found workaround] Steam broken with radeon foss drivers on unstable (16.03pre71289.7ae05ed)
+Date: Tue, 16 Aug 2016 12:22:34 +0000
+Message-ID: <10950.c240085894@nixpkgs.nixlore.dev>
+In-Reply-To: <10950@nixpkgs.nixlore.dev>
+References: <10950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10888#issuecomment-239817151
-X-GitHub-Login: swarren83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10950#issuecomment-240085894
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that this is still occurring.
+@abbradar That gets steam itself running, but I am seeing issues with all the 3D games I tried:
+- Dota 2 comes up with 'Failed to create an OpenGL context. Your graphics card must support at least OpenGL v3.1.'
+- Dead Island crashes, stdout shows `CLOG: [CGame::AppWindowInit] Could not create GL context: GLXBadFBConfig[OpenGL] "Context" created.TTL_ASSERT:`
+- Distance silently crashes
 
-NixOS Version: 16.09.git.f191b65 (Flounder)
-
-```
-[root@nixos:~]# ls -lah /home/
-total 12K
-drwxr-xr-x  3 root root 4.0K Aug 15 09:27 .
-drwxr-xr-x 16 root root 4.0K Aug  9 12:40 ..
-drwx------  3 root root 4.0K Aug 15 09:27 foo
-
-[root@nixos:~]# ls -lah /home/foo/
-total 12K
-drwx------ 3 root     root  4.0K Aug 15 09:27 .
-drwxr-xr-x 3 root     root  4.0K Aug 15 09:27 ..
-drwx------ 2 username users 4.0K Aug 15 09:27 username
-
-[root@nixos:~]# su - username
-No directory, logging in with HOME=/
-
-[username@nixos:/]$ touch test
-touch: cannot touch 'test': Permission denied
-
-[username@nixos:/]$
-```
+2D games I tested launched OK (Hammerwatch, Factorio, Binding of Isaac: Rebirth). glxgears runs fine, [here](http://sprunge.us/UXNf)'s the output of glxinfo.
