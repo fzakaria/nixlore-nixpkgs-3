@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Read-only etc
-Date: Sat, 23 Jul 2016 06:10:16 +0000
-Message-ID: <3192.c234701930@nixpkgs.nixlore.dev>
-In-Reply-To: <3192@nixpkgs.nixlore.dev>
-References: <3192@nixpkgs.nixlore.dev>
+Subject: Re: systemd-journal-gatewayd crashes
+Date: Tue, 16 Aug 2016 19:27:03 +0000
+Message-ID: <3095.c240210944@nixpkgs.nixlore.dev>
+In-Reply-To: <3095@nixpkgs.nixlore.dev>
+References: <3095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3192#issuecomment-234701930
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3095#issuecomment-240210944
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do, see https://github.com/NixOS/nixpkgs/issues/16978#issuecomment-232933835. Alas, I was very busy lately and also will depart on a two-week trip in several days.
+(triage) No response, so I suggest we close @Mathnerd314.
