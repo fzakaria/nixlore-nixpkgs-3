@@ -1,16 +1,15 @@
 From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Hardened compiler flags by default
-Date: Mon, 15 Aug 2016 11:14:44 +0000
-Message-ID: <12895.c239779697@nixpkgs.nixlore.dev>
+Date: Tue, 16 Aug 2016 07:57:15 +0000
+Message-ID: <12895.c240029947@nixpkgs.nixlore.dev>
 In-Reply-To: <12895@nixpkgs.nixlore.dev>
 References: <12895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895#issuecomment-239779697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895#issuecomment-240029947
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch applied locally and testing currently.
-(fixed in glibc 2.24 https://sourceware.org/bugzilla/show_bug.cgi?id=19861)
+Added the patch and merged in master, should avoid doing a full-rebuild twice.
