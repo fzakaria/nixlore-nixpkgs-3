@@ -1,59 +1,127 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] peru: 0.2.3 -> 1.0.1, fix build
-Date: Tue, 16 Aug 2016 22:19:07 +0000
-Message-ID: <17783.patch.2247f19658f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] Merge #17838: postgresql: Fix use with extensions
+Date: Tue, 16 Aug 2016 22:19:08 +0000
+Message-ID: <17783.patch.93e3dabbfe6e@nixpkgs.nixlore.dev>
 In-Reply-To: <17783@nixpkgs.nixlore.dev>
 References: <17783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/2247f19658f934a639b0b091bdc70c9f89834f19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/93e3dabbfe6e881d48423162eea8ed5684c1c9eb
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 01fafc088a7728814799a5f116443d55eb6b1740)
+(cherry picked from commit 02217bf69723a2d66ad2076de01056415d3876b3)
 ---
- .../version-management/peru/default.nix       | 25 ++++++++-----------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ .../modules/services/databases/postgresql.nix |  4 ++-
+ nixos/tests/postgis.nix                       | 30 +++++++++++++++++++
+ pkgs/servers/sql/postgresql/default.nix       |  1 +
+ .../specify_pkglibdir_at_runtime.patch        | 29 ++++++++++++++++++
+ 4 files changed, 63 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/postgis.nix
+ create mode 100644 pkgs/servers/sql/postgresql/specify_pkglibdir_at_runtime.patch
 
-diff --git a/pkgs/applications/version-management/peru/default.nix b/pkgs/applications/version-management/peru/default.nix
-index 40e7d2f18838..28df4f7fc312 100644
---- a/pkgs/applications/version-management/peru/default.nix
-+++ b/pkgs/applications/version-management/peru/default.nix
-@@ -1,24 +1,21 @@
--{ stdenv, fetchFromGitHub, python3Packages }:
-+{ stdenv, fetchurl, python3Packages }:
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+index 9988fc6e63be..24ef4637ec98 100644
+--- a/nixos/modules/services/databases/postgresql.nix
++++ b/nixos/modules/services/databases/postgresql.nix
+@@ -11,12 +11,14 @@ let
+     if cfg.extraPlugins == [] then pg
+     else pkgs.buildEnv {
+       name = "postgresql-and-plugins-${(builtins.parseDrvName pg.name).version}";
+-      paths = [ pg ] ++ cfg.extraPlugins;
++      paths = [ pg pg.lib ] ++ cfg.extraPlugins;
++      buildInputs = [ pkgs.makeWrapper ];
+       postBuild =
+         ''
+           mkdir -p $out/bin
+           rm $out/bin/{pg_config,postgres,pg_ctl}
+           cp --target-directory=$out/bin ${pg}/bin/{postgres,pg_config,pg_ctl}
++          wrapProgram $out/bin/postgres --set NIX_PGLIBDIR $out/lib
+         '';
+     };
  
- let 
--  version = "0.2.3"; 
--in
--
--python3Packages.buildPythonApplication rec {
--  
--  # Do not prefix name with python specific version identifier.
--  namePrefix = "";
-+  pythonPackages = python3Packages;
-+in pythonPackages.buildPythonApplication rec {
- 
-   name = "peru-${version}";
-+  version = "1.0.1";
- 
--  src = fetchFromGitHub {
--    owner = "buildinspace";
--    repo = "peru";
--    rev = "${version}";
--    sha256 = "04bnaly50qmzkj0shdag94n8vr3ggarlqdny5zdb8nh31fqgln8b";
-+  src = fetchurl {
-+    url = "mirror://pypi/p/peru/${name}.tar.gz";
-+    sha256 = "d51771d4aa7e16119e46c39efd71b0a1a898607bf3fb7735fc688a64fc59cbf1";
-   };
- 
--  pythonPath = with python3Packages; [ pyyaml docopt ];
-+  propagatedBuildInputs = with pythonPackages; [ pyyaml docopt ];
+diff --git a/nixos/tests/postgis.nix b/nixos/tests/postgis.nix
+new file mode 100644
+index 000000000000..1dba5c363c09
+--- /dev/null
++++ b/nixos/tests/postgis.nix
+@@ -0,0 +1,30 @@
++import ./make-test.nix ({ pkgs, ...} : {
++  name = "postgis";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ lsix ];
++  };
 +
-+  # No tests in archive
-+  doCheck = false;
++  nodes = {
++    master =
++      { pkgs, config, ... }:
++
++      {
++        services.postgresql = let mypg = pkgs.postgresql95; in {
++            enable = true;
++            package = mypg;
++            extraPlugins = [ (pkgs.postgis.override { postgresql = mypg; }).v_2_2_1 ];
++            initialScript =  pkgs.writeText "postgresql-init.sql"
++          ''
++          CREATE ROLE postgres WITH superuser login createdb;
++          '';
++          };
++      };
++  };
++
++  testScript = ''
++    startAll;
++    $master->waitForUnit("postgresql");
++    $master->sleep(10); # Hopefully this is long enough!!
++    $master->succeed("sudo -u postgres psql -c 'CREATE EXTENSION postgis;'");
++  '';
++})
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index b58ca5f44b9c..c0e97dab8125 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -33,6 +33,7 @@ let
+       [ (if lib.versionAtLeast version "9.4" then ./disable-resolve_symlinks-94.patch else ./disable-resolve_symlinks.patch)
+         ./less-is-more.patch
+         ./hardcode-pgxs-path.patch
++        ./specify_pkglibdir_at_runtime.patch
+       ];
  
-   meta = {
-     homepage = https://github.com/buildinspace/peru;
+     installTargets = [ "install-world" ];
+diff --git a/pkgs/servers/sql/postgresql/specify_pkglibdir_at_runtime.patch b/pkgs/servers/sql/postgresql/specify_pkglibdir_at_runtime.patch
+new file mode 100644
+index 000000000000..fe95d2ee99f0
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/specify_pkglibdir_at_runtime.patch
+@@ -0,0 +1,29 @@
++diff -ur postgresql-9.5.3-orig/src/port/path.c postgresql-9.5.3/src/port/path.c
++--- postgresql-9.5.3-orig/src/port/path.c	2016-05-09 22:50:23.000000000 +0200
+++++ postgresql-9.5.3/src/port/path.c	2016-08-29 22:44:10.507377613 +0200
++@@ -714,7 +714,11 @@
++ void
++ get_lib_path(const char *my_exec_path, char *ret_path)
++ {
++-	make_relative_path(ret_path, LIBDIR, PGBINDIR, my_exec_path);
+++	char const * const nix_pglibdir = getenv("NIX_PGLIBDIR");
+++	if(nix_pglibdir == NULL)
+++		make_relative_path(ret_path, LIBDIR, PGBINDIR, my_exec_path);
+++	else
+++		make_relative_path(ret_path, nix_pglibdir, PGBINDIR, my_exec_path);
++ }
++ 
++ /*
++@@ -723,7 +727,11 @@
++ void
++ get_pkglib_path(const char *my_exec_path, char *ret_path)
++ {
++-	make_relative_path(ret_path, PKGLIBDIR, PGBINDIR, my_exec_path);
+++	char const * const nix_pglibdir = getenv("NIX_PGLIBDIR");
+++	if(nix_pglibdir == NULL)
+++		make_relative_path(ret_path, PKGLIBDIR, PGBINDIR, my_exec_path);
+++	else
+++		make_relative_path(ret_path, nix_pglibdir, PGBINDIR, my_exec_path);
++ }
++ 
++ /*
