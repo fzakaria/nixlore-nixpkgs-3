@@ -1,38 +1,75 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] postfix: 3.1.1 -> 3.1.2
-Date: Tue, 16 Aug 2016 22:19:49 +0000
-Message-ID: <17783.patch.f2ce502f9c79@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] Revert "bundix: 2.2.0"
+Date: Tue, 16 Aug 2016 22:19:50 +0000
+Message-ID: <17783.patch.2ee59910dbaf@nixpkgs.nixlore.dev>
 In-Reply-To: <17783@nixpkgs.nixlore.dev>
 References: <17783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/f2ce502f9c7985fcd00fa4714cefee7908b2abfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/2ee59910dbafbd01f14dfa3231b0940d5bc0f2d6
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 882cc8dc9ae165bb9ddc2d0e70ee9ecc7690444d)
+(cherry picked from commit add3d4d45b853230ac890bd5c8411cac072bfcee)
 Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/servers/mail/postfix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../ruby-modules/bundix/default.nix           | 45 +++++++++++--------
+ 1 file changed, 26 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
-index 176fd22162bc..6303946de3a2 100644
---- a/pkgs/servers/mail/postfix/default.nix
-+++ b/pkgs/servers/mail/postfix/default.nix
-@@ -22,11 +22,11 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/development/ruby-modules/bundix/default.nix b/pkgs/development/ruby-modules/bundix/default.nix
+index 8a1207269d28..378f148ca6ac 100644
+--- a/pkgs/development/ruby-modules/bundix/default.nix
++++ b/pkgs/development/ruby-modules/bundix/default.nix
+@@ -1,24 +1,31 @@
+-{ lib, stdenv, fetchFromGitHub, nix, nix-prefetch-git, bundler, makeWrapper }:
+-stdenv.mkDerivation rec {
+-  version = "2.2.0";
+-  name = "bundix-${version}";
++{ buildRubyGem, lib, bundler, ruby, nix, nix-prefetch-git }:
  
-   name = "postfix-${version}";
+-  src = fetchFromGitHub {
+-    owner = "manveru";
+-    repo = "bundix";
+-    rev = version;
+-    sha256 = "0lnzkwxprdz73axk54y5p5xkw56n3lra9v2dsvqjfw0ab66ld0iy";
+-  };
+-  phases = "installPhase";
+-  installPhase = ''
+-    mkdir -p $out
+-    makeWrapper $src/bin/bundix $out/bin/bundix \
+-      --prefix PATH : "${nix.out}/bin" \
+-      --prefix PATH : "${nix-prefetch-git.out}/bin" \
+-      --set GEM_PATH "${bundler}/${bundler.ruby.gemPath}"
+-  '';
++buildRubyGem rec {
++  inherit ruby;
++
++  name = "${gemName}-${version}";
++  gemName = "bundix";
++  version = "2.0.8";
  
--  version = "3.1.1";
-+  version = "3.1.2";
+-  nativeBuildInputs = [makeWrapper];
++  sha256 = "0ikpf2g01izadjpdnc4k2rb9v4g11f1jk2y5alxc7n7rxjkwdc66";
++
++  buildInputs = [bundler];
++
++  postInstall = ''
++    substituteInPlace $GEM_HOME/gems/${gemName}-${version}/lib/bundix.rb \
++      --replace \
++        "'nix-instantiate'" \
++        "'${nix.out}/bin/nix-instantiate'" \
++      --replace \
++        "'nix-hash'" \
++        "'${nix.out}/bin/nix-hash'" \
++      --replace \
++        "'nix-prefetch-url'" \
++        "'${nix.out}/bin/nix-prefetch-url'" \
++      --replace \
++        "'nix-prefetch-git'" \
++        "'${nix-prefetch-git}/bin/nix-prefetch-git'"
++  '';
  
-   src = fetchurl {
-     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${name}.tar.gz";
--    sha256 = "10lrp8fyn38digih1sy7y4dm74szj1cvbyxmn68095ri8v1s9v9x";
-+    sha256 = "0sqgsfq3dqilfcr2z9wi7g12mcma690j8qvs8v93gszrdgpb9f8s";
-   };
- 
-   buildInputs = [ makeWrapper gnused db openssl cyrus_sasl icu pcre ]
+   meta = {
+     inherit version;
