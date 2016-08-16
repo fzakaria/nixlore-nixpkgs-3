@@ -1,38 +1,39 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] spl: fix evaluation after the parent commit
-Date: Tue, 16 Aug 2016 22:19:35 +0000
-Message-ID: <17783.patch.6fa9c125cb4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] SDL: fix OpenGL support
+Date: Tue, 16 Aug 2016 22:19:36 +0000
+Message-ID: <17783.patch.51bcbe47c9ba@nixpkgs.nixlore.dev>
 In-Reply-To: <17783@nixpkgs.nixlore.dev>
 References: <17783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/6fa9c125cb4fd5d969ad61d11b2b25bc938b62b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/51bcbe47c9ba53342e24cfe86c9c2b61daeb0a8a
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't fully fix the tarball job.
-
-(cherry picked from commit 4745341c69772de5ddfee1f68e7421ad9d772b82)
+(cherry picked from commit fc0b40328d4b1b284d9e00ba222687626d93cbef)
 ---
- pkgs/os-specific/linux/spl/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/SDL/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/spl/default.nix b/pkgs/os-specific/linux/spl/default.nix
-index fa4953be7f9e..bed1d517e56d 100644
---- a/pkgs/os-specific/linux/spl/default.nix
-+++ b/pkgs/os-specific/linux/spl/default.nix
-@@ -60,9 +60,10 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ jcumming wizeman wkennington ];
--    broken = kernel.features.grsecurity or
-+    broken = buildKernel
-+      && (kernel.features.grsecurity or
-             # spl marked as broken until following patch is released
-             # https://github.com/zfsonlinux/spl/commit/fdbc1ba99d1f4d3958189079eee9b6c957e0264b
--            (versionAtLeast  kernel.version "4.7");
-+            (versionAtLeast  kernel.version "4.7"));
-   };
- }
+diff --git a/pkgs/development/libraries/SDL/default.nix b/pkgs/development/libraries/SDL/default.nix
+index ca097b8af5d3..fb61233dfcb3 100644
+--- a/pkgs/development/libraries/SDL/default.nix
++++ b/pkgs/development/libraries/SDL/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, fetchpatch, pkgconfig, audiofile, libcap
+-, openglSupport ? false, mesa_glu
++, openglSupport ? false, mesa_noglu, mesa_glu
+ , alsaSupport ? true, alsaLib
+ , x11Support ? true, libXext, libICE, libXrandr
+ , pulseaudioSupport ? true, libpulseaudio
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+     optionals x11Support [ libXext libICE libXrandr ] ++
+     optional alsaSupport alsaLib ++
+     optional stdenv.isLinux libcap ++
+-    optional openglSupport mesa_glu ++
++    optionals openglSupport [ mesa_noglu mesa_glu ] ++
+     optional pulseaudioSupport libpulseaudio ++
+     optional stdenv.isDarwin Cocoa;
+ 
