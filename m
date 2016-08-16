@@ -1,40 +1,32 @@
-From: "Joachim F" <joachifm@users.noreply.github.com>
+From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] dpdk: 16.04 -> 16.07, fix build against linux 4.7 (#18256)
-Date: Tue, 16 Aug 2016 22:19:40 +0000
-Message-ID: <17783.patch.a86f2170e43e@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] nixos-install.sh: Create /var (#18266)
+Date: Tue, 16 Aug 2016 22:19:41 +0000
+Message-ID: <17783.patch.fcf8b481bf44@nixpkgs.nixlore.dev>
 In-Reply-To: <17783@nixpkgs.nixlore.dev>
 References: <17783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/a86f2170e43e458f1243f456350b0b6d1d906663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/fcf8b481bf440999cad09eec090748c28f1eb6bb
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested build against linux_latest and linux_grsec_nixos.
-
-(cherry picked from commit f8b447a6e4e592f08bdc6238d63594053dbaf952)
-See https://github.com/NixOS/nixpkgs/issues/18209
+Got lost in a6670c1a0b8cda8235296900cff950f39f60cf4f
+(cherry picked from commit 1542bddcc8ea3fe95754e5f0ea316bd268af971d)
 ---
- pkgs/os-specific/linux/dpdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/installer/tools/nixos-install.sh | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
-index e0c164e6232e..0f55fa963a42 100644
---- a/pkgs/os-specific/linux/dpdk/default.nix
-+++ b/pkgs/os-specific/linux/dpdk/default.nix
-@@ -4,11 +4,11 @@ assert lib.versionAtLeast kernel.version "3.18";
- 
- stdenv.mkDerivation rec {
-   name = "dpdk-${version}-${kernel.version}";
--  version = "16.04";
-+  version = "16.07";
- 
-   src = fetchurl {
-     url = "http://dpdk.org/browse/dpdk/snapshot/dpdk-${version}.tar.gz";
--    sha256 = "0yrz3nnhv65v2jzz726bjswkn8ffqc1sr699qypc9m78qrdljcfn";
-+    sha256 = "1sgh55w3xpc0lb70s74cbyryxdjijk1fbv9b25jy8ms3lxaj966c";
-   };
- 
-   buildInputs = [ pkgconfig libvirt ];
+diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+index 589a51fa7094..0a452b86018a 100644
+--- a/nixos/modules/installer/tools/nixos-install.sh
++++ b/nixos/modules/installer/tools/nixos-install.sh
+@@ -92,6 +92,7 @@ fi
+ mkdir -m 0755 -p $mountPoint/dev $mountPoint/proc $mountPoint/sys $mountPoint/etc $mountPoint/run $mountPoint/home
+ mkdir -m 01777 -p $mountPoint/tmp
+ mkdir -m 0755 -p $mountPoint/tmp/root
++mkdir -m 0755 -p $mountPoint/var
+ mkdir -m 0700 -p $mountPoint/root
+ mount --rbind /dev $mountPoint/dev
+ mount --rbind /proc $mountPoint/proc
