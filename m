@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git annex assistant should probably have lsof as a dependency
-Date: Tue, 16 Aug 2016 22:01:13 +0000
-Message-ID: <11824.c240253425@nixpkgs.nixlore.dev>
-In-Reply-To: <11824@nixpkgs.nixlore.dev>
-References: <11824@nixpkgs.nixlore.dev>
+Subject: Re: Partial autogeneration of AppArmor profiles?
+Date: Tue, 16 Aug 2016 22:02:12 +0000
+Message-ID: <11610.c240253676@nixpkgs.nixlore.dev>
+In-Reply-To: <11610@nixpkgs.nixlore.dev>
+References: <11610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11824#issuecomment-240253425
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11610#issuecomment-240253676
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) Looks like it is patched in and solved, yes. cc @ellis @peti
+Currently, apparmor is basically just cruft that does very little for us. If we decide not to improve how we deal with apparmor profiles, we might as well disable it outright, IMO. This course of action is supported by the lack of interest in apparmor overall.
