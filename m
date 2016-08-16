@@ -1,15 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build mozilla: (error: 'RemoveEntry' was not declared in this scope)
-Date: Sun, 14 Aug 2016 13:48:11 +0000
-Message-ID: <6199.closed.1471182491@nixpkgs.nixlore.dev>
-In-Reply-To: <6199@nixpkgs.nixlore.dev>
-References: <6199@nixpkgs.nixlore.dev>
+Subject: Re: GHC on MacOSX Yosemite can't include <math.h> because it lives in /usr/include, which isn't searched
+Date: Tue, 16 Aug 2016 22:16:46 +0000
+Message-ID: <6390.c240256972@nixpkgs.nixlore.dev>
+In-Reply-To: <6390@nixpkgs.nixlore.dev>
+References: <6390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6199
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6390#issuecomment-240256972
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+(triage) any updates?
