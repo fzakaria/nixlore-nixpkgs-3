@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pillow: 3.2 -> 3.3
-Date: Tue, 16 Aug 2016 14:49:00 +0000
-Message-ID: <17773.c240125622@nixpkgs.nixlore.dev>
-In-Reply-To: <17773@nixpkgs.nixlore.dev>
-References: <17773@nixpkgs.nixlore.dev>
+Subject: Re: Handle -nostdinc++ properly in cc-wrapper.sh
+Date: Tue, 16 Aug 2016 14:54:00 +0000
+Message-ID: <17769.c240127232@nixpkgs.nixlore.dev>
+In-Reply-To: <17769@nixpkgs.nixlore.dev>
+References: <17769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17773#issuecomment-240125622
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17769#issuecomment-240127232
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you might want to check how `nox-review` calls `nix-build` and then call `nix-build` like that yourself but with `-k` or `--keep-going` added.
+Oh, indeed! Awesome, well then great and thank you.  LGTM then! :)
