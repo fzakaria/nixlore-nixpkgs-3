@@ -1,44 +1,36 @@
 From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] extremetuxracer: Fix build
-Date: Tue, 16 Aug 2016 22:19:13 +0000
-Message-ID: <17783.patch.fea7b30e1ab3@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] terra: Broken on i686 (and Darwin)
+Date: Tue, 16 Aug 2016 22:19:14 +0000
+Message-ID: <17783.patch.a87d6a83684f@nixpkgs.nixlore.dev>
 In-Reply-To: <17783@nixpkgs.nixlore.dev>
 References: <17783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/fea7b30e1ab3323415329e7e42692d477c0a5af2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783/commits/a87d6a83684fc65158cb4a59c89fe18fba238200
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes:
+Never built successfully:
 
-````
-ft_font.h:24:22: fatal error: ft2build.h: No such file or directory
-````
-
-Probably something propagated this previously.
+http://hydra.nixos.org/build/39402139
+http://hydra.nixos.org/build/39393534
+(cherry picked from commit 1ed1ed210a096f2dea2a61f9e0952d812378548e)
 ---
- pkgs/games/extremetuxracer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/terra/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/games/extremetuxracer/default.nix b/pkgs/games/extremetuxracer/default.nix
-index 26323636402f..0a94a1c433da 100644
---- a/pkgs/games/extremetuxracer/default.nix
-+++ b/pkgs/games/extremetuxracer/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, mesa, libX11, xproto, tcl, freeglut
-+{ stdenv, fetchurl, mesa, libX11, xproto, tcl, freeglut, freetype
- , SDL, SDL_mixer, SDL_image, libXi, inputproto
- , libXmu, libXext, xextproto, libXt, libSM, libICE
- , libpng, pkgconfig, gettext, intltool
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/compilers/terra/default.nix b/pkgs/development/compilers/terra/default.nix
+index f72dd4c99569..98795f96ffa5 100644
+--- a/pkgs/development/compilers/terra/default.nix
++++ b/pkgs/development/compilers/terra/default.nix
+@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     inherit (src.meta) homepage;
+     description = "A low-level counterpart to Lua";
+-    platforms = platforms.unix;
++    platforms = [ "x86_64-linux" ];
+     maintainers = with maintainers; [ jb55 ];
+     license = licenses.mit;
    };
- 
-   buildInputs = [
--    mesa libX11 xproto tcl freeglut
-+    mesa libX11 xproto tcl freeglut freetype
-     SDL SDL_mixer SDL_image libXi inputproto
-     libXmu libXext xextproto libXt libSM libICE
-     libpng pkgconfig gettext intltool
