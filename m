@@ -1,20 +1,28 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "cmfwyp" <cmfwyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: initrd can't boot system without video out (stage-1-init dies)
-Date: Tue, 16 Aug 2016 05:18:36 +0000
-Message-ID: <17765.c240003470@nixpkgs.nixlore.dev>
-In-Reply-To: <17765@nixpkgs.nixlore.dev>
-References: <17765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] freetype: 2.6.2 -> 2.6.5
+Date: Tue, 16 Aug 2016 06:24:35 +0000
+Message-ID: <17770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17765#issuecomment-240003470
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17770
+X-GitHub-Login: cmfwyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-DEVTMPFS is enabled, and my bootargs contain `console=ttyS0,115200`and `netconsole=...` (there's some interaction between them I can't find mention of in the docs). I've attached my full kernel config in case you can think of anything else that could be wrong, because I don't think I have any way to get any more information.
+###### Motivation for this change
 
-I've also attached the early part of dmesg from a successful boot (`/dev/console` manually inserted into initrd).
+This updates FreeType to the latest release. Since a large number of packages depend on FreeType, this might count as requiring a mass rebuild so I opened the pull request against the staging branch.
+###### Things done
+- [x] Tested using sandboxing (nix.useSandbox)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-[extracted.config.txt](https://github.com/NixOS/nixpkgs/files/419581/extracted.config.txt)
-[dmesg.successful.log.txt](https://github.com/NixOS/nixpkgs/files/419582/dmesg.successful.log.txt)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17770
+base-commit: 081ac25dc67183443a1c25a473090b491aff703f
