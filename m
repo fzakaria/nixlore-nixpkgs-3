@@ -1,16 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Add "gnustep" to nixpkgs
-Date: Tue, 16 Aug 2016 21:39:36 +0000
-Message-ID: <16762.c240248001@nixpkgs.nixlore.dev>
-In-Reply-To: <16762@nixpkgs.nixlore.dev>
-References: <16762@nixpkgs.nixlore.dev>
+Subject: Re: Can not install texlive-full from nixpkgs
+Date: Tue, 16 Aug 2016 23:59:32 +0000
+Message-ID: <16876.c240275840@nixpkgs.nixlore.dev>
+In-Reply-To: <16876@nixpkgs.nixlore.dev>
+References: <16876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16762#issuecomment-240248001
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16876#issuecomment-240275840
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas @joachifm 
-This is now building alright on Linux. It should also be able to build on OS X but I've been having trouble with that. I've disabled OS X for now. Can we get this merged fairly soon?
+@phanimahesh @copumpkin Maybe we can close/rename this issue (since the relevant question has been answered) and open one for the `texlive.combined.scheme-full` issue that @phanimahesh has found and another for adding an error message in addition to a broken flag?
