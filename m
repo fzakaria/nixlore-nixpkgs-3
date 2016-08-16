@@ -1,44 +1,53 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] crawl: fix build
-Date: Tue, 16 Aug 2016 12:48:26 +0000
-Message-ID: <17778.patch.c21342656164@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] kdelibs: remove setup hook
+Date: Tue, 16 Aug 2016 12:48:27 +0000
+Message-ID: <17778.patch.e58cbbfa1816@nixpkgs.nixlore.dev>
 In-Reply-To: <17778@nixpkgs.nixlore.dev>
 References: <17778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/c213426561642110171e1bc3d285a187643b4046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778/commits/e58cbbfa18166cebb0c5f0b18ee6667f8b44e14d
 X-GitHub-Login: s1lvester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/crawl/crawl_purify.patch | 2 +-
- pkgs/games/crawl/default.nix        | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
+Fixes #17346.
 
-diff --git a/pkgs/games/crawl/crawl_purify.patch b/pkgs/games/crawl/crawl_purify.patch
-index bae82bebfb7a..0e2d335adac2 100644
---- a/pkgs/games/crawl/crawl_purify.patch
-+++ b/pkgs/games/crawl/crawl_purify.patch
-@@ -7,7 +7,7 @@ index b7e2fbf..5ff23db 100644
-  
-  ifndef CROSSHOST
- -	SQLITE_INCLUDE_DIR := /usr/include
--+	SQLITE_INCLUDE_DIR := ${sqlite.dev}/include
-++	SQLITE_INCLUDE_DIR := ${sqlite}/include
-  else
-  	# This is totally wrong, works only with some old-style setups, and
-  	# on some architectures of Debian/new FHS multiarch -- excluding, for
-diff --git a/pkgs/games/crawl/default.nix b/pkgs/games/crawl/default.nix
-index edaa3ef1fccf..186768617f77 100644
---- a/pkgs/games/crawl/default.nix
-+++ b/pkgs/games/crawl/default.nix
-@@ -30,6 +30,7 @@ stdenv.mkDerivation rec {
-       patchShebangs $i
-     done
-     patchShebangs util/gen-mi-enum
-+    rm -rf contrib
-   '';
+The kdelibs setup hook unnecessarily propagates kdelibs into the system
+environment, leading to KDE 4 services running in a KDE 5 session.
+---
+ pkgs/desktops/kde-5/applications/kdelibs/default.nix   |  2 --
+ pkgs/desktops/kde-5/applications/kdelibs/setup-hook.sh | 10 ----------
+ 2 files changed, 12 deletions(-)
+ delete mode 100644 pkgs/desktops/kde-5/applications/kdelibs/setup-hook.sh
+
+diff --git a/pkgs/desktops/kde-5/applications/kdelibs/default.nix b/pkgs/desktops/kde-5/applications/kdelibs/default.nix
+index 4ddc25ba6443..b93aea764a35 100644
+--- a/pkgs/desktops/kde-5/applications/kdelibs/default.nix
++++ b/pkgs/desktops/kde-5/applications/kdelibs/default.nix
+@@ -36,8 +36,6 @@ kdeApp {
+     "-DKDE_DEFAULT_HOME=.kde"
+   ];
  
-   makeFlags = [ "prefix=$(out)" "FORCE_CC=gcc" "FORCE_CXX=g++" "HOSTCXX=g++"
+-  setupHook = ./setup-hook.sh;
+-
+   meta = {
+     platforms = lib.platforms.linux;
+     homepage = "http://www.kde.org";
+diff --git a/pkgs/desktops/kde-5/applications/kdelibs/setup-hook.sh b/pkgs/desktops/kde-5/applications/kdelibs/setup-hook.sh
+deleted file mode 100644
+index e0a75dc8acd0..000000000000
+--- a/pkgs/desktops/kde-5/applications/kdelibs/setup-hook.sh
++++ /dev/null
+@@ -1,10 +0,0 @@
+-addQt4Plugins() {
+-  if [[ -d "$1/lib/qt4/plugins" ]]; then
+-      propagatedUserEnvPkgs+=" $1"
+-  fi
+-
+-  if [[ -d "$1/lib/kde4/plugins" ]]; then
+-      propagatedUserEnvPkgs+=" $1"
+-  fi
+-}
+-envHooks+=(addQt4Plugins)
