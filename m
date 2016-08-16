@@ -2,14 +2,14 @@ From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Expose nixos-tools (nixos-{generate-config, install, option, rebuild}) into nixpkgs
 Date: Tue, 16 Aug 2016 01:53:59 +0000
-Message-ID: <17616.c239980896@nixpkgs.nixlore.dev>
+Message-ID: <17616.closed.1471312439@nixpkgs.nixlore.dev>
 In-Reply-To: <17616@nixpkgs.nixlore.dev>
 References: <17616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17616#issuecomment-239980896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17616
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #17768
+Closed without merging.
