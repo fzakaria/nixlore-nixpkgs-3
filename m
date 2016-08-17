@@ -1,19 +1,33 @@
-From: "mbrock" <mbrock@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unclutter-xfixes: init at 1.2
-Date: Wed, 17 Aug 2016 16:11:28 +0000
-Message-ID: <17712.c240462758@nixpkgs.nixlore.dev>
-In-Reply-To: <17712@nixpkgs.nixlore.dev>
-References: <17712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update linux-grsecurity.nix
+Date: Wed, 17 Aug 2016 16:12:04 +0000
+Message-ID: <17802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17712#issuecomment-240462758
-X-GitHub-Login: mbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17802
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I believe the tool should (in principle) work on any platform with X.
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The Xcode build is failing because `gcc` is missing, but isn't `gcc` a part of Nixpkg's standard environment? Maybe it's actually `clang` that's provided on OS X?
+---
 
-In that case, maybe I would need to correct the upstream Makefile to inherit `CC` from the environment instead of assuming `gcc`...
+Fix for #17801
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17802
+base-commit: 33e1c78ae3681719b389d4ead425afa4433f445d
