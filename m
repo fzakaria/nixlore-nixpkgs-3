@@ -1,15 +1,15 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt56.qtwebengine: make it build
-Date: Wed, 17 Aug 2016 20:34:41 +0000
-Message-ID: <16561.c240539093@nixpkgs.nixlore.dev>
-In-Reply-To: <16561@nixpkgs.nixlore.dev>
-References: <16561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Add "gnustep" to nixpkgs
+Date: Wed, 17 Aug 2016 21:38:56 +0000
+Message-ID: <16762.merged.1471469936@nixpkgs.nixlore.dev>
+In-Reply-To: <16762@nixpkgs.nixlore.dev>
+References: <16762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16561#issuecomment-240539093
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16762
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not currently have time to update this. Would be nice just before akademy/qtcon though. and 16.08 is coming
+Merged into master as c2bfce8de84578710d7356889c08ec86005b9999.
