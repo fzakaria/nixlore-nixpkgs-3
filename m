@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pyopenssl: 0.15.1 -> 16.0.0
-Date: Wed, 17 Aug 2016 20:23:20 +0000
-Message-ID: <17641.c240535800@nixpkgs.nixlore.dev>
-In-Reply-To: <17641@nixpkgs.nixlore.dev>
-References: <17641@nixpkgs.nixlore.dev>
+Subject: Re: clang 3.8 retains runtime reference on the python that built it
+Date: Wed, 17 Aug 2016 20:24:00 +0000
+Message-ID: <17789.c240536003@nixpkgs.nixlore.dev>
+In-Reply-To: <17789@nixpkgs.nixlore.dev>
+References: <17789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17641#issuecomment-240535800
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17789#issuecomment-240536003
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the updates!
+Are any of those even useful at all? They could go into a separate output, or they could be purged depending on an option set during bootstrapping...
