@@ -1,15 +1,15 @@
-From: "Zer0-" <Zer0-@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: python buildEnv does not work for python packages outside of nixpkgs
-Date: Wed, 17 Aug 2016 05:27:48 +0000
-Message-ID: <17785.reopened.1471411668@nixpkgs.nixlore.dev>
+Date: Wed, 17 Aug 2016 05:39:40 +0000
+Message-ID: <17785.c240318256@nixpkgs.nixlore.dev>
 In-Reply-To: <17785@nixpkgs.nixlore.dev>
 References: <17785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17785
-X-GitHub-Login: Zer0-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17785#issuecomment-240318256
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@Zer0- I guess you accidentally reopened it so I am closing it now again.
