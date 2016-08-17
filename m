@@ -1,39 +1,18 @@
-From: "Rommel M. Martinez" <ebzzry@gmail.com>
+From: "ibrahimsag" <ibrahimsag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emem: 0.2.23 -> 0.2.24
-Date: Wed, 17 Aug 2016 06:38:56 +0000
-Message-ID: <17791.patch.e5a4afc1b738@nixpkgs.nixlore.dev>
-In-Reply-To: <17791@nixpkgs.nixlore.dev>
-References: <17791@nixpkgs.nixlore.dev>
+Subject: Re: Nginx and Acme dependency.
+Date: Wed, 17 Aug 2016 07:04:38 +0000
+Message-ID: <17686.c240330409@nixpkgs.nixlore.dev>
+In-Reply-To: <17686@nixpkgs.nixlore.dev>
+References: <17686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17791/commits/e5a4afc1b7385119e753359ddf329725813f2bef
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17686#issuecomment-240330409
+X-GitHub-Login: ibrahimsag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/emem/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Ah, sorry. I wasn't clear. Those instructions work nicely. 
 
-diff --git a/pkgs/applications/misc/emem/default.nix b/pkgs/applications/misc/emem/default.nix
-index 8063f62341c9..56ea79eb96c8 100644
---- a/pkgs/applications/misc/emem/default.nix
-+++ b/pkgs/applications/misc/emem/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "emem";
--  version = "0.2.23";
-+  version = "0.2.24";
-   name = "${pname}-${version}";
- 
-   inherit jdk;
- 
-   src = fetchurl {
-     url = "https://github.com/ebzzry/${pname}/releases/download/v${version}/${pname}.jar";
--    sha256 = "0isvhwczbm5fr8bkq45g9i80s50r4vw92b7f3wdzwx7p5sj48pwj";
-+    sha256 = "0h20vpd4gkg1m5mn3fkgrmjgf9w640b7w2500nn0pswmvqawrhpi";
-   };
- 
-   buildInputs = [ ];
+This problem is about vhosts configuration in nginx module.
+when i use the `enableACME` option for the vhost, it somehow can't write to `/var/lib/acme/acme-challenge` or it's writing somewhere else. My only clue is nginx access logs show that letsencrypt server tried the challenge file from `.well-known/acme-challenge/X` but got a 404 response.
