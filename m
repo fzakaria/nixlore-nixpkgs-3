@@ -1,74 +1,114 @@
 From: "Michal Rus" <m@michalrus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] beets: add copyartifacts plugin
-Date: Thu, 18 Aug 2016 15:15:44 +0000
-Message-ID: <17825.patch.37a61d357a7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] beets: fix keyfinder plugin by addind keyfinder-cli dependency
+Date: Thu, 18 Aug 2016 15:15:45 +0000
+Message-ID: <17825.patch.328180bc2f27@nixpkgs.nixlore.dev>
 In-Reply-To: <17825@nixpkgs.nixlore.dev>
 References: <17825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/37a61d357a7b8609f57f4f37d7c1d93cbadef6c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/328180bc2f27d9cec92f15f1726c111d0d5dc4a9
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../audio/beets/copyartifacts-plugin.nix      | 24 +++++++++++++++++++
- pkgs/tools/audio/beets/default.nix            |  6 ++++-
- 2 files changed, 29 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/audio/beets/copyartifacts-plugin.nix
+ pkgs/tools/audio/beets/default.nix            |  7 +++-
+ .../audio/beets/keyfinder-default-bin.patch   | 35 +++++++++++++++++++
+ 2 files changed, 41 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/audio/beets/keyfinder-default-bin.patch
 
-diff --git a/pkgs/tools/audio/beets/copyartifacts-plugin.nix b/pkgs/tools/audio/beets/copyartifacts-plugin.nix
-new file mode 100644
-index 000000000000..d3b36d15e03e
---- /dev/null
-+++ b/pkgs/tools/audio/beets/copyartifacts-plugin.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, buildPythonApplication, fetchFromGitHub, pythonPackages }:
-+
-+buildPythonApplication rec {
-+  name = "beets-copyartifacts";
-+
-+  src = fetchFromGitHub {
-+    repo = "beets-copyartifacts";
-+    owner = "sbarakat";
-+    rev = "dac4a1605111e24bb5b498aa84cead7c87480834";
-+    sha256 = "0p5cskfgqinzh48a58hw56f96g9lar3k3g2p0ip1m9kawzf6axng";
-+  };
-+
-+  postPatch = ''
-+    sed -i -e '/install_requires/,/\]/{/beets/d}' setup.py
-+    sed -i -e '/namespace_packages/d' setup.py
-+    printf 'from pkgutil import extend_path\n__path__ = extend_path(__path__, __name__)\n' >beetsplug/__init__.py
-+  '';
-+
-+  meta = {
-+    description = "Beets plugin to move non-music files during the import process";
-+    homepage = "https://github.com/sbarakat/beets-copyartifacts";
-+    license = stdenv.lib.licenses.mit;
-+  };
-+}
 diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-index 9dcfbd10b353..30e5aaa48dde 100644
+index 30e5aaa48dde..d7fb0e2aab4f 100644
 --- a/pkgs/tools/audio/beets/default.nix
 +++ b/pkgs/tools/audio/beets/default.nix
-@@ -15,7 +15,8 @@
- , enableWeb            ? true
+@@ -8,6 +8,7 @@
+ , enableDiscogs        ? true
+ , enableEmbyupdate     ? true
+ , enableFetchart       ? true
++, enableKeyfinder      ? true, keyfinder-cli ? null
+ , enableLastfm         ? true
+ , enableMpd            ? true
+ , enableReplaygain     ? true, bs1770gain ? null
+@@ -26,6 +27,7 @@ assert enableBadfiles    -> flac != null && mp3val != null;
+ assert enableConvert     -> ffmpeg != null;
+ assert enableDiscogs     -> pythonPackages.discogs_client != null;
+ assert enableFetchart    -> pythonPackages.responses      != null;
++assert enableKeyfinder   -> keyfinder-cli != null;
+ assert enableLastfm      -> pythonPackages.pylast         != null;
+ assert enableMpd         -> pythonPackages.mpd            != null;
+ assert enableReplaygain  -> bs1770gain                    != null;
+@@ -43,6 +45,7 @@ let
+     discogs = enableDiscogs;
+     embyupdate = enableEmbyupdate;
+     fetchart = enableFetchart;
++    keyfinder = enableKeyfinder;
+     lastgenre = enableLastfm;
+     lastimport = enableLastfm;
+     mpdstats = enableMpd;
+@@ -55,7 +58,7 @@ let
+   pluginsWithoutDeps = [
+     "beatport" "bench" "bpd" "bpm" "bucket" "cue" "duplicates" "edit" "embedart"
+     "export" "filefilter" "freedesktop" "fromfilename" "ftintitle" "fuzzy" "hook" "ihate"
+-    "importadded" "importfeeds" "info" "inline" "ipfs" "keyfinder" "lyrics"
++    "importadded" "importfeeds" "info" "inline" "ipfs" "lyrics"
+     "mbcollection" "mbsubmit" "mbsync" "metasync" "missing" "permissions" "play"
+     "plexupdate" "random" "rewrite" "scrub" "smartplaylist" "spotify" "the"
+     "types" "zero"
+@@ -99,6 +102,7 @@ in buildPythonApplication rec {
+                                    pythonPackages.requests2
+     ++ optional enableConvert      ffmpeg
+     ++ optional enableDiscogs      pythonPackages.discogs_client
++    ++ optional enableKeyfinder    keyfinder-cli
+     ++ optional enableLastfm       pythonPackages.pylast
+     ++ optional enableMpd          pythonPackages.mpd
+     ++ optional enableThumbnails   pythonPackages.pyxdg
+@@ -121,6 +125,7 @@ in buildPythonApplication rec {
  
- # External plugins
--, enableAlternatives ? false
-+, enableAlternatives   ? false
-+, enableCopyArtifacts  ? false
+   patches = [
+     ./replaygain-default-bs1770gain.patch
++    ./keyfinder-default-bin.patch
+   ];
  
- , bashInteractive, bashCompletion
- }:
-@@ -104,6 +105,9 @@ in buildPythonApplication rec {
-     ++ optional enableWeb          pythonPackages.flask
-     ++ optional enableAlternatives (import ./alternatives-plugin.nix {
-       inherit stdenv buildPythonApplication pythonPackages fetchFromGitHub;
-+    })
-+    ++ optional enableCopyArtifacts (import ./copyartifacts-plugin.nix {
-+      inherit stdenv buildPythonApplication pythonPackages fetchFromGitHub;
-     });
- 
-   buildInputs = with pythonPackages; [
+   postPatch = ''
+diff --git a/pkgs/tools/audio/beets/keyfinder-default-bin.patch b/pkgs/tools/audio/beets/keyfinder-default-bin.patch
+new file mode 100644
+index 000000000000..b0b573bbf313
+--- /dev/null
++++ b/pkgs/tools/audio/beets/keyfinder-default-bin.patch
+@@ -0,0 +1,35 @@
++diff --git a/beetsplug/keyfinder.py b/beetsplug/keyfinder.py
++index b6131a4..b493792 100644
++--- a/beetsplug/keyfinder.py
+++++ b/beetsplug/keyfinder.py
++@@ -30,7 +30,7 @@ class KeyFinderPlugin(BeetsPlugin):
++     def __init__(self):
++         super(KeyFinderPlugin, self).__init__()
++         self.config.add({
++-            u'bin': u'KeyFinder',
+++            u'bin': u'keyfinder-cli',
++             u'auto': True,
++             u'overwrite': False,
++         })
++@@ -59,7 +59,7 @@ class KeyFinderPlugin(BeetsPlugin):
++                 continue
++ 
++             try:
++-                output = util.command_output([bin, b'-f',
+++                output = util.command_output([bin,
++                                               util.syspath(item.path)])
++             except (subprocess.CalledProcessError, OSError) as exc:
++                 self._log.error(u'execution failed: {0}', exc)
++diff --git a/test/test_keyfinder.py b/test/test_keyfinder.py
++index 00952fe..01ff8d4 100644
++--- a/test/test_keyfinder.py
+++++ b/test/test_keyfinder.py
++@@ -46,7 +46,7 @@ class KeyFinderTest(unittest.TestCase, TestHelper):
++         item.load()
++         self.assertEqual(item['initial_key'], 'C#m')
++         self.command_output.assert_called_with(
++-            ['KeyFinder', '-f', util.syspath(item.path)])
+++            ['keyfinder-cli', util.syspath(item.path)])
++ 
++     def test_add_key_on_import(self):
++         self.command_output.return_value = 'dbm'
