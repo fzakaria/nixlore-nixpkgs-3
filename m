@@ -1,31 +1,36 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] net-snmp: cosmetic fix for syntax highlighting in Emacs
-Date: Thu, 18 Aug 2016 15:16:03 +0000
-Message-ID: <17825.patch.bee73d337a05@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] pythonPackages.pyyaml: 3.11 -> 3.12
+Date: Thu, 18 Aug 2016 15:16:04 +0000
+Message-ID: <17825.patch.2efaf6ff1fbb@nixpkgs.nixlore.dev>
 In-Reply-To: <17825@nixpkgs.nixlore.dev>
 References: <17825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/bee73d337a05403f860eed5e8ba4a8a2d480f7f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/2efaf6ff1fbbb85f3e1e8634bfc9b41f017134a6
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/net-snmp/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/net-snmp/default.nix b/pkgs/servers/monitoring/net-snmp/default.nix
-index 4dd7fb24c916..30c0681adb7d 100644
---- a/pkgs/servers/monitoring/net-snmp/default.nix
-+++ b/pkgs/servers/monitoring/net-snmp/default.nix
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 350843e3df79..4123c59fa490 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -20486,11 +20486,11 @@ in modules // {
  
-   postInstall = ''
--    for f in $out/lib/*.la $out/bin/net-snmp-config $out/bin/net-snmp-create-v3-user; do
-+    for f in "$out/lib/"*.la $out/bin/net-snmp-config $out/bin/net-snmp-create-v3-user; do
-       sed 's|-L${openssl.dev}|-L${openssl.out}|g' -i $f
-     done
-   '';
+ 
+   pyyaml = buildPythonPackage (rec {
+-    name = "PyYAML-3.11";
++    name = "PyYAML-3.12";
+ 
+     src = pkgs.fetchurl {
+       url = "http://pyyaml.org/download/pyyaml/${name}.zip";
+-      sha256 = "19bb3ac350ef878dda84a62d37c7d5c17a137386dde9c2ce7249c7a21d7f6ac9";
++      sha256 = "19s1lxi0idq4a0bpvld866pv5b16lqxypyswmsdi5ys4210jxj2s";
+     };
+ 
+     buildInputs = with self; [ pkgs.pyrex ];
