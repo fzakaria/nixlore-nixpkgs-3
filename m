@@ -1,31 +1,47 @@
-From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
+From: "Richard Zetterberg" <richard.zetterberg@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python-systemd: Fix build
-Date: Thu, 18 Aug 2016 15:14:51 +0000
-Message-ID: <17825.patch.65146185d423@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] slack: 2.1.0 -> 2.1.2
+Date: Thu, 18 Aug 2016 15:14:52 +0000
+Message-ID: <17825.patch.68777090e509@nixpkgs.nixlore.dev>
 In-Reply-To: <17825@nixpkgs.nixlore.dev>
 References: <17825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/65146185d4235fb8f9795c9cb3d3584bdfa9189e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/68777090e5090f6abffb1c5c6dd5e539de17883d
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/instant-messengers/slack/default.nix          | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 20af8f6d22c7..94274c5e72da 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -23555,7 +23555,7 @@ in modules // {
+diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+index 669ab7d3beda..64911271f5e5 100644
+--- a/pkgs/applications/networking/instant-messengers/slack/default.nix
++++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
+@@ -4,7 +4,7 @@
  
-     patchPhase = ''
-       substituteInPlace setup.py \
--          --replace "/usr/include" "${pkgs.systemd}/include"
-+          --replace "/usr/include" "${pkgs.systemd.dev}/include"
-       echo '#include <time.h>' >> systemd/pyutil.h
-     '';
+ let
  
+-  version = "2.1.0";
++  version = "2.1.2";
+ 
+   rpath = stdenv.lib.makeLibraryPath [
+     alsaLib
+@@ -36,13 +36,14 @@ let
+     xorg.libXrandr
+     xorg.libXrender
+     xorg.libXtst
++    xorg.libXScrnSaver
+   ] + ":${stdenv.cc.cc.lib}/lib64";
+ 
+   src =
+     if stdenv.system == "x86_64-linux" then
+       fetchurl {
+         url = "https://slack-ssb-updates.global.ssl.fastly.net/linux_releases/slack-desktop-${version}-amd64.deb";
+-        sha256 = "0p9ffcy3xva1jwaafw4kw424687838s6cn5dh82ncvcr1pnyk63b";
++        sha256 = "0bmz9d0p6676lzl4qxy6xmcampr2ilkc0mhh67860kcxjaz6sms6";
+       }
+     else
+       throw "Slack is not supported on ${stdenv.system}";
