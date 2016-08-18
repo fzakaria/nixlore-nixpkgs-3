@@ -1,22 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive.combine: use your own packages
-Date: Thu, 18 Aug 2016 21:51:02 +0000
-Message-ID: <17748.c240868405@nixpkgs.nixlore.dev>
-In-Reply-To: <17748@nixpkgs.nixlore.dev>
-References: <17748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unar: init at 1.10.1
+Date: Thu, 18 Aug 2016 21:54:27 +0000
+Message-ID: <17830.c240869206@nixpkgs.nixlore.dev>
+In-Reply-To: <17830@nixpkgs.nixlore.dev>
+References: <17830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17748#issuecomment-240868405
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17830#issuecomment-240869206
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @vcunat .
-Unfortunately I cannot get your example working.
+Almost forgot to mention I've originally omitted zlib, OpenSSL and ICU (that were mentioned in https://unarchiver.c3.cx/commandline) since I'm only interested in the .rar extraction facilities as requested in https://github.com/NixOS/nixpkgs/issues/16868.
 
-```
-value is a path while a set was expected
-```
-
-Is it possible to merge a path and a set? The path is loaded into the store but I didn't know you could add attributes like this.
+Now, I'm thinking parsing a unicode comment, hashing an md5 or dealing with non-standard rars might be required after all. So, they're in :)
