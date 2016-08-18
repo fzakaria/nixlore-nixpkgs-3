@@ -1,15 +1,15 @@
-From: "juliendehos" <juliendehos@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tntdb: init at 1.3
-Date: Thu, 18 Aug 2016 09:15:32 +0000
-Message-ID: <17814.c240668250@nixpkgs.nixlore.dev>
-In-Reply-To: <17814@nixpkgs.nixlore.dev>
-References: <17814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnupg and libgcrypt updates (for CVE-2016-6316)
+Date: Thu, 18 Aug 2016 09:15:55 +0000
+Message-ID: <17812.c240668333@nixpkgs.nixlore.dev>
+In-Reply-To: <17812@nixpkgs.nixlore.dev>
+References: <17812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17814#issuecomment-240668250
-X-GitHub-Login: juliendehos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17812#issuecomment-240668333
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh: done
+It's not that massive rebuild +1 if it works.
