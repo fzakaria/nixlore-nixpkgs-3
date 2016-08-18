@@ -1,36 +1,53 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] pythonPackages.pyyaml: 3.11 -> 3.12
-Date: Thu, 18 Aug 2016 15:16:04 +0000
-Message-ID: <17825.patch.2efaf6ff1fbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] texlive: add links to ht* tools, in particular htlatex
+Date: Thu, 18 Aug 2016 15:16:05 +0000
+Message-ID: <17825.patch.20c6f5c5603d@nixpkgs.nixlore.dev>
 In-Reply-To: <17825@nixpkgs.nixlore.dev>
 References: <17825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/2efaf6ff1fbbb85f3e1e8634bfc9b41f017134a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/20c6f5c5603d3738bcb4ee29d7eb56d7edceed4d
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This should fix #18480.
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 23 +++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 350843e3df79..4123c59fa490 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20486,11 +20486,11 @@ in modules // {
- 
- 
-   pyyaml = buildPythonPackage (rec {
--    name = "PyYAML-3.11";
-+    name = "PyYAML-3.12";
- 
-     src = pkgs.fetchurl {
-       url = "http://pyyaml.org/download/pyyaml/${name}.zip";
--      sha256 = "19bb3ac350ef878dda84a62d37c7d5c17a137386dde9c2ce7249c7a21d7f6ac9";
-+      sha256 = "19s1lxi0idq4a0bpvld866pv5b16lqxypyswmsdi5ys4210jxj2s";
-     };
- 
-     buildInputs = with self; [ pkgs.pyrex ];
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index 8d410a6bdb2d..fe3c0b71b9bd 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -107,7 +107,28 @@ core = stdenv.mkDerivation rec {
+     mv ./texmf.cnf "$out/share/texmf-dist/web2c/"
+     cp ../texk/tests/TeXLive/*.pm "$out/share/texmf-dist/scripts/texlive/TeXLive/"
+     cp ../texk/texlive/linked_scripts/scripts.lst "$out/share/texmf-dist/scripts/texlive/"
+-  '' + /* doc location identical with individual TeX pkgs */ ''
++  '' +
++    (let extraScripts =
++          ''
++            tex4ht/ht.sh
++            tex4ht/htcontext.sh
++            tex4ht/htcopy.pl
++            tex4ht/htlatex.sh
++            tex4ht/htmex.sh
++            tex4ht/htmove.pl
++            tex4ht/httex.sh
++            tex4ht/httexi.sh
++            tex4ht/htxelatex.sh
++            tex4ht/htxetex.sh
++            tex4ht/mk4ht.pl
++            tex4ht/xhlatex.sh
++          '';
++      in
++        ''
++          echo -e 'texmf_scripts="$texmf_scripts\n${extraScripts}"' \
++            >> "$out/share/texmf-dist/scripts/texlive/scripts.lst"
++        '')
++  + /* doc location identical with individual TeX pkgs */ ''
+     mkdir -p "$doc/doc"
+     mv "$doc"/share/{man,info} "$doc"/doc
+     rmdir "$doc"/share
