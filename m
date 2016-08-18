@@ -1,52 +1,31 @@
 From: "danbst" <abcz2.uprola@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] tomcat: split default webapps to separate output (~6M)
-Date: Thu, 18 Aug 2016 15:15:30 +0000
-Message-ID: <17825.patch.0c2d943529fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] tomcat service: call shutdown in preStop, because postStop is too late (systemd kills process)
+Date: Thu, 18 Aug 2016 15:15:31 +0000
+Message-ID: <17825.patch.f1072611a430@nixpkgs.nixlore.dev>
 In-Reply-To: <17825@nixpkgs.nixlore.dev>
 References: <17825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/0c2d943529fcbf240fab31b7f5df2e01759a5b7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/f1072611a4301d3cf614112f1bb2ce0c48660712
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-servers/tomcat.nix | 4 ++--
- pkgs/servers/http/tomcat/default.nix          | 3 +++
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-servers/tomcat.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/web-servers/tomcat.nix b/nixos/modules/services/web-servers/tomcat.nix
-index c3be20b41e29..c1166b697681 100644
+index c1166b697681..acaa66c0d39f 100644
 --- a/nixos/modules/services/web-servers/tomcat.nix
 +++ b/nixos/modules/services/web-servers/tomcat.nix
-@@ -74,8 +74,8 @@ in
- 
-       webapps = mkOption {
-         type = types.listOf types.package;
--        default = [ tomcat ];
--        defaultText = "[ tomcat ]";
-+        default = [ tomcat.webapps ];
-+        defaultText = "[ tomcat.webapps ]";
-         description = "List containing WAR files or directories with WAR files which are web applications to be deployed on Tomcat";
-       };
- 
-diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index 3653679aa012..70d39e7216e8 100644
---- a/pkgs/servers/http/tomcat/default.nix
-+++ b/pkgs/servers/http/tomcat/default.nix
-@@ -11,10 +11,13 @@ let
-       inherit sha256;
-     };
-     
-+    outputs = [ "out" "webapps" ];
-     installPhase =
-       ''
-         mkdir $out
-         mv * $out
-+        mkdir -p $webapps/webapps
-+        mv $out/webapps $webapps/
+@@ -352,7 +352,7 @@ in
+           ${pkgs.su}/bin/su -s ${pkgs.bash}/bin/sh ${cfg.user} -c 'CATALINA_BASE=${cfg.baseDir} JAVA_HOME=${cfg.jdk} JAVA_OPTS="${cfg.javaOpts}" CATALINA_OPTS="${cfg.catalinaOpts}" ${tomcat}/bin/startup.sh'
        '';
-     
-     meta = {
+ 
+-      postStop = ''
++      preStop = ''
+         echo "Stopping tomcat..."
+         CATALINA_BASE=${cfg.baseDir} JAVA_HOME=${cfg.jdk} ${pkgs.su}/bin/su -s ${pkgs.bash}/bin/sh ${cfg.user} -c ${tomcat}/bin/shutdown.sh
+       '';
