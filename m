@@ -1,18 +1,28 @@
-From: "ibrahimsag" <ibrahimsag@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage-1: add mechanism which lustrates all impurities from /
-Date: Thu, 18 Aug 2016 14:20:44 +0000
-Message-ID: <17784.c240737685@nixpkgs.nixlore.dev>
-In-Reply-To: <17784@nixpkgs.nixlore.dev>
-References: <17784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Greybird: 2016-03-11 -> 2016-08-16
+Date: Thu, 18 Aug 2016 14:24:41 +0000
+Message-ID: <17823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17784#issuecomment-240737685
-X-GitHub-Login: ibrahimsag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17823
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this works for me on digital ocean :)
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Edit: https://github.com/obadz/nixos-infect/blob/nixos-infect-with-lustrate/nixos-infect#L147
-with this script.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17823
+base-commit: c409710b200059a4713d6c3c5a44bd9749f837ab
