@@ -1,31 +1,56 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Peter Pickford" <git@netremedies.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] r-openssl: fix build
-Date: Thu, 18 Aug 2016 15:15:13 +0000
-Message-ID: <17825.patch.1196540a1d97@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] eclipse-plugin-rustdt: init at 0.6.2
+Date: Thu, 18 Aug 2016 15:15:14 +0000
+Message-ID: <17825.patch.efb52067018f@nixpkgs.nixlore.dev>
 In-Reply-To: <17825@nixpkgs.nixlore.dev>
 References: <17825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/1196540a1d97ca20f9736ce33aebf19464d24e61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/efb52067018f03a7113d93e447d492a6ce9556f4
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+[Bjørn: sort alphabetially in plugins.nix, capitalize meta.description,
+add space around assignment operator, indent multi-line string.]
 ---
- pkgs/development/r-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/editors/eclipse/plugins.nix | 25 +++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 2de8d6afb5da..abf2c6bb04c4 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -279,7 +279,7 @@ let
-     mwaved = [ pkgs.fftw ];
-     ncdf4 = [ pkgs.netcdf ];
-     nloptr = [ pkgs.nlopt ];
--    openssl = [ pkgs.openssl ];
-+    openssl = [ pkgs.openssl.dev8 ];
-     outbreaker = [ pkgs.gsl_1 ];
-     pander = [ pkgs.pandoc pkgs.which ];
-     pbdMPI = [ pkgs.openmpi ];
+diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
+index ba37f34719db..b3008f8cb241 100644
+--- a/pkgs/applications/editors/eclipse/plugins.nix
++++ b/pkgs/applications/editors/eclipse/plugins.nix
+@@ -358,6 +358,31 @@ rec {
+     };
+   };
+ 
++  rustdt = buildEclipseUpdateSite rec {
++    name = "rustdt-${version}";
++    version = "0.6.2";
++    owner = "RustDT";
++    repo = "rustdt.github.io";
++    rev = "5cbe753008c40555c493092a6f4ae1ffbff0b3ce";
++
++    src = fetchzip {
++      stripRoot = false;
++      url = "https://github.com/${owner}/${repo}/archive/${rev}.zip";
++      sha256 = "1xfj4j27d1h4bdf2v7f78zi8lz4zkkj7s9kskmsqx5jcs2d459yp";
++      extraPostFetch =
++        ''
++          mv "$out/${repo}-${rev}/releases/local-repo"/* "$out/"
++        '';
++    };
++
++    meta = with stdenv.lib; {
++      homepage = https://github.com/RustDT;
++      description = "Rust development tooling";
++      license = licenses.epl10;
++      platforms = platforms.all;
++    };
++  };
++
+   scala = buildEclipseUpdateSite rec {
+     name = "scala-${version}";
+     version = "4.4.1.201605041056";
