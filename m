@@ -1,32 +1,15 @@
-From: "Chris Martin" <ch.martin@gmail.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] scilab: md5->sha256
-Date: Thu, 18 Aug 2016 15:16:28 +0000
-Message-ID: <17825.patch.e417a63e6119@nixpkgs.nixlore.dev>
-In-Reply-To: <17825@nixpkgs.nixlore.dev>
-References: <17825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] wrapPythonProgram: use site.addsitedir instead of PYTHONPATH
+Date: Thu, 18 Aug 2016 15:20:27 +0000
+Message-ID: <17749.c240757294@nixpkgs.nixlore.dev>
+In-Reply-To: <17749@nixpkgs.nixlore.dev>
+References: <17749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/e417a63e6119a4d6bd96cc664607137e25d7aec8
-X-GitHub-Login: timor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17749#issuecomment-240757294
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/scilab/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/math/scilab/default.nix b/pkgs/applications/science/math/scilab/default.nix
-index 8482bd6fe94b..d6170f8f58e0 100644
---- a/pkgs/applications/science/math/scilab/default.nix
-+++ b/pkgs/applications/science/math/scilab/default.nix
-@@ -16,8 +16,7 @@ stdenv.mkDerivation rec {
-   name = "scilab-${version}";
-   src = fetchurl {
-     url = "http://www.scilab.org/download/${version}/${name}-src.tar.gz";
--    # md5 coming from http://www.scilab.org/download/index_download.php
--    md5 = "17a7a6aa52918f33d96777a0dc423658";
-+    sha256 = "1adk6jqlj7i3gjklvlf1j3il1nb22axnp4rvwl314an62siih0sc";
-   };
- 
-   buildInputs = [gfortran ncurses]
+There was interest expressed in this patch and we now don't break `PYTHONPATH` so I want to merge it. Before it, however, it would be nice to get a review of `magicalSedExpression` changes. Not the expression itself but rather the new inserted preamble -- in particular, is `import functools` acceptable?
