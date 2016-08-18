@@ -1,32 +1,32 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] Remove test leftover from docker-registry
-Date: Thu, 18 Aug 2016 15:15:47 +0000
-Message-ID: <17825.patch.9c1cdedcba2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] broadcom-sta: don't (claim to) maintain anymore
+Date: Thu, 18 Aug 2016 15:15:48 +0000
+Message-ID: <17825.patch.07facfc49f23@nixpkgs.nixlore.dev>
 In-Reply-To: <17825@nixpkgs.nixlore.dev>
 References: <17825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/9c1cdedcba2fd5233c71f0988d2eb725cc8f32ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/07facfc49f2369146532ee10b22efc5fc5ac29cc
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d171c59926b77564089964f06ba761609b9a477e)
-Signed-off-by: Domen Kožar <domen@dev.si>
+I haven't used the driver for years.
 ---
- nixos/release.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/os-specific/linux/broadcom-sta/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 9ac96959a083..87e10b497314 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -228,7 +228,6 @@ in rec {
-   tests.containers-imperative = callTest tests/containers-imperative.nix {};
-   tests.containers-extra_veth = callTest tests/containers-extra_veth.nix {};
-   tests.docker = hydraJob (import tests/docker.nix { system = "x86_64-linux"; });
--  tests.dockerRegistry = hydraJob (import tests/docker-registry.nix { system = "x86_64-linux"; });
-   tests.dnscrypt-proxy = callTest tests/dnscrypt-proxy.nix { system = "x86_64-linux"; };
-   tests.ecryptfs = callTest tests/ecryptfs.nix {};
-   tests.etcd = hydraJob (import tests/etcd.nix { system = "x86_64-linux"; });
+diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
+index e36512e00767..1fb1e1873d96 100644
+--- a/pkgs/os-specific/linux/broadcom-sta/default.nix
++++ b/pkgs/os-specific/linux/broadcom-sta/default.nix
+@@ -49,7 +49,7 @@ stdenv.mkDerivation {
+     description = "Kernel module driver for some Broadcom's wireless cards";
+     homepage = http://www.broadcom.com/support/802.11/linux_sta.php;
+     license = stdenv.lib.licenses.unfreeRedistributable;
+-    maintainers = with stdenv.lib.maintainers; [ phreedom vcunat ];
++    maintainers = with stdenv.lib.maintainers; [ phreedom ];
+     platforms = stdenv.lib.platforms.linux;
+   };
+ }
