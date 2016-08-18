@@ -1,55 +1,39 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gnupg and libgcrypt updates (for CVE-2016-6316)
-Date: Thu, 18 Aug 2016 08:01:43 +0000
-Message-ID: <17812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libgcrypt_1_5: 1.5.4 -> 1.5.6
+Date: Thu, 18 Aug 2016 08:01:44 +0000
+Message-ID: <17812.patch.bc01cbbc64a1@nixpkgs.nixlore.dev>
+In-Reply-To: <17812@nixpkgs.nixlore.dev>
+References: <17812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17812/commits/bc01cbbc64a150b291b2f3c2387af887ddab59fa
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Fixes CVE-2016-6316.
 
-From the [release announcement](http://lists.gnu.org/archive/html/info-gnu/2016-08/msg00008.html):
-
-```
-Felix Dörre and Vladimir Klebanov from the Karlsruhe Institute of
-Technology found a bug in the mixing functions of Libgcrypt's random
-number generator: An attacker who obtains 4640 bits from the RNG can
-trivially predict the next 160 bits of output.  This bug exists since
-1998 in all GnuPG and Libgcrypt versions.
-
-
-Impact
-======
-All Libgcrypt and GnuPG versions released before 2016-08-17 are affected
-on all platforms.
-
-A first analysis on the impact of this bug in GnuPG shows that existing
-RSA keys are not weakened.  For DSA and Elgamal keys it is also unlikely
-that the private key can be predicted from other public information.
-This needs more research and I would suggest _not to_ overhasty revoke
-keys.
-```
-
-nox-review running locally, I’ll update the PR status as soon as it all succeeds.
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See http://lists.gnu.org/archive/html/info-gnu/2016-08/msg00008.html
 ---
+ pkgs/development/libraries/libgcrypt/1.5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17812
-base-commit: 0e6822b522bed04336466ea66352eb40f881b8bc
+diff --git a/pkgs/development/libraries/libgcrypt/1.5.nix b/pkgs/development/libraries/libgcrypt/1.5.nix
+index 4287c86dbd59..4139af2eac2a 100644
+--- a/pkgs/development/libraries/libgcrypt/1.5.nix
++++ b/pkgs/development/libraries/libgcrypt/1.5.nix
+@@ -3,11 +3,11 @@
+ assert enableCapabilities -> stdenv.isLinux;
+ 
+ stdenv.mkDerivation rec {
+-  name = "libgcrypt-1.5.4";
++  name = "libgcrypt-1.5.6";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/libgcrypt/${name}.tar.bz2";
+-    sha256 = "0czvqxkzd5y872ipy6s010ifwdwv29sqbnqc4pf56sd486gqvy6m";
++    sha256 = "0ydy7bgra5jbq9mxl5x031nif3m6y3balc6ndw2ngj11wnsjc61h";
+   };
+ 
+   buildInputs =
