@@ -1,196 +1,52 @@
 From: "danbst" <abcz2.uprola@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] tomcat: cleanup package with callPackages
-Date: Thu, 18 Aug 2016 15:15:29 +0000
-Message-ID: <17825.patch.39ad7a9e600a@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] tomcat: split default webapps to separate output (~6M)
+Date: Thu, 18 Aug 2016 15:15:30 +0000
+Message-ID: <17825.patch.0c2d943529fc@nixpkgs.nixlore.dev>
 In-Reply-To: <17825@nixpkgs.nixlore.dev>
 References: <17825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/39ad7a9e600a3f92ea5e095fa57a0a4458df8fd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/0c2d943529fcbf240fab31b7f5df2e01759a5b7f
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/tomcat/6.0.nix     |  6 ----
- pkgs/servers/http/tomcat/7.0.nix     |  6 ----
- pkgs/servers/http/tomcat/8.0.nix     |  6 ----
- pkgs/servers/http/tomcat/builder.sh  | 20 ------------
- pkgs/servers/http/tomcat/default.nix | 47 ++++++++++++++++++++++++++++
- pkgs/servers/http/tomcat/recent.nix  | 25 ---------------
- pkgs/top-level/all-packages.nix      |  9 +++---
- 7 files changed, 51 insertions(+), 68 deletions(-)
- delete mode 100644 pkgs/servers/http/tomcat/6.0.nix
- delete mode 100644 pkgs/servers/http/tomcat/7.0.nix
- delete mode 100644 pkgs/servers/http/tomcat/8.0.nix
- delete mode 100644 pkgs/servers/http/tomcat/builder.sh
- create mode 100644 pkgs/servers/http/tomcat/default.nix
- delete mode 100644 pkgs/servers/http/tomcat/recent.nix
+ nixos/modules/services/web-servers/tomcat.nix | 4 ++--
+ pkgs/servers/http/tomcat/default.nix          | 3 +++
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/tomcat/6.0.nix b/pkgs/servers/http/tomcat/6.0.nix
-deleted file mode 100644
-index c01e5065764c..000000000000
---- a/pkgs/servers/http/tomcat/6.0.nix
-+++ /dev/null
-@@ -1,6 +0,0 @@
--import ./recent.nix 
--  {
--    versionMajor = "6";
--    versionMinor = "0.45";
--    sha256 = "0ba8h86padpk23xmscp7sg70g0v8ji2jbwwriz59hxqy5zhd76wg";
--  }
-diff --git a/pkgs/servers/http/tomcat/7.0.nix b/pkgs/servers/http/tomcat/7.0.nix
-deleted file mode 100644
-index b38f4353cc45..000000000000
---- a/pkgs/servers/http/tomcat/7.0.nix
-+++ /dev/null
-@@ -1,6 +0,0 @@
--import ./recent.nix 
--  {
--    versionMajor = "7";
--    versionMinor = "0.68";
--    sha256 = "1q5qgci5ia25zqa1k1n2xzarsgk1317ya89mfgg0fmi65x1046ic";
--  }
-diff --git a/pkgs/servers/http/tomcat/8.0.nix b/pkgs/servers/http/tomcat/8.0.nix
-deleted file mode 100644
-index 004601796672..000000000000
---- a/pkgs/servers/http/tomcat/8.0.nix
-+++ /dev/null
-@@ -1,6 +0,0 @@
--import ./recent.nix 
--  {
--    versionMajor = "8";
--    versionMinor = "0.32";
--    sha256 = "1f59x5z8qf4rzy49m8d5ifi4h1ghkz5r33l3i67sib414h7jc8vy";
--  }
-diff --git a/pkgs/servers/http/tomcat/builder.sh b/pkgs/servers/http/tomcat/builder.sh
-deleted file mode 100644
-index 5f858d1cff8e..000000000000
---- a/pkgs/servers/http/tomcat/builder.sh
-+++ /dev/null
-@@ -1,20 +0,0 @@
--source $stdenv/setup || exit 1
--
--tar zxf $src
--cd jakarta-tomcat*/bin
--
--# install jsvc
--
--tar xvfz jsvc.tar.gz
--cd jsvc-src
--sh ./configure --with-java=$jdk
--make
--cp jsvc ..
--cd ..
--
--# done jsvc
--
--cd ../..
--
--mkdir $out
--mv jakarta-tomcat* $out
+diff --git a/nixos/modules/services/web-servers/tomcat.nix b/nixos/modules/services/web-servers/tomcat.nix
+index c3be20b41e29..c1166b697681 100644
+--- a/nixos/modules/services/web-servers/tomcat.nix
++++ b/nixos/modules/services/web-servers/tomcat.nix
+@@ -74,8 +74,8 @@ in
+ 
+       webapps = mkOption {
+         type = types.listOf types.package;
+-        default = [ tomcat ];
+-        defaultText = "[ tomcat ]";
++        default = [ tomcat.webapps ];
++        defaultText = "[ tomcat.webapps ]";
+         description = "List containing WAR files or directories with WAR files which are web applications to be deployed on Tomcat";
+       };
+ 
 diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-new file mode 100644
-index 000000000000..3653679aa012
---- /dev/null
+index 3653679aa012..70d39e7216e8 100644
+--- a/pkgs/servers/http/tomcat/default.nix
 +++ b/pkgs/servers/http/tomcat/default.nix
-@@ -0,0 +1,47 @@
-+{ stdenv, fetchurl }:
-+
-+let
-+
-+  common = { versionMajor, versionMinor, sha256 } @ args: stdenv.mkDerivation (rec {
-+    name = "apache-tomcat-${version}";
-+    version = "${versionMajor}.${versionMinor}";
-+    
-+    src = fetchurl {
-+      url = "mirror://apache/tomcat/tomcat-${versionMajor}/v${version}/bin/${name}.tar.gz";
-+      inherit sha256;
-+    };
-+    
-+    installPhase =
-+      ''
-+        mkdir $out
-+        mv * $out
-+      '';
-+    
-+    meta = {
-+      homepage = http://tomcat.apache.org/;
-+      description = "An implementation of the Java Servlet and JavaServer Pages technologies";
-+      platforms = with stdenv.lib.platforms; all;
-+    };
-+  });
-+
-+in {
-+
-+  tomcat6 = common {
-+    versionMajor = "6";
-+    versionMinor = "0.45";
-+    sha256 = "0ba8h86padpk23xmscp7sg70g0v8ji2jbwwriz59hxqy5zhd76wg";
-+  };
-+
-+  tomcat7 = common {
-+    versionMajor = "7";
-+    versionMinor = "0.68";
-+    sha256 = "1q5qgci5ia25zqa1k1n2xzarsgk1317ya89mfgg0fmi65x1046ic";
-+  };
-+
-+  tomcat8 = common {
-+    versionMajor = "8";
-+    versionMinor = "0.32";
-+    sha256 = "1f59x5z8qf4rzy49m8d5ifi4h1ghkz5r33l3i67sib414h7jc8vy";
-+  };
-+
-+}
-diff --git a/pkgs/servers/http/tomcat/recent.nix b/pkgs/servers/http/tomcat/recent.nix
-deleted file mode 100644
-index 02be47a60221..000000000000
---- a/pkgs/servers/http/tomcat/recent.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{ versionMajor, versionMinor, sha256 }:
--{ stdenv, fetchurl }:
--
--let version = "${versionMajor}.${versionMinor}"; in
--
--stdenv.mkDerivation rec {
--  name = "apache-tomcat-${version}";
--
--  src = fetchurl {
--    url = "mirror://apache/tomcat/tomcat-${versionMajor}/v${version}/bin/${name}.tar.gz";
--    inherit sha256;
--  };
--
--  installPhase =
--    ''
--      mkdir $out
--      mv * $out
--    '';
--
--  meta = {
--    homepage = http://tomcat.apache.org/;
--    description = "An implementation of the Java Servlet and JavaServer Pages technologies";
--    platforms = with stdenv.lib.platforms; all;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 04df6aa90155..599a24c5c0ee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10748,11 +10748,10 @@ in
- 
-   slurm-llnl-full = appendToName "full" (callPackage ../servers/computing/slurm { });
- 
--  tomcat6 = callPackage ../servers/http/tomcat/6.0.nix { };
--
--  tomcat7 = callPackage ../servers/http/tomcat/7.0.nix { };
--
--  tomcat8 = callPackage ../servers/http/tomcat/8.0.nix { };
-+  inherit (callPackages ../servers/http/tomcat { })
-+    tomcat6
-+    tomcat7
-+    tomcat8;
- 
-   tomcat_mysql_jdbc = callPackage ../servers/http/tomcat/jdbc/mysql { };
- 
+@@ -11,10 +11,13 @@ let
+       inherit sha256;
+     };
+     
++    outputs = [ "out" "webapps" ];
+     installPhase =
+       ''
+         mkdir $out
+         mv * $out
++        mkdir -p $webapps/webapps
++        mv $out/webapps $webapps/
+       '';
+     
+     meta = {
