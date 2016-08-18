@@ -1,17 +1,35 @@
-From: "KibaFox" <KibaFox@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.asciinema: init at 1.3.0
-Date: Thu, 18 Aug 2016 13:13:06 +0000
-Message-ID: <17807.c240718553@nixpkgs.nixlore.dev>
-In-Reply-To: <17807@nixpkgs.nixlore.dev>
-References: <17807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Printing and PDF-related updates
+Date: Thu, 18 Aug 2016 13:16:24 +0000
+Message-ID: <17819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17807#issuecomment-240718553
-X-GitHub-Login: KibaFox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17819
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh thank you for taking the time to review my pull request.
+###### Motivation for this change
 
-I looked into the PyPi package and noticed that it does not include tests, however the [asciinema GitHub project](https://github.com/asciinema/asciinema) does include tests.  I've set `doCheck = false`, but I can also have it fetch the project from GitHub and run tests.  What do you think is the best practice?
+Update and fix various printing- and PDF-related things.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Tested with Zathura (both poppler and MuPDF backends) and `tests.printing.x86_64-linux`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17819
+base-commit: 081ac25dc67183443a1c25a473090b491aff703f
