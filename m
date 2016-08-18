@@ -1,36 +1,31 @@
 From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] udev: Remove hacky alias
-Date: Thu, 18 Aug 2016 15:14:50 +0000
-Message-ID: <17825.patch.06b2ff50b9a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python-systemd: Fix build
+Date: Thu, 18 Aug 2016 15:14:51 +0000
+Message-ID: <17825.patch.65146185d423@nixpkgs.nixlore.dev>
 In-Reply-To: <17825@nixpkgs.nixlore.dev>
 References: <17825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/06b2ff50b9a7fb56325fddbd3f55554e4e03aa5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/65146185d4235fb8f9795c9cb3d3584bdfa9189e
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not clear to me what this is achieving, plus for some reason this
-is causing an evaluation error in hyperterm. So let's hope it's not
-really needed...
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a490ccca7149..1512ff413bb8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11806,9 +11806,7 @@ in
-     cross = assert crossSystem != null; crossSystem;
-   });
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 20af8f6d22c7..94274c5e72da 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -23555,7 +23555,7 @@ in modules // {
  
--  # This hacky alias covers most use cases without mass-replace (build inputs)
--  # and causes an *evaluation* error if "${udev}" is attempted.
--  udev = [ systemd.dev systemd.out ];
-+  udev = systemd;
-   libudev = udev;
+     patchPhase = ''
+       substituteInPlace setup.py \
+-          --replace "/usr/include" "${pkgs.systemd}/include"
++          --replace "/usr/include" "${pkgs.systemd.dev}/include"
+       echo '#include <time.h>' >> systemd/pyutil.h
+     '';
  
-   eudev = callPackage ../os-specific/linux/eudev {};
