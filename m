@@ -1,38 +1,43 @@
-From: "danbst" <abcz2.uprola@gmail.com>
+From: "Russell O'Connor" <roconnor@theorem.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] tomcat service: bump default tomcat to 8.5
-Date: Thu, 18 Aug 2016 15:15:34 +0000
-Message-ID: <17825.patch.63f9ef9f1951@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] duplicity: add dependency on rsync
+Date: Thu, 18 Aug 2016 15:15:35 +0000
+Message-ID: <17825.patch.8df0bb7aac42@nixpkgs.nixlore.dev>
 In-Reply-To: <17825@nixpkgs.nixlore.dev>
 References: <17825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/63f9ef9f1951dc45e4aac900d9ad592be3a014eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/8df0bb7aac42c78dbd8e2fd9bd600cbd714f3f1c
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See migration changelogs at
-- 7.0 -> 8.0: https://tomcat.apache.org/migration-8.html
-- 8.0 -> 8.5: https://tomcat.apache.org/migration-85.html
----
- nixos/modules/services/web-servers/tomcat.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+When using the rsync:// protocol, duplicity expects to find the rsync binary in the path.
+Without rsync in the path, duplicity fails with the following error
 
-diff --git a/nixos/modules/services/web-servers/tomcat.nix b/nixos/modules/services/web-servers/tomcat.nix
-index cbd7f7fee99b..fa6b4c0629d7 100644
---- a/nixos/modules/services/web-servers/tomcat.nix
-+++ b/nixos/modules/services/web-servers/tomcat.nix
-@@ -27,9 +27,9 @@ in
+    Attempt 1 failed. AttributeError: 'NoneType' object has no attribute 'rfind'
+
+Adding rsync to the path enables the rsync:// protocol to work correctly.
+---
+ pkgs/tools/backup/duplicity/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/backup/duplicity/default.nix b/pkgs/tools/backup/duplicity/default.nix
+index 85b4a1e1a8f1..25bcc6e27ad0 100644
+--- a/pkgs/tools/backup/duplicity/default.nix
++++ b/pkgs/tools/backup/duplicity/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pythonPackages, librsync, ncftp, gnupg, makeWrapper
++{ stdenv, fetchurl, pythonPackages, librsync, ncftp, gnupg, rsync, makeWrapper
+ }:
  
-       package = mkOption {
-         type = types.package;
--        default = pkgs.tomcat7;
--        defaultText = "pkgs.tomcat7";
--        example = lib.literalExample "pkgs.tomcat8";
-+        default = pkgs.tomcat85;
-+        defaultText = "pkgs.tomcat85";
-+        example = lib.literalExample "pkgs.tomcatUnstable";
-         description = ''
-           Which tomcat package to use.
-         '';
+ let
+@@ -16,7 +16,7 @@ in stdenv.mkDerivation {
+     python setup.py install --prefix=$out
+     wrapProgram $out/bin/duplicity \
+       --prefix PYTHONPATH : "$(toPythonPath $out):$(toPythonPath ${pycrypto}):$(toPythonPath ${ecdsa}):$(toPythonPath ${paramiko}):$(toPythonPath ${boto}):$(toPythonPath ${lockfile})" \
+-      --prefix PATH : "${stdenv.lib.makeBinPath [ gnupg ncftp ]}"
++      --prefix PATH : "${stdenv.lib.makeBinPath [ gnupg ncftp rsync ]}"
+     wrapProgram $out/bin/rdiffdir \
+       --prefix PYTHONPATH : "$(toPythonPath $out):$(toPythonPath ${pycrypto}):$(toPythonPath ${ecdsa}):$(toPythonPath ${paramiko}):$(toPythonPath ${boto}):$(toPythonPath ${lockfile})"
+   '';
