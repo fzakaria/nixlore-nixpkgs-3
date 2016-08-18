@@ -1,31 +1,31 @@
 From: "Chris Martin" <ch.martin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] docbook-ebnf: md5->sha256
-Date: Thu, 18 Aug 2016 15:16:26 +0000
-Message-ID: <17825.patch.df3bd28097b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] docbook 4.3: md5->sha256
+Date: Thu, 18 Aug 2016 15:16:27 +0000
+Message-ID: <17825.patch.2b7a9a8d7381@nixpkgs.nixlore.dev>
 In-Reply-To: <17825@nixpkgs.nixlore.dev>
 References: <17825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/df3bd28097b12308f32d1eace70e62948f07c160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/2b7a9a8d7381d3d38ab746c4c12d93aadcab79c3
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/sgml+xml/schemas/xml-dtd/docbook-ebnf/default.nix | 2 +-
+ pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.3.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/data/sgml+xml/schemas/xml-dtd/docbook-ebnf/default.nix b/pkgs/data/sgml+xml/schemas/xml-dtd/docbook-ebnf/default.nix
-index 0df76cd28761..e9ff03f78435 100644
---- a/pkgs/data/sgml+xml/schemas/xml-dtd/docbook-ebnf/default.nix
-+++ b/pkgs/data/sgml+xml/schemas/xml-dtd/docbook-ebnf/default.nix
-@@ -7,7 +7,7 @@ stdenv.mkDerivation {
-   builder = ./builder.sh;
-   dtd = fetchurl {
-     url = http://www.docbook.org/xml/ebnf/1.2b1/dbebnf.dtd;
--    md5 = "e50f7d38caf4285965c7a247e026fa7c";
-+    sha256 = "0min5dsc53my13b94g2yd65q1nkjcf4x1dak00bsc4ckf86mrx95";
+diff --git a/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.3.nix b/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.3.nix
+index 478dd68e8bbb..19ad49aa9280 100644
+--- a/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.3.nix
++++ b/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.3.nix
+@@ -5,7 +5,7 @@ import ./generic.nix {
+   name = "docbook-xml-4.3";
+   src = fetchurl {
+     url = http://www.docbook.org/xml/4.3/docbook-xml-4.3.zip;
+-    md5 = "ab200202b9e136a144db1e0864c45074";
++    sha256 = "0r1l2if1z4wm2v664sqdizm4gak6db1kx9y50jq89m3gxaa8l1i3";
    };
-   catalog = ./docbook-ebnf.cat;
- 
+   meta = {
+     branch = "4.3";
