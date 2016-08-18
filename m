@@ -1,86 +1,37 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] wine: re-enable winewow
-Date: Thu, 18 Aug 2016 18:28:15 +0000
-Message-ID: <17783.c240812959@nixpkgs.nixlore.dev>
-In-Reply-To: <17783@nixpkgs.nixlore.dev>
-References: <17783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gthumb: init at 3.4.3
+Date: Thu, 18 Aug 2016 18:28:28 +0000
+Message-ID: <17826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783#issuecomment-240812959
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17826
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar Great :)
+###### Motivation for this change
 
-Also, regarding the second commit:
+Add gThumb to NixOS.
 
-32bit wineStaging:
+I've added it to applications/graphics perhaps inside of gnome desktop folder is better, I don't really know.
 
-```
-[user@localhost:/nix/store/j3i824alnsxwxn48i80l251irxdirspx-wine-1.9.14-staging]$ du -c --block-size=M
-1M  ./share/man/pl.UTF-8/man1
-1M  ./share/man/pl.UTF-8
-1M  ./share/man/fr.UTF-8/man1
-1M  ./share/man/fr.UTF-8
-1M  ./share/man/de.UTF-8/man1
-1M  ./share/man/de.UTF-8
-1M  ./share/man/man1
-1M  ./share/man
-1M  ./share/wine/gecko
-1M  ./share/wine/mono
-6M  ./share/wine/fonts
-6M  ./share/wine
-1M  ./share/applications
-6M  ./share
-9M  ./bin
-1M  ./include/wine/msvcrt/sys
-1M  ./include/wine/msvcrt
-1M  ./include/wine/windows/ddk
-32M ./include/wine/windows
-32M ./include/wine
-32M ./include
-18M ./lib/wine/fakedlls
-328M    ./lib/wine
-329M    ./lib
-376M    .
-376M    total
-```
+Any kind of comment or suggestion is welcome.
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-wine-wow (32&64bit) wineStaging:
+---
 
-```
-[user@localhost:/nix/store/bn95w3965kb9gdpmlap01n5kbaiv0pyi-wine-wow-1.9.14-staging]$ du -c --block-size=M
-1M  ./share/man/pl.UTF-8/man1
-1M  ./share/man/pl.UTF-8
-1M  ./share/man/fr.UTF-8/man1
-1M  ./share/man/fr.UTF-8
-1M  ./share/man/de.UTF-8/man1
-1M  ./share/man/de.UTF-8
-1M  ./share/man/man1
-1M  ./share/man
-1M  ./share/wine/gecko
-1M  ./share/wine/mono
-6M  ./share/wine/fonts
-6M  ./share/wine
-1M  ./share/applications
-6M  ./share
-10M ./bin
-1M  ./include/wine/msvcrt/sys
-1M  ./include/wine/msvcrt
-1M  ./include/wine/windows/ddk
-32M ./include/wine/windows
-32M ./include/wine
-32M ./include
-18M ./lib/wine/fakedlls
-330M    ./lib/wine
-332M    ./lib
-18M ./lib64/wine/fakedlls
-387M    ./lib64/wine
-389M    ./lib64
-768M    .
-768M    total
-```
-
-Bear in mind there are probably other packages getting pulled along.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17826
+base-commit: e8f7c5490d27ea2cf633f0cfe184c1612c0858e9
