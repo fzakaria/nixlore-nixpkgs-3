@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 1.2 -> 1.3
-Date: Thu, 18 Aug 2016 14:41:27 +0000
-Message-ID: <17820.merged.1471531287@nixpkgs.nixlore.dev>
-In-Reply-To: <17820@nixpkgs.nixlore.dev>
-References: <17820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Greybird: 2016-03-11 -> 2016-08-16
+Date: Thu, 18 Aug 2016 14:43:15 +0000
+Message-ID: <17823.merged.1471531395@nixpkgs.nixlore.dev>
+In-Reply-To: <17823@nixpkgs.nixlore.dev>
+References: <17823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17820
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17823
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98b0cc7ded77ef803043a7f80192176f259a3731.
+Merged into master as 5a47d155197409de8cf455b47b4cfe03482af84e.
