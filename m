@@ -1,31 +1,31 @@
 From: "Chris Martin" <ch.martin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] batik: md5->sha256
-Date: Thu, 18 Aug 2016 15:16:25 +0000
-Message-ID: <17825.patch.ce44f8df5cc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] docbook-ebnf: md5->sha256
+Date: Thu, 18 Aug 2016 15:16:26 +0000
+Message-ID: <17825.patch.df3bd28097b1@nixpkgs.nixlore.dev>
 In-Reply-To: <17825@nixpkgs.nixlore.dev>
 References: <17825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/ce44f8df5cc1643647ee17bf873c5a975b1f3114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17825/commits/df3bd28097b12308f32d1eace70e62948f07c160
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/batik/default.nix | 2 +-
+ pkgs/data/sgml+xml/schemas/xml-dtd/docbook-ebnf/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/batik/default.nix b/pkgs/applications/graphics/batik/default.nix
-index 3c121211e3f0..a27590ccd4da 100644
---- a/pkgs/applications/graphics/batik/default.nix
-+++ b/pkgs/applications/graphics/batik/default.nix
-@@ -5,7 +5,7 @@ stdenv.mkDerivation {
+diff --git a/pkgs/data/sgml+xml/schemas/xml-dtd/docbook-ebnf/default.nix b/pkgs/data/sgml+xml/schemas/xml-dtd/docbook-ebnf/default.nix
+index 0df76cd28761..e9ff03f78435 100644
+--- a/pkgs/data/sgml+xml/schemas/xml-dtd/docbook-ebnf/default.nix
++++ b/pkgs/data/sgml+xml/schemas/xml-dtd/docbook-ebnf/default.nix
+@@ -7,7 +7,7 @@ stdenv.mkDerivation {
    builder = ./builder.sh;
-   src = fetchurl {
-     url = http://tarballs.nixos.org/batik-1.6.zip;
--    md5 = "edff288fc64f968ff96ca49763d50f3c";
-+    sha256 = "0cf15dspmzcnfda8w5lbsdx28m4v2rpq1dv5zx0r0n99ihqd1sh6";
+   dtd = fetchurl {
+     url = http://www.docbook.org/xml/ebnf/1.2b1/dbebnf.dtd;
+-    md5 = "e50f7d38caf4285965c7a247e026fa7c";
++    sha256 = "0min5dsc53my13b94g2yd65q1nkjcf4x1dak00bsc4ckf86mrx95";
    };
+   catalog = ./docbook-ebnf.cat;
  
-   buildInputs = [unzip];
