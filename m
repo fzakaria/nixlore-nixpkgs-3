@@ -1,28 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jwm: 1535 -> 1548
-Date: Thu, 18 Aug 2016 13:51:31 +0000
-Message-ID: <17821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jwm: 1535 -> 1548
+Date: Thu, 18 Aug 2016 13:51:32 +0000
+Message-ID: <17821.patch.f7da8c9919af@nixpkgs.nixlore.dev>
+In-Reply-To: <17821@nixpkgs.nixlore.dev>
+References: <17821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17821/commits/f7da8c9919afdd3acee1688f1ba330a8ecc5953e
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/17821
-base-commit: da681277373320321a4e60f3491915b16f0b9f80
+ pkgs/applications/window-managers/jwm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/jwm/default.nix b/pkgs/applications/window-managers/jwm/default.nix
+index 460096cf16c8..c3425afd9880 100644
+--- a/pkgs/applications/window-managers/jwm/default.nix
++++ b/pkgs/applications/window-managers/jwm/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jwm-${version}";
+-  version = "1535";
++  version = "1548";
+   
+   src = fetchurl {
+      url = "https://github.com/joewing/jwm/archive/s${version}.tar.gz";
+-     sha256 = "1v593v1n9p9nvlhz1m9vc94wj21a6rbk7hcja30421h5mwa2b6gb";
++     sha256 = "1ih5y7567vwcbnkjwm3cc9iq4n9rzz818mkh6ryli9ld230hla5r";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig automake autoconf libtool gettext which ];
