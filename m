@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin stdenv bloat
-Date: Fri, 05 Aug 2016 03:13:01 +0000
-Message-ID: <9655.c237745011@nixpkgs.nixlore.dev>
-In-Reply-To: <9655@nixpkgs.nixlore.dev>
-References: <9655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use mirroring in NixOS not only for fetchurl.
+Date: Fri, 19 Aug 2016 12:03:49 +0000
+Message-ID: <9750.c241000679@nixpkgs.nixlore.dev>
+In-Reply-To: <9750@nixpkgs.nixlore.dev>
+References: <9750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9655#issuecomment-237745011
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9750#issuecomment-241000679
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it help to make llvm and clang have multiple outputs?
+Is still being worked on?
