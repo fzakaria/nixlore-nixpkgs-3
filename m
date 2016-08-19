@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nano-2.6.3 fails to build on OS X ("undeclared identifier 'TIOCLINUX'")
-Date: Fri, 19 Aug 2016 16:28:54 +0000
-Message-ID: <17835.c241066164@nixpkgs.nixlore.dev>
-In-Reply-To: <17835@nixpkgs.nixlore.dev>
-References: <17835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dejadup init:34.2.
+Date: Fri, 19 Aug 2016 16:30:09 +0000
+Message-ID: <17844.c241066487@nixpkgs.nixlore.dev>
+In-Reply-To: <17844@nixpkgs.nixlore.dev>
+References: <17844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17835#issuecomment-241066164
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17844#issuecomment-241066487
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a known issue, see also https://github.com/NixOS/nixpkgs/pull/17742#commitcomment-18646245
+I think you can fix the issue by adding `vala` to `buildInputs` of `libsecret`.
