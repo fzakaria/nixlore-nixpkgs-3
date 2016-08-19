@@ -1,34 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "k0001" <k0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fix perl package CatalystXScriptServerStarman (and indirectly, hydra)
-Date: Fri, 19 Aug 2016 18:58:55 +0000
-Message-ID: <17673.c241105587@nixpkgs.nixlore.dev>
+Date: Fri, 19 Aug 2016 19:06:15 +0000
+Message-ID: <17673.c241107477@nixpkgs.nixlore.dev>
 In-Reply-To: <17673@nixpkgs.nixlore.dev>
 References: <17673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17673#issuecomment-241105587
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17673#issuecomment-241107477
+X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's something else going wrong here:
+@domenkozar that doesn't seem related to this change. It looks like NixOps is failing to connect to the instances it is deploying. 
 
-```
-slave1> . 192.168.122.87
-hydra.> . 192.168.122.101
-Warning: Permanently added '192.168.122.87' (ED25519) to the list of known hosts.
-Warning: Permanently added '192.168.122.101' (ED25519) to the list of known hosts.
-slave1> setting state version to 16.09
-slave1> waiting for SSH...
-Permission denied (publickey,password,keyboard-interactive).
-hydra.> could not connect to ‘root@192.168.122.101’, retrying in 1 seconds...
-Permission denied (publickey,password,keyboard-interactive).
-hydra.> could not connect to ‘root@192.168.122.101’, retrying in 2 seconds...
-Permission denied (publickey,password,keyboard-interactive).
-hydra.> could not connect to ‘root@192.168.122.101’, retrying in 4 seconds...
-Permission denied (publickey,password,keyboard-interactive).
-hydra.> could not connect to ‘root@192.168.122.101’, retrying in 8 seconds...
-Permission denied (publickey,password,keyboard-interactive).
-error: unable to start SSH master connection to ‘root@192.168.122.101’
-```
+One thing to highlight: I notice the message “setting state version to 16.09”. I have not tested this with `16.09` (which I didn't know existed, by the way), but with `nixpkgs/master` from 8 days ago when I submitted this pull-request. And I actually tried deploying this with NixOps to EC2, and it worked fine. In any case, this SSH issue seems unrelated.
