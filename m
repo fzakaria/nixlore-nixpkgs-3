@@ -1,15 +1,15 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "mythmon" <mythmon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gazeboSimulator.sdformat3: fixed cmake output (fixes gazebo6 #14921)
-Date: Fri, 19 Aug 2016 11:39:55 +0000
-Message-ID: <15259.closed.1471606795@nixpkgs.nixlore.dev>
-In-Reply-To: <15259@nixpkgs.nixlore.dev>
-References: <15259@nixpkgs.nixlore.dev>
+Subject: Re: heroku fails to run due to invalid interpreter
+Date: Fri, 19 Aug 2016 23:26:33 +0000
+Message-ID: <15262.c241159301@nixpkgs.nixlore.dev>
+In-Reply-To: <15262@nixpkgs.nixlore.dev>
+References: <15262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15259
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15262#issuecomment-241159301
+X-GitHub-Login: mythmon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Any updates here?
