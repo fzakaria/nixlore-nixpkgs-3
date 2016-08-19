@@ -1,15 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-doc: add patches to coding conventions
-Date: Fri, 19 Aug 2016 09:08:53 +0000
-Message-ID: <17549.merged.1471597733@nixpkgs.nixlore.dev>
-In-Reply-To: <17549@nixpkgs.nixlore.dev>
-References: <17549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ocamlPackages : update some packages
+Date: Fri, 19 Aug 2016 10:55:33 +0000
+Message-ID: <17147.c240988905@nixpkgs.nixlore.dev>
+In-Reply-To: <17147@nixpkgs.nixlore.dev>
+References: <17147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17549
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17147#issuecomment-240988905
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36f2dc56493757342e0c86c3df6431bce77eed31.
+Travis error looks related:
+
+> while evaluating the file ‘/home/travis/.nox/nixpkgs/pkgs/development/compilers/ocaml/4.01.0.nix’:
+> anonymous function at /home/travis/.nox/nixpkgs/pkgs/development/compilers/ocaml/generic.nix:1:1 called without required argument ‘minor_version’, at /home/travis/.nox/nixpkgs/pkgs/development/compilers/ocaml/4.01.0.nix:1:1
