@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.0.34.146 -> 1.0.36.120
-Date: Fri, 19 Aug 2016 16:10:10 +0000
-Message-ID: <17845.c241061322@nixpkgs.nixlore.dev>
-In-Reply-To: <17845@nixpkgs.nixlore.dev>
-References: <17845@nixpkgs.nixlore.dev>
+Subject: Re: nano-2.6.3 fails to build on OS X ("undeclared identifier 'TIOCLINUX'")
+Date: Fri, 19 Aug 2016 16:28:54 +0000
+Message-ID: <17835.c241066164@nixpkgs.nixlore.dev>
+In-Reply-To: <17835@nixpkgs.nixlore.dev>
+References: <17835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17845#issuecomment-241061322
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17835#issuecomment-241066164
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pushed to stable as well
+It's a known issue, see also https://github.com/NixOS/nixpkgs/pull/17742#commitcomment-18646245
