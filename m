@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: language-puppet-1.2 Hydra build request
-Date: Fri, 19 Aug 2016 08:42:58 +0000
-Message-ID: <14929.c240962274@nixpkgs.nixlore.dev>
-In-Reply-To: <14929@nixpkgs.nixlore.dev>
-References: <14929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Kdevelop5 beta 2
+Date: Fri, 19 Aug 2016 11:59:44 +0000
+Message-ID: <14638.c240999951@nixpkgs.nixlore.dev>
+In-Reply-To: <14638@nixpkgs.nixlore.dev>
+References: <14638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14929#issuecomment-240962274
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14638#issuecomment-240999951
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`language-puppet` builds are disabled in `pkgs/development/haskell-modules/configuration-hackage2nix.yaml` because these builds used to fail. If that issue has been fixed, then we can remove the package from the "dont-distribute-packages" section  in that file.
+Is this still being worked on?
