@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive.combine: use your own packages
-Date: Fri, 19 Aug 2016 12:55:54 +0000
-Message-ID: <17748.c241010848@nixpkgs.nixlore.dev>
-In-Reply-To: <17748@nixpkgs.nixlore.dev>
-References: <17748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos filesystems: unify special filesystems handling
+Date: Fri, 19 Aug 2016 13:41:32 +0000
+Message-ID: <17822.c241021263@nixpkgs.nixlore.dev>
+In-Reply-To: <17822@nixpkgs.nixlore.dev>
+References: <17822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17748#issuecomment-241010848
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17822#issuecomment-241021263
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We regularly do things like `pkgs.bash // { /*...*/}` and I just assumed paths behave the same without ever trying.
+I want to also rewrite hidepid module to set needed options here -- it would be much cleaner and preserve our mount options (which hidepid would now lose on remount). However, it would require making `boot.specialFileSystems` a set after all to be able to add an option, and thus #11484 (toposort).
+
+cc @joachifm
