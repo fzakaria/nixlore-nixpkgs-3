@@ -1,63 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] setup.sh: substitute uses only valid bash names
-Date: Wed, 17 Aug 2016 04:22:24 +0000
-Message-ID: <14907.c240309994@nixpkgs.nixlore.dev>
-In-Reply-To: <14907@nixpkgs.nixlore.dev>
-References: <14907@nixpkgs.nixlore.dev>
+Subject: Re: language-puppet-1.2 Hydra build request
+Date: Fri, 19 Aug 2016 08:42:58 +0000
+Message-ID: <14929.c240962274@nixpkgs.nixlore.dev>
+In-Reply-To: <14929@nixpkgs.nixlore.dev>
+References: <14929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14907#issuecomment-240309994
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14929#issuecomment-240962274
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting  a bunch of 
-
-```
-building path(s) ‘/nix/store/cx3az6zxzzzyxzrk14bda2x9k6vb8v20-clang-wrapper-3.8.0’
-WARNING: substitution variables should be valid bash names,
-  "ccLDFlags+" isn't and therefore was skipped; it might be caused
-  by multi-line phases in variables - see #14907 for details.
-WARNING: substitution variables should be valid bash names,
-  "ccCFlags+" isn't and therefore was skipped; it might be caused
-  by multi-line phases in variables - see #14907 for details.
-WARNING: substitution variables should be valid bash names,
-  "ccLDFlags+" isn't and therefore was skipped; it might be caused
-  by multi-line phases in variables - see #14907 for details.
-WARNING: substitution variables should be valid bash names,
-  "ccCFlags+" isn't and therefore was skipped; it might be caused
-  by multi-line phases in variables - see #14907 for details.
-WARNING: substitution variables should be valid bash names,
-  "ccLDFlags+" isn't and therefore was skipped; it might be caused
-  by multi-line phases in variables - see #14907 for details.
-WARNING: substitution variables should be valid bash names,
-  "ccCFlags+" isn't and therefore was skipped; it might be caused
-  by multi-line phases in variables - see #14907 for details.
-WARNING: substitution variables should be valid bash names,
-  "ccLDFlags+" isn't and therefore was skipped; it might be caused
-  by multi-line phases in variables - see #14907 for details.
-WARNING: substitution variables should be valid bash names,
-  "ccCFlags+" isn't and therefore was skipped; it might be caused
-  by multi-line phases in variables - see #14907 for details.
-WARNING: substitution variables should be valid bash names,
-  "ccLDFlags+" isn't and therefore was skipped; it might be caused
-  by multi-line phases in variables - see #14907 for details.
-WARNING: substitution variables should be valid bash names,
-  "ccCFlags+" isn't and therefore was skipped; it might be caused
-  by multi-line phases in variables - see #14907 for details.
-WARNING: substitution variables should be valid bash names,
-  "ccLDFlags+" isn't and therefore was skipped; it might be caused
-  by multi-line phases in variables - see #14907 for details.
-WARNING: substitution variables should be valid bash names,
-  "ccCFlags+" isn't and therefore was skipped; it might be caused
-  by multi-line phases in variables - see #14907 for details.
-```
-
-Seemingly from:
-
-```
-      ccCFlags+=" -B${cc_solib}/lib"
-```
-
-in cc-wrapper.nix.
+`language-puppet` builds are disabled in `pkgs/development/haskell-modules/configuration-hackage2nix.yaml` because these builds used to fail. If that issue has been fixed, then we can remove the package from the "dont-distribute-packages" section  in that file.
