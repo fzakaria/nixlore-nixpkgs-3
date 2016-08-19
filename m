@@ -1,31 +1,33 @@
-From: "Linus Arver" <linusarver@gmail.com>
+From: "dwarfmaster" <dwarfmaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sage: fix old versions mirror
-Date: Fri, 19 Aug 2016 09:19:04 +0000
-Message-ID: <17842.patch.a9a408c6a3f4@nixpkgs.nixlore.dev>
-In-Reply-To: <17842@nixpkgs.nixlore.dev>
-References: <17842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imlibsetroot: init at 1.2
+Date: Fri, 19 Aug 2016 09:45:50 +0000
+Message-ID: <17843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17842/commits/a9a408c6a3f4789c1a9696a8a484ce4ed19cf12b
-X-GitHub-Login: listx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17843
+X-GitHub-Login: dwarfmaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchurl/mirrors.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
-index 5ae5eb105e79..68f93c219e77 100644
---- a/pkgs/build-support/fetchurl/mirrors.nix
-+++ b/pkgs/build-support/fetchurl/mirrors.nix
-@@ -361,7 +361,7 @@ rec {
-     http://ftp.ntua.gr/pub/sagemath/src/
- 
-     # Old versions
--    http://sagemath.org/src-old/
-+    http://old.files.sagemath.org/src-old/
-   ];
- 
-   # MySQL mirrors
+Add imlibsetroot to the package list.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17843
+base-commit: d6a4a30fb1ce0e03110850b0252a4dd249499a94
