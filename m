@@ -1,18 +1,41 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ocamlPackages : update some packages
-Date: Fri, 19 Aug 2016 10:55:33 +0000
-Message-ID: <17147.c240988905@nixpkgs.nixlore.dev>
-In-Reply-To: <17147@nixpkgs.nixlore.dev>
-References: <17147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python: Fixed-point combinator
+Date: Fri, 19 Aug 2016 12:08:39 +0000
+Message-ID: <17428.c241001573@nixpkgs.nixlore.dev>
+In-Reply-To: <17428@nixpkgs.nixlore.dev>
+References: <17428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17147#issuecomment-240988905
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17428#issuecomment-241001573
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis error looks related:
+> Well, right now we have pythonNew.cpython.python.interpreter. Do you know what each attribute is? :smile:
 
-> while evaluating the file ‘/home/travis/.nox/nixpkgs/pkgs/development/compilers/ocaml/4.01.0.nix’:
-> anonymous function at /home/travis/.nox/nixpkgs/pkgs/development/compilers/ocaml/generic.nix:1:1 called without required argument ‘minor_version’, at /home/travis/.nox/nixpkgs/pkgs/development/compilers/ocaml/4.01.0.nix:1:1
+I would go with the following attributes hierarchy (inspired by haskell):
+
+```
+pythonNew.interpreters.{cpythonXY,pypy,...}.{buildPythonPackage,mkDerivation,wrapPython,...}
+pythonNew.packages.{cpythonXY,pypy,...}.{django_1_9,ipython,...}
+
+pythonXXPackages -> pythonNew.packages.cpythonXX
+pythonPackages -> python27Packages
+
+pythonXX -> pythonNew.interpreters.cpythonXX
+python -> python27
+```
+
+For completeness, you could even add cross-references:
+
+```
+pythonNew.interpreters.{cpythonXY,pypy,...}.pkgs == pythonNew.packages.{cpythonXY,pypy,...}
+pythonNew.packages.{cpythonXY,pypy,...}.interpreter == pythonNew.interpreters.{cpythonXY,pypy,...}
+```
+
+Of course, this means that python.pkgs.interpreter.pkgs.interpreter is valid, but not necessarily a problem.
+
+Finally, pythonNew.interpreters.cpython27 could be both an interpreter set (buildPythonPackage, mkDerivation, wrapPython, etc.) and a derivation. This is possible in nix, and would avoid the extra `python` field in `pythonNew.interpreters.cpython27.python`.
+
+@FRidh: Is there any way I can help you with this PR ?
