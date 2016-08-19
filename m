@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Printing and PDF-related updates
+Subject: Re: proot doesn't build with enableStatic = true
 Date: Fri, 19 Aug 2016 21:41:55 +0000
-Message-ID: <17819.merged.1471642915@nixpkgs.nixlore.dev>
-In-Reply-To: <17819@nixpkgs.nixlore.dev>
-References: <17819@nixpkgs.nixlore.dev>
+Message-ID: <17854.c241142781@nixpkgs.nixlore.dev>
+In-Reply-To: <17854@nixpkgs.nixlore.dev>
+References: <17854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17819
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17854#issuecomment-241142781
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as edb9416228a1c1087313ef52da375f8dd36c6ea4.
+Fixed in https://github.com/NixOS/nixpkgs/commit/b7b2019e62ad813b9878772e75a1abc96d1a1e7e
