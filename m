@@ -1,32 +1,41 @@
 From: "Corbin" <cds@corbinsimpson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] fetchfossil: Don't let Fossil write to $out/.fossil.
-Date: Fri, 19 Aug 2016 06:12:36 +0000
-Message-ID: <17837.patch.23a50ca40776@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] fetchfossil: Cleanup some copy-and-paste.
+Date: Fri, 19 Aug 2016 06:12:37 +0000
+Message-ID: <17837.patch.7880bc0c2149@nixpkgs.nixlore.dev>
 In-Reply-To: <17837@nixpkgs.nixlore.dev>
 References: <17837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17837/commits/23a50ca40776464ea18dc1c7136a37d3e11c5840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17837/commits/7880bc0c21498e27523e42f8d3361492dd4fe165
 X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchfossil/builder.sh | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/build-support/fetchfossil/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/fetchfossil/builder.sh b/pkgs/build-support/fetchfossil/builder.sh
-index a44296543bea..89bfeb89cfc0 100644
---- a/pkgs/build-support/fetchfossil/builder.sh
-+++ b/pkgs/build-support/fetchfossil/builder.sh
-@@ -3,7 +3,8 @@ header "Cloning Fossil $url into $out"
+diff --git a/pkgs/build-support/fetchfossil/default.nix b/pkgs/build-support/fetchfossil/default.nix
+index 8918c1991b16..54b9e78c5d64 100644
+--- a/pkgs/build-support/fetchfossil/default.nix
++++ b/pkgs/build-support/fetchfossil/default.nix
+@@ -2,15 +2,14 @@
  
- # Fossil, bless its adorable little heart, wants to write global configuration
- # to $HOME/.fossil. AFAICT, there is no way to disable this functionality.
--export HOME=.
-+# Instead, we'll let it write to the build directory.
-+export HOME=$(pwd)
+ {name ? null, url, rev ? null, md5 ? null, sha256 ? null}:
  
- # We must explicitly set the admin user for the clone to something reasonable.
- fossil clone -A nobody "$url" fossil-clone.fossil
+-# TODO: statically check if mercurial as the https support if the url starts woth https.
+ stdenv.mkDerivation {
+   name = "fossil-archive" + (if name != null then "-${name}" else "");
+   builder = ./builder.sh;
+   buildInputs = [fossil];
+ 
+-  impureEnvVars = [
+-    "http_proxy" "https_proxy" "ftp_proxy" "all_proxy" "no_proxy"
+-  ];
++  # Envvar docs are hard to find. A link for the future:
++  # https://www.fossil-scm.org/index.html/doc/trunk/www/env-opts.md
++  impureEnvVars = [ "http_proxy" ];
+ 
+   outputHashAlgo = if md5 != null then "md5" else "sha256";
+   outputHashMode = "recursive";
