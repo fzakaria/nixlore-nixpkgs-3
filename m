@@ -1,41 +1,53 @@
 From: "Corbin" <cds@corbinsimpson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] fetchfossil: Cleanup some copy-and-paste.
-Date: Fri, 19 Aug 2016 06:12:37 +0000
-Message-ID: <17837.patch.7880bc0c2149@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] fetchfossil: Require rev.
+Date: Fri, 19 Aug 2016 06:12:38 +0000
+Message-ID: <17837.patch.2d94071cc4ad@nixpkgs.nixlore.dev>
 In-Reply-To: <17837@nixpkgs.nixlore.dev>
 References: <17837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17837/commits/7880bc0c21498e27523e42f8d3361492dd4fe165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17837/commits/2d94071cc4ad420a488833c674e9e39d8c153bf2
 X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Otherwise no bumps are done when upstream changes. Not sure how to ping the
+repository and check without just doing the clone.
 ---
- pkgs/build-support/fetchfossil/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/build-support/fetchfossil/builder.sh  | 4 ++--
+ pkgs/build-support/fetchfossil/default.nix | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
+diff --git a/pkgs/build-support/fetchfossil/builder.sh b/pkgs/build-support/fetchfossil/builder.sh
+index 89bfeb89cfc0..5f08aca424fe 100644
+--- a/pkgs/build-support/fetchfossil/builder.sh
++++ b/pkgs/build-support/fetchfossil/builder.sh
+@@ -1,5 +1,5 @@
+ source $stdenv/setup
+-header "Cloning Fossil $url into $out"
++header "Cloning Fossil $url [$rev] into $out"
+ 
+ # Fossil, bless its adorable little heart, wants to write global configuration
+ # to $HOME/.fossil. AFAICT, there is no way to disable this functionality.
+@@ -13,7 +13,7 @@ mkdir fossil-clone
+ WORKDIR=$(pwd)
+ mkdir $out
+ pushd $out
+-fossil open "$WORKDIR/fossil-clone.fossil"
++fossil open "$WORKDIR/fossil-clone.fossil" "$rev"
+ popd
+ 
+ # Just nuke the checkout file.
 diff --git a/pkgs/build-support/fetchfossil/default.nix b/pkgs/build-support/fetchfossil/default.nix
-index 8918c1991b16..54b9e78c5d64 100644
+index 54b9e78c5d64..e0bde91f1201 100644
 --- a/pkgs/build-support/fetchfossil/default.nix
 +++ b/pkgs/build-support/fetchfossil/default.nix
-@@ -2,15 +2,14 @@
+@@ -1,6 +1,6 @@
+ {stdenv, fossil}:
  
- {name ? null, url, rev ? null, md5 ? null, sha256 ? null}:
+-{name ? null, url, rev ? null, md5 ? null, sha256 ? null}:
++{name ? null, url, rev, md5 ? null, sha256 ? null}:
  
--# TODO: statically check if mercurial as the https support if the url starts woth https.
  stdenv.mkDerivation {
    name = "fossil-archive" + (if name != null then "-${name}" else "");
-   builder = ./builder.sh;
-   buildInputs = [fossil];
- 
--  impureEnvVars = [
--    "http_proxy" "https_proxy" "ftp_proxy" "all_proxy" "no_proxy"
--  ];
-+  # Envvar docs are hard to find. A link for the future:
-+  # https://www.fossil-scm.org/index.html/doc/trunk/www/env-opts.md
-+  impureEnvVars = [ "http_proxy" ];
- 
-   outputHashAlgo = if md5 != null then "md5" else "sha256";
-   outputHashMode = "recursive";
