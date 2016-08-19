@@ -1,18 +1,15 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Should be able to use libinput as alternative to evdev
-Date: Fri, 19 Aug 2016 08:13:13 +0000
-Message-ID: <17841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc8: apply patches to fix https://ghc.haskell.org/trac/ghc/ticket/12130
+Date: Fri, 19 Aug 2016 08:15:29 +0000
+Message-ID: <17730.merged.1471594529@nixpkgs.nixlore.dev>
+In-Reply-To: <17730@nixpkgs.nixlore.dev>
+References: <17730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17841
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17730
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Currently libinput is only used for touchpads, but it's capable of handling all input devices.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/17841
+Merged into master as 0c341c206ed3a25305851d683dff64823a292b1c.
