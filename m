@@ -1,15 +1,37 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] freetype: 2.6.2 -> 2.6.5
-Date: Sat, 20 Aug 2016 00:01:08 +0000
-Message-ID: <17770.c241163234@nixpkgs.nixlore.dev>
-In-Reply-To: <17770@nixpkgs.nixlore.dev>
-References: <17770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xf86videoamdgpu: init at 1.1.0
+Date: Sat, 20 Aug 2016 01:47:50 +0000
+Message-ID: <17857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17770#issuecomment-241163234
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17857
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've readded new Infinality patches at fd7659261c62efe89d1f75db6520c30e4ce35766. Combined testing with AbiWord and mousepad on a virtual machine showed no problems. I want this to get into the next Hydra building round to ease the load on it (it's _quite_ loaded, with new glibc and stuff). I'll merge those; if there's any problem found we can revert and still get less load (the next round will rebuild the world anyway).
+###### Motivation for this change
+
+xf86-video-amdgpu wasn't available, see #17682
+###### Things done
+
+Based on ati driver (buildInputs could be wrong?).  Added configureFlags to stop it installing xorg.conf in `pkg-config -sysconfdir xorg-server`.
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Tested with linux-4.7 + DRM_AMDGPU_CIK on an R9 290
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17857
+base-commit: 392fb9d092deb7a88d628cb7dfefa21a08a71daf
