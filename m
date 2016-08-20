@@ -1,33 +1,15 @@
-From: "J Phani Mahesh" <phanimahesh@gmail.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] areca: switch sf downloads to mirror://
-Date: Sat, 20 Aug 2016 14:22:03 +0000
-Message-ID: <17868.patch.f15bff8202fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Switch sourceforge links to mirror://
+Date: Sat, 20 Aug 2016 14:22:04 +0000
+Message-ID: <17868.c241202764@nixpkgs.nixlore.dev>
 In-Reply-To: <17868@nixpkgs.nixlore.dev>
 References: <17868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17868/commits/f15bff8202fcf119e4a19617841ff2f36816d5c1
-X-GitHub-Login: phanimahesh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17868#issuecomment-241202764
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows fallback to all configured mirrors for sourceforge
-to download, instead of relying on just downloads.sourceforge.net
----
- pkgs/applications/backup/areca/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/backup/areca/default.nix b/pkgs/applications/backup/areca/default.nix
-index 76913356b04f..90d38712317b 100644
---- a/pkgs/applications/backup/areca/default.nix
-+++ b/pkgs/applications/backup/areca/default.nix
-@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
-   name = "areca-7.5";
- 
-   src = fetchurl {
--    url = "http://downloads.sourceforge.net/project/areca/areca-stable/areca-7.5/areca-7.5-src.tar.gz";
-+    url = "mirror://sourceforge/project/areca/areca-stable/areca-7.5/areca-7.5-src.tar.gz";
-     sha256 = "1q4ha9s96c1syplxm04bh1v1gvjq16l4pa8w25w95d2ywwvyq1xb";
-   };
- 
+@phanimahesh, thanks for your PR! By analyzing the annotation information on this pull request, we identified @joachifm, @peti and @vrthra to be potential reviewers
