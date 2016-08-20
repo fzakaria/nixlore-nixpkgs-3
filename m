@@ -1,31 +1,15 @@
-From: "Michiel Leenaars" <ml.software@leenaa.rs>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] pythonPackages.BlinkStick: fix brokenness
-Date: Sat, 20 Aug 2016 19:38:40 +0000
-Message-ID: <17875.patch.a45f20336640@nixpkgs.nixlore.dev>
-In-Reply-To: <17875@nixpkgs.nixlore.dev>
-References: <17875@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable not being updated
+Date: Sat, 20 Aug 2016 20:22:13 +0000
+Message-ID: <17866.c241221651@nixpkgs.nixlore.dev>
+In-Reply-To: <17866@nixpkgs.nixlore.dev>
+References: <17866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17875/commits/a45f2033664010edd9f00db4296352ffd5ef0992
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17866#issuecomment-241221651
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6dac793514dc..714dbc629158 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -26255,6 +26255,8 @@ in modules // {
-     # Likely current pyusb will work but we need to patch the hard requirement then.
-     broken = true;
- 
-+    patchPhase = "substituteInPlace setup.py --replace pyusb==1.0.0b1 pyusb==1.0.0";
-+
-     propagatedBuildInputs = with self; [ pyusb ];
- 
-     meta = {
+So related to https://github.com/NixOS/nixos-org-configurations/commit/26989b60bb2b46ebd73ee3110bd54f3365a85156 then ?
