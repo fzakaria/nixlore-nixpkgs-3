@@ -1,15 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-container: fix allow alternative nixos paths
-Date: Sun, 07 Aug 2016 03:19:32 +0000
-Message-ID: <15967.c238060940@nixpkgs.nixlore.dev>
-In-Reply-To: <15967@nixpkgs.nixlore.dev>
-References: <15967@nixpkgs.nixlore.dev>
+Subject: Re: Both gccCrossStageStatic and gccCrossStageFinal don't build
+Date: Sat, 20 Aug 2016 23:42:28 +0000
+Message-ID: <16014.c241230325@nixpkgs.nixlore.dev>
+In-Reply-To: <16014@nixpkgs.nixlore.dev>
+References: <16014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15967#issuecomment-238060940
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16014#issuecomment-241230325
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-env does obey the search path when it encounters a `<search>` but by default, it loads directly from the channel and never tries to search for things
+I think cross compiling has been working for a while now (at least the bootstrap tool jobs I added at http://hydra.nixos.org/jobset/nixpkgs/cross-trunk#tabs-jobs still work).
