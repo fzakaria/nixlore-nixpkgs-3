@@ -1,23 +1,35 @@
 From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dejadup init:34.2.
-Date: Sat, 20 Aug 2016 13:16:00 +0000
-Message-ID: <17844.c241199586@nixpkgs.nixlore.dev>
-In-Reply-To: <17844@nixpkgs.nixlore.dev>
-References: <17844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vala: 0.32.0 -> 0.32.1
+Date: Sat, 20 Aug 2016 13:40:17 +0000
+Message-ID: <17865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17844#issuecomment-241199586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17865
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disregard everything I've said. It's all mostly sorted out upstream or automated with autotools.
+###### Motivation for this change
 
-~~I'm not too familiar with either myself. A while back I added the vala support to libsoup so I vicariously picked up a few tidbits of this and that... But I'm really not too sure how it all adds up.~~
+maintenance https://wiki.gnome.org/Projects/Vala/Release
 
-~~I'm currently trying to update vala to 32.1 so I'll push ~~a patch~~ the dependency with an optional argument so we'll have something more concrete to mess around with at least.~~
+Note: The latest vala (0.32) should become the current version instead of the older 0.28 since there were a lot of GNOME\GTK binding updates and general fixes related to other packages that are already part of Nix. ~~However, I'll push that in a separate PR later since hydra is pretty full right now as it is.~~ I opened an issue instead: https://github.com/NixOS/nixpkgs/issues/17869 It's a trivial file & namespace rename operation but a lot of GNOME \ GTK packages will need to be recompiled so I can't just push a PR and hope for the best ;)
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-~~(EDIT) I found -DSECRET_WITH_UNSTABLE and -DSECRET_COMPILATION in the Makefile.am of libsecret so the reference to unstable APIs might make things tricky... I'll need some time. :/~~
+---
 
-~~(EDIT) it might that you're right and that document is poorly worded and actually refers to libsecret? I'll look in other distro's libsecret to see if that change is ever used with them... Maybe I was just overthinking it all :D~~
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17865
+base-commit: ba0f9cfa490a867f675cca4515c998d242c255eb
