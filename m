@@ -1,17 +1,30 @@
-From: "cmfwyp" <cmfwyp@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Infinality: update fontconfig-ultimate, add cairo patches
-Date: Sat, 20 Aug 2016 02:29:45 +0000
-Message-ID: <17846.c241173643@nixpkgs.nixlore.dev>
-In-Reply-To: <17846@nixpkgs.nixlore.dev>
-References: <17846@nixpkgs.nixlore.dev>
+Subject: Redshift service tries to run even for DISPLAY-less users
+Date: Sat, 20 Aug 2016 03:24:40 +0000
+Message-ID: <17858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17846#issuecomment-241173643
-X-GitHub-Login: cmfwyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17858
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue was that `useEncumberedCode` was a toggle for Infinality rather than just for subpixel rendering, but that is fixed now that there are separate parameters for both, which essentially makes option 2 possible.
+The Redshift user service apparently tries to run for any logged-in
+user, regardless of whether that user has an X11 environment and a
+useful `DISPLAY` environment variable, which [it seems to depend on](https://github.com/NixOS/nixpkgs/pull/17746).
 
-My thought was that ultimately (not for 16.09), the values of the `useInfinality` and `enableInfinality` parameters for the packages that have such patches could be changed by `fonts.fontconfig.ultimate.enable`.
+I suppose this is fine if I only log in via an X11 display manager,
+but when I log in at the kernel console as a user not already logged
+in with an X environment running (e.g., to administer the system as
+the superuser, or in case X wasn't working), this becomes problematic,
+as Redshift tries to start, fails, and keeps trying, spewing error
+messages into the journal seemingly until the system is shut down.
+
+I would suggest that the Redshift service be prevented from starting
+unless and until it would have access to an X11 environment and a
+useful `DISPLAY` variable, which I haven't presently sufficient
+knowledge of systemd to effect.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/17858
