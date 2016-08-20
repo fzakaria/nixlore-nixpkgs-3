@@ -1,17 +1,36 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "phanimahesh" <phanimahesh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Infinality: update fontconfig-ultimate, add cairo patches
-Date: Sat, 20 Aug 2016 11:08:19 +0000
-Message-ID: <17846.c241193589@nixpkgs.nixlore.dev>
-In-Reply-To: <17846@nixpkgs.nixlore.dev>
-References: <17846@nixpkgs.nixlore.dev>
+Subject: multimarkdown has incomplete closure
+Date: Sat, 20 Aug 2016 11:32:43 +0000
+Message-ID: <17863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17846#issuecomment-241193589
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17863
+X-GitHub-Login: phanimahesh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, that cannot be done on NixOS easily because of one of primary properties of Nix: dependencies are strictly specified in all packages, and any change in a dependency causes rebuild of everything downstream. For this suggestion it means that if the user changes those options, it would trigger source rebuild of all GUI-related things (since they all use freetype in the end).
+## Issue description
 
-That means that we need to rely on runtime switches instead to control such behaviour, which exist both for subpixel rendering (in XML config files I think) and Infinality (via environment variables).
+mmd2pdf complains that latexmk is missing. It looks like a bad closure
+### Steps to reproduce
+
+```
+nix-env -i multimarkdown
+mmd2pdf anything.md
+```
+
+cries out
+
+```
+$HOME/.nix-profile/bin/mmd2pdf: line 54: latexmk: command not found
+It doesn't appear that latexmk is installed properly.
+Be sure you have a working LaTeX installation.
+```
+## Technical details
+- System: Ubuntu 16.04.1 LTS
+- Nix version: 1.11.2
+- Nixpkgs version: "16.09pre88706.b8e215f"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/17863
