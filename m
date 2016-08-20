@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Idea: 2016.1.2 -> 2016.2
-Date: Sat, 20 Aug 2016 10:04:19 +0000
-Message-ID: <17849.merged.1471687459@nixpkgs.nixlore.dev>
-In-Reply-To: <17849@nixpkgs.nixlore.dev>
-References: <17849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emby: 3.0.6060 -> 3.0.6070
+Date: Sat, 20 Aug 2016 10:05:17 +0000
+Message-ID: <17859.merged.1471687517@nixpkgs.nixlore.dev>
+In-Reply-To: <17859@nixpkgs.nixlore.dev>
+References: <17859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17859
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-16.03 as 5c4086259809677720d449b5718474de5610e738.
+Merged into master as 4f575ff0225e5a935c558275a3a9adfcd515cf47.
