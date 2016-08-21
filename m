@@ -1,39 +1,37 @@
 From: "Ram Kromberg" <ramkromberg@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/50] libsoup: vala -> vala_0_23
-Date: Sun, 21 Aug 2016 17:28:01 +0000
-Message-ID: <17898.patch.a206e13fe1be@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/50] libunity: vala -> vala_0_23
+Date: Sun, 21 Aug 2016 17:28:02 +0000
+Message-ID: <17898.patch.fe86c2473090@nixpkgs.nixlore.dev>
 In-Reply-To: <17898@nixpkgs.nixlore.dev>
 References: <17898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17898/commits/a206e13fe1beb13288d4eb55bbe993f6f1d4a569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17898/commits/fe86c247309058a6860d6e231224d1d33f9cabf2
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libsoup/default.nix | 4 ++--
+ pkgs/development/libraries/libunity/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
-index 785e3320cc11..05026a06c613 100644
---- a/pkgs/development/libraries/libsoup/default.nix
-+++ b/pkgs/development/libraries/libsoup/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, glib, libxml2, pkgconfig
- , gnomeSupport ? true, libgnome_keyring, sqlite, glib_networking, gobjectIntrospection
--, valaSupport ? true, vala
-+, valaSupport ? true, vala_0_23
- , libintlOrEmpty
- , intltool, python }:
- let
-@@ -25,7 +25,7 @@ stdenv.mkDerivation {
-   outputs = [ "dev" "out" ];
+diff --git a/pkgs/development/libraries/libunity/default.nix b/pkgs/development/libraries/libunity/default.nix
+index 94e19f97e80c..bcbe15afdf84 100644
+--- a/pkgs/development/libraries/libunity/default.nix
++++ b/pkgs/development/libraries/libunity/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, vala, python, intltool, pkgconfig
++{ stdenv, fetchurl, vala_0_23, python, intltool, pkgconfig
+ , glib, libgee_0_6, gtk3, dee, libdbusmenu-glib
+ }:
  
-   buildInputs = libintlOrEmpty ++ [ intltool python sqlite ]
--    ++ stdenv.lib.optionals valaSupport [ vala ];
-+    ++ stdenv.lib.optionals valaSupport [ vala_0_23 ];
-   nativeBuildInputs = [ pkgconfig ];
-   propagatedBuildInputs = [ glib libxml2 gobjectIntrospection ]
-     ++ stdenv.lib.optionals gnomeSupport [ libgnome_keyring ];
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ glib libgee_0_6 gtk3 ];
+   propagatedBuildInputs = [ dee libdbusmenu-glib ];
+-  nativeBuildInputs = [ vala python intltool pkgconfig ];
++  nativeBuildInputs = [ vala_0_23 python intltool pkgconfig ];
+ 
+   enableParallelBuilding = true;
+ 
