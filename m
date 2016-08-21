@@ -1,109 +1,53 @@
 From: "Ram Kromberg" <ramkromberg@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/50] vala: default.nix -> 0.23.nix & add vala_0_23
-Date: Sun, 21 Aug 2016 17:27:21 +0000
-Message-ID: <17898.patch.aa163eb8d8ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/50] shotwell: vala -> vala_0_28
+Date: Sun, 21 Aug 2016 17:27:22 +0000
+Message-ID: <17898.patch.2acfb62caa7f@nixpkgs.nixlore.dev>
 In-Reply-To: <17898@nixpkgs.nixlore.dev>
 References: <17898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17898/commits/aa163eb8d8ae80c8d9b46694a99ff55eaec2879c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17898/commits/2acfb62caa7fb949348cd736d46a06879b63c997
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/vala/0.23.nix    | 30 +++++++++++++++++++++
- pkgs/development/compilers/vala/default.nix | 30 ---------------------
- pkgs/top-level/all-packages.nix             |  4 ++-
- 3 files changed, 33 insertions(+), 31 deletions(-)
- create mode 100644 pkgs/development/compilers/vala/0.23.nix
- delete mode 100644 pkgs/development/compilers/vala/default.nix
+ pkgs/applications/graphics/shotwell/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                 | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/compilers/vala/0.23.nix b/pkgs/development/compilers/vala/0.23.nix
-new file mode 100644
-index 000000000000..13b9c5f39832
---- /dev/null
-+++ b/pkgs/development/compilers/vala/0.23.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchurl, pkgconfig, flex, bison, libxslt
-+, glib, libiconv, libintlOrEmpty
-+}:
-+
-+let
-+  major = "0.23";
-+  minor = "2";
-+  sha256 = "0g22ss9qbm3fqhx4fxhsyfmdc5g1hgdw4dz9d37f4489kl0qf8pl";
-+in
-+stdenv.mkDerivation rec {
-+  name = "vala-${major}.${minor}";
-+
-+  meta = {
-+    description = "Compiler for GObject type system";
-+    homepage = "http://live.gnome.org/Vala";
-+    license = stdenv.lib.licenses.lgpl21Plus;
-+    platforms = stdenv.lib.platforms.unix;
-+    maintainers = with stdenv.lib.maintainers; [ antono ];
-+  };
-+
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/vala/${major}/${name}.tar.xz";
-+    inherit sha256;
-+  };
-+
-+  nativeBuildInputs = [ pkgconfig flex bison libxslt ];
-+
-+  buildInputs = [ glib libiconv ]
-+    ++ libintlOrEmpty;
-+}
-diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-deleted file mode 100644
-index 13b9c5f39832..000000000000
---- a/pkgs/development/compilers/vala/default.nix
-+++ /dev/null
-@@ -1,30 +0,0 @@
--{ stdenv, fetchurl, pkgconfig, flex, bison, libxslt
--, glib, libiconv, libintlOrEmpty
--}:
--
--let
--  major = "0.23";
--  minor = "2";
--  sha256 = "0g22ss9qbm3fqhx4fxhsyfmdc5g1hgdw4dz9d37f4489kl0qf8pl";
--in
--stdenv.mkDerivation rec {
--  name = "vala-${major}.${minor}";
--
--  meta = {
--    description = "Compiler for GObject type system";
--    homepage = "http://live.gnome.org/Vala";
--    license = stdenv.lib.licenses.lgpl21Plus;
--    platforms = stdenv.lib.platforms.unix;
--    maintainers = with stdenv.lib.maintainers; [ antono ];
--  };
--
--  src = fetchurl {
--    url = "mirror://gnome/sources/vala/${major}/${name}.tar.xz";
--    inherit sha256;
--  };
--
--  nativeBuildInputs = [ pkgconfig flex bison libxslt ];
--
--  buildInputs = [ glib libiconv ]
--    ++ libintlOrEmpty;
--}
+diff --git a/pkgs/applications/graphics/shotwell/default.nix b/pkgs/applications/graphics/shotwell/default.nix
+index 445cc6aadf55..3f9fd132c09e 100644
+--- a/pkgs/applications/graphics/shotwell/default.nix
++++ b/pkgs/applications/graphics/shotwell/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, m4, glibc, gtk3, libexif, libgphoto2, libsoup, libxml2, vala, sqlite
++{ fetchurl, stdenv, m4, glibc, gtk3, libexif, libgphoto2, libsoup, libxml2, vala_0_28, sqlite
+ , webkitgtk, pkgconfig, gnome3, gst_all_1, which, udev, libgudev, libraw, glib, json_glib
+ , gettext, desktop_file_utils, lcms2, gdk_pixbuf, librsvg, wrapGAppsHook
+ , gnome_doc_utils, hicolor_icon_theme, itstool }:
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     patchShebangs .
+   '';
+ 
+-  buildInputs = [ m4 glibc gtk3 libexif libgphoto2 libsoup libxml2 vala sqlite webkitgtk
++  buildInputs = [ m4 glibc gtk3 libexif libgphoto2 libsoup libxml2 vala_0_28 sqlite webkitgtk
+                   pkgconfig gst_all_1.gstreamer gst_all_1.gst-plugins-base gnome3.libgee
+                   which udev libgudev gnome3.gexiv2 hicolor_icon_theme
+                   libraw json_glib gettext desktop_file_utils glib lcms2 gdk_pixbuf librsvg
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fded25cd70f1..5714a84a317c 100644
+index 5714a84a317c..69849c4030f8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5591,7 +5591,9 @@ in
+@@ -3453,9 +3453,7 @@ in
  
-   urweb = callPackage ../development/compilers/urweb { };
+   sharutils = callPackage ../tools/archivers/sharutils { };
  
--  vala = callPackage ../development/compilers/vala/default.nix { };
-+  vala = callPackage ../development/compilers/vala/0.23.nix { };
-+
-+  vala_0_23 = callPackage ../development/compilers/vala/0.23.nix { };
+-  shotwell = callPackage ../applications/graphics/shotwell {
+-    vala = vala_0_28;
+-  };
++  shotwell = callPackage ../applications/graphics/shotwell { };
  
-   vala_0_26 = callPackage ../development/compilers/vala/0.26.nix { };
+   shout = callPackage ../applications/networking/irc/shout { };
  
