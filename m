@@ -1,55 +1,38 @@
 From: "Ram Kromberg" <ramkromberg@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/50] font-manager: vala -> vala_0_32
-Date: Sun, 21 Aug 2016 17:27:26 +0000
-Message-ID: <17898.patch.98b087e413c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/50] gmpc: vala -> vala_0_23
+Date: Sun, 21 Aug 2016 17:27:27 +0000
+Message-ID: <17898.patch.87142605ab9c@nixpkgs.nixlore.dev>
 In-Reply-To: <17898@nixpkgs.nixlore.dev>
 References: <17898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17898/commits/98b087e413c82d0b6121eaa4fa4dce4957b58b18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17898/commits/87142605ab9c932595bfc7f69d081957ab138d2d
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/font-manager/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                 | 4 +---
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ pkgs/applications/audio/gmpc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/font-manager/default.nix b/pkgs/applications/misc/font-manager/default.nix
-index 4269a116085d..9dbfa9605446 100644
---- a/pkgs/applications/misc/font-manager/default.nix
-+++ b/pkgs/applications/misc/font-manager/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub, makeWrapper, automake, autoconf, libtool,
-   pkgconfig, file, intltool, libxml2, json_glib , sqlite, itstool,
--  vala, gnome3, wrapGAppsHook
-+  vala_0_32, gnome3, wrapGAppsHook
+diff --git a/pkgs/applications/audio/gmpc/default.nix b/pkgs/applications/audio/gmpc/default.nix
+index 345e98e6989a..0c7b5c2c9cae 100644
+--- a/pkgs/applications/audio/gmpc/default.nix
++++ b/pkgs/applications/audio/gmpc/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, libtool, intltool, pkgconfig, glib
+-, gtk, curl, mpd_clientlib, libsoup, gob2, vala, libunique
++, gtk, curl, mpd_clientlib, libsoup, gob2, vala_0_23, libunique
+ , libSM, libICE, sqlite, hicolor_icon_theme, wrapGAppsHook
  }:
  
- stdenv.mkDerivation rec {
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-     automake autoconf libtool
-     file
-     intltool
--    vala
-+    vala_0_32
-     gnome3.yelp_tools
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     libtool intltool pkgconfig glib gtk curl mpd_clientlib libsoup
+-    libunique libmpd gob2 vala libSM libICE sqlite hicolor_icon_theme
++    libunique libmpd gob2 vala_0_23 libSM libICE sqlite hicolor_icon_theme
      wrapGAppsHook
    ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e6d5b90872c8..ff5fb041b0c9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13038,9 +13038,7 @@ in
- 
-   focuswriter = callPackage ../applications/editors/focuswriter { };
- 
--  font-manager = callPackage ../applications/misc/font-manager {
--    vala = vala_0_32;
--  };
-+  font-manager = callPackage ../applications/misc/font-manager { };
- 
-   foo-yc20 = callPackage ../applications/audio/foo-yc20 { };
  
