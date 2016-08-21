@@ -1,15 +1,15 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vala shouldn't have a default version
-Date: Sun, 21 Aug 2016 20:17:08 +0000
-Message-ID: <17869.closed.1471810628@nixpkgs.nixlore.dev>
-In-Reply-To: <17869@nixpkgs.nixlore.dev>
-References: <17869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add cmakeBuildType and dontAddCmakeBuildType variables to be able to make Debug builds.
+Date: Sun, 21 Aug 2016 20:24:17 +0000
+Message-ID: <17828.c241279725@nixpkgs.nixlore.dev>
+In-Reply-To: <17828@nixpkgs.nixlore.dev>
+References: <17828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17869
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17828#issuecomment-241279725
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+You might be interested in https://github.com/NixOS/nixpkgs/pull/17886
