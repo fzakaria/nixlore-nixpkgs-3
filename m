@@ -1,15 +1,17 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vala shouldn't have a default version
-Date: Sun, 21 Aug 2016 17:45:22 +0000
-Message-ID: <17869.c241271088@nixpkgs.nixlore.dev>
-In-Reply-To: <17869@nixpkgs.nixlore.dev>
-References: <17869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassandra-driver: 2.6.0c2 -> 3.6.0
+Date: Sun, 21 Aug 2016 18:03:01 +0000
+Message-ID: <17873.c241271968@nixpkgs.nixlore.dev>
+In-Reply-To: <17873@nixpkgs.nixlore.dev>
+References: <17873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17869#issuecomment-241271088
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17873#issuecomment-241271968
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've PRed the deprecation of the default namespace. I kept the current versions the same so it shouldn't lead to any recompilation I hope. The idea is that next time someone touches the package, they'll be aware of the specific vala version and will try to match it to their glib of choice so the problem will sort itself out over time.
+@dezgeg Ooops, sorry this is really silly from me, I tested that it works but only checked that the modules path in python shows to the correct "version" in the nix-store.
+
+Fixed the hash ;)
