@@ -1,37 +1,40 @@
 From: "Ram Kromberg" <ramkromberg@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/50] libfm: vala -> vala_0_23
-Date: Sun, 21 Aug 2016 17:27:58 +0000
-Message-ID: <17898.patch.a94a98724800@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/50] libindicate: vala -> vala_0_23
+Date: Sun, 21 Aug 2016 17:27:59 +0000
+Message-ID: <17898.patch.83b302e134be@nixpkgs.nixlore.dev>
 In-Reply-To: <17898@nixpkgs.nixlore.dev>
 References: <17898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17898/commits/a94a98724800c926c7459a55eee8b3fc3796f11f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17898/commits/83b302e134be55a1869dab0911bd02d04c8a45ee
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libfm/default.nix | 4 ++--
+ pkgs/development/libraries/libindicate/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libfm/default.nix b/pkgs/development/libraries/libfm/default.nix
-index db17b46b0d35..f4f3c7747899 100644
---- a/pkgs/development/libraries/libfm/default.nix
-+++ b/pkgs/development/libraries/libfm/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, glib, gtk, intltool, menu-cache, pango, pkgconfig, vala
-+{ stdenv, fetchurl, glib, gtk, intltool, menu-cache, pango, pkgconfig, vala_0_23
- , extraOnly ? false }:
- let
-     inherit (stdenv.lib) optional;
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0bsh4p7h2glhxf1cc1lvbxyb4qy0y1zsnl9izf7vrldkikrgc13q";
-   };
+diff --git a/pkgs/development/libraries/libindicate/default.nix b/pkgs/development/libraries/libindicate/default.nix
+index 0cff4aa19132..514aea12c7e4 100644
+--- a/pkgs/development/libraries/libindicate/default.nix
++++ b/pkgs/development/libraries/libindicate/default.nix
+@@ -4,7 +4,7 @@
+ , pkgconfig, autoconf
+ , glib, dbus_glib, libdbusmenu-glib
+ , gtkVersion, gtk2 ? null, gtk3 ? null
+-, python, pygobject, pygtk, gobjectIntrospection, vala, gnome_doc_utils
++, python, pygobject, pygtk, gobjectIntrospection, vala_0_23, gnome_doc_utils
+ , monoSupport ? false, mono ? null, gtk-sharp ? null
+  }:
  
--  buildInputs = [ glib gtk intltool pango pkgconfig vala ]
-+  buildInputs = [ glib gtk intltool pango pkgconfig vala_0_23 ]
-                 ++ optional (!extraOnly) menu-cache;
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
  
-   configureFlags = optional extraOnly "--with-extra-only";
+   buildInputs = [
+     glib dbus_glib libdbusmenu-glib
+-    python pygobject pygtk gobjectIntrospection vala gnome_doc_utils
++    python pygobject pygtk gobjectIntrospection vala_0_23 gnome_doc_utils
+   ] ++ (if gtkVersion == "2"
+     then [ gtk2 ] ++ optionals monoSupport [ mono gtk-sharp ]
+     else [ gtk3 ]);
