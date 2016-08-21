@@ -1,38 +1,37 @@
 From: "Ram Kromberg" <ramkromberg@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/50] vte: vala -> vala_0_32
-Date: Sun, 21 Aug 2016 17:27:46 +0000
-Message-ID: <17898.patch.be40f3236f5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/50] california: vala -> vala_0_32
+Date: Sun, 21 Aug 2016 17:27:47 +0000
+Message-ID: <17898.patch.b41fda2ab0cd@nixpkgs.nixlore.dev>
 In-Reply-To: <17898@nixpkgs.nixlore.dev>
 References: <17898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17898/commits/be40f3236f5e0c17a9381ab3cc2e60b6a0e8f309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17898/commits/b41fda2ab0cdfef24947ecbf956b1777bb53c3fd
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/3.20/core/vte/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/3.20/misc/california/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.20/core/vte/default.nix b/pkgs/desktops/gnome-3/3.20/core/vte/default.nix
-index 6b7eb8040082..80699e212890 100644
---- a/pkgs/desktops/gnome-3/3.20/core/vte/default.nix
-+++ b/pkgs/desktops/gnome-3/3.20/core/vte/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, intltool, pkgconfig
--, gnome3, ncurses, gobjectIntrospection, vala, libxml2, gnutls
-+, gnome3, ncurses, gobjectIntrospection, vala_0_32, libxml2, gnutls
+diff --git a/pkgs/desktops/gnome-3/3.20/misc/california/default.nix b/pkgs/desktops/gnome-3/3.20/misc/california/default.nix
+index 4bdeeb23a91e..ca0450dc7f94 100644
+--- a/pkgs/desktops/gnome-3/3.20/misc/california/default.nix
++++ b/pkgs/desktops/gnome-3/3.20/misc/california/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, intltool, pkgconfig, gtk3, vala, makeWrapper
++{ stdenv, fetchurl, intltool, pkgconfig, gtk3, vala_0_32, makeWrapper
+ , gnome3, glib, libsoup, libgdata, sqlite, itstool, xdg_utils }:
  
- , selectTextPatch ? false
- , fetchFromGitHub, autoconf, automake, libtool, gtk_doc, gperf
-@@ -9,7 +9,7 @@ let baseAttrs = rec {
-   inherit (import ./src.nix fetchurl) name src;
+ let
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [ gobjectIntrospection intltool pkgconfig gnome3.glib
--                  gnome3.gtk3 ncurses vala libxml2 ];
-+                  gnome3.gtk3 ncurses vala_0_32 libxml2 ];
+   propagatedUserEnvPkgs = [ gnome3.gnome_themes_standard ];
  
-   propagatedBuildInputs = [ gnutls ];
+-  buildInputs = [ makeWrapper intltool pkgconfig vala glib gtk3 gnome3.libgee
++  buildInputs = [ makeWrapper intltool pkgconfig vala_0_32 glib gtk3 gnome3.libgee
+     libsoup libgdata gnome3.gnome_online_accounts gnome3.evolution_data_server
+     sqlite itstool xdg_utils gnome3.gsettings_desktop_schemas ];
  
