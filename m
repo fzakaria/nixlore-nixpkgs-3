@@ -1,29 +1,33 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "abuibrahim" <abuibrahim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please add xf86-video-amdgpu
-Date: Sun, 21 Aug 2016 16:17:34 +0000
-Message-ID: <17682.c241266601@nixpkgs.nixlore.dev>
-In-Reply-To: <17682@nixpkgs.nixlore.dev>
-References: <17682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mattermost: cosmetic: remove stray character
+Date: Sun, 21 Aug 2016 17:15:28 +0000
+Message-ID: <17897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17682#issuecomment-241266601
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17897
+X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've looked through kernel source. This switch enables things like this in various files:
+###### Motivation for this change
 
-```
-                case CHIP_BONAIRE:
-                case CHIP_HAWAII:
-                        amd_pp->ip_funcs = &ci_dpm_ip_funcs;
-                        break;
-                case CHIP_KABINI:
-                case CHIP_MULLINS:
-                case CHIP_KAVERI:
-                        amd_pp->ip_funcs = &kv_dpm_ip_funcs;
-                        break;
-```
+Cosmetic
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-That is, it adds new cases to switches with chip names and new entries for PCI id tables -- things like that. I haven't seen any other usage of this switch so I believe it's safe for existing hardware.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17897
+base-commit: cccdbf0bfd394817c47284fe33c4dd9e5752d285
