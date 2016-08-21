@@ -1,33 +1,15 @@
-From: "abuibrahim" <abuibrahim@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mattermost: cosmetic: remove stray character
-Date: Sun, 21 Aug 2016 17:15:28 +0000
-Message-ID: <17897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: cosmetic: remove stray character
+Date: Sun, 21 Aug 2016 17:15:29 +0000
+Message-ID: <17897.c241269599@nixpkgs.nixlore.dev>
+In-Reply-To: <17897@nixpkgs.nixlore.dev>
+References: <17897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17897
-X-GitHub-Login: abuibrahim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17897#issuecomment-241269599
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Cosmetic
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17897
-base-commit: cccdbf0bfd394817c47284fe33c4dd9e5752d285
+@abuibrahim, thanks for your PR! By analyzing the annotation information on this pull request, we identified @fpletz to be a potential reviewer
