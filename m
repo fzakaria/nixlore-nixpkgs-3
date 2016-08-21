@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.yesod-auth-oauth2: fix build inputs for ghc7.10.x
-Date: Sun, 21 Aug 2016 09:11:17 +0000
-Message-ID: <17851.merged.1471770677@nixpkgs.nixlore.dev>
-In-Reply-To: <17851@nixpkgs.nixlore.dev>
-References: <17851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idris: fix build not finding dynamic library
+Date: Sun, 21 Aug 2016 09:30:19 +0000
+Message-ID: <17880.merged.1471771819@nixpkgs.nixlore.dev>
+In-Reply-To: <17880@nixpkgs.nixlore.dev>
+References: <17880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17851
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17880
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 359ab67aeed6d3c92159ec0a5e08e68f778defbb.
+Merged into master as 6522715429adae6966b7ca83fdf0e6dfe83367b6.
