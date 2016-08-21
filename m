@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please add xf86-video-amdgpu
-Date: Sun, 21 Aug 2016 15:54:27 +0000
-Message-ID: <17682.c241265362@nixpkgs.nixlore.dev>
-In-Reply-To: <17682@nixpkgs.nixlore.dev>
-References: <17682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassandra-driver: 2.6.0c2 -> 3.6.0
+Date: Sun, 21 Aug 2016 15:55:50 +0000
+Message-ID: <17873.c241265426@nixpkgs.nixlore.dev>
+In-Reply-To: <17873@nixpkgs.nixlore.dev>
+References: <17873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17682#issuecomment-241265362
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17873#issuecomment-241265426
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The official description doesn't enlighten me at all about what it could actually mean: https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/amd/amdgpu/Kconfig
+You didn't touch the hash of the file, so it's actually still building the old version.
