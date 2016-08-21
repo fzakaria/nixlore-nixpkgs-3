@@ -1,37 +1,37 @@
 From: "Ram Kromberg" <ramkromberg@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/50] zeitgeist: vala -> vala_0_23
-Date: Sun, 21 Aug 2016 17:28:04 +0000
-Message-ID: <17898.patch.1457159889b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/50] seafile-shared: vala -> vala_0_23
+Date: Sun, 21 Aug 2016 17:28:05 +0000
+Message-ID: <17898.patch.5b047ac9b5dd@nixpkgs.nixlore.dev>
 In-Reply-To: <17898@nixpkgs.nixlore.dev>
 References: <17898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17898/commits/1457159889b55ba7bd23a55be29ac7421fbf38b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17898/commits/5b047ac9b5dd49219d9cba295df8c62c7d022094
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/zeitgeist/default.nix | 4 ++--
+ pkgs/misc/seafile-shared/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/zeitgeist/default.nix b/pkgs/development/libraries/zeitgeist/default.nix
-index ced0844f3e18..879e1ccaec3f 100644
---- a/pkgs/development/libraries/zeitgeist/default.nix
-+++ b/pkgs/development/libraries/zeitgeist/default.nix
+diff --git a/pkgs/misc/seafile-shared/default.nix b/pkgs/misc/seafile-shared/default.nix
+index 16464ab27e3e..4404d5d6fec7 100644
+--- a/pkgs/misc/seafile-shared/default.nix
++++ b/pkgs/misc/seafile-shared/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, glib, sqlite, gnome3, vala
-+{ stdenv, fetchurl, pkgconfig, glib, sqlite, gnome3, vala_0_23
- , intltool, libtool, python, dbus_libs, telepathy_glib
- , gtk3, json_glib, librdf_raptor2, pythonPackages, dbus_glib }:
+-{stdenv, fetchurl, which, automake, autoconf, pkgconfig, curl, libtool, vala, python, intltool, fuse, ccnet}:
++{stdenv, fetchurl, which, automake, autoconf, pkgconfig, curl, libtool, vala_0_23, python, intltool, fuse, ccnet}:
  
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-   configureFlags = [ "--with-session-bus-services-dir=$(out)/share/dbus-1/services" ];
+ stdenv.mkDerivation rec
+ {
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec
+     sha256 = "ec166c86a41e7ab3b1ae97a56326ab4a2b1ec38686486b956c3d153b8023c670";
+   };
  
-   buildInputs = [ pkgconfig glib sqlite gnome3.gnome_common intltool
--                  libtool python dbus_libs telepathy_glib vala dbus_glib
-+                  libtool python dbus_libs telepathy_glib vala_0_23 dbus_glib
-                   gtk3 json_glib librdf_raptor2 pythonPackages.rdflib ];
+-  buildInputs = [ which automake autoconf pkgconfig libtool vala python intltool fuse ];
++  buildInputs = [ which automake autoconf pkgconfig libtool vala_0_23 python intltool fuse ];
+   propagatedBuildInputs = [ ccnet curl ];
  
-   prePatch = "patchShebangs .";
+   preConfigure = ''
