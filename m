@@ -1,33 +1,30 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] urxvt-theme-switch: Add description and homepage
-Date: Sun, 21 Aug 2016 18:03:49 +0000
-Message-ID: <17899.patch.7e797d072b56@nixpkgs.nixlore.dev>
-In-Reply-To: <17899@nixpkgs.nixlore.dev>
-References: <17899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lizardfs: fix build
+Date: Sun, 21 Aug 2016 18:07:46 +0000
+Message-ID: <17900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17899/commits/7e797d072b560289a60574481ed94cc6c7fd8659
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17900
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/rxvt_unicode-plugins/urxvt-theme-switch/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/applications/misc/rxvt_unicode-plugins/urxvt-theme-switch/default.nix b/pkgs/applications/misc/rxvt_unicode-plugins/urxvt-theme-switch/default.nix
-index 17c41f233ecc..8b9ffb2c8c8a 100644
---- a/pkgs/applications/misc/rxvt_unicode-plugins/urxvt-theme-switch/default.nix
-+++ b/pkgs/applications/misc/rxvt_unicode-plugins/urxvt-theme-switch/default.nix
-@@ -19,8 +19,8 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    description = "";
--    homepage = "";
-+    description = "urxvt plugin that allows to switch color themes during runtime";
-+    homepage = "https://github.com/felixr/urxvt-theme-switch";
-     license = "CCBYNC";
-     maintainers = with maintainers; [ garbas ];
-     platforms = with platforms; unix;
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17900
+base-commit: 159412db2e74c5687a0d23c4e926bddf5fbfe48c
