@@ -1,38 +1,38 @@
 From: "Ram Kromberg" <ramkromberg@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/50] gmpc: vala -> vala_0_23
-Date: Sun, 21 Aug 2016 17:27:27 +0000
-Message-ID: <17898.patch.87142605ab9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/50] giv: vala -> vala_0_23
+Date: Sun, 21 Aug 2016 17:27:28 +0000
+Message-ID: <17898.patch.22492ffa3e9a@nixpkgs.nixlore.dev>
 In-Reply-To: <17898@nixpkgs.nixlore.dev>
 References: <17898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17898/commits/87142605ab9c932595bfc7f69d081957ab138d2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17898/commits/22492ffa3e9aa2caaf354a4035f7850fe7ae807d
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/gmpc/default.nix | 4 ++--
+ pkgs/applications/graphics/giv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/gmpc/default.nix b/pkgs/applications/audio/gmpc/default.nix
-index 345e98e6989a..0c7b5c2c9cae 100644
---- a/pkgs/applications/audio/gmpc/default.nix
-+++ b/pkgs/applications/audio/gmpc/default.nix
+diff --git a/pkgs/applications/graphics/giv/default.nix b/pkgs/applications/graphics/giv/default.nix
+index f9ea3173b430..1b5ee01d4c06 100644
+--- a/pkgs/applications/graphics/giv/default.nix
++++ b/pkgs/applications/graphics/giv/default.nix
 @@ -1,5 +1,5 @@
- { stdenv, fetchurl, libtool, intltool, pkgconfig, glib
--, gtk, curl, mpd_clientlib, libsoup, gob2, vala, libunique
-+, gtk, curl, mpd_clientlib, libsoup, gob2, vala_0_23, libunique
- , libSM, libICE, sqlite, hicolor_icon_theme, wrapGAppsHook
- }:
+ { stdenv, fetchFromGitHub, gdk_pixbuf, scons, pkgconfig, gtk, glib,
+-  pcre, cfitsio, perl, gob2, vala, libtiff, json_glib }:
++  pcre, cfitsio, perl, gob2, vala_0_23, libtiff, json_glib }:
  
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+   name = "giv-20150811-git";
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [
-     libtool intltool pkgconfig glib gtk curl mpd_clientlib libsoup
--    libunique libmpd gob2 vala libSM libICE sqlite hicolor_icon_theme
-+    libunique libmpd gob2 vala_0_23 libSM libICE sqlite hicolor_icon_theme
-     wrapGAppsHook
-   ];
+   installPhase = "scons install";
  
+-  buildInputs = [ gdk_pixbuf pkgconfig gtk glib scons pcre cfitsio perl gob2 vala libtiff
++  buildInputs = [ gdk_pixbuf pkgconfig gtk glib scons pcre cfitsio perl gob2 vala_0_23 libtiff
+     json_glib ];
+ 
+   meta = {
