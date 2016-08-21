@@ -1,15 +1,15 @@
-From: "abuibrahim" <abuibrahim@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mattermost: cosmetic: remove stray character
-Date: Sun, 21 Aug 2016 17:15:53 +0000
-Message-ID: <17897.c241269621@nixpkgs.nixlore.dev>
+Date: Sun, 21 Aug 2016 17:20:04 +0000
+Message-ID: <17897.c241269828@nixpkgs.nixlore.dev>
 In-Reply-To: <17897@nixpkgs.nixlore.dev>
 References: <17897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17897#issuecomment-241269621
-X-GitHub-Login: abuibrahim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17897#issuecomment-241269828
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @fpletz
+Thanks a lot for noticing this! ;)
