@@ -1,37 +1,37 @@
 From: "Ram Kromberg" <ramkromberg@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/50] gnome-terminal: vala -> vala_0_32
-Date: Sun, 21 Aug 2016 17:27:42 +0000
-Message-ID: <17898.patch.ff371cdf2a19@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/50] libgee: vala -> vala_0_32
+Date: Sun, 21 Aug 2016 17:27:43 +0000
+Message-ID: <17898.patch.60ed22ea80de@nixpkgs.nixlore.dev>
 In-Reply-To: <17898@nixpkgs.nixlore.dev>
 References: <17898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17898/commits/ff371cdf2a191181276dc649c41fa5a77abc931e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17898/commits/60ed22ea80de455997816ce8b9e7eb376fee1795
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/3.20/core/gnome-terminal/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/3.20/core/libgee/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.20/core/gnome-terminal/default.nix b/pkgs/desktops/gnome-3/3.20/core/gnome-terminal/default.nix
-index c523d732e03a..beb019947ce2 100644
---- a/pkgs/desktops/gnome-3/3.20/core/gnome-terminal/default.nix
-+++ b/pkgs/desktops/gnome-3/3.20/core/gnome-terminal/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, pkgconfig, cairo, libxml2, gnome3, pango
--, gnome_doc_utils, intltool, libX11, which, libuuid, vala
-+, gnome_doc_utils, intltool, libX11, which, libuuid, vala_0_32
- , desktop_file_utils, itstool, wrapGAppsHook, appdata-tools }:
+diff --git a/pkgs/desktops/gnome-3/3.20/core/libgee/default.nix b/pkgs/desktops/gnome-3/3.20/core/libgee/default.nix
+index 4ff132950319..0eaa7132e684 100644
+--- a/pkgs/desktops/gnome-3/3.20/core/libgee/default.nix
++++ b/pkgs/desktops/gnome-3/3.20/core/libgee/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, autoconf, vala, pkgconfig, glib, gobjectIntrospection, gnome3 }:
++{ stdenv, fetchurl, autoconf, vala_0_32, pkgconfig, glib, gobjectIntrospection, gnome3 }:
+ let
+   ver_maj = "0.16";
+   ver_min = "1";
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   inherit (import ./src.nix fetchurl) name src;
+   patches = [ ./fix_introspection_paths.patch ];
  
-   buildInputs = [ gnome3.gtk gnome3.gsettings_desktop_schemas gnome3.vte appdata-tools
--                  gnome3.dconf itstool gnome3.nautilus vala ];
-+                  gnome3.dconf itstool gnome3.nautilus vala_0_32 ];
+-  buildInputs = [ autoconf vala pkgconfig glib gobjectIntrospection ];
++  buildInputs = [ autoconf vala_0_32 pkgconfig glib gobjectIntrospection ];
  
-   nativeBuildInputs = [ pkgconfig intltool gnome_doc_utils which libuuid libxml2
-                         desktop_file_utils wrapGAppsHook ];
+   meta = with stdenv.lib; {
+     description = "Utility library providing GObject-based interfaces and classes for commonly used data structures";
