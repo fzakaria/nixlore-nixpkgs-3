@@ -1,35 +1,32 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "Brian McKenna" <brian@brianmckenna.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] idris: fix build not finding dynamic library
-Date: Sun, 21 Aug 2016 03:35:15 +0000
-Message-ID: <17880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] idris: fix build not finding dynamic library
+Date: Sun, 21 Aug 2016 03:35:16 +0000
+Message-ID: <17880.patch.04a022be6d9d@nixpkgs.nixlore.dev>
+In-Reply-To: <17880@nixpkgs.nixlore.dev>
+References: <17880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17880/commits/04a022be6d9db1942f9fa4a6d5f151613b68a0a4
 X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Idris doesn't build on master:
-
-https://twitter.com/podmostom/status/767116096390434816
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17880
-base-commit: a28ca06298056e57020ebb768b6ec567990a56aa
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 12bfbd475f0d..7cba0d1599fd 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -839,6 +839,9 @@ self: super: {
+   # https://github.com/guillaume-nargeot/hpc-coveralls/issues/52
+   hpc-coveralls = disableSharedExecutables super.hpc-coveralls;
+ 
++  # Can't find libHSidris-*.so during build.
++  idris = disableSharedExecutables super.idris;
++
+   # https://github.com/fpco/stackage/issues/838
+   cryptonite = dontCheck super.cryptonite;
+ 
