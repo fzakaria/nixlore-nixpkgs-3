@@ -1,33 +1,40 @@
-From: "garrison" <garrison@users.noreply.github.com>
+From: "Jim Garrison" <jim@garrison.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vmtouch: 1.0.2 -> 1.1.0
-Date: Sun, 21 Aug 2016 06:26:21 +0000
-Message-ID: <17884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vmtouch: 1.0.2 -> 1.1.0
+Date: Sun, 21 Aug 2016 06:26:22 +0000
+Message-ID: <17884.patch.8cacdaec4b01@nixpkgs.nixlore.dev>
+In-Reply-To: <17884@nixpkgs.nixlore.dev>
+References: <17884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17884/commits/8cacdaec4b01dc89c310ac3c0ca95b912273d78b
 X-GitHub-Login: garrison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream release
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/vmtouch/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17884
-base-commit: a28ca06298056e57020ebb768b6ec567990a56aa
+diff --git a/pkgs/tools/misc/vmtouch/default.nix b/pkgs/tools/misc/vmtouch/default.nix
+index 34328b339fc7..ec2f9c63547c 100644
+--- a/pkgs/tools/misc/vmtouch/default.nix
++++ b/pkgs/tools/misc/vmtouch/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vmtouch";
+-  version = "1.0.2";
++  version = "1.1.0";
+   name = "${pname}-git-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "hoytech";
+     repo = "vmtouch";
+-    rev = "vmtouch-${version}";
+-    sha256 = "0m4s1am1r3qp8si3rnc8j2qc7sbf1k3gxvxr6fnpbf8fcfhh6cay";
++    rev = "v${version}";
++    sha256 = "1cr8bw3favdvc3kc05n1r7f5fibqqv54bn3z2jwj70br8s5g0qx0";
+   };
+ 
+   buildInputs = [perl];
