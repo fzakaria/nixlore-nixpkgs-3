@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Higan: 100 -> 101
-Date: Sun, 21 Aug 2016 21:50:32 +0000
-Message-ID: <17903.c241284437@nixpkgs.nixlore.dev>
-In-Reply-To: <17903@nixpkgs.nixlore.dev>
-References: <17903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transcribe: init at 8.40
+Date: Sun, 21 Aug 2016 22:02:35 +0000
+Message-ID: <17758.c241285111@nixpkgs.nixlore.dev>
+In-Reply-To: <17758@nixpkgs.nixlore.dev>
+References: <17758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17903#issuecomment-241284437
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17758#issuecomment-241285111
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres, thanks for your PR! By analyzing the annotation information on this pull request, we identified @wkennington and @vcunat to be potential reviewers
+What's wrong with 8.62 (https://www.seventhstring.com/xscribe/history862.html)?
+
+Never mind. I didn't notice it's a binary. I'm too afraid to ask... :D
