@@ -1,34 +1,15 @@
-From: "brainrake" <brainrake@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] terraform: 0.7.0 -> 0.7.1
-Date: Mon, 22 Aug 2016 14:12:51 +0000
-Message-ID: <17913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform: 0.7.0 -> 0.7.1
+Date: Mon, 22 Aug 2016 14:12:52 +0000
+Message-ID: <17913.c241425393@nixpkgs.nixlore.dev>
+In-Reply-To: <17913@nixpkgs.nixlore.dev>
+References: <17913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17913
-X-GitHub-Login: brainrake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17913#issuecomment-241425393
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-updated package
-added meta (description, homepage, license)
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17913
-base-commit: afdce0e3fa5b3faba9bb18f34ef2c28141a68b6f
+@brainrape, thanks for your PR! By analyzing the annotation information on this pull request, we identified @zimbatm, @kamilchm and @siddharthist to be potential reviewers
