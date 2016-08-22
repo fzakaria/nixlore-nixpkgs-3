@@ -1,21 +1,37 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transcribe: init at 8.40
-Date: Mon, 22 Aug 2016 08:59:07 +0000
-Message-ID: <17758.c241352928@nixpkgs.nixlore.dev>
-In-Reply-To: <17758@nixpkgs.nixlore.dev>
-References: <17758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] neovim: 0.1.4 -> 0.1.5 (and related dependencies)
+Date: Mon, 22 Aug 2016 10:18:48 +0000
+Message-ID: <17906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17758#issuecomment-241352928
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17906
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RamKromberg, he switched to GTK3 and… the interface is messy, to the point of being unusable. =) At least on my (default?) Adwaita theme.
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Also, he switched to GStreamer-1.0, and, after adding all the needed deps, there’s still no audio device available in the app…
+---
+- neovimLibvterm: a9c7c6f -> 487f21db
+- libmpack: 071d944c -> 80bd55e
 
-I can add a `withGtk3` option that will be switched off by default.
+---
 
-Good idea?
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/17906)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17906
+base-commit: b8b668fc031a855518d141b4f528e2d7836dc577
