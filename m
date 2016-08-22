@@ -1,34 +1,56 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "Ambroz Bizjak" <ambrop7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdevplatform: Fix build.
-Date: Mon, 22 Aug 2016 18:39:22 +0000
-Message-ID: <17921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdevplatform: Fix build.
+Date: Mon, 22 Aug 2016 18:39:23 +0000
+Message-ID: <17921.patch.a581f4ca56ca@nixpkgs.nixlore.dev>
+In-Reply-To: <17921@nixpkgs.nixlore.dev>
+References: <17921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17921/commits/a581f4ca56cac8fd73e483ba9f5f876f9da8f8d1
 X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
 Build log: https://hydra.nixos.org/build/38445107/nixlog/1
 Upstream report and patch: https://phabricator.kde.org/D1160
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/17921
-base-commit: d559c07bbe1aa0be1662cdb5d697dcbac0f34b0a
+ pkgs/development/libraries/kdevplatform/default.nix  |  5 ++++-
+ .../libraries/kdevplatform/dependency.patch          | 12 ++++++++++++
+ 2 files changed, 16 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/kdevplatform/dependency.patch
+
+diff --git a/pkgs/development/libraries/kdevplatform/default.nix b/pkgs/development/libraries/kdevplatform/default.nix
+index d2b9581462b2..549be9a71f50 100644
+--- a/pkgs/development/libraries/kdevplatform/default.nix
++++ b/pkgs/development/libraries/kdevplatform/default.nix
+@@ -9,7 +9,10 @@ stdenv.mkDerivation rec {
+     sha256 = "195134bde11672de38838f4b341ed28c58042374ca12beedacca9d30e6ab4a2b";
+   };
+ 
+-  patches = [ ./gettext.patch ];
++  patches = [
++    ./gettext.patch     # build error caused by CMake update
++    ./dependency.patch  # build error: https://phabricator.kde.org/D1160
++  ];
+ 
+   propagatedBuildInputs = [ kdelibs qt4 phonon ];
+   buildInputs = [ apr aprutil subversion boost qjson grantlee ];
+diff --git a/pkgs/development/libraries/kdevplatform/dependency.patch b/pkgs/development/libraries/kdevplatform/dependency.patch
+new file mode 100644
+index 000000000000..3205b4cab675
+--- /dev/null
++++ b/pkgs/development/libraries/kdevplatform/dependency.patch
+@@ -0,0 +1,12 @@
++diff --git a/plugins/filetemplates/CMakeLists.txt b/plugins/filetemplates/CMakeLists.txt
++--- a/plugins/filetemplates/CMakeLists.txt
+++++ b/plugins/filetemplates/CMakeLists.txt
++@@ -81,6 +81,7 @@
++ )
++ 
++ kde4_add_executable(testfiletemplates ${test_srcs})
+++add_dependencies(testfiletemplates kdevfiletemplates)
++ 
++ target_link_libraries(testfiletemplates
++     ${KDE4_KDECORE_LIBS}
++
