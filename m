@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ferm
-Date: Mon, 22 Aug 2016 11:43:21 +0000
-Message-ID: <17908.c241388604@nixpkgs.nixlore.dev>
-In-Reply-To: <17908@nixpkgs.nixlore.dev>
-References: <17908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffutils: 3.3 -> 3.5
+Date: Mon, 22 Aug 2016 11:57:20 +0000
+Message-ID: <17905.merged.1471867040@nixpkgs.nixlore.dev>
+In-Reply-To: <17905@nixpkgs.nixlore.dev>
+References: <17905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17908#issuecomment-241388604
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17905
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bad timing. Seems there a currently network problems with the author page
+Merged into staging as 88949e6d134c023f545e7f3324a70aa5327e68de.
