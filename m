@@ -1,70 +1,52 @@
-From: "William Casarin" <bill@casarin.me>
+From: "ben0x539" <ben0x539@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bookerly: Amazon Kindle font, init at 4.21.0.65
-Date: Mon, 22 Aug 2016 22:04:29 +0000
-Message-ID: <17925.patch.59d1c52f6854@nixpkgs.nixlore.dev>
-In-Reply-To: <17925@nixpkgs.nixlore.dev>
-References: <17925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] evolution: improve out-of-gnome use
+Date: Mon, 22 Aug 2016 22:11:31 +0000
+Message-ID: <17926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17925/commits/59d1c52f6854b7b00403c503b24b0ff0cff21a5b
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17926
+X-GitHub-Login: ben0x539
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/bookerly/default.nix | 31 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/data/fonts/bookerly/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/bookerly/default.nix b/pkgs/data/fonts/bookerly/default.nix
-new file mode 100644
-index 000000000000..acd7935f9ab7
---- /dev/null
-+++ b/pkgs/data/fonts/bookerly/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, fetchurl, unzip }:
-+
-+let apk = fetchurl {
-+            url = "http://www.apkmirror.com/wp-content/themes/APKMirror/download.php?id=60658";
-+            sha256 = "462e9da7d6eb7cf67aa8abb6f66b522104fa1d7465a10f338ca488a187387490";
-+          };
-+in stdenv.mkDerivation rec {
-+  name = "bookerly-${version}";
-+  version = "4.21.0.65";
-+
-+  buildInputs = [ unzip ];
-+
-+  phases = [ "unpackPhase" "installPhase" ];
-+
-+  unpackPhase = ''
-+    unzip ${apk}
-+    sourceRoot=.
-+  '';
-+
-+  installPhase = ''
-+    install -Dm644 -t $out/share/fonts/truetype assets/Bookerly*.ttf
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://play.google.com/store/apps/details?id=com.amazon.kindle";
-+    description = "Amazon Kindle fonts";
-+    maintainers = with maintainers; [ jb55 ];
-+    license = licenses.unfree;
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f34f4ae40cd4..2ba6c1412d26 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11898,6 +11898,8 @@ in
- 
-   bgnet = callPackage ../data/documentation/bgnet { };
- 
-+  bookerly = callPackage ../data/fonts/bookerly { };
-+
-   cacert = callPackage ../data/misc/cacert { };
- 
-   caladea = callPackage ../data/fonts/caladea {};
+Evolution didn't work.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Add `evolution_data_server` to `propagatedUserEnvPkgs`. Evolution needs
+`${gnome3.evolution_data_server}/libexec/evolution-source-registry` to
+be running to be able to find or create any account settings at all, and
+it apparently doesn't know to start it if it's not in the user env.
+
+Add `libgnome_keyring` and `dconf` to `buildInputs`, add
+`glib_networking` and `dconf` to `GIO_EXTRA_MODULES` in the wrapper
+script. `libgnome_keyring` appears to be necessary for evolution to
+remember a password even for a single session, even if it doesn't get
+added to the keyring permanently. `dconf` is necessary to persist
+preferences. `glib_networking` is necessary to connect to mail servers.
+
+Also fix wrapping `libexec` binaries, even though I'm not sure that
+improves anything.
+
+---
+
+Closes #12756.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17926
+base-commit: 3f70fcd4c1512345a5a8a5e41da8a83839a1b16e
