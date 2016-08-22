@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 32 bits builds?
-Date: Sat, 20 Aug 2016 17:38:46 +0000
-Message-ID: <16829.closed.1471714726@nixpkgs.nixlore.dev>
-In-Reply-To: <16829@nixpkgs.nixlore.dev>
-References: <16829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fontconfig: fix etc priority
+Date: Mon, 22 Aug 2016 00:19:23 +0000
+Message-ID: <16730.closed.1471825163@nixpkgs.nixlore.dev>
+In-Reply-To: <16730@nixpkgs.nixlore.dev>
+References: <16730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16829
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16730
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
