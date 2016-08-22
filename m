@@ -1,59 +1,27 @@
-From: "michaelmesser" <michaelmesser@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flow crashes on OS X
-Date: Sun, 21 Aug 2016 15:54:27 +0000
-Message-ID: <16060.c241265364@nixpkgs.nixlore.dev>
-In-Reply-To: <16060@nixpkgs.nixlore.dev>
-References: <16060@nixpkgs.nixlore.dev>
+Subject: Re: Eclipse with Marketplace does not work (glib gschemas error)
+Date: Mon, 22 Aug 2016 22:32:33 +0000
+Message-ID: <16521.c241571774@nixpkgs.nixlore.dev>
+In-Reply-To: <16521@nixpkgs.nixlore.dev>
+References: <16521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16060#issuecomment-241265364
-X-GitHub-Login: michaelmesser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16521#issuecomment-241571774
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me flow does not even install
+I get the same error with eclipse-sdk-46. Eclipse crashes as soon as it opens an auto-complete popup, and displays the above error message.
 
+I have installed plugins, but no idea if it is related.
+
+It looks like eclipse searches for gschemas.compiled but does not find it.
 ```
-$ nix-env -i flow
-installing ‘flow-0.30.0’
-these derivations will be built:
-  /nix/store/6343mn7zwh2q7w7jh194m7z75mzwdg6x-flow-0.30.0.drv
-building path(s) ‘/nix/store/3rkli0wnpgar9azmcck4bs4zspvbszh5-flow-0.30.0’
-unpacking sources
-unpacking source archive /nix/store/9djka96b7hxwhbyvw7bdj0q78nv2b9xx-flow-v0.30.0-src
-source root is flow-v0.30.0-src
-patching sources
-configuring
-no configure script, doing nothing
-building
-make flags: SHELL=/nix/store/716mpwxqg1n49h34ayc8axx591sw88cm-bash-4.3-p42/bin/bash
-mkdir -p bin
-tar czf bin/flowlib.tar.gz -C lib .
-rm -f _build/src/flow.d.byte _build/src/flow.native
-rm -f _obuild/flow/flow.byte _obuild/flow/flow.asm
-mkdir -p _build/hack/fsevents/
-cp hack/fsevents/fsevents_stubs.c _build/hack/fsevents/fsevents_stubs.c
-mkdir -p _build/hack/third-party/inotify/
-cp hack/third-party/inotify/inotify_compat.h _build/hack/third-party/inotify/inotify_compat.h
-mkdir -p _build/hack/third-party/libancillary/
-cp hack/third-party/libancillary/ancillary.h _build/hack/third-party/libancillary/ancillary.h
-cd _build/hack/fsevents/ && ocamlopt   -c fsevents_stubs.c
-In file included from fsevents_stubs.c:37:
-In file included from /nix/store/1svb87d4r83njgipcclb0cpaj85gazl9-apple-framework-CoreServices/Library/Frameworks/CoreServices.framework/Headers/CoreServices.h:39:
-In file included from /nix/store/1svb87d4r83njgipcclb0cpaj85gazl9-apple-framework-CoreServices/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Headers/LaunchServices.h:19:
-In file included from /nix/store/1svb87d4r83njgipcclb0cpaj85gazl9-apple-framework-CoreServices/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Headers/IconsCore.h:23:
-In file included from /nix/store/1svb87d4r83njgipcclb0cpaj85gazl9-apple-framework-CoreServices/Library/Frameworks/CoreServices.framework/Frameworks/OSServices.framework/Headers/OSServices.h:27:
-In file included from /nix/store/1svb87d4r83njgipcclb0cpaj85gazl9-apple-framework-CoreServices/Library/Frameworks/CoreServices.framework/Frameworks/OSServices.framework/Headers/CSIdentity.h:43:
-In file included from /nix/store/dcq5bmn754fv8c34l2vznfznh91xm0k3-apple-framework-Security/Library/Frameworks/Security.framework/Headers/Security.h:25:
-/nix/store/dcq5bmn754fv8c34l2vznfznh91xm0k3-apple-framework-Security/Library/Frameworks/Security.framework/Headers/cssmconfig.h:51:18: error: typedef redefinition with different types ('uint64_t' (aka 'unsigned long long') vs 'unsigned long')
-typedef uint64_t uint64;
-                 ^
-/nix/store/3ipfgq2y5q8zfid19lbbn60hh24xqj40-ocaml-4.01.0/lib/ocaml/caml/config.h:128:26: note: previous definition is here
-typedef ARCH_UINT64_TYPE uint64;
-                         ^
-1 error generated.
-make: *** [Makefile:170: _build/hack/fsevents/fsevents_stubs.o] Error 2
-builder for ‘/nix/store/6343mn7zwh2q7w7jh194m7z75mzwdg6x-flow-0.30.0.drv’ failed with exit code 2
-error: build of ‘/nix/store/6343mn7zwh2q7w7jh194m7z75mzwdg6x-flow-0.30.0.drv’ failed
+$ strace -ff -e trace=file $(nix-build "<nixpkgs>" -A eclipses.eclipse-sdk-46)/bin/eclipse |& grep -i schemas 
+[pid 20157] open("/run/current-system/sw/share/glib-2.0/schemas/gschemas.compiled", O_RDONLY) = -1 ENOENT (No such file or directory)
+[pid 20157] open("/nix/var/nix/profiles/default/share/glib-2.0/schemas/gschemas.compiled", O_RDONLY) = -1 ENOENT (No such file or directory)
+[pid 20157] open("/home/layus/.nix-profile/share/glib-2.0/schemas/gschemas.compiled", O_RDONLY) = -1 ENOENT (No such file or directory)
 ```
+/cc @rycee, as you made significant changes to eclipse and may know more than we do.
+/cc @lethalman, @domenkozar, @vcunat, maybe related to #1455 and gschemas insanity
