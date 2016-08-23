@@ -1,37 +1,38 @@
-From: "Stefan Junker" <mail@stefanjunker.de>
+From: "sheenobu" <sheenobu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimtex: 2016-07-26 -> 2016-08-19
-Date: Tue, 23 Aug 2016 19:34:06 +0000
-Message-ID: <17945.patch.b10343196eb2@nixpkgs.nixlore.dev>
-In-Reply-To: <17945@nixpkgs.nixlore.dev>
-References: <17945@nixpkgs.nixlore.dev>
+Subject: cant start docker 1.10 with ipv6 disabled via ipv6.disable=1 and an existing bridge with an IP
+Date: Tue, 23 Aug 2016 19:42:02 +0000
+Message-ID: <17946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17945/commits/b10343196eb2e2a6441ec14c301bc219ecf7723b
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17946
+X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index bdeda5b776ef..6a49103a2f7a 100644
---- a/pkgs/misc/vim-plugins/default.nix
-+++ b/pkgs/misc/vim-plugins/default.nix
-@@ -816,11 +816,11 @@ rec {
-   };
- 
-   vimtex = buildVimPluginFrom2Nix { # created by nix#NixDerivation
--    name = "vimtex-2016-07-26";
-+    name = "vimtex-2016-08-19";
-     src = fetchgit {
-       url = "git://github.com/lervag/vimtex";
--      rev = "35fae13d17a08a7688a385644879f073a0fc8809";
--      sha256 = "0czj44ivvhh26w69w6grv26sq4b2rbcphsgs5hjga8wdnw63yxmd";
-+      rev = "5bc5b14ae213deeafd2b6d8702ac11cefd4c0e8b";
-+      sha256 = "0gqjxwjln82ar8dnv0dpmkhmycznxk2r0g06sddaq12y4r6bw5s9";
-     };
-     dependencies = [];
- 
+Docker 1.10 fails to run if you are using ipv6.disable=1 in your boot config and the docker0 bridge already exists. This is due to an upstream docker issue, https://github.com/docker/libnetwork/issues/892, so I'm putting it here for documentation sake.
+### Steps to reproduce
+
+Set boot.kernelParams = [ "ipv6.disable=1" ];
+Set virtualisation.docker.enable = true;
+
+$ docker --version
+Docker version 1.10.3, build a34a1d59
+
+Reboot, start docker. Stop docker, then restart docker. Docker will not start:
+
+`
+INFO[0000] Default bridge (docker0) is assigned with an IP address 172.17.0.0/16. Daemon option --bip can be used to set a preferred IP address 
+FATA[0000] Error starting daemon: Error initializing network controller: Error creating default "bridge" network: Failed to setup IP tables, cannot acquire Interface address: Interface docker0 has no IPv4 addresses 
+`
+
+Can be fixed, temporarily, by using  ip link set docker0 down; brctl delbr docker0; before starting docker.
+## Technical details
+- System:  16.03.1242.c5cbda2 (Emu)
+- Nix version:  nix-env (Nix) 1.11.2
+- Nixpkgs version: 16.03.1242.c5cbda2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/17946
