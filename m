@@ -1,52 +1,46 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] terminology: adapt for efl-1.18.0
-Date: Tue, 23 Aug 2016 13:48:58 +0000
-Message-ID: <17941.patch.193ded2d99d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] econnman: adapt for efl-1.18.0
+Date: Tue, 23 Aug 2016 13:48:59 +0000
+Message-ID: <17941.patch.b2222b1e9153@nixpkgs.nixlore.dev>
 In-Reply-To: <17941@nixpkgs.nixlore.dev>
 References: <17941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17941/commits/193ded2d99d80e00244370371c0a10d4efbe20d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17941/commits/b2222b1e915339173eb8ff43d8ef98e4385d69f5
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/enlightenment/terminology.nix | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ pkgs/desktops/enlightenment/econnman.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/enlightenment/terminology.nix b/pkgs/desktops/enlightenment/terminology.nix
-index a302b7d5f612..34506c05fabe 100644
---- a/pkgs/desktops/enlightenment/terminology.nix
-+++ b/pkgs/desktops/enlightenment/terminology.nix
-@@ -1,12 +1,27 @@
--{ stdenv, fetchurl, pkgconfig, efl, elementary }:
-+{ stdenv, fetchurl, pkgconfig, efl }:
+diff --git a/pkgs/desktops/enlightenment/econnman.nix b/pkgs/desktops/enlightenment/econnman.nix
+index 9cde3cf45943..60e63dc68ed9 100644
+--- a/pkgs/desktops/enlightenment/econnman.nix
++++ b/pkgs/desktops/enlightenment/econnman.nix
+@@ -1,14 +1,20 @@
+-{ stdenv, fetchurl, pkgconfig, efl, elementary, python2Packages, dbus, makeWrapper }:
++{ stdenv, fetchurl, pkgconfig, efl, python2Packages, dbus, makeWrapper }:
 +
  stdenv.mkDerivation rec {
-   name = "terminology-${version}";
-   version = "0.9.1";
+   name = "econnman-${version}";
+   version = "1.1";
 +
    src = fetchurl {
-     url = "http://download.enlightenment.org/rel/apps/terminology/${name}.tar.xz";
-     sha256 = "1kwv9vkhngdm5v38q93xpcykghnyawhjjcb5bgy0p89gpbk7mvpc";
+     url = "http://download.enlightenment.org/rel/apps/econnman/${name}.tar.gz";
+     sha256 = "057pwwavlvrrq26bncqnfrf449zzaim0zq717xv86av4n940gwv0";
    };
--  buildInputs = [ pkgconfig efl elementary ];
+ 
+-  buildInputs = [ makeWrapper pkgconfig efl python2Packages.python python2Packages.wrapPython dbus ];
+-  pythonPath = [ python2Packages.pythonefl python2Packages.dbus-python elementary ];
++  nativeBuildInputs = [ makeWrapper pkgconfig python2Packages.wrapPython ];
 +
-+  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ efl python2Packages.python dbus ];
 +
-+  buildInputs = [ efl ];
++  pythonPath = [ python2Packages.pythonefl python2Packages.dbus-python ];
 +
-+  NIX_CFLAGS_COMPILE = [
-+    "-I${efl}/include/ecore-con-1"
-+    "-I${efl}/include/eldbus-1"
-+    "-I${efl}/include/elocation-1"
-+    "-I${efl}/include/emile-1"
-+    "-I${efl}/include/eo-1"
-+    "-I${efl}/include/ethumb-1"
-+  ];
-+
-   meta = {
-     description = "The best terminal emulator written with the EFL";
-     homepage = http://enlightenment.org/;
+   postInstall = ''
+     wrapPythonPrograms
+   '';
