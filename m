@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "palinek" <palinek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Configure NTP server via DHCP
-Date: Fri, 12 Aug 2016 19:32:03 +0000
-Message-ID: <7542.c239539542@nixpkgs.nixlore.dev>
-In-Reply-To: <7542@nixpkgs.nixlore.dev>
-References: <7542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patch Qt 5.4.1 to use XDG_CONFIG_DIRS in QSettings
+Date: Tue, 23 Aug 2016 22:01:20 +0000
+Message-ID: <7525.c241894500@nixpkgs.nixlore.dev>
+In-Reply-To: <7525@nixpkgs.nixlore.dev>
+References: <7525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7542#issuecomment-239539542
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7525#issuecomment-241894500
+X-GitHub-Login: palinek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think closing is appropriate. This seems to be a valid use case.
+@ellis Hi, is there a reason why not submit this commit (or similar) to Qt upstream?
