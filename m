@@ -1,31 +1,32 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] enlightenment: adapt service for efl-0.18.0
-Date: Tue, 23 Aug 2016 13:49:01 +0000
-Message-ID: <17941.patch.98a630586e02@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] enlightenment: adapt for efl-0.18.0
+Date: Tue, 23 Aug 2016 13:49:02 +0000
+Message-ID: <17941.patch.c7ce3b2d8845@nixpkgs.nixlore.dev>
 In-Reply-To: <17941@nixpkgs.nixlore.dev>
 References: <17941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17941/commits/98a630586e02eb5e4043c380cedc44aae24ed05c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17941/commits/c7ce3b2d8845b524290d49d202013018921d6b80
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/desktop-managers/enlightenment.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/desktops/enlightenment/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/enlightenment.nix b/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-index 2e788d869607..8a03dd65b335 100644
---- a/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-+++ b/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-@@ -29,7 +29,7 @@ in
-   config = mkIf (xcfg.enable && cfg.enable) {
+diff --git a/pkgs/desktops/enlightenment/default.nix b/pkgs/desktops/enlightenment/default.nix
+index b285498be9dc..2129005ab01e 100644
+--- a/pkgs/desktops/enlightenment/default.nix
++++ b/pkgs/desktops/enlightenment/default.nix
+@@ -2,9 +2,6 @@
+ rec {
+   #### CORE EFL
+   efl = callPackage ./efl.nix { openjpeg = pkgs.openjpeg_1; };
+-  evas = callPackage ./evas.nix { };
+-  emotion = callPackage ./emotion.nix { };
+-  elementary = callPackage ./elementary.nix { };
  
-     environment.systemPackages = [
--      e.efl e.evas e.emotion e.elementary e.enlightenment
-+      e.efl e.enlightenment
-       e.terminology e.econnman
-       pkgs.xorg.xauth # used by kdesu
-       pkgs.gtk # To get GTK+'s themes.
+   #### WINDOW MANAGER
+   enlightenment = callPackage ./enlightenment.nix { };
