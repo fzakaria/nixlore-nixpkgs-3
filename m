@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hipchat: 4.0.1641 -> 4.26.0.1655
-Date: Tue, 23 Aug 2016 04:20:20 +0000
-Message-ID: <17932.c241622723@nixpkgs.nixlore.dev>
-In-Reply-To: <17932@nixpkgs.nixlore.dev>
-References: <17932@nixpkgs.nixlore.dev>
+Subject: Re: 16.03 dropbear initrd not seeing keys
+Date: Tue, 23 Aug 2016 04:35:56 +0000
+Message-ID: <17927.c241624653@nixpkgs.nixlore.dev>
+In-Reply-To: <17927@nixpkgs.nixlore.dev>
+References: <17927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17932#issuecomment-241622723
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17927#issuecomment-241624653
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@puffnfresh, thanks for your PR! By analyzing the annotation information on this pull request, we identified @jgeerds, @edolstra and @shlevy to be potential reviewers
+if you specify the key paths without quoting things, it will copy the keys into /nix/store and treat them as normal dependencies
