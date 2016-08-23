@@ -1,15 +1,15 @@
-From: "oleks" <oleks@users.noreply.github.com>
+From: "despairblue" <despairblue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: okular cannot open PDF files outside of KDE
-Date: Sun, 21 Aug 2016 08:38:25 +0000
-Message-ID: <14390.c241245681@nixpkgs.nixlore.dev>
-In-Reply-To: <14390@nixpkgs.nixlore.dev>
-References: <14390@nixpkgs.nixlore.dev>
+Subject: Re: fetchcargo is non-deterministic
+Date: Tue, 23 Aug 2016 15:37:28 +0000
+Message-ID: <14125.c241774525@nixpkgs.nixlore.dev>
+In-Reply-To: <14125@nixpkgs.nixlore.dev>
+References: <14125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14390#issuecomment-241245681
-X-GitHub-Login: oleks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14125#issuecomment-241774525
+X-GitHub-Login: despairblue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, the mentioned workaround didn't work for me. Listing `pkgs.shared_mime_info` in my `environment.systemPackages` creates no `/share/` directory.
+How would one work around that? It basically means the system cannot be rebuild :cry:
