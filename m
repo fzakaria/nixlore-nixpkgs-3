@@ -1,37 +1,31 @@
-From: "Kevin Marsh" <kevinmarsh3@gmail.com>
+From: "l2dy" <l2dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.django_1_9: 1.9.5 -> 1.9.9
-Date: Tue, 23 Aug 2016 12:50:53 +0000
-Message-ID: <17938.patch.c9b29d4e5fb8@nixpkgs.nixlore.dev>
-In-Reply-To: <17938@nixpkgs.nixlore.dev>
-References: <17938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mosh: 1.2.5 -> 1.2.6
+Date: Tue, 23 Aug 2016 12:52:51 +0000
+Message-ID: <17939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17938/commits/c9b29d4e5fb823ba0ade4da1aa4c431062e844c3
-X-GitHub-Login: kevinmarsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17939
+X-GitHub-Login: l2dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm on vacation and can't test this.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 736b6ae72616..b89efe63cc1f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9044,12 +9044,12 @@ in modules // {
- 
-   django_1_9 = buildPythonPackage rec {
-     name = "Django-${version}";
--    version = "1.9.5";
-+    version = "1.9.9";
-     disabled = pythonOlder "2.7";
- 
-     src = pkgs.fetchurl {
-       url = "http://www.djangoproject.com/m/releases/1.9/${name}.tar.gz";
--      sha256 = "19kaw9flk9jjz1n7q378waybxnkrrhkq240lby4zaaas62nnfip5";
-+      sha256 = "136ypwacj4av6xqmbfp6lhlr0171ws2knv74h0r59ssaaffznh73";
-     };
- 
-     # patch only $out/bin to avoid problems with starter templates (see #3134)
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17939
+base-commit: 192d7a4cba865613faa46e4ab14a9418711fd6db
