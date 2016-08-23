@@ -1,15 +1,15 @@
-From: "ben0x539" <ben0x539@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evolution: improve out-of-gnome use
-Date: Tue, 23 Aug 2016 11:52:50 +0000
-Message-ID: <17926.c241707396@nixpkgs.nixlore.dev>
-In-Reply-To: <17926@nixpkgs.nixlore.dev>
-References: <17926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs25pre: rc1 -> rc2
+Date: Tue, 23 Aug 2016 11:56:40 +0000
+Message-ID: <17934.merged.1471953400@nixpkgs.nixlore.dev>
+In-Reply-To: <17934@nixpkgs.nixlore.dev>
+References: <17934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17926#issuecomment-241707396
-X-GitHub-Login: ben0x539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17934
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That seems likely. I'll look into it, thank you!
+Merged into master as 594eb327aae42a3aa03b1c1b3b8a8265ba5d3aad.
