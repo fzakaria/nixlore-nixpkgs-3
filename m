@@ -1,15 +1,33 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "brainrake" <brainrake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 16.03 dropbear initrd not seeing keys
-Date: Tue, 23 Aug 2016 13:21:36 +0000
-Message-ID: <17927.c241727874@nixpkgs.nixlore.dev>
-In-Reply-To: <17927@nixpkgs.nixlore.dev>
-References: <17927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualbox-image: fix config
+Date: Tue, 23 Aug 2016 13:26:37 +0000
+Message-ID: <17940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17927#issuecomment-241727874
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17940
+X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are welcome! I've pushed a fix -- we now verify that keys have really got into initrd or fail during build.
+###### Motivation for this change
+
+fix #14970 
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17940
+base-commit: 1df4dd6bf568a5eb75f07a60bda4e5ca406cc7b4
