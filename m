@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] offlineimap: 7.0.5 -> 7.0.6
-Date: Tue, 23 Aug 2016 08:50:26 +0000
-Message-ID: <17935.c241667618@nixpkgs.nixlore.dev>
-In-Reply-To: <17935@nixpkgs.nixlore.dev>
-References: <17935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cantarell_fonts: 0.0.24 -> 0.0.25
+Date: Tue, 23 Aug 2016 08:51:26 +0000
+Message-ID: <17847.merged.1471942286@nixpkgs.nixlore.dev>
+In-Reply-To: <17847@nixpkgs.nixlore.dev>
+References: <17847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17935#issuecomment-241667618
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17847
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DamienCassou, thanks for your PR! By analyzing the annotation information on this pull request, we identified @bjornfor, @rbvermaa and @edolstra to be potential reviewers
+Merged into master as fa3a7a723a4f6da81d226b541a50668df103c2bf.
