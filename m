@@ -1,15 +1,15 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The service interface should abide by the principle of least privilege
-Date: Mon, 22 Aug 2016 14:48:01 +0000
-Message-ID: <14645.c241436988@nixpkgs.nixlore.dev>
-In-Reply-To: <14645@nixpkgs.nixlore.dev>
-References: <14645@nixpkgs.nixlore.dev>
+Subject: Re: install-grub.pl fails during "nixos-rebuild boot" on 16.03
+Date: Tue, 23 Aug 2016 11:20:01 +0000
+Message-ID: <14831.c241700941@nixpkgs.nixlore.dev>
+In-Reply-To: <14831@nixpkgs.nixlore.dev>
+References: <14831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14645#issuecomment-241436988
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14831#issuecomment-241700941
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be worth thinking about how to make an interface which works with both grsec RBAC and SELinux, eventually.
+@Lassulus hit the same issue. We should specify `blkid` and `btrfs` as full paths in the `install-grub.pl`.
