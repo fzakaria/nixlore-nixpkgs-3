@@ -1,35 +1,43 @@
 From: "Stefan Junker" <mail@stefanjunker.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rust registry: 2016-08-10 -> 2016-08-23
-Date: Tue, 23 Aug 2016 19:27:02 +0000
-Message-ID: <17944.patch.c963b9e47fa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rust racerd: 0.1.1 -> 2016-08-23
+Date: Tue, 23 Aug 2016 19:27:03 +0000
+Message-ID: <17944.patch.9acd218a9e8e@nixpkgs.nixlore.dev>
 In-Reply-To: <17944@nixpkgs.nixlore.dev>
 References: <17944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17944/commits/c963b9e47fa6799175c04e655a1d229d1ebaa399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17944/commits/9acd218a9e8e70947d075cf98f649e5c7097638e
 X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/rust-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/rust/racerd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
-index 4acf8e867861..815ad81dc1e7 100644
---- a/pkgs/top-level/rust-packages.nix
-+++ b/pkgs/top-level/rust-packages.nix
-@@ -7,9 +7,9 @@
- { runCommand, fetchFromGitHub, git }:
+diff --git a/pkgs/development/tools/rust/racerd/default.nix b/pkgs/development/tools/rust/racerd/default.nix
+index d1e3ba8b0cb7..e5d275ec1f52 100644
+--- a/pkgs/development/tools/rust/racerd/default.nix
++++ b/pkgs/development/tools/rust/racerd/default.nix
+@@ -4,16 +4,16 @@ with rustPlatform;
  
- let
--  version = "2016-08-10";
--  rev = "fe018be71eeed9c1dc441a16e6a0f32eb6a46bce";
--  sha256 = "0d8rvhndkz8sz7zn79lrk5vlkpljfilrk52cb2pr5rx83cm89vmi";
+ buildRustPackage rec {
+   name = "racerd-${version}";
+-  version = "0.1.1";
 +  version = "2016-08-23";
-+  rev = "e98ce679ed90bb5b8a64ad9f5bd82f87fd6b641f";
-+  sha256 = "0dpl071ic3ddknsy98dxm99mznlblhmgjqi9ha6rlbldbjp3gf8j";
+   src = fetchgit {
+     url = "git://github.com/jwilm/racerd.git";
+-    rev = "dcbb7885e84eb5e2fbb2072e185701ad1abbd93a";
+-    sha256 = "0qm0hpvxba632av355mj1wqd616zjvi0qy045np7mi746m0bbqwh";
++    rev = "5d685ed26ba812a1afe892a8c0d12eb6abbeeb3d";
++    sha256 = "1ww96nc00l8p28rnln31n92x0mp2p5jnaqh2nwc8xi3r559p1y5i";
+   };
  
-   src = fetchFromGitHub {
-       inherit rev;
+   doCheck = false;
+ 
+-  depsSha256 = "0ca0lc8mm8kczll5m03n5fwsr0540c2xbfi4nn9ksn0s4sap50yn";
++  depsSha256 = "13vkabr6bbl2nairxpn3lhqxcr3larasjk03r4hzrn7ff7sy40h2";
+ 
+   buildInputs = [ makeWrapper ];
+ 
