@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "s1lvester" <s1lvester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Need a Nix 1.11 maintenance release before 16.09
-Date: Tue, 23 Aug 2016 22:25:57 +0000
-Message-ID: <17804.c241899937@nixpkgs.nixlore.dev>
-In-Reply-To: <17804@nixpkgs.nixlore.dev>
-References: <17804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] keepassx2-http: init at 2.0.2 | github fork with http-module
+Date: Tue, 23 Aug 2016 22:31:23 +0000
+Message-ID: <17778.c241901092@nixpkgs.nixlore.dev>
+In-Reply-To: <17778@nixpkgs.nixlore.dev>
+References: <17778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17804#issuecomment-241899937
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778#issuecomment-241901092
+X-GitHub-Login: s1lvester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only @edolstra or @rbvermaa can do this.
+So this builds fine for me. Any Issues left?
