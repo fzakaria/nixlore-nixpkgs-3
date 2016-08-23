@@ -1,33 +1,31 @@
-From: "brainrake" <brainrake@users.noreply.github.com>
+From: =?utf-8?q?M=C3=A1rton_Boros?= <martonboros@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualbox-image: fix config
-Date: Tue, 23 Aug 2016 13:26:37 +0000
-Message-ID: <17940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualbox-image: fix config
+Date: Tue, 23 Aug 2016 13:26:38 +0000
+Message-ID: <17940.patch.4aa2d5a03649@nixpkgs.nixlore.dev>
+In-Reply-To: <17940@nixpkgs.nixlore.dev>
+References: <17940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17940/commits/4aa2d5a03649661e706df5cb9473792f3da78824
 X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fix #14970 
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/virtualbox-image.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/17940
-base-commit: 1df4dd6bf568a5eb75f07a60bda4e5ca406cc7b4
+diff --git a/nixos/modules/virtualisation/virtualbox-image.nix b/nixos/modules/virtualisation/virtualbox-image.nix
+index fab59b2525a5..38b6addce547 100644
+--- a/nixos/modules/virtualisation/virtualbox-image.nix
++++ b/nixos/modules/virtualisation/virtualbox-image.nix
+@@ -32,7 +32,7 @@ in {
+       configFile = pkgs.writeText "configuration.nix"
+         ''
+           {
+-            imports = [ <nixpkgs/nixos/modules/virtualisation/virtualbox-image.nix> ];
++            imports = [ <nixpkgs/nixos/modules/installer/virtualbox-demo.nix> ];
+           }
+         '';
+ 
