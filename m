@@ -1,15 +1,24 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "zx2c4" <zx2c4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idris: fix build not finding dynamic library
-Date: Tue, 23 Aug 2016 13:16:34 +0000
-Message-ID: <17880.c241726499@nixpkgs.nixlore.dev>
-In-Reply-To: <17880@nixpkgs.nixlore.dev>
-References: <17880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard: add module
+Date: Tue, 23 Aug 2016 13:16:53 +0000
+Message-ID: <17933.c241726590@nixpkgs.nixlore.dev>
+In-Reply-To: <17933@nixpkgs.nixlore.dev>
+References: <17933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17880#issuecomment-241726499
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17933#issuecomment-241726590
+X-GitHub-Login: zx2c4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please report the issue upstream. Disabling shared library support is a serious limitation, and IMHO upstream should know about the fact that we have this problem so that they have a chance to investigate what's going on.
+> Nix expression language is not really a general purpose language and doing a such thing programmatically could end in a little complicated an bloated code. For the moment I chose the easy alternative to add an extraRoutes option so the user can setup the extra routes they need.
+
+This is completely unacceptable. Remove this option immediately. It's not okay, complicates things, and makes no sense.
+
+If you can't do any real computation in the language, just add all the allowed-ips as routes. This is equally as valid and the linux routing table will sort things out for you. I don't know this language, but something like this should do:
+
+foreach peer in values.peers:
+            ${concatStrings (map (ip: ''
+            ip route add ${ip} dev ${name}
+            '') peer.allowed-ips)}
