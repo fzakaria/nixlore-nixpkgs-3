@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: fix CVE-2016-2177
-Date: Tue, 23 Aug 2016 14:01:24 +0000
-Message-ID: <17928.c241740576@nixpkgs.nixlore.dev>
-In-Reply-To: <17928@nixpkgs.nixlore.dev>
-References: <17928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle: 2.14.1 -> 3.0, keep 2.14.1
+Date: Tue, 23 Aug 2016 14:22:05 +0000
+Message-ID: <17766.merged.1471962125@nixpkgs.nixlore.dev>
+In-Reply-To: <17766@nixpkgs.nixlore.dev>
+References: <17766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17928#issuecomment-241740576
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17766
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can merge this into `staging` instead.
+Merged into master as 56bfc0240e2167068c64475e82ce28d07306ccce.
