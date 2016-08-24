@@ -1,15 +1,31 @@
-From: "s1lvester" <s1lvester@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] keepassx2-http: init at 2.0.2 | github fork with http-module
-Date: Wed, 24 Aug 2016 07:41:39 +0000
-Message-ID: <17778.c241982783@nixpkgs.nixlore.dev>
-In-Reply-To: <17778@nixpkgs.nixlore.dev>
-References: <17778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cppcms: init at 1.0.5
+Date: Wed, 24 Aug 2016 08:26:09 +0000
+Message-ID: <17951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778#issuecomment-241982783
-X-GitHub-Login: s1lvester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17951
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't feel an itch right now. :wink:
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17951
+base-commit: 76223aa4b2cc7ebda27a93f00829bd447701740a
