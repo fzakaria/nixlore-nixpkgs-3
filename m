@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Revert "Merge branch 'modprobe-fix' of git://github.com/abbradar/nixpkgs""
-Date: Wed, 24 Aug 2016 11:53:17 +0000
-Message-ID: <17957.c242037330@nixpkgs.nixlore.dev>
-In-Reply-To: <17957@nixpkgs.nixlore.dev>
-References: <17957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add NixOS modules search logic into libkmod
+Date: Wed, 24 Aug 2016 12:18:36 +0000
+Message-ID: <17738.c242042441@nixpkgs.nixlore.dev>
+In-Reply-To: <17738@nixpkgs.nixlore.dev>
+References: <17738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17957#issuecomment-242037330
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17738#issuecomment-242042441
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, the proper way would have been 1. revert bad merge into master 2. immediately merge master into staging 3. immediately revert revert in staging.
+![image](https://cloud.githubusercontent.com/assets/3359345/17930256/2b23ff44-69fd-11e6-9271-12587a9cfea5.png)
