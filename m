@@ -1,28 +1,17 @@
-From: "gkleen" <gkleen@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: googleearth missing fontconfig
-Date: Wed, 24 Aug 2016 10:38:17 +0000
-Message-ID: <17956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-htmlize: fix url -- see http://fly.srk.fer.hr/
+Date: Wed, 24 Aug 2016 10:50:27 +0000
+Message-ID: <17955.c242024957@nixpkgs.nixlore.dev>
+In-Reply-To: <17955@nixpkgs.nixlore.dev>
+References: <17955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17956
-X-GitHub-Login: gkleen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17955#issuecomment-242024957
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+@mdorman, it doesn't make any difference, since the autogenerator for `melpa-packages.nix` will revert to whatever melpa provides.  For now the precise commit is available from a number of repositories.
 
-Google Earth fails to start saying:
-`./googleearth-bin: error while loading shared libraries: libfontconfig.so.1: cannot open shared object file: No such file or directory`
-### Steps to reproduce
-
-```
-$ nix-shell -p googleearth --run googleearth
-```
-## Technical details
-- System: `16.09pre88945.5120af0 (Flounder)`
-- Nix version: `nix-env (Nix) 1.11.2`
-- Nixpkgs version: `16.09pre88945.5120af0`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/17956
+It's appears to be of no importance what source for the exact same commit is chosen in the interim.
