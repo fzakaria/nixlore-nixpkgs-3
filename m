@@ -1,15 +1,28 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: revert default back to go_1_6
-Date: Wed, 24 Aug 2016 18:45:39 +0000
-Message-ID: <17967.c242168866@nixpkgs.nixlore.dev>
-In-Reply-To: <17967@nixpkgs.nixlore.dev>
-References: <17967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mpv: fix on darwin
+Date: Wed, 24 Aug 2016 19:40:54 +0000
+Message-ID: <17973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17967#issuecomment-242168866
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17973
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's not a good idea IMHO, unless there's a real reason why a version doesn't work on that platform.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17973
+base-commit: 44dc13aad6442406540f899f9fd08d87ab4ee5d5
