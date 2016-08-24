@@ -1,15 +1,25 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "adolfogc" <adolfogc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pjsip: 2.1 -> 2.5.5
-Date: Wed, 24 Aug 2016 18:24:55 +0000
-Message-ID: <17970.c242162710@nixpkgs.nixlore.dev>
-In-Reply-To: <17970@nixpkgs.nixlore.dev>
-References: <17970@nixpkgs.nixlore.dev>
+Subject: pjsip: move to different directory ?
+Date: Wed, 24 Aug 2016 18:30:07 +0000
+Message-ID: <17971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17970#issuecomment-242162710
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17971
+X-GitHub-Login: adolfogc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adolfogc, thanks for your PR! By analyzing the annotation information on this pull request, we identified @viric, @edolstra and @Fuuzetsu to be potential reviewers
+## Issue description
+
+Should the _pjsip_ package be moved from _pkgs/applications/networking_ to _pkgs/development/libraries_?
+### Steps to reproduce
+
+N/A
+## Technical details
+- System: 16.09pre87999.20f009d (Flounder)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: "16.09pre87999.20f009d"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/17971
