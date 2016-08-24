@@ -1,39 +1,16 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: 0.14.4 -> 0.14.5
-Date: Wed, 24 Aug 2016 00:44:44 +0000
-Message-ID: <17948.patch.6723f899f1a2@nixpkgs.nixlore.dev>
-In-Reply-To: <17948@nixpkgs.nixlore.dev>
-References: <17948@nixpkgs.nixlore.dev>
+Subject: When a local kernel build is needed, there needs to be a way to only build modules that are actually used.
+Date: Wed, 24 Aug 2016 03:50:31 +0000
+Message-ID: <17949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17948/commits/6723f899f1a22e1cb2f93b28ef953986566c340f
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17949
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncthing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+So, I have a little embedded PC which I run NixOS on, and it has a slightly altered kernel config. Whenever there's an update to any of the kernel dependencies, it means the kernel has to be rebuilt, which takes about two hours. Most of that time is spent on driver modules which will never be required. So, there needs to be a way to specify that it should only build drivers that are actually applicable!
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index bd156680d4bf..276550e3afd1 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, go }:
- 
- stdenv.mkDerivation rec {
--  version = "0.14.4";
-+  version = "0.14.5";
-   name = "syncthing-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "syncthing";
-     repo = "syncthing";
-     rev = "v${version}";
--    sha256 = "0i1pgwy7vn2hfcqa7dvrrc40hzrzn47alvnxm058f2hhxjis3fdw";
-+    sha256 = "172ca3xgc3dp9yiqm3fmq696615jnclgfg521sh5mk78na1r4mgz";
-   };
- 
-   buildInputs = [ go ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/17949
