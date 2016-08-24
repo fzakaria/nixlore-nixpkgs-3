@@ -1,19 +1,15 @@
-From: "rqcy" <rqcy@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Python libraries in neuron package
-Date: Wed, 24 Aug 2016 09:42:59 +0000
-Message-ID: <17914.c242010371@nixpkgs.nixlore.dev>
-In-Reply-To: <17914@nixpkgs.nixlore.dev>
-References: <17914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/43] Darwin misc. fixes
+Date: Wed, 24 Aug 2016 09:52:28 +0000
+Message-ID: <17685.merged.1472032348@nixpkgs.nixlore.dev>
+In-Reply-To: <17685@nixpkgs.nixlore.dev>
+References: <17685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17914#issuecomment-242010371
-X-GitHub-Login: rqcy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17685
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No it should be doable and rather easy, I will add this in a future pull request.
-
-Thanks, that's really great!
-
-Stefan
+Merged into master as 3f337a2b23eab043fbea3b15796e7002dfa96751.
