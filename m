@@ -1,25 +1,17 @@
-From: "adolfogc" <adolfogc@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pjsip: move to different directory ?
-Date: Wed, 24 Aug 2016 18:30:07 +0000
-Message-ID: <17971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: revert default back to go_1_6
+Date: Wed, 24 Aug 2016 18:31:30 +0000
+Message-ID: <17967.c242164641@nixpkgs.nixlore.dev>
+In-Reply-To: <17967@nixpkgs.nixlore.dev>
+References: <17967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17971
-X-GitHub-Login: adolfogc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17967#issuecomment-242164641
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Should the _pjsip_ package be moved from _pkgs/applications/networking_ to _pkgs/development/libraries_?
-### Steps to reproduce
-
-N/A
-## Technical details
-- System: 16.09pre87999.20f009d (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: "16.09pre87999.20f009d"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/17971
+```
+go = if stdenv.isDarwin then self.go_1_6 else self.go_1_7;
+```
