@@ -1,21 +1,28 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "gkleen" <gkleen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-htmlize: fix url -- see http://fly.srk.fer.hr/
-Date: Wed, 24 Aug 2016 10:29:41 +0000
-Message-ID: <17955.c242020840@nixpkgs.nixlore.dev>
-In-Reply-To: <17955@nixpkgs.nixlore.dev>
-References: <17955@nixpkgs.nixlore.dev>
+Subject: googleearth missing fontconfig
+Date: Wed, 24 Aug 2016 10:38:17 +0000
+Message-ID: <17956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17955#issuecomment-242020840
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17956
+X-GitHub-Login: gkleen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-melpa itself has chosen to draw from somewhere else, so this seems like a poor choice.  From [the updated recipe](https://github.com/melpa/melpa/blob/master/recipes/htmlize):
+## Issue description
+
+Google Earth fails to start saying:
+`./googleearth-bin: error while loading shared libraries: libfontconfig.so.1: cannot open shared object file: No such file or directory`
+### Steps to reproduce
 
 ```
-(htmlize
- :repo "dunn/htmlize-mirror"
-:fetcher github)
+$ nix-shell -p googleearth --run googleearth
 ```
+## Technical details
+- System: `16.09pre88945.5120af0 (Flounder)`
+- Nix version: `nix-env (Nix) 1.11.2`
+- Nixpkgs version: `16.09pre88945.5120af0`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/17956
