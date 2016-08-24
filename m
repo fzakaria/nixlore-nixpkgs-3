@@ -1,27 +1,19 @@
-From: "despairblue" <despairblue@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: fetchcargo is non-deterministic
-Date: Wed, 24 Aug 2016 16:07:45 +0000
-Message-ID: <14125.c242120841@nixpkgs.nixlore.dev>
+Date: Wed, 24 Aug 2016 16:37:28 +0000
+Message-ID: <14125.c242129868@nixpkgs.nixlore.dev>
 In-Reply-To: <14125@nixpkgs.nixlore.dev>
 References: <14125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14125#issuecomment-242120841
-X-GitHub-Login: despairblue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14125#issuecomment-242129868
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I changed my configuration.nix to include that: 
+Sadly we don't have a mechanism to override `depsSha256` (it needs to be supported). However, you can rebuild your whole NixOS from a modified repository:
 
 ```
-  environment.systemPackages = with pkgs; [
-    # ...
-    (pkgs.lib.overrideDerivation pkgs.exa (attrs: {
-      depsSha256 = "1klg78ynqvj5gbs4cqsah4vmdfv8iv2va4fsv41l3g0ssja6z5xm";
-    }))
-    # ...
-  ];
+$ nixos-rebuild switch -I nixpkgs=/absolute/path/to/patched/nixpkgs
 ```
-
-but to no avail :confused:
