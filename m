@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pulseaudio: remove stray load-modules
-Date: Thu, 25 Aug 2016 17:37:12 +0000
-Message-ID: <17994.c242475756@nixpkgs.nixlore.dev>
-In-Reply-To: <17994@nixpkgs.nixlore.dev>
-References: <17994@nixpkgs.nixlore.dev>
+Subject: Re: Support AMD Radeon RX 480 Polaris
+Date: Thu, 25 Aug 2016 17:44:20 +0000
+Message-ID: <17991.c242478125@nixpkgs.nixlore.dev>
+In-Reply-To: <17991@nixpkgs.nixlore.dev>
+References: <17991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17994#issuecomment-242475756
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17991#issuecomment-242478125
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch, thanks for your PR! By analyzing the annotation information on this pull request, we identified @rickynils, @peterhoeg and @edolstra to be potential reviewers
+`DRM_AMDGPU_CIK` is only for the cards before polaris, IIRC.  I'm not sure whether to enable it by default.  Debian for example only enables `DRM_AMD_POWERPLAY`, but not `DRM_AMDGPU_CIK`.
