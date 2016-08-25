@@ -1,15 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] display/desktop managers: change enable to enums
-Date: Tue, 23 Aug 2016 08:28:33 +0000
-Message-ID: <15096.closed.1471940913@nixpkgs.nixlore.dev>
-In-Reply-To: <15096@nixpkgs.nixlore.dev>
-References: <15096@nixpkgs.nixlore.dev>
+Subject: Re: Java segfaults when running JOSM
+Date: Thu, 25 Aug 2016 19:24:44 +0000
+Message-ID: <15117.c242507816@nixpkgs.nixlore.dev>
+In-Reply-To: <15117@nixpkgs.nixlore.dev>
+References: <15117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15096
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15117#issuecomment-242507816
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yes, I would very much like to see this fixed somehow. Not being able to rely on Java is quite disruptive.
