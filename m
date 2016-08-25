@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ptival" <Ptival@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support AMD Radeon RX 480 Polaris
-Date: Thu, 25 Aug 2016 20:18:08 +0000
-Message-ID: <17991.c242523458@nixpkgs.nixlore.dev>
-In-Reply-To: <17991@nixpkgs.nixlore.dev>
-References: <17991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: 1.2.1 -> 1.4.0
+Date: Thu, 25 Aug 2016 20:18:17 +0000
+Message-ID: <17996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17991#issuecomment-242523458
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17996
+X-GitHub-Login: Ptival
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLVM 3.9 seems planned to be released within days; switching mesa might be easy, if it "just works", even in time for 16.09.
+Works for me on linux-x64.
 
-Why should one put `"modesetting"` among the drivers? Just for a fallback if it goes wrong?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17996
+base-commit: 00dad1df506f9513d8225a288a8ae40e3bba4e14
