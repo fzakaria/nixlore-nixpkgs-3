@@ -1,34 +1,15 @@
-From: =?utf-8?q?Teo_Klestrup_R=C3=B6ijezon?= <teo@nullable.se>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildStackProject: Fix missing STACK_ROOT causing build errors
-Date: Thu, 25 Aug 2016 20:30:17 +0000
-Message-ID: <17997.patch.f35d23b16d99@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildStackProject: Fix missing STACK_ROOT causing build errors
+Date: Thu, 25 Aug 2016 20:30:18 +0000
+Message-ID: <17997.c242527975@nixpkgs.nixlore.dev>
 In-Reply-To: <17997@nixpkgs.nixlore.dev>
 References: <17997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17997/commits/f35d23b16d99087831d9f5e1fe2fb66f7816da65
-X-GitHub-Login: nightkr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17997#issuecomment-242527975
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/generic-stack-builder.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/generic-stack-builder.nix b/pkgs/development/haskell-modules/generic-stack-builder.nix
-index 09bd38ccc933..8da26d8be82f 100644
---- a/pkgs/development/haskell-modules/generic-stack-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-stack-builder.nix
-@@ -28,7 +28,10 @@ stdenv.mkDerivation (args // {
- 
-   preferLocalBuild = true;
- 
--  configurePhase = args.configurePhase or "stack setup";
-+  configurePhase = args.configurePhase or ''
-+    export STACK_ROOT=$NIX_BUILD_TOP/.stack
-+    stack setup
-+  '';
- 
-   buildPhase = args.buildPhase or "stack build";
- 
+@teozkr, thanks for your PR! By analyzing the annotation information on this pull request, we identified @mboes, @peti and @YPares to be potential reviewers
