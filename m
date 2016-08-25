@@ -1,32 +1,16 @@
-From: "mstone" <mstone@users.noreply.github.com>
+From: "Michael Stone" <mistone@akamai.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin: go: make go-1.7 build with clang-3.8.
-Date: Thu, 25 Aug 2016 21:39:25 +0000
-Message-ID: <18001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin: go: make go-1.7 build with clang-3.8.
+Date: Thu, 25 Aug 2016 21:39:26 +0000
+Message-ID: <18001.patch.73e79b298a26@nixpkgs.nixlore.dev>
+In-Reply-To: <18001@nixpkgs.nixlore.dev>
+References: <18001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18001/commits/73e79b298a26618c86e89c6dbc7b6a1ab4bf114c
 X-GitHub-Login: mstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-Fixes #17968 + resolves the build problems on darwin described in https://github.com/NixOS/nixpkgs/pull/17805#issuecomment-241275038.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [x] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
 
 The darwin stdenv currently provides clang-3.7; however,
 
@@ -38,7 +22,40 @@ The darwin stdenv currently provides clang-3.7; however,
 
 This patch resolves (a) by building go-1.7 with clang-3.8 and resolves (b) by
 teaching go how to correctly probe "-no-pie" error messages from clang.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/18001
-base-commit: 80ed6b5ccf73734e3bac21dfc92fc6d3940ed833
+ pkgs/development/compilers/go/1.7.nix | 3 +++
+ pkgs/top-level/all-packages.nix       | 6 ++++--
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.7.nix b/pkgs/development/compilers/go/1.7.nix
+index 61d6a5e83917..25ae26f28181 100644
+--- a/pkgs/development/compilers/go/1.7.nix
++++ b/pkgs/development/compilers/go/1.7.nix
+@@ -98,6 +98,9 @@ stdenv.mkDerivation rec {
+ 
+     sed -i '/TestDisasmExtld/areturn' src/cmd/objdump/objdump_test.go
+ 
++    sed -i 's/unrecognized/unknown/' src/cmd/link/internal/ld/lib.go
++    sed -i 's/unrecognized/unknown/' src/cmd/go/build.go
++
+     touch $TMPDIR/group $TMPDIR/hosts $TMPDIR/passwd
+ 
+     sed -i '1 a\exit 0' misc/cgo/errors/test.bash
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9e5c802e41cb..9a6c65b65af6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4735,9 +4735,11 @@ in
+     inherit (darwin.apple_sdk.frameworks) Security Foundation;
+   };
+ 
+-  go_1_7 = callPackage ../development/compilers/go/1.7.nix {
++  go_1_7 = callPackage ../development/compilers/go/1.7.nix ({
+     inherit (darwin.apple_sdk.frameworks) Security Foundation;
+-  };
++  } // stdenv.lib.optionalAttrs stdenv.isDarwin {
++    stdenv = stdenvAdapters.overrideCC pkgs.stdenv pkgs.clang_38;
++  });
+ 
+   go = self.go_1_7;
+ 
