@@ -1,21 +1,33 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP/RFC] Make `cmakeFlags` more ergonomic
-Date: Thu, 25 Aug 2016 22:08:45 +0000
-Message-ID: <17886.c242558717@nixpkgs.nixlore.dev>
-In-Reply-To: <17886@nixpkgs.nixlore.dev>
-References: <17886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inkscape: fix on darwin (fixes #15768)
+Date: Thu, 25 Aug 2016 22:14:01 +0000
+Message-ID: <17962.c242560098@nixpkgs.nixlore.dev>
+In-Reply-To: <17962@nixpkgs.nixlore.dev>
+References: <17962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17886#issuecomment-242558717
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17962#issuecomment-242560098
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat This is meant to simplify the 95% case, while still making the 5% case possible. I asked on #cmake and for `-D` and `-U`, order shouldn't matter (assuming uniqueness provided by sets and no globs for `-U`). In cases where order does matter (using some other flags), the `cmakeFlags.extraArgs` can be used, or `overrideDerivation` can be used to bypass the `mkDerivation` conversion and pass whatever value you want for `cmakeFlags`.
+https://reviewable.io/lgtm.png
 
-In general, I would like to see build tools move towards passing more structured data (like attribute sets) between themselves, and view the form in which they are passed (environment variables, command line flags) just as a serialization detail. I think Nix and nixpkgs can help with this by making structured data more available during building (attrsets, lists, JSON), hence the PR.
+---
 
-Supporting both styles will be hard to do. This change already breaks `overrideDerivation` (since `cmakeFlags` becomes a single string in the derivation), necessitating `overrideAttrs`. Since `cmakeFlags` is used less frequently than say `configureFlags`, I would prefer to just bite the bullet and change all uses in nixpkgs, add lots of documentation, and put this change in right after a NixOS release to provide users time to update.
+Reviewed 1 of 1 files at r2.
+Review status: all files reviewed at latest revision, 1 unresolved discussion.
 
-Also, I'd like feedback on `overrideAttrs` as a (better IMO) alternative to `overrideDerivation`.
+---
+
+_[pkgs/applications/graphics/inkscape/default.nix, line 21 [r1]](https://reviewable.io:443/reviews/nixos/nixpkgs/17962#-KQ0fAghgDuoXcVfq_DE:-KQ2kyp02n7nFYVPmiBq:b32w0x) ([raw file](https://github.com/nixos/nixpkgs/blob/51a008c9ae7627cf558bdbc497eacf83a5f39eaf/pkgs/applications/graphics/inkscape/default.nix#L21)):_
+
+*Previously, grahamc (Graham Christensen) wrote…*
+> Can this patch be fetched with `fetchpatch` (https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchpatch/default.nix, https://github.com/NixOS/nixpkgs/blob/master/doc/coding-conventions.xml#L663-L679) and included in the standard patches list?
+>
+> OK
+
+---
+
+_Comments from [Reviewable](https://reviewable.io:443/reviews/nixos/nixpkgs/17962#-:-KQ2l4LZikZQowfy7ZtR:bnfp4nl)_
