@@ -1,15 +1,17 @@
 From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support AMD Radeon RX 480 Polaris
-Date: Thu, 25 Aug 2016 17:44:20 +0000
-Message-ID: <17991.c242478125@nixpkgs.nixlore.dev>
-In-Reply-To: <17991@nixpkgs.nixlore.dev>
-References: <17991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP/RFC] Make `cmakeFlags` more ergonomic
+Date: Thu, 25 Aug 2016 17:57:30 +0000
+Message-ID: <17886.c242482703@nixpkgs.nixlore.dev>
+In-Reply-To: <17886@nixpkgs.nixlore.dev>
+References: <17886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17991#issuecomment-242478125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17886#issuecomment-242482703
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`DRM_AMDGPU_CIK` is only for the cards before polaris, IIRC.  I'm not sure whether to enable it by default.  Debian for example only enables `DRM_AMD_POWERPLAY`, but not `DRM_AMDGPU_CIK`.
+@bjornfor The set is for the `-DKEY=value` options, I don't think it makes sense to duplicate such an option, as the second one will just overwrite the first one IIRC.
+
+FWIW, I find the `{ KEY = "value"; }` version much more readable than the `-DKEY=value` one, and it's also more robust against spaces in the arguments.  :+1: from me.
