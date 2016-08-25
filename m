@@ -1,18 +1,15 @@
-From: "lukasoyen" <lukasoyen@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Enable Intel Vulkan driver for mesa 12.0.1
-Date: Thu, 25 Aug 2016 17:14:27 +0000
-Message-ID: <17993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP/RFC] Make `cmakeFlags` more ergonomic
+Date: Thu, 25 Aug 2016 17:32:38 +0000
+Message-ID: <17886.c242474327@nixpkgs.nixlore.dev>
+In-Reply-To: <17886@nixpkgs.nixlore.dev>
+References: <17886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17993
-X-GitHub-Login: lukasoyen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17886#issuecomment-242474327
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the update to mesa 12.0.1 in #17495 it would now be possible to enable the intel vulkan driver with the `--with-vulkan-drivers=intel` configure flag. It might be good to do this before the mesa update transitions from `staging` to `master`.
-
-(I tried it and failed as a nix noob. :/)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/17993
+I think cmakeFlags should be a list, not a set. A set feels like wrong abstraction to me: a command-line interface is a _list_ of arguments, not a set. (How to specify "foo -v -v" (double verbose) if args is a set?). Just my opinion.
