@@ -1,19 +1,26 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] inkscape: fix on darwin (fixes #15768)
-Date: Thu, 25 Aug 2016 13:36:32 +0000
-Message-ID: <17962.c242388418@nixpkgs.nixlore.dev>
+Date: Thu, 25 Aug 2016 13:38:26 +0000
+Message-ID: <17962.c242389131@nixpkgs.nixlore.dev>
 In-Reply-To: <17962@nixpkgs.nixlore.dev>
 References: <17962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17962#issuecomment-242388418
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17962#issuecomment-242389131
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will use `fetchpatch` instead of `fetchurl`.
+`$ ./result/bin/inkscape
+Nothing to do!`
 
-However, I don’t know how to properly add this patch to the `patches` list: the default `patchPhase` calls `patch` with `-p 1` as argument whereas we need `-p 0`.
+let me know when you've updated the fetchurl to fetchpatch and I'll go ahead and merge it.
 
-I don’t understand your remark about “told me it has nothing to do”: who is “it”? Sorry.
+---
+
+Review status: 1 of 2 files reviewed at latest revision, 1 unresolved discussion, some commit checks broke.
+
+---
+
+_Comments from [Reviewable](https://reviewable.io:443/reviews/nixos/nixpkgs/17962#-:-KQ0uy_FATaAj8a3u1eo:b-uqv7uv)_
