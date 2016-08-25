@@ -1,68 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive.combine: use your own packages
-Date: Thu, 25 Aug 2016 22:06:38 +0000
-Message-ID: <17748.c242558135@nixpkgs.nixlore.dev>
-In-Reply-To: <17748@nixpkgs.nixlore.dev>
-References: <17748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP/RFC] Make `cmakeFlags` more ergonomic
+Date: Thu, 25 Aug 2016 22:08:45 +0000
+Message-ID: <17886.c242558717@nixpkgs.nixlore.dev>
+In-Reply-To: <17886@nixpkgs.nixlore.dev>
+References: <17886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17748#issuecomment-242558135
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17886#issuecomment-242558717
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh the following worked for me:
+@vcunat This is meant to simplify the 95% case, while still making the 5% case possible. I asked on #cmake and for `-D` and `-U`, order shouldn't matter (assuming uniqueness provided by sets and no globs for `-U`). In cases where order does matter (using some other flags), the `cmakeFlags.extraArgs` can be used, or `overrideDerivation` can be used to bypass the `mkDerivation` conversion and pass whatever value you want for `cmakeFlags`.
 
-```
-# /etc/nixos/configuration.nix
-let
- tudscr.pkgs = [(pkgs.callPackage (import ./tudscr.nix) {})];  
- mytexlive = (pkgs.texlive.combine {                                                                                                                                                          
-     inherit (pkgs.texlive) scheme-basic;                                                                                                                                                                    
-     inherit tudscr;                                                                                                                                                                           
-  });
-in rec {
-  environment.systemPackages = with pkgs; [mytexlive];
-}                                                                                                                                                                                       
-```
+In general, I would like to see build tools move towards passing more structured data (like attribute sets) between themselves, and view the form in which they are passed (environment variables, command line flags) just as a serialization detail. I think Nix and nixpkgs can help with this by making structured data more available during building (attrsets, lists, JSON), hence the PR.
 
-```
-# tudscr.nix
-{stdenv, fetchurl, unzip}:
+Supporting both styles will be hard to do. This change already breaks `overrideDerivation` (since `cmakeFlags` becomes a single string in the derivation), necessitating `overrideAttrs`. Since `cmakeFlags` is used less frequently than say `configureFlags`, I would prefer to just bite the bullet and change all uses in nixpkgs, add lots of documentation, and put this change in right after a NixOS release to provide users time to update.
 
-stdenv.mkDerivation rec {
-  version = "2.03a";
-  pname = "tudscr";
-  name = "${pname}-${version}";
-  tlType = "run";
-
-  src = fetchurl {
-    url = "https://github.com/tud-cd/tudscr/releases/download/v${version}/tudscr_v${version}.zip";
-    sha256 = "0cpz5chnqznh2bs5ni4m0fd0c38n99yh6wvdg8nxd80jk5hyh1zz";
-  };
-
-  buildInputs = [ unzip ];
-
-  # Multiple files problem
-  unpackPhase = ''
-    mkdir tudscr
-    cd tudscr
-    unzip $src
-  '';
-
-  dontBuild = true;
-
-  installPhase = "
-    mkdir -p $out
-    cp -prd doc tex $out
-  ";
-
-  meta = {
-    branch = "3";
-    platforms = stdenv.lib.platforms.unix;
-  };
-}
-```
-
-the `src` attribute can be also just a directory.
+Also, I'd like feedback on `overrideAttrs` as a (better IMO) alternative to `overrideDerivation`.
