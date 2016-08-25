@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP/RFC] Make `cmakeFlags` more ergonomic
-Date: Thu, 25 Aug 2016 17:32:38 +0000
-Message-ID: <17886.c242474327@nixpkgs.nixlore.dev>
-In-Reply-To: <17886@nixpkgs.nixlore.dev>
-References: <17886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/pulseaudio: remove stray load-modules
+Date: Thu, 25 Aug 2016 17:37:10 +0000
+Message-ID: <17994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17886#issuecomment-242474327
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17994
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think cmakeFlags should be a list, not a set. A set feels like wrong abstraction to me: a command-line interface is a _list_ of arguments, not a set. (How to specify "foo -v -v" (double verbose) if args is a set?). Just my opinion.
+There was an additional load-modules put into `default.pa` which caused
+pulse to fail.
+- [x] pa starts again
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17994
+base-commit: d378f5fe111860df6104cc9cd7c4d9a60c7da30a
