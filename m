@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support AMD Radeon RX 480 Polaris
-Date: Thu, 25 Aug 2016 15:57:15 +0000
-Message-ID: <17991.c242440419@nixpkgs.nixlore.dev>
-In-Reply-To: <17991@nixpkgs.nixlore.dev>
-References: <17991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP/RFC] Make `cmakeFlags` more ergonomic
+Date: Thu, 25 Aug 2016 15:57:22 +0000
+Message-ID: <17886.c242440465@nixpkgs.nixlore.dev>
+In-Reply-To: <17886@nixpkgs.nixlore.dev>
+References: <17886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17991#issuecomment-242440419
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17886#issuecomment-242440465
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if related: https://github.com/NixOS/nixpkgs/issues/17682, `DRM_AMDGPU_CIK` is also needed for some new cards.
+I'm in favor of this, but I'm not a core contributor, so I think my voice has little value.
+
+сс other Nix developers who have changed cmake in the near past: @ttuegel @abbradar @vcunat @nbp
