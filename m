@@ -1,51 +1,65 @@
 From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kytea: init at 0.4.7
-Date: Thu, 25 Aug 2016 08:49:13 +0000
-Message-ID: <17983.patch.9dc5952bfa41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] groonga: init at 6.0.7
+Date: Thu, 25 Aug 2016 08:49:14 +0000
+Message-ID: <17983.patch.5b8e4e2260ed@nixpkgs.nixlore.dev>
 In-Reply-To: <17983@nixpkgs.nixlore.dev>
 References: <17983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17983/commits/9dc5952bfa417c059a53af917719ea4a8d4bfb88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17983/commits/5b8e4e2260ed51711cc3b30d21866ba427bc90f9
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/kytea/default.nix | 28 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/tools/text/kytea/default.nix
+ pkgs/servers/search/groonga/default.nix | 42 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/servers/search/groonga/default.nix
 
-diff --git a/pkgs/tools/text/kytea/default.nix b/pkgs/tools/text/kytea/default.nix
+diff --git a/pkgs/servers/search/groonga/default.nix b/pkgs/servers/search/groonga/default.nix
 new file mode 100644
-index 000000000000..2aec0d04a619
+index 000000000000..e1e6dacfe984
 --- /dev/null
-+++ b/pkgs/tools/text/kytea/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchurl }:
++++ b/pkgs/servers/search/groonga/default.nix
+@@ -0,0 +1,42 @@
++{ stdenv, fetchurl, mecab, kytea, libedit, pkgconfig
++, suggestSupport ? false, zeromq, libevent, libmsgpack
++, lz4Support ? false, lz4
++, zlibSupport ? false, zlib
++}:
 +
 +stdenv.mkDerivation rec {
 +
-+  name    = "kytea-${version}";
-+  version = "0.4.7";
++  name    = "groonga-${version}";
++  version = "6.0.7";
 +
 +  src = fetchurl {
-+    url    = "http://www.phontron.com/kytea/download/kytea-0.4.6.tar.gz";
-+    sha256 = "0n6d88j0qda4dmy6mcj0cyin46n05m5phvjiah9i4ip54h8vs9s3";
++    url    = "http://packages.groonga.org/source/groonga/groonga-6.0.7.tar.gz";
++    sha256 = "19vpjjq3mqaqy9idlmqg2agrz9dc48a9id8j7nx158pkwjvpj7jf";
 +  };
 +
++  buildInputs = with stdenv.lib; [ pkgconfig mecab kytea libedit ] ++
++    optional lz4Support lz4 ++
++    optional zlibSupport zlib ++
++    optional suggestSupport [ zeromq libevent libmsgpack ];
++
++  configureFlags = with stdenv.lib; ''
++    ${optionalString zlibSupport "--with-zlib"}
++    ${optionalString lz4Support "--with-lz4"}
++  '';
++
 +  meta = with stdenv.lib; {
-+    homepage = http://www.phontron.com/kytea/;
-+    description = "General toolkit developed for analyzing text";
++    homepage = http://groonga.org/;
++    description = "An open-source fulltext search engine and column store";
 +
 +    longDescription = ''
-+      A general toolkit developed for analyzing text, with a focus on Japanese, 
-+      Chinese and other languages requiring word or morpheme segmentation.
++      Groonga is an open-source fulltext search engine and column store. 
++      It lets you write high-performance applications that requires fulltext search.
 +    '';
 +
-+    license = licenses.asl20;
++    license = licenses.lgpl21;
 +
 +    maintainers = [ maintainers.ericsagnes ];
 +    platforms = platforms.linux;
@@ -53,15 +67,15 @@ index 000000000000..2aec0d04a619
 +
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f34f4ae40cd4..bcbc4bc2a167 100644
+index bcbc4bc2a167..0d49fdfdaf65 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2224,6 +2224,8 @@ in
+@@ -1869,6 +1869,8 @@ in
+     ghostscript = null;
+   };
  
-   kst = qt5.callPackage ../tools/graphics/kst { gsl = gsl_1; };
- 
-+  kytea = callPackage ../tools/text/kytea { };
++  groonga = callPackage ../servers/search/groonga { };
 +
-   leocad = callPackage ../applications/graphics/leocad { };
- 
-   less = callPackage ../tools/misc/less { };
+   grub = callPackage_i686 ../tools/misc/grub {
+     buggyBiosCDSupport = config.grub.buggyBiosCDSupport or true;
+   };
