@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrading to NixOS 16.03.1241.5c40862 fails on texlive-cyrillic-2015 (wrong sha1 hash)
-Date: Thu, 25 Aug 2016 07:53:16 +0000
-Message-ID: <17907.c242308138@nixpkgs.nixlore.dev>
-In-Reply-To: <17907@nixpkgs.nixlore.dev>
-References: <17907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Gnome 3.22
+Date: Thu, 25 Aug 2016 08:39:48 +0000
+Message-ID: <17982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17907#issuecomment-242308138
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17982
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I think so. The hash changed upstream, so if we change it in Nixpkgs, too, then we should be fine.
+Start packaging Gnome 3.22 (even though it's not yet released).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17982
+base-commit: 3374aa25bceefb1794bad22cdce7cc3a054f8baf
