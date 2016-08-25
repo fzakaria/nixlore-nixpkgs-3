@@ -1,16 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP/RFC] Make `cmakeFlags` more ergonomic
-Date: Thu, 25 Aug 2016 21:08:40 +0000
-Message-ID: <17886.c242541057@nixpkgs.nixlore.dev>
-In-Reply-To: <17886@nixpkgs.nixlore.dev>
-References: <17886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove redundant -DCMAKE_BUILD_TYPE=Release flags
+Date: Thu, 25 Aug 2016 21:13:29 +0000
+Message-ID: <18000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17886#issuecomment-242541057
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18000
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Sets are nice to work with, but are you really sure that order can never play some role?
-- There will have to be a transition period where both styles are supported. In particular, I don't think it's necessary to convert many packages before there's a consensus on the style.
+###### Motivation for this change
+
+Cleanup I noticed while working on #17886.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Haven't built or tested yet.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18000
+base-commit: 80ed6b5ccf73734e3bac21dfc92fc6d3940ed833
