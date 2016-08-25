@@ -1,53 +1,33 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Install of python3.5-jupyter-1.0.0 fails on mac
-Date: Thu, 25 Aug 2016 05:35:32 +0000
-Message-ID: <17902.c242285320@nixpkgs.nixlore.dev>
-In-Reply-To: <17902@nixpkgs.nixlore.dev>
-References: <17902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hipchat: 4.26.0.1655 -> 4.26.0.1657
+Date: Thu, 25 Aug 2016 06:16:27 +0000
+Message-ID: <17980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17902#issuecomment-242285320
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17980
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't cleaned it up nicely for a PR yet, but I think these changes could get us closer to a working jupyter:
-There seem to be two problems at least:
-- Failing test in dbus because of some missing dependency
-- pyqt is not building correctly
+###### Motivation for this change
 
-```
---- a/pkgs/development/python-modules/dbus/default.nix
-+++ b/pkgs/development/python-modules/dbus/default.nix
-@@ -17,7 +17,7 @@ if isPyPy then throw "dbus-python not supported for interpreter ${python.executa
-     # It seems not to retain the dependency anyway.
-     ++ stdenv.lib.optional (! python ? modules) ncurses;
+Fixed time stamp bug.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
--  doCheck = true;
-+  doCheck = false;
-```
+---
 
-pyqt:
-
-```
-+    ${stdenv.lib.optionalString stdenv.isDarwin ''
-+      export QMAKESPEC="unsupported/macx-clang-libc++" # OS X target after bootstrapping \
-+    ''} \
-
-     substituteInPlace configure.py \
-       --replace 'install_dir=pydbusmoddir' "install_dir='$out/lib/${python.libPrefix}/site-packages/dbus/mainloop'" \
-+      --replace "qt_macx_spec = 'macx-g++'" "qt_macx_spec = 'unsupported/macx-clang-libc++'" # for bootstrapping
-```
-
-```
---- a/pkgs/development/python-modules/sip/4.16.nix
-+++ b/pkgs/development/python-modules/sip/4.16.nix
-@@ -11,7 +11,8 @@ if isPyPy then throw "sip not supported for interpreter ${python.executable}" el
-   configurePhase = ''
-     ${python.executable} ./configure.py \
-       -d $out/lib/${python.libPrefix}/site-packages \
--      -b $out/bin -e $out/include
-+      -b $out/bin -e $out/include \
-+      --deployment-target 10.6
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17980
+base-commit: afb821fa154f113bfdf3f96d7451a37ebbac61eb
