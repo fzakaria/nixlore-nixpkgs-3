@@ -1,38 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: "Print Test Page" in GNOME results in error
-Date: Thu, 25 Aug 2016 14:10:44 +0000
-Message-ID: <17990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.django: 1.9.5 -> 1.9.9 and 1.8.12 -> 1.8.14
+Date: Thu, 25 Aug 2016 14:10:49 +0000
+Message-ID: <17938.c242400475@nixpkgs.nixlore.dev>
+In-Reply-To: <17938@nixpkgs.nixlore.dev>
+References: <17938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17990
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17938#issuecomment-242400475
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Setting up a printer in GNOME and pressing "Print Test Page" (in system-config-printer) results in this error dialog:
-
-```
-CUPS server error
-There was an error during the CUPS operation: 'No such file or directory'.
-```
-
-AFAIK, this is not a regression, it has simply never worked.
-### Steps to reproduce
-
-```
-$ nix-build -A system-config-printer
-$ ./result/bin/system-config-printer
-... add printer
-... select "Print Test Page"
-... watch the error message appear and no print being done
-```
-## Technical details
-- System: NixOS 16.09.git.6bfe459 (Flounder) (latest master as of today)
-- Nix version: 1.11.2
-- Nixpkgs version: b71d71c576df3dbac8af76241260246010e08536  (latest master as of today)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/17990
+@kevinmarsh Could the commit messages be `pythonPackages.django_1_8: 1.8.12 -> 1.8.14` and ``pythonPackages.django_1_9: 1.9.5 -> 1.9.9`? `pythonPackages.django` is an alias to django_1_10.
