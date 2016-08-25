@@ -1,26 +1,52 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inkscape: fix on darwin (fixes #15768)
-Date: Thu, 25 Aug 2016 13:38:26 +0000
-Message-ID: <17962.c242389131@nixpkgs.nixlore.dev>
-In-Reply-To: <17962@nixpkgs.nixlore.dev>
-References: <17962@nixpkgs.nixlore.dev>
+Subject: pkgs.linux.override { extraConfig = ... } stopped working?
+Date: Thu, 25 Aug 2016 13:41:53 +0000
+Message-ID: <17989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17962#issuecomment-242389131
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17989
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`$ ./result/bin/inkscape
-Nothing to do!`
+## Issue description
 
-let me know when you've updated the fetchurl to fetchpatch and I'll go ahead and merge it.
+On NixOS 16.03 I use this override to customize the kernel config:
+
+```
+  nixpkgs.config = {
+    packageOverrides = pkgs: {
+      linux_4_4 = pkgs.linux_4_4.override {
+        # Add Ubuntu CIFS configuration
+        extraConfig = ''
+          CIFS_STATS y
+          CIFS_WEAK_PW_HASH y
+          CIFS_UPCALL y
+          CIFS_XATTR y
+          CIFS_POSIX y
+          CIFS_ACL y
+          CIFS_DEBUG y
+          CIFS_DFS_UPCALL y
+          CIFS_SMB2 y
+          CIFS_SMB311 y
+          CIFS_FSCACHE y
+        '';
+      };
+    };
+  };
+```
+
+But on NixOS unstable (git master) that config is not applied. Both master and stable use the linux 4.4 kernel, so I think I'm modifying the right attribute. But somethings wrong. What? Where?
+
+(Btw, is there a way to customize the _current_ kernel? I don't like that I'm using version specific attribute above.)
+### Steps to reproduce
+
+Build NixOS on release-16.03 and master with customized kernel config. Notice that the customization isn't applied on master.
+## Technical details
+- System: NixOS
+- Nix version: 1.11.2
+- Nixpkgs version: 6bfe45935541c20032bcaab910dc1a69087adfbf (master branch today)
 
 ---
-
-Review status: 1 of 2 files reviewed at latest revision, 1 unresolved discussion, some commit checks broke.
-
----
-
-_Comments from [Reviewable](https://reviewable.io:443/reviews/nixos/nixpkgs/17962#-:-KQ0uy_FATaAj8a3u1eo:b-uqv7uv)_
+GitHub: https://github.com/NixOS/nixpkgs/issues/17989
