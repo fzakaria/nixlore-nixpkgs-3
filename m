@@ -1,31 +1,21 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Support AMD Radeon RX 480 Polaris
-Date: Thu, 25 Aug 2016 14:13:57 +0000
-Message-ID: <17991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] buildbot9 and plugins
+Date: Thu, 25 Aug 2016 14:14:24 +0000
+Message-ID: <17699.c242401754@nixpkgs.nixlore.dev>
+In-Reply-To: <17699@nixpkgs.nixlore.dev>
+References: <17699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17991
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17699#issuecomment-242401754
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As [reported elsewhere](https://www.phoronix.com/scan.php?page=news_item&px=AMD-Open-Sourced-Polaris), this recently released graphics card already has upstream driver support in Mesa, LLVM, and the kernel. I'm collecting the required changes and upgrades that are required to add support in NixOS here.
-- [x] Linux >= 4.7
-- [x] Mesa >= 12: this is already in staging, see #17957
-- [x] LLVM >= 3.9, see #18007 
-- [x] Switch Mesa to LLVM 3.9
-- [x] Set `DRM_AMD_POWERPLAY=y` in kernel config, see #18005
-- [x] ~~Figure out why plymouth fails in staging.~~ No idea what happened, I did not even have plymouth enabled.
+Does buildbot need the plugins during build-time of the package to support the features provided by the plugins, or is it like any Python package and you can add the functionality by installing the plugin after buildbot has already been build? 
 
-Then it should work with the following configuration:
+The reason I am asking is that if it doesn't need the plugins during build time, then they shouldn't be added as dependencies of the package. A cleaner option is in that case would be to use a `python.buildEnv`/`python.withPackages` solution.
 
-``` nix
-{ boot.kernelPackages = pkgs.linuxPackages_4_7;
-  services.xserver.videoDrivers = [ "amdgpu" ]; }
-```
+Just after I typed the above I read again about `www` and the circular dependency so I guess the plugins are really needed during build-time.
 
-(The radeon kernel module does not need to blacklisted as we have a nixos module that adds it the blacklist when amdgpu is used as an xorg driver.)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/17991
+Anyway, aside from the small comments I would say its good to go :+1:
