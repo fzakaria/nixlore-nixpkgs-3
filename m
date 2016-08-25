@@ -1,38 +1,34 @@
-From: "YPares" <YPares@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Difference between `nix-shell -A sthg` and `nix-shell shell.nix`
-Date: Thu, 25 Aug 2016 09:19:26 +0000
-Message-ID: <17984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oxygenfonts: init at 20160825
+Date: Thu, 25 Aug 2016 09:29:15 +0000
+Message-ID: <17985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17984
-X-GitHub-Login: YPares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17985
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-When I run `nix-shell '<nixpkgs>' -A haskell.compiler.ghc801`
-the dependencies are downloaded like they should and everything goes OK.
-
-However, if I make this simple `shell.nix` which should do the same:
-```
-let p = import <nixpkgs> {};
-in p.haskell.packages.ghc801
-```
-and then run `nix-shell ./shell.nix` then it fails with:
-```
-error: assertion failed at /nix/store/175hf0qc88288pmdgfnr90r76nj465vi-nixpkgs-16.09pre88945.5120af0/nixpkgs/pkgs/os-specific/darwin/apple-source-releases/CF/default.nix:4:1
-(use ‘--show-trace’ to show detailed location information)
-```
-and I had to add `allowBroken = true` to my `.nixpkgs/config.nix` to see that, or else in the second case it just goes:
-```
-error: Package ‘Elm-0.13’ in ‘/nix/store/175hf0qc88288pmdgfnr90r76nj465vi-nixpkgs-16.09pre88945.5120af0/nixpkgs/pkgs/development/haskell-modules/hackage-packages.nix:4632’ is marked as broken, refusing to evaluate.
-```
-## Technical details
-- System: Ubuntu 15.10
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: 16.09pre88945.5120af0
+This font is used in the KDE desktop, and the mono font seems to be the default in e.g. Konsole. 
+So it should probably be added to those packages as well.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/17984
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/17985
+base-commit: dfb3707dab86c852991d0668db2f46f0e3ba0ed9
