@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrading to NixOS 16.03.1241.5c40862 fails on texlive-cyrillic-2015 (wrong sha1 hash)
-Date: Thu, 25 Aug 2016 21:43:46 +0000
-Message-ID: <17907.closed.1472161426@nixpkgs.nixlore.dev>
-In-Reply-To: <17907@nixpkgs.nixlore.dev>
-References: <17907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rust: bump registry and racerd
+Date: Thu, 25 Aug 2016 22:02:35 +0000
+Message-ID: <17944.c242556931@nixpkgs.nixlore.dev>
+In-Reply-To: <17944@nixpkgs.nixlore.dev>
+References: <17944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17907
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17944#issuecomment-242556931
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Likely. We should open an upstream issue for this and/or fix this via "magic paths" mentioned in #17670
