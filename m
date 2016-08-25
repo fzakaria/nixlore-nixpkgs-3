@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.2.1 -> 1.4.0
-Date: Thu, 25 Aug 2016 20:18:19 +0000
-Message-ID: <17996.c242523516@nixpkgs.nixlore.dev>
-In-Reply-To: <17996@nixpkgs.nixlore.dev>
-References: <17996@nixpkgs.nixlore.dev>
+Subject: Re: Upgrading to NixOS 16.03.1241.5c40862 fails on texlive-cyrillic-2015 (wrong sha1 hash)
+Date: Thu, 25 Aug 2016 20:25:37 +0000
+Message-ID: <17907.c242526201@nixpkgs.nixlore.dev>
+In-Reply-To: <17907@nixpkgs.nixlore.dev>
+References: <17907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17996#issuecomment-242523516
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17907#issuecomment-242526201
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ptival, thanks for your PR! By analyzing the annotation information on this pull request, we identified @simonvandel, @mucaho and @jgillich to be potential reviewers
+I suppose we could take what's in master now.
