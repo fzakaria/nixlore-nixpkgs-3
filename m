@@ -1,15 +1,15 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc-2.24 build failure: /bin/sh: bad interpreter: No such file or directory -- missing build-sandbox-paths glibc in the build chroot
-Date: Fri, 26 Aug 2016 21:24:47 +0000
-Message-ID: <18015.c242855659@nixpkgs.nixlore.dev>
-In-Reply-To: <18015@nixpkgs.nixlore.dev>
-References: <18015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: fix CVE-2016-2177
+Date: Fri, 26 Aug 2016 21:53:37 +0000
+Message-ID: <17928.c242861149@nixpkgs.nixlore.dev>
+In-Reply-To: <17928@nixpkgs.nixlore.dev>
+References: <17928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18015#issuecomment-242855659
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17928#issuecomment-242861149
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm, what are the factors in the decision of what to put inside the glibc bootstrap chroot?   Are you sure it isn't just luck on your end?
+I didn't understand low priority as not worth fixing/cherry-picking.
