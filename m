@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: 2.26.1 -> 2.27
-Date: Fri, 26 Aug 2016 06:55:58 +0000
-Message-ID: <18006.c242645485@nixpkgs.nixlore.dev>
-In-Reply-To: <18006@nixpkgs.nixlore.dev>
-References: <18006@nixpkgs.nixlore.dev>
+Subject: Re: dbus-update-activation-environment is broken
+Date: Fri, 26 Aug 2016 07:03:20 +0000
+Message-ID: <17943.c242646711@nixpkgs.nixlore.dev>
+In-Reply-To: <17943@nixpkgs.nixlore.dev>
+References: <17943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18006#issuecomment-242645485
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17943#issuecomment-242646711
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lancelotsix, thanks for your PR! By analyzing the annotation information on this pull request, we identified @edolstra, @vcunat and @viric to be potential reviewers
+Try with this commit: https://github.com/peterhoeg/nixpkgs/commit/83cb6ec399e067b0d111abc39381204d1796758f
+
+I have been running with that patch applied locally for months.
