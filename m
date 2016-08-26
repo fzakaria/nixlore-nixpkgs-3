@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GTK3 apps have no widget themes
-Date: Mon, 22 Aug 2016 14:25:13 +0000
-Message-ID: <5053.c241429374@nixpkgs.nixlore.dev>
+Date: Fri, 26 Aug 2016 07:06:00 +0000
+Message-ID: <5053.c242647141@nixpkgs.nixlore.dev>
 In-Reply-To: <5053@nixpkgs.nixlore.dev>
 References: <5053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5053#issuecomment-241429374
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5053#issuecomment-242647141
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously the wiki, but I’m not sure where something like that should go now (cc @garbas). We desperately need a cookbook.
+there is already a section on [Qt](http://nixos.org/nixpkgs/manual/#sec-language-qt), i guess we can create one for GTK as well
