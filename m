@@ -1,33 +1,28 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc-2.24 build failure: /bin/sh: bad interpreter: No such file or directory -- missing build-sandbox-paths glibc in the build chroot
-Date: Fri, 26 Aug 2016 19:57:26 +0000
-Message-ID: <18015.c242835713@nixpkgs.nixlore.dev>
-In-Reply-To: <18015@nixpkgs.nixlore.dev>
-References: <18015@nixpkgs.nixlore.dev>
+Subject: Re: Install of python3.5-jupyter-1.0.0 fails on mac
+Date: Fri, 26 Aug 2016 20:47:42 +0000
+Message-ID: <17902.c242847492@nixpkgs.nixlore.dev>
+In-Reply-To: <17902@nixpkgs.nixlore.dev>
+References: <17902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18015#issuecomment-242835713
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17902#issuecomment-242847492
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar, it seems the absence of proper glibc within the build chroot is the problem:
+I guess for darwin builds we should peek at homebrew: 
+I think the following patch replaces the stack_size line: `LINKFORSHARED="-Wl,-stack_size,1000000 $LINKFORSHARED"`
+https://github.com/Homebrew/homebrew-core/blob/master/Formula/python3.rb#L219
 
-...so, from the following we can see that:
-1.  the bash used is indeed /nix/store/a2li4sl9pxh9aflqia2gp7w88ayvjwci-bash-4.3-p42/bin/bash
-2.  the required glibc isn't available within the chroot -- another one is:
+This should get rid of the stack_size stuff:
 
 ```
-[deepfire@andromedae:~]$ nix-store --realise -vvvv /nix/store/1yzzfs5fpyjgakvxxndwindgwrdq7lzc-glibc-2.24.drv 2>&1 | grep 'mount.*\(bash\|glibc\).* to '
-|   |   |   bind mounting ‘/nix/store/a2li4sl9pxh9aflqia2gp7w88ayvjwci-bash-4.3-p42/bin/bash’ to ‘/nix/store/1yzzfs5fpyjgakvxxndwindgwrdq7lzc-glibc-2.24.drv.chroot/bin/sh’
-|   |   |   bind mounting ‘/nix/store/a2li4sl9pxh9aflqia2gp7w88ayvjwci-bash-4.3-p42’ to ‘/nix/store/1yzzfs5fpyjgakvxxndwindgwrdq7lzc-glibc-2.24.drv.chroot/nix/store/a2li4sl9pxh9aflqia2gp7w88ayvjwci-bash-4.3-p42’
-|   |   |   bind mounting ‘/nix/store/wl89vbkp25zp9xq1pgnvxlbm1cgqyb0q-bootstrap-glibc’ to ‘/nix/store/1yzzfs5fpyjgakvxxndwindgwrdq7lzc-glibc-2.24.drv.chroot/nix/store/wl89vbkp25zp9xq1pgnvxlbm1cgqyb0q-bootstrap-glibc’
-|   |   |   bind mounting ‘/tmp/nix-build-glibc-2.24.drv-6’ to ‘/nix/store/1yzzfs5fpyjgakvxxndwindgwrdq7lzc-glibc-2.24.drv.chroot/tmp/nix-build-glibc-2.24.drv-0’
-
-[deepfire@andromedae:~]$ ldd /nix/store/a2li4sl9pxh9aflqia2gp7w88ayvjwci-bash-4.3-p42/bin/bash
-    linux-vdso.so.1 (0x00007ffde9dd8000)
-    libdl.so.2 => /nix/store/i0jphfihyndhv9lh1bgi1vlzygc1w8n1-glibc-2.24/lib/libdl.so.2 (0x00007f19781cf000)
-    libc.so.6 => /nix/store/i0jphfihyndhv9lh1bgi1vlzygc1w8n1-glibc-2.24/lib/libc.so.6 (0x00007f1977e31000)
-    /nix/store/i0jphfihyndhv9lh1bgi1vlzygc1w8n1-glibc-2.24/lib/ld-linux-x86-64.so.2 (0x00007f19783d3000)
+  prePatch = optionalString stdenv.isDarwin ''
+    substituteInPlace configure --replace '`/usr/bin/arch`' '"i386"'
+    substituteInPlace configure --replace '-Wl,-stack_size,1000000' ' '
+  '';
 ```
+
+I will test if this change makes it easier to get the `pygobject3` to work. Of course this could break other stuff... (Testing this on: https://github.com/knedlsepp/nixpkgs/commits/fix-python3.5-jupyter-1.0.0)
