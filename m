@@ -1,36 +1,63 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "Josef Kemetmueller" <josef.kemetmueller@aon.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3.5-jupyter: Fix build issue #17902
-Date: Fri, 26 Aug 2016 23:55:47 +0000
-Message-ID: <18025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3.x: Patch extra stack size on darwin
+Date: Fri, 26 Aug 2016 23:55:48 +0000
+Message-ID: <18025.patch.b7819e38c4a7@nixpkgs.nixlore.dev>
+In-Reply-To: <18025@nixpkgs.nixlore.dev>
+References: <18025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18025/commits/b7819e38c4a7487a0d09bdf64275a246bf29a8e2
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes the python3.5-jupyter build issue #17902. 
-###### Details
-
-A few modules needed fixing for this:
-- The pygobject3 package needed `which` and `ncurses` on darwin. (On darwin pygobject3 needs to find the libraries python3.5 was built with, in our case `ncurses`).
-- The pygobject3 package build script was confused because `python3.5-config --ldflags` contained `-Wl,-stack_size,1000000`, which upstream uses so some deep recursions in their unit tests work. However the `python3.rb` Formula on homebrew ignores this flag and `doCheck` is not set to true anyway, so we follow the same approach and compile python3.5 without the stack_size flag.
-- pyqt4 needs the target platform `unsupported/macx-clang-libc++` in two phases: first the bootstrapping phase where qt stuff is found and second the build phase.
-###### Things done
-- [ ] Tested using sandboxing ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS, or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [x] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Compiling python with "-Wl,-stack_size,1000000" causes problems when
+compiling for example pygobject3. pygobject3 uses "python3.x-config
+--ldflags" during installation and then fails when
+"-Wl,-stack_size,1000000" is present. Maybe we should investigate
+removing this during the build of pyobject3, but this stack_size flag is
+also not used on the popular darwin homebrew-core channel for python3.5,
+so it seems safe to remove it.
 ---
+ pkgs/development/interpreters/python/cpython/3.4/default.nix | 1 +
+ pkgs/development/interpreters/python/cpython/3.5/default.nix | 1 +
+ pkgs/development/interpreters/python/cpython/3.6/default.nix | 1 +
+ 3 files changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18025
-base-commit: 4dfafbc0c3d1d7b418c8b3a097c7d2cded3e241e
+diff --git a/pkgs/development/interpreters/python/cpython/3.4/default.nix b/pkgs/development/interpreters/python/cpython/3.4/default.nix
+index 2293e6d485a9..2e7d3a03141e 100644
+--- a/pkgs/development/interpreters/python/cpython/3.4/default.nix
++++ b/pkgs/development/interpreters/python/cpython/3.4/default.nix
+@@ -60,6 +60,7 @@ stdenv.mkDerivation {
+ 
+   prePatch = optionalString stdenv.isDarwin ''
+     substituteInPlace configure --replace '`/usr/bin/arch`' '"i386"'
++    substituteInPlace configure --replace '-Wl,-stack_size,1000000' ' '
+   '';
+ 
+   preConfigure = ''
+diff --git a/pkgs/development/interpreters/python/cpython/3.5/default.nix b/pkgs/development/interpreters/python/cpython/3.5/default.nix
+index 1b6814ea4363..69d3df32a326 100644
+--- a/pkgs/development/interpreters/python/cpython/3.5/default.nix
++++ b/pkgs/development/interpreters/python/cpython/3.5/default.nix
+@@ -57,6 +57,7 @@ stdenv.mkDerivation {
+ 
+   prePatch = optionalString stdenv.isDarwin ''
+     substituteInPlace configure --replace '`/usr/bin/arch`' '"i386"'
++    substituteInPlace configure --replace '-Wl,-stack_size,1000000' ' '
+   '';
+ 
+   preConfigure = ''
+diff --git a/pkgs/development/interpreters/python/cpython/3.6/default.nix b/pkgs/development/interpreters/python/cpython/3.6/default.nix
+index 2c1846442070..3a6635cd8b62 100644
+--- a/pkgs/development/interpreters/python/cpython/3.6/default.nix
++++ b/pkgs/development/interpreters/python/cpython/3.6/default.nix
+@@ -61,6 +61,7 @@ stdenv.mkDerivation {
+ 
+   prePatch = optionalString stdenv.isDarwin ''
+     substituteInPlace configure --replace '`/usr/bin/arch`' '"i386"'
++    substituteInPlace configure --replace '-Wl,-stack_size,1000000' ' '
+   '';
+ 
+   preConfigure = ''
