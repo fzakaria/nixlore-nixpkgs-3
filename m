@@ -1,26 +1,33 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Install of python3.5-jupyter-1.0.0 fails on mac
-Date: Fri, 26 Aug 2016 15:51:11 +0000
-Message-ID: <17902.c242773765@nixpkgs.nixlore.dev>
-In-Reply-To: <17902@nixpkgs.nixlore.dev>
-References: <17902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] newpkg: gnuradio-gsm , gnuradio-ais, gnuradio-rds, libosmocore-0.9.0
+Date: Fri, 26 Aug 2016 16:02:00 +0000
+Message-ID: <18018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17902#issuecomment-242773765
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18018
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in the libpython-regard:
+###### Motivation for this change
 
-```
-checking for python version... (cached) 3.5
-checking for python platform... (cached) darwin
-checking for python script directory... (cached) ${prefix}/lib/python3.5/site-packages
-checking for python extension module directory... (cached) ${exec_prefix}/lib/python3.5/site-packages
-checking for headers required to compile python extensions... found
-checking for libraries required to embed python... no
-configure: error: Python libs not found. Windows and Darwin require Python modules to be explicitly linked to libpython.
-builder for ‘/nix/store/9x99c31cvc2j3ql83rl9pgscj5ihrk0g-pygobject-3.20.0.drv’ failed with exit code 1
-```
+This adds three new blocks to gnuradio and the dependency needed for them.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18018
+base-commit: 068106cf6a985b5ea5755d0bbad31f941804b62c
