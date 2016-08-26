@@ -1,15 +1,34 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "Print Test Page" in GNOME results in error
-Date: Fri, 26 Aug 2016 16:30:41 +0000
-Message-ID: <17990.c242784066@nixpkgs.nixlore.dev>
-In-Reply-To: <17990@nixpkgs.nixlore.dev>
-References: <17990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv substitute: fail on non-existant input file
+Date: Fri, 26 Aug 2016 16:33:26 +0000
+Message-ID: <18019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17990#issuecomment-242784066
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18019
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try wrapping `system-config-printer` with `CUPS_DATADIR=${cups-filters}/share/cups` (as @matthewbauer suggested but give it `cups-filters` instead) -- it may help.
+Citing @edolstra in #9744:
+
+> For example, the upower expression has:
+> 
+> ```
+>   substituteInPlace src/notify-upower.sh \
+>     --replace /usr/bin/dbus-send ${dbus_tools}/bin/dbus-send
+> ```
+> 
+> but src/notify-upower.sh doesn't exist. The builder just prints
+> 
+> cat: src/notify-upower.sh: No such file or directory
+> 
+> and continues.
+
+fixes #9744
+
+This makes this a hard error, we've had this enabled for a few weeks on our master branch and fixed some errors, and pushed them to nixos/nixpkgs master already, but there probably are more cases, these are very simple to fix by simply removing the invocation and checking if another file needs substituting in its place. Could warrant its own jobset on hydra, but I'd be inclined to push it to staging directly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18019
+base-commit: c8a7e0b54054e2f1fa33252ff1920f6b192593e1
