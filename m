@@ -1,15 +1,30 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "Print Test Page" in GNOME results in error
-Date: Fri, 26 Aug 2016 06:32:58 +0000
-Message-ID: <17990.c242641740@nixpkgs.nixlore.dev>
-In-Reply-To: <17990@nixpkgs.nixlore.dev>
-References: <17990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdiskfree: init at 16.08.0
+Date: Fri, 26 Aug 2016 06:41:23 +0000
+Message-ID: <18003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17990#issuecomment-242641740
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18003
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the `testprint` file it's looking for comes from the `cups-filters` package. Should we make it compile time or runtime dependency? cc @abbradar (has done lots of printing stuff lately, AFAIR).
+###### Motivation for this change
+
+kdf was ported to kf5 with the release of 16.08
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18003
+base-commit: e7ca2ce4bb297db9c9eeb5c2936f5064402a1e83
