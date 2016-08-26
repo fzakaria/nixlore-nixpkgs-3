@@ -1,17 +1,15 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: standardize multi-versioning suffix pattern in all-packages.nix
-Date: Fri, 26 Aug 2016 14:35:02 +0000
-Message-ID: <17625.c242752673@nixpkgs.nixlore.dev>
-In-Reply-To: <17625@nixpkgs.nixlore.dev>
-References: <17625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: fix CVE-2016-2177
+Date: Fri, 26 Aug 2016 14:40:20 +0000
+Message-ID: <17928.c242754141@nixpkgs.nixlore.dev>
+In-Reply-To: <17928@nixpkgs.nixlore.dev>
+References: <17928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17625#issuecomment-242752673
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17928#issuecomment-242754141
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure if we should use python3_3 or python_3_3 (probably the former to be consistent with the python3 attribute).
-
-_python3_ should not be a separate attribute. Instead, if multiple python versions can be chosen, they shall be stored in a set (dict, list, etc.) which can be used to determine the requested python version(s).
+Why was this backported to 16.03 if it's low impact (see https://github.com/NixOS/nixpkgs/pull/17928#issuecomment-241725982)?
