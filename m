@@ -1,18 +1,35 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "cransom" <cransom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: DisplayLink support
-Date: Fri, 26 Aug 2016 22:49:13 +0000
-Message-ID: <18023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blink1-tool: init at 1.98
+Date: Fri, 26 Aug 2016 23:49:10 +0000
+Message-ID: <18024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18023
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18024
+X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-DisplayLink, as far as I can tell, seems to be unfortunately emerging as the only choice for connecting external monitors to laptops without display ports (for example, via the [Dell adapter](http://accessories.us.dell.com/sna/productdetail.aspx?c=us&cs=19&l=en&sku=470-ABHH)). It would be great if NixOS could support it.
+###### Motivation for this change
 
-I have no idea what is involved in this. There is an Ubuntu driver. DisplayLink the company claims that it should be possible to port ([Porting the DisplayLink Ubuntu driver to other Linux distributions](http://support.displaylink.com/knowledgebase/articles/679060)). The [Arch wiki](https://wiki.archlinux.org/index.php/DisplayLink) says it's difficult to get working.
+This client has a few more useful options than the one that gets distributed in the Haskell packages.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/18023
+
+The command line tool for the blink(1) notification light.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18024
+base-commit: c4dc998b69312571deece921a5378448b4c153d9
