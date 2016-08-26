@@ -1,35 +1,35 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Build go package 1.7
-Date: Fri, 26 Aug 2016 12:48:05 +0000
-Message-ID: <18014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildGoPackage: build with go 1.7
+Date: Fri, 26 Aug 2016 12:48:06 +0000
+Message-ID: <18014.patch.4329958cf592@nixpkgs.nixlore.dev>
+In-Reply-To: <18014@nixpkgs.nixlore.dev>
+References: <18014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18014/commits/4329958cf59292edae124dfb9297a10d58b22f91
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-go 1.7 is now the default go compiler but isn't used by the packages using the `buildGoPackage` constructor.
-
-All the packages are compiling successfully except "leaps" which is broken on master already.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18014
-base-commit: 40e0e5fb0bd74642618e1af2bf5a7dcc4be97088
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f5c5b3f73bad..39bfe8f447a9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10009,7 +10009,11 @@ in
+     go = go_1_6;
+   };
+ 
+-  buildGoPackage = buildGo16Package;
++  buildGo17Package = callPackage ../development/go-modules/generic {
++    go = go_1_7;
++  };
++
++  buildGoPackage = buildGo17Package;
+ 
+   go2nix = callPackage ../development/tools/go2nix { };
+ 
