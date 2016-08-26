@@ -1,69 +1,36 @@
-From: "Casey Ransom" <casey.ransom@lookout.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blink1-tool: init at 1.98
-Date: Fri, 26 Aug 2016 23:49:11 +0000
-Message-ID: <18024.patch.59b32b92e0a1@nixpkgs.nixlore.dev>
-In-Reply-To: <18024@nixpkgs.nixlore.dev>
-References: <18024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3.5-jupyter: Fix build issue #17902
+Date: Fri, 26 Aug 2016 23:55:47 +0000
+Message-ID: <18025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18024/commits/59b32b92e0a1dd833a9d6dca00f11f0547558f34
-X-GitHub-Login: cransom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18025
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The command line tool for the blink(1) notification light.
----
- pkgs/tools/misc/blink1-tool/default.nix | 29 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/tools/misc/blink1-tool/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/blink1-tool/default.nix b/pkgs/tools/misc/blink1-tool/default.nix
-new file mode 100644
-index 000000000000..29b199e5866b
---- /dev/null
-+++ b/pkgs/tools/misc/blink1-tool/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchurl, libusb1, pkgconfig, ... }:
-+
-+stdenv.mkDerivation rec {
-+  name = "blink1-${version}";
-+  version = "v1.98";
-+
-+  src = fetchurl {
-+    url = "https://github.com/todbot/blink1/archive/${version}.tar.gz";
-+    sha256 = "05hbnp20cdvyyqf6jr01waz1ycis20qzsd8hn27snmn6qd48igrb";
-+  };
-+
-+  buildInputs = [ libusb1 pkgconfig ];
-+
-+  configurePhase = ''
-+    cd commandline
-+  '';
-+
-+  installPhase = ''
-+    PREFIX=$out make install
-+  '';
-+
-+  meta = {
-+    description = "Command line client for the blink(1) notification light";
-+    homepage = https://blink1.thingm.com/;
-+    license = stdenv.lib.licenses.cc-by-sa-30;
-+    maintainers = [ stdenv.lib.maintainers.cransom ];
-+    platforms = stdenv.lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fded25cd70f1..66a59febe6a1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -592,6 +592,8 @@ in
-     gnutls = gnutls33;
-   };
- 
-+  blink1-tool = callPackage ../tools/misc/blink1-tool { };
-+
-   blitz = callPackage ../development/libraries/blitz { };
- 
-   blockdiag = pythonPackages.blockdiag;
+This fixes the python3.5-jupyter build issue #17902. 
+###### Details
+
+A few modules needed fixing for this:
+- The pygobject3 package needed `which` and `ncurses` on darwin. (On darwin pygobject3 needs to find the libraries python3.5 was built with, in our case `ncurses`).
+- The pygobject3 package build script was confused because `python3.5-config --ldflags` contained `-Wl,-stack_size,1000000`, which upstream uses so some deep recursions in their unit tests work. However the `python3.rb` Formula on homebrew ignores this flag and `doCheck` is not set to true anyway, so we follow the same approach and compile python3.5 without the stack_size flag.
+- pyqt4 needs the target platform `unsupported/macx-clang-libc++` in two phases: first the bootstrapping phase where qt stuff is found and second the build phase.
+###### Things done
+- [ ] Tested using sandboxing ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS, or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18025
+base-commit: 4dfafbc0c3d1d7b418c8b3a097c7d2cded3e241e
