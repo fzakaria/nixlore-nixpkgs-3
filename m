@@ -1,39 +1,19 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] DisplayLink driver and module
-Date: Sat, 27 Aug 2016 21:18:28 +0000
-Message-ID: <18041.c242941412@nixpkgs.nixlore.dev>
-In-Reply-To: <18041@nixpkgs.nixlore.dev>
-References: <18041@nixpkgs.nixlore.dev>
+Subject: Re: dockerized Haskell app crashes: getProtocolByName: does not exist (no such protocol name: udp)
+Date: Sat, 27 Aug 2016 22:11:26 +0000
+Message-ID: <18038.c242943703@nixpkgs.nixlore.dev>
+In-Reply-To: <18038@nixpkgs.nixlore.dev>
+References: <18038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18041#issuecomment-242941412
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18038#issuecomment-242943703
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've add `modesetting` added since I mentioned it [here](https://github.com/NixOS/nixpkgs/pull/18041#issuecomment-242939263).
+Your base image is empty. You have no /etc/hosts or /etc/nsswitch.conf which are probably required for that code.
 
-Nothing plugged in, no service running.
+I recommend using an Alpine base image with nsswitch, like so:
 
-```
-chris@renzo ~> xrandr --listproviders
-Providers: number : 2
-Provider 0: id: 0x47 cap: 0x2, Sink Output crtcs: 3 outputs: 5 associated providers: 0 name:modesetting
-Provider 1: id: 0x2ae cap: 0x2, Sink Output crtcs: 1 outputs: 1 associated providers: 0 name:modesetting
-```
-
-`strace /nix/store/4b8pl58v6619ns5il393ibiq7pf1gyls-displaylink-1.1.62/bin/DisplayLinkManager 2>&1 | grep "\-1" > /tmp/strace`
-
-Plugged in device.
-
-```
-chris@renzo ~> xrandr --listproviders
-Providers: number : 2
-Provider 0: id: 0x47 cap: 0x2, Sink Output crtcs: 3 outputs: 5 associated providers: 0 name:modesetting
-Provider 1: id: 0x2ae cap: 0x2, Sink Output crtcs: 1 outputs: 1 associated providers: 0 name:modesetting
-```
-
-Stopped service.
-
-[Strace output](https://gist.github.com/chris-martin/26504b0e34dd8893418561c3bcbe897f)
+https://github.com/purefn/hiplambda/blob/master/deploy/docker.nix
