@@ -1,37 +1,33 @@
-From: "rnhmjoj" <micheleguerinirocco@me.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imv: fix failing build
-Date: Sat, 27 Aug 2016 04:48:13 +0000
-Message-ID: <18028.patch.f0daeb575a05@nixpkgs.nixlore.dev>
-In-Reply-To: <18028@nixpkgs.nixlore.dev>
-References: <18028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Vapoursynth
+Date: Sat, 27 Aug 2016 05:12:40 +0000
+Message-ID: <18029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18028/commits/f0daeb575a053ade51a44982e64f1d336431fbf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18029
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/imv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/imv/default.nix b/pkgs/applications/graphics/imv/default.nix
-index dc9df2fb8522..16a05607da38 100644
---- a/pkgs/applications/graphics/imv/default.nix
-+++ b/pkgs/applications/graphics/imv/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchgit, SDL2, SDL2_ttf, freeimage }:
-+{ stdenv, fetchgit, SDL2, SDL2_ttf, freeimage, fontconfig }:
- 
- stdenv.mkDerivation rec {
-   name = "imv-${version}";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0fhc944g7b61jrkd4wn1piq6dkpabsbxpm80pifx9dqmj16sf0pf";
-   };
- 
--  buildInputs = [ SDL2 SDL2_ttf freeimage ];
-+  buildInputs = [ SDL2 SDL2_ttf freeimage fontconfig ];
- 
-   configurePhase = "substituteInPlace Makefile --replace /usr $out";
- 
+Add packages for vapoursynth and other dependencies and enable vapoursynth scripting support in mpv. The true motivation is having 24Hz -> 60Hz motion frame interpolation.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18029
+base-commit: d408070024cb67021296e668b47095943a9fa984
