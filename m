@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Magic Python regexp breaks a script
-Date: Sat, 27 Aug 2016 09:35:20 +0000
-Message-ID: <16133.closed.1472290520@nixpkgs.nixlore.dev>
-In-Reply-To: <16133@nixpkgs.nixlore.dev>
-References: <16133@nixpkgs.nixlore.dev>
+Subject: Re: Eclipse with Marketplace does not work (glib gschemas error)
+Date: Sat, 27 Aug 2016 15:42:41 +0000
+Message-ID: <16521.c242924293@nixpkgs.nixlore.dev>
+In-Reply-To: <16521@nixpkgs.nixlore.dev>
+References: <16521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16133
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16521#issuecomment-242924293
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I thought so, but this case seems strange/different. I can't pinpoint what's missing or reproduce it (but I only tried for several minutes.)
