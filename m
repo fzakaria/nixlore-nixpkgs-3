@@ -1,24 +1,17 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "ben0x539" <ben0x539@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "audit: 2.4.4 -> 2.6.6"
-Date: Sat, 27 Aug 2016 11:57:44 +0000
-Message-ID: <18027.c242913084@nixpkgs.nixlore.dev>
-In-Reply-To: <18027@nixpkgs.nixlore.dev>
-References: <18027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evolution: improve out-of-gnome use
+Date: Sat, 27 Aug 2016 12:08:16 +0000
+Message-ID: <17926.c242913542@nixpkgs.nixlore.dev>
+In-Reply-To: <17926@nixpkgs.nixlore.dev>
+References: <17926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18027#issuecomment-242913084
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17926#issuecomment-242913542
+X-GitHub-Login: ben0x539
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm Just tried.
+`wrapGAppsHook` is pretty rad.
 
-```
-security.audit.enable = false;
-boot.kernelParams = [ "audit=0" ];
-```
-
-(https://github.com/NixOS/nixpkgs/issues/16590)
-
-The service was disable BUT lightdm still halted :(
+`travis-ci` didn't manage to build this because it takes too long, I guess
