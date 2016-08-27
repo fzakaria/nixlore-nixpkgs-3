@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Shipping Security Updates
-Date: Tue, 23 Aug 2016 10:45:43 +0000
-Message-ID: <10851.c241694199@nixpkgs.nixlore.dev>
-In-Reply-To: <10851@nixpkgs.nixlore.dev>
-References: <10851@nixpkgs.nixlore.dev>
+Subject: Re: TLP: Warning: tlp.service is not enabled
+Date: Sat, 27 Aug 2016 09:33:14 +0000
+Message-ID: <10919.c242907094@nixpkgs.nixlore.dev>
+In-Reply-To: <10919@nixpkgs.nixlore.dev>
+References: <10919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10851#issuecomment-241694199
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10919#issuecomment-242907094
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jgeerds I did, and I couldn't get it to work: https://github.com/NixOS/nixpkgs/pull/10851#issuecomment-214683948
+#1083 is fixed, so closing this too.
