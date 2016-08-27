@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rust{Beta,Unstable} is outdated
-Date: Sat, 27 Aug 2016 06:59:37 +0000
-Message-ID: <17097.c242900863@nixpkgs.nixlore.dev>
-In-Reply-To: <17097@nixpkgs.nixlore.dev>
-References: <17097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-appservice-irc: init at 0.3.1
+Date: Sat, 27 Aug 2016 07:23:25 +0000
+Message-ID: <17213.c242901803@nixpkgs.nixlore.dev>
+In-Reply-To: <17213@nixpkgs.nixlore.dev>
+References: <17213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17097#issuecomment-242900863
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17213#issuecomment-242901803
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Didn't we figure out last time that beta should be building unstable?
+Is it really necessary to check in more than 10000 lines for a single package?
