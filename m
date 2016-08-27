@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "s1lvester" <s1lvester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable Intel Vulkan driver for mesa 12.0.1
-Date: Sat, 27 Aug 2016 14:38:25 +0000
-Message-ID: <17993.c242920834@nixpkgs.nixlore.dev>
-In-Reply-To: <17993@nixpkgs.nixlore.dev>
-References: <17993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] keepassx2-http: init at 2.0.2 | github fork with http-module
+Date: Sat, 27 Aug 2016 14:40:40 +0000
+Message-ID: <17778.closed.1472308840@nixpkgs.nixlore.dev>
+In-Reply-To: <17778@nixpkgs.nixlore.dev>
+References: <17778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17993#issuecomment-242920834
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17778
+X-GitHub-Login: s1lvester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lummax: can you/someone test running the driver? 26ae67fad5 I'll use a Skylake tomorrow, but I may not have enough time.
+Closed without merging.
