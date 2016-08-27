@@ -1,17 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP/RFC: stdenv: deprecate passing a string for configureFlags
-Date: Fri, 26 Aug 2016 14:17:40 +0000
-Message-ID: <15799.c242747833@nixpkgs.nixlore.dev>
-In-Reply-To: <15799@nixpkgs.nixlore.dev>
-References: <15799@nixpkgs.nixlore.dev>
+Subject: Re: Deprecate KDE 4
+Date: Sat, 27 Aug 2016 00:48:22 +0000
+Message-ID: <15866.c242884737@nixpkgs.nixlore.dev>
+In-Reply-To: <15866@nixpkgs.nixlore.dev>
+References: <15866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15799#issuecomment-242747833
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15866#issuecomment-242884737
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Passing an array of strings is equivalent to passing a concatenated string interspersed with spaces. So deprecating strings doesn't really accomplish anything except a huge amount of code churn. The reason for `configureFlagsArray` is that you cannot include whitespace in values, i.e. `configureFlags = [ "foo bar"]` is equivalent to `configureFlags =  "foo bar"` (so passes _two_ arguments). Enforcing `configureFlags` to be an array may give the false impression that it's "safe" to pass arrays via derivations attributes. (Hackery like using tabs as separators isn't really a solution IMHO.)
-
-However, it would be great if Nix had a way to pass real arrays (and even simple attribute sets) to builders. But that would require some not entirely trivial changes (e.g. the .drv file format would have to support arrays in environment variables)
+Do you think we can remove KDE4 in this release? It hasn't had a release in almost 2 years now.
