@@ -1,74 +1,67 @@
 From: "rnhmjoj" <micheleguerinirocco@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vapoursynth: init at R33.1
-Date: Sat, 27 Aug 2016 05:12:42 +0000
-Message-ID: <18029.patch.347fcb6a841f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vapoursynth-mvtools: init at 16
+Date: Sat, 27 Aug 2016 05:12:43 +0000
+Message-ID: <18029.patch.d7e5fbfb573e@nixpkgs.nixlore.dev>
 In-Reply-To: <18029@nixpkgs.nixlore.dev>
 References: <18029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18029/commits/347fcb6a841f7e07cb8a3c9a31a35d6d9fa51ed2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18029/commits/d7e5fbfb573e14e9492865883030e520d2febc55
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/vapoursynth/default.nix         | 36 +++++++++++++++++++
+ .../libraries/vapoursynth-mvtools/default.nix | 29 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/libraries/vapoursynth/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/libraries/vapoursynth-mvtools/default.nix
 
-diff --git a/pkgs/development/libraries/vapoursynth/default.nix b/pkgs/development/libraries/vapoursynth/default.nix
+diff --git a/pkgs/development/libraries/vapoursynth-mvtools/default.nix b/pkgs/development/libraries/vapoursynth-mvtools/default.nix
 new file mode 100644
-index 000000000000..12cba8decc76
+index 000000000000..0fb34e5953e7
 --- /dev/null
-+++ b/pkgs/development/libraries/vapoursynth/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/libraries/vapoursynth-mvtools/default.nix
+@@ -0,0 +1,29 @@
 +{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook,
-+  glibc, zimg, imagemagick, libass, tesseract, yasm,
-+  python3
++  vapoursynth, yasm, fftwFloat
 +}:
 +
 +stdenv.mkDerivation rec {
-+  name = "vapoursynth-${version}";
-+  version = "R33.1";
++  name = "vapoursynth-mvtools-${version}";
++  version = "16";
 +
 +  src = fetchFromGitHub {
-+    owner = "vapoursynth";
-+    repo  = "vapoursynth";
-+    rev    = "0d69d29abb3c4ba9e806958bf9c539bd6eff6852";
-+    sha256 = "1dbz81vgqfsb306d7891p8y25y7632y32ii3l64shr0jsq64vgsm";
++    owner = "dubhater";
++    repo  = "vapoursynth-mvtools";
++    rev    = "48959b868c18fa8066502f957734cbd5fb9762a0";
++    sha256 = "15xpqvfzhv0kcf3gyghni4flazi1mmj2iy6zw5834phqr52yg07z";
 +  };
 +
 +  buildInputs = [
 +    pkgconfig autoreconfHook
-+    zimg imagemagick libass glibc tesseract yasm
-+    (python3.withPackages (ps: with ps; [ sphinx cython ]))
++    yasm vapoursynth fftwFloat
 +  ];
 +
-+  configureFlags = [
-+    "--enable-imwri"
-+    "--disable-static"
-+  ];
++  configureFlags = "--libdir=$(out)/lib/vapoursynth";
 +
 +  meta = with stdenv.lib; {
-+    description = "A video processing framework with the future in mind";
-+    homepage = http://www.vapoursynth.com/;
-+    license   = licenses.lgpl21;
-+    platforms = platforms.unix;
++    description = "A set of filters for motion estimation and compensation";
++    homepage = https://github.com/dubhater/vapoursynth-mvtools;
++    license  = licenses.gpl2;
 +    maintainers = with maintainers; [ rnhmjoj ];
 +  };
-+
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 886f2a900665..766b7e4d41d5 100644
+index 766b7e4d41d5..1f0a293f22f1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16098,6 +16098,8 @@ in
+@@ -16100,6 +16100,8 @@ in
  
-   vapor = callPackage ../games/vapor { love = love_0_8; };
+   vapoursynth = callPackage ../development/libraries/vapoursynth { };
  
-+  vapoursynth = callPackage ../development/libraries/vapoursynth { };
++  vapoursynth-mvtools = callPackage ../development/libraries/vapoursynth-mvtools { };
 +
    vassal = callPackage ../games/vassal { };
  
