@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bash sources /etc/bashrc
-Date: Fri, 26 Aug 2016 13:54:30 +0000
-Message-ID: <16907.c242741738@nixpkgs.nixlore.dev>
-In-Reply-To: <16907@nixpkgs.nixlore.dev>
-References: <16907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrct2: init at 0.0.4
+Date: Sat, 27 Aug 2016 08:53:10 +0000
+Message-ID: <16685.c242905535@nixpkgs.nixlore.dev>
+In-Reply-To: <16685@nixpkgs.nixlore.dev>
+References: <16685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16907#issuecomment-242741738
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16685#issuecomment-242905535
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC, this is to ensure that the environment is properly initialised in all cases on NixOS (including e.g. when logging in via `ssh host <command>`). It might not be necessary (anymore), but this would have to be checked carefully to prevent introducing any regressions.
+@joepie91 ping
