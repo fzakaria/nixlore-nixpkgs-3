@@ -1,15 +1,15 @@
-From: "s1lvester" <s1lvester@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassx2-http: init at 2.0.2 | second try.
-Date: Sat, 27 Aug 2016 15:22:37 +0000
-Message-ID: <18039.c242923267@nixpkgs.nixlore.dev>
-In-Reply-To: <18039@nixpkgs.nixlore.dev>
-References: <18039@nixpkgs.nixlore.dev>
+Subject: Re: Support AMD Radeon RX 480 Polaris
+Date: Sat, 27 Aug 2016 15:23:14 +0000
+Message-ID: <17991.c242923299@nixpkgs.nixlore.dev>
+In-Reply-To: <17991@nixpkgs.nixlore.dev>
+References: <17991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18039#issuecomment-242923267
-X-GitHub-Login: s1lvester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17991#issuecomment-242923299
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @RamKromberg @zimbatm
+Mesa builds fine against your updated llvm.
