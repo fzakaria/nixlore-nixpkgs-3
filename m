@@ -1,15 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idris: fix build not finding dynamic library
-Date: Sat, 27 Aug 2016 08:59:49 +0000
-Message-ID: <17880.c242905795@nixpkgs.nixlore.dev>
-In-Reply-To: <17880@nixpkgs.nixlore.dev>
-References: <17880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: 20160723 -> 20160827
+Date: Sat, 27 Aug 2016 09:26:00 +0000
+Message-ID: <18032.merged.1472289960@nixpkgs.nixlore.dev>
+In-Reply-To: <18032@nixpkgs.nixlore.dev>
+References: <18032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17880#issuecomment-242905795
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18032
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti filed here: https://github.com/idris-lang/Idris-dev/issues/3384
+Merged into master as e49117c5eff6c7190a2857eab39048cb24779fa2.
