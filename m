@@ -1,26 +1,39 @@
-From: "lukasoyen" <lukasoyen@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable Intel Vulkan driver for mesa 12.0.1
-Date: Sat, 27 Aug 2016 21:06:15 +0000
-Message-ID: <17993.c242940869@nixpkgs.nixlore.dev>
-In-Reply-To: <17993@nixpkgs.nixlore.dev>
-References: <17993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] DisplayLink driver and module
+Date: Sat, 27 Aug 2016 21:18:28 +0000
+Message-ID: <18041.c242941412@nixpkgs.nixlore.dev>
+In-Reply-To: <18041@nixpkgs.nixlore.dev>
+References: <18041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17993#issuecomment-242940869
-X-GitHub-Login: lukasoyen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18041#issuecomment-242941412
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds, thats good :)
+I've add `modesetting` added since I mentioned it [here](https://github.com/NixOS/nixpkgs/pull/18041#issuecomment-242939263).
 
-But as `/run` resides on a read-only partition I used `LD_LIBRARY_PATH`.
-- 1 `git checkout <your commit>`
-- 2 `nix-build -Q -A mesa_drivers`
-- 3 `cp ~/dev/mesa/src/intel/vulkan/intel_icd.json ~/.local/share/vulkan/icd.d`
-- 4 load vulkan as per my [`shell.nix`](https://gist.github.com/lummax/f64f24c738c1c2369d4126d3b250cc0d)
-- 5 `LD_LIBRARY_PATH=~/dev/nixpkgs/result-drivers/lib vulkaninfo`
+Nothing plugged in, no service running.
 
-This gives a lot of [output](https://gist.github.com/lummax/4819b7a691b4f2d799f0047c9a741cae). It works :)
+```
+chris@renzo ~> xrandr --listproviders
+Providers: number : 2
+Provider 0: id: 0x47 cap: 0x2, Sink Output crtcs: 3 outputs: 5 associated providers: 0 name:modesetting
+Provider 1: id: 0x2ae cap: 0x2, Sink Output crtcs: 1 outputs: 1 associated providers: 0 name:modesetting
+```
 
-The missing step would be to include `intel_icd.json` into the right directory. I chose `~/.local/share` as it was easy, but the loader searches a lot of [places](https://gist.github.com/lummax/6382acbd4b334c2d2c1b8713464dce5a) (part of `strace` output). `/etc/vulkan/icd.d` or `/usr/share/vulkan/icd.d` seem the right choice.
+`strace /nix/store/4b8pl58v6619ns5il393ibiq7pf1gyls-displaylink-1.1.62/bin/DisplayLinkManager 2>&1 | grep "\-1" > /tmp/strace`
+
+Plugged in device.
+
+```
+chris@renzo ~> xrandr --listproviders
+Providers: number : 2
+Provider 0: id: 0x47 cap: 0x2, Sink Output crtcs: 3 outputs: 5 associated providers: 0 name:modesetting
+Provider 1: id: 0x2ae cap: 0x2, Sink Output crtcs: 1 outputs: 1 associated providers: 0 name:modesetting
+```
+
+Stopped service.
+
+[Strace output](https://gist.github.com/chris-martin/26504b0e34dd8893418561c3bcbe897f)
