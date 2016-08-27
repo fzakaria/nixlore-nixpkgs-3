@@ -1,19 +1,33 @@
-From: "lukasoyen" <lukasoyen@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable Intel Vulkan driver for mesa 12.0.1
-Date: Sat, 27 Aug 2016 17:15:11 +0000
-Message-ID: <17993.c242929142@nixpkgs.nixlore.dev>
-In-Reply-To: <17993@nixpkgs.nixlore.dev>
-References: <17993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kalibrate-hackrf: init at 2016-08-27
+Date: Sat, 27 Aug 2016 17:29:20 +0000
+Message-ID: <18043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17993#issuecomment-242929142
-X-GitHub-Login: lukasoyen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18043
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Thats where the noob comes in. I dont know, how to test this without rebuilding my system on `staging`/your commit. Or is that the way? Any help is appreciated :)
+###### Motivation for this change
 
-To test the driver I created this [`shell.nix`](https://gist.github.com/lummax/f64f24c738c1c2369d4126d3b250cc0d) based on https://github.com/NixOS/nixpkgs/pull/14404. `vulkaninfo` should be available with that.
+We have the rtl version this is the version for the hackrf.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-EDIT: Just creating a `nix-shell` based on `staging`, did build, but not use the new `mesa` version. Thats where I gave up.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18043
+base-commit: 7a073c1c6ddf98752cfe12f719f82dcd09d22079
