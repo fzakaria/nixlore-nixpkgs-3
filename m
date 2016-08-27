@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: language-puppet-1.2 Hydra build request
-Date: Wed, 24 Aug 2016 13:47:44 +0000
-Message-ID: <14929.closed.1472046464@nixpkgs.nixlore.dev>
-In-Reply-To: <14929@nixpkgs.nixlore.dev>
-References: <14929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Kdevelop5 beta 2
+Date: Sat, 27 Aug 2016 08:31:49 +0000
+Message-ID: <14638.c242904684@nixpkgs.nixlore.dev>
+In-Reply-To: <14638@nixpkgs.nixlore.dev>
+References: <14638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14929
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14638#issuecomment-242904684
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/18031
