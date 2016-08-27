@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: add headless build (without Qt dependency)
-Date: Sat, 27 Aug 2016 01:28:01 +0000
-Message-ID: <18026.c242887402@nixpkgs.nixlore.dev>
-In-Reply-To: <18026@nixpkgs.nixlore.dev>
-References: <18026@nixpkgs.nixlore.dev>
+Subject: Re: Dovecot requires mailUser and mailGroup for sieve
+Date: Sat, 27 Aug 2016 01:29:07 +0000
+Message-ID: <17702.c242887481@nixpkgs.nixlore.dev>
+In-Reply-To: <17702@nixpkgs.nixlore.dev>
+References: <17702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18026#issuecomment-242887402
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17702#issuecomment-242887481
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst, thanks for your PR! By analyzing the annotation information on this pull request, we identified @ecarreras, @edolstra and @aszlig to be potential reviewers
+I was looking in to fixing this. It looks like mailUser / mailGroup could default to cfg.user and cfg.group? I don't know why they are separate. Anyone know if that works?
