@@ -1,31 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kindlegen: init at 2.9
-Date: Sun, 28 Aug 2016 12:02:02 +0000
-Message-ID: <18057.c242971046@nixpkgs.nixlore.dev>
-In-Reply-To: <18057@nixpkgs.nixlore.dev>
-References: <18057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Made kernel config more customisable
+Date: Sun, 28 Aug 2016 13:15:34 +0000
+Message-ID: <18058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18057#issuecomment-242971046
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18058
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building locally, it doesn't work for me:
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-[nix-shell:~/projects/nixpkgs]$ nix-build . -A kindlegen
-error: Package ‘kindlegen-2.9’ in ‘/home/grahamc/projects/nixpkgs/pkgs/tools/typesetting/kindlegen/default.nix:42’ is not supported on ‘x86_64-linux’, refusing to evaluate.
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+---
 
-b) For `nix-env`, `nix-build` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.nixpkgs/config.nix.
-
-
-[nix-shell:~/projects/nixpkgs]$ uname -a
-Linux NdNdNx 4.7.0 #1-NixOS SMP Sun Jul 24 19:23:50 UTC 2016 x86_64 GNU/Linux
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18058
+base-commit: 1a64734bc6e05a6728709be5bbacae713d5b24f3
