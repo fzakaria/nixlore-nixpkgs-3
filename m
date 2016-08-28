@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xautolock: fix compilation
-Date: Sun, 28 Aug 2016 12:04:34 +0000
-Message-ID: <18054.c242971170@nixpkgs.nixlore.dev>
-In-Reply-To: <18054@nixpkgs.nixlore.dev>
-References: <18054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] wine: re-enable winewow
+Date: Sun, 28 Aug 2016 12:05:49 +0000
+Message-ID: <17783.c242971225@nixpkgs.nixlore.dev>
+In-Reply-To: <17783@nixpkgs.nixlore.dev>
+References: <17783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18054#issuecomment-242971170
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17783#issuecomment-242971225
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you make this patch yourself, or did it come from an upstream?
+If the size is too much, maybe a separate (low priority?) wineWow derivation would be more agreeable?
