@@ -1,15 +1,235 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: wrap with atomicparsley
-Date: Sun, 28 Aug 2016 20:48:30 +0000
-Message-ID: <18066.c242998339@nixpkgs.nixlore.dev>
-In-Reply-To: <18066@nixpkgs.nixlore.dev>
-References: <18066@nixpkgs.nixlore.dev>
+Subject: Failing Darwin packages
+Date: Sun, 28 Aug 2016 21:50:55 +0000
+Message-ID: <18067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18066#issuecomment-242998339
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18067
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch, thanks for your PR! By analyzing the annotation information on this pull request, we identified @Fuuzetsu, @vcunat and @peti to be potential reviewers
+## High-priority packages
+
+These are some broken Darwin packages that are used at least somewhere as build inputs. They probably should be high priority.
+- [x] [rustc](http://hydra.nixos.org/job/nixpkgs/trunk/rustc.x86_64-darwin)
+- [x] [wxwidgets](http://hydra.nixos.org/job/nixpkgs/trunk/wxGTK.x86_64-darwin): see #16192 #21048
+- [ ] [transfig](http://hydra.nixos.org/job/nixpkgs/trunk/transfig.x86_64-darwin): tries to use `xcode-select`
+- [x] [rcs](http://hydra.nixos.org/build/39392037): see #18063
+- [x] [fontforge](http://hydra.nixos.org/job/nixpkgs/trunk/fontforge.x86_64-darwin): see #18063
+- [ ] [libdiscid](http://hydra.nixos.org/build/39412202): just missing frameworks?
+- [x] [boost-1.55.0](http://hydra.nixos.org/job/nixpkgs/trunk/boost155.x86_64-darwin): see #17759
+- [x] [talloc](http://hydra.nixos.org/job/nixpkgs/trunk/talloc.x86_64-darwin): tries to use a bsd specific `ar` flag on darwin?
+- [ ] python2.7-Cython
+- [x] go-1.7: ~~see #18546~~
+- [x] gcc\* see #16806
+- [x] ffmpeg: see #18137
+- [ ] vty-ui
+- [x] [p7zip](https://hydra.nixos.org/job/nixpkgs/trunk/p7zip.x86_64-darwin): tries to use `xcode-select`
+## Low-priority packages
+- [ ] [PPSSPP](https://hydra.nixos.org/job/nixpkgs/trunk/PPSSPP.x86_64-darwin)
+- [ ] [alot](https://hydra.nixos.org/job/nixpkgs/trunk/alot.x86_64-darwin)
+- [x] [ansible](https://hydra.nixos.org/job/nixpkgs/trunk/ansible.x86_64-darwin)
+- [x] [aria](https://hydra.nixos.org/job/nixpkgs/trunk/aria.x86_64-darwin)
+- [ ] [arora](https://hydra.nixos.org/job/nixpkgs/trunk/arora.x86_64-darwin)
+- [ ] [avian](https://hydra.nixos.org/job/nixpkgs/trunk/avian.x86_64-darwin)
+- [ ] [avro-cpp](https://hydra.nixos.org/job/nixpkgs/trunk/avro-cpp.x86_64-darwin)
+- [ ] [backblaze-b2](https://hydra.nixos.org/job/nixpkgs/trunk/backblaze-b2.x86_64-darwin)
+- [ ] [bear](https://hydra.nixos.org/job/nixpkgs/trunk/bear.x86_64-darwin)
+- [ ] [bigloo](https://hydra.nixos.org/job/nixpkgs/trunk/bigloo.x86_64-darwin)
+- [ ] [blitz](https://hydra.nixos.org/job/nixpkgs/trunk/blitz.x86_64-darwin)
+- [ ] [cadvisor](https://hydra.nixos.org/job/nixpkgs/trunk/cadvisor.x86_64-darwin)
+- [x] [certbot](https://hydra.nixos.org/job/nixpkgs/trunk/certbot.x86_64-darwin)
+- [ ] [chromaprint](https://hydra.nixos.org/job/nixpkgs/trunk/chromaprint.x86_64-darwin) #18063
+- [ ] [chuck](https://hydra.nixos.org/job/nixpkgs/trunk/chuck.x86_64-darwin)
+- [ ] [cjdns](https://hydra.nixos.org/job/nixpkgs/trunk/cjdns.x86_64-darwin)
+- [ ] [ckan](https://hydra.nixos.org/job/nixpkgs/trunk/ckan.x86_64-darwin)
+- [ ] [clutter](https://hydra.nixos.org/job/nixpkgs/trunk/clutter.x86_64-darwin)
+- [ ] [codeblocks](https://hydra.nixos.org/job/nixpkgs/trunk/codeblocks.x86_64-darwin)
+- [ ] [cogl](https://hydra.nixos.org/job/nixpkgs/trunk/cogl.x86_64-darwin)
+- [ ] [consul-ui](https://hydra.nixos.org/job/nixpkgs/trunk/consul-ui.x86_64-darwin)
+- [ ] [cutecom](https://hydra.nixos.org/job/nixpkgs/trunk/cutecom.x86_64-darwin)
+- [ ] [cwebbin](https://hydra.nixos.org/job/nixpkgs/trunk/cwebbin.x86_64-darwin)
+- [ ] [dbench](https://hydra.nixos.org/job/nixpkgs/trunk/dbench.x86_64-darwin)
+- [ ] [dblatexFull](https://hydra.nixos.org/job/nixpkgs/trunk/dblatexFull.x86_64-darwin)
+- [ ] [diagrams-builder](https://hydra.nixos.org/job/nixpkgs/trunk/diagrams-builder.x86_64-darwin)
+- [ ] [dibbler](https://hydra.nixos.org/job/nixpkgs/trunk/dibbler.x86_64-darwin)
+- [ ] [dico](https://hydra.nixos.org/job/nixpkgs/trunk/dico.x86_64-darwin)
+- [ ] [dirac](https://hydra.nixos.org/job/nixpkgs/trunk/dirac.x86_64-darwin)
+- [ ] [djview](https://hydra.nixos.org/job/nixpkgs/trunk/djview.x86_64-darwin)
+- [ ] [dlib](https://hydra.nixos.org/job/nixpkgs/trunk/dlib.x86_64-darwin)
+- [ ] [doomseeker](https://hydra.nixos.org/job/nixpkgs/trunk/doomseeker.x86_64-darwin)
+- [ ] [dotnetPackages.GitVersionTree](https://hydra.nixos.org/job/nixpkgs/trunk/dotnetPackages.GitVersionTree.x86_64-darwin)
+- [ ] [drive](https://hydra.nixos.org/job/nixpkgs/trunk/driver.x86_64-darwin)
+- [ ] [dub](https://hydra.nixos.org/job/nixpkgs/trunk/dub.x86_64-darwin)
+- [ ] [ecm](https://hydra.nixos.org/job/nixpkgs/trunk/ecm.x86_64-darwin)
+- [ ] [eggdrop](https://hydra.nixos.org/job/nixpkgs/trunk/eggdrop.x86_64-darwin)
+- [ ] [emojione](https://hydra.nixos.org/job/nixpkgs/trunk/emojione.x86_64-darwin)
+- [ ] [errbot](https://hydra.nixos.org/job/nixpkgs/trunk/errbot.x86_64-darwin)
+- [x] [flow](https://hydra.nixos.org/job/nixpkgs/trunk/flow.x86_64-darwin)
+- [ ] [flpsed](https://hydra.nixos.org/job/nixpkgs/trunk/flpsed.x86_64-darwin)
+- [ ] [fltk](https://hydra.nixos.org/job/nixpkgs/trunk/fltk.x86_64-darwin)
+- [ ] [focuswriter](https://hydra.nixos.org/job/nixpkgs/trunk/focuswriter.x86_64-darwin)
+- [x] fzf #18605
+- [ ] [gccgo](https://hydra.nixos.org/job/nixpkgs/trunk/gccgo.x86_64-darwin)
+- [ ] [gcj](https://hydra.nixos.org/job/nixpkgs/trunk/gcj.x86_64-darwin)
+- [ ] [gdmap](https://hydra.nixos.org/job/nixpkgs/trunk/gdmap.x86_64-darwin)
+- [ ] [gitAndTools.qgit](https://hydra.nixos.org/job/nixpkgs/trunk/gitAndTools.qgit.x86_64-darwin)
+- [ ] [gkrellm](https://hydra.nixos.org/job/nixpkgs/trunk/gkrellm.x86_64-darwin)
+- [ ] [globalplatform](https://hydra.nixos.org/job/nixpkgs/trunk/globalplatform.x86_64-darwin)
+- [ ] [gnuplot_qt](https://hydra.nixos.org/job/nixpkgs/trunk/gnuplost_qt.x86_64-darwin)
+- [ ] [go_1_6](https://hydra.nixos.org/job/nixpkgs/trunk/go_1_6.x86_64-darwin): see #18223 and #18546
+- [ ] [go-mtpfs](https://hydra.nixos.org/job/nixpkgs/trunk/go-mptpfs.x86_64-darwin)
+- [ ] [go-sct](https://hydra.nixos.org/job/nixpkgs/trunk/go-sct.x86_64-darwin)
+- [ ] [goaccess](https://hydra.nixos.org/job/nixpkgs/trunk/gpaccess.x86_64-darwin)
+- [ ] [gpgstats](https://hydra.nixos.org/job/nixpkgs/trunk/gpgstats.x86_64-darwin)
+- [ ] [gppcscconnectionplugin](https://hydra.nixos.org/job/nixpkgs/trunk/gppcscconnectionplugin.x86_64-darwin)
+- [ ] [gpshell](https://hydra.nixos.org/job/nixpkgs/trunk/gpshell.x86_64-darwin)
+- [ ] [guitone](https://hydra.nixos.org/job/nixpkgs/trunk/guitone.x86_64-darwin)
+- [ ] [hdf5-fortran](https://hydra.nixos.org/job/nixpkgs/trunk/hdf5-fortran.x86_64-darwin)
+- [ ] [herqq](https://hydra.nixos.org/job/nixpkgs/trunk/herqq.x86_64-darwin)
+- [ ] [html2text](https://hydra.nixos.org/job/nixpkgs/trunk/html2text.x86_64-darwin)
+- [ ] [hugs](https://hydra.nixos.org/job/nixpkgs/trunk/hugs.x86_64-darwin)
+- [ ] [hwinfo](https://hydra.nixos.org/job/nixpkgs/trunk/hwinfo.x86_64-darwin)
+- [ ] [i3blocks](https://hydra.nixos.org/job/nixpkgs/trunk/i3blocks.x86_64-darwin)
+- [ ] [icewm](https://hydra.nixos.org/job/nixpkgs/trunk/icewm.x86_64-darwin)
+- [ ] [idnkit](https://hydra.nixos.org/job/nixpkgs/trunk/idnkit.x86_64-darwin)
+- [ ] [idutils](https://hydra.nixos.org/job/nixpkgs/trunk/idutils.x86_64-darwin)
+- [ ] [imatix_gsl](https://hydra.nixos.org/job/nixpkgs/trunk/imatix_gsl.x86_64-darwin)
+- [ ] [javaCup](https://hydra.nixos.org/job/nixpkgs/trunk/javaCup.x86_64-darwin)
+- [ ] [javasvn](https://hydra.nixos.org/job/nixpkgs/trunk/javasvn.x86_64-darwin)
+- [ ] [john](https://hydra.nixos.org/job/nixpkgs/trunk/john.x86_64-darwin)
+- [ ] [jonprl](https://hydra.nixos.org/job/nixpkgs/trunk/jonprl.x86_64-darwin)
+- [ ] [jpegrescan](https://hydra.nixos.org/job/nixpkgs/trunk/jpegrescan.x86_64-darwin)
+- [ ] [khal](https://hydra.nixos.org/job/nixpkgs/trunk/khal.x86_64-darwin)
+- [ ] [kinetic-cpp-client](https://hydra.nixos.org/job/nixpkgs/trunk/kinetic-cpp-client.x86_64-darwin)
+- [ ] [kpcli](https://hydra.nixos.org/job/nixpkgs/trunk/kpcli.x86_64-darwin)
+- [ ] [kyotocabinet](https://hydra.nixos.org/job/nixpkgs/trunk/kyotocabinet.x86_64-darwin)
+- [ ] [ldb](https://hydra.nixos.org/job/nixpkgs/trunk/ldb.x86_64-darwin)
+- [ ] [leocad](https://hydra.nixos.org/job/nixpkgs/trunk/leocad.x86_64-darwin)
+- [x] [letsencrypt](https://hydra.nixos.org/job/nixpkgs/trunk/letsencrypt.x86_64-darwin)
+- [ ] [leveldb](https://hydra.nixos.org/job/nixpkgs/trunk/leveldb.x86_64-darwin)
+- [ ] [libasyncns](https://hydra.nixos.org/job/nixpkgs/trunk/libasyncns.x86_64-darwin)
+- [ ] [libcrafter](https://hydra.nixos.org/job/nixpkgs/trunk/libcrafter.x86_64-darwin)
+- [ ] [libffcall](https://hydra.nixos.org/job/nixpkgs/trunk/libffcall.x86_64-darwin)
+- [ ] [libircclient](https://hydra.nixos.org/job/nixpkgs/trunk/libircclient.x86_64-darwin)
+- [ ] [libjack2](https://hydra.nixos.org/job/nixpkgs/trunk/libjack2.x86_64-darwin)
+- [ ] [liblastfm](https://hydra.nixos.org/job/nixpkgs/trunk/liblastfm.x86_64-darwin)
+- [x] [libmemcached](https://hydra.nixos.org/job/nixpkgs/trunk/libmemcached.x86_64-darwin)
+- [ ] [libpfm](https://hydra.nixos.org/job/nixpkgs/trunk/libpfm.x86_64-darwin)
+- [x] [libpulseaudio](https://hydra.nixos.org/job/nixpkgs/trunk/libpulseaudio.x86_64-darwin)
+- [ ] [libqalculate](https://hydra.nixos.org/job/nixpkgs/trunk/libqalculate.x86_64-darwin)
+- [ ] [libqglviewer](https://hydra.nixos.org/job/nixpkgs/trunk/libqglviewer.x86_64-darwin)
+- [ ] [libvisual](https://hydra.nixos.org/job/nixpkgs/trunk/libvisual.x86_64-darwin)
+- [ ] [libx86emu](https://hydra.nixos.org/job/nixpkgs/trunk/libx86emu.x86_64-darwin)
+- [ ] [llvmPackages.lldb](https://hydra.nixos.org/job/nixpkgs/trunk/llvmPackages.lldb.x86_64-darwin) #18420
+- [ ] [lout](https://hydra.nixos.org/job/nixpkgs/trunk/lout.x86_64-darwin)
+- [ ] [marathi-cursive](https://hydra.nixos.org/job/nixpkgs/trunk/marathis-cursive.x86_64-darwin)
+- [ ] [mathics](https://hydra.nixos.org/job/nixpkgs/trunk/matchis.x86_64-darwin)
+- [x] [mbedtls](https://hydra.nixos.org/job/nixpkgs/trunk/mbedtls.x86_64-darwin) #18067
+- [ ] [mcrypt](https://hydra.nixos.org/job/nixpkgs/trunk/mcrypt.x86_64-darwin)
+- [x] [metis-prover](https://hydra.nixos.org/job/nixpkgs/trunk/metis-prover.x86_64-darwin)
+- [ ] [ming](https://hydra.nixos.org/job/nixpkgs/trunk/ming.x86_64-darwin)
+- [x] [minisat](https://hydra.nixos.org/job/nixpkgs/trunk/minisat.x86_64-darwin)
+- [ ] [mktemp](https://hydra.nixos.org/job/nixpkgs/trunk/mktemp.x86_64-darwin)
+- [ ] [mlton](https://hydra.nixos.org/job/nixpkgs/trunk/mlton.x86_64-darwin)
+- [x] [mongodb](https://hydra.nixos.org/job/nixpkgs/trunk/mongodb.x86_64-darwin)
+- [ ] [mosquitto](https://hydra.nixos.org/job/nixpkgs/trunk/mosquittp.x86_64-darwin)
+- [ ] [mp3info](https://hydra.nixos.org/job/nixpkgs/trunk/mp3info.x86_64-darwin)
+- [ ] [mpdris2](https://hydra.nixos.org/job/nixpkgs/trunk/mpdris2.x86_64-darwin)
+- [ ] [mtx](https://hydra.nixos.org/job/nixpkgs/trunk/mtx.x86_64-darwin)
+- [ ] [mutt-kz](https://hydra.nixos.org/job/nixpkgs/trunk/mutt-kz.x86_64-darwin)
+- [ ] [mxt-app](https://hydra.nixos.org/job/nixpkgs/trunk/mxt-app.x86_64-darwin)
+- [ ] [mysocketw](https://hydra.nixos.org/job/nixpkgs/trunk/mysocketw.x86_64-darwin)
+- [ ] [ncurses6](https://hydra.nixos.org/job/nixpkgs/trunk/ncurses6.x86_64-darwin)
+- [ ] [ndn-cxx](https://hydra.nixos.org/job/nixpkgs/trunk/ndn-cxx.x86_64-darwin)
+- [ ] [neardal](https://hydra.nixos.org/job/nixpkgs/trunk/neardal.x86_64-darwin)
+- [ ] [neomutt](https://hydra.nixos.org/job/nixpkgs/trunk/neomutt.x86_64-darwin)
+- [ ] [nimble](https://hydra.nixos.org/job/nixpkgs/trunk/nimble.x86_64-darwin)
+- [ ] [notmuch](https://hydra.nixos.org/job/nixpkgs/trunk/notmuch.x86_64-darwin)
+- [ ] [nss](https://hydra.nixos.org/job/nixpkgs/trunk/nss.x86_64-darwin)
+- [ ] [nss_wrapper](https://hydra.nixos.org/job/nixpkgs/trunk/nss_wrapper.x86_64-darwin)
+- [ ] [octave](https://hydra.nixos.org/job/nixpkgs/trunk/octave.x86_64-darwin)
+- [ ] [offrss](https://hydra.nixos.org/job/nixpkgs/trunk/offrss.x86_64-darwin)
+- [ ] [oldsindhi](https://hydra.nixos.org/job/nixpkgs/trunk/oldsindhi.x86_64-darwin)
+- [ ] [open-pdf-presenter](https://hydra.nixos.org/job/nixpkgs/trunk/open-pdf-presenter.x86_64-darwin)
+- [ ] [opencryptoki](https://hydra.nixos.org/job/nixpkgs/trunk/opencryptoki.x86_64-darwin)
+- [ ] [openct](https://hydra.nixos.org/job/nixpkgs/trunk/openct.x86_64-darwin)
+- [ ] [opensc](https://hydra.nixos.org/job/nixpkgs/trunk/opensc.x86_64-darwin)
+- [ ] [packer](https://hydra.nixos.org/job/nixpkgs/trunk/packer.x86_64-darwin)
+- [ ] [pdnsd](https://hydra.nixos.org/job/nixpkgs/trunk/pdnsd.x86_64-darwin)
+- [ ] [pgadmin](https://hydra.nixos.org/job/nixpkgs/trunk/pgadmin.x86_64-darwin)
+- [ ] [picosat](https://hydra.nixos.org/job/nixpkgs/trunk/picosat.x86_64-darwin)
+- [x] [pinentry](https://hydra.nixos.org/job/nixpkgs/trunk/pinentry.x86_64-darwin)
+- [ ] [platinum-searcher](https://hydra.nixos.org/job/nixpkgs/trunk/platinum-searcher.x86_64-darwin)
+- [ ] [polarssl](https://hydra.nixos.org/job/nixpkgs/trunk/polarssl.x86_64-darwin)
+- [ ] [pond](https://hydra.nixos.org/job/nixpkgs/trunk/pond.x86_64-darwin)
+- [ ] [poppler_qt4](https://hydra.nixos.org/job/nixpkgs/trunk/poppler_qt4.x86_64-darwin)
+- [ ] [prelink](https://hydra.nixos.org/job/nixpkgs/trunk/prelink.x86_64-darwin)
+- [ ] [prometheus-node-exporter](https://hydra.nixos.org/job/nixpkgs/trunk/prometheus-node-exporter.x86_64-darwin)
+- [ ] [pumpio](https://hydra.nixos.org/job/nixpkgs/trunk/pumpio.x86_64-darwin)
+- [x] [pxattr](https://hydra.nixos.org/job/nixpkgs/trunk/pxattr.x86_64-darwin)
+- [ ] [pycapnp](https://hydra.nixos.org/job/nixpkgs/trunk/pycapnp.x86_64-darwin)
+- [ ] [pyside](https://hydra.nixos.org/job/nixpkgs/trunk/pyside.x86_64-darwin)
+- [ ] [qalculate-gtk](https://hydra.nixos.org/job/nixpkgs/trunk/qalculate-gtk.x86_64-darwin)
+- [ ] [qscreenshot](https://hydra.nixos.org/job/nixpkgs/trunk/qscreenshot.x86_64-darwin) #18063
+- [ ] [qtscriptgenerator](https://hydra.nixos.org/job/nixpkgs/trunk/qtscriptgenerator.x86_64-darwin)
+- [ ] [quicktun](https://hydra.nixos.org/job/nixpkgs/trunk/quicktun.x86_64-darwin)
+- [ ] [qweechat](https://hydra.nixos.org/job/nixpkgs/trunk/qweechat.x86_64-darwin)
+- [ ] [radamsa](https://hydra.nixos.org/job/nixpkgs/trunk/radamsa.x86_64-darwin)
+- [ ] [radare](https://hydra.nixos.org/job/nixpkgs/trunk/radare.x86_64-darwin)
+- [ ] [resolv_wrapper](https://hydra.nixos.org/job/nixpkgs/trunk/resolv_wrapper.x86_64-darwin)
+- [ ] [rowhammer-test](https://hydra.nixos.org/job/nixpkgs/trunk/rowhammer-test.x86_64-darwin)
+- [ ] [rssh](https://hydra.nixos.org/job/nixpkgs/trunk/rssh.x86_64-darwin)
+- [x] rtags: see #20191
+- [ ] [runit](https://hydra.nixos.org/job/nixpkgs/trunk/runit.x86_64-darwin)
+- [ ] [safecopy](https://hydra.nixos.org/job/nixpkgs/trunk/safecopy.x86_64-darwin)
+- [ ] [scanmem](https://hydra.nixos.org/job/nixpkgs/trunk/scanmem.x86_64-darwin)
+- [ ] [schroedinger](https://hydra.nixos.org/job/nixpkgs/trunk/schroedinger.x86_64-darwin)
+- [ ] [signing-party](https://hydra.nixos.org/job/nixpkgs/trunk/signing-party.x86_64-darwin)
+- [ ] [simp_le](https://hydra.nixos.org/job/nixpkgs/trunk/simp_le.x86_64-darwin)
+- [ ] [simpleTpmPk11](https://hydra.nixos.org/job/nixpkgs/trunk/simpleTpmPk11.x86_64-darwin)
+- [ ] [spaceOrbit](https://hydra.nixos.org/job/nixpkgs/trunk/spaceOrbit.x86_64-darwin)
+- [ ] [spass](https://hydra.nixos.org/job/nixpkgs/trunk/spass.x86_64-darwin)
+- [ ] [spectrwm](https://hydra.nixos.org/job/nixpkgs/trunk/spectrwm.x86_64-darwin)
+- [ ] [speedcrunch](https://hydra.nixos.org/job/nixpkgs/trunk/speedcrunch.x86_64-darwin)
+- [ ] [spek](https://hydra.nixos.org/job/nixpkgs/trunk/spek.x86_64-darwin)
+- [ ] [spidermonkey](https://hydra.nixos.org/job/nixpkgs/trunk/spidermonkey.x86_64-darwin)
+- [ ] [sqsh](https://hydra.nixos.org/job/nixpkgs/trunk/sqsh.x86_64-darwin) #18063
+- [ ] [sslscan](https://hydra.nixos.org/job/nixpkgs/trunk/sslscan.x86_64-darwin) #18063
+- [ ] [stockfish](https://hydra.nixos.org/job/nixpkgs/trunk/stockfish.x86_64-darwin)
+- [ ] [streamripper](https://hydra.nixos.org/job/nixpkgs/trunk/streamripper.x86_64-darwin)
+- [ ] [strigi](https://hydra.nixos.org/job/nixpkgs/trunk/strigi.x86_64-darwin)
+- [ ] [stxxl](https://hydra.nixos.org/job/nixpkgs/trunk/stxxl.x86_64-darwin)
+- [ ] [sup](https://hydra.nixos.org/job/nixpkgs/trunk/sup.x86_64-darwin)
+- [ ] [svrcore](https://hydra.nixos.org/job/nixpkgs/trunk/svrcore.x86_64-darwin)
+- [ ] [swaks](https://hydra.nixos.org/job/nixpkgs/trunk/swaks.x86_64-darwin)
+- [ ] [synergy](https://hydra.nixos.org/job/nixpkgs/trunk/synergy.x86_64-darwin)
+- [ ] [taffybar](https://hydra.nixos.org/job/nixpkgs/trunk/taffybar.x86_64-darwin)
+- [ ] [tagainijisho](https://hydra.nixos.org/job/nixpkgs/trunk/tagainijisho.x86_64-darwin)
+- [ ] [tcp_wrappers](https://hydra.nixos.org/job/nixpkgs/trunk/tcp_wrappers.x86_64-darwin)
+- [ ] [tcpcrypt](https://hydra.nixos.org/job/nixpkgs/trunk/tcpcrypt.x86_64-darwin)
+- [ ] [tevent](https://hydra.nixos.org/job/nixpkgs/trunk/tevent.x86_64-darwin)
+- [ ] [textql](https://hydra.nixos.org/job/nixpkgs/trunk/textql.x86_64-darwin)
+- [ ] [tightvnc](https://hydra.nixos.org/job/nixpkgs/trunk/tightvnc.x86_64-darwin) #14809
+- [ ] [tpm-tools](https://hydra.nixos.org/job/nixpkgs/trunk/tpm-tools.x86_64-darwin)
+- [ ] [transfig](https://hydra.nixos.org/job/nixpkgs/trunk/transfig.x86_64-darwin)
+- [ ] [trousers](https://hydra.nixos.org/job/nixpkgs/trunk/trousers.x86_64-darwin)
+- [ ] [tsocks](https://hydra.nixos.org/job/nixpkgs/trunk/tsocks.x86_64-darwin)
+- [ ] [tthsum](https://hydra.nixos.org/job/nixpkgs/trunk/tthsum.x86_64-darwin)
+- [ ] [ttyrec](https://hydra.nixos.org/job/nixpkgs/trunk/ttyrec.x86_64-darwin)
+- [ ] [urlwatch](https://hydra.nixos.org/job/nixpkgs/trunk/urlwatch.x86_64-darwin)
+- [ ] [vdirsyncer](https://hydra.nixos.org/job/nixpkgs/trunk/vdirsyncer.x86_64-darwin)
+- [ ] [vimNox](https://hydra.nixos.org/job/nixpkgs/trunk/vimNox.x86_64-darwin)
+- [ ] [vmmlib](https://hydra.nixos.org/job/nixpkgs/trunk/vmmlib.x86_64-darwin) #18063
+- [ ] [webrtc-audio-processing](https://hydra.nixos.org/job/nixpkgs/trunk/webrtc-audio-processing.x86_64-darwin)
+- [ ] [wiredtiger](https://hydra.nixos.org/job/nixpkgs/trunk/wiredtiger.x86_64-darwin)
+- [ ] [xautolock](https://hydra.nixos.org/job/nixpkgs/trunk/xautolock.x86_64-darwin)
+- [ ] [xbase](https://hydra.nixos.org/job/nixpkgs/trunk/xbase.x86_64-darwin)
+- [ ] [xca](https://hydra.nixos.org/job/nixpkgs/trunk/xca.x86_64-darwin)
+- [x] zeroc_ice
+- [ ] [zookeeper_mt](https://hydra.nixos.org/job/nixpkgs/trunk/zookeeper_mt.x86_64-darwin)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18067
