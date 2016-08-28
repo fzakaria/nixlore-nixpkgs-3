@@ -1,15 +1,19 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xlib: 0.15rc1 -> 0.17
-Date: Sun, 28 Aug 2016 08:06:06 +0000
-Message-ID: <18044.merged.1472371566@nixpkgs.nixlore.dev>
-In-Reply-To: <18044@nixpkgs.nixlore.dev>
-References: <18044@nixpkgs.nixlore.dev>
+Subject: Re: standardize multi-versioning suffix pattern in all-packages.nix
+Date: Sun, 28 Aug 2016 08:11:19 +0000
+Message-ID: <17625.c242962297@nixpkgs.nixlore.dev>
+In-Reply-To: <17625@nixpkgs.nixlore.dev>
+References: <17625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18044
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17625#issuecomment-242962297
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e76bc9c9dcb1ca5b27aad1394dbd7ecb6a1bb38.
+Ah, there it is [1]:
+
+> If there are multiple versions of a package, this should be reflected in the variable names in all-packages.nix, e.g. json-c-0-9 and json-c-0-11. If there is an obvious “default” version, make an attribute like json-c = json-c-0-9;
+
+[1] https://nixos.org/nixpkgs/manual/#sec-package-naming
