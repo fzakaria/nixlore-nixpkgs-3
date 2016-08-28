@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xautolock: fix compilation
-Date: Sun, 28 Aug 2016 08:35:08 +0000
-Message-ID: <18054.c242963178@nixpkgs.nixlore.dev>
-In-Reply-To: <18054@nixpkgs.nixlore.dev>
-References: <18054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.5-jupyter: Fix build issue #17902
+Date: Sun, 28 Aug 2016 08:36:49 +0000
+Message-ID: <18025.c242963242@nixpkgs.nixlore.dev>
+In-Reply-To: <18025@nixpkgs.nixlore.dev>
+References: <18025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18054#issuecomment-242963178
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18025#issuecomment-242963242
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92, thanks for your PR! By analyzing the annotation information on this pull request, we identified @garbas, @peti and @fpletz to be potential reviewers
+Could you run `nox-review pr 18025` to test whether any packages fail due to this change.
