@@ -1,17 +1,30 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc-2.24 build failure: /bin/sh: bad interpreter: No such file or directory -- missing build-sandbox-paths glibc in the build chroot
-Date: Sun, 28 Aug 2016 20:42:39 +0000
-Message-ID: <18015.c242998014@nixpkgs.nixlore.dev>
-In-Reply-To: <18015@nixpkgs.nixlore.dev>
-References: <18015@nixpkgs.nixlore.dev>
+Subject: Re: dockerized Haskell app crashes: getProtocolByName: does not exist (no such protocol name: udp)
+Date: Sun, 28 Aug 2016 21:05:32 +0000
+Message-ID: <18038.c242999307@nixpkgs.nixlore.dev>
+In-Reply-To: <18038@nixpkgs.nixlore.dev>
+References: <18038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18015#issuecomment-242998014
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18038#issuecomment-242999307
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice edge-case! I think nix should at least warn about that happening.
+@rlupton20 the API is meant to be unstable. It hasn't been changed significantly for a while, though.
 
-I can't think of any good solution ATM; for now we could just ensure that _all_ outputs of glibc (and bash) get to the binary cache. Over the long term it might be good to get rid of this impurely passed bash altogether.
+You should be able to change your expression to only using a NixOS configuration:
+``` nix
+myConfig =
+  systemConfig = {
+    environment.systemPackages = [ node ];
+  };
+
+eval = import <nixos/lib/eval-config.nix> {
+  modules = [
+    minimalDocker
+    myConfig
+  ];
+};
+```
