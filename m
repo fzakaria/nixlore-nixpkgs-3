@@ -1,17 +1,33 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox-image module: add virtualBoxImage
-Date: Sun, 28 Aug 2016 14:03:56 +0000
-Message-ID: <17587.c242976553@nixpkgs.nixlore.dev>
-In-Reply-To: <17587@nixpkgs.nixlore.dev>
-References: <17587@nixpkgs.nixlore.dev>
+Subject: Re: Persistant Postgresql linker error
+Date: Sun, 28 Aug 2016 14:59:02 +0000
+Message-ID: <17722.c242979328@nixpkgs.nixlore.dev>
+In-Reply-To: <17722@nixpkgs.nixlore.dev>
+References: <17722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17587#issuecomment-242976553
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17722#issuecomment-242979328
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that in 80660f8 I eliminated the `vdi` generation step since it could be bypassed using a `vmdk` wrapper to the raw image.
+Can't help with the link error (it looks kind of similar to #17575).
 
-Maybe another job which depends on this one could extract the `vdi` from the `ova` if needed?
+But as a workaround, you could add `postgresql postgresql.lib postgresql.out openssl` to `buildInputs` in `shell.nix` (I would also rename it to `stack-shell.nix`), then update `stack.yaml`, then `stack build`.
+
+```
+# at the bottom of stack.yaml
+nix:
+  enable: true
+  shell-file: stack-shell.nix
+```
+
+But the way I usually build is like this:
+
+```
+nix-shell --command "cabal configure"
+cabal build
+```
+
+Both `stack build` and `cabal build` set up as above work for me with your project. With `nix-build`, I got the same result as you.
