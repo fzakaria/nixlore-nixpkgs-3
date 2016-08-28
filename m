@@ -1,27 +1,37 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scummvm: fix build
-Date: Sun, 28 Aug 2016 03:31:18 +0000
-Message-ID: <18051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scummvm: fix build
+Date: Sun, 28 Aug 2016 03:31:19 +0000
+Message-ID: <18051.patch.02ae6ebbe38b@nixpkgs.nixlore.dev>
+In-Reply-To: <18051@nixpkgs.nixlore.dev>
+References: <18051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18051/commits/02ae6ebbe38b964fe2b627c7756e637aee6bc0fe
 X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/18051
-base-commit: a29eb6bfe7a4b4ea72a43c0336a08325dc81dfd2
+ pkgs/games/scummvm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/scummvm/default.nix b/pkgs/games/scummvm/default.nix
+index a51b51395dbb..57a6631fc5b7 100644
+--- a/pkgs/games/scummvm/default.nix
++++ b/pkgs/games/scummvm/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, SDL, zlib, libmpeg2, libmad, libogg, libvorbis, flac, alsaLib }:
++{ stdenv, fetchurl, SDL, zlib, libmpeg2, libmad, libogg, libvorbis, flac, alsaLib, mesa }:
+ 
+ stdenv.mkDerivation rec {
+   name = "scummvm-1.8.0";
+@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0f3zgvz886lk9ps0v333aq74vx6grlx68hg14gfaxcvj55g73v01";
+   };
+   
+-  buildInputs = [ SDL zlib libmpeg2 libmad libogg libvorbis flac alsaLib ];
++  buildInputs = [ SDL zlib libmpeg2 libmad libogg libvorbis flac alsaLib mesa ];
+ 
+   crossAttrs = {
+     preConfigure = ''
