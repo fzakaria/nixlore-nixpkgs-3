@@ -1,37 +1,27 @@
-From: "Kranium Gikos Mendoza" <kranium@gikos.net>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cuyo: fix build
-Date: Sun, 28 Aug 2016 03:28:28 +0000
-Message-ID: <18049.patch.78a76e8c7e5f@nixpkgs.nixlore.dev>
-In-Reply-To: <18049@nixpkgs.nixlore.dev>
-References: <18049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kobodeluxe: fix build
+Date: Sun, 28 Aug 2016 03:28:30 +0000
+Message-ID: <18050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18049/commits/78a76e8c7e5fdaaf2e21ff421c1008e97a4013b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18050
 X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/cuyo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/games/cuyo/default.nix b/pkgs/games/cuyo/default.nix
-index 84ba7b4b7d80..69c7adfd284c 100644
---- a/pkgs/games/cuyo/default.nix
-+++ b/pkgs/games/cuyo/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, SDL, SDL_mixer }:
-+{ stdenv, fetchurl, SDL, SDL_mixer, zlib }:
- 
- stdenv.mkDerivation rec {
-   name = "cuyo-${version}";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-      sha256 = "17yqv924x7yvwix7yz9jdhgyar8lzdhqvmpvv0any8rdkajhj23c";
-      };
- 
-- buildInputs = [ SDL SDL_mixer];
-+  buildInputs = [ SDL SDL_mixer zlib ];
-      
-   meta = {
-      homepage = http://karimmi.de/cuyo;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18050
+base-commit: a29eb6bfe7a4b4ea72a43c0336a08325dc81dfd2
