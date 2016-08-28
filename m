@@ -1,35 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sage: fix ncurses compilation error
-Date: Sun, 28 Aug 2016 21:34:24 +0000
-Message-ID: <17842.c243000912@nixpkgs.nixlore.dev>
-In-Reply-To: <17842@nixpkgs.nixlore.dev>
-References: <17842@nixpkgs.nixlore.dev>
+Subject: Re: Persistant Postgresql linker error
+Date: Sun, 28 Aug 2016 22:26:25 +0000
+Message-ID: <17722.c243003413@nixpkgs.nixlore.dev>
+In-Reply-To: <17722@nixpkgs.nixlore.dev>
+References: <17722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17842#issuecomment-243000912
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17722#issuecomment-243003413
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The branch didn't work from here:
+I've got nix-build working by 
 
 ```
-Error building Sage.
-
-The following package(s) may have failed to build (not necessarily
-during this run of 'make all'):
-
-* package: cliquer-1.21.p2
-  log file: /tmp/nix-build-sage-6.8.drv-0/sage-6.8/logs/pkgs/cliquer-1.21.p2.log
-  build directory: /tmp/nix-build-sage-6.8.drv-0/sage-6.8/local/var/tmp/sage/build/cliquer-1.21.p2
-
-The build directory may contain configuration files and other potentially
-helpful information. WARNING: if you now run 'make' again, the build
-directory will, by default, be deleted. Set the environment variable
-SAGE_KEEP_BUILT_SPKGS to 'yes' to prevent this.
-
-make: *** [Makefile:17: all] Error 1
-builder for ‘/nix/store/sj9pwr4r16zkq523swawplv2gi40zs63-sage-6.8.drv’ failed with exit code 2
-error: build of ‘/nix/store/sj9pwr4r16zkq523swawplv2gi40zs63-sage-6.8.drv’ failed
+diff --git a/server/default.nix b/server/default.nix
+index 6b8e5a3..a6ff51d 100644
+--- a/server/default.nix
++++ b/server/default.nix
+@@ -16,7 +16,7 @@ let
+         isExecutable = true;
+         libraryHaskellDepends = [
+           aeson base mtl persistent persistent-postgresql persistent-template
+-          servant-server wai warp postgresql openssl
++          servant-server wai warp postgresql.lib openssl
+         ];
+         executableHaskellDepends = [
+           base monad-logger persistent-postgresql warp postgresql openssl
 ```
