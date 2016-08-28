@@ -1,15 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: googleearth missing fontconfig
-Date: Sun, 28 Aug 2016 12:03:55 +0000
-Message-ID: <17956.c242971140@nixpkgs.nixlore.dev>
-In-Reply-To: <17956@nixpkgs.nixlore.dev>
-References: <17956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xautolock: fix compilation
+Date: Sun, 28 Aug 2016 12:04:34 +0000
+Message-ID: <18054.c242971170@nixpkgs.nixlore.dev>
+In-Reply-To: <18054@nixpkgs.nixlore.dev>
+References: <18054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17956#issuecomment-242971140
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18054#issuecomment-242971170
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reproduced
+Did you make this patch yourself, or did it come from an upstream?
