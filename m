@@ -1,17 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerized Haskell app crashes: getProtocolByName: does not exist (no such protocol name: udp)
-Date: Sat, 27 Aug 2016 23:55:58 +0000
-Message-ID: <18038.c242947487@nixpkgs.nixlore.dev>
-In-Reply-To: <18038@nixpkgs.nixlore.dev>
-References: <18038@nixpkgs.nixlore.dev>
+Subject: Re: big \ many fonts stall the display manager (lightdm) and prevent login
+Date: Sun, 28 Aug 2016 00:49:45 +0000
+Message-ID: <18035.c242949254@nixpkgs.nixlore.dev>
+In-Reply-To: <18035@nixpkgs.nixlore.dev>
+References: <18035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18038#issuecomment-242947487
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18035#issuecomment-242949254
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rlupton20 there is no standard base image.
-
-I have some code somewhere to put a NixOS configuration into an image, which sounds closer to what you want. I'll publish that in a few hours and link it here.
+the issue reappeared... a workaround and a theory explaining the problem were proposed... I'll keep the issue open until something lands in unstable \ unstable small for me to check since people might need the workaround if they stumble on the same issue.
