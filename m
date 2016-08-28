@@ -1,15 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miller: 6.22.0 -> 6.24.0
-Date: Mon, 14 Dec 2026 17:48:35 +0000
-Message-ID: <591927.merged.1797270515@nixpkgs.nixlore.dev>
-In-Reply-To: <591927@nixpkgs.nixlore.dev>
-References: <591927@nixpkgs.nixlore.dev>
+Subject: qt5: Use absolute paths in Cmake (re-commit after revert)
+Date: Sun, 28 Aug 2016 10:35:40 +0000
+Message-ID: <18056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591927
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18056
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b7f453c8cad5bd4f0fa0588c3698939e9fa6412.
+## Issue description
+
+We decided to revert 7a9e04943dc82294037ec03e6eadf23d2933f821 (via 17f9b21c09aeed162ac8da5be6edab3a311d5556) as it caused the build of `qtbase` to fail. To me it looks like some regexp gone wrong on the patches causing them to not apply anymore.
+
+I'm sorry for causing extra work here, and I'd be happy to write a fix. Unfortunately I don't know too much about cmake and failed to fix the patch. 
+
+CC @ttuegel, @obadz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18056
