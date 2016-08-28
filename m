@@ -1,19 +1,33 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: standardize multi-versioning suffix pattern in all-packages.nix
-Date: Sun, 28 Aug 2016 08:11:19 +0000
-Message-ID: <17625.c242962297@nixpkgs.nixlore.dev>
-In-Reply-To: <17625@nixpkgs.nixlore.dev>
-References: <17625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xautolock: fix compilation
+Date: Sun, 28 Aug 2016 08:35:06 +0000
+Message-ID: <18054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17625#issuecomment-242962297
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18054
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, there it is [1]:
+###### Motivation for this change
 
-> If there are multiple versions of a package, this should be reflected in the variable names in all-packages.nix, e.g. json-c-0-9 and json-c-0-11. If there is an obvious “default” version, make an attribute like json-c = json-c-0-9;
+fix compiler error, because storage size of status argument was unknown.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-[1] https://nixos.org/nixpkgs/manual/#sec-package-naming
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18054
+base-commit: 9abbd6adc1772f9c6d004bd06a7dc5d6d117f189
