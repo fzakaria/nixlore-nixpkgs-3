@@ -1,15 +1,15 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Official nagios plugins package: check_sensors not wrapped correctly
-Date: Tue, 23 Aug 2016 07:14:29 +0000
-Message-ID: <9219.c241647043@nixpkgs.nixlore.dev>
-In-Reply-To: <9219@nixpkgs.nixlore.dev>
-References: <9219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.updateName: use a different mechanism
+Date: Sun, 28 Aug 2016 12:06:56 +0000
+Message-ID: <9203.c242971262@nixpkgs.nixlore.dev>
+In-Reply-To: <9203@nixpkgs.nixlore.dev>
+References: <9203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9219#issuecomment-241647043
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9203#issuecomment-242971262
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, but not working on that end right now. I'm abit tight on time. You could assign it to me and whenever I get around I'll check.
+We should rather use a fixed point to do such modifications instead of overriding derivation attributes once they've been computed.
