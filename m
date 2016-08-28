@@ -1,31 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix typo fdl13 license description
-Date: Sun, 28 Aug 2016 06:34:16 +0000
-Message-ID: <18053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix typo in fdl13 license description
+Date: Sun, 28 Aug 2016 06:34:17 +0000
+Message-ID: <18053.patch.4a5b2e59ecc7@nixpkgs.nixlore.dev>
+In-Reply-To: <18053@nixpkgs.nixlore.dev>
+References: <18053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18053/commits/4a5b2e59ecc76e95804f3d4060f6eef1cee46ba0
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix typo fdl13 license description
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/licenses.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18053
-base-commit: a29eb6bfe7a4b4ea72a43c0336a08325dc81dfd2
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index c91b0c21a061..3708b1eb15cf 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -188,7 +188,7 @@ lib.mapAttrs (n: v: v // { shortName = n; }) rec {
+ 
+   fdl13 = spdx {
+     spdxId = "GFDL-1.3";
+-    fullName = "GNU Free Documentation License v1.2";
++    fullName = "GNU Free Documentation License v1.3";
+   };
+ 
+   free = {
