@@ -1,31 +1,17 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Persistant Postgresql linker error
-Date: Sun, 28 Aug 2016 22:26:25 +0000
-Message-ID: <17722.c243003413@nixpkgs.nixlore.dev>
-In-Reply-To: <17722@nixpkgs.nixlore.dev>
-References: <17722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kalibrate-hackrf: init at 2016-08-27
+Date: Sun, 28 Aug 2016 23:59:06 +0000
+Message-ID: <18043.c243007851@nixpkgs.nixlore.dev>
+In-Reply-To: <18043@nixpkgs.nixlore.dev>
+References: <18043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17722#issuecomment-243003413
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18043#issuecomment-243007851
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've got nix-build working by 
+Please rename the commit to `kalibrate-hackrf: init at 2016-08-27` per guidelines.
 
-```
-diff --git a/server/default.nix b/server/default.nix
-index 6b8e5a3..a6ff51d 100644
---- a/server/default.nix
-+++ b/server/default.nix
-@@ -16,7 +16,7 @@ let
-         isExecutable = true;
-         libraryHaskellDepends = [
-           aeson base mtl persistent persistent-postgresql persistent-template
--          servant-server wai warp postgresql openssl
-+          servant-server wai warp postgresql.lib openssl
-         ];
-         executableHaskellDepends = [
-           base monad-logger persistent-postgresql warp postgresql openssl
-```
+Apart from the nitpicks, this looks good :+1:
