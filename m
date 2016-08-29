@@ -1,15 +1,20 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "PythonicNinja" <PythonicNinja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Merge container configurations correctly.
-Date: Sun, 28 Aug 2016 17:21:00 +0000
-Message-ID: <17365.c242986972@nixpkgs.nixlore.dev>
-In-Reply-To: <17365@nixpkgs.nixlore.dev>
-References: <17365@nixpkgs.nixlore.dev>
+Subject: Re: Illegal Instruction: 4 on macOS 10.12 Sierra
+Date: Mon, 29 Aug 2016 14:03:30 +0000
+Message-ID: <17372.c243133018@nixpkgs.nixlore.dev>
+In-Reply-To: <17372@nixpkgs.nixlore.dev>
+References: <17372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17365#issuecomment-242986972
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17372#issuecomment-243133018
+X-GitHub-Login: PythonicNinja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm in favor to include this hotfix as it is, and proper solution in next release
+Same issue on 10.12 Beta (16A284a)
+
+```
+| => nix-store --init
+Illegal instruction: 4
+```
