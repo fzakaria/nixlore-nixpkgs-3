@@ -1,38 +1,54 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] x42-plugins: fix unpacking
-Date: Mon, 29 Aug 2016 11:11:55 +0000
-Message-ID: <18083.patch.98473cdb15d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] vxl: remove obsolete patch
+Date: Mon, 29 Aug 2016 11:11:56 +0000
+Message-ID: <18083.patch.3f9e8601f2a8@nixpkgs.nixlore.dev>
 In-Reply-To: <18083@nixpkgs.nixlore.dev>
 References: <18083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/98473cdb15d18e5f0b862a72ac7e629a433481fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/3f9e8601f2a8537de90f04375400538049bbdaf2
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/x42-plugins/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/vxl/default.nix |  2 --
+ pkgs/development/libraries/vxl/gcc5.patch  | 15 ---------------
+ 2 files changed, 17 deletions(-)
+ delete mode 100644 pkgs/development/libraries/vxl/gcc5.patch
 
-diff --git a/pkgs/applications/audio/x42-plugins/default.nix b/pkgs/applications/audio/x42-plugins/default.nix
-index f3a720508103..9ca78ee1a3f4 100644
---- a/pkgs/applications/audio/x42-plugins/default.nix
-+++ b/pkgs/applications/audio/x42-plugins/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, fetchgit, ftgl, freefont_ttf, libjack2, mesa_glu, pkgconfig
--, libltc, libsndfile, libsamplerate
-+, libltc, libsndfile, libsamplerate, xz
- , lv2, mesa, gtk2, cairo, pango, fftwFloat, zita-convolver }:
+diff --git a/pkgs/development/libraries/vxl/default.nix b/pkgs/development/libraries/vxl/default.nix
+index faed2052fa5f..b9f3c0e64d6c 100644
+--- a/pkgs/development/libraries/vxl/default.nix
++++ b/pkgs/development/libraries/vxl/default.nix
+@@ -22,8 +22,6 @@ stdenv.mkDerivation {
  
- stdenv.mkDerivation rec {
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1ald0c5xbfkdq6g5xwyy8wmbi636m3k3gqrq16kbh46g0kld1as9";
-   };
+   enableParallelBuilding = true;
  
--  buildInputs = [ mesa_glu ftgl freefont_ttf libjack2 libltc libsndfile libsamplerate lv2 mesa gtk2 cairo pango fftwFloat pkgconfig  zita-convolver];
-+  buildInputs = [ xz mesa_glu ftgl freefont_ttf libjack2 libltc libsndfile libsamplerate lv2 mesa gtk2 cairo pango fftwFloat pkgconfig  zita-convolver];
- 
-   makeFlags = [ "PREFIX=$(out)" "FONTFILE=${freefont_ttf}/share/fonts/truetype/FreeSansBold.ttf" "LIBZITACONVOLVER=${zita-convolver}/include/zita-convolver.h" ];
- 
+-  patches = [ ./gcc5.patch ];
+-
+   meta = {
+     description = "C++ Libraries for Computer Vision Research and Implementation";
+     homepage = http://vxl.sourceforge.net/;
+diff --git a/pkgs/development/libraries/vxl/gcc5.patch b/pkgs/development/libraries/vxl/gcc5.patch
+deleted file mode 100644
+index 4660f9e8f483..000000000000
+--- a/pkgs/development/libraries/vxl/gcc5.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-https://lists.fedoraproject.org/pipermail/scm-commits/Week-of-Mon-20150216/1511118.html
+-
+---- vxl-git4e07960/vcl/vcl_compiler.h~	2012-11-02 12:08:21.000000000 +0100
+-+++ vxl-git4e07960/vcl/vcl_compiler.h	2015-02-15 13:50:46.376329878 +0100
+-@@ -119,6 +119,10 @@
+- #  else
+- #   define VCL_GCC_40
+- #  endif
+-+# elif (__GNUC__== 5)
+-+// pretend GCC 5 to be GCC 4
+-+#  define VCL_GCC_4
+-+#  define VCL_GCC_41
+- # else
+- #  error "Dunno about this gcc"
+- # endif
