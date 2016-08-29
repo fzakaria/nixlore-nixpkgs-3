@@ -1,15 +1,17 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "mbrock" <mbrock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kalibrate-hackrf: init at 2016-08-27
-Date: Mon, 29 Aug 2016 05:18:35 +0000
-Message-ID: <18043.c243034076@nixpkgs.nixlore.dev>
-In-Reply-To: <18043@nixpkgs.nixlore.dev>
-References: <18043@nixpkgs.nixlore.dev>
+Subject: Re: autossh: systemd service doesn't get ssh agent socket path
+Date: Mon, 29 Aug 2016 06:58:49 +0000
+Message-ID: <17901.c243046583@nixpkgs.nixlore.dev>
+In-Reply-To: <17901@nixpkgs.nixlore.dev>
+References: <17901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18043#issuecomment-243034076
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17901#issuecomment-243046583
+X-GitHub-Login: mbrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed.  also moved kal to kal-hackrf so it wont collide with the kal-rtlsdr we already have
+@the-kenny Interesting, do you know of an example of another NixOS service that can run as a user service?
+
+I might have time to look into it. I also have an issue with the autossh service not exiting cleanly so I often have to wait for the systemd kill timeout when powering off, so I could look at that at the same time.
