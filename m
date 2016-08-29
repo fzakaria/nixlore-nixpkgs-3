@@ -1,46 +1,46 @@
 From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] leatherman: 0.7.5 -> 0.9.0
-Date: Mon, 29 Aug 2016 01:04:59 +0000
-Message-ID: <18074.patch.4eb021baff60@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] facter: 3.1.8 -> 3.4.1
+Date: Mon, 29 Aug 2016 01:05:00 +0000
+Message-ID: <18074.patch.3cca873b1568@nixpkgs.nixlore.dev>
 In-Reply-To: <18074@nixpkgs.nixlore.dev>
 References: <18074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18074/commits/4eb021baff609c1605ea6863246e60ad388c7d3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18074/commits/3cca873b1568a712893f312d9b82f4f602569683
 X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/leatherman/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/tools/system/facter/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/leatherman/default.nix b/pkgs/development/libraries/leatherman/default.nix
-index a4b007fa399d..bc62a04808ff 100644
---- a/pkgs/development/libraries/leatherman/default.nix
-+++ b/pkgs/development/libraries/leatherman/default.nix
-@@ -2,10 +2,10 @@
+diff --git a/pkgs/tools/system/facter/default.nix b/pkgs/tools/system/facter/default.nix
+index de9b79d79c35..58521ad0f208 100644
+--- a/pkgs/tools/system/facter/default.nix
++++ b/pkgs/tools/system/facter/default.nix
+@@ -1,11 +1,11 @@
+-{ stdenv, fetchurl, boost, cmake, curl, leatherman, libyamlcpp, openssl, ruby, utillinux }:
++{ stdenv, fetchurl, boost, cmake, cpp-hocon, curl, leatherman, libyamlcpp, openssl, ruby, utillinux }:
  
  stdenv.mkDerivation rec {
-   name = "leatherman-${version}";
--  version = "0.7.5";
-+  version = "0.9.0";
+   name = "facter-${version}";
+-  version = "3.1.8";
++  version = "3.4.1";
+   src = fetchurl {
+     url = "https://downloads.puppetlabs.com/facter/${name}.tar.gz";
+-    sha256 = "1fhfjf5bm5kyjiady14fxhpp7hdrkgx56vsvdbqj82km0xqcxpj9";
++    sha256 = "1vvvqni68l3hmnxi8jp0n2rwzxyh1vmgv6xa2954h94dfax6dmcj";
+   };
  
-   src = fetchFromGitHub {
--    sha256 = "103qzhjhgw7jh0xcaxag735wfm6q35xprq5wmdimfhhmmrmjr51g";
-+    sha256 = "18nidasykbwdd9qzwc8pnzhczy6acr3rsxwvv2v3j5gq3nbsk2mc";
-     rev = version;
-     repo = "leatherman";
-     owner = "puppetlabs";
-@@ -13,10 +13,6 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [ "-DFACTER_RUBY=${ruby}/lib/libruby.so" ];
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [ boost cmake curl ];
+   libyamlcpp_ = libyamlcpp.override { makePIC = true; };
  
--  # curl upgrade to 7.50.0 (#17152) broke the curl mock tests, disabling for now
--  # upstream bug raised https://tickets.puppetlabs.com/browse/LTH-108
--  cmakeFlags = [ "-DLEATHERMAN_MOCK_CURL=OFF" ];
--
+-  buildInputs = [ boost cmake curl leatherman libyamlcpp_ openssl ruby utillinux ];
++  buildInputs = [ boost cmake cpp-hocon curl leatherman libyamlcpp_ openssl ruby utillinux ];
+ 
    meta = with stdenv.lib; {
-     homepage = https://github.com/puppetlabs/leatherman/;  
-     description = "A collection of C++ and CMake utility libraries";
+     homepage = https://github.com/puppetlabs/facter;
