@@ -1,30 +1,46 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maxima: 5.36.1 -> 5.38.1
-Date: Mon, 29 Aug 2016 14:19:45 +0000
-Message-ID: <18086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maxima: 5.36.1 -> 5.38.1
+Date: Mon, 29 Aug 2016 14:19:46 +0000
+Message-ID: <18086.patch.17af87323dbe@nixpkgs.nixlore.dev>
+In-Reply-To: <18086@nixpkgs.nixlore.dev>
+References: <18086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18086/commits/17af87323dbe6d28e48b24a31a29c21088d5f75f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [x] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Both `maxima` and `xmaxima` seem to work as expected on both NixOS and OS X.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/18086
-base-commit: 6f21201f930775f8d5fc2b06012b600b451e4b5a
+ pkgs/applications/science/math/maxima/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/math/maxima/default.nix b/pkgs/applications/science/math/maxima/default.nix
+index 21d3c656d304..4981767f21f2 100644
+--- a/pkgs/applications/science/math/maxima/default.nix
++++ b/pkgs/applications/science/math/maxima/default.nix
+@@ -1,8 +1,8 @@
+-{ stdenv, fetchurl, sbcl, texinfo, perl, makeWrapper, rlwrap ? null, tk ? null, gnuplot ? null }:
++{ stdenv, fetchurl, sbcl, texinfo, perl, python, makeWrapper, rlwrap ? null, tk ? null, gnuplot ? null }:
+ 
+ let
+   name    = "maxima";
+-  version = "5.36.1";
++  version = "5.38.1";
+ 
+   searchPath =
+     stdenv.lib.makeBinPath
+@@ -13,10 +13,10 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/${name}/${name}-${version}.tar.gz";
+-    sha256 = "0x1rk659sn3cq0n5c90848ilzr1gb1wf0072fl6jhkdq00qgh2s0";
++    sha256 = "1p6646rvq43hk09msyp0dk50cqpkh07mf4x0bc2fqisqmcv6b1hf";
+   };
+ 
+-  buildInputs = [sbcl texinfo perl makeWrapper];
++  buildInputs = [sbcl texinfo perl python makeWrapper];
+ 
+   postInstall = ''
+     # Make sure that maxima can find its runtime dependencies.
