@@ -1,31 +1,31 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] gcc6: disable format hardening flag
-Date: Mon, 29 Aug 2016 11:11:23 +0000
-Message-ID: <18083.patch.06ed23534790@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] libdwg: disable format hardening flag
+Date: Mon, 29 Aug 2016 11:11:24 +0000
+Message-ID: <18083.patch.2fa03127c8cf@nixpkgs.nixlore.dev>
 In-Reply-To: <18083@nixpkgs.nixlore.dev>
 References: <18083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/06ed2353479098d6ecd4ef49f4aeb6315aee3109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/2fa03127c8cff7d6170a8859b1aa70ba37c7ec48
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gcc/6/default.nix | 2 ++
+ pkgs/development/libraries/libdwg/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index 6ca0f2f59f44..5a9e615645ef 100644
---- a/pkgs/development/compilers/gcc/6/default.nix
-+++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -223,6 +223,8 @@ stdenv.mkDerivation ({
+diff --git a/pkgs/development/libraries/libdwg/default.nix b/pkgs/development/libraries/libdwg/default.nix
+index 8ffa1ff81924..2ee4e1fdb68e 100644
+--- a/pkgs/development/libraries/libdwg/default.nix
++++ b/pkgs/development/libraries/libdwg/default.nix
+@@ -10,6 +10,8 @@ stdenv.mkDerivation {
  
-   libc_dev = stdenv.cc.libc_dev;
+   nativeBuildInputs = [ indent ];
  
 +  hardeningDisable = [ "format" ];
 +
-   postPatch =
-     if (stdenv.isGNU
-         || (libcCross != null                  # e.g., building `gcc.crossDrv'
+   meta = {
+     description = "library reading dwg files";
+     homepage = http://libdwg.sourceforge.net/en/;
