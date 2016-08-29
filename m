@@ -1,39 +1,47 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] fondu: disable fortify hardening
-Date: Mon, 29 Aug 2016 11:12:13 +0000
-Message-ID: <18083.patch.a2ce15318bc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] iptraf: disable fortify hardening
+Date: Mon, 29 Aug 2016 11:12:14 +0000
+Message-ID: <18083.patch.56e69fcc0ee9@nixpkgs.nixlore.dev>
 In-Reply-To: <18083@nixpkgs.nixlore.dev>
 References: <18083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/a2ce15318bc8087903060a03b53639b8537d21d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/56e69fcc0ee9412e80f8ce83a08ad5a8897d5fc4
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/fondu/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/networking/iptraf/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/fondu/default.nix b/pkgs/tools/misc/fondu/default.nix
-index 516abfd2eb50..7610bb88f390 100644
---- a/pkgs/tools/misc/fondu/default.nix
-+++ b/pkgs/tools/misc/fondu/default.nix
-@@ -3,12 +3,16 @@
+diff --git a/pkgs/applications/networking/iptraf/default.nix b/pkgs/applications/networking/iptraf/default.nix
+index 1d67fa3dcf57..d1a0b2d4b029 100644
+--- a/pkgs/applications/networking/iptraf/default.nix
++++ b/pkgs/applications/networking/iptraf/default.nix
+@@ -2,12 +2,14 @@
+ 
  stdenv.mkDerivation rec {
-   version = "060102";
-   name = "fondu-${version}";
+   name = "iptraf-3.0.1";
+-  
 +
    src = fetchurl {
-     url = "http://fondu.sourceforge.net/fondu_src-${version}.tgz";
-     sha256 = "152prqad9jszjmm4wwqrq83zk13ypsz09n02nrk1gg0fcxfm7fr2";
+     url = ftp://iptraf.seul.org/pub/iptraf/iptraf-3.0.1.tar.gz;
+     sha256 = "12n059j9iihhpf6spmlaspqzxz3wqan6kkpnhmlj08jdijpnk84m";
    };
-+
-   makeFlags = "DESTDIR=$(out)";
  
-+  hardeningDisable = [ "fortify" ];
++  hardeningDisable = [ "format" ];
 +
+   patchPhase = ''
+     sed -i -e 's,#include <linux/if_tr.h>,#include <netinet/if_tr.h>,' src/*
+   '';
+@@ -18,7 +20,7 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/bin
+     cp iptraf $out/bin
+   '';
+-  
++
+   buildInputs = [ncurses];
+ 
    meta = {
-     platforms = stdenv.lib.platforms.unix;
-   };
