@@ -1,48 +1,33 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Nokogiri fixup
-Date: Mon, 29 Aug 2016 21:28:24 +0000
-Message-ID: <18099.c243262291@nixpkgs.nixlore.dev>
-In-Reply-To: <18099@nixpkgs.nixlore.dev>
-References: <18099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] android-udev-rules: usage example
+Date: Mon, 29 Aug 2016 21:43:05 +0000
+Message-ID: <18100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18099#issuecomment-243262291
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18100
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the dependencies also need to be added as dependencies in the gemset.nix. Last time I tried `bundix` didn't generate those.
+###### Motivation for this change
 
-Example after fixup:
+no documentation
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-``` nix
-{
-  mini_portile2 = {
-    source = {
-      remotes = ["https://rubygems.org"];
-      sha256 = "1y25adxb1hgg1wb2rn20g3vl07qziq6fz364jc5694611zz863hb";
-      type = "gem";
-    };
-    version = "2.1.0";
-  };
-  nokogiri = {
-    dependencies = ["mini_portile2" "pkg-config"];
-    source = {
-      remotes = ["https://rubygems.org"];
-      sha256 = "17pjhvm4yigriizxbbpx266nnh6nckdm33m3j4ws9dcg99daz91p";
-      type = "gem";
-    };
-    version = "1.6.8";
-  };
-  pkg-config = {
-    source = {
-      remotes = ["https://rubygems.org"];
-      sha256 = "0lljiqnm0b4z6iy87lzapwrdfa6ps63x2z5zbs038iig8dqx2g0z";
-      type = "gem";
-    };
-    version = "1.1.7";
-  };
-}
+---
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18100
+base-commit: 86d1953ed4a5317e6d103aaa08bc622d7e5fb34a
