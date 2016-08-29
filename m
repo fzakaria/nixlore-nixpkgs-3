@@ -1,54 +1,48 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] convertlit: disable format hardening
-Date: Mon, 29 Aug 2016 11:12:03 +0000
-Message-ID: <18083.patch.7423e029a22b@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] kino: disable format hardening
+Date: Mon, 29 Aug 2016 11:12:04 +0000
+Message-ID: <18083.patch.708653a6342d@nixpkgs.nixlore.dev>
 In-Reply-To: <18083@nixpkgs.nixlore.dev>
 References: <18083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/7423e029a22b0f451665caf4c2ac82a773736c43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/708653a6342de33689c853eb3b59c5f85202c0e8
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/convertlit/default.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/applications/video/kino/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/text/convertlit/default.nix b/pkgs/tools/text/convertlit/default.nix
-index 331fc3fea359..ffc2dc1c4d5c 100644
---- a/pkgs/tools/text/convertlit/default.nix
-+++ b/pkgs/tools/text/convertlit/default.nix
-@@ -1,22 +1,24 @@
--{stdenv, fetchurl, unzip, libtommath}:
-+{stdenv, fetchzip, libtommath}:
+diff --git a/pkgs/applications/video/kino/default.nix b/pkgs/applications/video/kino/default.nix
+index 2503d78183f3..ea5158270876 100644
+--- a/pkgs/applications/video/kino/default.nix
++++ b/pkgs/applications/video/kino/default.nix
+@@ -67,13 +67,10 @@ stdenv.mkDerivation {
+       pkgconfig perl perlXMLParser libavc1394 libiec61883 intltool libXv gettext libX11 glib cairo ffmpeg libv4l ]; # TODOoptional packages 
  
- stdenv.mkDerivation {
-   name = "convertlit-1.8";
--  
--  src = fetchurl {
-+
-+  src = fetchzip {
-     url = http://www.convertlit.com/convertlit18src.zip;
--    sha256 = "1fjpwncyc2r3ipav7c9m7jxy6i7mphbyqj3gsm046425p7sqa2np";
-+    sha256 = "182nsin7qscgbw2h92m0zadh3h8q410h5cza6v486yjfvla3dxjx";
-+    stripRoot = false;
-   };
+   configureFlags = "--enable-local-ffmpeg=no";
+-  #preConfigure = "
+-  #  grep 11 env-vars
+-  #  ex
+-  #";
  
--  buildInputs = [unzip libtommath];
-+  buildInputs = [libtommath];
- 
--  sourceRoot = ".";
+-  patches = [ ./kino-1.3.4-v4l1.patch ./kino-1.3.4-libav-0.7.patch ./kino-1.3.4-libav-0.8.patch ]; #./kino-1.3.4-libavcodec-pkg-config.patch ];
 +  hardeningDisable = [ "format" ];
  
-   buildPhase = ''
-     cd lib
-     make
-     cd ../clit18
--    substituteInPlace Makefile --replace ../libtommath-0.30/libtommath.a -ltommath
-+    substituteInPlace Makefile \
-+      --replace ../libtommath-0.30/libtommath.a -ltommath
-     make
-   '';
++  patches = [ ./kino-1.3.4-v4l1.patch ./kino-1.3.4-libav-0.7.patch ./kino-1.3.4-libav-0.8.patch ]; #./kino-1.3.4-libavcodec-pkg-config.patch ];
  
+   postInstall = "
+     rpath=`patchelf --print-rpath \$out/bin/kino`;
+@@ -86,8 +83,7 @@ stdenv.mkDerivation {
+     done
+   ";
+ 
+-
+-  meta = { 
++  meta = {
+       description = "Non-linear DV editor for GNU/Linux";
+       homepage = http://www.kinodv.org/;
+       license = stdenv.lib.licenses.gpl2;
