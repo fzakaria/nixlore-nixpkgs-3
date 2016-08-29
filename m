@@ -1,99 +1,31 @@
-From: "Eric Sagnes" <eric.sagnes@gmail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos doc: add modules meta-attributes
-Date: Mon, 29 Aug 2016 05:11:01 +0000
-Message-ID: <18078.patch.66247a126152@nixpkgs.nixlore.dev>
-In-Reply-To: <18078@nixpkgs.nixlore.dev>
-References: <18078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dropbox: 8.4.19 -> 8.4.21
+Date: Mon, 29 Aug 2016 07:29:37 +0000
+Message-ID: <18079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18078/commits/66247a1261520058daab90679b39b7b332ad08c3
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18079
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/development/meta-attributes.xml    | 62 +++++++++++++++++++
- .../manual/development/writing-modules.xml    |  1 +
- 2 files changed, 63 insertions(+)
- create mode 100644 nixos/doc/manual/development/meta-attributes.xml
+###### Motivation for this change
 
-diff --git a/nixos/doc/manual/development/meta-attributes.xml b/nixos/doc/manual/development/meta-attributes.xml
-new file mode 100644
-index 000000000000..cebd16c2a9d0
---- /dev/null
-+++ b/nixos/doc/manual/development/meta-attributes.xml
-@@ -0,0 +1,62 @@
-+<section xmlns="http://docbook.org/ns/docbook"
-+        xmlns:xlink="http://www.w3.org/1999/xlink"
-+        xmlns:xi="http://www.w3.org/2001/XInclude"
-+        version="5.0"
-+        xml:id="sec-meta-attributes">
-+
-+<title>Meta-attributes</title>
-+
-+<para>Like Nix packages, NixOS modules can declare meta-attributes to provide 
-+  extra information.  Module meta-attributes are defined in the 
-+  <filename 
-+    xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/misc/meta.nix">meta.nix</filename> 
-+  special module.</para>
-+
-+<para><literal>meta</literal> is a top level attribute like 
-+  <literal>options</literal> and <literal>config</literal>. Available 
-+  meta-attributes are <literal>maintainers</literal> and 
-+  <literal>doc</literal>.</para>
-+
-+<para>Each of the meta-attributes must be defined at most once per module 
-+  file.</para>
-+
-+<programlisting>
-+{ config, lib, pkgs, ... }:
-+{
-+  options = {
-+    ...
-+  };
-+  
-+  config = {
-+    ...
-+  };
-+  
-+  meta = {
-+    maintainers = with lib.maintainers; [ ericsagnes ]; <co 
-+      xml:id='modules-meta-1' />
-+    doc = ./default.xml; <co xml:id='modules-meta-2' />
-+  };
-+}
-+</programlisting>
-+
-+<calloutlist>
-+ <callout arearefs='modules-meta-1'>
-+  <para>
-+    <varname>maintainers</varname> contains a list of the module maintainers.
-+  </para>
-+ </callout>
-+
-+ <callout arearefs='modules-meta-2'>
-+  <para>
-+    <varname>doc</varname> point to a valid docbook file containing the module 
-+    documentation, its contents are automatically added to the <xref 
-+      linkend="ch-configuration"/>.
-+    Changes to a module documentation must be checked to be non-breaking by 
-+    building the NixOS manual.
-+  </para>
-+  <programlisting>$ nix-build nixos/release.nix -A manual</programlisting>
-+ </callout>
-+
-+</calloutlist>
-+
-+</section>
-diff --git a/nixos/doc/manual/development/writing-modules.xml b/nixos/doc/manual/development/writing-modules.xml
-index 971e586f20bd..a68b122ce022 100644
---- a/nixos/doc/manual/development/writing-modules.xml
-+++ b/nixos/doc/manual/development/writing-modules.xml
-@@ -177,5 +177,6 @@ in {
- 
- <xi:include href="option-declarations.xml" />
- <xi:include href="option-def.xml" />
-+<xi:include href="meta-attributes.xml" />
- 
- </chapter>
+Minor update and additionally we set proper permissions on the files in the output. Previously almost all the files were 0555, now they're 0444.
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18079
+base-commit: 6a11b11a7d8d89e724d0c1670777d196204f33e4
