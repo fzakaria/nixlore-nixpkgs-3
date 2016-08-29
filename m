@@ -1,31 +1,39 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Add beancount-import
-Date: Mon, 29 Aug 2016 12:15:37 +0000
-Message-ID: <18084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.nltk: init at 3.2.1
+Date: Mon, 29 Aug 2016 12:15:38 +0000
+Message-ID: <18084.patch.40e5643b8137@nixpkgs.nixlore.dev>
+In-Reply-To: <18084@nixpkgs.nixlore.dev>
+References: <18084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18084/commits/40e5643b81371548439664df7ac87b9e3edecbd5
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WIP, still testing.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18084
-base-commit: f688ea37d8ee41e42903f4eef7b6537dea14dfa8
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c51bcfe98c38..58f2ecd24e6e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7459,6 +7459,16 @@ in modules // {
+     };
+   };
+ 
++  nltk = buildPythonPackage (rec {
++    version = "3.2.1";
++    name = "nltk-${version}";
++
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/n/nltk/${name}.tar.gz";
++      sha256 = "0skxbhnymwlspjkzga0f7x1hg3y50fwpfghs8g8k7fh6f4nknlym";
++    };
++  });
++
+   logster = buildPythonPackage {
+     name = "logster-7475c53822";
+     src = pkgs.fetchgit {
