@@ -1,39 +1,32 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] ruby_2_0: disable format hardening
-Date: Mon, 29 Aug 2016 11:11:51 +0000
-Message-ID: <18083.patch.c22c137c6cf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] unicon-lang: disable fortify hardening
+Date: Mon, 29 Aug 2016 11:11:52 +0000
+Message-ID: <18083.patch.fbbd50dbab79@nixpkgs.nixlore.dev>
 In-Reply-To: <18083@nixpkgs.nixlore.dev>
 References: <18083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/c22c137c6cf3616b30f87028d92eb9d5fca35fec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/fbbd50dbab794c7fcf748f54517596a6a96df96e
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Detects buffer overflow in a tool used at link time.
 ---
- pkgs/development/interpreters/ruby/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/interpreters/unicon-lang/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 8db9dd4eaf9a..446013faafdc 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -22,6 +22,7 @@ let
-       then version
-       else versionNoPatch;
-     tag = "v" + stdenv.lib.replaceChars ["." "p" "-"] ["_" "_" ""] fullVersionName;
-+    isRuby20 = majorVersion == "2" && minorVersion == "0";
-     isRuby21 = majorVersion == "2" && minorVersion == "1";
-     baseruby = self.override { useRailsExpress = false; };
-     self = lib.makeOverridable (
-@@ -81,6 +82,8 @@ let
+diff --git a/pkgs/development/interpreters/unicon-lang/default.nix b/pkgs/development/interpreters/unicon-lang/default.nix
+index 7487aa633131..a6dfec49b2a2 100644
+--- a/pkgs/development/interpreters/unicon-lang/default.nix
++++ b/pkgs/development/interpreters/unicon-lang/default.nix
+@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
+   };
+   buildInputs = [ libX11 libXt unzip ];
  
-         enableParallelBuilding = true;
- 
-+        hardeningDisable = lib.optional isRuby20 [ "format" ];
++  hardeningDisable = [ "fortify" ];
 +
-         patches =
-           [ ./gem_hook.patch ] ++
-           (import ./patchsets.nix {
+   sourceRoot = ".";
+ 
+   configurePhase = ''
