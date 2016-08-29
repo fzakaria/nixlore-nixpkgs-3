@@ -1,15 +1,22 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Darwin fixes
-Date: Mon, 29 Aug 2016 21:49:21 +0000
-Message-ID: <18063.c243268114@nixpkgs.nixlore.dev>
-In-Reply-To: <18063@nixpkgs.nixlore.dev>
-References: <18063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Cargo has incorrect hash
+Date: Mon, 29 Aug 2016 21:55:27 +0000
+Message-ID: <18102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18063#issuecomment-243268114
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18102
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've never had that type of issue before... Perhaps nix-collect-garbage could resolve it?
+###### Motivation for this change
+
+Cargo has incorrect hash
+###### Things done
+
+Corrected hash
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18102
+base-commit: dab32a1fa66237acc4ece2d3d4e01e84f4d490dc
