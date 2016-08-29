@@ -1,31 +1,32 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] bitkeeper: disable fortify hardening
-Date: Mon, 29 Aug 2016 11:11:48 +0000
-Message-ID: <18083.patch.b0d748e244df@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] criu: fix merge fail
+Date: Mon, 29 Aug 2016 11:11:49 +0000
+Message-ID: <18083.patch.f2a66d4c16d1@nixpkgs.nixlore.dev>
 In-Reply-To: <18083@nixpkgs.nixlore.dev>
 References: <18083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/b0d748e244df6c977b2a1db3873ffdc271e59615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/f2a66d4c16d19e671dc0a39956c08de2852e42a3
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+d020caa5b2eca90ea051403fbb4c52b99ee071b9 vs. e3d0fe898bb0451b2485ccc0be42354614f4fba3
 ---
- pkgs/applications/version-management/bitkeeper/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/os-specific/linux/criu/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/bitkeeper/default.nix b/pkgs/applications/version-management/bitkeeper/default.nix
-index 760832924822..e5937977994e 100644
---- a/pkgs/applications/version-management/bitkeeper/default.nix
-+++ b/pkgs/applications/version-management/bitkeeper/default.nix
-@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0lk4vydpq5bi52m81h327gvzdzybf8kkak7yjwmpj6kg1jn9blaz";
-   };
+diff --git a/pkgs/os-specific/linux/criu/default.nix b/pkgs/os-specific/linux/criu/default.nix
+index fb25ef27378a..efca4c7bbb5b 100644
+--- a/pkgs/os-specific/linux/criu/default.nix
++++ b/pkgs/os-specific/linux/criu/default.nix
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     ln -sf ${protobuf}/include/google/protobuf/descriptor.proto ./images/google/protobuf/descriptor.proto
+   '';
  
-+  hardeningDisable = [ "fortify" ];
-+
-   enableParallelBuilding = true;
+-  configurePhase = "make config PREFIX=$out";
++  buildPhase = "make PREFIX=$out";
  
-   buildInputs = [
+   makeFlags = "PREFIX=$(out)";
+ 
