@@ -1,15 +1,15 @@
-From: "mboes" <mboes@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Haskell stack nix shell: using lib.getLib/Dev now
-Date: Mon, 29 Aug 2016 14:31:14 +0000
-Message-ID: <18087.c243141242@nixpkgs.nixlore.dev>
-In-Reply-To: <18087@nixpkgs.nixlore.dev>
-References: <18087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maxima: 5.36.1 -> 5.38.1
+Date: Mon, 29 Aug 2016 14:53:55 +0000
+Message-ID: <18086.merged.1472482435@nixpkgs.nixlore.dev>
+In-Reply-To: <18086@nixpkgs.nixlore.dev>
+References: <18086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18087#issuecomment-243141242
-X-GitHub-Login: mboes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18086
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Merged into master as 8eaa645eca032f806d7ee4c3611d2d3a4ab7c303.
