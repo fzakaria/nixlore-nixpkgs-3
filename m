@@ -1,31 +1,32 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] yabar: disable format hardening
-Date: Mon, 29 Aug 2016 11:11:45 +0000
-Message-ID: <18083.patch.b9152cf5a09a@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] wasm: disable format hardening
+Date: Mon, 29 Aug 2016 11:11:46 +0000
+Message-ID: <18083.patch.c0830c1764de@nixpkgs.nixlore.dev>
 In-Reply-To: <18083@nixpkgs.nixlore.dev>
 References: <18083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/b9152cf5a09a495666b05c4e6e03c34d1ce37223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/c0830c1764de07fe8c18ac9b112e1081afcae4b9
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/yabar/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/interpreters/wasm/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/window-managers/yabar/default.nix b/pkgs/applications/window-managers/yabar/default.nix
-index 2f4a7f0e06c5..c199cf6c01b0 100644
---- a/pkgs/applications/window-managers/yabar/default.nix
-+++ b/pkgs/applications/window-managers/yabar/default.nix
-@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/interpreters/wasm/default.nix b/pkgs/development/interpreters/wasm/default.nix
+index 56eebbf89a2e..9a30ae7d8a85 100644
+--- a/pkgs/development/interpreters/wasm/default.nix
++++ b/pkgs/development/interpreters/wasm/default.nix
+@@ -17,6 +17,9 @@ let
+     buildInputs = [ cmake clang python ];
  
-   buildInputs = [ cairo gdk_pixbuf libconfig pango pkgconfig xcbutilwm ];
- 
-+  hardeningDisable = [ "format" ];
+     buildPhase = "make clang-debug-no-tests";
 +
-   postPatch = ''
-     substituteInPlace ./Makefile --replace "\$(shell git describe)" "${version}"
-   '';
++    hardeningDisable = [ "format" ];
++
+     installPhase = ''
+       mkdir -p $out/bin
+       cp out/clang/Debug/no-tests/sexpr-wasm $out/bin
