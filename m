@@ -1,32 +1,109 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ferm: add integration test
-Date: Mon, 29 Aug 2016 13:21:06 +0000
-Message-ID: <18085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ferm: add integration test
+Date: Mon, 29 Aug 2016 13:21:07 +0000
+Message-ID: <18085.patch.2ed6529444c6@nixpkgs.nixlore.dev>
+In-Reply-To: <18085@nixpkgs.nixlore.dev>
+References: <18085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18085/commits/2ed6529444c6048f5a6d70399046842e0112d75b
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- try out nixos testing & very bad experience with broken firewall automation
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/release.nix    |  1 +
+ nixos/tests/ferm.nix | 71 ++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 72 insertions(+)
+ create mode 100644 nixos/tests/ferm.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18085
-base-commit: 6f21201f930775f8d5fc2b06012b600b451e4b5a
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 70a7ba5af89d..0425048872ba 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -234,6 +234,7 @@ in rec {
+   tests.etcd = hydraJob (import tests/etcd.nix { system = "x86_64-linux"; });
+   tests.ec2-nixops = hydraJob (import tests/ec2.nix { system = "x86_64-linux"; }).boot-ec2-nixops;
+   tests.ec2-config = hydraJob (import tests/ec2.nix { system = "x86_64-linux"; }).boot-ec2-config;
++  tests.ferm = callTest tests/ferm.nix {};
+   tests.firefox = callTest tests/firefox.nix {};
+   tests.firewall = callTest tests/firewall.nix {};
+   tests.fleet = hydraJob (import tests/fleet.nix { system = "x86_64-linux"; });
+diff --git a/nixos/tests/ferm.nix b/nixos/tests/ferm.nix
+new file mode 100644
+index 000000000000..c0271269ca05
+--- /dev/null
++++ b/nixos/tests/ferm.nix
+@@ -0,0 +1,71 @@
++
++import ./make-test.nix ({ pkgs, ...} : {
++  name = "ferm";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ mic92 ];
++  };
++
++  nodes =
++    { client =
++        { config, pkgs, ... }:
++        with pkgs.lib;
++        {
++          networking = {
++            interfaces.eth1.ip6 = mkOverride 0 [ { address = "fd00::2"; prefixLength = 64; } ];
++            interfaces.eth1.ip4 = mkOverride 0 [ { address = "192.168.1.2"; prefixLength = 24; } ];
++          };
++      };
++      server =
++        { config, pkgs, ... }:
++        with pkgs.lib;
++        {
++          networking = {
++            interfaces.eth1.ip6 = mkOverride 0 [ { address = "fd00::1"; prefixLength = 64; } ];
++            interfaces.eth1.ip4 = mkOverride 0 [ { address = "192.168.1.1"; prefixLength = 24; } ];
++          };
++
++          services = {
++            ferm.enable = true;
++            ferm.config = ''
++              domain (ip ip6) table filter chain INPUT {
++                interface lo ACCEPT;
++                proto tcp dport 8080 REJECT reject-with tcp-reset;
++              }
++            '';
++            nginx.enable = true;
++            nginx.httpConfig = ''
++              server {
++                listen 80;
++                listen [::]:80;
++                listen 8080;
++                listen [::]:8080;
++
++                location /status { stub_status on; }
++              }
++            '';
++          };
++        };
++    };
++
++  testScript =
++    ''
++      startAll;
++
++      $client->waitForUnit("network.target");
++      $server->waitForUnit("ferm.service");
++      $server->waitForUnit("nginx.service");
++
++      subtest "port 80 is allowed", sub {
++          $client->succeed("curl --fail -g http://192.168.1.1:80/status");
++          $client->succeed("curl --fail -g http://[fd00::1]:80/status");
++      };
++
++      subtest "port 8080 is not allowed", sub {
++          $server->succeed("curl --fail -g http://192.168.1.1:8080/status");
++          $server->succeed("curl --fail -g http://[fd00::1]:8080/status");
++
++          $client->fail("curl --fail -g http://192.168.1.1:8080/status");
++          $client->fail("curl --fail -g http://[fd00::1]:8080/status");
++      };
++    '';
++})
