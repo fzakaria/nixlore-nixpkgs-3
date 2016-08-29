@@ -1,35 +1,39 @@
-From: "Balletie" <Balletie@users.noreply.github.com>
+From: "Balletie" <skip_meesie@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] twmn: fix by running pre- and post-install hooks
-Date: Mon, 29 Aug 2016 18:39:20 +0000
-Message-ID: <18091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] twmn: fix by running pre- and post-install hooks
+Date: Mon, 29 Aug 2016 18:39:21 +0000
+Message-ID: <18091.patch.32ee88e2d1ea@nixpkgs.nixlore.dev>
+In-Reply-To: <18091@nixpkgs.nixlore.dev>
+References: <18091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18091/commits/32ee88e2d1eadfd7d9b5a5fa76517fd9008ed174
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This package had the same issue as described in #15744. The custom `installPhase` doesn't call pre- and post-install hooks like it should.
+This package had the same issue as described in issue #15744. The custom
+installPhase doesn't call pre- and post-install hooks like it should.
 
 The solution is also similar (see commit a1facf3).
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/twmn/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18091
-base-commit: f85053a0216b12d87cb66b246440411a296b42d6
+diff --git a/pkgs/applications/misc/twmn/default.nix b/pkgs/applications/misc/twmn/default.nix
+index 06ae708db2bc..c38b97b0e980 100644
+--- a/pkgs/applications/misc/twmn/default.nix
++++ b/pkgs/applications/misc/twmn/default.nix
+@@ -16,8 +16,12 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p "$out/bin"
+     cp bin/* "$out/bin"
++
++    runHook postInstall
+   '';
+ 
+   meta = {
