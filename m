@@ -1,31 +1,31 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] emacs25pre: disable format hardening
-Date: Mon, 29 Aug 2016 11:11:10 +0000
-Message-ID: <18083.patch.eb6809eafd11@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] gcl: disable bindnow hardening
+Date: Mon, 29 Aug 2016 11:11:11 +0000
+Message-ID: <18083.patch.365379857fb5@nixpkgs.nixlore.dev>
 In-Reply-To: <18083@nixpkgs.nixlore.dev>
 References: <18083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/eb6809eafd114404327b1b04133c7caaa7283b76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/365379857fb561df949fc841e80458e317a1d682
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/emacs-25/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/compilers/gcl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/emacs-25/default.nix b/pkgs/applications/editors/emacs-25/default.nix
-index 019015785e64..e591a48781a0 100644
---- a/pkgs/applications/editors/emacs-25/default.nix
-+++ b/pkgs/applications/editors/emacs-25/default.nix
-@@ -53,6 +53,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/compilers/gcl/default.nix b/pkgs/development/compilers/gcl/default.nix
+index cf25f989c7c4..0e4d5bed0514 100644
+--- a/pkgs/development/compilers/gcl/default.nix
++++ b/pkgs/development/compilers/gcl/default.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+     "--enable-ansi"
+   ];
  
-   propagatedBuildInputs = stdenv.lib.optionals stdenv.isDarwin [ AppKit GSS ImageIO ];
+-  hardeningDisable = [ "pic" ];
++  hardeningDisable = [ "pic" "bindnow" ];
  
-+  hardeningDisable = [ "format" ];
-+
-   configureFlags =
-     if stdenv.isDarwin
-       then [ "--with-ns" "--disable-ns-self-contained" ]
+   NIX_CFLAGS_COMPILE = "-fgnu89-inline";
+ 
