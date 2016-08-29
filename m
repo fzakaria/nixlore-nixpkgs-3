@@ -1,15 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qarte: 2.4.0 -> 3.2.0
-Date: Mon, 29 Aug 2016 19:47:26 +0000
-Message-ID: <18080.merged.1472500046@nixpkgs.nixlore.dev>
-In-Reply-To: <18080@nixpkgs.nixlore.dev>
-References: <18080@nixpkgs.nixlore.dev>
+Subject: Re: build-node-package.nix takes excessive amount of time
+Date: Mon, 29 Aug 2016 19:57:02 +0000
+Message-ID: <18090.c243236573@nixpkgs.nixlore.dev>
+In-Reply-To: <18090@nixpkgs.nixlore.dev>
+References: <18090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18080
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18090#issuecomment-243236573
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 357fbe1ccf2e7270e433156056c866fddf0bd3c1.
+Just by disabling node-packages.nix:
+
+```
+diff --git a/pkgs/top-level/node-packages.nix b/pkgs/top-level/node-packages.nix
+index d8eb668..3d9cf8d 100644
+--- a/pkgs/top-level/node-packages.nix
++++ b/pkgs/top-level/node-packages.nix
+@@ -15,7 +15,7 @@
+ , ...
+ } @ args:
+
+-with stdenv.lib;
++with stdenv.lib; assert false;
+
+ let
+   removeDeps = remove: deps: filterAttrs (n: d: all (r: r != d.pkgName) remove) deps;
+```
