@@ -1,53 +1,38 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] gegl_0_3: disable format hardening, add autoreconfHook
-Date: Mon, 29 Aug 2016 11:11:54 +0000
-Message-ID: <18083.patch.c1f1fd68cc03@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] x42-plugins: fix unpacking
+Date: Mon, 29 Aug 2016 11:11:55 +0000
+Message-ID: <18083.patch.98473cdb15d1@nixpkgs.nixlore.dev>
 In-Reply-To: <18083@nixpkgs.nixlore.dev>
 References: <18083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/c1f1fd68cc0342ebb55c6ed004f71dffbcbfaa0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/98473cdb15d18e5f0b862a72ac7e629a433481fc
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gegl/3.0.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/applications/audio/x42-plugins/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gegl/3.0.nix b/pkgs/development/libraries/gegl/3.0.nix
-index 1ca0a2b59257..ab05715feb75 100644
---- a/pkgs/development/libraries/gegl/3.0.nix
-+++ b/pkgs/development/libraries/gegl/3.0.nix
+diff --git a/pkgs/applications/audio/x42-plugins/default.nix b/pkgs/applications/audio/x42-plugins/default.nix
+index f3a720508103..9ca78ee1a3f4 100644
+--- a/pkgs/applications/audio/x42-plugins/default.nix
++++ b/pkgs/applications/audio/x42-plugins/default.nix
 @@ -1,5 +1,5 @@
- { stdenv, fetchurl, pkgconfig, glib, babl, libpng, cairo, libjpeg, which
--, librsvg, pango, gtk, bzip2, intltool, libtool, automake, autoconf, json_glib }:
-+, librsvg, pango, gtk, bzip2, json_glib, intltool, autoreconfHook }:
+ { stdenv, fetchurl, fetchgit, ftgl, freefont_ttf, libjack2, mesa_glu, pkgconfig
+-, libltc, libsndfile, libsamplerate
++, libltc, libsndfile, libsamplerate, xz
+ , lv2, mesa, gtk2, cairo, pango, fftwFloat, zita-convolver }:
  
  stdenv.mkDerivation rec {
-   name = "gegl-0.3.6";
-@@ -9,17 +9,18 @@ stdenv.mkDerivation rec {
-     sha256 = "08m7dlf2kwmp7jw3qskwxas192swhn1g4jcd8aldg9drfjygprvh";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1ald0c5xbfkdq6g5xwyy8wmbi636m3k3gqrq16kbh46g0kld1as9";
    };
  
--  configureScript = "./autogen.sh";
-+  hardeningDisable = [ "format" ];
+-  buildInputs = [ mesa_glu ftgl freefont_ttf libjack2 libltc libsndfile libsamplerate lv2 mesa gtk2 cairo pango fftwFloat pkgconfig  zita-convolver];
++  buildInputs = [ xz mesa_glu ftgl freefont_ttf libjack2 libltc libsndfile libsamplerate lv2 mesa gtk2 cairo pango fftwFloat pkgconfig  zita-convolver];
  
-   # needs fonts otherwise  don't know how to pass them
-   configureFlags = "--disable-docs";
+   makeFlags = [ "PREFIX=$(out)" "FONTFILE=${freefont_ttf}/share/fonts/truetype/FreeSansBold.ttf" "LIBZITACONVOLVER=${zita-convolver}/include/zita-convolver.h" ];
  
--  buildInputs = [ babl libpng cairo libjpeg librsvg pango gtk bzip2 intltool
--                  autoconf automake libtool which json_glib ];
-+  buildInputs = [
-+    babl libpng cairo libjpeg librsvg pango gtk bzip2 which json_glib intltool
-+  ];
- 
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ pkgconfig autoreconfHook ];
- 
--  meta = { 
-+  meta = {
-     description = "Graph-based image processing framework";
-     homepage = http://www.gegl.org;
-     license = stdenv.lib.licenses.gpl3;
