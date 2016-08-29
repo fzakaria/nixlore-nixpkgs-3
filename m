@@ -1,27 +1,44 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: usermod does not modify ownership in /nix/var/nix/
-Date: Mon, 29 Aug 2016 17:19:49 +0000
-Message-ID: <18089@nixpkgs.nixlore.dev>
+Subject: build-node-package.nix takes excessive amount of time
+Date: Mon, 29 Aug 2016 18:00:11 +0000
+Message-ID: <18090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18089
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18090
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-`usermod` does not automatically adjust permissions in `/nix/var/nix/`.
-### Steps to reproduce
-``` shell
-usermod -u 1001 <username with UID=1000>
+A profile of `NIX_COUNT_CALLS=1 nix-env -qa --drv-path` on Nixpkgs master shows that `build-node-package.nix` is the most dominant function during evaluation:
+
 ```
-Installing as `username` with `nix-env -i` will stop working because of wrong ownership of some files in `/nix/var/nix/`, in particular in `/nix/var/nix/profiles/per-user/`.
+calls to 9295 functions:
+    210846 anonymous function at /home/eelco/Dev/nixpkgs-stable/pkgs/development/web/nodejs/build-node-package.nix:314:33
+    201017 anonymous function at /home/eelco/Dev/nixpkgs-stable/pkgs/tools/typesetting/tex/texlive-new/combine.nix:31:36
+    201017 anonymous function at /home/eelco/Dev/nixpkgs-stable/pkgs/tools/typesetting/tex/texlive-new/combine.nix:31:39
+     93926 ‘optional’ at /home/eelco/Dev/nixpkgs-stable/lib/lists.nix:175:14
+     93926 ‘optional’ at /home/eelco/Dev/nixpkgs-stable/lib/lists.nix:175:20
+...
+```
+
+In fact about 23% of Nixpkgs evaluation time is spent in nodejs stuff.
+
+This is strange because hardly any nodejs packages are included in the output:
+
+```
+$ nix-env -f ~/Dev/nixpkgs -qa --drv-path | grep nodejs | wc -l
+14
+```
+
+So it looks like there is some opportunity for optimisation here...
+### Steps to reproduce
 ## Technical details
-- NixOS version: 16.03.1242.c5cbda2 (Emu).
-- Nix version: nix-env (Nix) 1.11.2.
-- Nixpkgs version: 16.03.1242.c5cbda2.
+- System: 16.03.git.7a41a40M
+- Nix version: 1.11.2
+- Nixpkgs version: 8a84fc0217344990b646cbfbf01037b935407a40
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/18089
+GitHub: https://github.com/NixOS/nixpkgs/issues/18090
