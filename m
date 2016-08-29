@@ -1,35 +1,70 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "Ram Kromberg" <ramkromberg@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qweechat: init at 2016-07-29
-Date: Mon, 29 Aug 2016 20:01:21 +0000
-Message-ID: <18094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qweechat: init at 2016-07-29
+Date: Mon, 29 Aug 2016 20:01:22 +0000
+Message-ID: <18094.patch.437422d41ad3@nixpkgs.nixlore.dev>
+In-Reply-To: <18094@nixpkgs.nixlore.dev>
+References: <18094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18094/commits/437422d41ad3c53856a29d997d0e37704fb69365
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A qt front end for weechat. Headless so you can run weechat on the one box, and this on the other.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/irc/qweechat/default.nix       | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/applications/networking/irc/qweechat/default.nix
 
-re-pushed with platforms.linux since darwin breaks over qt.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18094
-base-commit: 3996aa89534b7960034fb19eeb15bc62bfe3a289
+diff --git a/pkgs/applications/networking/irc/qweechat/default.nix b/pkgs/applications/networking/irc/qweechat/default.nix
+new file mode 100644
+index 000000000000..83d459a97fe3
+--- /dev/null
++++ b/pkgs/applications/networking/irc/qweechat/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchFromGitHub, python27Packages }:
++
++python27Packages.buildPythonApplication rec {
++  version = "2016-07-29";
++  name = "qweechat-unstable-${version}";
++  namePrefix = "";
++
++ src = fetchFromGitHub {
++    owner = "weechat";
++    repo = "qweechat";
++    rev = "f5e54d01691adb3abef47e051a6412186c33313c";
++    sha256 = "0dhlriwvkrsn7jj01p2wqhf2p63n9qd173jsgccgxlacm2zzvhaz";
++  };
++
++  prePatch = ''
++    substituteInPlace setup.py \
++      --replace 'qweechat = qweechat.qweechat' 'qweechat = qweechat.qweechat:main'
++  '';
++
++  propagatedBuildInputs = with python27Packages; [
++     pyside
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/weechat/qweechat;
++    description = "Qt remote GUI for WeeChat";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ ramkromberg ];
++    platform = with platforms; linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 302069fd5214..66aa5635577a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15851,6 +15851,8 @@ in
+ 
+   privateer = callPackage ../games/privateer { };
+ 
++  qweechat = callPackage ../applications/networking/irc/qweechat { };
++
+   qqwing = callPackage ../games/qqwing { };
+ 
+   quake3wrapper = callPackage ../games/quake3/wrapper { };
