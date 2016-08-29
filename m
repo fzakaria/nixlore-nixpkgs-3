@@ -1,18 +1,19 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.nginx: Use $scheme for globalRedirect.
-Date: Mon, 29 Aug 2016 00:06:04 +0000
-Message-ID: <18071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lttng-modules: 2.6.3 -> 2.8.0
+Date: Mon, 29 Aug 2016 00:23:19 +0000
+Message-ID: <18072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18071
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18072
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Built against linux and linux_latest
 
-Right now the nginx service does prepend `http` or `https` (depending on `enableSSL`) to the value of `globalRedirect`. Nginx supports the `$scheme` variable to automatically use whatever the current context uses. Is there any reason why we're not using it?
+cc @bjornfor
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/18071
+GitHub: https://github.com/NixOS/nixpkgs/pull/18072
+base-commit: c004c6e14d00845f9ee15f0f992eb06325f1bdd8
