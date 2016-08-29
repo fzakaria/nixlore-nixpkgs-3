@@ -1,15 +1,18 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuapl: 1.5 -> 1.6
-Date: Sun, 28 Aug 2016 23:49:31 +0000
-Message-ID: <18060.merged.1472428171@nixpkgs.nixlore.dev>
-In-Reply-To: <18060@nixpkgs.nixlore.dev>
-References: <18060@nixpkgs.nixlore.dev>
+Subject: services.nginx: Use $scheme for globalRedirect.
+Date: Mon, 29 Aug 2016 00:06:04 +0000
+Message-ID: <18071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18060
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18071
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbf1fdf4e792b542466c617bcd2311e35d5c6990.
+## Issue description
+
+Right now the nginx service does prepend `http` or `https` (depending on `enableSSL`) to the value of `globalRedirect`. Nginx supports the `$scheme` variable to automatically use whatever the current context uses. Is there any reason why we're not using it?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18071
