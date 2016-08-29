@@ -1,31 +1,44 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] lrzsz: disable format hardening
-Date: Mon, 29 Aug 2016 11:10:50 +0000
-Message-ID: <18083.patch.0086c6d40148@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] wla-dx: disable format hardening
+Date: Mon, 29 Aug 2016 11:10:51 +0000
+Message-ID: <18083.patch.8bdd73291d35@nixpkgs.nixlore.dev>
 In-Reply-To: <18083@nixpkgs.nixlore.dev>
 References: <18083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/0086c6d4014851f2d1a8a99338faeed92cbf9e51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18083/commits/8bdd73291d35c03fcfaa959427bef437c5dfa81e
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/lrzsz/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/compilers/wla-dx/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/tools/misc/lrzsz/default.nix b/pkgs/tools/misc/lrzsz/default.nix
-index 729faa7a95d9..11351790becc 100644
---- a/pkgs/tools/misc/lrzsz/default.nix
-+++ b/pkgs/tools/misc/lrzsz/default.nix
-@@ -8,6 +8,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1wcgfa9fsigf1gri74gq0pa7pyajk12m4z69x7ci9c6x9fqkd2y2";
-   };
+diff --git a/pkgs/development/compilers/wla-dx/default.nix b/pkgs/development/compilers/wla-dx/default.nix
+index 535868bee3ba..f91c555b6b99 100644
+--- a/pkgs/development/compilers/wla-dx/default.nix
++++ b/pkgs/development/compilers/wla-dx/default.nix
+@@ -2,16 +2,21 @@
  
+ stdenv.mkDerivation rec {
+   name = "wla-dx-git-2016-02-27";
++
+   src = fetchFromGitHub {
+     owner = "vhelin";
+     repo = "wla-dx";
+     rev = "8189fe8d5620584ea16563875ff3c5430527c86a";
+     sha256 = "02zgkcyfx7y8j6jvyi12lm29fydnd7m3rxv6g2psv23fyzmpkkir";
+   };
++
 +  hardeningDisable = [ "format" ];
 +
-   configureFlags = [ "--program-transform-name=s/^l//" ];
+   installPhase = ''
+     mkdir -p $out/bin
+     install binaries/* $out/bin
+   '';
++
+   nativeBuildInputs = [ cmake ];
  
    meta = with stdenv.lib; {
