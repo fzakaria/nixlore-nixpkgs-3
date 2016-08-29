@@ -1,31 +1,65 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] facter: 3.1.8 -> 3.4.1 and add/update related dependencies
-Date: Mon, 29 Aug 2016 01:04:57 +0000
-Message-ID: <18074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cpp-hocon: init at 0.1.2
+Date: Mon, 29 Aug 2016 01:04:58 +0000
+Message-ID: <18074.patch.1bac115b05d5@nixpkgs.nixlore.dev>
+In-Reply-To: <18074@nixpkgs.nixlore.dev>
+References: <18074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18074/commits/1bac115b05d5407801f1dc6830c45549c2d3323f
 X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- update to latest facter and leatherman upstream
-- add new cpp-hocon dependency
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/18074
-base-commit: c004c6e14d00845f9ee15f0f992eb06325f1bdd8
+ .../libraries/cpp-hocon/default.nix           | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/libraries/cpp-hocon/default.nix
+
+diff --git a/pkgs/development/libraries/cpp-hocon/default.nix b/pkgs/development/libraries/cpp-hocon/default.nix
+new file mode 100644
+index 000000000000..3c4fe70c19d4
+--- /dev/null
++++ b/pkgs/development/libraries/cpp-hocon/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchFromGitHub, cmake, boost, curl, leatherman }:
++
++stdenv.mkDerivation rec {
++  name = "cpp-hocon-${version}";
++  version = "0.1.2";
++
++  src = fetchFromGitHub {
++    sha256 = "0v2mnak6fh13dkl25lfvw1la2dfjqrh3lq1d40r3a52m56vwflrg";
++    rev = version;
++    repo = "cpp-hocon";
++    owner = "puppetlabs";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [ boost curl leatherman ];
++
++  meta = with stdenv.lib; {
++    inherit (src.meta) homepage;
++    description = " A C++ port of the Typesafe Config library";
++    license = licenses.asl20;
++    maintainers = [ maintainers.womfoo ];
++    platforms = platforms.linux;
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6fe5968391e1..2c54f1e753f1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7085,6 +7085,8 @@ in
+ 
+   cppdb = callPackage ../development/libraries/cppdb { };
+ 
++  cpp-hocon = callPackage ../development/libraries/cpp-hocon { };
++
+   cpp-netlib = callPackage ../development/libraries/cpp-netlib { };
+ 
+   cppcms = callPackage ../development/libraries/cppcms { };
