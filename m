@@ -1,41 +1,32 @@
-From: "tavyc" <tavyc@users.noreply.github.com>
+From: "Octavian Cerna" <octavian.cerna@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raspberrypifw: Don't strip ELF files
-Date: Tue, 30 Aug 2016 14:42:51 +0000
-Message-ID: <18128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raspberrypifw: Don't strip ELF files
+Date: Tue, 30 Aug 2016 14:42:52 +0000
+Message-ID: <18128.patch.938b99309138@nixpkgs.nixlore.dev>
+In-Reply-To: <18128@nixpkgs.nixlore.dev>
+References: <18128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18128/commits/938b99309138739cd438c1938b09bce9f583e56b
 X-GitHub-Login: tavyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Stripping ELF files breaks some executables:
-`.../bin/raspivid: relocation error: .../bin/raspivid: symbol , version GLIBC_2.4 not defined in file libc.so.6 with link time reference`
-
-After setting dontStrip:
-`raspivid Camera App v1.3.12`
-
-Tested on a Raspberry Pi 3 on release-16.09
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Stripping breaks raspivid and other executables.
 ---
+ pkgs/os-specific/linux/firmware/raspberrypi/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-cc @dezgeg
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18128
-base-commit: 29b5c72cbc0de993a3bc402b14cb5a00695b0a06
+diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
+index 4787eb57afd3..2ee232e877df 100644
+--- a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
++++ b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
+@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
+     sha256 = "06g691px0abndp5zvz2ba1g675rcqb64n055h5ahgnlck5cdpawg";
+   };
+ 
++  dontStrip = true;    # Stripping breaks some of the binaries
++
+   installPhase = ''
+     mkdir -p $out/share/raspberrypi/boot
+     cp -R boot/* $out/share/raspberrypi/boot
