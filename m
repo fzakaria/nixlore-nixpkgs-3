@@ -1,69 +1,33 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] ixgbevf: Init at 3.2.2
-Date: Tue, 30 Aug 2016 03:03:28 +0000
-Message-ID: <18105.patch.e501f1962087@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] amazon-image.nix: Add the ixgbevf driver
+Date: Tue, 30 Aug 2016 03:03:29 +0000
+Message-ID: <18105.patch.0229827a1561@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/e501f1962087d84b2fca2cf4bc232e5d1eaf7857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/0229827a156164fb2e3a8b42798afdc0c4068fd8
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This driver is necessary for Enhanced Networking on most EC2 instance
-types.
-
-(cherry picked from commit 04eb7492dccb3d314911666fea15a67602c1e422)
+(cherry picked from commit 3adb769776199ea5e4fe8760fca0e4dca3193fae)
 ---
- pkgs/os-specific/linux/ixgbevf/default.nix | 26 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/os-specific/linux/ixgbevf/default.nix
+ nixos/modules/virtualisation/amazon-image.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/ixgbevf/default.nix b/pkgs/os-specific/linux/ixgbevf/default.nix
-new file mode 100644
-index 000000000000..eb90c9fb1eb7
---- /dev/null
-+++ b/pkgs/os-specific/linux/ixgbevf/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchurl, kernel, kmod }:
-+
-+stdenv.mkDerivation rec {
-+  name = "ixgbevf-${version}-${kernel.version}";
-+  version = "3.2.2";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/e1000/ixgbevf-${version}.tar.gz";
-+    sha256 = "1i6ry3vd77190sxb47xhbz3v30gighwax6prav4ggs3q80a389c8";
-+  };
-+
-+  configurePhase = ''
-+    cd src
-+    makeFlagsArray+=(KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build INSTALL_MOD_PATH=$out MANDIR=/share/man)
-+    substituteInPlace common.mk --replace /sbin/depmod ${kmod}/bin/depmod
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  meta = {
-+    description = "Intel 82599 Virtual Function Driver";
-+    homepage = https://sourceforge.net/projects/e1000/files/ixgbevf%20stable/;
-+    license = stdenv.lib.licenses.gpl2;
-+    priority = 20;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a3467af50709..706161dc141b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10594,6 +10594,8 @@ let
+diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
+index 5d99bccb0e93..96bcba2d46e5 100644
+--- a/nixos/modules/virtualisation/amazon-image.nix
++++ b/nixos/modules/virtualisation/amazon-image.nix
+@@ -20,7 +20,8 @@ let cfg = config.ec2; in
+       autoResize = true;
+     };
  
-     e1000e = callPackage ../os-specific/linux/e1000e {};
+-    boot.initrd.kernelModules = [ "xen-blkfront" "xen-netfront" ];
++    boot.extraModulePackages = [ config.boot.kernelPackages.ixgbevf ];
++    boot.initrd.kernelModules = [ "xen-blkfront" "xen-netfront" "ixgbevf" ];
+     boot.kernelParams = mkIf cfg.hvm [ "console=ttyS0" ];
  
-+    ixgbevf = callPackage ../os-specific/linux/ixgbevf {};
-+
-     v4l2loopback = callPackage ../os-specific/linux/v4l2loopback { };
- 
-     frandom = callPackage ../os-specific/linux/frandom { };
+     # Prevent the nouveau kernel module from being loaded, as it
