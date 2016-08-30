@@ -1,39 +1,34 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "Alexey Shmalko" <rasen.dubi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] seabios: 1.7.5.2 -> 1.9.2
-Date: Tue, 30 Aug 2016 03:02:57 +0000
-Message-ID: <18105.patch.26c327c35dbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] guake: add gconf to propagatedUserEnvPkgs
+Date: Tue, 30 Aug 2016 03:02:58 +0000
+Message-ID: <18105.patch.0546a4aa57f6@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/26c327c35dbe0c2195ba53928c32bdc0ab9c2ad3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/0546a4aa57f657a50e726c2d3bd824be7084878d
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixes the build
+This fixes #15978.
 
-(cherry picked from commit b148be7ff92955786a3d3596b388f4343ca4f333)
+(cherry picked from commit 2bd7855c46386776a9f9f5b3c1efea47bf44ee14)
 ---
- pkgs/applications/virtualization/seabios/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/guake/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/virtualization/seabios/default.nix b/pkgs/applications/virtualization/seabios/default.nix
-index 8e6a7fcb0d26..fc08f06b6b26 100644
---- a/pkgs/applications/virtualization/seabios/default.nix
-+++ b/pkgs/applications/virtualization/seabios/default.nix
-@@ -3,11 +3,11 @@
- stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/misc/guake/default.nix b/pkgs/applications/misc/guake/default.nix
+index 4f6733e7d8de..4ca2f219864d 100644
+--- a/pkgs/applications/misc/guake/default.nix
++++ b/pkgs/applications/misc/guake/default.nix
+@@ -31,6 +31,8 @@ let inputs = [ dbus gtk2 gconf python2 libutempter vte keybinder gnome3.gnome_co
  
-   name = "seabios-${version}";
--  version = "1.7.5.2";
-+  version = "1.9.2";
+   buildInputs = inputs ++ (with python2Packages; [ pyGtkGlade pyxdg ]);
  
-   src = fetchurl {
-     url = "http://code.coreboot.org/p/seabios/downloads/get/${name}.tar.gz";
--    sha256 = "1syd3gi5gq0gj2pjvmdis64xc3j1xf0jgy49ngymap0pdpm0cmh0";
-+    sha256 = "1rdvbqb374jimxbkk9yvk9rnzhkn0w0sbvi1l3gnz6ah1sdla7gh";
-   };
- 
-   buildInputs = [ iasl python ];
++  propagatedUserEnvPkgs = [ gconf.out ];
++
+   patchPhase = ''
+     patchShebangs .
+   '';
