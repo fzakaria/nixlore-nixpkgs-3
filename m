@@ -1,68 +1,39 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] dnsmasq: 2.75 -> 2.76 (security)
-Date: Tue, 30 Aug 2016 03:03:23 +0000
-Message-ID: <18105.patch.e37f347e5574@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] ntp: 4.2.8p6 -> 4.2.8p8 (security)
+Date: Tue, 30 Aug 2016 03:03:24 +0000
+Message-ID: <18105.patch.f57c4b5aac64@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/e37f347e55744cab2b7905696ff40705f93ba5b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/f57c4b5aac648c88807328576e5ce1575a472e7b
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2015-8899.
+Fixes CVE-2016-4953, CVE-2016-4954, CVE-2016-4955, CVE-2016-4956.
 
-(cherry picked from commit 033e593a4f88276a6dbbc115bd987d5ac43589d9)
+(cherry picked from commit bdf4c0d21f12cadfc009c627b1664a4d98a3fe71)
 ---
- pkgs/tools/networking/dnsmasq/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/tools/networking/ntp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/dnsmasq/default.nix b/pkgs/tools/networking/dnsmasq/default.nix
-index 63720faf7078..6b47e0cae840 100644
---- a/pkgs/tools/networking/dnsmasq/default.nix
-+++ b/pkgs/tools/networking/dnsmasq/default.nix
-@@ -11,11 +11,11 @@ let
-   ]);
- in
+diff --git a/pkgs/tools/networking/ntp/default.nix b/pkgs/tools/networking/ntp/default.nix
+index 0e7c23fd3a6c..433a3349702d 100644
+--- a/pkgs/tools/networking/ntp/default.nix
++++ b/pkgs/tools/networking/ntp/default.nix
+@@ -3,11 +3,11 @@
+ assert stdenv.isLinux -> libcap != null;
+ 
  stdenv.mkDerivation rec {
--  name = "dnsmasq-2.75";
-+  name = "dnsmasq-2.76";
+-  name = "ntp-4.2.8p6";
++  name = "ntp-4.2.8p8";
  
    src = fetchurl {
-     url = "http://www.thekelleys.org.uk/dnsmasq/${name}.tar.xz";
--    sha256 = "1wa1d4if9q6k3hklv8xi06a59k3aqb7pik8rhi2l53i99hflw334";
-+    sha256 = "15lzih6671gh9knzpl8mxchiml7z5lfqzr7jm2r0rjhrxs6nk4jb";
+     url = "http://www.eecis.udel.edu/~ntp/ntp_spool/ntp4/ntp-4.2/${name}.tar.gz";
+-    sha256 = "0j509gd0snj8dq15rhfv2v4wisfaabya1gmgqslk1kisawf0wgaq";
++    sha256 = "1vlpgd0dk2wkpmmf869sfxi8f46sfnmjgk51vl8n6vj5y2sx1cra";
    };
  
-   preBuild = ''
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   postBuild = optionalString stdenv.isLinux ''
--    make -C contrib/wrt
-+    make -C contrib/lease-tools
-   '';
- 
-   # XXX: Does the systemd service definition really belong here when our NixOS
-@@ -39,8 +39,9 @@ stdenv.mkDerivation rec {
-     install -Dm644 trust-anchors.conf $out/share/dnsmasq/trust-anchors.conf
-   '' + optionalString stdenv.isLinux ''
-     install -Dm644 dbus/dnsmasq.conf $out/etc/dbus-1/system.d/dnsmasq.conf
--    install -Dm755 contrib/wrt/dhcp_lease_time $out/bin/dhcp_lease_time
--    install -Dm755 contrib/wrt/dhcp_release $out/bin/dhcp_release
-+    install -Dm755 contrib/lease-tools/dhcp_lease_time $out/bin/dhcp_lease_time
-+    install -Dm755 contrib/lease-tools/dhcp_release $out/bin/dhcp_release
-+    install -Dm755 contrib/lease-tools/dhcp_release6 $out/bin/dhcp_release6
- 
-     mkdir -p $out/share/dbus-1/system-services
-     cat <<END > $out/share/dbus-1/system-services/uk.org.thekelleys.dnsmasq.service
-@@ -61,6 +62,6 @@ stdenv.mkDerivation rec {
-     homepage = http://www.thekelleys.org.uk/dnsmasq/doc.html;
-     license = licenses.gpl2;
-     platforms = with platforms; linux ++ darwin;
--    maintainers = with maintainers; [ eelco ];
-+    maintainers = with maintainers; [ eelco fpletz ];
-   };
- }
+   configureFlags = [
