@@ -1,82 +1,45 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] ddclient service: use `environment.etc`
-Date: Tue, 30 Aug 2016 03:03:12 +0000
-Message-ID: <18105.patch.16e753e54d76@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] gd: major+security update 2.0.35 -> 2.2.2
+Date: Tue, 30 Aug 2016 03:03:13 +0000
+Message-ID: <18105.patch.f48d21551b08@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/16e753e54d763ba7872886747c65984f240599c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/f48d21551b08f57a4c5ef3ba0ed7439a3f96b574
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ddclient daemon requires that the configuration file is only
-accessible by the ddclient user. This since it typically contains login
-information.
-
-(cherry picked from commit 9f4775dbb509602b3a65f26aac708c1dabf79a4f)
+Fixes CVE-2015-8874 and CVE-2016-5767 in 2.2.1 -> 2.2.2
+Hopefully any breakages will be build-time only.
 ---
- .../modules/services/networking/ddclient.nix  | 36 +++++++++++--------
- 1 file changed, 21 insertions(+), 15 deletions(-)
+ pkgs/development/libraries/gd/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/networking/ddclient.nix b/nixos/modules/services/networking/ddclient.nix
-index c5dd1e71c189..633ceaebfa4e 100644
---- a/nixos/modules/services/networking/ddclient.nix
-+++ b/nixos/modules/services/networking/ddclient.nix
-@@ -7,22 +7,8 @@ let
+diff --git a/pkgs/development/libraries/gd/default.nix b/pkgs/development/libraries/gd/default.nix
+index 7c3c53626b5d..459bd9a012ab 100644
+--- a/pkgs/development/libraries/gd/default.nix
++++ b/pkgs/development/libraries/gd/default.nix
+@@ -1,13 +1,14 @@
+ {stdenv, fetchurl, zlib, libpng, freetype, libjpeg, fontconfig}:
  
-   stateDir = "/var/spool/ddclient";
-   ddclientUser = "ddclient";
--  ddclientFlags = "-foreground -verbose -noquiet -file ${ddclientCfg}";
-+  ddclientFlags = "-foreground -verbose -noquiet -file /etc/ddclient.conf";
-   ddclientPIDFile = "${stateDir}/ddclient.pid";
--  ddclientCfg = pkgs.writeText "ddclient.conf" ''
--    daemon=600
--    cache=${stateDir}/ddclient.cache
--    pid=${ddclientPIDFile}
--    use=${config.services.ddclient.use}
--    login=${config.services.ddclient.username}
--    password=${config.services.ddclient.password}
--    protocol=${config.services.ddclient.protocol}
--    server=${config.services.ddclient.server}
--    ssl=${if config.services.ddclient.ssl then "yes" else "no"}
--    wildcard=YES
--    ${config.services.ddclient.domain}
--    ${config.services.ddclient.extraConfig}
--  '';
- 
- in
- 
-@@ -122,10 +108,30 @@ in
-       home = stateDir;
-     };
- 
-+    environment.etc."ddclient.conf" = {
-+      uid = config.ids.uids.ddclient;
-+      mode = "0600";
-+      text = ''
-+        daemon=600
-+        cache=${stateDir}/ddclient.cache
-+        pid=${ddclientPIDFile}
-+        use=${config.services.ddclient.use}
-+        login=${config.services.ddclient.username}
-+        password=${config.services.ddclient.password}
-+        protocol=${config.services.ddclient.protocol}
-+        server=${config.services.ddclient.server}
-+        ssl=${if config.services.ddclient.ssl then "yes" else "no"}
-+        wildcard=YES
-+        ${config.services.ddclient.domain}
-+        ${config.services.ddclient.extraConfig}
-+      '';
-+    };
+-stdenv.mkDerivation {
+-  name = "gd-2.0.35";
+-  
++stdenv.mkDerivation rec {
++  name = "gd-${version}";
++  version = "2.2.2";
 +
-     systemd.services.ddclient = {
-       description = "Dynamic DNS Client";
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
-+      restartTriggers = [ config.environment.etc."ddclient.conf".source ];
+   src = fetchurl {
+-    url = http://www.libgd.org/releases/gd-2.0.35.tar.bz2;
+-    sha256 = "1y80lcmb8qbzf0a28841zxhq9ndfapmh2fsrqfd9lalxfj8288mz";
++    url = "https://github.com/libgd/libgd/releases/download/${name}/libgd-${version}.tar.xz";
++    sha256 = "1311g5mva2xlzqv3rjqjc4jjkn5lzls4skvr395h633zw1n7b7s8";
+   };
+-  
++
+   buildInputs = [zlib libpng freetype];
  
-       serviceConfig = {
-         # Uncomment this if too many problems occur:
+   propagatedBuildInputs = [libjpeg fontconfig]; # urgh
