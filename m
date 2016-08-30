@@ -1,39 +1,34 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] linux: Bump NR_CPUS
-Date: Tue, 30 Aug 2016 03:03:32 +0000
-Message-ID: <18105.patch.5788d8ed054c@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] linux: Enable paravirtualized spinlocks
+Date: Tue, 30 Aug 2016 03:03:33 +0000
+Message-ID: <18105.patch.b8c98b4aa940@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/5788d8ed054cbcf53a3bc5e6b1b6f668ca8fddad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/b8c98b4aa940cc3c685c6c1e07dd9d6604d0c290
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default limit (64) is too low for systems like EC2 x1.* instances
-or Xeon Phis, so let's increase it.
+This prevents ticket-lock storms on Xen. See
+https://blog.xenproject.org/2012/05/11/benchmarking-the-new-pv-ticketlock-implementation/.
 
-(cherry picked from commit 1cd7dbc00b82d1a0d92dbdb4905cb9c48c6860ff)
+Extracted from 7b9c493d6020d29b2229fffad35acf99c3b47a61.
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index ec69629dd223..9ede36111726 100644
+index 9ede36111726..6f588cea6971 100644
 --- a/pkgs/os-specific/linux/kernel/common-config.nix
 +++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -42,6 +42,12 @@ with stdenv.lib;
-   SCHEDSTATS n
-   DETECT_HUNG_TASK y
- 
-+  # Bump the maximum number of CPUs to support systems like EC2 x1.*
-+  # instances and Xeon Phi.
-+  ${optionalString (stdenv.system == "x86_64-linux") ''
-+    NR_CPUS 384
-+  ''}
-+
-   # Unix domain sockets.
-   UNIX y
- 
+@@ -424,6 +424,7 @@ with stdenv.lib;
+       PARAVIRT_GUEST? y
+     '')
+   }
++  PARAVIRT_SPINLOCKS? y
+   KVM_APIC_ARCHITECTURE y
+   KVM_ASYNC_PF y
+   ${optionalString (versionOlder version "3.7") ''
