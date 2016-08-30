@@ -1,34 +1,37 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] linux: Enable paravirtualized spinlocks
-Date: Tue, 30 Aug 2016 03:03:33 +0000
-Message-ID: <18105.patch.b8c98b4aa940@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] libfilezilla: 0.4.0 -> 0.4.0.1
+Date: Tue, 30 Aug 2016 03:03:34 +0000
+Message-ID: <18105.patch.db8505c1cc7d@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/b8c98b4aa940cc3c685c6c1e07dd9d6604d0c290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/db8505c1cc7d58feb4f5f7e674a17d19a189dc47
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This prevents ticket-lock storms on Xen. See
-https://blog.xenproject.org/2012/05/11/benchmarking-the-new-pv-ticketlock-implementation/.
-
-Extracted from 7b9c493d6020d29b2229fffad35acf99c3b47a61.
+(cherry picked from commit b56c1982bdb49381081ef004aa5ea83b2af63aed)
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/libfilezilla/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 9ede36111726..6f588cea6971 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -424,6 +424,7 @@ with stdenv.lib;
-       PARAVIRT_GUEST? y
-     '')
-   }
-+  PARAVIRT_SPINLOCKS? y
-   KVM_APIC_ARCHITECTURE y
-   KVM_ASYNC_PF y
-   ${optionalString (versionOlder version "3.7") ''
+diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
+index 120b707af1e3..d8e1c29875c0 100644
+--- a/pkgs/development/libraries/libfilezilla/default.nix
++++ b/pkgs/development/libraries/libfilezilla/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libfilezilla-${version}";
+-  version = "0.4.0";
++  version = "0.4.0.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/project/filezilla/libfilezilla/${version}/${name}.tar.bz2";
+-    sha256 = "1l7rih17nzy75zf5h8mx5x38jbl9kxyxpr0ib6nn2615fw92xxgj";
++    sha256 = "1ldiyhjv4jg2jyj3d56mlgyj9lx0qkf1857wvsy51lp9aj96h0v0";
+   };
+ 
+   meta = with stdenv.lib; {
