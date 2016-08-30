@@ -1,46 +1,35 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "Peter Jones" <pjones@devalot.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] grsecurity_base_linux_4_5: fix build
-Date: Tue, 30 Aug 2016 03:04:20 +0000
-Message-ID: <18105.patch.ec0889d393aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] slic3r: Add LWP for "Send to printer"
+Date: Tue, 30 Aug 2016 03:04:21 +0000
+Message-ID: <18105.patch.f231b2b3f790@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/ec0889d393aa0e7683e79b1e18fcf295aef6e316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/f231b2b3f79020025eaabe4e8fae53e81651914c
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hiddev CVE patch, added in
-https://github.com/NixOS/nixpkgs/commit/10ba79450b85a4cdb105b8ee18b62e75dc7f8ac7
-breaks the grsecurity kernel build.  For now, the simplest solution is to set
-kernel patches applied to the grsec base kernel explicitly rather than
-inheriting patches from linux_4_5.
+This patch adds a dependency on the LWP perl module so that Slic3r can
+make HTTP connections to Octoprint and send G-code to a remote printer.
 
-Fixes https://github.com/NixOS/nixpkgs/issues/17061
+(cherry picked from commit f303a072c02d5659abc8b03e69f98f789745b4ab)
 ---
- pkgs/top-level/all-packages.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/slic3r/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 04a758dc5063..90649ef45a01 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10531,7 +10531,15 @@ let
-   };
+diff --git a/pkgs/applications/misc/slic3r/default.nix b/pkgs/applications/misc/slic3r/default.nix
+index 5dd9795fba05..f07fba0b1c54 100644
+--- a/pkgs/applications/misc/slic3r/default.nix
++++ b/pkgs/applications/misc/slic3r/default.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     EncodeLocale MathClipper ExtUtilsXSpp threads
+     MathConvexHullMonotoneChain MathGeometryVoronoi MathPlanePath Moo
+     IOStringy ClassXSAccessor Wx GrowlGNTP NetDBus ImportInto XMLSAX
+-    ExtUtilsMakeMaker OpenGL WxGLCanvas ModuleBuild
++    ExtUtilsMakeMaker OpenGL WxGLCanvas ModuleBuild LWP
+   ];
  
-   grsecurity_base_linux_4_5 = callPackage ../os-specific/linux/kernel/linux-grsecurity-4.5.nix {
--    inherit (linux_4_5) kernelPatches;
-+    kernelPatches =
-+      [ kernelPatches.bridge_stp_helper
-+        kernelPatches.qat_common_Makefile
-+      ]
-+      ++ lib.optionals ((platform.kernelArch or null) == "mips")
-+      [ kernelPatches.mips_fpureg_emu
-+        kernelPatches.mips_fpu_sigill
-+        kernelPatches.mips_ext3_n32
-+      ];
-   };
- 
-   grFlavors = import ../build-support/grsecurity/flavors.nix;
+   desktopItem = makeDesktopItem {
