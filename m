@@ -1,91 +1,51 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] ex: init at 1.1
-Date: Tue, 30 Aug 2016 06:50:23 +0000
-Message-ID: <18109.patch.04dda0417245@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] ex: init at 2.2
+Date: Tue, 30 Aug 2016 06:50:24 +0000
+Message-ID: <18109.patch.9eb38651b330@nixpkgs.nixlore.dev>
 In-Reply-To: <18109@nixpkgs.nixlore.dev>
 References: <18109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18109/commits/04dda04172458ed325af7ce5c25b8404a300708f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18109/commits/9eb38651b330e83d1556d4c7b8f784263fd3fdc9
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/ex/1_1.nix   | 12 ++++++++++
- pkgs/applications/editors/ex/mk_ex.nix | 33 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 3 files changed, 47 insertions(+)
- create mode 100644 pkgs/applications/editors/ex/1_1.nix
- create mode 100644 pkgs/applications/editors/ex/mk_ex.nix
+ pkgs/applications/editors/ex/2_2.nix | 13 +++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/applications/editors/ex/2_2.nix
 
-diff --git a/pkgs/applications/editors/ex/1_1.nix b/pkgs/applications/editors/ex/1_1.nix
+diff --git a/pkgs/applications/editors/ex/2_2.nix b/pkgs/applications/editors/ex/2_2.nix
 new file mode 100644
-index 000000000000..bf4afdcb146c
+index 000000000000..c362a9d5d234
 --- /dev/null
-+++ b/pkgs/applications/editors/ex/1_1.nix
-@@ -0,0 +1,12 @@
++++ b/pkgs/applications/editors/ex/2_2.nix
+@@ -0,0 +1,13 @@
 +{ pkgs, fetchurl, stdenv }:
 +
 +import ./mk_ex.nix {
 +  pkgs = pkgs;
 +  fetchurl = fetchurl;
 +  stdenv   = stdenv;
-+  version  = "1.1";
-+  release  = "160706";
-+  hash     = "1lccx9zxl33bmra44yphgl0pa1f3ly8yvnmf2r2bdy99j252s636";
-+  desc     = "The very first version of the original vi (version 1.1 released on January 1, 1978 on 1BSD)";
++  version  = "2.2";
++  release  = "160715";
++  hash     = "1afrj2ga03a7i3m1zkxkj3jsa2n6bs8smlpbzj67vdjzfi63wq91";
++  desc     = "vi version 2.2 (from 2BSD, May 1979)";
 +}
 +
-diff --git a/pkgs/applications/editors/ex/mk_ex.nix b/pkgs/applications/editors/ex/mk_ex.nix
-new file mode 100644
-index 000000000000..6d47ec1d7af5
---- /dev/null
-+++ b/pkgs/applications/editors/ex/mk_ex.nix
-@@ -0,0 +1,33 @@
-+{ pkgs, fetchurl, stdenv, version, release, hash, desc }:
 +
-+stdenv.mkDerivation rec {
-+  name = "ex-${version}";
-+
-+  src = fetchurl {
-+    url = "https://github.com/n-t-roff/${name}/archive/${release}.tar.gz";
-+    sha256 = hash;
-+  };
-+
-+  buildInputs = with pkgs; [ ncurses ];
-+
-+  configurePhase = ''
-+    sed -i 's/^PREFIX.*//' Makefile.in
-+    sh ./configure
-+  '';
-+
-+  buildPhase = ''
-+    PREFIX=$out make
-+  '';
-+
-+  installPhase = ''
-+    PREFIX=$out make install
-+  '';
-+
-+  meta = {
-+    description = desc;
-+    license = stdenv.lib.licenses.gpl3Plus;
-+    homepage = "https://github.com/n-t-roff/${name}";
-+    maintainers = [ stdenv.lib.maintainers.matthiasbeyer ];
-+    platforms = stdenv.lib.platforms.unix;
-+  };
-+}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dfe611573512..5a0683835521 100644
+index 5a0683835521..8d1b6c3b7c17 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1500,6 +1500,8 @@ in
+@@ -1502,6 +1502,8 @@ in
  
-   evtest = callPackage ../applications/misc/evtest { };
+   ex_1_1 = callPackage ../applications/editors/ex/1_1.nix { };
  
-+  ex_1_1 = callPackage ../applications/editors/ex/1_1.nix { };
++  ex_2_2 = callPackage ../applications/editors/ex/2_2.nix { };
 +
    exa = callPackage ../tools/misc/exa { };
  
