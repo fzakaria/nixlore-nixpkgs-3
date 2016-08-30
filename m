@@ -1,37 +1,35 @@
-From: =?utf-8?q?M=C3=A1rton_Boros?= <martonboros@gmail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] youtube-dl: 2016.07.03.1 -> 2016.07.09.2
+Subject: [PATCH 0/1] dropbox: 3.20.1 -> 8.4.21
 Date: Tue, 30 Aug 2016 03:04:16 +0000
-Message-ID: <18105.patch.a0c4a3a714c8@nixpkgs.nixlore.dev>
-In-Reply-To: <18105@nixpkgs.nixlore.dev>
-References: <18105@nixpkgs.nixlore.dev>
+Message-ID: <18106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/a0c4a3a714c8d93d5936294dac6e91018b649da3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18106
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 129c17b222725c1ab37c0c21fda57ddf8a4d186a)
----
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index f1c1992eaef7..87b4f2874ba7 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -12,11 +12,11 @@
- buildPythonApplication rec {
- 
-   name = "youtube-dl-${version}";
--  version = "2016.07.03.1";
-+  version = "2016.07.09.2";
- 
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${name}.tar.gz";
--    sha256 = "0qyi2g0i2gl04hqn587w0c5x1pnpkn6l07fhnbfpnqq7fyw1hndy";
-+    sha256 = "0qs99ss1w22apx3n2173j5mly7h0ngfgkkgz07bn30235saf0fd3";
-   };
- 
-   buildInputs = [ makeWrapper zip pandoc ];
+Further to #18079, dropbox should also be updated in stable.
+
+NOTE, I have NOT tried this.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18106
+base-commit: 7bcf764af87951ada3d48325c3a3224301c6c6af
