@@ -1,33 +1,38 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gsl: 2.1 -> 2.2
-Date: Tue, 30 Aug 2016 11:53:55 +0000
-Message-ID: <18121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lush2: add missing libSM dependency
+Date: Tue, 30 Aug 2016 11:53:56 +0000
+Message-ID: <18121.patch.186f5a10f058@nixpkgs.nixlore.dev>
+In-Reply-To: <18121@nixpkgs.nixlore.dev>
+References: <18121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18121/commits/186f5a10f058d05fd07c7a9082cf3bf56eea6d62
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Also fix broken `lush2` (was making `nox-review wip` fail).
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/lush/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18121
-base-commit: efd175699f3dfbb30c31f935d8f7c34800f75a90
+diff --git a/pkgs/development/interpreters/lush/default.nix b/pkgs/development/interpreters/lush/default.nix
+index dcfdc11c7a9e..62568c40c784 100644
+--- a/pkgs/development/interpreters/lush/default.nix
++++ b/pkgs/development/interpreters/lush/default.nix
+@@ -1,5 +1,5 @@
+ {stdenv, fetchurl, libX11, xproto, indent, readline, gsl, freeglut, mesa, SDL
+-, blas, binutils, intltool, gettext, zlib}:
++, blas, binutils, intltool, gettext, zlib, libSM}:
+ 
+ stdenv.mkDerivation rec {
+   baseName = "lush";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   buildInputs = [
+-    libX11 xproto indent readline gsl freeglut mesa SDL blas binutils
++    libX11 libSM xproto indent readline gsl freeglut mesa SDL blas binutils
+     intltool gettext zlib
+   ];
+ 
