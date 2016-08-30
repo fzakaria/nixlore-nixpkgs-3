@@ -1,32 +1,32 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python 3.5.1 -> 3.5.2
-Date: Tue, 30 Aug 2016 03:03:25 +0000
-Message-ID: <18105.patch.1cb6bf00b95b@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python 3.4.4 -> 3.4.5
+Date: Tue, 30 Aug 2016 03:03:26 +0000
+Message-ID: <18105.patch.466303bbe4f2@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/1cb6bf00b95b2d0057e45f4ad67559a0f989807e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/466303bbe4f2774de3a67ca40d1e1ca792647cfd
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52bc8d203f846c0ac71af2080495a361ec84f1af)
+(cherry picked from commit f04b0181114c0da3834c6713340a92791f23f953)
 ---
- pkgs/development/interpreters/python/3.5/default.nix | 4 ++--
+ pkgs/development/interpreters/python/3.4/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/3.5/default.nix b/pkgs/development/interpreters/python/3.5/default.nix
-index 0f4b6e744aca..e7add31f7f1a 100644
---- a/pkgs/development/interpreters/python/3.5/default.nix
-+++ b/pkgs/development/interpreters/python/3.5/default.nix
+diff --git a/pkgs/development/interpreters/python/3.4/default.nix b/pkgs/development/interpreters/python/3.4/default.nix
+index ecada35a26e8..18168974f07f 100644
+--- a/pkgs/development/interpreters/python/3.4/default.nix
++++ b/pkgs/development/interpreters/python/3.4/default.nix
 @@ -23,7 +23,7 @@ with stdenv.lib;
  let
-   majorVersion = "3.5";
+   majorVersion = "3.4";
    pythonVersion = majorVersion;
--  version = "${majorVersion}.1";
-+  version = "${majorVersion}.2";
+-  version = "${majorVersion}.4";
++  version = "${majorVersion}.5";
    fullVersion = "${version}";
  
    buildInputs = filter (p: p != null) [
@@ -34,8 +34,8 @@ index 0f4b6e744aca..e7add31f7f1a 100644
  
    src = fetchurl {
      url = "http://www.python.org/ftp/python/${version}/Python-${fullVersion}.tar.xz";
--    sha256 = "1j95yx32ggqx8jf13h3c8qfp34ixpyg8ipqcdjmn143d6q67rmf6";
-+    sha256 = "0h6a5fr7ram2s483lh0pnmc4ncijb8llnpfdxdcl5dxr01hza400";
+-    sha256 = "18kb5c29w04rj4gyz3jngm72sy8izfnbjlm6ajv6rv2m061d75x7";
++    sha256 = "12l9klp778wklxmckhghniy5hklss8r26995pyd00qbllk4b2r7f";
    };
  
    NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
