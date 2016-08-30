@@ -1,17 +1,22 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lowPrio removed from rustBeta and rustUnstable
-Date: Tue, 30 Aug 2016 08:10:38 +0000
-Message-ID: <18101.c243365149@nixpkgs.nixlore.dev>
-In-Reply-To: <18101@nixpkgs.nixlore.dev>
-References: <18101@nixpkgs.nixlore.dev>
+Subject: Build rustc{Beta,Unstable} on Hydra?
+Date: Tue, 30 Aug 2016 08:11:34 +0000
+Message-ID: <18111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18101#issuecomment-243365149
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18111
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason? All the experimental features that were in Beta have
-recently moved to Nightly, which is annoying, cause now we have to
-deal with Nightly churn.
+## Issue description
+
+Right now it's still quite common to use `rustUnstable.rustc` for Rust development as many nice features (most notably procedural macros) are only enabled there at the moment. 
+
+Users have shown interest for binary-substitutes for rustc, and I can fully understand that you don't want to wait ~4 hours for a `rustc` build.
+
+Is there a process or someone to ask if we can add these packages to the Hydra build? The builds take quite some time, so I'd rather not do it without discussing it first.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18111
