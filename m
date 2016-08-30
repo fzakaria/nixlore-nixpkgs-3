@@ -1,45 +1,39 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] gd: major+security update 2.0.35 -> 2.2.2
-Date: Tue, 30 Aug 2016 03:03:13 +0000
-Message-ID: <18105.patch.f48d21551b08@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] xercesc: 3.1.3 -> 3.1.4 (security)
+Date: Tue, 30 Aug 2016 03:03:14 +0000
+Message-ID: <18105.patch.98c99b2e0cdb@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/f48d21551b08f57a4c5ef3ba0ed7439a3f96b574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/98c99b2e0cdb11f9d311da124a96f98f56c55f6d
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2015-8874 and CVE-2016-5767 in 2.2.1 -> 2.2.2
-Hopefully any breakages will be build-time only.
----
- pkgs/development/libraries/gd/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Fixes CVE-2016-4463.
 
-diff --git a/pkgs/development/libraries/gd/default.nix b/pkgs/development/libraries/gd/default.nix
-index 7c3c53626b5d..459bd9a012ab 100644
---- a/pkgs/development/libraries/gd/default.nix
-+++ b/pkgs/development/libraries/gd/default.nix
-@@ -1,13 +1,14 @@
- {stdenv, fetchurl, zlib, libpng, freetype, libjpeg, fontconfig}:
+(cherry picked from commit 7e9c1a30b3b510650281af2ec5fa31fd618e3167)
+---
+ pkgs/development/libraries/xercesc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/xercesc/default.nix b/pkgs/development/libraries/xercesc/default.nix
+index 5020ab3f2df5..b6bb4e63df34 100644
+--- a/pkgs/development/libraries/xercesc/default.nix
++++ b/pkgs/development/libraries/xercesc/default.nix
+@@ -2,11 +2,11 @@
  
--stdenv.mkDerivation {
--  name = "gd-2.0.35";
--  
-+stdenv.mkDerivation rec {
-+  name = "gd-${version}";
-+  version = "2.2.2";
-+
+ stdenv.mkDerivation rec {
+   name = "xerces-c-${version}";
+-  version = "3.1.3";
++  version = "3.1.4";
+ 
    src = fetchurl {
--    url = http://www.libgd.org/releases/gd-2.0.35.tar.bz2;
--    sha256 = "1y80lcmb8qbzf0a28841zxhq9ndfapmh2fsrqfd9lalxfj8288mz";
-+    url = "https://github.com/libgd/libgd/releases/download/${name}/libgd-${version}.tar.xz";
-+    sha256 = "1311g5mva2xlzqv3rjqjc4jjkn5lzls4skvr395h633zw1n7b7s8";
+     url = "mirror://apache/xerces/c/3/sources/${name}.tar.gz";
+-    sha256 = "0jav1cbwcyq4miy790dd62yrypf7n0j98vdin9ny30f9nwyzgm7k";
++    sha256 = "1xpccqzykpd3806kd788lgkl01pk7v5lklva6q4kp9zq9jnfv3n9";
    };
--  
-+
-   buildInputs = [zlib libpng freetype];
  
-   propagatedBuildInputs = [libjpeg fontconfig]; # urgh
+   meta = {
