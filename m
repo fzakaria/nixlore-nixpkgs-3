@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] [RFC/WIP] multiple-outputs: Change the order of outputs to have binaries in the primary output
-Date: Mon, 29 Aug 2016 17:59:13 +0000
-Message-ID: <14766.c243202385@nixpkgs.nixlore.dev>
+Date: Tue, 30 Aug 2016 02:30:49 +0000
+Message-ID: <14766.c243315742@nixpkgs.nixlore.dev>
 In-Reply-To: <14766@nixpkgs.nixlore.dev>
 References: <14766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14766#issuecomment-243202385
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14766#issuecomment-243315742
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some more places where .dev needs to be used I think, like for nss nspr gcc glibc glib readline ncurses gio and all these libraries that sometimes are used in build flags of packages. Searching for "-I" might help.
+I had already done most of those changes in master (e.g. 4db1657fa7457ee598d910f4b7971bfe7637c835) via some regexps just to be able to spot breakages (e.g. d801e8a01185d06ec766a88db6dfbe01fd5b82e8) but now that you mention, I indeed managed to miss some, thanks.
+
+Should now be in a condition where I can stage this in the morning after some overnight build testing.
