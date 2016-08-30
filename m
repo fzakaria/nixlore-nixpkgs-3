@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkRemovedOptionModule: add replacement argument
-Date: Sun, 28 Aug 2016 11:55:28 +0000
-Message-ID: <14311.merged.1472385328@nixpkgs.nixlore.dev>
-In-Reply-To: <14311@nixpkgs.nixlore.dev>
-References: <14311@nixpkgs.nixlore.dev>
+Subject: Re: update-users-groups.pl creates duplicate uids
+Date: Tue, 30 Aug 2016 15:16:01 +0000
+Message-ID: <14148.c243474534@nixpkgs.nixlore.dev>
+In-Reply-To: <14148@nixpkgs.nixlore.dev>
+References: <14148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14148#issuecomment-243474534
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4af09e00311b3c024395b59261a32a5a6a43e3fa.
+@cleverca22 your issue should be fixed in e561edc322d275c3687fec431935095cfc717147, I'm still verifying if my problem is covered :)
