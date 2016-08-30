@@ -1,43 +1,51 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "Ricardo Ardissone" <ricardo.ardissone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] handbrake: depend on hicolor_icon_theme
-Date: Tue, 30 Aug 2016 03:03:45 +0000
-Message-ID: <18105.patch.6207f049cd25@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] subversion: fix apr-1 linking
+Date: Tue, 30 Aug 2016 03:03:46 +0000
+Message-ID: <18105.patch.7545ed3744e7@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/6207f049cd255ee4aa6b6573688472b540dd4407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/7545ed3744e7bb046bf7375e23507b4c70fdd990
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This avoids conflicts on `share/icons/hicolor/icon-theme.cache`.
-
-(cherry picked from commit c071831b8b8685bbd395eeba86d0040360d2473d)
+(cherry picked from commit 025ccbccd7a47cc2ce6eac142d8acf619c4cdb9c)
 ---
- pkgs/applications/video/handbrake/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../version-management/subversion/apr-1.patch         | 11 +++++++++++
+ .../version-management/subversion/default.nix         |  2 ++
+ 2 files changed, 13 insertions(+)
+ create mode 100644 pkgs/applications/version-management/subversion/apr-1.patch
 
-diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
-index d0cd82039f2a..351cf5c5211b 100644
---- a/pkgs/applications/video/handbrake/default.nix
-+++ b/pkgs/applications/video/handbrake/default.nix
-@@ -20,7 +20,7 @@
-   libogg, libtheora, libvorbis, libdvdcss, a52dec, fdk_aac,
-   lame, faac, ffmpeg, libdvdread, libdvdnav, libbluray,
-   mp4v2, mpeg2dec, x264, libmkv,
--  fontconfig, freetype,
-+  fontconfig, freetype, hicolor_icon_theme,
-   glib, gtk, webkitgtk, intltool, libnotify,
-   gst_all_1, dbus_glib, udev, libgudev,
-   useGtk ? true,
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/version-management/subversion/apr-1.patch b/pkgs/applications/version-management/subversion/apr-1.patch
+new file mode 100644
+index 000000000000..240d94f3f977
+--- /dev/null
++++ b/pkgs/applications/version-management/subversion/apr-1.patch
+@@ -0,0 +1,11 @@
++--- a/subversion/bindings/swig/perl/native/Makefile.PL.in
+++++ b/subversion/bindings/swig/perl/native/Makefile.PL.in
++@@ -72,7 +72,7 @@
++ # According to the log of r7937, the flags guarded by the conditional break
++ # the build on FreeBSD if not conditionalized.
++ my $apr_ldflags = '@SVN_APR_LIBS@'
++-   if $^O eq 'darwin' or $^O eq 'cygwin';
+++   if $^O eq 'darwin' or $^O eq 'cygwin' or $^O eq 'linux';
++ 
++ chomp $apr_shlib_path_var;
++ 
+diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
+index 65a542c0ea83..df34ce0696fc 100644
+--- a/pkgs/applications/version-management/subversion/default.nix
++++ b/pkgs/applications/version-management/subversion/default.nix
+@@ -32,6 +32,8 @@ let
+       ++ stdenv.lib.optional perlBindings perl
+       ++ stdenv.lib.optional saslSupport sasl;
  
-   nativeBuildInputs = [ python pkgconfig yasm autoconf automake libtool m4 ];
-   buildInputs = [
--    fribidi fontconfig freetype
-+    fribidi fontconfig freetype hicolor_icon_theme
-     libass libsamplerate libxml2 bzip2
-     libogg libtheora libvorbis libdvdcss a52dec libmkv fdk_aac
-     lame ffmpeg libdvdread libdvdnav libbluray mp4v2 mpeg2dec x264
++    patches = [ ./apr-1.patch ];
++
+     configureFlags = ''
+       ${if bdbSupport then "--with-berkeley-db" else "--without-berkeley-db"}
+       ${if httpServer then "--with-apxs=${apacheHttpd}/bin/apxs" else "--without-apxs"}
