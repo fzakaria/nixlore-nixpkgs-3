@@ -1,15 +1,28 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: wrap with atomicparsley
-Date: Tue, 30 Aug 2016 12:36:16 +0000
-Message-ID: <18066.merged.1472560576@nixpkgs.nixlore.dev>
-In-Reply-To: <18066@nixpkgs.nixlore.dev>
-References: <18066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aria2: 1.24.0 -> 1.26.1
+Date: Tue, 30 Aug 2016 12:55:25 +0000
+Message-ID: <18122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18066
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18122
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1e96a8210cb753b8ea345146a46db3269147e72.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18122
+base-commit: cd838654ea1081a6372423edfc4a27bd8532fd28
