@@ -1,42 +1,36 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] switch-to-configuration: use absolute path to systemd-escape
-Date: Tue, 30 Aug 2016 03:04:00 +0000
-Message-ID: <18105.patch.bd66409a01ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] wxPython: Fix missing libgobject-2.0.so
+Date: Tue, 30 Aug 2016 03:04:01 +0000
+Message-ID: <18105.patch.92d3da8108f4@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/bd66409a01ad7d88bca3316c305ff9f141785f53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/92d3da8108f43a29fe1800c974a36c6c56c3f2c9
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes issue when upgrading from very old NixOS systems that don't have
-systemd-escape in $PATH:
+This fixes the following error when trying to run wxPython applications:
 
-  $ sudo nixos-rebuild switch
-  ...
-  building the system configuration...
-  updating GRUB 2 menu...
-  Can't exec "systemd-escape": No such file or directory at /nix/var/nix/profiles/system/bin/switch-to-configuration line 264.
-  Unable to escape /!
+    libgobject-2.0.so.0: cannot open shared object file: No such file or directory
 
-(cherry picked from commit 9050077cffa62e63e4d095e4f78c7ae41e2a59b0)
+This only applies to 16.03. The master branch is not affected.
 ---
- nixos/modules/system/activation/switch-to-configuration.pl | 2 +-
+ pkgs/development/python-modules/wxPython/generic.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-index 093b7f1ff225..bb97d0c53a6b 100644
---- a/nixos/modules/system/activation/switch-to-configuration.pl
-+++ b/nixos/modules/system/activation/switch-to-configuration.pl
-@@ -261,7 +261,7 @@ while (my ($unit, $state) = each %{$activePrev}) {
+diff --git a/pkgs/development/python-modules/wxPython/generic.nix b/pkgs/development/python-modules/wxPython/generic.nix
+index 16c7c1263187..89b53d541603 100644
+--- a/pkgs/development/python-modules/wxPython/generic.nix
++++ b/pkgs/development/python-modules/wxPython/generic.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ python setuptools pkgconfig wxGTK (wxGTK.gtk) wrapPython libX11 ]  ++ stdenv.lib.optional openglSupport pyopengl;
+   preConfigure = "cd wxPython";
  
- sub pathToUnitName {
-     my ($path) = @_;
--    open my $cmd, "-|", "systemd-escape", "--suffix=mount", "-p", $path
-+    open my $cmd, "-|", "@systemd@/bin/systemd-escape", "--suffix=mount", "-p", $path
-         or die "Unable to escape $path!\n";
-     my $escaped = join "", <$cmd>;
-     chomp $escaped;
+-  NIX_LDFLAGS = "-lX11 -lgdk-x11-2.0";
++  NIX_LDFLAGS = "-lX11 -lgdk-x11-2.0 -lgobject-2.0";
+ 
+   installPhase = ''
+     ${python.interpreter} setup.py install WXPORT=gtk2 NO_HEADERS=1 BUILD_GLCANVAS=${if openglSupport then "1" else "0"} UNICODE=1 --prefix=$out
