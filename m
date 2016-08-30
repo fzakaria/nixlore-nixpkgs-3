@@ -1,37 +1,61 @@
-From: "Ram Kromberg" <ramkromberg@mail.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] libpng: 1.2.55 > 1.2.56 CVE-2015-8540 (#16793)
-Date: Tue, 30 Aug 2016 03:03:04 +0000
-Message-ID: <18105.patch.c2050a492cbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] pythonPackages.breathe: init at 4.2.0
+Date: Tue, 30 Aug 2016 03:03:05 +0000
+Message-ID: <18105.patch.eb764fdd44e5@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/c2050a492cbbd2d2e575d26bb912c17361cc6892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/eb764fdd44e55c416caf3ee5094ae89a94b189f6
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 56791034f6e9ae696d258e0f28460a65858bcfad)
+(cherry-picked from b732af00bb42c7c60f32d4645b5f0b424c72b9f5)
 ---
- pkgs/development/libraries/libpng/12.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/breathe/default.nix        | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/breathe/default.nix
 
-diff --git a/pkgs/development/libraries/libpng/12.nix b/pkgs/development/libraries/libpng/12.nix
-index 7ae3d0e1d682..4ada5d4de2c3 100644
---- a/pkgs/development/libraries/libpng/12.nix
-+++ b/pkgs/development/libraries/libpng/12.nix
-@@ -3,11 +3,11 @@
- assert !(stdenv ? cross) -> zlib != null;
- 
- stdenv.mkDerivation rec {
--  name = "libpng-1.2.55";
-+  name = "libpng-1.2.56";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/libpng/${name}.tar.xz";
--    sha256 = "0zkra0b9lrpk2axassdgkqinmc2ba6b473sm52xbpyknaqs2fljy";
-+    sha256 = "1ghd03p353x0vi4dk83n1nlldg11w7vqdk3f99rkgfb82ic59ki4";
+diff --git a/pkgs/development/python-modules/breathe/default.nix b/pkgs/development/python-modules/breathe/default.nix
+new file mode 100644
+index 000000000000..bf53d3302457
+--- /dev/null
++++ b/pkgs/development/python-modules/breathe/default.nix
+@@ -0,0 +1,21 @@
++{ lib, fetchurl, buildPythonPackage, docutils, six, sphinx }:
++
++buildPythonPackage rec {
++  name = "breathe-${version}";
++  version = "4.2.0";
++
++  src = fetchurl {
++    url = "mirror://pypi/b/breathe/${name}.tar.gz";
++    md5 = "e35f6ce54485663857129370047f6057";
++  };
++
++  propagatedBuildInputs = [ docutils six sphinx ];
++
++  meta = {
++    homepage = https://github.com/michaeljones/breathe;
++    license = lib.licenses.bsd3;
++    description = "Sphinx Doxygen renderer";
++    inherit (sphinx.meta) platforms;
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1e9ea8a14279..05271488a12f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1657,6 +1657,8 @@ in modules // {
+     };
    };
  
-   propagatedBuildInputs = [ zlib ];
++  breathe = callPackage ../development/python-modules/breathe { };
++
+   caldavclientlibrary-asynk = buildPythonPackage rec {
+     version = "asynkdev";
+     name = "caldavclientlibrary-asynk-${version}";
