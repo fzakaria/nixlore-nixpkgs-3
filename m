@@ -1,50 +1,65 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Peter Hoeg" <peter@speartail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] Merge #16970: webkitgtk24x: 2.4.9 -> 2.4.11
+Subject: [PATCH 1/1] dropbox: 3.20.1 -> 8.4.21
 Date: Tue, 30 Aug 2016 03:04:17 +0000
-Message-ID: <18105.patch.904a6fabdcd1@nixpkgs.nixlore.dev>
-In-Reply-To: <18105@nixpkgs.nixlore.dev>
-References: <18105@nixpkgs.nixlore.dev>
+Message-ID: <18106.patch.90430d4a13b6@nixpkgs.nixlore.dev>
+In-Reply-To: <18106@nixpkgs.nixlore.dev>
+References: <18106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/904a6fabdcd1a6759a02693db87981db81542e6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18106/commits/90430d4a13b6fb399980ce1b7ce6b31b7a47071d
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d167bedb67fd8f6a74eec42fda5d59b1be56f761)
-2.4.10 introduced lots of security fixes.
 ---
- pkgs/development/libraries/webkitgtk/2.4.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/dropbox/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/webkitgtk/2.4.nix b/pkgs/development/libraries/webkitgtk/2.4.nix
-index b1f47b80d782..da120f2dc521 100644
---- a/pkgs/development/libraries/webkitgtk/2.4.nix
-+++ b/pkgs/development/libraries/webkitgtk/2.4.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
+index 69f78031fb8c..3cce398a75b2 100644
+--- a/pkgs/applications/networking/dropbox/default.nix
++++ b/pkgs/applications/networking/dropbox/default.nix
+@@ -19,18 +19,19 @@
+ # them with our own.
  
- stdenv.mkDerivation rec {
-   name = "webkitgtk-${version}";
--  version = "2.4.9";
-+  version = "2.4.11";
+ let
+-  # NOTE: When updating, please also update in current stable, as older versions stop working
+-  version = "3.20.1";
++  # NOTE: When updating, please also update in current stable,
++  # as older versions stop working
++  version = "8.4.21";
+   sha256 =
+     {
+-      "x86_64-linux" = "170xnrxlsadl5iw96276f8l3w687l6n5j5m8z4djsfqqr3lqjxvg";
+-      "i686-linux" = "0a7k56ib2qp5560wmbk7b30pqf7h9h7rjnq850993gn9lfwz81q2";
++      "x86_64-linux" = "1nihmr99mzyjhhdlg39j6g0m6hqgdz80lgrjdw1nnh38vq4fgbnq";
++      "i686-linux"   = "09jfdc8isjcpvgnvfykawlvdq65ng0dg6b54m4vdswk58ggndvlq";
+     }."${stdenv.system}" or (throw "system ${stdenv.system} not supported");
  
-   meta = with stdenv.lib; {
-     description = "Web content rendering engine, GTK+ port";
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+   arch =
+     {
+       "x86_64-linux" = "x86_64";
+-      "i686-linux" = "x86";
++      "i686-linux"   = "x86";
+     }."${stdenv.system}" or (throw "system ${stdenv.system} not supported");
  
-   src = fetchurl {
-     url = "http://webkitgtk.org/releases/${name}.tar.xz";
--    sha256 = "0r651ar3p0f8zwl7764kyimxk5hy88cwy116pv8cl5l8hbkjkpxg";
-+    sha256 = "1xsvnvyvlywwyf6m9ainpsg87jkxjmd37q6zgz9cxb7v3c2ym2jq";
-   };
+   # relative location where the dropbox libraries are stored
+@@ -68,7 +69,7 @@ in stdenv.mkDerivation {
  
-   CC = "cc";
-@@ -33,6 +33,7 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     mkdir -p "$out/${appdir}"
+-    cp -r "dropbox-lnx.${arch}-${version}"/* "$out/${appdir}/"
++    cp -r --no-preserve=mode "dropbox-lnx.${arch}-${version}"/* "$out/${appdir}/"
  
-   configureFlags = with stdenv.lib; [
-     "--disable-geolocation"
-+    "--disable-jit"
-     (optionalString enableIntrospection "--enable-introspection")
-   ] ++ stdenv.lib.optional withGtk2 [
-     "--with-gtk=2.0"
+     rm "$out/${appdir}/libdrm.so.2"
+     rm "$out/${appdir}/libffi.so.6"
+@@ -104,6 +105,8 @@ in stdenv.mkDerivation {
+     RPATH="${ldpath}:$out/${appdir}"
+     makeWrapper "$out/${appdir}/dropbox" "$out/bin/dropbox" \
+       --prefix LD_LIBRARY_PATH : "$RPATH"
++
++    chmod 755 $out/${appdir}/dropbox
+   '';
+ 
+   fixupPhase = ''
