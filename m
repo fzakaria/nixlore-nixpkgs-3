@@ -1,41 +1,43 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python 3.4.4 -> 3.4.5
-Date: Tue, 30 Aug 2016 03:03:26 +0000
-Message-ID: <18105.patch.466303bbe4f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] nix-repl: 2015-09-07 -> 2016-02-28
+Date: Tue, 30 Aug 2016 03:03:27 +0000
+Message-ID: <18105.patch.984e559cddbc@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/466303bbe4f2774de3a67ca40d1e1ca792647cfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/984e559cddbcf19566faf91d7b555015f63882e2
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f04b0181114c0da3834c6713340a92791f23f953)
+(cherry picked from commit 5789f5875fc4f90058b67ae501fa0588c7e1e221)
+Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/development/interpreters/python/3.4/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/package-management/nix-repl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/3.4/default.nix b/pkgs/development/interpreters/python/3.4/default.nix
-index ecada35a26e8..18168974f07f 100644
---- a/pkgs/development/interpreters/python/3.4/default.nix
-+++ b/pkgs/development/interpreters/python/3.4/default.nix
-@@ -23,7 +23,7 @@ with stdenv.lib;
- let
-   majorVersion = "3.4";
-   pythonVersion = majorVersion;
--  version = "${majorVersion}.4";
-+  version = "${majorVersion}.5";
-   fullVersion = "${version}";
+diff --git a/pkgs/tools/package-management/nix-repl/default.nix b/pkgs/tools/package-management/nix-repl/default.nix
+index e8670770c5f4..365c1a0f2dff 100644
+--- a/pkgs/tools/package-management/nix-repl/default.nix
++++ b/pkgs/tools/package-management/nix-repl/default.nix
+@@ -1,15 +1,15 @@
+ { lib, stdenv, fetchFromGitHub, nix, readline, boehmgc }:
  
-   buildInputs = filter (p: p != null) [
-@@ -39,7 +39,7 @@ stdenv.mkDerivation {
+-let rev = "8a2f5f0607540ffe56b56d52db544373e1efb980"; in
++let rev = "a1ea85e92b067a0a42354a28355c633eac7be65c"; in
  
-   src = fetchurl {
-     url = "http://www.python.org/ftp/python/${version}/Python-${fullVersion}.tar.xz";
--    sha256 = "18kb5c29w04rj4gyz3jngm72sy8izfnbjlm6ajv6rv2m061d75x7";
-+    sha256 = "12l9klp778wklxmckhghniy5hklss8r26995pyd00qbllk4b2r7f";
+ stdenv.mkDerivation {
+-  name = "nix-repl-${lib.getVersion nix}-${lib.substring 0 7 rev}";
++  name = "nix-repl-${lib.getVersion nix}-2016-02-28";
+ 
+   src = fetchFromGitHub {
+     owner = "edolstra";
+     repo = "nix-repl";
+     inherit rev;
+-    sha256 = "0cjablz01i0g9smnavhf86imwx1f9mnh5flax75i615ml71gsr88";
++    sha256 = "0rf9711day64lgg6g6yqc5709x4sgj137zpqyn019k764i7m2xs8";
    };
  
-   NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
+   buildInputs = [ nix readline ];
