@@ -1,32 +1,42 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] pythonPackages.aws_shell: use futures 3.0, not 2.2
-Date: Tue, 30 Aug 2016 03:03:59 +0000
-Message-ID: <18105.patch.fc83837a9ce1@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] switch-to-configuration: use absolute path to systemd-escape
+Date: Tue, 30 Aug 2016 03:04:00 +0000
+Message-ID: <18105.patch.bd66409a01ad@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/fc83837a9ce196d0b361a777efc7532faff85215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/bd66409a01ad7d88bca3316c305ff9f141785f53
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8fa6930d8451f65a18bb46a5336e379c9fb48b22)
+Fixes issue when upgrading from very old NixOS systems that don't have
+systemd-escape in $PATH:
+
+  $ sudo nixos-rebuild switch
+  ...
+  building the system configuration...
+  updating GRUB 2 menu...
+  Can't exec "systemd-escape": No such file or directory at /nix/var/nix/profiles/system/bin/switch-to-configuration line 264.
+  Unable to escape /!
+
+(cherry picked from commit 9050077cffa62e63e4d095e4f78c7ae41e2a59b0)
 ---
- pkgs/top-level/python-packages.nix | 2 +-
+ nixos/modules/system/activation/switch-to-configuration.pl | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0f45ad8472a9..afb04702c3f1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2358,7 +2358,7 @@ in modules // {
-     };
+diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+index 093b7f1ff225..bb97d0c53a6b 100644
+--- a/nixos/modules/system/activation/switch-to-configuration.pl
++++ b/nixos/modules/system/activation/switch-to-configuration.pl
+@@ -261,7 +261,7 @@ while (my ($unit, $state) = each %{$activePrev}) {
  
-     propagatedBuildInputs = [ self.botocore self.jmespath ] ++
--                            (if isPy3k then [] else [self.futures_2_2]);
-+                            (if isPy3k then [] else [self.futures]);
-     buildInputs = [ self.docutils self.nose self.mock ];
-     checkPhase = ''
-       runHook preCheck
+ sub pathToUnitName {
+     my ($path) = @_;
+-    open my $cmd, "-|", "systemd-escape", "--suffix=mount", "-p", $path
++    open my $cmd, "-|", "@systemd@/bin/systemd-escape", "--suffix=mount", "-p", $path
+         or die "Unable to escape $path!\n";
+     my $escaped = join "", <$cmd>;
+     chomp $escaped;
