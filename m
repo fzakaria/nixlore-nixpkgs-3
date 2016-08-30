@@ -1,38 +1,35 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Neil Mayhew" <neiljhmayhew@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] php: fix hashes for 5.5 and 5.6
-Date: Tue, 30 Aug 2016 03:03:01 +0000
-Message-ID: <18105.patch.67544d2a9fdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] symbola: fix hash mismatch due to new upstream release
+Date: Tue, 30 Aug 2016 03:03:02 +0000
+Message-ID: <18105.patch.f13e9162236d@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/67544d2a9fdd469445ca4b3bc4ac4503cd6bfce2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/f13e9162236dcac33074003f5c32d68f21fbd476
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5c59a301910c28a23cac3f45566f860ad114ad27)
----
- pkgs/development/interpreters/php/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Upstream releases are made in-place, ie they update the same URL
+rather than creating a new one.
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 5d459bf6e1f2..aa0947b22569 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -290,12 +290,12 @@ in {
- 
-   php55 = generic {
-     version = "5.5.37";
--    sha256 = "1fvipg3p8m61kym2ir589vi1l6zm0r95rd97z5s6sq6ylgxfv114";
-+    sha256 = "122xj115fjl6rqlxqqjzvh16fbm801yqcmfh9hn7zwfa8sz0wf6j";
-   };
- 
-   php56 = generic {
-     version = "5.6.23";
--    sha256 = "1il8kwg3pak06i4fz09br7vjsxvwfgxcd95zyaf6kyjjrj08mnlh";
-+    sha256 = "1isq6pym20nwsf2j1jdz321vck9xd6g86q2b13vycxyjjq42ikgs";
-   };
- 
-   php70 = generic {
+(cherry picked from commit 7a8de0fdcf90bcb10a23931135ac49e674eac583)
+---
+ pkgs/data/fonts/gdouros/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/data/fonts/gdouros/default.nix b/pkgs/data/fonts/gdouros/default.nix
+index 114b88c3040d..7cbad019d2f8 100644
+--- a/pkgs/data/fonts/gdouros/default.nix
++++ b/pkgs/data/fonts/gdouros/default.nix
+@@ -5,7 +5,7 @@ let
+                description = "Scripts and symbols of the Aegean world"; };
+     textfonts = { version = "6.00"; file = "Textfonts.zip"; sha256 = "06igp3hdql0yfaj9h2ahh5n7yvj2ni7rj2jdmz534f9618l8qi6r";
+                   description = "Fonts based on early Greek editions"; };
+-    symbola = { version = "8.00"; file = "Symbola.zip"; sha256 = "1lfs2j816332ysvpb5ibj2gwpmyqyispqdl7skkshf2gra18hmhd";
++    symbola = { version = "9.00"; file = "Symbola.zip"; sha256 = "0d9zrlvzh8inhr17p99banr0dmrvkwxbk3q7zhqqx2z4gf2yavc5";
+                 description = "Basic Latin, Greek, Cyrillic and many Symbol blocks of Unicode"; };
+     aegyptus = { version = "6.00"; file = "Aegyptus.zip"; sha256 = "10mr54ja9b169fhqfkrw510jybghrpjx7a8a7m38k5v39ck8wz6v";
+                  description = "Egyptian Hieroglyphs, Coptic, Meroitic"; };
