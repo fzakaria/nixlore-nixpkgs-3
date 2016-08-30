@@ -1,39 +1,41 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] ntp: 4.2.8p6 -> 4.2.8p8 (security)
-Date: Tue, 30 Aug 2016 03:03:24 +0000
-Message-ID: <18105.patch.f57c4b5aac64@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python 3.5.1 -> 3.5.2
+Date: Tue, 30 Aug 2016 03:03:25 +0000
+Message-ID: <18105.patch.1cb6bf00b95b@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/f57c4b5aac648c88807328576e5ce1575a472e7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/1cb6bf00b95b2d0057e45f4ad67559a0f989807e
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2016-4953, CVE-2016-4954, CVE-2016-4955, CVE-2016-4956.
-
-(cherry picked from commit bdf4c0d21f12cadfc009c627b1664a4d98a3fe71)
+(cherry picked from commit 52bc8d203f846c0ac71af2080495a361ec84f1af)
 ---
- pkgs/tools/networking/ntp/default.nix | 4 ++--
+ pkgs/development/interpreters/python/3.5/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/ntp/default.nix b/pkgs/tools/networking/ntp/default.nix
-index 0e7c23fd3a6c..433a3349702d 100644
---- a/pkgs/tools/networking/ntp/default.nix
-+++ b/pkgs/tools/networking/ntp/default.nix
-@@ -3,11 +3,11 @@
- assert stdenv.isLinux -> libcap != null;
+diff --git a/pkgs/development/interpreters/python/3.5/default.nix b/pkgs/development/interpreters/python/3.5/default.nix
+index 0f4b6e744aca..e7add31f7f1a 100644
+--- a/pkgs/development/interpreters/python/3.5/default.nix
++++ b/pkgs/development/interpreters/python/3.5/default.nix
+@@ -23,7 +23,7 @@ with stdenv.lib;
+ let
+   majorVersion = "3.5";
+   pythonVersion = majorVersion;
+-  version = "${majorVersion}.1";
++  version = "${majorVersion}.2";
+   fullVersion = "${version}";
  
- stdenv.mkDerivation rec {
--  name = "ntp-4.2.8p6";
-+  name = "ntp-4.2.8p8";
+   buildInputs = filter (p: p != null) [
+@@ -39,7 +39,7 @@ stdenv.mkDerivation {
  
    src = fetchurl {
-     url = "http://www.eecis.udel.edu/~ntp/ntp_spool/ntp4/ntp-4.2/${name}.tar.gz";
--    sha256 = "0j509gd0snj8dq15rhfv2v4wisfaabya1gmgqslk1kisawf0wgaq";
-+    sha256 = "1vlpgd0dk2wkpmmf869sfxi8f46sfnmjgk51vl8n6vj5y2sx1cra";
+     url = "http://www.python.org/ftp/python/${version}/Python-${fullVersion}.tar.xz";
+-    sha256 = "1j95yx32ggqx8jf13h3c8qfp34ixpyg8ipqcdjmn143d6q67rmf6";
++    sha256 = "0h6a5fr7ram2s483lh0pnmc4ncijb8llnpfdxdcl5dxr01hza400";
    };
  
-   configureFlags = [
+   NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
