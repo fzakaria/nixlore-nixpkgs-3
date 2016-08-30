@@ -1,43 +1,69 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] nix-repl: 2015-09-07 -> 2016-02-28
-Date: Tue, 30 Aug 2016 03:03:27 +0000
-Message-ID: <18105.patch.984e559cddbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] ixgbevf: Init at 3.2.2
+Date: Tue, 30 Aug 2016 03:03:28 +0000
+Message-ID: <18105.patch.e501f1962087@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/984e559cddbcf19566faf91d7b555015f63882e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/e501f1962087d84b2fca2cf4bc232e5d1eaf7857
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5789f5875fc4f90058b67ae501fa0588c7e1e221)
-Signed-off-by: Domen Kožar <domen@dev.si>
----
- pkgs/tools/package-management/nix-repl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This driver is necessary for Enhanced Networking on most EC2 instance
+types.
 
-diff --git a/pkgs/tools/package-management/nix-repl/default.nix b/pkgs/tools/package-management/nix-repl/default.nix
-index e8670770c5f4..365c1a0f2dff 100644
---- a/pkgs/tools/package-management/nix-repl/default.nix
-+++ b/pkgs/tools/package-management/nix-repl/default.nix
-@@ -1,15 +1,15 @@
- { lib, stdenv, fetchFromGitHub, nix, readline, boehmgc }:
+(cherry picked from commit 04eb7492dccb3d314911666fea15a67602c1e422)
+---
+ pkgs/os-specific/linux/ixgbevf/default.nix | 26 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/ixgbevf/default.nix
+
+diff --git a/pkgs/os-specific/linux/ixgbevf/default.nix b/pkgs/os-specific/linux/ixgbevf/default.nix
+new file mode 100644
+index 000000000000..eb90c9fb1eb7
+--- /dev/null
++++ b/pkgs/os-specific/linux/ixgbevf/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchurl, kernel, kmod }:
++
++stdenv.mkDerivation rec {
++  name = "ixgbevf-${version}-${kernel.version}";
++  version = "3.2.2";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/e1000/ixgbevf-${version}.tar.gz";
++    sha256 = "1i6ry3vd77190sxb47xhbz3v30gighwax6prav4ggs3q80a389c8";
++  };
++
++  configurePhase = ''
++    cd src
++    makeFlagsArray+=(KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build INSTALL_MOD_PATH=$out MANDIR=/share/man)
++    substituteInPlace common.mk --replace /sbin/depmod ${kmod}/bin/depmod
++  '';
++
++  enableParallelBuilding = true;
++
++  meta = {
++    description = "Intel 82599 Virtual Function Driver";
++    homepage = https://sourceforge.net/projects/e1000/files/ixgbevf%20stable/;
++    license = stdenv.lib.licenses.gpl2;
++    priority = 20;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a3467af50709..706161dc141b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10594,6 +10594,8 @@ let
  
--let rev = "8a2f5f0607540ffe56b56d52db544373e1efb980"; in
-+let rev = "a1ea85e92b067a0a42354a28355c633eac7be65c"; in
+     e1000e = callPackage ../os-specific/linux/e1000e {};
  
- stdenv.mkDerivation {
--  name = "nix-repl-${lib.getVersion nix}-${lib.substring 0 7 rev}";
-+  name = "nix-repl-${lib.getVersion nix}-2016-02-28";
++    ixgbevf = callPackage ../os-specific/linux/ixgbevf {};
++
+     v4l2loopback = callPackage ../os-specific/linux/v4l2loopback { };
  
-   src = fetchFromGitHub {
-     owner = "edolstra";
-     repo = "nix-repl";
-     inherit rev;
--    sha256 = "0cjablz01i0g9smnavhf86imwx1f9mnh5flax75i615ml71gsr88";
-+    sha256 = "0rf9711day64lgg6g6yqc5709x4sgj137zpqyn019k764i7m2xs8";
-   };
- 
-   buildInputs = [ nix readline ];
+     frandom = callPackage ../os-specific/linux/frandom { };
