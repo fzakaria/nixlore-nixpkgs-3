@@ -1,15 +1,18 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Install of python3.5-jupyter-1.0.0 fails on mac
-Date: Tue, 30 Aug 2016 20:00:22 +0000
-Message-ID: <17902.c243560455@nixpkgs.nixlore.dev>
-In-Reply-To: <17902@nixpkgs.nixlore.dev>
-References: <17902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: 3.8.0 -> 3.9.0
+Date: Tue, 30 Aug 2016 20:13:04 +0000
+Message-ID: <18007.c243564810@nixpkgs.nixlore.dev>
+In-Reply-To: <18007@nixpkgs.nixlore.dev>
+References: <18007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17902#issuecomment-243560455
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18007#issuecomment-243564810
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin: I personally avoid upgrading my mac's OS as long as I can, as I always felt that upgrading made my machine more sluggish with every new release. Also rolling back is a pain. I guess in this light I will probably consider an upgrade, as I want to keep using (and contributing to) nix on darwin. I would love to help fixing problems with the stdenv, but as of now this is not within my skills or knowledge about the inner workings of nix or the OS itself. I might go down deeper into the rabbit hole, but this will probably take some time.
+To get LLDB building on 3.8 (and 3.8.1), I had to add a hardening workaround (see the first commit on #18130).  Since this was only needed after upstream changes not included in this branch were made,
+it might be good to double-check if they are needed here as well.
+
+I'm trying to build this now, will let you know how that goes :).
