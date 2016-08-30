@@ -1,33 +1,77 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] amazon-image.nix: Add the ixgbevf driver
-Date: Tue, 30 Aug 2016 03:03:29 +0000
-Message-ID: <18105.patch.0229827a1561@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] ena: Init at 20160629
+Date: Tue, 30 Aug 2016 03:03:30 +0000
+Message-ID: <18105.patch.025a255ea6bd@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/0229827a156164fb2e3a8b42798afdc0c4068fd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/025a255ea6bdf15f25ae7facad873e9306cff769
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3adb769776199ea5e4fe8760fca0e4dca3193fae)
----
- nixos/modules/virtualisation/amazon-image.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+This adds the Amazon Elastic Network Adapter kernel module required by
+EC2 x1.* instances.
 
-diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
-index 5d99bccb0e93..96bcba2d46e5 100644
---- a/nixos/modules/virtualisation/amazon-image.nix
-+++ b/nixos/modules/virtualisation/amazon-image.nix
-@@ -20,7 +20,8 @@ let cfg = config.ec2; in
-       autoResize = true;
-     };
+(cherry picked from commit 871067222562bbb8616eb4ce97d595425e688c00)
+---
+ pkgs/os-specific/linux/ena/default.nix | 34 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/ena/default.nix
+
+diff --git a/pkgs/os-specific/linux/ena/default.nix b/pkgs/os-specific/linux/ena/default.nix
+new file mode 100644
+index 000000000000..7a047e9f2338
+--- /dev/null
++++ b/pkgs/os-specific/linux/ena/default.nix
+@@ -0,0 +1,34 @@
++{ lib, stdenv, fetchFromGitHub, kernel, kmod }:
++
++stdenv.mkDerivation rec {
++  name = "ena-20160629-${kernel.version}";
++
++  src = fetchFromGitHub {
++    owner = "amzn";
++    repo = "amzn-drivers";
++    rev = "b594ac1ea9e0c70e8e95803a0cfd9f5f06ac097e";
++    sha256 = "03w6xgv3lfn28n38mj9cdi3px5zjyrbxnflpd3ggivkv6grf9fp7";
++  };
++
++  configurePhase =
++    ''
++      cd kernel/linux/ena
++      substituteInPlace Makefile --replace '/lib/modules/$(BUILD_KERNEL)' ${kernel.dev}/lib/modules/${kernel.modDirVersion}
++    '';
++
++  installPhase =
++    ''
++      strip -S ena.ko
++      dest=$out/lib/modules/${kernel.modDirVersion}/misc
++      mkdir -p $dest
++      cp ena.ko $dest/
++      xz $dest/ena.ko
++    '';
++
++  meta = {
++    description = "Amazon Elastic Network Adapter (ENA) driver for Linux";
++    homepage = https://github.com/amzn/amzn-drivers;
++    license = lib.licenses.gpl2;
++    maintainers = [ lib.maintainers.eelco ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 706161dc141b..291c3125cb35 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10596,6 +10596,8 @@ let
  
--    boot.initrd.kernelModules = [ "xen-blkfront" "xen-netfront" ];
-+    boot.extraModulePackages = [ config.boot.kernelPackages.ixgbevf ];
-+    boot.initrd.kernelModules = [ "xen-blkfront" "xen-netfront" "ixgbevf" ];
-     boot.kernelParams = mkIf cfg.hvm [ "console=ttyS0" ];
+     ixgbevf = callPackage ../os-specific/linux/ixgbevf {};
  
-     # Prevent the nouveau kernel module from being loaded, as it
++    ena = callPackage ../os-specific/linux/ena {};
++
+     v4l2loopback = callPackage ../os-specific/linux/v4l2loopback { };
+ 
+     frandom = callPackage ../os-specific/linux/frandom { };
