@@ -1,39 +1,37 @@
 From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] filezilla: 3.16.0 -> 3.16.1
-Date: Tue, 30 Aug 2016 03:03:36 +0000
-Message-ID: <18105.patch.473754295c3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] libfilezilla: 0.4.0.1 -> 0.5.0
+Date: Tue, 30 Aug 2016 03:03:37 +0000
+Message-ID: <18105.patch.98fa5068b38b@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/473754295c3c7b0227de875a6fe584d381f4cb6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/98fa5068b38bf97f6db3c91e754628ae890d5cd1
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit de8cc270c1e93c9fdb46e4e91a847aaa2ae3b17c)
+(cherry picked from commit 8d7e44745d98f77c505cf53b26e2b0920a0494fc)
 ---
- pkgs/applications/networking/ftp/filezilla/default.nix | 4 ++--
+ pkgs/development/libraries/libfilezilla/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/ftp/filezilla/default.nix b/pkgs/applications/networking/ftp/filezilla/default.nix
-index 57b93bfd6568..698f379c09cf 100644
---- a/pkgs/applications/networking/ftp/filezilla/default.nix
-+++ b/pkgs/applications/networking/ftp/filezilla/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, dbus, gnutls, wxGTK30, libidn, tinyxml, gettext
- , pkgconfig, xdg_utils, gtk2, sqlite, pugixml, libfilezilla }:
+diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
+index d8e1c29875c0..4381f9e6c734 100644
+--- a/pkgs/development/libraries/libfilezilla/default.nix
++++ b/pkgs/development/libraries/libfilezilla/default.nix
+@@ -2,11 +2,11 @@
  
--let version = "3.16.0"; in
-+let version = "3.16.1"; in
- stdenv.mkDerivation {
-   name = "filezilla-${version}";
+ stdenv.mkDerivation rec {
+   name = "libfilezilla-${version}";
+-  version = "0.4.0.1";
++  version = "0.5.0";
  
    src = fetchurl {
-     url = "mirror://sourceforge/project/filezilla/FileZilla_Client/${version}/FileZilla_${version}_src.tar.bz2";
--    sha256 = "0ilv4xhgav4srx6iqn0v0kv8rifgkysyx1hb9bnm45dc0skmbgbx";
-+    sha256 = "1a6xvpnsjpgdrxla0i2zag30hy825rfsl4ka9p0zj5za9j2ny11v";
+     url = "mirror://sourceforge/project/filezilla/libfilezilla/${version}/${name}.tar.bz2";
+-    sha256 = "1ldiyhjv4jg2jyj3d56mlgyj9lx0qkf1857wvsy51lp9aj96h0v0";
++    sha256 = "07f5hk5izqgqjadrwy608gi0w3scm3zvpsv63j7bgfqk67qilslc";
    };
  
-   configureFlags = [
+   meta = with stdenv.lib; {
