@@ -1,107 +1,46 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "obadz" <git@obadz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] linux: Add patch to fix CVE-2016-5829 (#16824)
-Date: Tue, 30 Aug 2016 03:03:47 +0000
-Message-ID: <18105.patch.10ba79450b85@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] ec2/create-amis.sh: specify the approriate size on snapshots
+Date: Tue, 30 Aug 2016 03:03:48 +0000
+Message-ID: <18105.patch.0452a469579b@nixpkgs.nixlore.dev>
 In-Reply-To: <18105@nixpkgs.nixlore.dev>
 References: <18105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/10ba79450b85a4cdb105b8ee18b62e75dc7f8ac7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18105/commits/0452a469579b6c36cda67114c2f8a9ab86e7ee3f
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed for all available 4.x series kernels.
+Should help with #15148
 
-From CVE-2016-5829:
-
-  Multiple heap-based buffer overflows in the hiddev_ioctl_usage function
-  in drivers/hid/usbhid/hiddev.c in the Linux kernel through 4.6.3 allow
-  local users to cause a denial of service or possibly have unspecified
-  other impact via a crafted (1) HIDIOCGUSAGES or (2) HIDIOCSUSAGES ioctl
-  call.
-(cherry picked from commit dde259dfb5a0787b28e260da7575079bbabad6c3)
+(cherry picked from commit 364a4373cf49663044ea073c5906301bca696574)
 ---
- pkgs/os-specific/linux/kernel/patches.nix | 10 +++++++++-
- pkgs/top-level/all-packages.nix           | 23 +++++++++++++++++++----
- 2 files changed, 28 insertions(+), 5 deletions(-)
+ nixos/maintainers/scripts/ec2/create-amis.sh | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index 40cc110095f4..a6b32fad0a28 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgs }:
-+{ stdenv, fetchurl, fetchpatch, pkgs }:
+diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
+index 1bf2a9c5830b..192f608e138f 100755
+--- a/nixos/maintainers/scripts/ec2/create-amis.sh
++++ b/nixos/maintainers/scripts/ec2/create-amis.sh
+@@ -102,6 +102,11 @@ for type in hvm pv; do
+                             mv $vhdFile.tmp $vhdFile
+                         fi
  
- let
- 
-@@ -177,4 +177,12 @@ rec {
-     { name = "qat_common_Makefile";
-       patch = ./qat_common_Makefile.patch;
-     };
++                        vhdFileLogicalBytes="$(qemu-img info "$vhdFile" | grep ^virtual\ size: | cut -f 2 -d \(  | cut -f 1 -d \ )"
++                        vhdFileLogicalGigaBytes=$(((vhdFileLogicalBytes-1)/1024/1024/1024+1)) # Round to the next GB
 +
-+  hiddev_CVE_2016_5829 =
-+    { name = "hiddev_CVE_2016_5829";
-+      patch = fetchpatch {
-+        url = "https://sources.debian.net/data/main/l/linux/4.6.3-1/debian/patches/bugfix/all/HID-hiddev-validate-num_values-for-HIDIOCGUSAGES-HID.patch";
-+        sha256 = "14rm1qr87p7a5prz8g5fwbpxzdp3ighj095x8rvhm8csm20wspyy";
-+      };
-+    };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 291c3125cb35..c5151f8cc5a7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10412,7 +10412,10 @@ let
-   };
++                        echo "Disk size is $vhdFileLogicalBytes bytes. Will be registered as $vhdFileLogicalGigaBytes GB."
++
+                         taskId=$(cat $stateDir/$region.$type.task-id 2> /dev/null || true)
+                         volId=$(cat $stateDir/$region.$type.vol-id 2> /dev/null || true)
+                         snapId=$(cat $stateDir/$region.$type.snap-id 2> /dev/null || true)
+@@ -165,7 +170,7 @@ for type in hvm pv; do
+                             rm -f $stateDir/$region.$type.vol-id
+                         fi
  
-   linux_4_1 = callPackage ../os-specific/linux/kernel/linux-4.1.nix {
--    kernelPatches = [ kernelPatches.bridge_stp_helper ]
-+    kernelPatches =
-+      [ kernelPatches.bridge_stp_helper
-+        kernelPatches.hiddev_CVE_2016_5829
-+      ]
-       ++ lib.optionals ((platform.kernelArch or null) == "mips")
-       [ kernelPatches.mips_fpureg_emu
-         kernelPatches.mips_fpu_sigill
-@@ -10421,7 +10424,11 @@ let
-   };
+-                        extraFlags="-b /dev/sda1=$snapId:20:true:gp2"
++                        extraFlags="-b /dev/sda1=$snapId:$vhdFileLogicalGigaBytes:true:gp2"
  
-   linux_4_4 = callPackage ../os-specific/linux/kernel/linux-4.4.nix {
--    kernelPatches = [ kernelPatches.bridge_stp_helper kernelPatches.qat_common_Makefile ]
-+    kernelPatches =
-+      [ kernelPatches.bridge_stp_helper
-+        kernelPatches.qat_common_Makefile
-+        kernelPatches.hiddev_CVE_2016_5829
-+      ]
-       ++ lib.optionals ((platform.kernelArch or null) == "mips")
-       [ kernelPatches.mips_fpureg_emu
-         kernelPatches.mips_fpu_sigill
-@@ -10430,7 +10437,11 @@ let
-   };
- 
-   linux_4_5 = callPackage ../os-specific/linux/kernel/linux-4.5.nix {
--    kernelPatches = [ kernelPatches.bridge_stp_helper kernelPatches.qat_common_Makefile ]
-+    kernelPatches =
-+      [ kernelPatches.bridge_stp_helper
-+        kernelPatches.qat_common_Makefile
-+        kernelPatches.hiddev_CVE_2016_5829
-+      ]
-       ++ lib.optionals ((platform.kernelArch or null) == "mips")
-       [ kernelPatches.mips_fpureg_emu
-         kernelPatches.mips_fpu_sigill
-@@ -10448,7 +10459,11 @@ let
-   };
- 
-   linux_4_6 = callPackage ../os-specific/linux/kernel/linux-4.6.nix {
--    kernelPatches = [ kernelPatches.bridge_stp_helper kernelPatches.qat_common_Makefile ]
-+    kernelPatches =
-+      [ kernelPatches.bridge_stp_helper
-+        kernelPatches.qat_common_Makefile
-+        kernelPatches.hiddev_CVE_2016_5829
-+      ]
-       ++ lib.optionals ((platform.kernelArch or null) == "mips")
-       [ kernelPatches.mips_fpureg_emu
-         kernelPatches.mips_fpu_sigill
+                         if [ $type = pv ]; then
+                             extraFlags+=" --root-device-name=/dev/sda1"
