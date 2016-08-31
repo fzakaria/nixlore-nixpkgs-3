@@ -1,15 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos: Disable audit by default
-Date: Wed, 31 Aug 2016 00:36:39 +0000
-Message-ID: <17916.c243624760@nixpkgs.nixlore.dev>
-In-Reply-To: <17916@nixpkgs.nixlore.dev>
-References: <17916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: 3.8.0 -> 3.9.0
+Date: Wed, 31 Aug 2016 05:36:42 +0000
+Message-ID: <18007.c243663340@nixpkgs.nixlore.dev>
+In-Reply-To: <18007@nixpkgs.nixlore.dev>
+References: <18007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17916#issuecomment-243624760
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18007#issuecomment-243663340
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unless someone objects, I plan to take this in today along with #18132 to avoid extra building (as both are systemd dependencies).
+Okay, rebased against master and applied @fpletz's fix.  Everything builds again!  Now LLVM only needs to get the release out of the door.
+
+@copumpkin Good point about the commit message.  I think we already had `llvm: 3.7.0 -> 3.8.0`, so I tried to be consistent.  Have you tried building it on Darwin?
