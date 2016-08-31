@@ -1,19 +1,36 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS switches to a terminal from X11 on switch
-Date: Wed, 31 Aug 2016 21:13:32 +0000
-Message-ID: <18158.c243903858@nixpkgs.nixlore.dev>
-In-Reply-To: <18158@nixpkgs.nixlore.dev>
-References: <18158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smplayer: wrap mplayer
+Date: Wed, 31 Aug 2016 22:07:11 +0000
+Message-ID: <18171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18158#issuecomment-243903858
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18171
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have kind of a related issue. When a `nixos-rebuild switch` upgrades systemd, pressing Alt and cursor keys left or right in X will switch to another tty and also propagate that key event to X.
+###### Motivation for this change
 
-This could possibly be related to https://github.com/systemd/systemd/issues/3842 as `systemctl daemon-reexec` is be called to upgrade systemd. The linked Debian bug report has more details on the tty issues that seem to match our symptoms: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=834367
+SMplayer calls mplayer internally, so it fails to play anything when mplayer is not available.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I'll apply the patch and test if that fixes the problem.
+---
+
+Smplayer calls mplayer internally, so it fails then mplayer is not
+present at runtime.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18171
+base-commit: c4e67a3dc9bf9d592a0c883d0fb124c34eb8378f
