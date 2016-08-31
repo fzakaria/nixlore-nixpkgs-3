@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: usermod does not modify ownership in /nix/var/nix/
-Date: Wed, 31 Aug 2016 00:22:23 +0000
-Message-ID: <18089.c243622543@nixpkgs.nixlore.dev>
-In-Reply-To: <18089@nixpkgs.nixlore.dev>
-References: <18089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: do strip, with proper fix
+Date: Wed, 31 Aug 2016 00:30:37 +0000
+Message-ID: <18132.c243623806@nixpkgs.nixlore.dev>
+In-Reply-To: <18132@nixpkgs.nixlore.dev>
+References: <18132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18089#issuecomment-243622543
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18132#issuecomment-243623806
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does `usermod` usually scan the file system to update ownership? It might make sense to adjust ownership in the nix profile init script, but I'm unsure whether it is reasonable to expect `usermod` to maintain consistent ownership in general.
+The proper fix would be https://github.com/NixOS/patchelf/pull/98. But that is too late for 16.09, so this is a nice solution for the time being.
+
+I will merge this along with #17916 tomorrow (since they rebuild roughly the same stuff).
