@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/=E2=80=A6/swap.nix:_remove_backslashes_fr?= =?utf-8?q?om_deviceName?=
-Date: Wed, 31 Aug 2016 13:41:42 +0000
-Message-ID: <18160.c243767407@nixpkgs.nixlore.dev>
-In-Reply-To: <18160@nixpkgs.nixlore.dev>
-References: <18160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newpkg: wspr 4.0
+Date: Wed, 31 Aug 2016 13:41:44 +0000
+Message-ID: <18077.c243767419@nixpkgs.nixlore.dev>
+In-Reply-To: <18077@nixpkgs.nixlore.dev>
+References: <18077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18160#issuecomment-243767407
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18077#issuecomment-243767419
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@obadz, thanks for your PR! By analyzing the annotation information on this pull request, we identified @abbradar, @edolstra and @shlevy to be potential reviewers
+Also, thanks for this package! If you don't find time, I'll try to find some to implement the suggested fixes.
+
+I'm DO1MUL btw :)
