@@ -1,15 +1,30 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbpfan: include buffer overflow patch
-Date: Wed, 31 Aug 2016 11:37:45 +0000
-Message-ID: <18154.c243738023@nixpkgs.nixlore.dev>
-In-Reply-To: <18154@nixpkgs.nixlore.dev>
-References: <18154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rethinkdb: 2.3.4 -> 2.3.5
+Date: Wed, 31 Aug 2016 11:37:57 +0000
+Message-ID: <18155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18154#issuecomment-243738023
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18155
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@womfoo, thanks for your PR! By analyzing the annotation information on this pull request, we identified @cstrahan to be a potential reviewer
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18155
+base-commit: 21282246208b7591d1431beef7fc6c8e7affef0d
