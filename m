@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-unit-options: startAt can be a list
-Date: Wed, 31 Aug 2016 22:43:19 +0000
-Message-ID: <18172.c243925101@nixpkgs.nixlore.dev>
-In-Reply-To: <18172@nixpkgs.nixlore.dev>
-References: <18172@nixpkgs.nixlore.dev>
+Subject: Re: nilfs-utils: nilfs_cleanerd not running due to 'error while loading shared libraries: libnilfs.so.0
+Date: Wed, 31 Aug 2016 22:51:24 +0000
+Message-ID: <18169.c243926709@nixpkgs.nixlore.dev>
+In-Reply-To: <18169@nixpkgs.nixlore.dev>
+References: <18169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18172#issuecomment-243925101
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18169#issuecomment-243926709
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch, thanks for your PR! By analyzing the annotation information on this pull request, we identified @edolstra, @bluescreen303 and @rickynils to be potential reviewers
+Should be fixed by https://github.com/NixOS/nixpkgs/commit/8fe93051f66b548e184455798388c77672a38608.
