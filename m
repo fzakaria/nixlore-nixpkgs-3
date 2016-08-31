@@ -1,15 +1,33 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/=E2=80=A6/swap.nix:_remove_backslashes_fr?= =?utf-8?q?om_deviceName?=
-Date: Wed, 31 Aug 2016 14:05:48 +0000
-Message-ID: <18160.c243774914@nixpkgs.nixlore.dev>
-In-Reply-To: <18160@nixpkgs.nixlore.dev>
-References: <18160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] groonga: 6.0.7 -> 6.0.8
+Date: Wed, 31 Aug 2016 14:05:50 +0000
+Message-ID: <18161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18160#issuecomment-243774914
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18161
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, that's not so -- it works for me. I use `/dev/sda`-style path FWIW.
+###### Motivation for this change
+
+Update Groonga to the latest version.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18161
+base-commit: a4879c44c90f9cbd4c2ffbad9f544ce028ff2c83
