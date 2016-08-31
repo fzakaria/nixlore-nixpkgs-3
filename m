@@ -1,19 +1,35 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs symbol lookup error
-Date: Wed, 31 Aug 2016 00:07:38 +0000
-Message-ID: <18134.c243620194@nixpkgs.nixlore.dev>
-In-Reply-To: <18134@nixpkgs.nixlore.dev>
-References: <18134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ccache: enable build on macOS
+Date: Wed, 31 Aug 2016 00:15:40 +0000
+Message-ID: <18135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18134#issuecomment-243620194
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18135
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`emacs` works fine if I run it with this command:
+###### Motivation for this change
 
-```
-~ > LD_LIBRARY_PATH=/nix/store/xyib064pvcm9qlrc8azjgfcppl3d2ic2-emacs-24.5/libexec/emacs/24.5/x86_64-unknown-linux-gnu/ emacs
-```
+To use ccache on OSX
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+ccache works on macOS with clang, it's only the tests that fail.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18135
+base-commit: d997f4581cb56c96461385d46b10d905cd1d5c38
