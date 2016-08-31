@@ -1,19 +1,19 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] buildbot9 and plugins
-Date: Wed, 31 Aug 2016 21:15:06 +0000
-Message-ID: <17699.c243904300@nixpkgs.nixlore.dev>
-In-Reply-To: <17699@nixpkgs.nixlore.dev>
-References: <17699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python plover fix
+Date: Wed, 31 Aug 2016 21:57:04 +0000
+Message-ID: <18045.c243915404@nixpkgs.nixlore.dev>
+In-Reply-To: <18045@nixpkgs.nixlore.dev>
+References: <18045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17699#issuecomment-243904300
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18045#issuecomment-243915404
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh how big are the issues left in the PR? It doesn't seem too far from good here, and we can improve it iteratively. I'd rather go with something that works and can be improved than putting off a potential future contributor by making it perfect before we take anything from them.
+Thank you for your detailed reply (pushed updated code), I seen on the Google groups of plover that the next version is close, so I think I'll just make this not an update but a fix.
 
-Edit: to put it differently, I've seen a ton of things get merged with way less scrutiny than this. As someone who actually wants BB to work, I'm a little biased in wanting to see this merged in its current less-than-perfect state, rather than waiting another major NixOS release just because it's not perfect.
+Mock is indeed a test dependency, so I see it should go into the buildInputs instead?
 
-Otherwise, can you prioritize your remaining complaints for what would block it going into 16.09 vs. what can be done later?
+Also, the xlib update got merged in with #18044, should I open a new PR with the PyPi source?
