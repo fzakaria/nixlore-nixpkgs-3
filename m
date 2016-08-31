@@ -1,29 +1,29 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] roboto-mono: init at 2016-01-11
-Date: Wed, 31 Aug 2016 10:58:53 +0000
-Message-ID: <18153.patch.bf30d0af9d75@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] roboto-slab: init at 2016-01-11
+Date: Wed, 31 Aug 2016 10:58:54 +0000
+Message-ID: <18153.patch.5127ecc05f91@nixpkgs.nixlore.dev>
 In-Reply-To: <18153@nixpkgs.nixlore.dev>
 References: <18153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18153/commits/bf30d0af9d758dd767758767ac25cba5b40a75de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18153/commits/5127ecc05f91e9b6f032ae0198fa26af93611551
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/roboto-mono/default.nix | 84 +++++++++++++++++++++++++
+ pkgs/data/fonts/roboto-slab/default.nix | 60 +++++++++++++++++++++++++
  pkgs/top-level/all-packages.nix         |  2 +
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/data/fonts/roboto-mono/default.nix
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/data/fonts/roboto-slab/default.nix
 
-diff --git a/pkgs/data/fonts/roboto-mono/default.nix b/pkgs/data/fonts/roboto-mono/default.nix
+diff --git a/pkgs/data/fonts/roboto-slab/default.nix b/pkgs/data/fonts/roboto-slab/default.nix
 new file mode 100644
-index 000000000000..451725a6d802
+index 000000000000..ade9fd2350e5
 --- /dev/null
-+++ b/pkgs/data/fonts/roboto-mono/default.nix
-@@ -0,0 +1,84 @@
++++ b/pkgs/data/fonts/roboto-slab/default.nix
+@@ -0,0 +1,60 @@
 +{ stdenv, fetchurl }:
 +
 +let
@@ -31,49 +31,25 @@ index 000000000000..451725a6d802
 +  commit = "883939708704a19a295e0652036369d22469e8dc";
 +in
 +stdenv.mkDerivation rec {
-+  name = "roboto-mono-${version}";
++  name = "roboto-slab-${version}";
 +  version = "2016-01-11";
 +
 +  srcs = [
 +    (fetchurl {
-+      url = "https://raw.githubusercontent.com/google/fonts/${commit}/apache/robotomono/RobotoMono-Regular.ttf";
-+      sha256 = "0r6g1xydy824xbbjilq6pvrv8611ga3q1702v5jj1ly5np6gpddz";
++      url = "https://raw.githubusercontent.com/google/fonts/${commit}/apache/robotoslab/RobotoSlab-Regular.ttf";
++      sha256 = "04180b5zk2nzll1rrgx8f1i1za66pk6pbrp0iww2xypjqra5zahk";
 +    })
 +    (fetchurl {
-+      url = "https://raw.githubusercontent.com/google/fonts/${commit}/apache/robotomono/RobotoMono-Bold.ttf";
-+      sha256 = "0x9qnrbd7hin873wjzrl6798bvakixd86qdw0z5b4sm56f7fjl32";
++      url = "https://raw.githubusercontent.com/google/fonts/${commit}/apache/robotoslab/RobotoSlab-Bold.ttf";
++      sha256 = "0ayl2hf5j33vixxfa7051hzjjxnx8zhag3rr0mmmnxpsn7md44ms";
 +    })
 +    (fetchurl {
-+      url = "https://raw.githubusercontent.com/google/fonts/${commit}/apache/robotomono/RobotoMono-Italic.ttf";
-+      sha256 = "17aia6hgpjvvrl79y0f67ncr5y1nhyxj0dzqwdg3dycsa4kij59q";
++      url = "https://raw.githubusercontent.com/google/fonts/${commit}/apache/robotoslab/RobotoSlab-Light.ttf";
++      sha256 = "09riqgj9ixqjdb3mkzbs799cgmnp3ja3d6izlqkhpkfm52sgafqm";
 +    })
 +    (fetchurl {
-+      url = "https://raw.githubusercontent.com/google/fonts/${commit}/apache/robotomono/RobotoMono-BoldItalic.ttf";
-+      sha256 = "05gqfnps6qzxgyxrrmkmw0by3j88lf88v67n8jgi2chhhm0sw40q";
-+    })
-+    (fetchurl {
-+      url = "https://raw.githubusercontent.com/google/fonts/${commit}/apache/robotomono/RobotoMono-Medium.ttf";
-+      sha256 = "0ww96qd0cyj3waxf7a98hyd4cp8snajjvjmbhr66zilql8ylfzk0";
-+    })
-+    (fetchurl {
-+      url = "https://raw.githubusercontent.com/google/fonts/${commit}/apache/robotomono/RobotoMono-MediumItalic.ttf";
-+      sha256 = "1n2cvvcpwm68lazfh3s3xhj4mrc01x84mi2ackwf8ahd95fk9p5y";
-+    })
-+    (fetchurl {
-+      url = "https://raw.githubusercontent.com/google/fonts/${commit}/apache/robotomono/RobotoMono-Light.ttf";
-+      sha256 = "0na2sxz3n1km1ryz002spfa65d91fm48x0qcda2ac0rly7dgaqjf";
-+    })
-+    (fetchurl {
-+      url = "https://raw.githubusercontent.com/google/fonts/${commit}/apache/robotomono/RobotoMono-LightItalic.ttf";
-+      sha256 = "171fr8wsbmvfllsbmb9pcdax2qfzhbqzyxfn5bcrz9kx5k9x6198";
-+    })
-+    (fetchurl {
-+      url = "https://raw.githubusercontent.com/google/fonts/${commit}/apache/robotomono/RobotoMono-Thin.ttf";
-+      sha256 = "0pv54afyprajb16ksm5vklc1q76iv72v427wgamqzrzyvxgn6ymj";
-+    })
-+    (fetchurl {
-+      url = "https://raw.githubusercontent.com/google/fonts/${commit}/apache/robotomono/RobotoMono-ThinItalic.ttf";
-+      sha256 = "1ziyysl09z24l735y940g92rqhn9v4npwqzajj9m1kn0xz21r1aw";
++      url = "https://raw.githubusercontent.com/google/fonts/${commit}/apache/robotoslab/RobotoSlab-Thin.ttf";
++      sha256 = "1hd0m7lxhr261a4s2nb572ari6v53w2yd8yjr9i534iqfl4jcbsf";
 +    })
 +  ];
 +
@@ -90,18 +66,18 @@ index 000000000000..451725a6d802
 +  '';
 +
 +  meta = {
-+    homepage = https://www.google.com/fonts/specimen/Roboto+Mono;
-+    description = "Google Roboto Mono fonts";
++    homepage = https://www.google.com/fonts/specimen/Roboto+Slab;
++    description = "Google Roboto Slab fonts";
 +    longDescription = ''
-+      Roboto Mono is a monospaced addition to the Roboto type family. Like
-+      the other members of the Roboto family, the fonts are optimized for
-+      readability on screens across a wide variety of devices and reading
-+      environments. While the monospaced version is related to its variable
-+      width cousin, it doesn't hesitate to change forms to better fit the
-+      constraints of a monospaced environment. For example, narrow glyphs
-+      like 'I', 'l' and 'i' have added serifs for more even texture while
-+      wider glyphs are adjusted for weight. Curved caps like 'C' and 'O'
-+      take on the straighter sides from Roboto Condensed.
++      Roboto has a dual nature. It has a mechanical skeleton and the forms
++      are largely geometric. At the same time, the font features friendly
++      and open curves. While some grotesks distort their letterforms to
++      force a rigid rhythm, Roboto doesn't compromise, allowing letters to
++      be settled into their natural width. This makes for a more natural
++      reading rhythm more commonly found in humanist and serif types.
++
++      This is the Roboto Slab family, which can be used alongside the normal
++      Roboto family and the Roboto Condensed family.
 +    '';
 +    license = stdenv.lib.licenses.asl20;
 +    maintainers = [ stdenv.lib.maintainers.romildo ];
@@ -109,14 +85,14 @@ index 000000000000..451725a6d802
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fb682895acbc..62ed51da8b3a 100644
+index 62ed51da8b3a..1f5a3e6af846 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12100,6 +12100,8 @@ in
+@@ -12102,6 +12102,8 @@ in
  
-   roboto = callPackage ../data/fonts/roboto { };
+   roboto-mono = callPackage ../data/fonts/roboto-mono { };
  
-+  roboto-mono = callPackage ../data/fonts/roboto-mono { };
++  roboto-slab = callPackage ../data/fonts/roboto-slab { };
 +
    hasklig = callPackage ../data/fonts/hasklig {};
  
