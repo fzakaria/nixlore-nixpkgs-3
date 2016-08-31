@@ -1,15 +1,29 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "adevress" <adevress@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setuid-wrapper activation: Approximate atomicity
-Date: Wed, 31 Aug 2016 10:01:54 +0000
-Message-ID: <18126.c243717890@nixpkgs.nixlore.dev>
-In-Reply-To: <18126@nixpkgs.nixlore.dev>
-References: <18126@nixpkgs.nixlore.dev>
+Subject: openmpi : libtool .la files are not stripped and cause dependency issue
+Date: Wed, 31 Aug 2016 10:02:43 +0000
+Message-ID: <18147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18126#issuecomment-243717890
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18147
+X-GitHub-Login: adevress
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, what behavior do we want here, when there's an old tmp hanging around? Just clear it unconditionally? Keep one backup if it exists?
+## Issue description
+
+openmpi nix package do not strip the *.la files coming from libtool.
+
+This generate dependency issues for other project using libtool and nix, due to libtool trying to link against the dependencies of openmpi itself ( e.g libibverbs ) when it should not.
+
+This issue has been encountered here #17937
+
+It is a general good practice to strip libtool *.la file in package.
+### Steps to reproduce
+## Technical details
+- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+- Nix version: (run `nix-env --version`)
+- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18147
