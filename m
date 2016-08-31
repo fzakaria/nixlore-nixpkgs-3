@@ -1,35 +1,33 @@
-From: "mikael-andersson" <mikael-andersson@users.noreply.github.com>
+From: "phile314" <phile314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nilfs-utils: nilfs_cleanerd not running due to 'error while loading shared libraries: libnilfs.so.0
-Date: Wed, 31 Aug 2016 19:25:24 +0000
-Message-ID: <18169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Sphinx: 1.3.6 -> 1.4.6
+Date: Wed, 31 Aug 2016 20:38:29 +0000
+Message-ID: <18170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18169
-X-GitHub-Login: mikael-andersson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18170
+X-GitHub-Login: phile314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-It seems my NILFS is not garbage collected. The other day I was not able to boot up my NixOS due to a full disk.
-
-[root@nixos:/home/mikael]# nilfs_cleanerd /dev/mapper/cryptroot
-nilfs_cleanerd: error while loading shared libraries: libnilfs.so.0:
-cannot open shared object file: No such file or directory
-
-If I set LD_LIBRARY_PATH, I am however able to start nilfs_cleanerd as
-root.
-### Steps to reproduce
-1. Install nilfs-utils
-2. Verify that nilfs_cleanerd is not running by ps aux | grep nilfs
-## Technical details
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-  16.03.1171.9cb194c (Emu)
-- Nix version: (run `nix-env --version`)
-  nix-env (Nix) 1.11.2
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-  "16.03.1171.9cb194c"
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux / Fedora
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+  
+    I tried to run nox-review, but I don't have enough free disk space....
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/18169
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18170
+base-commit: 33229f0d876bfce08ae5b0a34dd014b7e406077e
