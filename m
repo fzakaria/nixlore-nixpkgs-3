@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texLive: xelatex should depend on lmodern fonts
-Date: Tue, 16 Aug 2016 22:36:01 +0000
-Message-ID: <4324.c240260972@nixpkgs.nixlore.dev>
-In-Reply-To: <4324@nixpkgs.nixlore.dev>
-References: <4324@nixpkgs.nixlore.dev>
+Subject: Re: Get rid of builderDefsPackage
+Date: Wed, 31 Aug 2016 08:54:21 +0000
+Message-ID: <4210.c243701080@nixpkgs.nixlore.dev>
+In-Reply-To: <4210@nixpkgs.nixlore.dev>
+References: <4210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4324#issuecomment-240260972
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4210#issuecomment-243701080
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can add several dependencies which we've more or less determined (`polyglossia` -> `euenc`, `euenc` -> `xunicode`) and close this later.
+I'm working to get this done.
