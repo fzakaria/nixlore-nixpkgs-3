@@ -1,110 +1,203 @@
 From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/59] panamax test: move to module
-Date: Wed, 31 Aug 2016 05:14:25 +0000
-Message-ID: <18142.patch.68440fb3c558@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/59] ferm test: move to module
+Date: Wed, 31 Aug 2016 05:14:26 +0000
+Message-ID: <18142.patch.6a47c39afd81@nixpkgs.nixlore.dev>
 In-Reply-To: <18142@nixpkgs.nixlore.dev>
 References: <18142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18142/commits/68440fb3c558565a229e6ce7706bbea9052afe1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18142/commits/6a47c39afd81678e678a7449c4b6a13ed0464595
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/cluster/panamax.nix    |  4 ++++
- .../services/cluster/tests/panamax.nix        | 21 +++++++++++++++++++
- nixos/release.nix                             |  2 +-
- nixos/tests/panamax.nix                       | 21 -------------------
- 4 files changed, 26 insertions(+), 22 deletions(-)
- create mode 100644 nixos/modules/services/cluster/tests/panamax.nix
- delete mode 100644 nixos/tests/panamax.nix
+ nixos/modules/services/networking/ferm.nix    |  4 ++
+ .../services/networking/tests/ferm.nix        | 71 ++++++++++++++++++
+ nixos/release.nix                             |  1 -
+ nixos/tests/ferm.nix                          | 72 -------------------
+ 4 files changed, 75 insertions(+), 73 deletions(-)
+ create mode 100644 nixos/modules/services/networking/tests/ferm.nix
+ delete mode 100644 nixos/tests/ferm.nix
 
-diff --git a/nixos/modules/services/cluster/panamax.nix b/nixos/modules/services/cluster/panamax.nix
-index b47ff744fc27..360c2283f3a5 100644
---- a/nixos/modules/services/cluster/panamax.nix
-+++ b/nixos/modules/services/cluster/panamax.nix
-@@ -153,4 +153,8 @@ in {
-     environment.systemPackages = [ panamax_api panamax_ui ];
-     users.extraGroups.panamax.gid = config.ids.gids.panamax;
+diff --git a/nixos/modules/services/networking/ferm.nix b/nixos/modules/services/networking/ferm.nix
+index 6271e82541f4..f2f716b0285e 100644
+--- a/nixos/modules/services/networking/ferm.nix
++++ b/nixos/modules/services/networking/ferm.nix
+@@ -60,4 +60,8 @@ in {
+       };
+     };
    };
 +
 +  meta.tests = {
-+    panamax = ./tests/panamax.nix;
++    ferm = ./tests/ferm.nix;
 +  };
  }
-diff --git a/nixos/modules/services/cluster/tests/panamax.nix b/nixos/modules/services/cluster/tests/panamax.nix
+diff --git a/nixos/modules/services/networking/tests/ferm.nix b/nixos/modules/services/networking/tests/ferm.nix
 new file mode 100644
-index 000000000000..5783970a0d5d
+index 000000000000..118c1143ce97
 --- /dev/null
-+++ b/nixos/modules/services/cluster/tests/panamax.nix
-@@ -0,0 +1,21 @@
++++ b/nixos/modules/services/networking/tests/ferm.nix
+@@ -0,0 +1,71 @@
 +{ pkgs, ...} : {
-+  name = "panamax";
++  name = "ferm";
 +  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ offline ];
++    maintainers = [ mic92 ];
 +  };
 +
-+  machine = { config, pkgs, ... }: {
-+    services.panamax.enable = true;
-+  };
++  nodes =
++    { client =
++        { config, pkgs, ... }:
++        with pkgs.lib;
++        {
++          networking = {
++            interfaces.eth1.ip6 = mkOverride 0 [ { address = "fd00::2"; prefixLength = 64; } ];
++            interfaces.eth1.ip4 = mkOverride 0 [ { address = "192.168.1.2"; prefixLength = 24; } ];
++          };
++      };
++      server =
++        { config, pkgs, ... }:
++        with pkgs.lib;
++        {
++          networking = {
++            interfaces.eth1.ip6 = mkOverride 0 [ { address = "fd00::1"; prefixLength = 64; } ];
++            interfaces.eth1.ip4 = mkOverride 0 [ { address = "192.168.1.1"; prefixLength = 24; } ];
++          };
++
++          services = {
++            ferm.enable = true;
++            ferm.config = ''
++              domain (ip ip6) table filter chain INPUT {
++                interface lo ACCEPT;
++                proto tcp dport 8080 REJECT reject-with tcp-reset;
++              }
++            '';
++            nginx.enable = true;
++            nginx.httpConfig = ''
++              server {
++                listen 80;
++                listen [::]:80;
++                listen 8080;
++                listen [::]:8080;
++
++                location /status { stub_status on; }
++              }
++            '';
++          };
++        };
++    };
 +
 +  testScript =
 +    ''
 +      startAll;
-+      $machine->waitForUnit("panamax-api.service");
-+      $machine->waitForUnit("panamax-ui.service");
-+      $machine->waitForOpenPort(3000);
-+      $machine->waitForOpenPort(8888);
-+      $machine->succeed("curl --fail http://localhost:8888/ > /dev/null");
-+      $machine->shutdown;
++
++      $client->waitForUnit("network.target");
++      $server->waitForUnit("ferm.service");
++      $server->waitForUnit("nginx.service");
++      $server->waitUntilSucceeds("ss -ntl | grep -q 80");
++
++      subtest "port 80 is allowed", sub {
++          $client->succeed("curl --fail -g http://192.168.1.1:80/status");
++          $client->succeed("curl --fail -g http://[fd00::1]:80/status");
++      };
++
++      subtest "port 8080 is not allowed", sub {
++          $server->succeed("curl --fail -g http://192.168.1.1:8080/status");
++          $server->succeed("curl --fail -g http://[fd00::1]:8080/status");
++
++          $client->fail("curl --fail -g http://192.168.1.1:8080/status");
++          $client->fail("curl --fail -g http://[fd00::1]:8080/status");
++      };
 +    '';
 +}
 diff --git a/nixos/release.nix b/nixos/release.nix
-index 3b0a6d885b93..6a9a16a7e4c1 100644
+index 6a9a16a7e4c1..d7f7ce79d55d 100644
 --- a/nixos/release.nix
 +++ b/nixos/release.nix
-@@ -287,7 +287,6 @@ in rec {
-   tests.nfs3 = callTest tests/nfs.nix { version = 3; };
-   tests.nfs4 = callTest tests/nfs.nix { version = 4; };
-   tests.nsd = callTest tests/nsd.nix {};
--  #tests.panamax = hydraJob (import tests/panamax.nix { system = "x86_64-linux"; });
-   tests.printing = callTest tests/printing.nix {};
-   tests.proxy = callTest tests/proxy.nix {};
-   tests.quagga = callTest tests/quagga.nix {};
-@@ -302,6 +301,7 @@ in rec {
-     docker = { systems = [ "x86_64-linux" ]; };
-     etcd = { systems = [ "x86_64-linux" ]; };
-     fleet = { systems = [ "x86_64-linux" ]; };
-+    panamax = { systems = [ "x86_64-linux" ]; };
-   };
- 
-   /* Build a bunch of typical closures so that Hydra can keep track of
-diff --git a/nixos/tests/panamax.nix b/nixos/tests/panamax.nix
+@@ -262,7 +262,6 @@ in rec {
+   tests.ecryptfs = callTest tests/ecryptfs.nix {};
+   tests.ec2-nixops = hydraJob (import tests/ec2.nix { system = "x86_64-linux"; }).boot-ec2-nixops;
+   tests.ec2-config = hydraJob (import tests/ec2.nix { system = "x86_64-linux"; }).boot-ec2-config;
+-  tests.ferm = callTest tests/ferm.nix {};
+   tests.firefox = callTest tests/firefox.nix {};
+   tests.firewall = callTest tests/firewall.nix {};
+   #tests.gitlab = callTest tests/gitlab.nix {};
+diff --git a/nixos/tests/ferm.nix b/nixos/tests/ferm.nix
 deleted file mode 100644
-index 088aa79f8c61..000000000000
---- a/nixos/tests/panamax.nix
+index 8f2a8c01eebc..000000000000
+--- a/nixos/tests/ferm.nix
 +++ /dev/null
-@@ -1,21 +0,0 @@
+@@ -1,72 +0,0 @@
+-
 -import ./make-test.nix ({ pkgs, ...} : {
--  name = "panamax";
+-  name = "ferm";
 -  meta = with pkgs.stdenv.lib.maintainers; {
--    maintainers = [ offline ];
+-    maintainers = [ mic92 ];
 -  };
 -
--  machine = { config, pkgs, ... }: {
--    services.panamax.enable = true;
--  };
+-  nodes =
+-    { client =
+-        { config, pkgs, ... }:
+-        with pkgs.lib;
+-        {
+-          networking = {
+-            interfaces.eth1.ip6 = mkOverride 0 [ { address = "fd00::2"; prefixLength = 64; } ];
+-            interfaces.eth1.ip4 = mkOverride 0 [ { address = "192.168.1.2"; prefixLength = 24; } ];
+-          };
+-      };
+-      server =
+-        { config, pkgs, ... }:
+-        with pkgs.lib;
+-        {
+-          networking = {
+-            interfaces.eth1.ip6 = mkOverride 0 [ { address = "fd00::1"; prefixLength = 64; } ];
+-            interfaces.eth1.ip4 = mkOverride 0 [ { address = "192.168.1.1"; prefixLength = 24; } ];
+-          };
+-
+-          services = {
+-            ferm.enable = true;
+-            ferm.config = ''
+-              domain (ip ip6) table filter chain INPUT {
+-                interface lo ACCEPT;
+-                proto tcp dport 8080 REJECT reject-with tcp-reset;
+-              }
+-            '';
+-            nginx.enable = true;
+-            nginx.httpConfig = ''
+-              server {
+-                listen 80;
+-                listen [::]:80;
+-                listen 8080;
+-                listen [::]:8080;
+-
+-                location /status { stub_status on; }
+-              }
+-            '';
+-          };
+-        };
+-    };
 -
 -  testScript =
 -    ''
 -      startAll;
--      $machine->waitForUnit("panamax-api.service");
--      $machine->waitForUnit("panamax-ui.service");
--      $machine->waitForOpenPort(3000);
--      $machine->waitForOpenPort(8888);
--      $machine->succeed("curl --fail http://localhost:8888/ > /dev/null");
--      $machine->shutdown;
+-
+-      $client->waitForUnit("network.target");
+-      $server->waitForUnit("ferm.service");
+-      $server->waitForUnit("nginx.service");
+-      $server->waitUntilSucceeds("ss -ntl | grep -q 80");
+-
+-      subtest "port 80 is allowed", sub {
+-          $client->succeed("curl --fail -g http://192.168.1.1:80/status");
+-          $client->succeed("curl --fail -g http://[fd00::1]:80/status");
+-      };
+-
+-      subtest "port 8080 is not allowed", sub {
+-          $server->succeed("curl --fail -g http://192.168.1.1:8080/status");
+-          $server->succeed("curl --fail -g http://[fd00::1]:8080/status");
+-
+-          $client->fail("curl --fail -g http://192.168.1.1:8080/status");
+-          $client->fail("curl --fail -g http://[fd00::1]:8080/status");
+-      };
 -    '';
 -})
