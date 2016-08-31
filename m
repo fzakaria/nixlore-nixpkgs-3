@@ -1,19 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "moyamo" <moyamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packages potentially breaking version parsing
-Date: Wed, 31 Aug 2016 16:32:28 +0000
-Message-ID: <18162.c243822146@nixpkgs.nixlore.dev>
-In-Reply-To: <18162@nixpkgs.nixlore.dev>
-References: <18162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geogebra: 5.0.265.0 -> 5.0.271.0
+Date: Wed, 31 Aug 2016 16:35:26 +0000
+Message-ID: <18164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18162#issuecomment-243822146
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18164
+X-GitHub-Login: moyamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should this not be amended to call them rules rather than guidelines?
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The community on the whole seems to dislike hard rules. My view is that you need a good-enough reason to diverge from the "guidelines".
+---
 
-Note that not too long ago those guidelines were saying that you should put the `"git"` in there...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18164
+base-commit: 087f4b37e2e2d5c6cf5b4e5f5551c919c34b8a5b
