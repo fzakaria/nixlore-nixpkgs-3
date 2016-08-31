@@ -1,17 +1,32 @@
-From: "joepie91" <joepie91@users.noreply.github.com>
+From: "f--t" <f--t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packages potentially breaking version parsing
-Date: Wed, 31 Aug 2016 23:10:40 +0000
-Message-ID: <18162.c243930130@nixpkgs.nixlore.dev>
-In-Reply-To: <18162@nixpkgs.nixlore.dev>
-References: <18162@nixpkgs.nixlore.dev>
+Subject: services.xserver.xkbOptions doesn't take effect
+Date: Wed, 31 Aug 2016 23:19:48 +0000
+Message-ID: <18173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18162#issuecomment-243930130
-X-GitHub-Login: joepie91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18173
+X-GitHub-Login: f--t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ericsagnes That seems like the most reasonable solution to me. We'd still have to work out a migration path for the existing packages, though - the version and/or package name 'jump' would still be there.
+## Issue description
 
-As a side-note, I'm currently writing a version parser for a Nix-related project that also correctly understands 'non-compliant' versions, and there are quite a few weird edge cases. I think that for these kind of purposes, specifying a `meta.version` would also help a lot.
+`services.xserver.xkbOptions` don't take effect in KDE5, Xmonad, and Gnome3. Requires running
+```
+$ setxkbmap
+```
+manually after login would however fix the issue.
+### Steps to reproduce
+
+None
+## Technical details
+- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+  16.09pre90254.6b20d5b (Flounder)
+- Nix version: (run `nix-env --version`)
+  nix-env (Nix) 1.11.3
+- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+  16.09pre90254.6b20d5b
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18173
