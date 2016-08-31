@@ -1,15 +1,19 @@
-From: "SN4T14" <SN4T14@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packages potentially breaking version parsing
-Date: Wed, 31 Aug 2016 17:57:24 +0000
-Message-ID: <18162.c243847149@nixpkgs.nixlore.dev>
-In-Reply-To: <18162@nixpkgs.nixlore.dev>
-References: <18162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: change default superuser
+Date: Wed, 31 Aug 2016 17:59:03 +0000
+Message-ID: <18144.c243847703@nixpkgs.nixlore.dev>
+In-Reply-To: <18144@nixpkgs.nixlore.dev>
+References: <18144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18162#issuecomment-243847149
-X-GitHub-Login: SN4T14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18144#issuecomment-243847703
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, it'll be fine until a package switches to a non-git version, and now suddenly the package is parsed as "velox" instead of "velox-git".
+Sorry, but what I intended was something like:
+```
+  initdb -U ${if versionOlder config.system.stateVersion "16.09" then "postgres" else "root"}
+```
+Otherwise, you still have a situation where a system with `stateVersion < 16.09` may or may not have a root user, depending on the previous configurations.
