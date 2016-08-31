@@ -1,15 +1,20 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_[WIP]_Replace_npm2nix_generated_package_set_by_?= =?utf-8?q?a_node2nix_generated_package=E2=80=A6?=
-Date: Wed, 31 Aug 2016 19:15:18 +0000
-Message-ID: <18151.c243870234@nixpkgs.nixlore.dev>
-In-Reply-To: <18151@nixpkgs.nixlore.dev>
-References: <18151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] baekmuk-ttf: fix hash
+Date: Wed, 31 Aug 2016 19:24:03 +0000
+Message-ID: <18166.c243872640@nixpkgs.nixlore.dev>
+In-Reply-To: <18166@nixpkgs.nixlore.dev>
+References: <18166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18151#issuecomment-243870234
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18166#issuecomment-243872640
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@svanderburg Continuing previous discussion, my concern is for things like #17213 which are _not_ development projects, but applications which it is desirable to have available in nixpkgs, as users may not be developers at all. This goes double for services, where packages need to be referenced from a NixOS module. As it stands, it looks like even with the new infrastructure that PR will continue to languish because nobody wants to grow nixpkgs that much just for one package...
+Note that
+
+> nix-hash --type sha256 --to-base32 08ab7dffb55d5887cc942ce370f5e33b756a55fbb4eaf0b90f244070e8d51882
+> 10hqspl70h141ywz1smlzdanlx9vwgsp1qrcjk68fn2xnpzpvaq8
+
+Looks like this PR only changes the base (which is okay, I suppose, base32 is more pleasing to the eye).
