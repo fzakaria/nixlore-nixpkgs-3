@@ -1,31 +1,35 @@
-From: "Mango Chutney" <team@mangochutney.com.au>
+From: "reltuk" <reltuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Don't break grow-partition
-Date: Wed, 31 Aug 2016 03:09:14 +0000
-Message-ID: <18139.patch.40d2fa2a1b1b@nixpkgs.nixlore.dev>
-In-Reply-To: <18139@nixpkgs.nixlore.dev>
-References: <18139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openjdk: Keep {include,man} in $out/lib/opendjk.
+Date: Wed, 31 Aug 2016 03:14:16 +0000
+Message-ID: <18140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18139/commits/40d2fa2a1b1b6bc0210c58f96533611363490536
-X-GitHub-Login: eqyiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18140
+X-GitHub-Login: reltuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/grow-partition.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/virtualisation/grow-partition.nix b/nixos/modules/virtualisation/grow-partition.nix
-index 345479051664..abc2e766959e 100644
---- a/nixos/modules/virtualisation/grow-partition.nix
-+++ b/nixos/modules/virtualisation/grow-partition.nix
-@@ -4,6 +4,8 @@
- 
- { config, lib, pkgs, ... }:
- 
-+with lib;
-+
- {
- 
-   options = {
+Some JDK consumers expect the `include` directory, in particular, to be in `JAVA_HOME`. [bazel](https://github.com/bazelbuild/bazel) is one such example. It seems to do no harm to stick with the standard here, and just symlink the `{include,man}` directories into their current top-level locations as well.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+This is a standard layout that some JDK consumers expect.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18140
+base-commit: 5f6d842ab13290b4c2b8a1fb1bf433b32409d161
