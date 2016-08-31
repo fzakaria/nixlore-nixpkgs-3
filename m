@@ -1,53 +1,56 @@
 From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/59] sddm test: move to module
-Date: Wed, 31 Aug 2016 05:14:15 +0000
-Message-ID: <18142.patch.0ecc0f96fb85@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/59] kde5 test: move to module
+Date: Wed, 31 Aug 2016 05:14:16 +0000
+Message-ID: <18142.patch.67f5b2a6ad57@nixpkgs.nixlore.dev>
 In-Reply-To: <18142@nixpkgs.nixlore.dev>
 References: <18142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18142/commits/0ecc0f96fb853238b86bd7b77d6afc71ecaef16c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18142/commits/67f5b2a6ad5780c76321b324f496bb26777390e7
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/x11/display-managers/sddm.nix    |  4 +++
- .../x11/display-managers/tests/sddm.nix       | 30 +++++++++++++++++++
+ .../services/x11/desktop-managers/kde5.nix    |  4 ++
+ .../x11/desktop-managers/tests/kde5.nix       | 51 +++++++++++++++++++
  nixos/release.nix                             |  1 -
- nixos/tests/sddm.nix                          | 30 -------------------
- 4 files changed, 34 insertions(+), 31 deletions(-)
- create mode 100644 nixos/modules/services/x11/display-managers/tests/sddm.nix
- delete mode 100644 nixos/tests/sddm.nix
+ nixos/tests/kde5.nix                          | 51 -------------------
+ 4 files changed, 55 insertions(+), 52 deletions(-)
+ create mode 100644 nixos/modules/services/x11/desktop-managers/tests/kde5.nix
+ delete mode 100644 nixos/tests/kde5.nix
 
-diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
-index c79893e77aa6..6d1dbce4a89f 100644
---- a/nixos/modules/services/x11/display-managers/sddm.nix
-+++ b/nixos/modules/services/x11/display-managers/sddm.nix
-@@ -255,4 +255,8 @@ in
-     users.extraGroups.sddm.gid = config.ids.gids.sddm;
+diff --git a/nixos/modules/services/x11/desktop-managers/kde5.nix b/nixos/modules/services/x11/desktop-managers/kde5.nix
+index bc010d1ce1cf..fc5c214d3c5e 100644
+--- a/nixos/modules/services/x11/desktop-managers/kde5.nix
++++ b/nixos/modules/services/x11/desktop-managers/kde5.nix
+@@ -225,4 +225,8 @@ in
  
    };
-+
+ 
 +  meta.tests = {
-+    sddm = ./tests/sddm.nix;
++    kde5 = ./tests/kde5.nix;
 +  };
++
  }
-diff --git a/nixos/modules/services/x11/display-managers/tests/sddm.nix b/nixos/modules/services/x11/display-managers/tests/sddm.nix
+diff --git a/nixos/modules/services/x11/desktop-managers/tests/kde5.nix b/nixos/modules/services/x11/desktop-managers/tests/kde5.nix
 new file mode 100644
-index 000000000000..4535dce778fa
+index 000000000000..30a0d09d18bb
 --- /dev/null
-+++ b/nixos/modules/services/x11/display-managers/tests/sddm.nix
-@@ -0,0 +1,30 @@
-+{ pkgs, ...} : {
-+  name = "sddm";
++++ b/nixos/modules/services/x11/desktop-managers/tests/kde5.nix
+@@ -0,0 +1,51 @@
++import ./make-test.nix ({ pkgs, ...} :
++
++{
++  name = "kde5";
 +  meta = with pkgs.stdenv.lib.maintainers; {
 +    maintainers = [ ttuegel ];
 +  };
 +
 +  machine = { lib, ... }: {
-+    imports = [ <nixpkgs/nixos/tests/common/user-account.nix> ];
++    imports = [ ./common/user-account.nix ];
++    virtualisation.memorySize = 1024;
 +    services.xserver.enable = true;
 +    services.xserver.displayManager.sddm = {
 +      enable = true;
@@ -56,46 +59,67 @@ index 000000000000..4535dce778fa
 +        user = "alice";
 +      };
 +    };
-+    services.xserver.windowManager.default = "icewm";
-+    services.xserver.windowManager.icewm.enable = true;
-+    services.xserver.desktopManager.default = "none";
++    services.xserver.desktopManager.kde5.enable = true;
 +  };
 +
 +  enableOCR = true;
 +
-+  testScript = { nodes, ... }: ''
++  testScript = { nodes, ... }:
++  let xdo = "${pkgs.xdotool}/bin/xdotool"; in
++   ''
 +    startAll;
++
 +    $machine->waitForFile("/home/alice/.Xauthority");
 +    $machine->succeed("xauth merge ~alice/.Xauthority");
-+    $machine->waitForWindow("^IceWM ");
++
++    $machine->waitUntilSucceeds("pgrep plasmashell");
++    $machine->waitForWindow("^Desktop ");
++
++    # Check that logging in has given the user ownership of devices.
++    $machine->succeed("getfacl /dev/snd/timer | grep -q alice");
++
++    $machine->execute("su - alice -c 'DISPLAY=:0.0 dolphin &'");
++    $machine->waitForWindow(" Dolphin");
++
++    $machine->execute("su - alice -c 'DISPLAY=:0.0 konsole &'");
++    $machine->waitForWindow("Konsole");
++
++    $machine->execute("su - alice -c 'DISPLAY=:0.0 systemsettings5 &'");
++    $machine->waitForWindow("Settings");
++
++    $machine->execute("${xdo} key Alt+F1 sleep 10");
++    $machine->screenshot("screen");
 +  '';
-+}
++})
 diff --git a/nixos/release.nix b/nixos/release.nix
-index be457214084b..6601065c3061 100644
+index 6601065c3061..87f2468a7a5c 100644
 --- a/nixos/release.nix
 +++ b/nixos/release.nix
-@@ -298,7 +298,6 @@ in rec {
-   tests.quake3 = callTest tests/quake3.nix {};
-   tests.runInMachine = callTest tests/run-in-machine.nix {};
-   tests.samba = callTest tests/samba.nix {};
--  tests.sddm = callTest tests/sddm.nix {};
-   tests.simple = callTest tests/simple.nix {};
-   tests.smokeping = callTest tests/smokeping.nix {};
-   tests.taskserver = callTest tests/taskserver.nix {};
-diff --git a/nixos/tests/sddm.nix b/nixos/tests/sddm.nix
+@@ -272,7 +272,6 @@ in rec {
+   tests.hibernate = callTest tests/hibernate.nix {};
+   tests.installer = callSubTests tests/installer.nix {};
+   tests.ipv6 = callTest tests/ipv6.nix {};
+-  tests.kde5 = callTest tests/kde5.nix {};
+   tests.keymap = callSubTests tests/keymap.nix {};
+   tests.initrdNetwork = callTest tests/initrd-network.nix {};
+   tests.latestKernel.login = callTest tests/login.nix { latestKernel = true; };
+diff --git a/nixos/tests/kde5.nix b/nixos/tests/kde5.nix
 deleted file mode 100644
-index 22a9e1bd2c7c..000000000000
---- a/nixos/tests/sddm.nix
+index 30a0d09d18bb..000000000000
+--- a/nixos/tests/kde5.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
--import ./make-test.nix ({ pkgs, ...} : {
--  name = "sddm";
+@@ -1,51 +0,0 @@
+-import ./make-test.nix ({ pkgs, ...} :
+-
+-{
+-  name = "kde5";
 -  meta = with pkgs.stdenv.lib.maintainers; {
 -    maintainers = [ ttuegel ];
 -  };
 -
 -  machine = { lib, ... }: {
 -    imports = [ ./common/user-account.nix ];
+-    virtualisation.memorySize = 1024;
 -    services.xserver.enable = true;
 -    services.xserver.displayManager.sddm = {
 -      enable = true;
@@ -104,17 +128,35 @@ index 22a9e1bd2c7c..000000000000
 -        user = "alice";
 -      };
 -    };
--    services.xserver.windowManager.default = "icewm";
--    services.xserver.windowManager.icewm.enable = true;
--    services.xserver.desktopManager.default = "none";
+-    services.xserver.desktopManager.kde5.enable = true;
 -  };
 -
 -  enableOCR = true;
 -
--  testScript = { nodes, ... }: ''
+-  testScript = { nodes, ... }:
+-  let xdo = "${pkgs.xdotool}/bin/xdotool"; in
+-   ''
 -    startAll;
+-
 -    $machine->waitForFile("/home/alice/.Xauthority");
 -    $machine->succeed("xauth merge ~alice/.Xauthority");
--    $machine->waitForWindow("^IceWM ");
+-
+-    $machine->waitUntilSucceeds("pgrep plasmashell");
+-    $machine->waitForWindow("^Desktop ");
+-
+-    # Check that logging in has given the user ownership of devices.
+-    $machine->succeed("getfacl /dev/snd/timer | grep -q alice");
+-
+-    $machine->execute("su - alice -c 'DISPLAY=:0.0 dolphin &'");
+-    $machine->waitForWindow(" Dolphin");
+-
+-    $machine->execute("su - alice -c 'DISPLAY=:0.0 konsole &'");
+-    $machine->waitForWindow("Konsole");
+-
+-    $machine->execute("su - alice -c 'DISPLAY=:0.0 systemsettings5 &'");
+-    $machine->waitForWindow("Settings");
+-
+-    $machine->execute("${xdo} key Alt+F1 sleep 10");
+-    $machine->screenshot("screen");
 -  '';
 -})
