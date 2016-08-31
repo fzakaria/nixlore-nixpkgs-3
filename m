@@ -1,19 +1,19 @@
-From: "lukasoyen" <lukasoyen@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable Intel Vulkan driver for mesa 12.0.1
-Date: Wed, 31 Aug 2016 20:35:58 +0000
-Message-ID: <17993.c243892805@nixpkgs.nixlore.dev>
-In-Reply-To: <17993@nixpkgs.nixlore.dev>
-References: <17993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] buildbot9 and plugins
+Date: Wed, 31 Aug 2016 21:15:06 +0000
+Message-ID: <17699.c243904300@nixpkgs.nixlore.dev>
+In-Reply-To: <17699@nixpkgs.nixlore.dev>
+References: <17699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17993#issuecomment-243892805
-X-GitHub-Login: lukasoyen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17699#issuecomment-243904300
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had indeed an error about missing DRI3 support. As proposed in the [arch wiki](https://wiki.archlinux.org/index.php/Vulkan#Error_-_vulkan:_No_DRI3_support) I added some xserver configuration. This could maybe be done automatically, but this is again the point where my knowledge of nix comes to an end. :)
+@FRidh how big are the issues left in the PR? It doesn't seem too far from good here, and we can improve it iteratively. I'd rather go with something that works and can be improved than putting off a potential future contributor by making it perfect before we take anything from them.
 
-`
-services.xserver.deviceSection = '' Option      "DRI"    "3" '';
-`
+Edit: to put it differently, I've seen a ton of things get merged with way less scrutiny than this. As someone who actually wants BB to work, I'm a little biased in wanting to see this merged in its current less-than-perfect state, rather than waiting another major NixOS release just because it's not perfect.
+
+Otherwise, can you prioritize your remaining complaints for what would block it going into 16.09 vs. what can be done later?
