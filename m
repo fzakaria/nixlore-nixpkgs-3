@@ -1,20 +1,35 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "mikael-andersson" <mikael-andersson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baekmuk-ttf: fix hash
-Date: Wed, 31 Aug 2016 19:24:03 +0000
-Message-ID: <18166.c243872640@nixpkgs.nixlore.dev>
-In-Reply-To: <18166@nixpkgs.nixlore.dev>
-References: <18166@nixpkgs.nixlore.dev>
+Subject: nilfs-utils: nilfs_cleanerd not running due to 'error while loading shared libraries: libnilfs.so.0
+Date: Wed, 31 Aug 2016 19:25:24 +0000
+Message-ID: <18169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18166#issuecomment-243872640
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18169
+X-GitHub-Login: mikael-andersson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that
+## Issue description
 
-> nix-hash --type sha256 --to-base32 08ab7dffb55d5887cc942ce370f5e33b756a55fbb4eaf0b90f244070e8d51882
-> 10hqspl70h141ywz1smlzdanlx9vwgsp1qrcjk68fn2xnpzpvaq8
+It seems my NILFS is not garbage collected. The other day I was not able to boot up my NixOS due to a full disk.
 
-Looks like this PR only changes the base (which is okay, I suppose, base32 is more pleasing to the eye).
+[root@nixos:/home/mikael]# nilfs_cleanerd /dev/mapper/cryptroot
+nilfs_cleanerd: error while loading shared libraries: libnilfs.so.0:
+cannot open shared object file: No such file or directory
+
+If I set LD_LIBRARY_PATH, I am however able to start nilfs_cleanerd as
+root.
+### Steps to reproduce
+1. Install nilfs-utils
+2. Verify that nilfs_cleanerd is not running by ps aux | grep nilfs
+## Technical details
+- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+  16.03.1171.9cb194c (Emu)
+- Nix version: (run `nix-env --version`)
+  nix-env (Nix) 1.11.2
+- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+  "16.03.1171.9cb194c"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18169
