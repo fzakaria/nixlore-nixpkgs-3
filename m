@@ -1,95 +1,105 @@
 From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/59] haka test: move to module
-Date: Wed, 31 Aug 2016 05:14:36 +0000
-Message-ID: <18142.patch.4c1a3e5dcc5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/59] lightdm test: move to module
+Date: Wed, 31 Aug 2016 05:14:37 +0000
+Message-ID: <18142.patch.79cc80ead333@nixpkgs.nixlore.dev>
 In-Reply-To: <18142@nixpkgs.nixlore.dev>
 References: <18142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18142/commits/4c1a3e5dcc5a9f9937391388da98a3a474d8a805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18142/commits/79cc80ead333301a5b775d4550ec125c2458c337
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/haka.nix      |  4 ++++
- .../modules/services/security/tests/haka.nix  | 24 +++++++++++++++++++
- nixos/tests/haka.nix                          | 24 -------------------
- 3 files changed, 28 insertions(+), 24 deletions(-)
- create mode 100644 nixos/modules/services/security/tests/haka.nix
- delete mode 100644 nixos/tests/haka.nix
+ .../services/x11/display-managers/lightdm.nix |  4 +++
+ .../x11/display-managers/tests/lightdm.nix    | 29 +++++++++++++++++++
+ nixos/tests/lightdm.nix                       | 29 -------------------
+ 3 files changed, 33 insertions(+), 29 deletions(-)
+ create mode 100644 nixos/modules/services/x11/display-managers/tests/lightdm.nix
+ delete mode 100644 nixos/tests/lightdm.nix
 
-diff --git a/nixos/modules/services/security/haka.nix b/nixos/modules/services/security/haka.nix
-index f48a79b1f7f1..924dc6e9a835 100644
---- a/nixos/modules/services/security/haka.nix
-+++ b/nixos/modules/services/security/haka.nix
-@@ -154,4 +154,8 @@ in
-       };
-     };
+diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
+index 33cd51f37c68..91d13a6567fb 100644
+--- a/nixos/modules/services/x11/display-managers/lightdm.nix
++++ b/nixos/modules/services/x11/display-managers/lightdm.nix
+@@ -250,4 +250,8 @@ in
+     services.xserver.tty     = null; # We might start multiple X servers so let the tty increment themselves..
+     services.xserver.display = null; # We specify our own display (and logfile) in xserver-wrapper up there
    };
 +
 +  meta.tests = {
-+    haka = ./tests/haka.nix;
++    lightdm = ./tests/lightdm.nix;
 +  };
  }
-diff --git a/nixos/modules/services/security/tests/haka.nix b/nixos/modules/services/security/tests/haka.nix
+diff --git a/nixos/modules/services/x11/display-managers/tests/lightdm.nix b/nixos/modules/services/x11/display-managers/tests/lightdm.nix
 new file mode 100644
-index 000000000000..81f126751202
+index 000000000000..d660ebd74cc5
 --- /dev/null
-+++ b/nixos/modules/services/security/tests/haka.nix
-@@ -0,0 +1,24 @@
-+# This test runs haka and probes it with hakactl
-+
++++ b/nixos/modules/services/x11/display-managers/tests/lightdm.nix
+@@ -0,0 +1,29 @@
 +{ pkgs, ...} : {
-+  name = "haka";
++  name = "lightdm";
 +  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ tvestelind ];
++    maintainers = [ aszlig ];
 +  };
 +
-+  nodes = {
-+    haka =
-+      { config, pkgs, ... }:
-+        {
-+          services.haka.enable = true;
-+        };
-+    };
++  machine = { lib, ... }: {
++    imports = [ <nixpkgs/nixos/tests/common/user-account.nix> ];
++    services.xserver.enable = true;
++    services.xserver.displayManager.lightdm.enable = true;
++    services.xserver.windowManager.default = "icewm";
++    services.xserver.windowManager.icewm.enable = true;
++    services.xserver.desktopManager.default = "none";
++  };
 +
-+  testScript = ''
++  enableOCR = true;
++
++  testScript = { nodes, ... }: let
++    user = nodes.machine.config.users.extraUsers.alice;
++  in ''
 +    startAll;
-+
-+    $haka->waitForUnit("haka.service");
-+    $haka->succeed("hakactl status");
-+    $haka->succeed("hakactl stop");
++    $machine->waitForText(qr/${user.description}/);
++    $machine->screenshot("lightdm");
++    $machine->sendChars("${user.password}\n");
++    $machine->waitForFile("/home/alice/.Xauthority");
++    $machine->succeed("xauth merge ~alice/.Xauthority");
++    $machine->waitForWindow("^IceWM ");
 +  '';
 +}
-diff --git a/nixos/tests/haka.nix b/nixos/tests/haka.nix
+diff --git a/nixos/tests/lightdm.nix b/nixos/tests/lightdm.nix
 deleted file mode 100644
-index 81f126751202..000000000000
---- a/nixos/tests/haka.nix
+index d660ebd74cc5..000000000000
+--- a/nixos/tests/lightdm.nix
 +++ /dev/null
-@@ -1,24 +0,0 @@
--# This test runs haka and probes it with hakactl
--
+@@ -1,29 +0,0 @@
 -{ pkgs, ...} : {
--  name = "haka";
+-  name = "lightdm";
 -  meta = with pkgs.stdenv.lib.maintainers; {
--    maintainers = [ tvestelind ];
+-    maintainers = [ aszlig ];
 -  };
 -
--  nodes = {
--    haka =
--      { config, pkgs, ... }:
--        {
--          services.haka.enable = true;
--        };
--    };
+-  machine = { lib, ... }: {
+-    imports = [ <nixpkgs/nixos/tests/common/user-account.nix> ];
+-    services.xserver.enable = true;
+-    services.xserver.displayManager.lightdm.enable = true;
+-    services.xserver.windowManager.default = "icewm";
+-    services.xserver.windowManager.icewm.enable = true;
+-    services.xserver.desktopManager.default = "none";
+-  };
 -
--  testScript = ''
+-  enableOCR = true;
+-
+-  testScript = { nodes, ... }: let
+-    user = nodes.machine.config.users.extraUsers.alice;
+-  in ''
 -    startAll;
--
--    $haka->waitForUnit("haka.service");
--    $haka->succeed("hakactl status");
--    $haka->succeed("hakactl stop");
+-    $machine->waitForText(qr/${user.description}/);
+-    $machine->screenshot("lightdm");
+-    $machine->sendChars("${user.password}\n");
+-    $machine->waitForFile("/home/alice/.Xauthority");
+-    $machine->succeed("xauth merge ~alice/.Xauthority");
+-    $machine->waitForWindow("^IceWM ");
 -  '';
 -}
