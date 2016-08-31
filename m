@@ -1,15 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg > 3.1 is broken on darwin
-Date: Wed, 31 Aug 2016 23:21:32 +0000
-Message-ID: <18137.c243931991@nixpkgs.nixlore.dev>
-In-Reply-To: <18137@nixpkgs.nixlore.dev>
-References: <18137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-full: 3.0.2 -> 3.1.3
+Date: Wed, 31 Aug 2016 23:25:49 +0000
+Message-ID: <18174.c243932734@nixpkgs.nixlore.dev>
+In-Reply-To: <18174@nixpkgs.nixlore.dev>
+References: <18174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18137#issuecomment-243931991
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18174#issuecomment-243932734
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I add a [temporary fix](https://github.com/NixOS/nixpkgs/pull/18174/commits/7b8668892316f1b5fb25d4526330f8e908c27c28) for this to `ffmpeg-full` while updating it.
+Would you mind putting a note in there about also upgrading the other ffmpeg, and a note in the other ffmpeg about upgrading this ffmpeg?
