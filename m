@@ -1,32 +1,34 @@
-From: "f--t" <f--t@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.xserver.xkbOptions doesn't take effect
-Date: Wed, 31 Aug 2016 23:19:48 +0000
-Message-ID: <18173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg-full: 3.0.2 -> 3.1.3
+Date: Wed, 31 Aug 2016 23:20:04 +0000
+Message-ID: <18174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18173
-X-GitHub-Login: f--t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18174
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-`services.xserver.xkbOptions` don't take effect in KDE5, Xmonad, and Gnome3. Requires running
-```
-$ setxkbmap
-```
-manually after login would however fix the issue.
-### Steps to reproduce
-
-None
-## Technical details
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-  16.09pre90254.6b20d5b (Flounder)
-- Nix version: (run `nix-env --version`)
-  nix-env (Nix) 1.11.3
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-  16.09pre90254.6b20d5b
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/18173
+
+This required a minor patch to work with the darwin stdenv on OS X 10.11
+and newer.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18174
+base-commit: 96004b9d8c14c7d49560173dcf8d40b3a77f6e89
