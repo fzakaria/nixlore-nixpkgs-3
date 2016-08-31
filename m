@@ -1,141 +1,310 @@
 From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/59] cadvisor test: move to module
-Date: Wed, 31 Aug 2016 05:13:56 +0000
-Message-ID: <18142.patch.03425d4b6d51@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/59] cjdns test: move to module
+Date: Wed, 31 Aug 2016 05:13:57 +0000
+Message-ID: <18142.patch.f233a8b46197@nixpkgs.nixlore.dev>
 In-Reply-To: <18142@nixpkgs.nixlore.dev>
 References: <18142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18142/commits/03425d4b6d516eac6eafb58e22f689b36601e2d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18142/commits/f233a8b46197f3a8f49c610f7666a5d1c8285245
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/monitoring/cadvisor.nix  |  4 +++
- .../services/monitoring/tests/cadvisor.nix    | 35 +++++++++++++++++++
- nixos/release.nix                             |  5 +--
- nixos/tests/cadvisor.nix                      | 35 -------------------
- 4 files changed, 42 insertions(+), 37 deletions(-)
- create mode 100644 nixos/modules/services/monitoring/tests/cadvisor.nix
- delete mode 100644 nixos/tests/cadvisor.nix
+ nixos/modules/services/networking/cjdns.nix   |   4 +
+ .../services/networking/tests/cjdns.nix       | 125 ++++++++++++++++++
+ nixos/release.nix                             |   1 -
+ nixos/tests/cjdns.nix                         | 125 ------------------
+ 4 files changed, 129 insertions(+), 126 deletions(-)
+ create mode 100644 nixos/modules/services/networking/tests/cjdns.nix
+ delete mode 100644 nixos/tests/cjdns.nix
 
-diff --git a/nixos/modules/services/monitoring/cadvisor.nix b/nixos/modules/services/monitoring/cadvisor.nix
-index 8ae8b12056ce..e75656693a2f 100644
---- a/nixos/modules/services/monitoring/cadvisor.nix
-+++ b/nixos/modules/services/monitoring/cadvisor.nix
-@@ -96,4 +96,8 @@ in {
+diff --git a/nixos/modules/services/networking/cjdns.nix b/nixos/modules/services/networking/cjdns.nix
+index cb00139c5f1c..6f41f97b2768 100644
+--- a/nixos/modules/services/networking/cjdns.nix
++++ b/nixos/modules/services/networking/cjdns.nix
+@@ -263,4 +263,8 @@ in
  
-     virtualisation.docker.enable = mkDefault true;
    };
-+
+ 
 +  meta.tests = {
-+    cadvisor = ./tests/cadvisor.nix;
++    cjdns = ./tests/cjdns.nix;
 +  };
++
  }
-diff --git a/nixos/modules/services/monitoring/tests/cadvisor.nix b/nixos/modules/services/monitoring/tests/cadvisor.nix
+diff --git a/nixos/modules/services/networking/tests/cjdns.nix b/nixos/modules/services/networking/tests/cjdns.nix
 new file mode 100644
-index 000000000000..e9d0c182861b
+index 000000000000..197882b51718
 --- /dev/null
-+++ b/nixos/modules/services/monitoring/tests/cadvisor.nix
-@@ -0,0 +1,35 @@
-+{ pkgs, ... } : {
-+  name = "cadvisor";
++++ b/nixos/modules/services/networking/tests/cjdns.nix
+@@ -0,0 +1,125 @@
++let
++  carolKey = "2d2a338b46f8e4a8c462f0c385b481292a05f678e19a2b82755258cf0f0af7e2";
++  carolPubKey = "n932l3pjvmhtxxcdrqq2qpw5zc58f01vvjx01h4dtd1bb0nnu2h0.k";
++  carolPassword = "678287829ce4c67bc8b227e56d94422ee1b85fa11618157b2f591de6c6322b52";
++  carolIp4 = "192.168.0.9";
++
++  basicConfig =
++    { config, pkgs, ... }:
++    { services.cjdns.enable = true;
++
++      # Turning off DHCP isn't very realistic but makes
++      # the sequence of address assignment less stochastic.
++      networking.useDHCP = false;
++
++      networking.interfaces.eth1.prefixLength = 24;
++      # CJDNS output is incompatible with the XML log.
++      systemd.services.cjdns.serviceConfig.StandardOutput = "null";
++      #networking.firewall.enable = true;
++      networking.firewall.allowPing = true;
++      #networking.firewall.rejectPackets = true;
++    };
++
++in
++
++{ pkgs, ...} : {
++  name = "cjdns";
 +  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ offline ];
++    maintainers = [ ehmry ];
 +  };
 +
-+  nodes = {
-+    machine = { config, pkgs, ... }: {
-+      services.cadvisor.enable = true;
-+    };
++  nodes = rec
++    { # Alice finds peers over over ETHInterface.
++      alice =
++        { config, ... }:
++        { imports = [ basicConfig ];
 +
-+    influxdb = { config, pkgs, lib, ... }: with lib; {
-+      services.cadvisor.enable = true;
-+      services.cadvisor.storageDriver = "influxdb";
-+      services.influxdb.enable = true;
++          services.cjdns.ETHInterface.bind = "eth1";
++
++          services.httpd.enable = true;
++          services.httpd.adminAddr = "foo@example.org";
++          networking.firewall.allowedTCPPorts = [ 80 ];
++        };
++
++      # Bob explicitly connects to Carol over UDPInterface.
++      bob =
++        { config, lib, nodes, ... }:
++
++        let carolIp4 = lib.mkForce nodes.carol.config.networking.interfaces.eth1; in
++
++          { imports = [ basicConfig ];
++
++          networking.interfaces.eth1.ipAddress = "192.168.0.2";
++
++          services.cjdns =
++            { UDPInterface =
++                { bind = "0.0.0.0:1024";
++                  connectTo."192.168.0.1:1024}" =
++                    { password = carolPassword;
++                      publicKey = carolPubKey;
++                    };
++                };
++            };
++        };
++
++      # Carol listens on ETHInterface and UDPInterface,
++      # but knows neither Alice or Bob.
++      carol =
++        { config, lib, nodes, ... }:
++          let
++            carolIp4 = (lib.mkForce nodes.carol.config.networking.interfaces.eth1);
++          in
++          { imports = [ basicConfig ];
++
++          environment.etc."cjdns.keys".text = ''
++            CJDNS_PRIVATE_KEY=${carolKey}
++            CJDNS_ADMIN_PASSWORD=FOOBAR
++          '';
++
++          networking.interfaces.eth1.ipAddress = "192.168.0.1";
++
++          services.cjdns =
++            { authorizedPasswords = [ carolPassword ];
++              ETHInterface.bind = "eth1";
++              UDPInterface.bind = "192.168.0.1:1024";
++            };
++          networking.firewall.allowedUDPPorts = [ 1024 ];
++        };
++
 +    };
-+  };
 +
 +  testScript =
 +    ''
 +      startAll;
-+      $machine->waitForUnit("cadvisor.service");
-+      $machine->succeed("curl http://localhost:8080/containers/");
 +
-+      $influxdb->waitForUnit("influxdb.service");
++      $alice->waitForUnit("cjdns.service");
++      $bob->waitForUnit("cjdns.service");
++      $carol->waitForUnit("cjdns.service");
 +
-+      # create influxdb database
-+      $influxdb->succeed(q~
-+        curl -XPOST http://localhost:8086/query --data-urlencode "q=CREATE DATABASE root"
-+      ~);
++      sub cjdnsIp {
++          my ($machine) = @_;
++          my $ip = (split /[ \/]+/, $machine->succeed("ip -o -6 addr show dev tun0"))[3];
++          $machine->log("has ip $ip");
++          return $ip;
++      }
 +
-+      $influxdb->waitForUnit("cadvisor.service");
-+      $influxdb->succeed("curl http://localhost:8080/containers/");
++      my $aliceIp6 = cjdnsIp $alice;
++      my $bobIp6   = cjdnsIp $bob;
++      my $carolIp6 = cjdnsIp $carol;
++
++      # ping a few times each to let the routing table establish itself
++
++      $alice->succeed("ping6 -c 4 $carolIp6");
++      $bob->succeed("ping6 -c 4 $carolIp6");
++
++      $carol->succeed("ping6 -c 4 $aliceIp6");
++      $carol->succeed("ping6 -c 4 $bobIp6");
++
++      $alice->succeed("ping6 -c 4 $bobIp6");
++      $bob->succeed("ping6 -c 4 $aliceIp6");
++
++      $alice->waitForUnit("httpd.service");
++
++      $bob->succeed("curl --fail -g http://[$aliceIp6]");
 +    '';
 +}
 diff --git a/nixos/release.nix b/nixos/release.nix
-index 42b190ded671..be37b144c49d 100644
+index be37b144c49d..796fd0cb8fd1 100644
 --- a/nixos/release.nix
 +++ b/nixos/release.nix
-@@ -257,7 +257,6 @@ in rec {
-   tests.blivet = callTest tests/blivet.nix {};
+@@ -258,7 +258,6 @@ in rec {
    tests.boot = callSubTests tests/boot.nix {};
    tests.boot-stage1 = callTest tests/boot-stage1.nix {};
--  tests.cadvisor = hydraJob (import tests/cadvisor.nix { system = "x86_64-linux"; });
    tests.chromium = (callSubTests tests/chromium.nix { system = "x86_64-linux"; }).stable;
-   tests.cjdns = callTest tests/cjdns.nix {};
+-  tests.cjdns = callTest tests/cjdns.nix {};
    tests.containers-ipv4 = callTest tests/containers-ipv4.nix {};
-@@ -331,7 +330,9 @@ in rec {
-   tests.udisks2 = callTest tests/udisks2.nix {};
-   tests.virtualbox = callSubTests tests/virtualbox.nix { system = "x86_64-linux"; };
-   tests.xfce = callTest tests/xfce.nix {};
--  tests.module = moduleTests {};
-+  tests.module = moduleTests {
-+    cadvisor = { systems = [ "x86_64-linux" ]; };
-+  };
- 
- 
-   /* Build a bunch of typical closures so that Hydra can keep track of
-diff --git a/nixos/tests/cadvisor.nix b/nixos/tests/cadvisor.nix
+   tests.containers-ipv6 = callTest tests/containers-ipv6.nix {};
+   tests.containers-bridge = callTest tests/containers-bridge.nix {};
+diff --git a/nixos/tests/cjdns.nix b/nixos/tests/cjdns.nix
 deleted file mode 100644
-index f0083ab18e45..000000000000
---- a/nixos/tests/cadvisor.nix
+index f61c82b916ad..000000000000
+--- a/nixos/tests/cjdns.nix
 +++ /dev/null
-@@ -1,35 +0,0 @@
--import ./make-test.nix ({ pkgs, ... } : {
--  name = "cadvisor";
+@@ -1,125 +0,0 @@
+-let
+-  carolKey = "2d2a338b46f8e4a8c462f0c385b481292a05f678e19a2b82755258cf0f0af7e2";
+-  carolPubKey = "n932l3pjvmhtxxcdrqq2qpw5zc58f01vvjx01h4dtd1bb0nnu2h0.k";
+-  carolPassword = "678287829ce4c67bc8b227e56d94422ee1b85fa11618157b2f591de6c6322b52";
+-  carolIp4 = "192.168.0.9";
+-
+-  basicConfig =
+-    { config, pkgs, ... }:
+-    { services.cjdns.enable = true;
+-
+-      # Turning off DHCP isn't very realistic but makes
+-      # the sequence of address assignment less stochastic.
+-      networking.useDHCP = false;
+-
+-      networking.interfaces.eth1.prefixLength = 24;
+-      # CJDNS output is incompatible with the XML log.
+-      systemd.services.cjdns.serviceConfig.StandardOutput = "null";
+-      #networking.firewall.enable = true;
+-      networking.firewall.allowPing = true;
+-      #networking.firewall.rejectPackets = true;
+-    };
+-
+-in
+-
+-import ./make-test.nix ({ pkgs, ...} : {
+-  name = "cjdns";
 -  meta = with pkgs.stdenv.lib.maintainers; {
--    maintainers = [ offline ];
+-    maintainers = [ ehmry ];
 -  };
 -
--  nodes = {
--    machine = { config, pkgs, ... }: {
--      services.cadvisor.enable = true;
--    };
+-  nodes = rec
+-    { # Alice finds peers over over ETHInterface.
+-      alice =
+-        { config, ... }:
+-        { imports = [ basicConfig ];
 -
--    influxdb = { config, pkgs, lib, ... }: with lib; {
--      services.cadvisor.enable = true;
--      services.cadvisor.storageDriver = "influxdb";
--      services.influxdb.enable = true;
+-          services.cjdns.ETHInterface.bind = "eth1";
+-
+-          services.httpd.enable = true;
+-          services.httpd.adminAddr = "foo@example.org";
+-          networking.firewall.allowedTCPPorts = [ 80 ];
+-        };
+-
+-      # Bob explicitly connects to Carol over UDPInterface.
+-      bob =
+-        { config, lib, nodes, ... }:
+-
+-        let carolIp4 = lib.mkForce nodes.carol.config.networking.interfaces.eth1; in
+-
+-          { imports = [ basicConfig ];
+-
+-          networking.interfaces.eth1.ipAddress = "192.168.0.2";
+-
+-          services.cjdns =
+-            { UDPInterface =
+-                { bind = "0.0.0.0:1024";
+-                  connectTo."192.168.0.1:1024}" =
+-                    { password = carolPassword;
+-                      publicKey = carolPubKey;
+-                    };
+-                };
+-            };
+-        };
+-
+-      # Carol listens on ETHInterface and UDPInterface,
+-      # but knows neither Alice or Bob.
+-      carol =
+-        { config, lib, nodes, ... }:
+-          let
+-            carolIp4 = (lib.mkForce nodes.carol.config.networking.interfaces.eth1);
+-          in
+-          { imports = [ basicConfig ];
+-
+-          environment.etc."cjdns.keys".text = ''
+-            CJDNS_PRIVATE_KEY=${carolKey}
+-            CJDNS_ADMIN_PASSWORD=FOOBAR
+-          '';
+-
+-          networking.interfaces.eth1.ipAddress = "192.168.0.1";
+-
+-          services.cjdns =
+-            { authorizedPasswords = [ carolPassword ];
+-              ETHInterface.bind = "eth1";
+-              UDPInterface.bind = "192.168.0.1:1024";
+-            };
+-          networking.firewall.allowedUDPPorts = [ 1024 ];
+-        };
+-
 -    };
--  };
 -
 -  testScript =
 -    ''
 -      startAll;
--      $machine->waitForUnit("cadvisor.service");
--      $machine->succeed("curl http://localhost:8080/containers/");
 -
--      $influxdb->waitForUnit("influxdb.service");
+-      $alice->waitForUnit("cjdns.service");
+-      $bob->waitForUnit("cjdns.service");
+-      $carol->waitForUnit("cjdns.service");
 -
--      # create influxdb database
--      $influxdb->succeed(q~
--        curl -XPOST http://localhost:8086/query --data-urlencode "q=CREATE DATABASE root"
--      ~);
+-      sub cjdnsIp {
+-          my ($machine) = @_;
+-          my $ip = (split /[ \/]+/, $machine->succeed("ip -o -6 addr show dev tun0"))[3];
+-          $machine->log("has ip $ip");
+-          return $ip;
+-      }
 -
--      $influxdb->waitForUnit("cadvisor.service");
--      $influxdb->succeed("curl http://localhost:8080/containers/");
+-      my $aliceIp6 = cjdnsIp $alice;
+-      my $bobIp6   = cjdnsIp $bob;
+-      my $carolIp6 = cjdnsIp $carol;
+-
+-      # ping a few times each to let the routing table establish itself
+-
+-      $alice->succeed("ping6 -c 4 $carolIp6");
+-      $bob->succeed("ping6 -c 4 $carolIp6");
+-
+-      $carol->succeed("ping6 -c 4 $aliceIp6");
+-      $carol->succeed("ping6 -c 4 $bobIp6");
+-
+-      $alice->succeed("ping6 -c 4 $bobIp6");
+-      $bob->succeed("ping6 -c 4 $aliceIp6");
+-
+-      $alice->waitForUnit("httpd.service");
+-
+-      $bob->succeed("curl --fail -g http://[$aliceIp6]");
 -    '';
 -})
