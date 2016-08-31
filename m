@@ -1,15 +1,15 @@
-From: "adevress" <adevress@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmpi: fix libtool issue #18147 by stripping libtool *.la files
-Date: Wed, 31 Aug 2016 12:33:45 +0000
-Message-ID: <18148.c243749664@nixpkgs.nixlore.dev>
-In-Reply-To: <18148@nixpkgs.nixlore.dev>
-References: <18148@nixpkgs.nixlore.dev>
+Subject: Re: Cannot compile Linux 4.6 on stable channel. Backport needed
+Date: Wed, 31 Aug 2016 12:47:44 +0000
+Message-ID: <18157.closed.1472647664@nixpkgs.nixlore.dev>
+In-Reply-To: <18157@nixpkgs.nixlore.dev>
+References: <18157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18148#issuecomment-243749664
-X-GitHub-Login: adevress
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18157
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh ok, let me know when I can re-trigger
+Closed.
