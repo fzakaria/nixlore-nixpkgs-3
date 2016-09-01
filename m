@@ -1,15 +1,15 @@
-From: "moyamo" <moyamo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Geogebra source tarball is only available for a few weeks after release
-Date: Thu, 01 Sep 2016 16:23:19 +0000
-Message-ID: <18165.c244133307@nixpkgs.nixlore.dev>
-In-Reply-To: <18165@nixpkgs.nixlore.dev>
-References: <18165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk-gnutella: disable bindnow/fortify/pic/relro hardening
+Date: Thu, 01 Sep 2016 16:25:57 +0000
+Message-ID: <18195.c244134087@nixpkgs.nixlore.dev>
+In-Reply-To: <18195@nixpkgs.nixlore.dev>
+References: <18195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18165#issuecomment-244133307
-X-GitHub-Login: moyamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18195#issuecomment-244134087
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, geogebra is partially non-free. I guess this is causing the problem. The license allows redistribution for non-commercial purposes which should not be a problem for nixpkgs. Is there any way to force tarballs.nixos.org to mirror the tarball?
+cc @globin @fpletz
