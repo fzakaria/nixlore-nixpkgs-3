@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: logToJournal breaks when journald is stopped and started
-Date: Wed, 31 Aug 2016 09:17:11 +0000
-Message-ID: <16096.c243706655@nixpkgs.nixlore.dev>
-In-Reply-To: <16096@nixpkgs.nixlore.dev>
-References: <16096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Rework grsecurity support
+Date: Thu, 01 Sep 2016 04:26:40 +0000
+Message-ID: <16107.c243972808@nixpkgs.nixlore.dev>
+In-Reply-To: <16107@nixpkgs.nixlore.dev>
+References: <16107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16096#issuecomment-243706655
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16107#issuecomment-243972808
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we want to disable this by default for 16.09 to avoid people running into this, and document that there is an issue?
+Why is this incompatible with ZFS?
