@@ -1,24 +1,36 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.gdal broken on x86_64-darwin
-Date: Thu, 01 Sep 2016 16:59:45 +0000
-Message-ID: <18194.c244143472@nixpkgs.nixlore.dev>
-In-Reply-To: <18194@nixpkgs.nixlore.dev>
-References: <18194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghc801: disable MADV_FREE
+Date: Thu, 01 Sep 2016 17:09:34 +0000
+Message-ID: <18196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18194#issuecomment-244143472
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18196
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dependency chain is:
-- ansible2
-- pycrypto
-- cryptography
-- hypothesis1
-- django
+###### Motivation for this change
 
-The real question is: Is really gdal unavailable for darwin ? The platform tag comes from 0d6228fa which is the commit that introduced gdal (dated of 2010).
+This fixes GHC 8.0 on Linux < 4.5.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
+    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I do not have a darwin box to give it a thy. @elasticdog if you do have one, could you try to mark darwin as an accepted platform and try to build it all ?
+---
+
+Fixes #18118.
+
+/cc @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18196
+base-commit: f0206aba5e52dfed4ccd6c70f3989cba9396434a
