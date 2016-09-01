@@ -1,37 +1,43 @@
-From: "Tristan Helmich" <tristan.helmich@gmail.com>
+From: "mikael-andersson" <mikael-andersson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graylog: 2.0.3 -> 2.1.0
-Date: Thu, 01 Sep 2016 20:36:47 +0000
-Message-ID: <18200.patch.996182d08c0f@nixpkgs.nixlore.dev>
-In-Reply-To: <18200@nixpkgs.nixlore.dev>
-References: <18200@nixpkgs.nixlore.dev>
+Subject: Re: nilfs-utils: nilfs_cleanerd not running due to 'error while loading shared libraries: libnilfs.so.0
+Date: Thu, 01 Sep 2016 20:47:36 +0000
+Message-ID: <18169.c244207309@nixpkgs.nixlore.dev>
+In-Reply-To: <18169@nixpkgs.nixlore.dev>
+References: <18169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18200/commits/996182d08c0f2c7d9af047b54166a5dd2917041a
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18169#issuecomment-244207309
+X-GitHub-Login: mikael-andersson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/graylog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I actually solved it myself last night. :)
 
-diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
-index c4b099956251..5a007a0ac727 100644
---- a/pkgs/tools/misc/graylog/default.nix
-+++ b/pkgs/tools/misc/graylog/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  version = "2.0.3";
-+  version = "2.1.0";
-   name = "graylog-${version}";
- 
-   src = fetchurl {
-     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
--    sha256 = "1p6gl36g3ips5ry2mqcfsr49siki5lx7xhqjl0sy9bsx26vnzgrc";
-+    sha256 = "09rcgjxnv235a9rvyfcfdjvmr3rjb0jg5sph8sqvzgspvas9pgvn";
-   };
- 
-   dontBuild = true;
+I think it is a bit strange that no one else has came across this 
+problem before.
+
+Thanks,
+
+Mikael
+
+2016-09-01 00:51 skrev Tuomas Tynkkynen:
+
+> Should be fixed by 8fe9305 [1].
+> 
+> ## 
+> 
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub [2], or mute the
+> thread [3].
+> 
+>   *
+> 
+> ## Links:
+> 
+> [1]
+> https://github.com/NixOS/nixpkgs/commit/8fe93051f66b548e184455798388c77672a38608
+> [2] 
+> https://github.com/NixOS/nixpkgs/issues/18169#issuecomment-243926709
+> [3]
+> https://github.com/notifications/unsubscribe-auth/ABJWaG7yQ19ZKqKJRk7BnaKha8Dq0go_ks5qlgVwgaJpZM4Jx-Ln
