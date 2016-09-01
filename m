@@ -1,22 +1,17 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: language-puppet-1.2 Hydra build request
-Date: Wed, 31 Aug 2016 22:19:58 +0000
-Message-ID: <14929.c243920448@nixpkgs.nixlore.dev>
-In-Reply-To: <14929@nixpkgs.nixlore.dev>
-References: <14929@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_glew_does_not_build_on_OS_X_=E2=80=94_ld:_framework_not_fou?= =?utf-8?q?nd_OpenGL?=
+Date: Thu, 01 Sep 2016 01:50:37 +0000
+Message-ID: <14769.c243953931@nixpkgs.nixlore.dev>
+In-Reply-To: <14769@nixpkgs.nixlore.dev>
+References: <14769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14929#issuecomment-243920448
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14769#issuecomment-243953931
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+It's working here: http://hydra.nixos.org/build/39401408
 
-@peti If you wish you can disable the build for `x86_64-darwin` (it is not supported). 
-`i686-linux` is also failing. I will ask the maintainer if he wish to support `hruby` for `i686-linux` but I really doubt it.
-
-As far as I am concerned I only care about `x86_64-linux` which currently builds successfully.
-
-Of course I can PR the change if it helps.
+Can this issue be closed now?
