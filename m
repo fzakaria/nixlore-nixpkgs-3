@@ -1,33 +1,31 @@
-From: "adevress" <adevress@users.noreply.github.com>
+From: "Adrien Devresse" <adrien.devresse@epfl.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neuron: fix issue with incorrectly prefixed python path
-Date: Thu, 01 Sep 2016 11:43:08 +0000
-Message-ID: <18187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neuron: fix issue with incorrectly prefixed python path
+Date: Thu, 01 Sep 2016 11:43:09 +0000
+Message-ID: <18187.patch.28d2d78b5512@nixpkgs.nixlore.dev>
+In-Reply-To: <18187@nixpkgs.nixlore.dev>
+References: <18187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18187/commits/28d2d78b551291d8af192948e15cfe3fbb613ea8
 X-GitHub-Login: adevress
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Additional patch for #17914 
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/biology/neuron/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18187
-base-commit: 10b45d654a343a0321f1f4be4601501dccbfc261
+diff --git a/pkgs/applications/science/biology/neuron/default.nix b/pkgs/applications/science/biology/neuron/default.nix
+index b7616e7e7637..5d69b1f29e73 100644
+--- a/pkgs/applications/science/biology/neuron/default.nix
++++ b/pkgs/applications/science/biology/neuron/default.nix
+@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+     ## standardise python neuron install dir if any
+     if [[ -d $out/lib/python ]]; then
+         mkdir -p ''${out}/${python.sitePackages}
+-        mv ''${out}/lib/python  ''${out}/${python.sitePackages}
++        mv ''${out}/lib/python/*  ''${out}/${python.sitePackages}/
+     fi
+   ''];
+   
