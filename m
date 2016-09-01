@@ -1,15 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "taktoa" <taktoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtcod: fix build
-Date: Thu, 01 Sep 2016 08:56:16 +0000
-Message-ID: <18178.merged.1472720176@nixpkgs.nixlore.dev>
-In-Reply-To: <18178@nixpkgs.nixlore.dev>
-References: <18178@nixpkgs.nixlore.dev>
+Subject: Re: NixOS switches to a terminal from X11 on switch
+Date: Thu, 01 Sep 2016 09:00:37 +0000
+Message-ID: <18158.c244019181@nixpkgs.nixlore.dev>
+In-Reply-To: <18158@nixpkgs.nixlore.dev>
+References: <18158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18178
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18158#issuecomment-244019181
+X-GitHub-Login: taktoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6ced1cb1ff8de485b338d94d6b12ecb10bdab76.
+for anyone who wants a quick fix, just run (as root)
+`dumpkeys | sed "s/Incr_Console/Right/g; s/Decr_Console/Left/g" | loadkeys`
