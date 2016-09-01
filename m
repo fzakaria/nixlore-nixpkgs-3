@@ -1,31 +1,18 @@
-From: "Adrien Devresse" <adrien.devresse@epfl.ch>
+From: "guaraqe" <guaraqe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neuron: fix issue with incorrectly prefixed python path
-Date: Thu, 01 Sep 2016 11:43:09 +0000
-Message-ID: <18187.patch.28d2d78b5512@nixpkgs.nixlore.dev>
-In-Reply-To: <18187@nixpkgs.nixlore.dev>
-References: <18187@nixpkgs.nixlore.dev>
+Subject: haskellPackages.Yi marked as broken but builds.
+Date: Thu, 01 Sep 2016 11:58:21 +0000
+Message-ID: <18188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18187/commits/28d2d78b551291d8af192948e15cfe3fbb613ea8
-X-GitHub-Login: adevress
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18188
+X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/neuron/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Yi is currently marked as broken. The last issue I see about this is this one: https://github.com/NixOS/nixpkgs/issues/14967 , where in the end it was supposedly solved.
 
-diff --git a/pkgs/applications/science/biology/neuron/default.nix b/pkgs/applications/science/biology/neuron/default.nix
-index b7616e7e7637..5d69b1f29e73 100644
---- a/pkgs/applications/science/biology/neuron/default.nix
-+++ b/pkgs/applications/science/biology/neuron/default.nix
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
-     ## standardise python neuron install dir if any
-     if [[ -d $out/lib/python ]]; then
-         mkdir -p ''${out}/${python.sitePackages}
--        mv ''${out}/lib/python  ''${out}/${python.sitePackages}
-+        mv ''${out}/lib/python/*  ''${out}/${python.sitePackages}/
-     fi
-   ''];
-   
+I just tested here (NixOS 16.03, nixpkgs-unstable) and besides a huge number of warnings, it builds and works. Somebody can confirm?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18188
