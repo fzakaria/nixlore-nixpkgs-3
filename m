@@ -1,8 +1,8 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] setuid-wrapper activation: Approximate atomicity
-Date: Thu, 01 Sep 2016 09:59:43 +0000
-Message-ID: <18126.reopened.1472723983@nixpkgs.nixlore.dev>
+Date: Thu, 01 Sep 2016 09:59:48 +0000
+Message-ID: <18126.closed.1472723988@nixpkgs.nixlore.dev>
 In-Reply-To: <18126@nixpkgs.nixlore.dev>
 References: <18126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
