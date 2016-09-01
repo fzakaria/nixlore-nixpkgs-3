@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-aws: init at 0.8.1
-Date: Thu, 01 Sep 2016 09:58:38 +0000
-Message-ID: <17959.merged.1472723918@nixpkgs.nixlore.dev>
-In-Reply-To: <17959@nixpkgs.nixlore.dev>
-References: <17959@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Fix_issue_#17914_:_Add_python_bindings_to_neuro?= =?utf-8?q?n_derivation_and_minor=E2=80=A6?=
+Date: Thu, 01 Sep 2016 10:04:28 +0000
+Message-ID: <17937.c244034425@nixpkgs.nixlore.dev>
+In-Reply-To: <17937@nixpkgs.nixlore.dev>
+References: <17937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17959
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17937#issuecomment-244034425
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0da6b16f680e727abeab24daead1031fcb85893.
+Pushed to master, thanks!
