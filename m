@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "myguidingstar-zz" <myguidingstar-zz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add kde5.kdenlive again
-Date: Wed, 31 Aug 2016 16:22:08 +0000
-Message-ID: <13820.c243818906@nixpkgs.nixlore.dev>
-In-Reply-To: <13820@nixpkgs.nixlore.dev>
-References: <13820@nixpkgs.nixlore.dev>
+Subject: Re: [meta] The perfect ruby development platforms
+Date: Thu, 01 Sep 2016 07:47:12 +0000
+Message-ID: <13945.c244002259@nixpkgs.nixlore.dev>
+In-Reply-To: <13945@nixpkgs.nixlore.dev>
+References: <13945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13820#issuecomment-243818906
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13945#issuecomment-244002259
+X-GitHub-Login: myguidingstar-zz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra only builds it for 16.03 (which is likely to die in a couple months).
+Packages like `gollum` and `sup` also expose bundler to PATH (besides each package's desired executable). Those bundler versions unnecessarily cause "collision" error. I think `bundler` should be made build dependency, not run-time dependency.
