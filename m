@@ -1,22 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: write our hostname to /etc/hosts
-Date: Thu, 01 Sep 2016 10:06:32 +0000
-Message-ID: <18183.c244034884@nixpkgs.nixlore.dev>
-In-Reply-To: <18183@nixpkgs.nixlore.dev>
-References: <18183@nixpkgs.nixlore.dev>
+Subject: Re: setuid-wrapper activationScript is not atomic
+Date: Thu, 01 Sep 2016 10:17:42 +0000
+Message-ID: <18124.c244037296@nixpkgs.nixlore.dev>
+In-Reply-To: <18124@nixpkgs.nixlore.dev>
+References: <18124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18183#issuecomment-244034884
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18124#issuecomment-244037296
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have this in `/etc/nsswitch.conf` (excluding non-relevant parts):
-
-```
-hosts:     files dns myhostname mymachines
-networks:  files dns
-```
-
-So maybe it's because the `dns` returns an error before `myhostname` gets a chance to do its magic?
+@domenkozar Well, we can just change nixos-install not to create that tmpfs, right? Not sure why it's doing that anyway...
