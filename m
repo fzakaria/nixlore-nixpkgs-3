@@ -1,16 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: help does not function in --pure shell
-Date: Thu, 01 Sep 2016 12:02:44 +0000
-Message-ID: <17034.c244058132@nixpkgs.nixlore.dev>
-In-Reply-To: <17034@nixpkgs.nixlore.dev>
-References: <17034@nixpkgs.nixlore.dev>
+Subject: Re: libEGL.so.1: undefined reference to `wl_proxy_*`
+Date: Thu, 01 Sep 2016 14:16:34 +0000
+Message-ID: <16779.c244092594@nixpkgs.nixlore.dev>
+In-Reply-To: <16779@nixpkgs.nixlore.dev>
+References: <16779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17034#issuecomment-244058132
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16779#issuecomment-244092594
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could check the pager
-https://github.com/python/cpython/blob/master/Lib/pydoc.py#L1416
+pidgin and thunderbird are also affected by this on 16.09pre90254.6b20d5b (Flounder)
+
+I'm not using Wayland.
