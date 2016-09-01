@@ -1,15 +1,15 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_[WIP]_Replace_npm2nix_generated_package_set_by_?= =?utf-8?q?a_node2nix_generated_package=E2=80=A6?=
-Date: Thu, 01 Sep 2016 14:22:40 +0000
-Message-ID: <18151.closed.1472739760@nixpkgs.nixlore.dev>
-In-Reply-To: <18151@nixpkgs.nixlore.dev>
-References: <18151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tome4: fix build
+Date: Thu, 01 Sep 2016 14:25:45 +0000
+Message-ID: <18179.merged.1472739945@nixpkgs.nixlore.dev>
+In-Reply-To: <18179@nixpkgs.nixlore.dev>
+References: <18179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18151
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18179
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 7bc2511b8b1312aaefa870da77711c506b111221.
