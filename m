@@ -1,31 +1,32 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk-gnutella: disable bindnow/fortify/pic/relro hardening
-Date: Thu, 01 Sep 2016 16:18:17 +0000
-Message-ID: <18195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk-gnutella: disable bindnow/fortify/pic/relro hardening
+Date: Thu, 01 Sep 2016 16:18:18 +0000
+Message-ID: <18195.patch.f46d95c7b27f@nixpkgs.nixlore.dev>
+In-Reply-To: <18195@nixpkgs.nixlore.dev>
+References: <18195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18195/commits/f46d95c7b27f94e43869bc9c84507308c6862329
 X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- gnutella now segfaults on launch
-- this updates the hardening flags based on debian's settings at https://lintian.debian.org/full/lucab@debian.org.html#gtk-gnutella_1.1.8-2
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+based on debian's settings at https://lintian.debian.org/full/lucab@debian.org.html#gtk-gnutella_1.1.8-2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/18195
-base-commit: fc4e4fe0830916af12ccc740d354f7fa32127c7d
+ pkgs/tools/networking/p2p/gtk-gnutella/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/networking/p2p/gtk-gnutella/default.nix b/pkgs/tools/networking/p2p/gtk-gnutella/default.nix
+index 3b5b83c05e1b..a29503aba1e7 100644
+--- a/pkgs/tools/networking/p2p/gtk-gnutella/default.nix
++++ b/pkgs/tools/networking/p2p/gtk-gnutella/default.nix
+@@ -16,6 +16,8 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [ bison binutils gettext pkgconfig ];
+   buildInputs = [ glib gnutls gtk libxml2 zlib ];
+ 
++  hardeningDisable = [ "bindnow" "fortify" "pic" "relro" ];
++
+   configureScript = "./build.sh --configure-only";
+ 
+   meta = with stdenv.lib; {
