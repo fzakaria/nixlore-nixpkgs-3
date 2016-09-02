@@ -1,53 +1,56 @@
-From: "tokengeek" <tokengeek@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: brightbox-image: Change to use makeBinPath breaks evaluation
-Date: Fri, 02 Sep 2016 09:49:34 +0000
-Message-ID: <18208@nixpkgs.nixlore.dev>
+Subject: Zero Hydra Failures for 16.09
+Date: Fri, 02 Sep 2016 09:53:19 +0000
+Message-ID: <18209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18208
-X-GitHub-Login: tokengeek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+This is a call for testing of [release-16.09](https://github.com/NixOS/nixpkgs/tree/release-16.09) branch and fixing build failures.
 
-The change to use `makeBinPath` at 74a3a2c broke evaluation of  `config.system.build.brightboxImage`
-
-The expression was changed to reference `stdenv` but that is undefined.
-
-It evaluates and builds with the following change?
-
-``` diff
-diff --git a/nixos/modules/virtualisation/brightbox-image.nix b/nixos/modules/virtualisation/brightbox-image.nix
-index 760a710..ab49d88 100644
---- a/nixos/modules/virtualisation/brightbox-image.nix
-+++ b/nixos/modules/virtualisation/brightbox-image.nix
-@@ -20,7 +20,7 @@ in
-
-           postVM =
-             ''
--              PATH=$PATH:${stdenv.lib.makeBinPath [ pkgs.gnutar pkgs.gzip ]}
-+              PATH=$PATH:${lib.makeBinPath [ pkgs.gnutar pkgs.gzip ]}
-               pushd $out
-               ${pkgs.qemu_kvm}/bin/qemu-img convert -c -O qcow2 $diskImageBase nixos.qcow2
-               rm $diskImageBase
-```
-
-What I'm not sure about is if this is all that is required or if there is anything more before I submit a PR.
-### Steps to reproduce
-
-``` shell
-# in local nixpkgs checkout...
-$ git co 74a3a2cd7e409062ad3efa61e84d366a8f67c853
-$ NIXOS_CONFIG=/home/paul/nixpkgs/nixos/modules/virtualisation/brightbox-config.nix nix-build /home/paul/nixpkgs/nixos/ -A config.system.build.brightboxImage --argstr system x86_64-linux --show-trace --dry-run
-error: while evaluating the attribute ‘postVM’ of the derivation ‘brightbox-image’ at /home/paul/nixpkgs/pkgs/build-support/trivial-builders.nix:10:14:
-undefined variable ‘stdenv’ at /nix/store/aplpicmsrnbkjl68jwjh96j9a09kbc4a-modules/virtualisation/brightbox-image.nix:23:28
-```
-## Technical details
-- System: 16.09.git.465c5ec (Flounder)
-- Nix version: nix-env (Nix) 1.11.3
-- Nixpkgs version: 16.09.git.465c5ec (local git checkout with patches)
+Build failures of latest evaluation on http://hydra.nixos.org/jobset/nixos/release-16.09:
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/18208
+- [ ] [nixos.tests.grsecurity.i686-linux](http://hydra.nixos.org/build/40684687)
+  - maintainers: @copumpkin, @joachifm
+- [x] [nixos.tests.mathics.i686-linux](http://hydra.nixos.org/build/40674177)
+  - maintainers: @benley
+- [x] [nixos.tests.mathics.x86_64-linux](http://hydra.nixos.org/build/40669814)
+  - maintainers: @benley
+- [x] [nixos.tests.networking.networkd.macvlan.i686-linux](http://hydra.nixos.org/build/40687294)
+  - maintainers: @wkennington
+- [x] [nixos.tests.networking.networkd.macvlan.x86_64-linux](http://hydra.nixos.org/build/40690193)
+  - maintainers: @wkennington
+- [ ] [nixos.tests.pumpio.i686-linux](http://hydra.nixos.org/build/40683104)
+  - maintainers: @rvl
+- [ ] [nixos.tests.virtualbox.net-hostonlyif](http://hydra.nixos.org/build/40690563)
+  - maintainers: @aszlig, @wkennington
+- [ ] [nixpkgs.amdappsdkFull.i686-linux](http://hydra.nixos.org/build/40674388)
+  - maintainers: @offlinehacker 
+- [ ] [nixpkgs.amdappsdkFull.x86_64-linux](http://hydra.nixos.org/build/40693335)
+  - maintainers: @offlinehacker 
+- [ ] [nixpkgs.linuxPackages_chromiumos_3_14.ena.x86_64-linux](http://hydra.nixos.org/build/40678486)
+  - maintainers: @edolstra 
+- [ ] [nixpkgs.linuxPackages_chromiumos_3_14.virtualboxGuestAdditions.x86_64-linux](http://hydra.nixos.org/build/40674923)
+  - maintainers: @sander
+- [x] [nixpkgs.linuxPackages_chromiumos_3_18.lttng-modules.x86_64-linux](http://hydra.nixos.org/build/40669306)
+  - maintainers: @bjornfor
+- [x] [nixpkgs.linuxPackages_chromiumos_latest.lttng-modules.x86_64-linux](http://hydra.nixos.org/build/40692727)
+  - maintainers: @bjornfor
+- [ ] [nixpkgs.linuxPackages_grsec_nixos.virtualboxGuestAdditions.i686-linux](http://hydra.nixos.org/build/40685836)
+  - maintainers: @sander
+- [ ] [nixpkgs.linuxPackages_grsec_nixos.virtualboxGuestAdditions.x86_64-linux](http://hydra.nixos.org/build/40670574)
+  - maintainers: @sander
+- [x] [nixpkgs.mysqlWorkbench.x86_64-linux](http://hydra.nixos.org/build/40671281)
+  - maintainers: Karn
+- [x] [nixpkgs.x42-plugins.x86_64-linux](http://hydra.nixos.org/build/40671510)
+  - maintainers: @magnetophon
+
+cc @NixOS/nixpkgs-committers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18209
