@@ -1,31 +1,60 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Peter Hoeg" <peter@speartail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Start session D-Bus daemon via systemd user units
-Date: Fri, 02 Sep 2016 14:30:05 +0000
-Message-ID: <18222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dbus nixos module: add units for systemd user session
+Date: Fri, 02 Sep 2016 14:30:06 +0000
+Message-ID: <18222.patch.ad4673b728db@nixpkgs.nixlore.dev>
+In-Reply-To: <18222@nixpkgs.nixlore.dev>
+References: <18222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18222/commits/ad4673b728dbeab01237ad65a823c8a42246fb02
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This patch makes dbus launch with any user session instead of
+leaving it up to the desktop environment launch script to run it.
 
-This fixes a non-fatal error in KDE 5 startup. It is also upstream's recommended way to start D-Bus. When kdbus is ready, it will be the only way to start session busses.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+It has been tested with KDE, which simply uses the running daemon
+instead of launching its own.
 
+This is upstream's recommended way to run dbus.
 ---
+ nixos/modules/services/system/dbus.nix | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-Thanks to @peterhoeg for the implementation!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18222
-base-commit: 3df000ade9e40e1c36d5d5533224cee18979ee4e
+diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
+index 8bcd6f01656d..625f7513e378 100644
+--- a/nixos/modules/services/system/dbus.nix
++++ b/nixos/modules/services/system/dbus.nix
+@@ -122,6 +122,30 @@ in
+ 
+     systemd.services.dbus.restartTriggers = [ configDir ];
+ 
++    systemd.user = {
++      services.dbus = {
++        description = "D-Bus User Message Bus";
++        requires = [ "dbus.socket" ];
++        # NixOS doesn't support "Also" so we pull it in manually
++        # As the .service is supposed to come up at the same time as
++        # the .socket, we use basic.target instead of default.target
++        wantedBy = [ "basic.target" ];
++        serviceConfig = {
++          ExecStart = "${pkgs.dbus_daemon}/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation";
++          ExecReload = "${pkgs.dbus_daemon}/bin/dbus-send --print-reply --session --type=method_call --dest=org.freedesktop.DBus / org.freedesktop.DBus.ReloadConfig";
++        };
++      };
++
++      sockets.dbus = {
++        description = "D-Bus User Message Bus Socket";
++        socketConfig = {
++          ListenStream = "%t/bus";
++          ExecStartPost = "-${config.systemd.package}/bin/systemctl --user set-environment DBUS_SESSION_BUS_ADDRESS=unix:path=%t/bus";
++        };
++        wantedBy = [ "sockets.target" ];
++      };
++    };
++
+     environment.pathsToLink = [ "/etc/dbus-1" "/share/dbus-1" ];
+ 
+   };
