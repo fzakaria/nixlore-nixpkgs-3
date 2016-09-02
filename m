@@ -1,33 +1,61 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Packer 0.10.1 build fix
-Date: Fri, 02 Sep 2016 13:40:38 +0000
-Message-ID: <18217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] packer: fixes compilation issues
+Date: Fri, 02 Sep 2016 13:40:39 +0000
+Message-ID: <18217.patch.511344a56d8f@nixpkgs.nixlore.dev>
+In-Reply-To: <18217@nixpkgs.nixlore.dev>
+References: <18217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18217/commits/511344a56d8f503c9b6d34404f0b9439863ba507
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Build is currently broken for the 16.09 release. #18209
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* the default output for buildGoPackage is not "out" anymore
+* go 1.7 has removed the linker flag deprecation which breaks packer's
+  Makefile
 ---
+ pkgs/development/tools/packer/default.nix |  4 ++--
+ pkgs/top-level/all-packages.nix           | 12 +++++++++++-
+ 2 files changed, 13 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18217
-base-commit: 79d673e21cdaf80c367de743be774ef95d6636d1
+diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
+index 5b8c13e3baf9..7e8e2092ceb7 100644
+--- a/pkgs/development/tools/packer/default.nix
++++ b/pkgs/development/tools/packer/default.nix
+@@ -5,9 +5,9 @@ stdenv.mkDerivation rec {
+   name = "packer-${version}";
+   version = "0.10.1";
+ 
+-  src = import ./deps.nix {
++  src = (import ./deps.nix {
+     inherit stdenv lib gox gotools buildGoPackage fetchgit fetchhg fetchbzr fetchsvn;
+-  };
++  }).out;
+ 
+   buildInputs = [ src.go gox gotools ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6826d4bc5d01..ed7bb3611f06 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -170,7 +170,17 @@ in
+ 
+   fetchMavenArtifact = callPackage ../build-support/fetchmavenartifact { };
+ 
+-  packer = callPackage ../development/tools/packer { };
++  packer = callPackage ../development/tools/packer {
++    # Go 1.7 changed the linker flag format
++    buildGoPackage = buildGo16Package;
++    gotools = self.gotools.override {
++      buildGoPackage = buildGo16Package;
++      go = self.go_1_6;
++    };
++    gox = self.gox.override {
++      buildGoPackage = buildGo16Package;
++    };
++  };
+ 
+   fetchpatch = callPackage ../build-support/fetchpatch { };
+ 
