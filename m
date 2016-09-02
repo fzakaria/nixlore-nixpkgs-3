@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: 3.8.0 -> 3.9.0
-Date: Fri, 02 Sep 2016 17:50:19 +0000
-Message-ID: <18007.c244443496@nixpkgs.nixlore.dev>
-In-Reply-To: <18007@nixpkgs.nixlore.dev>
-References: <18007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: Fix use with extensions
+Date: Fri, 02 Sep 2016 18:08:06 +0000
+Message-ID: <17838.c244447952@nixpkgs.nixlore.dev>
+In-Reply-To: <17838@nixpkgs.nixlore.dev>
+References: <17838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18007#issuecomment-244443496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17838#issuecomment-244447952
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There release was just announced!
+OK with me. It would be nicer to hard-code the paths directly in the executables, but that might be complicated if they use the same path for things that we split now...
