@@ -1,18 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Building Go 1.6 packages depends on Go 1.7
-Date: Fri, 02 Sep 2016 16:24:25 +0000
-Message-ID: <18224@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 16.09
+Date: Fri, 02 Sep 2016 16:52:43 +0000
+Message-ID: <18209.c244429242@nixpkgs.nixlore.dev>
+In-Reply-To: <18209@nixpkgs.nixlore.dev>
+References: <18209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18224
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-244429242
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-The generic Go package builder uses `govers` which is built by the latest version of Go.  You can  turn this off with `dontRenameImports = true;` but that isn't an ideal solution for this problem.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/18224
+Fixed DBIxClass/hydra
