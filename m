@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postgresql: Fix use with extensions
-Date: Fri, 02 Sep 2016 09:50:03 +0000
-Message-ID: <17838.c244332734@nixpkgs.nixlore.dev>
+Date: Fri, 02 Sep 2016 09:57:17 +0000
+Message-ID: <17838.c244334346@nixpkgs.nixlore.dev>
 In-Reply-To: <17838@nixpkgs.nixlore.dev>
 References: <17838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17838#issuecomment-244332734
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17838#issuecomment-244334346
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If @vcunat doesn't have any objections, I'll merge this soonish.
+I have just updated the `name` attribute of the postgis test to `postgis`…
