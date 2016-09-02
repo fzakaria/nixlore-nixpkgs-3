@@ -1,27 +1,37 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ggz_base_libs: fix build
-Date: Fri, 02 Sep 2016 10:09:16 +0000
-Message-ID: <18212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ggz_base_libs: fix build
+Date: Fri, 02 Sep 2016 10:09:17 +0000
+Message-ID: <18212.patch.4030334cefef@nixpkgs.nixlore.dev>
+In-Reply-To: <18212@nixpkgs.nixlore.dev>
+References: <18212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18212/commits/4030334cefef67ee287a4616d6460d6008854519
 X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/18212
-base-commit: d6dbe43af2aab0e371ea2eb57331da67f3f1ad34
+ pkgs/development/libraries/ggz_base_libs/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/ggz_base_libs/default.nix b/pkgs/development/libraries/ggz_base_libs/default.nix
+index 631160487d8e..6003c5ea33ea 100644
+--- a/pkgs/development/libraries/ggz_base_libs/default.nix
++++ b/pkgs/development/libraries/ggz_base_libs/default.nix
+@@ -12,8 +12,13 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ intltool openssl expat libgcrypt ];
+ 
++  patchPhase = ''
++    substituteInPlace configure \
++      --replace "/usr/local/ssl/include" "${openssl.dev}/include" \
++      --replace "/usr/local/ssl/lib" "${openssl.out}/lib"
++  '';
++
+   configureFlags = [
+-    "--with-ssl-dir=${openssl.dev}/"
+     "--with-tls"
+   ];
+ 
