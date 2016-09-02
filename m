@@ -1,39 +1,16 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.django: 1.10 -> 1.10.1
-Date: Fri, 02 Sep 2016 12:10:27 +0000
-Message-ID: <18215.patch.d77e00348c19@nixpkgs.nixlore.dev>
-In-Reply-To: <18215@nixpkgs.nixlore.dev>
-References: <18215@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 16.09
+Date: Fri, 02 Sep 2016 12:42:18 +0000
+Message-ID: <18209.c244364222@nixpkgs.nixlore.dev>
+In-Reply-To: <18209@nixpkgs.nixlore.dev>
+References: <18209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18215/commits/d77e00348c19fc766e398a0ce2a6c98ccc2e048a
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-244364222
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a bugfix release in the 1.10 branch.
-See https://docs.djangoproject.com/en/1.10/releases/1.10.1/
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ea31cac99679..cffb0c02f2a5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9176,12 +9176,12 @@ in modules // {
- 
-   django_1_10 = buildPythonPackage rec {
-     name = "Django-${version}";
--    version = "1.10";
-+    version = "1.10.1";
-     disabled = pythonOlder "2.7";
- 
-     src = pkgs.fetchurl {
-       url = "http://www.djangoproject.com/m/releases/1.10/${name}.tar.gz";
--      sha256 = "01bh5yra6zyxcpqacahbwfbn0y4ivw07j2jsw3crvmjzivb6if26";
-+      sha256 = "1wr438yykg0m5s9xini36hc826di55jm6by8syplczxnbjrcbrnn";
-     };
- 
-     patches = [
+It looks like Mesos errors are caused by `readdir_r` deprecation in `libc` -> https://sourceware.org/ml/libc-alpha/2016-02/msg00093.html
+https://issues.apache.org/jira/browse/MESOS-6013
