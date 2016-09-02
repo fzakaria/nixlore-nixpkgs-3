@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmpi: fix libtool issue #18147 by stripping libtool *.la files
-Date: Fri, 02 Sep 2016 19:10:35 +0000
-Message-ID: <18148.c244462960@nixpkgs.nixlore.dev>
-In-Reply-To: <18148@nixpkgs.nixlore.dev>
-References: <18148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesos: 0.28.0 -> 0.28.2
+Date: Fri, 02 Sep 2016 19:11:04 +0000
+Message-ID: <18220.c244463074@nixpkgs.nixlore.dev>
+In-Reply-To: <18220@nixpkgs.nixlore.dev>
+References: <18220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18148#issuecomment-244462960
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18220#issuecomment-244463074
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`*.la` truly are more often a problem than a benefit. `*.pc` have replaced them nowadays, AFAIK.
+LGTM
