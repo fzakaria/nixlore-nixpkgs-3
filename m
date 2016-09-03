@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Java segfaults when running JOSM
-Date: Fri, 26 Aug 2016 07:29:29 +0000
-Message-ID: <15117.c242651366@nixpkgs.nixlore.dev>
-In-Reply-To: <15117@nixpkgs.nixlore.dev>
-References: <15117@nixpkgs.nixlore.dev>
+Subject: Re: Cargo from nix "Failed to resolve address for https"
+Date: Sat, 03 Sep 2016 10:20:59 +0000
+Message-ID: <15232.closed.1472898059@nixpkgs.nixlore.dev>
+In-Reply-To: <15232@nixpkgs.nixlore.dev>
+References: <15232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15117#issuecomment-242651366
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15232
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be fixed in staging.
+Closed.
