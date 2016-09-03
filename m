@@ -1,40 +1,31 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] xapianBindings: fix calls to sphinx-bulid in python bindings Makefile
-Date: Sat, 03 Sep 2016 19:48:46 +0000
-Message-ID: <18272.patch.3ca74495d211@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] xapian-omega: pin to xapian library version
+Date: Sat, 03 Sep 2016 19:48:47 +0000
+Message-ID: <18272.patch.8f6664b74434@nixpkgs.nixlore.dev>
 In-Reply-To: <18272@nixpkgs.nixlore.dev>
 References: <18272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18272/commits/3ca74495d211408286564b140badd3631089d4ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18272/commits/8f6664b74434f449e831496acd167ac33f233191
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/xapian/bindings/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/tools/misc/xapian-omega/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/xapian/bindings/default.nix b/pkgs/development/libraries/xapian/bindings/default.nix
-index 4db6e57546ae..7187f9b575fd 100644
---- a/pkgs/development/libraries/xapian/bindings/default.nix
-+++ b/pkgs/development/libraries/xapian/bindings/default.nix
-@@ -23,6 +23,17 @@ composableDerivation.composableDerivation {} rec {
-            name = "python";
-            enable = {
-             buildInputs = [ python sphinx ];
-+
-+            # Our `sphinx-build` binary is a shell wrapper around
-+            # `sphinx-build` python code. Makefile tries to execute it
-+            # using python2 and fails. Fixing that here.
-+            patchPhase = ''
-+              for a in python/Makefile* ; do
-+                substituteInPlace $a \
-+                  --replace '$(PYTHON2) $(SPHINX_BUILD)' '$(SPHINX_BUILD)'
-+              done
-+            '';
-+
-             # export same env vars as in pythonNew
-             preConfigure = ''
-               export PYTHON_LIB=$out/lib/${python.libPrefix}/site-packages
+diff --git a/pkgs/tools/misc/xapian-omega/default.nix b/pkgs/tools/misc/xapian-omega/default.nix
+index c3798878f1b0..7c64c2e90d4e 100644
+--- a/pkgs/tools/misc/xapian-omega/default.nix
++++ b/pkgs/tools/misc/xapian-omega/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "xapian-omega-${version}";
+-  version = "1.4.0";
++  version = (builtins.parseDrvName xapian.name).version;
+ 
+   src = fetchurl {
+     url = "http://oligarchy.co.uk/xapian/${version}/xapian-omega-${version}.tar.xz";
