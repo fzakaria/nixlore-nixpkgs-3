@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 16.09
-Date: Sat, 03 Sep 2016 12:06:26 +0000
-Message-ID: <18209.c244542758@nixpkgs.nixlore.dev>
-In-Reply-To: <18209@nixpkgs.nixlore.dev>
-References: <18209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove broken hyperdex package and dependencies. Closes #17995.
+Date: Sat, 03 Sep 2016 12:27:36 +0000
+Message-ID: <18235.c244543616@nixpkgs.nixlore.dev>
+In-Reply-To: <18235@nixpkgs.nixlore.dev>
+References: <18235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-244542758
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18235#issuecomment-244543616
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was check-boxing myself on that list, for stuff I fixed or verified to build.
++1 from me, will merge if nobody objects soon.
