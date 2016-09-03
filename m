@@ -1,31 +1,27 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Finding JetBrains IntelliJ IDEA easier
-Date: Sat, 03 Sep 2016 03:07:16 +0000
-Message-ID: <18241@nixpkgs.nixlore.dev>
+Subject: Add a way to filter trusted Certificate Authorities
+Date: Sat, 03 Sep 2016 03:16:37 +0000
+Message-ID: <18242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18241
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18242
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-@edwtjo 
-The JetBrains IntelliJ IDEA  can't be found using the search string "IntelliJ" on the main website. It would be nice for other users, who might just know it under this name, to find it easier.
+There are ways to add to CAs, but not to remove any from the default generated cacert.
+### Steps to reproduce
 
-kind regards
-Willi
-### Suggestion
-
-Maybe adding a small piece of additional information to the short description would help:
-current: "Integrated Development Environment (IDE) by Jetbrains, community edition"
--> "Integrated Development Environment (IDE) by Jetbrains, IntelliJ IDEA community edition"
-- System: NixOS version 16.09
-- Nix version: 1.11.3
-- Nixpkgs version: 16.09
-- Kernel version: 4.6.7
+see:
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/security/ca.nix
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/misc/cacert/default.nix
+## Technical details
+- System: 16.09pre90208.f19c961 (Flounder)
+- Nix version: nix-env (Nix) 1.11.3
+- Nixpkgs version: 16.09pre90208.f19c961
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/18241
+GitHub: https://github.com/NixOS/nixpkgs/issues/18242
