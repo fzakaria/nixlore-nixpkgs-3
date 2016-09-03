@@ -1,33 +1,15 @@
-From: "brainrake" <brainrake@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform: 0.7.1 -> 0.7.2
-Date: Sat, 03 Sep 2016 18:47:15 +0000
-Message-ID: <18270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: 0.7.1 -> 0.7.2
+Date: Sat, 03 Sep 2016 18:47:16 +0000
+Message-ID: <18270.c244563418@nixpkgs.nixlore.dev>
+In-Reply-To: <18270@nixpkgs.nixlore.dev>
+References: <18270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18270
-X-GitHub-Login: brainrake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18270#issuecomment-244563418
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version update.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18270
-base-commit: 639f98ff3c001f171bc255c5a33b3c9c311ea999
+@brainrape, thanks for your PR! By analyzing the annotation information on this pull request, we identified @kamilchm, @zimbatm and @siddharthist to be potential reviewers
