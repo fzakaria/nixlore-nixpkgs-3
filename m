@@ -1,15 +1,20 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xapian*: 1.2.* -> 1.4.0
-Date: Sat, 03 Sep 2016 18:09:08 +0000
-Message-ID: <18257.c244561451@nixpkgs.nixlore.dev>
-In-Reply-To: <18257@nixpkgs.nixlore.dev>
-References: <18257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] odp-dpdk: 10.10.01 -> 2016-08-16
+Date: Sat, 03 Sep 2016 18:15:30 +0000
+Message-ID: <18269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18257#issuecomment-244561451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18269
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke `xapianBindings`, see e.g., https://hydra.nixos.org/build/39884888
+Fixes build against dpdk 16.06
+
+Tested build against linux, linux_latest, linux_3_18, linux_4_1,
+linux_4_6, linux_grsec_nixos, linux_chromiumos_3_18.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18269
+base-commit: 1542bddcc8ea3fe95754e5f0ea316bd268af971d
