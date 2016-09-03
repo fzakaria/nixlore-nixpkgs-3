@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Made kernel config more customisable
-Date: Sat, 03 Sep 2016 15:45:44 +0000
-Message-ID: <18058.c244553751@nixpkgs.nixlore.dev>
-In-Reply-To: <18058@nixpkgs.nixlore.dev>
-References: <18058@nixpkgs.nixlore.dev>
+Subject: Re: SDL + OpenGL is broken
+Date: Sat, 03 Sep 2016 15:47:48 +0000
+Message-ID: <18247.c244553863@nixpkgs.nixlore.dev>
+In-Reply-To: <18247@nixpkgs.nixlore.dev>
+References: <18247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18058#issuecomment-244553751
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18247#issuecomment-244553863
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs a rebase, at least. Would like to get some more feedback on this. cc @shlevy as well
+Thanks!
