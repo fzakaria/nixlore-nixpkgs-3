@@ -1,59 +1,37 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdf2iso: init at 0.3.1
-Date: Sat, 03 Sep 2016 14:03:00 +0000
-Message-ID: <18258.patch.4d308dcd5172@nixpkgs.nixlore.dev>
-In-Reply-To: <18258@nixpkgs.nixlore.dev>
-References: <18258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update and refactor UT2004
+Date: Sat, 03 Sep 2016 14:04:22 +0000
+Message-ID: <18259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18258/commits/4d308dcd5172395a3671ab7c2ed7ee7d23a0864e
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18259
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/cd-dvd/mdf2iso/default.nix | 20 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/tools/cd-dvd/mdf2iso/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/cd-dvd/mdf2iso/default.nix b/pkgs/tools/cd-dvd/mdf2iso/default.nix
-new file mode 100644
-index 000000000000..c87d5783ff6f
---- /dev/null
-+++ b/pkgs/tools/cd-dvd/mdf2iso/default.nix
-@@ -0,0 +1,20 @@
-+{stdenv, fetchgit}:
-+
-+stdenv.mkDerivation rec {
-+  name = "mdf2iso-${version}";
-+  version = "0.3.1";
-+
-+  src = fetchgit {
-+    url    = https://anonscm.debian.org/cgit/collab-maint/mdf2iso.git;
-+    rev    = "5a8acaf3645bff863f9f16ea1d3632c312f01523";
-+    sha256 = "0f2jx8dg1sxc8y0sisqhqsqg7pj1j84fp08nahp0lfcq522pqbhl";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "Small utility that converts MDF images to ISO format";
-+    homepage = src.url;
-+    license = licenses.gpl2;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.oxij ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9c47d59069a2..9e04389e6a54 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1020,6 +1020,8 @@ in
- 
-   cdrkit = callPackage ../tools/cd-dvd/cdrkit { };
- 
-+  mdf2iso = callPackage ../tools/cd-dvd/mdf2iso { };
-+
-   libceph = self.ceph.lib;
-   ceph = callPackage ../tools/filesystems/ceph { boost = boost159; };
-   ceph-dev = self.ceph;
+Update the game to the latest demo version and allow to use full game resources if available.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+With this one can build `ut2004Packages.ut2004 [ fullGame latestPatch ]` and play the full game. I have expressions for both the full game (for GOG version) and the latest patch but as per https://github.com/NixOS/nixpkgs/pull/10981 we don't want to include packages that require paid data files. I think of publishing them in a separate repo later along with several other packages like this.
+
+Merging in several days unless someone spots a problem.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18259
+base-commit: 358232f68abf341b731ef12b0e1febb40cf78808
