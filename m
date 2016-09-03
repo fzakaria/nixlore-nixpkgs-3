@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbox: 8.4.21 -> 9.4.49
-Date: Sat, 03 Sep 2016 14:32:16 +0000
-Message-ID: <18261.c244549703@nixpkgs.nixlore.dev>
-In-Reply-To: <18261@nixpkgs.nixlore.dev>
-References: <18261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-fonts: Fix output hash
+Date: Sat, 03 Sep 2016 14:32:41 +0000
+Message-ID: <18092.c244549728@nixpkgs.nixlore.dev>
+In-Reply-To: <18092@nixpkgs.nixlore.dev>
+References: <18092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18261#issuecomment-244549703
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18092#issuecomment-244549728
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg, thanks for your PR! By analyzing the annotation information on this pull request, we identified @ttuegel, @amiddelk and @abbradar to be potential reviewers
+This indicates that there's an impurity in the build somewhere.
