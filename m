@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "stapelberg" <stapelberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: document design behind `/run/opengl-driver`
-Date: Fri, 02 Sep 2016 17:46:07 +0000
-Message-ID: <6802.c244442371@nixpkgs.nixlore.dev>
+Date: Sat, 03 Sep 2016 09:53:14 +0000
+Message-ID: <6802.c244537688@nixpkgs.nixlore.dev>
 In-Reply-To: <6802@nixpkgs.nixlore.dev>
 References: <6802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6802#issuecomment-244442371
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6802#issuecomment-244537688
+X-GitHub-Login: stapelberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm relatively certain about the assumption. I don't know anyone around nixos.org who would know with more certainty; maybe there's even noone. EDIT: it should be possible to ask some people around mesa upstream, for example.
+For more context, I managed to solve the issue I was having: an old version of chrome (51) was still installed in root’s profile. Removing that version and instead installing chrome system-wide (via `/etc/nixos/configuration.nix`) solved the issue.
+
+However, this behavior violates one of the assumptions I had about NixOS: I assumed that software, once installed, will keep working. This is clearly not the case if chrome breaks when I install a newer version of the mesa drivers.
+
+So, let’s try to approach this issue from another angle: could we change the behavior so that we don’t run the risk of breaking installed software?
