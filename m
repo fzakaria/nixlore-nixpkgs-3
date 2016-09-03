@@ -1,39 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: SDL + OpenGL is broken
-Date: Sat, 03 Sep 2016 10:28:48 +0000
-Message-ID: <18247.c244539045@nixpkgs.nixlore.dev>
+Date: Sat, 03 Sep 2016 10:37:20 +0000
+Message-ID: <18247.c244539408@nixpkgs.nixlore.dev>
 In-Reply-To: <18247@nixpkgs.nixlore.dev>
 References: <18247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18247#issuecomment-244539045
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18247#issuecomment-244539408
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got SDL to recognize OpenGL support by using `mesa_glu` instead of `mesa_noglu` as a build input:
-
-``` patch
-diff --git a/pkgs/development/libraries/SDL/default.nix b/pkgs/development/libraries/SDL/default.nix
-index de699e2..ca097b8 100644
---- a/pkgs/development/libraries/SDL/default.nix
-+++ b/pkgs/development/libraries/SDL/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, fetchpatch, pkgconfig, audiofile, libcap
--, openglSupport ? false, mesa_noglu
-+, openglSupport ? false, mesa_glu
- , alsaSupport ? true, alsaLib
- , x11Support ? true, libXext, libICE, libXrandr
- , pulseaudioSupport ? true, libpulseaudio
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-     optionals x11Support [ libXext libICE libXrandr ] ++
-     optional alsaSupport alsaLib ++
-     optional stdenv.isLinux libcap ++
--    optional openglSupport mesa_noglu ++
-+    optional openglSupport mesa_glu ++
-     optional pulseaudioSupport libpulseaudio ++
-     optional stdenv.isDarwin Cocoa;
-```
-
-Then at least `nixpkgs.blackshades` started OK.
+`teeworlds` as well. Amazingly fast resolution. I assume you want to push it yourself?
