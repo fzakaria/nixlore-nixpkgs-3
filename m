@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pyqt4 and pyqt5 do not build
-Date: Sat, 03 Sep 2016 15:53:45 +0000
-Message-ID: <18250.c244554205@nixpkgs.nixlore.dev>
-In-Reply-To: <18250@nixpkgs.nixlore.dev>
-References: <18250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Made kernel config more customisable
+Date: Sat, 03 Sep 2016 15:57:25 +0000
+Message-ID: <18058.c244554403@nixpkgs.nixlore.dev>
+In-Reply-To: <18058@nixpkgs.nixlore.dev>
+References: <18058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18250#issuecomment-244554205
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18058#issuecomment-244554403
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm confident it works the same as before the recent breakage, whatever the status was. I tested running `electrum` at least.
+What's the goal of this exactly? I'm pretty sure the ? just means "if this kernel happens not to define this symbol, then don't error out", how is that more customizable?
