@@ -1,17 +1,15 @@
-From: "stapelberg" <stapelberg@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update google-chrome versions
-Date: Fri, 02 Sep 2016 18:39:40 +0000
-Message-ID: <17500.c244455695@nixpkgs.nixlore.dev>
-In-Reply-To: <17500@nixpkgs.nixlore.dev>
-References: <17500@nixpkgs.nixlore.dev>
+Subject: Re: ghcWithHoogle broken
+Date: Sat, 03 Sep 2016 14:37:25 +0000
+Message-ID: <17540.c244549980@nixpkgs.nixlore.dev>
+In-Reply-To: <17540@nixpkgs.nixlore.dev>
+References: <17540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17500#issuecomment-244455695
-X-GitHub-Login: stapelberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17540#issuecomment-244549980
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Worth noting: It looks like google-chrome-beta and google-chrome-dev derivations are still broken, because the override to change the channel name isn't having the right effect.
-
-Indeed. See also https://github.com/NixOS/nixpkgs/issues/18225
+I created a quick PR that does that.
