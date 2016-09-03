@@ -1,15 +1,15 @@
-From: "Balletie" <Balletie@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-fonts: Fix output hash
-Date: Sat, 03 Sep 2016 16:34:00 +0000
-Message-ID: <18092.c244556276@nixpkgs.nixlore.dev>
-In-Reply-To: <18092@nixpkgs.nixlore.dev>
-References: <18092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: fix ghcWithHoogle to version 4
+Date: Sat, 03 Sep 2016 16:37:57 +0000
+Message-ID: <18263.merged.1472920677@nixpkgs.nixlore.dev>
+In-Reply-To: <18263@nixpkgs.nixlore.dev>
+References: <18263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18092#issuecomment-244556276
-X-GitHub-Login: Balletie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18263
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, that'd probably be it then. Just curious, why is this `useChroot` option not true by default? It shouldn't have too much of an effect on performance right?
+Merged into master as aecefd5579290fedb9a218937ae7c466a5c3874f.
