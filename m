@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mark spl as broken spl on kernel 4.7 or higher
-Date: Sat, 03 Sep 2016 12:00:33 +0000
-Message-ID: <18251.merged.1472904033@nixpkgs.nixlore.dev>
-In-Reply-To: <18251@nixpkgs.nixlore.dev>
-References: <18251@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 16.09
+Date: Sat, 03 Sep 2016 12:03:46 +0000
+Message-ID: <18209.c244542652@nixpkgs.nixlore.dev>
+In-Reply-To: <18209@nixpkgs.nixlore.dev>
+References: <18209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18251
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-244542652
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-16.09 as a3f2c9d8413c3c3d437e5af11443df67ee19af4d.
+@domenkozar spl on kernels >= 4.7 are now marked as broken until new spl release is there. you want us to check off stuff from the list or you want to do it?
