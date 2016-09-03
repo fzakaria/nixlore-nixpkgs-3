@@ -1,15 +1,39 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] odp-dpdk: 10.10.01 -> 2016-08-16
+Subject: [PATCH 1/2] odp-dpdk: cleanup build inputs
 Date: Sat, 03 Sep 2016 18:15:31 +0000
-Message-ID: <18269.c244561799@nixpkgs.nixlore.dev>
+Message-ID: <18269.patch.fe41a833db38@nixpkgs.nixlore.dev>
 In-Reply-To: <18269@nixpkgs.nixlore.dev>
 References: <18269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18269#issuecomment-244561799
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18269/commits/fe41a833db38a3c257cb9cb645d03013222b1859
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm, thanks for your PR! By analyzing the annotation information on this pull request, we identified @abuibrahim to be a potential reviewer
+---
+ pkgs/os-specific/linux/odp-dpdk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/odp-dpdk/default.nix b/pkgs/os-specific/linux/odp-dpdk/default.nix
+index faf57450ce13..9367f347721b 100644
+--- a/pkgs/os-specific/linux/odp-dpdk/default.nix
++++ b/pkgs/os-specific/linux/odp-dpdk/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchgit, autoreconfHook, openssl, libpcap, dpdk, bash }:
++{ stdenv, fetchgit, autoreconfHook, openssl, libpcap, dpdk }:
+ 
+ stdenv.mkDerivation rec {
+   name = "odp-dpdk-${version}";
+@@ -10,8 +10,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1kf090bizr0p0cxn525qpmypb5j86imvxrfpmwbl7vqqfh74j5ax";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook bash ];
+-  buildInputs = [ stdenv openssl dpdk libpcap ];
++  nativeBuildInputs = [ autoreconfHook ];
++  buildInputs = [ openssl dpdk libpcap ];
+ 
+   RTE_SDK = "${dpdk}";
+   RTE_TARGET = "x86_64-native-linuxapp-gcc";
