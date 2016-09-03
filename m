@@ -1,27 +1,15 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k3d: 0.8.0.3 -> 0.8.0.5, fixes build
-Date: Sat, 03 Sep 2016 00:05:41 +0000
-Message-ID: <18239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3d: 0.8.0.3 -> 0.8.0.5, fixes build
+Date: Sat, 03 Sep 2016 00:05:42 +0000
+Message-ID: <18239.c244513351@nixpkgs.nixlore.dev>
+In-Reply-To: <18239@nixpkgs.nixlore.dev>
+References: <18239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18239
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18239#issuecomment-244513351
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18239
-base-commit: 3949abee6501f41dda9d057810c458e33f38223b
+@womfoo, thanks for your PR! By analyzing the annotation information on this pull request, we identified @domenkozar, @7c6f434c and @urkud to be potential reviewers
