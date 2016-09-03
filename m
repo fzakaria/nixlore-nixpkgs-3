@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] st: 0.6 -> 0.7
-Date: Sat, 03 Sep 2016 12:56:42 +0000
-Message-ID: <18255.c244544898@nixpkgs.nixlore.dev>
-In-Reply-To: <18255@nixpkgs.nixlore.dev>
-References: <18255@nixpkgs.nixlore.dev>
+Subject: Re: pyqt4 and pyqt5 do not build
+Date: Sat, 03 Sep 2016 13:37:29 +0000
+Message-ID: <18250.c244546986@nixpkgs.nixlore.dev>
+In-Reply-To: <18250@nixpkgs.nixlore.dev>
+References: <18250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18255#issuecomment-244544898
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18250#issuecomment-244546986
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to see the patch have a more descriptive name and append to patches, not replacing it.
+It's not a random problem, and the graphical ISO is blocked by this.
