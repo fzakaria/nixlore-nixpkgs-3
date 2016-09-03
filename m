@@ -1,30 +1,36 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xapian*: 1.2.* -> 1.4.0
-Date: Sat, 03 Sep 2016 13:55:37 +0000
-Message-ID: <18257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xapian: 1.2.23 -> 1.4.0
+Date: Sat, 03 Sep 2016 13:55:38 +0000
+Message-ID: <18257.patch.49c1f415e85e@nixpkgs.nixlore.dev>
+In-Reply-To: <18257@nixpkgs.nixlore.dev>
+References: <18257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18257/commits/49c1f415e85e6abf44df5826e887558c53412b2c
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/xapian/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18257
-base-commit: ca465eeeb1f724673a2d436a58e73f4283a89404
+diff --git a/pkgs/development/libraries/xapian/default.nix b/pkgs/development/libraries/xapian/default.nix
+index 7c4b699e6152..36b55c59c245 100644
+--- a/pkgs/development/libraries/xapian/default.nix
++++ b/pkgs/development/libraries/xapian/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "xapian-${version}";
+-  version = "1.2.23";
++  version = "1.4.0";
+ 
+   src = fetchurl {
+     url = "http://oligarchy.co.uk/xapian/${version}/xapian-core-${version}.tar.xz";
+-    sha256 = "0z9lhvfaazzmd611bnii9a0d19sqnjs0s9vbcgjhcv8s9spax0wp";
++    sha256 = "0xv4da5rmqqzkkkzx2v3jwh5hz5zxhd2b7m8x30fk99a25blyn0h";
+   };
+ 
+   outputs = [ "out" "doc" ];
