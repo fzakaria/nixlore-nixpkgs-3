@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pyqt4 and pyqt5 do not build
-Date: Sat, 03 Sep 2016 15:17:18 +0000
-Message-ID: <18250.c244552117@nixpkgs.nixlore.dev>
-In-Reply-To: <18250@nixpkgs.nixlore.dev>
-References: <18250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainbowstream: 1.3.3 -> 1.3.5
+Date: Sat, 03 Sep 2016 15:19:17 +0000
+Message-ID: <18136.merged.1472915957@nixpkgs.nixlore.dev>
+In-Reply-To: <18136@nixpkgs.nixlore.dev>
+References: <18136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18250#issuecomment-244552117
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18136
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I deleted the symbolic link and tested `pythonPackages.qtconsole` and it seemed to work fine. I'll check it a bit further.
+Merged into master as e3659cbd534ffaf94045c543ff51be91bbc7f6c1.
