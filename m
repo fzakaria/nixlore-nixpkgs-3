@@ -1,73 +1,27 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: XFCE ignores choice of XMonad window manager on first attempt
-Date: Sat, 03 Sep 2016 00:01:11 +0000
-Message-ID: <18238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k3d: 0.8.0.3 -> 0.8.0.5, fixes build
+Date: Sat, 03 Sep 2016 00:05:41 +0000
+Message-ID: <18239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18238
-X-GitHub-Login: laMudri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18239
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-After a reboot, choosing “xfce + xmonad” from LightDM gives a plain xfce (+ xfwm) session. A workaround is to log out and (without doing anything else) log back in again.
-### Steps to reproduce
-
-Boot, choose “xfce + xmonad”, log in.
-
-Relevant parts of configuration.nix:
-
-``` nix
-{
-  # ...
-
-  services = {
-    xserver = {
-      enable = true;
-      exportConfiguration = true;
-
-      # ...
-
-      windowManager = {
-        default = "xmonad";
-        xmonad.enable = true;
-        xmonad.extraPackages = haskellPackages: with haskellPackages; [
-          xmonad-contrib
-          xmonad-extras
-          regex-posix
-          taffybar
-          turtle
-          #xmonad-screenshot
-        ];
-      };
-      desktopManager = {
-        default = "xfce";
-        xfce = {
-          enable = true;
-          thunarPlugins = with pkgs.xfce;
-          [ thunar_volman thunar-archive-plugin tumbler ];
-        };
-      };
-      displayManager = {
-        lightdm.enable = true;
-        sessionCommands = ''
-          ${pkgs.networkmanagerapplet}/bin/nm-applet &
-        '';
-      };
-
-      autorun = true;
-    };
-  };
-
-  # ...
-}
-```
-## Technical details
-- System: 16.09.git.6b20d5b (Flounder)
-- Nix version: nix-env (Nix) 1.11.3
-- Nixpkgs version: 16.09.git.6b20d5b
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/18238
+GitHub: https://github.com/NixOS/nixpkgs/pull/18239
+base-commit: 3949abee6501f41dda9d057810c458e33f38223b
