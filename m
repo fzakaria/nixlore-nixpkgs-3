@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-fonts: Fix output hash
-Date: Sat, 03 Sep 2016 14:39:54 +0000
-Message-ID: <18092.c244550096@nixpkgs.nixlore.dev>
-In-Reply-To: <18092@nixpkgs.nixlore.dev>
-References: <18092@nixpkgs.nixlore.dev>
+Subject: Re: pyqt4 and pyqt5 do not build
+Date: Sat, 03 Sep 2016 14:40:44 +0000
+Message-ID: <18250.c244550140@nixpkgs.nixlore.dev>
+In-Reply-To: <18250@nixpkgs.nixlore.dev>
+References: <18250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18092#issuecomment-244550096
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18250#issuecomment-244550140
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Err, I meant to say that I _cannot_ reproduce the original error.
+symbolic link instead of a new file?
