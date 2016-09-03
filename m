@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "mz-pdm" <mz-pdm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] accountsservice: refactor package and service
-Date: Fri, 02 Sep 2016 23:21:24 +0000
-Message-ID: <15893.c244508829@nixpkgs.nixlore.dev>
-In-Reply-To: <15893@nixpkgs.nixlore.dev>
-References: <15893@nixpkgs.nixlore.dev>
+Subject: Re: autoupgrade not run when the machine doesn't run all the time
+Date: Sat, 03 Sep 2016 11:34:24 +0000
+Message-ID: <15689.c244541485@nixpkgs.nixlore.dev>
+In-Reply-To: <15689@nixpkgs.nixlore.dev>
+References: <15689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15893#issuecomment-244508829
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15689#issuecomment-244541485
+X-GitHub-Login: mz-pdm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's worth backporting to 16.09 because it enhances the default user experience of new users by removing the nixbld users from the login screen. I'm gonna test this and would like to backport.
+It started to work recently. Now the job is run already the first day after boot.
