@@ -1,41 +1,37 @@
 From: "Stefan Siegl" <stesie@brokenpipe.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] idea.ruby-mine8: init at 8.0.4
-Date: Sun, 04 Sep 2016 11:52:17 +0000
-Message-ID: <18287.patch.01b4cf5de511@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] idea.idea-ultimate: 2016.2.2 -> 2016.2.3
+Date: Sun, 04 Sep 2016 11:52:18 +0000
+Message-ID: <18287.patch.c1fcb007c481@nixpkgs.nixlore.dev>
 In-Reply-To: <18287@nixpkgs.nixlore.dev>
 References: <18287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18287/commits/01b4cf5de511e288dfa66c19a5bb7598b43c4f9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18287/commits/c1fcb007c481d79e9aa1dfa65d083b7027da0b25
 X-GitHub-Login: stesie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/idea/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/applications/editors/idea/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/idea/default.nix b/pkgs/applications/editors/idea/default.nix
-index 2cb2d74e1ac7..5f7dd7317097 100644
+index 5f7dd7317097..2feab66638ff 100644
 --- a/pkgs/applications/editors/idea/default.nix
 +++ b/pkgs/applications/editors/idea/default.nix
-@@ -214,6 +214,18 @@ in
-     wmClass = "jetbrains-rubymine";
-   };
+@@ -180,12 +180,12 @@ in
  
-+  ruby-mine8 = buildRubyMine rec {
-+    name = "ruby-mine-${version}";
-+    version = "8.0.4";
-+    description = "The Most Intelligent Ruby and Rails IDE";
-+    license = stdenv.lib.licenses.unfree;
-+    src = fetchurl {
-+      url = "https://download.jetbrains.com/ruby/RubyMine-${version}.tar.gz";
-+      sha256 = "0hipxib7377232w1jbf8h98bmh0djkllsrq3lq0w3fdxqglma43a";
-+    };
-+    wmClass = "jetbrains-rubymine";
-+  };
-+
-   pycharm-community = buildPycharm rec {
-     name = "pycharm-community-${version}";
-     version = "2016.2.2";
+   idea-ultimate = buildIdea rec {
+     name = "idea-ultimate-${version}";
+-    version = "2016.2.2";
++    version = "2016.2.3";
+     description = "Integrated Development Environment (IDE) by Jetbrains, requires paid license";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/idea/ideaIU-${version}.tar.gz";
+-      sha256 = "1z5kr47n3hhx0ck163193lwlh76sykgchnq9hw1ihi25n6655j1z";
++      sha256 = "1y8y3kav4icpsb85p5csag6f16jqg4gnvagsl5k1c793ccbl63yk";
+     };
+     wmClass = "jetbrains-idea";
+   };
