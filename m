@@ -1,33 +1,48 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rootpy: init at 0.8.3
-Date: Sun, 04 Sep 2016 02:02:48 +0000
-Message-ID: <18276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] root: add setup-hook
+Date: Sun, 04 Sep 2016 02:02:49 +0000
+Message-ID: <18276.patch.7b9deaba8161@nixpkgs.nixlore.dev>
+In-Reply-To: <18276@nixpkgs.nixlore.dev>
+References: <18276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18276/commits/7b9deaba8161703ddf960f6ea80f140a5f24a289
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-To provide rootpy package.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [x] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/misc/root/default.nix   | 2 ++
+ pkgs/applications/science/misc/root/setup-hook.sh | 9 +++++++++
+ 2 files changed, 11 insertions(+)
+ create mode 100644 pkgs/applications/science/misc/root/setup-hook.sh
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18276
-base-commit: d5e24d3f8091ac04cccb1a34205fd0e93d9fa113
+diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+index a736bdad2ea1..808af776e28b 100644
+--- a/pkgs/applications/science/misc/root/default.nix
++++ b/pkgs/applications/science/misc/root/default.nix
+@@ -63,6 +63,8 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  setupHook = ./setup-hook.sh;
++
+   meta = {
+     homepage = "https://root.cern.ch/";
+     description = "A data analysis framework";
+diff --git a/pkgs/applications/science/misc/root/setup-hook.sh b/pkgs/applications/science/misc/root/setup-hook.sh
+new file mode 100644
+index 000000000000..197dc78c3c2c
+--- /dev/null
++++ b/pkgs/applications/science/misc/root/setup-hook.sh
+@@ -0,0 +1,9 @@
++thisroot () {
++    # Workaround thisroot.sh dependency on man
++    if [ -z "${MANPATH}" ]; then
++        MANPATH=:
++    fi
++    source @out@/bin/thisroot.sh
++}
++
++envHooks+=(thisroot)
