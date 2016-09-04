@@ -1,41 +1,62 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Digikam 5.1
-Date: Sun, 04 Sep 2016 20:31:59 +0000
-Message-ID: <18303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kde5.marble: Init at 16.08.0
+Date: Sun, 04 Sep 2016 20:32:00 +0000
+Message-ID: <18303.patch.bb1ac34264a1@nixpkgs.nixlore.dev>
+In-Reply-To: <18303@nixpkgs.nixlore.dev>
+References: <18303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18303/commits/bb1ac34264a11b25a0f00f97550fe43ce00be8b0
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR introduces `digikam-5.1.0`, the latest release, as `pkgs.digikam5`. I decided to keep our old version `kde4.digikam`, `digikam-4.12.0` as my newer package doesn't come with all optional features enabled yet. It's not in `kde5` either, as the digikam developers are trying to decouple it from KDE completly. 
-
-I'm opening a PR to discuss if we should remove the old `kde4` version and see if I made any mistakes while packaging a `kde5` application. 
-
-Also note that there are various (external) binaries not-yet in the closure, so for example stitching panoramas or merging bracketed image-sets require you to manually choose the path to one of the supported tools. I'll tackle this soon.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/17552
-
-Feedback welcome!
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/kde-5/applications/default.nix |  1 +
+ pkgs/desktops/kde-5/applications/marble.nix  | 24 ++++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/desktops/kde-5/applications/marble.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18303
-base-commit: 8ef2ed478ee1a1c2ed29936a79c87dc1e0c44708
+diff --git a/pkgs/desktops/kde-5/applications/default.nix b/pkgs/desktops/kde-5/applications/default.nix
+index 3166b94adaa7..980cc9ac25c8 100644
+--- a/pkgs/desktops/kde-5/applications/default.nix
++++ b/pkgs/desktops/kde-5/applications/default.nix
+@@ -57,6 +57,7 @@ let
+     libkexiv2 = callPackage ./libkexiv2.nix {};
+     libkipi = callPackage ./libkipi.nix {};
+     libkomparediff2 = callPackage ./libkomparediff2.nix {};
++    marble = callPackage ./marble.nix {};
+     okular = callPackage ./okular.nix {};
+     print-manager = callPackage ./print-manager.nix {};
+     spectacle = callPackage ./spectacle.nix {};
+diff --git a/pkgs/desktops/kde-5/applications/marble.nix b/pkgs/desktops/kde-5/applications/marble.nix
+new file mode 100644
+index 000000000000..8d6ee5a0f7c5
+--- /dev/null
++++ b/pkgs/desktops/kde-5/applications/marble.nix
+@@ -0,0 +1,24 @@
++{ kdeApp, lib, kdeWrapper
++, ecm, qtscript, qtsvg, qtquickcontrols
++, gpsd
++}:
++
++let
++  unwrapped =
++    kdeApp {
++      name = "marble";
++      meta.license = with lib.licenses; [ lgpl21 gpl3 ];
++
++      nativeBuildInputs = [ ecm ];
++      propagatedBuildInputs = [
++        qtscript qtsvg qtquickcontrols
++        gpsd
++      ];
++
++      enableParallelBuilding = true;
++    };
++in
++kdeWrapper unwrapped {
++  targets = [ "bin/marble-qt" ];
++  paths = [ unwrapped ];
++}
