@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Vapoursynth
-Date: Sun, 04 Sep 2016 18:13:35 +0000
-Message-ID: <18029.c244619806@nixpkgs.nixlore.dev>
-In-Reply-To: <18029@nixpkgs.nixlore.dev>
-References: <18029@nixpkgs.nixlore.dev>
+Subject: Re: zotero not working with latest firefox version
+Date: Sun, 04 Sep 2016 18:49:06 +0000
+Message-ID: <18055.c244621697@nixpkgs.nixlore.dev>
+In-Reply-To: <18055@nixpkgs.nixlore.dev>
+References: <18055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18029#issuecomment-244619806
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18055#issuecomment-244621697
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, it was reported upstream: https://github.com/sekrit-twc/zimg/issues/52
-What do I do?
+@vcunat sorry about that, I must have copied from the wrong terminal :/ I've addressed this in #18297
