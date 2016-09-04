@@ -1,15 +1,20 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: wiki: Using the ZSH SHELL
-Date: Sat, 03 Sep 2016 06:52:28 +0000
-Message-ID: <13224.c244531032@nixpkgs.nixlore.dev>
+Date: Sun, 04 Sep 2016 08:49:23 +0000
+Message-ID: <13224.c244591138@nixpkgs.nixlore.dev>
 In-Reply-To: <13224@nixpkgs.nixlore.dev>
 References: <13224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13224#issuecomment-244531032
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13224#issuecomment-244591138
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas Actually, Chapter 8 looks to be more about the details of compiling/packaging certain pkgs, whereas this wiki page covers usage in nixos. Maybe somewhere under `nixos/doc/manual` would make more sense?
+This wiki page content is pretty thin.
+IMHO, all of it says says is already in the option descriptions for `programs.zsh.enable`, `users.users.<name?>.shell` and `users.defaultUserShell`.
+
+Maybe adding references to `users.users.<name?>.shell` and `users.defaultUserShell` to `programs.zsh.enable` could be useful for newcomers, eg:
+
+> Whether to configure zsh as an interactive shell. To enable zsh for a particular user, use the `users.users.<name?>.shell` option for that user. To enable zsh system-wide use the `users.defaultUserShell` option.
