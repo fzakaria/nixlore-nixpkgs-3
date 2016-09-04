@@ -1,15 +1,17 @@
-From: "Ptival" <Ptival@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How can I fix a corrupt manifest.nix?
-Date: Sun, 04 Sep 2016 17:00:13 +0000
-Message-ID: <18279.c244614592@nixpkgs.nixlore.dev>
-In-Reply-To: <18279@nixpkgs.nixlore.dev>
-References: <18279@nixpkgs.nixlore.dev>
+Subject: Re: Can't deploy 16.09 on top of 16.03 using NixOps + libvirtd: permission denied
+Date: Sun, 04 Sep 2016 17:08:33 +0000
+Message-ID: <18294.c244615067@nixpkgs.nixlore.dev>
+In-Reply-To: <18294@nixpkgs.nixlore.dev>
+References: <18294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18279#issuecomment-244614592
-X-GitHub-Login: Ptival
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18294#issuecomment-244615067
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It says `no environment older than the current one exists`... :(
+Strange, for some reason public ssh key from my user is inside `/etc/ssh/authorized_keys.d/root`.
+
+`NIXOPS_LIBVIRTD_PUBKEY` is not set.
