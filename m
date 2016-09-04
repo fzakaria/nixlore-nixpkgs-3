@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document what releases we still support
-Date: Thu, 18 Aug 2016 17:27:08 +0000
-Message-ID: <12322.c240795583@nixpkgs.nixlore.dev>
-In-Reply-To: <12322@nixpkgs.nixlore.dev>
-References: <12322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libclang-py3: init at 0.3
+Date: Sun, 04 Sep 2016 22:28:35 +0000
+Message-ID: <12476.c244632320@nixpkgs.nixlore.dev>
+In-Reply-To: <12476@nixpkgs.nixlore.dev>
+References: <12476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12322#issuecomment-240795583
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12476#issuecomment-244632320
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know, but in my experience the committer to master typically has the most of information needed to port it to stable. (S)he might not have enough motivation, though, or even know that/whether (s)he should do it.
+@expipiplus1 still working on this?
