@@ -1,33 +1,33 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "loskutov" <loskutov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xalan-c: executable not added to PATH
-Date: Sun, 04 Sep 2016 19:58:38 +0000
-Message-ID: <18300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sway: 0.8 -> 0.9
+Date: Sun, 04 Sep 2016 20:07:00 +0000
+Message-ID: <18301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18300
-X-GitHub-Login: truh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18301
+X-GitHub-Login: loskutov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-The executable Xalan is not added to PATH with package installation. Executing Xalan is therefore not easily possible.
-
-The expression found [here](https://github.com/NixOS/nixpkgs/blob/52b64cedec801770287eb0fa42263732bf2ab562/pkgs/development/libraries/xalanc/default.nix) adds a prefix `usr/` to each of the files in the package. Removing the prefix fixes this issue but breaks the package [libdigidocpp](https://github.com/NixOS/nixpkgs/blob/52b64cedec801770287eb0fa42263732bf2ab562/pkgs/development/libraries/libdigidocpp/default.nix).
-
-Package is maintained by @jagajaga.
-### Steps to reproduce
-
-```
-$ nix-shell -p xalanc
-$ Xalan
-bash: Xalan: command not found
-```
-## Technical details
-- System: 16.09pre87999.20f009d (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: 16.09pre87999.20f009d
+Fix #18299 
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/18300
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18301
+base-commit: d408070024cb67021296e668b47095943a9fa984
