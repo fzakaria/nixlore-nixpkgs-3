@@ -1,42 +1,60 @@
 From: "Stefan Siegl" <stesie@brokenpipe.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] phpPackages.spidermonkey: init a 1.0.0
-Date: Sun, 04 Sep 2016 17:59:09 +0000
-Message-ID: <18295.patch.df3103729e7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] php70Packages.v8: init at 0.1.0
+Date: Sun, 04 Sep 2016 17:59:10 +0000
+Message-ID: <18295.patch.c76c0bedc10a@nixpkgs.nixlore.dev>
 In-Reply-To: <18295@nixpkgs.nixlore.dev>
 References: <18295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18295/commits/df3103729e7a34585e236896f683b4efcc077554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18295/commits/c76c0bedc10a5443bce53915cb77b1c3dd89b2b0
 X-GitHub-Login: stesie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/php-packages.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/top-level/php-packages.nix | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index ed75997e7ef8..e0c5fc68af79 100644
+index e0c5fc68af79..9bebfa3d9158 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -81,6 +81,19 @@ let
-     buildInputs = with pkgs; [ pkgconfig cyrus_sasl ];
+@@ -220,6 +220,37 @@ let
+     };
    };
  
-+  # No support for PHP 7 yet (and probably never will be)
-+  spidermonkey = assert !isPhp7; buildPecl rec {
-+    name = "spidermonkey-1.0.0";
++  v8 = assert isPhp7; buildPecl rec {
++    version = "0.1.0";
++    name = "v8-${version}";
 +
-+    sha256 = "1ywrsp90w6rlgq3v2vmvp2zvvykkgqqasab7h9bf3vgvgv3qasbg";
++    src = pkgs.fetchurl {
++      url = "https://github.com/pinepain/php-v8/archive/v${version}.tar.gz";
++      sha256 = "18smnxd34b486f5n8j0wk9z7r5x1w84v89mgf76z0bn7gxdxl0xj";
++    };
 +
-+    configureFlags = [
-+      "--with-spidermonkey=${pkgs.spidermonkey_185}"
-+    ];
++    buildInputs = [ pkgs.v8 ];
++    configureFlags = [ "--with-v8=${pkgs.v8}" ];
 +
-+    buildInputs = [ pkgs.spidermonkey_185 ];
++    patches = [
++      (builtins.toFile "link-libv8_libbase.patch" ''
++        Index: php-v8/config.m4
++        ===================================================================
++        --- php-v8.orig/config.m4
++        +++ php-v8/config.m4
++        @@ -69,7 +69,7 @@ if test "$PHP_V8" != "no"; then
++               #static_link_extra="libv8_base.a libv8_libbase.a libv8_libplatform.a libv8_snapshot.a"
++               ;;
++             * )
++        -      static_link_extra="libv8_libplatform.a"
++        +      static_link_extra="libv8_libplatform.a libv8_libbase.a"
++               #static_link_extra="libv8_base.a libv8_libbase.a libv8_libplatform.a libv8_snapshot.a"
++               ;;
++           esac
++	''
++      )];
 +  };
 +
-   xdebug = if isPhp7 then xdebug24 else xdebug23;
- 
-   xdebug23 = assert !isPhp7; buildPecl {
+   v8js = assert isPhp7; buildPecl rec {
+     version = "1.3.2";
+     name = "v8js-${version}";
