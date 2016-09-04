@@ -1,33 +1,47 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fontconfig: fix dependencies on OSX
-Date: Sun, 04 Sep 2016 03:31:24 +0000
-Message-ID: <18278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fontforge: enable Carbon which is required on OSX
+Date: Sun, 04 Sep 2016 03:31:25 +0000
+Message-ID: <18278.patch.810787238df8@nixpkgs.nixlore.dev>
+In-Reply-To: <18278@nixpkgs.nixlore.dev>
+References: <18278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18278/commits/810787238df835befd442c538cfa34ad799f3e72
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Since 4f73633f26e80fb8b06f68793973c6e5089c790c fontconfig depends on dejavu_fonts, which don't build on OSX. This fixes it.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [x] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/fontforge/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix       | 4 +++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18278
-base-commit: d408070024cb67021296e668b47095943a9fa984
+diff --git a/pkgs/tools/misc/fontforge/default.nix b/pkgs/tools/misc/fontforge/default.nix
+index 54551b5af39e..388f603873ff 100644
+--- a/pkgs/tools/misc/fontforge/default.nix
++++ b/pkgs/tools/misc/fontforge/default.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     python freetype zlib glib libungif libpng libjpeg libtiff libxml2
+   ]
+     ++ lib.optionals withGTK [ gtk2 pango ]
+-    ++ lib.optionals (withGTK && stdenv.isDarwin) [ Carbon Cocoa ];
++    ++ lib.optionals stdenv.isDarwin [ Carbon Cocoa ];
+ 
+   configureFlags =
+     lib.optionals (!withPython) [ "--disable-python-scripting" "--disable-python-extension" ]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f94cd7257bbe..36e9a3287383 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1617,7 +1617,9 @@ in
+ 
+   flvtool2 = callPackage ../tools/video/flvtool2 { };
+ 
+-  fontforge = lowPrio (callPackage ../tools/misc/fontforge { });
++  fontforge = lowPrio (callPackage ../tools/misc/fontforge {
++    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
++  });
+   fontforge-gtk = callPackage ../tools/misc/fontforge {
+     withGTK = true;
+     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
