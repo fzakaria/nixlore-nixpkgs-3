@@ -1,39 +1,42 @@
 From: "Stefan Siegl" <stesie@brokenpipe.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] php70Packages.v8js: init at 1.3.2
-Date: Sun, 04 Sep 2016 17:59:08 +0000
-Message-ID: <18295.patch.7bc6fa344a2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] phpPackages.spidermonkey: init a 1.0.0
+Date: Sun, 04 Sep 2016 17:59:09 +0000
+Message-ID: <18295.patch.df3103729e7a@nixpkgs.nixlore.dev>
 In-Reply-To: <18295@nixpkgs.nixlore.dev>
 References: <18295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18295/commits/7bc6fa344a2fe616135696b2f26a328e6235366b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18295/commits/df3103729e7a34585e236896f683b4efcc077554
 X-GitHub-Login: stesie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/php-packages.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/top-level/php-packages.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index e8af3c2dbf9b..ed75997e7ef8 100644
+index ed75997e7ef8..e0c5fc68af79 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -207,6 +207,16 @@ let
-     };
+@@ -81,6 +81,19 @@ let
+     buildInputs = with pkgs; [ pkgconfig cyrus_sasl ];
    };
  
-+  v8js = assert isPhp7; buildPecl rec {
-+    version = "1.3.2";
-+    name = "v8js-${version}";
++  # No support for PHP 7 yet (and probably never will be)
++  spidermonkey = assert !isPhp7; buildPecl rec {
++    name = "spidermonkey-1.0.0";
 +
-+    sha256 = "1x7gxi70zgj3vaxs89nfbnwlqcxrps1inlyfzz66pbzdbfwvc8z8";
++    sha256 = "1ywrsp90w6rlgq3v2vmvp2zvvykkgqqasab7h9bf3vgvgv3qasbg";
 +
-+    buildInputs = [ pkgs.v8 ];
-+    configureFlags = [ "--with-v8js=${pkgs.v8}" ];
++    configureFlags = [
++      "--with-spidermonkey=${pkgs.spidermonkey_185}"
++    ];
++
++    buildInputs = [ pkgs.spidermonkey_185 ];
 +  };
 +
-   composer = pkgs.stdenv.mkDerivation rec {
-     name = "composer-${version}";
-     version = "1.2.0";
+   xdebug = if isPhp7 then xdebug24 else xdebug23;
+ 
+   xdebug23 = assert !isPhp7; buildPecl {
