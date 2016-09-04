@@ -1,25 +1,15 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "Balletie" <Balletie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: freetts not installing
-Date: Sun, 04 Sep 2016 09:25:02 +0000
-Message-ID: <18282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-fonts: Fix output hash
+Date: Sun, 04 Sep 2016 09:26:54 +0000
+Message-ID: <18092.c244592461@nixpkgs.nixlore.dev>
+In-Reply-To: <18092@nixpkgs.nixlore.dev>
+References: <18092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18282
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18092#issuecomment-244592461
+X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-freetts won't compile, since ant is missing a jdk/jre
-### Steps to reproduce
-
-nix-env -iA nixos.freetts (on NixOS)
-## Technical details
-- System: 16.09pre90254.6b20d5b (Flounder)
-- Nix version: nix-env (Nix) 1.11.3
-- Nixpkgs version: "16.09pre90254.6b20d5b"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/18282
+Do you have an idea of what it could be? Because when I look at the `installPhase` it doesn't really use any special commands or whatever... Any ideas where I might start looking for said impurity?
