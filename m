@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fusermount suid wrapper not in PATH in builds
-Date: Sat, 23 Jul 2016 18:05:32 +0000
-Message-ID: <5654.c234731852@nixpkgs.nixlore.dev>
-In-Reply-To: <5654@nixpkgs.nixlore.dev>
-References: <5654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Allow customizing PS1 in myEnvFun subshell
+Date: Sun, 04 Sep 2016 22:33:12 +0000
+Message-ID: <5562.c244632514@nixpkgs.nixlore.dev>
+In-Reply-To: <5562@nixpkgs.nixlore.dev>
+References: <5562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5654#issuecomment-234731852
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5562#issuecomment-244632514
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suggest we close, we should try to avoid suid at all costs. nix will never allow suid bits in the store, since it’s a security risk (and whitelisting is just a workaround of a bad design). cc @cstrahan
+Is this still being worked on?
