@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Swap partition should be encrypted
-Date: Wed, 31 Aug 2016 13:59:45 +0000
-Message-ID: <8277.closed.1472651985@nixpkgs.nixlore.dev>
-In-Reply-To: <8277@nixpkgs.nixlore.dev>
-References: <8277@nixpkgs.nixlore.dev>
+Subject: Re: intellij plugins
+Date: Sun, 04 Sep 2016 07:05:17 +0000
+Message-ID: <8130.c244587737@nixpkgs.nixlore.dev>
+In-Reply-To: <8130@nixpkgs.nixlore.dev>
+References: <8130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8277
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8130#issuecomment-244587737
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+ I've previously made an attempt to package intellij with plugins to make an `intellijWithPlugins`, #18241 related, but finally dropped it since its to much effort with too little value added. An `ideaWithPlugins` would make more sense.
