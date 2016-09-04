@@ -1,28 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ferm: fix race condition in integration test
-Date: Sun, 04 Sep 2016 12:31:47 +0000
-Message-ID: <18288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ferm: fix race condition in integration test
+Date: Sun, 04 Sep 2016 12:31:48 +0000
+Message-ID: <18288.patch.26dc4ab81800@nixpkgs.nixlore.dev>
+In-Reply-To: <18288@nixpkgs.nixlore.dev>
+References: <18288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18288/commits/26dc4ab818009bf207f63d3e429e843935f71dee
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 curl sent the request faster then nginx bound the port in some cases
-- [x] Tested using sandboxing
-  ([nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS,
-    or option `build-use-chroot` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/18288
-base-commit: c4b0d80cba6375069db956f34022e3fa9ac1c564
+ nixos/tests/ferm.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/tests/ferm.nix b/nixos/tests/ferm.nix
+index c0271269ca05..8f2a8c01eebc 100644
+--- a/nixos/tests/ferm.nix
++++ b/nixos/tests/ferm.nix
+@@ -54,6 +54,7 @@ import ./make-test.nix ({ pkgs, ...} : {
+       $client->waitForUnit("network.target");
+       $server->waitForUnit("ferm.service");
+       $server->waitForUnit("nginx.service");
++      $server->waitUntilSucceeds("ss -ntl | grep -q 80");
+ 
+       subtest "port 80 is allowed", sub {
+           $client->succeed("curl --fail -g http://192.168.1.1:80/status");
