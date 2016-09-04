@@ -1,12 +1,12 @@
 From: "Stefan Siegl" <stesie@brokenpipe.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] idea.pycharm-community: 2016.1.3 -> 2016.2.2
-Date: Sun, 04 Sep 2016 11:52:14 +0000
-Message-ID: <18287.patch.cd9a44200d4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] idea.ruby-mine: 7.1.5 -> 2016.2.2
+Date: Sun, 04 Sep 2016 11:52:15 +0000
+Message-ID: <18287.patch.a83498317ce9@nixpkgs.nixlore.dev>
 In-Reply-To: <18287@nixpkgs.nixlore.dev>
 References: <18287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18287/commits/cd9a44200d4a254ca0d8ae91948f5ce7a695c675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18287/commits/a83498317ce9961ec75341811f3b5800d0b3fe27
 X-GitHub-Login: stesie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/idea/default.nix b/pkgs/applications/editors/idea/default.nix
-index 675dddaa29f2..40ea9b0478ee 100644
+index 40ea9b0478ee..ce584e307470 100644
 --- a/pkgs/applications/editors/idea/default.nix
 +++ b/pkgs/applications/editors/idea/default.nix
-@@ -204,12 +204,12 @@ in
+@@ -192,12 +192,12 @@ in
  
-   pycharm-community = buildPycharm rec {
-     name = "pycharm-community-${version}";
--    version = "2016.1.3";
+   ruby-mine = buildRubyMine rec {
+     name = "ruby-mine-${version}";
+-    version = "7.1.5";
 +    version = "2016.2.2";
-     description = "PyCharm Community Edition";
-     license = stdenv.lib.licenses.asl20;
+     description = "The Most Intelligent Ruby and Rails IDE";
+     license = stdenv.lib.licenses.unfree;
      src = fetchurl {
-       url = "https://download.jetbrains.com/python/${name}.tar.gz";
--      sha256 = "1ks7crrfnhzkdxban2hh2pnr986vqwmac5zybmb1ighcyamhdi4q";
-+      sha256 = "1v6vy4xh0n8wdjc25clxg57z7ria11x1zdba4j1hjs2z6l80kxbb";
+       url = "https://download.jetbrains.com/ruby/RubyMine-${version}.tar.gz";
+-      sha256 = "04fcxj1xlap9mxmwf051s926p2darlj5kwl4lms2gy5d8b2lhd5l";
++      sha256 = "1ck4axjbrvq2n1j2rvf9a2f7dqvalg2b8sqy9n9qkzdn04szaqsl";
      };
-     wmClass = "jetbrains-pycharm-ce";
+     wmClass = "jetbrains-rubymine";
    };
