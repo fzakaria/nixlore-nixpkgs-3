@@ -1,19 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 16.09
-Date: Sun, 04 Sep 2016 08:58:32 +0000
-Message-ID: <18209.c244591455@nixpkgs.nixlore.dev>
-In-Reply-To: <18209@nixpkgs.nixlore.dev>
-References: <18209@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Setting_`nixos.config.networking.enable`:_attribute_?= =?utf-8?q?=E2=80=98networking=E2=80=99_missing?=
+Date: Sun, 04 Sep 2016 09:18:22 +0000
+Message-ID: <18271.c244592168@nixpkgs.nixlore.dev>
+In-Reply-To: <18271@nixpkgs.nixlore.dev>
+References: <18271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-244591455
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18271#issuecomment-244592168
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated the issue with latest failing builds from http://hydra.nixos.org/eval/1290819
-
-There is a new evaluation pending, which should fix some tests.
-
-cc @peti for haskell packages.
+Is it possible to see the full `configuration.nix`?
+It should be possible to use `config` as it is included in the `configuration.nix` main function arguments.
