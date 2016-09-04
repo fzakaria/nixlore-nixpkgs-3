@@ -1,36 +1,34 @@
-From: "Ptival" <Ptival@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How can I fix a corrupt manifest.nix?
-Date: Sun, 04 Sep 2016 07:36:02 +0000
-Message-ID: <18279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pygtk: fix broken symlink
+Date: Sun, 04 Sep 2016 07:46:25 +0000
+Message-ID: <18280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18279
-X-GitHub-Login: Ptival
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18280
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I'm really not sure when or what happened, but suddenly my nix-env is unusable!
-
-```
-nix-env -q
-error: syntax error, unexpected $end, at /nix/store/0722zxv7zijaljpkrx342rjyjf56k979-env-manifest.nix:1:1
-```
-
-I couldn't find anything to fix it! I tried:
-
-```
-sudo nix-store --verify --repair --check-contents
-reading the Nix store...
-checking path existence...
-checking hashes...
-path ‘/nix/store/0722zxv7zijaljpkrx342rjyjf56k979-env-manifest.nix’ was modified! expected hash ‘632ec35215ef2d5e7adc4698e87db5ee331c21633f5a4a351e10a7e249c6dd00’, got ‘77ac62e2629d8e45f624589c0c8bf99e24b3a722349bf1e79bc186008534e246’
-error: cannot repair path ‘/nix/store/0722zxv7zijaljpkrx342rjyjf56k979-env-manifest.nix’
-```
-
-I tried to ask on IRC or search the chat logs but couldn't really find any help anywhere. Is anyone knowledgeable enough to fix this kind of issue!?
+${pygobject.name} now contains a python2- prefix resulting
+in a broken symlink. this breaks pygtk and every depending application
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` <- skipped that because of libreoffice, other packages such as gpodder, gajim works fine
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/18279
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18280
+base-commit: f144887ba027d74308374afb00e4476fee5aa6f6
