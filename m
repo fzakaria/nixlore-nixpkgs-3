@@ -1,33 +1,38 @@
 From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] agetty: remove override for container-getty@.service since it's upstream
-Date: Mon, 05 Sep 2016 13:06:49 +0000
-Message-ID: <18321.patch.322c8231931a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] systemd: add some missing upstream units
+Date: Mon, 05 Sep 2016 13:06:50 +0000
+Message-ID: <18321.patch.53f3c2a2783b@nixpkgs.nixlore.dev>
 In-Reply-To: <18321@nixpkgs.nixlore.dev>
 References: <18321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18321/commits/322c8231931a3158b4abc836090bdfa1ce92f5f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18321/commits/53f3c2a2783b8c910b98b1a6a25e75d7a1f04ec8
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added in systemd/systemd@68ac53e
 ---
- nixos/modules/services/ttys/agetty.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ nixos/modules/system/boot/systemd.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/ttys/agetty.nix b/nixos/modules/services/ttys/agetty.nix
-index ea7196fc8733..051d54e932fb 100644
---- a/nixos/modules/services/ttys/agetty.nix
-+++ b/nixos/modules/services/ttys/agetty.nix
-@@ -80,8 +80,7 @@ in
-       };
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 72452c45e643..3fa257f96685 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -14,6 +14,7 @@ let
+   upstreamSystemUnits =
+     [ # Targets.
+       "basic.target"
++      "busnames.target"
+       "sysinit.target"
+       "sockets.target"
+       "graphical.target"
+@@ -140,6 +141,7 @@ let
+       "user.slice"
+       "machine.slice"
+       "systemd-machined.service"
++      "systemd-nspawn@.service"
  
-     systemd.services."container-getty@" =
--      { unitConfig.ConditionPathExists = "/dev/pts/%I"; # Work around being respawned when "machinectl login" exits.
--        serviceConfig.ExecStart = gettyCmd "--noclear --keep-baud pts/%I 115200,38400,9600 $TERM";
-+      { serviceConfig.ExecStart = gettyCmd "--noclear --keep-baud pts/%I 115200,38400,9600 $TERM";
-         restartIfChanged = false;
-       };
- 
+       # Temporary file creation / cleanup.
+       "systemd-tmpfiles-clean.service"
