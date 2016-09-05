@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecl: add gcc into wrapper PATH
-Date: Mon, 05 Sep 2016 18:12:31 +0000
-Message-ID: <18324.c244794637@nixpkgs.nixlore.dev>
-In-Reply-To: <18324@nixpkgs.nixlore.dev>
-References: <18324@nixpkgs.nixlore.dev>
+Subject: Re: Get rid of webkitgtk24
+Date: Mon, 05 Sep 2016 18:13:32 +0000
+Message-ID: <18312.c244794723@nixpkgs.nixlore.dev>
+In-Reply-To: <18312@nixpkgs.nixlore.dev>
+References: <18312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18324#issuecomment-244794637
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18312#issuecomment-244794723
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tohl, thanks for your PR! By analyzing the annotation information on this pull request, we identified @7c6f434c, @globin and @dezgeg to be potential reviewers
+Is `webkitgtk210x` the new version with the old API?  I just tried to build mu against it, but apparently we don't build `webkitgtk210x` on hydra.  Is there a reason for hydra not building it?
