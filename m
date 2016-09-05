@@ -1,34 +1,28 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] various: minor cleanup
-Date: Mon, 05 Sep 2016 13:06:45 +0000
-Message-ID: <18321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] dbus: remove unused imports
+Date: Mon, 05 Sep 2016 13:06:46 +0000
+Message-ID: <18321.patch.8604117b48f2@nixpkgs.nixlore.dev>
+In-Reply-To: <18321@nixpkgs.nixlore.dev>
+References: <18321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18321/commits/8604117b48f297a8891eeabb16dc5e3a6e4ae915
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Over the time I noticed a few places that are not needed anymore, but haven't gotten around to file a PR for them. Here they are.
-Also adds two systemd upstream unit files that were missing before.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/dbus/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18321
-base-commit: e8315cb1caac6343322b5bab822f3cd227ae287b
+diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+index 4e6fa238bfbb..218e7651ecaa 100644
+--- a/pkgs/development/libraries/dbus/default.nix
++++ b/pkgs/development/libraries/dbus/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, pkgconfig, expat, systemd, glib, dbus_glib, python
++{ stdenv, lib, fetchurl, pkgconfig, expat, systemd
+ , libX11 ? null, libICE ? null, libSM ? null, x11Support ? (stdenv.isLinux || stdenv.isDarwin) }:
+ 
+ assert x11Support -> libX11 != null
