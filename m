@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Prometheus service
-Date: Mon, 05 Sep 2016 12:48:54 +0000
-Message-ID: <18298.c244739284@nixpkgs.nixlore.dev>
-In-Reply-To: <18298@nixpkgs.nixlore.dev>
-References: <18298@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?nixos-rebuild_doesn=E2=80=99t_show_package_list_on_nix_rebuild?=
+Date: Mon, 05 Sep 2016 12:51:40 +0000
+Message-ID: <18318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18298#issuecomment-244739284
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18318
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this PR! As we're already using this module I'd like to review and compare with our code that we're already using in production, probably this evening.
+When nix needs to be rebuilt on rebuild, the list of packages to be fetched is only shown once, for the packages nix needs for itself. The long list of packages for the system is not shown if nix is built for.
+It is shown if nix doesn’t need to be built.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18318
