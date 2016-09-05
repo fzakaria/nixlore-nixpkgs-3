@@ -1,17 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: deprecate ip-up.target
-Date: Mon, 05 Sep 2016 13:57:51 +0000
-Message-ID: <18319.c244753126@nixpkgs.nixlore.dev>
-In-Reply-To: <18319@nixpkgs.nixlore.dev>
-References: <18319@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 16.09
+Date: Mon, 05 Sep 2016 14:25:00 +0000
+Message-ID: <18209.c244758836@nixpkgs.nixlore.dev>
+In-Reply-To: <18209@nixpkgs.nixlore.dev>
+References: <18209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18319#issuecomment-244753126
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-244758836
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me.
-
-What did you mean by the dhcpcd hook? The `start ip-up.target` can obviously be removed, but the `try-restart` of ntpd is still necessary unless ntpd has suddenly learned how to detect interface changes.
+`gnome.gnomepanel` no longer builds, probably due to staging merge 8c4aeb1, http://hydra.nixos.org/build/39585120/nixlog/1#line-2564 cc @dezgeg
