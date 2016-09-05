@@ -1,30 +1,27 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: RescueTime doesn't work due to SSL CA certificates
-Date: Mon, 05 Sep 2016 11:32:21 +0000
-Message-ID: <18314@nixpkgs.nixlore.dev>
+Subject: Remove myEnvFun
+Date: Mon, 05 Sep 2016 11:38:14 +0000
+Message-ID: <18315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18314
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18315
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-When `rescuetime` is launched, it fails to check the status. The error message is:
+We should remove `myEnvFun` and provide instructions how to replace it for different use cases.
 
 ```
-Problem with network, please contact RescueTime Support. (77): Problem with reading the SSL CA cert (path? access rights?).
+$ git grep myEnvFun
+pkgs/misc/my-env/default.nix:      sdlEnv = pkgs.myEnvFun {
+pkgs/misc/my-env/default.nix:            pkgs.myEnvFun {
+pkgs/top-level/all-packages.nix:  myEnvFun = callPackage ../misc/my-env {
 ```
-### Steps to reproduce
 
-```
-$ nix-env -iA rescuetime
-$ rescuetime
-```
-## Technical details
-- Nixpkgs version: Git revision `fa3062d1ef7802fc38ecb6a5b1e2748620c8b860`
+This has been discussed before and `nix-shell` should be cover the same usecases.
+
+Please state why you use `myEnvFun` if you do so we can provide alternative ways.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/18314
+GitHub: https://github.com/NixOS/nixpkgs/issues/18315
