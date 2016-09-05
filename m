@@ -1,39 +1,32 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man-db: fix 'man -H' not finding groff
-Date: Mon, 05 Sep 2016 23:37:26 +0000
-Message-ID: <18333.c244821746@nixpkgs.nixlore.dev>
-In-Reply-To: <18333@nixpkgs.nixlore.dev>
-References: <18333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steam: runtime-generated.nix md5->sha256
+Date: Mon, 05 Sep 2016 23:54:25 +0000
+Message-ID: <18335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18333#issuecomment-244821746
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18335
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tbh this looks like an upstream bug in the configure script to me.
+###### Motivation for this change
+#4491 (md5 sucks)
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-But since the project uses autotools, we can simple set the environment variable and let auto-magic do the substitution for us:
-```
-From: Alexander Ried <ried@mytum.de>
-Date: Tue, 6 Sep 2016 01:31:50 +0200
-Subject: [PATCH] man-db: set troff command correctly
 ---
- pkgs/tools/misc/man-db/default.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/misc/man-db/default.nix b/pkgs/tools/misc/man-db/default.nix
-index 21ce528..9724278 100644
---- a/pkgs/tools/misc/man-db/default.nix
-+++ b/pkgs/tools/misc/man-db/default.nix
-@@ -13,6 +13,7 @@ stdenv.mkDerivation rec {
-
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ libpipeline db groff ];
-+  troff="${groff}/bin/groff";
-
-   configureFlags = [
-     "--disable-setuid"
--- 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18335
+base-commit: dcfc5fdbf3c8883f212eece3402897f3ff21acf5
