@@ -1,35 +1,31 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] man-db: fix 'man -H' not finding groff
-Date: Mon, 05 Sep 2016 23:02:25 +0000
-Message-ID: <18333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] man-db: set troff command correctly
+Date: Mon, 05 Sep 2016 23:02:26 +0000
+Message-ID: <18333.patch.6f7498b1c859@nixpkgs.nixlore.dev>
+In-Reply-To: <18333@nixpkgs.nixlore.dev>
+References: <18333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18333/commits/6f7498b1c859cc42dd312b58273d213c63f50784
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`man --html=firefox bash` (or whatever browser...) doesn't work since groff isn't in the path.
-
-This substitution un-comments the override and inserts the full store path in place.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Ram Kromberg <ramkromberg@mail.com>
 ---
+ pkgs/tools/misc/man-db/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18333
-base-commit: 9a2065ff2a44791ebe0886a2dba3904bf4dc7a9d
+diff --git a/pkgs/tools/misc/man-db/default.nix b/pkgs/tools/misc/man-db/default.nix
+index 21ce52894861..9724278b6087 100644
+--- a/pkgs/tools/misc/man-db/default.nix
++++ b/pkgs/tools/misc/man-db/default.nix
+@@ -13,6 +13,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ libpipeline db groff ];
++  troff="${groff}/bin/groff";
+ 
+   configureFlags = [
+     "--disable-setuid"
