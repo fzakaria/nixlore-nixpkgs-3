@@ -1,15 +1,15 @@
-From: "mz-pdm" <mz-pdm@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: autoupgrade not run when the machine doesn't run all the time
-Date: Sat, 03 Sep 2016 11:34:24 +0000
-Message-ID: <15689.closed.1472902464@nixpkgs.nixlore.dev>
-In-Reply-To: <15689@nixpkgs.nixlore.dev>
-References: <15689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Update unmaintained packages
+Date: Mon, 05 Sep 2016 08:34:12 +0000
+Message-ID: <15856.closed.1473064452@nixpkgs.nixlore.dev>
+In-Reply-To: <15856@nixpkgs.nixlore.dev>
+References: <15856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15689
-X-GitHub-Login: mz-pdm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
