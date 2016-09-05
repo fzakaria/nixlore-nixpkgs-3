@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/pump.io: Fix systemd unit config
-Date: Mon, 05 Sep 2016 22:05:56 +0000
-Message-ID: <18326.c244815888@nixpkgs.nixlore.dev>
-In-Reply-To: <18326@nixpkgs.nixlore.dev>
-References: <18326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/59] Reworking test infrastructure
+Date: Mon, 05 Sep 2016 22:07:34 +0000
+Message-ID: <18142.c244816000@nixpkgs.nixlore.dev>
+In-Reply-To: <18142@nixpkgs.nixlore.dev>
+References: <18142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18326#issuecomment-244815888
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18142#issuecomment-244816000
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should this go against master, too?
+Also, I'd rename `nix-run-tests` to `nixos-run-tests`, because those tests are NixOS-specific.
