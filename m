@@ -1,31 +1,40 @@
-From: "Alexander Ried" <ried@mytum.de>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] network-interfaces-scripted: replace ip-up with network-online
-Date: Mon, 05 Sep 2016 12:55:54 +0000
-Message-ID: <18319.patch.00b463915fa2@nixpkgs.nixlore.dev>
-In-Reply-To: <18319@nixpkgs.nixlore.dev>
-References: <18319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] systemd.nspawn: add definition
+Date: Mon, 05 Sep 2016 13:00:23 +0000
+Message-ID: <18320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18319/commits/00b463915fa2de869346756b70de6bb75f2b99e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18320
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/network-interfaces-scripted.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-index c960e401f9b1..627762bd60de 100644
---- a/nixos/modules/tasks/network-interfaces-scripted.nix
-+++ b/nixos/modules/tasks/network-interfaces-scripted.nix
-@@ -142,7 +142,7 @@ in
-                     # (Flushing this interface may have removed it.)
-                     ${config.systemd.package}/bin/systemctl try-restart --no-block network-setup.service
-                   fi
--                  ${config.systemd.package}/bin/systemctl start ip-up.target
-+                  ${config.systemd.package}/bin/systemctl start network-online.target
-                 '';
-             preStop = flip concatMapStrings (ips) (ip:
-                 let
+`systemd-nspawn` can be configured via `.nspawn` files. This PR adds a nixos module to manage these files. 
+
+In the end I want to simplify nixos-containers and make more use of upstream defaults, this is the first step but may be useful on its own.
+
+CC @fpletz 
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+this adds the option to manage systemd.nspawn files via
+config.systemd.nspawn. The files are placed in "/etc/systemd/nspawn".
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18320
+base-commit: b92a367bede265f779d93560cae0d3c2cb0f7191
