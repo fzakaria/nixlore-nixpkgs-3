@@ -1,50 +1,36 @@
-From: "Alexander Ried" <ried@mytum.de>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linphone: remove lime support
-Date: Mon, 05 Sep 2016 23:07:24 +0000
-Message-ID: <18334.patch.273898f4ba94@nixpkgs.nixlore.dev>
-In-Reply-To: <18334@nixpkgs.nixlore.dev>
-References: <18334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/59] Reworking test infrastructure
+Date: Mon, 05 Sep 2016 23:14:18 +0000
+Message-ID: <18142.c244820336@nixpkgs.nixlore.dev>
+In-Reply-To: <18142@nixpkgs.nixlore.dev>
+References: <18142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18334/commits/273898f4ba945216a803c7188265a76c67be3b73
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18142#issuecomment-244820336
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-linphone stil uses polarssl, which was replaced by mbedTLS and is no
-more available on NixOS.
-Until this is fixed upstream we disable LIME (IM encryption).
----
- .../networking/instant-messengers/linphone/default.nix      | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+> The downside of this is that once modules are refactored it's very likely that people forget to adapt the test definitions.
 
-diff --git a/pkgs/applications/networking/instant-messengers/linphone/default.nix b/pkgs/applications/networking/instant-messengers/linphone/default.nix
-index 2df428a1eb46..e46151f1c0ec 100644
---- a/pkgs/applications/networking/instant-messengers/linphone/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/linphone/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, intltool, pkgconfig, readline, openldap, cyrus_sasl, libupnp
--, zlib, libxml2, gtk2, libnotify, speex, ffmpeg, libX11, polarssl, libsoup, udev
-+, zlib, libxml2, gtk2, libnotify, speex, ffmpeg, libX11, libsoup, udev
- , ortp, mediastreamer, sqlite, belle-sip, libosip, libexosip
- , mediastreamer-openh264, makeWrapper
- }:
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     readline openldap cyrus_sasl libupnp zlib libxml2 gtk2 libnotify speex ffmpeg libX11
--    polarssl libsoup udev ortp mediastreamer sqlite belle-sip libosip libexosip
-+    libsoup udev ortp mediastreamer sqlite belle-sip libosip libexosip
-   ];
- 
-   nativeBuildInputs = [ intltool pkgconfig makeWrapper ];
-@@ -24,8 +24,6 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-     "--enable-ldap"
-     "--with-ffmpeg=${ffmpeg.dev}"
--    "--with-polarssl=${polarssl}"
--    "--enable-lime"
-     "--enable-external-ortp"
-     "--enable-external-mediastreamer"
-   ];
+If that breaks tests for some, they will fix the definitions.
+But yes, it is not a perfect solution.
+
+> Another thing I'm interested is having NixOS tests for normal packages, like for example for Chromium. Possibly also tied to whether such a package is defined in systemPackages. The implementation for this could be done by mapping through systemPackages for packages that define a meta.test attribute.
+
+Actually, now that tests files can be moved around easily, I was thinking to move packages related tests in packages meta and closer to packages files in a second phase.
+
+> Why would one need to declare an option for a test?
+
+Sorry, I was a little fast on reading your config. No, there is no need for that.
+
+Anyway, the original goal of this PR was to tie modules and tests together so modules and tests maintainership can be improved.
+I think machine-dependent testing would be best addressed in a future PR. 
+Maybe we can create an issue to discuss about the right way to implement it?
+
+But let me know if you think that some changes this PR brings would make a future implementation machine-dependent testing difficult, I would be very happy to fix these.
+
+> Also, I'd rename nix-run-tests to nixos-run-tests, because those tests are NixOS-specific.
+
+I was hesitating on this point, `nix-run-test` is just a wrapper to `nix-build` so I hoped it could work for packages tests on platforms were nix only is installed, such as other linuxes, maybe that was too much of optimistic thinking?
