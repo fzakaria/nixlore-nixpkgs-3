@@ -1,36 +1,70 @@
 From: "aske" <aske@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] speechd: 0.8.3 -> 0.8.5
-Date: Mon, 05 Sep 2016 00:18:54 +0000
-Message-ID: <18306.patch.5b61020e0564@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pcaudiolib: init at 2016-07-19
+Date: Mon, 05 Sep 2016 00:18:55 +0000
+Message-ID: <18306.patch.d6936f47db66@nixpkgs.nixlore.dev>
 In-Reply-To: <18306@nixpkgs.nixlore.dev>
 References: <18306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18306/commits/5b61020e056462ebe34d6580e43ea83a14894061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18306/commits/d6936f47db661e77404577ae19adee69abd56109
 X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/speechd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/pcaudiolib/default.nix          | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/libraries/pcaudiolib/default.nix
 
-diff --git a/pkgs/development/libraries/speechd/default.nix b/pkgs/development/libraries/speechd/default.nix
-index 1a943be0fc20..ee45c0d1c65a 100644
---- a/pkgs/development/libraries/speechd/default.nix
-+++ b/pkgs/development/libraries/speechd/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/libraries/pcaudiolib/default.nix b/pkgs/development/libraries/pcaudiolib/default.nix
+new file mode 100644
+index 000000000000..ccb7d4179df4
+--- /dev/null
++++ b/pkgs/development/libraries/pcaudiolib/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, lib, fetchFromGitHub, autoconf, automake, which, libtool, pkgconfig,
++  alsaLib, portaudio, 
++  pulseaudioSupport ? true, libpulseaudio }:
++
++stdenv.mkDerivation rec {
++  name = "pcaudiolib-${version}";
++  version = "2016-07-19";
++
++  src = fetchFromGitHub {
++    owner = "rhdunn";
++    repo = "pcaudiolib";
++    rev = "4f836ea909bdaa8a6e0e89c587efc745b546b459";
++    sha256 = "0z99nh4ibb9md2cd21762n1dmv6jk988785s1cxd8lsy4hp4pwfa";
++  };
++
++  nativeBuildInputs = [ autoconf automake which libtool pkgconfig ];
++
++  buildInputs = [ portaudio alsaLib ] ++ lib.optional pulseaudioSupport libpulseaudio;
++
++  preConfigure = "./autogen.sh";
++
++  meta = with stdenv.lib; {
++    description = "Provides a C API to different audio devices";
++    homepage = "https://github.com/rhdunn/pcaudiolib";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ aske ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0102a4d97ec8..a2efa372ede6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9015,6 +9015,10 @@ in
  
- stdenv.mkDerivation rec {
-   name = "speech-dispatcher-${version}";
--  version = "0.8.3";
-+  version = "0.8.5";
+   pangoxsl = callPackage ../development/libraries/pangoxsl { };
  
-   src = fetchurl {
-     url = "http://www.freebsoft.org/pub/projects/speechd/${name}.tar.gz";
--    sha256 = "0kqy7z4l59n2anc7xn588w4rkacig1hajx8c53qrh90ypar978ln";
-+    sha256 = "18jlxnhlahyi6njc6l6576hfvmzivjjgfjyd2n7vvrvx9inphjrb";
-   };
++  pcaudiolib = callPackage ../development/libraries/pcaudiolib {
++    pulseaudioSupport = config.pulseaudio or true;
++  };
++
+   pcg_c = callPackage ../development/libraries/pcg-c { };
  
-   buildInputs = [ intltool libtool glib dotconf libsndfile libao python3Packages.python ]
+   pcl = callPackage ../development/libraries/pcl {
