@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemconfig: rbnacl needs libsodium
-Date: Sun, 04 Sep 2016 23:11:57 +0000
-Message-ID: <16276.merged.1473030717@nixpkgs.nixlore.dev>
-In-Reply-To: <16276@nixpkgs.nixlore.dev>
-References: <16276@nixpkgs.nixlore.dev>
+Subject: Re: dbus: unable to reload configuration: Failed to open "/etc/dbus-1/system.conf"
+Date: Mon, 05 Sep 2016 08:36:54 +0000
+Message-ID: <16514.c244690115@nixpkgs.nixlore.dev>
+In-Reply-To: <16514@nixpkgs.nixlore.dev>
+References: <16514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16276
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16514#issuecomment-244690115
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01811fe2cdaa91613f4466cea404fa1c0ff6ded6.
+@vcunat  NixOS upgrades have traditionally not required a reboot, let's not get into the habit of requiring that.
