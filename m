@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubico-piv-tool: add description fields
-Date: Mon, 05 Sep 2016 16:22:56 +0000
-Message-ID: <18322.c244781238@nixpkgs.nixlore.dev>
-In-Reply-To: <18322@nixpkgs.nixlore.dev>
-References: <18322@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 16.09
+Date: Mon, 05 Sep 2016 16:29:43 +0000
+Message-ID: <18209.c244782230@nixpkgs.nixlore.dev>
+In-Reply-To: <18209@nixpkgs.nixlore.dev>
+References: <18209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18322#issuecomment-244781238
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-244782230
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chris-martin, thanks for your PR! By analyzing the annotation information on this pull request, we identified @wkennington and @mbakke to be potential reviewers
+`minc_tools` fixed by disabling tests. github won't let me tick the checkbox in the original post ✓
