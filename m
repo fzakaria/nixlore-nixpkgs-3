@@ -1,64 +1,74 @@
 From: "aske" <aske@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] sonic: init at 2016-03-01
-Date: Mon, 05 Sep 2016 00:18:56 +0000
-Message-ID: <18306.patch.48884e06ccd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] espeak-ng: init at 2016-08-28
+Date: Mon, 05 Sep 2016 00:18:57 +0000
+Message-ID: <18306.patch.a6ce0f80fb0b@nixpkgs.nixlore.dev>
 In-Reply-To: <18306@nixpkgs.nixlore.dev>
 References: <18306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18306/commits/48884e06ccd6867406d27a912960a3642b9c7415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18306/commits/a6ce0f80fb0b1525ed0a55e2feb02a00ae023ff1
 X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/sonic/default.nix | 25 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/libraries/sonic/default.nix
+ pkgs/applications/audio/espeak-ng/default.nix | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/applications/audio/espeak-ng/default.nix
 
-diff --git a/pkgs/development/libraries/sonic/default.nix b/pkgs/development/libraries/sonic/default.nix
+diff --git a/pkgs/applications/audio/espeak-ng/default.nix b/pkgs/applications/audio/espeak-ng/default.nix
 new file mode 100644
-index 000000000000..f5927cb73e6c
+index 000000000000..cb2e15bc5b23
 --- /dev/null
-+++ b/pkgs/development/libraries/sonic/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchFromGitHub }:
++++ b/pkgs/applications/audio/espeak-ng/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, lib, fetchFromGitHub, autoconf, automake, which, libtool, pkgconfig
++, ronn
++, pcaudiolibSupport ? true, pcaudiolib
++, sonicSupport ? true, sonic }:
 +
 +stdenv.mkDerivation rec {
-+  name = "sonic-${version}";
-+  version = "2016-03-01";
++  name = "espeak-ng-${version}";
++  version = "2016-08-28";
 +
 +  src = fetchFromGitHub {
-+    owner = "waywardgeek";
-+    repo = "sonic";
-+    rev = "71bdf26c55716a45af50c667c0335a9519e952dd";
-+    sha256 = "1kcl8fdf92kafmfhvyjal5gvkn99brkjyzbi9gw3rd5b30m3xz2b";
++    owner = "espeak-ng";
++    repo = "espeak-ng";
++    rev = "b784e77c5708b61feed780d8f1113c4c8eb92200";
++    sha256 = "1whix4mv0qvsvifgpwwbdzhv621as3rxpn9ijqc2683h6k8pvcfk";
 +  };
 +
-+  postPatch = ''
-+    sed -i "s,^PREFIX=.*,PREFIX=$out," Makefile
++  nativeBuildInputs = [ autoconf automake which libtool pkgconfig ronn ];
++
++  buildInputs = lib.optional pcaudiolibSupport pcaudiolib
++             ++ lib.optional sonicSupport sonic;
++
++  preConfigure = "./autogen.sh";
++
++  postInstall = ''
++    patchelf --set-rpath "$(patchelf --print-rpath $out/bin/espeak-ng)" $out/bin/speak-ng
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Simple library to speed up or slow down speech";
-+    homepage = "https://github.com/waywardgeek/sonic";
-+    license = licenses.asl20;
++    description = "Open source speech synthesizer that supports over 70 languages, based on eSpeak";
++    homepage = "https://github.com/espeak-ng/espeak-ng";
++    license = licenses.gpl3;
 +    maintainers = with maintainers; [ aske ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a2efa372ede6..b40a0432b26b 100644
+index b40a0432b26b..b5863ae40d62 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9418,6 +9418,8 @@ in
+@@ -12963,6 +12963,8 @@ in
  
-   sofia_sip = callPackage ../development/libraries/sofia-sip { };
+   espeak = callPackage ../applications/audio/espeak { };
  
-+  sonic = callPackage ../development/libraries/sonic { };
++  espeak-ng = callPackage ../applications/audio/espeak-ng { };
 +
-   soprano = callPackage ../development/libraries/soprano { };
+   espeakedit = callPackage ../applications/audio/espeak/edit.nix { };
  
-   soqt = callPackage ../development/libraries/soqt { };
+   esniper = callPackage ../applications/networking/esniper { };
