@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plan9port 2015-11-10 -> 2016-04-18
-Date: Mon, 05 Sep 2016 09:58:47 +0000
-Message-ID: <18228.c244708368@nixpkgs.nixlore.dev>
-In-Reply-To: <18228@nixpkgs.nixlore.dev>
-References: <18228@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell: cabal2nix: cannot create environment with a newer version of `brick`
+Date: Mon, 05 Sep 2016 10:11:49 +0000
+Message-ID: <18240.c244711025@nixpkgs.nixlore.dev>
+In-Reply-To: <18240@nixpkgs.nixlore.dev>
+References: <18240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18228#issuecomment-244708368
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18240#issuecomment-244711025
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well right now I'm using https://github.com/genodelabs/genode as my operating system, but the lack of unified file system means I have to do my practical development work in a VM. I'd like to have an acme clone someday that can bridge file system spaces and has some Plan9 style process and window management, but I don't think I will have the time to do it anytime soon.
-
-I should try Sam though, I was alway just an Acme user.
+Also, note that Nix doesn't resolve these kind of dependencies. Builds are functions that take their dependencies as arguments and whatever version of `brick` is passed to that function will be used for the build. In other words, the generated expression has no way of specifying any particular version of `brick`. This decision is made at the place that call that function.
