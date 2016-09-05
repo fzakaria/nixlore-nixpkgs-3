@@ -1,45 +1,30 @@
 From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] dhcpcd: remove ip-up
-Date: Mon, 05 Sep 2016 12:55:52 +0000
-Message-ID: <18319.patch.ef0601362aca@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] networkmanager: remove ip-up.target
+Date: Mon, 05 Sep 2016 12:55:53 +0000
+Message-ID: <18319.patch.97f8e41a4010@nixpkgs.nixlore.dev>
 In-Reply-To: <18319@nixpkgs.nixlore.dev>
 References: <18319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18319/commits/ef0601362acaec20d35e78a122a5afa07817966f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18319/commits/97f8e41a4010e4776923b268574f541186001aec
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/dhcpcd.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ nixos/modules/services/networking/networkmanager.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-index b31d479ab4fd..994b857e5e80 100644
---- a/nixos/modules/services/networking/dhcpcd.nix
-+++ b/nixos/modules/services/networking/dhcpcd.nix
-@@ -61,7 +61,6 @@ let
-       ${cfg.extraConfig}
-     '';
- 
--  # Hook for emitting ip-up/ip-down events.
-   exitHook = pkgs.writeText "dhcpcd.exit-hook"
-     ''
-       if [ "$reason" = BOUND -o "$reason" = REBOOT ]; then
-@@ -73,14 +72,8 @@ let
-           # applies to openntpd.
-           ${config.systemd.package}/bin/systemctl try-restart ntpd.service
-           ${config.systemd.package}/bin/systemctl try-restart openntpd.service
--
--          ${config.systemd.package}/bin/systemctl start ip-up.target
-       fi
- 
--      #if [ "$reason" = EXPIRE -o "$reason" = RELEASE -o "$reason" = NOCARRIER ] ; then
--      #    ${config.systemd.package}/bin/systemctl start ip-down.target
--      #fi
--
-       ${cfg.runHook}
-     '';
- 
+diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+index d198e3bfc02c..aa190c553f8a 100644
+--- a/nixos/modules/services/networking/networkmanager.nix
++++ b/nixos/modules/services/networking/networkmanager.nix
+@@ -55,7 +55,6 @@ let
+   ipUpScript = writeScript "01nixos-ip-up" ''
+     #!/bin/sh
+     if test "$2" = "up"; then
+-      ${config.systemd.package}/bin/systemctl start ip-up.target
+       ${config.systemd.package}/bin/systemctl start network-online.target
+     fi
+   '';
