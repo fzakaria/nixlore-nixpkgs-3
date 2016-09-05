@@ -1,33 +1,36 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strongswan: 5.4.0 -> 5.5.0
-Date: Mon, 05 Sep 2016 21:27:59 +0000
-Message-ID: <18328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strongswan: 5.4.0 -> 5.5.0
+Date: Mon, 05 Sep 2016 21:28:00 +0000
+Message-ID: <18328.patch.f4c89ba854eb@nixpkgs.nixlore.dev>
+In-Reply-To: <18328@nixpkgs.nixlore.dev>
+References: <18328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18328/commits/f4c89ba854eb8e2adca5586b135013062272f7b3
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New version available
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/strongswan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18328
-base-commit: 875c286ba39a93b36274bb8ccecdd33a5af83b00
+diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
+index 1e00157c4874..ed67909db675 100644
+--- a/pkgs/tools/networking/strongswan/default.nix
++++ b/pkgs/tools/networking/strongswan/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "strongswan-${version}";
+-  version = "5.4.0";
++  version = "5.5.0";
+ 
+   src = fetchurl {
+     url = "http://download.strongswan.org/${name}.tar.bz2";
+-    sha256 = "12dy7dfwblihrc2zs0fdvyimvgi2g5mvgh0ksjkxi73axam8ya7q";
++    sha256 = "0m449i5s51ikqh36s1sp4rvw60wqyv0j12kyd31yl9b7mjc3jijq";
+   };
+ 
+   dontPatchELF = true;
