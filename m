@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Mention-bot: blacklist all-packages.nix, inform me of Python changes
-Date: Mon, 05 Sep 2016 12:04:27 +0000
-Message-ID: <18249.merged.1473077067@nixpkgs.nixlore.dev>
-In-Reply-To: <18249@nixpkgs.nixlore.dev>
-References: <18249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: change default superuser
+Date: Mon, 05 Sep 2016 12:13:39 +0000
+Message-ID: <18144.c244732757@nixpkgs.nixlore.dev>
+In-Reply-To: <18144@nixpkgs.nixlore.dev>
+References: <18144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18249
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18144#issuecomment-244732757
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03e70ebcc6d97dc085fb19e3909a3298c58ec3e0.
+> please test it :)
+
+So, when you `initdb -U postgres`, you can no more `psql -d postgres` because user root (who runs `postStart`) is no more created. Probably `psql -U postgres -d postgres` should work, but this will be redundant.
+
+I guess edlostra's solution is the only needed solution, but _requires_ to set `system.stateVersion` for fresh deployments.
