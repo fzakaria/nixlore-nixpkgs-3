@@ -1,15 +1,28 @@
-From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 16.09
-Date: Mon, 05 Sep 2016 18:29:02 +0000
-Message-ID: <18209.c244796402@nixpkgs.nixlore.dev>
-In-Reply-To: <18209@nixpkgs.nixlore.dev>
-References: <18209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qtcreator: 3.6.1 -> 4.1.0
+Date: Mon, 05 Sep 2016 18:44:27 +0000
+Message-ID: <18325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-244796402
-X-GitHub-Login: kampfschlaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18325
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will look at the container tests. They seem to fail for strange flaky reasons.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18325
+base-commit: 8774294e304836def3985492678016337d2595a8
