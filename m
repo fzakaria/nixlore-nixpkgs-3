@@ -1,26 +1,32 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bsdbuild: init at 3.1
-Date: Mon, 05 Sep 2016 16:36:46 +0000
-Message-ID: <18069.c244783261@nixpkgs.nixlore.dev>
-In-Reply-To: <18069@nixpkgs.nixlore.dev>
-References: <18069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] connman: add option to disable connman-vpn
+Date: Mon, 05 Sep 2016 16:50:09 +0000
+Message-ID: <18323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18069#issuecomment-244783261
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18323
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-false negative:
+###### Motivation for this change
 
-```
-/tmp/nix-build-openjdk-8u122b00.drv-0/jdk8u-jdk8u122-b00/nashorn/src/jdk/nashorn/api/scripting/AbstractJSObject.java:198: warning - @implSpec is an unknown tag.
-1 warning
-16 warnings
-make: *** [/tmp/nix-build-openjdk-8u122b00.drv-0/jdk8u-jdk8u122-b00//make/Main.gmk:160: docs-only] Error 2
-builder for â€˜/nix/store/dsmzqy9j069c2imsdynrvsr02n9jd510-openjdk-8u122b00.drvâ€™ failed with exit code 2
-cannot build derivation â€˜/nix/store/mc42zza5nwnhrihf96v7yg0bblal5qpf-jing-20091111.drvâ€™: 1 dependencies couldn't be built
-cannot build derivation â€˜/nix/store/gmy8pwqfac8n8h3ban93iivssdsqz7ld-nixpkgs-manual.drvâ€™: 1 dependencies couldn't be built
-[31;1merror:[0m build of â€˜/nix/store/gmy8pwqfac8n8h3ban93iivssdsqz7ld-nixpkgs-manual.drvâ€™ failed
-```
+If no VPN has been configured (as in my case) the service shouldn't be running.
+I don't know how it's supposed to work so I added an option to enable it manually: is there a way to trigger the start in case a VPN is configured?
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using (nothing changed)
+- [x] Tested execution of all binary files (none)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18323
+base-commit: 98102ebd92ab52e198271dce02515023baa7d6d5
