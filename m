@@ -1,40 +1,38 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.docker: 1.7.2 -> 1.9.0
-Date: Mon, 05 Sep 2016 22:28:28 +0000
-Message-ID: <18332.patch.5ba271421b08@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.docker_compose: 1.6.2 -> 1.8.0
+Date: Mon, 05 Sep 2016 22:28:29 +0000
+Message-ID: <18332.patch.dcf8c63fd4d5@nixpkgs.nixlore.dev>
 In-Reply-To: <18332@nixpkgs.nixlore.dev>
 References: <18332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18332/commits/5ba271421b084720be7588175d88bdf575e8c8c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18332/commits/dcf8c63fd4d5c924cbca4dbcb348deb0cc88e0c1
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4ad8e8c06396..42efddb69b6c 100644
+index 42efddb69b6c..6ed2ef8761ff 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5714,14 +5714,14 @@ in modules // {
+@@ -10251,13 +10251,13 @@ in modules // {
+   };
  
-   docker = buildPythonPackage rec {
-     name = "docker-py-${version}";
--    version = "1.7.2";
-+    version = "1.9.0";
+   docker_compose = buildPythonPackage rec {
+-    version = "1.6.2";
++    version = "1.8.0";
+     name = "docker-compose-${version}";
+     namePrefix = "";
  
      src = pkgs.fetchurl {
-       url = "mirror://pypi/d/docker-py/${name}.tar.gz";
--      sha256 = "0k6hm3vmqh1d3wr9rryyif5n4rzvcffdlb1k4jvzp7g4996d3ccm";
-+      sha256 = "0zkdgz6akzfdda29y4bwa444r0sr2py5pwvvh6bnsy25lwabkikd";
+       url = "mirror://pypi/d/docker-compose/${name}.tar.gz";
+-      sha256 = "10i4032d99hm5nj1p74pcad9i3gz1h5x3096byklncgssfyjqki6";
++      sha256 = "1ad28x3marfmyrbibbkzy46bpbgc29k20ik661l8r49nr0m6px35";
      };
  
--    propagatedBuildInputs = with self; [ six requests2 websocket_client ];
-+    propagatedBuildInputs = with self; [ six requests2 websocket_client ipaddress backports_ssl_match_hostname ];
- 
-     # Version conflict
-     doCheck = false;
+     # lots of networking and other fails
