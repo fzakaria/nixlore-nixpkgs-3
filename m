@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Darwin fixes
-Date: Mon, 05 Sep 2016 22:57:16 +0000
-Message-ID: <18063.c244819324@nixpkgs.nixlore.dev>
-In-Reply-To: <18063@nixpkgs.nixlore.dev>
-References: <18063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: 0.8 -> 0.9
+Date: Mon, 05 Sep 2016 22:57:57 +0000
+Message-ID: <18301.c244819359@nixpkgs.nixlore.dev>
+In-Reply-To: <18301@nixpkgs.nixlore.dev>
+References: <18301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18063#issuecomment-244819324
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18301#issuecomment-244819359
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I can remove that one once it is merged.
+Sorry for the trouble. Should've tested sway
