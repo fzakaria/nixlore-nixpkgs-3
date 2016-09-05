@@ -1,15 +1,25 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecl: add gcc into wrapper PATH
-Date: Mon, 05 Sep 2016 19:35:09 +0000
-Message-ID: <18324.merged.1473104109@nixpkgs.nixlore.dev>
-In-Reply-To: <18324@nixpkgs.nixlore.dev>
-References: <18324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/pump.io: Fix systemd unit config
+Date: Mon, 05 Sep 2016 20:24:29 +0000
+Message-ID: <18326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18324
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18326
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06d55c7e27794a1826a3ff00a83c811c24b46d81.
+###### Motivation for this change
+
+The pump.io test case was failing (see #18209).
+###### Things done
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [X] Linux
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18326
+base-commit: 5aa587d1f51b212ff9cbf6416c4017f3d7e0c2f3
