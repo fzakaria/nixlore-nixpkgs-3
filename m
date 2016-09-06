@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Start session D-Bus daemon via systemd user units
-Date: Tue, 06 Sep 2016 13:36:18 +0000
-Message-ID: <18222.c244951877@nixpkgs.nixlore.dev>
-In-Reply-To: <18222@nixpkgs.nixlore.dev>
-References: <18222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifont: 9.0.01 -> 9.0.02
+Date: Tue, 06 Sep 2016 13:47:39 +0000
+Message-ID: <18357.c244955113@nixpkgs.nixlore.dev>
+In-Reply-To: <18357@nixpkgs.nixlore.dev>
+References: <18357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18222#issuecomment-244951877
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18357#issuecomment-244955113
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg really, what I said in the previous comment. I'm OK if we do socket activation and it's enabled by default. I hope it's clear now.
+Merged to master in 5cbfbb1553e02c27c40387130384019652dcce2b. Thanks for the contribution!
