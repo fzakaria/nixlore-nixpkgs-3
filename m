@@ -1,27 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Lenovo Ideapad Z510 doesn't resume after suspend
-Date: Tue, 06 Sep 2016 10:33:42 +0000
-Message-ID: <18356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia-x11 fixes from master to release-16.03
+Date: Tue, 06 Sep 2016 10:39:50 +0000
+Message-ID: <18330.c244913454@nixpkgs.nixlore.dev>
+In-Reply-To: <18330@nixpkgs.nixlore.dev>
+References: <18330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18356
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18330#issuecomment-244913454
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Lenovo Ideapad Z510 doesn't resume after suspend.
-### Steps to reproduce
-
-Close the laptop lid. Open it - system becomes unresponsive
-
-I can type text, I can switch with Ctrl-{F1,F6}, but the only reaction from system is printing keystrokes to screen. Last line in `journalctl` is "systemd-sleep: suspend". I have to do hard reset to recover from this state.
-
-Config is pretty minimal, system is fresh after nixos-install.
-## Technical details
-- System: pre 16.09
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/18356
+You might be right, @vcunat. There is a somewhat more recent version of `361.45.11` we could try on 4.7 with a patch (http://rglinuxtech.com/?p=1750) if you'd like.
