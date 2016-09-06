@@ -1,30 +1,15 @@
-From: "Julien Dehos" <dehos@lisic.univ-littoral.fr>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sfml: install pkg-config files
-Date: Tue, 06 Sep 2016 11:59:31 +0000
-Message-ID: <18359.patch.f327279512a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sfml: install pkg-config files
+Date: Tue, 06 Sep 2016 11:59:33 +0000
+Message-ID: <18359.c244928718@nixpkgs.nixlore.dev>
 In-Reply-To: <18359@nixpkgs.nixlore.dev>
 References: <18359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18359/commits/f327279512a43f2a4da43ea5bfab27134e03c5d0
-X-GitHub-Login: juliendehos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18359#issuecomment-244928718
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/sfml/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/libraries/sfml/default.nix b/pkgs/development/libraries/sfml/default.nix
-index 934137a8b6de..3257737744e0 100644
---- a/pkgs/development/libraries/sfml/default.nix
-+++ b/pkgs/development/libraries/sfml/default.nix
-@@ -15,6 +15,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ cmake libX11 freetype libjpeg openal flac libvorbis glew
-                   libXrandr libXrender udev xcbutilimage
-                 ];
-+  cmakeFlags = [ "-DSFML_INSTALL_PKGCONFIG_FILES=yes" ];
-   meta = with stdenv.lib; {
-     homepage = http://www.sfml-dev.org/;
-     description = "Simple and fast multimedia library";
+@juliendehos, thanks for your PR! By analyzing the annotation information on this pull request, we identified @solson, @astsmtl and @Balletie to be potential reviewers
