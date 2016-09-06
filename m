@@ -1,52 +1,34 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] security.acme: require networking for client, remove loop without fallbackHost
-Date: Tue, 06 Sep 2016 15:54:11 +0000
-Message-ID: <18366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] security.acme: the client really needs networking
+Date: Tue, 06 Sep 2016 15:54:12 +0000
+Message-ID: <18366.patch.7f98dca782b5@nixpkgs.nixlore.dev>
+In-Reply-To: <18366@nixpkgs.nixlore.dev>
+References: <18366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18366/commits/7f98dca782b50e685ee49415a126a32b1e0cb4d8
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Two changes:
-##### require networking
-
-The acme client requires networking to request a certificate.
-This could probably be improved since the acme client only needs connectivity when there is no valid certificate present:
-- acme-check.service
-  - need no networking
-  - check if certificate is valid
-    - if yes, succeed
-    - if no, enter failed state
-  - has `OnFailure` set to acme-renew.service
-- acme-renew.service
-  - needs networking
-  - request certificate just like it does at the moment
-##### remove loop
-
-When `acmeFallbackHost` was not set it defaulted to 0.0.0.0 causing a request loop
-This removes the fallback section from the nginx config if no `acmeFallbackHost` is set.
-
-Was there a reason to implement it this way that I'm missing? 
-
-CC maintainers: @globin @fpletz @abbradar 
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Actually this can be improved since the client only needs network
+connectivity if it needs to renew the certificate.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/18366
-base-commit: 98102ebd92ab52e198271dce02515023baa7d6d5
+ nixos/modules/security/acme.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+index 3dac558b9537..45e8f64046b0 100644
+--- a/nixos/modules/security/acme.nix
++++ b/nixos/modules/security/acme.nix
+@@ -166,7 +166,8 @@ in
+                           ++ concatLists (mapAttrsToList (name: root: [ "-d" (if root == null then name else "${name}:${root}")]) data.extraDomains);
+                 acmeService = {
+                   description = "Renew ACME Certificate for ${cert}";
+-                  after = [ "network.target" ];
++                  after = [ "network.target" "network-online.target" ];
++                  wants = [ "network-online.target" ];
+                   serviceConfig = {
+                     Type = "oneshot";
+                     SuccessExitStatus = [ "0" "1" ];
