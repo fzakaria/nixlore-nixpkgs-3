@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "elasticdog" <elasticdog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt5Full broken on master and release-16.09
-Date: Tue, 06 Sep 2016 20:49:40 +0000
-Message-ID: <18367.closed.1473194980@nixpkgs.nixlore.dev>
-In-Reply-To: <18367@nixpkgs.nixlore.dev>
-References: <18367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transcrypt: 0.9.7 -> 0.9.9
+Date: Tue, 06 Sep 2016 20:58:18 +0000
+Message-ID: <18370.c245089188@nixpkgs.nixlore.dev>
+In-Reply-To: <18370@nixpkgs.nixlore.dev>
+References: <18370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18367
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18370#issuecomment-245089188
+X-GitHub-Login: elasticdog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@joachifm thank you for taking the time to review. I've pushed updates based on your feedback. Why would the sha256 checksum change with using `fetchFromGitHub` instead of `fetchurl` despite it ending up pulling down the same URL?
