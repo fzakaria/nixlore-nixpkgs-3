@@ -1,64 +1,17 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ledger-web: do not make our own wrapper
-Date: Tue, 06 Sep 2016 03:27:14 +0000
-Message-ID: <18349.patch.c442c7172da2@nixpkgs.nixlore.dev>
-In-Reply-To: <18349@nixpkgs.nixlore.dev>
-References: <18349@nixpkgs.nixlore.dev>
+Subject: Re: Get rid of webkitgtk24
+Date: Tue, 06 Sep 2016 03:48:04 +0000
+Message-ID: <18312.c244843527@nixpkgs.nixlore.dev>
+In-Reply-To: <18312@nixpkgs.nixlore.dev>
+References: <18312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18349/commits/c442c7172da26802c311e67d4e27399f7cb6dfee
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18312#issuecomment-244843527
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/ledger-web/default.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+@gebner No. There's no one "old api". We've covered this all in https://github.com/NixOS/nixpkgs/issues/17308 but essentially there were 4 API deprecations resulting in 4 distinct branches: 2.4, 2.6, 2.10 & 2.12.
 
-diff --git a/pkgs/applications/office/ledger-web/default.nix b/pkgs/applications/office/ledger-web/default.nix
-index b7ba10a730f7..95f91351a549 100644
---- a/pkgs/applications/office/ledger-web/default.nix
-+++ b/pkgs/applications/office/ledger-web/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, makeWrapper, bundlerEnv, ruby
-+{ stdenv, lib, fetchFromGitHub, bundlerEnv, ruby
- , withPostgresql ? true, postgresql
- , withSqlite ? false, sqlite
- }:
-@@ -8,7 +8,7 @@ let
-   cmd = "ledger_web";
- 
-   env = bundlerEnv {
--    name = _name;
-+    name = "${_name}-env";
-     inherit ruby;
-     gemfile = ./Gemfile;
-     lockfile = ./Gemfile.lock;
-@@ -25,7 +25,7 @@ in stdenv.mkDerivation rec {
-   name = "${_name}-${version}";
-   version = "1.5.2";
- 
--  buildInputs = [ env ruby makeWrapper ]
-+  buildInputs = [ env ruby ]
-     ++ lib.optional withPostgresql postgresql
-     ++ lib.optional withSqlite sqlite;
- 
-@@ -39,14 +39,10 @@ in stdenv.mkDerivation rec {
-   dontStrip = true;
- 
-   installPhase = ''
--    mkdir -p $out
-+    mkdir -p $out/bin
- 
--    cp --no-preserve=mode -r bin lib $out
-+    cp --no-preserve=mode -r lib $out
- 
--    chmod 0755 $out/bin/${cmd}
--
--    wrapProgram $out/bin/${cmd} \
--      --set BUNDLE_BIN ${env.bundler}/bin/bundle \
--      --set GEM_PATH   ${env}/${env.ruby.gemPath}
-+    ln -s ${env}/bin/${cmd} $out/bin/${cmd}
-   '';
- }
+In fact, upstream doesn't support 2.4, 2.6 & 2.10 and considers 2.12 the stable branch. Worse, the 2.10 branch had consecutive security issues and ended up getting stricken off the change-logs as if it was some development unstable branch...
