@@ -1,32 +1,31 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "Chris Martin" <ch.martin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] Miscellaneous packages: Use sha256 instead of md5
-Date: Tue, 06 Sep 2016 00:51:29 +0000
-Message-ID: <18347@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] honcho: md5->sha256
+Date: Tue, 06 Sep 2016 00:51:30 +0000
+Message-ID: <18347.patch.c7a5edcb7c07@nixpkgs.nixlore.dev>
+In-Reply-To: <18347@nixpkgs.nixlore.dev>
+References: <18347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18347/commits/c7a5edcb7c071d5f06f383ed241fcf750a776767
 X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#4491 - md5 is a bad hash
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/honcho/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18347
-base-commit: dcfc5fdbf3c8883f212eece3402897f3ff21acf5
+diff --git a/pkgs/tools/system/honcho/default.nix b/pkgs/tools/system/honcho/default.nix
+index 5aca54ad9182..566d9e168ec9 100644
+--- a/pkgs/tools/system/honcho/default.nix
++++ b/pkgs/tools/system/honcho/default.nix
+@@ -7,7 +7,7 @@ let honcho = buildPythonApplication rec {
+ 
+   src = fetchzip {
+     url = "https://github.com/nickstenning/honcho/archive/v${version}.tar.gz";
+-    md5 = "f5e6a7f6c1d0c167d410d7f601b4407e";
++    sha256 = "1ishyzvq19hdln2nn3bjlk0kwfqsbddpypp28n88jp3px6832w02";
+   };
+ 
+   buildInputs = with pythonPackages; [ nose mock jinja2 ];
