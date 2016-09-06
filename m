@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ympd service: init
-Date: Tue, 06 Sep 2016 18:24:12 +0000
-Message-ID: <18371.c245042934@nixpkgs.nixlore.dev>
-In-Reply-To: <18371@nixpkgs.nixlore.dev>
-References: <18371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Start session D-Bus daemon via systemd user units
+Date: Tue, 06 Sep 2016 18:34:49 +0000
+Message-ID: <18222.c245046289@nixpkgs.nixlore.dev>
+In-Reply-To: <18222@nixpkgs.nixlore.dev>
+References: <18222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18371#issuecomment-245042934
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18222#issuecomment-245046289
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siddharthist, thanks for your PR! By analyzing the annotation information on this pull request, we identified @edolstra, @bjornfor and @offlinehacker to be potential reviewers
+> I'm with @edolstra on this one. @ttuegel do you want any help?
+
+I've lost track of the status of this one. IIUC, the units in this PR use socket activation so if X is disabled D-Bus will not start (unless something requires it). The only thing left to do is remove `services.xserver.startDbusSession`.
