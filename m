@@ -1,23 +1,35 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: @handle in lib/maintainers.nix must be a github username
-Date: Tue, 06 Sep 2016 09:54:00 +0000
-Message-ID: <18352.c244903973@nixpkgs.nixlore.dev>
-In-Reply-To: <18352@nixpkgs.nixlore.dev>
-References: <18352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] squishyball: init at 19580
+Date: Tue, 06 Sep 2016 09:54:54 +0000
+Message-ID: <18354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18352#issuecomment-244903973
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18354
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We have some in the community who don't like github's proprietary nature and submit patches via ML
+###### Motivation for this change
 
-Sure, those who're not registered on github can have a nickname they'd use somewhere else.
+A nice tool to do A/B/X audio testing from Xiph.Org Foundation.
 
-> sometimes your nick of choice isn't available/appropriate on github (e.g. eelco vs edolstra)
+Also, I made `opusfile.h` include not `<opus_multistream.h>` but `<opus/opus_multistream.h>`, because this is our location in `libopus`.
 
-That's the unfortunate nature of primary keys, but you still a nickname on github. We could introduce an attribute set with github nicknames, but do we really want to maintain so much complexity and communication overhead? We'll end up with a hashmap of usernames for each contributor, that's plain insane.
+Also, `libopus` build input should be propagated.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ x Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Our platform for development NixOS is github. There's no way to deny that, we can just embrace it better.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18354
+base-commit: 9a0535248891e8104f53a7098241900eff8beb3f
