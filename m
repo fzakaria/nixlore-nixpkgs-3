@@ -1,97 +1,49 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deluge module: support specifying open file limit
-Date: Tue, 06 Sep 2016 06:37:22 +0000
-Message-ID: <18351.patch.d7712a95d34a@nixpkgs.nixlore.dev>
-In-Reply-To: <18351@nixpkgs.nixlore.dev>
-References: <18351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fontconfig: fix dependencies on OSX
+Date: Tue, 06 Sep 2016 06:51:33 +0000
+Message-ID: <18278.c244864426@nixpkgs.nixlore.dev>
+In-Reply-To: <18278@nixpkgs.nixlore.dev>
+References: <18278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18351/commits/d7712a95d34ade8e3bb153bfa4ff87f4aa51c6bf
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18278#issuecomment-244864426
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We also increase the limit to 4096.
----
- nixos/modules/services/torrent/deluge.nix | 57 ++++++++++++++---------
- 1 file changed, 35 insertions(+), 22 deletions(-)
-
-diff --git a/nixos/modules/services/torrent/deluge.nix b/nixos/modules/services/torrent/deluge.nix
-index becd57055d41..a9c08b66eb82 100644
---- a/nixos/modules/services/torrent/deluge.nix
-+++ b/nixos/modules/services/torrent/deluge.nix
-@@ -5,26 +5,36 @@ with lib;
- let
-   cfg = config.services.deluge;
-   cfg_web = config.services.deluge.web;
-+  openFilesLimit = 4096;
-+
- in {
-   options = {
--    services.deluge = {
--      enable = mkOption {
--        default = false;
--        example = true;
--        description = ''
--          Start Deluge daemon.
--        ''; 
--      };  
--    };
-+    services = {
-+      deluge = {
-+        enable = mkOption {
-+          default = false;
-+          example = true;
-+          description = "Start the Deluge daemon";
-+        };
-+
-+        openFilesLimit = mkOption {
-+          default = openFilesLimit;
-+          example = 8192;
-+          description = ''
-+            Number of files to allow deluged to open.
-+          '';
-+        };
-+      };
- 
--    services.deluge.web = {
--      enable = mkOption {
--        default = false;
--        example = true;
--        description = ''
--          Start Deluge Web daemon.
--        ''; 
--      };  
-+      deluge.web = {
-+        enable = mkOption {
-+          default = false;
-+          example = true;
-+          description = ''
-+            Start Deluge Web daemon.
-+          '';
-+        };
-+      };
-     };
-   };
- 
-@@ -35,11 +45,14 @@ in {
-       description = "Deluge BitTorrent Daemon";
-       wantedBy = [ "multi-user.target" ];
-       path = [ pkgs.pythonPackages.deluge ];
--      serviceConfig.ExecStart = "${pkgs.pythonPackages.deluge}/bin/deluged -d";
--      # To prevent "Quit & shutdown daemon" from working; we want systemd to manage it!
--      serviceConfig.Restart = "on-success";
--      serviceConfig.User = "deluge";
--      serviceConfig.Group = "deluge";
-+      serviceConfig = {
-+        ExecStart = "${pkgs.pythonPackages.deluge}/bin/deluged -d";
-+        # To prevent "Quit & shutdown daemon" from working; we want systemd to manage it!
-+        Restart = "on-success";
-+        User = "deluge";
-+        Group = "deluge";
-+        LimitNOFILE = cfg.openFilesLimit;
-+      };
-     };
- 
-     systemd.services.delugeweb = mkIf cfg_web.enable {
+I'm not sure what schemas you talk about. This is the output I get:
+```
+% fontforge                              
+Copyright (c) 2000-2014 by George Williams. See AUTHORS for Contributors.
+ License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+ with many parts BSD <http://fontforge.org/license.html>. Please read LICENSE.
+ Based on sources from 20:20 UTC  4-Sep-2016-ML-D.
+ Based on source from git with hash: 
+no xdefs_filename!
+TESTING: getPixmapDir:/nix/store/m21dy2qk3ymf2yhzmf0gn5svk67schk3-fontforge-20160404/share/fontforge/pixmaps
+TESTING: getShareDir:/nix/store/m21dy2qk3ymf2yhzmf0gn5svk67schk3-fontforge-20160404/share/fontforge
+TESTING: GResourceProgramDir:/nix/store/m21dy2qk3ymf2yhzmf0gn5svk67schk3-fontforge-20160404/bin
+trying default theme:/nix/store/m21dy2qk3ymf2yhzmf0gn5svk67schk3-fontforge-20160404/share/fontforge/pixmaps/resources
+fontforge.hasUserInterface!
+PyFF_onAppClosing() cnt:1
+Fontconfig error: Cannot load default config file
+```
+```
+% fontforge Comic\ Sans\ MS.ttf
+Copyright (c) 2000-2014 by George Williams. See AUTHORS for Contributors.
+ License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+ with many parts BSD <http://fontforge.org/license.html>. Please read LICENSE.
+ Based on sources from 20:20 UTC  4-Sep-2016-ML-D.
+ Based on source from git with hash: 
+no xdefs_filename!
+TESTING: getPixmapDir:/nix/store/m21dy2qk3ymf2yhzmf0gn5svk67schk3-fontforge-20160404/share/fontforge/pixmaps
+TESTING: getShareDir:/nix/store/m21dy2qk3ymf2yhzmf0gn5svk67schk3-fontforge-20160404/share/fontforge
+TESTING: GResourceProgramDir:/nix/store/m21dy2qk3ymf2yhzmf0gn5svk67schk3-fontforge-20160404/bin
+trying default theme:/nix/store/m21dy2qk3ymf2yhzmf0gn5svk67schk3-fontforge-20160404/share/fontforge/pixmaps/resources
+fontforge.hasUserInterface!
+PyFF_onAppClosing() cnt:1
+Fontconfig error: Cannot load default config file
+else argv[i]:Comic Sans MS.ttf
+SplineFontPieceMeal() going unhinted...
+```
