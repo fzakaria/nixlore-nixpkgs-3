@@ -1,40 +1,17 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildRubyGem: fixes gemspec UTF-8 loading issue
-Date: Tue, 06 Sep 2016 13:49:11 +0000
-Message-ID: <18361.patch.62df82efcf7b@nixpkgs.nixlore.dev>
-In-Reply-To: <18361@nixpkgs.nixlore.dev>
-References: <18361@nixpkgs.nixlore.dev>
+Subject: Re: sshd fails to start on 16.09: /var/emtpy must be owned by root and not group or world-writable
+Date: Tue, 06 Sep 2016 13:54:47 +0000
+Message-ID: <18358.c244957320@nixpkgs.nixlore.dev>
+In-Reply-To: <18358@nixpkgs.nixlore.dev>
+References: <18358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18361/commits/62df82efcf7b01e056471cadd8e27ce4c2cec5d0
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18358#issuecomment-244957320
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If a gemspec has UTF-8 characters in it, ruby will fail loading it with
+I assume some service changed `/var/empty`, since it's the default directory for users.
 
-    invalid multibyte char (US-ASCII)
-
-This change forces the encoding to be correct, we assume everyone now
-uses UTF-8.
----
- pkgs/development/ruby-modules/gem/nix-bundle-install.rb | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/ruby-modules/gem/nix-bundle-install.rb b/pkgs/development/ruby-modules/gem/nix-bundle-install.rb
-index 48ab5270c22f..8eac766554e1 100644
---- a/pkgs/development/ruby-modules/gem/nix-bundle-install.rb
-+++ b/pkgs/development/ruby-modules/gem/nix-bundle-install.rb
-@@ -6,6 +6,11 @@ require 'fileutils'
- require 'pathname'
- require 'tmpdir'
- 
-+if defined?(Encoding.default_internal)
-+  Encoding.default_internal = Encoding::UTF_8
-+  Encoding.default_external = Encoding::UTF_8
-+end
-+
- # Options:
- #
- #   name        - the gem name
+This machine has been upgraded for a few NixOS stable releases, so it must be that it was writable at one time or changed by root.
