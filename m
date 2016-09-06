@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] input-methods modules: fix engine description
-Date: Tue, 06 Sep 2016 13:55:39 +0000
-Message-ID: <18362.c244957609@nixpkgs.nixlore.dev>
-In-Reply-To: <18362@nixpkgs.nixlore.dev>
-References: <18362@nixpkgs.nixlore.dev>
+Subject: Re: sshd fails to start on 16.09: /var/emtpy must be owned by root and not group or world-writable
+Date: Tue, 06 Sep 2016 13:56:23 +0000
+Message-ID: <18358.c244957834@nixpkgs.nixlore.dev>
+In-Reply-To: <18358@nixpkgs.nixlore.dev>
+References: <18358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18362#issuecomment-244957609
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18358#issuecomment-244957834
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ericsagnes, thanks for your PR! By analyzing the annotation information on this pull request, we identified @ttuegel to be a potential reviewer
+I think making `/var/empty` immutable sounds correct, since this will pop up again.
