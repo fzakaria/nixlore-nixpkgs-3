@@ -1,21 +1,21 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man-db: fix 'man -H' not finding groff
-Date: Tue, 06 Sep 2016 02:50:56 +0000
-Message-ID: <18333.c244838079@nixpkgs.nixlore.dev>
-In-Reply-To: <18333@nixpkgs.nixlore.dev>
-References: <18333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Start session D-Bus daemon via systemd user units
+Date: Tue, 06 Sep 2016 02:56:41 +0000
+Message-ID: <18222.c244838677@nixpkgs.nixlore.dev>
+In-Reply-To: <18222@nixpkgs.nixlore.dev>
+References: <18222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18333#issuecomment-244838079
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18222#issuecomment-244838677
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> reset the author field
+Offhand pulseaudio and mpd can make use of it. 
 
-Aww I don't get to merge or signoff patches all that often in FOSS so this was supposed to be my first good one :/
+There is some work being done to have the graphical sessions started using systemd targets. Once that lands, we should be able to have separate targets for graphical and console logins, which would allow us to make dbus run only in graphical if needed.
 
-Well, thanks regardless :)
+Another option (which I haven't tested), is to only enable `dbus.socket`. Then the X startup scripts need to be changed to check for the presence only of the relevant environment variable and the actual dbus service will be run on-demand. 
 
-@groxxda I've just noticed preconv is also missing it's hard path in man-db (to the groff package as well)... Haven't people encountered issues with man pages using other encodings? It's really strange this issue hasn't come up... I would have expected dozens of packages to need manual processing of the man pages to combat this without preconv doing it automatically.
+Would that work better for you @lethalman ?
