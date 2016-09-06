@@ -1,15 +1,36 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt5Full broken on master and release-16.09
-Date: Tue, 06 Sep 2016 19:30:40 +0000
-Message-ID: <18367.c245062809@nixpkgs.nixlore.dev>
-In-Reply-To: <18367@nixpkgs.nixlore.dev>
-References: <18367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] android-studio: enable Android emulator support
+Date: Tue, 06 Sep 2016 19:48:39 +0000
+Message-ID: <18372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18367#issuecomment-245062809
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18372
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does https://github.com/dezgeg/nixpkgs/commit/cfe790c48614a70e20f125727d3fcdaec840eb88 fix it?
+###### Motivation for this change
+
+These changes are needed to be able to run the system emulator (QEMU)
+from Android Studio. In addition to the added dependencies,
+$LD_LIBRARY_PATH had to be changed from --set to --prefix, so that libGL
+is found (on NixOS).
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18372
+base-commit: 4a265a68bd44c7c98389f06f70236e13c674c28f
