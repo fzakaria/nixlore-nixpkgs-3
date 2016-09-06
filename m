@@ -1,25 +1,31 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sshd fails to start on 16.09: /var/emtpy must be owned by root and not group or world-writable
-Date: Tue, 06 Sep 2016 11:55:43 +0000
-Message-ID: <18358.c244927964@nixpkgs.nixlore.dev>
-In-Reply-To: <18358@nixpkgs.nixlore.dev>
-References: <18358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sfml: install pkg-config files
+Date: Tue, 06 Sep 2016 11:59:30 +0000
+Message-ID: <18359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18358#issuecomment-244927964
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18359
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://manpages.ubuntu.com/manpages/precise/en/man1/rand.1ssl.html:
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
- The rand command outputs num pseudo-random bytes after seeding the
-       random number generator once.  As in other openssl command line tools,
-       PRNG seeding uses the file $HOME/.rnd or .rnd in addition to the files
-       given in the -rand option.  A new $HOME/.rnd or .rnd file will be
-       written back if enough seeding was obtained from these sources.
-```
+---
 
-Maybe some service has HOME=/var/empty set when it runs `rand`?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18359
+base-commit: 5f6557d43769230dce07bd873c17c1180f7eddc1
