@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg3: fix darwin build
-Date: Tue, 06 Sep 2016 07:43:58 +0000
-Message-ID: <18350.c244874119@nixpkgs.nixlore.dev>
-In-Reply-To: <18350@nixpkgs.nixlore.dev>
-References: <18350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linphone: 3.8.5 -> 3.9.1, remove lime support
+Date: Tue, 06 Sep 2016 07:51:08 +0000
+Message-ID: <18334.merged.1473148268@nixpkgs.nixlore.dev>
+In-Reply-To: <18334@nixpkgs.nixlore.dev>
+References: <18334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18350#issuecomment-244874119
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18334
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about applying the patch only on darwin? this way nothing changes on other platforms.
+Merged into master as ae5d7a2257d0daffb49b82248c9a70b038d89d6e.
