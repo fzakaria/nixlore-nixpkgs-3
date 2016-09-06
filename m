@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Start session D-Bus daemon via systemd user units
-Date: Tue, 06 Sep 2016 19:16:18 +0000
-Message-ID: <18222.c245058993@nixpkgs.nixlore.dev>
-In-Reply-To: <18222@nixpkgs.nixlore.dev>
-References: <18222@nixpkgs.nixlore.dev>
+Subject: Re: qt5Full broken on master and release-16.09
+Date: Tue, 06 Sep 2016 19:30:40 +0000
+Message-ID: <18367.c245062809@nixpkgs.nixlore.dev>
+In-Reply-To: <18367@nixpkgs.nixlore.dev>
+References: <18367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18222#issuecomment-245058993
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18367#issuecomment-245062809
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ttuegel doesn't it start regardless because of wantedBy = [ "basic.target" ]; ?
-
-My mistake, I thought that was on the socket, not the service. @peterhoeg Is it right that this version of your patch doesn't use socket activation at all? So, we need the units from D-Bus.
+Does https://github.com/dezgeg/nixpkgs/commit/cfe790c48614a70e20f125727d3fcdaec840eb88 fix it?
