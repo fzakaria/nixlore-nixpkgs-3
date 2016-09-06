@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifont: 9.0.01 -> 9.0.02
-Date: Tue, 06 Sep 2016 10:53:52 +0000
-Message-ID: <18357.c244916219@nixpkgs.nixlore.dev>
-In-Reply-To: <18357@nixpkgs.nixlore.dev>
-References: <18357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squishyball: init at 19580
+Date: Tue, 06 Sep 2016 10:55:45 +0000
+Message-ID: <18354.c244916601@nixpkgs.nixlore.dev>
+In-Reply-To: <18354@nixpkgs.nixlore.dev>
+References: <18354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18357#issuecomment-244916219
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18354#issuecomment-244916601
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lancelotsix, thanks for your PR! By analyzing the annotation information on this pull request, we identified @vrthra, @rycee and @edolstra to be potential reviewers
+I don’t really get the Travis output, but `platforms` should probably be set to `linux` only (as e.g. `libopus` is Linux-only). Will do that.
