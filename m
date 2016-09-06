@@ -1,15 +1,31 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RescueTime doesn't work due to SSL CA certificates
-Date: Tue, 06 Sep 2016 12:27:13 +0000
-Message-ID: <18314.c244934472@nixpkgs.nixlore.dev>
-In-Reply-To: <18314@nixpkgs.nixlore.dev>
-References: <18314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rkt: v1.12.0 -> v1.14.0
+Date: Tue, 06 Sep 2016 12:43:49 +0000
+Message-ID: <18360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18314#issuecomment-244934472
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18360
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, that was a red herring. It seems that RescueTime works if you have `/usr/share/rescuetime/curl-ca-bundle.crt`, but I'm not sure how to best fix this problem.
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18360
+base-commit: 3f1ceae281b0800ab6e65342ae347edeae84cebb
