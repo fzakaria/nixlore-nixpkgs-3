@@ -1,17 +1,15 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomcat5: remove (EOL)
-Date: Tue, 06 Sep 2016 00:58:50 +0000
-Message-ID: <18341.c244827017@nixpkgs.nixlore.dev>
-In-Reply-To: <18341@nixpkgs.nixlore.dev>
-References: <18341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Tomcat 5: fix src url, and move from md5 to sha256
+Date: Tue, 06 Sep 2016 01:12:37 +0000
+Message-ID: <18345.c244828134@nixpkgs.nixlore.dev>
+In-Reply-To: <18345@nixpkgs.nixlore.dev>
+References: <18345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18341#issuecomment-244827017
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18345#issuecomment-244828134
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chris-martin : https://tomcat.apache.org/security-5.html 
-
-If there really is a need for tomcat 5, we should update to 5.5.36 and take the 10 years worth of security updates. Please note: even that version hasn't been fixed in nearly 4 years.
+I just noticed this package doesn't even build, so withdrawing this PR in favor of #18341
