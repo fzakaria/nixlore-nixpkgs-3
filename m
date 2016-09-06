@@ -1,15 +1,16 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] container: Increase startup timeout
-Date: Tue, 06 Sep 2016 22:54:03 +0000
-Message-ID: <18377.c245121159@nixpkgs.nixlore.dev>
-In-Reply-To: <18377@nixpkgs.nixlore.dev>
-References: <18377@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 16.09
+Date: Tue, 06 Sep 2016 22:55:34 +0000
+Message-ID: <18209.c245121487@nixpkgs.nixlore.dev>
+In-Reply-To: <18209@nixpkgs.nixlore.dev>
+References: <18209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18377#issuecomment-245121159
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-245121487
+X-GitHub-Login: kampfschlaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kampfschlaefer, thanks for your PR! By analyzing the annotation information on this pull request, we identified @edolstra, @wavewave and @layus to be potential reviewers
+I started a pull request for the container tests: #18377 
+Currently it would make the tests green reliable. But the containers will still wait for a minute at startup for dev-vda. And I have no clue yet why.
