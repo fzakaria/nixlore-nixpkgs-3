@@ -1,38 +1,57 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tomcat5: remove (EOL)
-Date: Tue, 06 Sep 2016 00:20:38 +0000
-Message-ID: <18341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tomcat5: remove since it's end of life
+Date: Tue, 06 Sep 2016 00:20:39 +0000
+Message-ID: <18341.patch.badfb8a12e55@nixpkgs.nixlore.dev>
+In-Reply-To: <18341@nixpkgs.nixlore.dev>
+References: <18341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18341/commits/badfb8a12e55b7a0225c476856d6bfba38fdd293
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-**Please also backport to 16.09**
-"Fixes" #18336 
-~~The source for 5.0.27 is not available anymore.~~ We could update to 5.0.30 (2004-11-24) or 5.5.36 (2012-10-09) but I don't think it's worth the effort.
-
-Archive url: http://archive.apache.org/dist/tomcat/tomcat-5/
-EOL announcement: https://tomcat.apache.org/tomcat-55-eol.html 
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Source is not available anymore.
 ---
+ pkgs/servers/http/tomcat/5.0.nix | 17 -----------------
+ pkgs/top-level/all-packages.nix  |  2 --
+ 2 files changed, 19 deletions(-)
+ delete mode 100644 pkgs/servers/http/tomcat/5.0.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18341
-base-commit: dcfc5fdbf3c8883f212eece3402897f3ff21acf5
+diff --git a/pkgs/servers/http/tomcat/5.0.nix b/pkgs/servers/http/tomcat/5.0.nix
+deleted file mode 100644
+index c15604cb0ae0..000000000000
+--- a/pkgs/servers/http/tomcat/5.0.nix
++++ /dev/null
+@@ -1,17 +0,0 @@
+-{stdenv, fetchurl, jdk}:
+-
+-stdenv.mkDerivation {
+-
+-  name = "jakarta-tomcat-5.0.27";
+-
+-  builder = ./builder.sh;
+-
+-  src = fetchurl {
+-    url = http://apache.essentkabel.com/jakarta/tomcat-5/v5.0.27/bin/jakarta-tomcat-5.0.27.tar.gz;
+-    md5 = "b802ee042677e284bcf65738c7bdc3b6";
+-  };
+-
+-  inherit jdk;
+-}
+-
+-
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 36519102a5ff..7522b3f41e59 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10721,8 +10721,6 @@ in
+ 
+   slurm-llnl-full = appendToName "full" (callPackage ../servers/computing/slurm { });
+ 
+-  tomcat5 = callPackage ../servers/http/tomcat/5.0.nix { };
+-
+   tomcat6 = callPackage ../servers/http/tomcat/6.0.nix { };
+ 
+   tomcat7 = callPackage ../servers/http/tomcat/7.0.nix { };
