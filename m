@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: runtime-generated.nix md5->sha256
-Date: Tue, 06 Sep 2016 08:21:34 +0000
-Message-ID: <18335.c244882281@nixpkgs.nixlore.dev>
-In-Reply-To: <18335@nixpkgs.nixlore.dev>
-References: <18335@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 16.09
+Date: Tue, 06 Sep 2016 08:39:25 +0000
+Message-ID: <18209.c244886480@nixpkgs.nixlore.dev>
+In-Reply-To: <18209@nixpkgs.nixlore.dev>
+References: <18209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18335#issuecomment-244882281
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-244886480
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason I use md5 is because Runtime [contains a tag file with md5 sums](https://github.com/chris-martin/nixpkgs/blob/16fc6f2254aed359da32d774a82583309b3f1b39/pkgs/games/steam/build-runtime.py#L33). I'm not sure if it's really needed though.
+cc @abbradar could you address https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-244819034? Thanks!
