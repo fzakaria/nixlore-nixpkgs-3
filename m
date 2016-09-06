@@ -1,17 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia-x11 fixes from master to release-16.03
-Date: Tue, 06 Sep 2016 11:13:59 +0000
-Message-ID: <18330.c244920140@nixpkgs.nixlore.dev>
-In-Reply-To: <18330@nixpkgs.nixlore.dev>
-References: <18330@nixpkgs.nixlore.dev>
+Subject: Re: Lenovo Ideapad Z510 doesn't resume after suspend
+Date: Tue, 06 Sep 2016 11:21:26 +0000
+Message-ID: <18356.c244921536@nixpkgs.nixlore.dev>
+In-Reply-To: <18356@nixpkgs.nixlore.dev>
+References: <18356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18330#issuecomment-244920140
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18356#issuecomment-244921536
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's sort of important to keep the stable releases _working_.
-
-In this case, that should probably have meant not changing the kernel. Do like the other distributions, and backport any security fixes.
+I forgot to mention, that Asus Eeepc 1215b with same system has suspend/resume working.
