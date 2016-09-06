@@ -1,15 +1,15 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into ympd/service
-Date: Tue, 06 Sep 2016 18:24:10 +0000
-Message-ID: <18371.patch.b4d3b83feaab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ympd service: init
+Date: Tue, 06 Sep 2016 18:24:12 +0000
+Message-ID: <18371.c245042934@nixpkgs.nixlore.dev>
 In-Reply-To: <18371@nixpkgs.nixlore.dev>
 References: <18371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18371/commits/b4d3b83feaaba2f9ddbf6a6d3cf7345d916afd9f
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18371#issuecomment-245042934
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b4d3b83feaaba2f9ddbf6a6d3cf7345d916afd9f is a merge and has no patch of its own.]
+@siddharthist, thanks for your PR! By analyzing the annotation information on this pull request, we identified @edolstra, @bjornfor and @offlinehacker to be potential reviewers
