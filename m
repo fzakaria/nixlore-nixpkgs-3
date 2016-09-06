@@ -1,17 +1,15 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtcreator: 3.6.1 -> 4.1.0
-Date: Tue, 06 Sep 2016 01:22:43 +0000
-Message-ID: <18325.c244829068@nixpkgs.nixlore.dev>
-In-Reply-To: <18325@nixpkgs.nixlore.dev>
-References: <18325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia-x11 fixes from master to release-16.03
+Date: Tue, 06 Sep 2016 01:25:29 +0000
+Message-ID: <18330.c244829314@nixpkgs.nixlore.dev>
+In-Reply-To: <18330@nixpkgs.nixlore.dev>
+References: <18330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18325#issuecomment-244829068
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18330#issuecomment-244829314
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compiled for me with `doCheck = true` so we might want to enable the tests.
-
-Otherwise tested, lgtm :+1:
+This works well locally, and am merging in the interest of getting the fix in to Hydra. We can revert if there is a problem.
