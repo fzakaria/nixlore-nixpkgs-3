@@ -1,15 +1,17 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomcat5: remove (EOL)
-Date: Tue, 06 Sep 2016 01:13:31 +0000
-Message-ID: <18341.c244828222@nixpkgs.nixlore.dev>
-In-Reply-To: <18341@nixpkgs.nixlore.dev>
-References: <18341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtcreator: 3.6.1 -> 4.1.0
+Date: Tue, 06 Sep 2016 01:22:43 +0000
+Message-ID: <18325.c244829068@nixpkgs.nixlore.dev>
+In-Reply-To: <18325@nixpkgs.nixlore.dev>
+References: <18325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18341#issuecomment-244828222
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18325#issuecomment-244829068
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tomcat5 package doesn't even build, so I'm going to go ahead and agree with you, let's just ditch it.
+Compiled for me with `doCheck = true` so we might want to enable the tests.
+
+Otherwise tested, lgtm :+1:
