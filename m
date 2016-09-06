@@ -1,16 +1,15 @@
-From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 16.09
-Date: Tue, 06 Sep 2016 22:55:34 +0000
-Message-ID: <18209.c245121487@nixpkgs.nixlore.dev>
-In-Reply-To: <18209@nixpkgs.nixlore.dev>
-References: <18209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmsgpack: fixed mingw32 cross-build
+Date: Tue, 06 Sep 2016 23:12:35 +0000
+Message-ID: <18275.c245124863@nixpkgs.nixlore.dev>
+In-Reply-To: <18275@nixpkgs.nixlore.dev>
+References: <18275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-245121487
-X-GitHub-Login: kampfschlaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18275#issuecomment-245124863
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I started a pull request for the container tests: #18377 
-Currently it would make the tests green reliable. But the containers will still wait for a minute at startup for dev-vda. And I have no clue yet why.
+LGTM, but I've added a couple minor notes for you to consider.
