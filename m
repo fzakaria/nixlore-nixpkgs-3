@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sshd fails to start on 16.09: /var/emtpy must be owned by root and not group or world-writable
-Date: Tue, 06 Sep 2016 15:17:14 +0000
-Message-ID: <18358.c244984903@nixpkgs.nixlore.dev>
-In-Reply-To: <18358@nixpkgs.nixlore.dev>
-References: <18358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vp: fix build
+Date: Tue, 06 Sep 2016 15:23:57 +0000
+Message-ID: <18353.c244987163@nixpkgs.nixlore.dev>
+In-Reply-To: <18353@nixpkgs.nixlore.dev>
+References: <18353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18358#issuecomment-244984903
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18353#issuecomment-244987163
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/18365
+Sorry, hadn't seen this :/
