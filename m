@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 16.09
-Date: Tue, 06 Sep 2016 11:45:48 +0000
-Message-ID: <18209.c244926120@nixpkgs.nixlore.dev>
-In-Reply-To: <18209@nixpkgs.nixlore.dev>
-References: <18209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Start session D-Bus daemon via systemd user units
+Date: Tue, 06 Sep 2016 11:46:26 +0000
+Message-ID: <18222.c244926236@nixpkgs.nixlore.dev>
+In-Reply-To: <18222@nixpkgs.nixlore.dev>
+References: <18222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-244926120
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18222#issuecomment-244926236
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll be on it this evening GMT+3 (in ~8 hours).
+Any reason to make this optional? If this is the recommended way to start dbus, we should just stick with that. So I would just remove the `services.xserver.startDbusSession` option altogether.
