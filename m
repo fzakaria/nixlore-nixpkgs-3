@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Start session D-Bus daemon via systemd user units
-Date: Tue, 06 Sep 2016 19:10:36 +0000
-Message-ID: <18222.c245057390@nixpkgs.nixlore.dev>
+Date: Tue, 06 Sep 2016 19:16:18 +0000
+Message-ID: <18222.c245058993@nixpkgs.nixlore.dev>
 In-Reply-To: <18222@nixpkgs.nixlore.dev>
 References: <18222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18222#issuecomment-245057390
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18222#issuecomment-245058993
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel doesn't it start regardless because of wantedBy = [ "basic.target" ]; ?
+> @ttuegel doesn't it start regardless because of wantedBy = [ "basic.target" ]; ?
+
+My mistake, I thought that was on the socket, not the service. @peterhoeg Is it right that this version of your patch doesn't use socket activation at all? So, we need the units from D-Bus.
