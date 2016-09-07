@@ -1,15 +1,21 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad: v0.4.0 -> v0.4.1
-Date: Wed, 07 Sep 2016 23:21:29 +0000
-Message-ID: <18412.merged.1473290489@nixpkgs.nixlore.dev>
-In-Reply-To: <18412@nixpkgs.nixlore.dev>
-References: <18412@nixpkgs.nixlore.dev>
+Subject: Re: wifi flakey on 16.09beta
+Date: Wed, 07 Sep 2016 23:50:02 +0000
+Message-ID: <18410.c245454225@nixpkgs.nixlore.dev>
+In-Reply-To: <18410@nixpkgs.nixlore.dev>
+References: <18410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18412
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18410#issuecomment-245454225
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4af2d12ec25ff9785d3b4b9ea67dda3602a46c8a.
+has not been a problem since i disabled powersave via modprobe. but I did not have the need of this setting before.
+
+```
+boot.extraModprobeConfig = ''
+    options iwlwifi power_save=0
+'';
+```
