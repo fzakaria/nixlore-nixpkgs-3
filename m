@@ -1,15 +1,15 @@
-From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] container: Increase startup timeout
-Date: Wed, 07 Sep 2016 07:53:09 +0000
-Message-ID: <18377.c245203565@nixpkgs.nixlore.dev>
-In-Reply-To: <18377@nixpkgs.nixlore.dev>
-References: <18377@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Setting_`nixos.config.networking.enable`:_attribute_?= =?utf-8?q?=E2=80=98networking=E2=80=99_missing?=
+Date: Wed, 07 Sep 2016 07:59:31 +0000
+Message-ID: <18271.c245204937@nixpkgs.nixlore.dev>
+In-Reply-To: <18271@nixpkgs.nixlore.dev>
+References: <18271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18377#issuecomment-245203565
-X-GitHub-Login: kampfschlaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18271#issuecomment-245204937
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar I have the feeling that this fix works for nixos-containers but might fail for lxc containers when the behaviour is different there. But maybe we tackle that problem when the test for lxc+nixos fails ;-)
+But how could that be if the last channel succeeded, ... I mean, yes there are changes in the nixpkgs, but I would say not changes that are _so_ big that this stuff doesn't work anymore?
