@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove travis builds.
-Date: Wed, 07 Sep 2016 15:15:03 +0000
-Message-ID: <18376.c245313651@nixpkgs.nixlore.dev>
-In-Reply-To: <18376@nixpkgs.nixlore.dev>
-References: <18376@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 16.09
+Date: Wed, 07 Sep 2016 15:21:15 +0000
+Message-ID: <18209.c245315675@nixpkgs.nixlore.dev>
+In-Reply-To: <18209@nixpkgs.nixlore.dev>
+References: <18209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18376#issuecomment-245313651
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-245315675
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've pushed e986cb3425547cb85fee48b88727609919cde827 that should address the failures on commits outside PRs.
+I think the docker registry test can be disabled. The service module is based on software that has long been deprecated and the test itself has been failing since before the previous release (iirc).
