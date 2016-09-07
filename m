@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mustache: init mustache at 1.0.2
-Date: Wed, 07 Sep 2016 19:26:41 +0000
-Message-ID: <18317.c245389791@nixpkgs.nixlore.dev>
-In-Reply-To: <18317@nixpkgs.nixlore.dev>
-References: <18317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Make cross-compiling with the crossSystem argument work
+Date: Wed, 07 Sep 2016 19:30:01 +0000
+Message-ID: <18386.c245390605@nixpkgs.nixlore.dev>
+In-Reply-To: <18386@nixpkgs.nixlore.dev>
+References: <18386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18317#issuecomment-245389791
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18386#issuecomment-245390605
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually spliced them all into `$out` again, since it’s a doc package, with advice by @aszlig.
+@DavidEGrayson I like the first two commits and the tests, for sure. I think the 3rd commit may be better addressed in by adding a stage to the cross stdenv like in my PR, and using `overrideNativeDeps`, but I'm still thinking about it. That part of my PR should be relatively orthogonal to the rest and able to be cherry picked.
