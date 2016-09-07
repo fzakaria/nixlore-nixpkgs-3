@@ -1,15 +1,31 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperterm: init at 0.7.6
-Date: Wed, 07 Sep 2016 00:15:05 +0000
-Message-ID: <18119.c245136023@nixpkgs.nixlore.dev>
-In-Reply-To: <18119@nixpkgs.nixlore.dev>
-References: <18119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add nix.optimise service
+Date: Wed, 07 Sep 2016 00:20:17 +0000
+Message-ID: <18378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18119#issuecomment-245136023
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18378
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg my experience with Electron applications is that they're a pain to package. I'd love to build this from source.
+###### Motivation for this change
+
+Similarly to the `nix-gc` service, this is something that users probably want to do regularly, so it's handy to have it automated.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18378
+base-commit: b3ada0bce942a8b6c186245ceee7d9b806110e2d
