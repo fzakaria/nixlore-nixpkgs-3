@@ -1,26 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bundlerEnv should have defaults for gemfile, lockfile and gemset
-Date: Wed, 07 Sep 2016 09:40:16 +0000
-Message-ID: <18384.c245228807@nixpkgs.nixlore.dev>
-In-Reply-To: <18384@nixpkgs.nixlore.dev>
-References: <18384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Generalise the container tests in stage-2 boot
+Date: Wed, 07 Sep 2016 09:40:18 +0000
+Message-ID: <18388.merged.1473241218@nixpkgs.nixlore.dev>
+In-Reply-To: <18388@nixpkgs.nixlore.dev>
+References: <18388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18384#issuecomment-245228807
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18388
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @manveru
-
-We could extend the bundlerEnv interface to also accept a `src` argument. In that case the typical usage would be:
-
-``` nix
-bundlerEnv {
-  name = "...";
-  src = ./.;
-}
-```
-
-It's something we would need anyways if we want to support the `path` directive in the Gemfile (provided it points within the src).
+Merged into master as ab9537ca22ce3fd4efc1795c58105504022d0c48.
