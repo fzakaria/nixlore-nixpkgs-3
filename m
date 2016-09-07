@@ -1,15 +1,24 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot service: require mail{User,Group} with sieveScripts
-Date: Wed, 07 Sep 2016 01:40:31 +0000
-Message-ID: <18381.c245149823@nixpkgs.nixlore.dev>
-In-Reply-To: <18381@nixpkgs.nixlore.dev>
-References: <18381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: deprecate ip-up.target
+Date: Wed, 07 Sep 2016 02:05:49 +0000
+Message-ID: <18319.c245153532@nixpkgs.nixlore.dev>
+In-Reply-To: <18319@nixpkgs.nixlore.dev>
+References: <18319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18381#issuecomment-245149823
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18319#issuecomment-245153532
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siddharthist, thanks for your PR! By analyzing the annotation information on this pull request, we identified @hrdinka, @abbradar and @peti to be potential reviewers
+https://reviewable.io/lgtm.png but untested
+
+---
+
+Reviewed 1 of 1 files at r2.
+Review status: all files reviewed at latest revision, all discussions resolved, some commit checks broke.
+
+---
+
+_Comments from [Reviewable](https://reviewable.io:443/reviews/nixos/nixpkgs/18319#-:-KR1OCTeuPeK0UzpdPeo:bwjo6yg)_
