@@ -1,15 +1,15 @@
-From: "edude03" <edude03@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Illegal Instruction: 4 on macOS 10.12 Sierra
-Date: Wed, 07 Sep 2016 13:32:30 +0000
-Message-ID: <17372.c245281209@nixpkgs.nixlore.dev>
-In-Reply-To: <17372@nixpkgs.nixlore.dev>
-References: <17372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] buildGoPackage: move `goDeps` from `JSON` to `nix`
+Date: Wed, 07 Sep 2016 14:20:24 +0000
+Message-ID: <17254.c245295541@nixpkgs.nixlore.dev>
+In-Reply-To: <17254@nixpkgs.nixlore.dev>
+References: <17254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17372#issuecomment-245281209
-X-GitHub-Login: edude03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17254#issuecomment-245295541
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin - I'm also interested, let me know if there is anything I can do to help. Presumably I need to know how to compile nix for OS X, and how to debug with gdb
+Any progress on this? It would be good to get this merged before 16.09 so that we don't have to support that JSON craziness forever.
