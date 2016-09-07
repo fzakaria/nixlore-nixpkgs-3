@@ -1,28 +1,39 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 16.09
-Date: Wed, 07 Sep 2016 12:28:22 +0000
-Message-ID: <18209.c245264815@nixpkgs.nixlore.dev>
-In-Reply-To: <18209@nixpkgs.nixlore.dev>
-References: <18209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gazeboSimulator: fix builds
+Date: Wed, 07 Sep 2016 12:34:29 +0000
+Message-ID: <18394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-245264815
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18394
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+###### Motivation for this change
 
-I've again updated the failing builds, this time without maintainers (since that doesn't work well yet).
+gazeboSimulator.gazebo{6,7}{,-headless} are currently broken.
 
-Notes:
-- virtualbox will get fixed with https://github.com/NixOS/nixpkgs/pull/17502/
-- @peti added lots of Haskell packages and he'll update the failing builds once they all finish
-- I'll fix `nova` and `keystone`
+These changes fix the produced cmake files of two dependencies. I **guess** this is fallout from `multiple-outputs` since we now pass absolute paths for `--prefix` and `--libprefix` and the cmakefiles combines them into `<prefix>/<libprefix>` which results in a path like `/nix/store/<drv>//nix/store/<drv>/lib`.
 
-@therealpxc would you fix Gazebo?
-@ttuegel would you fix a few QT failures?
-@offlinehacker there are a few tests that you maintain failing above, would you be willing to fix them?
+This is a different approach than was taken in #15259 where `CMAKE_INSTALL_LIBDIR` was simply set to `lib`.
+Not sure which approach is better but this should at least fix the builds.
+CC @therealpxc #17578 #14921 #18209
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-That should leave us with just a few dozen builds and tests.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18394
+base-commit: abdc5961c3cdf9f5893ea1e91ba08ff5089f53a4
