@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove travis builds.
-Date: Wed, 07 Sep 2016 04:12:45 +0000
-Message-ID: <18376.c245169991@nixpkgs.nixlore.dev>
-In-Reply-To: <18376@nixpkgs.nixlore.dev>
-References: <18376@nixpkgs.nixlore.dev>
+Subject: Re: bundlerEnv should have defaults for gemfile, lockfile and gemset
+Date: Wed, 07 Sep 2016 04:24:09 +0000
+Message-ID: <18384.c245171296@nixpkgs.nixlore.dev>
+In-Reply-To: <18384@nixpkgs.nixlore.dev>
+References: <18384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18376#issuecomment-245169991
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18384#issuecomment-245171296
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I find it takes less time to determine that the travis error is spurious than it takes to do all the trivial checking currently performed by travis. I'm sure everybody agrees that Hydra is the future, but why the rush to remove travis before there's a working alternative in place? The travis apostates can safely ignore it, no?
+I had a sneaky suspicion things weren't going to be that easy or they would probably already have been done, which is why I opened an issue to ask.
+
+Will `gemfile = ./Gemfile` not work because that would end up being `bundler-env/Gemfile`? What if we pass it as a string `gemfile = "./Gemfile"` - would it then be relative to the actual environment or am I getting that wrong?
