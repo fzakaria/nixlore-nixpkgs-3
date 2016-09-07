@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "edude03" <edude03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 5.0.20 -> 5.1.2 (and guest additions)
-Date: Wed, 07 Sep 2016 08:23:36 +0000
-Message-ID: <17502.c245210214@nixpkgs.nixlore.dev>
-In-Reply-To: <17502@nixpkgs.nixlore.dev>
-References: <17502@nixpkgs.nixlore.dev>
+Subject: Re: Illegal Instruction: 4 on macOS 10.12 Sierra
+Date: Wed, 07 Sep 2016 13:32:30 +0000
+Message-ID: <17372.c245281209@nixpkgs.nixlore.dev>
+In-Reply-To: <17372@nixpkgs.nixlore.dev>
+References: <17372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17502#issuecomment-245210214
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17372#issuecomment-245281209
+X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase :)
+@copumpkin - I'm also interested, let me know if there is anything I can do to help. Presumably I need to know how to compile nix for OS X, and how to debug with gdb
