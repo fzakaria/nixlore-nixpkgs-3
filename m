@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 16.09
-Date: Wed, 07 Sep 2016 14:41:08 +0000
-Message-ID: <18209.c245302379@nixpkgs.nixlore.dev>
-In-Reply-To: <18209@nixpkgs.nixlore.dev>
-References: <18209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] container: Increase startup timeout
+Date: Wed, 07 Sep 2016 14:47:51 +0000
+Message-ID: <18377.c245304578@nixpkgs.nixlore.dev>
+In-Reply-To: <18377@nixpkgs.nixlore.dev>
+References: <18377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-245302379
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18377#issuecomment-245304578
+X-GitHub-Login: kampfschlaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fstar` and `linphone` build fine on `master` right now… (and I haven't touched anything related today)
+@abbradar I have never even looked at LXC+NixOS :wink: 
+
+Maybe someone sometime should write a test for LXC… (the four conjunctives are on purpose)
