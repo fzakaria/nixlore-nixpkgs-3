@@ -1,17 +1,15 @@
-From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] container: Increase startup timeout
-Date: Wed, 07 Sep 2016 14:47:51 +0000
-Message-ID: <18377.c245304578@nixpkgs.nixlore.dev>
-In-Reply-To: <18377@nixpkgs.nixlore.dev>
-References: <18377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove travis builds.
+Date: Wed, 07 Sep 2016 15:15:03 +0000
+Message-ID: <18376.c245313651@nixpkgs.nixlore.dev>
+In-Reply-To: <18376@nixpkgs.nixlore.dev>
+References: <18376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18377#issuecomment-245304578
-X-GitHub-Login: kampfschlaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18376#issuecomment-245313651
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar I have never even looked at LXC+NixOS :wink: 
-
-Maybe someone sometime should write a test for LXC… (the four conjunctives are on purpose)
+I've pushed e986cb3425547cb85fee48b88727609919cde827 that should address the failures on commits outside PRs.
