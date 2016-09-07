@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make /var/empty immutable (with chattr +i)
-Date: Wed, 07 Sep 2016 08:48:59 +0000
-Message-ID: <18365.c245216391@nixpkgs.nixlore.dev>
-In-Reply-To: <18365@nixpkgs.nixlore.dev>
-References: <18365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Make cross-compiling with the crossSystem argument work
+Date: Wed, 07 Sep 2016 09:02:42 +0000
+Message-ID: <18386.c245219750@nixpkgs.nixlore.dev>
+In-Reply-To: <18386@nixpkgs.nixlore.dev>
+References: <18386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18365#issuecomment-245216391
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18386#issuecomment-245219750
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra fixed
+Also @dezgeg, @Ericson2314, @rasendubi
