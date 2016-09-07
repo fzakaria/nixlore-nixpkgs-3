@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Generalise the container tests in stage-2 boot
-Date: Wed, 07 Sep 2016 07:52:07 +0000
-Message-ID: <18388.c245203320@nixpkgs.nixlore.dev>
-In-Reply-To: <18388@nixpkgs.nixlore.dev>
-References: <18388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] container: Increase startup timeout
+Date: Wed, 07 Sep 2016 07:53:09 +0000
+Message-ID: <18377.c245203565@nixpkgs.nixlore.dev>
+In-Reply-To: <18377@nixpkgs.nixlore.dev>
+References: <18377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18388#issuecomment-245203320
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18377#issuecomment-245203565
+X-GitHub-Login: kampfschlaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rickynils, thanks for your PR! By analyzing the annotation information on this pull request, we identified @edolstra, @shlevy and @abbradar to be potential reviewers
+@abbradar I have the feeling that this fix works for nixos-containers but might fail for lxc containers when the behaviour is different there. But maybe we tackle that problem when the test for lxc+nixos fails ;-)
