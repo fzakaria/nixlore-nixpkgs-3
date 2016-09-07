@@ -1,127 +1,44 @@
 From: "David Grayson" <davidegrayson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] Fix the dontStrip attribute of several more packages.
-Date: Wed, 07 Sep 2016 06:24:28 +0000
-Message-ID: <18386.patch.642428ea4274@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] overrideNativeDrv: Provide an override function so that the expression for coreutilsMinimal in make-bootstrap-tools-cross.nix works again.
+Date: Wed, 07 Sep 2016 06:24:29 +0000
+Message-ID: <18386.patch.b4eec1b6ae9a@nixpkgs.nixlore.dev>
 In-Reply-To: <18386@nixpkgs.nixlore.dev>
 References: <18386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18386/commits/642428ea42740e88fcd2cc5a17c7b207a661fda7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18386/commits/b4eec1b6ae9a32d83fb66b5d7c2fdae476229ad4
 X-GitHub-Login: DavidEGrayson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/boehm-gc/default.nix  |  7 +++++--
- pkgs/development/libraries/libffi/default.nix    |  6 +++++-
- pkgs/development/libraries/readline/6.3.nix      |  8 ++++++--
- pkgs/development/tools/misc/libtool/libtool2.nix | 12 +++++-------
- test/cross_system.nix                            |  6 +++++-
- 5 files changed, 26 insertions(+), 13 deletions(-)
+ lib/customisation.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
-index b0eec4e130b6..1774d0d4ab3a 100644
---- a/pkgs/development/libraries/boehm-gc/default.nix
-+++ b/pkgs/development/libraries/boehm-gc/default.nix
-@@ -17,8 +17,11 @@ stdenv.mkDerivation rec {
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index a89ee37e8495..0b49ed0c07db 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -195,6 +195,10 @@ rec {
+      to a set where the nativeDrv has been replaced with a new
+      derivation but the crossDrv is the same as before.
  
-   doCheck = true;
- 
--  # Don't run the native `strip' when cross-compiling.
--  dontStrip = stdenv ? cross;
-+  # This is just here because it was present in previous commits and
-+  # we want to avoid a meaningless mass rebuild.
-+  dontStrip = false;
++     It also provides an appropriate "override" function in the new
++     set that behaves like the override function usually does,
++     overriding both the native and cross derivation.
 +
-+  crossAttrs.dontStrip = true; # Don't run the native `strip' when cross-compiling.
+      Note: if the old derivation does not have a crossDrv, the
+      set returned by this function will have a crossDrv attribute that
+      should not be evaluated because it will result in an error.
+@@ -204,7 +208,9 @@ rec {
+     let
+       nativeDrv = newNativeDrv;
+       crossDrv = old.crossDrv;
+-    in nativeDrv // { inherit crossDrv nativeDrv; };
++      override = newArgs: overrideNativeDrv
++        (newNativeDrv.override newArgs) (old.override newArgs);
++    in nativeDrv // { inherit crossDrv nativeDrv override; };
  
-   postInstall =
-     ''
-diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
-index b203f6346476..3ff3cb62a06d 100644
---- a/pkgs/development/libraries/libffi/default.nix
-+++ b/pkgs/development/libraries/libffi/default.nix
-@@ -21,7 +21,11 @@ stdenv.mkDerivation rec {
- 
-   inherit doCheck;
- 
--  dontStrip = stdenv ? cross; # Don't run the native `strip' when cross-compiling.
-+  # This is just here because it was present in previous commits and
-+  # we want to avoid a meaningless mass rebuild.
-+  dontStrip = false;
-+
-+  crossAttrs.dontStrip = true; # Don't run the native `strip' when cross-compiling.
- 
-   # Install headers and libs in the right places.
-   postFixup = ''
-diff --git a/pkgs/development/libraries/readline/6.3.nix b/pkgs/development/libraries/readline/6.3.nix
-index 80cc7e923b83..dfb8385f7572 100644
---- a/pkgs/development/libraries/readline/6.3.nix
-+++ b/pkgs/development/libraries/readline/6.3.nix
-@@ -28,8 +28,12 @@ stdenv.mkDerivation rec {
-      in
-        import ./readline-6.3-patches.nix patch);
- 
--  # Don't run the native `strip' when cross-compiling.
--  dontStrip = stdenv ? cross;
-+  # This is just here because it was present in previous commits and
-+  # we want to avoid a meaningless mass rebuild.
-+  dontStrip = false;
-+
-+  crossAttrs.dontStrip = true; # Don't run the native `strip' when cross-compiling.
-+
-   bash_cv_func_sigsetjmp = if stdenv.isCygwin then "missing" else null;
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/development/tools/misc/libtool/libtool2.nix b/pkgs/development/tools/misc/libtool/libtool2.nix
-index 734e4aefa7c7..7e383bc649cc 100644
---- a/pkgs/development/tools/misc/libtool/libtool2.nix
-+++ b/pkgs/development/tools/misc/libtool/libtool2.nix
-@@ -21,15 +21,13 @@ stdenv.mkDerivation rec {
-   # leads to the failure of a number of tests.
-   doCheck = false;
- 
--  # This is just here because it was here in previous commits and we
--  # want to avoid a mass-rebuild of everything that depends on libtool.
-+  # This is just here because it was present in previous commits and
-+  # we want to avoid a meaningless mass rebuild.
-   dontStrip = false;
- 
--  crossAttrs = {
--    # Don't run the native `strip' when cross-compiling.  This breaks at least
--    # with `.a' files for MinGW.
--    dontStrip = true;
--  };
-+  # Don't run the native `strip' when cross-compiling.  This breaks at least
-+  # with `.a' files for MinGW.
-+  crossAttrs.dontStrip = true;
- 
-   meta = {
-     description = "GNU Libtool, a generic library support script";
-diff --git a/test/cross_system.nix b/test/cross_system.nix
-index c63e49321f36..7e26d21d2732 100644
---- a/test/cross_system.nix
-+++ b/test/cross_system.nix
-@@ -21,6 +21,8 @@ rec {
-     };
-   };
- 
-+  sameBoehmgc = pkgs.boehmgc == pkgsWithCross.boehmgc;
-+  sameLibffi = pkgs.libffi == pkgsWithCross.libffi;
-   sameLibiconv = pkgs.libiconv == pkgsWithCross.libiconv;
-   sameLibtool = pkgs.libtool == pkgsWithCross.libtool;
-   sameLibxml2 = pkgs.libxml2 == pkgsWithCross.libxml2;
-@@ -29,9 +31,11 @@ rec {
-   sameGcc49 = pkgs.gcc49 == pkgsWithCross.gcc49;
-   sameGcc48 = pkgs.gcc48 == pkgsWithCross.gcc48;
-   sameGcc45 = pkgs.gcc45 == pkgsWithCross.gcc45;
-+  sameGuile = pkgs.guile == pkgsWithCross.guile;
- 
-   # TODO: Test that *all* GCCs are the same:
-   # sameGcc = sameGcc6 && sameGcc5 && sameGcc49 && sameGcc48 && sameGcc45;
- 
--  testsPass = sameLibiconv && sameLibtool && sameLibxml2 && sameGcc5;
-+  testsPass = sameBoehmgc && sameLibffi && sameLibiconv && sameLibtool
-+    && sameLibxml2 && sameGcc5 && sameGuile;
- }
+   /* Given a set of new packages and a set of old packages, produces a
+      set with the same attribute names as the set of new packages,
