@@ -1,45 +1,117 @@
-From: "DavidEGrayson" <DavidEGrayson@users.noreply.github.com>
+From: "David Grayson" <davidegrayson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] Make cross-compiling with the crossSystem argument work
-Date: Wed, 07 Sep 2016 06:24:19 +0000
-Message-ID: <18386@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] top-level: Cleaned up top-level/stdenv.nix and the way it is called.
+Date: Wed, 07 Sep 2016 06:24:20 +0000
+Message-ID: <18386.patch.42ff42105779@nixpkgs.nixlore.dev>
+In-Reply-To: <18386@nixpkgs.nixlore.dev>
+References: <18386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18386/commits/42ff42105779b7a10b456cb4751e794e8abcf532
 X-GitHub-Login: DavidEGrayson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+No more mutual importing between top-level/default.nix and
+top-level/stdenv.nix.  Instead of having stdenv.nix import
+default.nix, we will have default.nix construct the allPackages
+function and pass it as an argument to stdenv.nix.
 
-I would like to be able to compile software for systems that do not have Nix.  It looks like nixpkgs has a `crossSystem` argument that should allow this, but when I tried to use it, I encountered a bunch of problems.
+No more use of misleading names "self" and "super" in stdenv.nix.
+Those names have a specific meaning given to them by lib.extend, which
+did not apply.
 
-The main problem was that the `crossSystem` argument affected a bunch of native derivations, such as gcc5, so when I tried to cross-compile, Nix would needlessly try to rebuild the stdenv, and encounter some error.
+Incorporate all topLevelArguments into allPackages.  Previously,
+allPackages used default values for bootStdenv, noSysDirs,
+crossSystem, and platform, ignoring the values passed by the user to
+default.nix.  That behavior seemed surprising and likely to cause
+bugs, so I changed it.
 
-Another issue was that the cross compilers were built using the bootstrap tools instead of the normal stdenv, and they were built using gcc.cc.override which seems invalid to me.  Fixing this issue was the final thing that allowed me to successfully cross-compile for the Raspberry Pi.
-
-See my detailed commit messages for more info.  (I actually redid the commit history before submitting this pull request to make it easy for reviewers to follow.)  Thanks!
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [x] Tried to run `nix-shell -p nox --run "nox-review wip --against d4eac027"` but its [error message](https://gist.github.com/DavidEGrayson/efc54d4637c7e521227abb53eb1b3030) did not make much sense to me.  It looks like it tried to evaluate `libcCross1` without specifying a `crossSystem` argument, which is invalid (just like it would also be invalid to evaluate libcCross).
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-The main way I tested this PR was by applying `nix-build` to [this Nix expression](https://gist.github.com/DavidEGrayson/8d61032e523b3bc8bbca0c4b281afb52).  That Nix expression does several things: it ensures that the gcc5 in my pull request does not get affected by the crossSystem argument.  It also ensures that my pull request does not affect any native GCC derivations, so we will not need a mass rebuild.  It also compiles the "hello" package for the Raspberry Pi.
-
+In stdenv.nix, use better indentation to make it clear that there are
+four basic ways to choose a stdenv.
 ---
-###### Future work
-- I am only touching the GCC 5 recipe in this pull request, but we should apply my fixes to GCC 6 after they are accepted.
-- The test I added in the new directory `test` should be automatically run by Hydra.  I do not know how to set that up.
-- Note that this pull request only makes cross-compiling work if the build system is Linux.  A bit more work would be needed to make cross-compiling work on Darwin.
+ pkgs/top-level/default.nix | 12 ++++++++----
+ pkgs/top-level/stdenv.nix  | 36 ++++++++++++++----------------------
+ 2 files changed, 22 insertions(+), 26 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18386
-base-commit: f9281609aef096cac905cd1081aacc9193ad273f
+diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
+index 87813571d9aa..ecdacc37ea58 100644
+--- a/pkgs/top-level/default.nix
++++ b/pkgs/top-level/default.nix
+@@ -57,8 +57,8 @@ let
+   platform = if platform_ != null then platform_
+     else config.platform or platformAuto;
+ 
+-  topLevelArguments = {
+-    inherit system bootStdenv noSysDirs config crossSystem platform lib;
++  topLevelArgs = {
++    inherit system bootStdenv noSysDirs config crossSystem platform;
+   };
+ 
+   # Allow packages to be overridden globally via the `packageOverrides'
+@@ -85,9 +85,13 @@ let
+           inherit lib; inherit (self) stdenv; inherit (self.xorg) lndir;
+         });
+ 
+-      stdenvDefault = self: super: (import ./stdenv.nix topLevelArguments) {} pkgs;
++      stdenvArgs = topLevelArgs // {
++        inherit lib;
++        allPackages = args: import ./. (topLevelArgs // args);
++      };
++      stdenvDefault = self: super: import ./stdenv.nix stdenvArgs;
+ 
+-      allPackagesArgs = topLevelArguments // { inherit pkgsWithOverrides; };
++      allPackagesArgs = topLevelArgs // { inherit lib pkgsWithOverrides; };
+       allPackages = self: super:
+         let res = import ./all-packages.nix allPackagesArgs res self;
+         in res;
+diff --git a/pkgs/top-level/stdenv.nix b/pkgs/top-level/stdenv.nix
+index 9b8cf5a03092..5e18a96214a8 100644
+--- a/pkgs/top-level/stdenv.nix
++++ b/pkgs/top-level/stdenv.nix
+@@ -1,31 +1,23 @@
+-{ system, bootStdenv, crossSystem, config, platform, lib, ... }:
+-self: super:
+-
+-with super;
++{ system, bootStdenv, noSysDirs, config, crossSystem, platform, lib, allPackages }:
+ 
+ rec {
+   allStdenvs = import ../stdenv {
+-    inherit system platform config lib;
+-    allPackages = args: import ../.. ({ inherit config system; } // args);
++    inherit system allPackages platform config lib;
+   };
+ 
+   defaultStdenv = allStdenvs.stdenv // { inherit platform; };
+ 
+   stdenv =
+-    if bootStdenv != null then (bootStdenv // {inherit platform;}) else
+-      if crossSystem != null then
+-        stdenvCross
+-      else
+-        let
+-            changer = config.replaceStdenv or null;
+-        in if changer != null then
+-          changer {
+-            # We import again all-packages to avoid recursivities.
+-            pkgs = import ../.. {
+-              # We remove packageOverrides to avoid recursivities
+-              config = removeAttrs config [ "replaceStdenv" ];
+-            };
+-          }
+-      else
+-        defaultStdenv;
++    if bootStdenv != null then
++      bootStdenv // { inherit platform; }
++    else if crossSystem != null then
++      (allPackages { bootStdenv = defaultStdenv; }).stdenvCross
++    else if (config.replaceStdenv or null) != null then
++      config.replaceStdenv {
++        pkgs = allPackages {
++          config = removeAttrs config [ "replaceStdenv" ];
++        };
++      }
++    else
++      defaultStdenv;
+ }
