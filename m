@@ -1,15 +1,19 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unable to update xfce due to gst-plugins-good not building
-Date: Wed, 07 Sep 2016 04:29:18 +0000
-Message-ID: <18304.c245171920@nixpkgs.nixlore.dev>
-In-Reply-To: <18304@nixpkgs.nixlore.dev>
-References: <18304@nixpkgs.nixlore.dev>
+Subject: Re: bundlerEnv should have defaults for gemfile, lockfile and gemset
+Date: Wed, 07 Sep 2016 04:46:30 +0000
+Message-ID: <18384.c245173966@nixpkgs.nixlore.dev>
+In-Reply-To: <18384@nixpkgs.nixlore.dev>
+References: <18384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18304#issuecomment-245171920
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18384#issuecomment-245173966
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related, a packageOverride on xfce.xfce4mixer doesnt have any impact on xfce panel, i need to override each thing that depends on mixer
+You're correct. `./Gemfile` copies the file at that position in the file system hierarchy, relative to the expression. Using a string would require additional work to actually create the store paths, I expect you'd end up with the same amount of code, if not more (unless I'm thinking about it in a backwards way).
+
+A common solution is to generate Nix expressions. Macros would make this kind of thing much easier.
+
+I'm sure others with more experience in this area can chime in with ideas on how to do this, I have none.
