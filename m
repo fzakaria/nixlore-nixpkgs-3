@@ -1,31 +1,33 @@
-From: "Chris Martin" <ch.martin@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.hasktags: remove bin/test
-Date: Wed, 07 Sep 2016 20:44:17 +0000
-Message-ID: <18403.patch.0e5da87e5385@nixpkgs.nixlore.dev>
-In-Reply-To: <18403@nixpkgs.nixlore.dev>
-References: <18403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bcc: install documentation not as executable
+Date: Wed, 07 Sep 2016 20:48:57 +0000
+Message-ID: <18404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18403/commits/0e5da87e538510dcff459bc97e6f578e1034383d
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18404
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 69acb5c4dbab..2f7fa717f46f 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -991,4 +991,8 @@ self: super: {
-   # https://bitbucket.org/ssaasen/spy/pull-requests/3/fsnotify-dropped-system-filepath
-   spy = appendPatch super.spy ./patches/spy.patch;
- 
-+  hasktags = overrideCabal super.hasktags (drv: {
-+    postFixup = "rm $out/bin/test";
-+  });
-+
- }
+in bcc/tools documentation was wrapped as executable
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18404
+base-commit: 4876c7362baa7fa0ed4afcbbdb9e5f8534cce239
