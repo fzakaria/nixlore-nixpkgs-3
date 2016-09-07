@@ -1,15 +1,30 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wifi flakey on 16.09beta
-Date: Wed, 07 Sep 2016 22:41:32 +0000
-Message-ID: <18410.c245442082@nixpkgs.nixlore.dev>
-In-Reply-To: <18410@nixpkgs.nixlore.dev>
-References: <18410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nomad: v0.4.0 -> v0.4.1
+Date: Wed, 07 Sep 2016 22:48:07 +0000
+Message-ID: <18412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18410#issuecomment-245442082
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18412
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-transferring more data across the link seems to make it happen faster but I can't reliably make the error happen yet
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18412
+base-commit: 95b6e93b634c9f9834b311ac754ace28baaf1d0c
