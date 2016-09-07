@@ -1,16 +1,15 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Make cross-compiling with the crossSystem argument work
-Date: Wed, 07 Sep 2016 15:29:56 +0000
-Message-ID: <18386.c245318682@nixpkgs.nixlore.dev>
-In-Reply-To: <18386@nixpkgs.nixlore.dev>
-References: <18386@nixpkgs.nixlore.dev>
+Subject: Re: @handle in lib/maintainers.nix must be a github username
+Date: Wed, 07 Sep 2016 15:59:42 +0000
+Message-ID: <18352.c245329272@nixpkgs.nixlore.dev>
+In-Reply-To: <18352@nixpkgs.nixlore.dev>
+References: <18352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18386#issuecomment-245318682
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18352#issuecomment-245329272
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't get me wrong, I'm really :+1: to see this merged, since as far as I can tell cross compilation is broken and most of the other work got stale before it was ready to merge.
-Since this PR looks minimal and get's things working, I :pray: this finally makes it into master.
+I personally find it very comfortable to use @mention whenever I see `maintainers.mention`, without having to lookup anything. I know only about a single regular contributor who doesn't have a github account.
