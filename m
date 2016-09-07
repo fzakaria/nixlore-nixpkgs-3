@@ -1,30 +1,15 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nomad: v0.4.0 -> v0.4.1
-Date: Wed, 07 Sep 2016 22:48:07 +0000
-Message-ID: <18412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad: v0.4.0 -> v0.4.1
+Date: Wed, 07 Sep 2016 22:48:08 +0000
+Message-ID: <18412.c245443288@nixpkgs.nixlore.dev>
+In-Reply-To: <18412@nixpkgs.nixlore.dev>
+References: <18412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18412
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18412#issuecomment-245443288
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18412
-base-commit: 95b6e93b634c9f9834b311ac754ace28baaf1d0c
+@rushmorem, thanks for your PR! By analyzing the annotation information on this pull request, we identified @kamilchm to be a potential reviewer
