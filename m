@@ -1,15 +1,35 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Make cross-compiling with the crossSystem argument work
-Date: Wed, 07 Sep 2016 11:07:21 +0000
-Message-ID: <18386.c245248173@nixpkgs.nixlore.dev>
-In-Reply-To: <18386@nixpkgs.nixlore.dev>
-References: <18386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avahi-daemon: remove default browse-domains
+Date: Wed, 07 Sep 2016 11:28:19 +0000
+Message-ID: <18393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18386#issuecomment-245248173
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18393
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will take a look at this tomorrow but you may be interested in https://github.com/NixOS/nixpkgs/pull/15043 and https://github.com/Ericson2314/nixpkgs/commit/ee2a4842175f31aeef2c386a53ac65f7c8f7c3b7
+###### Motivation for this change
+
+These domains are not actually default but examples. See
+https://github.com/lathiat/avahi/blob/master/avahi-daemon/avahi-daemon.conf#L24
+for default config.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18393
+base-commit: 3ddf76c00aaae64bb6fd384bd41763636618524f
