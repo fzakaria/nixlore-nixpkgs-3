@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document how to use other init systems on NixOS
-Date: Thu, 08 Sep 2016 07:31:20 +0000
-Message-ID: <18082.c245516582@nixpkgs.nixlore.dev>
-In-Reply-To: <18082@nixpkgs.nixlore.dev>
-References: <18082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] txt2man: enable darwin platform
+Date: Thu, 08 Sep 2016 07:37:02 +0000
+Message-ID: <18417.merged.1473320222@nixpkgs.nixlore.dev>
+In-Reply-To: <18417@nixpkgs.nixlore.dev>
+References: <18417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18082#issuecomment-245516582
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18417
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not NixOS in any sense, though — it is just a set of shell scripts that happen to rely on this great build manager software called Nix, and use NixPkgs because Nix is used anyway.
+Merged into master as 1a2b47463b45c2b05ec80ade28781afc986576af.
