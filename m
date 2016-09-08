@@ -1,15 +1,17 @@
-From: "bdimcheff" <bdimcheff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Atom fails to launch with `Module did not self-register
-Date: Thu, 08 Sep 2016 01:59:29 +0000
-Message-ID: <16888.c245472788@nixpkgs.nixlore.dev>
-In-Reply-To: <16888@nixpkgs.nixlore.dev>
-References: <16888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opam, aspcud: init packages for external solver
+Date: Thu, 08 Sep 2016 08:31:06 +0000
+Message-ID: <16938.c245529426@nixpkgs.nixlore.dev>
+In-Reply-To: <16938@nixpkgs.nixlore.dev>
+References: <16938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16888#issuecomment-245472788
-X-GitHub-Login: bdimcheff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16938#issuecomment-245529426
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was 1.10.1 when I made the PR yesterday, but they did indeed release 2 versions in 2 days :-/
+I cannot reproduce the `x509` error locally. Maybe it is just a travis quirk…
+
+Also, `clasp` and `aspcud` should have a `meta.platforms` attribute rather than a `meta.platform` one (notice the missing final -s).
