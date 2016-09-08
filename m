@@ -1,23 +1,18 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: dbus: unable to reload configuration: Failed to open "/etc/dbus-1/system.conf"
-Date: Thu, 08 Sep 2016 15:05:07 +0000
-Message-ID: <16514.c245628286@nixpkgs.nixlore.dev>
+Date: Thu, 08 Sep 2016 15:50:17 +0000
+Message-ID: <16514.c245643362@nixpkgs.nixlore.dev>
 In-Reply-To: <16514@nixpkgs.nixlore.dev>
 References: <16514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16514#issuecomment-245628286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16514#issuecomment-245643362
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I've figured out the `listen` problem.
+I have an additional commit on top of the work done in #18382 that makes dbus use absolute paths:
+[commit](https://github.com/NixOS/nixpkgs/pull/18382/commits/d8287478a95f2f847c3cf7602d318bcfc056b397)
 
-I'm using FHS paths here to hopefully make it clearer.
-
-`dbus-daemon --system` will make the daemon read `/usr/share/dbus-1/system.conf` which has a line to include `/etc/dbus-1/system-local.conf` for overriding settings, so `-local.conf` only has the overridden config.
-
-If you create `/etc/dbus-1/system.conf` that will **replace** `/usr/share/dbus-1/system.conf`, so if we move `-local` to `system.conf` that will only contain a subset of settings and thus fail.
-
-I think I know how to fix this. I'll get back shortly.
+I haven't tested out the restart logic during upgrades yet as I'm generating the VM from the outside using `nixos-rebuild build-vm`, but I'll give that a go during the weekend.
