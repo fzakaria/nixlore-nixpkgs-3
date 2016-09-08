@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicale service: use "simple" service type
-Date: Thu, 08 Sep 2016 10:34:22 +0000
-Message-ID: <18406.merged.1473330862@nixpkgs.nixlore.dev>
-In-Reply-To: <18406@nixpkgs.nixlore.dev>
-References: <18406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat: help weechat find nix's python on darwin
+Date: Thu, 08 Sep 2016 10:35:15 +0000
+Message-ID: <18421.merged.1473330915@nixpkgs.nixlore.dev>
+In-Reply-To: <18421@nixpkgs.nixlore.dev>
+References: <18421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18406
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18421
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf371a8b0622208aae1727dc1cfeb77df9973271.
+Merged into master as 7a5f7dc6a241ae715350bdd5e3c422422b479b90.
