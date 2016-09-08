@@ -1,17 +1,17 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb test: fix
-Date: Thu, 08 Sep 2016 12:39:18 +0000
-Message-ID: <18432.c245583849@nixpkgs.nixlore.dev>
-In-Reply-To: <18432@nixpkgs.nixlore.dev>
-References: <18432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: 2.1.0 -> 2.1.2
+Date: Thu, 08 Sep 2016 12:40:02 +0000
+Message-ID: <18434.c245583997@nixpkgs.nixlore.dev>
+In-Reply-To: <18434@nixpkgs.nixlore.dev>
+References: <18434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18432#issuecomment-245583849
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18434#issuecomment-245583997
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess this was needed due to influxdb changing its API?
-
-Yes, influxdb got updated but not the test.
+Also pinging @vcunat @binarin @despairblue since they have seen issues with 2.1.0 in the past.
+Does this one solve the issues for you, guys?
+If so, we may want to cherry-pick this into 16.09.
