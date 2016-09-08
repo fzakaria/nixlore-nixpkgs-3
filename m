@@ -1,38 +1,20 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] eclipse-plugin-cdt: 8.8.0 -> 9.0.1
-Date: Thu, 08 Sep 2016 11:37:32 +0000
-Message-ID: <18430.patch.a1e7389fa590@nixpkgs.nixlore.dev>
-In-Reply-To: <18430@nixpkgs.nixlore.dev>
-References: <18430@nixpkgs.nixlore.dev>
+Subject: Building `libreoffice` with `gdb` in `buildInputs` could be useful
+Date: Thu, 08 Sep 2016 12:04:06 +0000
+Message-ID: <18431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18430/commits/a1e7389fa590f1eb74be03e7226ca28867125a82
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18431
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/eclipse/plugins.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+LibreOffice build process seems to support using `gdb` to report failures. Currently `gdb` is an argument to the expression (just because there is no harm in it), but it is not used by default. In case of a failure that means one more LibreOffice rebuild than necessary.
 
-diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-index 763b882af6af..ba37f34719db 100644
---- a/pkgs/applications/editors/eclipse/plugins.nix
-+++ b/pkgs/applications/editors/eclipse/plugins.nix
-@@ -152,12 +152,12 @@ rec {
- 
-   cdt = buildEclipseUpdateSite rec {
-     name = "cdt-${version}";
--    version = "8.8.0";
-+    version = "9.0.1";
- 
-     src = fetchzip {
-       stripRoot = false;
--      url = "https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/tools/cdt/releases/8.8/${name}.zip";
--      sha256 = "1i1m7g5128q21njgrkiw71y4vi4aqzz8xdd4iv80j3nsvhbv6cnm";
-+      url = "https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/tools/cdt/releases/9.0/${name}.zip";
-+      sha256 = "0vdx0j9ci533wnk7y17qjvjyqx38hlrdw67z6pi05vfv3r6ys39x";
-     };
- 
-     meta = with stdenv.lib; {
+I propose either adding `gdb` as a build input or at least adding it to `$PATH` in `preBuild`. I think the second option should not make `gdb` included in the closure (and I hope even the first approach would be fine). Of course, it is an extra build dependency.
+
+Are there any arguments against such a change? Is anyone against adding such a build dependency?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18431
