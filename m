@@ -1,17 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bdimcheff" <bdimcheff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Requesting issue closing rights
-Date: Thu, 08 Sep 2016 13:37:02 +0000
-Message-ID: <17379.c245599359@nixpkgs.nixlore.dev>
-In-Reply-To: <17379@nixpkgs.nixlore.dev>
-References: <17379@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us: Broken URL, latest version depends on unpackaged qt56.webengine
+Date: Thu, 08 Sep 2016 18:04:27 +0000
+Message-ID: <17524.c245685645@nixpkgs.nixlore.dev>
+In-Reply-To: <17524@nixpkgs.nixlore.dev>
+References: <17524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17379#issuecomment-245599359
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17524#issuecomment-245685645
+X-GitHub-Login: bdimcheff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, let's document it. README is not the right place, not sure if manual also.
-
-Maybe CONTRIBUTING.md?
+hm ok maybe not... webengine doesn't actually build a usable package (see #16561) which I guess is maybe what @tadfisher meant by "stub"
