@@ -1,17 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dbus: unable to reload configuration: Failed to open "/etc/dbus-1/system.conf"
-Date: Thu, 08 Sep 2016 13:45:58 +0000
-Message-ID: <16514.c245602146@nixpkgs.nixlore.dev>
-In-Reply-To: <16514@nixpkgs.nixlore.dev>
-References: <16514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] texlive: 2015 -> 2016
+Date: Thu, 08 Sep 2016 13:56:34 +0000
+Message-ID: <16391.c245605308@nixpkgs.nixlore.dev>
+In-Reply-To: <16391@nixpkgs.nixlore.dev>
+References: <16391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16514#issuecomment-245602146
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16391#issuecomment-245605308
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, so another idea then.
-
-The `--system` flags is equivalent to `--config-file=/etc/dbus-1/system.conf`. How about not using `--system` and instead use the full path to the config inside the correct derivation?
+I'm probably missing something here. What exactly is the problem here? Note that if the texlive files are not fetched via regular `fetchurl` calls, them it's pointless to mirror them on tarballs.nixos.org.
