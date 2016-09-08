@@ -1,16 +1,17 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 2.1.0 -> 2.1.2
-Date: Thu, 08 Sep 2016 12:36:01 +0000
-Message-ID: <18434.c245583111@nixpkgs.nixlore.dev>
-In-Reply-To: <18434@nixpkgs.nixlore.dev>
-References: <18434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb test: fix
+Date: Thu, 08 Sep 2016 12:39:18 +0000
+Message-ID: <18432.c245583849@nixpkgs.nixlore.dev>
+In-Reply-To: <18432@nixpkgs.nixlore.dev>
+References: <18432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18434#issuecomment-245583111
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18432#issuecomment-245583849
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rzetterberg Could you try right-clicking and opening links? That was an issue with 2.1.0 for some people.
-Also, the hash is unchanged, I don't think you are actually pulling 2.1.2.
+> I guess this was needed due to influxdb changing its API?
+
+Yes, influxdb got updated but not the test.
