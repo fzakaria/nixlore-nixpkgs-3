@@ -1,32 +1,33 @@
-From: "Thomas Tuegel" <ttuegel@gmail.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] qt5.vlc: mark broken with Qt 5.7
-Date: Thu, 08 Sep 2016 02:01:32 +0000
-Message-ID: <18414.patch.2763906104af@nixpkgs.nixlore.dev>
-In-Reply-To: <18414@nixpkgs.nixlore.dev>
-References: <18414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pamix: init at 1.4.1
+Date: Thu, 08 Sep 2016 02:40:58 +0000
+Message-ID: <18415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18414/commits/2763906104aff42fc49d9977fadb89761b64baf3
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18415
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/vlc/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
-index 3cc4c310ed52..f3554ab230e3 100644
---- a/pkgs/applications/video/vlc/default.nix
-+++ b/pkgs/applications/video/vlc/default.nix
-@@ -76,5 +76,9 @@ stdenv.mkDerivation rec {
-     homepage = http://www.videolan.org/vlc/;
-     platforms = platforms.linux;
-     license = licenses.lgpl21Plus;
-+    broken =
-+      if withQt5
-+      then builtins.compareVersions qtbase.version "5.7.0" >= 0
-+      else false;
-   };
- }
+Adding [pamix](https://github.com/patroclos/PAmix) to nixpkgs.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18415
+base-commit: 02bda5d2af455149e4614c3bf2a6f8cd4e93b8bf
