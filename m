@@ -1,21 +1,26 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Requesting issue closing rights
-Date: Thu, 08 Sep 2016 10:29:44 +0000
-Message-ID: <17379.c245557654@nixpkgs.nixlore.dev>
+Date: Thu, 08 Sep 2016 10:36:54 +0000
+Message-ID: <17379.c245559071@nixpkgs.nixlore.dev>
 In-Reply-To: <17379@nixpkgs.nixlore.dev>
 References: <17379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17379#issuecomment-245557654
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17379#issuecomment-245559071
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey everyone, I just wanted to post an update. I'm sorry a month has passed since.
-- I've had a hard time open sourcing the other tool, I thought it would be easier
-- I started writing it again from scratch, but the next two confounded that a bit 
-- I started a new job
-- I moved across the country
+> Hey everyone, I just wanted to post an update. I'm sorry a month has passed since.
 
-so in a lot of ways I have been busy with other things. I'll post another update shortly.
+Well, it's fine, life happens. I am sorry I have failed to keep the
+balance between not putting pressure on you and giving arguments for the
+fallback solution to be applied right now.
+
+> - I started a new job
+> - I moved across the country
+
+I do not know the circumstances so I cannot decide whether the former or
+the latter merits congratulations. Congratulations with whichever of 
+these two things was the driving reason, though.
