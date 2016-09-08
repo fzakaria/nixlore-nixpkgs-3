@@ -1,17 +1,36 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbus: [WIP] new version and socket activation
-Date: Thu, 08 Sep 2016 12:12:38 +0000
-Message-ID: <18382.c245578103@nixpkgs.nixlore.dev>
-In-Reply-To: <18382@nixpkgs.nixlore.dev>
-References: <18382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] influxdb test: fix
+Date: Thu, 08 Sep 2016 12:21:49 +0000
+Message-ID: <18432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18382#issuecomment-245578103
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18432
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It depends on the outcome of https://github.com/NixOS/nixpkgs/issues/16514
+###### Motivation for this change
 
-If we decide to restart dbus on upgrade, I'd like to have this included since it improves the impact of restart.
+Update influxdb test commands.
+Data from the [documentation example](https://docs.influxdata.com/influxdb/v1.0/guides/writing_data/) was used.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @offlinehacker
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18432
+base-commit: 240ca8bebed5b25d57a6992b27423a98e83c0777
