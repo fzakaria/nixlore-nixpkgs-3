@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "systemctl list-unit-files" doesn't work
-Date: Sat, 27 Aug 2016 09:32:55 +0000
-Message-ID: <1083.closed.1472290375@nixpkgs.nixlore.dev>
-In-Reply-To: <1083@nixpkgs.nixlore.dev>
-References: <1083@nixpkgs.nixlore.dev>
+Subject: Re: How to handle cache files in environments such as gschemas.compiled
+Date: Thu, 08 Sep 2016 07:49:41 +0000
+Message-ID: <1455.c245520345@nixpkgs.nixlore.dev>
+In-Reply-To: <1455@nixpkgs.nixlore.dev>
+References: <1455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1083
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1455#issuecomment-245520345
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+No updates, but it's still a (not so big) issue.
