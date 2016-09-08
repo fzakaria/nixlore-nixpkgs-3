@@ -1,21 +1,17 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustracer: 1.2.10 -> 1.2.10-master-160831
-Date: Thu, 08 Sep 2016 10:26:05 +0000
-Message-ID: <18423.c245556908@nixpkgs.nixlore.dev>
-In-Reply-To: <18423@nixpkgs.nixlore.dev>
-References: <18423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipse-plugin-rustdt: init at 0.6.2
+Date: Thu, 08 Sep 2016 10:28:41 +0000
+Message-ID: <18428.c245557430@nixpkgs.nixlore.dev>
+In-Reply-To: <18428@nixpkgs.nixlore.dev>
+References: <18428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18423#issuecomment-245556908
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18428#issuecomment-245557430
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please take a look at the naming conventions regarding git revisions: https://nixos.org/nixpkgs/manual/#sec-package-naming
+Why not use the latest release? I get a bad feeling whenever I see "random" versions being packaged. If the current release is too old for your needs, please ask upstream to make another one.
 
-```
-If package is fetched from git's commit then the version part of the name must be the date of that (fetched) commit. The date must be in "YYYY-MM-DD" format. Also add "git" to the name - e.g., "pkgname-git-2014-09-23".
-```
-
-If `rustdt` needs a specific (unreleased) version we should add it independently of the normal `pkgs.racer`. Nixpkgs should not contain random unstable (git) revisions as they tend to get orphaned very quickly (who knows if `1.11.0` after `2016-08-31`?)
+Please change the start of the commit message from `rustdt: ...` to `eclipse-plugin-rustdt: ...`.
