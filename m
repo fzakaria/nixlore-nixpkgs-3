@@ -1,42 +1,33 @@
-From: "Peter Pickford" <git@netremedies.ca>
+From: "ppickfor" <ppickfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildImage: fix add / to end of source cp to resolve any softlinks
-Date: Thu, 08 Sep 2016 09:50:20 +0000
-Message-ID: <18426.patch.d55ce90b7451@nixpkgs.nixlore.dev>
-In-Reply-To: <18426@nixpkgs.nixlore.dev>
-References: <18426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eclipse-rustdt: init at 0.6.2-master-160728
+Date: Thu, 08 Sep 2016 09:51:50 +0000
+Message-ID: <18427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18426/commits/d55ce90b745160a0230a1151389fa61b6bbae33e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18427
 X-GitHub-Login: ppickfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-multiple packages can then copy into the same directory preventing an
-error
----
- pkgs/build-support/docker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 4c5378ea73f3..0d17ce6cf73a 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -165,7 +165,7 @@ EOF
-       if [ -n "$contents" ]; then
-         echo Adding contents
-         for c in $contents; do
--          cp -drf $c/* layer/
-+          cp -drf $c/*/ layer/
-           chmod -R ug+w layer/
-         done
-       fi
-@@ -193,7 +193,7 @@ EOF
-       preMount = lib.optionalString (contents != null) ''
-         echo Adding contents
-         for c in ${builtins.toString contents}; do
--          cp -drf $c/* layer/
-+          cp -drf $c/*/ layer/
-           chmod -R ug+w layer/
-         done
-       '';
+package for eclipse with rust-dt
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18427
+base-commit: e57b658049d002a046a5ae204718bef5b396ce10
