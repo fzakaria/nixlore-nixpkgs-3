@@ -1,17 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wine: support on Darwin
-Date: Thu, 08 Sep 2016 23:06:41 +0000
-Message-ID: <8849.c245769640@nixpkgs.nixlore.dev>
-In-Reply-To: <8849@nixpkgs.nixlore.dev>
-References: <8849@nixpkgs.nixlore.dev>
+Subject: Re: Request: package for limetext
+Date: Fri, 09 Sep 2016 04:48:34 +0000
+Message-ID: <9041.c245818697@nixpkgs.nixlore.dev>
+In-Reply-To: <9041@nixpkgs.nixlore.dev>
+References: <9041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8849#issuecomment-245769640
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9041#issuecomment-245818697
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently, wine64 on mac isn't happening any time soon: http://wine.1045685.n5.nabble.com/Wine-64-bit-tp5788608p5788642.html
-
-wine32 on darwin would be valuable, though.
+(triage) @MasseGuillaume, @Bevaz, have you succeeded in building/running limetext?
