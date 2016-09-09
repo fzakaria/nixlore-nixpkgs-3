@@ -1,15 +1,31 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toxvpn: 20160606 -> 20160909
-Date: Fri, 09 Sep 2016 14:23:25 +0000
-Message-ID: <18459.c245927650@nixpkgs.nixlore.dev>
-In-Reply-To: <18459@nixpkgs.nixlore.dev>
-References: <18459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update libyaml and pyyaml
+Date: Fri, 09 Sep 2016 14:23:48 +0000
+Message-ID: <18467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18459#issuecomment-245927650
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18467
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-irungentoo has been too busy lately to accept PR's and do other work, so some other people have taken over maintance of things in this fork
+###### Motivation for this change
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18467
+base-commit: bee73d337a05403f860eed5e8ba4a8a2d480f7f4
