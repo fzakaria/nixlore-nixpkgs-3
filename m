@@ -1,27 +1,17 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustracer: 1.2.10 -> 1.2.10-master-160831
-Date: Fri, 09 Sep 2016 08:39:17 +0000
-Message-ID: <18423.c245854223@nixpkgs.nixlore.dev>
-In-Reply-To: <18423@nixpkgs.nixlore.dev>
-References: <18423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml_4_03: init at 4.03.0
+Date: Fri, 09 Sep 2016 09:00:24 +0000
+Message-ID: <18458.c245858857@nixpkgs.nixlore.dev>
+In-Reply-To: <18458@nixpkgs.nixlore.dev>
+References: <18458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18423#issuecomment-245854223
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18458#issuecomment-245858857
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perfect, thanks! :) 
+I already got a [waiting PR](https://github.com/NixOS/nixpkgs/pull/17147) doing this (and a few other updates) waiting for a review or a merge.
 
-Peter Pickford notifications@github.com writes:
-
-> asked for  a new release of the source
-> 
-> ## 
-> 
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/18423#issuecomment-245767894
-
-##
+Other than that, the `ocamlbuild` tool was part of the compiler distribution until 4.02, so if we add the 4.03 version, it should be added as a separate package (like in ce90c9027482175d7bc1ff9b51088dc008a9c02c).
