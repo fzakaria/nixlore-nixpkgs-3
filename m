@@ -1,31 +1,46 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update libyaml and pyyaml
-Date: Fri, 09 Sep 2016 14:23:48 +0000
-Message-ID: <18467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libyaml: 0.1.6 -> 0.1.7
+Date: Fri, 09 Sep 2016 14:23:49 +0000
+Message-ID: <18467.patch.85036f1428a6@nixpkgs.nixlore.dev>
+In-Reply-To: <18467@nixpkgs.nixlore.dev>
+References: <18467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18467/commits/85036f1428a67c477cfbec5857a10268bee5d994
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libyaml/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18467
-base-commit: bee73d337a05403f860eed5e8ba4a8a2d480f7f4
+diff --git a/pkgs/development/libraries/libyaml/default.nix b/pkgs/development/libraries/libyaml/default.nix
+index 667298922ca8..e441d1e6b615 100644
+--- a/pkgs/development/libraries/libyaml/default.nix
++++ b/pkgs/development/libraries/libyaml/default.nix
+@@ -1,21 +1,15 @@
+ { stdenv, fetchurl, fetchpatch }:
+ let
+-  version = "0.1.6";
++  version = "0.1.7";
+ in
+ stdenv.mkDerivation {
+   name = "libyaml-${version}";
+ 
+   src = fetchurl {
+     url = "http://pyyaml.org/download/libyaml/yaml-${version}.tar.gz";
+-    sha256 = "0j9731s5zjb8mjx7wzf6vh7bsqi38ay564x6s9nri2nh9cdrg9kx";
++    sha256 = "0a87931cx5m14a1x8rbjix3nz7agrcgndf4h392vm62a4rby9240";
+   };
+ 
+-  patches = [(fetchpatch {
+-    name = "CVE-2014-9130.diff";
+-    url = "http://bitbucket.org/xi/libyaml/commits/2b915675/raw/";
+-    sha256 = "1vrkga2wk060wccg61c2mj5prcyv181qikgdfi1z4hz8ygmpvl04";
+-  })];
+-
+   meta = with stdenv.lib; {
+     homepage = http://pyyaml.org/;
+     description = "A YAML 1.1 parser and emitter written in C";
