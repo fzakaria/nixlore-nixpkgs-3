@@ -1,17 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Update unmaintained packages
-Date: Tue, 06 Sep 2016 07:16:02 +0000
-Message-ID: <15856.c244868659@nixpkgs.nixlore.dev>
-In-Reply-To: <15856@nixpkgs.nixlore.dev>
-References: <15856@nixpkgs.nixlore.dev>
+Subject: Re: Some packages are missing source repositories
+Date: Fri, 09 Sep 2016 05:49:16 +0000
+Message-ID: <15558.c245825288@nixpkgs.nixlore.dev>
+In-Reply-To: <15558@nixpkgs.nixlore.dev>
+References: <15558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856#issuecomment-244868659
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15558#issuecomment-245825288
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I have a script to where I simply paste a monitor patch link and it applies the patch and also test-compiles it.
-
-I really should tweak this script to only apply if compiling works. Then I could use the HPC cluster from my university for something good... :smile:
+/cc caneda maintainer @viric 
+/cc vfdecrypt author @rbvermaa 
+/cc @Phreedom, who changed vfdecrypt's url last time
