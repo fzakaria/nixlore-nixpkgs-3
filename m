@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 16.09
-Date: Fri, 09 Sep 2016 14:22:54 +0000
-Message-ID: <18209.c245927497@nixpkgs.nixlore.dev>
-In-Reply-To: <18209@nixpkgs.nixlore.dev>
-References: <18209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toxvpn: 20160606 -> 20160909
+Date: Fri, 09 Sep 2016 14:23:25 +0000
+Message-ID: <18459.c245927650@nixpkgs.nixlore.dev>
+In-Reply-To: <18459@nixpkgs.nixlore.dev>
+References: <18459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-245927497
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18459#issuecomment-245927650
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cstrahan would you fix redis-desktop-manager? http://hydra.nixos.org/build/39993538/nixlog/2/raw
+irungentoo has been too busy lately to accept PR's and do other work, so some other people have taken over maintance of things in this fork
