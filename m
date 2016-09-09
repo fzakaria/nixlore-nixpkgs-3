@@ -1,15 +1,23 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] security.hidepid: enable by default
-Date: Fri, 09 Sep 2016 02:53:09 +0000
-Message-ID: <18444.c245804498@nixpkgs.nixlore.dev>
-In-Reply-To: <18444@nixpkgs.nixlore.dev>
-References: <18444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add .overrideDerivation and .overrideAttrs to packages created with callPackages
+Date: Fri, 09 Sep 2016 04:20:10 +0000
+Message-ID: <18455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18444#issuecomment-245804498
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18455
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not a fan of changes that make us diverge from upstream defaults or what other (major) distros do, even the minor things tend to pile up in the end and add a lot of cognitive load for those that have to deal with several kinds of systems each day.
+###### Motivation for this change
+
+After I've change tomcat to `callPackages` in https://github.com/NixOS/nixpkgs/pull/18419 , I've noticed that `pkgs.tomcat8.overrideDerivation` attribute is lost. This PR is my (and @aneeshusa) vision on how to restore it.
+###### Things done
+
+[x] tested override and overrideDerivation for tomcat
+[ ] tested everything else
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18455
+base-commit: 9e04b57dde58c4db462bba8057e49eb071f5e5c0
