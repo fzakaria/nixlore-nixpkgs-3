@@ -1,19 +1,28 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libiconv-osx is borken on macOS 10.12 Sierra
-Date: Fri, 09 Sep 2016 13:02:39 +0000
-Message-ID: <18461.c245906304@nixpkgs.nixlore.dev>
-In-Reply-To: <18461@nixpkgs.nixlore.dev>
-References: <18461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] feh: 2.16.1 -> 2.17.1
+Date: Fri, 09 Sep 2016 13:06:44 +0000
+Message-ID: <18465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18461#issuecomment-245906304
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18465
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, you are right, sorry, I assumed that the strings table is saved to a separate variable, but that’s not the case.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The problem is that all the other dylibs I found are completely different (at least, they have symbols). Actually, `libiconv-nocharset.dylib` looks exactly like all the other dylibs, but after the linking magic in `libiconv/default.nix` it changes significantly.
-
-I have discovered all this weird mach-o world just today so I kind of lost and I have no idea what’s going on and why it changes so much. What the hell is even going on? What is this reexport thing? Do we create a new dynamic library that is effectively “empty” and somehow provides functions from the other two? What is the goal?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18465
+base-commit: b2113f7893da78af4553277615ecf37edfed4838
