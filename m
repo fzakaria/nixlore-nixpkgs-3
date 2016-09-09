@@ -1,15 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libiconv-osx is borken on macOS 10.12 Sierra
-Date: Fri, 09 Sep 2016 13:31:41 +0000
-Message-ID: <18461.c245913514@nixpkgs.nixlore.dev>
-In-Reply-To: <18461@nixpkgs.nixlore.dev>
-References: <18461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] feh: 2.16.1 -> 2.17.1
+Date: Fri, 09 Sep 2016 13:38:15 +0000
+Message-ID: <18465.c245915285@nixpkgs.nixlore.dev>
+In-Reply-To: <18465@nixpkgs.nixlore.dev>
+References: <18465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18461#issuecomment-245913514
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18465#issuecomment-245915285
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, my fault. I forgot about `install_name_tool`. It works now.
+Pushed to master (8f6af86d5e3fe0d57a1bf29ccbb0103789169552 with parents) and release-16.09 (3ab9be268fe75fe47f0536d383220d57142ffc29 with parents). Thanks!
