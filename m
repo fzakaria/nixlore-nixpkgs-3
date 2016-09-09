@@ -1,15 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc-2.24 build failure: /bin/sh: bad interpreter: No such file or directory -- missing build-sandbox-paths glibc in the build chroot
-Date: Fri, 09 Sep 2016 08:41:52 +0000
-Message-ID: <18015.c245854797@nixpkgs.nixlore.dev>
-In-Reply-To: <18015@nixpkgs.nixlore.dev>
-References: <18015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpv: fix on darwin
+Date: Fri, 09 Sep 2016 08:53:33 +0000
+Message-ID: <17973.c245857296@nixpkgs.nixlore.dev>
+In-Reply-To: <17973@nixpkgs.nixlore.dev>
+References: <17973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18015#issuecomment-245854797
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17973#issuecomment-245857296
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-make sure the hydra never builds the exact same glibc that the host is running
+It is true that having the Cocoa backend would be nice. However, I think this improvement deserves a separate pull-request, after the CoreFoundation issue is solved.
