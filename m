@@ -1,21 +1,15 @@
-From: "rzetterberg" <rzetterberg@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: libEGL.so.1: undefined reference to `wl_proxy_*`
-Date: Fri, 09 Sep 2016 06:32:35 +0000
-Message-ID: <16779.c245831201@nixpkgs.nixlore.dev>
+Date: Fri, 09 Sep 2016 09:33:03 +0000
+Message-ID: <16779.c245866236@nixpkgs.nixlore.dev>
 In-Reply-To: <16779@nixpkgs.nixlore.dev>
 References: <16779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16779#issuecomment-245831201
-X-GitHub-Login: rzetterberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16779#issuecomment-245866236
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I encounter this problem with firefox on NixOS unstable 16.09pre90254.6b20d5b (Flounder).
-
-```
-Sep 09 08:22:19 rz xsession[1009]: XPCOMGlueLoad error for file /nix/store/0zd2d6kb0mdyc5kkwar1dlafjr2hbyv1-firefox-unwrapped-46.0.1/lib/firefox-46.0.1/libxul.so:
-Sep 09 08:22:19 rz xsession[1009]: /run/opengl-driver/lib/libEGL.so.1: undefined symbol: wl_proxy_marshal_constructor_versioned
-Sep 09 08:22:19 rz xsession[1009]: Couldn't load XPCOM.
-```
+I had this problem when I upgraded nixos but didn't upgrade chromium. I suspect packages linked against old versions of mesa (whether because they are static or because they are old) are the issue. I was able to work around it by unsetting LD_LIBRARY_PATH, but I guess this kind of thing is inherent in the `/run/opengl-driver` impurity.
