@@ -1,40 +1,38 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] WIP: bash with special readline, so we can have custom mode in the prompt
-Date: Fri, 09 Sep 2016 12:57:39 +0000
-Message-ID: <18464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Modify readline so we can have additional patches
+Date: Fri, 09 Sep 2016 12:57:40 +0000
+Message-ID: <18464.patch.ed88d3d36982@nixpkgs.nixlore.dev>
+In-Reply-To: <18464@nixpkgs.nixlore.dev>
+References: <18464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18464/commits/ed88d3d36982be147470f1c94e65ba1fc9d172af
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The motivation for this is basically this: https://github.com/calid/bash#bash-with-configurable-mode-strings
-
-First, I try to patch readline with the patches from https://github.com/calid/readline so I can then build bash with this custom readline.
-
-Although I fail to patch readline properly (it always reports another hash for one of the patches).
-Can someone please help me?
-
-([relevant mailinglist thread](http://lists.science.uu.nl/pipermail/nix-dev/2016-September/021687.html))
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/readline/6.3.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18464
-base-commit: d1b34967fea22f535c1a009f3af290c347455e8a
+diff --git a/pkgs/development/libraries/readline/6.3.nix b/pkgs/development/libraries/readline/6.3.nix
+index 80cc7e923b83..ce9f10e453d3 100644
+--- a/pkgs/development/libraries/readline/6.3.nix
++++ b/pkgs/development/libraries/readline/6.3.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, ncurses }:
++{ fetchurl, stdenv, ncurses, additionalPatches ? [] }:
+ 
+ stdenv.mkDerivation rec {
+   name = "readline-6.3p08";
+@@ -26,7 +26,8 @@ stdenv.mkDerivation rec {
+            inherit sha256;
+          };
+      in
+-       import ./readline-6.3-patches.nix patch);
++       import ./readline-6.3-patches.nix patch)
++    ++ additionalPatches;
+ 
+   # Don't run the native `strip' when cross-compiling.
+   dontStrip = stdenv ? cross;
