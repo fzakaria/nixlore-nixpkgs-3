@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Make cross-compiling with the crossSystem argument work
-Date: Fri, 09 Sep 2016 14:42:25 +0000
-Message-ID: <18386.c245933737@nixpkgs.nixlore.dev>
-In-Reply-To: <18386@nixpkgs.nixlore.dev>
-References: <18386@nixpkgs.nixlore.dev>
+Subject: Re: neovim does not work on macOS 10.12 Sierra
+Date: Fri, 09 Sep 2016 14:47:39 +0000
+Message-ID: <18466.c245935242@nixpkgs.nixlore.dev>
+In-Reply-To: <18466@nixpkgs.nixlore.dev>
+References: <18466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18386#issuecomment-245933737
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18466#issuecomment-245935242
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another PR (old and unmerged) improving libiconv + cross: https://github.com/NixOS/nixpkgs/pull/15021.
+What's the benefit of linking to it? Can we just stop doing that until they fix upstream?
