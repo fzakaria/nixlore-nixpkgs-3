@@ -1,46 +1,36 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libyaml: 0.1.6 -> 0.1.7
-Date: Fri, 09 Sep 2016 14:23:49 +0000
-Message-ID: <18467.patch.85036f1428a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.pyyaml: 3.11 -> 3.12
+Date: Fri, 09 Sep 2016 14:23:50 +0000
+Message-ID: <18467.patch.2efaf6ff1fbb@nixpkgs.nixlore.dev>
 In-Reply-To: <18467@nixpkgs.nixlore.dev>
 References: <18467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18467/commits/85036f1428a67c477cfbec5857a10268bee5d994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18467/commits/2efaf6ff1fbbb85f3e1e8634bfc9b41f017134a6
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libyaml/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libyaml/default.nix b/pkgs/development/libraries/libyaml/default.nix
-index 667298922ca8..e441d1e6b615 100644
---- a/pkgs/development/libraries/libyaml/default.nix
-+++ b/pkgs/development/libraries/libyaml/default.nix
-@@ -1,21 +1,15 @@
- { stdenv, fetchurl, fetchpatch }:
- let
--  version = "0.1.6";
-+  version = "0.1.7";
- in
- stdenv.mkDerivation {
-   name = "libyaml-${version}";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 350843e3df79..4123c59fa490 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -20486,11 +20486,11 @@ in modules // {
  
-   src = fetchurl {
-     url = "http://pyyaml.org/download/libyaml/yaml-${version}.tar.gz";
--    sha256 = "0j9731s5zjb8mjx7wzf6vh7bsqi38ay564x6s9nri2nh9cdrg9kx";
-+    sha256 = "0a87931cx5m14a1x8rbjix3nz7agrcgndf4h392vm62a4rby9240";
-   };
  
--  patches = [(fetchpatch {
--    name = "CVE-2014-9130.diff";
--    url = "http://bitbucket.org/xi/libyaml/commits/2b915675/raw/";
--    sha256 = "1vrkga2wk060wccg61c2mj5prcyv181qikgdfi1z4hz8ygmpvl04";
--  })];
--
-   meta = with stdenv.lib; {
-     homepage = http://pyyaml.org/;
-     description = "A YAML 1.1 parser and emitter written in C";
+   pyyaml = buildPythonPackage (rec {
+-    name = "PyYAML-3.11";
++    name = "PyYAML-3.12";
+ 
+     src = pkgs.fetchurl {
+       url = "http://pyyaml.org/download/pyyaml/${name}.zip";
+-      sha256 = "19bb3ac350ef878dda84a62d37c7d5c17a137386dde9c2ce7249c7a21d7f6ac9";
++      sha256 = "19s1lxi0idq4a0bpvld866pv5b16lqxypyswmsdi5ys4210jxj2s";
+     };
+ 
+     buildInputs = with self; [ pkgs.pyrex ];
