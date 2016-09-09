@@ -1,17 +1,40 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libiconv-osx is borken on macOS 10.12 Sierra
-Date: Fri, 09 Sep 2016 12:53:34 +0000
-Message-ID: <18461.c245904208@nixpkgs.nixlore.dev>
-In-Reply-To: <18461@nixpkgs.nixlore.dev>
-References: <18461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] WIP: bash with special readline, so we can have custom mode in the prompt
+Date: Fri, 09 Sep 2016 12:57:39 +0000
+Message-ID: <18464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18461#issuecomment-245904208
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18464
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure I agree with your characterization! There is a symtab, and it has strings in it. So the outer nullptr check will pass, and then we find that `symoff` is 0, which is certainly less than `_linkeditStartOffset`. Right?
+###### Motivation for this change
 
-Perhaps take a quick survey of `LC_SYMTAB` entries on the Mach-O files that Apple ships with 10.12 and compare to their counterparts in 10.10 or something?
+The motivation for this is basically this: https://github.com/calid/bash#bash-with-configurable-mode-strings
+
+First, I try to patch readline with the patches from https://github.com/calid/readline so I can then build bash with this custom readline.
+
+Although I fail to patch readline properly (it always reports another hash for one of the patches).
+Can someone please help me?
+
+([relevant mailinglist thread](http://lists.science.uu.nl/pipermail/nix-dev/2016-September/021687.html))
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18464
+base-commit: d1b34967fea22f535c1a009f3af290c347455e8a
