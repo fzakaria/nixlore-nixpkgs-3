@@ -1,15 +1,18 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Illegal Instruction: 4 on macOS 10.12 Sierra
-Date: Fri, 09 Sep 2016 11:21:25 +0000
-Message-ID: <17372.c245886932@nixpkgs.nixlore.dev>
-In-Reply-To: <17372@nixpkgs.nixlore.dev>
-References: <17372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 5.0.20 -> 5.1.2 (and guest additions)
+Date: Fri, 09 Sep 2016 12:59:48 +0000
+Message-ID: <17502.c245905621@nixpkgs.nixlore.dev>
+In-Reply-To: <17502@nixpkgs.nixlore.dev>
+References: <17502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17372#issuecomment-245886932
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17502#issuecomment-245905621
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I am, however, running into other issues, including a few link errors. I'll work on those and file separate issues if needed.)
+This doesn't build for me. Some problems:
+- the configure option `--with-qt4-dir` must be changed to `--with-qt-dir`
+- `qt4` must be replaced by `qt5` (maybe `qt5.qtbase`)
+- configure complains about missing libXinerama and mesa
