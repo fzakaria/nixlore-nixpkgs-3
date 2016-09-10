@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xcode-wrapper fails because of non-existing path
-Date: Sat, 10 Sep 2016 21:04:28 +0000
-Message-ID: <18389.c246140274@nixpkgs.nixlore.dev>
-In-Reply-To: <18389@nixpkgs.nixlore.dev>
-References: <18389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hasktags: remove bin/test
+Date: Sat, 10 Sep 2016 21:08:21 +0000
+Message-ID: <18403.c246140490@nixpkgs.nixlore.dev>
+In-Reply-To: <18403@nixpkgs.nixlore.dev>
+References: <18403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18389#issuecomment-246140274
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18403#issuecomment-246140490
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think iOS Simulator is still available under XCode Components but you have to download it separately.
+I'm not sure what you mean? I _did_ apply your patch. It is fixed.
