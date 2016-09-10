@@ -1,16 +1,33 @@
-From: "aske" <aske@users.noreply.github.com>
+From: "erikryb" <erikryb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lshw: 02.17b -> 02.18b
-Date: Sat, 10 Sep 2016 14:52:42 +0000
-Message-ID: <18482.c246115915@nixpkgs.nixlore.dev>
-In-Reply-To: <18482@nixpkgs.nixlore.dev>
-References: <18482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neomutt: 20160827 -> 20160910
+Date: Sat, 10 Sep 2016 14:57:31 +0000
+Message-ID: <18485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18482#issuecomment-246115915
-X-GitHub-Login: aske
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18485
+X-GitHub-Login: erikryb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Force updated.
-Well, I hope we'll use `version`s to distinguish versions someday. :)
+###### Motivation for this change
+
+New NeoMutt release. See [here](http://www.neomutt.org/2016/09/10/release) for changes.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18485
+base-commit: 67061dd4662c0f0a4dbb6075f278a124d1ad699a
