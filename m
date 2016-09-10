@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hasktags: remove bin/test
-Date: Sat, 10 Sep 2016 20:10:20 +0000
-Message-ID: <18403.closed.1473538220@nixpkgs.nixlore.dev>
-In-Reply-To: <18403@nixpkgs.nixlore.dev>
-References: <18403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shared-mime-info: 1.5 -> 1.7
+Date: Sat, 10 Sep 2016 20:25:28 +0000
+Message-ID: <18400.merged.1473539128@nixpkgs.nixlore.dev>
+In-Reply-To: <18400@nixpkgs.nixlore.dev>
+References: <18400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18403
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18400
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 478c63d469a45b646b7d09a59ec498128050e7db.
