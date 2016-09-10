@@ -1,112 +1,35 @@
-From: "Alexander Ried" <ried@mytum.de>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/45] tests.networking: remove network-interfaces.target
-Date: Sat, 10 Sep 2016 19:26:11 +0000
-Message-ID: <18491.patch.60a9edbbebd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/45] network-interfaces-scripted: DefaultDependencies is a unitConfig
+Date: Sat, 10 Sep 2016 19:26:12 +0000
+Message-ID: <18491.patch.fc0dc65f416c@nixpkgs.nixlore.dev>
 In-Reply-To: <18491@nixpkgs.nixlore.dev>
 References: <18491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18491/commits/60a9edbbebd99b521ad09e88e4442748d7737560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18491/commits/fc0dc65f416ccc3e5cc4acfca7aaf93b50890670
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Ref: 072c1dcc4a319b80ffd4a41165cebacdbb17275a
 ---
- nixos/tests/networking.nix | 18 ------------------
- 1 file changed, 18 deletions(-)
+ nixos/modules/tasks/network-interfaces-scripted.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
-index d5a0a9b798f5..17d4a878d3a4 100644
---- a/nixos/tests/networking.nix
-+++ b/nixos/tests/networking.nix
-@@ -41,7 +41,6 @@ let
-       machine.networking.useNetworkd = networkd;
-       testScript = ''
-         startAll;
--        $machine->waitForUnit("network-interfaces.target");
-         $machine->waitForUnit("network.target");
-         $machine->succeed("ip addr show lo | grep -q 'inet 127.0.0.1/8 '");
-         $machine->succeed("ip addr show lo | grep -q 'inet6 ::1/128 '");
-@@ -71,9 +70,7 @@ let
-         ''
-           startAll;
+diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
+index c8b48b995a0a..6a8f20bab5b6 100644
+--- a/nixos/modules/tasks/network-interfaces-scripted.nix
++++ b/nixos/modules/tasks/network-interfaces-scripted.nix
+@@ -67,9 +67,10 @@ in
+             serviceConfig = {
+               Type = "oneshot";
+               RemainAfterExit = true;
+-              DefaultDependencies = false;
+             };
  
--          $client->waitForUnit("network-interfaces.target");
-           $client->waitForUnit("network.target");
--          $router->waitForUnit("network-interfaces.target");
-           $router->waitForUnit("network.target");
- 
-           # Make sure dhcpcd is not started
-@@ -119,9 +116,7 @@ let
-         ''
-           startAll;
- 
--          $client->waitForUnit("network-interfaces.target");
-           $client->waitForUnit("network.target");
--          $router->waitForUnit("network-interfaces.target");
-           $router->waitForUnit("network.target");
- 
-           # Wait until we have an ip address on each interface
-@@ -164,9 +159,7 @@ let
-           startAll;
- 
-           # Wait for networking to come up
--          $client->waitForUnit("network-interfaces.target");
-           $client->waitForUnit("network.target");
--          $router->waitForUnit("network-interfaces.target");
-           $router->waitForUnit("network.target");
- 
-           # Wait until we have an ip address on each interface
-@@ -213,9 +206,7 @@ let
-           startAll;
- 
-           # Wait for networking to come up
--          $client1->waitForUnit("network-interfaces.target");
-           $client1->waitForUnit("network.target");
--          $client2->waitForUnit("network-interfaces.target");
-           $client2->waitForUnit("network.target");
- 
-           # Test bonding
-@@ -259,11 +250,8 @@ let
-           startAll;
- 
-           # Wait for networking to come up
--          $client1->waitForUnit("network-interfaces.target");
-           $client1->waitForUnit("network.target");
--          $client2->waitForUnit("network-interfaces.target");
-           $client2->waitForUnit("network.target");
--          $router->waitForUnit("network-interfaces.target");
-           $router->waitForUnit("network.target");
- 
-           # Test bridging
-@@ -298,9 +286,7 @@ let
-           startAll;
- 
-           # Wait for networking to come up
--          $client->waitForUnit("network-interfaces.target");
-           $client->waitForUnit("network.target");
--          $router->waitForUnit("network-interfaces.target");
-           $router->waitForUnit("network.target");
- 
-           # Wait until we have an ip address on each interface
-@@ -348,9 +334,7 @@ let
-           startAll;
- 
-           # Wait for networking to be configured
--          $client1->waitForUnit("network-interfaces.target");
-           $client1->waitForUnit("network.target");
--          $client2->waitForUnit("network-interfaces.target");
-           $client2->waitForUnit("network.target");
- 
-           # Print diagnostic information
-@@ -391,9 +375,7 @@ let
-           startAll;
- 
-           # Wait for networking to be configured
--          $client1->waitForUnit("network-interfaces.target");
-           $client1->waitForUnit("network.target");
--          $client2->waitForUnit("network-interfaces.target");
-           $client2->waitForUnit("network.target");
- 
-           # Test vlan is setup
++            unitConfig.DefaultDependencies = false;
++
+             script =
+               ''
+                 # Set the static DNS configuration, if given.
