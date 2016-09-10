@@ -1,36 +1,33 @@
-From: "Kamil Chmielewski" <kamil.chm@gmail.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] NixOS 16.09 rel notes about replacing goPackages
-Date: Sat, 10 Sep 2016 18:12:22 +0000
-Message-ID: <18487.patch.ce2ba418eaa4@nixpkgs.nixlore.dev>
-In-Reply-To: <18487@nixpkgs.nixlore.dev>
-References: <18487@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] Miscellaneous packages: Use sha256 instead of md5 (part 2)
+Date: Sat, 10 Sep 2016 18:13:37 +0000
+Message-ID: <18488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18487/commits/ce2ba418eaa4233730ceb62bcf32b32ea754f2a9
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18488
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1609.xml | 7 +++++++
- 1 file changed, 7 insertions(+)
+More of the same from #18347
+###### Motivation for this change
+#4491 - md5 is a bad hash
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/nixos/doc/manual/release-notes/rl-1609.xml b/nixos/doc/manual/release-notes/rl-1609.xml
-index 792b4458caaa..c267e5a42994 100644
---- a/nixos/doc/manual/release-notes/rl-1609.xml
-+++ b/nixos/doc/manual/release-notes/rl-1609.xml
-@@ -99,6 +99,13 @@ following incompatible changes:</para>
-     </para>
-   </listitem>
- 
-+  <listitem>
-+    <para><literal>goPackages</literal> was replaced with separated Go applications
-+    in appropriate <literal>nixpkgs</literal> categories. Each Go package uses its own
-+    dependency set defined in nix. There's also a new <literal>go2nix</literal>
-+    tool introduced to generate Go package definition from its Go source automatically.</para>
-+  </listitem>
-+
- </itemizedlist>
- 
- 
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18488
+base-commit: 443204aa705da1b087c2eb9c784ff36899286360
