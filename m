@@ -1,39 +1,36 @@
 From: "Kamil Chmielewski" <kamil.chm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] buildGoPackage: include goDeps in nix-shell GOPATH
-Date: Sat, 10 Sep 2016 18:12:21 +0000
-Message-ID: <18487.patch.ab7e631da9b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] NixOS 16.09 rel notes about replacing goPackages
+Date: Sat, 10 Sep 2016 18:12:22 +0000
+Message-ID: <18487.patch.ce2ba418eaa4@nixpkgs.nixlore.dev>
 In-Reply-To: <18487@nixpkgs.nixlore.dev>
 References: <18487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18487/commits/ab7e631da9b4da4ec02127db2af25445c8119af2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18487/commits/ce2ba418eaa4233730ceb62bcf32b32ea754f2a9
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/go-modules/generic/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ nixos/doc/manual/release-notes/rl-1609.xml | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-index 8d9a1ed2f029..d4d2790b2a3c 100644
---- a/pkgs/development/go-modules/generic/default.nix
-+++ b/pkgs/development/go-modules/generic/default.nix
-@@ -180,6 +180,16 @@ go.stdenv.mkDerivation (
-     done < <(find $bin/bin -type f 2>/dev/null)
-   '';
+diff --git a/nixos/doc/manual/release-notes/rl-1609.xml b/nixos/doc/manual/release-notes/rl-1609.xml
+index 792b4458caaa..c267e5a42994 100644
+--- a/nixos/doc/manual/release-notes/rl-1609.xml
++++ b/nixos/doc/manual/release-notes/rl-1609.xml
+@@ -99,6 +99,13 @@ following incompatible changes:</para>
+     </para>
+   </listitem>
  
-+  shellHook = ''
-+    d=$(mktemp -d "--suffix=-$name")
-+  '' + toString (map (dep: ''
-+     mkdir -p "$d/src/$(dirname "${dep.goPackagePath}")"
-+     ln -s "${dep.src}" "$d/src/${dep.goPackagePath}"
-+  ''
-+  ) goPath) + ''
-+    export GOPATH="$d:$GOPATH"
-+  '';
++  <listitem>
++    <para><literal>goPackages</literal> was replaced with separated Go applications
++    in appropriate <literal>nixpkgs</literal> categories. Each Go package uses its own
++    dependency set defined in nix. There's also a new <literal>go2nix</literal>
++    tool introduced to generate Go package definition from its Go source automatically.</para>
++  </listitem>
 +
-   disallowedReferences = lib.optional (!allowGoReference) go
-     ++ lib.optional (!dontRenameImports) govers;
+ </itemizedlist>
+ 
  
