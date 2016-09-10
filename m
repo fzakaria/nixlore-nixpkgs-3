@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gazebo: init at 6.5.1 and 7.0.0
-Date: Tue, 06 Sep 2016 07:54:59 +0000
-Message-ID: <14211.c244876481@nixpkgs.nixlore.dev>
-In-Reply-To: <14211@nixpkgs.nixlore.dev>
-References: <14211@nixpkgs.nixlore.dev>
+Subject: Re: R library tikzDevice cannot create metrics dictionary
+Date: Sat, 10 Sep 2016 21:14:26 +0000
+Message-ID: <14303.closed.1473542066@nixpkgs.nixlore.dev>
+In-Reply-To: <14303@nixpkgs.nixlore.dev>
+References: <14303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14211#issuecomment-244876481
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14303
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@therealpxc These packages are failing to build at https://github.com/NixOS/nixpkgs/issues/18209
+Closed.
