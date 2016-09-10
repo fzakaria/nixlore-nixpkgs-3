@@ -1,31 +1,31 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/45] folding-at-home service: network-interfaces.target -> network.target
-Date: Sat, 10 Sep 2016 19:25:32 +0000
-Message-ID: <18491.patch.ebc8e082e96e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/45] mesos-master service: network-interfaces.target -> network.target
+Date: Sat, 10 Sep 2016 19:25:33 +0000
+Message-ID: <18491.patch.2d48f1c48723@nixpkgs.nixlore.dev>
 In-Reply-To: <18491@nixpkgs.nixlore.dev>
 References: <18491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18491/commits/ebc8e082e96edb53dd0f485db205b1b0d4a84d69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18491/commits/2d48f1c487234a8bdd74af338845443336b27e16
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/folding-at-home.nix | 2 +-
+ nixos/modules/services/misc/mesos-master.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/folding-at-home.nix b/nixos/modules/services/misc/folding-at-home.nix
-index 4f09cbfdd79b..053e7e95635f 100644
---- a/nixos/modules/services/misc/folding-at-home.nix
-+++ b/nixos/modules/services/misc/folding-at-home.nix
-@@ -50,7 +50,7 @@ in {
-       };
- 
-     systemd.services.foldingathome = {
+diff --git a/nixos/modules/services/misc/mesos-master.nix b/nixos/modules/services/misc/mesos-master.nix
+index 497646b2b418..99583ebeebd5 100644
+--- a/nixos/modules/services/misc/mesos-master.nix
++++ b/nixos/modules/services/misc/mesos-master.nix
+@@ -80,7 +80,7 @@ in {
+     systemd.services.mesos-master = {
+       description = "Mesos Master";
+       wantedBy = [ "multi-user.target" ];
 -      after = [ "network-interfaces.target" ];
 +      after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
-       preStart = ''
-         mkdir -m 0755 -p ${stateDir}
+       serviceConfig = {
+         ExecStart = ''
+           ${pkgs.mesos}/bin/mesos-master \
