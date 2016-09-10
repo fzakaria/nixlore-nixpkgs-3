@@ -1,66 +1,45 @@
 From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/45] softether: improve service dependencies
-Date: Sat, 10 Sep 2016 19:25:59 +0000
-Message-ID: <18491.patch.fbf0abf4af3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/45] monitoring.monit: get closer to upstream service definition
+Date: Sat, 10 Sep 2016 19:26:00 +0000
+Message-ID: <18491.patch.23ca90b0132a@nixpkgs.nixlore.dev>
 In-Reply-To: <18491@nixpkgs.nixlore.dev>
 References: <18491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18491/commits/fbf0abf4af3c5c5cc2366488f8867bf858cff741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18491/commits/23ca90b0132a8f2be2575a832a0d4e0aa5a2137f
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+taken from
+https://bitbucket.org/tildeslash/monit/src/e02247e0480b19be88e6a908886da83bbb1bc6a3/system/startup/monit.service.in?at=master
 ---
- nixos/modules/services/networking/softether.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ nixos/modules/services/monitoring/monit.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/networking/softether.nix b/nixos/modules/services/networking/softether.nix
-index 5e49efc3aa3a..16530078b978 100644
---- a/nixos/modules/services/networking/softether.nix
-+++ b/nixos/modules/services/networking/softether.nix
-@@ -63,7 +63,6 @@ in
-         ];
-       systemd.services."softether-init" = {
-         description = "SoftEther VPN services initial task";
--        wantedBy = [ "network-interfaces.target" ];
-         serviceConfig = {
-           Type = "oneshot";
-           RemainAfterExit = false;
-@@ -84,8 +83,9 @@ in
-     (mkIf (cfg.vpnserver.enable) {
-       systemd.services.vpnserver = {
-         description = "SoftEther VPN Server";
--        after = [ "softether-init.service" ];
--        wantedBy = [ "network-interfaces.target" ];
-+        after = [ "softether-init.service" "network.target" ];
-+        wants = [ "softether-init.service" ];
-+        wantedBy = [ "multi-user.target" ];
-         serviceConfig = {
-           Type = "forking";
-           ExecStart = "${pkg}/bin/vpnserver start";
-@@ -104,8 +104,9 @@ in
-     (mkIf (cfg.vpnbridge.enable) {
-       systemd.services.vpnbridge = {
-         description = "SoftEther VPN Bridge";
--        after = [ "softether-init.service" ];
--        wantedBy = [ "network-interfaces.target" ];
-+        after = [ "softether-init.service" "network.target" ];
-+        wants = [ "softether-init.service" ];
-+        wantedBy = [ "multi-user.target" ];
-         serviceConfig = {
-           Type = "forking";
-           ExecStart = "${pkg}/bin/vpnbridge start";
-@@ -124,8 +125,9 @@ in
-     (mkIf (cfg.vpnclient.enable) {
-       systemd.services.vpnclient = {
-         description = "SoftEther VPN Client";
--        after = [ "softether-init.service" ];
--        wantedBy = [ "network-interfaces.target" ];
-+        after = [ "softether-init.service" "network.target" ];
-+        wants = [ "softether-init.service" ];
-+        wantedBy = [ "multi-user.target" ];
-         serviceConfig = {
-           Type = "forking";
-           ExecStart = "${pkg}/bin/vpnclient start";
+diff --git a/nixos/modules/services/monitoring/monit.nix b/nixos/modules/services/monitoring/monit.nix
+index 704693969a35..e07ffd2e8b54 100644
+--- a/nixos/modules/services/monitoring/monit.nix
++++ b/nixos/modules/services/monitoring/monit.nix
+@@ -36,11 +36,16 @@ in
+     ];
+ 
+     systemd.services.monit = {
+-      description = "Monit system watcher";
+-      after = [ "network-interfaces.target" ];
++      description = "Pro-active monitoring utility for unix systems";
++      after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+-      script = "${pkgs.monit}/bin/monit -I -c /etc/monit.conf";
+-      serviceConfig.Restart = "always";
++      serviceConfig = {
++        ExecStart = "${pkgs.monit}/bin/monit -I -c /etc/monit.conf";
++        ExecStop = "${pkgs.monit}/bin/monit -c /etc/monit.conf quit";
++        ExecReload = "${pkgs.monit}/bin/monit -c /etc/monit.conf reload";
++        KillMode = "process";
++        Restart = "always";
++      };
+     };
+   };
+ }
