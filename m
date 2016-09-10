@@ -1,81 +1,148 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] containerd: init at 0.2.3
-Date: Sat, 10 Sep 2016 11:03:51 +0000
-Message-ID: <18481.patch.e927620885d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] docker: 1.10.3 -> 1.12.1
+Date: Sat, 10 Sep 2016 11:03:52 +0000
+Message-ID: <18481.patch.0a518618a276@nixpkgs.nixlore.dev>
 In-Reply-To: <18481@nixpkgs.nixlore.dev>
 References: <18481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18481/commits/e927620885d404725ca3331a10431417a7255f94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18481/commits/0a518618a2760ec1c7635f62603172194df81577
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/containerd/default.nix     | 42 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/applications/virtualization/containerd/default.nix
+ .../virtualization/docker/default.nix         | 66 ++++++++++++++-----
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 2 files changed, 52 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
-new file mode 100644
-index 000000000000..6de68ee32f3a
---- /dev/null
-+++ b/pkgs/applications/virtualization/containerd/default.nix
-@@ -0,0 +1,42 @@
-+{ stdenv, lib, fetchFromGitHub
-+, go, libapparmor, apparmor-parser, libseccomp }:
-+
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index 3d69de9c15ba..801b93a02de1 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -1,32 +1,34 @@
+-{ stdenv, fetchFromGitHub, makeWrapper
+-, go, sqlite, iproute, bridge-utils, devicemapper
+-, btrfs-progs, iptables, e2fsprogs, xz, utillinux
+-, systemd, pkgconfig
++{ stdenv, lib, fetchFromGitHub, makeWrapper, pkgconfig, go-md2man
++, go, containerd, runc
++, sqlite, iproute, bridge-utils, devicemapper, systemd
++, btrfs-progs, iptables, e2fsprogs, xz, utillinux, xfsprogs
++, procps
+ }:
+ 
+ # https://github.com/docker/docker/blob/master/project/PACKAGERS.md
+ 
+-with stdenv.lib;
 +with lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "docker-${version}";
+-  version = "1.10.3";
++  version = "1.12.1";
+ 
+   src = fetchFromGitHub {
+     owner = "docker";
+     repo = "docker";
+     rev = "v${version}";
+-    sha256 = "0bmrafi0p3fm681y165ps97jki0a8ihl9f0bmpvi22nmc1v0sv6l";
++    sha256 = "079786dyydjfc8vb6djxh140pc7v16fjl5x2h2q420qc3mrfz5zd";
+   };
+ 
+   buildInputs = [
+-    makeWrapper go sqlite iproute bridge-utils devicemapper btrfs-progs
+-    iptables e2fsprogs systemd pkgconfig stdenv.glibc stdenv.glibc.static
++    makeWrapper pkgconfig go-md2man go
++    sqlite devicemapper btrfs-progs systemd
+   ];
+ 
+   dontStrip = true;
+ 
+-  DOCKER_BUILDTAGS = [ "journald" ]
++  DOCKER_BUILDTAGS = []
++    ++ optional (systemd != null) [ "journald" ]
+     ++ optional (btrfs-progs == null) "exclude_graphdriver_btrfs"
+     ++ optional (devicemapper == null) "exclude_graphdriver_devicemapper";
+ 
+@@ -39,15 +41,27 @@ stdenv.mkDerivation rec {
+   buildPhase = ''
+     patchShebangs .
+     export AUTO_GOPATH=1
+-    export DOCKER_GITCOMMIT="20f81dde"
++    export DOCKER_GITCOMMIT="23cf638"
+     ./hack/make.sh dynbinary
+   '';
+ 
++  outputs = ["out" "man"];
 +
-+stdenv.mkDerivation rec {
-+  name = "containerd-${version}";
-+  version = "0.2.3";
++  extraPath = makeBinPath [ iproute iptables e2fsprogs xz xfsprogs procps utillinux ];
 +
-+  src = fetchFromGitHub {
-+    owner = "docker";
-+    repo = "containerd";
-+    rev = "v${version}";
-+    sha256 = "0hlvbd5n4v337ywkc8mnbhp9m8lg8612krv45262n87c2ijyx09s";
-+  };
+   installPhase = ''
+-    install -Dm755 ./bundles/${version}/dynbinary/docker-${version} $out/libexec/docker/docker
+-    install -Dm755 ./bundles/${version}/dynbinary/dockerinit-${version} $out/libexec/docker/dockerinit
++    install -Dm755 ./bundles/${version}/dynbinary-client/docker-${version} $out/libexec/docker/docker
++    install -Dm755 ./bundles/${version}/dynbinary-daemon/dockerd-${version} $out/libexec/docker/dockerd
++    install -Dm755 ./bundles/${version}/dynbinary-daemon/docker-proxy-${version} $out/libexec/docker/docker-proxy
+     makeWrapper $out/libexec/docker/docker $out/bin/docker \
+-      --prefix PATH : "${stdenv.lib.makeBinPath [ iproute iptables e2fsprogs xz utillinux ]}"
++      --prefix PATH : "$out/libexec/docker:$extraPath"
++    makeWrapper $out/libexec/docker/dockerd $out/bin/dockerd \
++      --prefix PATH : "$out/libexec/docker:$extraPath"
 +
-+  buildInputs = [ go ];
++    # docker uses containerd now
++    ln -s ${containerd}/bin/containerd $out/libexec/docker/docker-containerd
++    ln -s ${containerd}/bin/containerd-shim $out/libexec/docker/docker-containerd-shim
++    ln -s ${runc}/bin/runc $out/libexec/docker/docker-runc
+ 
+     # systemd
+     install -Dm644 ./contrib/init/systemd/docker.service $out/etc/systemd/system/docker.service
+@@ -56,9 +70,31 @@ stdenv.mkDerivation rec {
+     install -Dm644 ./contrib/completion/bash/docker $out/share/bash-completion/completions/docker
+     install -Dm644 ./contrib/completion/fish/docker.fish $out/share/fish/vendor_completions.d/docker.fish
+     install -Dm644 ./contrib/completion/zsh/_docker $out/share/zsh/site-functions/_docker
 +
-+  preBuild = ''
-+    ln -s $(pwd) vendor/src/github.com/docker/containerd
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp bin/* $out/bin
++    # Include contributed man pages
++    man/md2man-all.sh -q
++    manRoot="$man/share/man"
++    mkdir -p "$manRoot"
++    for manDir in man/man?; do
++      manBase="$(basename "$manDir")" # "man1"
++      for manFile in "$manDir"/*; do
++        manName="$(basename "$manFile")" # "docker-build.1"
++        mkdir -p "$manRoot/$manBase"
++        gzip -c "$manFile" > "$manRoot/$manBase/$manName.gz"
++      done
++    done
 +  '';
 +
 +  preFixup = ''
-+    # remove references to go compiler
++    # remove references to go compiler, gcc and glibc
 +    while read file; do
 +      sed -ri "s,${go},$(echo "${go}" | sed "s,$NIX_STORE/[^-]*,$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee,"),g" $file
-+    done < <(find $out/bin -type f 2>/dev/null)
-+  '';
-+
++      sed -ri "s,${stdenv.cc.cc},$(echo "${stdenv.cc.cc}" | sed "s,$NIX_STORE/[^-]*,$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee,"),g" $file
++      sed -ri "s,${stdenv.glibc.dev},$(echo "${stdenv.glibc.dev}" | sed "s,$NIX_STORE/[^-]*,$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee,"),g" $file
++    done < <(find $out -type f 2>/dev/null)
+   '';
+ 
+-  meta = with stdenv.lib; {
 +  meta = {
-+    homepage = https://containerd.tools/;
-+    description = "A daemon to control runC";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ offline ];
-+    platforms = platforms.linux;
-+  };
-+}
+     homepage = http://www.docker.com/;
+     description = "An open source project to pack, ship and run any application as a lightweight container";
+     license = licenses.asl20;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 15c36a61ee14..0ad71b16a1e6 100644
+index 0ad71b16a1e6..3ed2813fbac3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12666,6 +12666,8 @@ in
-   conkeror-unwrapped = callPackage ../applications/networking/browsers/conkeror { };
-   conkeror = self.wrapFirefox conkeror-unwrapped { };
+@@ -12770,9 +12770,7 @@ in
  
-+  containerd = callPackage ../applications/virtualization/containerd { };
-+
-   cpp_ethereum = callPackage ../applications/misc/webthree-umbrella {
-     withOpenCL = true;
+   dmtx-utils = callPackage ../tools/graphics/dmtx-utils { };
+ 
+-  docker = callPackage ../applications/virtualization/docker {
+-    btrfs-progs = btrfs-progs_4_4_1;
+-  };
++  docker = callPackage ../applications/virtualization/docker { };
+ 
+   docker-gc = callPackage ../applications/virtualization/docker/gc.nix { };
  
