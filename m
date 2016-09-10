@@ -1,44 +1,35 @@
-From: "Aneesh Agrawal" <aneeshusa@gmail.com>
+From: "aske" <aske@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cryptol: Make Z3 available for REPL users
-Date: Sat, 10 Sep 2016 21:31:13 +0000
-Message-ID: <18497.patch.54ff11847794@nixpkgs.nixlore.dev>
-In-Reply-To: <18497@nixpkgs.nixlore.dev>
-References: <18497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Move to explicit gtk2 and gtk3 choice
+Date: Sat, 10 Sep 2016 21:36:15 +0000
+Message-ID: <18498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18497/commits/54ff1184779419c91cb57d7a3a234a069fcdc592
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18498
+X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Cryptol REPL has a hard dependency on Z3, but the rest of the
-library uses SBV to support multiple solvers. Ensure that Z3 is
-available for `pkgs.cryptol`, which is likely to be installed via
-nix-env for REPL usage, but do not change pkgs.haskellPackages.cryptol,
-which is likely to be used as a dependency (in Nix expressions).
----
- pkgs/top-level/all-packages.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 33b1523df087..9262c8c144a4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4443,7 +4443,15 @@ in
-     coq = coq_8_5;
-   });
- 
--  cryptol = haskellPackages.cryptol;
-+  # Users installing via `nix-env` will likely be using the REPL,
-+  # which has a hard dependency on Z3, so make sure it is available.
-+  cryptol = haskellPackages.cryptol.overrideDerivation (oldAttrs: {
-+    buildInputs = (oldAttrs.buildInputs or []) ++ [ makeWrapper ];
-+    installPhase = (oldAttrs.installPhase or "") + ''
-+      wrapProgram $out/bin/cryptol \
-+        --prefix 'PATH' ':' "${lib.getBin z3}/bin"
-+    '';
-+  });
- 
-   devpi-client = callPackage ../development/tools/devpi-client {};
- 
+GTK3 is the recommended version of GTK library right now and GTK2 is in maintenance-mode. Usually an alias points to the latest version of a package, though there are some notable exceptions in the tree, such as GTK, Python and several others. This proposal is in the spirit of current work of moving to Python 3 by default (#18185).
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+This is work in progress; many packages are still in the need of change. It would be good to have some feedback on whether we want this before moving further, also any help with fixing all references is much appreciated.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18498
+base-commit: 30107249b1a5681771591cd65aa4f1c98f4cb023
