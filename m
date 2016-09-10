@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Move to explicit gtk2 and gtk3 choice
-Date: Sat, 10 Sep 2016 21:36:18 +0000
-Message-ID: <18498.c246141796@nixpkgs.nixlore.dev>
-In-Reply-To: <18498@nixpkgs.nixlore.dev>
-References: <18498@nixpkgs.nixlore.dev>
+Subject: Re: assertion failed in setuid-wrapper.c:34
+Date: Sat, 10 Sep 2016 21:55:20 +0000
+Message-ID: <18474.c246144213@nixpkgs.nixlore.dev>
+In-Reply-To: <18474@nixpkgs.nixlore.dev>
+References: <18474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18498#issuecomment-246141796
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18474#issuecomment-246144213
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aske, thanks for your PR! By analyzing the annotation information on this pull request, we identified @vcunat, @peti, @roconnor and @FRidh to be potential reviewers
+To be clear, this prevents the use of `systemctl`, `su`, and `sudo`, which should probably be considered a major bug.
