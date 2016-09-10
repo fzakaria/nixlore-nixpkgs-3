@@ -1,39 +1,33 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] module system: type merging for enum, nullOr and listOf
-Date: Sat, 10 Sep 2016 17:43:42 +0000
-Message-ID: <18380.c246125231@nixpkgs.nixlore.dev>
-In-Reply-To: <18380@nixpkgs.nixlore.dev>
-References: <18380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] buildGoPackage: deps.json -> deps.nix in NIXON
+Date: Sat, 10 Sep 2016 18:12:18 +0000
+Message-ID: <18487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18380#issuecomment-246125231
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18487
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp
+###### Motivation for this change
 
-Indeed, the functor idea is a great one. Thanks!
-I like the new code a lot more :)
+https://github.com/NixOS/nixpkgs/pull/17254#issuecomment-245295541
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I slightly adapted your suggestion to something I found more practical to implement:
-- `wrapped` and `payload` are not lists but just the `values` or `elemType` of the type to simplify the default merging
-- added a binary operation to combine payloads values, `binOp`, to make the default type merging function as generic as possible
+---
 
-Other changes:
-- the removed check is back and augmented with a condition that verifies that types are not mergeable
-- I took the freedom to refactor a little the check condition to make it easier for the eyes
-
-I tried to play with `nix-repl` but couldn't find a way to check that two functions are identical, so I restored the previous check for the moment.
-
-```
-> let a = x: 1; b = y: 1; in [ (a == a) (a == b) ]
-[ false false ]
-```
-
-Maybe I am missing something obvious here?
-
-There is always the possibility to add a string representation of the type function name to the functor in case function check is not possible, but I would prefer to have your opinion before going this way.
-
-Note: I let the changes in a separate commit for easier review, but will squash when the PR will be ready.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18487
+base-commit: daa0687de8596a2e614405508f9f5e334cb239dc
