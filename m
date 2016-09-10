@@ -1,25 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "nixy" <nixy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs no longer works on Mac OS <=10.9
-Date: Sat, 10 Sep 2016 05:01:59 +0000
-Message-ID: <18472.c246089307@nixpkgs.nixlore.dev>
-In-Reply-To: <18472@nixpkgs.nixlore.dev>
-References: <18472@nixpkgs.nixlore.dev>
+Subject: Re: Go 1.6 on Darwin doesn't build
+Date: Sat, 10 Sep 2016 06:09:13 +0000
+Message-ID: <18223.c246092677@nixpkgs.nixlore.dev>
+In-Reply-To: <18223@nixpkgs.nixlore.dev>
+References: <18223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18472#issuecomment-246089307
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18223#issuecomment-246092677
+X-GitHub-Login: nixy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think trying to support older versions is going to be a losing battle. Once you've upgraded, there's not really a way to go back, is there?
+So I did some more digging and it looks like this may be an upstream [issue](https://github.com/golang/go/issues/14311) regarding the way Go interacts with the SSL_CERT_FILE environmental variable.
 
-According to [Omni Software Update Statistics](https://update.omnigroup.com/) in April,
-- 10.11: 64.4%
-- 10.10: 22.1%
-- 10.9: 6.6%
-- 10.8 1.0%
+@mstone was trying to address an issue with Go regarding the crypto module in #10875, but his patch seems to resolve the build problems for Go 1.6 and 1.7 as well. 
 
-10.10+ should hopefully cover everybody.
-
-Are you saying that 10.9 support is broken right now?
+His changes can be found at mstone@fc28879.
