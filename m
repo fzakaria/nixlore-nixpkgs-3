@@ -1,35 +1,59 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "Eric Litak" <elitak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] openocd: externalize jimtcl and libjaylink dependencies
-Date: Sat, 10 Sep 2016 19:46:03 +0000
-Message-ID: <18492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libjaylink: init at 0.1.0
+Date: Sat, 10 Sep 2016 19:46:04 +0000
+Message-ID: <18492.patch.ef2cd3bbc55d@nixpkgs.nixlore.dev>
+In-Reply-To: <18492@nixpkgs.nixlore.dev>
+References: <18492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18492/commits/ef2cd3bbc55d9ab59f37e719ad5c3d011f446d7f
 X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I was working on bumping openocd to 0.90, but was beaten to it. Absent from the recent changes are the externalization of the jimtcl and libjaylink dependencies, so here they are.
-
-There's a FIXME in here that ought to be addressed before committing. I couldn't figure out how to get the propagatedBuildInputs included automatically in the link step, so I had to add in the `-l<lib>` flags manually. How do I avoid this?
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/misc/libjaylink/default.nix         | 20 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/libjaylink/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18492
-base-commit: 2a2a3c796aa3e339248519ffed099525545f1b5c
+diff --git a/pkgs/development/tools/misc/libjaylink/default.nix b/pkgs/development/tools/misc/libjaylink/default.nix
+new file mode 100644
+index 000000000000..faf52b5610d0
+--- /dev/null
++++ b/pkgs/development/tools/misc/libjaylink/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, fetchgit, autoreconfHook, pkgconfig, libusb }:
++stdenv.mkDerivation {
++  name = "libjaylink-0.1.0";
++
++  src = fetchgit {
++    url = "git://git.zapb.de/libjaylink.git";
++    rev = "aee8ed0d9449a2157b1f19ba1a0de0992593d803";
++    sha256 = "1qjy8zis7pz070z54fjrrjb8il76rxdc4s61qx6gr8wdanrspldg";
++  };
++
++  buildInputs = [ autoreconfHook pkgconfig libusb ];
++
++  meta = {
++    description = "Shared library written in C to access SEGGER J-Link and compatible devices";
++    homepage = http://git.zapb.de/libjaylink.git;
++    license = stdenv.lib.licenses.gpl2plus;
++    platforms = stdenv.lib.platforms.all;
++    maintainers = with stdenv.lib.maintainers; [ elitak ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 85e1336deb45..a04ba6fe52ce 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16784,6 +16784,8 @@ in
+   libjack2 = jack2Full.override { prefix = "lib"; };
+   libjack2-git = callPackage ../misc/jackaudio/git.nix { };
+ 
++  libjaylink = callPackage ../development/tools/misc/libjaylink { };
++
+   keynav = callPackage ../tools/X11/keynav { };
+ 
+   lilypond = callPackage ../misc/lilypond { guile = guile_1_8; };
