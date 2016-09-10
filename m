@@ -1,36 +1,15 @@
-From: "Ruslan Babayev" <ruslan@babayev.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pktgen: 3.0.04 -> 3.0.13
-Date: Sat, 10 Sep 2016 00:13:01 +0000
-Message-ID: <18477.patch.dc4b61856c77@nixpkgs.nixlore.dev>
-In-Reply-To: <18477@nixpkgs.nixlore.dev>
-References: <18477@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 16.09
+Date: Sat, 10 Sep 2016 00:33:31 +0000
+Message-ID: <18209.c246075044@nixpkgs.nixlore.dev>
+In-Reply-To: <18209@nixpkgs.nixlore.dev>
+References: <18209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18477/commits/dc4b61856c7780ab30da583cbcc5f3d0af773c18
-X-GitHub-Login: abuibrahim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-246075044
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/pktgen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/pktgen/default.nix b/pkgs/os-specific/linux/pktgen/default.nix
-index 5154ccce1b49..b591c3b002c6 100644
---- a/pkgs/os-specific/linux/pktgen/default.nix
-+++ b/pkgs/os-specific/linux/pktgen/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "pktgen-${version}";
--  version = "3.0.04";
-+  version = "3.0.13";
- 
-   src = fetchurl {
-     url = "http://dpdk.org/browse/apps/pktgen-dpdk/snapshot/pktgen-${version}.tar.gz";
--    sha256 = "0vrmbpl8zaal5zjwyzlx0y3d6jydfxdmf0psdj7ic37h5yh2iv2q";
-+    sha256 = "64629b454ed8dc036d5e9bb30b3ae84a0bab0142b651c72da85ab1454e9ae0d6";
-   };
- 
-   nativeBuildInputs = stdenv.lib.optionals withGtk [ pkgconfig ];
+@jgeerds, are you trying to fix `tmuxp` ?
