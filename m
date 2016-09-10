@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Move to explicit gtk2 and gtk3 choice
-Date: Sat, 10 Sep 2016 22:20:41 +0000
-Message-ID: <18498.c246147314@nixpkgs.nixlore.dev>
-In-Reply-To: <18498@nixpkgs.nixlore.dev>
-References: <18498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: deprecate ip-up.target
+Date: Sat, 10 Sep 2016 22:27:21 +0000
+Message-ID: <18319.c246147590@nixpkgs.nixlore.dev>
+In-Reply-To: <18319@nixpkgs.nixlore.dev>
+References: <18319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18498#issuecomment-246147314
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18319#issuecomment-246147590
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Several packages which I remember have both GTK2 and GTK3 support, that we can move to the new default:
-- Firefox
-- nvidia-x11
+Just a heads up: some networking related tests are now failing https://hydra.nixos.org/eval/1292016#tabs-now-fail
