@@ -1,21 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs no longer works on Mac OS <=10.9
-Date: Sat, 10 Sep 2016 16:29:01 +0000
-Message-ID: <18472.c246121148@nixpkgs.nixlore.dev>
-In-Reply-To: <18472@nixpkgs.nixlore.dev>
-References: <18472@nixpkgs.nixlore.dev>
+Subject: Re: libiconv-osx is borken on macOS 10.12 Sierra
+Date: Sat, 10 Sep 2016 16:43:05 +0000
+Message-ID: <18461.c246121866@nixpkgs.nixlore.dev>
+In-Reply-To: <18461@nixpkgs.nixlore.dev>
+References: <18461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18472#issuecomment-246121148
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18461#issuecomment-246121866
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could that cause a problem on (some of) the Hydra slaves? In particular, now I glimpsed
-
-```
-ld: -rpath can only be used when targeting Mac OS X 10.5 or later
-```
-
-in a [PyQT build](http://hydra.nixos.org/build/40195338).
+@copumpkin I’d like to fix this. Could you please try to figure out why this magic was needed? Maybe we could just drop it altogether instead of working it around?
