@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: 20160827 -> 20160910
-Date: Sat, 10 Sep 2016 16:15:59 +0000
-Message-ID: <18485.c246120472@nixpkgs.nixlore.dev>
-In-Reply-To: <18485@nixpkgs.nixlore.dev>
-References: <18485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ympd service: init
+Date: Sat, 10 Sep 2016 16:23:39 +0000
+Message-ID: <18371.merged.1473524619@nixpkgs.nixlore.dev>
+In-Reply-To: <18371@nixpkgs.nixlore.dev>
+References: <18371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18485#issuecomment-246120472
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18371
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The darwin build was already failing. cc maintainers @cstrahan @hiberno
+Merged into master as 77cedff4e7d697f69c0c81e57d497f105eefc9e9.
