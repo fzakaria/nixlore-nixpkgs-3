@@ -1,31 +1,31 @@
 From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/45] openvpn service: network-interfaces.target -> network.target
-Date: Sat, 10 Sep 2016 19:26:04 +0000
-Message-ID: <18491.patch.d43b2b9c85a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/45] lshd service: remove use of network-interfaces.target
+Date: Sat, 10 Sep 2016 19:26:05 +0000
+Message-ID: <18491.patch.60430b140c0a@nixpkgs.nixlore.dev>
 In-Reply-To: <18491@nixpkgs.nixlore.dev>
 References: <18491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18491/commits/d43b2b9c85a42025ef8f4d77b120d40cfac9645e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18491/commits/60430b140c0a09736c5dbc3b1d73d57a9994ef0f
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/openvpn.nix | 2 +-
+ nixos/modules/services/networking/ssh/lshd.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/openvpn.nix b/nixos/modules/services/networking/openvpn.nix
-index 82173a841a3f..af3efa0464a6 100644
---- a/nixos/modules/services/networking/openvpn.nix
-+++ b/nixos/modules/services/networking/openvpn.nix
-@@ -56,7 +56,7 @@ let
-       description = "OpenVPN instance ‘${name}’";
+diff --git a/nixos/modules/services/networking/ssh/lshd.nix b/nixos/modules/services/networking/ssh/lshd.nix
+index 661a6a524631..eca599afb33b 100644
+--- a/nixos/modules/services/networking/ssh/lshd.nix
++++ b/nixos/modules/services/networking/ssh/lshd.nix
+@@ -120,7 +120,7 @@ in
+     systemd.services.lshd = {
+       description = "GNU lshd SSH2 daemon";
  
-       wantedBy = optional cfg.autoStart "multi-user.target";
 -      after = [ "network-interfaces.target" ];
 +      after = [ "network.target" ];
  
-       path = [ pkgs.iptables pkgs.iproute pkgs.nettools ];
+       wantedBy = [ "multi-user.target" ];
  
