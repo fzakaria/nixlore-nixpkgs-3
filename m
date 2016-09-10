@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch to systemd-networkd
-Date: Wed, 31 Aug 2016 07:55:34 +0000
-Message-ID: <10001.c243687286@nixpkgs.nixlore.dev>
-In-Reply-To: <10001@nixpkgs.nixlore.dev>
-References: <10001@nixpkgs.nixlore.dev>
+Subject: Re: ghc-android
+Date: Sat, 10 Sep 2016 20:52:07 +0000
+Message-ID: <9973.c246139570@nixpkgs.nixlore.dev>
+In-Reply-To: <9973@nixpkgs.nixlore.dev>
+References: <9973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10001#issuecomment-243687286
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9973#issuecomment-246139570
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not really.
+Closing since this seems to be stalled / dead.
