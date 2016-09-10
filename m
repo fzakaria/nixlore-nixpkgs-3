@@ -1,27 +1,33 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "abuibrahim" <abuibrahim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't get nokogiri, a rails dependency, to build with bundlerEnv
-Date: Fri, 09 Sep 2016 23:56:32 +0000
-Message-ID: <18401.c246071269@nixpkgs.nixlore.dev>
-In-Reply-To: <18401@nixpkgs.nixlore.dev>
-References: <18401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pktgen: 3.0.04 -> 3.0.13
+Date: Sat, 10 Sep 2016 00:13:00 +0000
+Message-ID: <18477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18401#issuecomment-246071269
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18477
+X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the important line from your logs:
+###### Motivation for this change
 
-```
-/nix/store/s7skd7lkiaw1vnf5qjxkgy56r55plp1n-rubygems-2.4.8/lib/rubygems/dependency.rb:315:in `to_specs': Could not find 'pkg-config' (~> 1.1.7) among 5 total gem(s) (Gem::LoadError)
-```
+Upgrade to 3.0.13
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Nokogiri expects that the `pkg-config` gem is installed, which it then uses in its [`extconf.rb`](https://github.com/sparklemotion/nokogiri/blob/master/ext/nokogiri/extconf.rb) to invoke the `pkg-config` binary, in order to resolve CFLAGS and such during compilation of the native C extension.
+---
 
-Unfortunately, your `gemset.nix` appears to be broken: it doesn't show that `pkg-config` is a dependency of `nokogiri`, and therefore `bundlerEnv` doesn't know to pass along `pkg-config` when building `nokogiri`, which then results in the error message that I highlighted above.
-
-Looks like there might be a bug in `bundix` that'll need to be fixed.
-
-/cc @manveru
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18477
+base-commit: 31c719cf8ea4063034e83b6b961d0b0cd3fe5973
