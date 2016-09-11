@@ -1,17 +1,29 @@
-From: "lverns" <lverns@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnucash gnucash-2.4.15
-Date: Sat, 10 Sep 2016 21:44:29 +0000
-Message-ID: <17465.c246142587@nixpkgs.nixlore.dev>
-In-Reply-To: <17465@nixpkgs.nixlore.dev>
-References: <17465@nixpkgs.nixlore.dev>
+Subject: Re: qt5 impurities break some apps, reporting symbol lookup errors
+Date: Sun, 11 Sep 2016 13:44:51 +0000
+Message-ID: <17448.c246180998@nixpkgs.nixlore.dev>
+In-Reply-To: <17448@nixpkgs.nixlore.dev>
+References: <17448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17465#issuecomment-246142587
-X-GitHub-Login: lverns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17448#issuecomment-246180998
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to be clear, is it my bug reporting that is confusing or is it GnuCash/Gconf that is confusing? 
+I'm getting the same with vlc:
 
-If it my communication that is failing you, I _might_ revisit this issue in the future with a clearer presentation of the problem.
+```
+vlc: symbol lookup error: /nix/store/vb3f9q77py8p71i3g3ch9s4vfg8xk8qs-qtbase-5.5.1/lib/libQt5XcbQpa.so.5: undefined symbol: _ZN22QWindowSystemInterface19registerTouchDeviceEP12QTouchDevice
+```
+
+That's clearly due to an impurity as
+
+```
+$ nix-store -qR $(which vlc) | grep qtbase
+/nix/store/lcr4y1dqapr657wiza9gm3g06hcvdwn1-qtbase-5.6.1-1
+/nix/store/s8ndp1d58d4la33pr6v1h1rz2slgldcf-qtbase-5.6.1-1-dev
+```
+
+@ttuegel: I'm getting this on and off for quite a long time. I thought it should've been resolved around #16255 and similar tickets, but apparently not, as it still happens for me on current 16.09 with a couple commits on top.
