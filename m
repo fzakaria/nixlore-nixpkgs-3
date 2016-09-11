@@ -1,17 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lenovo Ideapad Z510 doesn't resume after suspend
-Date: Sun, 11 Sep 2016 10:11:38 +0000
-Message-ID: <18356.c246172494@nixpkgs.nixlore.dev>
-In-Reply-To: <18356@nixpkgs.nixlore.dev>
-References: <18356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texinfo: 6.1 -> 6.3
+Date: Sun, 11 Sep 2016 10:25:52 +0000
+Message-ID: <18509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18356#issuecomment-246172494
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18509
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this is still very bad UX.
+###### Motivation for this change
 
-Yes. I'm convinced the question was only meant as a clue to narrow the possibilities. I'd personally try a new kernel.
+PR against staging
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+See http://lists.gnu.org/archive/html/info-gnu/2016-09/msg00004.html
+for release anouncement
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18509
+base-commit: 5a9cbd6b5e9183dc58891206465b69d423d7a500
