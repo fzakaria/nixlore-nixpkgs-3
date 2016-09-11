@@ -1,15 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "rexim" <rexim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing WiFi driver while installing NixOS 16.03 on my Mac Mini 7,1
-Date: Fri, 09 Sep 2016 05:41:47 +0000
-Message-ID: <15162.c245824352@nixpkgs.nixlore.dev>
-In-Reply-To: <15162@nixpkgs.nixlore.dev>
-References: <15162@nixpkgs.nixlore.dev>
+Subject: Re: heroku fails to run due to invalid interpreter
+Date: Sun, 11 Sep 2016 12:46:04 +0000
+Message-ID: <15262.c246178441@nixpkgs.nixlore.dev>
+In-Reply-To: <15262@nixpkgs.nixlore.dev>
+References: <15262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15162#issuecomment-245824352
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15262#issuecomment-246178441
+X-GitHub-Login: rexim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue seems to be waiting on @edolstra's input
+Any updates here?
