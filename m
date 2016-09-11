@@ -1,39 +1,117 @@
 From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/28] zope2 module: optionSet -> submodule
-Date: Sun, 11 Sep 2016 11:26:46 +0000
-Message-ID: <18511.patch.03ee88f666ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/28] grub module: optionSet -> submodule
+Date: Sun, 11 Sep 2016 11:26:47 +0000
+Message-ID: <18511.patch.55e437806a28@nixpkgs.nixlore.dev>
 In-Reply-To: <18511@nixpkgs.nixlore.dev>
 References: <18511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18511/commits/03ee88f666ce32755eae06a2377de6a7810cd2ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18511/commits/55e437806a2875d1f588ebadafaf66ff0d1d9b22
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-servers/zope2.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .../modules/system/boot/loader/grub/grub.nix  | 86 +++++++++----------
+ 1 file changed, 43 insertions(+), 43 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/zope2.nix b/nixos/modules/services/web-servers/zope2.nix
-index ef3cffd582ee..8a453e015577 100644
---- a/nixos/modules/services/web-servers/zope2.nix
-+++ b/nixos/modules/services/web-servers/zope2.nix
-@@ -74,7 +74,7 @@ in
+diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
+index 61c34cc2f034..e7b98a9f8506 100644
+--- a/nixos/modules/system/boot/loader/grub/grub.nix
++++ b/nixos/modules/system/boot/loader/grub/grub.nix
+@@ -131,51 +131,51 @@ in
+           to the respective devices corresponding to those partitions.
+         '';
  
-     services.zope2.instances = mkOption {
-       default = {};
--      type = types.loaOf types.optionSet;
-+      type = with types; loaOf (submodule zope2Opts);
-       example = literalExample ''
-         {
-           plone01 = {
-@@ -96,7 +96,6 @@ in
-         }
-       '';
-       description = "zope2 instances to be created automaticaly by the system.";
--      options = [ zope2Opts ];
-     };
-   };
+-        type = types.listOf types.optionSet;
++        type = with types; listOf (submodule {
++          options = {
++
++            path = mkOption {
++              example = "/boot1";
++              type = types.str;
++              description = ''
++                The path to the boot directory where GRUB will be written. Generally
++                this boot path should double as an EFI path.
++              '';
++            };
++
++            efiSysMountPoint = mkOption {
++              default = null;
++              example = "/boot1/efi";
++              type = types.nullOr types.str;
++              description = ''
++                The path to the efi system mount point. Usually this is the same
++                partition as the above path and can be left as null.
++              '';
++            };
++
++            efiBootloaderId = mkOption {
++              default = null;
++              example = "NixOS-fsid";
++              type = types.nullOr types.str;
++              description = ''
++                The id of the bootloader to store in efi nvram.
++                The default is to name it NixOS and append the path or efiSysMountPoint.
++                This is only used if <literal>boot.loader.efi.canTouchEfiVariables</literal> is true.
++              '';
++            };
++
++            devices = mkOption {
++              default = [ ];
++              example = [ "/dev/sda" "/dev/sdb" ];
++              type = types.listOf types.str;
++              description = ''
++                The path to the devices which will have the GRUB MBR written.
++                Note these are typically device paths and not paths to partitions.
++              '';
++            };
  
+-        options = {
+-
+-          path = mkOption {
+-            example = "/boot1";
+-            type = types.str;
+-            description = ''
+-              The path to the boot directory where GRUB will be written. Generally
+-              this boot path should double as an EFI path.
+-            '';
+-          };
+-
+-          efiSysMountPoint = mkOption {
+-            default = null;
+-            example = "/boot1/efi";
+-            type = types.nullOr types.str;
+-            description = ''
+-              The path to the efi system mount point. Usually this is the same
+-              partition as the above path and can be left as null.
+-            '';
+-          };
+-
+-          efiBootloaderId = mkOption {
+-            default = null;
+-            example = "NixOS-fsid";
+-            type = types.nullOr types.str;
+-            description = ''
+-              The id of the bootloader to store in efi nvram.
+-              The default is to name it NixOS and append the path or efiSysMountPoint.
+-              This is only used if <literal>boot.loader.efi.canTouchEfiVariables</literal> is true.
+-            '';
+           };
+-
+-          devices = mkOption {
+-            default = [ ];
+-            example = [ "/dev/sda" "/dev/sdb" ];
+-            type = types.listOf types.str;
+-            description = ''
+-              The path to the devices which will have the GRUB MBR written.
+-              Note these are typically device paths and not paths to partitions.
+-            '';
+-          };
+-
+-        };
++        });
+       };
+ 
+       configurationName = mkOption {
