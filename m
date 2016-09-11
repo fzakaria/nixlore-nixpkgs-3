@@ -1,17 +1,22 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: deprecate ip-up.target
-Date: Sun, 11 Sep 2016 06:19:38 +0000
-Message-ID: <18319.c246164443@nixpkgs.nixlore.dev>
-In-Reply-To: <18319@nixpkgs.nixlore.dev>
-References: <18319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] module system: type merging for enum, nullOr and listOf
+Date: Sun, 11 Sep 2016 07:02:52 +0000
+Message-ID: <18380.c246165715@nixpkgs.nixlore.dev>
+In-Reply-To: <18380@nixpkgs.nixlore.dev>
+References: <18380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18319#issuecomment-246164443
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18380#issuecomment-246165715
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@groxxda Found some info on https://nixos.org/nixos/manual/index.html#sec-running-nixos-tests and was able to debug with the execute function.
+@nbp
 
-Should be fixed with https://github.com/NixOS/nixpkgs/commit/c58654e2b78e7d3ae97ba96c80ceb3f96236e463.
+I added a new commit to separate type names and descriptions.
+That should address the problems that `name` ambiguity had.
+
+I also changed the `fixupOptionType` in `lib/module.nix` to make it work with the type name and functor as it was relying on the type name only.
+
+The check removed in the first commit is now restored in its original state (beside the second commit refactor).
