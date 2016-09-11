@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_7: 1.7 -> 1.7.1
-Date: Sun, 11 Sep 2016 18:23:41 +0000
-Message-ID: <18516.c246195334@nixpkgs.nixlore.dev>
-In-Reply-To: <18516@nixpkgs.nixlore.dev>
-References: <18516@nixpkgs.nixlore.dev>
+Subject: Re: libiconv-osx is borken on macOS 10.12 Sierra
+Date: Sun, 11 Sep 2016 18:29:08 +0000
+Message-ID: <18461.c246195669@nixpkgs.nixlore.dev>
+In-Reply-To: <18461@nixpkgs.nixlore.dev>
+References: <18461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18516#issuecomment-246195334
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18461#issuecomment-246195669
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker, thanks for your PR! By analyzing the annotation information on this pull request, we identified @avnik, @globin and @mstone to be potential reviewers
+I'm also going to be messing with related parts of the stdenv and pushing some full rebuilds later today, so if you prefer I can make the change.
