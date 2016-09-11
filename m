@@ -1,19 +1,34 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "derchrisuk" <derchrisuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.gdal broken on x86_64-darwin
-Date: Sun, 11 Sep 2016 08:48:33 +0000
-Message-ID: <18194.c246169322@nixpkgs.nixlore.dev>
-In-Reply-To: <18194@nixpkgs.nixlore.dev>
-References: <18194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hhvm: 3.12.1 -> 3.15.0
+Date: Sun, 11 Sep 2016 08:48:51 +0000
+Message-ID: <18508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18194#issuecomment-246169322
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18508
+X-GitHub-Login: derchrisuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm looking into this. Currently I found that the swig-python extension is not building because the builder uses `clang` compiling a C++ file, when it should actually use `clang++`, so obviously it can't find `<stdexcept>`.
-_Edit:_
-<strike>Looks like [unsetting `CXX`](https://github.com/NixOS/nixpkgs/blob/f97ba3070a1881619cb5e066f7084ed86e193c25/pkgs/development/libraries/gdal/default.nix#L24) is the culprit.</strike>
-_Edit 2:_
-Oddly enough removing the `unset CXX` is still not enough for the builder to pick `clang++`.
+###### Motivation for this change
+
+Package claimed to be updated to 3.14.5, but git rev was still pointing to 3.12.1
+Instead of updating to the correct 3.12.1 rev, I updated package to latest 3.15.0
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18508
+base-commit: 2b0eace6cf021eed7123fb828483a00c95796829
