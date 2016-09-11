@@ -1,203 +1,94 @@
 From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/28] tinc module: optionSet -> submodule
-Date: Sun, 11 Sep 2016 11:26:43 +0000
-Message-ID: <18511.patch.b73ca0df27e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/28] i2pd module: optionSet -> submodule
+Date: Sun, 11 Sep 2016 11:26:44 +0000
+Message-ID: <18511.patch.7e5a24c23a5d@nixpkgs.nixlore.dev>
 In-Reply-To: <18511@nixpkgs.nixlore.dev>
 References: <18511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18511/commits/b73ca0df27e8281b72494f826835804d2a90cdfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18511/commits/7e5a24c23a5dc004620563cc46b3db68bfc97c43
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/tinc.nix | 170 +++++++++++----------
- 1 file changed, 86 insertions(+), 84 deletions(-)
+ nixos/modules/services/networking/i2pd.nix | 55 +++++++++++-----------
+ 1 file changed, 27 insertions(+), 28 deletions(-)
 
-diff --git a/nixos/modules/services/networking/tinc.nix b/nixos/modules/services/networking/tinc.nix
-index 8da0f817ae2a..b751e9dad069 100644
---- a/nixos/modules/services/networking/tinc.nix
-+++ b/nixos/modules/services/networking/tinc.nix
-@@ -18,94 +18,96 @@ in
+diff --git a/nixos/modules/services/networking/i2pd.nix b/nixos/modules/services/networking/i2pd.nix
+index 0cbf57314c4b..926857a0ff4e 100644
+--- a/nixos/modules/services/networking/i2pd.nix
++++ b/nixos/modules/services/networking/i2pd.nix
+@@ -187,44 +187,43 @@ in
  
-       networks = mkOption {
-         default = { };
--        type = types.loaOf types.optionSet;
-+        type = with types; loaOf (submodule {
-+          options = {
-+
-+            extraConfig = mkOption {
-+              default = "";
-+              type = types.lines;
-+              description = ''
-+                Extra lines to add to the tinc service configuration file.
-+              '';
+       outTunnels = mkOption {
+         default = {};
+-        type = with types; loaOf optionSet;
++        type = with types; loaOf (submodule ( 
++          { name, config, ... }: {
++            options = commonTunOpts name;
++            config = {
++              name = mkDefault name;
 +            };
-+
-+            name = mkOption {
-+              default = null;
-+              type = types.nullOr types.str;
-+              description = ''
-+                The name of the node which is used as an identifier when communicating
-+                with the remote nodes in the mesh. If null then the hostname of the system
-+                is used.
-+              '';
-+            };
-+
-+            ed25519PrivateKeyFile = mkOption {
-+              default = null;
-+              type = types.nullOr types.path;
-+              description = ''
-+                Path of the private ed25519 keyfile.
-+              '';
-+            };
-+
-+            debugLevel = mkOption {
-+              default = 0;
-+              type = types.addCheck types.int (l: l >= 0 && l <= 5);
-+              description = ''
-+                The amount of debugging information to add to the log. 0 means little
-+                logging while 5 is the most logging. <command>man tincd</command> for
-+                more details.
-+              '';
-+            };
-+
-+            hosts = mkOption {
-+              default = { };
-+              type = types.loaOf types.lines;
-+              description = ''
-+                The name of the host in the network as well as the configuration for that host.
-+                This name should only contain alphanumerics and underscores.
-+              '';
-+            };
-+
-+            interfaceType = mkOption {
-+              default = "tun";
-+              type = types.addCheck types.str (n: n == "tun" || n == "tap");
-+              description = ''
-+                The type of virtual interface used for the network connection
-+              '';
-+            };
-+
-+            listenAddress = mkOption {
-+              default = null;
-+              type = types.nullOr types.str;
-+              description = ''
-+                The ip adress to bind to.
-+              '';
-+            };
-+
-+            package = mkOption {
-+              type = types.package;
-+              default = pkgs.tinc_pre;
-+              defaultText = "pkgs.tinc_pre";
-+              description = ''
-+                The package to use for the tinc daemon's binary.
-+              '';
-+            };
-+
-+            chroot = mkOption {
-+              default = true;
-+              type = types.bool;
-+              description = ''
-+                Change process root directory to the directory where the config file is located (/etc/tinc/netname/), for added security.
-+                The chroot is performed after all the initialization is done, after writing pid files and opening network sockets.
-+
-+                Note that tinc can't run scripts anymore (such as tinc-down or host-up), unless it is setup to be runnable inside chroot environment.
-+              '';
-+            };
-+          };
-+        });
-+
++          }
++        ));
          description = ''
-           Defines the tinc networks which will be started.
-           Each network invokes a different daemon.
+           Connect to someone as a client and establish a local accept endpoint
          '';
--        options = {
+-        options = [ ({ name, config, ... }: {
+-          options = commonTunOpts name;
+-          config = {
+-            name = mkDefault name;
+-          };
+-        }) ];
+       };
+ 
+       inTunnels = mkOption {
+         default = {};
+-        type = with types; loaOf optionSet;
++        type = with types; loaOf (submodule (
++          { name, config, ... }: {
++            options = {
++              inPort = mkOption {
++                type = types.int;
++                default = 0;
++                description = "Service port. Default to the tunnel's listen port.";
++              };
++              accessList = mkOption {
++                type = with types; listOf str;
++                default = [];
++                description = "I2P nodes that are allowed to connect to this service.";
++              };
++            } // commonTunOpts name;
++            config = {
++              name = mkDefault name;
++            };
++          }
++        ));
+         description = ''
+           Serve something on I2P network at port and delegate requests to address inPort.
+         '';
+-        options = [ ({ name, config, ... }: {
 -
--          extraConfig = mkOption {
--            default = "";
--            type = types.lines;
--            description = ''
--              Extra lines to add to the tinc service configuration file.
--            '';
+-          options = {
+-            inPort = mkOption {
+-              type = types.int;
+-              default = 0;
+-              description = "Service port. Default to the tunnel's listen port.";
+-            };
+-            accessList = mkOption {
+-              type = with types; listOf str;
+-              default = [];
+-              description = "I2P nodes that are allowed to connect to this service.";
+-            };
+-          } // commonTunOpts name;
+-
+-          config = {
+-            name = mkDefault name;
 -          };
 -
--          name = mkOption {
--            default = null;
--            type = types.nullOr types.str;
--            description = ''
--              The name of the node which is used as an identifier when communicating
--              with the remote nodes in the mesh. If null then the hostname of the system
--              is used.
--            '';
--          };
--
--          ed25519PrivateKeyFile = mkOption {
--            default = null;
--            type = types.nullOr types.path;
--            description = ''
--              Path of the private ed25519 keyfile.
--            '';
--          };
--
--          debugLevel = mkOption {
--            default = 0;
--            type = types.addCheck types.int (l: l >= 0 && l <= 5);
--            description = ''
--              The amount of debugging information to add to the log. 0 means little
--              logging while 5 is the most logging. <command>man tincd</command> for
--              more details.
--            '';
--          };
--
--          hosts = mkOption {
--            default = { };
--            type = types.loaOf types.lines;
--            description = ''
--              The name of the host in the network as well as the configuration for that host.
--              This name should only contain alphanumerics and underscores.
--            '';
--          };
--
--          interfaceType = mkOption {
--            default = "tun";
--            type = types.addCheck types.str (n: n == "tun" || n == "tap");
--            description = ''
--              The type of virtual interface used for the network connection
--            '';
--          };
--
--          listenAddress = mkOption {
--            default = null;
--            type = types.nullOr types.str;
--            description = ''
--              The ip adress to bind to.
--            '';
--          };
--
--          package = mkOption {
--            type = types.package;
--            default = pkgs.tinc_pre;
--            defaultText = "pkgs.tinc_pre";
--            description = ''
--              The package to use for the tinc daemon's binary.
--            '';
--          };
--
--          chroot = mkOption {
--            default = true;
--            type = types.bool;
--            description = ''
--              Change process root directory to the directory where the config file is located (/etc/tinc/netname/), for added security.
--              The chroot is performed after all the initialization is done, after writing pid files and opening network sockets.
--
--              Note that tinc can't run scripts anymore (such as tinc-down or host-up), unless it is setup to be runnable inside chroot environment.
--            '';
--          };
--        };
+-        }) ];
        };
      };
- 
+   };
