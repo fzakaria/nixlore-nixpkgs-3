@@ -1,139 +1,31 @@
 From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/28] systemd module: optionSet -> submodule
-Date: Sun, 11 Sep 2016 11:26:53 +0000
-Message-ID: <18511.patch.79f72966e66b@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/28] optionSet type: enable deprecation message
+Date: Sun, 11 Sep 2016 11:26:54 +0000
+Message-ID: <18511.patch.f9239053465d@nixpkgs.nixlore.dev>
 In-Reply-To: <18511@nixpkgs.nixlore.dev>
 References: <18511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18511/commits/79f72966e66b4fd9b823901eafeffa35895bad6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18511/commits/f9239053465d06a823268c962505d3327049f12a
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/systemd.nix | 42 ++++++++++-----------------
- 1 file changed, 16 insertions(+), 26 deletions(-)
+ lib/types.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 397e9a4987b7..6c2f5fd04375 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -389,13 +389,13 @@ in
-     systemd.units = mkOption {
-       description = "Definition of systemd units.";
-       default = {};
--      type = types.attrsOf types.optionSet;
--      options = { name, config, ... }:
-+      type = with types; attrsOf (submodule (
-+        { name, config, ... }:
-         { options = concreteUnitOptions;
-           config = {
-             unit = mkDefault (makeUnit name config);
-           };
--        };
-+        }));
+diff --git a/lib/types.nix b/lib/types.nix
+index 83f624e6b448..991fa0e5c291 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -261,7 +261,7 @@ rec {
+     # declarations from the ‘options’ attribute of containing option
+     # declaration.
+     optionSet = mkOptionType {
+-      name = /* builtins.trace "types.optionSet is deprecated; use types.submodule instead" */ "option set";
++      name = builtins.trace "types.optionSet is deprecated; use types.submodule instead" "option set";
      };
  
-     systemd.packages = mkOption {
-@@ -406,43 +406,37 @@ in
- 
-     systemd.targets = mkOption {
-       default = {};
--      type = types.attrsOf types.optionSet;
--      options = [ targetOptions unitConfig ];
-+      type = with types; attrsOf (submodule [ { options = targetOptions; } unitConfig] );
-       description = "Definition of systemd target units.";
-     };
- 
-     systemd.services = mkOption {
-       default = {};
--      type = types.attrsOf types.optionSet;
--      options = [ serviceOptions unitConfig serviceConfig ];
-+      type = with types; attrsOf (submodule [ { options = serviceOptions; } unitConfig serviceConfig ]);
-       description = "Definition of systemd service units.";
-     };
- 
-     systemd.sockets = mkOption {
-       default = {};
--      type = types.attrsOf types.optionSet;
--      options = [ socketOptions unitConfig ];
-+      type = with types; attrsOf (submodule [ { options = socketOptions; } unitConfig ]);
-       description = "Definition of systemd socket units.";
-     };
- 
-     systemd.timers = mkOption {
-       default = {};
--      type = types.attrsOf types.optionSet;
--      options = [ timerOptions unitConfig ];
-+      type = with types; attrsOf (submodule [ { options = timerOptions; } unitConfig ]);
-       description = "Definition of systemd timer units.";
-     };
- 
-     systemd.paths = mkOption {
-       default = {};
--      type = types.attrsOf types.optionSet;
--      options = [ pathOptions unitConfig ];
-+      type = with types; attrsOf (submodule [ { options = pathOptions; } unitConfig ]);
-       description = "Definition of systemd path units.";
-     };
- 
-     systemd.mounts = mkOption {
-       default = [];
--      type = types.listOf types.optionSet;
--      options = [ mountOptions unitConfig mountConfig ];
-+      type = with types; listOf (submodule [ { options = mountOptions; } unitConfig mountConfig ]);
-       description = ''
-         Definition of systemd mount units.
-         This is a list instead of an attrSet, because systemd mandates the names to be derived from
-@@ -452,8 +446,7 @@ in
- 
-     systemd.automounts = mkOption {
-       default = [];
--      type = types.listOf types.optionSet;
--      options = [ automountOptions unitConfig automountConfig ];
-+      type = with types; listOf (submodule [ { options = automountOptions; } unitConfig automountConfig ]);
-       description = ''
-         Definition of systemd automount units.
-         This is a list instead of an attrSet, because systemd mandates the names to be derived from
-@@ -590,33 +583,30 @@ in
-     systemd.user.units = mkOption {
-       description = "Definition of systemd per-user units.";
-       default = {};
--      type = types.attrsOf types.optionSet;
--      options = { name, config, ... }:
-+      type = with types; attrsOf (submodule (
-+        { name, config, ... }:
-         { options = concreteUnitOptions;
-           config = {
-             unit = mkDefault (makeUnit name config);
-           };
--        };
-+        }));
-     };
- 
-     systemd.user.services = mkOption {
-       default = {};
--      type = types.attrsOf types.optionSet;
--      options = [ serviceOptions unitConfig serviceConfig ];
-+      type = with types; attrsOf (submodule [ { options = serviceOptions; } unitConfig serviceConfig ] );
-       description = "Definition of systemd per-user service units.";
-     };
- 
-     systemd.user.timers = mkOption {
-       default = {};
--      type = types.attrsOf types.optionSet;
--      options = [ timerOptions unitConfig ];
-+      type = with types; attrsOf (submodule [ { options = timerOptions; } unitConfig ] );
-       description = "Definition of systemd per-user timer units.";
-     };
- 
-     systemd.user.sockets = mkOption {
-       default = {};
--      type = types.attrsOf types.optionSet;
--      options = [ socketOptions unitConfig ];
-+      type = with types; attrsOf (submodule [ { options = socketOptions; } unitConfig ] );
-       description = "Definition of systemd per-user socket units.";
-     };
- 
+     # Augment the given type with an additional type check function.
