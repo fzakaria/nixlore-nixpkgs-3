@@ -1,77 +1,74 @@
 From: "cmfwyp" <cmfwyp@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] dosis: init at 1.007
-Date: Sun, 11 Sep 2016 01:39:38 +0000
-Message-ID: <18504.patch.1ce46c0b5105@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] encode-sans: init at 1.002
+Date: Sun, 11 Sep 2016 01:39:39 +0000
+Message-ID: <18504.patch.19b1e8f078ed@nixpkgs.nixlore.dev>
 In-Reply-To: <18504@nixpkgs.nixlore.dev>
 References: <18504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18504/commits/1ce46c0b5105fcd4655f8b1f02c62ef524e4b4f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18504/commits/19b1e8f078edf2393f27d5b1ba1fde8618765533
 X-GitHub-Login: cmfwyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/dosis/default.nix | 38 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/data/fonts/dosis/default.nix
+ pkgs/data/fonts/encode-sans/default.nix | 35 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/data/fonts/encode-sans/default.nix
 
-diff --git a/pkgs/data/fonts/dosis/default.nix b/pkgs/data/fonts/dosis/default.nix
+diff --git a/pkgs/data/fonts/encode-sans/default.nix b/pkgs/data/fonts/encode-sans/default.nix
 new file mode 100644
-index 000000000000..28b9ee2f1e71
+index 000000000000..e0f79b2722ce
 --- /dev/null
-+++ b/pkgs/data/fonts/dosis/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/data/fonts/encode-sans/default.nix
+@@ -0,0 +1,35 @@
 +{ stdenv, fetchFromGitHub }:
 +
 +stdenv.mkDerivation rec {
-+  name = "dosis-1.007";
++  name = "encode-sans-1.002";
 +
 +  src = fetchFromGitHub {
 +    owner = "impallari";
-+    repo = "Dosis";
-+    rev = "12df1e13e58768f20e0d48ff15651b703f9dd9dc";
-+    sha256 = "0glniyg07z5gx5gsa1ymarg2gsncjyf94wi6j9bf68v5s2w3v7md";
++    repo = "Encode-Sans";
++    rev = "11162b46892d20f55bd42a00b48cbf06b5871f75";
++    sha256 = "1v5k79qlsl6nggilmjw56axwwr2b3838x6vqch4lh0dck5ri9w2c";
 +  };
 +
 +  installPhase = ''
-+    mkdir -p $out/share/fonts/opentype
++    mkdir -p $out/share/fonts/truetype
 +    mkdir -p $out/share/doc/${name}
-+    cp -v "fonts/OTF v1.007 Fontlab/"*.otf $out/share/fonts/opentype/
++    cp -v *.ttf $out/share/fonts/truetype/
 +    cp -v README.md FONTLOG.txt $out/share/doc/${name}
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "A very simple, rounded, sans serif family";
++    description = "A versatile sans serif font family";
 +    longDescription = ''
-+      Dosis is a very simple, rounded, sans serif family.
++      The Encode Sans family is a versatile workhorse. Featuring a huge range of
++      weights and widths, it's ready for all kind of typographic challenges. It
++      also includes Tabular and Old Style figures, as well as full set of Small
++      Caps and other Open Type features.
 +
-+      The lighter weights are minimalist. The bolder weights have more
-+      personality. The medium weight is nice and balanced. The overall result is
-+      a family that's clean and modern, and can express a wide range of
-+      voices & feelings.
-+
-+      It comes in 7 incremental weights: ExtraLight, Light, Book, Medium,
-+      Semibold, Bold & ExtraBold
++      Designed by Pablo Impallari and Andres Torresi.
 +    '';
-+    homepage = http://www.impallari.com/dosis;
++    homepage = http://www.impallari.com/projects/overview/encode;
 +    license = licenses.ofl;
 +    maintainers = with maintainers; [ cmfwyp ];
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 05db14f0f01e..e6fed72f4096 100644
+index e6fed72f4096..a28f3a5a7099 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12003,6 +12003,8 @@ in
+@@ -12018,6 +12018,8 @@ in
+     inherit (pythonPackages) scfbuild;
+   };
  
-   cabin = callPackage ../data/fonts/cabin { };
- 
-+  dosis = callPackage ../data/fonts/dosis { };
++  encode-sans = callPackage ../data/fonts/encode-sans { };
 +
-   dosemu_fonts = callPackage ../data/fonts/dosemu-fonts { };
+   fantasque-sans-mono = callPackage ../data/fonts/fantasque-sans-mono {};
  
-   eb-garamond = callPackage ../data/fonts/eb-garamond { };
+   fira = callPackage ../data/fonts/fira { };
