@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenSSL version problem with multiple packages
-Date: Sun, 11 Sep 2016 15:51:06 +0000
-Message-ID: <14306.c246187327@nixpkgs.nixlore.dev>
-In-Reply-To: <14306@nixpkgs.nixlore.dev>
-References: <14306@nixpkgs.nixlore.dev>
+Subject: Re: Make NixOS module to update apropos database
+Date: Sun, 11 Sep 2016 23:39:24 +0000
+Message-ID: <14472.c246212573@nixpkgs.nixlore.dev>
+In-Reply-To: <14472@nixpkgs.nixlore.dev>
+References: <14472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14306#issuecomment-246187327
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14472#issuecomment-246212573
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this lies in `SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt`. IIRC older nixpkgs versions required the variable and NixOS defined it, but newer versions default to that path automatically and NixOS no longer defines the variable.
+@domenkozar I fixed up the search paths in https://github.com/NixOS/nixpkgs/issues/18521 so the system and user database build correctly now. Note the instructions for the user db especially.
+
+Also, Ideally, I think _mandb_ and _mandb -u_ should be executed following package installations (_nixos-rebuild_ and _nix-env_).
