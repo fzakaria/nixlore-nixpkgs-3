@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.linux.override { extraConfig = ... } stopped working?
-Date: Sun, 11 Sep 2016 17:39:17 +0000
-Message-ID: <17989.c246192912@nixpkgs.nixlore.dev>
-In-Reply-To: <17989@nixpkgs.nixlore.dev>
-References: <17989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: add support for x86_64-darwin
+Date: Sun, 11 Sep 2016 22:36:07 +0000
+Message-ID: <17861.c246209416@nixpkgs.nixlore.dev>
+In-Reply-To: <17861@nixpkgs.nixlore.dev>
+References: <17861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17989#issuecomment-246192912
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17861#issuecomment-246209416
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this should be another instance of https://github.com/NixOS/nixpkgs/issues/18316
+The problem was that I was using `stdenv.lib.optional` instead of `stdenv.lib.optionals`, which somehow worked against master at the time. I've applied the fix and rebased.
