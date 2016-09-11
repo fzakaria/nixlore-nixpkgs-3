@@ -1,16 +1,30 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "cmfwyp" <cmfwyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: deprecate ip-up.target
-Date: Sat, 10 Sep 2016 23:45:17 +0000
-Message-ID: <18319.c246152516@nixpkgs.nixlore.dev>
-In-Reply-To: <18319@nixpkgs.nixlore.dev>
-References: <18319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Add seven font families from Impallari Type
+Date: Sun, 11 Sep 2016 01:39:36 +0000
+Message-ID: <18504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18319#issuecomment-246152516
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18504
+X-GitHub-Login: cmfwyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @fpletz. Feel free to revert until I find time to look into this.
-By the way, is there a sane way to attach to a test vm to debug the failure?
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18504
+base-commit: fef56e8b258b7b0346df4220ae4659254e0797af
