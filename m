@@ -1,259 +1,141 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] virtualbox: Split kernel modules into own package
-Date: Mon, 12 Sep 2016 15:26:05 +0000
-Message-ID: <18540.patch.8bd89c922d52@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] virtualbox: Explicitly state Qt 5 dependencies
+Date: Mon, 12 Sep 2016 15:26:06 +0000
+Message-ID: <18540.patch.d2af4c67228a@nixpkgs.nixlore.dev>
 In-Reply-To: <18540@nixpkgs.nixlore.dev>
 References: <18540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18540/commits/8bd89c922d527a60d5511a1d8c9d080321478da6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18540/commits/d2af4c67228a28b3df3016ca216f48f6d139a62e
 X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Putting the kernel modules into the same output path as the main
-VirtualBox derivation causes all of VirtualBox to be rebuilt on every
-single kernel update.
+In 294281596833b8d83ba90c03b792d31b868f46d7, the dependencies for Qt 5
+were passed using buildEnv with all the development binaries, headers
+and libs. Unfortunately, the build output references that environment
+which also increases the size of the runtime closure.
 
-The build process of VirtualBox already outputs the kernel module source
-along with the generated files for the configuration of the main
-VirtualBox package. We put this into a different output called "modsrc"
-which we re-use from linuxPackages.virtualbox, which is now only
-containing the resulting kernel modules without the main user space
-implementation.
+The upstream makefile assumes a common Qt 5 library path, but that's not
+the case within Nix, because we have separate paths for the Qt 5
+modules.
 
-This not only has the advantage of decluttering the Nix expression for
-the user space portions but also gets rid of the need to nuke references
-and the need to patch out "depmod -a".
+We now patch the makefile to recognize PATH_QT5_X11_EXTRAS_{LIB,INC} so
+that we can pass in the relevant paths from Qt5X11Extras.
+
+In summary, the closure size goes down to 525559600 bytes (501 MB)
+instead of 863035544 bytes (823 MB) with vbox-qt5-env.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- .../virtualisation/virtualbox-host.nix        |  9 ++++-
- .../virtualization/virtualbox/default.nix     | 40 ++++---------------
- pkgs/os-specific/linux/virtualbox/default.nix | 23 +++++++++++
- pkgs/top-level/all-packages.nix               | 36 ++++++++++-------
- 4 files changed, 59 insertions(+), 49 deletions(-)
- create mode 100644 pkgs/os-specific/linux/virtualbox/default.nix
+ .../virtualization/virtualbox/default.nix     | 21 +++++++------
+ .../virtualbox/qtx11extras.patch              | 31 +++++++++++++++++++
+ 2 files changed, 42 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/applications/virtualization/virtualbox/qtx11extras.patch
 
-diff --git a/nixos/modules/virtualisation/virtualbox-host.nix b/nixos/modules/virtualisation/virtualbox-host.nix
-index ce4abecd6762..7214543871d6 100644
---- a/nixos/modules/virtualisation/virtualbox-host.nix
-+++ b/nixos/modules/virtualisation/virtualbox-host.nix
-@@ -4,10 +4,15 @@ with lib;
- 
- let
-   cfg = config.virtualisation.virtualbox.host;
--  virtualbox = config.boot.kernelPackages.virtualbox.override {
-+
-+  virtualbox = pkgs.virtualbox.override {
-     inherit (cfg) enableHardening headless;
-   };
- 
-+  kernelModules = config.boot.kernelPackages.virtualbox.override {
-+    inherit virtualbox;
-+  };
-+
- in
- 
- {
-@@ -60,7 +65,7 @@ in
- 
-   config = mkIf cfg.enable (mkMerge [{
-     boot.kernelModules = [ "vboxdrv" "vboxnetadp" "vboxnetflt" ];
--    boot.extraModulePackages = [ virtualbox ];
-+    boot.extraModulePackages = [ kernelModules ];
-     environment.systemPackages = [ virtualbox ];
- 
-     security.setuidOwners = let
 diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-index 3a75479b2cfd..f0f56cd17355 100644
+index f0f56cd17355..baf18c3f66f4 100644
 --- a/pkgs/applications/virtualization/virtualbox/default.nix
 +++ b/pkgs/applications/virtualization/virtualbox/default.nix
-@@ -1,8 +1,8 @@
- { stdenv, buildEnv, fetchurl, lib, iasl, dev86, pam, libxslt, libxml2, libX11, xproto, libXext
--, libXcursor, libXmu, qt5, libIDL, SDL, libcap, zlib, libpng, glib, kernel, lvm2
-+, libXcursor, libXmu, qt5, libIDL, SDL, libcap, zlib, libpng, glib, lvm2
+@@ -1,4 +1,4 @@
+-{ stdenv, buildEnv, fetchurl, lib, iasl, dev86, pam, libxslt, libxml2, libX11, xproto, libXext
++{ stdenv, fetchurl, lib, iasl, dev86, pam, libxslt, libxml2, libX11, xproto, libXext
+ , libXcursor, libXmu, qt5, libIDL, SDL, libcap, zlib, libpng, glib, lvm2
  , libXrandr, libXinerama
  , which, alsaLib, curl, libvpx, gawk, nettools, dbus
--, xorriso, makeself, perl, pkgconfig, nukeReferences
-+, xorriso, makeself, perl, pkgconfig
- , javaBindings ? false, jdk ? null
- , pythonBindings ? false, python ? null
- , enableExtensionPack ? false, requireFile ? null, patchelf ? null, fakeroot ? null
-@@ -18,24 +18,6 @@ let
+@@ -35,11 +35,6 @@ let
+     '';
+   };
  
-   inherit (importJSON ./upstream-info.json) version extpackRev extpack main;
- 
--  forEachModule = action: ''
--    for mod in \
--      out/linux.*/${buildType}/bin/src/vboxdrv \
--      out/linux.*/${buildType}/bin/src/vboxpci \
--      out/linux.*/${buildType}/bin/src/vboxnetadp \
--      out/linux.*/${buildType}/bin/src/vboxnetflt
--    do
--      if [ "x$(basename "$mod")" != xvboxdrv -a ! -e "$mod/Module.symvers" ]
--      then
--        cp -v out/linux.*/${buildType}/bin/src/vboxdrv/Module.symvers \
--          "$mod/Module.symvers"
--      fi
--      INSTALL_MOD_PATH="$out" INSTALL_MOD_DIR=misc \
--      make -j $NIX_BUILD_CORES -C "$MODULES_BUILD_DIR" DEPMOD=/do_not_use_depmod \
--        "M=\$(PWD)/$mod" BUILD_TYPE="${buildType}" ${action}
--    done
--  '';
+-  vbox-qt5-env = buildEnv {
+-    name = "vbox-qt5-env-${version}";
+-    paths = [ qt5.qtbase.dev qt5.qtbase.out qt5.qtx11extras.dev qt5.qtx11extras.out qt5.qttools.dev ];
+-  };
 -
-   # See https://github.com/NixOS/nixpkgs/issues/672 for details
-   extensionPack = requireFile rec {
-     name = "Oracle_VM_VirtualBox_Extension_Pack-${version}-${extpackRev}.vbox-extpack";
-@@ -59,17 +41,19 @@ let
-   };
- 
  in stdenv.mkDerivation {
--  name = "virtualbox-${version}-${kernel.version}";
-+  name = "virtualbox-${version}";
+   name = "virtualbox-${version}";
  
-   src = fetchurl {
-     url = "http://download.virtualbox.org/virtualbox/${version}/VirtualBox-${version}.tar.bz2";
-     sha256 = main;
-   };
- 
-+  outputs = [ "out" "modsrc" ];
-+
-   buildInputs =
-     [ iasl dev86 libxslt libxml2 xproto libX11 libXext libXcursor libIDL
-       libcap glib lvm2 python alsaLib curl libvpx pam xorriso makeself perl
--      pkgconfig which libXmu nukeReferences libpng ]
-+      pkgconfig which libXmu libpng ]
-     ++ optional javaBindings jdk
+@@ -58,7 +53,7 @@ in stdenv.mkDerivation {
      ++ optional pythonBindings python
      ++ optional pulseSupport libpulseaudio
-@@ -80,14 +64,11 @@ in stdenv.mkDerivation {
+     ++ optionals (headless) [ libXrandr ]
+-    ++ optionals (!headless) [ vbox-qt5-env libXinerama SDL ];
++    ++ optionals (!headless) [ qt5.qtbase qt5.qtx11extras libXinerama SDL ];
  
-   prePatch = ''
+   hardeningDisable = [ "fortify" "pic" "stackprotector" ];
+ 
+@@ -66,7 +61,9 @@ in stdenv.mkDerivation {
      set -x
--    MODULES_BUILD_DIR=`echo ${kernel.dev}/lib/modules/*/build`
--    sed -e 's@/lib/modules/`uname -r`/build@'$MODULES_BUILD_DIR@ \
--        -e 's@MKISOFS --version@MKISOFS -version@' \
-+    sed -e 's@MKISOFS --version@MKISOFS -version@' \
+     sed -e 's@MKISOFS --version@MKISOFS -version@' \
          -e 's@PYTHONDIR=.*@PYTHONDIR=${if pythonBindings then python else ""}@' \
-         -i configure
+-        -i configure
++        ${optionalString (!headless) ''
++        -e 's@TOOLQT5BIN=.*@TOOLQT5BIN="${getDev qt5.qtbase}/bin"@' \
++        ''} -i configure
      ls kBuild/bin/linux.x86/k* tools/linux.x86/bin/* | xargs -n 1 patchelf --set-interpreter ${stdenv.glibc.out}/lib/ld-linux.so.2
      ls kBuild/bin/linux.amd64/k* tools/linux.amd64/bin/* | xargs -n 1 patchelf --set-interpreter ${stdenv.glibc.out}/lib/ld-linux-x86-64.so.2
--    find . -type f -iname '*makefile*' -exec sed -i -e 's/depmod -a/:/g' {} +
      sed -i -e '
-       s@"libdbus-1\.so\.3"@"${dbus.lib}/lib/libdbus-1.so.3"@g
-       s@"libasound\.so\.2"@"${alsaLib.out}/lib/libasound.so.2"@g
-@@ -152,7 +133,6 @@ in stdenv.mkDerivation {
-   buildPhase = ''
-     source env.sh
-     kmk -j $NIX_BUILD_CORES BUILD_TYPE="${buildType}"
--    ${forEachModule "modules"}
+@@ -83,7 +80,7 @@ in stdenv.mkDerivation {
    '';
  
-   installPhase = ''
-@@ -164,9 +144,6 @@ in stdenv.mkDerivation {
-     find out/linux.*/${buildType}/bin -mindepth 1 -maxdepth 1 \
-       -name src -o -exec cp -avt "$libexec" {} +
+   patches = optional enableHardening ./hardened.patch
+-    ++ [ ./libressl.patch ];
++    ++ [ ./libressl.patch ./qtx11extras.patch ];
  
--    # Install kernel modules
--    ${forEachModule "modules_install"}
--
-     # Create wrapper script
-     mkdir -p $out/bin
-     for file in VirtualBox VBoxManage VBoxSDL VBoxBalloonCtrl VBoxBFE VBoxHeadless; do
-@@ -198,8 +175,7 @@ in stdenv.mkDerivation {
-       done
+   postPatch = ''
+     sed -i -e 's|/sbin/ifconfig|${nettools}/bin/ifconfig|' \
+@@ -111,11 +108,15 @@ in stdenv.mkDerivation {
+     ${optionalString javaBindings ''
+     VBOX_JAVA_HOME                 := ${jdk}
      ''}
++    ${optionalString (!headless) ''
++    PATH_QT5_X11_EXTRAS_LIB        := ${getLib qt5.qtx11extras}/lib
++    PATH_QT5_X11_EXTRAS_INC        := ${getDev qt5.qtx11extras}/include
++    TOOL_QT5_LRC                   := ${getDev qt5.qttools}/bin/lrelease
++    ''}
+     LOCAL_CONFIG
  
--    # Get rid of a reference to linux.dev.
--    nuke-refs $out/lib/modules/*/misc/*.ko
-+    cp -rv out/linux.*/${buildType}/bin/src "$modsrc"
-   '';
- 
-   passthru = { inherit version; /* for guest additions */ };
-diff --git a/pkgs/os-specific/linux/virtualbox/default.nix b/pkgs/os-specific/linux/virtualbox/default.nix
+     ./configure \
+       ${optionalString headless "--build-headless"} \
+-      ${optionalString (!headless) "--with-qt-dir=${vbox-qt5-env}"} \
+       ${optionalString (!javaBindings) "--disable-java"} \
+       ${optionalString (!pythonBindings) "--disable-python"} \
+       ${optionalString (!pulseSupport) "--disable-pulse"} \
+diff --git a/pkgs/applications/virtualization/virtualbox/qtx11extras.patch b/pkgs/applications/virtualization/virtualbox/qtx11extras.patch
 new file mode 100644
-index 000000000000..593c4400b7f4
+index 000000000000..f5decc211c75
 --- /dev/null
-+++ b/pkgs/os-specific/linux/virtualbox/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, virtualbox, kernel, strace }:
-+
-+stdenv.mkDerivation {
-+  name = "virtualbox-modules-${virtualbox.version}-${kernel.version}";
-+  src = virtualbox.modsrc;
-+  hardeningDisable = [
-+    "fortify" "pic" "stackprotector"
-+  ];
-+
-+  makeFlags = [
-+    "-C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "INSTALL_MOD_PATH=$(out)"
-+  ];
-+  preBuild = "makeFlagsArray+=(\"M=$(pwd)\")";
-+  buildFlags = [ "modules" ];
-+  installTargets = [ "modules_install" ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = virtualbox.meta // {
-+    description = virtualbox.meta.description + " (kernel modules)";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 146e260f4237..ff8f3dfca6c7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11399,23 +11399,13 @@ in
- 
-     vhba = callPackage ../misc/emulators/cdemu/vhba.nix { };
- 
--    virtualbox = callPackage ../applications/virtualization/virtualbox {
--      stdenv = stdenv_32bit;
--      inherit (gnome) libIDL;
--      enableExtensionPack = config.virtualbox.enableExtensionPack or false;
--      pulseSupport = config.pulseaudio or false;
-+    virtualbox = callPackage ../os-specific/linux/virtualbox {
-+      virtualbox = pkgs.virtualboxHardened;
-     };
- 
--    virtualboxHardened = lowPrio (virtualbox.override {
--      enableHardening = true;
--    });
--
--    virtualboxHeadless = lowPrio (virtualbox.override {
--      enableHardening = true;
--      headless = true;
--    });
--
--    virtualboxGuestAdditions = callPackage ../applications/virtualization/virtualbox/guest-additions { };
-+    virtualboxGuestAdditions = callPackage ../applications/virtualization/virtualbox/guest-additions {
-+      virtualbox = pkgs.virtualboxHardened;
-+    };
- 
-     wireguard = callPackage ../os-specific/linux/wireguard { };
- 
-@@ -15224,6 +15214,22 @@ in
- 
-   virtinst = callPackage ../applications/virtualization/virtinst {};
- 
-+  virtualbox = callPackage ../applications/virtualization/virtualbox {
-+    stdenv = stdenv_32bit;
-+    inherit (gnome) libIDL;
-+    enableExtensionPack = config.virtualbox.enableExtensionPack or false;
-+    pulseSupport = config.pulseaudio or false;
-+  };
-+
-+  virtualboxHardened = lowPrio (virtualbox.override {
-+    enableHardening = true;
-+  });
-+
-+  virtualboxHeadless = lowPrio (virtualbox.override {
-+    enableHardening = true;
-+    headless = true;
-+  });
-+
-   virtualglLib = callPackage ../tools/X11/virtualgl/lib.nix {
-     fltk = fltk13;
-   };
++++ b/pkgs/applications/virtualization/virtualbox/qtx11extras.patch
+@@ -0,0 +1,31 @@
++diff --git a/kBuild/units/qt5.kmk b/kBuild/units/qt5.kmk
++index 71b96a3..73391f0 100644
++--- a/kBuild/units/qt5.kmk
+++++ b/kBuild/units/qt5.kmk
++@@ -994,9 +994,10 @@ else
++    $(eval $(target)_LIBS   += $(PATH_SDK_QT5_LIB)/$(qt_prefix)qtmain$(qt_infix)$(SUFF_LIB) )
++   endif
++  else
++-  $(eval $(target)_LIBS    += $(foreach module,$(qt_modules), $(PATH_SDK_QT5_LIB)/lib$(qt_prefix)Qt5$(module)$(qt_infix)$(SUFF_DLL)) )
+++  $(eval $(target)_LIBS    += $(foreach module,$(qt_modules), $(PATH_SDK_QT5_LIB)/lib$(qt_prefix)Qt5$(module)$(qt_infix)$(SUFF_DLL)) \
+++                              $(PATH_QT5_X11_EXTRAS_LIB)/lib$(qt_prefix)Qt5X11Extras$(qt_infix)$(SUFF_DLL))
++  endif
++- $(eval $(target)_INCS     += $(addprefix $(PATH_SDK_QT5_INC)/Qt,$(qt_modules)) $(PATH_SDK_QT5_INC) )
+++ $(eval $(target)_INCS     += $(addprefix $(PATH_SDK_QT5_INC)/Qt,$(qt_modules)) $(PATH_SDK_QT5_INC) $(PATH_QT5_X11_EXTRAS_INC)/QtX11Extras )
++ endif
++ $(eval $(target)_DEFS      += $(foreach module,$(toupper $(qt_modules)), QT_$(module)_LIB) )
++ 
++diff --git a/src/VBox/Frontends/VirtualBox/Makefile.kmk b/src/VBox/Frontends/VirtualBox/Makefile.kmk
++index 38db6b0..7dd446b 100644
++--- a/src/VBox/Frontends/VirtualBox/Makefile.kmk
+++++ b/src/VBox/Frontends/VirtualBox/Makefile.kmk
++@@ -912,9 +912,6 @@ VirtualBox_QT_MODULES = Core Gui
++ ifdef VBOX_WITH_QTGUI_V5
++  # Qt5 requires additional modules:
++  VirtualBox_QT_MODULES += Widgets PrintSupport
++- VirtualBox_QT_MODULES.linux   += X11Extras
++- VirtualBox_QT_MODULES.solaris += X11Extras
++- VirtualBox_QT_MODULES.freebsd += X11Extras
++  VirtualBox_QT_MODULES.darwin  += MacExtras
++  VirtualBox_QT_MODULES.win     += WinExtras
++ endif # VBOX_WITH_QTGUI_V5
