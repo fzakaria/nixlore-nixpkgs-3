@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtualbox: 5.0.20 -> 5.1.2 (and guest additions)
-Date: Mon, 12 Sep 2016 13:04:43 +0000
-Message-ID: <17502.c246340549@nixpkgs.nixlore.dev>
+Date: Mon, 12 Sep 2016 14:10:10 +0000
+Message-ID: <17502.c246358993@nixpkgs.nixlore.dev>
 In-Reply-To: <17502@nixpkgs.nixlore.dev>
 References: <17502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17502#issuecomment-246340549
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17502#issuecomment-246358993
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tried building against qt5 which is supported as of 5.1, but have also hit a roadblock.
+Okay, giving this a shot while refactoring it...
