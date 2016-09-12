@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "swarren83" <swarren83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntl: init at 9.11.0
-Date: Mon, 12 Sep 2016 17:26:30 +0000
-Message-ID: <18507.merged.1473701190@nixpkgs.nixlore.dev>
-In-Reply-To: <18507@nixpkgs.nixlore.dev>
-References: <18507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gocd-server: add startupOptions, empty extraOptions
+Date: Mon, 12 Sep 2016 17:29:12 +0000
+Message-ID: <18500.c246425398@nixpkgs.nixlore.dev>
+In-Reply-To: <18500@nixpkgs.nixlore.dev>
+References: <18500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18507
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18500#issuecomment-246425398
+X-GitHub-Login: swarren83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d37c84106a1ea0e3071e7ab7c66e5233d5d7b4af.
+@tvon Thank you for submitting this PR.  I was able successfully install gocd-server in nixos with your PR.
+
+It looks like the Travis build failed due to a timeout.
+
+@grahamc Would you like to run the test suite on this PR?  I am still having trouble getting my VM to run the tests.
