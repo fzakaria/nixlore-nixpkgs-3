@@ -1,15 +1,32 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Charles Strahan" <charles@cstrahan.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis-desktop-manager: fix build
+Subject: [PATCH 1/1] redis-desktop-manager: fix build
 Date: Mon, 12 Sep 2016 20:10:31 +0000
-Message-ID: <18543.c246475648@nixpkgs.nixlore.dev>
+Message-ID: <18543.patch.cd2edfd8340a@nixpkgs.nixlore.dev>
 In-Reply-To: <18543@nixpkgs.nixlore.dev>
 References: <18543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18543#issuecomment-246475648
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18543/commits/cd2edfd8340afe4c00669d5d6495a3f6d9e75928
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cstrahan, thanks for your PR! By analyzing the annotation information on this pull request, we identified @dezgeg to be a potential reviewer
+We need to run the pre/post configure hooks.
+---
+ pkgs/applications/misc/redis-desktop-manager/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/redis-desktop-manager/default.nix b/pkgs/applications/misc/redis-desktop-manager/default.nix
+index d4da0fbd314d..9d333da01cb6 100644
+--- a/pkgs/applications/misc/redis-desktop-manager/default.nix
++++ b/pkgs/applications/misc/redis-desktop-manager/default.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     qtquick1 qtquickcontrols qtsvg qttools
+   ];
+ 
+-  configurePhase = "true";
++  dontUseQmakeConfigure = true;
+ 
+   buildPhase = ''
+     srcdir=$PWD
