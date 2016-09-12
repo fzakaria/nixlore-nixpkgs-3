@@ -1,37 +1,34 @@
 From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] redmine module: use mkEnableOption
-Date: Mon, 12 Sep 2016 05:53:55 +0000
-Message-ID: <18526.patch.38f1dd665e86@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] svnserve module: use mkEnableOption
+Date: Mon, 12 Sep 2016 05:53:56 +0000
+Message-ID: <18526.patch.e94f42fad12f@nixpkgs.nixlore.dev>
 In-Reply-To: <18526@nixpkgs.nixlore.dev>
 References: <18526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/38f1dd665e86577082b764e904dc55c5449b56ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/e94f42fad12f40e0774700383592ff44d2c6e452
 X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/redmine.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ nixos/modules/services/misc/svnserve.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/misc/redmine.nix b/nixos/modules/services/misc/redmine.nix
-index 7c9483911f21..b6dd36e14b0d 100644
---- a/nixos/modules/services/misc/redmine.nix
-+++ b/nixos/modules/services/misc/redmine.nix
-@@ -56,13 +56,7 @@ in {
+diff --git a/nixos/modules/services/misc/svnserve.nix b/nixos/modules/services/misc/svnserve.nix
+index c74befac749d..fd6c4bf8c773 100644
+--- a/nixos/modules/services/misc/svnserve.nix
++++ b/nixos/modules/services/misc/svnserve.nix
+@@ -17,10 +17,7 @@ in
  
-   options = {
-     services.redmine = {
+     services.svnserve = {
+ 
 -      enable = mkOption {
--        type = types.bool;
 -        default = false;
--        description = ''
--          Enable the redmine service.
--        '';
+-        description = "Whether to enable svnserve to serve Subversion repositories through the SVN protocol.";
 -      };
-+      enable = mkEnableOption "the redmine service";
++      enable = mkEnableOption "svnserve to serve Subversion repositories through the SVN protocol";
  
-       stateDir = mkOption {
-         type = types.str;
+       svnBaseDir = mkOption {
+         default = "/repos";
