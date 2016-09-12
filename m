@@ -1,19 +1,19 @@
-From: "swarren83" <swarren83@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gocd-server: add startupOptions, empty extraOptions
-Date: Mon, 12 Sep 2016 17:29:12 +0000
-Message-ID: <18500.c246425398@nixpkgs.nixlore.dev>
-In-Reply-To: <18500@nixpkgs.nixlore.dev>
-References: <18500@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 16.09
+Date: Mon, 12 Sep 2016 17:34:44 +0000
+Message-ID: <18209.c246427221@nixpkgs.nixlore.dev>
+In-Reply-To: <18209@nixpkgs.nixlore.dev>
+References: <18209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18500#issuecomment-246425398
-X-GitHub-Login: swarren83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-246427221
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tvon Thank you for submitting this PR.  I was able successfully install gocd-server in nixos with your PR.
+@domenkozar, @abbradar The error mentioned in https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-246202704 also happens on 64bit. It's the same as this one: https://bugs.launchpad.net/ubuntu/+source/mumble/+bug/1056907
 
-It looks like the Travis build failed due to a timeout.
+It does not prevent mumble from launching or working, just causes issues with the mumble game overlay.
 
-@grahamc Would you like to run the test suite on this PR?  I am still having trouble getting my VM to run the tests.
+It is unrelated to the failed test.
