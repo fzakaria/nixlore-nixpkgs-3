@@ -1,24 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 16.09
-Date: Mon, 12 Sep 2016 20:01:07 +0000
-Message-ID: <18209.c246472782@nixpkgs.nixlore.dev>
-In-Reply-To: <18209@nixpkgs.nixlore.dev>
-References: <18209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo: 6.1 -> 6.3
+Date: Mon, 12 Sep 2016 20:09:32 +0000
+Message-ID: <18509.merged.1473710972@nixpkgs.nixlore.dev>
+In-Reply-To: <18509@nixpkgs.nixlore.dev>
+References: <18509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-246472782
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18509
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel Oh, the QT setup-hooks register pre/post configure hooks that must run?
-
-Any way, thanks! This seems to be sufficient:
-
-```
-configurePhase = ''
-  runHook preConfigure
-  runHook postConfigure
-'';
-```
+Merged into staging as 1708c369facc6809fb24abf01289145d7ad3b5c4.
