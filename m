@@ -1,19 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: Add arguments for run- and test-time dependencies.
-Date: Mon, 12 Sep 2016 08:04:12 +0000
-Message-ID: <18520.c246276121@nixpkgs.nixlore.dev>
-In-Reply-To: <18520@nixpkgs.nixlore.dev>
-References: <18520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: enable Android emulator support
+Date: Mon, 12 Sep 2016 08:09:37 +0000
+Message-ID: <18372.c246277250@nixpkgs.nixlore.dev>
+In-Reply-To: <18372@nixpkgs.nixlore.dev>
+References: <18372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18520#issuecomment-246276121
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18372#issuecomment-246277250
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am unhappy with this approach for the following reasons:
-- Wrapping an executable is going to fix that particular use case, but very often Haskell packages offer similar functionality in a library, too, which defines the actual functions that the executable merely provides a standardized front-end too. For users of the library, this solution is not going to work, so the solution is incomplete.
-- `testtimeDepends` doesn't serve any purpose. Instead, the proper attribute `testToolDepends` should be used.
-- Haskell builds are auto-generated, but our generator is never going to produce any of these fields because that information is not available from Cabal files. So the only place this kind of information could possibly be specified is in overrides -- which means that adding attributes to the generic Haskell builder is unnecessary. Instead, this should be implemented as an external combinator function that lives in, say, haskell.lib.
-- There is nothing Haskell-specific about the generation of these wrapper scripts, so the generic Haskell builder is not the right place to host that functionality.
+While I still cannot use the emulator, this patch looks clean and everything that worked before continues to work, so I think it makes sense to merge if it fixes the emulator in certain setups (I think my problem is largely due to me not being on NixOS).
+
+![screenshot from 2016-09-12 15 07 44](https://cloud.githubusercontent.com/assets/627831/18428873/ae8b57ea-78fa-11e6-9e1a-644283f3ee3c.png)
