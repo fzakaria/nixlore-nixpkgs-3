@@ -1,38 +1,37 @@
 From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] nat module: use mkEnableOption
-Date: Mon, 12 Sep 2016 05:54:17 +0000
-Message-ID: <18526.patch.7b0ab9bd40cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] privoxy module: use mkEnableOption
+Date: Mon, 12 Sep 2016 05:54:18 +0000
+Message-ID: <18526.patch.c89dec416f22@nixpkgs.nixlore.dev>
 In-Reply-To: <18526@nixpkgs.nixlore.dev>
 References: <18526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/7b0ab9bd40cc5f5a2ccb2ced526501e644a85de6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/c89dec416f22dae69dc4d89d4b04d032dce575d8
 X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/nat.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+ nixos/modules/services/networking/privoxy.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/networking/nat.nix b/nixos/modules/services/networking/nat.nix
-index 9d163e60d5ea..79321b770524 100644
---- a/nixos/modules/services/networking/nat.nix
-+++ b/nixos/modules/services/networking/nat.nix
-@@ -66,14 +66,7 @@ in
+diff --git a/nixos/modules/services/networking/privoxy.nix b/nixos/modules/services/networking/privoxy.nix
+index 94beb78ef5a4..cb67730d729b 100644
+--- a/nixos/modules/services/networking/privoxy.nix
++++ b/nixos/modules/services/networking/privoxy.nix
+@@ -30,13 +30,7 @@ in
  
-   options = {
+     services.privoxy = {
  
--    networking.nat.enable = mkOption {
--      type = types.bool;
--      default = false;
--      description =
--        ''
--          Whether to enable Network Address Translation (NAT).
+-      enable = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Whether to enable the Privoxy non-caching filtering proxy.
 -        '';
--    };
-+    networking.nat.enable = mkEnableOption "Network Address Translation (NAT)";
+-      };
++      enable = mkEnableOption "the Privoxy non-caching filtering proxy";
  
-     networking.nat.internalInterfaces = mkOption {
-       type = types.listOf types.str;
+       listenAddress = mkOption {
+         type = types.str;
