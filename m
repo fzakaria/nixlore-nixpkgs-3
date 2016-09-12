@@ -1,20 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs channel names no longer contain git commit hash
-Date: Mon, 12 Sep 2016 21:17:04 +0000
-Message-ID: <18544.c246496584@nixpkgs.nixlore.dev>
-In-Reply-To: <18544@nixpkgs.nixlore.dev>
-References: <18544@nixpkgs.nixlore.dev>
+Subject: Re: libiconv-osx is borken on macOS 10.12 Sierra
+Date: Mon, 12 Sep 2016 21:18:32 +0000
+Message-ID: <18461.c246497008@nixpkgs.nixlore.dev>
+In-Reply-To: <18461@nixpkgs.nixlore.dev>
+References: <18461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18544#issuecomment-246496584
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18461#issuecomment-246497008
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unless I'm mistaken, I think this is what you want:
-
-```
-git remote add channels git://github.com/NixOS/nixpkgs-channels.git
-git fetch channels
-```
+Perhaps also worth a separate ticket for `db`? Also reminds me that we should test it in the standard release-blockers, because it isn't there right now so I didn't notice that it broke before pushing staging 😄
