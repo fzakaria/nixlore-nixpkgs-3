@@ -1,37 +1,36 @@
 From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] fprintd module: use mkEnableOption
-Date: Mon, 12 Sep 2016 05:54:35 +0000
-Message-ID: <18526.patch.dafa7fcd499f@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] fprot module: use mkEnableOption
+Date: Mon, 12 Sep 2016 05:54:36 +0000
+Message-ID: <18526.patch.532e2568f497@nixpkgs.nixlore.dev>
 In-Reply-To: <18526@nixpkgs.nixlore.dev>
 References: <18526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/dafa7fcd499f1dcfa6eddea66cb635b9caf7d409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/532e2568f497e68f268f8c7bc851a6d08b6029a5
 X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/fprintd.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ nixos/modules/services/security/fprot.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/security/fprintd.nix b/nixos/modules/services/security/fprintd.nix
-index a35b065ba815..01e9c5b3ce00 100644
---- a/nixos/modules/services/security/fprintd.nix
-+++ b/nixos/modules/services/security/fprintd.nix
-@@ -17,13 +17,7 @@ in
+diff --git a/nixos/modules/services/security/fprot.nix b/nixos/modules/services/security/fprot.nix
+index a12aa01503e3..eac1fc17b347 100644
+--- a/nixos/modules/services/security/fprot.nix
++++ b/nixos/modules/services/security/fprot.nix
+@@ -10,12 +10,7 @@ in {
  
-     services.fprintd = {
+     services.fprot = {
+       updater = {
+-        enable = mkOption {
+-          default = false;
+-          description = ''
+-            Whether to enable automatic F-Prot virus definitions database updates.
+-          '';
+-        };
++        enable = mkEnableOption "automatic F-Prot virus definitions database updates";
  
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Whether to enable fprintd daemon and PAM module for fingerprint readers handling.
--        '';
--      };
-+      enable = mkEnableOption "fprintd daemon and PAM module for fingerprint readers handling";
- 
-     };
-     
+         productData = mkOption {
+           description = ''
