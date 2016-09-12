@@ -1,15 +1,16 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "kupiqu" <kupiqu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam, aspcud: init packages for external solver
-Date: Mon, 12 Sep 2016 08:44:50 +0000
-Message-ID: <16938.merged.1473669890@nixpkgs.nixlore.dev>
-In-Reply-To: <16938@nixpkgs.nixlore.dev>
-References: <16938@nixpkgs.nixlore.dev>
+Subject: Re: Konqueror starts with http://text/html
+Date: Mon, 12 Sep 2016 15:28:35 +0000
+Message-ID: <16601.c246385632@nixpkgs.nixlore.dev>
+In-Reply-To: <16601@nixpkgs.nixlore.dev>
+References: <16601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16938
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16601#issuecomment-246385632
+X-GitHub-Login: kupiqu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99e06fe771c76b88c3bd0b179297da906867b7d1.
+This seems to be a problem of konqueror.desktop. You can try copying the one in your system to $HOME/.local/share/applications/ and replacing Exec line to: 
+`Exec=konqueror`
