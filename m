@@ -1,58 +1,22 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-node-exporter: Add module.
-Date: Mon, 12 Sep 2016 16:31:51 +0000
-Message-ID: <18515.c246406003@nixpkgs.nixlore.dev>
-In-Reply-To: <18515@nixpkgs.nixlore.dev>
-References: <18515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Use mkEnableOption throughout Nixos where appropriate
+Date: Mon, 12 Sep 2016 17:10:50 +0000
+Message-ID: <18526.c246418587@nixpkgs.nixlore.dev>
+In-Reply-To: <18526@nixpkgs.nixlore.dev>
+References: <18526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18515#issuecomment-246406003
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526#issuecomment-246418587
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think `prometheus-node-exporter` is fine as service name.
+I think this has two major advantages:
+1. Less repetition/boilerplate
+2. Consistency in examples and phrasing
 
-Some minor improvements to the service:
-```
-From: Alexander Ried <ried@mytum.de>
-Date: Mon, 12 Sep 2016 18:24:42 +0200
-Subject: [PATCH] promethues-node-exporter: improve service description
+And one major disadvantage:
+1. Having to look up the function definition
 
-taken from https://packages.debian.org/sid/prometheus-node-exporter
----
- nixos/modules/services/monitoring/prometheus/node-exporter.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/nixos/modules/services/monitoring/prometheus/node-exporter.nix b/nixos/modules/services/monitoring/prometheus/node-exporter.nix
-index c2968d9..de08670 100644
---- a/nixos/modules/services/monitoring/prometheus/node-exporter.nix
-+++ b/nixos/modules/services/monitoring/prometheus/node-exporter.nix
-@@ -30,6 +30,8 @@ in {
-
-   config = mkIf cfg.enable {
-     systemd.services.prometheus-node-exporter = {
-+      description = "Prometheus exporter for machine metrics";
-+      unitConfig.Documentation = "https://github.com/prometheus/node_exporter";
-       wantedBy = [ "multi-user.target" ];
-       after    = [ "network.target" ];
-       script = ''
-@@ -39,6 +41,8 @@ in {
-       serviceConfig = {
-         User = "nobody";
-         Restart  = "always";
-+        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-       };
-     };
-   };
--- 
-```
-Debian also sets
-```
-SendSIGKILL = false
-TimeoutStopSec=20s
-```
-but I have no idea why :disappointed:
-
-Also they don't have the ordering `After = network.target`. Does this mean our service only starts collecting after network is available? I know that since this is a network service, having clean shutdown would be good, but collecting when no network is available might be worth the trade-off.
+I leave it up to the maintainers which of those goals are more important. If we decide not to merge this PR, I propose eliminating `mkEnableOption` altogether for the sake of consistency.
