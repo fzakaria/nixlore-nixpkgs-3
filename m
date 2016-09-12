@@ -1,35 +1,36 @@
 From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] nix-ssh-serve module: use mkEnableOption
-Date: Mon, 12 Sep 2016 05:53:53 +0000
-Message-ID: <18526.patch.a42fa6101340@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] phd module: use mkEnableOption
+Date: Mon, 12 Sep 2016 05:53:54 +0000
+Message-ID: <18526.patch.471117984915@nixpkgs.nixlore.dev>
 In-Reply-To: <18526@nixpkgs.nixlore.dev>
 References: <18526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/a42fa610134016f69c10026f14759c7a9ac5f2ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/471117984915e9df47a89905c82bd90b970d9e78
 X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/nix-ssh-serve.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ nixos/modules/services/misc/phd.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/misc/nix-ssh-serve.nix b/nixos/modules/services/misc/nix-ssh-serve.nix
-index 66148431709f..f9982d5f2e9f 100644
---- a/nixos/modules/services/misc/nix-ssh-serve.nix
-+++ b/nixos/modules/services/misc/nix-ssh-serve.nix
-@@ -7,11 +7,7 @@ with lib;
+diff --git a/nixos/modules/services/misc/phd.nix b/nixos/modules/services/misc/phd.nix
+index e605ce5de16e..8e4633520075 100644
+--- a/nixos/modules/services/misc/phd.nix
++++ b/nixos/modules/services/misc/phd.nix
+@@ -16,12 +16,7 @@ in
  
-     nix.sshServe = {
+     services.phd = {
  
 -      enable = mkOption {
--        type = types.bool;
 -        default = false;
--        description = "Whether to enable serving the Nix store as a binary cache via SSH.";
+-        description = "
+-          Enable daemons for phabricator.
+-        ";
 -      };
-+      enable = mkEnableOption "serving the Nix store as a binary cache via SSH";
++      enable = mkEnableOption "daemons for phabricator";
  
-       keys = mkOption {
-         type = types.listOf types.str;
+     };
+ 
