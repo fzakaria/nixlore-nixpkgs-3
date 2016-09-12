@@ -1,35 +1,37 @@
 From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] spiped module: use mkEnableOption
-Date: Mon, 12 Sep 2016 05:54:21 +0000
-Message-ID: <18526.patch.1ebba70280ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] tftpd module: use mkEnableOption
+Date: Mon, 12 Sep 2016 05:54:22 +0000
+Message-ID: <18526.patch.d86c2f0ea027@nixpkgs.nixlore.dev>
 In-Reply-To: <18526@nixpkgs.nixlore.dev>
 References: <18526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/1ebba70280ac8eebe18610e7f58bdf523c3591b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/d86c2f0ea027e3c3baab7577bee87a0da68f6c7c
 X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/spiped.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ nixos/modules/services/networking/tftpd.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/networking/spiped.nix b/nixos/modules/services/networking/spiped.nix
-index 005d7182351a..a00c9998d4c9 100644
---- a/nixos/modules/services/networking/spiped.nix
-+++ b/nixos/modules/services/networking/spiped.nix
-@@ -8,11 +8,7 @@ in
- {
-   options = {
-     services.spiped = {
--      enable = mkOption {
--        type        = types.bool;
--        default     = false;
--        description = "Enable the spiped service module.";
--      };
-+      enable = mkEnableOption "the spiped service module";
+diff --git a/nixos/modules/services/networking/tftpd.nix b/nixos/modules/services/networking/tftpd.nix
+index 9b3cc6b8ec4f..098401c1f567 100644
+--- a/nixos/modules/services/networking/tftpd.nix
++++ b/nixos/modules/services/networking/tftpd.nix
+@@ -8,13 +8,7 @@ with lib;
  
-       config = mkOption {
-         type = types.attrsOf (types.submodule (
+   options = {
+ 
+-    services.tftpd.enable = mkOption {
+-      type = types.bool;
+-      default = false;
+-      description = ''
+-        Whether to enable tftpd, a Trivial File Transfer Protocol server.
+-      '';
+-    };
++    services.tftpd.enable = mkEnableOption "tftpd, a Trivial File Transfer Protocol server";
+ 
+     services.tftpd.path = mkOption {
+       type = types.path;
