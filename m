@@ -1,67 +1,36 @@
 From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] bacula module: use mkEnableOption
-Date: Mon, 12 Sep 2016 05:53:09 +0000
-Message-ID: <18526.patch.e77fb1b42830@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] mysql-backup module: use mkEnableOption
+Date: Mon, 12 Sep 2016 05:53:10 +0000
+Message-ID: <18526.patch.80c590ddbb34@nixpkgs.nixlore.dev>
 In-Reply-To: <18526@nixpkgs.nixlore.dev>
 References: <18526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/e77fb1b42830c34c489f82ed1fd1a7894ae1cd3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/80c590ddbb34433cc3de90d37ebc826c65d03838
 X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/backup/bacula.nix | 24 +++---------------------
- 1 file changed, 3 insertions(+), 21 deletions(-)
+ nixos/modules/services/backup/mysql-backup.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/backup/bacula.nix b/nixos/modules/services/backup/bacula.nix
-index 8a26aae75fe9..5ee2f40641c7 100644
---- a/nixos/modules/services/backup/bacula.nix
-+++ b/nixos/modules/services/backup/bacula.nix
-@@ -165,13 +165,7 @@ let
- in {
-   options = {
-     services.bacula-fd = {
+diff --git a/nixos/modules/services/backup/mysql-backup.nix b/nixos/modules/services/backup/mysql-backup.nix
+index 28f607861f77..9835e372bc7f 100644
+--- a/nixos/modules/services/backup/mysql-backup.nix
++++ b/nixos/modules/services/backup/mysql-backup.nix
+@@ -19,12 +19,7 @@ in
+ 
+     services.mysqlBackup = {
+ 
 -      enable = mkOption {
--        type = types.bool;
 -        default = false;
 -        description = ''
--          Whether to enable the Bacula File Daemon.
+-          Whether to enable MySQL backups.
 -        '';
 -      };
-+      enable = mkEnableOption "the Bacula File Daemon";
-  
-       name = mkOption {
-         default = "${config.networking.hostName}-fd";
-@@ -225,13 +219,7 @@ in {
-     };
++      enable = mkEnableOption "MySQL backups";
  
-     services.bacula-sd = {
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Whether to enable Bacula Storage Daemon.
--        '';
--      };
-+      enable = mkEnableOption "Bacula Storage Daemon";
-  
-       name = mkOption {
-         default = "${config.networking.hostName}-sd";
-@@ -290,13 +278,7 @@ in {
-     };
- 
-     services.bacula-dir = {
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Whether to enable Bacula Director Daemon.
--        '';
--      };
-+      enable = mkEnableOption "Bacula Director Daemon";
- 
-       name = mkOption {
-         default = "${config.networking.hostName}-dir";
+       period = mkOption {
+         default = "15 01 * * *";
