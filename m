@@ -1,12 +1,12 @@
 From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] blcr module: use mkEnableOption
-Date: Mon, 12 Sep 2016 05:53:03 +0000
-Message-ID: <18526.patch.a39469592ffa@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] apparmor module: use mkEnableOption
+Date: Mon, 12 Sep 2016 05:53:04 +0000
+Message-ID: <18526.patch.680a5193e15d@nixpkgs.nixlore.dev>
 In-Reply-To: <18526@nixpkgs.nixlore.dev>
 References: <18526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/a39469592ffab54cf63098f1e0cd6286422b2820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/680a5193e15d5e3cb552d51d4a38458ed65559f5
 X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,32 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 import mkEnableOption
 ---
- nixos/modules/programs/blcr.nix | 8 ++------
+ nixos/modules/security/apparmor.nix | 8 ++------
  1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/programs/blcr.nix b/nixos/modules/programs/blcr.nix
-index 804e1d01f12b..4b348bc3276a 100644
---- a/nixos/modules/programs/blcr.nix
-+++ b/nixos/modules/programs/blcr.nix
-@@ -1,7 +1,7 @@
- { config, lib, ... }:
+diff --git a/nixos/modules/security/apparmor.nix b/nixos/modules/security/apparmor.nix
+index 202639f98701..6a7407c415fd 100644
+--- a/nixos/modules/security/apparmor.nix
++++ b/nixos/modules/security/apparmor.nix
+@@ -1,18 +1,14 @@
+ { config, lib, pkgs, ... }:
  
  let
--  inherit (lib) mkOption mkIf;
-+  inherit (lib) mkEnableOption mkIf;
-   cfg = config.environment.blcr;
-   blcrPkg = config.boot.kernelPackages.blcr;
+-  inherit (lib) mkIf mkOption types concatMapStrings;
++  inherit (lib) mkEnableOption mkIf mkOption types concatMapStrings;
+   cfg = config.security.apparmor;
  in
-@@ -10,11 +10,7 @@ in
-   ###### interface
  
-   options = {
--    environment.blcr.enable = mkOption {
--      default = false;
--      description =
--        "Whether to enable support for the BLCR checkpointing tool.";
--    };
-+    environment.blcr.enable = mkEnableOption "support for the BLCR checkpointing tool";
-   };
- 
-   ###### implementation
+ {
+    options = {
+      security.apparmor = {
+-       enable = mkOption {
+-         type = types.bool;
+-         default = false;
+-         description = "Enable the AppArmor Mandatory Access Control system.";
+-       };
++       enable = mkEnableOption "the AppArmor Mandatory Access Control system";
+        profiles = mkOption {
+          type = types.listOf types.path;
+          default = [];
