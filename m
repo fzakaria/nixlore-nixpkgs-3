@@ -1,17 +1,15 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] DisplayLink driver and module
-Date: Mon, 12 Sep 2016 21:06:47 +0000
-Message-ID: <18041.c246493567@nixpkgs.nixlore.dev>
-In-Reply-To: <18041@nixpkgs.nixlore.dev>
-References: <18041@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable not being updated
+Date: Mon, 12 Sep 2016 21:14:14 +0000
+Message-ID: <17866.c246495769@nixpkgs.nixlore.dev>
+In-Reply-To: <17866@nixpkgs.nixlore.dev>
+References: <17866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18041#issuecomment-246493567
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17866#issuecomment-246495769
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what happened, but I can't build this anymore.
-
-output: https://gist.github.com/chris-martin/6a269a9f6e510cd711f852b671d1295f
+Possibly. Yesterday I thought it was a bit suspicious.
