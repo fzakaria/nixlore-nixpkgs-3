@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libiconv-osx is borken on macOS 10.12 Sierra
-Date: Mon, 12 Sep 2016 06:21:42 +0000
-Message-ID: <18461.c246259033@nixpkgs.nixlore.dev>
-In-Reply-To: <18461@nixpkgs.nixlore.dev>
-References: <18461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntl: init at 9.11.0
+Date: Mon, 12 Sep 2016 06:23:08 +0000
+Message-ID: <18507.c246259214@nixpkgs.nixlore.dev>
+In-Reply-To: <18507@nixpkgs.nixlore.dev>
+References: <18507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18461#issuecomment-246259033
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18507#issuecomment-246259214
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kirelagin I pushed a fix to staging. If you feel like testing it on Sierra, that would be helpful, but otherwise I'll fire up my VM soon and check.
+Adding `gcc` leads to the first two checks becoming green, but the darwin build stops after 4MB of log and I don't know how to fix that...
