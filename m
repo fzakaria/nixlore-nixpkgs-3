@@ -1,15 +1,15 @@
-From: "ygale" <ygale@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc801: fix xmobar - build without datezone
-Date: Sun, 11 Sep 2016 12:46:42 +0000
-Message-ID: <16010.c246178470@nixpkgs.nixlore.dev>
-In-Reply-To: <16010@nixpkgs.nixlore.dev>
-References: <16010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/78] Rework goPackages
+Date: Mon, 12 Sep 2016 05:18:20 +0000
+Message-ID: <16017.c246252087@nixpkgs.nixlore.dev>
+In-Reply-To: <16017@nixpkgs.nixlore.dev>
+References: <16017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16010#issuecomment-246178470
-X-GitHub-Login: ygale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017#issuecomment-246252087
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure how it affects this package, but timezone-series now builds with time >= 1.6.
+@kamilchm did you lose all the `fetchFromGitHub` calls in this change? And the `buildFromGitHub` call was quite nice, since the vast majority of Go packages have a ton of nearly identical boilerplate and fetch from github.
