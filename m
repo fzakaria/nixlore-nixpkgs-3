@@ -1,24 +1,25 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Setting unFree for overriden, pinned packages
-Date: Mon, 12 Sep 2016 08:10:43 +0000
-Message-ID: <18527.c246277499@nixpkgs.nixlore.dev>
-In-Reply-To: <18527@nixpkgs.nixlore.dev>
-References: <18527@nixpkgs.nixlore.dev>
+Subject: fetchdarcs fetches into a fixed build directory
+Date: Mon, 12 Sep 2016 08:13:34 +0000
+Message-ID: <18528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18527#issuecomment-246277499
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18528
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have even tried to do a nasty hack, by trying to override the package license:
+## Issue description
 
-```
-  idea = pinnedPkgs.idea // {
-  idea-ultimate = pinnedPkgs.lib.overrideDerivation pinnedPkgs.idea.idea-ultimate (attrs: attrs // {
-    license = pinnedPkgs.stdenv.lib.licenses.asl20;
-  });
-```
+Fetchdarcs calls `darcs get` into `$out`, which is wrong, as `$out` is the directory where the `fetchdarcs` derivation lives. It works fine if only one version of one derivation on the system is fetched via darcs, but fails in other cases.
+### Steps to reproduce
+- Install an existing package that uses fetchdarcs.
+- Write a package using `fetchdarcs`, and try to build it.
+## Technical details
+- System:  16.09pre89269.8512747 (Flounder)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: "16.09pre89269.8512747"
 
-The error message stays the same, though :confused:
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18528
