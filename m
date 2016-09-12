@@ -1,34 +1,34 @@
 From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] 4store-endpoint module: use mkEnableOption
-Date: Mon, 12 Sep 2016 05:53:15 +0000
-Message-ID: <18526.patch.668c4d3886ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] 4store module: use mkEnableOption
+Date: Mon, 12 Sep 2016 05:53:16 +0000
+Message-ID: <18526.patch.15441f4fbceb@nixpkgs.nixlore.dev>
 In-Reply-To: <18526@nixpkgs.nixlore.dev>
 References: <18526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/668c4d3886ae4e13e94c01e1377d21c42c31a1b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/15441f4fbcebdf3661148a286f3637cb20e2719c
 X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/databases/4store-endpoint.nix | 5 +----
+ nixos/modules/services/databases/4store.nix | 5 +----
  1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/databases/4store-endpoint.nix b/nixos/modules/services/databases/4store-endpoint.nix
-index 906cb320df98..4976696ecbfd 100644
---- a/nixos/modules/services/databases/4store-endpoint.nix
-+++ b/nixos/modules/services/databases/4store-endpoint.nix
-@@ -13,10 +13,7 @@ with lib;
+diff --git a/nixos/modules/services/databases/4store.nix b/nixos/modules/services/databases/4store.nix
+index 62856822f906..0042129b81f3 100644
+--- a/nixos/modules/services/databases/4store.nix
++++ b/nixos/modules/services/databases/4store.nix
+@@ -14,10 +14,7 @@ with lib;
  
-     services.fourStoreEndpoint = {
+     services.fourStore = {
  
 -      enable = mkOption {
 -        default = false;
--        description = "Whether to enable 4Store SPARQL endpoint.";
+-        description = "Whether to enable 4Store RDF database server.";
 -      };
-+      enable = mkEnableOption "4Store SPARQL endpoint";
++      enable = mkEnableOption "4Store RDF database server";
  
        database = mkOption {
-         default = config.services.fourStore.database;
+         default = "";
