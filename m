@@ -1,18 +1,46 @@
-From: "np" <np@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] docker: 1.10.3 -> 1.12.1
-Date: Mon, 12 Sep 2016 11:45:05 +0000
-Message-ID: <18481.c246323067@nixpkgs.nixlore.dev>
-In-Reply-To: <18481@nixpkgs.nixlore.dev>
-References: <18481@nixpkgs.nixlore.dev>
+Subject: calibre segfault on start on master
+Date: Mon, 12 Sep 2016 11:46:39 +0000
+Message-ID: <18535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18481#issuecomment-246323067
-X-GitHub-Login: np
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18535
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While installing `nix-env -f '<upstream>' -iA docker` I'm getting:
+## Issue description
+
+Calibre segfault when starting. The same is true with the calibre-debug -g command.
+calibre-debug --test-build show 2 failures and 5 errors
+
+Calibre installed from git 
+
 ```
-collision between ‘/nix/store/jp9vg0rirwywbxdig8f7257zy4hi6387-docker-1.12.1-client/bin/docker’ and ‘/nix/store/7jbrm8d5w3j98h89ssfdrvkzipjdnz0p-docker-1.12.1/bin/docker’; use ‘nix-env --set-flag priority NUMBER PKGNAME’ to change the priority of one of the conflicting packages
+calibre --version  = calibre 2.66
 ```
+### Steps to reproduce
+
+run the `calibre` command
+## Technical details
+
+```
+❯calibre-debug -g                                                                                                                      ~/.config
+calibre 2.66  embedded-python: False is64bit: True
+Linux-4.7.2-x86_64-with-glibc2.2.5 Linux ('64bit', 'ELF')
+('Linux', '4.7.2', '#1-NixOS SMP Sat Aug 20 16:11:18 UTC 2016')
+Python 2.7.12
+Linux: ('', '', '')
+[1]    25944 segmentation fault  calibre-debug -g                                                              
+```
+
+calibre-debug --test-build: [log](https://gist.github.com/nico202/8426ceabcf78d16d06ae0c509c01be9f)
+- System: 16.09pre90254.6b20d5b (Flounder)
+- Nix version: nix-env (Nix) 1.11.3
+- Nixpkgs version: "16.09pre90254.6b20d5b"
+
+edit: moved log to gist
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18535
