@@ -1,37 +1,15 @@
-From: "Langston Barrett" <langston.barrett@gmail.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] pulseaudio module: use mkEnableOption
-Date: Mon, 12 Sep 2016 05:53:02 +0000
-Message-ID: <18526.patch.7b128d33cf72@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Use mkEnableOption throughout Nixos where appropriate
+Date: Mon, 12 Sep 2016 05:53:03 +0000
+Message-ID: <18526.c246255745@nixpkgs.nixlore.dev>
 In-Reply-To: <18526@nixpkgs.nixlore.dev>
 References: <18526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/7b128d33cf72999a306630b70fba72d188d30d54
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526#issuecomment-246255745
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/pulseaudio.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
-
-diff --git a/nixos/modules/config/pulseaudio.nix b/nixos/modules/config/pulseaudio.nix
-index 06ce52004202..d9573ce1dcd5 100644
---- a/nixos/modules/config/pulseaudio.nix
-+++ b/nixos/modules/config/pulseaudio.nix
-@@ -83,13 +83,7 @@ in {
-   options = {
- 
-     hardware.pulseaudio = {
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Whether to enable the PulseAudio sound server.
--        '';
--      };
-+      enable = mkEnableOption "the PulseAudio sound server";
- 
-       systemWide = mkOption {
-         type = types.bool;
+@siddharthist, thanks for your PR! By analyzing the annotation information on this pull request, we identified @domenkozar, @edolstra and @unjordy to be potential reviewers
