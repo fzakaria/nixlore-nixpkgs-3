@@ -1,43 +1,39 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] nixos/release-notes: Add VirtualBox changes
-Date: Mon, 12 Sep 2016 15:26:07 +0000
-Message-ID: <18540.patch.4a44eca07d5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] nixos/virtualbox-image: Fix path to virtualbox
+Date: Mon, 12 Sep 2016 15:26:08 +0000
+Message-ID: <18540.patch.eea4af1c4cc7@nixpkgs.nixlore.dev>
 In-Reply-To: <18540@nixpkgs.nixlore.dev>
 References: <18540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18540/commits/4a44eca07d5da2adc162b727a2ca0683aa29c45d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18540/commits/eea4af1c4cc7e885f66b1a804be0246c7ad63d1a
 X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change is backwards-compatible for users of the NixOS module but not
-if people were using the package directly, so let's warn users about
-that.
+VirtualBox user space binaries now no longer reside in linuxPackages, so
+let's use the package for the real user space binaries instead.
+
+Tested using the following command:
+
+nix-build nixos/release.nix -A ova.x86_64-linux
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- nixos/doc/manual/release-notes/rl-1609.xml | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ nixos/modules/virtualisation/virtualbox-image.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-1609.xml b/nixos/doc/manual/release-notes/rl-1609.xml
-index 70759ee25f86..792b4458caaa 100644
---- a/nixos/doc/manual/release-notes/rl-1609.xml
-+++ b/nixos/doc/manual/release-notes/rl-1609.xml
-@@ -90,6 +90,15 @@ following incompatible changes:</para>
-     Use <literal>security.audit.enable = true;</literal> to explicitly enable it.</para>
-   </listitem>
+diff --git a/nixos/modules/virtualisation/virtualbox-image.nix b/nixos/modules/virtualisation/virtualbox-image.nix
+index b6a5b3e4788d..d68b3bb73904 100644
+--- a/nixos/modules/virtualisation/virtualbox-image.nix
++++ b/nixos/modules/virtualisation/virtualbox-image.nix
+@@ -34,7 +34,7 @@ in {
+       postVM =
+         ''
+           export HOME=$PWD
+-          export PATH=${pkgs.linuxPackages.virtualbox}/bin:$PATH
++          export PATH=${pkgs.virtualbox}/bin:$PATH
  
-+  <listitem>
-+    <para>
-+      <literal>pkgs.linuxPackages.virtualbox</literal> now contains only the
-+      kernel modules instead of the VirtualBox user space binaries.
-+      If you want to reference the user space binaries, you have to use the new
-+      <literal>pkgs.virtualbox</literal> instead.
-+    </para>
-+  </listitem>
-+
- </itemizedlist>
- 
- 
+           echo "creating VirtualBox pass-through disk wrapper (no copying invovled)..."
+           VBoxManage internalcommands createrawvmdk -filename disk.vmdk -rawdisk $diskImage
