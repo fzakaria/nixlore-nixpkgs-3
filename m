@@ -1,36 +1,37 @@
 From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] xinetd module: use mkEnableOption
-Date: Mon, 12 Sep 2016 05:54:27 +0000
-Message-ID: <18526.patch.34d683aaf19a@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] atd module: use mkEnableOption
+Date: Mon, 12 Sep 2016 05:54:28 +0000
+Message-ID: <18526.patch.7c8809a9e11f@nixpkgs.nixlore.dev>
 In-Reply-To: <18526@nixpkgs.nixlore.dev>
 References: <18526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/34d683aaf19a85c66e7dffc61628aea701ab7501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/7c8809a9e11ffdc04ab3dc19400db82e2bbc2092
 X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/xinetd.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+ nixos/modules/services/scheduling/atd.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/networking/xinetd.nix b/nixos/modules/services/networking/xinetd.nix
-index 08680b517808..e23ca6449581 100644
---- a/nixos/modules/services/networking/xinetd.nix
-+++ b/nixos/modules/services/networking/xinetd.nix
-@@ -44,12 +44,7 @@ in
+diff --git a/nixos/modules/services/scheduling/atd.nix b/nixos/modules/services/scheduling/atd.nix
+index 2070b2ffa018..bf59d62fb0a8 100644
+--- a/nixos/modules/services/scheduling/atd.nix
++++ b/nixos/modules/services/scheduling/atd.nix
+@@ -16,13 +16,7 @@ in
  
    options = {
  
--    services.xinetd.enable = mkOption {
+-    services.atd.enable = mkOption {
+-      type = types.bool;
 -      default = false;
 -      description = ''
--        Whether to enable the xinetd super-server daemon.
+-        Whether to enable the <command>at</command> daemon, a command scheduler.
 -      '';
 -    };
-+    services.xinetd.enable = mkEnableOption "the xinetd super-server daemon";
++    services.atd.enable = mkEnableOption "the <command>at</command> daemon, a command scheduler";
  
-     services.xinetd.extraDefaults = mkOption {
-       default = "";
+     services.atd.allowEveryone = mkOption {
+       type = types.bool;
