@@ -1,15 +1,16 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bup: 0.26 -> 0.28.1
-Date: Mon, 12 Sep 2016 08:52:00 +0000
-Message-ID: <18531.c246286536@nixpkgs.nixlore.dev>
-In-Reply-To: <18531@nixpkgs.nixlore.dev>
-References: <18531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: enable Android emulator support
+Date: Mon, 12 Sep 2016 08:53:24 +0000
+Message-ID: <18372.c246286860@nixpkgs.nixlore.dev>
+In-Reply-To: <18372@nixpkgs.nixlore.dev>
+References: <18372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18531#issuecomment-246286536
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18372#issuecomment-246286860
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann, thanks for your PR! By analyzing the annotation information on this pull request, we identified @muflax, @joachifm and @bluescreen303 to be potential reviewers
+no problem
+merge at will!
