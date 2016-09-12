@@ -1,36 +1,36 @@
 From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] cntlm module: use mkEnableOption
-Date: Mon, 12 Sep 2016 05:54:11 +0000
-Message-ID: <18526.patch.ac9434219c7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] dhcpd module: use mkEnableOption
+Date: Mon, 12 Sep 2016 05:54:12 +0000
+Message-ID: <18526.patch.a6d7ed7d3e67@nixpkgs.nixlore.dev>
 In-Reply-To: <18526@nixpkgs.nixlore.dev>
 References: <18526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/ac9434219c7e0493c5db541bc0c7134af0fbb66e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526/commits/a6d7ed7d3e67ede13739358e781678684c80f0e4
 X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/cntlm.nix | 7 +------
+ nixos/modules/services/networking/dhcpd.nix | 7 +------
  1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/networking/cntlm.nix b/nixos/modules/services/networking/cntlm.nix
-index 76c0fd7d0ea3..12253a13698b 100644
---- a/nixos/modules/services/networking/cntlm.nix
-+++ b/nixos/modules/services/networking/cntlm.nix
-@@ -15,12 +15,7 @@ in
+diff --git a/nixos/modules/services/networking/dhcpd.nix b/nixos/modules/services/networking/dhcpd.nix
+index 900df67b53aa..108421bd9fb7 100644
+--- a/nixos/modules/services/networking/dhcpd.nix
++++ b/nixos/modules/services/networking/dhcpd.nix
+@@ -39,12 +39,7 @@ in
  
-     services.cntlm = {
+     services.dhcpd = {
  
 -      enable = mkOption {
 -        default = false;
--        description = ''
--          Whether to enable the cntlm, which start a local proxy.
--        '';
+-        description = "
+-          Whether to enable the DHCP server.
+-        ";
 -      };
-+      enable = mkEnableOption "the cntlm, which start a local proxy";
++      enable = mkEnableOption "the DHCP server";
  
-       username = mkOption {
-         description = ''
+       extraConfig = mkOption {
+         default = "";
