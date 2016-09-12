@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Pin packages to python2
-Date: Mon, 12 Sep 2016 00:49:05 +0000
-Message-ID: <18203.c246216467@nixpkgs.nixlore.dev>
-In-Reply-To: <18203@nixpkgs.nixlore.dev>
-References: <18203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: enable stackprotection hardening
+Date: Mon, 12 Sep 2016 00:55:18 +0000
+Message-ID: <18522.c246216891@nixpkgs.nixlore.dev>
+In-Reply-To: <18522@nixpkgs.nixlore.dev>
+References: <18522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18203#issuecomment-246216467
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18522#issuecomment-246216891
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm okay with the nmap changes.
+In favor of squeezing it into 16.09, myself.
