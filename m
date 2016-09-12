@@ -1,16 +1,17 @@
-From: "sheenobu" <sheenobu@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.xserver.resolutions does not apply in qemu VMs
-Date: Mon, 12 Sep 2016 13:20:27 +0000
-Message-ID: <18523.c246344635@nixpkgs.nixlore.dev>
-In-Reply-To: <18523@nixpkgs.nixlore.dev>
-References: <18523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mandb: fix apropos
+Date: Mon, 12 Sep 2016 14:04:26 +0000
+Message-ID: <18521.c246357321@nixpkgs.nixlore.dev>
+In-Reply-To: <18521@nixpkgs.nixlore.dev>
+References: <18521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18523#issuecomment-246344635
-X-GitHub-Login: sheenobu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18521#issuecomment-246357321
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar 
-![2016-09-12-091922_1678x1022_scrot](https://cloud.githubusercontent.com/assets/1443459/18437256/0ed403bc-78ca-11e6-955a-4a26d9e6e3df.png)
+@dezgeg that will only solve the system database. the user database needs _~/.manpath_. see https://github.com/NixOS/nixpkgs/issues/14472.
+
+Regardless, this PR will need to be merged first either way. No?
