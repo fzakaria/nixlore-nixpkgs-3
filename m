@@ -1,25 +1,58 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glibc: enable stackprotection hardening
-Date: Mon, 12 Sep 2016 00:42:32 +0000
-Message-ID: <18522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glibc: enable stackprotection hardening
+Date: Mon, 12 Sep 2016 00:42:33 +0000
+Message-ID: <18522.patch.3ba99f83a7ac@nixpkgs.nixlore.dev>
+In-Reply-To: <18522@nixpkgs.nixlore.dev>
+References: <18522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18522/commits/3ba99f83a7acd8644880b62aea5e3b31e1f1b57a
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enables previously manually disabled stackprotector (https://github.com/NixOS/nixpkgs/pull/1) and stackguard randomization.
+Enables previously manually disabled stackprotector and stackguard
+randomization.
 
 From https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=511811:
 
-> If glibc is built with the --enable-stackguard-randomization option, each application gets a random canary value (at runtime) from /dev/urandom. If --enable-stackguard-randomization is absent, applications get a static canary value of "0xff0a0000". This is very unfortunate, because the attacker may be able to bypass the stack protection mechanism, by placing those 4 bytes in the canary word, before the actual canary check is performed (for example in memcpy-based buffer overflows).
-
-@domenkozar Provided it doesn't break any builds, can we maybe get it into 16.09? We missed this in #12895 and we feel it's important. Unfortunately a full rebuild is required. :disappointed:
-
-cc @vcunat
-
+    If glibc is built with the --enable-stackguard-randomization option,
+    each application gets a random canary value (at runtime) from /dev/urandom.
+    If --enable-stackguard-randomization is absent, applications get a static
+    canary value of "0xff0a0000". This is very unfortunate, because the
+    attacker may be able to bypass the stack protection mechanism, by placing
+    those 4 bytes in the canary word, before the actual canary check is
+    performed (for example in memcpy-based buffer overflows).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/18522
-base-commit: e0b5eef4e7d21d0a914e248635f1f9360772a6d9
+ pkgs/development/libraries/glibc/common.nix  | 2 +-
+ pkgs/development/libraries/glibc/default.nix | 3 +++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+index 15c455b7afb8..4e03293fdf96 100644
+--- a/pkgs/development/libraries/glibc/common.nix
++++ b/pkgs/development/libraries/glibc/common.nix
+@@ -82,7 +82,7 @@ stdenv.mkDerivation ({
+       "--enable-add-ons"
+       "--enable-obsolete-rpc"
+       "--sysconfdir=/etc"
+-      "libc_cv_ssp=no"
++      "--enable-stackguard-randomization"
+       (if linuxHeaders != null
+        then "--with-headers=${linuxHeaders}/include"
+        else "--without-headers")
+diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+index 1c116c8d9870..d6c496819da5 100644
+--- a/pkgs/development/libraries/glibc/default.nix
++++ b/pkgs/development/libraries/glibc/default.nix
+@@ -33,6 +33,9 @@ in
+       makeFlagsArray+=("bindir=$bin/bin" "sbindir=$bin/sbin" "rootsbindir=$bin/sbin")
+     '';
+ 
++    # The stackprotector and fortify hardening flags are autodetected by glibc
++    # and enabled by default if supported. Setting it for every gcc invocation
++    # does not work.
+     hardeningDisable = [ "stackprotector" "fortify" ];
+ 
+     # When building glibc from bootstrap-tools, we need libgcc_s at RPATH for
