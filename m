@@ -1,17 +1,24 @@
-From: "phunehehe" <phunehehe@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: enable Android emulator support
-Date: Mon, 12 Sep 2016 08:09:37 +0000
-Message-ID: <18372.c246277250@nixpkgs.nixlore.dev>
-In-Reply-To: <18372@nixpkgs.nixlore.dev>
-References: <18372@nixpkgs.nixlore.dev>
+Subject: Re: Setting unFree for overriden, pinned packages
+Date: Mon, 12 Sep 2016 08:10:43 +0000
+Message-ID: <18527.c246277499@nixpkgs.nixlore.dev>
+In-Reply-To: <18527@nixpkgs.nixlore.dev>
+References: <18527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18372#issuecomment-246277250
-X-GitHub-Login: phunehehe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18527#issuecomment-246277499
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While I still cannot use the emulator, this patch looks clean and everything that worked before continues to work, so I think it makes sense to merge if it fixes the emulator in certain setups (I think my problem is largely due to me not being on NixOS).
+I have even tried to do a nasty hack, by trying to override the package license:
 
-![screenshot from 2016-09-12 15 07 44](https://cloud.githubusercontent.com/assets/627831/18428873/ae8b57ea-78fa-11e6-9e1a-644283f3ee3c.png)
+```
+  idea = pinnedPkgs.idea // {
+  idea-ultimate = pinnedPkgs.lib.overrideDerivation pinnedPkgs.idea.idea-ultimate (attrs: attrs // {
+    license = pinnedPkgs.stdenv.lib.licenses.asl20;
+  });
+```
+
+The error message stays the same, though :confused:
