@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable debug symbols for all packages
-Date: Mon, 12 Sep 2016 10:59:23 +0000
-Message-ID: <18530.c246314513@nixpkgs.nixlore.dev>
-In-Reply-To: <18530@nixpkgs.nixlore.dev>
-References: <18530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Beets: fix keyfinder plugin (did not work) and add copyartifacts plugin
+Date: Mon, 12 Sep 2016 11:08:28 +0000
+Message-ID: <18476.c246316283@nixpkgs.nixlore.dev>
+In-Reply-To: <18476@nixpkgs.nixlore.dev>
+References: <18476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18530#issuecomment-246314513
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18476#issuecomment-246316283
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if we should enable it for all packages. We should probably have some guesstimate of the additional storage costs. However, it's definitely a good idea to enable it for some major libraries.
+@Profpatsch, to be clear, are you proposing that I add tests to the **whole** of beets in a PR that does not impact existing users?
+
+Because if not, this slightly off-topic discussion should really be happening elsewhere (e.g. in a PR implementing the tests).
