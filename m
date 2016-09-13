@@ -1,33 +1,15 @@
-From: "aljce" <aljce@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] WIP: rustPlatform: 8-27 -> 9-12
-Date: Tue, 13 Sep 2016 03:06:22 +0000
-Message-ID: <18547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] WIP: rustPlatform: 8-27 -> 9-12
+Date: Tue, 13 Sep 2016 03:06:23 +0000
+Message-ID: <18547.c246560419@nixpkgs.nixlore.dev>
+In-Reply-To: <18547@nixpkgs.nixlore.dev>
+References: <18547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18547
-X-GitHub-Login: aljce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18547#issuecomment-246560419
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New crates and newer version of old crates become available.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18547
-base-commit: 9b26cb92e3c9a6f9c28e68d194c3f015c9eabcd4
+@mckeankylej, thanks for your PR! By analyzing the annotation information on this pull request, we identified @steveeJ, @wizeman and @madjar to be potential reviewers
