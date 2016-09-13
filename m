@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] docker: 1.10.3 -> 1.12.1
-Date: Tue, 13 Sep 2016 13:59:18 +0000
-Message-ID: <18481.merged.1473775158@nixpkgs.nixlore.dev>
-In-Reply-To: <18481@nixpkgs.nixlore.dev>
-References: <18481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] virtualbox: 5.0.26 -> 5.1.6
+Date: Tue, 13 Sep 2016 14:14:16 +0000
+Message-ID: <18540.c246694853@nixpkgs.nixlore.dev>
+In-Reply-To: <18540@nixpkgs.nixlore.dev>
+References: <18540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18481
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18540#issuecomment-246694853
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a9dd489d6200929c1f89c22441f286fc46b8170.
+@aszlig so only one test needs to be fixed before this is ready?
