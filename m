@@ -1,18 +1,19 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mandb: fix apropos
-Date: Tue, 13 Sep 2016 20:30:43 +0000
-Message-ID: <18521.c246813756@nixpkgs.nixlore.dev>
-In-Reply-To: <18521@nixpkgs.nixlore.dev>
-References: <18521@nixpkgs.nixlore.dev>
+Subject: Re: Enable debug symbols for all packages
+Date: Tue, 13 Sep 2016 20:35:29 +0000
+Message-ID: <18530.c246815163@nixpkgs.nixlore.dev>
+In-Reply-To: <18530@nixpkgs.nixlore.dev>
+References: <18530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18521#issuecomment-246813756
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18530#issuecomment-246815163
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I'm keeping track on mandoc and will hopefully deprecate man-db + groff + bdb out the base system (https://github.com/NixOS/nixpkgs/issues/14472).
-It's also why I'm in no rush to write a module.
+> Would we put them in a separate output?
 
-Thanks!
+It should all be just a matter of adding `separateDebugInfo = true;` into the particular packages.
+
+Note: the debian list you provided has 1726 lines. One Hydra evaluation of ours contains way more builds (~35k). There are some duplicates in there, and many would only have negligible debug info, but there still might be a significant difference. I can't see how to find easily, except to build one generation in that way.
