@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 16.09
-Date: Tue, 13 Sep 2016 17:45:29 +0000
-Message-ID: <18209.c246763699@nixpkgs.nixlore.dev>
-In-Reply-To: <18209@nixpkgs.nixlore.dev>
-References: <18209@nixpkgs.nixlore.dev>
+Subject: Re: Failing Darwin packages
+Date: Tue, 13 Sep 2016 17:52:17 +0000
+Message-ID: <18067.c246765823@nixpkgs.nixlore.dev>
+In-Reply-To: <18067@nixpkgs.nixlore.dev>
+References: <18067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-246763699
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18067#issuecomment-246765823
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar can we disable panamax test, and maybe even remove package, because as far as i know noone is still using panamax, i think also centurylinklabs has more or less deprecated it.
+`go-1.7` will be fixed by #18546
