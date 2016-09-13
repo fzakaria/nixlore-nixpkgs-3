@@ -1,15 +1,17 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] virtualbox: 5.0.26 -> 5.1.6
-Date: Tue, 13 Sep 2016 14:14:16 +0000
-Message-ID: <18540.c246694853@nixpkgs.nixlore.dev>
-In-Reply-To: <18540@nixpkgs.nixlore.dev>
-References: <18540@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 16.09
+Date: Tue, 13 Sep 2016 14:34:06 +0000
+Message-ID: <18209.c246701470@nixpkgs.nixlore.dev>
+In-Reply-To: <18209@nixpkgs.nixlore.dev>
+References: <18209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18540#issuecomment-246694853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-246701470
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aszlig so only one test needs to be fixed before this is ready?
+All remaining failures now have their corresponding maintainer(s), except for keymap tests (which I think @aszlig added).
+
+I'll just disable chromiumos lttng builds.
