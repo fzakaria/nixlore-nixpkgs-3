@@ -1,15 +1,33 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "aske" <aske@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumble: make mumble vm test more robust
-Date: Tue, 13 Sep 2016 17:41:37 +0000
-Message-ID: <18565.merged.1473788497@nixpkgs.nixlore.dev>
-In-Reply-To: <18565@nixpkgs.nixlore.dev>
-References: <18565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix breakage caused by #18498
+Date: Tue, 13 Sep 2016 18:11:03 +0000
+Message-ID: <18567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18565
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18567
+X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-16.09 as a73d5551de2dbb90321414d6a918dbd7f181d824.
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+(#18498)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18567
+base-commit: 4b55b0358ad7c636b581bb8b665540f013ef68af
