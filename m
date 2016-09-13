@@ -1,21 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: db is broken on darwin on staging
-Date: Tue, 13 Sep 2016 04:58:09 +0000
-Message-ID: <18549.c246574079@nixpkgs.nixlore.dev>
-In-Reply-To: <18549@nixpkgs.nixlore.dev>
-References: <18549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squishyball: init at 19580
+Date: Tue, 13 Sep 2016 05:00:39 +0000
+Message-ID: <18354.merged.1473742839@nixpkgs.nixlore.dev>
+In-Reply-To: <18354@nixpkgs.nixlore.dev>
+References: <18354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18549#issuecomment-246574079
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18354
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would the cxxSupport change you mentioned use gcc to compile db rather than clang?
-
-Nope, it just turns off the c++ part of the bdb library, which will break downstream c++ consumers
-
-> (I'm sorry for the noise in this thread, it's clearly unrelated to libiconv and we should probably move it to a new issue.)
-
-That's why we're here now!
+Merged into master as 6846b22bb49d07574e6da3273c38305a765e136f.
