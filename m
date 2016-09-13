@@ -1,27 +1,16 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: calibre segfault on start on master
-Date: Tue, 13 Sep 2016 08:24:02 +0000
-Message-ID: <18535.c246610661@nixpkgs.nixlore.dev>
-In-Reply-To: <18535@nixpkgs.nixlore.dev>
-References: <18535@nixpkgs.nixlore.dev>
+Subject: Re: wxmaxima missing hicolor icon theme?
+Date: Tue, 13 Sep 2016 08:45:30 +0000
+Message-ID: <18479.c246615710@nixpkgs.nixlore.dev>
+In-Reply-To: <18479@nixpkgs.nixlore.dev>
+References: <18479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18535#issuecomment-246610661
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18479#issuecomment-246615710
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package is not pure? Using nix-shell (with only calibre as a dependency)
-
-```
-nix-shell --run calibre
-```
-
-segfault. But the following does work
-
-```
-nix-shell --pure --run calibre
-```
-
-Hope this helps
+For applications to find gtk themes, I had to set: `GTK_DATA_PREFIX=/run/current-system/sw`
+as environment variable in `environment.variables` in `/etc/nixos/configuration.nix`  (where `gnome3.adwaita-icon-theme` is in my systemPackages)
