@@ -1,27 +1,45 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 2.19.3 -> 3.1.0
-Date: Mon, 14 Dec 2026 17:45:04 +0000
-Message-ID: <600960.c7708354740@nixpkgs.nixlore.dev>
-In-Reply-To: <600960@nixpkgs.nixlore.dev>
-References: <600960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freerdp: allow weston to build against unstable with --enable-rdp-compositor
+Date: Tue, 13 Sep 2016 11:14:49 +0000
+Message-ID: <18556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#issuecomment-7708354740
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18556
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+###### Motivation for this change
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Weston fails to build due to recent changes in freerdp.
 
-Command: `nixpkgs-review pr 600960`
-Commit: `ac72fc0e2b05adca1e0264de7dc61182e270bca6`
+I checked with Arch Linux where weston is **not** built with the rdp compositor.
+
+I honestly have no clue if this is needed, but at this moment we have to pick one of these 3:
+
+a) revert the latest freerdp patches and remain on an old and vulnerable version
+b) remove the rdp compositor support from weston
+c) keep weston broken
+
+Offhand option B sounds like the lessor evil to me.
+
+cc: @joachifm
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  ✅ 1 package built:
-
-- pocket-id
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18556
+base-commit: 1781e955779397e4c39d406909823841210df962
