@@ -1,33 +1,41 @@
-From: "rick68" <rick68@users.noreply.github.com>
+From: "Wei-Ming Yang" <rick68@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] murmur: welcome -> welcometext
-Date: Tue, 13 Sep 2016 23:27:50 +0000
-Message-ID: <18570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] murmur: welcome -> welcometext
+Date: Tue, 13 Sep 2016 23:27:51 +0000
+Message-ID: <18570.patch.8f436b21b8d6@nixpkgs.nixlore.dev>
+In-Reply-To: <18570@nixpkgs.nixlore.dev>
+References: <18570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18570/commits/8f436b21b8d69d8e67918a08d3fab901ced86924
 X-GitHub-Login: rick68
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
 fixed incorrect option name `welcome` to `welcometext`.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/18570
-base-commit: 3efebb16807f9335d0a15d55a806a2eaccff0190
+ nixos/modules/services/networking/murmur.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
+index 1cc19a2c9e09..134544cda681 100644
+--- a/nixos/modules/services/networking/murmur.nix
++++ b/nixos/modules/services/networking/murmur.nix
+@@ -15,7 +15,7 @@ let
+     logfile=/var/log/murmur/murmurd.log
+     pidfile=${cfg.pidfile}
+ 
+-    welcome="${cfg.welcome}"
++    welcometext="${cfg.welcometext}"
+     port=${toString cfg.port}
+ 
+     ${if cfg.hostName == "" then "" else "host="+cfg.hostName}
+@@ -84,7 +84,7 @@ in
+         description = "Path to PID file for Murmur daemon.";
+       };
+ 
+-      welcome = mkOption {
++      welcometext = mkOption {
+         type = types.str;
+         default = "";
+         description = "Welcome message for connected clients.";
