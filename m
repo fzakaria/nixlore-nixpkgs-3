@@ -1,16 +1,17 @@
-From: "luminoso" <luminoso@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hostapd service, degrated systemd dependencies
-Date: Sun, 11 Sep 2016 23:26:55 +0000
-Message-ID: <16090.c246211930@nixpkgs.nixlore.dev>
-In-Reply-To: <16090@nixpkgs.nixlore.dev>
-References: <16090@nixpkgs.nixlore.dev>
+Subject: Re: grub + efi broken
+Date: Tue, 13 Sep 2016 15:16:28 +0000
+Message-ID: <16374.c246716196@nixpkgs.nixlore.dev>
+In-Reply-To: <16374@nixpkgs.nixlore.dev>
+References: <16374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16090#issuecomment-246211930
-X-GitHub-Login: luminoso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16374#issuecomment-246716196
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qknight I'm sorry for the delay replying.
-I was confused when I posted here. I thought I was posting in another topic. I am actually using arch when I noticed that here at NixOS a related problem was being discussed. I shouldn't have posted here. However, the problem is the same, a race condition and I didn't found a way to fix it. I just used a timmer to avoid the race condition (the ugly way)
+According to @avnik it's working:
+- https://github.com/avnik/nixos-configs/blob/master/bulldozer.nix#L26
+- https://github.com/avnik/nixos-configs/blob/master/common/efi.nix
