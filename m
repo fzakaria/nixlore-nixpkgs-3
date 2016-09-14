@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-modes: add upstream tramp
-Date: Wed, 14 Sep 2016 21:10:59 +0000
-Message-ID: <18602.merged.1473887459@nixpkgs.nixlore.dev>
-In-Reply-To: <18602@nixpkgs.nixlore.dev>
-References: <18602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: update packages
+Date: Wed, 14 Sep 2016 21:28:31 +0000
+Message-ID: <18591.c247160533@nixpkgs.nixlore.dev>
+In-Reply-To: <18591@nixpkgs.nixlore.dev>
+References: <18591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18602
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18591#issuecomment-247160533
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b65daaab45fd3c6fc8c871e4a1f5ab155547068.
+So far no objections, but before I can approve I need to check if my [nix-androidenvtests](https://github.com/svanderburg/nix-androidenvtests) still works properly. I'll report back ASAP.
