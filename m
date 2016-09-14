@@ -1,24 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] connman: 1.32 -> 1.33
-Date: Wed, 14 Sep 2016 16:45:38 +0000
-Message-ID: <18592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] connman: 1.32 -> 1.33
+Date: Wed, 14 Sep 2016 16:45:39 +0000
+Message-ID: <18592.c247077138@nixpkgs.nixlore.dev>
+In-Reply-To: <18592@nixpkgs.nixlore.dev>
+References: <18592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18592
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18592#issuecomment-247077138
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-updates
-###### Things done
-- Built on platform(s)
-  - [x] NixOS
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18592
-base-commit: 068106cf6a985b5ea5755d0bbad31f941804b62c
+@bendlas, thanks for your PR! By analyzing the annotation information on this pull request, we identified @groxxda, @matejc and @vcunat to be potential reviewers
