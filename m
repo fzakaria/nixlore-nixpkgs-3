@@ -1,15 +1,32 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avahi: Let the Avahi vm test wait until avahi is really up.
-Date: Wed, 14 Sep 2016 20:27:09 +0000
-Message-ID: <18604.merged.1473884829@nixpkgs.nixlore.dev>
-In-Reply-To: <18604@nixpkgs.nixlore.dev>
-References: <18604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fzf: fix cycle in bin output
+Date: Wed, 14 Sep 2016 20:32:13 +0000
+Message-ID: <18605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18604
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18605
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-16.09 as f39246836ef1bb6349668b78aaac8e8f1acd065e.
+###### Motivation for this change
+
+I have no idea why this happend, is this a more general issue with go on darwin?
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] OS X
+  - [x] No changes on other platforms
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18605
+base-commit: edcaebf1d9e7b7440985a34e5273b82bce5eb938
