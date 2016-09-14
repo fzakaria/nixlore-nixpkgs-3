@@ -1,15 +1,15 @@
-From: "aske" <aske@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] Janestreet
-Date: Wed, 14 Sep 2016 11:24:59 +0000
-Message-ID: <18572.c246983147@nixpkgs.nixlore.dev>
-In-Reply-To: <18572@nixpkgs.nixlore.dev>
-References: <18572@nixpkgs.nixlore.dev>
+Subject: Re: GHC-8.0.1: Loading temp shared object failed
+Date: Wed, 14 Sep 2016 11:27:27 +0000
+Message-ID: <18558.c246983627@nixpkgs.nixlore.dev>
+In-Reply-To: <18558@nixpkgs.nixlore.dev>
+References: <18558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18572#issuecomment-246983147
-X-GitHub-Login: aske
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18558#issuecomment-246983627
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right now I'm working on moving ocaml packages from all-packages.nix to make it look more like current haskell system; would be nice to see this PR merged first so I can deal with merge conflicts sooner ( the opposite way is fine too :) ).
+Yes, another interesting commits to test would be: e0deed0 post ghc relocation patch, pre binutils. I expect that will require some amount of building…
