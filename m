@@ -1,33 +1,62 @@
-From: "c74d" <8573dd@gmail.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nodePackages: Add Babel presets and transforms
-Date: Wed, 14 Sep 2016 07:09:26 +0000
-Message-ID: <18578.patch.2137afa17015@nixpkgs.nixlore.dev>
-In-Reply-To: <18578@nixpkgs.nixlore.dev>
-References: <18578@nixpkgs.nixlore.dev>
+Subject: Add more topic labels (was: [Nix-dev] Skillset labels)
+Date: Wed, 14 Sep 2016 07:40:29 +0000
+Message-ID: <18579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18578/commits/2137afa170155ffbf302eba9b2879ce5d737353a
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18579
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the NPM packages for the JavaScript transpiler Babel's transform
-plugins and presets (sets of transform plugins), as they were listed
-in its `README` document last I checked it, to `nodePackages`.
+Moved from the mailing list (http://lists.science.uu.nl/pipermail/nix-dev/2016-July/021181.html).
 
-I have tested these packages per nixpkgs manual section 10.1 ("Making
-patches").
+The original proposal was to add skill labels, however, I find they are mostly covered by `6.topic:` labels. Currently, we have next labels:
+- closure-size
+- darwin
+- emacs
+- erlang
+- gnome3
+- golang
+- grsecurity
+- haskell
+- hygiene
+- kernel
+- nixos
+- non-nixos
+- policy discussion
+- printing
+- python
+- qt/kde
+- reproducible builds
+- ruby
+- rust
+- usability
+- user experience
+- vim
+
+Out of those proposed on ML, next are not covered:
+- shell
+- javascript
+- erlang
+- c/c++
+- build toolchain
+- systemd
+- containers
+- virtualization
+- nixos tests
+- module system
+- java
+- tex
+- perl
+- cross-compilation
+
+Questions I have are:
+- should we add a separate `skill` label?
+- any other labels to add?
+
+/cc @wmertens @Profpatsch @danbst @matthiasbeyer
+
 ---
- .../node-packages/node-packages-v4.nix        | 27894 ++++++++++------
- .../node-packages/node-packages-v5.nix        | 23177 +++++++------
- .../node-packages/node-packages.json          |    73 +
- 3 files changed, 30484 insertions(+), 20660 deletions(-)
-
-[nixlore: this patch is 2271496 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/node-packages/node-packages-v4.nix b/pkgs/development/node-packages/node-packages-v4.nix
-diff --git a/pkgs/development/node-packages/node-packages-v5.nix b/pkgs/development/node-packages/node-packages-v5.nix
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/2137afa170155ffbf302eba9b2879ce5d737353a.patch
+GitHub: https://github.com/NixOS/nixpkgs/issues/18579
