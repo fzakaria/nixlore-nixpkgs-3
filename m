@@ -1,15 +1,17 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: update packages
-Date: Wed, 14 Sep 2016 21:28:31 +0000
-Message-ID: <18591.c247160533@nixpkgs.nixlore.dev>
-In-Reply-To: <18591@nixpkgs.nixlore.dev>
-References: <18591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm and clang: define llvm_39 and clang_39 in all-packages.nix
+Date: Wed, 14 Sep 2016 21:30:14 +0000
+Message-ID: <18599.r53242@nixpkgs.nixlore.dev>
+In-Reply-To: <18599@nixpkgs.nixlore.dev>
+References: <18599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18591#issuecomment-247160533
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18599#pullrequestreview-53242
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far no objections, but before I can approve I need to check if my [nix-androidenvtests](https://github.com/svanderburg/nix-androidenvtests) still works properly. I'll report back ASAP.
+Approved.
+
+Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
