@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mplayer: fix on darwin
-Date: Wed, 14 Sep 2016 15:38:09 +0000
-Message-ID: <18577.c247055234@nixpkgs.nixlore.dev>
-In-Reply-To: <18577@nixpkgs.nixlore.dev>
-References: <18577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wp-cli: 0.23.1 -> 0.24.1
+Date: Wed, 14 Sep 2016 15:56:03 +0000
+Message-ID: <18571.merged.1473868563@nixpkgs.nixlore.dev>
+In-Reply-To: <18571@nixpkgs.nixlore.dev>
+References: <18571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18577#issuecomment-247055234
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18571
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI you can't determine the sha for fetchpatch by using `nix-prefetch-url`
+Merged into master as 068106cf6a985b5ea5755d0bbad31f941804b62c.
