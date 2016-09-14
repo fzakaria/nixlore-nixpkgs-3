@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC-8.0.1: Loading temp shared object failed
-Date: Wed, 14 Sep 2016 14:10:51 +0000
-Message-ID: <18558.c247025430@nixpkgs.nixlore.dev>
-In-Reply-To: <18558@nixpkgs.nixlore.dev>
-References: <18558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghdl: add support for llvm backend
+Date: Wed, 14 Sep 2016 14:13:42 +0000
+Message-ID: <18566.c247026337@nixpkgs.nixlore.dev>
+In-Reply-To: <18566@nixpkgs.nixlore.dev>
+References: <18566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18558#issuecomment-247025430
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18566#issuecomment-247026337
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Someone else has seen this error: https://botbot.me/freenode/nixos/2016-08-05/?msg=70822927&page=4
+The way I intended the package was to not even start building ghdl_mcode on 64 bit systems. Is the "platforms" meta attribute wrong?
