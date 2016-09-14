@@ -1,37 +1,35 @@
-From: "Matthew Maurer" <matthew.r.maurer@gmail.com>
+From: "maurer" <maurer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] FrontC: stdenv -> lib
-Date: Wed, 14 Sep 2016 05:54:15 +0000
-Message-ID: <18575.patch.d6e4be7a7b61@nixpkgs.nixlore.dev>
-In-Reply-To: <18575@nixpkgs.nixlore.dev>
-References: <18575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] oasis: 0.4.6 -> 0.4.7
+Date: Wed, 14 Sep 2016 06:09:17 +0000
+Message-ID: <18576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18575/commits/d6e4be7a7b61ed1d499b1d467927b9cffb529b39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18576
 X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/frontc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/frontc/default.nix b/pkgs/development/ocaml-modules/frontc/default.nix
-index 71612c565854..ecf1ddc8fbae 100644
---- a/pkgs/development/ocaml-modules/frontc/default.nix
-+++ b/pkgs/development/ocaml-modules/frontc/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, buildOcaml, fetchurl}:
-+{lib, buildOcaml, fetchurl}:
- 
- buildOcaml rec {
-   name = "FrontC";
-@@ -9,7 +9,7 @@ buildOcaml rec {
-     sha256 = "16dz153s92dgbw1rrfwbhscy73did87kfmjwyh3qpvs748h1sc4g";
-   };
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     homepage = https://www.irit.fr/recherches/ARCHI/MARCH/rubrique.php3?id_rubrique=61;
-     description = "C Parsing Library";
-     license = licenses.lgpl21;
+Update oasis to allow new-style `setup.ml`
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Kept a copy of oasis_46 around for the moment to service qtest. The opam repository shows this too https://github.com/ocaml/opam-repository/issues/7305 and is keeping 4.6 around for it and similar packages for the moment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18576
+base-commit: e2a9617185321c38482cab343e5d4a6a182b7ce9
