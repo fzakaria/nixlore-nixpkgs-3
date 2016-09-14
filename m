@@ -1,32 +1,22 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "stapelberg" <stapelberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 16.09
-Date: Wed, 14 Sep 2016 05:54:55 +0000
-Message-ID: <18209.c246913584@nixpkgs.nixlore.dev>
-In-Reply-To: <18209@nixpkgs.nixlore.dev>
-References: <18209@nixpkgs.nixlore.dev>
+Subject: Re: Enable debug symbols for all packages
+Date: Wed, 14 Sep 2016 07:12:24 +0000
+Message-ID: <18530.c246925990@nixpkgs.nixlore.dev>
+In-Reply-To: <18530@nixpkgs.nixlore.dev>
+References: <18530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-246913584
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18530#issuecomment-246925990
+X-GitHub-Login: stapelberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, Sep 14, 2016 at 7:49 AM Reno Reckling notifications@github.com
-wrote:
+On the package level, compression is not accounted for in my numbers: the sizes are for the unpacked, uncompressed package contents.
 
-> @wmertens https://github.com/wmertens Not sure about the keyboard
-> tests, but could it be possible that the system is under high load/swapping
-> and 1 minute might just not be enough?
-> I would like to add timestamps to the log output to see how long it
-> actually takes from keypress to its recognition.
-> 
-> Yes, timestamps would be great, I have a script that adds prefixes to
-> stdout and stderr but keeps them interleaved, should not be hard to also
-> add time deltas. Anyone opposed?
-> 
-> In general, would it be possible to attach vnc or something to qemu and do
-> a screen recording of the test? I would like to see a tab in hydra to show
-> me a video of the failed test session.
-> 
-> ¯_(ツ)_/¯ dunno
+On the debug file level, I can’t tell whether they are compressed or not…?
+
+```
+$ file /usr/lib/debug/.build-id/ee/13cb8a18d72bea00fd7f7ff22544d3024eb5c3.debug
+/usr/lib/debug/.build-id/ee/13cb8a18d72bea00fd7f7ff22544d3024eb5c3.debug: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter *empty*, for GNU/Linux 2.6.32, BuildID[sha1]=ee13cb8a18d72bea00fd7f7ff22544d3024eb5c3, not stripped
+```
