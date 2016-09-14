@@ -1,15 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add nix.optimise service
-Date: Wed, 14 Sep 2016 01:04:55 +0000
-Message-ID: <18378.c246875174@nixpkgs.nixlore.dev>
-In-Reply-To: <18378@nixpkgs.nixlore.dev>
-References: <18378@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 16.09
+Date: Wed, 14 Sep 2016 04:59:30 +0000
+Message-ID: <18209.c246906853@nixpkgs.nixlore.dev>
+In-Reply-To: <18209@nixpkgs.nixlore.dev>
+References: <18209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18378#issuecomment-246875174
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-246906853
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, thanks for the pointers all.  I'm going to make the tweaks suggested here, and also prepare a documentation update or two to go along with it.  Personal hacking time is scarce though, so it may be a few days ...
+The keyboard tests do a poll with a 1 minute timeout and they still fail 🙂
