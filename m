@@ -1,15 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] virtualbox: 5.0.26 -> 5.1.6
-Date: Wed, 14 Sep 2016 00:27:41 +0000
-Message-ID: <18540.merged.1473812861@nixpkgs.nixlore.dev>
-In-Reply-To: <18540@nixpkgs.nixlore.dev>
-References: <18540@nixpkgs.nixlore.dev>
+Subject: Re: db is broken on darwin on staging
+Date: Wed, 14 Sep 2016 00:45:05 +0000
+Message-ID: <18549.c246872030@nixpkgs.nixlore.dev>
+In-Reply-To: <18549@nixpkgs.nixlore.dev>
+References: <18549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18540
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18549#issuecomment-246872030
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7563efa6e01c3dbc883a1c0047d4beeddc4fc86.
+Fixed! Thanks!
+
+(New 10.12 problem now related to GHC 7.4.2. I'll file something when I've gotten to the bottom of it.)
