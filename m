@@ -1,17 +1,32 @@
-From: "travisbhartwell" <travisbhartwell@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build gtk2hs-buildtools with latest nixos-unstable
-Date: Wed, 14 Sep 2016 23:24:14 +0000
-Message-ID: <18586.c247187400@nixpkgs.nixlore.dev>
-In-Reply-To: <18586@nixpkgs.nixlore.dev>
-References: <18586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update libtiff URLs
+Date: Wed, 14 Sep 2016 23:26:43 +0000
+Message-ID: <18611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18586#issuecomment-247187400
-X-GitHub-Login: travisbhartwell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18611
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, yes, that was my problem.  I thought I had updated my compiler references in the right place to use the latest default compiler in nixos-unstable, but I was still referencing ghc7103.  Updating it to use ghc801 made things work.
+###### Motivation for this change
+#18607 - remotesensing.org stopped hosting libtiff
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-So this bug can be closed if it is known that `gtk2hs-buildtools` will not build on ghc7103.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18611
+base-commit: 7b65daaab45fd3c6fc8c871e4a1f5ab155547068
