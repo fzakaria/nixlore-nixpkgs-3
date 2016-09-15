@@ -1,22 +1,27 @@
 From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: update gssapi patch, fix the build
-Date: Thu, 15 Sep 2016 07:06:11 +0000
-Message-ID: <18621.rc78900785@nixpkgs.nixlore.dev>
-In-Reply-To: <18621.patch.0443792f96dd@nixpkgs.nixlore.dev>
-References: <18621@nixpkgs.nixlore.dev> <18621.patch.0443792f96dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Init mandoc at 1.13.4 & replace groff with it in libedit and bsdbuild
+Date: Thu, 15 Sep 2016 07:07:53 +0000
+Message-ID: <18619.rc78901011@nixpkgs.nixlore.dev>
+In-Reply-To: <18619.patch.c52889228024@nixpkgs.nixlore.dev>
+References: <18619@nixpkgs.nixlore.dev> <18619.patch.c52889228024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18621#discussion_r78900785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18619#discussion_r78901011
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-> @@ -17,9 +17,10 @@ let
->      sha256 = "682b4a6880d224ee0b7447241b684330b731018585f1ba519f46660c10d63950";
->    };
->  
-> +  # **please** update this patch when you update to a new openssh release.
+> diff --git a/pkgs/tools/misc/mandoc/default.nix b/pkgs/tools/misc/mandoc/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  preConfigure = ''
+> +    echo $configureLocal > configure.local
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "http://mdocml.bsd.lv/";
+> +    description = "suite of tools compiling mdoc and man.";
 
-How would I update the patch?
+Remove `.` at the end.
