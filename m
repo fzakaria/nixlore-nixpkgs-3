@@ -1,15 +1,18 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pump.io service: remove
-Date: Thu, 15 Sep 2016 00:50:47 +0000
-Message-ID: <18615.c247201728@nixpkgs.nixlore.dev>
-In-Reply-To: <18615@nixpkgs.nixlore.dev>
-References: <18615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fetchdir
+Date: Thu, 15 Sep 2016 00:55:31 +0000
+Message-ID: <18613.c247202526@nixpkgs.nixlore.dev>
+In-Reply-To: <18613@nixpkgs.nixlore.dev>
+References: <18613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18615#issuecomment-247201728
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18613#issuecomment-247202526
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot to request that this be cherry-picked onto the 16.09 branch. :-)
+> This fetcher almost guarantees out of date nixpkg repositories will have a broken definition.
+
+Dou are right, I didn’t consider that. It probably also breaks if timestamps change.
+I annotated the fetcher with warning messages.
