@@ -1,20 +1,33 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Create TLA+ packages
-Date: Thu, 15 Sep 2016 21:06:59 +0000
-Message-ID: <18640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keepass: 2.33 -> 2.34
+Date: Thu, 15 Sep 2016 21:07:52 +0000
+Message-ID: <18641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18640
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18641
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the TLA+ [Toolbox](http://research.microsoft.com/en-us/um/people/lamport/tla/toolbox.html) and [TLAPS](https://tla.msr-inria.inria.fr/tlaps/content/Home.html) in Nix packages in my local config:
-- https://github.com/chris-martin/home/tree/2015254b3e1b07643a602bf3366ae7aabfd6a410/nix/pkgs/tla-plus
-- TLA+ requires a specific older version of Isabelle, 2011.1: https://github.com/chris-martin/home/tree/2015254b3e1b07643a602bf3366ae7aabfd6a410/nix/pkgs/isabelle2011-1
+###### Motivation for this change
 
-I'm planning to submit a PR at some point, but leaving this to-do item here in case somebody wants to get to this before I do.
+Version bump
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/18640
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18641
+base-commit: daa0687de8596a2e614405508f9f5e334cb239dc
