@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "odi" <odi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-packages: pafy 0.5.0 -> 0.5.2
-Date: Thu, 15 Sep 2016 19:15:26 +0000
-Message-ID: <18635.c247424271@nixpkgs.nixlore.dev>
-In-Reply-To: <18635@nixpkgs.nixlore.dev>
-References: <18635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python-packages: mps-youtube 0.2.6 -> 0.2.7.1
+Date: Thu, 15 Sep 2016 19:24:38 +0000
+Message-ID: <18636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18635#issuecomment-247424271
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18636
+X-GitHub-Login: odi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@odi, thanks for your PR! By analyzing the annotation information on this pull request, we identified @FRidh to be a potential reviewer
+###### Motivation for this change
+
+Update mps-youtube to newest release
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18636
+base-commit: daa0687de8596a2e614405508f9f5e334cb239dc
