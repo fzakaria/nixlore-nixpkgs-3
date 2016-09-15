@@ -1,15 +1,28 @@
-From: "abuibrahim" <abuibrahim@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bower2nix 3.0.1 -> 3.1.1
-Date: Thu, 15 Sep 2016 18:28:09 +0000
-Message-ID: <18617.c247410916@nixpkgs.nixlore.dev>
-In-Reply-To: <18617@nixpkgs.nixlore.dev>
-References: <18617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avfs: 1.0.3 -> 1.0.4
+Date: Thu, 15 Sep 2016 18:51:12 +0000
+Message-ID: <18634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18617#issuecomment-247410916
-X-GitHub-Login: abuibrahim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18634
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we get this into release-16.09 as well, please?
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18634
+base-commit: 51314631d6ee153dab70d99f7a08f04a89d23c5e
