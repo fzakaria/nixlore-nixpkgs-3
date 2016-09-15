@@ -1,15 +1,20 @@
 From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.9.3 -> 2.10.0
-Date: Thu, 15 Sep 2016 01:48:51 +0000
-Message-ID: <18248.c247210420@nixpkgs.nixlore.dev>
-In-Reply-To: <18248@nixpkgs.nixlore.dev>
-References: <18248@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Kernel_warning_about_zswap_during_boot_after_16.03_?= =?utf-8?q?=E2=86=92_16.09?=
+Date: Thu, 15 Sep 2016 01:57:34 +0000
+Message-ID: <18533.c247211694@nixpkgs.nixlore.dev>
+In-Reply-To: <18533@nixpkgs.nixlore.dev>
+References: <18533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18248#issuecomment-247210420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18533#issuecomment-247211694
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a chance we could get git 2.10.0 into 16.09?
+I have the same thing at work, I have not yet dug into this.
+
+When I have a few minutes, I am going to try adding the modules mentioned here:
+http://techpatterns.com/forums/about2444.html
+
+Not quite sure where to put them yet, but I suspect `boot.initrd.kernelModules`
