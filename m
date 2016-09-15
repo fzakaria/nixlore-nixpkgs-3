@@ -1,19 +1,20 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "l2dy" <l2dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghdl: add support for llvm backend
-Date: Thu, 15 Sep 2016 16:32:28 +0000
-Message-ID: <18566.r204131@nixpkgs.nixlore.dev>
-In-Reply-To: <18566@nixpkgs.nixlore.dev>
-References: <18566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hping: broken on darwin
+Date: Thu, 15 Sep 2016 16:47:07 +0000
+Message-ID: <18632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18566#pullrequestreview-204131
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18632
+X-GitHub-Login: l2dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Things done
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-ok. that looks good to me
+---
 
-Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18632
+base-commit: 51314631d6ee153dab70d99f7a08f04a89d23c5e
