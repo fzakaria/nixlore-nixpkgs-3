@@ -1,17 +1,21 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geteltorito: init at 0.6
-Date: Thu, 15 Sep 2016 09:49:14 +0000
-Message-ID: <18614.c247284818@nixpkgs.nixlore.dev>
-In-Reply-To: <18614@nixpkgs.nixlore.dev>
-References: <18614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: fix cycle in bin output
+Date: Thu, 15 Sep 2016 11:09:43 +0000
+Message-ID: <18605.rc78939196@nixpkgs.nixlore.dev>
+In-Reply-To: <18605.patch.0eddd4230678@nixpkgs.nixlore.dev>
+References: <18605@nixpkgs.nixlore.dev> <18605.patch.0eddd4230678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18614#issuecomment-247284818
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18605#discussion_r78939196
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it's your own git... Just commit the .roff \ man page instead of depending on ronn :/
+> diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
+> @@ -27,6 +27,11 @@ buildGoPackage rec {
+>      cp $src/bin/fzf-tmux $bin/bin
+>      mkdir -p $out/share/vim-plugins
+>      ln -s $out/share/go/src/github.com/junegunn/fzf $out/share/vim-plugins/${name}
 
-It’s nice, but I’m not particularly fond of adding my own stuff to the repo. This means I’d have to manually adapt it each time upstream updates. Computers are better at doing this than I am.
+I don't think we need it at all after multiple outputs. Other packages can use `fzf` source explicitly like https://github.com/NixOS/nixpkgs/pull/18487/files#diff-5274f44419e19a44108863e49e8265e8L104. Did I miss something?
