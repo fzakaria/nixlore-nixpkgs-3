@@ -1,15 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildGoPackage: deps.json -> deps.nix in NIXON
-Date: Thu, 15 Sep 2016 21:51:27 +0000
-Message-ID: <18487.c247465794@nixpkgs.nixlore.dev>
-In-Reply-To: <18487@nixpkgs.nixlore.dev>
-References: <18487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Telegraf
+Date: Thu, 15 Sep 2016 22:14:54 +0000
+Message-ID: <18437.c247470483@nixpkgs.nixlore.dev>
+In-Reply-To: <18437@nixpkgs.nixlore.dev>
+References: <18437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18487#issuecomment-247465794
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18437#issuecomment-247470483
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm I replaced `NIXON` with `nix` as you suggested.
+anything left to do?
