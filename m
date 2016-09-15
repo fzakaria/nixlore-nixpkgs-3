@@ -1,24 +1,37 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add libbitcoin packages
-Date: Thu, 15 Sep 2016 21:45:21 +0000
-Message-ID: <18644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mlterm: 3.3.8 -> 3.7.2
+Date: Thu, 15 Sep 2016 22:44:16 +0000
+Message-ID: <18645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18644
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18645
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The libbitcoin org: https://github.com/libbitcoin/
+###### Motivation for this change
 
-Looks like there was one attempt to get this started, #964, that was abandoned.
+The one reason to use mlterm, bidirectional text, wasn't working.
 
-I've gotten libbitcoin, libbitcoin-client, and libbitcoin-explorer working [in my local config](https://github.com/chris-martin/home/tree/d4d767a1e632c3729e6cd97a077ed6121a2bc3e1/nix/pkgs/libbitcoin).
-
-libbitcoin-explorer provides the `bx` executable, a command-line utility for working with bitcoin.
-
-libbitcoin-client depends on czmqpp (#18643). It looks like the czmqpp dependency has been [removed](https://github.com/libbitcoin/libbitcoin-client/commit/48a87472f015024391f486e87183ea3673181bdf#diff-67e997bcfdac55191033d57a16d1408a) from libbitcoin-client master, but a release has not been made since then.
+Notes:
+1. Tested working with and without the fribidi update ( https://github.com/NixOS/nixpkgs/pull/18623 ).
+2. 2014-08-16 (3.3.8) -> 2016-08-14 (3.7.2).
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/18644
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18645
+base-commit: 7a6b860e1c5c6e35719631ff3599521144990077
