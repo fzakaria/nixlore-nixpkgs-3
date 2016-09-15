@@ -1,15 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs24Macport: fix SDK version issue
-Date: Thu, 15 Sep 2016 21:07:31 +0000
-Message-ID: <18307.c247455853@nixpkgs.nixlore.dev>
-In-Reply-To: <18307@nixpkgs.nixlore.dev>
-References: <18307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildGoPackage: deps.json -> deps.nix in NIXON
+Date: Thu, 15 Sep 2016 21:51:27 +0000
+Message-ID: <18487.c247465794@nixpkgs.nixlore.dev>
+In-Reply-To: <18487@nixpkgs.nixlore.dev>
+References: <18487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18307#issuecomment-247455853
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18487#issuecomment-247465794
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think/hope that it will not be needed when the darwin stdenv updates come though. I believe that is why it slipped through the cracks. Thank you for merging for the time being!
+@zimbatm I replaced `NIXON` with `nix` as you suggested.
