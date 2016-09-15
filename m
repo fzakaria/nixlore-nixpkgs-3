@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gcc darwin fixes
-Date: Thu, 15 Sep 2016 23:03:36 +0000
-Message-ID: <18327.c247478950@nixpkgs.nixlore.dev>
-In-Reply-To: <18327@nixpkgs.nixlore.dev>
-References: <18327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildGoPackage: deps.json -> deps.nix in NIXON
+Date: Thu, 15 Sep 2016 23:05:36 +0000
+Message-ID: <18487.c247479238@nixpkgs.nixlore.dev>
+In-Reply-To: <18487@nixpkgs.nixlore.dev>
+References: <18487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18327#issuecomment-247478950
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18487#issuecomment-247479238
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most likely yes, probably cbb055c1d9e16e6333a199b6df0380c14af55825 forgot to remove it by mistake.
+Pushed as 914e0e594ca2d0fa5d456be208bf703d79f04fa3 on master. I squashed the commits to make it easier to cherry-pick onto the 16.09 branch.
