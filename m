@@ -1,25 +1,24 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Unbound service improvements
-Date: Thu, 15 Sep 2016 21:35:45 +0000
-Message-ID: <18630.rc79067335@nixpkgs.nixlore.dev>
-In-Reply-To: <18630.rc79066094@nixpkgs.nixlore.dev>
-References: <18630@nixpkgs.nixlore.dev> <18630.rc79066094@nixpkgs.nixlore.dev>
+Subject: Add libbitcoin packages
+Date: Thu, 15 Sep 2016 21:45:21 +0000
+Message-ID: <18644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18630#discussion_r79067335
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18644
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
-> @@ -12,9 +12,17 @@ let
->  
->    interfaces = concatMapStrings (x: "  interface: ${x}\n") cfg.interfaces;
->  
-> -  forward = optionalString (length cfg.forwardAddresses != 0)
-> -    "forward-zone:\n  name: .\n" +
-> -    concatMapStrings (x: "  forward-addr: ${x}\n") cfg.forwardAddresses;
-> +  isLocalAddress = x: substring 0 9 x == "127.0.0.1";
+The libbitcoin org: https://github.com/libbitcoin/
 
-It can be ipv6. As I understand it, the value has to be an ip address, so no localhost. I'll extend `isLocalAddress` to accomodate ipv6 addresses for completeness.
+Looks like there was one attempt to get this started, #964, that was abandoned.
+
+I've gotten libbitcoin, libbitcoin-client, and libbitcoin-explorer working [in my local config](https://github.com/chris-martin/home/tree/d4d767a1e632c3729e6cd97a077ed6121a2bc3e1/nix/pkgs/libbitcoin).
+
+libbitcoin-explorer provides the `bx` executable, a command-line utility for working with bitcoin.
+
+libbitcoin-client depends on czmqpp (#18643). It looks like the czmqpp dependency has been [removed](https://github.com/libbitcoin/libbitcoin-client/commit/48a87472f015024391f486e87183ea3673181bdf#diff-67e997bcfdac55191033d57a16d1408a) from libbitcoin-client master, but a release has not been made since then.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18644
