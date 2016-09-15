@@ -1,15 +1,15 @@
-From: "Jookia" <Jookia@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Novena platform support
-Date: Tue, 13 Sep 2016 11:37:10 +0000
-Message-ID: <16857.reopened.1473766630@nixpkgs.nixlore.dev>
-In-Reply-To: <16857@nixpkgs.nixlore.dev>
-References: <16857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/78] Adding setcap-wrapper functionality to Nix
+Date: Thu, 15 Sep 2016 11:28:15 +0000
+Message-ID: <16654.c247303061@nixpkgs.nixlore.dev>
+In-Reply-To: <16654@nixpkgs.nixlore.dev>
+References: <16654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16857
-X-GitHub-Login: Jookia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#issuecomment-247303061
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@ixmatus no worries. We release on half year which turns out to be quite fast :)
