@@ -1,37 +1,20 @@
-From: "Ruslan Babayev" <ruslan@babayev.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pktgen: 3.0.04 -> 3.0.13 (#18477)
-Date: Thu, 15 Sep 2016 21:05:50 +0000
-Message-ID: <18639.patch.acc0bf3d151e@nixpkgs.nixlore.dev>
-In-Reply-To: <18639@nixpkgs.nixlore.dev>
-References: <18639@nixpkgs.nixlore.dev>
+Subject: Create TLA+ packages
+Date: Thu, 15 Sep 2016 21:06:59 +0000
+Message-ID: <18640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18639/commits/acc0bf3d151eafb332544fe00123d4db2a4fd321
-X-GitHub-Login: abuibrahim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18640
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7b51c79ccdc802182ffe335ebe9309ea1d67ef64)
----
- pkgs/os-specific/linux/pktgen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I have the TLA+ [Toolbox](http://research.microsoft.com/en-us/um/people/lamport/tla/toolbox.html) and [TLAPS](https://tla.msr-inria.inria.fr/tlaps/content/Home.html) in Nix packages in my local config:
+- https://github.com/chris-martin/home/tree/2015254b3e1b07643a602bf3366ae7aabfd6a410/nix/pkgs/tla-plus
+- TLA+ requires a specific older version of Isabelle, 2011.1: https://github.com/chris-martin/home/tree/2015254b3e1b07643a602bf3366ae7aabfd6a410/nix/pkgs/isabelle2011-1
 
-diff --git a/pkgs/os-specific/linux/pktgen/default.nix b/pkgs/os-specific/linux/pktgen/default.nix
-index 5154ccce1b49..b591c3b002c6 100644
---- a/pkgs/os-specific/linux/pktgen/default.nix
-+++ b/pkgs/os-specific/linux/pktgen/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "pktgen-${version}";
--  version = "3.0.04";
-+  version = "3.0.13";
- 
-   src = fetchurl {
-     url = "http://dpdk.org/browse/apps/pktgen-dpdk/snapshot/pktgen-${version}.tar.gz";
--    sha256 = "0vrmbpl8zaal5zjwyzlx0y3d6jydfxdmf0psdj7ic37h5yh2iv2q";
-+    sha256 = "64629b454ed8dc036d5e9bb30b3ae84a0bab0142b651c72da85ab1454e9ae0d6";
-   };
- 
-   nativeBuildInputs = stdenv.lib.optionals withGtk [ pkgconfig ];
+I'm planning to submit a PR at some point, but leaving this to-do item here in case somebody wants to get to this before I do.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18640
