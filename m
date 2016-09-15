@@ -1,23 +1,90 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pump.io service: remove
-Date: Thu, 15 Sep 2016 02:24:24 +0000
-Message-ID: <18615.c247215528@nixpkgs.nixlore.dev>
-In-Reply-To: <18615@nixpkgs.nixlore.dev>
-References: <18615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geteltorito: init at 0.6
+Date: Thu, 15 Sep 2016 02:25:55 +0000
+Message-ID: <18614.c247215735@nixpkgs.nixlore.dev>
+In-Reply-To: <18614@nixpkgs.nixlore.dev>
+References: <18614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18615#issuecomment-247215528
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18614#issuecomment-247215735
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Naive question, is there a motivation for a total removal beside the difficulty to upgrade and the few users?
+it's your own git... Just commit the .roff \ man page instead of depending on ronn :/
 
-Even if there are few users, removing the service/package will be troublesome for them.
+(EDIT) Here, just use this mdoc:
 
-IMHO, removing services or package because there are a few users is not a healthy position.
-First, because "few" is subjective as it is hard to have this kind of information, and second because it means that any "impopular" service/package can disappear any day.
-That could result in an unreliable image for NixOS.
+```
+.Dd 2015-02-25
+.Dt GETELTORITO 1
+.Os Unix
+.Sh NAME
+.Nm geteltorito
+.Nd an El Torito boot image extractor
+.Sh SYNOPSIS
+.Nm
+.Op Fl hv
+.Op Fl o Ar outputfilename
+.Ar cd-image
+.Nm
+.Ar cd-image
+>
+.Ar outputfilename
+.Sh DESCRIPTION
+.Nm
+will try to extract the initial (default) El Torito image from a bootable CD (or cd-image) given by
+.Ar cd-image
+and write the data extracted to STDOUT or to
+.Ar outputfilename \.
+All other information is written to STDERR (e.g. type and size of image).
+.Pp
+.Nm
+will not extract any of other possibly existing bootimages that are allowed by the El Torito standard.
+.Pp
+.Bl -tag -width "outputfilename" -compact
+.It cd-image
+bootable CD or cd-image
+.It outputfilename
+optional output file name
+.El
+.Bl -tag -width -indent
+.It Fl h
+Build-in help.
+.It Fl v
+Print version of script and exit.
+.It Fl o
+Write extracted data to
+.Pa outputfilename
+instead of
+.Pa STDOUT \.
+.El
+.Sh ABOUT
+.Bl -tag -width "Version:"
+.It Author:
+Rainer Krienke
+.It Email:
+krienke@uni-koblenz.de
+.It License:
+GPL v2
+.It Version:
+0.6
+.El
+.Sh FILES
+.Bl -tag -width "/usr/share/man/man1/geteltorito.1" -compact
+.It Pa /usr/share/bin/geteltorito
+The
+.Nm
+perl script.
+.It Pa /usr/share/man/man1/geteltorito.1
+This help file.
+.El
+.Sh SEE ALSO
+.Xr perl 1
 
-If we go for a total removal, this should be documented in the release notes as pump.io was part of the 16.03 release.
+```
+
+It lints fine and you can examine the output with _man ./geteltorito.roff_. You can use groff -mdoc to compile it to whatever.
+
+Good luck!
