@@ -1,33 +1,35 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openssh: update gssapi patch, fix the build
-Date: Thu, 15 Sep 2016 03:46:59 +0000
-Message-ID: <18620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssh: update gssapi patch, fix the build
+Date: Thu, 15 Sep 2016 03:47:00 +0000
+Message-ID: <18620.patch.43dcb662e728@nixpkgs.nixlore.dev>
+In-Reply-To: <18620@nixpkgs.nixlore.dev>
+References: <18620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18620/commits/43dcb662e72826beb70c4f298eee38727c91c61b
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Another ssh update, another broken gssapi.patch
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/openssh/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18620
-base-commit: 56904d7c423f2b13b37fbd29f39bbb4b52bc7824
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index 8f4c0aa54dfa..a6e4b7c4c209 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -17,9 +17,10 @@ let
+     sha256 = "682b4a6880d224ee0b7447241b684330b731018585f1ba519f46660c10d63950";
+   };
+ 
++  # **please** update this patch when you update to a new openssh release.
+   gssapiSrc = fetchpatch {
+-    url = "https://anonscm.debian.org/cgit/pkg-ssh/openssh.git/plain/debian/patches/gssapi.patch?id=46961f5704f8e86cea3e99253faad55aef4d8f35";
+-    sha256 = "01mf2vx1gavypbdx06mcbmcrkm2smff0h3jfmr61k6h6j3xk88y5";
++    url = "https://anonscm.debian.org/cgit/pkg-ssh/openssh.git/plain/debian/patches/gssapi.patch?id=477bb7636238c106f8cd7c868a8c0c5eabcfb3db";
++    sha256 = "1kcx2rw6z7y591vr60ww2m2civ0cx6f6awdpi66p1sric9b65si3";
+   };
+ 
+ in
