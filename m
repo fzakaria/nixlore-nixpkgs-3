@@ -1,13 +1,13 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Unbound service improvements
-Date: Thu, 15 Sep 2016 21:28:43 +0000
-Message-ID: <18630.rc79066094@nixpkgs.nixlore.dev>
-In-Reply-To: <18630.patch.22d6c97855b9@nixpkgs.nixlore.dev>
-References: <18630@nixpkgs.nixlore.dev> <18630.patch.22d6c97855b9@nixpkgs.nixlore.dev>
+Date: Thu, 15 Sep 2016 21:35:45 +0000
+Message-ID: <18630.rc79067335@nixpkgs.nixlore.dev>
+In-Reply-To: <18630.rc79066094@nixpkgs.nixlore.dev>
+References: <18630@nixpkgs.nixlore.dev> <18630.rc79066094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18630#discussion_r79066094
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18630#discussion_r79067335
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > -    concatMapStrings (x: "  forward-addr: ${x}\n") cfg.forwardAddresses;
 > +  isLocalAddress = x: substring 0 9 x == "127.0.0.1";
 
-Can ipv6 address or `localhost` occur here?
+It can be ipv6. As I understand it, the value has to be an ip address, so no localhost. I'll extend `isLocalAddress` to accomodate ipv6 addresses for completeness.
