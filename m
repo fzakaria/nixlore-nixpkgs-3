@@ -1,18 +1,18 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fetchdir
-Date: Thu, 15 Sep 2016 00:55:31 +0000
-Message-ID: <18613.c247202526@nixpkgs.nixlore.dev>
-In-Reply-To: <18613@nixpkgs.nixlore.dev>
-References: <18613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add `htmlhint` and `csslint` to `nodePackages`
+Date: Thu, 15 Sep 2016 00:57:44 +0000
+Message-ID: <18616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18613#issuecomment-247202526
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18616
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This fetcher almost guarantees out of date nixpkg repositories will have a broken definition.
+These patches add the NPM packages `htmlhint` and `csslint`, linters
+for HTML and CSS respectively, to `nodePackages`.
 
-Dou are right, I didn’t consider that. It probably also breaks if timestamps change.
-I annotated the fetcher with warning messages.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18616
+base-commit: 56904d7c423f2b13b37fbd29f39bbb4b52bc7824
