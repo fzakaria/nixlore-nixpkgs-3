@@ -1,75 +1,34 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] Revert "bundix: 2.2.0"
-Date: Fri, 16 Sep 2016 22:32:52 +0000
-Message-ID: <18679.patch.2ee59910dbaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] lyx: clean the expression a bit
+Date: Fri, 16 Sep 2016 22:32:53 +0000
+Message-ID: <18679.patch.8926221e31af@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/2ee59910dbafbd01f14dfa3231b0940d5bc0f2d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/8926221e31af34d355154ad49904a312d1b0c6da
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit add3d4d45b853230ac890bd5c8411cac072bfcee)
-Signed-off-by: Domen Kožar <domen@dev.si>
----
- .../ruby-modules/bundix/default.nix           | 45 +++++++++++--------
- 1 file changed, 26 insertions(+), 19 deletions(-)
+Thanks to Sergiu Ivanov <sivanov@colimite.fr>
 
-diff --git a/pkgs/development/ruby-modules/bundix/default.nix b/pkgs/development/ruby-modules/bundix/default.nix
-index 8a1207269d28..378f148ca6ac 100644
---- a/pkgs/development/ruby-modules/bundix/default.nix
-+++ b/pkgs/development/ruby-modules/bundix/default.nix
-@@ -1,24 +1,31 @@
--{ lib, stdenv, fetchFromGitHub, nix, nix-prefetch-git, bundler, makeWrapper }:
--stdenv.mkDerivation rec {
--  version = "2.2.0";
--  name = "bundix-${version}";
-+{ buildRubyGem, lib, bundler, ruby, nix, nix-prefetch-git }:
+(cherry picked from commit 168d6fdf219d3f41d55cf33c984d9b4b212a3d8e)
+---
+ pkgs/applications/misc/lyx/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/lyx/default.nix b/pkgs/applications/misc/lyx/default.nix
+index db0980fa965f..58d95d3b3fa2 100644
+--- a/pkgs/applications/misc/lyx/default.nix
++++ b/pkgs/applications/misc/lyx/default.nix
+@@ -29,8 +29,6 @@ stdenv.mkDerivation rec {
  
--  src = fetchFromGitHub {
--    owner = "manveru";
--    repo = "bundix";
--    rev = version;
--    sha256 = "0lnzkwxprdz73axk54y5p5xkw56n3lra9v2dsvqjfw0ab66ld0iy";
--  };
--  phases = "installPhase";
--  installPhase = ''
--    mkdir -p $out
--    makeWrapper $src/bin/bundix $out/bin/bundix \
--      --prefix PATH : "${nix.out}/bin" \
--      --prefix PATH : "${nix-prefetch-git.out}/bin" \
--      --set GEM_PATH "${bundler}/${bundler.ruby.gemPath}"
--  '';
-+buildRubyGem rec {
-+  inherit ruby;
-+
-+  name = "${gemName}-${version}";
-+  gemName = "bundix";
-+  version = "2.0.8";
- 
--  nativeBuildInputs = [makeWrapper];
-+  sha256 = "0ikpf2g01izadjpdnc4k2rb9v4g11f1jk2y5alxc7n7rxjkwdc66";
-+
-+  buildInputs = [bundler];
-+
-+  postInstall = ''
-+    substituteInPlace $GEM_HOME/gems/${gemName}-${version}/lib/bundix.rb \
-+      --replace \
-+        "'nix-instantiate'" \
-+        "'${nix.out}/bin/nix-instantiate'" \
-+      --replace \
-+        "'nix-hash'" \
-+        "'${nix.out}/bin/nix-hash'" \
-+      --replace \
-+        "'nix-prefetch-url'" \
-+        "'${nix.out}/bin/nix-prefetch-url'" \
-+      --replace \
-+        "'nix-prefetch-git'" \
-+        "'${nix-prefetch-git}/bin/nix-prefetch-git'"
-+  '';
- 
-   meta = {
-     inherit version;
+   # python is run during runtime to do various tasks
+   postFixup = ''
+-    sed '1s:/usr/bin/python:${python}/bin/python:'
+-
+     wrapProgram "$out/bin/lyx" \
+       --prefix PATH : '${python}/bin'
+   '';
