@@ -1,44 +1,45 @@
-From: "rushmorem" <rushmore@webenchanter.com>
+From: "Karn Kallio" <tierpluspluslists@skami.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] lizardfs: fix building manpages
-Date: Fri, 16 Sep 2016 22:32:12 +0000
-Message-ID: <18679.patch.3217c60595ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] pygobject
+Date: Fri, 16 Sep 2016 22:32:13 +0000
+Message-ID: <18679.patch.826d7d0a321f@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/3217c60595ab0ba43c006f5ab8c1de29622dcc2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/826d7d0a321f290729f1543811ab4a21fb39a4f9
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 757975c4398403d3b28dfb0313d80784e0176a04)
----
- pkgs/tools/filesystems/lizardfs/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+In the pygobject package of pythonPackages the codegen python files are
+executable and get wrapped, which causes pygtk to not build because it
+uses the python program to execute them.  The attached patch makes them
+not executable so they do not get wrapped and cause pygtk to fail its
+build.
 
-diff --git a/pkgs/tools/filesystems/lizardfs/default.nix b/pkgs/tools/filesystems/lizardfs/default.nix
-index b956083840bd..0301d2e18fbf 100644
---- a/pkgs/tools/filesystems/lizardfs/default.nix
-+++ b/pkgs/tools/filesystems/lizardfs/default.nix
-@@ -7,6 +7,8 @@
- , asciidoc
- , libxml2
- , libxslt
-+, docbook_xml_dtd_412
-+, docbook_xsl
- , boost
- , pkgconfig
- , judy
-@@ -25,7 +27,10 @@ stdenv.mkDerivation rec {
-     sha256 = "18p2pj9crjqgxxxzdfcs3j3fqhinmwi7qxcf71jsw17syqwyygh8";
-   };
+From 931b7998658fa72323c9a76e7b336fe726a9cc61 Mon Sep 17 00:00:00 2001
+From: Karn Kallio <kkallio@skami.org>
+Date: Fri, 2 Sep 2016 15:30:42 -0400
+Subject: [PATCH] pygobject: prevent wrapping of codegen/*.py files.
+
+(cherry picked from commit ce3daae51a8c0ef38b0c59a4e672ccdd7b1e7e58)
+---
+ pkgs/development/python-modules/pygobject/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pygobject/default.nix b/pkgs/development/python-modules/pygobject/default.nix
+index 3a647cadd4d0..0bbe4ffb3c21 100644
+--- a/pkgs/development/python-modules/pygobject/default.nix
++++ b/pkgs/development/python-modules/pygobject/default.nix
+@@ -26,6 +26,10 @@ mkPythonDerivation rec {
+   # effect, but we leave it in case somebody expects and calls it.
+   postInstall = ''
+     mv $out/lib/${python.libPrefix}/site-packages/{pygtk.pth,${name}.pth}
++
++    # Prevent wrapping of codegen files as these are meant to be
++    # executed by the python program
++    chmod a-x $out/share/pygobject/*/codegen/*.py
+   '';
  
--  buildInputs = [ cmake fuse asciidoc libxml2.bin libxslt.bin zlib boost pkgconfig judy pam makeWrapper ];
-+  buildInputs = 
-+    [ cmake fuse asciidoc libxml2 libxslt docbook_xml_dtd_412 docbook_xsl
-+      zlib boost pkgconfig judy pam makeWrapper
-+    ];
- 
-   patches = [ ./412.patch ];
- 
+   meta = {
