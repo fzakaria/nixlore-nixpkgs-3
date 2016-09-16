@@ -1,54 +1,35 @@
-From: "John Ericson" <Ericson2314@Yahoo.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openvpn: Optional pkcs11 support
-Date: Fri, 16 Sep 2016 03:41:39 +0000
-Message-ID: <18650.patch.ea1caf92725f@nixpkgs.nixlore.dev>
-In-Reply-To: <18650@nixpkgs.nixlore.dev>
-References: <18650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] corebird: init at 1.3.1
+Date: Fri, 16 Sep 2016 04:12:03 +0000
+Message-ID: <18651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18650/commits/ea1caf92725f72c8cb1a0f68c54fe7e6a6f41e8f
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18651
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/openvpn/default.nix | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/openvpn/default.nix b/pkgs/tools/networking/openvpn/default.nix
-index e666cf7f605d..3f4f1244e1b7 100644
---- a/pkgs/tools/networking/openvpn/default.nix
-+++ b/pkgs/tools/networking/openvpn/default.nix
-@@ -1,4 +1,8 @@
--{ stdenv, fetchurl, iproute, lzo, openssl, pam, systemd, pkgconfig }:
-+{ stdenv, fetchurl, iproute, lzo, openssl, pam, systemd, pkgconfig
-+, pkcs11Support ? false, pkcs11helper ? null,
-+}:
-+
-+assert pkcs11Support -> (pkcs11helper != null);
- 
- with stdenv.lib;
- 
-@@ -13,13 +17,14 @@ stdenv.mkDerivation rec {
-   patches = optional stdenv.isLinux ./systemd-notify.patch;
- 
-   buildInputs = [ lzo openssl pkgconfig ]
--                  ++ optionals stdenv.isLinux [ pam systemd iproute ];
--
--  configureFlags = optionalString stdenv.isLinux ''
--    --enable-systemd
--    --enable-iproute2
--    IPROUTE=${iproute}/sbin/ip
--  '';
-+                  ++ optionals stdenv.isLinux [ pam systemd iproute ]
-+                  ++ optional pkcs11Support pkcs11helper;
-+
-+  configureFlags = optionals stdenv.isLinux [
-+    "--enable-systemd"
-+    "--enable-iproute2"
-+    "IPROUTE=${iproute}/sbin/ip" ]
-+    ++ optional pkcs11Support "--enable-pkcs11";
- 
-   postInstall = ''
-     mkdir -p $out/share/doc/openvpn/examples
+Corebird is a Twitter client for Linux.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+This is my first contribution to nixpkgs. Feedback welcome and appreciated.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18651
+base-commit: 02bd1275f0455e58823896704ebc082320ac2e78
