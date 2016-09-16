@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Kernel_warning_about_zswap_during_boot_after_16.03_?= =?utf-8?q?=E2=86=92_16.09?=
-Date: Fri, 16 Sep 2016 00:23:11 +0000
-Message-ID: <18533.c247490229@nixpkgs.nixlore.dev>
-In-Reply-To: <18533@nixpkgs.nixlore.dev>
-References: <18533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Use mkEnableOption throughout Nixos where appropriate
+Date: Fri, 16 Sep 2016 04:08:57 +0000
+Message-ID: <18526.c247513780@nixpkgs.nixlore.dev>
+In-Reply-To: <18526@nixpkgs.nixlore.dev>
+References: <18526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18533#issuecomment-247490229
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526#issuecomment-247513780
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZSWAP needs to be compiled into the kernel -- it's not a module. So, to fix this error, we need to compile `zbud` into kernel too, and maybe make `zsmalloc` a module to save some space.
+I think we should get rid of `mkEnableOption`.
+1. I believe getting new people contributing is extremely important to NixOS. Nixpkgs, being without static types, is somewhat intimidating to read as a newcomer. You gain a foothold in this repo is recognizing patterns (such as seeing `mkOption` in a lot of places), grepping for things (such as to find examples of how `mkOption` is used), and building new things by following examples in the code (such as adding a new option by copying and modifying an existing `mkOption` call). More functions means less uniformity among the packages and a more difficult initial orientation process.
+2. This is likely to encourage poor documentation. The default description, `Whether to enable ${name}`, is not sufficient for all boolean options. `mkEnableOption` rewards not including a more meaningful description, and it introduces friction into doing so later (since it requires changing to a different function).
