@@ -1,15 +1,25 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Setting_`nixos.config.networking.enable`:_attribute_?= =?utf-8?q?=E2=80=98networking=E2=80=99_missing?=
-Date: Fri, 16 Sep 2016 18:55:23 +0000
-Message-ID: <18271.closed.1474052123@nixpkgs.nixlore.dev>
-In-Reply-To: <18271@nixpkgs.nixlore.dev>
-References: <18271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add .overrideDerivation and .overrideAttrs to packages created with callPackages
+Date: Fri, 16 Sep 2016 19:05:12 +0000
+Message-ID: <18455.rc79232095@nixpkgs.nixlore.dev>
+In-Reply-To: <18455.rc79162042@nixpkgs.nixlore.dev>
+References: <18455@nixpkgs.nixlore.dev> <18455.rc79162042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18271
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18455#discussion_r79232095
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/lib/customisation.nix b/lib/customisation.nix
+> @@ -106,9 +107,7 @@ rec {
+>        auto = builtins.intersectAttrs (builtins.functionArgs f) autoArgs;
+>        finalArgs = auto // args;
+>        pkgs = f finalArgs;
+> -      mkAttrOverridable = name: pkg: pkg // {
+> -        override = newArgs: mkAttrOverridable name (f (finalArgs // newArgs)).${name};
+> -      };
+> +      mkAttrOverridable = name: pkg: makeOverridableGeneric (x: x."${name}") f finalArgs;
+
+my bad, how had I missed that?..
