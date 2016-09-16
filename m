@@ -1,15 +1,17 @@
 From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cadvisor: update and fix test
-Date: Fri, 16 Sep 2016 17:02:37 +0000
-Message-ID: <18624.c247653449@nixpkgs.nixlore.dev>
-In-Reply-To: <18624@nixpkgs.nixlore.dev>
-References: <18624@nixpkgs.nixlore.dev>
+Subject: Re: Add node.js to nixpkgs manual's "Support for specific programming languages" section
+Date: Fri, 16 Sep 2016 17:08:04 +0000
+Message-ID: <18609.c247654694@nixpkgs.nixlore.dev>
+In-Reply-To: <18609@nixpkgs.nixlore.dev>
+References: <18609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18624#issuecomment-247653449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18609#issuecomment-247654694
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#18671 should hopefully fix that.
+> Can anyone clue me in to how they're generated?
+
+They are generated in https://github.com/NixOS/nixpkgs/blob/master/doc/default.nix#L24-L66 (using pandoc).
