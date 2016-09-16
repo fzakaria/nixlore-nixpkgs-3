@@ -1,50 +1,41 @@
-From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] xorg: Mark obsolete xorgvideo* drivers broken
-Date: Fri, 16 Sep 2016 22:31:59 +0000
-Message-ID: <18679.patch.5d3d126cdf48@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] pythonPackages.django: 1.10 -> 1.10.1
+Date: Fri, 16 Sep 2016 22:32:00 +0000
+Message-ID: <18679.patch.afb874734d12@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/5d3d126cdf485b4469b12304c86978e396fe70c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/afb874734d1268cffd2ae8075aef4855710a3279
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are now showing up as broken builds in Hydra since 2daefaf4572.
-None of these compiled even in 16.03 and I think all of them are
-for pretty obsolete hardware, so just mark them as broken.
+This is a bugfix release in the 1.10 branch.
+See https://docs.djangoproject.com/en/1.10/releases/1.10.1/
 
-(In principle the xorg generator could be made to ignore them but that
-would be more work.)
-
-(cherry picked from commit 79d673e21cdaf80c367de743be774ef95d6636d1)
+(cherry picked from commit d77e00348c19fc766e398a0ce2a6c98ccc2e048a)
 ---
- pkgs/servers/x11/xorg/overrides.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index d011391da3f8..1f2c616f1cfb 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -327,6 +327,19 @@ in
-     ];
-   };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ea31cac99679..cffb0c02f2a5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9176,12 +9176,12 @@ in modules // {
  
-+  # Obsolete drivers that don't compile anymore.
-+  xf86videoark        = attrs: attrs // { meta = attrs.meta // { broken = true; }; };
-+  xf86videogeode      = attrs: attrs // { meta = attrs.meta // { broken = true; }; };
-+  xf86videoglide      = attrs: attrs // { meta = attrs.meta // { broken = true; }; };
-+  xf86videoglint      = attrs: attrs // { meta = attrs.meta // { broken = true; }; };
-+  xf86videoi128       = attrs: attrs // { meta = attrs.meta // { broken = true; }; };
-+  xf86videonewport    = attrs: attrs // { meta = attrs.meta // { broken = true; }; };
-+  xf86videoopenchrome = attrs: attrs // { meta = attrs.meta // { broken = true; }; };
-+  xf86videotga        = attrs: attrs // { meta = attrs.meta // { broken = true; }; };
-+  xf86videov4l        = attrs: attrs // { meta = attrs.meta // { broken = true; }; };
-+  xf86videovoodoo     = attrs: attrs // { meta = attrs.meta // { broken = true; }; };
-+  xf86videowsfb       = attrs: attrs // { meta = attrs.meta // { broken = true; }; };
-+
-   xf86videoamdgpu = attrs: attrs // {
-     configureFlags = [ "--with-xorg-conf-dir=$(out)/share/X11/xorg.conf.d" ];
-   };
+   django_1_10 = buildPythonPackage rec {
+     name = "Django-${version}";
+-    version = "1.10";
++    version = "1.10.1";
+     disabled = pythonOlder "2.7";
+ 
+     src = pkgs.fetchurl {
+       url = "http://www.djangoproject.com/m/releases/1.10/${name}.tar.gz";
+-      sha256 = "01bh5yra6zyxcpqacahbwfbn0y4ivw07j2jsw3crvmjzivb6if26";
++      sha256 = "1wr438yykg0m5s9xini36hc826di55jm6by8syplczxnbjrcbrnn";
+     };
+ 
+     patches = [
