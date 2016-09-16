@@ -1,15 +1,15 @@
-From: "mikefaille" <mikefaille@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Kubernetes : upgrade to 1.3 and various adaptations
-Date: Fri, 16 Sep 2016 19:51:33 +0000
-Message-ID: <18673.closed.1474055493@nixpkgs.nixlore.dev>
-In-Reply-To: <18673@nixpkgs.nixlore.dev>
-References: <18673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sauce-connect: 4.3.16 -> 4.4.0
+Date: Fri, 16 Sep 2016 19:52:18 +0000
+Message-ID: <18670.c247692892@nixpkgs.nixlore.dev>
+In-Reply-To: <18670@nixpkgs.nixlore.dev>
+References: <18670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18673
-X-GitHub-Login: mikefaille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18670#issuecomment-247692892
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I just tested `sc` on NixOS ✅
