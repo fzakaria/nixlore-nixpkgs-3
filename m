@@ -1,46 +1,44 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] systemd: apply patch to fix #18158
-Date: Fri, 16 Sep 2016 22:32:14 +0000
-Message-ID: <18679.patch.f0fd5788c024@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] extremetuxracer: Fix build
+Date: Fri, 16 Sep 2016 22:32:15 +0000
+Message-ID: <18679.patch.fea7b30e1ab3@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/f0fd5788c024a39e418a6eb71fff028cc0f0c65e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/fea7b30e1ab3323415329e7e42692d477c0a5af2
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See:
- - https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=834367
- - https://github.com/systemd/systemd/issues/3842
----
- pkgs/os-specific/linux/systemd/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Fixes:
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index eff515c3dad1..d02f7291df52 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
+````
+ft_font.h:24:22: fatal error: ft2build.h: No such file or directory
+````
+
+Probably something propagated this previously.
+---
+ pkgs/games/extremetuxracer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/extremetuxracer/default.nix b/pkgs/games/extremetuxracer/default.nix
+index 26323636402f..0a94a1c433da 100644
+--- a/pkgs/games/extremetuxracer/default.nix
++++ b/pkgs/games/extremetuxracer/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, pkgconfig, intltool, gperf, libcap, kmod
-+{ stdenv, fetchFromGitHub, fetchpatch, pkgconfig, intltool, gperf, libcap, kmod
- , zlib, xz, pam, acl, cryptsetup, libuuid, m4, utillinux, libffi
- , glib, kbd, libxslt, coreutils, libgcrypt, libgpgerror, libapparmor, audit, lz4
- , kexectools, libmicrohttpd, linuxHeaders ? stdenv.cc.libc.linuxHeaders, libseccomp
-@@ -20,6 +20,14 @@ stdenv.mkDerivation rec {
-     sha256 = "021b7filp1dlhic1iv54b821w7mj5595njvzns939pmn636ry4m5";
+-{ stdenv, fetchurl, mesa, libX11, xproto, tcl, freeglut
++{ stdenv, fetchurl, mesa, libX11, xproto, tcl, freeglut, freetype
+ , SDL, SDL_mixer, SDL_image, libXi, inputproto
+ , libXmu, libXext, xextproto, libXt, libSM, libICE
+ , libpng, pkgconfig, gettext, intltool
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
    };
  
-+  patches = [
-+    # Fixes tty issues, see #18158. Remove when upgrading to systemd 232.
-+    (fetchpatch {
-+      url = "https://github.com/systemd/systemd/commit/bd64d82c1c0e3fe2a5f9b3dd9132d62834f50b2d.patch";
-+      sha256 = "1gc9fxdlnfmjhbi77xfwcb5mkhryjsdi0rmbh2lq2qq737iyqqwm";
-+    })
-+  ];
-+
-   /* gave up for now!
-   outputs = [ "out" "libudev" "doc" ]; # maybe: "dev"
-   # note: there are many references to ${systemd}/...
+   buildInputs = [
+-    mesa libX11 xproto tcl freeglut
++    mesa libX11 xproto tcl freeglut freetype
+     SDL SDL_mixer SDL_image libXi inputproto
+     libXmu libXext xextproto libXt libSM libICE
+     libpng pkgconfig gettext intltool
