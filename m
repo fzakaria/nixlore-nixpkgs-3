@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: fix cycle in bin output
-Date: Fri, 16 Sep 2016 21:31:43 +0000
-Message-ID: <18605.c247714040@nixpkgs.nixlore.dev>
-In-Reply-To: <18605@nixpkgs.nixlore.dev>
-References: <18605@nixpkgs.nixlore.dev>
+Subject: Re: no validation on systemd timer during build time
+Date: Fri, 16 Sep 2016 21:35:02 +0000
+Message-ID: <18594.c247714657@nixpkgs.nixlore.dev>
+In-Reply-To: <18594@nixpkgs.nixlore.dev>
+References: <18594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18605#issuecomment-247714040
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18594#issuecomment-247714657
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't seem to be a go-only thing, at least mariadb has needed similar things in the past: 5ced92f83bb260c59d58daec8e871d8a349b4467. I would guess that the underlying reason is that Darwin doesn't do the equivalent of Linux's `patchelf --shrink-rpath`, but I could be totally wrong.
+OK, I did some more testing here. Looks like there is no validation for any systemd files. I'll try to make some work here and add validation.
