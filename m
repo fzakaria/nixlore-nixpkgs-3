@@ -1,17 +1,17 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] virtualbox: 5.0.26 -> 5.1.6
-Date: Fri, 16 Sep 2016 20:07:50 +0000
-Message-ID: <18540.c247696054@nixpkgs.nixlore.dev>
-In-Reply-To: <18540@nixpkgs.nixlore.dev>
-References: <18540@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 16.09
+Date: Fri, 16 Sep 2016 20:13:36 +0000
+Message-ID: <18209.c247697232@nixpkgs.nixlore.dev>
+In-Reply-To: <18209@nixpkgs.nixlore.dev>
+References: <18209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18540#issuecomment-247696054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-247697232
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome work :)
+@the-kenny hm, transient error then?
 
-There is one test failing with kernel panics however: http://hydra.nixos.org/build/40690563/nixlog/3/raw
+grsecurity and virtualbox tests have both kernel panics: http://hydra.nixos.org/build/40684687 http://hydra.nixos.org/build/40690563
