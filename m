@@ -1,40 +1,33 @@
-From: "Karn Kallio" <tierpluspluslists@skami.org>
+From: "Rob Vermaas" <rob.vermaas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] glu dev in mesa attribute
-Date: Fri, 16 Sep 2016 22:31:51 +0000
-Message-ID: <18679.patch.99cff11b7ac6@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] bightbox-image.nix: use lib in stead of stdenv.lib. Fixes #18208
+Date: Fri, 16 Sep 2016 22:31:52 +0000
+Message-ID: <18679.patch.f3a5949049cf@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/99cff11b7ac6c41e6882ef4efea56d097881dfd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/f3a5949049cff78b40650228c03393c2ce1c97e1
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After making multiple outputs in the mesa_glu package the headers are
-not included in the mesa attribute.  The attached patch puts them in it.
-
-From ced24208a300bea8234e7898ae6fec34fbd67289 Mon Sep 17 00:00:00 2001
-From: Karn Kallio <kkallio@skami.org>
-Date: Thu, 1 Sep 2016 16:18:23 -0400
-Subject: [PATCH] mesa: Add the mesa glu headers to the mesa attribute.
-
-(cherry picked from commit 49d59ce0adf8397778ec3b9a36a149a66a013c88)
+(cherry picked from commit d6dbe43af2aab0e371ea2eb57331da67f3f1ad34)
+Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/top-level/all-packages.nix | 2 +-
+ nixos/modules/virtualisation/brightbox-image.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 351d96a35ae0..6826d4bc5d01 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8772,7 +8772,7 @@ in
-     name = "mesa-${mesa_noglu.version}";
-     # FIXME: this causes mesa to have a runtime dependency on
-     # mesa_noglu.dev.
--    paths = [ mesa_noglu.dev mesa_noglu.out mesa_glu ];
-+    paths = [ mesa_noglu.dev mesa_noglu.out mesa_glu mesa_glu.dev ];
-     meta = {
-       platforms = lib.platforms.unix;
-     };
+diff --git a/nixos/modules/virtualisation/brightbox-image.nix b/nixos/modules/virtualisation/brightbox-image.nix
+index 760a7100c6e0..ab49d8871f85 100644
+--- a/nixos/modules/virtualisation/brightbox-image.nix
++++ b/nixos/modules/virtualisation/brightbox-image.nix
+@@ -20,7 +20,7 @@ in
+ 
+           postVM =
+             ''
+-              PATH=$PATH:${stdenv.lib.makeBinPath [ pkgs.gnutar pkgs.gzip ]}
++              PATH=$PATH:${lib.makeBinPath [ pkgs.gnutar pkgs.gzip ]}
+               pushd $out
+               ${pkgs.qemu_kvm}/bin/qemu-img convert -c -O qcow2 $diskImageBase nixos.qcow2
+               rm $diskImageBase
