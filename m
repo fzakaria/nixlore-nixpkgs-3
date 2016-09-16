@@ -1,33 +1,27 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sauce-connect: 4.3.16 -> 4.4.0
-Date: Fri, 16 Sep 2016 19:57:15 +0000
-Message-ID: <18670.c247693940@nixpkgs.nixlore.dev>
-In-Reply-To: <18670@nixpkgs.nixlore.dev>
-References: <18670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] czmqpp: init at 1.2.0
+Date: Fri, 16 Sep 2016 19:57:40 +0000
+Message-ID: <18643.rc79240274@nixpkgs.nixlore.dev>
+In-Reply-To: <18643.rc79236875@nixpkgs.nixlore.dev>
+References: <18643@nixpkgs.nixlore.dev> <18643.rc79236875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18670#issuecomment-247693940
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18643#discussion_r79240274
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the patch phase should probably be, instead of reordering the phases.
+> diff --git a/pkgs/development/libraries/czmqpp/default.nix b/pkgs/development/libraries/czmqpp/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  # https://github.com/zeromq/czmqpp/issues/42
+> +  patches = [ ./socket.patch ];
+> +
+> +  configurePhase = ''
+> +    autoreconf -i
+> +    ./configure --prefix=$out
+> +  '';
 
-```
-patchPhase = stdenv.lib.optionalString stdenv.isLinux ''
-    patchelf \
-      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-      --set-rpath "$out/lib:${makeLibraryPath [zlib]}" \
-      bin/sc
-  '';
-
-# or
-
-fixupPhase = stdenv.lib.optionalString stdenv.isLinux ''
-    patchelf \
-      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-      --set-rpath "$out/lib:${makeLibraryPath [zlib]}" \
-      $out/bin/sc
-  '';
-```
+Cool. Except `pkgconfig`, right?
