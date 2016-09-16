@@ -1,34 +1,30 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] proofgeneral_HEAD: bump
-Date: Fri, 16 Sep 2016 22:33:15 +0000
-Message-ID: <18679.patch.97da0327112b@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] gnome2.gnome_panel: Fix build
+Date: Fri, 16 Sep 2016 22:33:16 +0000
+Message-ID: <18679.patch.3c878fb9caeb@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/97da0327112be686cbc3f91089d86f494bf2100c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/3c878fb9caeb03b59d3e4ad0f30708eff2196074
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d1154edf441411bae1363ddb1eb5c7ddd379642d)
+(cherry picked from commit 8f023eb129f16a35970e8536df99188c43ca6d6d)
 ---
- pkgs/applications/editors/emacs-modes/proofgeneral/HEAD.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-2/desktop/gnome-panel/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/emacs-modes/proofgeneral/HEAD.nix b/pkgs/applications/editors/emacs-modes/proofgeneral/HEAD.nix
-index d119117caebf..a6ccd4f631d5 100644
---- a/pkgs/applications/editors/emacs-modes/proofgeneral/HEAD.nix
-+++ b/pkgs/applications/editors/emacs-modes/proofgeneral/HEAD.nix
-@@ -5,8 +5,8 @@ stdenv.mkDerivation (rec {
+diff --git a/pkgs/desktops/gnome-2/desktop/gnome-panel/default.nix b/pkgs/desktops/gnome-2/desktop/gnome-panel/default.nix
+index a126cd53432e..1732b81f0704 100644
+--- a/pkgs/desktops/gnome-2/desktop/gnome-panel/default.nix
++++ b/pkgs/desktops/gnome-2/desktop/gnome-panel/default.nix
+@@ -22,5 +22,5 @@ stdenv.mkDerivation {
  
-   src = fetchgit {
-     url = "https://github.com/ProofGeneral/PG.git";
--    rev = "16991280fb09743ae7320aef77f6a166afb907d7";
--    sha256 = "1yakjxfz6a09m7lrxff04sj1717gpmhq2bsibd5f9lkp6z0w2i0q";
-+    rev = "64ca55b1593fff8cfffab89c51d7e92c1a68dc27";
-+    sha256 = "1gz13fagxf0w2zgp7qd0w328qiv97295jwq7ra8vj61pdfi8xklj";
-   };
+   configureFlags = [ "--disable-scrollkeeper" "--disable-introspection"/*not useful AFAIK*/ ];
  
-   buildInputs = [ emacs texinfo perl which ] ++ stdenv.lib.optional enableDoc texLive;
+-  NIX_CFLAGS_COMPILE="-I${GConf}/include/gconf/2";
++  NIX_CFLAGS_COMPILE="-I${GConf.dev}/include/gconf/2";
+ }
