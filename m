@@ -1,43 +1,42 @@
-From: "Ignat Loskutov" <loskutov@google.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] sway: 0.8 -> 0.9
-Date: Fri, 16 Sep 2016 22:33:09 +0000
-Message-ID: <18679.patch.dbde90db82dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] libreoffice: set big-parallel hydra feature to build it quicker
+Date: Fri, 16 Sep 2016 22:33:10 +0000
+Message-ID: <18679.patch.a29f6a5e8e1c@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/dbde90db82ddbf226fe518a1ef53ca73a79af3a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/a29f6a5e8e1c2d6ec4adc78143c5479121d550bc
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b577f2997e9990f3d5447c351d192404a163263c)
-
-Fixes build against recent wlc (c45f525cbcdafe2d5777dc398ac61c233c1d2f56)
+For example http://hydra.nixos.org/build/39781012 took 6h
 ---
- pkgs/applications/window-managers/sway/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/office/libreoffice/default.nix | 1 +
+ pkgs/applications/office/libreoffice/still.nix   | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-index 62b0b9c11eab..df4a33fbd461 100644
---- a/pkgs/applications/window-managers/sway/default.nix
-+++ b/pkgs/applications/window-managers/sway/default.nix
-@@ -4,7 +4,7 @@
- }:
- 
- let
--  version = "0.8";
-+  version = "0.9";
- in
-   stdenv.mkDerivation rec {
-     name = "sway-${version}";
-@@ -13,7 +13,7 @@ in
-       owner = "Sircmpwn";
-       repo = "sway";
-       rev = "${version}";
--      sha256 = "10i62cn1z7fwg0jwkskmzcaha39lprkl4zvkp59jr5wvpjligdq3";
-+      sha256 = "0qqqg23rknxnjcgvkfrx3pijqc3dvi74qmmavq07vy2qfs1xlwg0";
-     };
- 
-     nativeBuildInputs = [ makeWrapper cmake pkgconfig asciidoc libxslt docbook_xsl ];
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index 40983c918acd..caf500d2b97c 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -268,5 +268,6 @@ in stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ viric raskin ];
+     platforms = platforms.linux;
+     hydraPlatforms = [];
++    requiredSystemFeatures = [ "big-parallel" ];
+   };
+ }
+diff --git a/pkgs/applications/office/libreoffice/still.nix b/pkgs/applications/office/libreoffice/still.nix
+index d873ca0a02f0..681870ac4caa 100644
+--- a/pkgs/applications/office/libreoffice/still.nix
++++ b/pkgs/applications/office/libreoffice/still.nix
+@@ -271,5 +271,6 @@ in stdenv.mkDerivation rec {
+     license = licenses.lgpl3;
+     maintainers = with maintainers; [ viric raskin ];
+     platforms = platforms.linux;
++    requiredSystemFeatures = [ "big-parallel" ];
+   };
+ }
