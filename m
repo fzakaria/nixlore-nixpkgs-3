@@ -1,42 +1,33 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] libreoffice: set big-parallel hydra feature to build it quicker
-Date: Fri, 16 Sep 2016 22:33:10 +0000
-Message-ID: <18679.patch.a29f6a5e8e1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] nose-parameterized: re-enable for python2 by disabling tests.
+Date: Fri, 16 Sep 2016 22:33:11 +0000
+Message-ID: <18679.patch.d6053809ec4d@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/a29f6a5e8e1c2d6ec4adc78143c5479121d550bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/d6053809ec4df6affdb03b3d40e94d11152b6bf6
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For example http://hydra.nixos.org/build/39781012 took 6h
+(cherry picked from commit 70b6be3e3602808ccbd50025dfe1b3df5546a446)
 ---
- pkgs/applications/office/libreoffice/default.nix | 1 +
- pkgs/applications/office/libreoffice/still.nix   | 1 +
- 2 files changed, 2 insertions(+)
+ pkgs/top-level/python-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
-index 40983c918acd..caf500d2b97c 100644
---- a/pkgs/applications/office/libreoffice/default.nix
-+++ b/pkgs/applications/office/libreoffice/default.nix
-@@ -268,5 +268,6 @@ in stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ viric raskin ];
-     platforms = platforms.linux;
-     hydraPlatforms = [];
-+    requiredSystemFeatures = [ "big-parallel" ];
-   };
- }
-diff --git a/pkgs/applications/office/libreoffice/still.nix b/pkgs/applications/office/libreoffice/still.nix
-index d873ca0a02f0..681870ac4caa 100644
---- a/pkgs/applications/office/libreoffice/still.nix
-+++ b/pkgs/applications/office/libreoffice/still.nix
-@@ -271,5 +271,6 @@ in stdenv.mkDerivation rec {
-     license = licenses.lgpl3;
-     maintainers = with maintainers; [ viric raskin ];
-     platforms = platforms.linux;
-+    requiredSystemFeatures = [ "big-parallel" ];
-   };
- }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 758f2d2cc4ca..9a21595d3ee2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5243,7 +5243,8 @@ in modules // {
+       sha256 = "a11c41b0cf8218e7cdc19ab7a1bdf5c141d161cd2350daee819473cc63cd0685";
+     };
+ 
+-    disabled = !isPy3k;
++    # Tests require some python3-isms but code works without.
++    doCheck = isPy3k;
+ 
+     LC_ALL = "en_US.UTF-8";
+     buildInputs = with self; [ nose pkgs.glibcLocales ];
