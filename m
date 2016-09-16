@@ -1,32 +1,32 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] pythonPackages.sphinxcontrib-spelling: missing dependency pbr
-Date: Fri, 16 Sep 2016 22:32:26 +0000
-Message-ID: <18679.patch.ac2869cd2145@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] pythonPackages.sphinx-jinja: missing dependency pbr
+Date: Fri, 16 Sep 2016 22:32:27 +0000
+Message-ID: <18679.patch.fcbcfa25fdd5@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/ac2869cd2145e5b412703090a4e29dbd7cffb583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/fcbcfa25fdd505cd9ae8b5e8a9a3035debcd24c4
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f6a01b93040258d403065da37b26aff62dbadd46)
+(cherry picked from commit 434f8e4e866c638916b31cff4fcf018c307b6405)
 ---
  pkgs/top-level/python-packages.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 29da2726e774..6fbc5f346115 100644
+index 6fbc5f346115..0ab374426d7b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -23033,7 +23033,7 @@ in modules // {
+@@ -23052,7 +23052,7 @@ in modules // {
        url = "mirror://pypi/s/${pname}/${name}.tar.gz";
-       sha256 = "1f0fymrk4kvhqs0vj9gay4lhacxkfrlrpj4gvg0p4wjdczplxd3z";
+       sha256 = "1zsnhc573rvaww9qqyzs4f5h4hhvxklvppv14450vi5dk8rij81z";
      };
--    propagatedBuildInputs = with self; [ sphinx pyenchant];
-+    propagatedBuildInputs = with self; [ sphinx pyenchant pbr ];
-     # No tests included
-     doCheck = false;
-     meta = {
+-    buildInputs = with self; [ sphinx-testing pytest];
++    buildInputs = with self; [ sphinx-testing pytest pbr];
+     propagatedBuildInputs = with self; [ sphinx blockdiag ];
+     checkPhase = ''
+       py.test -k "not test_build_epub"
