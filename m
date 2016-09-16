@@ -1,19 +1,28 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sddm: 0.13.0 -> 0.14.0
-Date: Fri, 16 Sep 2016 10:25:56 +0000
-Message-ID: <18656.c247568037@nixpkgs.nixlore.dev>
-In-Reply-To: <18656@nixpkgs.nixlore.dev>
-References: <18656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mps-youtube 0.2.6 -> 0.2.7.1
+Date: Fri, 16 Sep 2016 10:26:35 +0000
+Message-ID: <18657.rc79143393@nixpkgs.nixlore.dev>
+In-Reply-To: <18657.patch.b9e88fe137aa@nixpkgs.nixlore.dev>
+References: <18657@nixpkgs.nixlore.dev> <18657.patch.b9e88fe137aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18656#issuecomment-247568037
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18657#discussion_r79143393
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a second, I have erased the third patch (although still not in mainline) without checking if it builds with it...
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -28490,15 +28490,25 @@ in modules // {
+> [...]
+> 
+>      disabled = (!isPy3k);
+> 
+> +    # disabled due to error in loading unittest
+> +    # don't know how to make test from: <mps_youtube. ...>
+> +    doCheck = false;
+> +
+> +    # before check create a directory and redirect XDG_CONFIG_HOME to it
 
-Edit: ok, 3rd patch is this: https://github.com/benjarobin/sddm/commit/7d05362e3c7c5945ad85b0176771bc1c5a370598 which fixes https://github.com/sddm/sddm/issues/501. However, in the issue page it seems already fixed in the mainline. Do you want me to try to merge it nonetheless?
-
-Edit 2: Hmm, I could also include this fix: https://github.com/sddm/sddm/commit/ecb903e48822bd90650bdd64fe80754e3e9664cb
+The comment should make clear why this is needed. Stating what the 4 lines below do adds no value if they are trivial.
+Also is this even executed with doCheck = false?
