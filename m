@@ -1,27 +1,15 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] czmqpp: init at 1.2.0
-Date: Fri, 16 Sep 2016 21:40:19 +0000
-Message-ID: <18643.rc79255979@nixpkgs.nixlore.dev>
-In-Reply-To: <18643.rc79236875@nixpkgs.nixlore.dev>
-References: <18643@nixpkgs.nixlore.dev> <18643.rc79236875@nixpkgs.nixlore.dev>
+Subject: Re: antiword cant open files
+Date: Fri, 16 Sep 2016 21:40:38 +0000
+Message-ID: <18627.c247715661@nixpkgs.nixlore.dev>
+In-Reply-To: <18627@nixpkgs.nixlore.dev>
+References: <18627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18643#discussion_r79255979
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18627#issuecomment-247715661
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/czmqpp/default.nix b/pkgs/development/libraries/czmqpp/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  # https://github.com/zeromq/czmqpp/issues/42
-> +  patches = [ ./socket.patch ];
-> +
-> +  configurePhase = ''
-> +    autoreconf -i
-> +    ./configure --prefix=$out
-> +  '';
-
-I'm pretty sure pkgconfig is added somewhere automatically but I'm on my mobile and can't verify right now
+/cc maintainer @peti.
