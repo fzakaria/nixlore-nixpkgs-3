@@ -1,17 +1,17 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "maurer" <maurer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add node.js to nixpkgs manual's "Support for specific programming languages" section
-Date: Fri, 16 Sep 2016 17:08:04 +0000
-Message-ID: <18609.c247654694@nixpkgs.nixlore.dev>
-In-Reply-To: <18609@nixpkgs.nixlore.dev>
-References: <18609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/45] Janestreet
+Date: Fri, 16 Sep 2016 17:21:43 +0000
+Message-ID: <18572.c247657733@nixpkgs.nixlore.dev>
+In-Reply-To: <18572@nixpkgs.nixlore.dev>
+References: <18572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18609#issuecomment-247654694
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18572#issuecomment-247657733
+X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can anyone clue me in to how they're generated?
+I don't have easy access to a darwin machine, but `ppx_core` as a piece of software does work on OSX outside of this packagaing.
 
-They are generated in https://github.com/NixOS/nixpkgs/blob/master/doc/default.nix#L24-L66 (using pandoc).
+@joachifm It's not a regression since `ppx_core` is not in nixpkgs yet, but should probably be fixed before merging since I know the packages I'm adding/updating work on OSX when installed via OPAM.
