@@ -1,15 +1,15 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "michaelmesser" <michaelmesser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP/RFC] Make `cmakeFlags` more ergonomic
-Date: Fri, 16 Sep 2016 12:44:51 +0000
-Message-ID: <17886.c247591320@nixpkgs.nixlore.dev>
-In-Reply-To: <17886@nixpkgs.nixlore.dev>
-References: <17886@nixpkgs.nixlore.dev>
+Subject: Re: Install of python3.5-jupyter-1.0.0 fails on mac
+Date: Fri, 16 Sep 2016 13:25:03 +0000
+Message-ID: <17902.c247599615@nixpkgs.nixlore.dev>
+In-Reply-To: <17902@nixpkgs.nixlore.dev>
+References: <17902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17886#issuecomment-247591320
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17902#issuecomment-247599615
+X-GitHub-Login: michaelmesser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst I agree, I created #18660 for that, since it seems there have already been requests for this change.
+@knedlsepp I can confirm that it works
