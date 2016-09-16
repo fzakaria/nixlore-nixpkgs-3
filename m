@@ -1,17 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: bash with special readline, so we can have custom mode in the prompt
-Date: Fri, 16 Sep 2016 23:05:46 +0000
-Message-ID: <18464.c247728751@nixpkgs.nixlore.dev>
-In-Reply-To: <18464@nixpkgs.nixlore.dev>
-References: <18464@nixpkgs.nixlore.dev>
+Subject: Re: ati-drivers does not build with kernel 4.6
+Date: Fri, 16 Sep 2016 23:31:03 +0000
+Message-ID: <18202.closed.1474068663@nixpkgs.nixlore.dev>
+In-Reply-To: <18202@nixpkgs.nixlore.dev>
+References: <18202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18464#issuecomment-247728751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18202
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This will (mostly) be available in bash 4.4/readline 7.0.
-
-So this PR is (mostly) superseded?
+Closed.
