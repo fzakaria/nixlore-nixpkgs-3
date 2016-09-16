@@ -1,15 +1,17 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Install of python3.5-jupyter-1.0.0 fails on mac
-Date: Thu, 15 Sep 2016 21:44:51 +0000
-Message-ID: <17902.c247464459@nixpkgs.nixlore.dev>
-In-Reply-To: <17902@nixpkgs.nixlore.dev>
-References: <17902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP/RFC] Make `cmakeFlags` more ergonomic
+Date: Fri, 16 Sep 2016 04:10:25 +0000
+Message-ID: <17886.c247513916@nixpkgs.nixlore.dev>
+In-Reply-To: <17886@nixpkgs.nixlore.dev>
+References: <17886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17902#issuecomment-247464459
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17886#issuecomment-247513916
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that https://github.com/NixOS/nixpkgs/pull/18025 is merged, `nix-channel --update && nix-env -i python3.5-jupyter-1.0.0` works for me on OS 10.11, so I think this can be closed. @2426021684: Could you try and confirm?
+Maybe you can split the overrideAttrs to separate PR? You can then add some documentation to Nixpkgs manual, it already references override and overrideDerivation.
+
+Also there will be clash if/when https://github.com/NixOS/nixpkgs/pull/18455 is merged.
