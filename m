@@ -1,51 +1,38 @@
-From: "Karn Kallio" <kkallio@skami.org>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] setuid-wrappers : Prepare permissions for running wrappers
-Date: Fri, 16 Sep 2016 22:32:50 +0000
-Message-ID: <18679.patch.d0c8e65e8748@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] postfix: 3.1.1 -> 3.1.2
+Date: Fri, 16 Sep 2016 22:32:51 +0000
+Message-ID: <18679.patch.f2ce502f9c79@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/d0c8e65e874819a7e2f92969170a1b9982e98921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/f2ce502f9c7985fcd00fa4714cefee7908b2abfd
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new setuid-wrappers in /run cannot be executed by users due to:
-
-1) the temporary directory does not allow access
-2) the /run is mounted nosuid
-
-(cherry picked from commit 8d977ead386cf29b8b395caca536bfaec9c36efe)
+(cherry picked from commit 882cc8dc9ae165bb9ddc2d0e70ee9ecc7690444d)
 Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- nixos/modules/security/setuid-wrappers.nix | 1 +
- nixos/modules/tasks/filesystems.nix        | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ pkgs/servers/mail/postfix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/security/setuid-wrappers.nix b/nixos/modules/security/setuid-wrappers.nix
-index e1dca477d70a..dcccd8342866 100644
---- a/nixos/modules/security/setuid-wrappers.nix
-+++ b/nixos/modules/security/setuid-wrappers.nix
-@@ -117,6 +117,7 @@ in
+diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
+index 176fd22162bc..6303946de3a2 100644
+--- a/pkgs/servers/mail/postfix/default.nix
++++ b/pkgs/servers/mail/postfix/default.nix
+@@ -22,11 +22,11 @@ in stdenv.mkDerivation rec {
  
-           mkdir -p /run/setuid-wrapper-dirs
-           wrapperDir=$(mktemp --directory --tmpdir=/run/setuid-wrapper-dirs setuid-wrappers.XXXXXXXXXX)
-+          chmod a+rx $wrapperDir
+   name = "postfix-${version}";
  
-           ${concatMapStrings makeSetuidWrapper setuidPrograms}
+-  version = "3.1.1";
++  version = "3.1.2";
  
-diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-index 9ab1baeacb98..a66ece1020f8 100644
---- a/nixos/modules/tasks/filesystems.nix
-+++ b/nixos/modules/tasks/filesystems.nix
-@@ -287,7 +287,7 @@ in
-     boot.specialFileSystems = {
-       "/proc" = { fsType = "proc"; options = [ "nosuid" "noexec" "nodev" ]; };
-       "/sys" = { fsType = "sysfs"; options = [ "nosuid" "noexec" "nodev" ]; };
--      "/run" = { fsType = "tmpfs"; options = [ "nosuid" "nodev" "strictatime" "mode=755" "size=${config.boot.runSize}" ]; };
-+      "/run" = { fsType = "tmpfs"; options = [ "nodev" "strictatime" "mode=755" "size=${config.boot.runSize}" ]; };
-       "/dev" = { fsType = "devtmpfs"; options = [ "nosuid" "strictatime" "mode=755" "size=${config.boot.devSize}" ]; };
-       "/dev/shm" = { fsType = "tmpfs"; options = [ "nosuid" "nodev" "strictatime" "mode=1777" "size=${config.boot.devShmSize}" ]; };
-       "/dev/pts" = { fsType = "devpts"; options = [ "nosuid" "noexec" "mode=620" "gid=${toString config.ids.gids.tty}" ]; };
+   src = fetchurl {
+     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${name}.tar.gz";
+-    sha256 = "10lrp8fyn38digih1sy7y4dm74szj1cvbyxmn68095ri8v1s9v9x";
++    sha256 = "0sqgsfq3dqilfcr2z9wi7g12mcma690j8qvs8v93gszrdgpb9f8s";
+   };
+ 
+   buildInputs = [ makeWrapper gnused db openssl cyrus_sasl icu pcre ]
