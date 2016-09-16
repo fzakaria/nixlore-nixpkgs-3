@@ -1,30 +1,15 @@
-From: "l2dy" <l2dy@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hping: broken on darwin
-Date: Fri, 16 Sep 2016 09:11:31 +0000
-Message-ID: <18654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hping: broken on darwin
+Date: Fri, 16 Sep 2016 09:11:32 +0000
+Message-ID: <18654.c247554299@nixpkgs.nixlore.dev>
+In-Reply-To: <18654@nixpkgs.nixlore.dev>
+References: <18654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18654
-X-GitHub-Login: l2dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18654#issuecomment-247554299
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18654
-base-commit: ee1b4598aac663844f9b073d669a822059bc562f
+@l2dy, thanks for your PR! By analyzing the annotation information on this pull request, we identified @aszlig and @bjornfor to be potential reviewers
