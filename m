@@ -1,49 +1,39 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] Merge #18280: pygtk: fix broken symlink
-Date: Fri, 16 Sep 2016 22:32:48 +0000
-Message-ID: <18679.patch.ca1f212071eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] haskell: fix ghcWithHoogle to version 4
+Date: Fri, 16 Sep 2016 22:32:49 +0000
+Message-ID: <18679.patch.84ca6f098eee@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/ca1f212071ebf310969238104257d54646f54d8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/84ca6f098eee05ba516daa1f101389d12a5bcb1c
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 88ad6593ea02512bd27784815d8072eeda43f758)
----
- pkgs/development/python-modules/pygobject/default.nix | 5 +++--
- pkgs/development/python-modules/pygtk/default.nix     | 2 +-
- 2 files changed, 4 insertions(+), 3 deletions(-)
+Version 5 does not yet work with the ghcWithHoogle infrastructure. This
+fixes Hoogle to version 4 as a temporary measure.
 
-diff --git a/pkgs/development/python-modules/pygobject/default.nix b/pkgs/development/python-modules/pygobject/default.nix
-index 0bbe4ffb3c21..6723ba6b6a58 100644
---- a/pkgs/development/python-modules/pygobject/default.nix
-+++ b/pkgs/development/python-modules/pygobject/default.nix
-@@ -1,8 +1,9 @@
- { stdenv, fetchurl, python, mkPythonDerivation, pkgconfig, glib }:
+(cherry picked from commit f9f680013cb49adc2c791d4f73418f8e454be87d)
+Signed-off-by: Domen Kožar <domen@dev.si>
+---
+ pkgs/development/haskell-modules/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/default.nix b/pkgs/development/haskell-modules/default.nix
+index 4bc9a2af5501..baec1bfb818d 100644
+--- a/pkgs/development/haskell-modules/default.nix
++++ b/pkgs/development/haskell-modules/default.nix
+@@ -85,7 +85,10 @@ let
+         ghcWithHoogle = selectFrom:
+           let
+             packages = selectFrom self;
+-            hoogle = callPackage ./hoogle.nix { inherit packages; };
++            hoogle = callPackage ./hoogle.nix {
++              inherit packages;
++              hoogle = self.hoogle_4_2_43;
++            };
+           in withPackages (packages ++ [ hoogle ]);
  
- mkPythonDerivation rec {
--  name = "pygobject-2.28.6";
--  
-+  name = "pygobject-${version}";
-+  version = "2.28.6";
-+
-   src = fetchurl {
-     url = "mirror://gnome/sources/pygobject/2.28/${name}.tar.xz";
-     sha256 = "1f5dfxjnil2glfwxnqr14d2cjfbkghsbsn8n04js2c2icr7iv2pv";
-diff --git a/pkgs/development/python-modules/pygtk/default.nix b/pkgs/development/python-modules/pygtk/default.nix
-index 60aa65323d74..5354d9750f41 100644
---- a/pkgs/development/python-modules/pygtk/default.nix
-+++ b/pkgs/development/python-modules/pygtk/default.nix
-@@ -44,7 +44,7 @@ buildPythonPackage rec {
-   postInstall = ''
-     rm $out/bin/pygtk-codegen-2.0
-     ln -s ${pygobject}/bin/pygobject-codegen-2.0  $out/bin/pygtk-codegen-2.0
--    ln -s ${pygobject}/lib/${python.libPrefix}/site-packages/${pygobject.name}.pth \
-+    ln -s ${pygobject}/lib/${python.libPrefix}/site-packages/pygobject-${pygobject.version}.pth \
-                   $out/lib/${python.libPrefix}/site-packages/${name}.pth
-   '';
- }
+         ghc = ghc // {
