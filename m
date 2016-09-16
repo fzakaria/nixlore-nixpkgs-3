@@ -1,23 +1,23 @@
 From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sddm: 0.13.0 -> 0.14.0
-Date: Fri, 16 Sep 2016 10:54:20 +0000
-Message-ID: <18656.rc79146798@nixpkgs.nixlore.dev>
-In-Reply-To: <18656.rc79142926@nixpkgs.nixlore.dev>
-References: <18656@nixpkgs.nixlore.dev> <18656.rc79142926@nixpkgs.nixlore.dev>
+Date: Fri, 16 Sep 2016 10:54:59 +0000
+Message-ID: <18656.rc79146872@nixpkgs.nixlore.dev>
+In-Reply-To: <18656.rc79146099@nixpkgs.nixlore.dev>
+References: <18656@nixpkgs.nixlore.dev> <18656.rc79146099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18656#discussion_r79146798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18656#discussion_r79146872
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
-> @@ -93,6 +88,4 @@ stdenv.mkDerivation {
+> @@ -69,7 +68,7 @@ in
+>  stdenv.mkDerivation {
+>    name = "sddm-${version}";
 >  
->      runHook postInstall
->    '';
-> -
-> -  inherit (unwrapped) meta;
+> -  nativeBuildInputs = [ lndir makeQtWrapper ];
+> +  nativeBuildInputs = [ extra-cmake-modules lndir makeQtWrapper ];
 
-@abbradar @groxxda there is already an `inherit unwrapped;` line, doesn't that mean that the `meta` attribute is already inherited?
+That seems to be correct, I'm going to remove this.
