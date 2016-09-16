@@ -1,64 +1,44 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] packer: fixes compilation issues
-Date: Fri, 16 Sep 2016 22:32:03 +0000
-Message-ID: <18679.patch.5cf72c17f0c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] spotify: 1.0.36 -> 1.0.37 (#18218)
+Date: Fri, 16 Sep 2016 22:32:04 +0000
+Message-ID: <18679.patch.dca75f91b722@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/5cf72c17f0c7089bb5ba7143b8651ab06f64e67a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/dca75f91b72234ce3ab82de30763d890af120d20
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* the default output for buildGoPackage is not "out" anymore
-* go 1.7 has removed the linker flag deprecation which breaks packer's
-  Makefile
+(cherry picked from commit 7bc711e0a7a2353b5c2894bc314f475edf70091f)
 
-(cherry picked from commit 511344a56d8f503c9b6d34404f0b9439863ba507)
-Signed-off-by: Domen Kožar <domen@dev.si>
+The old version is no longer available.
 ---
- pkgs/development/tools/packer/default.nix |  4 ++--
- pkgs/top-level/all-packages.nix           | 12 +++++++++++-
- 2 files changed, 13 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/spotify/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
-index 5b8c13e3baf9..7e8e2092ceb7 100644
---- a/pkgs/development/tools/packer/default.nix
-+++ b/pkgs/development/tools/packer/default.nix
-@@ -5,9 +5,9 @@ stdenv.mkDerivation rec {
-   name = "packer-${version}";
-   version = "0.10.1";
+diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
+index 0cd5c1997518..a5f5ac9d93ad 100644
+--- a/pkgs/applications/audio/spotify/default.nix
++++ b/pkgs/applications/audio/spotify/default.nix
+@@ -5,7 +5,8 @@
+ assert stdenv.system == "x86_64-linux";
  
--  src = import ./deps.nix {
-+  src = (import ./deps.nix {
-     inherit stdenv lib gox gotools buildGoPackage fetchgit fetchhg fetchbzr fetchsvn;
--  };
-+  }).out;
+ let
+-  version = "1.0.36.120.g536a862f-20";
++  # Please update the stable branch!
++  version = "1.0.37.152.gc83ea995-42";
  
-   buildInputs = [ src.go gox gotools ];
+   deps = [
+     alsaLib
+@@ -50,7 +51,7 @@ stdenv.mkDerivation {
+   src =
+     fetchurl {
+       url = "http://repository-origin.spotify.com/pool/non-free/s/spotify-client/spotify-client_${version}_amd64.deb";
+-      sha256 = "03r4hz4x4f3zmp6dsv1n72y5q01d7mfqvaaxqvd587a5561gahf0";
++      sha256 = "00hd5q3cn9dzgphkpswd5y06k9phiqhhmb3frwdkcnb1d4pnp9cx";
+     };
  
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6826d4bc5d01..ed7bb3611f06 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -170,7 +170,17 @@ in
- 
-   fetchMavenArtifact = callPackage ../build-support/fetchmavenartifact { };
- 
--  packer = callPackage ../development/tools/packer { };
-+  packer = callPackage ../development/tools/packer {
-+    # Go 1.7 changed the linker flag format
-+    buildGoPackage = buildGo16Package;
-+    gotools = self.gotools.override {
-+      buildGoPackage = buildGo16Package;
-+      go = self.go_1_6;
-+    };
-+    gox = self.gox.override {
-+      buildGoPackage = buildGo16Package;
-+    };
-+  };
- 
-   fetchpatch = callPackage ../build-support/fetchpatch { };
- 
+   buildInputs = [ dpkg makeWrapper ];
