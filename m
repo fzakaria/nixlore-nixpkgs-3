@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: guideline/hints for module style
-Date: Fri, 16 Sep 2016 21:08:38 +0000
-Message-ID: <18603.c247709554@nixpkgs.nixlore.dev>
-In-Reply-To: <18603@nixpkgs.nixlore.dev>
-References: <18603@nixpkgs.nixlore.dev>
+Subject: Re: ghc-8.0.1 fails to build
+Date: Fri, 16 Sep 2016 21:17:13 +0000
+Message-ID: <18665.c247711303@nixpkgs.nixlore.dev>
+In-Reply-To: <18665@nixpkgs.nixlore.dev>
+References: <18665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18603#issuecomment-247709554
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18665#issuecomment-247711303
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> triggering import-from-derivation, is possible, but shunned. A comment in nixpkgs states it being controversial but no documentation pointers mentioning why.
-
-It makes nix _build_ stuff during _evaluation_, which breaks assumptions of some tools and people, and it currently doesn't work on Hydra AFAIK.
+Now it compiles. Thanks. Closing.
