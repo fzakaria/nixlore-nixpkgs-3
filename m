@@ -1,56 +1,33 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] pypy27: 5.3.1 -> 5.4.0
-Date: Fri, 16 Sep 2016 22:32:23 +0000
-Message-ID: <18679.patch.7c2ce1d71088@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] pythonPackages.pyinotify: no tests
+Date: Fri, 16 Sep 2016 22:32:24 +0000
+Message-ID: <18679.patch.bcc36c125688@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/7c2ce1d710889e73737852b6b81957fa3aa1c85b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/bcc36c125688c1b0a9171882fa9325084456be4b
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 203004d59a090d98252ebd784a964e67c1993146)
+(cherry picked from commit d7e49ed4e310b47d0087a0fe6ea15d0b2a480cb6)
 ---
- .../interpreters/python/pypy/2.7/default.nix         | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/interpreters/python/pypy/2.7/default.nix b/pkgs/development/interpreters/python/pypy/2.7/default.nix
-index 76464d5412e6..213f5dabe799 100644
---- a/pkgs/development/interpreters/python/pypy/2.7/default.nix
-+++ b/pkgs/development/interpreters/python/pypy/2.7/default.nix
-@@ -6,7 +6,7 @@ assert zlibSupport -> zlib != null;
- 
- let
- 
--  majorVersion = "5.3.1";
-+  majorVersion = "5.4.0";
-   version = "${majorVersion}";
-   libPrefix = "pypy${majorVersion}";
- 
-@@ -18,7 +18,7 @@ let
- 
-     src = fetchurl {
-       url = "https://bitbucket.org/pypy/pypy/get/release-pypy${pythonVersion}-v${version}.tar.bz2";
--      sha256 = "19cq2ngkh5q5jxwhw81rd6p0qna73z85jfik88w0856k5aj86yha";
-+      sha256 = "1jm4ak6rbqhdhm8gjbd5hanabskbyzhzvjcl93fj0i017yirw88i";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 29d332bc1b56..5d0d253b3fec 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19259,6 +19259,9 @@ in modules // {
+       sha256 = "1x3i9wmzw33fpkis203alygfnrkcmq9w1aydcm887jh6frfqm6cw";
      };
  
-    # http://bugs.python.org/issue27369
-@@ -32,6 +32,14 @@ let
-       patch lib-python/2.7/test/test_pyexpat.py < '${expatch}'
-     '';
- 
-+    # Increase recursion limit. This patch is not needed on pypy > 5.4.0
-+    patches = [
-+      (fetchurl {
-+        url = "https://bitbucket.org/pypy/pypy/commits/a5db0f4359abb3f64b6d7ed83202e1cb0de37fb2/raw/";
-+        sha256 = "07nvqjhj0kl67f3kjwhmybaqg6089ps3q8r0si1lgk3gyb56ygn0";
-+      })
-+    ];
++    # No tests distributed
++    doCheck = false;
 +
-     buildInputs = [ bzip2 openssl pkgconfig pythonFull libffi ncurses expat sqlite tk tcl xlibsWrapper libX11 makeWrapper gdbm db ]
-       ++ stdenv.lib.optional (stdenv ? cc && stdenv.cc.libc != null) stdenv.cc.libc
-       ++ stdenv.lib.optional zlibSupport zlib;
+     meta = {
+       homepage = https://github.com/seb-m/pyinotify/wiki;
+       description = "Monitor filesystems events on Linux platforms with inotify";
