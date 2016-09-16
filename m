@@ -1,15 +1,17 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkDerivation: add overrideAttrs function
-Date: Fri, 16 Sep 2016 12:54:16 +0000
-Message-ID: <18660.c247593151@nixpkgs.nixlore.dev>
-In-Reply-To: <18660@nixpkgs.nixlore.dev>
-References: <18660@nixpkgs.nixlore.dev>
+Subject: Re: Add more topic labels (was: [Nix-dev] Skillset labels)
+Date: Fri, 16 Sep 2016 13:06:10 +0000
+Message-ID: <18579.c247595600@nixpkgs.nixlore.dev>
+In-Reply-To: <18579@nixpkgs.nixlore.dev>
+References: <18579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18660#issuecomment-247593151
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18579#issuecomment-247595600
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks useful!
+Suggestions for new topic labels off the top of my head: `ocaml`, `graphics` (or some variation thereof), `games` (or some variation thereof), `typesetting` (potentially subsumed by `tex`), `fonts`.
+
+Also, the `Review`, `Done`, `Backlog`, and `Working` labels seem to be virtually unused --- can they be pruned?
