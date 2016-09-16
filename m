@@ -1,27 +1,23 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-6_x: 6.4.0 -> 6.6.0
-Date: Fri, 16 Sep 2016 18:59:52 +0000
-Message-ID: <18672.rc79231216@nixpkgs.nixlore.dev>
-In-Reply-To: <18672.patch.53fe6fc0bb02@nixpkgs.nixlore.dev>
-References: <18672@nixpkgs.nixlore.dev> <18672.patch.53fe6fc0bb02@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemtap: init at 51b7ca
+Date: Fri, 16 Sep 2016 19:07:21 +0000
+Message-ID: <18658.rc79232457@nixpkgs.nixlore.dev>
+In-Reply-To: <18658.patch.59ccacbcd3ad@nixpkgs.nixlore.dev>
+References: <18658@nixpkgs.nixlore.dev> <18658.patch.59ccacbcd3ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18672#discussion_r79231216
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18658#discussion_r79232457
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/v6.nix b/pkgs/development/web/nodejs/v6.nix
-> @@ -8,8 +8,8 @@ let
-> [...]
->  in import ./nodejs.nix (args // rec {
-> -  version = "6.4.0";
-> -  sha256 = "1b3xpp38fd2y8zdkpvkyyvsddh5y4vly81hxkf9hi6wap0nqidj9";
-> +  version = "6.6.0";
-> +  sha256 = "0cqswab9idbz5kzj50fnalg1zrircmbn9qga0cr33lvjnv98a134";
->    extraBuildInputs = stdenv.lib.optionals stdenv.isDarwin
->      [ CoreServices ApplicationServices ];
->    preBuild = stdenv.lib.optionalString stdenv.isDarwin ''
+> diff --git a/pkgs/development/tools/profiling/systemtap/default.nix b/pkgs/development/tools/profiling/systemtap/default.nix
+> @@ -0,0 +1,56 @@
+> +{ fetchurl, linuxPackages, makeWrapper, runCommand, fetchgit
+> +, elfutils, pkgconfig, gettext, stow, gnumake }:
+> +let
+> +  ## fetchgit info
+> +  url = git://sourceware.org/git/systemtap.git;
 
-do we still need this?
+Please use `https` if possible
