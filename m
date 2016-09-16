@@ -1,41 +1,38 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "Peter Hoeg" <peter@speartail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] wireguard: disable build against -grsec kernels
-Date: Fri, 16 Sep 2016 22:32:39 +0000
-Message-ID: <18679.patch.d2d73595d00d@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] dropbox: 8.4.21 -> 9.4.49
+Date: Fri, 16 Sep 2016 22:32:40 +0000
+Message-ID: <18679.patch.cbb698647c00@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/d2d73595d00dcccf6bed6b5ee22ec8b149bde1e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/cbb698647c00138c730924b0ee85ad517f6bc688
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks to be incompatible with the PaX constification plugin:
-
-> /tmp/nix-build-wireguard-unstable-2016-08-08.drv-0/WireGuard-experimental-0.0.20160808/src/device.c:329:29: error: constified variable 'link_ops' placed into writable section ".data..read_mostly"
- static struct rtnl_link_ops link_ops __read_mostly = {
-
-https://hydra.nixos.org/build/39671573/log/raw
-
-See also https://github.com/NixOS/nixpkgs/issues/18209
-
-(cherry picked from commit ca465eeeb1f724673a2d436a58e73f4283a89404)
+(cherry picked from commit d0ef7140e919ca7d1d6dc467768bf9d80b3412e8)
 ---
- pkgs/os-specific/linux/wireguard/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/networking/dropbox/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
-index 3264194f1256..a885d40658b9 100644
---- a/pkgs/os-specific/linux/wireguard/default.nix
-+++ b/pkgs/os-specific/linux/wireguard/default.nix
-@@ -2,6 +2,8 @@
- 
- # module requires Linux >= 4.1 https://www.wireguard.io/install/#kernel-requirements
- assert kernel != null -> stdenv.lib.versionAtLeast kernel.version "4.1";
-+# module is incompatible with the PaX constification plugin
-+assert kernel != null -> !(kernel.features.grsecurity or false);
- 
+diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
+index b98e7eea14b5..4e6be596fbaf 100644
+--- a/pkgs/applications/networking/dropbox/default.nix
++++ b/pkgs/applications/networking/dropbox/default.nix
+@@ -23,11 +23,11 @@
  let
-   name = "wireguard-unstable-${version}";
+   # NOTE: When updating, please also update in current stable,
+   # as older versions stop working
+-  version = "8.4.21";
++  version = "9.4.49";
+   sha256 =
+     {
+-      "x86_64-linux" = "1nihmr99mzyjhhdlg39j6g0m6hqgdz80lgrjdw1nnh38vq4fgbnq";
+-      "i686-linux"   = "09jfdc8isjcpvgnvfykawlvdq65ng0dg6b54m4vdswk58ggndvlq";
++      "x86_64-linux" = "0gkm4jhcn3pqaizmki98rbqb7mqyf6mjgmpslas1wr94q5msyrpd";
++      "i686-linux"   = "08h5jxan6l9h4zfmvc5q2652dyplih2avayy8f9h8mppirpg68px";
+     }."${stdenv.system}" or (throw "system ${stdenv.system} not supported");
+ 
+   arch =
