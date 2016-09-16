@@ -1,48 +1,53 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] pythonPackages.setuptools_scm: 1.10.1 -> 1.11.1
-Date: Fri, 16 Sep 2016 22:32:28 +0000
-Message-ID: <18679.patch.41059eab373d@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] pythonPackages.sqlalchemy: 1.0.14 -> 1.0.15
+Date: Fri, 16 Sep 2016 22:32:29 +0000
+Message-ID: <18679.patch.94c056a720c4@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/41059eab373dc082da9a2726f05f37c5fa1f447b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/94c056a720c4e0753bd21696583ce1b4b4b2c3fc
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 42367202c617aa300e6b3d952c7ceb675e84926f)
+(cherry picked from commit af52326dcca57fe8d3fc627c4284a6288241bb63)
 ---
- pkgs/top-level/python-packages.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/top-level/python-packages.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0ab374426d7b..0b776ed59960 100644
+index 0b776ed59960..bb18e5a8c27b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21788,14 +21788,20 @@ in modules // {
+@@ -23146,23 +23146,23 @@ in modules // {
  
-   setuptools_scm = buildPythonPackage rec {
-     name = "setuptools_scm-${version}";
--    version = "1.10.1";
-+    version = "1.11.1";
+   sqlalchemy_1_0 = buildPythonPackage rec {
+     name = "SQLAlchemy-${version}";
+-    version = "1.0.14";
++    version = "1.0.15";
  
      src = pkgs.fetchurl {
--      url = "mirror://pypi/s/setuptools_scm/${name}.tar.bz2";
--      sha256 = "1cdea91bbe1ec4d52b3e9c451ab32ae6e1f3aa3fd91e90580490a9eb75bea286";
-+      url = "mirror://pypi/s/setuptools_scm/${name}.tar.gz";
-+      sha256 = "8c45f738a23410c5276b0ed9294af607f491e4260589f1eb90df8312e23819bf";
+       url = "mirror://pypi/S/SQLAlchemy/${name}.tar.gz";
+-      sha256 = "1cq52yyplvi1wrvrzn779l9sfsjb158a18xaqbn7z779q4wilkfs";
++      sha256 = "586f5ccf068211795a89ed22d196c5cc3006b6be00261bcac6f584c0b8e0845a";
      };
  
--    buildInputs = with self; [ pip ];
-+    buildInputs = with self; [ pip pytest ];
-+    # Seems to fail due to chroot
-+    doCheck = false;
-+
-+    checkPhase = ''
-+      py.test
-+    '';
+-    buildInputs = with self; [ nose mock ]
+-      ++ stdenv.lib.optional doCheck pysqlite;
++    buildInputs = with self; [ pytest mock pytest_xdist ]
++      ++ stdenv.lib.optional (!isPy3k) pysqlite;
+     propagatedBuildInputs = with self; [ modules.sqlite3 ];
  
-     meta = with stdenv.lib; {
-       homepage = https://bitbucket.org/pypa/setuptools_scm/;
+     # Test-only dependency pysqlite doesn't build on Python 3. This isn't an
+     # acceptable reason to make all dependents unavailable on Python 3 as well
+-    doCheck = !(isPyPy || isPy3k);
++    #doCheck = !(isPyPy || isPy3k);
+ 
+     checkPhase = ''
+-      ${python.executable} sqla_nose.py
++      py.test
+     '';
+ 
+     meta = {
