@@ -1,17 +1,17 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "jolmg" <jolmg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add .overrideDerivation and .overrideAttrs to packages created with callPackages
-Date: Fri, 16 Sep 2016 21:14:29 +0000
-Message-ID: <18455.r429042@nixpkgs.nixlore.dev>
-In-Reply-To: <18455@nixpkgs.nixlore.dev>
-References: <18455@nixpkgs.nixlore.dev>
+Subject: Re: Can't get nokogiri, a rails dependency, to build with bundlerEnv
+Date: Fri, 16 Sep 2016 21:19:27 +0000
+Message-ID: <18401.c247711783@nixpkgs.nixlore.dev>
+In-Reply-To: <18401@nixpkgs.nixlore.dev>
+References: <18401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18455#pullrequestreview-429042
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18401#issuecomment-247711783
+X-GitHub-Login: jolmg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Using `nix-build` gives me the same error as the one in the OP, where I'm using `bundlerEnv`. Running `(import ./default.nix).unpackPhase` in `nix-repl` using the `default.nix` with the `buildRubyGem` in the previous comment, does give me [the correct `unpackPhase`](https://github.com/NixOS/nixpkgs/blob/release-16.03/pkgs/development/interpreters/ruby/build-ruby-gem/default.nix#L100).
 
-Reviewed-by: aneeshusa <aneeshusa@users.noreply.github.com>
+Am I misunderstanding something about `nix-shell`, or is this another bug?
