@@ -1,94 +1,44 @@
-From: "Alexander Ried" <ried@mytum.de>
+From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] orbment: git-2016-01-31 -> git-2016-08-13
-Date: Fri, 16 Sep 2016 22:33:05 +0000
-Message-ID: <18679.patch.5dad7cb50d91@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] linuxPackages_testing: Don't recurseIntoAttrs
+Date: Fri, 16 Sep 2016 22:33:06 +0000
+Message-ID: <18679.patch.aa38696a25c2@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/5dad7cb50d91934ac08cc2ba43e429e7a450e693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/aa38696a25c211250fcc7498ed818cb49da115af
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ee1b7f98799134f12981af3aacc3abbe2429d5bd)
----
- .../window-managers/orbment/default.nix       | 56 +++++--------------
- 1 file changed, 15 insertions(+), 41 deletions(-)
+The -rc kernels are quite likely to break out-of-tree modules and thus
+cause unnecessary Hydra failures.
 
-diff --git a/pkgs/applications/window-managers/orbment/default.nix b/pkgs/applications/window-managers/orbment/default.nix
-index e7cbd004087e..8071bc4bb426 100644
---- a/pkgs/applications/window-managers/orbment/default.nix
-+++ b/pkgs/applications/window-managers/orbment/default.nix
-@@ -1,55 +1,29 @@
--{ lib, stdenv, fetchurl, makeWrapper, cmake, pkgconfig
--, wlc, dbus_libs, wayland, libxkbcommon, pixman, libinput, udev, zlib, libpng, libdrm, libX11
-+{ lib, stdenv, fetchgit, cmake, pkgconfig
-+, wlc, dbus_libs, wayland, libxkbcommon, pixman, libinput, udev, zlib, libpng
-+, libdrm, libX11
- }:
- 
- stdenv.mkDerivation rec {
-   name = "orbment-${version}";
--  version = "git-2016-01-31";
--  repo = "https://github.com/Cloudef/orbment";
--  rev = "7f649fb76649f826dd29578a5ec41bb561b116eb";
-+  version = "git-2016-08-13";
- 
--  chck_repo = "https://github.com/Cloudef/chck";
--  chck_rev = "fe5e2606b7242aa5d89af2ea9fd048821128d2bc";
--  inihck_repo = "https://github.com/Cloudef/inihck";
--  inihck_rev = "462cbd5fd67226714ac2bdfe4ceaec8e251b2d9c";
--
--  srcs = [
--   (fetchurl {
--     url = "${repo}/archive/${rev}.tar.gz";
--     sha256 = "5a426da0d5f4487911cfe9226865ed0cd1a7cdf253eec19d5eadc4b0d14a2ea0";
--   })
--   (fetchurl {
--     url = "${chck_repo}/archive/${chck_rev}.tar.gz";
--     sha256 = "ca316b544c48e837c32f08d613be42da10e0a3251e8e4488d1848b91ef92ab9e";
--   })
--   (fetchurl {
--     url = "${inihck_repo}/archive/${inihck_rev}.tar.gz";
--     sha256 = "d21f2ac25eafed285614f5f0ef7a1014d629ba382f4e64bc89fe2c3e98c2777f";
--   })
--  ];
--
--  sourceRoot = "orbment-${rev}";
--  postUnpack = ''
--    rm -rf orbment-${rev}/lib/chck orbment-${rev}/lib/inihck
--    ln -s ../../chck-${chck_rev} orbment-${rev}/lib/chck
--    ln -s ../../inihck-${inihck_rev} orbment-${rev}/lib/inihck
--  '';
-+  src = fetchgit {
-+    url = "https://github.com/Cloudef/orbment";
-+    rev = "01dcfff9719e20261a6d8c761c0cc2f8fa0d0de5";
-+    sha256 = "04mv9nh847vijr01zrs47fzmnwfhdx09vi3ddv843mx10yx7lqdb";
-+    fetchSubmodules = true;
-+  };
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
- 
--  buildInputs = [ makeWrapper wlc dbus_libs wayland libxkbcommon pixman libinput udev zlib libpng libX11 libdrm ];
--  makeFlags = "PREFIX=$(out)";
--  installPhase = "PREFIX=$out make install";
--
--  LD_LIBRARY_PATH = lib.makeLibraryPath [ libX11 libdrm dbus_libs ];
--  preFixup = ''
--    wrapProgram $out/bin/orbment \
--      --prefix LD_LIBRARY_PATH : "${LD_LIBRARY_PATH}";
--  '';
-+  buildInputs = [
-+    wlc dbus_libs wayland libxkbcommon pixman libinput udev zlib libpng libX11
-+    libdrm
-+  ];
- 
-   meta = {
-     description = "Modular Wayland compositor";
--    homepage    = repo;
-+    homepage    = src.url;
-     license     = lib.licenses.mit;
-     platforms   = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ ];
+(Note that linux_testing already has `hydraPlatforms = [];` but that
+does not prevent the package from being built since it has reverse
+dependencies. Arguably that could be considered undesirable and thus
+fixing that could be considered the proper fix, but this should do
+for now.)
+
+(cherry picked from commit c536a3fa2fd42f46c0cb15e17a74f060a4a8f63c)
+---
+ pkgs/top-level/all-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index acf12cf8bf03..533cadbfd368 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11397,7 +11397,10 @@ in
+   linuxPackages_4_6 = recurseIntoAttrs (self.linuxPackagesFor self.linux_4_6 linuxPackages_4_6);
+   linuxPackages_4_7 = recurseIntoAttrs (self.linuxPackagesFor self.linux_4_7 linuxPackages_4_7);
+   # Don't forget to update linuxPackages_latest!
+-  linuxPackages_testing = recurseIntoAttrs (self.linuxPackagesFor self.linux_testing linuxPackages_testing);
++
++  # Intentionally lacks recurseIntoAttrs, as -rc kernels will quite likely break out-of-tree modules and cause failed Hydra builds.
++  linuxPackages_testing = self.linuxPackagesFor self.linux_testing linuxPackages_testing;
++
+   linuxPackages_custom = {version, src, configfile}:
+                            let linuxPackages_self = (self.linuxPackagesFor (self.linuxManualConfig {inherit version src configfile;
+                                                                                                     allowImportFromDerivation=true;})
