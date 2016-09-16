@@ -1,24 +1,17 @@
 From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Freetts: fix build
-Date: Fri, 16 Sep 2016 15:08:52 +0000
-Message-ID: <18648.rc79189032@nixpkgs.nixlore.dev>
-In-Reply-To: <18648.rc79112701@nixpkgs.nixlore.dev>
-References: <18648@nixpkgs.nixlore.dev> <18648.rc79112701@nixpkgs.nixlore.dev>
+Subject: Re: How do you generate libreoffice sources?
+Date: Fri, 16 Sep 2016 15:12:24 +0000
+Message-ID: <18649.c247626511@nixpkgs.nixlore.dev>
+In-Reply-To: <18649@nixpkgs.nixlore.dev>
+References: <18649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18648#discussion_r79189032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18649#issuecomment-247626511
 X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/freetts/default.nix b/pkgs/development/libraries/freetts/default.nix
-> @@ -10,7 +10,9 @@ stdenv.mkDerivation {
->    unpackPhase = ''
->      unzip $src -x META-INF/*
->    '';
-> -  
-> +  configurePhase = ''
-> +    export JAVA_HOME=${jdk}
+> to not use md5
 
-Okay, cool. Is there some way I could have known that?
+(That's why I'm looking into this script, by the way.)
