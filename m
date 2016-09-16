@@ -1,21 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Define what unfree means
-Date: Fri, 16 Sep 2016 18:54:53 +0000
-Message-ID: <18557.c247679463@nixpkgs.nixlore.dev>
-In-Reply-To: <18557@nixpkgs.nixlore.dev>
-References: <18557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-6_x: 6.4.0 -> 6.6.0
+Date: Fri, 16 Sep 2016 18:59:52 +0000
+Message-ID: <18672.rc79231216@nixpkgs.nixlore.dev>
+In-Reply-To: <18672.patch.53fe6fc0bb02@nixpkgs.nixlore.dev>
+References: <18672@nixpkgs.nixlore.dev> <18672.patch.53fe6fc0bb02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18557#issuecomment-247679463
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18672#discussion_r79231216
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, the whole `meta.license` thing tends to be vague. For example, there are loads of packages where different _source_ files come under different licenses; not all of those necessarily affect the resulting binary files, etc.
+> diff --git a/pkgs/development/web/nodejs/v6.nix b/pkgs/development/web/nodejs/v6.nix
+> @@ -8,8 +8,8 @@ let
+> [...]
+>  in import ./nodejs.nix (args // rec {
+> -  version = "6.4.0";
+> -  sha256 = "1b3xpp38fd2y8zdkpvkyyvsddh5y4vly81hxkf9hi6wap0nqidj9";
+> +  version = "6.6.0";
+> +  sha256 = "0cqswab9idbz5kzj50fnalg1zrircmbn9qga0cr33lvjnv98a134";
+>    extraBuildInputs = stdenv.lib.optionals stdenv.isDarwin
+>      [ CoreServices ApplicationServices ];
+>    preBuild = stdenv.lib.optionalString stdenv.isDarwin ''
 
-Personally, when I care for precise info, I go to corresponding [Debian copyright file](http://metadata.ftp-master.debian.org/changelogs//main/b/bash/bash_4.3-11_copyright).
-
-IMHO the very purpose of `licenses.unfree` is that you don't want to go into details about that non-standard license, often a long custom EULA text.
-
-EDIT: note that I'm no lawyer and only a single opinion from the community...
+do we still need this?
