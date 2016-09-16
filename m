@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: make it easy to apply kernel patches
-Date: Mon, 12 Sep 2016 16:44:40 +0000
-Message-ID: <15095.c246410073@nixpkgs.nixlore.dev>
-In-Reply-To: <15095@nixpkgs.nixlore.dev>
-References: <15095@nixpkgs.nixlore.dev>
+Subject: Re: tox package broken
+Date: Fri, 16 Sep 2016 16:58:40 +0000
+Message-ID: <15224.c247652535@nixpkgs.nixlore.dev>
+In-Reply-To: <15224@nixpkgs.nixlore.dev>
+References: <15224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15095#issuecomment-246410073
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15224#issuecomment-247652535
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I won't have time to look at this this week, but noone else does, I'll do my best next week.
+#17749 fixed this for the general case
