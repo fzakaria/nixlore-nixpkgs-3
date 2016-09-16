@@ -1,40 +1,29 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] webkitgtk24: build in parallel until #18312
-Date: Fri, 16 Sep 2016 22:33:18 +0000
-Message-ID: <18679.patch.2ef4e9e9d5c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] gnome3.evolution: set big-parallel
+Date: Fri, 16 Sep 2016 22:33:19 +0000
+Message-ID: <18679.patch.5248178c20c4@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/2ef4e9e9d5c754fe091ec5087b885f2be98fb3a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/5248178c20c472a98169916651545d9c77005f27
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/webkitgtk/2.4.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/3.20/apps/evolution/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/webkitgtk/2.4.nix b/pkgs/development/libraries/webkitgtk/2.4.nix
-index 39c0eed0a543..1db47827abe5 100644
---- a/pkgs/development/libraries/webkitgtk/2.4.nix
-+++ b/pkgs/development/libraries/webkitgtk/2.4.nix
-@@ -47,6 +47,8 @@ stdenv.mkDerivation rec {
-   configureFlags = with stdenv.lib; [
-     "--disable-geolocation"
-     "--disable-jit"
-+    # needed for parallel building
-+    "--enable-dependency-tracking"
-     (optionalString enableIntrospection "--enable-introspection")
-   ] ++ optional withGtk2 [
-     "--with-gtk=2.0"
-@@ -86,7 +88,6 @@ stdenv.mkDerivation rec {
-     (if withGtk2 then gtk2 else gtk3)
-   ];
- 
--  # Still fails with transient errors in version 2.4.9.
--  enableParallelBuilding = false;
-+  enableParallelBuilding = true;
- 
+diff --git a/pkgs/desktops/gnome-3/3.20/apps/evolution/default.nix b/pkgs/desktops/gnome-3/3.20/apps/evolution/default.nix
+index 100dfbf3acec..161b45d6f6bf 100644
+--- a/pkgs/desktops/gnome-3/3.20/apps/evolution/default.nix
++++ b/pkgs/desktops/gnome-3/3.20/apps/evolution/default.nix
+@@ -45,5 +45,6 @@ in stdenv.mkDerivation rec {
+     maintainers = gnome3.maintainers;
+     license = licenses.lgpl2Plus;
+     platforms = platforms.linux;
++    requiredSystemFeatures = [ "big-parallel" ];
+   };
  }
