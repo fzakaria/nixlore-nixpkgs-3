@@ -1,15 +1,33 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 7.4.1585 -> 8.0.0005
-Date: Fri, 16 Sep 2016 19:53:48 +0000
-Message-ID: <18674.merged.1474055628@nixpkgs.nixlore.dev>
-In-Reply-To: <18674@nixpkgs.nixlore.dev>
-References: <18674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sauce-connect: 4.3.16 -> 4.4.0
+Date: Fri, 16 Sep 2016 19:57:15 +0000
+Message-ID: <18670.c247693940@nixpkgs.nixlore.dev>
+In-Reply-To: <18670@nixpkgs.nixlore.dev>
+References: <18670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18674
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18670#issuecomment-247693940
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52307fd6e584a3aa4eb86fd1aba1c83b3054c9ae.
+the patch phase should probably be, instead of reordering the phases.
+
+```
+patchPhase = stdenv.lib.optionalString stdenv.isLinux ''
+    patchelf \
+      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+      --set-rpath "$out/lib:${makeLibraryPath [zlib]}" \
+      bin/sc
+  '';
+
+# or
+
+fixupPhase = stdenv.lib.optionalString stdenv.isLinux ''
+    patchelf \
+      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+      --set-rpath "$out/lib:${makeLibraryPath [zlib]}" \
+      $out/bin/sc
+  '';
+```
