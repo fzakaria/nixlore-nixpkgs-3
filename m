@@ -1,57 +1,40 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] odp-dpdk: 10.10.1.0 -> 2016-08-16
-Date: Fri, 16 Sep 2016 22:32:45 +0000
-Message-ID: <18679.patch.d438e4440304@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] itk: 4.0.0 -> 4.10.0, fixes build
+Date: Fri, 16 Sep 2016 22:32:46 +0000
+Message-ID: <18679.patch.140afa64c60a@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/d438e4440304d92968d7c73b53f1b320ac6ea753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/140afa64c60afd17ee6a98a95a5281beb0bdb6fc
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build against dpdk 16.06
+See #18209.
 
-Tested build against linux, linux_latest, linux_3_18, linux_4_1,
-linux_4_6, linux_grsec_nixos, linux_chromiumos_3_18.
-
-While this is pre-release, the delta since 10.10.1.0 seems to contain
-primarily fixes or internal improvements.
-
-Also cleanup build inputs while we're at it.
-
-(cherry picked from commit 65786ba3226620acd783e8ba1e464ad00bd4a118)
+(cherry picked from commit c299dfb0fd3c97ce0964d71fb159f13e99fedc0e)
 ---
- pkgs/os-specific/linux/odp-dpdk/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/itk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/odp-dpdk/default.nix b/pkgs/os-specific/linux/odp-dpdk/default.nix
-index faf57450ce13..e8b6cea08eb6 100644
---- a/pkgs/os-specific/linux/odp-dpdk/default.nix
-+++ b/pkgs/os-specific/linux/odp-dpdk/default.nix
-@@ -1,17 +1,17 @@
--{ stdenv, fetchgit, autoreconfHook, openssl, libpcap, dpdk, bash }:
-+{ stdenv, fetchgit, autoreconfHook, openssl, libpcap, dpdk }:
+diff --git a/pkgs/development/libraries/itk/default.nix b/pkgs/development/libraries/itk/default.nix
+index eda9434ab657..ae1f9996b78a 100644
+--- a/pkgs/development/libraries/itk/default.nix
++++ b/pkgs/development/libraries/itk/default.nix
+@@ -1,11 +1,11 @@
+ {stdenv, fetchurl, cmake, libX11, libuuid, xz}:
  
  stdenv.mkDerivation rec {
-   name = "odp-dpdk-${version}";
--  version = "1.10.1.0";
-+  version = "2016-08-16";
+-  name = "itk-4.0.0";
++  name = "itk-4.10.0";
  
-   src = fetchgit {
-     url = "https://git.linaro.org/lng/odp-dpdk.git";
--    rev = "0ed1ced007d98980f90604675083bf30c354e867";
--    sha256 = "1kf090bizr0p0cxn525qpmypb5j86imvxrfpmwbl7vqqfh74j5ax";
-+    rev = "7068593f600e2b5a23ee1780d5c722c54e966df1";
-+    sha256 = "0pz0zkxqaac193x21wmj3x88gfza6bvhmv5yf8fzkpm9zxnl2sy4";
+   src = fetchurl {
+-    url = mirror://sourceforge/itk/InsightToolkit-4.0.0.tar.xz;
+-    sha256 = "05z49sw612cbyiaghcsda0xylrkf06jh81ql79si5632w1hpgbd9";
++    url = mirror://sourceforge/itk/InsightToolkit-4.10.0.tar.xz;
++    sha256 = "0pxijhqsnwcp9jv1d8p11hsj90k8ajpwxhrnn8kk8c56k7y1207a";
    };
  
--  nativeBuildInputs = [ autoreconfHook bash ];
--  buildInputs = [ stdenv openssl dpdk libpcap ];
-+  nativeBuildInputs = [ autoreconfHook ];
-+  buildInputs = [ openssl dpdk libpcap ];
- 
-   RTE_SDK = "${dpdk}";
-   RTE_TARGET = "x86_64-native-linuxapp-gcc";
+   cmakeFlags = [
