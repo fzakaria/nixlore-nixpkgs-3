@@ -1,19 +1,35 @@
-From: "maurer" <maurer@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] Janestreet
-Date: Fri, 16 Sep 2016 17:27:41 +0000
-Message-ID: <18572.c247659052@nixpkgs.nixlore.dev>
-In-Reply-To: <18572@nixpkgs.nixlore.dev>
-References: <18572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs-6_x: 6.4.0 -> 6.6.0
+Date: Fri, 16 Sep 2016 17:56:18 +0000
+Message-ID: <18672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18572#issuecomment-247659052
-X-GitHub-Login: maurer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18672
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/janestreet/js-build-tools/blob/7ff35bb6451f241bb1a643f73f73d9d55fd36d94/ocamlbuild_goodies/jane_street_ocamlbuild_goodies.ml#L66-L74
+###### Motivation for this change
 
-It looks like they are expecting some BSD-like version of `stat` for which `-f` means something else, that is normally present on OSX. With Darwin + nix, it may be getting a more Linuxish `stat`.
+update nodejs-6_x from 6.4.0 to 6.6.0
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [X] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I can't test on Darwin easily, but does someone who can want to test removing `| "Darwin"` from that top match and see if it fixes things? @vbgl
+---
+
+\cc @LnL7
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18672
+base-commit: eda4f5d409360c961010a3666b35cc5d61f64a36
