@@ -1,86 +1,34 @@
-From: "obadz" <obadz-git@obadz.com>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] gtk-sharp-*: remove references to gnomepanel
-Date: Fri, 16 Sep 2016 22:33:14 +0000
-Message-ID: <18679.patch.5d643e082939@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] proofgeneral_HEAD: bump
+Date: Fri, 16 Sep 2016 22:33:15 +0000
+Message-ID: <18679.patch.97da0327112b@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/5d643e08293983e1eb2b5c664e32615b7c1341c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/97da0327112be686cbc3f91089d86f494bf2100c
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gnomepanel was part of Gnome 2 and is currently broken.
-
-There seemed to be no runtime dependency to gnomepanel and building also
-seems to work fine without it.
-
-(cherry picked from commit 1a5bb68696c2bfb3a2661d9f2096030b0da0bccc)
+(cherry picked from commit d1154edf441411bae1363ddb1eb5c7ddd379642d)
 ---
- pkgs/development/libraries/gtk-sharp/2.0.nix | 2 --
- pkgs/development/libraries/gtk-sharp/3.0.nix | 2 --
- pkgs/top-level/all-packages.nix              | 4 ++--
- 3 files changed, 2 insertions(+), 6 deletions(-)
+ pkgs/applications/editors/emacs-modes/proofgeneral/HEAD.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk-sharp/2.0.nix b/pkgs/development/libraries/gtk-sharp/2.0.nix
-index 20c79d7202eb..a8667770271e 100644
---- a/pkgs/development/libraries/gtk-sharp/2.0.nix
-+++ b/pkgs/development/libraries/gtk-sharp/2.0.nix
-@@ -10,7 +10,6 @@
- , libgnomeui ? null
- , libgnomeprint ? null
- , libgnomeprintui ? null
--, gnomepanel ? null
- , libxml2
- , monoDLLFixer
- }:
-@@ -36,7 +35,6 @@ stdenv.mkDerivation {
-   buildInputs = [
-     pkgconfig mono glib pango gtk GConf libglade libgnomecanvas
-     libgtkhtml libgnomeui libgnomeprint libgnomeprintui gtkhtml libxml2
--    gnomepanel
-   ];
+diff --git a/pkgs/applications/editors/emacs-modes/proofgeneral/HEAD.nix b/pkgs/applications/editors/emacs-modes/proofgeneral/HEAD.nix
+index d119117caebf..a6ccd4f631d5 100644
+--- a/pkgs/applications/editors/emacs-modes/proofgeneral/HEAD.nix
++++ b/pkgs/applications/editors/emacs-modes/proofgeneral/HEAD.nix
+@@ -5,8 +5,8 @@ stdenv.mkDerivation (rec {
  
-   dontStrip = true;
-diff --git a/pkgs/development/libraries/gtk-sharp/3.0.nix b/pkgs/development/libraries/gtk-sharp/3.0.nix
-index 9fb99c3f27e7..459f37afc7fe 100644
---- a/pkgs/development/libraries/gtk-sharp/3.0.nix
-+++ b/pkgs/development/libraries/gtk-sharp/3.0.nix
-@@ -10,7 +10,6 @@
- , libgnomeui ? null
- , libgnomeprint ? null
- , libgnomeprintui ? null
--, gnomepanel ? null
- , libxml2
- , monoDLLFixer
- }:
-@@ -35,7 +34,6 @@ stdenv.mkDerivation {
-   buildInputs = [
-     pkgconfig mono glib pango gtk3 GConf libglade libgnomecanvas
-     libgtkhtml libgnomeui libgnomeprint libgnomeprintui gtkhtml libxml2
--    gnomepanel
-   ];
- 
-   dontStrip = true;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 533cadbfd368..f1ea7ce3c743 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7628,13 +7628,13 @@ in
-   gtk-sharp-2_0 = callPackage ../development/libraries/gtk-sharp/2.0.nix {
-     inherit (gnome) libglade libgtkhtml gtkhtml
-               libgnomecanvas libgnomeui libgnomeprint
--              libgnomeprintui GConf gnomepanel;
-+              libgnomeprintui GConf;
+   src = fetchgit {
+     url = "https://github.com/ProofGeneral/PG.git";
+-    rev = "16991280fb09743ae7320aef77f6a166afb907d7";
+-    sha256 = "1yakjxfz6a09m7lrxff04sj1717gpmhq2bsibd5f9lkp6z0w2i0q";
++    rev = "64ca55b1593fff8cfffab89c51d7e92c1a68dc27";
++    sha256 = "1gz13fagxf0w2zgp7qd0w328qiv97295jwq7ra8vj61pdfi8xklj";
    };
  
-   gtk-sharp-3_0 = callPackage ../development/libraries/gtk-sharp/3.0.nix {
-     inherit (gnome) libglade libgtkhtml gtkhtml
-               libgnomecanvas libgnomeui libgnomeprint
--              libgnomeprintui GConf gnomepanel;
-+              libgnomeprintui GConf;
-   };
- 
-   gtk-sharp = self.gtk-sharp-2_0;
+   buildInputs = [ emacs texinfo perl which ] ++ stdenv.lib.optional enableDoc texLive;
