@@ -1,15 +1,33 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torbrowser: 6.0.4 -> 6.0.5
-Date: Fri, 16 Sep 2016 14:04:39 +0000
-Message-ID: <18662.c247608917@nixpkgs.nixlore.dev>
-In-Reply-To: <18662@nixpkgs.nixlore.dev>
-References: <18662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graylog: 2.1.0 -> 2.1.1
+Date: Fri, 16 Sep 2016 14:19:44 +0000
+Message-ID: <18663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18662#issuecomment-247608917
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18663
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+###### Motivation for this change
+
+New version released
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18663
+base-commit: 3cfcd937d34f42c006609439786c8e783dff08eb
