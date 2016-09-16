@@ -1,17 +1,15 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wrapPythonProgram: use site.addsitedir instead of PYTHONPATH
-Date: Fri, 16 Sep 2016 16:58:13 +0000
-Message-ID: <17749.c247652429@nixpkgs.nixlore.dev>
-In-Reply-To: <17749@nixpkgs.nixlore.dev>
-References: <17749@nixpkgs.nixlore.dev>
+Subject: Re: Support AMD Radeon RX 480 Polaris
+Date: Fri, 16 Sep 2016 19:52:37 +0000
+Message-ID: <17991.c247692957@nixpkgs.nixlore.dev>
+In-Reply-To: <17991@nixpkgs.nixlore.dev>
+References: <17991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17749#issuecomment-247652429
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17991#issuecomment-247692957
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-imho there should be a default decision on what nix python programs do wrt inheriting pythonpath
-
-users tend to use it, so its certainly valid - a tool in nix that does filter nix store paths out of env vars in wrappers might be whats helpfull
+All done, I believe.
