@@ -1,15 +1,17 @@
-From: "jolmg" <jolmg@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't get nokogiri, a rails dependency, to build with bundlerEnv
-Date: Fri, 16 Sep 2016 08:46:08 +0000
-Message-ID: <18401.c247549563@nixpkgs.nixlore.dev>
-In-Reply-To: <18401@nixpkgs.nixlore.dev>
-References: <18401@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 16.09
+Date: Fri, 16 Sep 2016 09:01:41 +0000
+Message-ID: <18209.c247552438@nixpkgs.nixlore.dev>
+In-Reply-To: <18209@nixpkgs.nixlore.dev>
+References: <18209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18401#issuecomment-247549563
-X-GitHub-Login: jolmg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-247552438
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `pkg.pkgconfig` to `buildInputs` in either/both nokogiri and/or pkg-config failed to work. Did an `strace` on the `gem install` call, only found that the error came right after trying to stat a `Makefile` and finding it didn't exist. I guess `extconf.rb` makes `Makefile`s.. I'm going to read more on ruby's native extension mechanism tomorrow/today; going to bed now..
+I just fixed `x42-plugins` in master by removing `xz` from `buildInputs`. Strangely the fix doesn't work in `release-16.09`. Is there a difference in the stdenv that may cause this?
+
+Edit: `x42-plugins` in `release-16.09` works fine _without_ cherry-picking ccd7d204e10e4efc0606efb25df0242776413480 from master on my machine. The reproduced build from Hydra (https://hydra.nixos.org/build/40671510) also works fine here.
