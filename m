@@ -1,33 +1,45 @@
-From: "mikefaille" <mikefaille@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Docker machine
-Date: Fri, 16 Sep 2016 22:31:46 +0000
-Message-ID: <18679@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] Set channel and version to 16.09
+Date: Fri, 16 Sep 2016 22:31:47 +0000
+Message-ID: <18679.patch.d6b08acd1cca@nixpkgs.nixlore.dev>
+In-Reply-To: <18679@nixpkgs.nixlore.dev>
+References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/d6b08acd1ccac0d9d502c4b635e00b04d3387f06
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-docker-machine isn't packaged in nixos
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/misc/version.nix | 2 +-
+ nixos/release.nix              | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18679
-base-commit: 02bd1275f0455e58823896704ebc082320ac2e78
+diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+index 2ecdbdbf3925..d2c23b9e6e05 100644
+--- a/nixos/modules/misc/version.nix
++++ b/nixos/modules/misc/version.nix
+@@ -78,7 +78,7 @@ in
+     defaultChannel = mkOption {
+       internal = true;
+       type = types.str;
+-      default = https://nixos.org/channels/nixos-unstable;
++      default = https://nixos.org/channels/nixos-16.09;
+       description = "Default NixOS channel to which the root user is subscribed.";
+     };
+ 
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 70a7ba5af89d..5eb03dc18a39 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -9,7 +9,7 @@ let
+ 
+   version = fileContents ../.version;
+   versionSuffix =
+-    (if stableBranch then "." else "pre") + "${toString nixpkgs.revCount}.${nixpkgs.shortRev}";
++    (if stableBranch then "." else "beta") + "${toString (nixpkgs.revCount - 90538)}.${nixpkgs.shortRev}";
+ 
+   forAllSystems = genAttrs supportedSystems;
+ 
