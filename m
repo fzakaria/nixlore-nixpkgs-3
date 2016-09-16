@@ -1,45 +1,46 @@
-From: "Karn Kallio" <tierpluspluslists@skami.org>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] pygobject
-Date: Fri, 16 Sep 2016 22:32:13 +0000
-Message-ID: <18679.patch.826d7d0a321f@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] systemd: apply patch to fix #18158
+Date: Fri, 16 Sep 2016 22:32:14 +0000
+Message-ID: <18679.patch.f0fd5788c024@nixpkgs.nixlore.dev>
 In-Reply-To: <18679@nixpkgs.nixlore.dev>
 References: <18679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/826d7d0a321f290729f1543811ab4a21fb39a4f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18679/commits/f0fd5788c024a39e418a6eb71fff028cc0f0c65e
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the pygobject package of pythonPackages the codegen python files are
-executable and get wrapped, which causes pygtk to not build because it
-uses the python program to execute them.  The attached patch makes them
-not executable so they do not get wrapped and cause pygtk to fail its
-build.
-
-From 931b7998658fa72323c9a76e7b336fe726a9cc61 Mon Sep 17 00:00:00 2001
-From: Karn Kallio <kkallio@skami.org>
-Date: Fri, 2 Sep 2016 15:30:42 -0400
-Subject: [PATCH] pygobject: prevent wrapping of codegen/*.py files.
-
-(cherry picked from commit ce3daae51a8c0ef38b0c59a4e672ccdd7b1e7e58)
+See:
+ - https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=834367
+ - https://github.com/systemd/systemd/issues/3842
 ---
- pkgs/development/python-modules/pygobject/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/os-specific/linux/systemd/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pygobject/default.nix b/pkgs/development/python-modules/pygobject/default.nix
-index 3a647cadd4d0..0bbe4ffb3c21 100644
---- a/pkgs/development/python-modules/pygobject/default.nix
-+++ b/pkgs/development/python-modules/pygobject/default.nix
-@@ -26,6 +26,10 @@ mkPythonDerivation rec {
-   # effect, but we leave it in case somebody expects and calls it.
-   postInstall = ''
-     mv $out/lib/${python.libPrefix}/site-packages/{pygtk.pth,${name}.pth}
-+
-+    # Prevent wrapping of codegen files as these are meant to be
-+    # executed by the python program
-+    chmod a-x $out/share/pygobject/*/codegen/*.py
-   '';
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index eff515c3dad1..d02f7291df52 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, pkgconfig, intltool, gperf, libcap, kmod
++{ stdenv, fetchFromGitHub, fetchpatch, pkgconfig, intltool, gperf, libcap, kmod
+ , zlib, xz, pam, acl, cryptsetup, libuuid, m4, utillinux, libffi
+ , glib, kbd, libxslt, coreutils, libgcrypt, libgpgerror, libapparmor, audit, lz4
+ , kexectools, libmicrohttpd, linuxHeaders ? stdenv.cc.libc.linuxHeaders, libseccomp
+@@ -20,6 +20,14 @@ stdenv.mkDerivation rec {
+     sha256 = "021b7filp1dlhic1iv54b821w7mj5595njvzns939pmn636ry4m5";
+   };
  
-   meta = {
++  patches = [
++    # Fixes tty issues, see #18158. Remove when upgrading to systemd 232.
++    (fetchpatch {
++      url = "https://github.com/systemd/systemd/commit/bd64d82c1c0e3fe2a5f9b3dd9132d62834f50b2d.patch";
++      sha256 = "1gc9fxdlnfmjhbi77xfwcb5mkhryjsdi0rmbh2lq2qq737iyqqwm";
++    })
++  ];
++
+   /* gave up for now!
+   outputs = [ "out" "libudev" "doc" ]; # maybe: "dev"
+   # note: there are many references to ${systemd}/...
