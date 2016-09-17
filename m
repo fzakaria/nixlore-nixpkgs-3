@@ -1,17 +1,28 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcre2: 10.21 -> 10.22
-Date: Sat, 17 Sep 2016 14:06:29 +0000
-Message-ID: <18585.c247773280@nixpkgs.nixlore.dev>
-In-Reply-To: <18585@nixpkgs.nixlore.dev>
-References: <18585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce4-sensors-plugin: init at 1.2.6
+Date: Sat, 17 Sep 2016 14:07:32 +0000
+Message-ID: <18699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18585#issuecomment-247773280
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18699
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat with 4gb RAM and my system cumming to a screeching halt, I KNOW it was lack of memory :3 but it wasn't just an educated guess: julia had a commit in the history specifying it's not for i686 so I figured it was a safe bet it's the lack of RAM.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Regardless, Thanks!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18699
+base-commit: 1a51047c3cd26b438bf6fc71cdf433d09837b275
