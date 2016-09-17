@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.beautifulsoup4: 4.4.1 -> 4.5.1
-Date: Sat, 17 Sep 2016 21:39:27 +0000
-Message-ID: <18709.c247809736@nixpkgs.nixlore.dev>
-In-Reply-To: <18709@nixpkgs.nixlore.dev>
-References: <18709@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_Revert_"nixos/pam:_clean_up_generated_files_(no_fun?= =?utf-8?q?ctional_change)_(#=E2=80=A6?=
+Date: Sat, 17 Sep 2016 21:47:38 +0000
+Message-ID: <18710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18709#issuecomment-247809736
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18710
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@leenaars, thanks for your PR! By analyzing the annotation information on this pull request, we identified @FRidh to be a potential reviewer
+@bjornfor There are multiple test regressions caused by 1010271c63f503113c0e8337977610ea783880ec, so I am reverting it. You may resubmit it if you fix all the failing tests. @aszlig fixed one in e85e51d41f0f3be40490b0de9a76f20f3685659c; that may give you a template to fix the others.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18710
+base-commit: 32352638ece25645b15bb613e9fa4142ad46b9f1
