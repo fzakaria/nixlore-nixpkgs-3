@@ -1,32 +1,33 @@
-From: "wlhlm" <wlhlm@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenVPN not working inside container
-Date: Sat, 17 Sep 2016 21:31:54 +0000
-Message-ID: <18708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.beautifulsoup4: 4.4.1 -> 4.5.1
+Date: Sat, 17 Sep 2016 21:39:17 +0000
+Message-ID: <18709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18708
-X-GitHub-Login: wlhlm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18709
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-OpenVPN inside a container fails to start with:
-
-```
-ERROR: Cannot open TUN/TAP dev /dev/net/tun: Operation not permitted (errno=1)
-```
-### Steps to reproduce
-1. Start container with OpenVPN enabled
-2. Wonder that OpenVPN isn't actually running
-3. Check journal
-## Technical details
-
-It looks like NET_ADMIN capability is missing in order for OpenVPN to manipulate the TUN device.
-- System: 17.03pre91207.2b0eace (Gorilla)
-- Nix version: nix-env (Nix) 1.11.4
-- Nixpkgs version: 17.03pre91207.2b0eace
+New upstream version released on Aug 2nd.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/18708
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18709
+base-commit: 32352638ece25645b15bb613e9fa4142ad46b9f1
