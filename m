@@ -1,25 +1,29 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: write our hostname to /etc/hosts
-Date: Sat, 17 Sep 2016 18:54:11 +0000
-Message-ID: <18183.c247797409@nixpkgs.nixlore.dev>
-In-Reply-To: <18183@nixpkgs.nixlore.dev>
-References: <18183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ccache: enable build on macOS
+Date: Sat, 17 Sep 2016 19:03:20 +0000
+Message-ID: <18135.rc79290036@nixpkgs.nixlore.dev>
+In-Reply-To: <18135.rc79279873@nixpkgs.nixlore.dev>
+References: <18135@nixpkgs.nixlore.dev> <18135.rc79279873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18183#issuecomment-247797409
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18135#discussion_r79290036
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least in the NSCD-disabled case the relevant NSS modules definitely don't get loaded, as glibc doesn't know where to look:
+> diff --git a/pkgs/development/tools/misc/ccache/default.nix b/pkgs/development/tools/misc/ccache/default.nix
+> @@ -15,43 +15,46 @@ let ccache = stdenv.mkDerivation rec {
+>      substituteInPlace Makefile.in --replace 'objs) $(extra_libs)' 'objs)'
+>    '';
+>  
+> -  doCheck = true;
+> +  doCheck = !stdenv.isDarwin;
+
+We frequently see issues with tests on darwin because `$TMPDIR` is set to something long (usually related to unix sockets) perhaps this helps.
 
 ```
-[root@jetson-3:~]# strace -f getent hosts $(hostname) 2>&1 | grep nss_
-open("/nix/store/ncm44m05zfvj5656xgngc4im1x25iwif-glibc-2.24/lib/libnss_files.so.2", O_RDONLY|O_CLOEXEC) = 3
-open("/nix/store/ncm44m05zfvj5656xgngc4im1x25iwif-glibc-2.24/lib/libnss_dns.so.2", O_RDONLY|O_CLOEXEC) = 3
-open("/nix/store/ncm44m05zfvj5656xgngc4im1x25iwif-glibc-2.24/lib/libnss_myhostname.so.2", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-open("/nix/store/ncm44m05zfvj5656xgngc4im1x25iwif-glibc-2.24/lib/libnss_mymachines.so.2", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+preCheck = ''
+  export TMPDIR=/tmp
+'';
 ```
-
-I wonder if we should patch glibc to search for NSS modules from an impure location (e.g. `/run/nss-modules`) managed by a NixOS service (just like we do OpenGL drivers). As I understand it, that would be required anyway to support SSSD as many places on the net recommend not combining SSSD with NSCD.
