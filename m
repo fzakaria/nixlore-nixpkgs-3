@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk: darwin compatibility
-Date: Fri, 16 Sep 2016 18:39:36 +0000
-Message-ID: <14749.c247676015@nixpkgs.nixlore.dev>
-In-Reply-To: <14749@nixpkgs.nixlore.dev>
-References: <14749@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs is increasing with each Haskell LTS release for 400+ Kb
+Date: Sat, 17 Sep 2016 09:19:49 +0000
+Message-ID: <14897.c247759197@nixpkgs.nixlore.dev>
+In-Reply-To: <14897@nixpkgs.nixlore.dev>
+References: <14897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14749#issuecomment-247676015
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14897#issuecomment-247759197
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We seem to be very low on Darwin maintainer time, unfortunately.
+@peti can I ask you to write a changelog entry for this PR?
