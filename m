@@ -1,44 +1,30 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: give hint how to rebase on master
-Date: Sat, 17 Sep 2016 12:05:37 +0000
-Message-ID: <18695.patch.a9e7c6a7e598@nixpkgs.nixlore.dev>
-In-Reply-To: <18695@nixpkgs.nixlore.dev>
-References: <18695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab-runner: add package and service
+Date: Sat, 17 Sep 2016 12:09:05 +0000
+Message-ID: <18694.rc79282753@nixpkgs.nixlore.dev>
+In-Reply-To: <18694.rc79282212@nixpkgs.nixlore.dev>
+References: <18694@nixpkgs.nixlore.dev> <18694.rc79282212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18695/commits/a9e7c6a7e59884a66234e8adf6faf7e2aba45157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18694#discussion_r79282753
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/submitting-changes.xml | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
- mode change 100644 => 100755 doc/submitting-changes.xml
+> diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  configFile = pkgs.writeText "config.toml" cfg.configText;
+> +in
+> +{
+> +  options.services.gitlab-runner = {
+> +    enable = mkEnableOption "Gitlab Runner";
+> +
+> +    configText = mkOption {
+> +      description = "Verbatim config.toml to use";
 
-diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
-old mode 100644
-new mode 100755
-index 0b09dffbb2d3..05bc4bb9e647
---- a/doc/submitting-changes.xml
-+++ b/doc/submitting-changes.xml
-@@ -178,8 +178,17 @@ Additional information.
- </listitem>
- 
- <listitem>
--<para>Rebase you branch against current <command>master</command>.</para>
-+<para>Rebase you branch against current <command>master</command>.
-+
-+<itemizedlist>
-+<listitem>
-+<para>Use <command>git rebase --onto master 0998212 'fix/pkg-name-update'</command> to only rebase the changes in your branche.
-+Where <command>0998212</command> is the commit of your current installation and <command>fix/pkg-name-update</command> is the branch you have been working on.</para>
- </listitem>
-+</itemizedlist>
-+</para>
-+</listitem>
-+
- </itemizedlist>
- </section>
- 
+I was looking for something similar but only found the `toJSON` builtin.
+In the end I decided that it might be easier for to user to use the verbatim gitlab runner config.
+
+As far as I understand you can still use nix variables inside the verbatim text?
