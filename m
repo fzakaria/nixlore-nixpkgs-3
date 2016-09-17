@@ -1,17 +1,23 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub: Do not check for duplicated devices in mirroredBoots on UEFI
-Date: Sat, 17 Sep 2016 11:59:48 +0000
-Message-ID: <18625.c247765616@nixpkgs.nixlore.dev>
-In-Reply-To: <18625@nixpkgs.nixlore.dev>
-References: <18625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: give hint how to rebase on master
+Date: Sat, 17 Sep 2016 12:05:36 +0000
+Message-ID: <18695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18625#issuecomment-247765616
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18695
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@CMCDragonkai this is specific to Grub, have a look at `nixos/modules/system/boot/loader/grub/grub.nix` and `nixos/modules/system/boot/loader/grub/install-grub.pl`.
+###### Motivation for this change
 
-I guess one can replicate this behavior to other boot loaders, but this PR is specific to Grub, since this functionality was already there and an assertion was just blocking it.
+Give people a hint how to easily rebase their changes on master
+###### Things done
+- [x] Tested using nix-build doc
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18695
+base-commit: 3e20ba60a1aaa72479f68166bd1acf20fd6eb564
