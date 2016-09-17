@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS generates incorrect GRUB entries if / is on a btrfs subvolume
-Date: Fri, 09 Sep 2016 14:48:47 +0000
-Message-ID: <1696.c245935558@nixpkgs.nixlore.dev>
-In-Reply-To: <1696@nixpkgs.nixlore.dev>
-References: <1696@nixpkgs.nixlore.dev>
+Subject: Re: Support for reloadable services
+Date: Sat, 17 Sep 2016 15:07:41 +0000
+Message-ID: <1988.c247779639@nixpkgs.nixlore.dev>
+In-Reply-To: <1988@nixpkgs.nixlore.dev>
+References: <1988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1696#issuecomment-245935558
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1988#issuecomment-247779639
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this should be solved now.
+I usually do it that way:
+- systemd service which runs binary (restarted when binary chances)
+- systemd service which keeps configuration (restarted when configuration changes, also triggers binary service to reload)
