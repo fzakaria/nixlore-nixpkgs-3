@@ -1,12 +1,12 @@
 From: "Nicolas Dudebout" <nicolas.dudebout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] cscope: remove unused dependency on pkgconfig
-Date: Sat, 17 Sep 2016 01:48:03 +0000
-Message-ID: <18684.patch.a3a4500b38a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] cscope: 15.8a -> 15.8b
+Date: Sat, 17 Sep 2016 01:48:04 +0000
+Message-ID: <18684.patch.d86e9159b0f5@nixpkgs.nixlore.dev>
 In-Reply-To: <18684@nixpkgs.nixlore.dev>
 References: <18684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18684/commits/a3a4500b38a0887f17ee6fcb4cb7d17f005b7cf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18684/commits/d86e9159b0f5e776c5d70e7ade88bbc6ca72229c
 X-GitHub-Login: dudebout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/misc/cscope/default.nix b/pkgs/development/tools/misc/cscope/default.nix
-index 5c08d1d53f3d..acd00e89669d 100644
+index acd00e89669d..4f34afa5a53b 100644
 --- a/pkgs/development/tools/misc/cscope/default.nix
 +++ b/pkgs/development/tools/misc/cscope/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, stdenv, ncurses, pkgconfig
-+{ fetchurl, stdenv, ncurses
- , emacsSupport ? true, emacs
+@@ -3,11 +3,11 @@
  }:
  
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+-  name = "cscope-15.8a";
++  name = "cscope-15.8b";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/cscope/${name}.tar.gz";
+-    sha256 = "07jdhxvp3dv7acvp0pwsdab1g2ncxjlcf838lj7vxgjs1p26lwzb";
++    sha256 = "1byk29rcpyygrnr03h5j3y8j0aqxldd9dr5ihi9q982sy28x12a8";
+   };
+ 
    configureFlags = "--with-ncurses=${ncurses.dev}";
- 
-   buildInputs = [ ncurses ];
--  nativeBuildInputs = [ pkgconfig ] + stdenv.lib.optional emacsSupport emacs;
-+  nativeBuildInputs = stdenv.lib.optional emacsSupport emacs;
- 
-   postInstall = stdenv.lib.optionalString emacsSupport ''
-     cd "contrib/xcscope"
