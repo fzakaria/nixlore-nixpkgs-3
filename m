@@ -1,30 +1,15 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages/pontarius-xmpp: dontCheck
-Date: Sat, 17 Sep 2016 17:50:54 +0000
-Message-ID: <18701.patch.bfc710b0f507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages/pontarius-xmpp: dontCheck
+Date: Sat, 17 Sep 2016 17:50:56 +0000
+Message-ID: <18701.c247793386@nixpkgs.nixlore.dev>
 In-Reply-To: <18701@nixpkgs.nixlore.dev>
 References: <18701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18701/commits/bfc710b0f5072b8934bf7605d5da5233e9c000d4
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18701#issuecomment-247793386
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 924b586414ff..179cfd842d52 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -991,4 +991,7 @@ self: super: {
-     librarySystemDepends = (drv.librarySystemDepends or []) ++ [pkgs.gmp];
-   });
- 
-+  # https://github.com/pontarius/pontarius-xmpp/issues/105
-+  pontarius-xmpp = dontCheck super.pontarius-xmpp;
-+
- }
+@Profpatsch, thanks for your PR! By analyzing the annotation information on this pull request, we identified @peti, @acowley and @bennofs to be potential reviewers
