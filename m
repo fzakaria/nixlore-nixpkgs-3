@@ -1,15 +1,31 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage-2 init: move /run/keys mount to boot.specialFileSystems
-Date: Sat, 17 Sep 2016 11:41:42 +0000
-Message-ID: <18691.r455171@nixpkgs.nixlore.dev>
-In-Reply-To: <18691@nixpkgs.nixlore.dev>
-References: <18691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab-runner: add package and service
+Date: Sat, 17 Sep 2016 11:44:27 +0000
+Message-ID: <18694.rc79282212@nixpkgs.nixlore.dev>
+In-Reply-To: <18694.patch.de38c1bca0b9@nixpkgs.nixlore.dev>
+References: <18694@nixpkgs.nixlore.dev> <18694.patch.de38c1bca0b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18691#pullrequestreview-455171
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18694#discussion_r79282212
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the major difference between ramfs and tmpfs is that the latter can be written to swap, right? That might be a security concern
+> diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  configFile = pkgs.writeText "config.toml" cfg.configText;
+> +in
+> +{
+> +  options.services.gitlab-runner = {
+> +    enable = mkEnableOption "Gitlab Runner";
+> +
+> +    configText = mkOption {
+> +      description = "Verbatim config.toml to use";
+
+Recently I learned this alternative from roblabla to generate toml configuration from native nix expressions: 
+
+https://github.com/Mic92/nixpkgs/blob/8fddcad3f9831d1961ffd8f6f35f14c759a99cdd/nixos/modules/services/monitoring/telegraf.nix#L11
+
+If found it more readable, but your mileage may vary.
