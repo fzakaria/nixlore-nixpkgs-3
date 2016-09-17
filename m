@@ -1,31 +1,38 @@
-From: "Kranium Gikos Mendoza" <kranium@gikos.net>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antiword: move sed to patchPhase. fixes #18627
-Date: Sat, 17 Sep 2016 02:57:45 +0000
-Message-ID: <18685.patch.f6618fd62f0e@nixpkgs.nixlore.dev>
-In-Reply-To: <18685@nixpkgs.nixlore.dev>
-References: <18685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vis: 2016-07-15 -> 2016-08-24
+Date: Sat, 17 Sep 2016 04:25:09 +0000
+Message-ID: <18686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18685/commits/f6618fd62f0e44a9fa217af257d973ce3a7334ac
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18686
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/antiword/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+1. update.
+2. removed superfluous dependency on unzip.
+3. moved pkgconfig to nativeBuildInputs.
+4. renamed vis-nightly -> vis-unstable following new naming guidelines.
+5. fixed VIS_PATH with _$HOME/.config_ to allow personal configurations and highlighters following upstream's usage of the variable.
+6. added a desktop shortcut.
+7. added myself to maintainers.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/applications/office/antiword/default.nix b/pkgs/applications/office/antiword/default.nix
-index 4ec939a01290..fc4b557866df 100644
---- a/pkgs/applications/office/antiword/default.nix
-+++ b/pkgs/applications/office/antiword/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation {
-     sha256 = "1b7mi1l20jhj09kyh0bq14qzz8vdhhyf35gzwsq43mn6rc7h0b4f";
-   };
- 
--  preInstall = ''
-+  patchPhase = ''
-     sed -i -e "s|/usr/local/bin|$out/bin|g" -e "s|/usr/share|$out/share|g" Makefile antiword.h
-   '';
- 
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18686
+base-commit: 83e611fcd1c81e2dc6b9b47818a2b24e58b47151
