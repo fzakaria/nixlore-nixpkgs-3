@@ -1,13 +1,13 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gitlab-runner: add package and service
-Date: Sat, 17 Sep 2016 12:09:05 +0000
-Message-ID: <18694.rc79282753@nixpkgs.nixlore.dev>
+Date: Sat, 17 Sep 2016 12:15:34 +0000
+Message-ID: <18694.rc79282844@nixpkgs.nixlore.dev>
 In-Reply-To: <18694.rc79282212@nixpkgs.nixlore.dev>
 References: <18694@nixpkgs.nixlore.dev> <18694.rc79282212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18694#discussion_r79282753
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18694#discussion_r79282844
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    configText = mkOption {
 > +      description = "Verbatim config.toml to use";
 
-I was looking for something similar but only found the `toJSON` builtin.
-In the end I decided that it might be easier for to user to use the verbatim gitlab runner config.
+yes, but it must be interpolated to strings manually instead of using data structures,
+which is more error prone. (using `remarshal` will always produce valid toml)
 
-As far as I understand you can still use nix variables inside the verbatim text?
+This is an example:
+https://github.com/Mic92/nixpkgs/blob/8fddcad3f9831d1961ffd8f6f35f14c759a99cdd/nixos/modules/services/monitoring/telegraf.nix#L34
