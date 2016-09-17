@@ -1,15 +1,23 @@
 From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lshw: 02.17b -> 02.18b
-Date: Sat, 17 Sep 2016 08:58:47 +0000
-Message-ID: <18482.merged.1474102727@nixpkgs.nixlore.dev>
-In-Reply-To: <18482@nixpkgs.nixlore.dev>
-References: <18482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ccache: enable build on macOS
+Date: Sat, 17 Sep 2016 09:07:29 +0000
+Message-ID: <18135.rc79279873@nixpkgs.nixlore.dev>
+In-Reply-To: <18135.patch.d3274e8ae3bd@nixpkgs.nixlore.dev>
+References: <18135@nixpkgs.nixlore.dev> <18135.patch.d3274e8ae3bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18135#discussion_r79279873
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a167cd99f22d2cb0ee0c746fa9511af8c9ba2324.
+> diff --git a/pkgs/development/tools/misc/ccache/default.nix b/pkgs/development/tools/misc/ccache/default.nix
+> @@ -15,43 +15,46 @@ let ccache = stdenv.mkDerivation rec {
+>      substituteInPlace Makefile.in --replace 'objs) $(extra_libs)' 'objs)'
+>    '';
+>  
+> -  doCheck = true;
+> +  doCheck = !stdenv.isDarwin;
+
+why do the tests fail?
