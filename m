@@ -1,15 +1,19 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "mjhoy" <mjhoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libagar: init at 1.5
-Date: Sat, 17 Sep 2016 15:59:49 +0000
-Message-ID: <18070.c247784502@nixpkgs.nixlore.dev>
-In-Reply-To: <18070@nixpkgs.nixlore.dev>
-References: <18070@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs no longer works on Mac OS <=10.9
+Date: Sat, 17 Sep 2016 16:04:45 +0000
+Message-ID: <18472.c247784839@nixpkgs.nixlore.dev>
+In-Reply-To: <18472@nixpkgs.nixlore.dev>
+References: <18472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18070#issuecomment-247784502
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18472#issuecomment-247784839
+X-GitHub-Login: mjhoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switched from _groff_ to _mandoc_. _libagar.devdoc_ rendered with readable and good quality docs by both _man-db_'s and _mandoc_'s _man_. Also, `nix-build nixos/release.nix --attr manual --show-trace` & `nix-build ./pkgs/top-level/release.nix --attr tarball --show-trace` run without error as well.
+Just leaving a note for any other 10.9 users. `LnL` on irc pointed me to a [tag](https://github.com/LnL7/nixpkgs/tree/darwin-10.9) for the last commit that supported 10.9, and you can do this:
+
+```
+NIX_PATH=nixpkgs=https://github.com/LnL7/nixpkgs/archive/darwin-10.9.tar.gz
+```
