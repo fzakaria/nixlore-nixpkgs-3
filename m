@@ -1,15 +1,18 @@
-From: "gilligan" <gilligan@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi-pass: 1.3.2 -> 1.4.3
-Date: Sat, 17 Sep 2016 19:22:50 +0000
-Message-ID: <18705.c247800278@nixpkgs.nixlore.dev>
-In-Reply-To: <18705@nixpkgs.nixlore.dev>
-References: <18705@nixpkgs.nixlore.dev>
+Subject: Re: Documentation for mkDerivation
+Date: Sat, 17 Sep 2016 19:36:18 +0000
+Message-ID: <18678.c247802078@nixpkgs.nixlore.dev>
+In-Reply-To: <18678@nixpkgs.nixlore.dev>
+References: <18678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18705#issuecomment-247800278
-X-GitHub-Login: gilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18678#issuecomment-247802078
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @garbas
+some of the arguments arent handled at the nix level, but at a bash level at build-time
+src for example gets handled by the unpackPhase function in https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/setup.sh#L548
+
+all arguments passed to mkDerivation also become environment variables that exist during the build
