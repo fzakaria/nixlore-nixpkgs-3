@@ -1,46 +1,34 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] luasocket: enable hydra build on more platforms
-Date: Sat, 17 Sep 2016 11:18:07 +0000
-Message-ID: <18692.patch.cdbb0e2fb8fd@nixpkgs.nixlore.dev>
-In-Reply-To: <18692@nixpkgs.nixlore.dev>
-References: <18692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awesome: fix LUA_PATH for luaModules
+Date: Sat, 17 Sep 2016 11:19:24 +0000
+Message-ID: <18693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18692/commits/cdbb0e2fb8fd8a5b5ae9c8f9faae72dd8b48bb4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18693
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Jörg Thalheim <joerg@higgsboson.tk>
----
- pkgs/top-level/lua-packages.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index ce087152686a..182aa96cb963 100644
---- a/pkgs/top-level/lua-packages.nix
-+++ b/pkgs/top-level/lua-packages.nix
-@@ -197,15 +197,18 @@ let
-     preBuild = ''
-       makeFlagsArray=(
-         LUAV=${lua.luaversion}
--        PLAT=${if stdenv.isDarwin then "macosx" else "linux"}
--        LUAPREFIX_linux=$out
--        LUAPREFIX_macosx=$out
-+        PLAT=${if stdenv.isDarwin then "macosx"
-+               else if stdenv.isFreeBSD then "freebsd"
-+               else if stdenv.isLinux then "linux"
-+               else if stdenv.isSunOS then "solaris"
-+               else throw "unsupported platform"}
-+        prefix=$out
-       );
-     '';
- 
-     meta = {
-       homepage = "http://w3.impa.br/~diego/software/luasocket/";
--      hydraPlatforms = stdenv.lib.platforms.linux;
-+      hydraPlatforms = with platforms; [darwin linux freebsd illumos];
-       maintainers = with maintainers; [ mornfall ];
-     };
-   };
+lua modules can be also within share/ within a package.
+Previously only lib/ was included
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18693
+base-commit: 76094163ae00803ee30ca8c8e850edbd3da502ae
