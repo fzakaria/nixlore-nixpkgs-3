@@ -1,19 +1,27 @@
-From: "mjhoy" <mjhoy@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs no longer works on Mac OS <=10.9
-Date: Sat, 17 Sep 2016 16:04:45 +0000
-Message-ID: <18472.c247784839@nixpkgs.nixlore.dev>
-In-Reply-To: <18472@nixpkgs.nixlore.dev>
-References: <18472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepasshttp: init at 1.8.4.1
+Date: Sat, 17 Sep 2016 17:53:25 +0000
+Message-ID: <18439.rc79288793@nixpkgs.nixlore.dev>
+In-Reply-To: <18439.patch.8cea704c808e@nixpkgs.nixlore.dev>
+References: <18439@nixpkgs.nixlore.dev> <18439.patch.8cea704c808e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18472#issuecomment-247784839
-X-GitHub-Login: mjhoy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18439#discussion_r79288793
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just leaving a note for any other 10.9 users. `LnL` on irc pointed me to a [tag](https://github.com/LnL7/nixpkgs/tree/darwin-10.9) for the last commit that supported 10.9, and you can do this:
+> diff --git a/pkgs/applications/misc/keepass-plugins/keepasshttp/default.nix b/pkgs/applications/misc/keepass-plugins/keepasshttp/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    src = fetchFromGitHub {
+> +      owner = "pfn";
+> +      repo = "keepasshttp";
+> +      rev = "${version}";
+> +      sha256 = "1074yv0pmzdwfwkx9fh7n2igdqwsyxypv55khkyng6synbv2p2fd";
+> +    };
+> +
+> +    meta = {
 
-```
-NIX_PATH=nixpkgs=https://github.com/LnL7/nixpkgs/archive/darwin-10.9.tar.gz
-```
+Please consider adding yourself as the maintainer of this package.
