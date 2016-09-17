@@ -1,15 +1,15 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wrapPythonProgram: use site.addsitedir instead of PYTHONPATH
-Date: Sat, 17 Sep 2016 08:12:14 +0000
-Message-ID: <17749.c247756680@nixpkgs.nixlore.dev>
-In-Reply-To: <17749@nixpkgs.nixlore.dev>
-References: <17749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos filesystems: unify special filesystems handling
+Date: Sat, 17 Sep 2016 09:14:56 +0000
+Message-ID: <17822.c247758994@nixpkgs.nixlore.dev>
+In-Reply-To: <17822@nixpkgs.nixlore.dev>
+References: <17822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17749#issuecomment-247756680
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17822#issuecomment-247758994
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh sounds perfect, i'd like to be free of nix-shell, from my POV its a tool for developing nix packages, not using them in develpment environments
+@abbradar can I ask you to write a changelog for this PR?
