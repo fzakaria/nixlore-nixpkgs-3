@@ -1,15 +1,15 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vis: 2016-07-15 -> 2016-08-24
-Date: Sat, 17 Sep 2016 05:47:15 +0000
-Message-ID: <18686.c247751242@nixpkgs.nixlore.dev>
-In-Reply-To: <18686@nixpkgs.nixlore.dev>
-References: <18686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: add nix shells for source generation
+Date: Sat, 17 Sep 2016 06:13:09 +0000
+Message-ID: <18682.c247752316@nixpkgs.nixlore.dev>
+In-Reply-To: <18682@nixpkgs.nixlore.dev>
+References: <18682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18686#issuecomment-247751242
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18682#issuecomment-247752316
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RamKromberg I am unable to test it out it currently (and merge), as I am in a place with sporadic low bandwidth net access for a month. Your changes look good otherwise. I hope someone else can test it and merge it.
+I think it's a little of both, to be honest. I'm unhappy with the amount of duplication (and frankly expected some pushback for it) but hope it's a step in the right direction.
