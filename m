@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bash: 4.3 -> 4.4
-Date: Sat, 17 Sep 2016 07:43:40 +0000
-Message-ID: <18676.c247755655@nixpkgs.nixlore.dev>
+Date: Sat, 17 Sep 2016 08:14:43 +0000
+Message-ID: <18676.c247756769@nixpkgs.nixlore.dev>
 In-Reply-To: <18676@nixpkgs.nixlore.dev>
 References: <18676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18676#issuecomment-247755655
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18676#issuecomment-247756769
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whops, what happened here? Do I still need to do something or is this subject done here?
+It's in the staging branch. You need to do nothing; GitHub should auto-close the PR when staging gets merged to master.
