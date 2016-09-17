@@ -1,15 +1,29 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "maurer" <maurer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antiword: move sed to patchPhase. fixes #18627
-Date: Sat, 17 Sep 2016 10:14:34 +0000
-Message-ID: <18685.c247761286@nixpkgs.nixlore.dev>
-In-Reply-To: <18685@nixpkgs.nixlore.dev>
-References: <18685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Frontc: init at 3.4
+Date: Sat, 17 Sep 2016 10:16:41 +0000
+Message-ID: <18575.rc79281067@nixpkgs.nixlore.dev>
+In-Reply-To: <18575.rc79279634@nixpkgs.nixlore.dev>
+References: <18575@nixpkgs.nixlore.dev> <18575.rc79279634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18685#issuecomment-247761286
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18575#discussion_r79281067
+X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, thanks for the reminder (I was interrupted and forgot about the release branch). Pushed to release-16.09 (28f65b0b91175e0abf45ce1add9c9fd36759f5d8).
+> diff --git a/pkgs/development/ocaml-modules/frontc/default.nix b/pkgs/development/ocaml-modules/frontc/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  };
+> +
+> +  makeFlags = "PREFIX=$(out) OCAML_SITE=$(OCAMLFIND_DESTDIR)";
+> +
+> +  postInstall  = ''
+> +     cp ${meta_file} META
+> +     ocamlfind install FrontC $OCAMLFIND_DESTDIR/frontc/* META
+> +     rm -rf $OCAMLFIND_DESTDIR/frontc
+
+If you remove this line, you'll end up with both a /frontc and a /FrontC directory. The few packages which depend on this (not in nixpkgs atm but exist in opam) refer to FrontC, not frontc.
+
+The patch that was previously referenced as `opam_patch` was the patch opam used to accomplish a similar renaming by editing the makefile, but this ended up being easier.
