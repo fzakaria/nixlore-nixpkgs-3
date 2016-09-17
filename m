@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antiword: move sed to patchPhase. fixes #18627
-Date: Sat, 17 Sep 2016 08:44:15 +0000
-Message-ID: <18685.closed.1474101855@nixpkgs.nixlore.dev>
-In-Reply-To: <18685@nixpkgs.nixlore.dev>
-References: <18685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Frontc: init at 3.4
+Date: Sat, 17 Sep 2016 08:50:06 +0000
+Message-ID: <18575.rc79279634@nixpkgs.nixlore.dev>
+In-Reply-To: <18575.patch.d6e4be7a7b61@nixpkgs.nixlore.dev>
+References: <18575@nixpkgs.nixlore.dev> <18575.patch.d6e4be7a7b61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18685
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18575#discussion_r79279634
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/ocaml-modules/frontc/default.nix b/pkgs/development/ocaml-modules/frontc/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  };
+> +
+> +  makeFlags = "PREFIX=$(out) OCAML_SITE=$(OCAMLFIND_DESTDIR)";
+> +
+> +  postInstall  = ''
+> +     cp ${meta_file} META
+> +     ocamlfind install FrontC $OCAMLFIND_DESTDIR/frontc/* META
+> +     rm -rf $OCAMLFIND_DESTDIR/frontc
+
+The output only contains binaries, why is this removed?
