@@ -1,15 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "berdario" <berdario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xf86-video-intel: 2016-05-22 -> 2016-09-08
-Date: Sun, 18 Sep 2016 20:23:13 +0000
-Message-ID: <18717.merged.1474230193@nixpkgs.nixlore.dev>
-In-Reply-To: <18717@nixpkgs.nixlore.dev>
-References: <18717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Bump Falcon to 1.0.0, make the test dependencies optional, add the Hug framework
+Date: Sun, 18 Sep 2016 20:25:33 +0000
+Message-ID: <18743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18717
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18743
+X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c640fbfdc3ec7894fb232ba54aa0b4d2e5f8029b.
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+framework
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18743
+base-commit: cc22b5f2adc8eaf83b874847ef10e2bbd579f4b8
