@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox can't find libnotify.so.4, falls back to XUL popups
-Date: Sun, 18 Sep 2016 18:00:16 +0000
-Message-ID: <18712.c247862893@nixpkgs.nixlore.dev>
-In-Reply-To: <18712@nixpkgs.nixlore.dev>
-References: <18712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 1.10.3 -> 1.12.1 on release 16.09
+Date: Sun, 18 Sep 2016 18:07:01 +0000
+Message-ID: <18733.r480004@nixpkgs.nixlore.dev>
+In-Reply-To: <18733@nixpkgs.nixlore.dev>
+References: <18733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18712#issuecomment-247862893
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18733#pullrequestreview-480004
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wrapper is a possible place to fix it, but I'm just testing a patch that should fix `firefox-unwrapped` already as I think that's better.
+Approved.
+
+LGTM, considering it works fine on master, it should be good on 16.09
+
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
