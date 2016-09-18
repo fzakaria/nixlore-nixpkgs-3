@@ -1,73 +1,27 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python distutils does not use C++ compiler on darwin
-Date: Sun, 18 Sep 2016 14:31:10 +0000
-Message-ID: <18729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] longview: unstable-2015-09-10 -> 1.1.5
+Date: Sun, 18 Sep 2016 14:33:51 +0000
+Message-ID: <18711.rc79307122@nixpkgs.nixlore.dev>
+In-Reply-To: <18711.patch.5e867f00af55@nixpkgs.nixlore.dev>
+References: <18711@nixpkgs.nixlore.dev> <18711.patch.5e867f00af55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18729
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18711#discussion_r79307122
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/servers/monitoring/longview/default.nix b/pkgs/servers/monitoring/longview/default.nix
+> @@ -1,14 +1,14 @@
+> [...]
+>    name = "longview-${version}";
+>  
+>    src = fetchFromGitHub {
+>      owner = "linode";
+>      repo = "longview";
+> -    rev = "5bcc9b60896b72de2d14f046f911477c26eb70ba";
+> -    sha256 = "1i6va44bx2zfgbld7znf1slph0iqidlahq2xh3kd8q4lhvbrjn02";
+> +    rev = "240db8f231081270d6a478809dc73574b59a2918";
 
-When trying to build a C++ python extension using distutils, distutils does not pick `clang++`, but `clang` instead. This leads to standard library headers not being found.
-This is the root cause for at least the following darwin issues:
-
-gdal: #18194 cython: #18067
-### Steps to reproduce
-
-hellomodule.cpp
-``` c++
-#include <iostream>
-
-using namespace std;
-
-void say_hello(const char* name) {
-    cout << "Hello " <<  name << "!\n";
-}
-
-#include <boost/python/module.hpp>
-#include <boost/python/def.hpp>
-using namespace boost::python;
-
-BOOST_PYTHON_MODULE(hello)
-{
-    def("say_hello", say_hello);
-}
-```
-setup.py
-``` python
-#!/usr/bin/env python
-
-from distutils.core import setup
-from distutils.extension import Extension
-
-setup(name="PackageName",
-    ext_modules=[
-        Extension("hello", ["hellomodule.cpp"],
-        libraries = ["boost_python"])
-    ])
-```
-Trying to build using
-``` bash
-nix-shell -p python boost --pure --run "python setup.py build"
-```
-leads to the following output:
-``` bash
-clang -fno-strict-aliasing -g -O2 -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -I/nix/store/bvk92ny4jbrvmll185h83pxnjkn4q7z4-python-2.7.12/include/python2.7 -c hellomodule.cpp -o build/temp.macosx-10.7-x86_64-2.7/hellomodule.o
-clang-3.7: warning: argument unused during compilation: '-fno-strict-overflow'
-hellomodule.cpp:1:10: fatal error: 'iostream' file not found
-#include <iostream>
-         ^
-1 error generated.
-error: command 'clang' failed with exit status 1
-```
-## Technical details
-- System: OS X 10.11
-- Nix version: nix-env (Nix) 1.12pre4523_3b81b26
-- Nixpkgs version: "17.03pre91280.b32252d"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/18729
+Note that tags are also valid revs, so `v${version}` should work here.
