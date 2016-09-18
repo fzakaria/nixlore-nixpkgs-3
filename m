@@ -1,15 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "drdaeman" <drdaeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: update default to use grub for UEFI as well
-Date: Sun, 18 Sep 2016 17:32:49 +0000
-Message-ID: <18731.c247861293@nixpkgs.nixlore.dev>
-In-Reply-To: <18731@nixpkgs.nixlore.dev>
-References: <18731@nixpkgs.nixlore.dev>
+Subject: Re: Firefox can't find libnotify.so.4, falls back to XUL popups
+Date: Sun, 18 Sep 2016 17:54:07 +0000
+Message-ID: <18712.c247862501@nixpkgs.nixlore.dev>
+In-Reply-To: <18712@nixpkgs.nixlore.dev>
+References: <18712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18731#issuecomment-247861293
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18712#issuecomment-247862501
+X-GitHub-Login: drdaeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.freedesktop.org/wiki/Specifications/BootLoaderSpec/ + https://www.freedesktop.org/wiki/Software/systemd/BootLoaderInterface/.
+I was able to backport the patches from v50 to v48 in my branch here: https://github.com/drdaeman/nixpkgs/commit/4fbdf15de47955c939c077f74189d0220def106e
+
+Haven't tested it much yet, but seem to work for me.
