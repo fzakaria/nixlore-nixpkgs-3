@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add mypy type checker for Python
-Date: Sun, 18 Sep 2016 20:35:36 +0000
-Message-ID: <18744.c247875330@nixpkgs.nixlore.dev>
+Date: Sun, 18 Sep 2016 20:36:10 +0000
+Message-ID: <18744.c247875366@nixpkgs.nixlore.dev>
 In-Reply-To: <18744@nixpkgs.nixlore.dev>
 References: <18744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18744#issuecomment-247875330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18744#issuecomment-247875366
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update is welcome
+and https://github.com/NixOS/nixpkgs/pull/16864
