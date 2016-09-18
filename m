@@ -1,43 +1,33 @@
-From: "Ram Kromberg" <ramkromberg@mail.com>
+From: "TvoroG" <TvoroG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] id3v2: groff -> mandoc
-Date: Sun, 18 Sep 2016 22:52:43 +0000
-Message-ID: <18750.patch.7d8ba9dca01a@nixpkgs.nixlore.dev>
-In-Reply-To: <18750@nixpkgs.nixlore.dev>
-References: <18750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rtlwifi_new: init at 2016-09-12
+Date: Sun, 18 Sep 2016 23:07:09 +0000
+Message-ID: <18751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18750/commits/7d8ba9dca01aee7248c7b01a7d79646e8ed27878
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18751
+X-GitHub-Login: TvoroG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/id3v2/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/id3v2/default.nix b/pkgs/applications/audio/id3v2/default.nix
-index 6653526c6e2f..e3cd17ff414a 100644
---- a/pkgs/applications/audio/id3v2/default.nix
-+++ b/pkgs/applications/audio/id3v2/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, id3lib, groff, zlib}:
-+{stdenv, fetchurl, id3lib, zlib, mandoc}:
- 
- stdenv.mkDerivation rec {
-   name = "id3v2-${version}";
-@@ -9,8 +9,12 @@ stdenv.mkDerivation rec {
-     sha256 = "1gr22w8gar7zh5pyyvdy7cy26i47l57jp1l1nd60xfwx339zl1c1";
-   };
- 
--  nativeBuildInputs = [ groff ];
--  buildInputs = [ id3lib zlib ];
-+  buildInputs = [ id3lib zlib mandoc ];
-+
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace "nroff -man"  "${mandoc}/bin/mandoc -T man"
-+  '';
- 
-   makeFlags = [ "PREFIX=$(out)" ];
-   buildFlags = [ "clean" "all" ];
+It fixes problems with my realtek wireless network adapter
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18751
+base-commit: e22dd2f6c58c51aa45150157fb158f6950e70b1a
