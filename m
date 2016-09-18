@@ -1,62 +1,60 @@
 From: "Ram Kromberg" <ramkromberg@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] docbook2mdoc: init at 0.0.9
-Date: Sun, 18 Sep 2016 00:29:34 +0000
-Message-ID: <18714.patch.d7e43b0d27a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] texi2mdoc: init at 0.1.2
+Date: Sun, 18 Sep 2016 00:29:35 +0000
+Message-ID: <18714.patch.7176340bdc94@nixpkgs.nixlore.dev>
 In-Reply-To: <18714@nixpkgs.nixlore.dev>
 References: <18714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18714/commits/d7e43b0d27a4096fd5b237be4dc031e3ee76c42d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18714/commits/7176340bdc94c3c3e018e0a8bc315efd8b7f7001
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/docbook2mdoc/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/tools/misc/docbook2mdoc/default.nix
+ pkgs/tools/misc/texi2mdoc/default.nix | 21 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/tools/misc/texi2mdoc/default.nix
 
-diff --git a/pkgs/tools/misc/docbook2mdoc/default.nix b/pkgs/tools/misc/docbook2mdoc/default.nix
+diff --git a/pkgs/tools/misc/texi2mdoc/default.nix b/pkgs/tools/misc/texi2mdoc/default.nix
 new file mode 100644
-index 000000000000..fbe1cc22376e
+index 000000000000..2404ab9da899
 --- /dev/null
-+++ b/pkgs/tools/misc/docbook2mdoc/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchurl, expat }:
++++ b/pkgs/tools/misc/texi2mdoc/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchurl }:
 +
 +stdenv.mkDerivation rec {
-+  name = "docbook2mdoc-${version}";
-+  version = "0.0.9";
++  name = "texi2mdoc-${version}";
++  version = "0.1.2";
 +
 +  src = fetchurl {
-+    url = "http://mdocml.bsd.lv/docbook2mdoc/snapshots/${name}.tgz";
-+    sha256 = "07il80sg89xf6ym4bry6hxdacfzqgbwkxzyf7bjaihmw5jj0lclk";
++    url = "http://mdocml.bsd.lv/texi2mdoc/snapshots/${name}.tgz";
++    sha256 = "1zjb61ymwfkw6z5g0aqmsn6qpw895zdxv7fv3059gj3wqa3zsibs";
 +  };
-+
-+  buildInputs = [ expat.dev ];
 +
 +  makeFlags = [ "PREFIX=$(out)" ];
 +
 +  meta = with stdenv.lib; {
 +    homepage = "http://mdocml.bsd.lv/";
-+    description = "converter from DocBook V4.x and v5.x XML into mdoc";
++    description = "converter from Texinfo into mdoc";
 +    license = licenses.isc;
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ ramkromberg ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b69239c5b7f..75e1b15d0054 100644
+index 75e1b15d0054..60814b950614 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1393,6 +1393,8 @@ in
-     inherit (perlPackages) XMLSAX XMLParser XMLNamespaceSupport;
-   };
+@@ -6823,6 +6823,8 @@ in
  
-+  docbook2mdoc = callPackage ../tools/misc/docbook2mdoc { };
+   texi2html = callPackage ../development/tools/misc/texi2html { };
+ 
++  texi2mdoc = callPackage ../tools/misc/texi2mdoc { };
 +
-   dog = callPackage ../tools/system/dog { };
+   travis = callPackage ../development/tools/misc/travis { };
  
-   dosfstools = callPackage ../tools/filesystems/dosfstools { };
+   tweak = callPackage ../applications/editors/tweak { };
