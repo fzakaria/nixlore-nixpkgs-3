@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] docker: 1.10.3 -> 1.12.1
-Date: Sun, 18 Sep 2016 15:22:18 +0000
-Message-ID: <18481.c247853857@nixpkgs.nixlore.dev>
+Date: Sun, 18 Sep 2016 15:31:48 +0000
+Message-ID: <18481.c247854408@nixpkgs.nixlore.dev>
 In-Reply-To: <18481@nixpkgs.nixlore.dev>
 References: <18481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18481#issuecomment-247853857
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18481#issuecomment-247854408
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we cherry-pick this into 16.09? :D
+@offlinehacker @NeQuissimus That would be absolutely awesome if we could :angel:
