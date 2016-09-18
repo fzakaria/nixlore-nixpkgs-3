@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docker: 1.10.3 -> 1.12.1 on release 16.09
-Date: Sun, 18 Sep 2016 20:46:04 +0000
-Message-ID: <18733.c247876091@nixpkgs.nixlore.dev>
+Date: Sun, 18 Sep 2016 20:46:17 +0000
+Message-ID: <18733.c247876122@nixpkgs.nixlore.dev>
 In-Reply-To: <18733@nixpkgs.nixlore.dev>
 References: <18733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18733#issuecomment-247876091
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18733#issuecomment-247876122
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for the next time :)
+@FRidh ok :stuck_out_tongue_closed_eyes:
