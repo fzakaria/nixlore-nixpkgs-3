@@ -1,27 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Bump Falcon to 1.0.0, make the test dependencies optional, add the Hug framework
-Date: Sun, 18 Sep 2016 20:52:53 +0000
-Message-ID: <18743.rc79314796@nixpkgs.nixlore.dev>
-In-Reply-To: <18743.rc79314793@nixpkgs.nixlore.dev>
-References: <18743@nixpkgs.nixlore.dev> <18743.rc79314793@nixpkgs.nixlore.dev>
+Subject: Re: Firefox can't find libnotify.so.4, falls back to XUL popups
+Date: Sun, 18 Sep 2016 20:55:36 +0000
+Message-ID: <18712.c247877488@nixpkgs.nixlore.dev>
+In-Reply-To: <18712@nixpkgs.nixlore.dev>
+References: <18712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18743#discussion_r79314796
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18712#issuecomment-247877488
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -10778,35 +10778,45 @@ in modules // {
-> [...]
->      meta = {
->        description = "An unladen web framework for building APIs and app backends";
->        homepage = http://falconframework.org;
->        license = licenses.asl20;
->        maintainers = with maintainers; [ desiderius ];
->      };
->    });
-> +  hug = pkgs.python35Packages.buildPythonPackage rec {
-
-cc @desiderius
+Normally we don't add unstable or testing versions to nixpkgs &ndash; unless there's some specific reason. Firefox is quite a popular package, I believe, so I personally think we could have some firefox-unstable, especially if many people would want to use it...
