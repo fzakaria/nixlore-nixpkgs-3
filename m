@@ -1,39 +1,33 @@
-From: "drdaeman" <drdaeman@users.noreply.github.com>
+From: "vikstrous" <vikstrous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Firefox can't find libnotify.so.4, falls back to XUL popups
-Date: Sat, 17 Sep 2016 23:53:24 +0000
-Message-ID: <18712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio: 0.13.13 -> 0.13.20
+Date: Sun, 18 Sep 2016 00:01:05 +0000
+Message-ID: <18713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18712
-X-GitHub-Login: drdaeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18713
+X-GitHub-Login: vikstrous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Firefox uses XUL-based notification OSD, because it seems to be unable to dlopen("libnotify.so.4"). The result is somewhat non-native look-and-feel (YMMV), as the OS integration's lacking. This seems to be a bug — rather than intentional omission — because libnotify is mentioned in the expression.
-
-When started as `env  LD_LIBRARY_PATH=$LD_LIBRARY_PATH${LD_LIBRARY_PATH:+:}/nix/store/67kcj066h5djf8g3j1566lrlm60a9p0s-libnotify-0.7.6/lib firefox` notifications _mostly_ work, so the derivation may possibly benefit from a small `makeWrapper` update.
-
-I wrote "mostly" because there's an independent issue — notifications that have icon/image URL specified usually fail silently. This is caused by [this Firefox bug](https://bugzilla.mozilla.org/show_bug.cgi?id=858919#c22), which seems to be fixed only in Firefox 50.
-
-If desirable (I'm new to Nix), I think I can try to make a pull request for this, but not sure how it's best to approach things and what are the policies regarding Firefox packaging.
-One idea I have is making a derivation for 50a2 Developer Edition (`firefox-devedition`?), with a wrapper including libnotify path. Or maybe even 50b1, which should be released tomorrow.
-Another idea is to stick with the stable version but backport all the relevant patches to 48.0.2.
-All of this if it's desirable to have libnotify support, of course (which, given that it haven't seen much use, could be somewhat unstable).
-### Steps to reproduce
-- With a DE that supports XDG Desktop Notifications via libnotify (I'm using KDE5), install firefox (not firefox-bin)
-- Make the browser emit some notification. One option is https://jsfiddle.net/yoshi6jp/Umc9A/
-- Notice the notification is non-native - just a window created by Firefox itself, completely alien to the desktop environment.
-- Run with `LD_LIBRARY_PATH` including `${libpng}/lib`
-- Repeat the test above (keep the "icon" field empty), observe that now the notifications are native.
-## Technical details
-- System: 16.03.1299.a8e0739 (Emu)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: 16.03.1299.a8e0739
-
-Thanks!
+The factorio developers don't keep old versions accessible, so this package was not only out of date, but also didn't work at all. This change just updates the version and the hash.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/18712
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18713
+base-commit: 48999a953b3cad3752c5f845484d1e573335a45e
