@@ -1,15 +1,21 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "berdario" <berdario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: applications are affected by PYTHONPATH
-Date: Fri, 16 Sep 2016 16:59:02 +0000
-Message-ID: <16591.c247652630@nixpkgs.nixlore.dev>
-In-Reply-To: <16591@nixpkgs.nixlore.dev>
-References: <16591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mypy-lang: init at 0.4.2
+Date: Sun, 18 Sep 2016 21:02:14 +0000
+Message-ID: <16864.c247878531@nixpkgs.nixlore.dev>
+In-Reply-To: <16864@nixpkgs.nixlore.dev>
+References: <16864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16591#issuecomment-247652630
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16864#issuecomment-247878531
+X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(in that case nix-shell is exactly correct)
+@FRidh  Thank you
+
+Do you think it's a problem that one of the 2 Linux builds failed?
+
+https://travis-ci.org/NixOS/nixpkgs/builds/160886891
+
+I tried to look at the logs, but it's over 4MB, and so travis doesn't keep it (not even in raw form)... there's a lot of output from the buildbot build
