@@ -1,15 +1,47 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Viktor Stanchev" <me@viktorstanchev.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: 0.13.13 -> 0.13.20
+Subject: [PATCH 1/1] factorio: 0.13.13 -> 0.13.20
 Date: Sun, 18 Sep 2016 00:01:06 +0000
-Message-ID: <18713.c247815388@nixpkgs.nixlore.dev>
+Message-ID: <18713.patch.4ed934313fa8@nixpkgs.nixlore.dev>
 In-Reply-To: <18713@nixpkgs.nixlore.dev>
 References: <18713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18713#issuecomment-247815388
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18713/commits/4ed934313fa8ff5ab56b26d9a2fd418bf16950da
+X-GitHub-Login: vikstrous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vikstrous, thanks for your PR! By analyzing the annotation information on this pull request, we identified @elitak, @Baughn and @mpscholten to be potential reviewers
+---
+ pkgs/games/factorio/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
+index bb6cffdb1224..b7a25a29c1c9 100644
+--- a/pkgs/games/factorio/default.nix
++++ b/pkgs/games/factorio/default.nix
+@@ -10,7 +10,7 @@ assert releaseType == "alpha" || releaseType == "headless";
+ 
+ with stdenv.lib;
+ let
+-  version = "0.13.13";
++  version = "0.13.20";
+   isHeadless = releaseType == "headless";
+ 
+   arch = if stdenv.system == "x86_64-linux" then {
+@@ -27,12 +27,12 @@ let
+     url = "https://www.factorio.com/get-download/${version}/${releaseType}/${arch.inUrl}";
+     name = "factorio_${releaseType}_${arch.inTar}-${version}.tar.gz";
+     x64 = {
+-      headless = fetchurl        { inherit name url; sha256 = "1ip0h2kh16s07nk6xqpm0i0yb0x32zn306414j15gqg3j0j0mzpn"; };
+-      alpha = authenticatedFetch { inherit      url; sha256 = "1hvj51cggp6cbxyndbl4z07kadzxxk3diiqkkv0jm9s0nrwvq9zr"; };
++      headless = fetchurl        { inherit name url; sha256 = "0nf1sxcgnbx52iwx7jgkjxass10lzz1iyskvgk0gq3ky9cg4ixfb"; };
++      alpha = authenticatedFetch { inherit      url; sha256 = "0rgjdxdcqf9m3ghzr076q3xi1g01ix14jldjwn6jgnvggzqkph9l"; };
+     };
+     i386 = {
+       headless = abort "Factorio 32-bit headless binaries are not available for download.";
+-      alpha = authenticatedFetch { inherit      url; sha256 = "14dwlakn7z8jziy0hgm3nskr7chp7753z1dakxlymz9h5653cx8b"; };
++      alpha = authenticatedFetch { inherit      url; sha256 = "0hda2z1q22xanl328kic5q09ck59mr3aa5cy4dbjv86s4dx9kxfq"; };
+     };
+   };
+ 
