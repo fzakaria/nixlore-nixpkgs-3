@@ -1,40 +1,38 @@
 From: "AndersonTorres" <torres.anderson.85@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/18] tqt3 (tde): 14.0.3 -> 14.0.4
-Date: Sun, 18 Sep 2016 02:15:38 +0000
-Message-ID: <18715.patch.8fd374d1f25d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/18] tqtinterface (tde): 14.0.3 -> 14.0.4
+Date: Sun, 18 Sep 2016 02:15:39 +0000
+Message-ID: <18715.patch.77969a04a224@nixpkgs.nixlore.dev>
 In-Reply-To: <18715@nixpkgs.nixlore.dev>
 References: <18715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18715/commits/8fd374d1f25dcd6e9bd34c79016fd630a095e317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18715/commits/77969a04a2243a825c86dfdb345c5d826c7c392d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tde/R14/dependencies/tqt3/default.nix     | 29 +++++++++++--------
- 1 file changed, 17 insertions(+), 12 deletions(-)
+ .../R14/dependencies/tqtinterface/default.nix | 28 +++++++++++--------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/desktops/tde/R14/dependencies/tqt3/default.nix b/pkgs/desktops/tde/R14/dependencies/tqt3/default.nix
-index 74b4f7389ed7..cdbc0fc8ca2f 100644
---- a/pkgs/desktops/tde/R14/dependencies/tqt3/default.nix
-+++ b/pkgs/desktops/tde/R14/dependencies/tqt3/default.nix
-@@ -32,20 +32,25 @@ assert xineramaSupport -> libXinerama != null;
- assert xextSupport -> libXext != null;
- assert smSupport -> libSM != null;
+diff --git a/pkgs/desktops/tde/R14/dependencies/tqtinterface/default.nix b/pkgs/desktops/tde/R14/dependencies/tqtinterface/default.nix
+index 8bd201511a83..75d991ef0ab6 100644
+--- a/pkgs/desktops/tde/R14/dependencies/tqtinterface/default.nix
++++ b/pkgs/desktops/tde/R14/dependencies/tqtinterface/default.nix
+@@ -1,26 +1,30 @@
+-{ stdenv, fetchurl, cmake, coreutils, which, libuuid, tqt3, mesa }:
++{ stdenv, fetchurl, cmake, coreutils, which, libuuid, mesa, tde }:
  
-+let
-+  baseName = "tqt3";
-+in with stdenv.lib;
++let baseName = "tqtinterface"; in
++with stdenv.lib;
  stdenv.mkDerivation rec {
  
--  name = "tqt3-"+ (toString(if threadSupport then "thread" else "nothread"))+ "-${version}";
+-  name = "tqtinterface-${version}";
 -  version = "${majorVer}.${minorVer}";
--  majorVer = "R14";
--  minorVer = "0.3";
--  srcName = "tqt3-${version}";
-+  name = "${baseName}"+(toString(if threadSupport then "-thread" else "-nothread"))+"-${version}";
+-  majorVer = "R14.0";
+-  minorVer = "3";
++  name = "${baseName}-${version}";
 +  srcName = "${baseName}-R${version}";
 +  version = "${majorVer}.${minorVer}.${patchVer}";
 +  majorVer = "14";
@@ -42,37 +40,26 @@ index 74b4f7389ed7..cdbc0fc8ca2f 100644
 +  patchVer = "4";
  
    src = fetchurl {
--    url = "mirror://tde/${version}/dependencies/${srcName}.tar.bz2";
--    sha256 = "04sm6752cmhc0jq9lcl9rv3d282mc8nqkda063160gn6jklby51x";
+-    url = "mirror://tde/${version}/dependencies/${name}.tar.bz2";
+-    sha256 = "14kxq7nlkalgmlxpijs78fr0zr2ha9xykzqfbr7lh3zn0r79k5a3";
 +    url = "mirror://tde/R${version}/dependencies/${srcName}.tar.bz2";
-+    sha256 = "0x3cz6rjfnpwl2f0palawjyw64yymk460yg8wmma683db082vxj7";
++    sha256 = "0ygxqdbqbp6kya4r425702n6z4cqfb4rra0aai8vqpcm6cz2jri9";
    };
  
--  buildInputs = [ pkgconfig which libuuid coreutils ];
-+  nativeBuildInputs = [ pkgconfig which ];
-+  buildInputs = [ libuuid coreutils ];
-   propagatedBuildInputs = [ libpng libmng libjpeg zlib x11
-     xlibsWrapper libX11 xextproto libXft libXrender ];
+-  buildInputs = [ cmake coreutils which ];
+-  propagatedBuildInputs = [ tqt3 mesa libuuid ];
++  nativeBuildInputs = [ cmake coreutils which ];
++  propagatedBuildInputs = [ mesa libuuid tde.tqt3 ];
+   setupHook = ./setup-hook.sh;
  
-@@ -116,9 +121,9 @@ stdenv.mkDerivation rec {
-   '';
+   cmakeFlags = [
+     "-DQT_VERSION=3"
+-    "-DQT_PREFIX_DIR=${tqt3}"
+-    "-DQT_INCLUDE_DIR=${tqt3}/include"
+-    "-DMOC_EXECUTABLE=${tqt3}/bin/tqmoc" ];
++    "-DQT_PREFIX_DIR=${tde.tqt3}"
++    "-DQT_INCLUDE_DIR=${tde.tqt3}/include"
++    "-DMOC_EXECUTABLE=${tde.tqt3}/bin/tqmoc" ];
  
    preConfigure = ''
--    for i in tqt3/config.tests/unix/checkavail \
--             tqt3/config.tests/*/*.test \
--             tqt3/mkspecs/*/qmake.conf; do
-+    for i in ${baseName}/config.tests/unix/checkavail \
-+             ${baseName}/config.tests/*/*.test \
-+             ${baseName}/mkspecs/*/qmake.conf; do
-       echo "Preprocessing $i..."
-       substituteInPlace "$i" \
-         --replace " /lib" " /FAILURE" \
-@@ -130,7 +135,7 @@ stdenv.mkDerivation rec {
-   hardeningDisable = [ "format" ];
- 
-   configurePhase = ''
--    cd tqt3
-+    cd ${baseName}
-     sh configure -prefix $out $configureFlags
-     export LD_LIBRARY_PATH=$(pwd)/lib
-   '';
+     cd tqtinterface
