@@ -1,35 +1,27 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "laMudri" <laMudri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub: Do not check for duplicated devices in mirroredBoots on UEFI
-Date: Sun, 18 Sep 2016 12:42:51 +0000
-Message-ID: <18625.c247845554@nixpkgs.nixlore.dev>
-In-Reply-To: <18625@nixpkgs.nixlore.dev>
-References: <18625@nixpkgs.nixlore.dev>
+Subject: Documentation on XFCE panel plugins
+Date: Sun, 18 Sep 2016 12:43:10 +0000
+Message-ID: <18724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18625#issuecomment-247845554
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18724
+X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the configuration that you have:
+## Issue description
 
-```
-boot.loader.grub = {
-  enable = true;
-  version = 2;
-  zfsSupport = true;
-  efiSupport = true;
-  mirroredBoots = [
-    { devices = [ "nodev" ]; path = "/boot1"; efiSysMountPoint = "/boot1"; }
-    { devices = [ "nodev" ]; path = "/boot2"; efiSysMountPoint = "/boot2"; }
-    { devices = [ "nodev" ]; path = "/boot3"; efiSysMountPoint = "/boot3"; }
-  ];
-};
+There is no documentation anywhere on how to use XFCE panel plugins in NixOS, despite their specific presence in nixpkgs.
 
-boot.loader.efi.canTouchEfiVariables = true;
-```
+cc @romildo @pjbarnoy @AndersonTorres @demin-dmitriy, who have all added panel plugins to nixpkgs.
+### Steps to reproduce
+1. Use XFCE.
+2. Work out how to install panel plugins.
+## Technical details
+- System: 17.03.git.afc3bcf (Gorilla)
+- Nix version: nix-env (Nix) 1.11.4
+- Nixpkgs version: "17.03.git.afc3bcf"
 
-Do you have another partition (other than the ESP) that is holding the kernel and initramfs? Or is the kernel + initramfs in ESP?
-
-In my gummiboot system, I have both kernel + initramfs in ESP. The point being is that even if my bootloader configuration doesn't change, my actual ESP checksum can change if NixOS updates my kernel+initramfs (such as adding new drivers like ZFS driver for root mounting during stage-2 booting). Furthermore my LUKS backup keys are in the ESP too. All of these can contribute to mutability on the ESP that needs to be addressed beyond just having grub check parameters and regenerate ESPs.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18724
