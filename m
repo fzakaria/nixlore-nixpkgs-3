@@ -1,40 +1,15 @@
-From: "Alexander Ried" <ried@mytum.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libchamplain: 0.12.13 -> 0.12.14
-Date: Sun, 18 Sep 2016 20:04:02 +0000
-Message-ID: <18742.patch.cd7d7f8a4aba@nixpkgs.nixlore.dev>
-In-Reply-To: <18742@nixpkgs.nixlore.dev>
-References: <18742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinput: 1.3.3 -> 1.5.0
+Date: Sun, 18 Sep 2016 20:04:04 +0000
+Message-ID: <18736.merged.1474229044@nixpkgs.nixlore.dev>
+In-Reply-To: <18736@nixpkgs.nixlore.dev>
+References: <18736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18742/commits/cd7d7f8a4ababc0e0589c800daa920e971bc12d0
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18736
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libchamplain/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/libchamplain/default.nix b/pkgs/development/libraries/libchamplain/default.nix
-index 053d6ba8e7d4..4037de5a9cf7 100644
---- a/pkgs/development/libraries/libchamplain/default.nix
-+++ b/pkgs/development/libraries/libchamplain/default.nix
-@@ -1,13 +1,14 @@
- { fetchurl, stdenv, pkgconfig, glib, gtk3, cairo, clutter, sqlite
- , clutter_gtk, libsoup /*, libmemphis */ }:
- 
--let version = "0.12.13"; in
- stdenv.mkDerivation rec {
-+  major = "0.12";
-+  version = "${major}.14";
-   name = "libchamplain-${version}";
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/libchamplain/0.12/libchamplain-${version}.tar.xz";
--    sha256 = "1arzd1hsgq14rbiwa1ih2g250x6ljna2s2kiqfrw155c612s9cxk";
-+    url = "mirror://gnome/sources/libchamplain/${major}/${name}.tar.xz";
-+    sha256 = "13snnka1jqc5qrgij8bm22xy02pncf3dn5ij3jh4rrpzq7g1sqpi";
-   };
- 
-   buildInputs = [ pkgconfig ];
+Merged into master as 363088f8e8491a55cebc938f4e874a312ad26b8e.
