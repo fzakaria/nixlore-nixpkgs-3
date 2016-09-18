@@ -1,42 +1,33 @@
-From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xf86-video-intel: 2016-05-22 -> 2016-09-08
-Date: Sun, 18 Sep 2016 04:07:24 +0000
-Message-ID: <18717.patch.c640fbfdc3ec@nixpkgs.nixlore.dev>
-In-Reply-To: <18717@nixpkgs.nixlore.dev>
-References: <18717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] powerdns: init at 4.0.1
+Date: Sun, 18 Sep 2016 05:42:51 +0000
+Message-ID: <18718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18717/commits/c640fbfdc3ec7894fb232ba54aa0b4d2e5f8029b
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18718
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable DRI3 by default while we're at it.
----
- pkgs/servers/x11/xorg/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 6d09116a867a..40674f8f5725 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -1824,14 +1824,15 @@ let
-   }) // {inherit fontsproto libpciaccess randrproto renderproto videoproto xextproto xorgserver xproto ;};
- 
-   xf86videointel = (mkDerivation "xf86videointel" {
--    name = "xf86-video-intel-2016-05-22";
-+    name = "xf86-video-intel-2016-09-08";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = http://cgit.freedesktop.org/xorg/driver/xf86-video-intel/snapshot/8477615ae1bd284aca1221185ffefe0630d3f7ab.tar.gz;
--      sha256 = "1fnwcsg2kr32nv9x6z671g6amwcyhba2392d63kjl2avjyhjad79";
-+      url = http://cgit.freedesktop.org/xorg/driver/xf86-video-intel/snapshot/15c5ff12459a034b552c787047d1af6d61047cd6.tar.gz;
-+      sha256 = "0nggdll6i5qddv9r2imip4hf6aw1nmfxjqg3i6gcbwmqp2w3f003";
-     };
-     buildInputs = [pkgconfig dri2proto dri3proto fontsproto libdrm libpng udev libpciaccess presentproto randrproto renderproto libX11 xcbutil libxcb libXcursor libXdamage libXext xextproto xf86driproto libXfixes xorgserver xproto libXrandr libXrender libxshmfence libXtst libXvMC ];
-     meta.platforms = stdenv.lib.platforms.unix;
-+    configureFlags = "--with-default-dri=3";
-   }) // {inherit dri2proto dri3proto fontsproto libdrm libpng udev libpciaccess presentproto randrproto renderproto libX11 xcbutil libxcb libXcursor libXdamage libXext xextproto xf86driproto libXfixes xorgserver xproto libXrandr libXrender libxshmfence libXtst libXvMC ;};
- 
-   xf86videomach64 = (mkDerivation "xf86videomach64" {
+fixes #18703
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18718
+base-commit: c8d4f40dc6411fe68c3f5108ccf351386db0e1f0
