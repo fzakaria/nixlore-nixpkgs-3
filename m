@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Use mkEnableOption throughout Nixos where appropriate
-Date: Mon, 19 Sep 2016 10:32:16 +0000
-Message-ID: <18526.closed.1474281136@nixpkgs.nixlore.dev>
-In-Reply-To: <18526@nixpkgs.nixlore.dev>
-References: <18526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs-25-macport: init at 25.1-mac-6.0
+Date: Mon, 19 Sep 2016 11:04:11 +0000
+Message-ID: <18363.c247964854@nixpkgs.nixlore.dev>
+In-Reply-To: <18363@nixpkgs.nixlore.dev>
+References: <18363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18363#issuecomment-247964854
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Updated to emacs-25-mac-6.0 since official merge of emacs-25-1 by 01e44ac1f9af1d42ee9b5000426b780f2a03c948
