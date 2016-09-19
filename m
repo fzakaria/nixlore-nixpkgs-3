@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] MongoDB service: switch configuration format to YAML
-Date: Mon, 19 Sep 2016 10:42:20 +0000
-Message-ID: <18574.c247961285@nixpkgs.nixlore.dev>
-In-Reply-To: <18574@nixpkgs.nixlore.dev>
-References: <18574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calc: remove redundant groff dependency
+Date: Mon, 19 Sep 2016 11:00:23 +0000
+Message-ID: <18748.merged.1474282823@nixpkgs.nixlore.dev>
+In-Reply-To: <18748@nixpkgs.nixlore.dev>
+References: <18748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18574#issuecomment-247961285
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18748
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, no. Let's keep the upstream.
+Merged into master as 0211fe0c654431d2b279c388683d1375c37c3cf2.
