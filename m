@@ -1,18 +1,27 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Remove mkEnableOption from modules
-Date: Mon, 19 Sep 2016 19:12:28 +0000
-Message-ID: <18767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtlwifi_new: init at 2016-09-12
+Date: Mon, 19 Sep 2016 19:15:12 +0000
+Message-ID: <18751.rc79467296@nixpkgs.nixlore.dev>
+In-Reply-To: <18751.patch.52dd3230475e@nixpkgs.nixlore.dev>
+References: <18751@nixpkgs.nixlore.dev> <18751.patch.52dd3230475e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18767
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18751#discussion_r79467296
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See discussion on #18526. 
+> diff --git a/pkgs/os-specific/linux/firmware/rtlwifi_new-firmware/default.nix b/pkgs/os-specific/linux/firmware/rtlwifi_new-firmware/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +with lib;
+> +
+> +stdenv.mkDerivation {
+> +  name = "rtlwifi_new-firmware-${linuxPackages.rtlwifi_new.version}";
+> +  inherit (linuxPackages.rtlwifi_new) src;
+> +
+> +  phases = [ "unpackPhase" "installPhase" ];
 
-Relevant: #9306.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/18767
+why did you override this? this is usually a bad idea IMHO
