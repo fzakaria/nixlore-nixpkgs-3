@@ -1,44 +1,31 @@
 From: "Kirill Boltaev" <aske@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] trv: explicitly specify camlp4 packages
-Date: Mon, 19 Sep 2016 18:31:48 +0000
-Message-ID: <18765.patch.e5fa83e7f592@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] opam_1_0_0: explicitly specify ocaml version
+Date: Mon, 19 Sep 2016 18:31:49 +0000
+Message-ID: <18765.patch.43d6264f61e9@nixpkgs.nixlore.dev>
 In-Reply-To: <18765@nixpkgs.nixlore.dev>
 References: <18765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18765/commits/e5fa83e7f592eb56096affc52c6cc612e062bb5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18765/commits/43d6264f61e9456f0514b93ff81d0a03808829b8
 X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/trv/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/trv/default.nix b/pkgs/development/tools/misc/trv/default.nix
-index 606cc5146470..c14a41cc5599 100644
---- a/pkgs/development/tools/misc/trv/default.nix
-+++ b/pkgs/development/tools/misc/trv/default.nix
-@@ -1,5 +1,6 @@
--{stdenv, fetchFromGitHub, ocaml, findlib, camlp4, core, async, async_unix, re2,
--  async_extra, sexplib, async_shell, core_extended, async_find, cohttp, uri, tzdata}:
-+{stdenv, fetchFromGitHub, ocaml, findlib, camlp4, core_p4, async_p4, async_unix_p4
-+, re2_p4, async_extra_p4, sexplib_p4, async_shell, core_extended_p4, async_find
-+, cohttp, uri, tzdata}:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7bf3d766610b..4c70b399bd43 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5050,7 +5050,7 @@ in
+     nodejs = nodejs-0_10;
+   };
  
- let
-   ocaml_version = (builtins.parseDrvName ocaml.name).version;
-@@ -20,9 +21,9 @@ stdenv.mkDerivation {
+-  inherit (ocamlPackages) opam_1_0_0;
++  inherit (ocaml-ng.ocamlPackages_4_01_0) opam_1_0_0;
+   inherit (ocaml-ng.ocamlPackages_4_01_0) opam_1_1;
+   inherit (ocamlPackages) opam;
  
- 
-   buildInputs = [ ocaml findlib camlp4 ];
--  propagatedBuildInputs = [ core async async_unix
--                            async_extra sexplib async_shell core_extended
--                            async_find cohttp uri re2 ];
-+  propagatedBuildInputs = [ core_p4 async_p4 async_unix_p4
-+                            async_extra_p4 sexplib_p4 async_shell core_extended_p4
-+                            async_find cohttp uri re2_p4 ];
- 
-   createFindlibDestdir = true;
-   dontStrip = true;
