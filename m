@@ -1,18 +1,27 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libagar: init at 1.5
-Date: Mon, 19 Sep 2016 00:32:04 +0000
-Message-ID: <18070.r485998@nixpkgs.nixlore.dev>
-In-Reply-To: <18070@nixpkgs.nixlore.dev>
-References: <18070@nixpkgs.nixlore.dev>
+Date: Mon, 19 Sep 2016 03:55:34 +0000
+Message-ID: <18070.rc79325788@nixpkgs.nixlore.dev>
+In-Reply-To: <18070.rc79319047@nixpkgs.nixlore.dev>
+References: <18070@nixpkgs.nixlore.dev> <18070.rc79319047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18070#pullrequestreview-485998
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18070#discussion_r79325788
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/libagar/default.nix b/pkgs/development/libraries/libagar/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +}:
+> +
+> +let
+> +  srcs = import ./srcs.nix { inherit fetchurl; };
+> +in
+> +stdenv.mkDerivation rec {
+> +  name = "libagar-${version}";
+> +  version = srcs.version;
 
-The comments are also valid for the tests file.
-Another option to two separate derivations would be to move the tests to a separate output (have a look at multiple outputs documentation), but I believe that only makes sense if their build script supports building everything in one go
+k
