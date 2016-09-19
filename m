@@ -1,24 +1,27 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] secp256k1: configure with more feature flags
-Date: Mon, 19 Sep 2016 06:26:00 +0000
-Message-ID: <18737.rc79332059@nixpkgs.nixlore.dev>
-In-Reply-To: <18737.patch.d7afb872cda9@nixpkgs.nixlore.dev>
-References: <18737@nixpkgs.nixlore.dev> <18737.patch.d7afb872cda9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-pass: 1.3.2 -> 1.4.3
+Date: Mon, 19 Sep 2016 06:38:21 +0000
+Message-ID: <18705.rc79333009@nixpkgs.nixlore.dev>
+In-Reply-To: <18705.rc79290865@nixpkgs.nixlore.dev>
+References: <18705@nixpkgs.nixlore.dev> <18705.rc79290865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18737#discussion_r79332059
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18705#discussion_r79333009
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/secp256k1/default.nix b/pkgs/tools/security/secp256k1/default.nix
-> @@ -16,7 +16,12 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/tools/security/pass/rofi-pass.nix b/pkgs/tools/security/pass/rofi-pass.nix
+> @@ -1,15 +1,14 @@
+> [...]
+> -  version = "1.3.2";
+> +  version = "1.4.3";
 >  
->    buildInputs = [ autoconf automake libtool ];
->  
-> -  configureFlags = [ "--enable-module-recovery" ];
-> +  configureFlags = [
-> +    "--enable-experimental"
+> -  src = fetchgit {
+> -    url = "https://github.com/carnager/rofi-pass";
+> -    rev = "refs/tags/${version}";
+> -    sha256 = "1xqp8s0yyjs2ca9mf8lbz8viwl9xzxf5kk1v68v9hqdgxj26wgls";
+> +  src = fetchurl {
 
-Does it make sense to make these flags optional? I mean, when I see `experimental`, I doubt it should be enabled by default.
+Hm, which one is it then? :)
