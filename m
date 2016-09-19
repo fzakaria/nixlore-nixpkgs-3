@@ -1,22 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: Convert generate-libreoffice-srcs from Bash to Python
-Date: Mon, 19 Sep 2016 06:46:33 +0000
-Message-ID: <18755.rc79333694@nixpkgs.nixlore.dev>
-In-Reply-To: <18755.patch.754836ab4c91@nixpkgs.nixlore.dev>
-References: <18755@nixpkgs.nixlore.dev> <18755.patch.754836ab4c91@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] secp256k1: configure with more feature flags
+Date: Mon, 19 Sep 2016 08:41:10 +0000
+Message-ID: <18737.rc79346693@nixpkgs.nixlore.dev>
+In-Reply-To: <18737.patch.d7afb872cda9@nixpkgs.nixlore.dev>
+References: <18737@nixpkgs.nixlore.dev> <18737.patch.d7afb872cda9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18755#discussion_r79333694
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18737#discussion_r79346693
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/libreoffice/default-gen-shell.nix b/pkgs/applications/office/libreoffice/default-gen-shell.nix
-> @@ -19,9 +19,11 @@ stdenv.mkDerivation {
->      builder = ./download-list-builder.sh;
->    };
+> diff --git a/pkgs/tools/security/secp256k1/default.nix b/pkgs/tools/security/secp256k1/default.nix
+> @@ -16,7 +16,12 @@ stdenv.mkDerivation rec {
+> [...]
+> +  configureFlags = [
+> +    "--enable-experimental"
+> +    "--enable-module-ecdh"
+> +    "--enable-module-recovery"
+> +    "--enable-module-schnorr"
+> +  ];
 >  
-> +  buildInputs = [ python36 ];
+>    preConfigure = "./autogen.sh";
 
-Why use a pre-release of Python 3.6? Please use `python3` which at this time refers to `python35`.
+You should instead use `autoreconfHook` in `nativeBuildInputs`.
