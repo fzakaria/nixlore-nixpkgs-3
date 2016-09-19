@@ -1,27 +1,27 @@
 From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libreoffice: Convert generate-libreoffice-srcs from Bash to Python
-Date: Mon, 19 Sep 2016 15:48:13 +0000
-Message-ID: <18755.rc79422362@nixpkgs.nixlore.dev>
-In-Reply-To: <18755.rc79328064@nixpkgs.nixlore.dev>
-References: <18755@nixpkgs.nixlore.dev> <18755.rc79328064@nixpkgs.nixlore.dev>
+Date: Mon, 19 Sep 2016 15:49:00 +0000
+Message-ID: <18755.rc79422545@nixpkgs.nixlore.dev>
+In-Reply-To: <18755.rc79328314@nixpkgs.nixlore.dev>
+References: <18755@nixpkgs.nixlore.dev> <18755.rc79328314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18755#discussion_r79422362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18755#discussion_r79422545
 X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/libreoffice/default-gen-shell.nix b/pkgs/applications/office/libreoffice/default-gen-shell.nix
-> @@ -19,9 +19,11 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/applications/office/libreoffice/generate-libreoffice-srcs.py b/pkgs/applications/office/libreoffice/generate-libreoffice-srcs.py
+> @@ -0,0 +1,268 @@
 > [...]
->    };
->  
-> +  buildInputs = [ python36 ];
+> +    """
+> +    with open('./libreoffice-srcs-additions.json') as f:
+> +        return json.load(f)
 > +
->    shellHook = ''
->      function generate {
-> -      ./generate-libreoffice-srcs.sh | tee libreoffice-srcs.nix
-> +      python3 generate-libreoffice-srcs.py > libreoffice-srcs.nix
+> +
+> +def apply_additions(xs, additions):
+> +    for x in xs:
+> +        yield {**x, **additions.get(x['name'], {})}
 
-I thought the lesson learned from NixOS was that shebangs were somewhat evil and `/usr/bin/env` was just a least-painful compromise. No problem adding it if you like, though.
+Fair, will do.
