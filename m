@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Neverwinter Nights: add the game
-Date: Sun, 18 Sep 2016 21:52:56 +0000
-Message-ID: <10981.c247883269@nixpkgs.nixlore.dev>
-In-Reply-To: <10981@nixpkgs.nixlore.dev>
-References: <10981@nixpkgs.nixlore.dev>
+Subject: Re: go get x509: failed to load system roots and no roots provided
+Date: Mon, 19 Sep 2016 06:46:32 +0000
+Message-ID: <10875.c247920765@nixpkgs.nixlore.dev>
+In-Reply-To: <10875@nixpkgs.nixlore.dev>
+References: <10875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10981#issuecomment-247883269
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10875#issuecomment-247920765
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If someone still has an interest for this, I have created a small repo for native games like this one which need non-free (in both senses of word) data but also non-trivial packaging to be playable: https://github.com/abbradar/nixpkgs-nonfree
+This is fixed for 1.7
