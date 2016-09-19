@@ -1,20 +1,18 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "odi" <odi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] MongoDB service: switch configuration format to YAML
-Date: Mon, 19 Sep 2016 09:08:25 +0000
-Message-ID: <18574.rc79351151@nixpkgs.nixlore.dev>
-In-Reply-To: <18574.patch.5cd565e507c1@nixpkgs.nixlore.dev>
-References: <18574@nixpkgs.nixlore.dev> <18574.patch.5cd565e507c1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-packages: pafy 0.5.0 -> 0.5.2
+Date: Mon, 19 Sep 2016 09:16:53 +0000
+Message-ID: <18635.c247945339@nixpkgs.nixlore.dev>
+In-Reply-To: <18635@nixpkgs.nixlore.dev>
+References: <18635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18574#discussion_r79351151
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18635#issuecomment-247945339
+X-GitHub-Login: odi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/mongodb.nix b/nixos/modules/services/databases/mongodb.nix
-> @@ -12,13 +12,11 @@ let
->  
->    mongoCnf = pkgs.writeText "mongodb.conf"
+Linux build terminated with:
+The log length has exceeded the limit of 4 MB
 
-s/.conf/.yaml/
+How to avoid this error message?
