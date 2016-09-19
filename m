@@ -1,19 +1,33 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerdns: init at 4.0.1
-Date: Mon, 19 Sep 2016 11:31:43 +0000
-Message-ID: <18718.r531827@nixpkgs.nixlore.dev>
-In-Reply-To: <18718@nixpkgs.nixlore.dev>
-References: <18718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3lock-color: 2.7_rev63a4c23 -> 2.7_revc8e1aec
+Date: Mon, 19 Sep 2016 11:46:45 +0000
+Message-ID: <18758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18718#pullrequestreview-531827
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18758
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Lgtm
+Update i3lock-color to new version
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: groxxda <groxxda@users.noreply.github.com>
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18758
+base-commit: a36ecba2c9cafff23248d58144620f7a678037e3
