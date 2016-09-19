@@ -1,15 +1,28 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-packages: pafy 0.5.0 -> 0.5.2
-Date: Mon, 19 Sep 2016 09:22:57 +0000
-Message-ID: <18635.c247946479@nixpkgs.nixlore.dev>
-In-Reply-To: <18635@nixpkgs.nixlore.dev>
-References: <18635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pnmixer: 2016-04-23 -> 0.7
+Date: Mon, 19 Sep 2016 09:44:17 +0000
+Message-ID: <18757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18635#issuecomment-247946479
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18757
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there is nothing that can be done in that case.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18757
+base-commit: ae504dc7264157dda3db9caf95036fb55ddb0023
