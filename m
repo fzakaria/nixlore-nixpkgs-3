@@ -1,33 +1,33 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Add django channels
-Date: Mon, 19 Sep 2016 12:33:12 +0000
-Message-ID: <18759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] pythonPackages.autobahn: add txaio to propagatedBuildInputs
+Date: Mon, 19 Sep 2016 12:33:13 +0000
+Message-ID: <18759.patch.907cfcb0c3de@nixpkgs.nixlore.dev>
+In-Reply-To: <18759@nixpkgs.nixlore.dev>
+References: <18759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18759/commits/907cfcb0c3de1529ae6cdf77ff925c70cc041e2f
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add Django channel available in nixpkgs.
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18759
-base-commit: 33da338bde291c664eb124ad8948a311c81ed221
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 26e2867de81a..cb85e8fc4170 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -29868,8 +29868,8 @@ in modules // {
+       url = "mirror://pypi/a/${pname}/${name}.tar.gz";
+       sha256 = "1158ml8h3g0vlsgw2jmy579glbg7dn0mjij8xibdl509b8qv9p51";
+     };
+-    buildInputs = with self; [ unittest2 mock pytest txaio trollius ];
+-    propagatedBuildInputs = with self; [ six twisted ];
++    buildInputs = with self; [ unittest2 mock pytest trollius ];
++    propagatedBuildInputs = with self; [ six twisted txaio ];
+     checkPhase = ''
+       py.test $out
+     '';
