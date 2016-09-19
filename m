@@ -1,27 +1,26 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi-pass: 1.3.2 -> 1.4.3
-Date: Mon, 19 Sep 2016 15:16:28 +0000
-Message-ID: <18705.rc79414873@nixpkgs.nixlore.dev>
-In-Reply-To: <18705.rc79290865@nixpkgs.nixlore.dev>
-References: <18705@nixpkgs.nixlore.dev> <18705.rc79290865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3lock-color: 2.7_rev63a4c23 -> 2.7_revc8e1aec
+Date: Mon, 19 Sep 2016 15:17:04 +0000
+Message-ID: <18758.rc79415018@nixpkgs.nixlore.dev>
+In-Reply-To: <18758.patch.dccb882e4578@nixpkgs.nixlore.dev>
+References: <18758@nixpkgs.nixlore.dev> <18758.patch.dccb882e4578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18705#discussion_r79414873
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18758#discussion_r79415018
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pass/rofi-pass.nix b/pkgs/tools/security/pass/rofi-pass.nix
-> @@ -1,15 +1,14 @@
-> [...]
-> -  version = "1.3.2";
-> +  version = "1.4.3";
+> diff --git a/pkgs/applications/window-managers/i3/lock-color.nix b/pkgs/applications/window-managers/i3/lock-color.nix
+> @@ -2,13 +2,13 @@
+>  , xcbutilimage, pam, libX11, libev, cairo, libxkbcommon, libxkbfile }:
 >  
-> -  src = fetchgit {
-> -    url = "https://github.com/carnager/rofi-pass";
-> -    rev = "refs/tags/${version}";
-> -    sha256 = "1xqp8s0yyjs2ca9mf8lbz8viwl9xzxf5kk1v68v9hqdgxj26wgls";
-> +  src = fetchurl {
+>  stdenv.mkDerivation rec {
+> -  rev = "63a4c23ec6f0b3f62144122a4277d51caf023e4f";
+> +  rev = "c8e1aece7301c3c6481bf2f695734f8d273f252e";
+>    name = "i3lock-color-2.7_rev${builtins.substring 0 7 rev}";
+>    src = fetchFromGitHub {
+>      owner = "Arcaena";
 
-I agree. Using more specific fetchers also allows us to implement tools that know how to check for the newest release on for example Github. Using URLs or plain `fetchgit` would need guessing from URIs.
+Was this transferred to `chrjguill`?
