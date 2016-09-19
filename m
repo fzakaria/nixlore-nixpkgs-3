@@ -1,26 +1,25 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3lock-color: 2.7_rev63a4c23 -> 2.7_revc8e1aec
-Date: Mon, 19 Sep 2016 15:17:04 +0000
-Message-ID: <18758.rc79415018@nixpkgs.nixlore.dev>
-In-Reply-To: <18758.patch.dccb882e4578@nixpkgs.nixlore.dev>
-References: <18758@nixpkgs.nixlore.dev> <18758.patch.dccb882e4578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-pass: 1.3.2 -> 1.4.3
+Date: Mon, 19 Sep 2016 15:18:56 +0000
+Message-ID: <18705.c248023831@nixpkgs.nixlore.dev>
+In-Reply-To: <18705@nixpkgs.nixlore.dev>
+References: <18705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18758#discussion_r79415018
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18705#issuecomment-248023831
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/i3/lock-color.nix b/pkgs/applications/window-managers/i3/lock-color.nix
-> @@ -2,13 +2,13 @@
->  , xcbutilimage, pam, libX11, libev, cairo, libxkbcommon, libxkbfile }:
->  
->  stdenv.mkDerivation rec {
-> -  rev = "63a4c23ec6f0b3f62144122a4277d51caf023e4f";
-> +  rev = "c8e1aece7301c3c6481bf2f695734f8d273f252e";
->    name = "i3lock-color-2.7_rev${builtins.substring 0 7 rev}";
->    src = fetchFromGitHub {
->      owner = "Arcaena";
+When trying to create a new entry without anything in `PATH`, I get the following errors: 
 
-Was this transferred to `chrjguill`?
+```
+% PATH= result/bin/rofi-pass
+/nix/store/lc90l9bvm7k06df9ir0nmkxp288b5lpp-rofi-pass-1.4.3/bin/.rofi-pass-wrapped: line 469: xclip: command not found
+/nix/store/lc90l9bvm7k06df9ir0nmkxp288b5lpp-rofi-pass-1.4.3/bin/.rofi-pass-wrapped: line 465: sed: command not found
+```
+
+Can you add them to `wrapperPath`?
+
+The other things looks good to me.
