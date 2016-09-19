@@ -1,41 +1,33 @@
-From: "Yorick van Pelt" <yorickvanpelt@gmail.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3lock-color: 2.7_rev63a4c23 -> 2.7-2016-09-17
-Date: Mon, 19 Sep 2016 11:46:46 +0000
-Message-ID: <18758.patch.dccb882e4578@nixpkgs.nixlore.dev>
-In-Reply-To: <18758@nixpkgs.nixlore.dev>
-References: <18758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Add django channels
+Date: Mon, 19 Sep 2016 12:33:12 +0000
+Message-ID: <18759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18758/commits/dccb882e457897e7ffc70381cbd4cc77e3a37cd2
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18759
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/i3/lock-color.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/window-managers/i3/lock-color.nix b/pkgs/applications/window-managers/i3/lock-color.nix
-index 483c815db01b..dd781143d862 100644
---- a/pkgs/applications/window-managers/i3/lock-color.nix
-+++ b/pkgs/applications/window-managers/i3/lock-color.nix
-@@ -2,13 +2,14 @@
- , xcbutilimage, pam, libX11, libev, cairo, libxkbcommon, libxkbfile }:
- 
- stdenv.mkDerivation rec {
--  rev = "63a4c23ec6f0b3f62144122a4277d51caf023e4f";
--  name = "i3lock-color-2.7_rev${builtins.substring 0 7 rev}";
-+  rev = "c8e1aece7301c3c6481bf2f695734f8d273f252e";
-+  version = "2.7-2016-09-17";
-+  name = "i3lock-color-${version}";
-   src = fetchFromGitHub {
--    owner = "Arcaena";
-+    owner = "chrjguill";
-     repo = "i3lock-color";
-     inherit rev;
--    sha256 = "1wfp0p85h45l50l6zfk5cr9ynka60vhjlgnyk8mqd5fp0w4ibxip";
-+    sha256 = "07fpvwgdfxsnxnf63idrz3n1kbyayr53lsfns2q775q93cz1mfia";
-   };
-   buildInputs = [ which pkgconfig libxcb xcbutilkeysyms xcbutilimage pam libX11
-     libev cairo libxkbcommon libxkbfile ];
+Add Django channel available in nixpkgs.
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18759
+base-commit: 33da338bde291c664eb124ad8948a311c81ed221
