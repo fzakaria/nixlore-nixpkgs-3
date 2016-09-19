@@ -1,47 +1,50 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] pythonPackages.daphne: init at 0.15.0
-Date: Mon, 19 Sep 2016 12:33:18 +0000
-Message-ID: <18759.patch.648f5348888e@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] pythonPackages.channels: init at 0.17.2
+Date: Mon, 19 Sep 2016 12:33:19 +0000
+Message-ID: <18759.patch.6941d49c379b@nixpkgs.nixlore.dev>
 In-Reply-To: <18759@nixpkgs.nixlore.dev>
 References: <18759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18759/commits/648f5348888e214d61f7c6f2067f9aa99aebf412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18759/commits/6941d49c379b6a328cc6640a73a97ac02db2d999
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/top-level/python-packages.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6a81aa212659..804b3b17765c 100644
+index 804b3b17765c..9c36d1f9b60f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5414,6 +5414,24 @@ in modules // {
+@@ -2140,6 +2140,27 @@ in modules // {
      };
-   });
+   };
  
-+  daphne = buildPythonPackage rec {
-+    name = "daphne-${version}";
-+    version = "0.15.0";
++  channels = buildPythonPackage rec {
++    name = "channels-${version}";
++    version = "0.17.2";
 +
 +    src = pkgs.fetchurl {
-+      url = "mirror://pypi/d/daphne/${name}.tar.gz";
-+      sha256 = "095xdh10v8sqwyas02q72ij3ivd5qjg5ki5cvha0fpzd361izdnp";
++      url = "mirror://pypi/c/channels/${name}.tar.gz";
++      sha256 = "1a7fzm25sm3qqgxf7j3hml2lkipvf0yapdg4rkk7x3m11zm0xgv9";
 +    };
 +
-+    propagatedBuildInputs = with self; [ asgiref autobahn ];
++    # Files are missing in the distribution
++    doCheck = false;
++
++    propagatedBuildInputs = with self ; [ asgiref django daphne ];
 +
 +    meta = {
-+      description = "Django ASGI (HTTP/WebSocket) server";
++      description = "Brings event-driven capabilities to Django with a channel system";
 +      license = licenses.bsd3;
-+      homepage = https://github.com/django/daphne;
++      homepage = https://github.com/django/channels;
 +    };
 +  };
 +
-   dateparser = buildPythonPackage rec {
-     name = "dateparser-${version}";
-     version = "0.3.2-pre-2016-01-21"; # Fix assert year 2016 == 2015
+   circus = buildPythonPackage rec {
+     name = "circus-0.11.1";
+ 
