@@ -1,15 +1,17 @@
-From: "goetzst" <goetzst@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] youtube-dl: 2016.07.16 -> 2016.09.19
-Date: Mon, 19 Sep 2016 19:34:17 +0000
-Message-ID: <18723.c248098696@nixpkgs.nixlore.dev>
-In-Reply-To: <18723@nixpkgs.nixlore.dev>
-References: <18723@nixpkgs.nixlore.dev>
+Subject: Re: How to document abandoned packages?
+Date: Mon, 19 Sep 2016 19:39:14 +0000
+Message-ID: <18766.c248100025@nixpkgs.nixlore.dev>
+In-Reply-To: <18766@nixpkgs.nixlore.dev>
+References: <18766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18723#issuecomment-248098696
-X-GitHub-Login: goetzst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18766#issuecomment-248100025
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wasn't available yesterday. I'll update.
+SLiM: we've had quite some discussions around https://github.com/NixOS/nixpkgs/pull/12690. It's still our default `displayManager`.
+
+Packages that are abandoned _and don't work well_ should probably be removed. I don't think any documentation is really needed.
