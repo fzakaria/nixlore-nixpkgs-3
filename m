@@ -1,17 +1,40 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "ajrouvoet" <ajrouvoet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3lock-color: 2.7_rev63a4c23 -> 2.7_revc8e1aec
-Date: Mon, 19 Sep 2016 15:12:08 +0000
-Message-ID: <18758.r570123@nixpkgs.nixlore.dev>
-In-Reply-To: <18758@nixpkgs.nixlore.dev>
-References: <18758@nixpkgs.nixlore.dev>
+Subject: Postgis doesn't build: attribute version missing
+Date: Mon, 19 Sep 2016 15:14:17 +0000
+Message-ID: <18762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18758#pullrequestreview-570123
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18762
+X-GitHub-Login: ajrouvoet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## Issue description
 
-Version Numbers should be comparable and ascending, can you please change to iso date of the commit (yyyy-mm-dd)?
+Trying to include `pkgs.postgis.v_2_2_1` as extraPlugins for `services.postgresql` in a configuration for nixops, deploying from darwin to a virtualbox results in:
+
+```
+error: attribute ‘version’ missing, at /nix/store/3gwj4sm07yfzjyn7qj99f5n9xcqb2qmm-nixpkgs-16.09beta264.aadcffc/nixpkgs/pkgs/development/libraries/postgis/default.nix:36:17
+```
+
+Building the same configuration, against the same version of nixpkgs _on linux_ builds fine, strangely enough.
+### Steps to reproduce
+
+Deploy a nixos configuration that includes 
+
+```
+      services.postgresql = {
+        enable = true;
+    extraPlugins = [ pkgs.postgis.v_2_2_1 ];
+        package = pkgs.postgresql;
+     }
+```
+
+from darwin to a vbox target.
+## Technical details
+- System: OSX
+- Nixpkgs version: 16.09beta264.aadcffc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18762
