@@ -1,15 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 16.09
-Date: Mon, 19 Sep 2016 09:00:36 +0000
-Message-ID: <18209.c247942331@nixpkgs.nixlore.dev>
-In-Reply-To: <18209@nixpkgs.nixlore.dev>
-References: <18209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Use mkEnableOption throughout Nixos where appropriate
+Date: Mon, 19 Sep 2016 10:25:58 +0000
+Message-ID: <18526.c247958569@nixpkgs.nixlore.dev>
+In-Reply-To: <18526@nixpkgs.nixlore.dev>
+References: <18526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18209#issuecomment-247942331
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18526#issuecomment-247958569
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pump.io will pass if we merge #18574 and #18622.
+After a week, feedback is mostly negative. I propose to close this.
