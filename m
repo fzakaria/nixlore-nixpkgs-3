@@ -1,31 +1,27 @@
-From: "Kirill Boltaev" <aske@fmap.me>
+From: "TvoroG" <TvoroG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] opam_1_0_0: explicitly specify ocaml version
-Date: Mon, 19 Sep 2016 18:31:49 +0000
-Message-ID: <18765.patch.43d6264f61e9@nixpkgs.nixlore.dev>
-In-Reply-To: <18765@nixpkgs.nixlore.dev>
-References: <18765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtlwifi_new: init at 2016-09-12
+Date: Mon, 19 Sep 2016 18:33:57 +0000
+Message-ID: <18751.rc79458573@nixpkgs.nixlore.dev>
+In-Reply-To: <18751.rc79319369@nixpkgs.nixlore.dev>
+References: <18751@nixpkgs.nixlore.dev> <18751.rc79319369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18765/commits/43d6264f61e9456f0514b93ff81d0a03808829b8
-X-GitHub-Login: aske
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18751#discussion_r79458573
+X-GitHub-Login: TvoroG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/rtlwifi_new/default.nix b/pkgs/os-specific/linux/rtlwifi_new/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "The newest Realtek rtlwifi codes";
+> +    homepage = "https://github.com/lwfinger/rtlwifi_new";
+> +    platforms = with platforms; linux;
+> +    maintainers = with maintainers; [ tvorog ];
+> +    priority = -1;
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7bf3d766610b..4c70b399bd43 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5050,7 +5050,7 @@ in
-     nodejs = nodejs-0_10;
-   };
- 
--  inherit (ocamlPackages) opam_1_0_0;
-+  inherit (ocaml-ng.ocamlPackages_4_01_0) opam_1_0_0;
-   inherit (ocaml-ng.ocamlPackages_4_01_0) opam_1_1;
-   inherit (ocamlPackages) opam;
- 
+Can you suggest how to resolve collision problem with default linux module? I can just change module path to `"$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/wireless/rtlwifi"` but then how to tell linux to load it during boot time? how to put module path to `modules.dep` file, which is generated [here ](https://github.com/NixOS/nixpkgs/blob/ba50fd71700bf796ea2339115733ca5a850015ea/pkgs/os-specific/linux/kmod/aggregator.nix#L20)?
