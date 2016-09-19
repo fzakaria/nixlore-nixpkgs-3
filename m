@@ -1,29 +1,29 @@
 From: "Kirill Boltaev" <aske@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] scilab: mark as broken
-Date: Mon, 19 Sep 2016 18:31:41 +0000
-Message-ID: <18765.patch.2bc87d48f1ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] ber_metaocaml_003: mark as broken
+Date: Mon, 19 Sep 2016 18:31:42 +0000
+Message-ID: <18765.patch.3fbc40b377a2@nixpkgs.nixlore.dev>
 In-Reply-To: <18765@nixpkgs.nixlore.dev>
 References: <18765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18765/commits/2bc87d48f1ef31c6c61e7389ef29843e93e06c85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18765/commits/3fbc40b377a21df0120c1abcfe4b27926c5e2964
 X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/scilab/default.nix | 1 +
+ pkgs/development/compilers/ocaml/ber-metaocaml-003.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/science/math/scilab/default.nix b/pkgs/applications/science/math/scilab/default.nix
-index 4e30814ff7df..bb52b430f8cb 100644
---- a/pkgs/applications/science/math/scilab/default.nix
-+++ b/pkgs/applications/science/math/scilab/default.nix
+diff --git a/pkgs/development/compilers/ocaml/ber-metaocaml-003.nix b/pkgs/development/compilers/ocaml/ber-metaocaml-003.nix
+index 460f769384d6..c95d29326a4e 100644
+--- a/pkgs/development/compilers/ocaml/ber-metaocaml-003.nix
++++ b/pkgs/development/compilers/ocaml/ber-metaocaml-003.nix
 @@ -67,5 +67,6 @@ stdenv.mkDerivation rec {
-     description = "Scientific software package for numerical computations (Matlab lookalike)";
-     # see http://www.scilab.org/legal
-     license = "SciLab";
+       A conservative extension of OCaml with the primitive type of code values,
+       and three basic multi-stage expression forms: Brackets, Escape, and Run
+     '';
 +    broken = true;
    };
  }
