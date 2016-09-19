@@ -1,40 +1,29 @@
-From: "Adrien Devresse" <adrien.devresse@epfl.ch>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] davix: 0.4.0 -> 0.6.4
-Date: Mon, 19 Sep 2016 20:55:52 +0000
-Message-ID: <18768.patch.3919d0244699@nixpkgs.nixlore.dev>
-In-Reply-To: <18768@nixpkgs.nixlore.dev>
-References: <18768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] monetdb: remove because it's package is dead since 4 years (8020c37)
+Date: Mon, 19 Sep 2016 21:13:47 +0000
+Message-ID: <18769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18768/commits/3919d024469954dc72d537d88adc1076076b08df
-X-GitHub-Login: adevress
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18769
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/davix/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/davix/default.nix b/pkgs/tools/networking/davix/default.nix
-index 748e28407b26..37226d3dd7b2 100644
---- a/pkgs/tools/networking/davix/default.nix
-+++ b/pkgs/tools/networking/davix/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, cmake, pkgconfig, openssl, libxml2, boost }:
- 
- stdenv.mkDerivation rec {
--  name = "davix-0.4.0";
-+  name = "davix-0.6.4";
-   buildInputs = [ stdenv pkgconfig cmake openssl libxml2 boost ];
- 
-   src = fetchFromGitHub {
-     owner = "cern-it-sdc-id";
-     repo = "davix";
--    rev = "R_0_4_0-1";
--    sha256 = "0i6ica7rmpc3hbybjql5mr500cd43w4qzc69cj1djkc6bqqb752v";
-+    rev = "R_0_6_4";
-+    sha256 = "10hg7rs6aams96d4ghldgkrrnikskdpmn8vy6hj5j0s17a2yms6q";
-   };
- 
- 
+This package was commented out 4 years ago, and the source is even older (2009). Looks like there are no users.
+
+Here's the culprit: https://github.com/NixOS/nixpkgs/commit/8020c37f55c3a2a6236ca46cec963f8928f77192
+
+The module was added 2014 (by @geo-kollias), when the pkg was already gone from `all-packages.nix`, so **maybe** there are still users of the module. But if they maintain the package privately, they should do the same for the module.. 
+
+First blood on #18763 (very low hanging fruit :stuck_out_tongue:)
+###### Things done
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18769
+base-commit: 3a534e8609ebf8e683d3e896380a90c3e222b942
