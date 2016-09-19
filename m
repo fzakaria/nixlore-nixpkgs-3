@@ -1,44 +1,44 @@
 From: "Kirill Boltaev" <aske@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] ocaml: add ocaml and ocamlPackages aliases for backward compatibility
-Date: Mon, 19 Sep 2016 18:31:47 +0000
-Message-ID: <18765.patch.04d71dd84c1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] trv: explicitly specify camlp4 packages
+Date: Mon, 19 Sep 2016 18:31:48 +0000
+Message-ID: <18765.patch.e5fa83e7f592@nixpkgs.nixlore.dev>
 In-Reply-To: <18765@nixpkgs.nixlore.dev>
 References: <18765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18765/commits/04d71dd84c1af91f33f4765e40da3f7cf1175a0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18765/commits/e5fa83e7f592eb56096affc52c6cc612e062bb5f
 X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/aliases.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+ pkgs/development/tools/misc/trv/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 0c93a212f802..cc09abc49b53 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -114,4 +114,20 @@ doNotDisplayTwice rec {
-   xlibs = xorg; # added 2015-09
-   youtubeDL = youtube-dl;  # added 2014-10-26
-   m3d-linux = m33-linux; # added 2016-08-13
--}
-+
-+  inherit (ocaml-ng) # added 2016-09-14
-+    ocamlPackages_3_10_0 ocamlPackages_3_11_2 ocamlPackages_3_12_1
-+    ocamlPackages_4_00_1 ocamlPackages_4_01_0 ocamlPackages_4_02
-+    ocamlPackages_4_03
-+    ocamlPackages_latest;
-+} // (with ocaml-ng; { # added 2016-09-14
-+  ocaml_3_08_0 = ocamlPackages_3_08_0.ocaml;
-+  ocaml_3_10_0 = ocamlPackages_3_10_0.ocaml;
-+  ocaml_3_11_2 = ocamlPackages_3_11_2.ocaml;
-+  ocaml_3_12_1 = ocamlPackages_3_12_1.ocaml;
-+  ocaml_4_00_1 = ocamlPackages_4_00_1.ocaml;
-+  ocaml_4_01_0 = ocamlPackages_4_01_0.ocaml;
-+  ocaml_4_02   = ocamlPackages_4_02.ocaml;
-+  ocaml_4_03   = ocamlPackages_4_03.ocaml;
-+  ocaml        = ocamlPackages.ocaml;
-+})
+diff --git a/pkgs/development/tools/misc/trv/default.nix b/pkgs/development/tools/misc/trv/default.nix
+index 606cc5146470..c14a41cc5599 100644
+--- a/pkgs/development/tools/misc/trv/default.nix
++++ b/pkgs/development/tools/misc/trv/default.nix
+@@ -1,5 +1,6 @@
+-{stdenv, fetchFromGitHub, ocaml, findlib, camlp4, core, async, async_unix, re2,
+-  async_extra, sexplib, async_shell, core_extended, async_find, cohttp, uri, tzdata}:
++{stdenv, fetchFromGitHub, ocaml, findlib, camlp4, core_p4, async_p4, async_unix_p4
++, re2_p4, async_extra_p4, sexplib_p4, async_shell, core_extended_p4, async_find
++, cohttp, uri, tzdata}:
+ 
+ let
+   ocaml_version = (builtins.parseDrvName ocaml.name).version;
+@@ -20,9 +21,9 @@ stdenv.mkDerivation {
+ 
+ 
+   buildInputs = [ ocaml findlib camlp4 ];
+-  propagatedBuildInputs = [ core async async_unix
+-                            async_extra sexplib async_shell core_extended
+-                            async_find cohttp uri re2 ];
++  propagatedBuildInputs = [ core_p4 async_p4 async_unix_p4
++                            async_extra_p4 sexplib_p4 async_shell core_extended_p4
++                            async_find cohttp uri re2_p4 ];
+ 
+   createFindlibDestdir = true;
+   dontStrip = true;
