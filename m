@@ -1,27 +1,22 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi-pass: 1.3.2 -> 1.4.3
-Date: Mon, 19 Sep 2016 13:06:51 +0000
-Message-ID: <18705.rc79385971@nixpkgs.nixlore.dev>
-In-Reply-To: <18705.rc79290865@nixpkgs.nixlore.dev>
-References: <18705@nixpkgs.nixlore.dev> <18705.rc79290865@nixpkgs.nixlore.dev>
+Subject: Output indices
+Date: Mon, 19 Sep 2016 13:42:25 +0000
+Message-ID: <18760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18705#discussion_r79385971
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18760
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pass/rofi-pass.nix b/pkgs/tools/security/pass/rofi-pass.nix
-> @@ -1,15 +1,14 @@
-> [...]
-> -  version = "1.3.2";
-> +  version = "1.4.3";
->  
-> -  src = fetchgit {
-> -    url = "https://github.com/carnager/rofi-pass";
-> -    rev = "refs/tags/${version}";
-> -    sha256 = "1xqp8s0yyjs2ca9mf8lbz8viwl9xzxf5kk1v68v9hqdgxj26wgls";
-> +  src = fetchurl {
+We currently have a rather painful process to build `command-not-found` support and other things. I was thinking that we could hack the generic `mkDerivation` definition to add a magic `outputIndex` output to every derivation that records in a very simple textual format the contents of `bin` and maybe `lib`. Then `command-not-found` would only pull the `outputIndex` outputs and get a few hundred bytes instead of possibly dozens of megabytes.
 
-+0 lets use `fetchFromGitHub` since we have it.
+It would be nice to index language-specific libraries but I think we can probably get the majority of benefit this way.
+
+This seems fairly easy to add to `mkDerivation`, so I'm really just looking for feedback before making a PR of it.
+
+cc @edolstra @domenkozar @shlevy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18760
