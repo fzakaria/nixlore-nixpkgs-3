@@ -1,44 +1,47 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] pythonPackages.asgi_ipc: init at 1.1.0
-Date: Mon, 19 Sep 2016 12:33:16 +0000
-Message-ID: <18759.patch.32ca234f3f90@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] pythonPackages.asgi_redis: init at 0.14.1
+Date: Mon, 19 Sep 2016 12:33:17 +0000
+Message-ID: <18759.patch.62a0c53ee01d@nixpkgs.nixlore.dev>
 In-Reply-To: <18759@nixpkgs.nixlore.dev>
 References: <18759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18759/commits/32ca234f3f90713c0fae35a88e160f75cabfcc52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18759/commits/62a0c53ee01d26b35c5c1fbbd978ed1824c6b556
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/top-level/python-packages.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df3603eff783..197828452c48 100644
+index 197828452c48..6a81aa212659 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -606,6 +606,24 @@ in modules // {
+@@ -624,6 +624,27 @@ in modules // {
      };
    };
  
-+  asgi_ipc = buildPythonPackage rec {
-+    name = "asgi_ipc-${version}";
-+    version = "1.1.0";
++  asgi_redis = buildPythonPackage rec {
++    name = "asgi_redis-${version}";
++    version = "0.14.1";
 +
 +    src = pkgs.fetchurl {
-+      url = "mirror://pypi/a/asgi_ipc/${name}.tar.gz";
-+      sha256 = "16q5x2cvx3rpnikmqv8l4clkfib8baqy7diy18rsmzj6hqqli3xy";
++      url = "mirror://pypi/a/asgi_redis/${name}.tar.gz";
++      sha256 = "13ixh1nwgla7wm2xa42inwrd3g5lri89gd31xl62zhs8m6jmg122";
 +    };
 +
-+    propagatedBuildInputs = with self ; [ asgiref msgpack posix_ipc ];
++    # Requires a redis server available
++    doCheck = false;
++
++    propagatedBuildInputs = with self ; [ asgiref asgi_ipc msgpack six redis cryptography ];
 +
 +    meta = {
-+      description = "Posix IPC-backed ASGI channel layer implementation";
++      description = "Redis-backed ASGI channel layer implementation";
 +      license = licenses.bsd3;
-+      homepage = http://github.com/django/asgi_ipc/;
++      homepage = http://github.com/django/asgi_redis/;
 +    };
 +  };
 +
