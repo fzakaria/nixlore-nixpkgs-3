@@ -1,81 +1,149 @@
 From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] monetdb: remove pkg
-Date: Mon, 19 Sep 2016 21:13:48 +0000
-Message-ID: <18769.patch.2f8913c7a59a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] monetdb module: remove since it's not packaged
+Date: Mon, 19 Sep 2016 21:13:49 +0000
+Message-ID: <18769.patch.e52418fd080e@nixpkgs.nixlore.dev>
 In-Reply-To: <18769@nixpkgs.nixlore.dev>
 References: <18769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18769/commits/2f8913c7a59abd1a35316c318bbf34ad159524a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18769/commits/e52418fd080e2bc8a919af61aa94ed2c4e9b80d0
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This used a source from 2009 and has been removed from all-packages.nix
-4 years ago in 8020c37f55c3a2a6236ca46cec963f8928f77192
 ---
- pkgs/servers/sql/monetdb/default.nix | 40 ----------------------------
- pkgs/top-level/all-packages.nix      |  2 --
- 2 files changed, 42 deletions(-)
- delete mode 100644 pkgs/servers/sql/monetdb/default.nix
+ nixos/modules/misc/ids.nix                   |  4 +-
+ nixos/modules/module-list.nix                |  1 -
+ nixos/modules/services/databases/monetdb.nix | 88 --------------------
+ 3 files changed, 2 insertions(+), 91 deletions(-)
+ delete mode 100644 nixos/modules/services/databases/monetdb.nix
 
-diff --git a/pkgs/servers/sql/monetdb/default.nix b/pkgs/servers/sql/monetdb/default.nix
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index 2618514fbe5a..13a7323e858e 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -140,7 +140,7 @@
+       ngircd = 112;
+       btsync = 113;
+       minecraft = 114;
+-      monetdb = 115;
++      #monetdb = 115; # unused (not packaged), removed 2016-09-19
+       rippled = 116;
+       murmur = 117;
+       foundationdb = 118;
+@@ -395,7 +395,7 @@
+       #ngircd = 112; # unused
+       btsync = 113;
+       #minecraft = 114; # unused
+-      monetdb = 115;
++      #monetdb = 115; # unused (not packaged), removed 2016-09-19
+       #ripped = 116; # unused
+       #murmur = 117; # unused
+       foundationdb = 118;
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 6eab389122b5..534dc1dca5f9 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -145,7 +145,6 @@
+   ./services/databases/hbase.nix
+   ./services/databases/influxdb.nix
+   ./services/databases/memcached.nix
+-  ./services/databases/monetdb.nix
+   ./services/databases/mongodb.nix
+   ./services/databases/mysql.nix
+   ./services/databases/neo4j.nix
+diff --git a/nixos/modules/services/databases/monetdb.nix b/nixos/modules/services/databases/monetdb.nix
 deleted file mode 100644
-index 0e27211a0606..000000000000
---- a/pkgs/servers/sql/monetdb/default.nix
+index 9f09c71e005a..000000000000
+--- a/nixos/modules/services/databases/monetdb.nix
 +++ /dev/null
-@@ -1,40 +0,0 @@
--{ composableDerivation, fetchurl, pcre, openssl, readline, libxml2, geos, apacheAnt, jdk5 }:
+@@ -1,88 +0,0 @@
+-{ config, lib, pkgs, ... }:
+-let
+-  cfg = config.services.monetdb;
+-  monetdbUser = "monetdb";
+-in
+-with lib;
+-{
 -
--let inherit (composableDerivation) edf; in
+-  ###### interface
 -
--composableDerivation.composableDerivation {} {
+-  options = {
 -
--  name = "monetdb-2009-05-01";
+-    services.monetdb = {
 -
--  src = fetchurl {
--    url = http://monetdb.cwi.nl/downloads/sources/May2009-SP1/MonetDB-May2009-SuperBall-SP1.tar.bz2;
--    sha256 = "0r794snnwa4m0x57nv8cgfdxwb689946c1mi2s44wp4iljka2ryj";
+-      enable = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = "Whether to enable MonetDB database server.";
+-      };
+-
+-      package = mkOption {
+-        type = types.path;
+-        description = "MonetDB package to use.";
+-      };
+-
+-      dbfarmDir = mkOption {
+-        type = types.path;
+-        default = "/var/lib/monetdb";
+-        description = ''
+-          Specifies location of Monetdb dbfarm (keeps database and auxiliary files).
+-        '';
+-      };
+-
+-      port = mkOption {
+-        default = "50000";
+-        example = "50000";
+-        description = "Port to listen on.";
+-      };
+-    };
+-
 -  };
 -
--  flags = edf { name = "geom"; enable = { buildInputs = [geos]; }; }
--          // {
--            java = { buildInputs = [ (apacheAnt.override {jdk = jdk5;}) jdk5 /* must be 1.5 */ ]; };
--            /* perl TODO export these (SWIG only if its present) HAVE_PERL=1 HAVE_PERL_DEVEL=1 HAVE_PERL_SWIG=1 */
--          };
 -
--  buildInputs = [ pcre
--                   openssl readline libxml2 ]; # optional python perl php java ?
+-  ###### implementation
 -
--  cfg = {
--    geomSupport = true;
--    javaSupport = true;
+-  config = mkIf cfg.enable {
+-
+-    users.extraUsers.monetdb = 
+-      { name = monetdbUser;
+-        uid = config.ids.uids.monetdb;
+-        description = "monetdb user";
+-        home = cfg.dbfarmDir;
+-      };
+-
+-    users.extraGroups.monetdb.gid = config.ids.gids.monetdb;
+-
+-    environment.systemPackages = [ cfg.package ];
+-
+-    systemd.services.monetdb =
+-      { description = "MonetDB Server";
+-
+-        wantedBy = [ "multi-user.target" ];
+-
+-        after = [ "network.target" ];
+-
+-        path = [ cfg.package ];
+-
+-        preStart =
+-          ''
+-            # Initialise the database.
+-            if ! test -e ${cfg.dbfarmDir}/.merovingian_properties; then
+-                mkdir -m 0700 -p ${cfg.dbfarmDir}
+-                chown -R ${monetdbUser} ${cfg.dbfarmDir}
+-                ${cfg.package}/bin/monetdbd create ${cfg.dbfarmDir}
+-                ${cfg.package}/bin/monetdbd set port=${cfg.port} ${cfg.dbfarmDir}
+-            fi
+-          '';
+-
+-        serviceConfig.ExecStart = "${cfg.package}/bin/monetdbd start -n ${cfg.dbfarmDir}";
+-
+-        serviceConfig.ExecStop = "${cfg.package}/bin/monetdbd stop ${cfg.dbfarmDir}";
+-
+-        unitConfig.RequiresMountsFor = "${cfg.dbfarmDir}";
+-      };
+-
 -  };
 -
--  dontBuild = true;
--
--  installPhase = ''
--    mkdir $TMP/build
--    sh monetdb-install.sh --build=$TMP/build --prefix=$out --enable-sql --enable-xquery
--  '';
--
--  meta = {
--    description = "A open-source database system for high-performance applications in data mining, OLAP, GIS, XML Query, text and multimedia retrieval";
--    homepage = http://monetdb.cwi.nl/;
--    license = "MonetDB Public License"; # very similar to Mozilla public license (MPL) Version see 1.1 http://monetdb.cwi.nl/Legal/MonetDBLicense-1.1.html 
--  };
 -}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 483bdd21ef2c..693f00405155 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10552,8 +10552,6 @@ in
- 
-   rpcbind = callPackage ../servers/rpcbind { };
- 
--  #monetdb = callPackage ../servers/sql/monetdb { };
--
-   mariadb = callPackage ../servers/sql/mariadb {
-     inherit (darwin) cctools;
-     inherit (pkgs.darwin.apple_sdk.frameworks) CoreServices;
