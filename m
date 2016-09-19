@@ -1,27 +1,29 @@
-From: "dudebout" <dudebout@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Emacs cleanup
-Date: Mon, 19 Sep 2016 01:27:13 +0000
-Message-ID: <18730.rc79320652@nixpkgs.nixlore.dev>
-In-Reply-To: <18730.rc79307252@nixpkgs.nixlore.dev>
-References: <18730@nixpkgs.nixlore.dev> <18730.rc79307252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mutt: 1.6.2 -> 1.7.0
+Date: Mon, 19 Sep 2016 02:06:37 +0000
+Message-ID: <18753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18730#discussion_r79320652
-X-GitHub-Login: dudebout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18753
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
-> @@ -67,11 +61,17 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.isDarwin && withX)
-> -    "-I${cairo.dev}/include/cairo";
-> -
-> -  preBuild = ''
-> +  preConfigure = lib.optionalString srcRepo ''
-> +    ./autogen.sh
-> +  '' + lib.optionalString srcLocal ''
+###### Things done
+- [x] Tested using sandboxing
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I just realized that all the tarballs already contain byte-compiled elisp files. Therefore that step was really detrimental to compilation time for the general case.
+---
+
+The sidebar patch has finally been merged into the project so it's no longer needed. I had to remove the trash folder patch because I can't find an updated version. Anyway, I think we should add way to specify the features you want from neomutt but I don't know how to do that.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18753
+base-commit: e9f2c781dca27a23910206027281c8fff93268a6
