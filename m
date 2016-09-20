@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Frontc: init at 3.4
-Date: Tue, 20 Sep 2016 21:01:44 +0000
-Message-ID: <18575.merged.1474405304@nixpkgs.nixlore.dev>
-In-Reply-To: <18575@nixpkgs.nixlore.dev>
-References: <18575@nixpkgs.nixlore.dev>
+Subject: Re: "systemctl start TAB-TAB" not working
+Date: Tue, 20 Sep 2016 21:22:45 +0000
+Message-ID: <18797.c248438646@nixpkgs.nixlore.dev>
+In-Reply-To: <18797@nixpkgs.nixlore.dev>
+References: <18797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18575
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18797#issuecomment-248438646
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cb54e39f0a8cf0eaccbbf9d5a849a3b7a4e04c8.
+What's your shell?
