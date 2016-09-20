@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Pin packages to python2
-Date: Tue, 20 Sep 2016 19:45:14 +0000
-Message-ID: <18203.c248412424@nixpkgs.nixlore.dev>
-In-Reply-To: <18203@nixpkgs.nixlore.dev>
-References: <18203@nixpkgs.nixlore.dev>
+Subject: Re: Go 1.6 on Darwin doesn't build
+Date: Tue, 20 Sep 2016 21:12:13 +0000
+Message-ID: <18223.c248435885@nixpkgs.nixlore.dev>
+In-Reply-To: <18223@nixpkgs.nixlore.dev>
+References: <18223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18203#issuecomment-248412424
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18223#issuecomment-248435885
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aneeshusa I wouldn't worry about that. `withPackages` and `buildEnv` will remain.
+@sly010 I think this is some sort of signing/security issue, probably because of the way the darwin stdenv currently works. There are no issues with x509 when running as root IIRC.
