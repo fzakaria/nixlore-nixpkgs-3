@@ -1,15 +1,17 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notion: groff -> mandoc & busybox -> which
-Date: Tue, 20 Sep 2016 21:29:07 +0000
-Message-ID: <18747.c248440307@nixpkgs.nixlore.dev>
-In-Reply-To: <18747@nixpkgs.nixlore.dev>
-References: <18747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Prometheus alertmanager module
+Date: Tue, 20 Sep 2016 21:39:12 +0000
+Message-ID: <18770.r846361@nixpkgs.nixlore.dev>
+In-Reply-To: <18770@nixpkgs.nixlore.dev>
+References: <18770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18747#issuecomment-248440307
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18770#pullrequestreview-846361
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @jfb
+Approved.
+
+Reviewed-by: globin <globin@users.noreply.github.com>
