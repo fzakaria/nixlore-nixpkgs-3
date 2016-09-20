@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus: add socket activation but do not enable it
-Date: Tue, 20 Sep 2016 07:53:57 +0000
-Message-ID: <18777.c248230311@nixpkgs.nixlore.dev>
-In-Reply-To: <18777@nixpkgs.nixlore.dev>
-References: <18777@nixpkgs.nixlore.dev>
+Subject: Re: Parsoid is broken
+Date: Tue, 20 Sep 2016 07:56:54 +0000
+Message-ID: <18652.c248230923@nixpkgs.nixlore.dev>
+In-Reply-To: <18652@nixpkgs.nixlore.dev>
+References: <18652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18777#issuecomment-248230311
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18652#issuecomment-248230923
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg, thanks for your PR! By analyzing the annotation information on this pull request, we identified @cruegge, @edolstra and @peti to be potential reviewers
+@cse-jenkins Well, they do not work (see error above) and I'm not sure what to fix...
