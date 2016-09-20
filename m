@@ -1,15 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager[496]: <error> [1450947554.023776] [nm-modem.c:532] ppp_stage3_ip_config_start(): (ttyUSB2): error starting PPP: (1) Could not find "pppd" binary
-Date: Thu, 15 Sep 2016 19:08:50 +0000
-Message-ID: <11922.closed.1473966530@nixpkgs.nixlore.dev>
-In-Reply-To: <11922@nixpkgs.nixlore.dev>
-References: <11922@nixpkgs.nixlore.dev>
+Subject: Re: command-not-found requirements aren't documented
+Date: Tue, 20 Sep 2016 10:26:51 +0000
+Message-ID: <12044.c248262873@nixpkgs.nixlore.dev>
+In-Reply-To: <12044@nixpkgs.nixlore.dev>
+References: <12044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11922
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12044#issuecomment-248262873
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing this as it works again. The requirements aren't documented because Nix wrapps the binary with everything needed, but channels didn't ship programs.sqlite as the generation was disabled. We should probably bail out with a clearer message or just fail silently.
