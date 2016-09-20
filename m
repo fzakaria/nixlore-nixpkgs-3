@@ -1,13 +1,13 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ccache: improve compiler wrapper
-Date: Tue, 20 Sep 2016 06:38:13 +0000
-Message-ID: <18739.rc79544004@nixpkgs.nixlore.dev>
+Date: Tue, 20 Sep 2016 06:48:09 +0000
+Message-ID: <18739.rc79544983@nixpkgs.nixlore.dev>
 In-Reply-To: <18739.rc79402893@nixpkgs.nixlore.dev>
 References: <18739@nixpkgs.nixlore.dev> <18739.rc79402893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18739#discussion_r79544004
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18739#discussion_r79544983
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +        isClang = unwrappedCC.isClang or false;
 > +        isGNU = unwrappedCC.isGNU or false;
 
-nvm, I thought that would still fail with an attribute error.
+But that can be masked by lazy evaluation:
+```
+nix-repl> with import <nixpkgs> {}; { inherit (pkgs.clang.cc) isClang isGNU; }
+{ isClang = true; isGNU = error: attribute ‘isGNU’ missing, at (string):1:28
+nix-repl> with import <nixpkgs> {}; { inherit (pkgs.clang.cc) isClang isGNU; }.isClang
+true
+```
