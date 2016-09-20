@@ -1,36 +1,28 @@
-From: "goetzst" <goetzst@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: teamspeak3 selectors missing
-Date: Tue, 20 Sep 2016 01:24:57 +0000
-Message-ID: <18772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lxappearance: 0.6.1 -> 0.6.2
+Date: Tue, 20 Sep 2016 01:31:13 +0000
+Message-ID: <18773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18772
-X-GitHub-Login: goetzst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18773
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-It seems that the nix selectors for the teamspeak client and sever have gone missing.
-### Steps to reproduce
-
-(~/workspace/nixpkgs is the upstream master of NixOS/nixpkgs)
-nix-env -f ~/workspace/nixpkgs -u teamspeak_client (judging from pkgs/top-level/all-packages this should be the selector)
-error: selector ‘teamspeak_client’ matches no derivations
-
-nix-env -f ~/workspace/nixpkgs -qaP --description '*' | grep teamspeak
-no output
-
-same results when using channels/nixos-unstable
-
-output when using channels//nixos-16.03:
-nix-env -qaP --description '*' | grep teamspeak
-nixos.teamspeak_client  teamspeak-client-3.0.18.2 The TeamSpeak voice communication too
-## Technical details
-- System: 16.09pre88185.52a875f (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: "17.03pre91382.642a428"/"16.03.1299.a8e0739"
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/18772
+GitHub: https://github.com/NixOS/nixpkgs/pull/18773
+base-commit: 3f02cbbcaf18626e1f6a1824cfce142ad48ec614
