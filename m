@@ -1,15 +1,15 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xclip: 0.12-svn-20140209 -> 0.13
-Date: Tue, 20 Sep 2016 09:12:40 +0000
-Message-ID: <18771.closed.1474362760@nixpkgs.nixlore.dev>
-In-Reply-To: <18771@nixpkgs.nixlore.dev>
-References: <18771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml: 4.02 -> 4.03.0
+Date: Tue, 20 Sep 2016 09:20:31 +0000
+Message-ID: <18776.c248249003@nixpkgs.nixlore.dev>
+In-Reply-To: <18776@nixpkgs.nixlore.dev>
+References: <18776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18771
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18776#issuecomment-248249003
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This question is a separate issue.
