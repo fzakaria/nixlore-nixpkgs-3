@@ -1,17 +1,33 @@
-From: "wlhlm" <wlhlm@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenVPN not working inside container
-Date: Tue, 20 Sep 2016 07:42:23 +0000
-Message-ID: <18708.c248227752@nixpkgs.nixlore.dev>
-In-Reply-To: <18708@nixpkgs.nixlore.dev>
-References: <18708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml: 4.02 -> 4.03.0
+Date: Tue, 20 Sep 2016 07:47:08 +0000
+Message-ID: <18776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18708#issuecomment-248227752
-X-GitHub-Login: wlhlm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18776
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found out why OpenVPN works with `nixos-container run`: it uses `nsenter` to get an environment similar to that of the container, but doesn't switch cgroups, so it's not really comparable with how the systemd service is run. When I open a shell with `machinectl shell vpn` I get a "real" session inside the container and when I manually run OpenVPN it also fails to open the tun device, just like the service.
+###### Motivation for this change
 
-@edolstra Why does `nixos-container` use `nsenter` instead of just `machinectl shell`? It seems like `nsenter` doesn't give you the complete environment of the container leading to surprising results.
+Tezos requires ocaml-4-03 to run: https://github.com/tezos/tezos/blob/master/scripts/install_build_deps.sh#L3
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18776
+base-commit: a20a20f1363246000307e6dfeaf16d49daa4e06a
