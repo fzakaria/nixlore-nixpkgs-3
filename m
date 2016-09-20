@@ -1,15 +1,28 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bundler tries to write to nix store
-Date: Tue, 20 Sep 2016 13:12:18 +0000
-Message-ID: <18784.c248297054@nixpkgs.nixlore.dev>
-In-Reply-To: <18784@nixpkgs.nixlore.dev>
-References: <18784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] subtitleeditor: 0.52.1 -> 0.53.0
+Date: Tue, 20 Sep 2016 13:21:56 +0000
+Message-ID: <18787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18784#issuecomment-248297054
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18787
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same, I'm using direnv to set the GEM_HOME (that's what `layout ruby` does). I think the issue is that rubygems should default using `$HOME/.ruby` as the default GEM_HOME and it's not doing that for some reason.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18787
+base-commit: 30e35d12186402856c5e897c9ea3d3325655e8d4
