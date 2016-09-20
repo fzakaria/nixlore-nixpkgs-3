@@ -1,27 +1,19 @@
-From: "gilligan" <gilligan@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sauce-connect: 4.3.16 -> 4.4.0
-Date: Tue, 20 Sep 2016 08:06:30 +0000
-Message-ID: <18670.rc79555416@nixpkgs.nixlore.dev>
-In-Reply-To: <18670.rc79291472@nixpkgs.nixlore.dev>
-References: <18670@nixpkgs.nixlore.dev> <18670.rc79291472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerdns: init at 4.0.1
+Date: Tue, 20 Sep 2016 08:07:41 +0000
+Message-ID: <18718.r697610@nixpkgs.nixlore.dev>
+In-Reply-To: <18718@nixpkgs.nixlore.dev>
+References: <18718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18670#discussion_r79555416
-X-GitHub-Login: gilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18718#pullrequestreview-697610
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/sauce-connect/default.nix b/pkgs/development/tools/sauce-connect/default.nix
-> @@ -4,27 +4,24 @@ with lib;
-> [...]
-> -   ++ (lib.optionals (stdenv.system != "x86_64-darwin") [ "patchPhase" ])
-> -   ++ [ "installPhase " ];
->  
-> -  patchPhase = ''
-> +  patchPhase = stdenv.lib.optionalString stdenv.isLinux ''
->      patchelf \
->        --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
->        --set-rpath "$out/lib:${makeLibraryPath [zlib]}" \
+Approved.
 
-@LnL7 so as discussed on irc the `./lib` folder does actually exist right? :)
+LGTM
+
+Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
