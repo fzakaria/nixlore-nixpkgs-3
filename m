@@ -1,26 +1,15 @@
-From: "exi" <exi@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amdapp-sdk: fix build for gcc 5
-Date: Tue, 20 Sep 2016 11:54:45 +0000
-Message-ID: <18786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdapp-sdk: fix build for gcc 5
+Date: Tue, 20 Sep 2016 11:54:46 +0000
+Message-ID: <18786.c248279899@nixpkgs.nixlore.dev>
+In-Reply-To: <18786@nixpkgs.nixlore.dev>
+References: <18786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18786
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18786#issuecomment-248279899
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows the amdapp-sdk samples to be build with gcc 5.
-This fixes the failing builds 
-
-http://hydra.nixos.org/build/40828779
-and
-http://hydra.nixos.org/build/40829516
-
-Related to https://github.com/NixOS/nixpkgs/issues/18209
-
-@domenkozar
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18786
-base-commit: 4d076b3681050383675ad624b762886c02f02b14
+@exi, thanks for your PR! By analyzing the annotation information on this pull request, we identified @offlinehacker, @jwiegley and @abbradar to be potential reviewers
