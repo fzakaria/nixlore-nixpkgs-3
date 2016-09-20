@@ -1,16 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerdns: init at 4.0.1
-Date: Tue, 20 Sep 2016 17:01:52 +0000
-Message-ID: <18718.c248364831@nixpkgs.nixlore.dev>
-In-Reply-To: <18718@nixpkgs.nixlore.dev>
-References: <18718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cockroachdb: specify build tag
+Date: Tue, 20 Sep 2016 17:05:17 +0000
+Message-ID: <18793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18718#issuecomment-248364831
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18793
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't who decides, what goes into small-unstable, but I will be for sure in unstable.
-You can see new packages on this page: https://hydra.nixos.org/jobset/nixpkgs/trunk/evals
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18793
+base-commit: 6f1383686a6bd31c8398f011d2819562f1f61483
