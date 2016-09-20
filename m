@@ -1,27 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsel: 1.2.0 -> git-2016-09-02
-Date: Tue, 20 Sep 2016 19:59:51 +0000
-Message-ID: <18774.rc79698498@nixpkgs.nixlore.dev>
-In-Reply-To: <18774.patch.4a4fd2747cb3@nixpkgs.nixlore.dev>
-References: <18774@nixpkgs.nixlore.dev> <18774.patch.4a4fd2747cb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] manual: add node.js to languages & frameworks
+Date: Tue, 20 Sep 2016 20:41:55 +0000
+Message-ID: <18798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18774#discussion_r79698498
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18798
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/xsel/default.nix b/pkgs/tools/misc/xsel/default.nix
-> @@ -1,13 +1,22 @@
-> [...]
-> +    owner = "kfish";
-> +    repo = "xsel";
-> +    rev = "aa7f57eed805adb09e9c59c8ea841870e8206b81";
-> +    sha256 = "04mrc8j0rr7iy1k6brfxnx26pmxm800gh4nqrxn6j2lz6vd5y9m5";
->    };
->  
-> -  buildInputs = [xlibsWrapper];
-> +  buildInputs = [ xlibsWrapper autoreconfHook ];
+###### Motivation for this change
 
-If you also got rid of `xlibsWrapper`, it would be nice. I had only left it defined because so many packages were using it.
+fixes #18609 
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18798
+base-commit: d7d74a19229e1aaf44df0c0fbed90847f2b8c7de
