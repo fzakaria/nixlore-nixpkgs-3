@@ -1,24 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nhooyr" <nhooyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: "systemctl start TAB-TAB" not working
-Date: Tue, 20 Sep 2016 19:18:26 +0000
-Message-ID: <18797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerdns: init at 4.0.1
+Date: Tue, 20 Sep 2016 19:18:42 +0000
+Message-ID: <18718.c248403945@nixpkgs.nixlore.dev>
+In-Reply-To: <18718@nixpkgs.nixlore.dev>
+References: <18718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18797
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18718#issuecomment-248403945
+X-GitHub-Login: nhooyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-$ sudo systemctl start influ<TAB-TAB>Unit tmp.mount could not be found.
-Unit tmp.mount could not be found.
-^C
-```
-`sudo systemctl status <TAB-TAB>` works though.
-## Technical details
-- System: NixOS 16.09
+@Mic92 according to `clever` on IRC, small-unstable is the same as unstable except the binary cache is not always available. small-unstable is updated as soon as tests pass. kinda confusing distinction compared to how small works for stable channels.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/18797
+@rasendubi thank you, bookmarked.
