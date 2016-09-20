@@ -1,21 +1,15 @@
-From: "sly010" <sly010@users.noreply.github.com>
+From: "mikael-andersson" <mikael-andersson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Go 1.6 on Darwin doesn't build
-Date: Tue, 20 Sep 2016 19:16:09 +0000
-Message-ID: <18223.c248403298@nixpkgs.nixlore.dev>
-In-Reply-To: <18223@nixpkgs.nixlore.dev>
-References: <18223@nixpkgs.nixlore.dev>
+Subject: Re: nilfs-utils: nilfs_cleanerd not started at boot
+Date: Tue, 20 Sep 2016 19:40:23 +0000
+Message-ID: <18302.c248410603@nixpkgs.nixlore.dev>
+In-Reply-To: <18302@nixpkgs.nixlore.dev>
+References: <18302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18223#issuecomment-248403298
-X-GitHub-Login: sly010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18302#issuecomment-248410603
+X-GitHub-Login: mikael-andersson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What happens is go calls into C.FetchPEMRoots() which then supposed to call into some MacOSX framework but instead it segfaults. Interestingly the segfault only happens with go built with nix.
-Something very similar happened when I tried to use MacOSX's native fsevents on Darwin/Go/Nix.
-I couldn't resolve the issue, but compiling the exact same code with a non-nix go worked.
-
-I am starting to suspect the underlying issue is somewhere around go linking to MacOSX Frameworks, then nix messing up those links. Just a theory.
-
-Of course if go just loads the certs from $SSL_CERT_FILE and avoids calling MacOSX code altogether, that will resolve this issue, but there is still something fishy going on.
+This is a bit embarrassing but I had not added nilfs-utils in the list of systemPackages in my configuration.nix. Apparently I could still use NILFS when only having the options boot.initrd.supportedFilesystems and boot.kernelModules set. The only drawback, as I noticed, was that the cleaner daemon was not started when the filesystem was mounted.
