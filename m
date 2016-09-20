@@ -1,8 +1,8 @@
 From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ghdl: add support for llvm backend
-Date: Tue, 20 Sep 2016 12:15:04 +0000
-Message-ID: <18566.closed.1474373704@nixpkgs.nixlore.dev>
+Date: Tue, 20 Sep 2016 12:15:08 +0000
+Message-ID: <18566.reopened.1474373708@nixpkgs.nixlore.dev>
 In-Reply-To: <18566@nixpkgs.nixlore.dev>
 References: <18566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
