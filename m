@@ -1,15 +1,15 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "Inappropriate ioctl for device while reading flags on /var/empty" when /var/empty is on tmpfs
-Date: Tue, 20 Sep 2016 10:26:15 +0000
-Message-ID: <18781.c248262736@nixpkgs.nixlore.dev>
-In-Reply-To: <18781@nixpkgs.nixlore.dev>
-References: <18781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sauce-connect: 4.3.16 -> 4.4.0
+Date: Tue, 20 Sep 2016 10:35:15 +0000
+Message-ID: <18670.merged.1474367715@nixpkgs.nixlore.dev>
+In-Reply-To: <18670@nixpkgs.nixlore.dev>
+References: <18670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18781#issuecomment-248262736
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18670
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ref: https://github.com/NixOS/nixpkgs/pull/18365#issuecomment-245023354
+Merged into master as 542babc3d2cb4c186bde833146c8421c4b40521e.
