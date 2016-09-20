@@ -1,15 +1,15 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tox package broken
-Date: Fri, 16 Sep 2016 16:58:40 +0000
-Message-ID: <15224.closed.1474045120@nixpkgs.nixlore.dev>
-In-Reply-To: <15224@nixpkgs.nixlore.dev>
-References: <15224@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.haste-compiler: haste-boot problems
+Date: Tue, 20 Sep 2016 17:43:16 +0000
+Message-ID: <15248.c248376248@nixpkgs.nixlore.dev>
+In-Reply-To: <15248@nixpkgs.nixlore.dev>
+References: <15248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15224
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15248#issuecomment-248376248
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+haste and tools appear to be quite broken these days.
