@@ -1,13 +1,13 @@
-From: "oida" <oida@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Prometheus alertmanager module
-Date: Tue, 20 Sep 2016 17:20:48 +0000
-Message-ID: <18770.rc79665058@nixpkgs.nixlore.dev>
-In-Reply-To: <18770.rc79503720@nixpkgs.nixlore.dev>
-References: <18770@nixpkgs.nixlore.dev> <18770.rc79503720@nixpkgs.nixlore.dev>
+Date: Tue, 20 Sep 2016 17:21:03 +0000
+Message-ID: <18770.rc79665108@nixpkgs.nixlore.dev>
+In-Reply-To: <18770.rc79585269@nixpkgs.nixlore.dev>
+References: <18770@nixpkgs.nixlore.dev> <18770.rc79585269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18770#discussion_r79665058
-X-GitHub-Login: oida
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18770#discussion_r79665108
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/monitoring/prometheus/alertmanager.nix b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
 > @@ -0,0 +1,115 @@
 > [...]
-> +        '';
-> +      };
+> +      '';
 > +
-> +      logFormat = mkOption {
-> +        type = types.nullOr types.str;
-> +        default = null;
-> +        description = ''
-> +          If set use a syslog logger or JSON logging.
+> +      serviceConfig = {
+> +        User = cfg.user;
+> +        Group = cfg.group;
+> +        Restart  = "always";
+> +        PrivateTmp = true;
+> +        WorkingDirectory = "/tmp";
 
-Thanks for reviewing, I opted for str type as it's possible to configure even more than "syslog" or "json" by adding additional parameters which are somewhat dependent on each other. From alertmanager help:
-
-> -log.format value
->         If set use a syslog logger or JSON logging. Example: logger:syslog?appname=bob&local=7 or logger:stdout?json=true. Defaults to stderr.
+Alertmanager definitely does some reloading on SIGHUP according to the source code, but not sure if this is useful for NixOS because when we change the config the service will be restarted instead of reloaded because the systemd unit will change (as the store path of the config changes). However, if alertmanager does other stuff when reloading, this is useful. So let's add that to have that option.
