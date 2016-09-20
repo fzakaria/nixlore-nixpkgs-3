@@ -1,29 +1,27 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: teamspeak3 selectors missing
-Date: Tue, 20 Sep 2016 07:52:03 +0000
-Message-ID: <18772.c248229887@nixpkgs.nixlore.dev>
-In-Reply-To: <18772@nixpkgs.nixlore.dev>
-References: <18772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luasocket: fix non-5.1 builds
+Date: Tue, 20 Sep 2016 07:52:31 +0000
+Message-ID: <18692.rc79553238@nixpkgs.nixlore.dev>
+In-Reply-To: <18692.rc79470686@nixpkgs.nixlore.dev>
+References: <18692@nixpkgs.nixlore.dev> <18692.rc79470686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18772#issuecomment-248229887
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18692#discussion_r79553238
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Selector is package's name, which is `teamspeak-client`.
+> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+> @@ -189,19 +189,23 @@ let
+> [...]
+> +        LUAPREFIX_macosx=$out
+> +      );
+> +    '';
+> +
+>      meta = {
+>        homepage = "http://w3.impa.br/~diego/software/luasocket/";
+> -      hydraPlatforms = stdenv.lib.platforms.linux;
+> +      hydraPlatforms = stdenv.lib.platforms.all;
 
-`teamspeak_client` is attribute path. If you want to pass tha, to nix-env, add `-A` option:
-
-```
-nix-env -f . -uA teamspeak_client
-```
-
-I see teamspeak is present in the master:
-
-```
-rasen@ashmalko ~/nixpkgs> nix-env -f . -qaP --description '*' | grep teamspeak
-teamspeak_client                                          teamspeak-client-3.0.19.4                                                     The TeamSpeak voice communication tool
-teamspeak_server                                          teamspeak-server-3.0.12.4                                                     TeamSpeak voice communication server
-```
+this is a now more restricted list, which covers all platforms the makefile of luasocket targets.
