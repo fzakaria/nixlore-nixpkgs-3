@@ -1,27 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab-runner: add package and service
-Date: Wed, 21 Sep 2016 13:28:13 +0000
-Message-ID: <18694.rc79832298@nixpkgs.nixlore.dev>
-In-Reply-To: <18694.rc79282212@nixpkgs.nixlore.dev>
-References: <18694@nixpkgs.nixlore.dev> <18694.rc79282212@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install doesn't ask for root password anymore
+Date: Wed, 21 Sep 2016 13:29:09 +0000
+Message-ID: <18808.c248612322@nixpkgs.nixlore.dev>
+In-Reply-To: <18808@nixpkgs.nixlore.dev>
+References: <18808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18694#discussion_r79832298
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18808#issuecomment-248612322
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  configFile = pkgs.writeText "config.toml" cfg.configText;
-> +in
-> +{
-> +  options.services.gitlab-runner = {
-> +    enable = mkEnableOption "Gitlab Runner";
-> +
-> +    configText = mkOption {
-> +      description = "Verbatim config.toml to use";
+Well the install command can simply be re-run.
 
-This approach looks fine to me. :+1:
+If someone wants to make it fancy, I guess it could ask the user whether to retry if the passwd command did not exit with status 0.
