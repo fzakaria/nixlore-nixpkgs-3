@@ -1,31 +1,20 @@
-From: "Michael Fellinger" <m.fellinger@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-crypt: also works on darwin
-Date: Wed, 21 Sep 2016 12:36:16 +0000
-Message-ID: <18807.patch.1f76796cf4e0@nixpkgs.nixlore.dev>
-In-Reply-To: <18807@nixpkgs.nixlore.dev>
-References: <18807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subtitleeditor: 0.52.1 -> 0.53.0
+Date: Wed, 21 Sep 2016 12:46:03 +0000
+Message-ID: <18787.rc79824106@nixpkgs.nixlore.dev>
+In-Reply-To: <18787.rc79789779@nixpkgs.nixlore.dev>
+References: <18787@nixpkgs.nixlore.dev> <18787.rc79789779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18807/commits/1f76796cf4e0b7089071ca7b8c09b475f0081bf8
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18787#discussion_r79824106
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git-crypt/default.nix      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/video/subtitleeditor/default.nix b/pkgs/applications/video/subtitleeditor/default.nix
+> @@ -1,22 +1,25 @@
+> -{ stdenv, fetchurl, pkgconfig, autoconf, automake114x, intltool,
+> +{ stdenv, fetchurl, pkgconfig, autoconf, automake114x, intltool, file,
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix b/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
-index fbe509675a14..776b96913902 100644
---- a/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3;
-     version = "0.5.0";
-     maintainers = [ maintainers.dochang ];
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
-   };
- 
- }
+Done.
