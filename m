@@ -1,22 +1,27 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 20150326.981b7bc1 -> 0.3.1
-Date: Wed, 21 Sep 2016 17:44:49 +0000
-Message-ID: <18809.rc79891446@nixpkgs.nixlore.dev>
-In-Reply-To: <18809.rc79826396@nixpkgs.nixlore.dev>
-References: <18809@nixpkgs.nixlore.dev> <18809.rc79826396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Rfc htpdate
+Date: Wed, 21 Sep 2016 17:50:09 +0000
+Message-ID: <18818.rc79892649@nixpkgs.nixlore.dev>
+In-Reply-To: <18818.patch.e23cc550b32a@nixpkgs.nixlore.dev>
+References: <18818@nixpkgs.nixlore.dev> <18818.patch.e23cc550b32a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18809#discussion_r79891446
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18818#discussion_r79892649
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-> @@ -25,6 +32,5 @@ stdenv.mkDerivation rec {
->      description = "Build tool that builds code quickly and reliably";
->      license = stdenv.lib.licenses.asl20;
->      maintainers = [ stdenv.lib.maintainers.philandstuff ];
-> -    platforms = [ "x86_64-linux" ];
+> diff --git a/nixos/modules/services/networking/htpdate.nix b/nixos/modules/services/networking/htpdate.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +    systemd.services.htpdate = {
+> +      description = "htpdate daemon";
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
+> +        Type = "forking";
+> +        PIDFile = "/var/run/htpdate.pid";
+> +        ExecStart = concatStringsSep " " [
+> +          "${htpdate}/bin/htpdate"
 
-re-added. I think other platforms such as x86_64-darwin or i686-linux might work but I have no way of testing
+Nix has multiline-strings via `''`
