@@ -1,8 +1,8 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Output indices
-Date: Wed, 21 Sep 2016 11:48:25 +0000
-Message-ID: <18760.closed.1474458505@nixpkgs.nixlore.dev>
+Date: Wed, 21 Sep 2016 11:48:26 +0000
+Message-ID: <18760.reopened.1474458506@nixpkgs.nixlore.dev>
 In-Reply-To: <18760@nixpkgs.nixlore.dev>
 References: <18760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
