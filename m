@@ -1,17 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkvtoolnix: building does not find qt5
-Date: Wed, 21 Sep 2016 14:43:38 +0000
-Message-ID: <18796.c248633910@nixpkgs.nixlore.dev>
-In-Reply-To: <18796@nixpkgs.nixlore.dev>
-References: <18796@nixpkgs.nixlore.dev>
+Subject: Re: Output indices
+Date: Wed, 21 Sep 2016 14:54:57 +0000
+Message-ID: <18760.c248637430@nixpkgs.nixlore.dev>
+In-Reply-To: <18760@nixpkgs.nixlore.dev>
+References: <18760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18796#issuecomment-248633910
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18760#issuecomment-248637430
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But mkvtoolnix uses drake as a building helper. I do not know how to make one aware of the other.
+@shlevy @edolstra not sure I understand. What would be the interface to the .narindex files? With a separate output, I know how to write a script that indexes arbitrary things inside derivations. Can someone walk through how I'd consume a .narindex in a command-not-found or similar?
 
-The default hooks make `g++` and `gcc` aware of the Qt libraries. IIUC, `drake` is only a replacement for `make`, so getting this to work will probably involve modifying the Qt checks that the `mkvtoolnix` project is performing. That will take some familiarity with their build system.
+Happy to close this if it's already covered, but I don't think many people understand the alternate path.
