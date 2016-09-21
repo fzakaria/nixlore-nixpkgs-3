@@ -1,39 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab-runner: add package and service
-Date: Wed, 21 Sep 2016 16:49:00 +0000
-Message-ID: <18694.rc79879777@nixpkgs.nixlore.dev>
-In-Reply-To: <18694.rc79833287@nixpkgs.nixlore.dev>
-References: <18694@nixpkgs.nixlore.dev> <18694.rc79833287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] caddy: 0.9.1 -> 0.9.2
+Date: Wed, 21 Sep 2016 16:54:47 +0000
+Message-ID: <18817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18694#discussion_r79879777
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18817
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    url = "https://gitlab-ci-multi-runner-downloads.s3.amazonaws.com/v${version}/docker/prebuilt-x86_64.tar.xz";
-> +    sha256 = "108cszdn9616q5ls86hfcjvgh6cp8jb3g4h94c9ag63f0z8zxzx2";
-> +  };
-> +
-> +  docker_arm = fetchurl {
-> +    url = "https://gitlab-ci-multi-runner-downloads.s3.amazonaws.com/v${version}/docker/prebuilt-arm.tar.xz";
-> +    sha256 = "0axiq9yxkybrdg0h59wr6jm2xq3aw8dwv7mqfk1a6k2j8bxk9z08";
-> +  };
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-yes:
+---
 
-``` nix
-let
-  docker_arm = fetchurl {
-    url = "https://gitlab-ci-multi-runner-downloads.s3.amazonaws.com/v${version}/docker/prebuilt-arm.tar.xz";
-    sha256 = "0axiq9yxkybrdg0h59wr6jm2xq3aw8dwv7mqfk1a6k2j8bxk9z08";
-  };
-  # ...
-in buildGoPackage rec {
- #...
-}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18817
+base-commit: 0e226720f5ec172d6e0b6fa3efa658c1dafb06f2
