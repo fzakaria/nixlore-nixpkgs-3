@@ -1,27 +1,37 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "wlhlm" <wlhlm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab-runner: add package and service
-Date: Wed, 21 Sep 2016 20:16:35 +0000
-Message-ID: <18694.rc79922772@nixpkgs.nixlore.dev>
-In-Reply-To: <18694.rc79913989@nixpkgs.nixlore.dev>
-References: <18694@nixpkgs.nixlore.dev> <18694.rc79913989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Allow access to /dev/net/tun inside containers
+Date: Wed, 21 Sep 2016 20:19:24 +0000
+Message-ID: <18822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18694#discussion_r79922772
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18822
+X-GitHub-Login: wlhlm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +        -o executors/docker/bindata.go \
-> +        prebuilt-x86_64.tar.xz \
-> +        prebuilt-arm.tar.xz
-> +    )
-> +  '';
-> +
-> +  postInstall = ''
-> +    install -d $out/bin
+This allows containers to access `/dev/net/tun` by adding an option `containers.<name>.enableTun` that enables the correct capabilities and permissions for the container.
 
-No, has to be `$out`, it is only available in the build script of the derivation, not in scope of the nix code.
+Also adds two generic options `containers.<name>.additionalCapabilitites` and `containers.<name>.allowedDevices` that help adding things like FUSE access (`/dev/fuse`) later down the road.
+###### Motivation for this change
+
+This change is useful for programs running in containers trying to set up tunnel interfaces. The current `DevicePolicy` prevents containers from accessing most device files thus explicitly allow `/dev/net/tun`.
+
+Fixes #18708.
+
+/cc @Mic92
+###### Things done
+- [x] Tested using `nixos-rebuild test`
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18822
+base-commit: edddd76165791d0412d23df2ff0af590a8a1f03d
