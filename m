@@ -1,19 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsel: 1.2.0 -> git-2016-09-02
-Date: Wed, 21 Sep 2016 19:01:23 +0000
-Message-ID: <18774.r1019746@nixpkgs.nixlore.dev>
-In-Reply-To: <18774@nixpkgs.nixlore.dev>
-References: <18774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update vim_configurable to vim 8.0005
+Date: Wed, 21 Sep 2016 19:02:49 +0000
+Message-ID: <18801.c248710230@nixpkgs.nixlore.dev>
+In-Reply-To: <18801@nixpkgs.nixlore.dev>
+References: <18801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18774#pullrequestreview-1019746
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18801#issuecomment-248710230
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Minor nitpicks. LGTM
-
-Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
+This breaks the darwin build, the python patch does not apply.
