@@ -1,22 +1,41 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 20150326.981b7bc1 -> 0.3.1
-Date: Wed, 21 Sep 2016 21:39:04 +0000
-Message-ID: <18809.rc79938854@nixpkgs.nixlore.dev>
-In-Reply-To: <18809.rc79826396@nixpkgs.nixlore.dev>
-References: <18809@nixpkgs.nixlore.dev> <18809.rc79826396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update vim_configurable to vim 8.0005
+Date: Wed, 21 Sep 2016 21:41:32 +0000
+Message-ID: <18801.c248751560@nixpkgs.nixlore.dev>
+In-Reply-To: <18801@nixpkgs.nixlore.dev>
+References: <18801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18809#discussion_r79938854
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18801#issuecomment-248751560
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-> @@ -25,6 +32,5 @@ stdenv.mkDerivation rec {
->      description = "Build tool that builds code quickly and reliably";
->      license = stdenv.lib.licenses.asl20;
->      maintainers = [ stdenv.lib.maintainers.philandstuff ];
-> -    platforms = [ "x86_64-linux" ];
+@winksaville i admit this is not intuitive because the `or` is quite different from the logic `||`:
 
-I'm trying it out on darwin
+```
+nix-repl> { x = false; }.x or true
+false
+
+nix-repl> { x = false; }.x or false
+false
+
+nix-repl> { x = false; }.y or true
+true
+
+nix-repl> { x = false; }.y or false
+false
+```
+
+while the logic `||` yields:
+
+```
+nix-repl> { x = false; }.y || true
+error: attribute ‘y’ missing, at (string):1:1
+
+nix-repl> { x = false; }.y || false
+error: attribute ‘y’ missing, at (string):1:1
+```
+
+The proposal was only to remove it to test the patch locally and fix the patch. Of cource you should not commit the _removed_ `optional` :wink:
