@@ -1,15 +1,15 @@
-From: "moll" <moll@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/install-grub.pl: handle being given a partition device file
-Date: Sun, 18 Sep 2016 21:04:01 +0000
-Message-ID: <4310.c247878826@nixpkgs.nixlore.dev>
-In-Reply-To: <4310@nixpkgs.nixlore.dev>
-References: <4310@nixpkgs.nixlore.dev>
+Subject: Re: Get rid of md5 support for fixed-output derivations
+Date: Wed, 21 Sep 2016 05:54:43 +0000
+Message-ID: <4491.c248518512@nixpkgs.nixlore.dev>
+In-Reply-To: <4491@nixpkgs.nixlore.dev>
+References: <4491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4310#issuecomment-247878826
-X-GitHub-Login: moll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4491#issuecomment-248518512
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stumbled upon the same issue of trying to install GRUB directly to `/dev/vda`. This requires using `grub-install --force`, which the Perl script orchestrating it all doesn't support. Currently required editing that Perl script manually to get the installation to finish.
+Thanks to @chris-martin for #18802, LibreOffice inner dependencies are no longer a problem.
