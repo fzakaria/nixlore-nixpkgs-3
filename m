@@ -1,17 +1,27 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install doesn't ask for root password anymore
-Date: Wed, 21 Sep 2016 13:29:09 +0000
-Message-ID: <18808.c248612322@nixpkgs.nixlore.dev>
-In-Reply-To: <18808@nixpkgs.nixlore.dev>
-References: <18808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab-runner: add package and service
+Date: Wed, 21 Sep 2016 13:32:42 +0000
+Message-ID: <18694.rc79833287@nixpkgs.nixlore.dev>
+In-Reply-To: <18694.patch.373b37f179d1@nixpkgs.nixlore.dev>
+References: <18694@nixpkgs.nixlore.dev> <18694.patch.373b37f179d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18808#issuecomment-248612322
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18694#discussion_r79833287
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well the install command can simply be re-run.
+> diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    url = "https://gitlab-ci-multi-runner-downloads.s3.amazonaws.com/v${version}/docker/prebuilt-x86_64.tar.xz";
+> +    sha256 = "108cszdn9616q5ls86hfcjvgh6cp8jb3g4h94c9ag63f0z8zxzx2";
+> +  };
+> +
+> +  docker_arm = fetchurl {
+> +    url = "https://gitlab-ci-multi-runner-downloads.s3.amazonaws.com/v${version}/docker/prebuilt-arm.tar.xz";
+> +    sha256 = "0axiq9yxkybrdg0h59wr6jm2xq3aw8dwv7mqfk1a6k2j8bxk9z08";
+> +  };
 
-If someone wants to make it fancy, I guess it could ask the user whether to retry if the passwd command did not exit with status 0.
+You could put the docker image in a let expression wrapping the mkDerviation call so they won't clutter the build environment.
