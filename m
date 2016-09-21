@@ -1,33 +1,40 @@
-From: "winksaville" <winksaville@users.noreply.github.com>
+From: "Wink Saville" <wink@saville.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update vim_configurable to vim 8.0005
-Date: Wed, 21 Sep 2016 00:12:01 +0000
-Message-ID: <18801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update vim_configurable to vim 8.0005
+Date: Wed, 21 Sep 2016 00:12:02 +0000
+Message-ID: <18801.patch.08d7cfa4203d@nixpkgs.nixlore.dev>
+In-Reply-To: <18801@nixpkgs.nixlore.dev>
+References: <18801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18801/commits/08d7cfa4203dd5adc8b98979ab085a8a100c3f34
 X-GitHub-Login: winksaville
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fix #18800 
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [x] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/configurable.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18801
-base-commit: ab40702c9689ec692d16d2b45b5d71dc19b9fe54
+diff --git a/pkgs/applications/editors/vim/configurable.nix b/pkgs/applications/editors/vim/configurable.nix
+index b7c87092e892..59c82369d116 100644
+--- a/pkgs/applications/editors/vim/configurable.nix
++++ b/pkgs/applications/editors/vim/configurable.nix
+@@ -42,7 +42,7 @@ composableDerivation {
+ } (fix: rec {
+ 
+     name = "vim_configurable-${version}";
+-    version = "7.4.826";
++    version = "8.0.0005";
+ 
+     enableParallelBuilding = true; # test this
+ 
+@@ -54,7 +54,7 @@ composableDerivation {
+         owner = "vim";
+         repo = "vim";
+         rev = "v${version}";
+-        sha256 = "04hp2gqbbj9h872bgj1g9xcaj5qlg9q45v6by2ch9n105dng9aj3";
++        sha256 = "0ys3l3dr43vjad1f096ch1sl3x2ajsqkd03rdn6n812m7j4wipx0";
+       };
+ 
+       "vim-nox" =
