@@ -1,45 +1,46 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "wlhlm" <wlhlm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update vim_configurable to vim 8.0005
-Date: Wed, 21 Sep 2016 20:31:57 +0000
-Message-ID: <18801.c248733880@nixpkgs.nixlore.dev>
-In-Reply-To: <18801@nixpkgs.nixlore.dev>
-References: <18801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Use machinectl shell for nixos-container run/root-login instead of nsenter+su
+Date: Wed, 21 Sep 2016 20:42:45 +0000
+Message-ID: <18825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18801#issuecomment-248733880
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18825
+X-GitHub-Login: wlhlm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@winksaville the `attr.path or true` is common. It is there because `config` might not have a `vim` attribute, or if it has, that `vim` attribute set might not have a `darwin` attribute. Accessing an invalid key will yield an error, but the `or true` will "catch" the error and return true instead:
+Unfortunately, `nsenter`+`su` don't grant the "real" container environment and lead to surprising results where the same command run via a service inside a container fails, but works perfectly fine using `nixos-container run`. See https://github.com/NixOS/nixpkgs/issues/18708#issuecomment-247864660 and https://github.com/NixOS/nixpkgs/issues/18708#issuecomment-248227752 for such a case.
+
+Note, that `machinectl shell` currently prints some boilerplate messages when entering and leaving a container:
+
 ```
-nix-repl> config = { vim = { linux = true; }; }
-
-nix-repl> config.vim.darwin
-error: attribute ‘darwin’ missing, at (string):1:1
-
-nix-repl> config.vim.darwin or true
-true
+# machinectl shell vpn
+Connected to machine vpn. Press ^] three times within 1s to exit session.
+...
+Connection to machine vpn terminated.
 ```
-@LnL7 was suggesting you remove the `optional` so when you build `vim` the patch gets applied.
 
-Another option would be to get the source manually and apply the patch. Or with help of nix:
-```
- ~/nixpkgs nix-shell . -A vim_configurable 
+I've submitted systemd/systemd#4196 to get rid of this.
+###### Motivation for this change
 
-[nix-shell:~/nixpkgs]$ cd /tmp
+`machinectl shell` tries hard open a session inside the container that is isolated from its host environment, so it's better suited than the current implementation using `nsenter`+`su`.
 
-[nix-shell:/tmp]$ unpackPhase
-[3punpacking source archive /nix/store/yhz9549411wsyfp5anxlclgcb266xvva-vim-v7.4.826-src
-[qsource root is vim-v7.4.826-src
+https://github.com/systemd/systemd/issues/825#issuecomment-127917622 for more background.
 
-[nix-shell:/tmp]$ cd vim-v7.4.826-src/
+Ref. #18708 
+###### Things done
+- [x] Tested using `nixos-rebuild test`
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-[nix-shell:/tmp/vim-v7.4.826-src]$ $prePatch 
+---
 
-[nix-shell:/tmp/vim-v7.4.826-src/src]$ patch < ~/nixpkgs/pkgs/applications/editors/vim/python_framework.patch
-patching file configure
-[...]
-```
-This will most probably fail and you can inspect further. Interestingly the patch did not apply for me with the old vim version either...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18825
+base-commit: f081a1aaf4ec30f953c8c68ce1be9f687179d4e5
