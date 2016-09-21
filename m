@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make /var/empty immutable (with chattr +i)
-Date: Wed, 21 Sep 2016 08:55:04 +0000
-Message-ID: <18365.c248551374@nixpkgs.nixlore.dev>
-In-Reply-To: <18365@nixpkgs.nixlore.dev>
-References: <18365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs-25-macport: init at 25.1-mac-6.0
+Date: Wed, 21 Sep 2016 16:23:05 +0000
+Message-ID: <18363.c248665153@nixpkgs.nixlore.dev>
+In-Reply-To: <18363@nixpkgs.nixlore.dev>
+References: <18363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18365#issuecomment-248551374
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18363#issuecomment-248665153
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah it already is, but doesn't fail: http://hydra.nixos.org/build/40856595/log/raw
+The build failure on travis looks like it might actually be interesting. Anyone have any thoughts?
