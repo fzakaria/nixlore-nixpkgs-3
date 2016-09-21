@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add django channels
-Date: Wed, 21 Sep 2016 06:36:24 +0000
-Message-ID: <18759.merged.1474439784@nixpkgs.nixlore.dev>
-In-Reply-To: <18759@nixpkgs.nixlore.dev>
-References: <18759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Miscellaneous: Don't use mkEnableOption
+Date: Wed, 21 Sep 2016 07:58:05 +0000
+Message-ID: <18803.c248538978@nixpkgs.nixlore.dev>
+In-Reply-To: <18803@nixpkgs.nixlore.dev>
+References: <18803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18759
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18803#issuecomment-248538978
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfadfdd01890e3cb4eed363932abd5393dd82078.
+Should we remove `mkEnableOption` from `lib.` or make it deprecated?
