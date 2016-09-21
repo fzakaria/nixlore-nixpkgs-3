@@ -1,15 +1,27 @@
-From: "Jookia" <Jookia@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Rfc htpdate
-Date: Wed, 21 Sep 2016 17:09:44 +0000
-Message-ID: <18818.c248678489@nixpkgs.nixlore.dev>
-In-Reply-To: <18818@nixpkgs.nixlore.dev>
-References: <18818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab-runner: add package and service
+Date: Wed, 21 Sep 2016 17:29:16 +0000
+Message-ID: <18694.rc79888133@nixpkgs.nixlore.dev>
+In-Reply-To: <18694.rc79833287@nixpkgs.nixlore.dev>
+References: <18694@nixpkgs.nixlore.dev> <18694.rc79833287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18818#issuecomment-248678489
-X-GitHub-Login: Jookia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18694#discussion_r79888133
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Oops, forgot to fix the title before posting. Sorry!)
+> diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    url = "https://gitlab-ci-multi-runner-downloads.s3.amazonaws.com/v${version}/docker/prebuilt-x86_64.tar.xz";
+> +    sha256 = "108cszdn9616q5ls86hfcjvgh6cp8jb3g4h94c9ag63f0z8zxzx2";
+> +  };
+> +
+> +  docker_arm = fetchurl {
+> +    url = "https://gitlab-ci-multi-runner-downloads.s3.amazonaws.com/v${version}/docker/prebuilt-arm.tar.xz";
+> +    sha256 = "0axiq9yxkybrdg0h59wr6jm2xq3aw8dwv7mqfk1a6k2j8bxk9z08";
+> +  };
+
+Yup, sorry, `buildGoPackage` in this case. All arguments to such a function (it only calls `mkDerivation` with special parameters for go package builds) are available as environment variables in the build script and hooks.
