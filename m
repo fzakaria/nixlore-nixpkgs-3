@@ -1,17 +1,30 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Output indices
-Date: Wed, 21 Sep 2016 14:54:57 +0000
-Message-ID: <18760.c248637430@nixpkgs.nixlore.dev>
-In-Reply-To: <18760@nixpkgs.nixlore.dev>
-References: <18760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cockroachdb: limit platforms to those supported upstream
+Date: Wed, 21 Sep 2016 14:55:55 +0000
+Message-ID: <18813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18760#issuecomment-248637430
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18813
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy @edolstra not sure I understand. What would be the interface to the .narindex files? With a separate output, I know how to write a script that indexes arbitrary things inside derivations. Can someone walk through how I'd consume a .narindex in a command-not-found or similar?
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Happy to close this if it's already covered, but I don't think many people understand the alternate path.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18813
+base-commit: 6ccdc388feb6e24a97822b301f7b41a1fc77ff6a
