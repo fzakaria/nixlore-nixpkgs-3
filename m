@@ -1,23 +1,15 @@
-From: "adevress" <adevress@users.noreply.github.com>
+From: "corps" <corps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] petsc: init at version 3.7
-Date: Mon, 19 Sep 2016 20:27:11 +0000
-Message-ID: <17975.c248115233@nixpkgs.nixlore.dev>
-In-Reply-To: <17975@nixpkgs.nixlore.dev>
-References: <17975@nixpkgs.nixlore.dev>
+Subject: Re: Python: some packages don't propagate `python` causing "nix-shell -p" to fail
+Date: Wed, 21 Sep 2016 00:23:33 +0000
+Message-ID: <17679.c248475481@nixpkgs.nixlore.dev>
+In-Reply-To: <17679@nixpkgs.nixlore.dev>
+References: <17679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17975#issuecomment-248115233
-X-GitHub-Login: adevress
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17679#issuecomment-248475481
+X-GitHub-Login: corps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm  Hi Joachim,
-
-Thank you for the review.
-
-Sorry for the late answer, I was particularly busy currently.
-
-I fixed the issues you mention :
-- I replace  fetchgit by fetchurl directly from the official website. I avoided to use directly Bitbucket. On my side, bitbucket is flaky and often cause fetchFromBitbucket to fail at 20-25% rate 
-- stack rotector flag has been removed. Optimisations flags are however needed.
+@edolstra While that is true, it's no more annoying than a shell with -p python pythonPackages.A working one day, but then failing another day when pythonPackages.A also needs libY as a runtime dependency (assuming that propagatedBuildInputs is not used).  Needing to propagate runtime dependencies is an expected cost for an interpretive programming model.  If either approach is going to lead to potential pains, why not take the more "intuitive" approach? (installed pythonPackages set up the environment to be run "as is").
