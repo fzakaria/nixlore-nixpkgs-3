@@ -1,20 +1,25 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subtitleeditor: 0.52.1 -> 0.53.0
-Date: Wed, 21 Sep 2016 12:46:03 +0000
-Message-ID: <18787.rc79824106@nixpkgs.nixlore.dev>
-In-Reply-To: <18787.rc79789779@nixpkgs.nixlore.dev>
-References: <18787@nixpkgs.nixlore.dev> <18787.rc79789779@nixpkgs.nixlore.dev>
+Subject: nixos-install doesn't ask for root password anymore
+Date: Wed, 21 Sep 2016 12:49:10 +0000
+Message-ID: <18808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18787#discussion_r79824106
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18808
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/subtitleeditor/default.nix b/pkgs/applications/video/subtitleeditor/default.nix
-> @@ -1,22 +1,25 @@
-> -{ stdenv, fetchurl, pkgconfig, autoconf, automake114x, intltool,
-> +{ stdenv, fetchurl, pkgconfig, autoconf, automake114x, intltool, file,
+Since a while doing a stock installation (which doesn't set `mutableUsers = false`) doesn't ask for the root password anymore.
 
-Done.
+Probably the `if [ -z "$noRootPasswd" ] && [ -x $mountPoint/var/setuid-wrappers/passwd ] && [ -t 0 ]; then` check doesn't work since the latest setuid wrapper changes, as the absolute symlink resolves incorrectly in the installing host.
+
+```
++ ls -lah /mnt/var/setuid-wrappers
+lrwxrwxrwx 1 root root 51 Sep 21 15:41 /mnt/var/setuid-wrappers -> /run/setuid-wrapper-dirs/setuid-wrappers.zHrN5I4dUK
+```
+
+cc @domenkozar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18808
