@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: md5 -> sha256
-Date: Wed, 21 Sep 2016 01:53:50 +0000
-Message-ID: <18802.c248488795@nixpkgs.nixlore.dev>
-In-Reply-To: <18802@nixpkgs.nixlore.dev>
-References: <18802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Miscellaneous: Don't use mkEnableOption
+Date: Wed, 21 Sep 2016 04:28:58 +0000
+Message-ID: <18803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18802#issuecomment-248488795
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18803
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chris-martin, thanks for your PR! By analyzing the annotation information on this pull request, we identified @7c6f434c, @urkud and @domenkozar to be potential reviewers
+This removes usages of `mkEnableOption` (#18767).
+
+This is a work in progress. There are about a hundred more usages.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18803
+base-commit: ab40702c9689ec692d16d2b45b5d71dc19b9fe54
