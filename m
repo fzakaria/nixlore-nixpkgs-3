@@ -1,26 +1,27 @@
 From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvme-cli: init at 0.9
-Date: Wed, 21 Sep 2016 16:22:56 +0000
-Message-ID: <18814.rc79874247@nixpkgs.nixlore.dev>
-In-Reply-To: <18814.patch.b26dff4ea5c7@nixpkgs.nixlore.dev>
-References: <18814@nixpkgs.nixlore.dev> <18814.patch.b26dff4ea5c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.uniemoji: init at 2016-09-20
+Date: Wed, 21 Sep 2016 16:24:54 +0000
+Message-ID: <18815.rc79874615@nixpkgs.nixlore.dev>
+In-Reply-To: <18815.patch.95e16c70aaef@nixpkgs.nixlore.dev>
+References: <18815@nixpkgs.nixlore.dev> <18815.patch.95e16c70aaef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18814#discussion_r79874247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18815#discussion_r79874615
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvme-cli/default.nix b/pkgs/os-specific/linux/nvme-cli/default.nix
-> @@ -0,0 +1,21 @@
-> +{ lib, stdenv, fetchurl }:
+> diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-uniemoji/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-uniemoji/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    sed -i "s,/etc/xdg/,$out/etc/xdg/," uniemoji.py
+> +    sed -i "s,/usr/share/,$out/share/,g" uniemoji.xml.in
+> +  '';
 > +
-> +stdenv.mkDerivation rec {
-> +  name = "nvme-cli-${version}";
-> +  version = "0.9";
-> +
-> +  src = fetchurl {
+> +  meta = with stdenv.lib; {
+> +    isIbusEngine = true;
+> +    description  = "Input method (ibus) for entering unicode symbols and emoji by name";
+> +    homepage     = "https://github.com/salty-horse/ibus-uniemoji";
 
-Please use `fetchFromGitHub` if possible.
-If it is, you can also use `inherit (src.meta) homepage` in `meta` below.
+You could use `inherit (src.meta) homepage;`
