@@ -1,19 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Ruby gem home
-Date: Wed, 21 Sep 2016 14:00:27 +0000
-Message-ID: <18792.rc79839435@nixpkgs.nixlore.dev>
-In-Reply-To: <18792.rc79814030@nixpkgs.nixlore.dev>
-References: <18792@nixpkgs.nixlore.dev> <18792.rc79814030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-crypt: also works on darwin
+Date: Wed, 21 Sep 2016 14:13:47 +0000
+Message-ID: <18807.c248624844@nixpkgs.nixlore.dev>
+In-Reply-To: <18807@nixpkgs.nixlore.dev>
+References: <18807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18792#discussion_r79839435
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18807#issuecomment-248624844
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/ruby/0001-add-post-extract-hook.patch b/pkgs/development/interpreters/ruby/0001-add-post-extract-hook.patch
-> @@ -19,3 +28,6 @@ index a88d393..8612901 100644
->     end
-
-Fixed in fd33bd5df39713ab22c1390d4491dc1cd3b89fc8
+Sounds good to me, the platforms are mostly specified by what platforms gnupg and git work on anyway.
