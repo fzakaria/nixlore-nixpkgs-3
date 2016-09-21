@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Mount a separate filesystem for /run/setuid-wrapper-dirs
-Date: Wed, 21 Sep 2016 11:51:45 +0000
-Message-ID: <18689.c248588835@nixpkgs.nixlore.dev>
+Date: Wed, 21 Sep 2016 12:11:40 +0000
+Message-ID: <18689.c248592879@nixpkgs.nixlore.dev>
 In-Reply-To: <18689@nixpkgs.nixlore.dev>
 References: <18689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18689#issuecomment-248588835
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18689#issuecomment-248592879
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any news on checking? https://github.com/NixOS/nixpkgs/pull/18689/commits/ee3963775c841f5dc87b5bad462c1f5764b89a7b should have added `mountpoint` to PATH.
+Same: `machine# error: anonymous function at /tmp/root/nix/store/b3l7hhvxaw0vakyal02blzy0fh58z1lc-nixos-16.09.git.97982d4/nixos/pkgs/development/libraries/polkit/default.nix:1:1 called without required argument ‘GConf’, at /tmp/root/nix/store/b3l7hhvxaw0vakyal02blzy0fh58z1lc-nixos-16.09.git.97982d4/nixos/lib/customisation.nix:56:12`
