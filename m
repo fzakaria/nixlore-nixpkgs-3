@@ -1,15 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.python-Levenshtein: init at 0.12.0
-Date: Wed, 21 Sep 2016 15:05:47 +0000
-Message-ID: <18812.c248640873@nixpkgs.nixlore.dev>
-In-Reply-To: <18812@nixpkgs.nixlore.dev>
-References: <18812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-crypt: allow any platform
+Date: Wed, 21 Sep 2016 15:13:34 +0000
+Message-ID: <18811.rc79857832@nixpkgs.nixlore.dev>
+In-Reply-To: <18811.patch.5d0117e2c406@nixpkgs.nixlore.dev>
+References: <18811@nixpkgs.nixlore.dev> <18811.patch.5d0117e2c406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18812#issuecomment-248640873
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18811#discussion_r79857832
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Judging from the build log tests are not run. Please make sure tests are run. If there aren't any tests in the archive, add `doCheck = false;` as well as a comment stating this. If tests fail and you cannot fix them and want to disable them, then that is fine, but please include a comment in that case as well.
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix b/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
+> @@ -37,7 +37,6 @@ stdenv.mkDerivation rec {
+>      license = licenses.gpl3;
+>      version = "0.5.0";
+>      maintainers = [ maintainers.dochang ];
+> -    platforms = platforms.linux;
+
+Instead do `platforms = platforms.unix` or even `platforms.all`.
