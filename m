@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 20150326.981b7bc1 -> 0.3.1
-Date: Wed, 21 Sep 2016 13:02:07 +0000
-Message-ID: <18809.c248605258@nixpkgs.nixlore.dev>
-In-Reply-To: <18809@nixpkgs.nixlore.dev>
-References: <18809@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install doesn't ask for root password anymore
+Date: Wed, 21 Sep 2016 13:22:11 +0000
+Message-ID: <18808.c248610411@nixpkgs.nixlore.dev>
+In-Reply-To: <18808@nixpkgs.nixlore.dev>
+References: <18808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18809#issuecomment-248605258
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18808#issuecomment-248610411
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @rbvermaa @benley
+Not directly related to this issue, but the password setup phase is a point of possible failure (in the case the user make a mistake in the password check).
+
+Would it make sense to separate the password setup in a dedicated command (`nixos-install --setup-root-password`), or to at least to add some instructions in the documentation for what to do when the password setup failed?
