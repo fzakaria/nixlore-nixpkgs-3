@@ -1,15 +1,25 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use machinectl shell for nixos-container run/root-login instead of nsenter+su
-Date: Wed, 21 Sep 2016 20:42:47 +0000
-Message-ID: <18825.c248736767@nixpkgs.nixlore.dev>
-In-Reply-To: <18825@nixpkgs.nixlore.dev>
-References: <18825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Ruby gem home
+Date: Wed, 21 Sep 2016 20:47:47 +0000
+Message-ID: <18792.rc79928943@nixpkgs.nixlore.dev>
+In-Reply-To: <18792@nixpkgs.nixlore.dev>
+References: <18792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18825#issuecomment-248736767
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18792#discussion_r79928943
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wlhlm, thanks for your PR! By analyzing the annotation information on this pull request, we identified @edolstra, @ericbmerritt and @aszlig to be potential reviewers
+> diff --git a/pkgs/development/interpreters/ruby/parse_version.nix b/pkgs/development/interpreters/ruby/parse_version.nix
+> @@ -0,0 +1,91 @@
+> +# Contains the ruby version heuristics
+> +{ lib }:
+> +with lib;
+> +let
+> +  parseVersion = versionStr:
+> +    let
+> +      pair = splitString "-" versionStr;
+
+From the stdlib (regarding splitString): "NOTE: this function is not performant and should never be used." :'(
