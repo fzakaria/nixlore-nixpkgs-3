@@ -1,39 +1,36 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wayland, weston: 1.11.0 -> 1.12.0
-Date: Wed, 21 Sep 2016 12:53:37 +0000
-Message-ID: <18810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wayland: 1.11.0 -> 1.12.0
+Date: Wed, 21 Sep 2016 12:53:38 +0000
+Message-ID: <18810.patch.d334e9e1f610@nixpkgs.nixlore.dev>
+In-Reply-To: <18810@nixpkgs.nixlore.dev>
+References: <18810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18810/commits/d334e9e1f6107e39766640e8bb7b16a07769a628
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-new versions
-wayland: https://lists.freedesktop.org/archives/wayland-devel/2016-September/031121.html 
-weston: https://lists.freedesktop.org/archives/wayland-devel/2016-September/031123.html
-
-There were also bugfix releases on 1.11, should we backport 1.11.1 versions to 16.09?
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/wayland/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-in addition to wayland and weston, tested compilation of wlc and sway
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18810
-base-commit: 30e35d12186402856c5e897c9ea3d3325655e8d4
+diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
+index c388a3f3065c..e644b5728ed1 100644
+--- a/pkgs/development/libraries/wayland/default.nix
++++ b/pkgs/development/libraries/wayland/default.nix
+@@ -8,11 +8,11 @@ assert expat != null;
+ 
+ stdenv.mkDerivation rec {
+   name = "wayland-${version}";
+-  version = "1.11.0";
++  version = "1.12.0";
+ 
+   src = fetchurl {
+     url = "http://wayland.freedesktop.org/releases/${name}.tar.xz";
+-    sha256 = "1c0d5ivy9n44hykvw2ggrvqrnn7naw3wg11vbvgwzgi8g5gr4h4m";
++    sha256 = "d6b4135cba0188abcb7275513c72dede751d6194f6edc5b82183a3ba8b821ab1";
+   };
+ 
+   configureFlags = "--with-scanner --disable-documentation";
