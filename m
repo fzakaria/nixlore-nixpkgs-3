@@ -1,15 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: NixOS and Xen
-Date: Tue, 20 Sep 2016 14:06:59 +0000
-Message-ID: <13318.c248311548@nixpkgs.nixlore.dev>
-In-Reply-To: <13318@nixpkgs.nixlore.dev>
-References: <13318@nixpkgs.nixlore.dev>
+Subject: Re: wiki: NixOS on Hetzner
+Date: Thu, 22 Sep 2016 05:14:39 +0000
+Message-ID: <13327.c248814653@nixpkgs.nixlore.dev>
+In-Reply-To: <13327@nixpkgs.nixlore.dev>
+References: <13327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13318#issuecomment-248311548
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13327#issuecomment-248814653
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also of note, xen is unable to create a network card for the guests on unstable
+Since this just consists of a link to a Google search, I don't think it needs to be migrated.
