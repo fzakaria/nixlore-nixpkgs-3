@@ -1,34 +1,23 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "wlhlm" <wlhlm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kiwix build failure: cannot find libctpp2
-Date: Thu, 22 Sep 2016 07:49:04 +0000
-Message-ID: <18835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use machinectl shell for nixos-container run/root-login instead of nsenter+su
+Date: Thu, 22 Sep 2016 07:49:48 +0000
+Message-ID: <18825.c248835066@nixpkgs.nixlore.dev>
+In-Reply-To: <18825@nixpkgs.nixlore.dev>
+References: <18825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18835
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18825#issuecomment-248835066
+X-GitHub-Login: wlhlm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+@Mic92 The executable started by `systemd-run` has to be an absolute path (same applies for `machinectl shell`). This makes it kind of hard on NixOS where executables end up in various places in `/nix/store`, that's why I'm starting `/bin/sh` with `machinectl shell` and have that load `/etc/profile` to populate `$PATH`.
 
-```
-$ nix-build -A kiwix
-checking for ctpp2/CTPP2GlobalDefines.h... yes
-checking for _init in -lctpp2... no
-configure: error: cannot find libctpp2
-builder for ‘/nix/store/jcmifdl06ym01kh4x4m2waxrnf4zqwlv-kiwix-0.9.drv’ failed with exit code 1
-error: build of ‘/nix/store/jcmifdl06ym01kh4x4m2waxrnf4zqwlv-kiwix-0.9.drv’ failed
-```
-### Steps to reproduce
+@groxxda I decided against `systemd-run` since it creates a transient service inside the container every time `nixos-container run` is run and I wonder if this has any kind of performance impact in case `nixos-container run` is used in a loop.
 
-```
-nix-build -A kiwix
-```
-## Technical details
-- System: Gentoo
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: a28b8ec7713d3a01637aebf7dd42cba737abd5d3 (17.03pre-git)
+The `machinectl` man page recommends either, but for `systemd-run` it says:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/18835
+> Note that systemd-run(1) may be used in place of the shell command, and allows more detailed, low-level configuration of the invoked unit. **However, it is frequently more privileged than the shell command.**
+
+So, not sure what's more desirable here.
