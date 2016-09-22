@@ -1,15 +1,21 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: expose more postgresql initdb flags
-Date: Thu, 22 Sep 2016 15:50:11 +0000
-Message-ID: <18829.c248944198@nixpkgs.nixlore.dev>
-In-Reply-To: <18829@nixpkgs.nixlore.dev>
-References: <18829@nixpkgs.nixlore.dev>
+Subject: lib.optionalString should accept null in addition to booleans
+Date: Thu, 22 Sep 2016 15:50:14 +0000
+Message-ID: <18841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18829#issuecomment-248944198
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18841
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably not (you don't always init new DB, sometime you want to start postgres with existsing DB, and locale guaranties are lost). But exposing `initdb` additional flags as nixos options would be an improvement.
+the pattern of `optionalString (cfg.localAddress != null)`
+
+as used in b9df84cd4f6b70bdfa395a91dbf3d712adc7e18d
+seems repetive
+
+i believe null should be accepted just as true/false are
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18841
