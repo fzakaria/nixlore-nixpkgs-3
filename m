@@ -1,15 +1,22 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "wlhlm" <wlhlm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyopenssl: 16.0.0 -> 16.1.0
-Date: Thu, 22 Sep 2016 07:55:06 +0000
-Message-ID: <18836.c248835979@nixpkgs.nixlore.dev>
-In-Reply-To: <18836@nixpkgs.nixlore.dev>
-References: <18836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow access to /dev/net/tun inside containers
+Date: Thu, 22 Sep 2016 08:05:59 +0000
+Message-ID: <18822.rc79991531@nixpkgs.nixlore.dev>
+In-Reply-To: <18822.rc79935347@nixpkgs.nixlore.dev>
+References: <18822@nixpkgs.nixlore.dev> <18822.rc79935347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18836#issuecomment-248835979
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18822#discussion_r79991531
+X-GitHub-Login: wlhlm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nlewo, thanks for your PR! By analyzing the annotation information on this pull request, we identified @FRidh to be a potential reviewer
+> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+> @@ -518,6 +518,7 @@ in
+>          KillSignal = "WINCH";
+>  
+>          DevicePolicy = "closed";
+> +        DeviceAllow = "/dev/net/tun rw";
+
+Hmm, problem is that I can't have multiple `DeviceAllow` lines, since nix doesn't allow multiple attributes with the same name.
