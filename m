@@ -1,25 +1,23 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "wlhlm" <wlhlm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: binutils conflicts with itself (due to .dev output)
-Date: Thu, 22 Sep 2016 14:15:24 +0000
-Message-ID: <18839.c248916115@nixpkgs.nixlore.dev>
-In-Reply-To: <18839@nixpkgs.nixlore.dev>
-References: <18839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add option to grant additional capabilities to containers
+Date: Thu, 22 Sep 2016 14:29:43 +0000
+Message-ID: <18823.rc80053339@nixpkgs.nixlore.dev>
+In-Reply-To: <18823.rc79934331@nixpkgs.nixlore.dev>
+References: <18823@nixpkgs.nixlore.dev> <18823.rc79934331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18839#issuecomment-248916115
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18823#discussion_r80053339
+X-GitHub-Login: wlhlm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg: Does that work for you? I get
+> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+> @@ -134,6 +134,9 @@ let
+>          --setenv HOST_ADDRESS6="$HOST_ADDRESS6" \
+>          --setenv LOCAL_ADDRESS6="$LOCAL_ADDRESS6" \
+>          --setenv PATH="$PATH" \
+> +        ${if cfg . "additionalCapabilities" or null != null then
+> +          ''--capability="${concatStringsSep " " cfg . "additionalCapabilities"}"'' else ""
 
-```
-$ nix-env -iA nixos.binutils.out
-installing ‘binutils-2.27’
-building path(s) ‘/nix/store/a08pjik14zzdf7qifc9n5vnzxgm1l113-user-environment’
-Wide character in die at /nix/store/64jc9gd2rkbgdb4yjx3nrgc91bpjj5ky-buildenv.pl line 79.
-collision between ‘/nix/store/nm9r5lymydnsrlxjn30ym2kix6mbyr19-binutils-2.27/bin/addr2line’ and ‘/nix/store/37hyhsfqz2wdd6gi9ns7c5h7f6gsnxbm-binutils-2.27-dev/bin/addr2line’; use ‘nix-env --set-flag priority NUMBER PKGNAME’ to change the priority of one of the conflicting packages
-builder for ‘/nix/store/f5yxclwyfpdskpg7h6y8ismab5qqzdqn-user-environment.drv’ failed with exit code 255
-error: build of ‘/nix/store/f5yxclwyfpdskpg7h6y8ismab5qqzdqn-user-environment.drv’ failed
-```
+I mostly stuck to the patterns that were already present in `containers.nix`. Thanks for fixing it, will update/rebase.
