@@ -1,15 +1,22 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd.services.<service>.serviceConfig should support multiple entries per option
-Date: Thu, 22 Sep 2016 11:35:15 +0000
-Message-ID: <18838.closed.1474544115@nixpkgs.nixlore.dev>
-In-Reply-To: <18838@nixpkgs.nixlore.dev>
-References: <18838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow access to /dev/net/tun inside containers
+Date: Thu, 22 Sep 2016 11:36:49 +0000
+Message-ID: <18822.rc80022131@nixpkgs.nixlore.dev>
+In-Reply-To: <18822.rc79935347@nixpkgs.nixlore.dev>
+References: <18822@nixpkgs.nixlore.dev> <18822.rc79935347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18822#discussion_r80022131
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+> @@ -518,6 +518,7 @@ in
+>          KillSignal = "WINCH";
+>  
+>          DevicePolicy = "closed";
+> +        DeviceAllow = "/dev/net/tun rw";
+
+It is possible to pass a list to DeviceAllow instead.
