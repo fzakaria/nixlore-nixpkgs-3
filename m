@@ -1,27 +1,24 @@
 From: "wlhlm" <wlhlm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add option to grant additional capabilities to containers
-Date: Thu, 22 Sep 2016 04:58:04 +0000
-Message-ID: <18823.rc79976132@nixpkgs.nixlore.dev>
-In-Reply-To: <18823.rc79932761@nixpkgs.nixlore.dev>
-References: <18823@nixpkgs.nixlore.dev> <18823.rc79932761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow access to /dev/net/tun inside containers
+Date: Thu, 22 Sep 2016 05:09:59 +0000
+Message-ID: <18822.rc79976681@nixpkgs.nixlore.dev>
+In-Reply-To: <18822.rc79935347@nixpkgs.nixlore.dev>
+References: <18822@nixpkgs.nixlore.dev> <18822.rc79935347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18823#discussion_r79976132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18822#discussion_r79976681
 X-GitHub-Login: wlhlm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-> @@ -367,6 +370,16 @@ in
-> [...]
+> @@ -518,6 +518,7 @@ in
+>          KillSignal = "WINCH";
 >  
-> +            additionalCapabilities = mkOption {
-> +              type = types.listOf types.str;
-> +              default = [];
-> +              example = [ "CAP_NET_ADMIN" "CAP_MKNOD" ];
-> +              description = ''
-> +                Grant additional capabilities to the container.  See the
-> +                capabilities(7) man page for a list of capabilities.
+>          DevicePolicy = "closed";
+> +        DeviceAllow = "/dev/net/tun rw";
 
-Updated.
+I think preventing containers from accessing device files by default using a strict `DevicePolicy` (closed or strict) and explicitly whitelisting devices that are "safe" to use is a good choice here. Additional devices can be allowed in subsequent PRs, of course.
+
+Personally, I'm not sure how safe it is to use FUSE in containers (but I don't see an obvious problem with it).
