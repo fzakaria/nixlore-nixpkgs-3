@@ -1,15 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell: what is needed to get -p to work? Are there extra implicit packages?
-Date: Thu, 15 Sep 2016 00:58:48 +0000
-Message-ID: <12880.closed.1473901128@nixpkgs.nixlore.dev>
-In-Reply-To: <12880@nixpkgs.nixlore.dev>
-References: <12880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix emacs-24.5 build on OS X
+Date: Thu, 22 Sep 2016 10:20:06 +0000
+Message-ID: <12864.c248863305@nixpkgs.nixlore.dev>
+In-Reply-To: <12864@nixpkgs.nixlore.dev>
+References: <12864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12880
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12864#issuecomment-248863305
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+What's the current status of this PR? In the meantime `emacs-25.1` was released.
