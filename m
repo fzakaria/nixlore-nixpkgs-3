@@ -1,15 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: binutils conflicts with itself (due to .dev output)
-Date: Thu, 22 Sep 2016 20:05:17 +0000
-Message-ID: <18839.c249012900@nixpkgs.nixlore.dev>
-In-Reply-To: <18839@nixpkgs.nixlore.dev>
-References: <18839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cogl: 1.22.0 -> 1.22.2, enable wayland support
+Date: Thu, 22 Sep 2016 20:10:12 +0000
+Message-ID: <18846.c249014078@nixpkgs.nixlore.dev>
+In-Reply-To: <18846@nixpkgs.nixlore.dev>
+References: <18846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18839#issuecomment-249012900
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18846#issuecomment-249014078
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has a symlink `${binutils.dev}/bin` -> `${binutils.out}/bin`, probably that could be removed if anything that depends on is fixed.
+@lethalman what should be the default for that flag?
+
+having independent paths for wayland and x would be awesome though... (i. e. if you choose wayland, you get for example mesa without x, etc)
