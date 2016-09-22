@@ -1,27 +1,23 @@
-From: "apeyroux" <apeyroux@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] C14 : init
-Date: Thu, 22 Sep 2016 19:42:12 +0000
-Message-ID: <18845.rc80120479@nixpkgs.nixlore.dev>
-In-Reply-To: <18845.rc80117842@nixpkgs.nixlore.dev>
-References: <18845@nixpkgs.nixlore.dev> <18845.rc80117842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nftables module: Add new module for nftables firewall settings
+Date: Thu, 22 Sep 2016 19:48:00 +0000
+Message-ID: <18842.r1217545@nixpkgs.nixlore.dev>
+In-Reply-To: <18842@nixpkgs.nixlore.dev>
+References: <18842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18845#discussion_r80120479
-X-GitHub-Login: apeyroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18842#pullrequestreview-1217545
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/c14/default.nix b/pkgs/applications/networking/c14/default.nix
-> @@ -0,0 +1,18 @@
-> [...]
-> +  name = "c14-cli-${version}";
-> +  version = "20160909-${stdenv.lib.strings.substring 0 7 rev}";
-> +  rev = "e7c7c3cb214fd06df63530a4e861210e7a0a1b6c";
-> +
-> +  goPackagePath = "github.com/online-net/c14-cli";
-> +  subPackages = [ "cmd/c14" ];
-> +  
-> +  src = fetchgit {
+Changes requested.
 
-goPackagePath does not facilitate the use of packages go?
+I'm really unsure about this addition.
+I haven't looked into nftables yet but maybe we could provide a better interface and use nftables for `networking.firewall` eventually.
+
+Just a few comments:
+the logic for the service should be `wants = [ "network-pre.target" ];` not the other way around.
+
+Adding `ruleset` and `rulesetFile` options that are mutually exclusive (`rulesetFile` overrides `ruleset`) seems wrong to me. Either one should suffice.
