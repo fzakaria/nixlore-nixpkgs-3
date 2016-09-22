@@ -1,13 +1,13 @@
-From: "wlhlm" <wlhlm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Use machinectl shell for nixos-container run/root-login instead of nsenter+su
-Date: Thu, 22 Sep 2016 09:01:18 +0000
-Message-ID: <18825.rc79999650@nixpkgs.nixlore.dev>
+Date: Thu, 22 Sep 2016 09:17:23 +0000
+Message-ID: <18825.rc80002108@nixpkgs.nixlore.dev>
 In-Reply-To: <18825.rc79995737@nixpkgs.nixlore.dev>
 References: <18825@nixpkgs.nixlore.dev> <18825.rc79995737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18825#discussion_r79999650
-X-GitHub-Login: wlhlm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18825#discussion_r80002108
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,5 @@ Content-Transfer-Encoding: 8bit
 > -    runInContainer("@su@", "root", "-l", "-c", "exec " . $s);
 > +    exec("machinectl", "--quiet", "shell", $containerName, "/bin/sh", "-l", "-c", $s);
 
-@Mic92 That is exactly how it this works. Notice the line above (`my $s...`), which already escapes the arguments.
-
-```
-# nixos-container run vpn echo \$PATH
-Connected to machine vpn. Press ^] three times within 1s to exit session.
-$PATH
-Connection to machine vpn terminated.
-```
-
-But this already worked before.
+The current escaping is broken as it does not cover all shell meta characters.
+**UPDATE** ok. it seems to work.
