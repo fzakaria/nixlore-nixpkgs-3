@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: 48.0.2 -> 49.0
-Date: Thu, 22 Sep 2016 12:41:08 +0000
-Message-ID: <18799.merged.1474548068@nixpkgs.nixlore.dev>
-In-Reply-To: <18799@nixpkgs.nixlore.dev>
-References: <18799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml: 4.02 -> 4.03.0
+Date: Thu, 22 Sep 2016 12:50:58 +0000
+Message-ID: <18776.c248894591@nixpkgs.nixlore.dev>
+In-Reply-To: <18776@nixpkgs.nixlore.dev>
+References: <18776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18799
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18776#issuecomment-248894591
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87ac2b108b870a5b37fc8e8d5abde6500d45f038.
+There already is a waiting pr for this (#17147), which avoids copy-pasting and adds the ocamlbuild package (which was part of the ocaml distribution until 4.02, and needed by most ocaml packages).
+
+EDIT: typo
