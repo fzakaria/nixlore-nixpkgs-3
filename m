@@ -1,45 +1,19 @@
-From: "Mica Semrick" <mica@silentumbrella.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gmic: 1.7.4 -> 1.7.7
-Date: Thu, 22 Sep 2016 01:52:29 +0000
-Message-ID: <18832.patch.bc6ea4dd17fc@nixpkgs.nixlore.dev>
-In-Reply-To: <18832@nixpkgs.nixlore.dev>
-References: <18832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Miscellaneous: Don't use mkEnableOption
+Date: Thu, 22 Sep 2016 02:10:26 +0000
+Message-ID: <18803.c248793402@nixpkgs.nixlore.dev>
+In-Reply-To: <18803@nixpkgs.nixlore.dev>
+References: <18803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18832/commits/bc6ea4dd17fca4cd3ed160f21cc4b29df305f549
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18803#issuecomment-248793402
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/gmic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@groxxda how is it different from having to look up most of the other functions people have put in `lib`, most of which have short and fairly succinct definitions that someone factored out because they were used in many places?
 
-diff --git a/pkgs/tools/graphics/gmic/default.nix b/pkgs/tools/graphics/gmic/default.nix
-index 408539561c7e..f5ee1ae10cf8 100644
---- a/pkgs/tools/graphics/gmic/default.nix
-+++ b/pkgs/tools/graphics/gmic/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "gmic-${version}";
--  version = "1.7.4";
-+  version = "1.7.7";
- 
-   src = fetchurl {
-     url = "http://gmic.eu/files/source/gmic_${version}.tar.gz";
--    sha256 = "1k4swqi1adq479b6zdpvy5kdpkvjkfihkj9iwgw9mgi0xdqikjry";
-+    sha256 = "0shcxgq8nc391c0y0zh3l87g3p7fvsmgshi1x1jvvwwq1b9nf6vp";
-   };
- 
-   buildInputs = [ fftw zlib libjpeg libtiff libpng ];
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   preBuild = ''
-     buildFlagsArray=( \
-       CURL_CFLAGS= CURL_LIBS= \
--      EXR_CFLAGS= EXR_LIBS= \
-+      OPENEXR_CFLAGS= OPENEXR_LIBS= \
-       OPENCV_CFLAGS= OPENCV_LIBS= \
-       X11_CFLAGS="-Dcimg_display=0" X11_LIBS= \
-       cli \
+As I said, I'm mostly ambivalent about this, but it seems like a weird line to draw in the sand and declare awful. To me it's on the edge of a useful abstraction. Back when we had `goPackages`, I noticed that 99% of the go packages were the same call to `buildGoPackage` and `fetchFromGitHub` and pulling out the first 8 characters of the sha1 revision, so I gave that thing a name and saved everyone a ton of work writing the same composition of basic error-prone functionality every time. Yes, there was a tiny amount of lookup overhead, but ultimately people just pattern match when they write this stuff and I don't think `mkEnableOption` changes that.
+
+Ultimately, I don't understand why people seem to care so much about something that feels so bikesheddy. If consensus is to remove it, I won't fight it, but it doesn't honestly seem that bad to me.
