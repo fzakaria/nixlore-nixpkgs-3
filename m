@@ -1,19 +1,27 @@
-From: "cryptix" <cryptix@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add libnabo and libpointmatcher
-Date: Thu, 22 Sep 2016 08:47:31 +0000
-Message-ID: <18837.c248845287@nixpkgs.nixlore.dev>
-In-Reply-To: <18837@nixpkgs.nixlore.dev>
-References: <18837@nixpkgs.nixlore.dev>
+Subject: systemd.services.<service>.serviceConfig should support multiple entries per option
+Date: Thu, 22 Sep 2016 08:50:33 +0000
+Message-ID: <18838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18837#issuecomment-248845287
-X-GitHub-Login: cryptix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18838
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is my first time writing nixpkgs. All feedback wellcome.
+## Issue description
 
-I wasn't sure what to base this PR on, I used 16.03 now, since that's what I'm running on my system now but I can rebase it too.
+There are several options like `ExecStart`, `DeviceAllow`, or `Environment`
+which can be specified multiple times in systemd units,
+where nix only allow one instances due type restrictions.
+This leads to ugly workarounds, when multiple entries would be needed (example: https://github.com/NixOS/nixpkgs/pull/17933, https://github.com/NixOS/nixpkgs/pull/18822).
 
-Also wanted to add `checkPhase` to libpointmatcher but doesn't use a make target but gtest script. Would that go into the pre- or the postHook?
+The only idea I had, was to support lists as arguments as well, 
+as single arguments. However this reminds a little bit of perl, where functions act different depending
+on the argument type passed, so this may lead to unpleasant surprises.
+
+Any ideas?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18838
