@@ -1,22 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow access to /dev/net/tun inside containers
-Date: Thu, 22 Sep 2016 06:09:09 +0000
-Message-ID: <18822.rc79979915@nixpkgs.nixlore.dev>
-In-Reply-To: <18822.rc79935347@nixpkgs.nixlore.dev>
-References: <18822@nixpkgs.nixlore.dev> <18822.rc79935347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use machinectl shell for nixos-container run/root-login instead of nsenter+su
+Date: Thu, 22 Sep 2016 06:24:14 +0000
+Message-ID: <18825.c248822388@nixpkgs.nixlore.dev>
+In-Reply-To: <18825@nixpkgs.nixlore.dev>
+References: <18825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18822#discussion_r79979915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18825#issuecomment-248822388
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-> @@ -518,6 +518,7 @@ in
->          KillSignal = "WINCH";
->  
->          DevicePolicy = "closed";
-> +        DeviceAllow = "/dev/net/tun rw";
-
-Maybe adding a list of allowed devices (with a default value?), would be helpful, so people can decide them self, what to allow.
+@groxxda what needs an absolute path in systemd-run? the executable?
