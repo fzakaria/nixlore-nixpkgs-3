@@ -1,23 +1,17 @@
 From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] C14 : init
-Date: Thu, 22 Sep 2016 19:36:10 +0000
-Message-ID: <18845.rc80119330@nixpkgs.nixlore.dev>
-In-Reply-To: <18845.patch.b96b5adbd3c3@nixpkgs.nixlore.dev>
-References: <18845@nixpkgs.nixlore.dev> <18845.patch.b96b5adbd3c3@nixpkgs.nixlore.dev>
+Date: Thu, 22 Sep 2016 19:36:40 +0000
+Message-ID: <18845.r1214036@nixpkgs.nixlore.dev>
+In-Reply-To: <18845@nixpkgs.nixlore.dev>
+References: <18845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18845#discussion_r80119330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18845#pullrequestreview-1214036
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/c14/default.nix b/pkgs/applications/networking/c14/default.nix
-> @@ -0,0 +1,18 @@
-> +{ stdenv, buildGoPackage, fetchgit, fetchhg, fetchbzr, fetchsvn }:
-> +
-> +buildGoPackage rec {
-> +  name = "c14-cli-${version}";
-> +  version = "20160909-${stdenv.lib.strings.substring 0 7 rev}";
+Changes requested.
 
-date should be hyphenated (yyyy-mm-dd)
+Please also consider adding a `meta` section
