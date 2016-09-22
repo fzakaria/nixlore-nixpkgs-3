@@ -1,29 +1,65 @@
-From: "s1lvester" <s1lvester@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enpass: init at 5.3.0
-Date: Thu, 22 Sep 2016 18:10:32 +0000
-Message-ID: <18844.c248982531@nixpkgs.nixlore.dev>
-In-Reply-To: <18844@nixpkgs.nixlore.dev>
-References: <18844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utillinux: 2.28.1 -> 2.28.2
+Date: Thu, 22 Sep 2016 18:32:21 +0000
+Message-ID: <18826.c248988667@nixpkgs.nixlore.dev>
+In-Reply-To: <18826@nixpkgs.nixlore.dev>
+References: <18826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18844#issuecomment-248982531
-X-GitHub-Login: s1lvester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18826#issuecomment-248988667
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this builds just fine on my laptop running 16.09 beta but I'm not able to run the damn thing.
-I think the problem is related to the libs and qtplugins which are bundled with the application.
+@edolstra I can do a new patch(old one broke). But one question before that: Do you want pure paths or impure ones?
 
-Does anyone have an idea how to fix this?
+Upstream:
 
-``` bash
-bin/enpass: /nix/store/55azyw1bcrzn8q5ganaav0cnqs2viwdn-openssl-1.0.2i/lib/libcrypto.so.1.0.0: no version information available (required by bin/enpass)
-libpng warning: iCCP: known incorrect sRGB profile
-libpng warning: iCCP: known incorrect sRGB profile
-QWidget::setTabOrder: 'first' and 'second' must be in the same window
-QWidget::setTabOrder: 'first' and 'second' must be in the same window
-QWizardPage::addField: Duplicate field 'register.password'
-Cannot mix incompatible Qt library (version 0x50600) with this library (version 0x50601)
-[1]    8103 abort      bin/enpass
 ```
+#define _PATH_LOGIN     "/bin/login"
+#endif
+#define _PATH_SHUTDOWN  "/sbin/shutdown"
+```
+
+https://github.com/karelzak/util-linux/blob/master/include/pathnames.h#L55-L57
+
++
+
+```
+    execv(arg[0], arg);
+```
+
+https://github.com/karelzak/util-linux/blob/master/sys-utils/rtcwake.c#L576
+
+Pure:
+
+```
+#define _PATH_LOGIN     "/run/current-system/sw/bin/login"
+#endif
+#define _PATH_SHUTDOWN  "/run/current-system/sw/bin/shutdown"
+```
+
+https://github.com/karelzak/util-linux/blob/master/include/pathnames.h#L55-L57
+
+Impure:
+
+```
+#define _PATH_LOGIN     "/run/current-system/sw/bin/login"
+#endif
+#define _PATH_SHUTDOWN  "shutdown"
+```
+
+https://github.com/karelzak/util-linux/blob/master/include/pathnames.h#L55-L57
+
++
+
+```
+    execvp(arg[0], arg);
+```
+
+https://github.com/karelzak/util-linux/blob/master/sys-utils/rtcwake.c#L576
+
+The difference is that execvp does a search for the binary in the path (https://linux.die.net/man/3/execv https://linux.die.net/man/3/execvp) but it might be a security issue if a user \ package takes-over the login\shutdown namespace...
+
+I'm not sure what motivated the impure patch but if you're already here, I might as well dump the decision on you instead of playing dumb and committing _execv_ -> _execvp_ pointlessly :D
