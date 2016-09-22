@@ -1,24 +1,16 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: idris: upgrade to v0.12.3
-Date: Thu, 22 Sep 2016 21:34:47 +0000
-Message-ID: <18854@nixpkgs.nixlore.dev>
+Subject: Put fonts into their own namespace
+Date: Thu, 22 Sep 2016 21:46:47 +0000
+Message-ID: <18855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18854
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18855
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-There's a new version of Idris out: https://hackage.haskell.org/package/idris
-## Technical details
-
-```
-code/nixpkgs > nixos-version
-17.03.git.cd343b7 (Gorilla)
-```
+In the discussion on #18775 we touched on the possibility of putting fonts into their own set - for example, the top-level package `inconsolata` instead becomes `fonts.inconsolata`. I think it would make it easier to search for fonts, and might be nice to clean up the top-level namespace a little (we have a lot of font packages, and there are plenty more out there that could be added - I wouldn't be surprised if some names conflict with software names).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/18854
+GitHub: https://github.com/NixOS/nixpkgs/issues/18855
