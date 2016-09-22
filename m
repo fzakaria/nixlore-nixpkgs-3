@@ -1,36 +1,33 @@
-From: "Mica Semrick" <mica@silentumbrella.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugin: 2016.0.0 -> 2016.2.0
-Date: Thu, 22 Sep 2016 01:30:00 +0000
-Message-ID: <18831.patch.4bb1a80cb4be@nixpkgs.nixlore.dev>
-In-Reply-To: <18831@nixpkgs.nixlore.dev>
-References: <18831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Updated gmic to the latest version
+Date: Thu, 22 Sep 2016 01:52:28 +0000
+Message-ID: <18832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18831/commits/4bb1a80cb4be9021ca0651feeab8fd24549973fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18832
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/hugin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/hugin/default.nix b/pkgs/applications/graphics/hugin/default.nix
-index f06f2f15d5c1..29e43a93c985 100644
---- a/pkgs/applications/graphics/hugin/default.nix
-+++ b/pkgs/applications/graphics/hugin/default.nix
-@@ -5,11 +5,11 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "hugin-2016.0.0";
-+  name = "hugin-2016.2.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/hugin/${name}.tar.bz2";
--    sha256 = "1rk5bgsvszv9bza46jxwr3i3qgiha2rza5v8lbwkqn4b4idv0c5h";
-+    sha256 = "058zd63vx29yrx2pphbbll7kzcxkai22q26lpw13rn4lvp41pasl";
-   };
- 
-   buildInputs = [
+Updating to the latest GMIC version.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18832
+base-commit: f62fef5fcba9bec360cbd61f1730c6f0fa04b83a
