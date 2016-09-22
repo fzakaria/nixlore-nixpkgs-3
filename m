@@ -1,54 +1,74 @@
-From: "lapp0" <lapp0@users.noreply.github.com>
+From: "aljones15" <aljones15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Losing audio on the host when VirtualBox is installed
-Date: Wed, 21 Sep 2016 22:33:10 +0000
-Message-ID: <15005.c248762248@nixpkgs.nixlore.dev>
-In-Reply-To: <15005@nixpkgs.nixlore.dev>
-References: <15005@nixpkgs.nixlore.dev>
+Subject: Re: python35Packages.tornado fails to build
+Date: Thu, 22 Sep 2016 06:11:26 +0000
+Message-ID: <14634.c248820744@nixpkgs.nixlore.dev>
+In-Reply-To: <14634@nixpkgs.nixlore.dev>
+References: <14634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15005#issuecomment-248762248
-X-GitHub-Login: lapp0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14634#issuecomment-248820744
+X-GitHub-Login: aljones15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar 
+getting the same error:
 
-```
-00:00.0 Host bridge [0600]: Intel Corporation Sky Lake Host Bridge/DRAM Registers [8086:1904] (rev 08)
-
-00:02.0 VGA compatible controller [0300]: Intel Corporation Sky Lake Integrated Graphics [8086:1916] (rev 07)
-00:08.0 System peripheral [0880]: Intel Corporation Sky Lake Gaussian Mixture Model [8086:1911]
-00:14.0 USB controller [0c03]: Intel Corporation Device [8086:9d2f] (rev 21)
-00:14.2 Signal processing controller [1180]: Intel Corporation Device [8086:9d31] (rev 21)
-00:16.0 Communication controller [0780]: Intel Corporation Device [8086:9d3a] (rev 21)
-00:16.3 Serial controller [0700]: Intel Corporation Device [8086:9d3d] (rev 21)
-00:17.0 SATA controller [0106]: Intel Corporation Device [8086:9d03] (rev 21)
-00:1c.0 PCI bridge [0604]: Intel Corporation Device [8086:9d10] (rev f1)
-00:1c.2 PCI bridge [0604]: Intel Corporation Device [8086:9d12] (rev f1)
-00:1f.0 ISA bridge [0601]: Intel Corporation Device [8086:9d48] (rev 21)
-00:1f.2 Memory controller [0580]: Intel Corporation Device [8086:9d21] (rev 21)
-00:1f.3 Audio device [0403]: Intel Corporation Device [8086:9d70] (rev 21)
-00:1f.4 SMBus [0c05]: Intel Corporation Device [8086:9d23] (rev 21)
-00:1f.6 Ethernet controller [0200]: Intel Corporation Ethernet Connection I219-LM [8086:156f] (rev 21)
-02:00.0 Unassigned class [ff00]: Realtek Semiconductor Co., Ltd. Device [10ec:522a] (rev 01)
-04:00.0 Network controller [0280]: Intel Corporation Wireless 8260 [8086:24f3] (rev 3a)
-```
-
-That doesn't do it since amixer doesn't work
-
-```
-amixer: Mixer attach default error: No such file or directory
-```
-
-```
-systemctl status alsa-store.service
-alsa-store.service - Store Sound Card State
-   Loaded: loaded (/nix/store/h4ykbh1jhlk6djfmhwrk8yrq16hdhzf7-unit-alsa-store.service/alsa-store.service; bad; vendor preset: enabled)
-   Active: active (exited) since Wed 2016-09-21 17:08:40 CDT; 28min ago
- Main PID: 727 (code=exited, status=0/SUCCESS)
-   CGroup: /system.slice/alsa-store.service
-
-Sep 21 17:08:40 iris systemd[1]: Starting Store Sound Card State...
-Sep 21 17:08:40 iris systemd[1]: Started Store Sound Card State.
-```
+running install tests
+running test
+running egg_info
+writing tornado.egg-info/PKG-INFO
+writing dependency_links to tornado.egg-info/dependency_links.txt
+writing top-level names to tornado.egg-info/top_level.txt
+reading manifest file 'tornado.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+no previously-included directories found matching 'docs/build'
+warning: no files found matching 'tornado/test/README'
+writing manifest file 'tornado.egg-info/SOURCES.txt'
+running build_ext
+building 'tornado.speedups' extension
+gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -fPIC -I/nix/store/qblj6pk8067czq8ya6bfllfvy0mndqjh-python3-3.5.2/include/python3.5m -c tornado/speedups.c -o build/temp.linux-x86_64-3.5/tornado/speedups.o
+tornado/speedups.c:44:1: warning: function declaration isn't a prototype [-Wstrict-prototypes]
+ PyInit_speedups() {
+ ^
+gcc -pthread -shared -L/nix/store/slbij3ypl8w60kdyynylmyc6pfc8k4vf-zlib-1.2.8/lib -L/nix/store/rm9fycfaprdr0zmkssmb5rg1g59w82lp-bzip2-1.0.6/lib -L/nix/store/6w0wrgc9yvzk0lncc6wxpdixdmqspp3f-xz-5.2.2/lib -L/nix/store/yb985gphba1kpnjgj9hxvrsfx617kwfb-gdbm-1.11/lib -L/nix/store/2q5hjn9dwng5bxg5z4jm9k459m2nwial-sqlite-3.9.2/lib -L/nix/store/jsz58b7kr9542xi56gfiismyaxj3brpd-db-5.3.28/lib -L/nix/store/nilqh70fcqcansqllvdmghnjl7c2zmiq-readline-6.3p08/lib -L/nix/store/ihkcrpmhw7v8gss4zhdfx5zbvxpan06i-ncurses-5.9/lib -L/nix/store/rd3vkplhbnzrq8fz4p0aqyx0clrdzbzr-openssl-1.0.2h/lib -L/nix/store/sm4rmrcxxppvsszvg8ays5nk3zd9l2n4-tcl-8.6.4/lib -L/nix/store/gxdbh3ax15hnmig0ihaqp3cmhi01dc31-tk-8.6.4/lib -L/nix/store/jcxqplkddl4lj6h9xwd9ydisga8pr7vh-libX11-1.6.3/lib -L/nix/store/5gl06szqj0zss5qhkvgjlz1lwli7m9c0-xproto-7.0.28/lib build/temp.linux-x86_64-3.5/tornado/speedups.o -L/nix/store/qblj6pk8067czq8ya6bfllfvy0mndqjh-python3-3.5.2/lib -lpython3.5m -o /tmp/nix-build-python3.5-tornado-4.2.1.drv-0/tornado-4.2.1/tornado/speedups.cpython-35m-x86_64-linux-gnu.so
+Traceback (most recent call last):
+  File "nix_run_setup.py", line 6, in <module>
+    exec(compile(getattr(tokenize, 'open', open)(**file**).read().replace('\r\n', '\n'), **file**, 'exec'))
+  File "setup.py", line 173, in <module>
+    **kwargs
+  File "/nix/store/qblj6pk8067czq8ya6bfllfvy0mndqjh-python3-3.5.2/lib/python3.5/distutils/core.py", line 148, in setup
+    dist.run_commands()
+  File "/nix/store/qblj6pk8067czq8ya6bfllfvy0mndqjh-python3-3.5.2/lib/python3.5/distutils/dist.py", line 955, in run_commands
+    self.run_command(cmd)
+  File "/nix/store/qblj6pk8067czq8ya6bfllfvy0mndqjh-python3-3.5.2/lib/python3.5/distutils/dist.py", line 974, in run_command
+    cmd_obj.run()
+  File "/nix/store/dhgvhcx4cm5ggvka67gfz8izfd3gd0i6-python3.5m-setuptools-19.4/lib/python3.5/site-packages/setuptools-19.4-py3.5.egg/setuptools/command/test.py", line 159, in run
+  File "/nix/store/dhgvhcx4cm5ggvka67gfz8izfd3gd0i6-python3.5m-setuptools-19.4/lib/python3.5/site-packages/setuptools-19.4-py3.5.egg/setuptools/command/test.py", line 140, in with_project_on_sys_path
+  File "/nix/store/dhgvhcx4cm5ggvka67gfz8izfd3gd0i6-python3.5m-setuptools-19.4/lib/python3.5/site-packages/setuptools-19.4-py3.5.egg/setuptools/command/test.py", line 180, in run_tests
+  File "/nix/store/qblj6pk8067czq8ya6bfllfvy0mndqjh-python3-3.5.2/lib/python3.5/unittest/main.py", line 93, in **init**
+    self.parseArgs(argv)
+  File "/nix/store/qblj6pk8067czq8ya6bfllfvy0mndqjh-python3-3.5.2/lib/python3.5/unittest/main.py", line 123, in parseArgs
+    self._do_discovery([])
+  File "/nix/store/qblj6pk8067czq8ya6bfllfvy0mndqjh-python3-3.5.2/lib/python3.5/unittest/main.py", line 228, in _do_discovery
+    self.test = loader.discover(self.start, self.pattern, self.top)
+  File "/nix/store/qblj6pk8067czq8ya6bfllfvy0mndqjh-python3-3.5.2/lib/python3.5/unittest/loader.py", line 341, in discover
+    tests = list(self._find_tests(start_dir, pattern))
+  File "/nix/store/qblj6pk8067czq8ya6bfllfvy0mndqjh-python3-3.5.2/lib/python3.5/unittest/loader.py", line 398, in _find_tests
+    full_path, pattern, namespace)
+  File "/nix/store/qblj6pk8067czq8ya6bfllfvy0mndqjh-python3-3.5.2/lib/python3.5/unittest/loader.py", line 475, in _find_test_path
+    tests = self.loadTestsFromModule(package, pattern=pattern)
+  File "/nix/store/dhgvhcx4cm5ggvka67gfz8izfd3gd0i6-python3.5m-setuptools-19.4/lib/python3.5/site-packages/setuptools-19.4-py3.5.egg/setuptools/command/test.py", line 38, in loadTestsFromModule
+  File "/nix/store/qblj6pk8067czq8ya6bfllfvy0mndqjh-python3-3.5.2/lib/python3.5/unittest/loader.py", line 190, in loadTestsFromName
+    return self.loadTestsFromModule(obj)
+  File "/nix/store/dhgvhcx4cm5ggvka67gfz8izfd3gd0i6-python3.5m-setuptools-19.4/lib/python3.5/site-packages/setuptools-19.4-py3.5.egg/setuptools/command/test.py", line 38, in loadTestsFromModule
+  File "/nix/store/qblj6pk8067czq8ya6bfllfvy0mndqjh-python3-3.5.2/lib/python3.5/unittest/loader.py", line 153, in loadTestsFromName
+    module = __import__(module_name)
+  File "/tmp/nix-build-python3.5-tornado-4.2.1.drv-0/tornado-4.2.1/tornado/platform/windows.py", line 7, in <module>
+    import ctypes.wintypes
+  File "/nix/store/qblj6pk8067czq8ya6bfllfvy0mndqjh-python3-3.5.2/lib/python3.5/ctypes/wintypes.py", line 20, in <module>
+    class VARIANT_BOOL(ctypes._SimpleCData):
+ValueError: _type_ 'v' not supported
+builder for ‘/nix/store/lw4dgw03s82khh0x6hv6pysxd7c838ma-python3.5-tornado-4.2.1.drv’ failed with exit code 1
+error: build of ‘/nix/store/lw4dgw03s82khh0x6hv6pysxd7c838ma-python3.5-tornado-4.2.1.drv’ failed
+/run/current-system/sw/bin/nix-shell: failed to build all dependencies
