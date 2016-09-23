@@ -1,17 +1,19 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "cmfwyp" <cmfwyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Illegal Instruction: 4 on macOS 10.12 Sierra
-Date: Wed, 21 Sep 2016 19:30:35 +0000
-Message-ID: <17372.c248717628@nixpkgs.nixlore.dev>
-In-Reply-To: <17372@nixpkgs.nixlore.dev>
-References: <17372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: set default for boot.tmpOnTmpfs to true
+Date: Fri, 23 Sep 2016 01:52:11 +0000
+Message-ID: <17494.c249080618@nixpkgs.nixlore.dev>
+In-Reply-To: <17494@nixpkgs.nixlore.dev>
+References: <17494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17372#issuecomment-248717628
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17494#issuecomment-249080618
+X-GitHub-Login: cmfwyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cresh thanks!
+The more common name seems to be "tmp on tmpfs" ([[1]](https://en.opensuse.org/openSUSE:Tmp_on_tmpfs) [[2]](https://insights.ubuntu.com/2016/01/20/data-driven-analysis-tmp-on-tmpfs/) [[3]](https://wiki.centos.org/TipsAndTricks/TmpOnTmpfs)  [[4]](https://fedoraproject.org/wiki/Features/tmp-on-tmpfs)), so I suggest keeping that.
 
-Not really, if you simply installed the packages into environment. But this might be a good opportunity to change the way you manage the set of installed packages: https://nixos.org/wiki/Howto_keep_multiple_packages_up_to_date_at_once
+Regarding large builds, I see multiple options. Adding a meta-attribute for build expressions that use large files is not an elegant solution. Build servers (Hydra or otherwise) that do builds with large files can set `boot.tmpOnTmpfs` to false. Ideally, there would also be a way with `nix-build` to perform the build in `/var/tmp` instead of `/tmp`, which could be used when developing for builds that use large files.
+
+Builds could also all be done in `/var/tmp`, but `/tmp` is the semantically correct location and using a tmpfs for builds makes sense given that Nix systematically removes the build folder once the build is done. Doing builds using a tmpfs should make them faster since it will download and write files to volatile memory instead of disk. Reads are already usually cached by the kernel when there is memory available.
