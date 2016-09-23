@@ -1,40 +1,36 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GitLab (and few others) use nix store to keep passwords
-Date: Fri, 23 Sep 2016 15:46:17 +0000
-Message-ID: <18881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb: 10.1.16 -> 10.1.17
+Date: Fri, 23 Sep 2016 15:47:17 +0000
+Message-ID: <18882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18881
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18882
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-As far as I understand, all of those settings
-https://github.com/NixOS/nixpkgs/blob/e330807e1fbd05828f5b905e9c356b803b04302e/nixos/modules/services/misc/gitlab.nix#L335 end up in nix store.
-### Steps to reproduce
-1. Enable gitlab service in /etc/nixos/configuration.nix (`services.gitlab.enable=true`)
-2. Fill missing values to keep gitlab happy
+Update / fix vulnerability / #18856 
 
-```
-    services.gitlab.databasePassword = "qqq";
-    services.gitlab.secrets.secret ="Xxx";
-    services.gitlab.secrets.otp ="Xxx";
-    services.gitlab.secrets.db ="Xxx";
-
-```
-1. cry
-
-Should we have clear way to handle that?
-Personally for own services I use paths to files with secrets (deployed usually with nixops, so it integrates nicely).
-
-Should choose some clear way to define secrets like that and update the docs?
-## Technical details
-- System: since 2014
-- Nix version: not relevant
-- Nixpkgs version: since 2014
+https://lwn.net/Vulnerabilities/700833/
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/18881
+# PORT ME TO 16.09
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18882
+base-commit: e330807e1fbd05828f5b905e9c356b803b04302e
