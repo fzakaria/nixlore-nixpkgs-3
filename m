@@ -1,17 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/59] Reworking test infrastructure
-Date: Fri, 23 Sep 2016 06:21:15 +0000
-Message-ID: <18142.c249112231@nixpkgs.nixlore.dev>
-In-Reply-To: <18142@nixpkgs.nixlore.dev>
-References: <18142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] security.hidepid: enable by default
+Date: Fri, 23 Sep 2016 13:19:57 +0000
+Message-ID: <18444.c249190583@nixpkgs.nixlore.dev>
+In-Reply-To: <18444@nixpkgs.nixlore.dev>
+References: <18444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18142#issuecomment-249112231
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18444#issuecomment-249190583
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update:
-- rebased on master to fix conflicts
-- moved mongodb test to the module
+since we won't reach consensus i'm closing this.
