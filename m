@@ -1,15 +1,26 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bug Fix Bonanza: Triage Vulnerabilities Since 16.03 (Vulnerability Roundup 1)
-Date: Fri, 23 Sep 2016 12:21:52 +0000
-Message-ID: <18856.c249177735@nixpkgs.nixlore.dev>
-In-Reply-To: <18856@nixpkgs.nixlore.dev>
-References: <18856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: qt5 development tools are not found
+Date: Fri, 23 Sep 2016 12:27:54 +0000
+Message-ID: <18871.rc80234452@nixpkgs.nixlore.dev>
+In-Reply-To: <18871.rc80229866@nixpkgs.nixlore.dev>
+References: <18871@nixpkgs.nixlore.dev> <18871.rc80229866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18856#issuecomment-249177735
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18871#discussion_r80234452
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~nginx and nginxMainline are both on versions no longer vulnerable to the CVEs~~ (Ticked by @grahamc, thank you! Will merge PR shortly)
+> diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
+> @@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+>      expat
+>      file xdg_utils boost libebml zlib
+>      libmatroska libogg libvorbis flac
+> -    (optional withGUI qt5.qtbase)
+> +    (optional withGUI qt5.qtbase.dev)
+>    ];
+
+@rnhmjoj It means that `optional withGUI qt5.qtbase` (when `withGUI` is true) is a list with one element. This one element is itself a list with many elements. When it appears explicitly inside `buildInputs` it confuses `mkDerivation` and because of that only the head of the inner list is taken into account. Right?
+
+Otherwise how to explain that it works with `qt5.qtbase.dev` but not with `qt5.qtbase`?
