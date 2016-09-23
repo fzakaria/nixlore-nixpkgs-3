@@ -1,38 +1,33 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "Anthony Cowley" <acowley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mlton: fix build with clang (darwin)
-Date: Fri, 23 Sep 2016 03:05:23 +0000
-Message-ID: <18864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mlton: fix build with clang (darwin)
+Date: Fri, 23 Sep 2016 03:05:24 +0000
+Message-ID: <18864.patch.7181d20a4f0e@nixpkgs.nixlore.dev>
+In-Reply-To: <18864@nixpkgs.nixlore.dev>
+References: <18864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18864/commits/7181d20a4f0e2f2d16d349a4ae151e7814e30d63
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix the mlton compiler on darwin.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [x] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
 A minor tweak is necessary to avoid raising an error when building with
 clang. This gets mlton building on darwin.
-
-The patch is a `sed` on a few lines in a source file, but that source file is unpacked during the build process.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/18864
-base-commit: cdec20ac58325af1f606a59413d5a31fc839c8d4
+ pkgs/development/compilers/mlton/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/compilers/mlton/default.nix b/pkgs/development/compilers/mlton/default.nix
+index 2a72387028d2..9c5ce109b86b 100644
+--- a/pkgs/development/compilers/mlton/default.nix
++++ b/pkgs/development/compilers/mlton/default.nix
+@@ -61,6 +61,8 @@ stdenv.mkDerivation rec {
+     done
+ 
+     substituteInPlace $(pwd)/../${usr_prefix}/bin/mlton --replace '/${usr_prefix}/lib/mlton' $(pwd)/../${usr_prefix}/lib/mlton
++  '' + stdenv.lib.optionalString stdenv.cc.isClang ''
++    sed -i "s_	patch -s -p0 <gdtoa.hide-public-fns.patch_	patch -s -p0 <gdtoa.hide-public-fns.patch\n\tsed -i 's|printf(emptyfmt|printf(\"\"|g' ./gdtoa/arithchk.c_" ./runtime/Makefile
+   '';
+ 
+   preBuild = ''
