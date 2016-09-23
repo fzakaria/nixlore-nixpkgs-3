@@ -1,36 +1,36 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mariadb: 10.1.16 -> 10.1.17
-Date: Fri, 23 Sep 2016 15:47:17 +0000
-Message-ID: <18882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb: 10.1.16 -> 10.1.17
+Date: Fri, 23 Sep 2016 15:47:18 +0000
+Message-ID: <18882.patch.e525217269a5@nixpkgs.nixlore.dev>
+In-Reply-To: <18882@nixpkgs.nixlore.dev>
+References: <18882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18882/commits/e525217269a56c592e6f4b4cb2bf0fc54b3d2fcd
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update / fix vulnerability / #18856 
-
-https://lwn.net/Vulnerabilities/700833/
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-# PORT ME TO 16.09
+ pkgs/servers/sql/mariadb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18882
-base-commit: e330807e1fbd05828f5b905e9c356b803b04302e
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index a56df1a9c28c..ebaecd2bb875 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -15,11 +15,11 @@ mariadb = everything // {
+ };
+ 
+ common = rec { # attributes common to both builds
+-  version = "10.1.16";
++  version = "10.1.17";
+ 
+   src = fetchurl {
+     url    = "https://downloads.mariadb.org/interstitial/mariadb-${version}/source/mariadb-${version}.tar.gz";
+-    sha256 = "14s3wq1c25n62n75hkixl8n7cni4m73w055nsx4czm655k33bjv7";
++    sha256 = "1ddalhxxcn95qp5b50z213niylcd0s6bqphid0c7c624wg2mm92c";
+   };
+ 
+   prePatch = ''
