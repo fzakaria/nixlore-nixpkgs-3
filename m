@@ -1,72 +1,76 @@
-From: "Joe Hermaszewski" <git@monoid.al>
+From: "lummax" <luogpg@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] vulkan-loader: init at 1.0.21.0
-Date: Fri, 23 Sep 2016 02:50:58 +0000
-Message-ID: <18863.patch.fb42bd2424f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] spirv-tools: init at 20160718
+Date: Fri, 23 Sep 2016 02:50:59 +0000
+Message-ID: <18863.patch.5534a8a2bb1d@nixpkgs.nixlore.dev>
 In-Reply-To: <18863@nixpkgs.nixlore.dev>
 References: <18863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18863/commits/fb42bd2424f1bcc48d536ef9252a5709e53ec233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18863/commits/5534a8a2bb1dee58333c0e98464cc624bb24edb6
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/vulkan-loader/default.nix       | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/libraries/vulkan-loader/default.nix
+ .../development/tools/spirv-tools/default.nix | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/tools/spirv-tools/default.nix
 
-diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
+diff --git a/pkgs/development/tools/spirv-tools/default.nix b/pkgs/development/tools/spirv-tools/default.nix
 new file mode 100644
-index 000000000000..a5c8fb8766ee
+index 000000000000..99cda697d330
 --- /dev/null
-+++ b/pkgs/development/libraries/vulkan-loader/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchgit, fetchFromGitHub, cmake, git, python3, libxcb
-+, python3Packages, glslang, pkgconfig, x11 }:
++++ b/pkgs/development/tools/spirv-tools/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchFromGitHub, cmake, python }:
 +
-+assert stdenv.system == "x86_64-linux";
++let
++
++spirv_sources = {
++  # `vulkan-loader` requires a specific version of `spirv-tools` as specified
++  # in `<vulkan-loader-repo>/spirv-tools_revision`.
++  tools = fetchFromGitHub {
++    owner = "KhronosGroup";
++    repo = "SPIRV-Tools";
++    rev = "1a9385bbd0e6eae188c14302cf37c415ecc8b698";
++    sha256 = "12a2wyxhsnms966s12x9bkz2kh478qf9ygglzkxkd83j5fvmvzwm";
++  };
++  headers = fetchFromGitHub {
++    owner = "KhronosGroup";
++    repo = "SPIRV-Headers";
++    rev = "3814effb879ab5a98a7b9288a4b4c7849d2bc8ac";
++    sha256 = "1wfszfsx318i0gavwk0w1klg4wiav8g4q4qpraqgm69arasfb9gh";
++  };
++};
++
++in
 +
 +stdenv.mkDerivation rec {
-+  name = "vulkan-loader-${version}";
-+  version = "1.0.21.0";
++  name = "spirv-tools-${version}";
++  version = "2016-07-18";
 +
-+  src = fetchFromGitHub {
-+    owner = "KhronosGroup";
-+    repo = "Vulkan-LoaderAndValidationLayers";
-+    rev = "97e3b677d9681aa8d420c314edae96c4bf72246d";
-+    sha256 = "1y42rlffmr80rd4m0xfv2mfwd9qvd680i18vr0xs109narb6fm4f";
-+  };
++  src = spirv_sources.tools;
++  patchPhase = ''ln -sv ${spirv_sources.headers} external/spirv-headers'';
 +
-+  buildInputs = [ cmake git python3 libxcb python3Packages.lxml glslang
-+                  pkgconfig x11
-+                ];
-+
-+  installPhase = ''
-+    mkdir -p $out/lib
-+    mkdir -p $out/bin
-+    cp loader/libvulkan.so* $out/lib
-+    cp demos/vulkaninfo $out/bin
-+  '';
++  buildInputs = [ cmake python ];
 +
 +  meta = with stdenv.lib; {
-+    description = "LunarG Vulkan loader";
-+    homepage    = http://www.lunarg.com;
-+    platforms   = platforms.linux;
++    inherit (src.meta) homepage;
++    description = "The SPIR-V Tools project provides an API and commands for processing SPIR-V modules.";
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ad843702c002..5a2cd771cc8b 100644
+index 5a2cd771cc8b..db58bb723ce5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9792,6 +9792,8 @@ in
+@@ -6790,6 +6790,8 @@ in
  
-   vsqlite = callPackage ../development/libraries/vsqlite { };
+   spin = callPackage ../development/tools/analysis/spin { };
  
-+  vulkan-loader = callPackage ../development/libraries/vulkan-loader { };
++  spirv-tools = callPackage ../development/tools/spirv-tools { };
 +
-   vtk = callPackage ../development/libraries/vtk { };
- 
-   vtkWithQt4 = vtk.override { qtLib = qt4; };
+   splint = callPackage ../development/tools/analysis/splint {
+     flex = flex_2_5_35;
+   };
