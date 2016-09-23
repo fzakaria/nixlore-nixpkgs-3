@@ -1,37 +1,15 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkvtoolnix: do not inline the result of optional in buildInputs because it returns a list and should be concatenated instead
-Date: Fri, 23 Sep 2016 10:27:25 +0000
-Message-ID: <18871.patch.d18a8f9cf2fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: qt5 development tools are not found
+Date: Fri, 23 Sep 2016 10:27:26 +0000
+Message-ID: <18871.c249156915@nixpkgs.nixlore.dev>
 In-Reply-To: <18871@nixpkgs.nixlore.dev>
 References: <18871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18871/commits/d18a8f9cf2fbba809a8c360fbe03aa59836b51c9
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18871#issuecomment-249156915
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mkvtoolnix/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
-index 22072ca742c1..0d02377b7140 100644
---- a/pkgs/applications/video/mkvtoolnix/default.nix
-+++ b/pkgs/applications/video/mkvtoolnix/default.nix
-@@ -22,11 +22,9 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkgconfig autoconf automake gettext ruby ];
- 
-   buildInputs = [
--    expat
--    file xdg_utils boost libebml zlib
--    libmatroska libogg libvorbis flac
--    (optional withGUI qt5.qtbase)
--  ];
-+    expat file xdg_utils boost libebml zlib libmatroska libogg
-+    libvorbis flac
-+  ] ++ optional withGUI qt5.qtbase;
- 
-   preConfigure = "./autogen.sh; patchShebangs .";
-   buildPhase   = "./drake -j $NIX_BUILD_CORES";
+@romildo, thanks for your PR! By analyzing the annotation information on this pull request, we identified @rnhmjoj, @dguibert and @codyopel to be potential reviewers
