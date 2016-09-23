@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell Z3 package can't find libz3.dylib at run-time on Darwin
-Date: Thu, 22 Sep 2016 08:27:49 +0000
-Message-ID: <16357.reopened.1474532869@nixpkgs.nixlore.dev>
-In-Reply-To: <16357@nixpkgs.nixlore.dev>
-References: <16357@nixpkgs.nixlore.dev>
+Subject: Re: OCaml findlib doesn't install topfind
+Date: Fri, 23 Sep 2016 20:36:02 +0000
+Message-ID: <16085.c249296001@nixpkgs.nixlore.dev>
+In-Reply-To: <16085@nixpkgs.nixlore.dev>
+References: <16085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16357
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16085#issuecomment-249296001
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@angrygoats, if everything is OK, can you close the issue ? (I don't have the rights to do it myself)
