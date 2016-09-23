@@ -1,30 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: qt5 development tools are not found
-Date: Fri, 23 Sep 2016 11:52:03 +0000
-Message-ID: <18871.rc80229866@nixpkgs.nixlore.dev>
-In-Reply-To: <18871.patch.d18a8f9cf2fb@nixpkgs.nixlore.dev>
-References: <18871@nixpkgs.nixlore.dev> <18871.patch.d18a8f9cf2fb@nixpkgs.nixlore.dev>
+Subject: Re: OCaml Compiler Versions
+Date: Fri, 23 Sep 2016 11:56:52 +0000
+Message-ID: <18819.c249173004@nixpkgs.nixlore.dev>
+In-Reply-To: <18819@nixpkgs.nixlore.dev>
+References: <18819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18871#discussion_r80229866
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18819#issuecomment-249173004
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
-> @@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
->      expat
->      file xdg_utils boost libebml zlib
->      libmatroska libogg libvorbis flac
-> -    (optional withGUI qt5.qtbase)
-> +    (optional withGUI qt5.qtbase.dev)
->    ];
+I think we could directly switch to 4.03, as the vast majority of packages working with 4.02 have also a working version for 4.03 (the [opam weather service](http://ows.irill.org/latest/today/weather.html) gives a neat overview of the state of packages against various compiler versions), and 4.04 is already about to land soon.
 
-Actually you should just move it outside the list, like:
-
-```
-] ++ optional withGUI qt5.qtbase;
-```
-
-...because now you have a one-element list containing qt5.qtbase in buildInputs, which confuses mkDerivation.
+Also :+1: for keeping one (but no more) old version if needed for some packages -- but this may not be needed, as --- except for ppx --- the compiler keeps a rather good retro-compatibility.
