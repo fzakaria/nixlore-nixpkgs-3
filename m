@@ -1,35 +1,33 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk+3: 3.20.9 -> 3.22.0 [-> staging]
-Date: Fri, 23 Sep 2016 20:03:24 +0000
-Message-ID: <18848.c249289025@nixpkgs.nixlore.dev>
-In-Reply-To: <18848@nixpkgs.nixlore.dev>
-References: <18848@nixpkgs.nixlore.dev>
+Subject: Re: Having a swap file delays boot by 20 seconds
+Date: Fri, 23 Sep 2016 20:03:26 +0000
+Message-ID: <18891.c249289032@nixpkgs.nixlore.dev>
+In-Reply-To: <18891@nixpkgs.nixlore.dev>
+References: <18891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18848#issuecomment-249289025
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18891#issuecomment-249289032
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've merged glib 2.50 already into staging if I'm not wrong.
+This patch does fix it for me:
 
-On Fri, Sep 23, 2016 at 8:16 PM, Alexander Ried notifications@github.com
-wrote:
+``` patch
+diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+index 513c121..ca3c757 100644
+--- a/nixos/modules/system/boot/stage-1.nix
++++ b/nixos/modules/system/boot/stage-1.nix
+@@ -200,7 +200,9 @@ let
+     resumeDevices = map (sd: if sd ? device then sd.device else "/dev/disk/by-label/${sd.label}")
+                     (filter (sd: (sd ? label || hasPrefix "/dev/" sd.device) && !sd.randomEncryption 
+                     # Don't include zram devices
+-                    && !(hasPrefix "/dev/zram" sd.device)) config.swapDevices);
++                    && !(hasPrefix "/dev/zram" sd.device)
++                    # Don't include swap _files_
++                    && !(sd ? size)) config.swapDevices);
 
-> @lethalman https://github.com/lethalman it depends on #18849
-> https://github.com/NixOS/nixpkgs/pull/18849 :
-> 
-> Requested 'glib-2.0 >= 2.49.4' but version of GLib is 2.48.2
-> 
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/18848#issuecomment-249279295, or mute
-> the thread
-> https://github.com/notifications/unsubscribe-auth/AAdWmOdB5Mt4yMwdV3qluePFfMsgC1a6ks5qtCWXgaJpZM4KEUU3
-> .
-
-## 
-
-NixOS Linux http://nixos.org
+     fsInfo =
+       let f = fs: [ fs.mountPoint (if fs.device != null then fs.device else "/dev/disk/by-label/${fs.label}") fs.fsType (builtins.concatStringsSep "," fs.options) ];
+```
