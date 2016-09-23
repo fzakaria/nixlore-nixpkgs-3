@@ -1,15 +1,25 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bug Fix Bonanza: Triage Vulnerabilities Since 16.03 (Vulnerability Roundup 1)
-Date: Fri, 23 Sep 2016 13:05:15 +0000
-Message-ID: <18856.reopened.1474635915@nixpkgs.nixlore.dev>
-In-Reply-To: <18856@nixpkgs.nixlore.dev>
-References: <18856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enpass: init at 5.3.0
+Date: Fri, 23 Sep 2016 13:07:55 +0000
+Message-ID: <18868.rc80240299@nixpkgs.nixlore.dev>
+In-Reply-To: <18868.rc80235128@nixpkgs.nixlore.dev>
+References: <18868@nixpkgs.nixlore.dev> <18868.rc80235128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18856
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18868#discussion_r80240299
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/tools/security/enpass/default.nix b/pkgs/tools/security/enpass/default.nix
+> @@ -0,0 +1,80 @@
+> +{stdenv, fetchurl, dpkg, patchelf, openssl, xorg
+> +, glib, mesa, libpulseaudio, zlib, dbus, fontconfig, freetype
+> +, gtk2, pango, atk, cairo, gdk_pixbuf, jasper, xkeyboardconfig
+> +, makeWrapper , makeDesktopItem, ...}:
+> +let
+> +  data = import ./data.nix;
+> +  uselibs = with xorg; [
+
+ok sorry i somehow missed that
