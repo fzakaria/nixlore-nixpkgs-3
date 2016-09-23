@@ -1,33 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "maurer" <maurer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Having a swap file delays boot by 20 seconds
-Date: Fri, 23 Sep 2016 20:03:26 +0000
-Message-ID: <18891.c249289032@nixpkgs.nixlore.dev>
-In-Reply-To: <18891@nixpkgs.nixlore.dev>
-References: <18891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml_4_02 : Fix src
+Date: Fri, 23 Sep 2016 20:10:03 +0000
+Message-ID: <18893.c249290389@nixpkgs.nixlore.dev>
+In-Reply-To: <18893@nixpkgs.nixlore.dev>
+References: <18893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18891#issuecomment-249289032
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18893#issuecomment-249290389
+X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch does fix it for me:
-
-``` patch
-diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-index 513c121..ca3c757 100644
---- a/nixos/modules/system/boot/stage-1.nix
-+++ b/nixos/modules/system/boot/stage-1.nix
-@@ -200,7 +200,9 @@ let
-     resumeDevices = map (sd: if sd ? device then sd.device else "/dev/disk/by-label/${sd.label}")
-                     (filter (sd: (sd ? label || hasPrefix "/dev/" sd.device) && !sd.randomEncryption 
-                     # Don't include zram devices
--                    && !(hasPrefix "/dev/zram" sd.device)) config.swapDevices);
-+                    && !(hasPrefix "/dev/zram" sd.device)
-+                    # Don't include swap _files_
-+                    && !(sd ? size)) config.swapDevices);
-
-     fsInfo =
-       let f = fs: [ fs.mountPoint (if fs.device != null then fs.device else "/dev/disk/by-label/${fs.label}") fs.fsType (builtins.concatStringsSep "," fs.options) ];
-```
+I've tested this commit and it fixes build issues I was having after the previous commit landed.
