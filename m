@@ -1,25 +1,17 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "cryptix" <cryptix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enpass: init at 5.3.0
-Date: Fri, 23 Sep 2016 13:07:55 +0000
-Message-ID: <18868.rc80240299@nixpkgs.nixlore.dev>
-In-Reply-To: <18868.rc80235128@nixpkgs.nixlore.dev>
-References: <18868@nixpkgs.nixlore.dev> <18868.rc80235128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add libnabo and libpointmatcher
+Date: Fri, 23 Sep 2016 13:14:39 +0000
+Message-ID: <18837.c249189284@nixpkgs.nixlore.dev>
+In-Reply-To: <18837@nixpkgs.nixlore.dev>
+References: <18837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18868#discussion_r80240299
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18837#issuecomment-249189284
+X-GitHub-Login: cryptix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/enpass/default.nix b/pkgs/tools/security/enpass/default.nix
-> @@ -0,0 +1,80 @@
-> +{stdenv, fetchurl, dpkg, patchelf, openssl, xorg
-> +, glib, mesa, libpulseaudio, zlib, dbus, fontconfig, freetype
-> +, gtk2, pango, atk, cairo, gdk_pixbuf, jasper, xkeyboardconfig
-> +, makeWrapper , makeDesktopItem, ...}:
-> +let
-> +  data = import ./data.nix;
-> +  uselibs = with xorg; [
+rebased on master and force pushed. Can I somehow trigger travis to run this again?
 
-ok sorry i somehow missed that
+I also would add myself as a maintainer but I couldn't find where to write my infos down.
