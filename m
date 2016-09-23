@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.uniemoji: init at 2016-09-20
-Date: Fri, 23 Sep 2016 10:05:31 +0000
-Message-ID: <18815.c249152938@nixpkgs.nixlore.dev>
-In-Reply-To: <18815@nixpkgs.nixlore.dev>
-References: <18815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Updated gmic to the latest version
+Date: Fri, 23 Sep 2016 10:20:55 +0000
+Message-ID: <18832.c249155790@nixpkgs.nixlore.dev>
+In-Reply-To: <18832@nixpkgs.nixlore.dev>
+References: <18832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18815#issuecomment-249152938
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18832#issuecomment-249155790
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any objections to getting this merged? (Disclaimer: I'm interested in the package ~_^)
+Merged in e6633ad5049052111ed0be60304c3af07f9cc89e.
+
+I’ve tested it on darwin and changed the `meta.platforms` attribute accordingly.
