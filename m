@@ -1,12 +1,12 @@
 From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hplip: Allow building with plugins on arm
-Date: Fri, 23 Sep 2016 19:36:28 +0000
-Message-ID: <17850.c249283466@nixpkgs.nixlore.dev>
+Date: Fri, 23 Sep 2016 19:36:48 +0000
+Message-ID: <17850.c249283525@nixpkgs.nixlore.dev>
 In-Reply-To: <17850@nixpkgs.nixlore.dev>
 References: <17850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17850#issuecomment-249283466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17850#issuecomment-249283525
 X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
