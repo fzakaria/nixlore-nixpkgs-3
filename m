@@ -1,27 +1,41 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redprl: init at 2016-09-22
-Date: Fri, 23 Sep 2016 19:20:25 +0000
-Message-ID: <18866.rc80310052@nixpkgs.nixlore.dev>
-In-Reply-To: <18866.rc80298595@nixpkgs.nixlore.dev>
-References: <18866@nixpkgs.nixlore.dev> <18866.rc80298595@nixpkgs.nixlore.dev>
+Subject: Having a swap file delays boot by 20 seconds
+Date: Fri, 23 Sep 2016 19:55:38 +0000
+Message-ID: <18891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18866#discussion_r80310052
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18891
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/redprl/default.nix b/pkgs/applications/science/logic/redprl/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    source $stdenv/setup
-> +    mkdir -p $out/bin
-> +    cp -r $src/* .
-> +    chmod -R +w src
-> +    ./script/mlton.sh
-> +    mv ./bin/redprl $out/bin
-> +  '';
-> +  meta = {
+## Issue description
 
-Okay, so I should add myself to the maintainers list as a separate PR, then come back to this one and add my name here?
+If a configured swapDevice is a file (instead of a partition), NixOS stage-1 waits for the device for up to 20 seconds, then times out and continues the boot:
+
+```
+$ journalctl -b
+[...]
+Sep 23 21:28:32 whitetip stage-1-init: waiting for device /var/swapfile to appear.......................
+```
+
+(Each '.' after the first three represents one second. In total it waits 20 seconds.)
+
+I think the problem is related to resumeDevices, which, unless configured by the user, defaults to using swapDevice as resume device. And, AFAICT, dealing with resume devices is done before the root filesystem is mounted. So it is obvious that a swapfile in the rootfs isn't found.
+### Steps to reproduce
+
+```
+  swapDevices = [
+    { device = "/var/swapfile";
+      size = 8192; # MiB
+    }
+  ];
+```
+
+Reboot and see `stage-1-init: waiting for device /var/swapfile to appear...` for 20 seconds.
+## Technical details
+- System: NixOS 16.09
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18891
