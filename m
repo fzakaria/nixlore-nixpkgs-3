@@ -1,15 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Run riak with its `dataDir` as `HOME` so Erlang cookie can be written
-Date: Fri, 23 Sep 2016 00:51:26 +0000
-Message-ID: <18853.merged.1474591886@nixpkgs.nixlore.dev>
-In-Reply-To: <18853@nixpkgs.nixlore.dev>
-References: <18853@nixpkgs.nixlore.dev>
+Subject: Re: Bug Fix Bonanza: Triage Vulnerabilities Since 16.03 (Vulnerability Roundup 1)
+Date: Fri, 23 Sep 2016 01:13:59 +0000
+Message-ID: <18856.c249074963@nixpkgs.nixlore.dev>
+In-Reply-To: <18856@nixpkgs.nixlore.dev>
+References: <18856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18853
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18856#issuecomment-249074963
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fe8eca17b710a883aab8bfa4143d250f432196f.
+We're not vulnerable on the squid entries, but it could use an upgrade: http://www.squid-cache.org/Versions/v3/3.5/
