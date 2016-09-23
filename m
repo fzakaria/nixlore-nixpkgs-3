@@ -1,37 +1,30 @@
-From: "winksaville" <winksaville@users.noreply.github.com>
+From: "Wink Saville" <wink@saville.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update broken link in CONTRIBUTING.md
-Date: Fri, 23 Sep 2016 23:48:17 +0000
-Message-ID: <18902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update broken link in CONTRIBUTING.md
+Date: Fri, 23 Sep 2016 23:48:18 +0000
+Message-ID: <18902.patch.0f386457e332@nixpkgs.nixlore.dev>
+In-Reply-To: <18902@nixpkgs.nixlore.dev>
+References: <18902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18902/commits/0f386457e3325d7766d6e8998d16860b0671f13c
 X-GitHub-Login: winksaville
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix #18901 
-###### Things done
-
-Changed the file and clicked on the link, it no longer is broken.
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
 The current link returns a 404 error
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/18902
-base-commit: 468b2d9c00dd05a4f16135cc8da1d67882b91f7f
+ .github/CONTRIBUTING.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.github/CONTRIBUTING.md b/.github/CONTRIBUTING.md
+index fb8c6b53cb5d..9be21f2c2923 100644
+--- a/.github/CONTRIBUTING.md
++++ b/.github/CONTRIBUTING.md
+@@ -28,5 +28,5 @@ under the terms of [COPYING](../COPYING), which is an MIT-like license.
+   * Not start with the package name
+   * Not have a dot at the end
+ 
+-See the nixpkgs manual for more details on how to [Submit changes to nixpkgs](http://hydra.nixos.org/job/nixpkgs/trunk/manual/latest/download-by-type/doc/manual#chap-submitting-changes).
++See the nixpkgs manual for more details on how to [Submit changes to nixpkgs](https://nixos.org/nixpkgs/manual/#chap-submitting-changes).
+ 
