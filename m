@@ -1,23 +1,33 @@
-From: "cmfwyp" <cmfwyp@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 2.66.0 -> 2.68.0
-Date: Fri, 23 Sep 2016 03:30:19 +0000
-Message-ID: <18862.rc80176791@nixpkgs.nixlore.dev>
-In-Reply-To: <18862.rc80174781@nixpkgs.nixlore.dev>
-References: <18862@nixpkgs.nixlore.dev> <18862.rc80174781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redprl: init at 2016-09-22
+Date: Fri, 23 Sep 2016 04:38:20 +0000
+Message-ID: <18866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18862#discussion_r80176791
-X-GitHub-Login: cmfwyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18866
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-> @@ -129,14 +129,14 @@ stdenv.mkDerivation rec {
->      ];
->      categories = "Office";
->      extraEntries = ''
-> -      Actions=ebook-edit ebook-viewer
-> +      Actions=Edit;Viewer;
+###### Motivation for this change
 
-Kind of: https://specifications.freedesktop.org/desktop-entry-spec/desktop-entry-spec-latest.html#example.
+Include the RedPRL proof assistant in nixpkgs.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18866
+base-commit: 89a5f7de8364c61107a4f51fa12604554f0e83f9
