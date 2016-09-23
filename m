@@ -1,15 +1,20 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "nhooyr" <nhooyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlton: fix build with clang (darwin)
-Date: Fri, 23 Sep 2016 03:05:25 +0000
-Message-ID: <18864.c249090802@nixpkgs.nixlore.dev>
-In-Reply-To: <18864@nixpkgs.nixlore.dev>
-References: <18864@nixpkgs.nixlore.dev>
+Subject: example value for fileSystems is incorrect
+Date: Fri, 23 Sep 2016 03:12:43 +0000
+Message-ID: <18865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18864#issuecomment-249090802
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18865
+X-GitHub-Login: nhooyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@acowley, thanks for your PR! By analyzing the annotation information on this pull request, we identified @peti, @maggesi and @vcunat to be potential reviewers
+Search for "fileSystems" in https://nixos.org/nixos/options.html
+
+The example value is `{ / = { device = "/dev/hda1"; }; /bigdisk = { label = "bigdisk"; }; /data = { device = "/dev/hda2"; fsType = "ext3"; options = [ "data=journal" ]; }; }`
+
+However a path cannot be used as an attribute name which means the above is a syntax error.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18865
