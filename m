@@ -1,25 +1,15 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enpass: init at 5.3.0
-Date: Fri, 23 Sep 2016 12:32:49 +0000
-Message-ID: <18868.rc80235128@nixpkgs.nixlore.dev>
-In-Reply-To: <18868.patch.98895f5b6765@nixpkgs.nixlore.dev>
-References: <18868@nixpkgs.nixlore.dev> <18868.patch.98895f5b6765@nixpkgs.nixlore.dev>
+Subject: Re: Bug Fix Bonanza: Triage Vulnerabilities Since 16.03 (Vulnerability Roundup 1)
+Date: Fri, 23 Sep 2016 12:32:51 +0000
+Message-ID: <18856.c249179789@nixpkgs.nixlore.dev>
+In-Reply-To: <18856@nixpkgs.nixlore.dev>
+References: <18856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18868#discussion_r80235128
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18856#issuecomment-249179789
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/enpass/default.nix b/pkgs/tools/security/enpass/default.nix
-> @@ -0,0 +1,80 @@
-> +{stdenv, fetchurl, dpkg, patchelf, openssl, xorg
-> +, glib, mesa, libpulseaudio, zlib, dbus, fontconfig, freetype
-> +, gtk2, pango, atk, cairo, gdk_pixbuf, jasper, xkeyboardconfig
-> +, makeWrapper , makeDesktopItem, ...}:
-> +let
-> +  data = import ./data.nix;
-> +  uselibs = with xorg; [
-
-why did you split these and didn't inline them in `libPath`?
+The Oracle JDK 7 is interesting because I believe those updates are only available to paid customers at this points since JDK 7 is EOL.
