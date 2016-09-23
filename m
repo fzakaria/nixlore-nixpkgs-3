@@ -1,33 +1,39 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sudo: 1.8.17p1 -> 1.8.18
-Date: Fri, 23 Sep 2016 00:04:40 +0000
-Message-ID: <18858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sudo: 1.8.17p1 -> 1.8.18
+Date: Fri, 23 Sep 2016 00:04:41 +0000
+Message-ID: <18858.patch.8e0d456daa66@nixpkgs.nixlore.dev>
+In-Reply-To: <18858@nixpkgs.nixlore.dev>
+References: <18858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18858/commits/8e0d456daa66a248c030c5782be8573f3ead3511
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/sudo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-successfully built `nixos/tests/misc.nix` 
-cc @edolstra
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18858
-base-commit: f62fef5fcba9bec360cbd61f1730c6f0fa04b83a
+diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
+index e2c69377df5a..b31d60247d8d 100644
+--- a/pkgs/tools/security/sudo/default.nix
++++ b/pkgs/tools/security/sudo/default.nix
+@@ -4,14 +4,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "sudo-1.8.17p1";
++  name = "sudo-1.8.18";
+ 
+   src = fetchurl {
+     urls =
+       [ "ftp://ftp.sudo.ws/pub/sudo/${name}.tar.gz"
+         "ftp://ftp.sudo.ws/pub/sudo/OLD/${name}.tar.gz"
+       ];
+-    sha256 = "c690d707fb561b3ecdf6a6de5563bc0b769388eff201c851edbace408bb155cc";
++    sha256 = "04xywg2f9x2kfw81abdf8gsraldaz5v0w0x2zi8aqlgsjygfj6c5";
+   };
+ 
+   configureFlags = [
