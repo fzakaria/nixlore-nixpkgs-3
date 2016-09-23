@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxMainline: 1.11.3 -> 1.11.4
-Date: Fri, 23 Sep 2016 12:37:27 +0000
-Message-ID: <18874.merged.1474634247@nixpkgs.nixlore.dev>
-In-Reply-To: <18874@nixpkgs.nixlore.dev>
-References: <18874@nixpkgs.nixlore.dev>
+Subject: Re: Bug Fix Bonanza: Triage Vulnerabilities Since 16.03 (Vulnerability Roundup 1)
+Date: Fri, 23 Sep 2016 12:39:17 +0000
+Message-ID: <18856.c249181066@nixpkgs.nixlore.dev>
+In-Reply-To: <18856@nixpkgs.nixlore.dev>
+References: <18856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18874
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18856#issuecomment-249181066
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24135d60724b4ad8b0b15dd9b2082ae9355e193d.
+~~We are not vulnerable to the CVEs against Jenkins~~ (Ticked by @grahamc, thank you!)
