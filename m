@@ -1,15 +1,16 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 3.0 -> 3.1
-Date: Fri, 23 Sep 2016 22:03:58 +0000
-Message-ID: <18898.c249313327@nixpkgs.nixlore.dev>
-In-Reply-To: <18898@nixpkgs.nixlore.dev>
-References: <18898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update vim_configurable to vim 8.0005
+Date: Fri, 23 Sep 2016 22:09:58 +0000
+Message-ID: <18801.c249314276@nixpkgs.nixlore.dev>
+In-Reply-To: <18801@nixpkgs.nixlore.dev>
+References: <18801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18898#issuecomment-249313327
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18801#issuecomment-249314276
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus, thanks for your PR! By analyzing the annotation information on this pull request, we identified @reltuk, @volhovM and @MarcWeber to be potential reviewers
+While you indeed can override the version, this is not something we account for in nixpkgs.
+In some cases we do keep multiple versions around, but only if there's a reason for that.
