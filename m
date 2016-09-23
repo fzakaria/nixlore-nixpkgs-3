@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkvtoolnix: building does not find qt5
-Date: Fri, 23 Sep 2016 10:30:55 +0000
-Message-ID: <18796.c249157511@nixpkgs.nixlore.dev>
-In-Reply-To: <18796@nixpkgs.nixlore.dev>
-References: <18796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockroachdb: build only on x86_64-linux
+Date: Fri, 23 Sep 2016 10:33:52 +0000
+Message-ID: <18872.merged.1474626832@nixpkgs.nixlore.dev>
+In-Reply-To: <18872@nixpkgs.nixlore.dev>
+References: <18872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18796#issuecomment-249157511
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18872
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In order to find QT5 at build time, the dependency `qt5.qtbase.dev` is needed instead of `qt5.qtbase`, because it looks for some binary tools like `moc`, `rcc` and `uic`.
+Merged into master as 161d057e8299cfd1aa00a7a9d64272cff6ca8e6b.
