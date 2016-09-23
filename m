@@ -1,17 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Having a swap file delays boot by 20 seconds
-Date: Fri, 23 Sep 2016 19:56:27 +0000
-Message-ID: <18891.c249287628@nixpkgs.nixlore.dev>
-In-Reply-To: <18891@nixpkgs.nixlore.dev>
-References: <18891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml_4_02 : Fix src
+Date: Fri, 23 Sep 2016 20:02:34 +0000
+Message-ID: <18893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18891#issuecomment-249287628
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18893
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe it's enough to add a check for `.size` in where the resumeDevices list is is built:
+Commit 08b85f5f9917cad708faab7fc81b1c155d478328 introduced a wrong src url for ocaml 4.02 (and thus
+  broke a lot of stuff),
+  This restores the correct url.
 
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/stage-1.nix#L200-L203
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18893
+base-commit: 0a2f4e4d56d8ddd46ad4743ef614b63da0b28836
