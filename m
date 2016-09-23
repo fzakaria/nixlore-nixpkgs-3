@@ -1,15 +1,33 @@
-From: "thufschmitt" <thufschmitt@users.noreply.github.com>
+From: "tailhook" <tailhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OCaml Compiler Versions
-Date: Fri, 23 Sep 2016 20:41:40 +0000
-Message-ID: <18819.c249297231@nixpkgs.nixlore.dev>
-In-Reply-To: <18819@nixpkgs.nixlore.dev>
-References: <18819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add ripgrep package
+Date: Fri, 23 Sep 2016 20:56:02 +0000
+Message-ID: <18894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18819#issuecomment-249297231
-X-GitHub-Login: thufschmitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18894
+X-GitHub-Login: tailhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that ocaml 4.03 is in nixpkgs, is there a possibility to set-up a hydra jobset for ocamlPackages_4_03 --- and maybe ocamlPackages_4_02 too, so that one can see which packages build fine and which one needs to be fixed before any decision is taken ?
+###### Motivation for this change
+
+This is a great and fast text search utility written in rust.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18894
+base-commit: 4b7deb86d123bdf0cbc13f88b277cd7168a43b4f
