@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python: remove 2.6 and 3.3
-Date: Sat, 24 Sep 2016 09:05:43 +0000
-Message-ID: <18917.c249354314@nixpkgs.nixlore.dev>
-In-Reply-To: <18917@nixpkgs.nixlore.dev>
-References: <18917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.uniemoji: init at 2016-09-20
+Date: Sat, 24 Sep 2016 09:17:55 +0000
+Message-ID: <18815.merged.1474708675@nixpkgs.nixlore.dev>
+In-Reply-To: <18815@nixpkgs.nixlore.dev>
+References: <18815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18917#issuecomment-249354314
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18815
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas `python26` is currently marked as broken. The package set isn't evaluated, so if you keep the one you might as well keep the other as well.
+Merged into master as 8925bb7415cac0cec2189f7fae890d793a9b6480.
