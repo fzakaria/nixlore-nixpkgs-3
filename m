@@ -1,15 +1,34 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kernel build error: "code model kernel does not support PIC mode"
-Date: Sat, 24 Sep 2016 01:37:14 +0000
-Message-ID: <18895.c249337165@nixpkgs.nixlore.dev>
-In-Reply-To: <18895@nixpkgs.nixlore.dev>
-References: <18895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flex: 2.6.0 -> 2.6.1
+Date: Sat, 24 Sep 2016 01:43:10 +0000
+Message-ID: <18909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18895#issuecomment-249337165
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18909
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm Sadly, I found about gcc spec files only recently and nobody brought it up in the review. I will eventually work on cleaning up the cc-wrapper with gcc spec files so we can enable PIE by default for executables but this unfortunately won't work for clang on Darwin. The big problem here is that changing the cc-wrapper requires a full rebuild. I doubt that we can get that into 16.09.
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/issues/18856
+https://lwn.net/Vulnerabilities/696808/
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18909
+base-commit: 53c660dbc863d5e9a4a8ad40b2cd4985fc83fc99
