@@ -1,36 +1,45 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] libusbredir: 0.7 -> 0.7.1
-Date: Sat, 24 Sep 2016 00:35:31 +0000
-Message-ID: <18907.patch.3eaf74d72236@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] emacs-ag: 0.44 -> 0.47
+Date: Sat, 24 Sep 2016 00:35:32 +0000
+Message-ID: <18907.patch.4718d8b5dd21@nixpkgs.nixlore.dev>
 In-Reply-To: <18907@nixpkgs.nixlore.dev>
 References: <18907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/3eaf74d72236e93cd62dfa7b8d3f4996e7e7f65c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/4718d8b5dd2196598d1b4c820a1652ae4e4c9998
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/usbredir/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/emacs-packages.nix | 16 ----------------
+ 1 file changed, 16 deletions(-)
 
-diff --git a/pkgs/development/libraries/usbredir/default.nix b/pkgs/development/libraries/usbredir/default.nix
-index f970a63ff12e..a115c93c90e3 100644
---- a/pkgs/development/libraries/usbredir/default.nix
-+++ b/pkgs/development/libraries/usbredir/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "usbredir-${version}";
--  version = "0.7";
-+  version = "0.7.1";
- 
-   src = fetchurl {
-     url = "http://spice-space.org/download/usbredir/${name}.tar.bz2";
--    sha256 = "1ah64271r83lvh8hrpkxzv0iwpga1wkrfkx4rkljpijx5dqs0qqa";
-+    sha256 = "1wsnmk4wjpdhbn1zaxg6bmyxspcki2zgy0am9lk037rnl4krwzj0";
+diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
+index d1755973ed41..7711523bc62c 100644
+--- a/pkgs/top-level/emacs-packages.nix
++++ b/pkgs/top-level/emacs-packages.nix
+@@ -104,22 +104,6 @@ let
+     };
    };
  
-   buildInputs = [ pkgconfig libusb ];
+-  ag = melpaBuild rec {
+-    pname   = "ag";
+-    version = "0.44";
+-    src = fetchFromGitHub {
+-      owner  = "Wilfred";
+-      repo   = "${pname}.el";
+-      rev    = version;
+-      sha256 = "19y5w9m2flp4as54q8yfngrkri3kd7fdha9pf2xjgx6ryflqx61k";
+-    };
+-    packageRequires = [ dash s ];
+-    meta = {
+-      description = "Search using ag from inside Emacs";
+-      license = gpl3Plus;
+-    };
+-  };
+-
+   elisp-ffi = melpaBuild rec {
+     pname = "elisp-ffi";
+     version = "1.0.0";
