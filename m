@@ -1,17 +1,16 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support for reloadable services
-Date: Sat, 17 Sep 2016 15:07:41 +0000
-Message-ID: <1988.c247779639@nixpkgs.nixlore.dev>
-In-Reply-To: <1988@nixpkgs.nixlore.dev>
-References: <1988@nixpkgs.nixlore.dev>
+Subject: Re: Getting more developers to contribute to Nixpkgs documentation
+Date: Sat, 24 Sep 2016 08:57:17 +0000
+Message-ID: <1960.c249354012@nixpkgs.nixlore.dev>
+In-Reply-To: <1960@nixpkgs.nixlore.dev>
+References: <1960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1988#issuecomment-247779639
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1960#issuecomment-249354012
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I usually do it that way:
-- systemd service which runs binary (restarted when binary chances)
-- systemd service which keeps configuration (restarted when configuration changes, also triggers binary service to reload)
+Sorry for commenting on such an old issue, but I just wanted to say that docbook really doesn't make it easy to contribute to the documentation. And I think solutions like [Asciidoctor](http://asciidoctor.org/) or [Sphinx](http://www.sphinx-doc.org/) are more accessible and I believe they are powerful enough to allow writing well structured documentation.
+Another advantage is that GitHub can directly render reStructuredText and Asciidoc in the web UI, which is not the case for docbook.
