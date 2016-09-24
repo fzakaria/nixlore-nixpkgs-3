@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] as31: Apply Debian patch for CVE-2012-0808
-Date: Sat, 24 Sep 2016 01:54:53 +0000
-Message-ID: <18904.merged.1474682093@nixpkgs.nixlore.dev>
-In-Reply-To: <18904@nixpkgs.nixlore.dev>
-References: <18904@nixpkgs.nixlore.dev>
+Subject: Re: Bug Fix Bonanza: Triage Vulnerabilities Since 16.03 (Vulnerability Roundup 1)
+Date: Sat, 24 Sep 2016 02:01:19 +0000
+Message-ID: <18856.c249338527@nixpkgs.nixlore.dev>
+In-Reply-To: <18856@nixpkgs.nixlore.dev>
+References: <18856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18904
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18856#issuecomment-249338527
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f7d9def4c9dfff49f259fc354778208760b3b16.
+encfs is a bit out of date, but not vulnerable.
