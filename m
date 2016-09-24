@@ -1,44 +1,45 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] emacs-perspective: 1.12 -> 1.12
-Date: Sat, 24 Sep 2016 00:36:30 +0000
-Message-ID: <18907.patch.6e8550e29f5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] emacs-pkg-info: 20140610 -> 0.6
+Date: Sat, 24 Sep 2016 00:36:31 +0000
+Message-ID: <18907.patch.94092781b764@nixpkgs.nixlore.dev>
 In-Reply-To: <18907@nixpkgs.nixlore.dev>
 References: <18907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/6e8550e29f5c4864deb0cb6491572da824a30cc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/94092781b76494023e501623119e1b73e0691112
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/emacs-packages.nix | 15 ---------------
- 1 file changed, 15 deletions(-)
+ pkgs/top-level/emacs-packages.nix | 16 ----------------
+ 1 file changed, 16 deletions(-)
 
 diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index 437cae25f2b6..c3561feab594 100644
+index c3561feab594..14f41ec0205b 100644
 --- a/pkgs/top-level/emacs-packages.nix
 +++ b/pkgs/top-level/emacs-packages.nix
-@@ -311,21 +311,6 @@ let
+@@ -311,22 +311,6 @@ let
      inherit lib;
    };
  
--  perspective = melpaBuild rec {
--    pname   = "perspective";
--    version = "1.12";
+-  pkg-info = melpaBuild rec {
+-    pname   = "pkg-info";
+-    version = "20140610";
 -    src = fetchFromGitHub {
--      owner  = "nex3";
--      repo   = "${pname}-el";
--      rev    = version;
--      sha256 = "12c2rrhysrcl2arc6hpzv6lxbb1r3bzlvdp23hnp9sci6yc10k3q";
+-      owner  = "lunaryorn";
+-      repo   = "${pname}.el";
+-      rev    = "475cdeb0b8d44f9854e506c429eeb445787014ec";
+-      sha256 = "0x4nz54f2shgcw3gx66d265vxwdpdirn64gzii8dpxhsi7v86n0p";
 -    };
+-    packageRequires = [ epl ];
 -    meta = {
--      description = "Tagged workspaces like in most tiling window managers, but in Emacs";
+-      description = "Provide information about Emacs packages";
 -      license = gpl3Plus;
 -    };
 -  };
 -
-   pkg-info = melpaBuild rec {
-     pname   = "pkg-info";
-     version = "20140610";
+   projectile = melpaBuild rec {
+     pname   = "projectile";
+     version = "0.13.0";
