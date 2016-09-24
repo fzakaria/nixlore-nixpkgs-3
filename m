@@ -1,33 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jq: fix cve-2015-8863
-Date: Sat, 24 Sep 2016 22:52:43 +0000
-Message-ID: <18936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jq: fix cve-2015-8863
+Date: Sat, 24 Sep 2016 22:52:44 +0000
+Message-ID: <18936.c249391973@nixpkgs.nixlore.dev>
+In-Reply-To: <18936@nixpkgs.nixlore.dev>
+References: <18936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18936
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18936#issuecomment-249391973
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://lwn.net/Vulnerabilities/686291/
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18936
-base-commit: 912e26bf7539a152c0ff40fd79b469fee4c9c8bb
+@Mic92, thanks for your PR! By analyzing the annotation information on this pull request, we identified @7c6f434c, @ip1981 and @ryanartecona to be potential reviewers
