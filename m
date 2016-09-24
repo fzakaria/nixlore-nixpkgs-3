@@ -1,36 +1,15 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] spice: 0.12.6 -> 0.12.8
-Date: Sat, 24 Sep 2016 11:46:56 +0000
-Message-ID: <18921.patch.4e9f2ef85489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Spice: Upgrade all the spice packages
+Date: Sat, 24 Sep 2016 11:46:57 +0000
+Message-ID: <18921.c249360731@nixpkgs.nixlore.dev>
 In-Reply-To: <18921@nixpkgs.nixlore.dev>
 References: <18921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18921/commits/4e9f2ef8548947ff2cd137000b937cc85b38cdd8
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18921#issuecomment-249360731
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/spice/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/spice/default.nix b/pkgs/development/libraries/spice/default.nix
-index 8e1227e46ff9..c0145f4f7769 100644
---- a/pkgs/development/libraries/spice/default.nix
-+++ b/pkgs/development/libraries/spice/default.nix
-@@ -5,11 +5,11 @@
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
--  name = "spice-0.12.6";
-+  name = "spice-0.12.8";
- 
-   src = fetchurl {
-     url = "http://www.spice-space.org/download/releases/${name}.tar.bz2";
--    sha256 = "1dk9hp78ldqb0a52kdlqq0scnk3drnhj7rsw8r7hmy2v2cqflj7i";
-+    sha256 = "0za03i77j8i3g5l2np2j7vy8cqsdbkm9wbv4hjnaqq9xhz2sa0gr";
-   };
- 
-   buildInputs = [ pixman celt alsaLib openssl libjpeg zlib
+@grahamc, thanks for your PR! By analyzing the annotation information on this pull request, we identified @wkennington, @offlinehacker and @aske to be potential reviewers
