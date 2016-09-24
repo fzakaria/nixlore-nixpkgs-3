@@ -1,12 +1,12 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] emacs-hydra: 0.13.3 -> 0.13.6
-Date: Sat, 24 Sep 2016 00:36:17 +0000
-Message-ID: <18907.patch.d59d604c6619@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] emacs-ibuffer-vc: 0.10 -> 0.10
+Date: Sat, 24 Sep 2016 00:36:18 +0000
+Message-ID: <18907.patch.952f4eb80cd2@nixpkgs.nixlore.dev>
 In-Reply-To: <18907@nixpkgs.nixlore.dev>
 References: <18907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/d59d604c6619057b628a0477bb77fdc7db0ba6cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/952f4eb80cd2b80284707ecc6e3763ed99239c96
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,28 +17,28 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 15 deletions(-)
 
 diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index be960a0e9e12..607fe983a702 100644
+index 607fe983a702..eb75509f7728 100644
 --- a/pkgs/top-level/emacs-packages.nix
 +++ b/pkgs/top-level/emacs-packages.nix
 @@ -284,21 +284,6 @@ let
      inherit (external.rtags) meta;
    };
  
--  hydra = melpaBuild rec {
--    pname   = "hydra";
--    version = "0.13.3";
+-  ibuffer-vc = melpaBuild rec {
+-    pname   = "ibuffer-vc";
+-    version = "0.10";
 -    src = fetchFromGitHub {
--      owner  = "abo-abo";
+-      owner  = "purcell";
 -      repo   = pname;
 -      rev    = version;
--      sha256 = "08iw95lyizcyf6cjl37fm8wvay0vsk9758pk9gq9f2xiafcchl7f";
+-      sha256 = "0bqdi5w120256g74k0j4jj81x804x1gcg4dxa74w3mb6fl5xlvs8";
 -    };
 -    meta = {
--      description = "Tie related Emacs commands into a family of short bindings with a common prefix";
+-      description = "Version control aware Emacs ibuffer mode";
 -      license = gpl3Plus;
 -    };
 -  };
 -
-   ibuffer-vc = melpaBuild rec {
-     pname   = "ibuffer-vc";
-     version = "0.10";
+   ido-ubiquitous = melpaBuild rec {
+     pname   = "ido-ubiquitous";
+     version = "2.17";
