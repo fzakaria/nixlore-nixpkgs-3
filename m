@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa_noglu.drivers closure size increase
-Date: Sat, 24 Sep 2016 16:38:45 +0000
-Message-ID: <18840.c249374212@nixpkgs.nixlore.dev>
-In-Reply-To: <18840@nixpkgs.nixlore.dev>
-References: <18840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containers: fix dynamic hash lookup
+Date: Sat, 24 Sep 2016 16:41:43 +0000
+Message-ID: <18915.merged.1474735303@nixpkgs.nixlore.dev>
+In-Reply-To: <18915@nixpkgs.nixlore.dev>
+References: <18915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18840#issuecomment-249374212
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18915
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Staged d2965a7d8.
+Merged into master as e2a9617185321c38482cab343e5d4a6a182b7ce9.
