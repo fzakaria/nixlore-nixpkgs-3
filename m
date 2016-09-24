@@ -1,44 +1,41 @@
-From: "Thomas Tuegel" <ttuegel@gmail.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] emacs-log4e: 0.3.0 -> 0.3.0
-Date: Sat, 24 Sep 2016 00:36:21 +0000
-Message-ID: <18907.patch.95677873fda9@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] openssl: 1.0.2i -> 1.0.2j, 1.1.0a -> 1.1.0b
+Date: Sat, 24 Sep 2016 00:36:22 +0000
+Message-ID: <18907.patch.67ade5e882dd@nixpkgs.nixlore.dev>
 In-Reply-To: <18907@nixpkgs.nixlore.dev>
 References: <18907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/95677873fda9a15b448f21bbca95111fd3a08988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/67ade5e882dd89f9509d256a1d34fcd313c98bbe
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://www.openssl.org/news/secadv/20160926.txt
 ---
- pkgs/top-level/emacs-packages.nix | 15 ---------------
- 1 file changed, 15 deletions(-)
+ pkgs/development/libraries/openssl/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index eb580e9fa78e..bcb3239dbcf9 100644
---- a/pkgs/top-level/emacs-packages.nix
-+++ b/pkgs/top-level/emacs-packages.nix
-@@ -295,21 +295,6 @@ let
-     };
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index f684969f9054..80f49c924829 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -111,13 +111,13 @@ in {
    };
  
--  log4e = melpaBuild rec {
--    pname = "log4e";
--    version = "0.3.0";
--    src = fetchFromGitHub {
--      owner = "aki2o";
--      repo  = pname;
--      rev   = "v${version}";
--      sha256 = "1l28n7a0v2zkknc70i1wn6qb5i21dkhfizzk8wcj28v44cgzk022";
--    };
--    meta = {
--      description = "Logging for elisp";
--      license = gpl2Plus;
--    };
--  };
--
-   lui = melpaBuild rec {
-     pname   = "lui";
-     version = circe.version;
+   openssl_1_0_2 = common {
+-    version = "1.0.2i";
+-    sha256 = "0vyy038676cv3m2523fi9ll9nkjxadqdnz18zdp5nm6925yli1wj";
++    version = "1.0.2j";
++    sha256 = "0cf4ar97ijfc7mg35zdgpad6x8ivkdx9qii6mz35khi1ps9g5bz7";
+   };
+ 
+   openssl_1_1_0 = common {
+-    version = "1.1.0a";
+-    sha256 = "0as40a1lipl9qfax7495jc1xfb049ygavkaxxk4y5kcn8birdrn2";
++    version = "1.1.0b";
++    sha256 = "1xznrqvb1dbngv2k2nb6da6fdw00c01sy2i36yjdxr4vpxrf0pd4";
+   };
+ 
+ }
