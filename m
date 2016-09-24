@@ -1,49 +1,44 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] emacs-markdown-toc: 0.0.8 -> 0.1.2
-Date: Sat, 24 Sep 2016 00:36:23 +0000
-Message-ID: <18907.patch.91671a601a94@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] emacs-moe-theme: 1.0 -> 20160907.727
+Date: Sat, 24 Sep 2016 00:36:24 +0000
+Message-ID: <18907.patch.04038fc54799@nixpkgs.nixlore.dev>
 In-Reply-To: <18907@nixpkgs.nixlore.dev>
 References: <18907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/91671a601a94b3a7913d3b3748f5341eeb5824b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/04038fc5479919b7abb704599cfbdae0cfccba73
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/emacs-packages.nix | 20 --------------------
- 1 file changed, 20 deletions(-)
+ pkgs/top-level/emacs-packages.nix | 15 ---------------
+ 1 file changed, 15 deletions(-)
 
 diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index bcb3239dbcf9..cbe3a0394930 100644
+index cbe3a0394930..1ca94cf89429 100644
 --- a/pkgs/top-level/emacs-packages.nix
 +++ b/pkgs/top-level/emacs-packages.nix
-@@ -307,26 +307,6 @@ let
+@@ -307,21 +307,6 @@ let
      };
    };
  
--  markdown-toc = melpaBuild rec {
--    pname = "markdown-toc";
--    version = "0.0.8";
+-  moe-theme = melpaBuild rec {
+-    pname   = "moe-theme";
+-    version = "1.0";
 -    src = fetchFromGitHub {
--      owner = "ardumont";
--      repo = pname;
--      rev = "06903e24457460a8964a978ace709c69afc36692";
--      sha256 = "07w0w9g81c6c404l3j7gb420wc2kjmah728w84mdymscdl5w3qyl";
+-      owner  = "kuanyui";
+-      repo   = "${pname}.el";
+-      rev    = "39384a7a9e6886f3a3d79efac4009fcd800a4a14";
+-      sha256 = "0i7m15x9sij5wh0gwbijsis8a4jm8izywj7xprk21644ndskvfiz";
 -    };
--    packageRequires = [ markdown-mode dash s ];
--    files = [ "${pname}.el" ];
 -    meta = {
--      description = "Generate a TOC in markdown file";
--      longDescription = ''
--        A simple mode to create TOC in a markdown file.
--      '';
+-      description = "A set of Emacs themes optimized for terminals with 256 colors";
 -      license = gpl3Plus;
 -    };
 -  };
 -
-   moe-theme = melpaBuild rec {
-     pname   = "moe-theme";
-     version = "1.0";
+   monokai-theme = melpaBuild rec {
+     pname   = "monokai-theme";
+     version = "1.0.0";
