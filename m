@@ -1,52 +1,45 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] emacs-apel: 10.8 -> 20160427.152
-Date: Sat, 24 Sep 2016 00:35:35 +0000
-Message-ID: <18907.patch.86440f7d22a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] emacs-autotetris -> emacs-autotetris-mode
+Date: Sat, 24 Sep 2016 00:35:36 +0000
+Message-ID: <18907.patch.487b00dbd2b6@nixpkgs.nixlore.dev>
 In-Reply-To: <18907@nixpkgs.nixlore.dev>
 References: <18907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/86440f7d22a846f070e7c94925935f7dc4846422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/487b00dbd2b68b49ac7b597d93cb623726d55bfe
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/emacs-packages.nix | 23 -----------------------
- 1 file changed, 23 deletions(-)
+ pkgs/top-level/emacs-packages.nix | 16 ----------------
+ 1 file changed, 16 deletions(-)
 
 diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index 1b08180ecf15..7bcee175c363 100644
+index 7bcee175c363..67ebee30ad34 100644
 --- a/pkgs/top-level/emacs-packages.nix
 +++ b/pkgs/top-level/emacs-packages.nix
-@@ -151,29 +151,6 @@ let
+@@ -151,22 +151,6 @@ let
      };
    };
  
--  apel = melpaBuild rec {
--    pname = "apel";
--    version = "10.8";
+-  autotetris = melpaBuild {
+-    pname = "autotetris-mode";
+-    version = "20141114.846";
 -    src = fetchFromGitHub {
--      owner  = "wanderlust";
--      repo   = pname;
--      rev    = "8402e59eadb580f59969114557b331b4d9364f95";
--      sha256 = "0sdxnf4b8rqs1cbjxh23wvxmj7ll3zddv8yfdgif6zmgyy8xhc9m";
+-      owner = "skeeto";
+-      repo = "autotetris-mode";
+-      rev = "7d348d33829bc89ddbd2b4d5cfe5073c3b0cbaaa";
+-      sha256 = "14pjsb026mgjf6l3dggy255knr7c1vfmgb6kgafmkzvr96aglcdc";
 -    };
--    files = [
--      "alist.el" "apel-ver.el" "broken.el" "calist.el"
--      "emu.el" "filename.el" "install.el" "inv-23.el" "invisible.el"
--      "mcharset.el" "mcs-20.el" "mcs-e20.el" "mule-caesar.el"
--      "path-util.el" "pccl-20.el" "pccl.el" "pces-20.el" "pces-e20.el"
--      "pces.el" "pcustom.el" "poe.el" "poem-e20.el" "poem-e20_3.el"
--      "poem.el" "product.el" "pym.el" "richtext.el" "static.el"
--    ];
+-    files = [ "autotetris-mode.el" ];
 -    meta = {
--      description = "A Portable Emacs Library";
--      license = gpl3Plus; # probably
+-      description = "For those who are too busy to play Emacs tetris";
+-      license = unlicense;
 -    };
 -  };
 -
-   autotetris = melpaBuild {
-     pname = "autotetris-mode";
-     version = "20141114.846";
+   avy = melpaBuild rec {
+     pname   = "avy";
+     version = "0.3.0";
