@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Pin packages to python2
-Date: Sat, 24 Sep 2016 13:14:55 +0000
-Message-ID: <18203.c249364286@nixpkgs.nixlore.dev>
-In-Reply-To: <18203@nixpkgs.nixlore.dev>
-References: <18203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-fonts: 2015-11-18 -> 2016-08-30
+Date: Sat, 24 Sep 2016 14:05:31 +0000
+Message-ID: <18499.merged.1474725931@nixpkgs.nixlore.dev>
+In-Reply-To: <18499@nixpkgs.nixlore.dev>
+References: <18499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18203#issuecomment-249364286
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18499
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aneeshusa ahh interesting, didn't know that. Will do in the future.
+Merged into master as 2c5a225536c329805c5f8d6c88508af27d7f30cf.
