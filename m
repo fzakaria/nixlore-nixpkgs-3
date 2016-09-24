@@ -1,35 +1,36 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Spice: Upgrade all the spice packages
-Date: Sat, 24 Sep 2016 11:46:55 +0000
-Message-ID: <18921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] spice: 0.12.6 -> 0.12.8
+Date: Sat, 24 Sep 2016 11:46:56 +0000
+Message-ID: <18921.patch.4e9f2ef85489@nixpkgs.nixlore.dev>
+In-Reply-To: <18921@nixpkgs.nixlore.dev>
+References: <18921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18921/commits/4e9f2ef8548947ff2cd137000b937cc85b38cdd8
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://lwn.net/Vulnerabilities/690141/ spice has a vulnerability in everything below 0.12.7. I'm not sure if you can backport that change without the rest. Maybe a maintainer will know :)
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/spice/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Somewhat related to https://github.com/NixOS/nixpkgs/issues/18856
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18921
-base-commit: 9c5610d75900b494094ac81455d3f3fa6f8ae75a
+diff --git a/pkgs/development/libraries/spice/default.nix b/pkgs/development/libraries/spice/default.nix
+index 8e1227e46ff9..c0145f4f7769 100644
+--- a/pkgs/development/libraries/spice/default.nix
++++ b/pkgs/development/libraries/spice/default.nix
+@@ -5,11 +5,11 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  name = "spice-0.12.6";
++  name = "spice-0.12.8";
+ 
+   src = fetchurl {
+     url = "http://www.spice-space.org/download/releases/${name}.tar.bz2";
+-    sha256 = "1dk9hp78ldqb0a52kdlqq0scnk3drnhj7rsw8r7hmy2v2cqflj7i";
++    sha256 = "0za03i77j8i3g5l2np2j7vy8cqsdbkm9wbv4hjnaqq9xhz2sa0gr";
+   };
+ 
+   buildInputs = [ pixman celt alsaLib openssl libjpeg zlib
