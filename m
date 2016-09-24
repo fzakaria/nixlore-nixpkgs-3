@@ -1,18 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giflib: 5.1.0 -> 5.1.4
-Date: Sat, 24 Sep 2016 12:02:45 +0000
-Message-ID: <18911.c249361356@nixpkgs.nixlore.dev>
-In-Reply-To: <18911@nixpkgs.nixlore.dev>
-References: <18911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: 2.48.2 -> 2.50.0 [-> staging]
+Date: Sat, 24 Sep 2016 12:10:07 +0000
+Message-ID: <18849.c249361633@nixpkgs.nixlore.dev>
+In-Reply-To: <18849@nixpkgs.nixlore.dev>
+References: <18849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18911#issuecomment-249361356
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18849#issuecomment-249361633
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also:
-- http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-3977
-- https://lwn.net/Vulnerabilities/684596/
-- https://github.com/NixOS/nixpkgs/issues/18856
+One symbol [got removed](https://abi-laboratory.pro/tracker/compat_report/glib/2.49.7/2.50.0/0f4e7/abi_compat_report.html#Removed) but hopefully noone was really using it.
