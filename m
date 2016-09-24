@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pass: broken in Darwin
-Date: Sat, 24 Sep 2016 21:26:26 +0000
-Message-ID: <18929.c249388571@nixpkgs.nixlore.dev>
-In-Reply-To: <18929@nixpkgs.nixlore.dev>
-References: <18929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Miscellaneous: Don't use mkEnableOption
+Date: Sat, 24 Sep 2016 21:28:07 +0000
+Message-ID: <18803.c249388660@nixpkgs.nixlore.dev>
+In-Reply-To: <18803@nixpkgs.nixlore.dev>
+References: <18803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18929#issuecomment-249388571
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18803#issuecomment-249388660
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you remove "procps" from the build inputs it will build. procps should be linux-only.
+> If we are talking about newbies then we must deprecate any use of any lib in any language
+
+We're already talking about which side of the Fairbairn threshold this lies on - I don't think the absurdity is helpful.
