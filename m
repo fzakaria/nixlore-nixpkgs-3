@@ -1,42 +1,35 @@
-From: "Aneesh Agrawal" <aneeshusa@gmail.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] SaltTesting: 2015.7.10 -> 2016.9.7
+Subject: [PATCH 000/100] llvm_39: fix on darwin
 Date: Sat, 24 Sep 2016 00:35:21 +0000
-Message-ID: <18906.patch.34b5d639c6cf@nixpkgs.nixlore.dev>
-In-Reply-To: <18906@nixpkgs.nixlore.dev>
-References: <18906@nixpkgs.nixlore.dev>
+Message-ID: <18907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18906/commits/34b5d639c6cf443fc7cb3a472b29890cb863be2c
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/salt/testing.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/tools/admin/salt/testing.nix b/pkgs/tools/admin/salt/testing.nix
-index 14105dc2f98c..ab5897fab6ca 100644
---- a/pkgs/tools/admin/salt/testing.nix
-+++ b/pkgs/tools/admin/salt/testing.nix
-@@ -2,17 +2,13 @@
- 
- pythonPackages.buildPythonApplication rec {
-   name = "SaltTesting-${version}";
--  version = "2015.7.10";
-+  version = "2016.9.7";
- 
-   disabled = pythonPackages.isPy3k;
- 
--  propagatedBuildInputs = with pythonPackages; [
--    six
--  ];
--
-   src = fetchurl {
-     url = "mirror://pypi/S/SaltTesting/${name}.tar.gz";
--    sha256 = "0p0y8kb77pis18rcig1kf9dnns4bnfa3mr91q40lq4mw63l1b34h";
-+    sha256 = "0vcw1b1176qm9nkic3sbxh6vnv9kpd9kgyqz5fpsp5jnb2hsf1qx";
-   };
- 
-   meta = with stdenv.lib; {
+---
+
+We need xpc, to pin down which libtool to use (to avoid an Xcode
+dependency), and ensure that the build does not try to produce i386
+binaries.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18907
+base-commit: 0b3af01036e0dc319a1cb4690ced353f76adf3dc
