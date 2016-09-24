@@ -1,15 +1,34 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update salt to 2016.3.3
-Date: Sat, 24 Sep 2016 07:15:19 +0000
-Message-ID: <18906.c249350199@nixpkgs.nixlore.dev>
-In-Reply-To: <18906@nixpkgs.nixlore.dev>
-References: <18906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] containers: fix dynamic hash lookup
+Date: Sat, 24 Sep 2016 07:27:57 +0000
+Message-ID: <18915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18906#issuecomment-249350199
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18915
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I just saw that these are referenced via `python-packages.nix`. That's wrong. `python-packages.nix` should only contain packages that are primarily used as libraries. If these two are applications, then the `callPackage` should be in `all-packages.nix`.
+###### Motivation for this change
+
+we want the content of attribute as a key:
+b9df84cd4f6b70bdfa395a91dbf3d712adc7e18d broke this
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18915
+base-commit: adfcc2d9531e78bf6a9e3b56e2f4fc873cb3d87b
