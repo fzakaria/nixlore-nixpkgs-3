@@ -1,25 +1,27 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Miscellaneous: Don't use mkEnableOption
-Date: Sat, 24 Sep 2016 23:53:50 +0000
-Message-ID: <18803.c249394085@nixpkgs.nixlore.dev>
-In-Reply-To: <18803@nixpkgs.nixlore.dev>
-References: <18803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jq: Fix CVE-2015-8863 and CVE-2016-4074
+Date: Sat, 24 Sep 2016 23:53:59 +0000
+Message-ID: <18908.rc80371142@nixpkgs.nixlore.dev>
+In-Reply-To: <18908.patch.c38d3b64e457@nixpkgs.nixlore.dev>
+References: <18908@nixpkgs.nixlore.dev> <18908.patch.c38d3b64e457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18803#issuecomment-249394085
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18908#discussion_r80371142
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga 
+> diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
+> @@ -1,33 +1,35 @@
+> [...]
+> -    name="${baseName}-${version}";
+> -    url="https://github.com/stedolan/jq/releases/download/jq-1.5/jq-1.5.tar.gz";
+> -    sha256="0g29kyz4ykasdcrb0zmbrp2jqs9kv1wz9swx849i2d1ncknbzln4";
+> +{ stdenv, lib, fetchFromGitHub, autoreconfHook,  oniguruma }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "jq-${version}";
+> +  version = "something";
 
->  this function makes code better and easier to read.
-
-This is a very subjective statement, having enable options the only ones declared in a different manner can be "worse" and "harder" to read for some, as modules declaration lose uniformity.
-
-> If it's hard for you to use it -- don't use it
-> 
-> This proposal is bad and I would like to reopen #18526 and merge it.
-
-This 2 affirmations sounds a bit contradictory, it is ok to not use `mkEnableOption` but you want to make `mkEnableOption` used in all modules?
+This is not a valid version.
