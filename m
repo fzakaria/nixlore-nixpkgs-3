@@ -1,15 +1,27 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jq: Fix CVE-2015-8863 and CVE-2016-4074
-Date: Sat, 24 Sep 2016 00:57:54 +0000
-Message-ID: <18908.c249334774@nixpkgs.nixlore.dev>
-In-Reply-To: <18908@nixpkgs.nixlore.dev>
-References: <18908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redprl: init at 2016-09-22
+Date: Sat, 24 Sep 2016 01:04:41 +0000
+Message-ID: <18866.rc80349202@nixpkgs.nixlore.dev>
+In-Reply-To: <18866.rc80298595@nixpkgs.nixlore.dev>
+References: <18866@nixpkgs.nixlore.dev> <18866.rc80298595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18908#issuecomment-249334774
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18866#discussion_r80349202
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aneeshusa, thanks for your PR! By analyzing the annotation information on this pull request, we identified @7c6f434c, @ryanartecona and @flazz to be potential reviewers
+> diff --git a/pkgs/applications/science/logic/redprl/default.nix b/pkgs/applications/science/logic/redprl/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    source $stdenv/setup
+> +    mkdir -p $out/bin
+> +    cp -r $src/* .
+> +    chmod -R +w src
+> +    ./script/mlton.sh
+> +    mv ./bin/redprl $out/bin
+> +  '';
+> +  meta = {
+
+Okay, done.
