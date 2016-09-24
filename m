@@ -1,15 +1,15 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] as31: Apply Debian patch for CVE-2012-0808
-Date: Sat, 24 Sep 2016 01:21:16 +0000
-Message-ID: <18904.c249336256@nixpkgs.nixlore.dev>
-In-Reply-To: <18904@nixpkgs.nixlore.dev>
-References: <18904@nixpkgs.nixlore.dev>
+Subject: Re: kernel build error: "code model kernel does not support PIC mode"
+Date: Sat, 24 Sep 2016 01:37:14 +0000
+Message-ID: <18895.c249337165@nixpkgs.nixlore.dev>
+In-Reply-To: <18895@nixpkgs.nixlore.dev>
+References: <18895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18904#issuecomment-249336256
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18895#issuecomment-249337165
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed a version with `fetchpatch`. Note that I have heard preferences for both including patches in the repo and using `fetchpatch` from different people at different times, but it doesn't matter too much to me.
+@joachifm Sadly, I found about gcc spec files only recently and nobody brought it up in the review. I will eventually work on cleaning up the cc-wrapper with gcc spec files so we can enable PIE by default for executables but this unfortunately won't work for clang on Darwin. The big problem here is that changing the cc-wrapper requires a full rebuild. I doubt that we can get that into 16.09.
