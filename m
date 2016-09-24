@@ -1,44 +1,46 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] emacs-multiple-cursors: 20150627 -> 1.4.0
-Date: Sat, 24 Sep 2016 00:36:26 +0000
-Message-ID: <18907.patch.96501f761bc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] org2jekyll: 0.1.8 -> 0.1.9
+Date: Sat, 24 Sep 2016 00:36:27 +0000
+Message-ID: <18907.patch.a9809f35bdf1@nixpkgs.nixlore.dev>
 In-Reply-To: <18907@nixpkgs.nixlore.dev>
 References: <18907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/96501f761bc45b6a3bf0e7a8ac0a118e43a159da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/a9809f35bdf1fef117f2b7466a0dbfb3d3661723
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/emacs-packages.nix | 15 ---------------
- 1 file changed, 15 deletions(-)
+ pkgs/top-level/emacs-packages.nix | 17 -----------------
+ 1 file changed, 17 deletions(-)
 
 diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index cd50aa647777..949cfca46402 100644
+index 949cfca46402..b3ba1cf7a84c 100644
 --- a/pkgs/top-level/emacs-packages.nix
 +++ b/pkgs/top-level/emacs-packages.nix
-@@ -307,21 +307,6 @@ let
-     };
+@@ -311,23 +311,6 @@ let
+     inherit lib;
    };
  
--  multiple-cursors = melpaBuild rec {
--    pname = "multiple-cursors";
--    version = "20150627";
+-  org2jekyll = melpaBuild rec {
+-    pname   = "org2jekyll";
+-    version = "0.1.8";
 -    src = fetchFromGitHub {
--      owner  = "magnars";
--      repo   = "multiple-cursors.el";
--      rev    = "9b53e892e6167f930763a3c5aedf8773110a8ae9";
--      sha256 = "0wcrdb137a9aq6dynlqbvypb6m2dj48m899xwy7ilnf2arrmipid";
+-      owner = "ardumont";
+-      repo = pname;
+-      rev = "a12173b9507b3ef54dfebb5751503ba1ee93c6aa";
+-      sha256 = "064kw64w9snm0lbshxn8d6yd9xvyislhg37fmhq1w7vy8lm61xvf";
 -    };
+-    packageRequires = [ dash-functional s deferred ];
+-    files = [ "${pname}.el" ];
 -    meta = {
--      description = "Edit text in many places simultaneously in Emacs";
--      license = gpl3Plus; # TODO
+-      description = "Blogging with org-mode and jekyll without alien yaml headers";
+-      license = gpl3Plus;
 -    };
 -  };
 -
-   nyan-mode = callPackage ../applications/editors/emacs-modes/nyan-mode {
-     inherit lib;
-   };
+   org-trello = melpaBuild rec {
+     pname = "org-trello";
+     version = "0.7.5";
