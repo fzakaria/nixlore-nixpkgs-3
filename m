@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Put fonts into their own namespace
-Date: Sat, 24 Sep 2016 16:57:09 +0000
-Message-ID: <18855.c249375266@nixpkgs.nixlore.dev>
-In-Reply-To: <18855@nixpkgs.nixlore.dev>
-References: <18855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flex: 2.6.0 -> 2.6.1
+Date: Sat, 24 Sep 2016 16:59:52 +0000
+Message-ID: <18909.c249375436@nixpkgs.nixlore.dev>
+In-Reply-To: <18909@nixpkgs.nixlore.dev>
+References: <18909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18855#issuecomment-249375266
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18909#issuecomment-249375436
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes please, I would very much like to see such a change and would be willing to do it if nobody else feels inspired.
+AFAIK in most packages we don't re-run flex, so it's up to upstream to update those files in tarballs...
