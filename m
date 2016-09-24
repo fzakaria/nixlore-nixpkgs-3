@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bug Fix Bonanza: Triage Vulnerabilities Since 16.03 (Vulnerability Roundup 1)
-Date: Sat, 24 Sep 2016 19:09:35 +0000
-Message-ID: <18856.c249382037@nixpkgs.nixlore.dev>
-In-Reply-To: <18856@nixpkgs.nixlore.dev>
-References: <18856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow access to /dev/net/tun inside containers
+Date: Sat, 24 Sep 2016 19:28:26 +0000
+Message-ID: <18822.c249382922@nixpkgs.nixlore.dev>
+In-Reply-To: <18822@nixpkgs.nixlore.dev>
+References: <18822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18856#issuecomment-249382037
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18822#issuecomment-249382922
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat cryptopp is out of date and vulnerable. I'm having a hard time getting it to build. Would you take a look?
+If `DeviceAllow` were configurable from the container definition, could the OpenVPN module add the required device itself? That would solve the problem of requiring extra container-level configuration when running/not running this service.
