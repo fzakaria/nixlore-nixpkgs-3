@@ -1,12 +1,12 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] emacs-evil: 1.2.5 -> 1.2.12
-Date: Sat, 24 Sep 2016 00:35:56 +0000
-Message-ID: <18907.patch.bfd41246c1f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] emacs-exec-path-from-shell: 20141022 -> 1.11
+Date: Sat, 24 Sep 2016 00:35:57 +0000
+Message-ID: <18907.patch.94463e3d7781@nixpkgs.nixlore.dev>
 In-Reply-To: <18907@nixpkgs.nixlore.dev>
 References: <18907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/bfd41246c1f8e9256b0b7181d3c859c403640cea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/94463e3d7781837e726aaa1af4bfc1cd75200a1b
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,28 +17,28 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 15 deletions(-)
 
 diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index 360bc4461184..dfe0f14c2fa9 100644
+index dfe0f14c2fa9..85dd6a2db7af 100644
 --- a/pkgs/top-level/emacs-packages.nix
 +++ b/pkgs/top-level/emacs-packages.nix
 @@ -229,21 +229,6 @@ let
      };
    };
  
--  evil = melpaBuild {
--    pname   = "evil";
--    version = "1.2.5";
--    src = fetchhg {
--      url = "https://bitbucket.org/lyro/evil";
--      rev = "72593d8e83a3";
--      sha256 = "1pv055qlc3vawzdik29d6zbbv8fa2ygwylm04wa46qr5sj53v0i8";
+-  exec-path-from-shell = melpaBuild rec {
+-    pname   = "exec-path-from-shell";
+-    version = "20141022";
+-    src = fetchFromGitHub {
+-      owner  = "purcell";
+-      repo   = pname;
+-      rev    = "e4af0e9b44738e7474c89ed895200b42e6541515";
+-      sha256 = "0lxikiqf1jik88lf889q4f4f8kdgg3npciz298x605nhbfd5snbd";
 -    };
--    packageRequires = [ goto-chg undo-tree ];
 -    meta = {
--      description = "Extensible vi layer for Emacs";
+-      description = "Slurp environment variables from shell to Emacs";
 -      license = gpl3Plus;
 -    };
 -  };
 -
-   exec-path-from-shell = melpaBuild rec {
-     pname   = "exec-path-from-shell";
-     version = "20141022";
+   expand-region = melpaBuild rec {
+     pname   = "expand-region";
+     version = "20150902";
