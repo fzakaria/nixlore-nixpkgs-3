@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owncloud: update minor versions, init 9.1.1
-Date: Sat, 24 Sep 2016 16:32:23 +0000
-Message-ID: <18927.c249373857@nixpkgs.nixlore.dev>
-In-Reply-To: <18927@nixpkgs.nixlore.dev>
-References: <18927@nixpkgs.nixlore.dev>
+Subject: Re: mesa_noglu.drivers closure size increase
+Date: Sat, 24 Sep 2016 16:38:45 +0000
+Message-ID: <18840.c249374212@nixpkgs.nixlore.dev>
+In-Reply-To: <18840@nixpkgs.nixlore.dev>
+References: <18840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18927#issuecomment-249373857
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18840#issuecomment-249374212
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schneefux, thanks for your PR! By analyzing the annotation information on this pull request, we identified @matthiasbeyer, @aborsu and @sargon to be potential reviewers
+Staged d2965a7d8.
