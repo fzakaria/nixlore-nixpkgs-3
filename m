@@ -1,45 +1,46 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] emacs-tuareg: 2.0.9 -> 2.0.10
-Date: Sat, 24 Sep 2016 00:36:50 +0000
-Message-ID: <18907.patch.f74316019d28@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] emacs-use-package: 20151112 -> 2.2
+Date: Sat, 24 Sep 2016 00:36:51 +0000
+Message-ID: <18907.patch.735ac8ebbb29@nixpkgs.nixlore.dev>
 In-Reply-To: <18907@nixpkgs.nixlore.dev>
 References: <18907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/f74316019d2898796166bb58ba7709848b14d16a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/735ac8ebbb29b20048f7e951f37eeefa8768b4d9
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/emacs-packages.nix | 16 ----------------
- 1 file changed, 16 deletions(-)
+ pkgs/top-level/emacs-packages.nix | 17 -----------------
+ 1 file changed, 17 deletions(-)
 
 diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index c4072b616e0d..c4289ffc9aa8 100644
+index c4289ffc9aa8..bd4b5013a66d 100644
 --- a/pkgs/top-level/emacs-packages.nix
 +++ b/pkgs/top-level/emacs-packages.nix
-@@ -339,22 +339,6 @@ let
+@@ -339,23 +339,6 @@ let
  
    tramp = callPackage ../applications/editors/emacs-modes/tramp { };
  
--  tuareg = melpaBuild rec {
--    pname = "tuareg";
--    version = "2.0.9";
+-  use-package = melpaBuild rec {
+-    pname   = "use-package";
+-    version = "20151112";
 -    src = fetchFromGitHub {
--      owner  = "ocaml";
+-      owner  = "jwiegley";
 -      repo   = pname;
--      rev    = version;
--      sha256 = "0jpcjy2a77mywba2vm61knj26pgylsmv5a21cdp80q40bac4i6bb";
+-      rev    = "77a77c8b03044f0279e00cadd6a6d1a7ae97b01";
+-      sha256 = "14v6wzqn2jhjdbr7nwqilxy9l79m1f2rdrz2c6c6pcla5yjpd1k0";
 -    };
--    packageRequires = [ caml ];
+-    packageRequires = [ bind-key diminish ];
+-    files = [ "use-package.el" ];
 -    meta = {
--      description = "Extension of OCaml mode for Emacs";
+-      description = "Isolate package configuration in your .emacs file";
 -      license = gpl3Plus;
 -    };
 -  };
 -
-   use-package = melpaBuild rec {
-     pname   = "use-package";
-     version = "20151112";
+   volatile-highlights = melpaBuild rec {
+     pname   = "volatile-highlights";
+     version = "1.11";
