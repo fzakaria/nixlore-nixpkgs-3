@@ -1,46 +1,42 @@
 From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] salt: 2015.8.8 -> 2016.3.3
-Date: Sat, 24 Sep 2016 00:35:20 +0000
-Message-ID: <18906.patch.f61b23cd232b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] SaltTesting: 2015.7.10 -> 2016.9.7
+Date: Sat, 24 Sep 2016 00:35:21 +0000
+Message-ID: <18906.patch.34b5d639c6cf@nixpkgs.nixlore.dev>
 In-Reply-To: <18906@nixpkgs.nixlore.dev>
 References: <18906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18906/commits/f61b23cd232bc5bebdabcd882eef6a56e016e81b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18906/commits/34b5d639c6cf443fc7cb3a472b29890cb863be2c
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/salt/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/tools/admin/salt/testing.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/admin/salt/default.nix b/pkgs/tools/admin/salt/default.nix
-index 8ea3e648c311..0e927dfe1c7a 100644
---- a/pkgs/tools/admin/salt/default.nix
-+++ b/pkgs/tools/admin/salt/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/tools/admin/salt/testing.nix b/pkgs/tools/admin/salt/testing.nix
+index 14105dc2f98c..ab5897fab6ca 100644
+--- a/pkgs/tools/admin/salt/testing.nix
++++ b/pkgs/tools/admin/salt/testing.nix
+@@ -2,17 +2,13 @@
  
  pythonPackages.buildPythonApplication rec {
-   name = "salt-${version}";
--  version = "2015.8.8";
-+  version = "2016.3.3";
+   name = "SaltTesting-${version}";
+-  version = "2015.7.10";
++  version = "2016.9.7";
  
    disabled = pythonPackages.isPy3k;
  
+-  propagatedBuildInputs = with pythonPackages; [
+-    six
+-  ];
+-
    src = fetchurl {
-     url = "mirror://pypi/s/salt/${name}.tar.gz";
--    sha256 = "1xcfcs50pyammb60myph4f8bi2r6iwkxwsnnhrjwvkv2ymxwxv5j";
-+    sha256 = "1djjglnh6203y8dirziz5w6zh2lgszxp8ivi86nb7fgijj2h61jr";
+     url = "mirror://pypi/S/SaltTesting/${name}.tar.gz";
+-    sha256 = "0p0y8kb77pis18rcig1kf9dnns4bnfa3mr91q40lq4mw63l1b34h";
++    sha256 = "0vcw1b1176qm9nkic3sbxh6vnv9kpd9kgyqz5fpsp5jnb2hsf1qx";
    };
  
-   propagatedBuildInputs = with pythonPackages; [
-@@ -26,7 +26,6 @@ pythonPackages.buildPythonApplication rec {
-     pyyaml
-     pyzmq
-     requests
--    salttesting
-     tornado
-   ] ++ extraInputs;
- 
+   meta = with stdenv.lib; {
