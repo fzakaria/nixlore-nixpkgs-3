@@ -1,45 +1,44 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] emacs-web-mode: 11.1.12 -> 14
-Date: Sat, 24 Sep 2016 00:36:54 +0000
-Message-ID: <18907.patch.130b436c9e52@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] emacs-wgrep: 20141017 -> 2.1.10
+Date: Sat, 24 Sep 2016 00:36:55 +0000
+Message-ID: <18907.patch.2ee88e61bb3f@nixpkgs.nixlore.dev>
 In-Reply-To: <18907@nixpkgs.nixlore.dev>
 References: <18907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/130b436c9e524e019e9cea27be363b56b4763ee7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/2ee88e61bb3f08e9c1e3585617ba12e74a2e127c
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/emacs-packages.nix | 16 ----------------
- 1 file changed, 16 deletions(-)
+ pkgs/top-level/emacs-packages.nix | 15 ---------------
+ 1 file changed, 15 deletions(-)
 
 diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index b7526b1c4587..2acb93540387 100644
+index 2acb93540387..c7a4359e8d1d 100644
 --- a/pkgs/top-level/emacs-packages.nix
 +++ b/pkgs/top-level/emacs-packages.nix
-@@ -339,22 +339,6 @@ let
+@@ -358,21 +358,6 @@ let
+     };
+   };
  
-   tramp = callPackage ../applications/editors/emacs-modes/tramp { };
- 
--  web-mode = melpaBuild rec {
--    pname   = "web-mode";
--    version = "11.1.12";
+-  wgrep = melpaBuild rec {
+-    pname   = "wgrep";
+-    version = "20141017";
 -    src = fetchFromGitHub {
--      owner  = "fxbois";
--      repo   = pname;
--      rev    = "67259f16bfaec5c006a53533b8feeba7771e1365";
--      sha256 = "16zcnwm7wnbl1xbsx7rr5rr697ax141akfx2lknwirx18vqmkijj";
+-      owner  = "mhayashi1120";
+-      repo   = "Emacs-wgrep";
+-      rev    = "7ef26c51feaef8a5ec0929737130ab8ba326983c";
+-      sha256 = "075z0glain0dp56d0cp468y5y88wn82ab26aapsrdzq8hmlshwn4";
 -    };
--
 -    meta = {
--      description = "Web template editing mode for Emacs";
--      license = gpl2;
+-      description = "Writable grep buffer mode for Emacs";
+-      license = gpl3Plus;
 -    };
 -  };
 -
-   weechat = melpaBuild rec {
-     pname   = "weechat.el";
-     version = "0.2.2";
+   zenburn-theme = melpaBuild rec {
+     pname   = "zenburn-theme";
+     version = "2.2";
