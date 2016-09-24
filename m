@@ -1,31 +1,46 @@
 From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] clwrapper: build-with-lisp.sh: asdf/image package is now uiop/image
-Date: Sat, 24 Sep 2016 00:37:00 +0000
-Message-ID: <18907.patch.dc260ab49da4@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] asdf: 3.1.6 -> 3.1.7
+Date: Sat, 24 Sep 2016 00:37:01 +0000
+Message-ID: <18907.patch.278b357be8eb@nixpkgs.nixlore.dev>
 In-Reply-To: <18907@nixpkgs.nixlore.dev>
 References: <18907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/dc260ab49da4b16e05b76d0de346eef09fa0d71c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/278b357be8eb9c5b30ae7ba3e4f5393c8b6eddcf
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lisp-modules/clwrapper/build-with-lisp.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/lisp-modules/asdf/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/lisp-modules/clwrapper/build-with-lisp.sh b/pkgs/development/lisp-modules/clwrapper/build-with-lisp.sh
-index 030e9e403237..13965f14c5e2 100755
---- a/pkgs/development/lisp-modules/clwrapper/build-with-lisp.sh
-+++ b/pkgs/development/lisp-modules/clwrapper/build-with-lisp.sh
-@@ -47,7 +47,7 @@ case "$NIX_LISP" in
-                   :toplevel (lambda ()
-                     (setf common-lisp:*standard-input* (sb-sys::make-fd-stream 0 :input t :buffering :line))
-                     (setf common-lisp:*standard-output* (sb-sys::make-fd-stream 1 :output t :buffering :line))
--                    (setf asdf/image:*command-line-arguments* (cdr sb-ext:*posix-argv*))
-+                    (setf uiop/image:*command-line-arguments* (cdr sb-ext:*posix-argv*))
-                     $code)
-                     :executable t :save-runtime-options t :purify t))"
-                 systems=":sb-posix $systems"
+diff --git a/pkgs/development/lisp-modules/asdf/default.nix b/pkgs/development/lisp-modules/asdf/default.nix
+index dbf429d8daf8..278690f3a1c8 100644
+--- a/pkgs/development/lisp-modules/asdf/default.nix
++++ b/pkgs/development/lisp-modules/asdf/default.nix
+@@ -3,11 +3,11 @@ let
+   s = # Generated upstream information
+   rec {
+     baseName="asdf";
+-    version="3.1.6";
++    version="3.1.7";
+     name="${baseName}-${version}";
+-    hash="0535pf1828w5q6ydhmawf5f33xh6bc2czw76llgpikla0gdzh58w";
+-    url="http://common-lisp.net/project/asdf/archives/asdf-3.1.6.tar.gz";
+-    sha256="0535pf1828w5q6ydhmawf5f33xh6bc2czw76llgpikla0gdzh58w";
++    hash="16x065q6adidbdr77axsxz4f8c818szfz0b9sw1a4c89y82ylsnn";
++    url="http://common-lisp.net/project/asdf/archives/asdf-3.1.7.tar.gz";
++    sha256="16x065q6adidbdr77axsxz4f8c818szfz0b9sw1a4c89y82ylsnn";
+   };
+   buildInputs = [
+     texinfo texLive perl
+@@ -19,6 +19,7 @@ stdenv.mkDerivation {
+   src = fetchurl {
+     inherit (s) url sha256;
+   };
++  sourceRoot = ".";
+   buildPhase = ''
+     make build/asdf.lisp
+     make -C doc asdf.info asdf.html
