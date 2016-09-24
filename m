@@ -1,18 +1,19 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Miscellaneous: Don't use mkEnableOption
-Date: Sat, 24 Sep 2016 21:16:35 +0000
-Message-ID: <18803.c249388114@nixpkgs.nixlore.dev>
-In-Reply-To: <18803@nixpkgs.nixlore.dev>
-References: <18803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Create top-level fonts namespace
+Date: Sat, 24 Sep 2016 21:18:40 +0000
+Message-ID: <18928.c249388207@nixpkgs.nixlore.dev>
+In-Reply-To: <18928@nixpkgs.nixlore.dev>
+References: <18928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18803#issuecomment-249388114
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18928#issuecomment-249388207
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am against this change.
+Awesome! Thanks for working on this!
 
-We can write programs in any language with only basic functions and primitives. But we can also use libs and make our code easier to use and read. The same thing is with `mkEnableOption`. If it's hard for you to use it -- don't use it, but please don't think that everyone is like you. Learn nix and start write better nix code.
-If we are talking about newbies then we must deprecate any use of any lib in any language, because "it will be hard for them to read and understand the code!". That's pretty dumb reason.
+I think it might be appropriate to maintain aliases to the old attribute names for a release cycle to not break peoples' configuration unexpectedly. I also think this change could use a mention in the release notes.
+
+This is also a good opportunity to clean up the attribute names, for example, instead of `fonts.anonymousPro` and `fonts.dejavu_fonts` we could have `fonts.anonymous-pro` and `fonts.dejavu-fonts`…
