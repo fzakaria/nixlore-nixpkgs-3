@@ -1,120 +1,36 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] spice-gtk: 0.29 -> 0.32
-Date: Sat, 24 Sep 2016 11:46:58 +0000
-Message-ID: <18921.patch.6d1638e6975b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] spice-protocol: 0.12.10 -> 0.12.12
+Date: Sat, 24 Sep 2016 11:46:59 +0000
+Message-ID: <18921.patch.1e7d2209610c@nixpkgs.nixlore.dev>
 In-Reply-To: <18921@nixpkgs.nixlore.dev>
 References: <18921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18921/commits/6d1638e6975b96a1b96b325bcdfc0a98c316b3cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18921/commits/1e7d2209610c8580c0683ec502a4584dcac9a140
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/3.20/default.nix         |  4 ++--
- .../libraries/spice-gtk/default.nix            | 18 +++++++++---------
- pkgs/top-level/all-packages.nix                |  4 ++--
- 3 files changed, 13 insertions(+), 13 deletions(-)
+ pkgs/development/libraries/spice-protocol/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.20/default.nix b/pkgs/desktops/gnome-3/3.20/default.nix
-index b19a8823fc69..599815b59a70 100644
---- a/pkgs/desktops/gnome-3/3.20/default.nix
-+++ b/pkgs/desktops/gnome-3/3.20/default.nix
-@@ -271,7 +271,7 @@ let
+diff --git a/pkgs/development/libraries/spice-protocol/default.nix b/pkgs/development/libraries/spice-protocol/default.nix
+index 0f9b1288cc49..bd56d880f94a 100644
+--- a/pkgs/development/libraries/spice-protocol/default.nix
++++ b/pkgs/development/libraries/spice-protocol/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
  
-   gnome-boxes = callPackage ./apps/gnome-boxes {
-     gtkvnc = pkgs.gtkvnc.override { enableGTK3 = true; };
--    spice_gtk = pkgs.spice_gtk.override { enableGTK3 = true; };
-+    spice_gtk = pkgs.spice_gtk;
-   };
- 
-   gnome-calendar = callPackage ./apps/gnome-calendar { };
-@@ -390,7 +390,7 @@ let
-   gpaste = callPackage ./misc/gpaste { };
- 
-   pidgin-im-gnome-shell-extension = callPackage ./misc/pidgin { };
--  
-+
-   gtkhtml = callPackage ./misc/gtkhtml { };
- 
-   pomodoro = callPackage ./misc/pomodoro { };
-diff --git a/pkgs/development/libraries/spice-gtk/default.nix b/pkgs/development/libraries/spice-gtk/default.nix
-index ff842eff2fbf..7fc39cfd52b2 100644
---- a/pkgs/development/libraries/spice-gtk/default.nix
-+++ b/pkgs/development/libraries/spice-gtk/default.nix
-@@ -1,24 +1,24 @@
--{ stdenv, fetchurl, pkgconfig, gtk2, spice_protocol, intltool, celt_0_5_1
-+{ stdenv, fetchurl, pkgconfig, spice_protocol, intltool, celt_0_5_1
- , openssl, libpulseaudio, pixman, gobjectIntrospection, libjpeg_turbo, zlib
- , cyrus_sasl, pythonPackages, autoreconfHook, usbredir, libsoup
--, gtk3, enableGTK3 ? false }:
-+, gtk3, epoxy }:
- 
- with stdenv.lib;
- 
- let
-   inherit (pythonPackages) python pygtk;
- in stdenv.mkDerivation rec {
--  name = "spice-gtk-0.29";
-+  name = "spice-gtk-0.32";
+ stdenv.mkDerivation rec {
+-  name = "spice-protocol-0.12.10";
++  name = "spice-protocol-0.12.12";
  
    src = fetchurl {
-     url = "http://www.spice-space.org/download/gtk/${name}.tar.bz2";
--    sha256 = "0wz9sm44gnmwjpmyacwd5jyzvhfl1wlf1dn3qda20si42cky5is4";
-+    sha256 = "00pf94xh2xf0h1g13lnavxrysd0d0x22l5jl108cvq1mjc4z8j2c";
+     url = "http://www.spice-space.org/download/releases/${name}.tar.bz2";
+-    sha256 = "1yrfacqgnabmx2q768mim892ga2wnlp5cavkf51v3idyjmqhv3vq";
++    sha256 = "00wx81f2ml62g3maw63jq9w217zym921rdi38h7lpm5m8ckxraqp";
    };
  
-   buildInputs = [
-     spice_protocol celt_0_5_1 openssl libpulseaudio pixman gobjectIntrospection
--    libjpeg_turbo zlib cyrus_sasl python pygtk usbredir
--  ] ++ (if enableGTK3 then [ gtk3 ] else [ gtk2 ]);
-+    libjpeg_turbo zlib cyrus_sasl python pygtk usbredir gtk3 epoxy
-+  ];
- 
-   nativeBuildInputs = [ pkgconfig intltool libsoup autoreconfHook ];
- 
-@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
- 
-   configureFlags = [
-     "--disable-maintainer-mode"
--    (if enableGTK3 then "--with-gtk3" else "--with-gtk=2.0")
-+    "--with-gtk3"
-   ];
- 
-   dontDisableStatic = true; # Needed by the coroutine test
-@@ -43,9 +43,9 @@ in stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
- 
-   meta = {
--    description = "A GTK+2 and GTK+3 SPICE widget";
-+    description = "A GTK+3 SPICE widget";
-     longDescription = ''
--      spice-gtk is a GTK+2 and GTK+3 SPICE widget. It features glib-based
-+      spice-gtk is a GTK+3 SPICE widget. It features glib-based
-       objects for SPICE protocol parsing and a gtk widget for embedding
-       the SPICE display into other applications such as virt-manager.
-       Python bindings are available too.
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 434b0674c9a0..f4b44a959353 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15328,7 +15328,7 @@ in
- 
-   virt-viewer = callPackage ../applications/virtualization/virt-viewer {
-     gtkvnc = gtkvnc.override { enableGTK3 = true; };
--    spice_gtk = spice_gtk.override { enableGTK3 = true; };
-+    spice_gtk = spice_gtk;
-   };
- 
-   virtmanager = callPackage ../applications/virtualization/virt-manager {
-@@ -15336,7 +15336,7 @@ in
-     vte = gnome3.vte;
-     dconf = gnome3.dconf;
-     gtkvnc = gtkvnc.override { enableGTK3 = true; };
--    spice_gtk = spice_gtk.override { enableGTK3 = true; };
-+    spice_gtk = spice_gtk;
-     system-libvirt = libvirt;
-   };
- 
+   postInstall = ''
