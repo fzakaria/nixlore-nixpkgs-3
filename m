@@ -1,47 +1,44 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] emacs-git-gutter: 20150930 -> 0.90
-Date: Sat, 24 Sep 2016 00:36:01 +0000
-Message-ID: <18907.patch.d8f7cf29baae@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] emacs-git-timemachine: 2.3 -> 3.0
+Date: Sat, 24 Sep 2016 00:36:02 +0000
+Message-ID: <18907.patch.91db9ce9b0d5@nixpkgs.nixlore.dev>
 In-Reply-To: <18907@nixpkgs.nixlore.dev>
 References: <18907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/d8f7cf29baae860d2cc715e667383076000c50e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/91db9ce9b0d58001d3576817aac447eb32cfa16d
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/emacs-packages.nix | 18 ------------------
- 1 file changed, 18 deletions(-)
+ pkgs/top-level/emacs-packages.nix | 15 ---------------
+ 1 file changed, 15 deletions(-)
 
 diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index f9b10c85a2de..b669c450079e 100644
+index b669c450079e..7291b2f3c96d 100644
 --- a/pkgs/top-level/emacs-packages.nix
 +++ b/pkgs/top-level/emacs-packages.nix
-@@ -284,24 +284,6 @@ let
+@@ -284,21 +284,6 @@ let
      inherit (external.rtags) meta;
    };
  
--  git-gutter = melpaBuild rec {
--    pname = "git-gutter";
--    version = "20150930";
+-  git-timemachine = melpaBuild rec {
+-    pname = "git-timemachine";
+-    version = "2.3";
 -    src = fetchFromGitHub {
--      owner  = "syohex";
--      repo   = "emacs-git-gutter";
--      rev    = "df7fb13481bea2b1476ca8a20bc958b17d1e06ae";
--      sha256 = "1xwdyjh13lp06yy9477013nj6idpsjr4ifg7hmyk5ai80axkgly7";
+-      owner  = "pidu";
+-      repo   = pname;
+-      rev    = version;
+-      sha256 = "1lm6rgbzbxnwfn48xr6bg05lb716grfr4nqm8lvjm64nabh5y9bh";
 -    };
--    files = [ "git-gutter.el" ];
 -    meta = {
--      description = "Show diff status of lines in a buffer relative to Git, mercurial, svn or bazaar repo's HEAD";
+-      description = "Step through historic revisions of Git controlled files";
 -      license = gpl3Plus;
 -    };
 -  };
 -
--  #TODO git-gutter-fringe
--
-   git-timemachine = melpaBuild rec {
-     pname = "git-timemachine";
-     version = "2.3";
+   gitattributes-mode = melpaBuild rec {
+     pname = "gitattributes-mode";
+     version = "1.0.0";
