@@ -1,12 +1,12 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] evil-indent-textobject: 0.2 -> 20130831.1519
-Date: Sat, 24 Sep 2016 00:35:51 +0000
-Message-ID: <18907.patch.3fadcaee0d65@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] emacs-evil-leader: 0.4.3 -> 0.4.3
+Date: Sat, 24 Sep 2016 00:35:52 +0000
+Message-ID: <18907.patch.f8a73344623f@nixpkgs.nixlore.dev>
 In-Reply-To: <18907@nixpkgs.nixlore.dev>
 References: <18907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/3fadcaee0d65b97514ad3e25cd44ccf0af1e8ce1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907/commits/f8a73344623f437877b7da4361e9fd8c61537a42
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,29 +17,29 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 16 deletions(-)
 
 diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index 31f848da33cd..0f2b00911fc7 100644
+index 0f2b00911fc7..c287e320160c 100644
 --- a/pkgs/top-level/emacs-packages.nix
 +++ b/pkgs/top-level/emacs-packages.nix
-@@ -213,22 +213,6 @@ let
+@@ -229,22 +229,6 @@ let
      };
    };
  
--  evil-indent-textobject = melpaBuild rec {
--    pname   = "evil-indent-textobject";
--    version = "0.2";
+-  evil-leader = melpaBuild rec {
+-    pname   = "evil-leader";
+-    version = "0.4.3";
 -    src = fetchFromGitHub {
 -      owner  = "cofi";
 -      repo   = pname;
--      rev    = "70a1154a531b7cfdbb9a31d6922482791e20a3a7";
--      sha256 = "0nghisnc49ivh56mddfdlcbqv3y2vqzjvkpgwv3zp80ga6ghvdmz";
+-      rev    = version;
+-      sha256 = "1k2zinchs0jjllp8zkpggckyy63dkyi5yig3p46vh4w45jdzysk5";
 -    };
 -    packageRequires = [ evil ];
 -    meta = {
--      description = "Textobject for evil based on indentation";
--      license = gpl2Plus;
+-      description = "<leader> key for evil";
+-      license = gpl3Plus;
 -    };
 -  };
 -
-   evil-jumper = melpaBuild rec {
-     pname   = "evil-jumper";
-     version = "20151017";
+   evil-mc = melpaBuild rec {
+     pname   = "evil-mc";
+     version = "20150117";
