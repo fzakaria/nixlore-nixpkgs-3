@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcsh: 1.20141026-1 -> 1.20151229-1
-Date: Sat, 24 Sep 2016 15:10:24 +0000
-Message-ID: <18926.merged.1474729824@nixpkgs.nixlore.dev>
-In-Reply-To: <18926@nixpkgs.nixlore.dev>
-References: <18926@nixpkgs.nixlore.dev>
+Subject: Re: Bug Fix Bonanza: Triage Vulnerabilities Since 16.03 (Vulnerability Roundup 1)
+Date: Sat, 24 Sep 2016 15:34:40 +0000
+Message-ID: <18856.c249370833@nixpkgs.nixlore.dev>
+In-Reply-To: <18856@nixpkgs.nixlore.dev>
+References: <18856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18926
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18856#issuecomment-249370833
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e741cf60380f655c88867c57058c1f24a33b64e.
+I've ticked off lots of issues I've fixed in the last few months.
