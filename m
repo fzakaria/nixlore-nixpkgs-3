@@ -1,15 +1,15 @@
 From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailman: 2.1.18 -> 2.1.23
-Date: Sat, 24 Sep 2016 21:05:49 +0000
-Message-ID: <18900.merged.1474751149@nixpkgs.nixlore.dev>
-In-Reply-To: <18900@nixpkgs.nixlore.dev>
-References: <18900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ikiwiki: 3.20150614 -> 3.20160905
+Date: Sat, 24 Sep 2016 21:05:59 +0000
+Message-ID: <18899.merged.1474751159@nixpkgs.nixlore.dev>
+In-Reply-To: <18899@nixpkgs.nixlore.dev>
+References: <18899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18899
 X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fa0a4fafdbf85c91ca5556a6a9801fb31d330ed.
+Merged into master as 3324c19a8476ecbbbcd4501c3fbc92e6424b8687.
