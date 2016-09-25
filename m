@@ -1,15 +1,33 @@
-From: "mikefaille" <mikefaille@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Kubernetes : upgrade to 1.3 and various adaptations
-Date: Sun, 25 Sep 2016 13:34:52 +0000
-Message-ID: <18673.c249422160@nixpkgs.nixlore.dev>
-In-Reply-To: <18673@nixpkgs.nixlore.dev>
-References: <18673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lcms2: 2.7 -> 2.8
+Date: Sun, 25 Sep 2016 13:40:42 +0000
+Message-ID: <18950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18673#issuecomment-249422160
-X-GitHub-Login: mikefaille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18950
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could help if needed. It will be a pleasure.
+###### Motivation for this change
+
+will cause rebuilds...
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18950
+base-commit: bfbca9dacd12d24c0d6179cc6d9b0775a9819caa
