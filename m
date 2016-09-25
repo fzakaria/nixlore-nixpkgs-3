@@ -1,68 +1,38 @@
 From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pdfpc: update to current unstable version
-Date: Sun, 25 Sep 2016 17:34:35 +0000
-Message-ID: <18957.patch.d6e579c2f4bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] valauncher: use gtk3 and vala from gnome package set
+Date: Sun, 25 Sep 2016 17:34:36 +0000
+Message-ID: <18957.patch.28dc37d7edf9@nixpkgs.nixlore.dev>
 In-Reply-To: <18957@nixpkgs.nixlore.dev>
 References: <18957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18957/commits/d6e579c2f4bf2498eb4df4da2253b1238a0ba5a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18957/commits/28dc37d7edf9ff20640f3663255cb91cf85024e4
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The unstable version is required to use a newer vala version.
-The problem was fixed Apr 19, but no new pdfpc release was made since
-then.
-Upstream bug report: https://github.com/pdfpc/pdfpc/issues/168
 ---
- pkgs/applications/misc/pdfpc/default.nix | 13 +++++++------
- pkgs/top-level/all-packages.nix          |  1 -
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/applications/misc/valauncher/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/pdfpc/default.nix b/pkgs/applications/misc/pdfpc/default.nix
-index 96ad943ad57c..6b7190f30d5d 100644
---- a/pkgs/applications/misc/pdfpc/default.nix
-+++ b/pkgs/applications/misc/pdfpc/default.nix
-@@ -1,21 +1,22 @@
--{ stdenv, fetchFromGitHub, cmake, makeWrapper, pkgconfig, vala_0_26, gtk3, libgee
-+{ stdenv, fetchFromGitHub, cmake, makeWrapper, pkgconfig, gnome3
- , poppler, libpthreadstubs, gstreamer, gst-plugins-base, librsvg }:
+diff --git a/pkgs/applications/misc/valauncher/default.nix b/pkgs/applications/misc/valauncher/default.nix
+index 7d35f1f64a8e..bda387064a15 100644
+--- a/pkgs/applications/misc/valauncher/default.nix
++++ b/pkgs/applications/misc/valauncher/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cmake, gtk3, vala_0_26, pkgconfig, gnome3 }:
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, gnome3 }:
  
  stdenv.mkDerivation rec {
-   name = "${product}-${version}";
-   product = "pdfpc";
--  version = "4.0.2";
-+  version = "4.0.2-unstable-2016-09-24";
- 
-   src = fetchFromGitHub {
-     repo = "pdfpc";
-     owner = "pdfpc";
--    rev = "v${version}";
--    sha256 = "0151i9msagcqcfaddgd1vkmman0qgqy6s3714sqas568r4r9ngdk";
-+    rev = "b7816ea373d52e178e0784770ce985975a4f7a35";
-+    sha256 = "17nnqcz4jh8p3r0nidmdc9qz1c9l8jqs07cs16hg2j2g1p343kgx";
+   version = "1.2";
+@@ -11,7 +11,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1d1gfmzmr5ra2rnjc6rbz31mf3hk7q04lh4i1hljgk7fh90dacb6";
    };
  
-   nativeBuildInputs = [ cmake pkgconfig ];
--  buildInputs = [ gstreamer gst-plugins-base vala_0_26 gtk3 libgee poppler
--                  libpthreadstubs makeWrapper librsvg ];
-+  buildInputs = [ gstreamer gst-plugins-base poppler
-+                  libpthreadstubs makeWrapper librsvg ]
-+                ++ (with gnome3; [ vala gtk3 libgee]);
+-  buildInputs = [ cmake gtk3 vala_0_26 pkgconfig gnome3.libgee ];
++  buildInputs = [ cmake pkgconfig ]
++                ++ (with gnome3; [ gtk3 vala libgee ]);
  
-   postInstall = ''
-     wrapProgram $out/bin/pdfpc \
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 404965ccf52b..efdc72453840 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14572,7 +14572,6 @@ in
-   pdfgrep  = callPackage ../tools/typesetting/pdfgrep { };
- 
-   pdfpc = callPackage ../applications/misc/pdfpc {
--    inherit (gnome3) libgee;
-     inherit (gst_all_1) gstreamer gst-plugins-base;
-   };
- 
+   meta = with stdenv.lib; {
+       description = "A fast dmenu-like gtk3 application launcher";
