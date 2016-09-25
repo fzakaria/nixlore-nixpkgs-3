@@ -1,15 +1,15 @@
-From: "mbbx6spp" <mbbx6spp@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kibana: 4.5.2 -> 4.6.0
-Date: Sun, 25 Sep 2016 17:26:23 +0000
-Message-ID: <18277.c249434254@nixpkgs.nixlore.dev>
+Date: Sun, 25 Sep 2016 19:40:15 +0000
+Message-ID: <18277.merged.1474832415@nixpkgs.nixlore.dev>
 In-Reply-To: <18277@nixpkgs.nixlore.dev>
 References: <18277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18277#issuecomment-249434254
-X-GitHub-Login: mbbx6spp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18277
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be good to go now.
+Merged into master as 46ff1c385f04cdadb371a3698533aff093097521.
