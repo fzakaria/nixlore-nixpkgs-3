@@ -1,17 +1,95 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] WIP: Fix CI errors in vulkan packages
-Date: Sun, 25 Sep 2016 00:35:14 +0000
-Message-ID: <18940@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] glslang: init at 20160727
+Date: Sun, 25 Sep 2016 00:35:15 +0000
+Message-ID: <18940.patch.782113dc6c01@nixpkgs.nixlore.dev>
+In-Reply-To: <18940@nixpkgs.nixlore.dev>
+References: <18940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18940/commits/782113dc6c01567c96e06d628bbbfdf7b8f444ca
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix for #14404
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/18940
-base-commit: b49d147a05edec74af6e3c4e1e23f36bf65fe66b
+ .../development/compilers/glslang/default.nix | 22 ++++++++++++++++
+ .../compilers/glslang/install-headers.patch   | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/compilers/glslang/default.nix
+ create mode 100644 pkgs/development/compilers/glslang/install-headers.patch
+
+diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
+new file mode 100644
+index 000000000000..3d0785f702cc
+--- /dev/null
++++ b/pkgs/development/compilers/glslang/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, fetchFromGitHub, cmake, bison }:
++
++stdenv.mkDerivation rec {
++  name = "glslang-${version}";
++  version = "2016-07-27";
++
++  src = fetchFromGitHub {
++    owner = "KhronosGroup";
++    repo = "glslang";
++    rev = "8c8505c60454549181d78301933f3f108e2f55e6";
++    sha256 = "1219sq86pz6k8nzg9sqm34b0rdv6kkjirg54y6b2r5ak568r4kwx";
++  };
++
++  patches = [ ./install-headers.patch ];
++
++  buildInputs = [ cmake bison ];
++
++  meta = with stdenv.lib; {
++    inherit (src.meta) homepage;
++    description = "Khronos reference front-end for GLSL and ESSL";
++  };
++}
+diff --git a/pkgs/development/compilers/glslang/install-headers.patch b/pkgs/development/compilers/glslang/install-headers.patch
+new file mode 100644
+index 000000000000..73b31ae3a67c
+--- /dev/null
++++ b/pkgs/development/compilers/glslang/install-headers.patch
+@@ -0,0 +1,26 @@
++diff --git a/SPIRV/CMakeLists.txt b/SPIRV/CMakeLists.txt
++index 50cda68..d4ba381 100755
++--- a/SPIRV/CMakeLists.txt
+++++ b/SPIRV/CMakeLists.txt
++@@ -26,3 +26,8 @@ endif(WIN32)
++
++ install(TARGETS SPIRV
++         ARCHIVE DESTINATION lib)
+++
+++foreach(file ${HEADERS})
+++    get_filename_component(dir ${file} DIRECTORY)
+++    install(FILES ${file} DESTINATION include/SPIRV/${dir})
+++endforeach()
++diff --git a/glslang/CMakeLists.txt b/glslang/CMakeLists.txt
++index 28f4742..5a25cbb 100644
++--- a/glslang/CMakeLists.txt
+++++ b/glslang/CMakeLists.txt
++@@ -87,3 +87,8 @@ endif(WIN32)
++
++ install(TARGETS glslang
++         ARCHIVE DESTINATION lib)
+++
+++foreach(file ${HEADERS})
+++    get_filename_component(dir ${file} DIRECTORY)
+++    install(FILES ${file} DESTINATION include/glslang/${dir})
+++endforeach()
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1261c3dce732..22a94119eb3f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4783,6 +4783,8 @@ in
+ 
+   dotnetPackages = recurseIntoAttrs (callPackage ./dotnet-packages.nix {});
+ 
++  glslang = callPackage ../development/compilers/glslang { };
++
+   go_bootstrap = callPackage ../development/compilers/go/1.4.nix {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
