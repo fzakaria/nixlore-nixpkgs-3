@@ -1,15 +1,15 @@
-From: "mbbx6spp" <mbbx6spp@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kibana: 4.5.2 -> 4.6.0
-Date: Sun, 25 Sep 2016 13:13:14 +0000
-Message-ID: <18277.c249421235@nixpkgs.nixlore.dev>
-In-Reply-To: <18277@nixpkgs.nixlore.dev>
-References: <18277@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Kernel_warning_about_zswap_during_boot_after_16.03_?= =?utf-8?q?=E2=86=92_16.09?=
+Date: Sun, 25 Sep 2016 14:07:03 +0000
+Message-ID: <18533.c249423705@nixpkgs.nixlore.dev>
+In-Reply-To: <18533@nixpkgs.nixlore.dev>
+References: <18533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18277#issuecomment-249421235
-X-GitHub-Login: mbbx6spp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18533#issuecomment-249423705
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Taking a moment to push since I rebased on `origin/master`. It should show any moment.
+We should also port the change onto 16.09.
