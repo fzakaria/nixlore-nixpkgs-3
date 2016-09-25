@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bug Fix Bonanza: Triage Vulnerabilities Since 16.03 (Vulnerability Roundup 1)
-Date: Sun, 25 Sep 2016 13:43:31 +0000
-Message-ID: <18856.c249422549@nixpkgs.nixlore.dev>
-In-Reply-To: <18856@nixpkgs.nixlore.dev>
-References: <18856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcms2: 2.7 -> 2.8
+Date: Sun, 25 Sep 2016 13:44:25 +0000
+Message-ID: <18950.c249422598@nixpkgs.nixlore.dev>
+In-Reply-To: <18950@nixpkgs.nixlore.dev>
+References: <18950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18856#issuecomment-249422549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18950#issuecomment-249422598
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lcms2 was only vulnerable until 2.5: https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-4160
+The latter one. 2.7 is also safe.
