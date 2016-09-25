@@ -1,61 +1,33 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] busybox: 1.23.2 -> 1.24.2
-Date: Sun, 25 Sep 2016 07:04:07 +0000
-Message-ID: <18943.patch.74876b0cad10@nixpkgs.nixlore.dev>
-In-Reply-To: <18943@nixpkgs.nixlore.dev>
-References: <18943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eog: 3.20.3 -> 3.20.4
+Date: Sun, 25 Sep 2016 07:27:55 +0000
+Message-ID: <18944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18943/commits/74876b0cad109eca1a94f96abba068042aa7e4ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18944
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://lwn.net/Vulnerabilities/696815/
----
- pkgs/os-specific/linux/busybox/busybox-in-store.patch | 9 ++++-----
- pkgs/os-specific/linux/busybox/default.nix            | 4 ++--
- 2 files changed, 6 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/busybox/busybox-in-store.patch b/pkgs/os-specific/linux/busybox/busybox-in-store.patch
-index ea245a49259b..ab072efd930d 100644
---- a/pkgs/os-specific/linux/busybox/busybox-in-store.patch
-+++ b/pkgs/os-specific/linux/busybox/busybox-in-store.patch
-@@ -2,14 +2,13 @@ Allow BusyBox to be invoked as "<something>-busybox". This is
- necessary when it's run from the Nix store as <hash>-busybox during
- stdenv bootstrap.
- 
--diff -ru -x '*~' busybox-1.22.1-orig/libbb/appletlib.c busybox-1.22.1/libbb/appletlib.c
----- busybox-1.22.1-orig/libbb/appletlib.c	2014-01-09 19:15:44.000000000 +0100
--+++ busybox-1.22.1/libbb/appletlib.c	2014-10-29 09:53:01.232052068 +0100
--@@ -764,7 +764,7 @@
-+--- busybox-1.24.2-orig/libbb/appletlib.c	2016-03-17 21:35:49.000000000 +0100
-++++ busybox-1.24.2/libbb/appletlib.c	2016-09-25 08:48:18.293104041 +0200
-+@@ -779,7 +779,7 @@
-  	int applet = find_applet_by_name(name);
-  	if (applet >= 0)
-  		run_applet_no_and_exit(applet, argv);
---	if (strncmp(name, "busybox", 7) == 0)
-+-	if (is_prefixed_with(name, "busybox"))
- +	if (strstr(name, "busybox") != 0)
-  		exit(busybox_main(argv));
-  }
-diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-index a33a0584a206..2563c4428223 100644
---- a/pkgs/os-specific/linux/busybox/default.nix
-+++ b/pkgs/os-specific/linux/busybox/default.nix
-@@ -26,11 +26,11 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  name = "busybox-1.23.2";
-+  name = "busybox-1.24.2";
- 
-   src = fetchurl {
-     url = "http://busybox.net/downloads/${name}.tar.bz2";
--    sha256 = "16ii9sqracvh2r1gfzhmlypl269nnbkpvrwa7270k35d3bigk9h5";
-+    sha256 = "0mf8f6ly8yi1fbr15jkyv6hxwh2x800x661rcd11rwsnqqzga7p7";
-   };
- 
-   hardeningDisable = [ "format" ] ++ lib.optional enableStatic [ "fortify" ];
+previously version number did not match with source
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18944
+base-commit: ec8d5945cef0df538c071c75233be3af168f4cff
