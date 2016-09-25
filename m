@@ -1,15 +1,15 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruby: remove 1.9 (WIP)
-Date: Sun, 25 Sep 2016 08:09:30 +0000
-Message-ID: <18385.c249408910@nixpkgs.nixlore.dev>
-In-Reply-To: <18385@nixpkgs.nixlore.dev>
-References: <18385@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Kernel_warning_about_zswap_during_boot_after_16.03_?= =?utf-8?q?=E2=86=92_16.09?=
+Date: Sun, 25 Sep 2016 08:33:08 +0000
+Message-ID: <18533.closed.1474792388@nixpkgs.nixlore.dev>
+In-Reply-To: <18533@nixpkgs.nixlore.dev>
+References: <18533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18385#issuecomment-249408910
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18533
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz I am currently on a slow and sporadic internet connection (this month and for the next month too). Hence I have been unable to move forward on this. I changed the title to WIP, and can close it for now and reopen it later if that is better.
+Closed.
