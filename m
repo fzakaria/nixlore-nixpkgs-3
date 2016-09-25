@@ -1,15 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinc: 20160511 -> 20160924
-Date: Sun, 25 Sep 2016 12:59:28 +0000
-Message-ID: <18913.c249420549@nixpkgs.nixlore.dev>
-In-Reply-To: <18913@nixpkgs.nixlore.dev>
-References: <18913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jq: Fix CVE-2015-8863 and CVE-2016-4074
+Date: Sun, 25 Sep 2016 13:10:33 +0000
+Message-ID: <18908.rc80381731@nixpkgs.nixlore.dev>
+In-Reply-To: <18908.rc80371149@nixpkgs.nixlore.dev>
+References: <18908@nixpkgs.nixlore.dev> <18908.rc80371149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18913#issuecomment-249420549
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18908#discussion_r80381731
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally, I'd prefer Nixpkgs to ship a copy of `tinc` that resembles what people get when they download the pristine copy from upstream. If what we're distributing here is essentially a fork, then it should be clearly labeled so. IMHO, the proper way to get Nix-specific features in is to submit pull requests upstream.
+> diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
+> @@ -1,33 +1,35 @@
+> [...]
+> +{ stdenv, lib, fetchFromGitHub, autoreconfHook,  oniguruma }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "jq-${version}";
+> +  version = "something";
+> +
+> +  # Fix for CVE-2015-8863 is in master,
+> +  # but no release has been made since then (latest release was last year)
+
+Hmm, I see. In that case it could make sense to use the master. But we should review the changes in master and do some tests before using that version. Do you know why 1.6 is delayed? Is that due to a bug that could be a dealbreaker?
