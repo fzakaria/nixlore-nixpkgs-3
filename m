@@ -1,15 +1,29 @@
-From: "apeyroux" <apeyroux@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pythonPackages.jsbeautifier: init at 1.6.4.0
-Date: Sun, 25 Sep 2016 20:19:51 +0000
-Message-ID: <18958.c249444189@nixpkgs.nixlore.dev>
-In-Reply-To: <18958@nixpkgs.nixlore.dev>
-References: <18958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.django_accept_header: init at 0.3.2
+Date: Sun, 25 Sep 2016 20:39:40 +0000
+Message-ID: <18960.rc80391465@nixpkgs.nixlore.dev>
+In-Reply-To: <18960.rc80390529@nixpkgs.nixlore.dev>
+References: <18960@nixpkgs.nixlore.dev> <18960.rc80390529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18958#issuecomment-249444189
-X-GitHub-Login: apeyroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18960#discussion_r80391465
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to add editorconfig.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -9480,6 +9480,25 @@ in modules // {
+> [...]
+> +
+> +    buildInputs =  with self; [ pytest ];
+> +    propagatedBuildInputs = with self; [ django ];
+> +
+> +    meta = {
+> +      descriotion = "A Django middleware that inspects the HTTP Accept headers sent by browsers";
+> +      homepage = https://github.com/fladi/django-accept-header;
+> +      license = lib.licenses.free; # ISC License (ISCL), MIT like
+
+Fixed.
+
+Thanks
