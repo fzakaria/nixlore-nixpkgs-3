@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vala_0_26: remove
-Date: Sun, 25 Sep 2016 18:31:28 +0000
-Message-ID: <18957.c249437758@nixpkgs.nixlore.dev>
-In-Reply-To: <18957@nixpkgs.nixlore.dev>
-References: <18957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcgi: Patch to protect against stack smashing
+Date: Sun, 25 Sep 2016 18:33:01 +0000
+Message-ID: <18919.merged.1474828381@nixpkgs.nixlore.dev>
+In-Reply-To: <18919@nixpkgs.nixlore.dev>
+References: <18919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18957#issuecomment-249437758
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18919
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@groxxda sure feel free to send a PR only for that
+Merged into master as fe27ae5f27f7eeca1839d03abbe188796e49d326.
