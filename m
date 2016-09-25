@@ -1,70 +1,52 @@
 From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] shaderc-git: init at 2016-09-08
-Date: Sun, 25 Sep 2016 00:35:22 +0000
-Message-ID: <18940.patch.6a61a95b1b97@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] vulkan-loader: fix evaluation without source
+Date: Sun, 25 Sep 2016 00:35:23 +0000
+Message-ID: <18940.patch.e32090412d7b@nixpkgs.nixlore.dev>
 In-Reply-To: <18940@nixpkgs.nixlore.dev>
 References: <18940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18940/commits/6a61a95b1b979276410458151427b0278f0062fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18940/commits/e32090412d7b01b6a9d869d8df0ec3cadbac6e80
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/compilers/shaderc/default.nix | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/compilers/shaderc/default.nix
+ .../libraries/vulkan-loader/default.nix            | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/compilers/shaderc/default.nix b/pkgs/development/compilers/shaderc/default.nix
-new file mode 100644
-index 000000000000..df0c136d05f5
---- /dev/null
-+++ b/pkgs/development/compilers/shaderc/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, fetchFromGitHub, cmake, glslang, spirv-tools, python }:
-+
-+stdenv.mkDerivation rec {
-+  name = "shaderc-git-${version}";
-+  version = "2016-09-08";
-+
-+  # `vulkan-loader` requires a specific version of `glslang` as specified in
-+  # `<vulkan-loader-repo>/glslang_revision`.
-+  src = fetchFromGitHub {
-+    owner = "google";
-+    repo = "shaderc";
-+    rev = "e17bb8ba3b8b0b9142b788d988612a40541c54ce";
-+    sha256 = "17qfjqkz6j355qi130kixaz51svl09k9b5sfikksgnbmzglzcwki";
-+  };
-+
-+  patchPhase = ''
-+    cp -r ${spirv-tools.src} third_party/spirv-tools
-+    chmod -R +w third_party/spirv-tools
-+    ln -s ${spirv-tools.headers} third_party/spirv-tools/external/spirv-headers
+diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
+index 4dc59bddb6d8..cd2ac3924580 100644
+--- a/pkgs/development/libraries/vulkan-loader/default.nix
++++ b/pkgs/development/libraries/vulkan-loader/default.nix
+@@ -11,13 +11,8 @@ let
+     rev = "sdk-${version}";
+     sha256 = "157m746hc76xrxd3qq0f44f5dy7pjbz8cx74ykqrlbc7rmpjpk58";
+   };
+-  getRev = name: builtins.substring 0 40 (builtins.readFile "${src}/${name}_revision");
+ in
+ 
+-assert getRev "spirv-tools" == spirv-tools.src.rev;
+-assert getRev "spirv-headers" == spirv-tools.headers.rev;
+-assert getRev "glslang" == glslang.src.rev;
+-
+ stdenv.mkDerivation rec {
+   name = "vulkan-loader-${version}";
+   inherit version src;
+@@ -31,6 +26,15 @@ stdenv.mkDerivation rec {
+     "-DBUILD_WSI_WAYLAND_SUPPORT=ON" # XLIB/XCB supported by default
+   ];
+ 
++  preConfigure = ''
++    checkRev() {
++      [ "$2" = $(cat "$1_revision") ] || (echo "ERROR: dependency $1 is revision $2 but should be revision" $(cat "$1_revision") && exit 1)
++    }
++    checkRev spirv-tools "${spirv-tools.src.rev}"
++    checkRev spirv-headers "${spirv-tools.headers.rev}"
++    checkRev glslang "${glslang.src.rev}"
 +  '';
 +
-+  buildInputs = [ cmake glslang python ];
-+  enableParallelBuilding = true;
-+
-+  cmakeFlags = [ "-DSHADERC_SKIP_TESTS=ON" "-DSHADERC_GLSLANG_DIR=${glslang.src}" ];
-+
-+  meta = with stdenv.lib; {
-+    inherit (src.meta) homepage;
-+    description = "A collection of tools, libraries and tests for shader compilation.";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c05ceef152fb..60eba6806cb0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12214,6 +12214,8 @@ in
- 
-   sampradaya = callPackage ../data/fonts/sampradaya { };
- 
-+  shaderc = callPackage ../development/compilers/shaderc { };
-+
-   shared_mime_info = callPackage ../data/misc/shared-mime-info { };
- 
-   shared_desktop_ontologies = callPackage ../data/misc/shared-desktop-ontologies { };
+   installPhase = ''
+     mkdir -p $out/lib
+     mkdir -p $out/bin
