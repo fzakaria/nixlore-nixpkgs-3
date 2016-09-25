@@ -1,27 +1,15 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jq: Fix CVE-2015-8863 and CVE-2016-4074
-Date: Sun, 25 Sep 2016 00:53:18 +0000
-Message-ID: <18908.rc80371881@nixpkgs.nixlore.dev>
-In-Reply-To: <18908.rc80371150@nixpkgs.nixlore.dev>
-References: <18908@nixpkgs.nixlore.dev> <18908.rc80371150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] WIP: Fix CI errors in vulkan packages
+Date: Sun, 25 Sep 2016 01:30:15 +0000
+Message-ID: <18940.closed.1474767015@nixpkgs.nixlore.dev>
+In-Reply-To: <18940@nixpkgs.nixlore.dev>
+References: <18940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18908#discussion_r80371881
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18940
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
-> @@ -1,33 +1,35 @@
-> [...]
-> -  inherit (s) name version;
-> -  inherit buildInputs;
-> -  src = fetchurl {
-> -    inherit (s) url sha256;
-> -  };
-> +
-> +  # Patch is not yet merged to master
-> +  patches = [ ./CVE-2016-4074.patch ];
-
-Updated to use fetchpatch.
+Closed without merging.
