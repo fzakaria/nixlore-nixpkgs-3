@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ati-unfree: Cannot build with kernel 4.{2, 3}
-Date: Fri, 23 Sep 2016 02:29:42 +0000
-Message-ID: <9903.c249086401@nixpkgs.nixlore.dev>
-In-Reply-To: <9903@nixpkgs.nixlore.dev>
-References: <9903@nixpkgs.nixlore.dev>
+Subject: Re: Switch to systemd-networkd
+Date: Sun, 25 Sep 2016 22:28:28 +0000
+Message-ID: <10001.c249450728@nixpkgs.nixlore.dev>
+In-Reply-To: <10001@nixpkgs.nixlore.dev>
+References: <10001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9903#issuecomment-249086401
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10001#issuecomment-249450728
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a WIP PR which adds the amdgpu-pro driver (#18861).  This is the only thread I could find which references it, so if any of you are interested in testing it out, I'd appreciate feedback.
+One argument in favor of rethinking the `networking.*` abstraction: https://github.com/NixOS/nixpkgs/issues/18962
