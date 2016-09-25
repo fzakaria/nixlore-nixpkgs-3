@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] llvm_39: fix on darwin
-Date: Sun, 25 Sep 2016 12:14:39 +0000
-Message-ID: <18907.c249418507@nixpkgs.nixlore.dev>
-In-Reply-To: <18907@nixpkgs.nixlore.dev>
-References: <18907@nixpkgs.nixlore.dev>
+Subject: Re: Bug Fix Bonanza: Triage Vulnerabilities Since 16.03 (Vulnerability Roundup 1)
+Date: Sun, 25 Sep 2016 12:15:15 +0000
+Message-ID: <18856.c249418534@nixpkgs.nixlore.dev>
+In-Reply-To: <18856@nixpkgs.nixlore.dev>
+References: <18856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18907#issuecomment-249418507
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18856#issuecomment-249418534
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat master looks good, but staging fails with https://gist.github.com/LnL7/9097f240bdb67d4686bcdfc72b0efd09
+Our `jasper` is vulnerable I think, but I'm having a hard time applying the patch. See also: https://github.com/mdadams/jasper/issues/19 and https://github.com/mdadams/jasper/pull/20
