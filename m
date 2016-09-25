@@ -1,42 +1,32 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] clutter*, cogl: remove unused versions
-Date: Sun, 25 Sep 2016 15:10:16 +0000
-Message-ID: <18955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pinpoint: use clutter{,_gtk} from gnome package set
+Date: Sun, 25 Sep 2016 15:10:17 +0000
+Message-ID: <18955.patch.70122cf43ba4@nixpkgs.nixlore.dev>
+In-Reply-To: <18955@nixpkgs.nixlore.dev>
+References: <18955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18955/commits/70122cf43ba4a1f555d9e0c9e7ade91b41cf0ee5
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This switches to the new versions as default and removes the (now) unused old versions to clean up the clutter (how fitting :laughing:)
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
- #18952 should have helped avoiding this....
-If you look at the changes, you'll see that I inherit from and to `all-packages` and `gnome3` in both directions which would be avoided by reorganizing..
-
-I'll look into cleaning the remaining stuff (clutter, cogl, eventually vala) when I find time.
-
-Note that I did not really change the `default.nix` files but rather did overwrite it with the newest version 
-
-CC @lethalman
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18955
-base-commit: c049fd4a31abc80c69e58cc40393b94eecba061b
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5cb06a24f52f..06f4ac09436a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14656,8 +14656,7 @@ in
+   pinfo = callPackage ../applications/misc/pinfo { };
+ 
+   pinpoint = callPackage ../applications/office/pinpoint {
+-    clutter = clutter_1_24;
+-    clutter_gtk = clutter_gtk_1_6;
++    inherit (gnome3) clutter clutter_gtk;
+   };
+ 
+   pinta = callPackage ../applications/graphics/pinta {
