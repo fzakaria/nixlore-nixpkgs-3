@@ -1,15 +1,15 @@
-From: "HappyEnt" <HappyEnt@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: 2.12.4 -> 2.12.5
-Date: Mon, 26 Sep 2016 09:41:45 +0000
-Message-ID: <18965.c249525005@nixpkgs.nixlore.dev>
-In-Reply-To: <18965@nixpkgs.nixlore.dev>
-References: <18965@nixpkgs.nixlore.dev>
+Subject: Re: nix shell fails on borgbackup checkout - impure compile target?
+Date: Mon, 26 Sep 2016 09:46:46 +0000
+Message-ID: <18970.c249526112@nixpkgs.nixlore.dev>
+In-Reply-To: <18970@nixpkgs.nixlore.dev>
+References: <18970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18965#issuecomment-249525005
-X-GitHub-Login: HappyEnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18970#issuecomment-249526112
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the change of the hash in 2.4.nix intentionally? Looks like an accident :)
+ok, so I could reproduce this with a clean repo
