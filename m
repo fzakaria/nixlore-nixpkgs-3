@@ -1,15 +1,16 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lcms2: 2.7 -> 2.8
-Date: Mon, 26 Sep 2016 11:44:27 +0000
-Message-ID: <18950.merged.1474890267@nixpkgs.nixlore.dev>
-In-Reply-To: <18950@nixpkgs.nixlore.dev>
-References: <18950@nixpkgs.nixlore.dev>
+Subject: Re: systemd-networkd: Generated network configuration breaks resolved DBus API
+Date: Mon, 26 Sep 2016 11:50:56 +0000
+Message-ID: <18962.c249549027@nixpkgs.nixlore.dev>
+In-Reply-To: <18962@nixpkgs.nixlore.dev>
+References: <18962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18950
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18962#issuecomment-249549027
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8eef7f90afab44c1241714e2f01851f8f99e17c5.
+Resolved might not work because nss module for resolved is ignored currently by libc.
+See this [issue](https://github.com/NixOS/nixpkgs/pull/18183)
