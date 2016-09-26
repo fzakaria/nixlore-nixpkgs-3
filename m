@@ -1,15 +1,15 @@
-From: "wlhlm" <wlhlm@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow access to /dev/net/tun inside containers
-Date: Mon, 26 Sep 2016 08:13:13 +0000
-Message-ID: <18822.c249506346@nixpkgs.nixlore.dev>
-In-Reply-To: <18822@nixpkgs.nixlore.dev>
-References: <18822@nixpkgs.nixlore.dev>
+Subject: Re: mesa_noglu.drivers closure size increase
+Date: Mon, 26 Sep 2016 08:14:37 +0000
+Message-ID: <18840.c249506602@nixpkgs.nixlore.dev>
+In-Reply-To: <18840@nixpkgs.nixlore.dev>
+References: <18840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18822#issuecomment-249506346
-X-GitHub-Login: wlhlm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18840#issuecomment-249506602
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I said, I'm still working on tests. I've tested against the master snapshot of nixpkgs with `nixos-rebuild test -I nixpkgs=nixpkgs-master` which currently corresponds to 17.03 as I understand it.
+Thanks! Testing on my 16.09 branch...
