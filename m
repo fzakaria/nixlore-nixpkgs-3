@@ -1,15 +1,17 @@
-From: "abuibrahim" <abuibrahim@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell.packages.ghc7103.cheapskate is broken
-Date: Mon, 26 Sep 2016 19:15:42 +0000
-Message-ID: <18983.c249668701@nixpkgs.nixlore.dev>
-In-Reply-To: <18983@nixpkgs.nixlore.dev>
-References: <18983@nixpkgs.nixlore.dev>
+Subject: Re: Laptop suspends again incorrectly after opening the lid
+Date: Mon, 26 Sep 2016 19:19:35 +0000
+Message-ID: <18981.c249669704@nixpkgs.nixlore.dev>
+In-Reply-To: <18981@nixpkgs.nixlore.dev>
+References: <18981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18983#issuecomment-249668701
-X-GitHub-Login: abuibrahim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18981#issuecomment-249669704
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgot to mention - it builds with GHC 8.0.1
+KDE does disable systemd-logind suspend: https://wiki.archlinux.org/index.php/Power_management#Power_managers
+
+The question is, why this is not done on Nixos properly.
