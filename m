@@ -1,27 +1,27 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [WIP] nixos-doc: add reviewing contributions chapter
-Date: Mon, 26 Sep 2016 15:38:23 +0000
-Message-ID: <18972.rc80504372@nixpkgs.nixlore.dev>
-In-Reply-To: <18972.rc80420268@nixpkgs.nixlore.dev>
-References: <18972@nixpkgs.nixlore.dev> <18972.rc80420268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Create top-level fonts namespace
+Date: Mon, 26 Sep 2016 15:41:59 +0000
+Message-ID: <18928.rc80505288@nixpkgs.nixlore.dev>
+In-Reply-To: <18928.rc80413881@nixpkgs.nixlore.dev>
+References: <18928@nixpkgs.nixlore.dev> <18928.rc80413881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18972#discussion_r80504372
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18928#discussion_r80505288
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/reviewing-contributions.xml b/nixos/doc/manual/development/reviewing-contributions.xml
-> @@ -0,0 +1,257 @@
+> diff --git a/pkgs/top-level/fonts.nix b/pkgs/top-level/fonts.nix
+> @@ -0,0 +1,267 @@
 > [...]
-> +    <itemizedlist>
-> +      <listitem><para>mention-bot usually notify github users based on the submitted changes, but it can happen that it miss some of the package maintainers.</para></listitem>
-> +    </itemizedlist>
-> +  </listitem>
-> +  <listitem><para>Checking that the code contains no typos.</para></listitem>
-> +  <listitem><para>Building the package locally.</para>
-> +    <itemizedlist>
-> +      <listitem><para>Pull-requests are often targetted to the master or staging branch so building the pull-request locally as it is submitted can trigger a large amount of source builds.</para>
+> +
+> +  clearlyU = callPackage ../data/fonts/clearlyU { };
+> +
+> +  cm-unicode = callPackage ../data/fonts/cm-unicode {};
+> +
+> +  crimson = callPackage ../data/fonts/crimson {};
+> +
+> +  dejavu = lowPrio (callPackage ../data/fonts/dejavu-fonts {
 
-Thanks! fixed.
+I'm confused by this. Seems like an attribute path of `fonts.google` and a package name of `google-fonts` makes a lot of sense?
