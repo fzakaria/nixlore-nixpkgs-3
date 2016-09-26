@@ -1,37 +1,37 @@
 From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mercurial: Pin to Python 2
-Date: Mon, 26 Sep 2016 15:48:11 +0000
-Message-ID: <18982.patch.e6897a3fb44b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] spidermonkey_17: Pin to Python 2
+Date: Mon, 26 Sep 2016 15:48:12 +0000
+Message-ID: <18982.patch.9ad3c23b39e6@nixpkgs.nixlore.dev>
 In-Reply-To: <18982@nixpkgs.nixlore.dev>
 References: <18982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18982/commits/e6897a3fb44ba7ad763b9bddc2b130b9e8fba324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18982/commits/9ad3c23b39e6766212fd04b6fcd35e68bb47f31e
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/mercurial/default.nix | 4 ++--
+ pkgs/development/interpreters/spidermonkey/17.0.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index 13385209019f..290d27b37368 100644
---- a/pkgs/applications/version-management/mercurial/default.nix
-+++ b/pkgs/applications/version-management/mercurial/default.nix
+diff --git a/pkgs/development/interpreters/spidermonkey/17.0.nix b/pkgs/development/interpreters/spidermonkey/17.0.nix
+index d9cc7775d090..a2ecfb2ef97a 100644
+--- a/pkgs/development/interpreters/spidermonkey/17.0.nix
++++ b/pkgs/development/interpreters/spidermonkey/17.0.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pythonPackages, makeWrapper, docutils, unzip
-+{ stdenv, fetchurl, python2Packages, makeWrapper, docutils, unzip
- , guiSupport ? false, tk ? null
- , ApplicationServices, cf-private }:
+-{ stdenv, fetchurl, pkgconfig, nspr, perl, python, zip, libffi, readline }:
++{ stdenv, fetchurl, pkgconfig, nspr, perl, python2, zip, libffi, readline }:
  
-@@ -6,7 +6,7 @@ let
-   # if you bump version, update pkgs.tortoisehg too or ping maintainer
-   version = "3.9.1";
-   name = "mercurial-${version}";
--  inherit (pythonPackages) curses docutils hg-git dulwich python;
-+  inherit (python2Packages) curses docutils hg-git dulwich python;
- in
+ stdenv.mkDerivation rec {
+   version = "17.0.0";
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation {
+   propagatedBuildInputs = [ nspr ];
+ 
+-  buildInputs = [ pkgconfig perl python zip libffi readline ];
++  buildInputs = [ pkgconfig perl python2 zip libffi readline ];
+ 
+   postUnpack = "sourceRoot=\${sourceRoot}/js/src";
+ 
