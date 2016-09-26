@@ -1,15 +1,20 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "maurer" <maurer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libupnp: 1.6.19 -> 1.6.20 for CVE-2016-6255
-Date: Mon, 26 Sep 2016 21:25:51 +0000
-Message-ID: <18931.merged.1474925151@nixpkgs.nixlore.dev>
-In-Reply-To: <18931@nixpkgs.nixlore.dev>
-References: <18931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oasis: fix typo
+Date: Mon, 26 Sep 2016 21:30:47 +0000
+Message-ID: <18987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18931
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18987
+X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfdf42fbc31e7ff50a5a69273f7cd424ad219898.
+The URL uses the filename of 0.4.6 in the 0.4.7 package.
+The package still works currently and provides 0.4.7, because ocamlforge
+dispatches entirely based on the number before that, the filename is just
+sugar.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18987
+base-commit: d4c66e2f46b248d55313105f09d25e5a1d304337
