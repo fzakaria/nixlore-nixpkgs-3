@@ -1,30 +1,27 @@
-From: "apeyroux" <apeyroux@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pythonPackages.jsbeautifier: init at 1.6.4.0
-Date: Mon, 26 Sep 2016 20:22:34 +0000
-Message-ID: <18958.c249686041@nixpkgs.nixlore.dev>
-In-Reply-To: <18958@nixpkgs.nixlore.dev>
-References: <18958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [WIP] nixos-doc: add reviewing contributions chapter
+Date: Mon, 26 Sep 2016 21:02:36 +0000
+Message-ID: <18972.rc80572468@nixpkgs.nixlore.dev>
+In-Reply-To: <18972.rc80448058@nixpkgs.nixlore.dev>
+References: <18972@nixpkgs.nixlore.dev> <18972.rc80448058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18958#issuecomment-249686041
-X-GitHub-Login: apeyroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18972#discussion_r80572468
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can delete it and recreate it with the contributing guidelines.
+> diff --git a/nixos/doc/manual/development/reviewing-contributions.xml b/nixos/doc/manual/development/reviewing-contributions.xml
+> @@ -0,0 +1,257 @@
+> [...]
+> +  </listitem>
+> +  <listitem><para>Checking that the package versioning is fitting the guidelines.</para></listitem>
+> +  <listitem><para>Checking that the commit name is fitting the guidelines.</para></listitem>
+> +  <listitem><para>Checking that the meta field contains correct information.</para>
+> +    <itemizedlist>
+> +      <listitem><para>License must be checked to be fitting upstream license.</para></listitem>
+> +      <listitem><para>Platforms should be set or the package will not get binary substitutes.</para></listitem>
+> +      <listitem><para>If there is no maintainer, propose the submitter to become the maintainer.</para></listitem>
 
-Le 26 sept. 2016 10:05 PM, "Frederik Rietdijk" notifications@github.com a
-écrit :
-
-> As I pointed out before, please go through the contributing guidelines.
-> All changes need to be in logical units (commits) and named according to
-> the guidelines.
-> 
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/18958#issuecomment-249681464, or mute
-> the thread
-> https://github.com/notifications/unsubscribe-auth/ABB1AjHzULbSxdOKf0geugw10WMpvm7Kks5quCVrgaJpZM4KF-0g
-> .
+What about "A new package MUST have a maintainer". Another issue is that the responsibilities and role of the maintainer are not cleanly defined.
