@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: use service files from upstream when possible
-Date: Mon, 26 Sep 2016 08:01:09 +0000
-Message-ID: <18973.c249504014@nixpkgs.nixlore.dev>
-In-Reply-To: <18973@nixpkgs.nixlore.dev>
-References: <18973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicale: break into own package
+Date: Mon, 26 Sep 2016 08:03:31 +0000
+Message-ID: <18935.c249504428@nixpkgs.nixlore.dev>
+In-Reply-To: <18935@nixpkgs.nixlore.dev>
+References: <18935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18973#issuecomment-249504014
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18935#issuecomment-249504428
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg, thanks for your PR! By analyzing the annotation information on this pull request, we identified @jokogr, @matejc and @anderspapitto to be potential reviewers
+@edwtjo yes, I agree with that. I'm encountering that problem with another package right now...
