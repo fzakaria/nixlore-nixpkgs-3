@@ -1,35 +1,19 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gazebo still generate wrong cmake file
-Date: Mon, 26 Sep 2016 12:14:02 +0000
-Message-ID: <18978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mplayer: 1.1.1 -> 1.3.0
+Date: Mon, 26 Sep 2016 12:14:38 +0000
+Message-ID: <18967.c249553387@nixpkgs.nixlore.dev>
+In-Reply-To: <18967@nixpkgs.nixlore.dev>
+References: <18967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18978
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18967#issuecomment-249553387
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+@7c6f434c As part of https://github.com/NixOS/nixpkgs/issues/18856 I've been putting in so many PRs I haven't been checking each individual one quite as closely as if I made a one-off change. I do test them a bit, but not as rigorously.
 
-Package that depends on gazebo fails finding it using cmake. (latest master)
-## Technical details
+I also like to give maintainers a chance to check out the diff before it goes on in :) that's all
 
-Piece of gazebo cmake file:
-
-```
-set(GAZEBO_PLUGIN_PATH "/nix/store/9bavxdfavww2araaa9ykx60lxyvkv88z-gazebo-7.0.0//nix/store/9bavxdfavww2araaa9ykx60lxyvkv88z-gazebo-7.0.0/lib/gazebo-7/plugins")
-
-# The media path contains the location on disk where images,
-# materials scripts, shaders, and other related resources are stored.
-set(GAZEBO_MEDIA_PATH "/nix/store/9bavxdfavww2araaa9ykx60lxyvkv88z-gazebo-7.0.0/share/gazebo-7/media")
-
-set(GAZEBO_PLUGIN_PATH "/nix/store/9bavxdfavww2araaa9ykx60lxyvkv88z-gazebo-7.0.0//nix/store/9bavxdfavww2araaa9ykx60lxyvkv88z-gazebo-7.0.0/lib/gazebo-7.0/plugins")
-
-# The media path contains the location on disk where images,
-# materials scripts, shaders, and other related resources are stored.
-set(GAZEBO_MEDIA_PATH "/nix/store/9bavxdfavww2araaa9ykx60lxyvkv88z-gazebo-7.0.0/share/gazebo-7.0/media")
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/18978
+thanks for checking it out!
