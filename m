@@ -1,15 +1,23 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "meiersi-da" <meiersi-da@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Kernel_warning_about_zswap_during_boot_after_16.03_?= =?utf-8?q?=E2=86=92_16.09?=
-Date: Sun, 25 Sep 2016 19:50:34 +0000
-Message-ID: <18533.c249442543@nixpkgs.nixlore.dev>
-In-Reply-To: <18533@nixpkgs.nixlore.dev>
-References: <18533@nixpkgs.nixlore.dev>
+Subject: Re: The state of Nix on OS X
+Date: Mon, 26 Sep 2016 07:44:44 +0000
+Message-ID: <18506.c249501021@nixpkgs.nixlore.dev>
+In-Reply-To: <18506@nixpkgs.nixlore.dev>
+References: <18506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18533#issuecomment-249442543
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18506#issuecomment-249501021
+X-GitHub-Login: meiersi-da
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to release as https://github.com/NixOS/nixpkgs/commit/d24dc8c1d21f600feff27df8d8596a9ca8d10f52. Indeed, many thanks for the investigation!
+Thanks to everybody who contributed to this _very_ informative thread! I'm quite new to nix on OS X, so forgive me if the following question is dumb. Why don't we reflect the SDK version into the `system` argument, and consider different releases of OS X to be different operating systems -- at least on a logical level? It seems to me that this would be a (the only?) faithful model that allows us to use the OS X build tools in a logically pure fashion.
+
+Given this increased precision, I would then expect that the following things become possible.
+1. Packages can specify lower-bound conditions on the SDK for which they can be built.
+2. When building a package on OS X, I can specify the target SDK version, and the `stdenv` appropriately instructs `xcodebuild` on what SDK should be used. This way I can still build packages for older OS X's on a newer build machine.
+
+Thanks to Point 2., one should be able to offer a binary cache for a specific minimal version of OS X without introducing additional compilation overhead. I'm thinking here in particular about the use-case that we have in our company where we distribute developer tools for OS X via `nix`.
+
+To me, the proposed way above seems to be not as nice as having a stdenv with all frameworks built from source. However, given the trouble of building such a stdenv with the code Apple open sources, it seems to me that it would be a nice pragmatic tradeoff with a good semantics. What am I overlooking? How difficult would this to be to implement for `nixpkgs`?
