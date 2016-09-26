@@ -1,53 +1,43 @@
-From: "Nicolas Dudebout" <nicolas.dudebout@gmail.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] emacs-source-directory: remove
-Date: Mon, 26 Sep 2016 21:11:52 +0000
-Message-ID: <18985.patch.f5a98e49f6e3@nixpkgs.nixlore.dev>
-In-Reply-To: <18985@nixpkgs.nixlore.dev>
-References: <18985@nixpkgs.nixlore.dev>
+Subject: systemd.time manpage broken
+Date: Mon, 26 Sep 2016 21:14:13 +0000
+Message-ID: <18986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18985/commits/f5a98e49f6e31b67369978cb4aae9287393e1114
-X-GitHub-Login: dudebout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18986
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/emacs-packages.nix | 24 ------------------------
- 1 file changed, 24 deletions(-)
+In the section `Calendar description` there is a bug, and the manpage starts again from the beginning, but then only for a small part. This means sections after that are completely left out (and the manpage is unusable).
 
-diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index 1e878e8b18cb..430da89fc22b 100644
---- a/pkgs/top-level/emacs-packages.nix
-+++ b/pkgs/top-level/emacs-packages.nix
-@@ -189,30 +189,6 @@ let
-     };
-   };
- 
--  emacs-source-directory = stdenv.mkDerivation {
--    name = "emacs-source-directory-1.0.0";
--    src = emacs.src;
--
--    # We don't want accidentally start bulding emacs one more time
--    phases = "unpackPhase buildPhase";
--
--    buildPhase = ''
--     mkdir -p $out/share/emacs/site-lisp/elpa/emacs-source-directory
--     cp -a src $out/src
--     (cd $out/src && ${emacs}/bin/etags *.c *.h)
--     cat <<EOF > $out/share/emacs/site-lisp/elpa/emacs-source-directory/emacs-source-directory-autoloads.el
--     (setq source-directory "$out")
--     (setq find-function-C-source-directory (expand-file-name "src" source-directory))
--     EOF
--     cat <<EOF > $out/share/emacs/site-lisp/elpa/emacs-source-directory/emacs-source-directory-pkg.el
--     (define-package "emacs-source-directory" "1.0.0" "Make emacs C source code available inside emacs. To use with emacsWithPackages in NixOS" '())
--     EOF
--    '';
--    meta = {
--      description = "Make emacs C source code available inside emacs. To use with emacsWithPackages in NixOS";
--    };
--  };
--
-   evil-jumper = melpaBuild rec {
-     pname   = "evil-jumper";
-     version = "20151017";
+```
+CALENDAR EVENTS
+       Calendar events may be used to refer to one or more points in time in a single expression. They form a superset of the absolute timestamps explained above:
+
+           Thu,Fri 2012-*-1,5 11:12:13
+
+       The above refers to 11:12:13 of the first or fifth day of any month of the year 2012, but only if that day is a Thursday or Friday.
+
+       The weekday specification is optional. If specified, it should consist of one or more English language weekday names, either in the abbreviated (Wed) or non-abbreviated (Wednesday) form
+       (case does not matter), separated by commas. Specifying two weekdays separated by ".."  refers to a range of continuous weekdays.  "," and ".."  may be combined freely.
+
+       In the date and time specifications, any component may be specified as "*" in which case any value will match. Alternatively, each component can be specified as a list of values separated
+       by commas. Values may also be suffixed with "/" and a repetition value, which indicates that the value itself and the value plus all multiples of the repetition value are matched.'
+
+SYSTEMD.TIME(7)                                                                            systemd.time                                                                            SYSTEMD.TIME(7)
+
+NAME
+       systemd.time - Time and date specifications
+
+DESCRIPTION
+       In systemd, timestamps, time spans, and calendar events are displayed and may be specified in closely related syntaxes.
+
+DISPLAYING TIME SPANS
+       Time spans refer to time durations. On display, systemd will present time spans as a space-separated series of time values each suffixed by a time unit.
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18986
