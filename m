@@ -1,23 +1,35 @@
-From: "maurer" <maurer@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oasis: fix typo
-Date: Mon, 26 Sep 2016 21:58:02 +0000
-Message-ID: <18987.rc80582951@nixpkgs.nixlore.dev>
-In-Reply-To: <18987.rc80580428@nixpkgs.nixlore.dev>
-References: <18987@nixpkgs.nixlore.dev> <18987.rc80580428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] clutter, cogl: remove old versions
+Date: Mon, 26 Sep 2016 22:03:59 +0000
+Message-ID: <18988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18987#discussion_r80582951
-X-GitHub-Login: maurer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18988
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/oasis/default.nix b/pkgs/development/tools/ocaml/oasis/default.nix
-> @@ -5,7 +5,7 @@ stdenv.mkDerivation {
->    name = "ocaml-oasis-0.4.7";
->  
->    src = fetchurl {
-> -    url = http://forge.ocamlcore.org/frs/download.php/1635/oasis-0.4.6.tar.gz;
-> +    url = http://forge.ocamlcore.org/frs/download.php/1635/oasis-0.4.7.tar.gz;
+###### Motivation for this change
 
-I'll do that - I had stopped doing that for ocamlforge packages previously to make sure that I updated the URL field properly (since otherwise it would look like I was fetching a new package tarball, but actually be fetching the old), but obviously that didn't work.
+More cleanup. Only finalterm was left using the old versions. finalterm still compiles and runs, but crashes soon - but that's unrelated to this change.
+
+finalterm is discontinued so we should probably remove it (cc maintainer @cstrahan )
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18988
+base-commit: b92a367bede265f779d93560cae0d3c2cb0f7191
