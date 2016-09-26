@@ -1,27 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab-runner: add package and service
-Date: Mon, 26 Sep 2016 18:04:30 +0000
-Message-ID: <18694.rc80535544@nixpkgs.nixlore.dev>
-In-Reply-To: <18694.rc79936734@nixpkgs.nixlore.dev>
-References: <18694@nixpkgs.nixlore.dev> <18694.rc79936734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: 1.23.2 -> 1.24.2
+Date: Mon, 26 Sep 2016 18:10:50 +0000
+Message-ID: <18943.c249650230@nixpkgs.nixlore.dev>
+In-Reply-To: <18943@nixpkgs.nixlore.dev>
+References: <18943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18694#discussion_r80535544
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18943#issuecomment-249650230
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +      group = "gitlab-runner";
-> +      extraGroups = [ "docker" ];
-> +      uid = config.ids.uids.gitlab-runner;
-> +      home = cfg.workDir;
-> +      createHome = true;
-> +    };
-> +
-> +    users.extraGroups.gitlab-runner.gid = config.ids.gids.gitlab-runner;
-
-Should I remove the group, and assign no group to the `gitlab-runner` user?
+@Mic92 Well, the stdenv bootstrap tarball build uses `pkgs.busybox`, so we do need this patch.
