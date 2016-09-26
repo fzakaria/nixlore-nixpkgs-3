@@ -1,28 +1,18 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Laptop suspends again incorrectly after opening the lid
-Date: Mon, 26 Sep 2016 16:28:08 +0000
-Message-ID: <18981.c249621750@nixpkgs.nixlore.dev>
-In-Reply-To: <18981@nixpkgs.nixlore.dev>
-References: <18981@nixpkgs.nixlore.dev>
+Subject: Re: gazebo still generate wrong cmake file
+Date: Mon, 26 Sep 2016 16:29:37 +0000
+Message-ID: <18978.c249622196@nixpkgs.nixlore.dev>
+In-Reply-To: <18978@nixpkgs.nixlore.dev>
+References: <18978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18981#issuecomment-249621750
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18978#issuecomment-249622196
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you get the same behavior, 
-if you set your power key to suspend.
+Ok, looking at the [source](https://bitbucket.org/osrf/gazebo/src/73fae73d688a67241403ed58636f5da0fd72e314/cmake/gazebo-config.cmake.in?at=default&fileviewer=file-view-default):
+    set(@PKG_NAME@_PLUGIN_PATH "@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_LIBDIR@/gazebo-@GAZEBO_MAJOR_VERSION@/plugins") 
 
-```
-# /etc/nixos/configuration.nix
-services.logind.extraConfig = "
-  HandleLidSwitch=ignore
-  HandlePowerKey=suspend
-";
-```
-
-There was also a udev command, which shows events like lid close, but I cannot remember...
-Maybe lid open does also send a lid close event or something like that? 
-Or the lid close event gets triggered a second time after wakeup.
+It seems that `CMAKE_INSTALL_LIBDIR` should be relative to `CMAKE_INSTALL_PREFIX`
