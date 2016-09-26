@@ -1,15 +1,15 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chibi-scheme: 0.7 -> 0.7.3
-Date: Mon, 26 Sep 2016 21:23:42 +0000
-Message-ID: <18971.c249701799@nixpkgs.nixlore.dev>
-In-Reply-To: <18971@nixpkgs.nixlore.dev>
-References: <18971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libupnp: 1.6.19 -> 1.6.20 for CVE-2016-6255
+Date: Mon, 26 Sep 2016 21:25:51 +0000
+Message-ID: <18931.merged.1474925151@nixpkgs.nixlore.dev>
+In-Reply-To: <18931@nixpkgs.nixlore.dev>
+References: <18931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18971#issuecomment-249701799
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18931
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging!
+Merged into master as cfdf42fbc31e7ff50a5a69273f7cd424ad219898.
