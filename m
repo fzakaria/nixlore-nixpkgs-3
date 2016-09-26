@@ -1,25 +1,33 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "loskutov" <loskutov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Removing generated Emacs packages
-Date: Mon, 26 Sep 2016 03:12:07 +0000
-Message-ID: <18934.c249470571@nixpkgs.nixlore.dev>
-In-Reply-To: <18934@nixpkgs.nixlore.dev>
-References: <18934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libxml++: add 3.0.0
+Date: Mon, 26 Sep 2016 03:21:03 +0000
+Message-ID: <18969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18934#issuecomment-249470571
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18969
+X-GitHub-Login: loskutov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, except for the package versions.
+###### Motivation for this change
 
-Bit of a shame, I thought this was possible but I admit I haven't used nix for an emacs package in a while.
+Version 3.0.0 of libxml++ has released and it's not yet available in nixpkgs. As it's a major release and it doesn't provide backwards compatibility with 2.\* releases, it's submitted as a new derivation.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> package.el doesn't build from source, you want to look at package-build.el. The Emacs ecosystem is not setup to do builds from source, but I think Quelpa will do what you want here.
+---
 
-Yes I know. I also know about package-build, it also doesn't do this because of lack of interest I assume. It's why in quelpa I added the ability to do this.
-
-> Yes. I don't intend to change anything about the human-created packages. I'm just talking about the machine-generated package expressions for pure-Elisp packages.
-
-Anyway, thank you for the quick reply! This is all I wanted to know, and I agree with whatever you choose too. :+1:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18969
+base-commit: 98a9d815e05dd56aba0f9040d96092335cd90444
