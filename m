@@ -1,33 +1,27 @@
-From: "=" <anothersms@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gazebo7: Fix gazebo-config.cmake output file
-Date: Tue, 27 Sep 2016 08:32:02 +0000
-Message-ID: <19004.patch.efb56cec4347@nixpkgs.nixlore.dev>
-In-Reply-To: <19004@nixpkgs.nixlore.dev>
-References: <19004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow access to /dev/net/tun inside containers
+Date: Tue, 27 Sep 2016 08:39:07 +0000
+Message-ID: <18822.rc80644270@nixpkgs.nixlore.dev>
+In-Reply-To: <18822.rc80635588@nixpkgs.nixlore.dev>
+References: <18822@nixpkgs.nixlore.dev> <18822.rc80635588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19004/commits/efb56cec434723c59e3cff6128f2618233454518
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18822#discussion_r80644270
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/robotics/gazebo/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+> @@ -368,6 +429,26 @@ in
+> [...]
+> +              example = [ "CAP_NET_ADMIN" "CAP_MKNOD" ];
+> +              description = ''
+> +                Grant additional capabilities to the container.  See the
+> +                capabilities(7) and systemd-nspawn(1) man pages for more
+> +                information.
+> +              '';
+> +            };
+> +            enableTun = mkOption {
 
-diff --git a/pkgs/applications/science/robotics/gazebo/default.nix b/pkgs/applications/science/robotics/gazebo/default.nix
-index 1b71e45eb821..e8b3bcb16a26 100644
---- a/pkgs/applications/science/robotics/gazebo/default.nix
-+++ b/pkgs/applications/science/robotics/gazebo/default.nix
-@@ -31,7 +31,9 @@ stdenv.mkDerivation rec {
-   };
- 
-   enableParallelBuilding = true; # gazebo needs this so bad
--  cmakeFlags = []
-+  cmakeFlags = [
-+  "-DCMAKE_INSTALL_LIBDIR:PATH=lib"
-+  "-DCMAKE_INSTALL_INCLUDEDIR=include" ]
-     ++ optional withQuickBuild [ "-DENABLE_TESTS_COMPILATION=False" ]
-     ++ optional withLowMemorySupport [ "-DUSE_LOW_MEMORY_TESTS=True" ]
-     ++ optional withHeadless [ "-DENABLE_SCREEN_TESTS=False" ];
+It hides implementation details, people might don't know what is needed in order to use tun devices inside a container. Therefor it improves usability. As it only describe the semantics, in future more options might be required to enable tun devices container. In this respect it is comparable to systemd's hardening flags: PrivateDevices=true creates a private `/dev` with `/dev/null`, `/dev/zero` and `/dev/random`. However in future this list can be extended without breaking the semantic.
