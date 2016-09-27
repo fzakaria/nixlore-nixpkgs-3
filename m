@@ -1,30 +1,15 @@
-From: "Ruslan Babayev" <ruslan@babayev.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.cheapskate: fix dependencies for ghc-7.10.x
-Date: Tue, 27 Sep 2016 01:22:12 +0000
-Message-ID: <18992.patch.faa710dbaa9a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cheapskate: fix dependencies for ghc-7.10.x
+Date: Tue, 27 Sep 2016 01:22:13 +0000
+Message-ID: <18992.c249742423@nixpkgs.nixlore.dev>
 In-Reply-To: <18992@nixpkgs.nixlore.dev>
 References: <18992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18992/commits/faa710dbaa9ac5c7dbfd33f6f29213e14588bfca
-X-GitHub-Login: abuibrahim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18992#issuecomment-249742423
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
-index 211817baa9ed..96612add1c74 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
-@@ -220,6 +220,7 @@ self: super: {
-   cereal = dontCheck (addBuildDepend super.cereal self.fail);
-   cereal_0_5_2_0 = dontCheck (addBuildDepend super.cereal_0_5_2_0 self.fail);
-   lens = addBuildDepends super.lens (with self; [doctest generic-deriving nats simple-reflect]);
-+  cheapskate = addBuildDepends super.cheapskate (with self; [aeson http-types wai wai-extra]);
- 
-   # Moved out from common as no longer the case for GHC8
-   ghc-mod = super.ghc-mod.override { cabal-helper = self.cabal-helper_0_6_3_1; };
+@abuibrahim, thanks for your PR! By analyzing the annotation information on this pull request, we identified @peti, @shlevy and @cstrahan to be potential reviewers
