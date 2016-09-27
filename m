@@ -1,15 +1,24 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "dudebout" <dudebout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Samba (nmbd) 4.3.11 crashes
-Date: Tue, 27 Sep 2016 19:56:24 +0000
-Message-ID: <19013.c249979430@nixpkgs.nixlore.dev>
-In-Reply-To: <19013@nixpkgs.nixlore.dev>
-References: <19013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs: add an option to install the C source
+Date: Tue, 27 Sep 2016 20:01:54 +0000
+Message-ID: <18985.rc80781304@nixpkgs.nixlore.dev>
+In-Reply-To: <18985.rc80639693@nixpkgs.nixlore.dev>
+References: <18985@nixpkgs.nixlore.dev> <18985.rc80639693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19013#issuecomment-249979430
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18985#discussion_r80781304
+X-GitHub-Login: dudebout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be related to [Tevent](https://bugs.archlinux.org/task/50728)
+> diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
+> @@ -31,7 +32,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "0cwgyiyymnx4xdg99dm2drfxcyhy2jmyf0rkr9fwj9mwwf77kwhr";
+>    };
+>  
+> -  patches = lib.optional stdenv.isDarwin ./at-fdcwd.patch;
+> +  patches = lib.optional stdenv.isDarwin ./at-fdcwd.patch
+> +    ++ lib.optional withCsrc ./install-C-src.patch;
+
+Reimplemented in the derivation.
