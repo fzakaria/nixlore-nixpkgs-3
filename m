@@ -1,33 +1,30 @@
-From: "abuibrahim" <abuibrahim@users.noreply.github.com>
+From: "Ruslan Babayev" <ruslan@babayev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.cheapskate: fix dependencies for ghc-7.10.x
-Date: Tue, 27 Sep 2016 01:22:11 +0000
-Message-ID: <18992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.cheapskate: fix dependencies for ghc-7.10.x
+Date: Tue, 27 Sep 2016 01:22:12 +0000
+Message-ID: <18992.patch.faa710dbaa9a@nixpkgs.nixlore.dev>
+In-Reply-To: <18992@nixpkgs.nixlore.dev>
+References: <18992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18992/commits/faa710dbaa9ac5c7dbfd33f6f29213e14588bfca
 X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #18983 
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/18992
-base-commit: c32d890924c643645c8b4a453e4f2916cae595c5
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+index 211817baa9ed..96612add1c74 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+@@ -220,6 +220,7 @@ self: super: {
+   cereal = dontCheck (addBuildDepend super.cereal self.fail);
+   cereal_0_5_2_0 = dontCheck (addBuildDepend super.cereal_0_5_2_0 self.fail);
+   lens = addBuildDepends super.lens (with self; [doctest generic-deriving nats simple-reflect]);
++  cheapskate = addBuildDepends super.cheapskate (with self; [aeson http-types wai wai-extra]);
+ 
+   # Moved out from common as no longer the case for GHC8
+   ghc-mod = super.ghc-mod.override { cabal-helper = self.cabal-helper_0_6_3_1; };
