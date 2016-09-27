@@ -1,37 +1,37 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediawiki: 1.23.13 -> 1.27.1
-Date: Tue, 27 Sep 2016 01:55:08 +0000
-Message-ID: <18994.patch.8504237863f5@nixpkgs.nixlore.dev>
-In-Reply-To: <18994@nixpkgs.nixlore.dev>
-References: <18994@nixpkgs.nixlore.dev>
+Subject: GCC has unwanted flags
+Date: Tue, 27 Sep 2016 01:56:42 +0000
+Message-ID: <18995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18994/commits/8504237863f5713b1fe16c4f6cc663c37a68ee7f
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18995
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/web-servers/apache-httpd/mediawiki.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+```
+andy@xps:~/tmp$ NIX_DEBUG=true gcc
+(some good flags for dealing with /nix/store/* and then...)
+  -O2
+  -D_FORTIFY_SOURCE=2
+  -fstack-protector-strong
+  --param
+  ssp-buffer-size=4
+  -fPIC
+  -fno-strict-overflow
+  -Wformat
+  -Wformat-security
+  -Werror=format-security
+```
 
-diff --git a/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix b/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix
-index b4b5a6fdc07e..4f9e9f52f9e0 100644
---- a/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix
-+++ b/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix
-@@ -83,11 +83,11 @@ let
- 
-   # Unpack Mediawiki and put the config file in its root directory.
-   mediawikiRoot = pkgs.stdenv.mkDerivation rec {
--    name= "mediawiki-1.23.13";
-+    name= "mediawiki-1.27.1";
- 
-     src = pkgs.fetchurl {
--      url = "http://download.wikimedia.org/mediawiki/1.23/${name}.tar.gz";
--      sha256 = "168wpf53n4ksj2g5q5r0hxapx6238dvsfng5ff9ixk6axsn0j5d0";
-+      url = "http://download.wikimedia.org/mediawiki/1.27/${name}.tar.gz";
-+      sha256 = "0sm3ymz93qragbwhzzbwq7f127mbj29inv0afg2z6p32jb1pd9h8";
-     };
- 
-     skins = config.skins;
+These flags should be enabled when compiling nix packages, but they should not be always on for general compiler use.
+
+This has caused a broken debugging experience for me on the project I was working on.
+
+Most projects have a "debug build" that has optimizations off, and this prevents that from working correctly.
+
+NixOS version 16.09pre90254.6b20d5b (Flounder)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/18995
