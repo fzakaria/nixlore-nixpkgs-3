@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] idrisPackages.optparse: init at 2016-06-18 [wip]
-Date: Tue, 27 Sep 2016 22:16:36 +0000
-Message-ID: <19018.c250015555@nixpkgs.nixlore.dev>
-In-Reply-To: <19018@nixpkgs.nixlore.dev>
-References: <19018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containers: fix dynamic hash lookup
+Date: Tue, 27 Sep 2016 22:19:29 +0000
+Message-ID: <18915.c250016125@nixpkgs.nixlore.dev>
+In-Reply-To: <18915@nixpkgs.nixlore.dev>
+References: <18915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19018#issuecomment-250015555
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18915#issuecomment-250016125
+X-GitHub-Login: kampfschlaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK so I can test this myself in a few hours, but you _should_ just be able to add `wl-pprint` to the function arguments and add it to the `buildInputs` list.
+@edolstra @Mic92 see https://nixos.org/nix/manual/#sec-language-operators, `cfg . attribute or null` is something different in behaviour then `cfg.attribute`. The later breaks when the attribute is not there, the former returns the given default.
