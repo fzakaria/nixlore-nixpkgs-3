@@ -1,60 +1,157 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Samba (nmbd) 4.3.11 crashes
-Date: Tue, 27 Sep 2016 18:45:34 +0000
-Message-ID: <19013@nixpkgs.nixlore.dev>
+Subject: idrisPackages.wl-pprint is broken
+Date: Tue, 27 Sep 2016 19:04:02 +0000
+Message-ID: <19014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19013
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19014
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-Samba nmbd exits with the following message:
-
+Looks like this package hasn't been updated for more recent versions of Idris. I've made a PR that references this issue (see below).
 ```
-Sep 27 20:27:39 cleopatra systemd[1]: Started Samba Service Daemon nmbd.
-Sep 27 20:27:39 cleopatra nmbd[3612]: [2016/09/27 20:27:39.410252,  0] ../lib/util/become_daemon.c:124(daemon_ready)
-Sep 27 20:27:39 cleopatra nmbd[3612]:   STATUS=daemon 'nmbd' finished starting up and ready to serve connections
-Sep 27 20:27:39 cleopatra nmbd[3612]: [2016/09/27 20:27:39.411152,  0] ../lib/util/fault.c:78(fault_report)
-Sep 27 20:27:39 cleopatra nmbd[3612]:   ===============================================================
-Sep 27 20:27:39 cleopatra nmbd[3612]: [2016/09/27 20:27:39.412060,  0] ../lib/util/fault.c:79(fault_report)
-Sep 27 20:27:39 cleopatra nmbd[3612]:   INTERNAL ERROR: Signal 11 in pid 3612 (4.3.11)
-Sep 27 20:27:39 cleopatra nmbd[3612]:   Please read the Trouble-Shooting section of the Samba HOWTO
-Sep 27 20:27:39 cleopatra nmbd[3612]: [2016/09/27 20:27:39.412328,  0] ../lib/util/fault.c:81(fault_report)
-Sep 27 20:27:39 cleopatra nmbd[3612]:   ===============================================================
-Sep 27 20:27:39 cleopatra nmbd[3612]: [2016/09/27 20:27:39.412541,  0] ../source3/lib/util.c:789(smb_panic_s3)
-Sep 27 20:27:39 cleopatra nmbd[3612]:   PANIC (pid 3612): internal error
-Sep 27 20:27:39 cleopatra nmbd[3612]: [2016/09/27 20:27:39.412939,  0] ../source3/lib/util.c:900(log_stack_trace)
-Sep 27 20:27:39 cleopatra nmbd[3612]:   BACKTRACE: 11 stack frames:
-Sep 27 20:27:39 cleopatra nmbd[3612]:    #0 /nix/store/d8imwrl7a7samiv9xmpyf6rnm0f4p08f-samba-4.3.11/lib/libsmbconf.so.0(log_stack_trace+0x2d) [0x7f615d7fd0b
-Sep 27 20:27:39 cleopatra nmbd[3612]:    #1 /nix/store/d8imwrl7a7samiv9xmpyf6rnm0f4p08f-samba-4.3.11/lib/libsmbconf.so.0(smb_panic_s3+0x20) [0x7f615d7fd1b0]
-Sep 27 20:27:39 cleopatra nmbd[3612]:    #2 /nix/store/d8imwrl7a7samiv9xmpyf6rnm0f4p08f-samba-4.3.11/lib/libsamba-util.so.0(smb_panic+0x2f) [0x7f615e2327df]
-Sep 27 20:27:39 cleopatra nmbd[3612]:    #3 /nix/store/d8imwrl7a7samiv9xmpyf6rnm0f4p08f-samba-4.3.11/lib/libsamba-util.so.0(+0x119f6) [0x7f615e2329f6]
-Sep 27 20:27:39 cleopatra nmbd[3612]:    #4 /nix/store/6fix3zqpnahyml8zp2sxi2rwan55rgb8-glibc-2.24/lib/libpthread.so.0(+0x10e90) [0x7f615e6a2e90]
-Sep 27 20:27:39 cleopatra nmbd[3612]:    #5 /nix/store/i34lmzir1bpyxd1wlbpamx4r0x2gkgfx-talloc-2.1.8/lib/libtalloc.so.2(talloc_get_size+0x5) [0x7f615b8d0555]
-Sep 27 20:27:39 cleopatra nmbd[3612]:    #6 /nix/store/d8imwrl7a7samiv9xmpyf6rnm0f4p08f-samba-4.3.11/lib/libsmbconf.so.0(event_add_to_poll_args+0x82) [0x7f61
-Sep 27 20:27:39 cleopatra nmbd[3612]:    #7 /nix/store/d8imwrl7a7samiv9xmpyf6rnm0f4p08f-samba-4.3.11/sbin/nmbd(listen_for_packets+0x10f) [0x55c742f7e29f]
-Sep 27 20:27:39 cleopatra nmbd[3612]:    #8 /nix/store/d8imwrl7a7samiv9xmpyf6rnm0f4p08f-samba-4.3.11/sbin/nmbd(main+0xcf6) [0x55c742f6d5e6]
-Sep 27 20:27:39 cleopatra nmbd[3612]:    #9 /nix/store/6fix3zqpnahyml8zp2sxi2rwan55rgb8-glibc-2.24/lib/libc.so.6(__libc_start_main+0xf0) [0x7f615ad022e0]
-Sep 27 20:27:39 cleopatra nmbd[3612]:    #10 /nix/store/d8imwrl7a7samiv9xmpyf6rnm0f4p08f-samba-4.3.11/sbin/nmbd(_start+0x2a) [0x55c742f6d9aa]
-Sep 27 20:27:39 cleopatra nmbd[3612]: [2016/09/27 20:27:39.414221,  0] ../source3/lib/dumpcore.c:303(dump_core)
-Sep 27 20:27:39 cleopatra nmbd[3612]:   dumping core in /var/log/samba/cores/nmbd
-Sep 27 20:27:39 cleopatra nmbd[3612]:
-Sep 27 20:27:39 cleopatra systemd[1]: samba-nmbd.service: Main process exited, code=killed, status=6/ABRT
-Sep 27 20:27:39 cleopatra systemd[1]: samba-nmbd.service: Unit entered failed state.
-Sep 27 20:27:39 cleopatra systemd[1]: samba-nmbd.service: Failed with result 'signal'.
+code/nixpkgs > nix-build -A idrisPackages.wl-pprint -K                   
+these derivations will be built:
+  /nix/store/j5j5wp5k63v6v92rp1zwp1yl5vambqbn-wl-pprint.drv
+building path(s) ‘/nix/store/abby2vchmm643ya3an3v96j7jjz2v4wr-wl-pprint’
+'/tmp/nix-build-wl-pprint.drv-0/idris-libs/prelude' -> '/nix/store/jngs0kqpa2i4k22lyl5nh2s6cq1h5hyl-prelude/lib/idris-0.12.3/prelude'
+'/tmp/nix-build-wl-pprint.drv-0/idris-libs/base' -> '/nix/store/9rs7p1gpmkyj7xp37b2jf5pqip9258zq-base/lib/idris-0.12.3/base'
+unpacking sources
+unpacking source archive /nix/store/w11p38ldr06al25a1h701qbhc1hgbng5-wl-pprint-120f654b0b9838b57e10b163d3562d959439fb07-src
+source root is wl-pprint-120f654b0b9838b57e10b163d3562d959439fb07-src
+patching sources
+configuring
+building
+./Text/PrettyPrint/Leijen.idr:5:1:
+'public' is deprecated. Use 'public export' instead.
+./Text/PrettyPrint/Leijen.idr:43:10:
+The 'abstract' keyword is deprecated. Use 'export' instead.
+./Text/PrettyPrint/Leijen.idr:681:10:
+The 'instance' keyword is deprecated. Use 'implementation' (or omit it) instead.
+./Text/PrettyPrint/Leijen.idr:688:10:
+The 'instance' keyword is deprecated. Use 'implementation' (or omit it) instead.
+./Text/PrettyPrint/Leijen.idr:883:10:
+The 'instance' keyword is deprecated. Use 'implementation' (or omit it) instead.
+Type checking ./Text/PrettyPrint/Leijen.idr
+./Text/PrettyPrint/Leijen.idr:101:1:
+public export Text.PrettyPrint.Leijen.empty can't refer to private Text.PrettyPrint.Leijen.Empty
+./Text/PrettyPrint/Leijen.idr:108:1:
+public export Text.PrettyPrint.Leijen.line can't refer to private Text.PrettyPrint.Leijen.Line
+./Text/PrettyPrint/Leijen.idr:114:1:
+public export Text.PrettyPrint.Leijen.char can't refer to private Text.PrettyPrint.Leijen.Char'
+./Text/PrettyPrint/Leijen.idr:122:1:
+public export Text.PrettyPrint.Leijen.text can't refer to private Text.PrettyPrint.Leijen.Empty
+./Text/PrettyPrint/Leijen.idr:130:1:
+public export Text.PrettyPrint.Leijen.linebreak can't refer to private Text.PrettyPrint.Leijen.Line
+./Text/PrettyPrint/Leijen.idr:134:1:
+public export Text.PrettyPrint.Leijen.beside can't refer to private Text.PrettyPrint.Leijen.Cat
+./Text/PrettyPrint/Leijen.idr:150:1:
+public export Text.PrettyPrint.Leijen.nest can't refer to private Text.PrettyPrint.Leijen.Nest
+./Text/PrettyPrint/Leijen.idr:153:1:
+public export Text.PrettyPrint.Leijen.column can't refer to private Text.PrettyPrint.Leijen.Column
+./Text/PrettyPrint/Leijen.idr:156:1:
+public export Text.PrettyPrint.Leijen.nesting can't refer to private Text.PrettyPrint.Leijen.Nesting
+./Text/PrettyPrint/Leijen.idr:164:1:
+public export Text.PrettyPrint.Leijen.group can't refer to private Text.PrettyPrint.Leijen.Union
+./Text/PrettyPrint/Leijen.idr:247:1:
+public export Text.PrettyPrint.Leijen.indent can't refer to private Text.PrettyPrint.Leijen.spaces
+./Text/PrettyPrint/Leijen.idr:641:1:
+public export Text.PrettyPrint.Leijen.string can't refer to private Text.PrettyPrint.Leijen.string'
+./Text/PrettyPrint/Leijen.idr:658:7:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:658:7:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:659:7:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:659:7:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:659:7:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:659:7:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:718:1:
+public export Text.PrettyPrint.Leijen.fillBreak can't refer to private Text.PrettyPrint.Leijen.spaces
+./Text/PrettyPrint/Leijen.idr:746:1:
+public export Text.PrettyPrint.Leijen.fill can't refer to private Text.PrettyPrint.Leijen.spaces
+./Text/PrettyPrint/Leijen.idr:774:14:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:774:14:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:775:14:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:775:14:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:779:8:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:779:8:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:780:9:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:780:9:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:780:9:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:780:9:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:786:13:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:786:13:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:787:13:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:787:13:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:787:13:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:787:13:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:796:11:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:796:11:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:797:11:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:797:11:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:797:11:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:797:11:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:798:11:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:798:11:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:798:11:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:800:12-17:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:800:12-17:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:800:12-17:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:800:12-17:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:801:18:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:801:18:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:801:18:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:801:18:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:802:17:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:802:17:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:802:17:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:802:17:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:803:17:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:803:17:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:803:17:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:803:17:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:804:16:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:804:16:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:804:16:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:804:16:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:805:17:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:805:17:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:805:17:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:805:17:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:806:18:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:806:18:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:806:18:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:806:18:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:809:19:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:809:19:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:809:19:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:809:19:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:810:20:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:810:20:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:810:20:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:810:20:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:798:11:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:798:11:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:775:14:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:775:14:Use of deprecated name Float
+./Text/PrettyPrint/Leijen.idr:860:1:
+public export Text.PrettyPrint.Leijen.displayS can't refer to private Text.PrettyPrint.Leijen.indentation
+./Text/PrettyPrint/Leijen.idr:883:10:
+Text.PrettyPrint.Leijen.Doc implementation of Prelude.Show.Show is possibly not total due to: Text.PrettyPrint.Leijen.renderPretty
+note: keeping build directory ‘/tmp/nix-build-wl-pprint.drv-0’
+builder for ‘/nix/store/j5j5wp5k63v6v92rp1zwp1yl5vambqbn-wl-pprint.drv’ failed with exit code 1
+error: build of ‘/nix/store/j5j5wp5k63v6v92rp1zwp1yl5vambqbn-wl-pprint.drv’ failed
 ```
 ### Steps to reproduce
-1. Add `services.samba.enable = true;` to the nixos configuration.
-2. Do a build in a fresh vm and run it. `nixos-rebuild build-vm`
-3. Check `jorunalctl -u samba-nmbd` to see the error:
+```
+nix-build -A idrisPackages.wl-pprint
+```
 ## Technical details
-- System: 17.03pre92039.adfcc2d (Gorilla)
-- Nix version: nix-env (Nix) 1.11.4
-- Nixpkgs version: "17.03pre92039.adfcc2d"
+- System: 17.03.git.da514a2 (Gorilla)
+- Nix version: (run `nix-env --version`)
+- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/19013
+GitHub: https://github.com/NixOS/nixpkgs/issues/19014
