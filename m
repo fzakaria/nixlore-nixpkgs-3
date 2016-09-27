@@ -1,39 +1,37 @@
-From: "Andreas Herrmann" <andreash87@gmx.ch>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] r-modules: edgeR is broken due to broken url
-Date: Tue, 27 Sep 2016 21:14:54 +0000
-Message-ID: <19017.patch.cf3a2e99ada0@nixpkgs.nixlore.dev>
-In-Reply-To: <19017@nixpkgs.nixlore.dev>
-References: <19017@nixpkgs.nixlore.dev>
+Subject: Re: Bug Fix Bonanza: Triage Vulnerabilities Since 16.03 (Vulnerability Roundup 1)
+Date: Tue, 27 Sep 2016 21:26:12 +0000
+Message-ID: <18856.c250003931@nixpkgs.nixlore.dev>
+In-Reply-To: <18856@nixpkgs.nixlore.dev>
+References: <18856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19017/commits/cf3a2e99ada02dff808a083da0467eff07d49136
-X-GitHub-Login: aherrmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18856#issuecomment-250003931
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+# Home Stretch Update
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 4f5d27002fd0..5c05973095fd 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1294,7 +1294,7 @@ let
-     "DEGraph" # depends on broken package RCytoscape
-     "destiny" # depends on broken package VIM
-     "DiagTest3Grp" # depends on broken package nlopt
--    "diffHic" # depends on broken package rhdf5
-+    "diffHic" # depends on broken package edgeR
-     "difR" # depends on broken package nlopt
-     "DirichletMultinomial" # Build Is Broken
-     "DistatisR" # depends on broken package nlopt
-@@ -1309,6 +1309,7 @@ let
-     "easyanova" # depends on broken package nlopt
-     "ecd" # depends on broken package polynom
-     "edge" # depends on broken package nlopt
-+    "edgeR" # broken url
-     "eeptools" # depends on broken package nlopt
-     "EffectLiteR" # depends on broken package nlopt
-     "effects" # depends on broken package nlopt
+@fpletz will try (but if anyone would like to chip in, that would be very helpful):
+- [x] pidgin
+- [x] dhcp
+- [ ] samba
+
+I will upgrade:
+- [x] rpm to unstable: http://www.rpm.org/releases/testing/rpm-4.13.0-rc1.tar.bz2 (fedora did the same)
+- [x] moin
+- [x] tomcat and remove old tomcats from 16.09
+
+We are worried about (and may need to mark as broken -- ping maintainers?):
+- [x] openstack-neutron
+- [x] mesos
+- [x] opera (our packaged version is very old!)
+
+mark as broken:
+- [ ] java7 in 16.09 (remove in master)
+- [x] redmine
+- [x] asterisk
+- [x] cryptopp
+- [x] moodle
