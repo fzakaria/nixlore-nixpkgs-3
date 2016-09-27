@@ -1,15 +1,15 @@
-From: "rickynils" <rickynils@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kibana: 4.5.2 -> 4.6.0
-Date: Tue, 27 Sep 2016 18:01:39 +0000
-Message-ID: <18277.c249946480@nixpkgs.nixlore.dev>
-In-Reply-To: <18277@nixpkgs.nixlore.dev>
-References: <18277@nixpkgs.nixlore.dev>
+Subject: Re: Some icons (SVG?) are not displayed in Xfce in 16.09beta172
+Date: Tue, 27 Sep 2016 19:33:43 +0000
+Message-ID: <18536.c249973284@nixpkgs.nixlore.dev>
+In-Reply-To: <18536@nixpkgs.nixlore.dev>
+References: <18536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18277#issuecomment-249946480
-X-GitHub-Login: rickynils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18536#issuecomment-249973284
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems Kibana 4.6.x requires ElasticSearch 2.4.x, which is not in master or 16.09 (we're still on 2.3.x). For 16.09 I think we should either try to bump ElasticSearch or revert the Kibana update
+@rasendubi: I believe so. I didn't experience it in noticeable way recently, so I hope there wasn't something else also going on.
