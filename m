@@ -1,15 +1,33 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] idrisPackages.optparse: init at 2016-06-18 [wip]
-Date: Tue, 27 Sep 2016 22:26:58 +0000
-Message-ID: <19018.c250017621@nixpkgs.nixlore.dev>
-In-Reply-To: <19018@nixpkgs.nixlore.dev>
-References: <19018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redprl: patch install script shebangs
+Date: Tue, 27 Sep 2016 22:27:03 +0000
+Message-ID: <19021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19018#issuecomment-250017621
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19021
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy Looks like it, thanks! Now I'm just running into #19014
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+The source installation scripts use `/bin/bash` as an interpreter.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19021
+base-commit: 4dd6d9748c2070f5ca1c8e6a16c5e0c0f41bbaf9
