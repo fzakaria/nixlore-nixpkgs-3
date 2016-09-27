@@ -1,38 +1,33 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firebird: 2.5.2.26540-0 -> 2.5.6.27020-0
-Date: Tue, 27 Sep 2016 02:27:46 +0000
-Message-ID: <18996.patch.ecec0414748b@nixpkgs.nixlore.dev>
-In-Reply-To: <18996@nixpkgs.nixlore.dev>
-References: <18996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go2nix: 1.1.0 -> 1.1.1
+Date: Tue, 27 Sep 2016 02:27:50 +0000
+Message-ID: <18997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18996/commits/ecec0414748be6a04bfc0c9e5e9e4be806e58ce4
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18997
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/firebird/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/firebird/default.nix b/pkgs/servers/firebird/default.nix
-index 3e258ee6d3f1..18d8bf5cd195 100644
---- a/pkgs/servers/firebird/default.nix
-+++ b/pkgs/servers/firebird/default.nix
-@@ -1,5 +1,5 @@
- {stdenv, fetchurl, libedit, ncurses, automake, autoconf, libtool
--, 
-+,
-   # icu = null: use icu which comes with firebird
- 
-   # icu = pkgs.icu => you may have trouble sharing database files with windows
-@@ -38,7 +38,7 @@
- */
- 
- stdenv.mkDerivation rec {
--  version = "2.5.2.26540-0";
-+  version = "2.5.6.27020-0";
-   name = "firebird-${version}";
- 
-   # enableParallelBuilding = false; build fails
+https://github.com/kamilchm/go2nix/releases/tag/v1.1.1
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/18997
+base-commit: 14381b53749e162c0faf50e72c7b5298106e1f8f
