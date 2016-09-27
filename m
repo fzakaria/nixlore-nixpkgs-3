@@ -1,33 +1,50 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@speartail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python-unifi: init at 1.2.5
-Date: Tue, 27 Sep 2016 05:55:48 +0000
-Message-ID: <19001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python-unifi: init at 1.2.5
+Date: Tue, 27 Sep 2016 05:55:49 +0000
+Message-ID: <19001.patch.2a72354f41e2@nixpkgs.nixlore.dev>
+In-Reply-To: <19001@nixpkgs.nixlore.dev>
+References: <19001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19001/commits/2a72354f41e234a8add13c9e53b797091fb11b38
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Who doesn't need to access unifi access points from their own workstation?
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19001
-base-commit: 8916ba141b3bd2998460ada971ff840e21928ee4
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ce240b4fa0bb..f19642c995ea 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -290,6 +290,27 @@ in modules // {
+     hdf5 = pkgs.hdf5.override { zlib = pkgs.zlib; };
+   };
+ 
++  unifi = buildPythonPackage rec {
++    name = "unifi-1.2.5";
++
++    propagatedBuildInputs = with self; [ urllib3 ];
++
++    # upstream has no tests
++    doCheck = false;
++
++    meta = {
++      description = "An API towards the Ubiquity Networks UniFi controller";
++      homepage    = https://pypi.python.org/pypi/unifi/;
++      license     = licenses.mit;
++      maintainers = with maintainers; [ peterhoeg ];
++    };
++
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/u/unifi/${name}.tar.gz";
++      sha256 = "0prgx01hzs49prrazgxrinm7ivqzy57ch06qm2h7s1p957sazds8";
++    };
++  };
++
+   pyunbound = callPackage ../tools/networking/unbound/python.nix { };
+ 
+   # packages defined here
