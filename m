@@ -1,65 +1,57 @@
 From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] idrisPackages.bifunctors: init at 2016-08-10
-Date: Tue, 27 Sep 2016 21:33:23 +0000
-Message-ID: <19018.patch.5d63ea89dbbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] idrisPackages.optparse: init at 2016-06-18
+Date: Tue, 27 Sep 2016 21:33:24 +0000
+Message-ID: <19018.patch.8a02ce573c0f@nixpkgs.nixlore.dev>
 In-Reply-To: <19018@nixpkgs.nixlore.dev>
 References: <19018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19018/commits/5d63ea89dbbec9cbaef4244a6c09fae7371b6759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19018/commits/8a02ce573c0f55715c633fdbe66f9e72482874a8
 X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/idris-modules/bifunctors.nix | 40 +++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/development/idris-modules/bifunctors.nix
+ pkgs/development/idris-modules/optparse.nix | 32 +++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/development/idris-modules/optparse.nix
 
-diff --git a/pkgs/development/idris-modules/bifunctors.nix b/pkgs/development/idris-modules/bifunctors.nix
+diff --git a/pkgs/development/idris-modules/optparse.nix b/pkgs/development/idris-modules/optparse.nix
 new file mode 100644
-index 000000000000..c1db7a02cd03
+index 000000000000..da65f399aa59
 --- /dev/null
-+++ b/pkgs/development/idris-modules/bifunctors.nix
-@@ -0,0 +1,40 @@
-+{ build-idris-package, fetchFromGitHub, lib, idris, base, prelude }:
++++ b/pkgs/development/idris-modules/optparse.nix
+@@ -0,0 +1,32 @@
++{ build-idris-package
++, lib
++, fetchFromGitHub
++, idris
++, base
++, bifunctors
++, effects
++, prelude
++, wl-pprint
++, lens
++}:
 +
-+# There's another partially maintained package at
-+# https://github.com/HuwCampbell/Idris-Bifunctors
 +build-idris-package {
-+  name = "bifunctors-2016-08-10";
++  name = "optparse-2016-06-18";
 +
 +  src = fetchFromGitHub {
-+    owner = "japesinator";
-+    repo = "Idris-Bifunctors";
-+    rev = "18d579341956abf240ab1470306a817e4aaf5e56";
-+    sha256 = "12jrwifdc6yznf4g2qz7c8bjcp93bf8x25yadvp6ccx1vyid1a67";
++    owner = "HuwCampbell";
++    repo = "optparse-idris";
++    rev = "ad0490ff0fa0e623d03cde1f49a4adffc6f9362f";
++    sha256 = "0cyk1g7nrbphrrp8q3271lkc5sw9k15bzymqy5hxxxs7i1pj140x";
 +  };
 +
-+  propagatedBuildInputs = [ prelude base ];
-+
-+  buildPhase = ''
-+      ${idris}/bin/idris --build bifunctors.ipkg
-+  '';
-+
-+  checkPhase = ''
-+      export PATH=$PATH:${idris}/bin
-+      sh test.sh
-+  '';
-+
-+  installPhase = ''
-+      ${idris}/bin/idris --install bifunctors.ipkg
-+  '';
++  propagatedBuildInputs = [ prelude base effects lens wl-pprint bifunctors ];
 +
 +  meta = {
-+    description = "A small bifunctor library for idris";
-+    longDescription = ''
-+      This is a bifunctor library for idris based off the excellent Haskell
-+      Bifunctors package from Edward Kmett.
-+    '';
-+    homepage = https://github.com/japesinator/Idris-Bifunctors;
++    description = "Minimal port of optparse-applicative to idris";
++    homepage = https://github.com/HuwCampbell/optparse-idris;
 +    license = lib.licenses.bsd3;
++    maintainers = [ lib.maintainers.siddharthist ];
 +    inherit (idris.meta) platforms;
 +  };
 +}
