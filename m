@@ -1,34 +1,15 @@
-From: "mikael-andersson" <mikael-andersson@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Trackpoint stops working sporadically on Lenovo X1 Carbon
-Date: Tue, 27 Sep 2016 22:41:25 +0000
-Message-ID: <19022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] idrisPackages.optparse: init at 2016-06-18 [wip]
+Date: Tue, 27 Sep 2016 22:44:43 +0000
+Message-ID: <19018.c250020950@nixpkgs.nixlore.dev>
+In-Reply-To: <19018@nixpkgs.nixlore.dev>
+References: <19018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19022
-X-GitHub-Login: mikael-andersson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19018#issuecomment-250020950
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-When I looked around I found this:
-https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1070207/comments/21
-
-`modprobe -rv psmouse && modprobe -v psmouse`, as noted in the comment above, makes it work again.
-
-I do have the following set:
-`hardware.trackpoint.enable = true;`
-### Steps to reproduce
-
-To me it seems like it stops working sporadically. I have not yet been able to identify what could cause this problem.
-## Technical details
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-  16.09beta430.c4469ed (Flounder)
-- Nix version: (run `nix-env --version`)
-  nix-env (Nix) 1.11.4
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-  "16.09beta430.c4469ed"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/19022
+Weird that the Travis build is passing. Can anyone build this locally?
