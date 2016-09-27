@@ -1,17 +1,33 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Trying to figure out lm-sensors
-Date: Tue, 27 Sep 2016 05:16:56 +0000
-Message-ID: <18991.c249768520@nixpkgs.nixlore.dev>
-In-Reply-To: <18991@nixpkgs.nixlore.dev>
-References: <18991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python-unifi: init at 1.2.5
+Date: Tue, 27 Sep 2016 05:55:48 +0000
+Message-ID: <19001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18991#issuecomment-249768520
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19001
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC, with recent hardware the BIOS manages fans, exposing controls through ACPI thermal zones. 
+###### Motivation for this change
 
-If the fans are running 80-90% capacity, use `sensors` from  `lm_sensors` with the `coretemp` module to see if the processor cores are hot. If they're at room temperature, then you might have a problem with the BIOS configuation
+Who doesn't need to access unifi access points from their own workstation?
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19001
+base-commit: 8916ba141b3bd2998460ada971ff840e21928ee4
