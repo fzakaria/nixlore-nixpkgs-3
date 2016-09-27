@@ -1,23 +1,22 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dudebout" <dudebout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: enable the darwin platform
-Date: Mon, 26 Sep 2016 23:52:28 +0000
-Message-ID: <18990.rc80598353@nixpkgs.nixlore.dev>
-In-Reply-To: <18990.patch.829cbb8c86a4@nixpkgs.nixlore.dev>
-References: <18990@nixpkgs.nixlore.dev> <18990.patch.829cbb8c86a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs: add an option to install the C source
+Date: Tue, 27 Sep 2016 00:30:00 +0000
+Message-ID: <18985.c249735833@nixpkgs.nixlore.dev>
+In-Reply-To: <18985@nixpkgs.nixlore.dev>
+References: <18985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18990#discussion_r80598353
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18985#issuecomment-249735833
+X-GitHub-Login: dudebout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-> @@ -34,6 +34,6 @@ stdenv.mkDerivation rec {
->      description = "Open Source Continuous File Synchronization";
->      license = stdenv.lib.licenses.mpl20;
->      maintainers = with stdenv.lib.maintainers; [ pshendry joko peterhoeg ];
-> -    platforms = with stdenv.lib.platforms; linux ++ freebsd ++ openbsd ++ netbsd;
-> +    platforms = with stdenv.lib.platforms; linux ++ freebsd ++ openbsd ++ netbsd ++ darwin;
-
-Should we use `platforms.unix`?
+Same idea, different implementation. Advantages of the implementation in this PR:
+- puts the C source at the same level as the associated elisp source
+- does not store C source inside a site-lisp directory
+- uses the upstream `tags` Makefile target instead of reimplementing it
+- does not use the emacs extension mechanism (package.el / emacsWithPackages) to present a core element of emacs
+- does not create an artificial version number (1.0.0)
+- does not set the `source-directory` variable since its documented purpose is different: `Directory in which Emacs sources were found when Emacs was built.`
+- uses `.dir-locals.el` files to automatically recognize the TAGS file in the source directories
