@@ -1,24 +1,15 @@
-From: "dudebout" <dudebout@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emacs: add an option to install the C source
-Date: Tue, 27 Sep 2016 20:01:54 +0000
-Message-ID: <18985.rc80781304@nixpkgs.nixlore.dev>
-In-Reply-To: <18985.rc80639693@nixpkgs.nixlore.dev>
-References: <18985@nixpkgs.nixlore.dev> <18985.rc80639693@nixpkgs.nixlore.dev>
+Subject: Re: Samba (nmbd) 4.3.11 crashes
+Date: Tue, 27 Sep 2016 20:05:51 +0000
+Message-ID: <19013.c249982041@nixpkgs.nixlore.dev>
+In-Reply-To: <19013@nixpkgs.nixlore.dev>
+References: <19013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18985#discussion_r80781304
-X-GitHub-Login: dudebout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19013#issuecomment-249982041
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
-> @@ -31,7 +32,8 @@ stdenv.mkDerivation rec {
->      sha256 = "0cwgyiyymnx4xdg99dm2drfxcyhy2jmyf0rkr9fwj9mwwf77kwhr";
->    };
->  
-> -  patches = lib.optional stdenv.isDarwin ./at-fdcwd.patch;
-> +  patches = lib.optional stdenv.isDarwin ./at-fdcwd.patch
-> +    ++ lib.optional withCsrc ./install-C-src.patch;
-
-Reimplemented in the derivation.
+See also: https://bugs.gentoo.org/show_bug.cgi?id=592502
