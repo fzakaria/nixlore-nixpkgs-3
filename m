@@ -1,15 +1,15 @@
-From: "scolobb" <scolobb@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: 2016-08-01 -> 2016-09-24
-Date: Tue, 27 Sep 2016 12:27:05 +0000
-Message-ID: <19005.c249849953@nixpkgs.nixlore.dev>
-In-Reply-To: <19005@nixpkgs.nixlore.dev>
-References: <19005@nixpkgs.nixlore.dev>
+Subject: Re: Bug Fix Bonanza: Triage Vulnerabilities Since 16.03 (Vulnerability Roundup 1)
+Date: Tue, 27 Sep 2016 12:27:57 +0000
+Message-ID: <18856.c249850125@nixpkgs.nixlore.dev>
+In-Reply-To: <18856@nixpkgs.nixlore.dev>
+References: <18856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19005#issuecomment-249849953
-X-GitHub-Login: scolobb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18856#issuecomment-249850125
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot @NeQuissimus for taking care of this package!
+If you're scrolling up (hi, @grahamc!) to review PRs: everything above and including the `jasper` has been backported as appropriately.
