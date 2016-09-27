@@ -1,27 +1,33 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "artuuge" <artuuge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Create top-level fonts namespace
-Date: Tue, 27 Sep 2016 15:14:28 +0000
-Message-ID: <18928.rc80716992@nixpkgs.nixlore.dev>
-In-Reply-To: <18928.rc80413881@nixpkgs.nixlore.dev>
-References: <18928@nixpkgs.nixlore.dev> <18928.rc80413881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpp_ethereum: 1.2.9 -> 1.3.0
+Date: Tue, 27 Sep 2016 15:16:35 +0000
+Message-ID: <19009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18928#discussion_r80716992
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19009
+X-GitHub-Login: artuuge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/fonts.nix b/pkgs/top-level/fonts.nix
-> @@ -0,0 +1,267 @@
-> [...]
-> +
-> +  clearlyU = callPackage ../data/fonts/clearlyU { };
-> +
-> +  cm-unicode = callPackage ../data/fonts/cm-unicode {};
-> +
-> +  crimson = callPackage ../data/fonts/crimson {};
-> +
-> +  dejavu = lowPrio (callPackage ../data/fonts/dejavu-fonts {
+###### Motivation for this change
 
-I'm on board with the `fonts-` prefix for all of the package names. Any objections, @edolstra, @fpletz?
+https://github.com/ethereum/webthree-umbrella
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19009
+base-commit: 08cb89ae19f3e6f61627b27382fe08e6a9173bf8
