@@ -1,15 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightyear: init at 9420f9e
-Date: Tue, 27 Sep 2016 06:42:53 +0000
-Message-ID: <19003.r1672772@nixpkgs.nixlore.dev>
-In-Reply-To: <19003@nixpkgs.nixlore.dev>
-References: <19003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs: add an option to install the C source
+Date: Tue, 27 Sep 2016 06:53:17 +0000
+Message-ID: <18985.c249781397@nixpkgs.nixlore.dev>
+In-Reply-To: <18985@nixpkgs.nixlore.dev>
+References: <18985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19003#pullrequestreview-1672772
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18985#issuecomment-249781397
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, the nix expression doesn't seem to be included by any other nix expression. How user would install it?
+As @joachifm proposed in #17273, what about a separate output? If this PR is getting merged, should the solution in #17273 be reverted? /cc @binarin
