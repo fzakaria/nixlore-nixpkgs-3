@@ -1,15 +1,16 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jasper: Apply patches for CVES
-Date: Tue, 27 Sep 2016 19:26:13 +0000
-Message-ID: <19007.merged.1475004373@nixpkgs.nixlore.dev>
-In-Reply-To: <19007@nixpkgs.nixlore.dev>
-References: <19007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containers: fix dynamic hash lookup
+Date: Tue, 27 Sep 2016 19:32:51 +0000
+Message-ID: <18915.c249973045@nixpkgs.nixlore.dev>
+In-Reply-To: <18915@nixpkgs.nixlore.dev>
+References: <18915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19007
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18915#issuecomment-249973045
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50566dbda22021542d8be08e3b077c0a19fb83db.
+I assumed that `cfg . attribute` is something different then `cfg.attribute`.
+The thing, is my configuration broken after upgrade, an this was the only change.
