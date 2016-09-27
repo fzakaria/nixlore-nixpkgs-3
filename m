@@ -1,15 +1,24 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "dudebout" <dudebout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clutter, cogl: remove old versions
-Date: Tue, 27 Sep 2016 10:19:20 +0000
-Message-ID: <18988.c249825183@nixpkgs.nixlore.dev>
-In-Reply-To: <18988@nixpkgs.nixlore.dev>
-References: <18988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs: add an option to install the C source
+Date: Tue, 27 Sep 2016 10:24:39 +0000
+Message-ID: <18985.rc80662002@nixpkgs.nixlore.dev>
+In-Reply-To: <18985.rc80639693@nixpkgs.nixlore.dev>
+References: <18985@nixpkgs.nixlore.dev> <18985.rc80639693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18988#issuecomment-249825183
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18985#discussion_r80662002
+X-GitHub-Login: dudebout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DamienCassou fixed the description
+> diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
+> @@ -31,7 +32,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "0cwgyiyymnx4xdg99dm2drfxcyhy2jmyf0rkr9fwj9mwwf77kwhr";
+>    };
+>  
+> -  patches = lib.optional stdenv.isDarwin ./at-fdcwd.patch;
+> +  patches = lib.optional stdenv.isDarwin ./at-fdcwd.patch
+> +    ++ lib.optional withCsrc ./install-C-src.patch;
+
+@binarin I just remembered one advantage of the patch. It is a lot more self contained. Without that you need to pass some target to make and do things in `postInstall`. It sprinkles the option around a little bit, but not that bad.
