@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus: add socket activation but do not enable it
-Date: Wed, 28 Sep 2016 20:39:33 +0000
-Message-ID: <18777.c250292618@nixpkgs.nixlore.dev>
-In-Reply-To: <18777@nixpkgs.nixlore.dev>
-References: <18777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightdm: Fix regression from 29caa185a7e4aaa0d621a4f117f3e8f653261fda
+Date: Wed, 28 Sep 2016 20:41:41 +0000
+Message-ID: <19054.c250293200@nixpkgs.nixlore.dev>
+In-Reply-To: <19054@nixpkgs.nixlore.dev>
+References: <19054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18777#issuecomment-250292618
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19054#issuecomment-250293200
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/19034 might be relevant as well. I upgraded from 16.03 to 16.09, and then tried running avahi.
+Isn't the condition always true?
+
+``` nix
+(wm != "" || wm != "none")
+```
