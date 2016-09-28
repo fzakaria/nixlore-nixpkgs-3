@@ -1,22 +1,19 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audit: only enable the service if needed
-Date: Wed, 28 Sep 2016 14:23:06 +0000
-Message-ID: <19038.c250181257@nixpkgs.nixlore.dev>
-In-Reply-To: <19038@nixpkgs.nixlore.dev>
-References: <19038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: kubernetes update package and module
+Date: Wed, 28 Sep 2016 14:26:20 +0000
+Message-ID: <19023.rc80928979@nixpkgs.nixlore.dev>
+In-Reply-To: <19023.rc80855288@nixpkgs.nixlore.dev>
+References: <19023@nixpkgs.nixlore.dev> <19023.rc80855288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19038#issuecomment-250181257
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19023#discussion_r80928979
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, that looks like it. Only problem is if the kernel is booted without audit compiled in.
+> diff --git a/pkgs/applications/networking/cluster/calico/deps.json b/pkgs/applications/networking/cluster/calico/deps.json
+> @@ -0,0 +1,443 @@
+> +[
 
-How about checking for the existence of the auditctl tool instead/as well? With `security.audit.enable = false` the binaries are not on the path.
-
-``` shell
-peter@mildred:~ $ type -p auditctl
-auditctl not found
-```
+That would be cool, let me just split in a few commits first.
