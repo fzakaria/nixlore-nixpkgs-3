@@ -1,33 +1,50 @@
-From: "yacinehmito" <yacinehmito@users.noreply.github.com>
+From: "Yacine Hmito" <yacine.hmito@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix termite-with-config's terminfo
-Date: Wed, 28 Sep 2016 10:23:14 +0000
-Message-ID: <19032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix termite-with-config's terminfo
+Date: Wed, 28 Sep 2016 10:23:15 +0000
+Message-ID: <19032.patch.9375da7c724b@nixpkgs.nixlore.dev>
+In-Reply-To: <19032@nixpkgs.nixlore.dev>
+References: <19032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19032/commits/9375da7c724bcf76eeb107769aee64561b9cd51a
 X-GitHub-Login: yacinehmito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The level of indirection introduced by termite-with-config didn't mesh
-well with the terminfo database. The shell complained loudly and zsh was unsusable.
-This is solved by using symlinkJoin so the environment is properly propagated.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+well with the terminfo database. This is solved by using symlinkJoin so
+the environment is properly propagated.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/19032
-base-commit: 90e9ad21061f6b598be5d2d870c2fdc1e852aef2
+ pkgs/applications/misc/termite/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/termite/default.nix b/pkgs/applications/misc/termite/default.nix
+index 33c42e3dc1dd..a118f16c5496 100644
+--- a/pkgs/applications/misc/termite/default.nix
++++ b/pkgs/applications/misc/termite/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchgit, pkgconfig, vte, gtk3, ncurses, makeWrapper
++{ stdenv, fetchgit, pkgconfig, vte, gtk3, ncurses, makeWrapper, symlinkJoin
+ , configFile ? null
+ }:
+ 
+@@ -37,13 +37,13 @@ let
+       platforms = platforms.all;
+     };
+   };
+-in if configFile == null then termite else stdenv.mkDerivation {
++in if configFile == null then termite else symlinkJoin {
+   name = "termite-with-config-${version}";
++  paths = [ termite ];
+   nativeBuildInputs = [ makeWrapper ];
+-  buildCommand = ''
+-    mkdir -p $out/etc/xdg/termite/ $out/bin
+-    ln -s ${termite}/bin/termite $out/bin/termite
+-    wrapProgram $out/bin/termite --add-flags "--config ${configFile}"
++  postBuild = ''
++    wrapProgram $out/bin/termite \
++      --add-flags "--config ${configFile}"
+   '';
+   passthru.terminfo = termite.terminfo;
+ }
