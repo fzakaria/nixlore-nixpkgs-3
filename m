@@ -1,15 +1,34 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix termite-with-config's terminfo
-Date: Wed, 28 Sep 2016 10:23:16 +0000
-Message-ID: <19032.c250129204@nixpkgs.nixlore.dev>
-In-Reply-To: <19032@nixpkgs.nixlore.dev>
-References: <19032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wol: init at 0.7.1
+Date: Wed, 28 Sep 2016 10:39:36 +0000
+Message-ID: <19033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19032#issuecomment-250129204
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19033
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gpyh, thanks for your PR! By analyzing the annotation information on this pull request, we identified @garbas, @zimbatm and @vcunat to be potential reviewers
+###### Motivation for this change
+
+wol, unlike wakelan, supports the password feature of the wake-on-lan specification
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+wol, unlike wakelan, supports wake-on-lan passwords
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19033
+base-commit: 90e9ad21061f6b598be5d2d870c2fdc1e852aef2
