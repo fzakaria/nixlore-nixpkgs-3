@@ -1,26 +1,15 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add grip python package
-Date: Wed, 28 Sep 2016 19:44:32 +0000
-Message-ID: <19019.rc81001219@nixpkgs.nixlore.dev>
-In-Reply-To: <19019.rc80855739@nixpkgs.nixlore.dev>
-References: <19019@nixpkgs.nixlore.dev> <19019.rc80855739@nixpkgs.nixlore.dev>
+Subject: Re: easier detection of mass rebuilds
+Date: Wed, 28 Sep 2016 20:00:53 +0000
+Message-ID: <19045.c250282467@nixpkgs.nixlore.dev>
+In-Reply-To: <19045@nixpkgs.nixlore.dev>
+References: <19045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19019#discussion_r81001219
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19045#issuecomment-250282467
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -7817,6 +7838,26 @@ in modules // {
->      };
->    };
->  
-> +  path-and-address = buildPythonPackage rec {
-> +    version = "2.0.1";
-> +    name = "path-and-address-${version}";
-> +
-> +    src = pkgs.fetchFromGitHub {
-
-Done.
+Ah. I assumed small tweaks would be enough, but if you want to implement it I certainly won't restrict you (and generally I do prefer Haskell over Python).
