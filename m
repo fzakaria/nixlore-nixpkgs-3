@@ -1,22 +1,21 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "dbrock" <dbrock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] Add Parity (Ethereum client)
-Date: Wed, 28 Sep 2016 08:31:30 +0000
-Message-ID: <17670.rc80865964@nixpkgs.nixlore.dev>
-In-Reply-To: <17670.patch.e896c1471ddf@nixpkgs.nixlore.dev>
-References: <17670@nixpkgs.nixlore.dev> <17670.patch.e896c1471ddf@nixpkgs.nixlore.dev>
+Date: Wed, 28 Sep 2016 09:40:14 +0000
+Message-ID: <17670.c250120300@nixpkgs.nixlore.dev>
+In-Reply-To: <17670@nixpkgs.nixlore.dev>
+References: <17670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17670#discussion_r80865964
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17670#issuecomment-250120300
+X-GitHub-Login: dbrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/opensmtpd.nix b/nixos/modules/services/mail/opensmtpd.nix
-> @@ -109,13 +109,15 @@ in {
->        after = [ "network.target" ];
->        preStart = ''
->          mkdir -p /var/spool/smtpd
-> +        chmod 711 /var/spool/smtpd
+I'm sorry, something weird seems to have happened here. I think @ryepdx is pushing changes to this branch not realizing it is linked to this pull request.
 
-These changes don't seem to belong to this PR
+It's my fault for accidentally starting the PR from the master branch and then not being able to change it. (There's no way to change the branch of a PR, right?)
+
+@ryepdx: please avoid using the `master` branch on `nexusdev/nixpkgs` until this PR has been merged.
+
+Or we could just close this PR and I'll start a new one from a better branch name?
