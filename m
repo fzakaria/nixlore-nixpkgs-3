@@ -1,31 +1,32 @@
 From: "Matej Cotman" <cotman.matej@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] amazon init: explicitly set nixpkgs
-Date: Wed, 28 Sep 2016 10:13:42 +0000
-Message-ID: <19031.patch.f793a87110ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] amazon init: set temp nameserver to resolve nixos.org
+Date: Wed, 28 Sep 2016 10:13:43 +0000
+Message-ID: <19031.patch.8d53fd1906ae@nixpkgs.nixlore.dev>
 In-Reply-To: <19031@nixpkgs.nixlore.dev>
 References: <19031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19031/commits/f793a87110ca2ed88fc09580c801bf3f2f41080c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19031/commits/8d53fd1906aeddb7ce3a60354862ec15c88911c3
 X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/amazon-init.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/virtualisation/amazon-init.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/nixos/modules/virtualisation/amazon-init.nix b/nixos/modules/virtualisation/amazon-init.nix
-index c9356c9b4eaa..7dec6e8f042e 100644
+index 7dec6e8f042e..18abdfc038ba 100644
 --- a/nixos/modules/virtualisation/amazon-init.nix
 +++ b/nixos/modules/virtualisation/amazon-init.nix
-@@ -9,7 +9,7 @@ let
-     echo "attempting to fetch configuration from EC2 user data..."
- 
-     export PATH=${pkgs.lib.makeBinPath [ config.nix.package pkgs.systemd pkgs.gnugrep pkgs.gnused config.system.build.nixos-rebuild]}:$PATH
--    export NIX_PATH=/nix/var/nix/profiles/per-user/root/channels/nixos:nixos-config=/etc/nixos/configuration.nix:/nix/var/nix/profiles/per-user/root/channels
-+    export NIX_PATH=nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos:nixos-config=/etc/nixos/configuration.nix:/nix/var/nix/profiles/per-user/root/channels
+@@ -13,6 +13,9 @@ let
  
      userData=/etc/ec2-metadata/user-data
  
++    # set nameserver to anything, it will be later overwritten to correct entry
++    echo "nameserver 8.8.8.8" >> /etc/resolv.conf
++
+     if [ -s "$userData" ]; then
+ 
+       # If the user-data looks like it could be a nix expression,
