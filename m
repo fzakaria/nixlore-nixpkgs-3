@@ -1,27 +1,33 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "mbbx6spp" <mbbx6spp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang-tools: New package
-Date: Wed, 28 Sep 2016 02:33:18 +0000
-Message-ID: <19020.rc80834147@nixpkgs.nixlore.dev>
-In-Reply-To: <19020.patch.4a3e6d3091c1@nixpkgs.nixlore.dev>
-References: <19020@nixpkgs.nixlore.dev> <19020.patch.4a3e6d3091c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lastpass-cli: 0.9.0 -> 1.0.0
+Date: Wed, 28 Sep 2016 02:37:29 +0000
+Message-ID: <19025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19020#discussion_r80834147
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19025
+X-GitHub-Login: mbbx6spp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/clang-tools/default.nix b/pkgs/development/tools/clang-tools/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +      makeWrapper $clang/bin/$tool $out/bin/$tool --argv0 $tool
-> +    done
-> +  '';
-> +  buildInputs = [ makeWrapper ];
-> +  inherit clang;
-> +  meta = clang.meta // {
-> +    description = "Standalone command line tools for C++ development";
-> +  };
+###### Motivation for this change
 
-@aherrmann Did you want to be a maintainer for this package?
+`lastpass-cli` version update from 0.9.0 to 1.0.0. Released in July 2016. Changelog located here: https://github.com/lastpass/lastpass-cli/releases/tag/v1.0.0
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19025
+base-commit: dad5651bd4f2376294ad3159c0361e03fb91cb06
