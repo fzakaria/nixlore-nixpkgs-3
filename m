@@ -1,55 +1,64 @@
-From: "mbbx6spp" <mbbx6spp@users.noreply.github.com>
+From: "Susan Potter" <me@susanpotter.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elasticsearch: 2.3.4 -> 2.4.0
-Date: Wed, 28 Sep 2016 03:00:08 +0000
-Message-ID: <19026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elasticsearch: 2.3.4 -> 2.4.0
+Date: Wed, 28 Sep 2016 03:00:09 +0000
+Message-ID: <19026.patch.2e16904f82e8@nixpkgs.nixlore.dev>
+In-Reply-To: <19026@nixpkgs.nixlore.dev>
+References: <19026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19026/commits/2e16904f82e87a85ee2b0c01561d73411848bf0f
 X-GitHub-Login: mbbx6spp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Elasticsearch 2.4.0 is the latest stable version of elasticsearch. For release announcement see:
-https://www.elastic.co/blog/elasticsearch-2-4-0-released
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-
-```
-$ nixos-option nix.useSandbox
-Value:
-true
-
-Default:
-false
-```
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-
-```
-$ nixos-version
-16.09beta264.aadcffc (Flounder)
-```
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-
-It did require I set the `ES_HOME` env var, but this appears to be the same behavior as the current master for package `elasticsearc2`.
-
-```
-$ /nix/store/mfil35ssky14jiwjhf32sz2zawkbzinx-elasticsearch-2.4.0/bin/elasticsearch --version
-Version: 2.4.0, Build: ce9f0c7/2016-08-29T09:14:17Z, JVM: 1.8.0_122
-```
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix                       |  1 +
+ pkgs/servers/search/elasticsearch/2.x.nix | 11 ++++++-----
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19026
-base-commit: dad5651bd4f2376294ad3159c0361e03fb91cb06
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index a5f20991425d..6eed7147608e 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -254,6 +254,7 @@
+   matthiasbeyer = "Matthias Beyer <mail@beyermatthias.de>";
+   maurer = "Matthew Maurer <matthew.r.maurer+nix@gmail.com>";
+   mbakke = "Marius Bakke <mbakke@fastmail.com>";
++  mbbx6spp = "Susan Potter <me@susanpotter.net>";
+   matthewbauer = "Matthew Bauer <mjbauer95@gmail.com>";
+   mbe = "Brandon Edens <brandonedens@gmail.com>";
+   mboes = "Mathieu Boespflug <mboes@tweag.net>";
+diff --git a/pkgs/servers/search/elasticsearch/2.x.nix b/pkgs/servers/search/elasticsearch/2.x.nix
+index a9f125941884..2643ed299d39 100644
+--- a/pkgs/servers/search/elasticsearch/2.x.nix
++++ b/pkgs/servers/search/elasticsearch/2.x.nix
+@@ -3,12 +3,12 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.3.4";
++  version = "2.4.0";
+   name = "elasticsearch-${version}";
+ 
+   src = fetchurl {
+     url = "https://download.elasticsearch.org/elasticsearch/release/org/elasticsearch/distribution/tar/elasticsearch/${version}/${name}.tar.gz";
+-    sha256 = "0vphyqhna510y8bcihlmz3awzszgyfpmzrfcy548a2pd9mghq7ip";
++    sha256 = "1jglmj1dnh1n2niyds6iyrpf6x6ppqgkivzy6qabkjvvmr013q1s";
+   };
+ 
+   patches = [ ./es-home-2.x.patch ];
+@@ -33,9 +33,10 @@ stdenv.mkDerivation rec {
+     description = "Open Source, Distributed, RESTful Search Engine";
+     license = licenses.asl20;
+     platforms = platforms.unix;
+-    maintainers = [
+-      maintainers.offline
+-      maintainers.markWot
++    maintainers = with maintainers; [
++      offline
++      markWot
++      mbbx6spp
+     ];
+   };
+ }
