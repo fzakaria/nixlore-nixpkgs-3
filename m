@@ -1,28 +1,33 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rewrite chroot-user.rb in C/C++
-Date: Wed, 28 Sep 2016 18:19:05 +0000
-Message-ID: <19047.c250253520@nixpkgs.nixlore.dev>
-In-Reply-To: <19047@nixpkgs.nixlore.dev>
-References: <19047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: change smironov email
+Date: Wed, 28 Sep 2016 18:26:59 +0000
+Message-ID: <19049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19047#issuecomment-250253520
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19049
+X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Oh, I should look at it! cc @lethalman in case he's interested in this thread.
+###### Motivation for this change
 
-@groxxda 
+Patch changes my email in maintainers.nix
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
- nixpkgs git:(stable) ✗ nix-shell -A steam.env
-steam-chrootenv:shlomo@abbradarbook:~/nixpkgs$ /run/current-system/sw/bin/mount --bind /tmp/tmp.17cvszFqco /tmp/tmp.1c7RygKNlH
-mount: only root can use "--bind" option
-steam-chrootenv:shlomo@abbradarbook:~/nixpkgs$ /run/current-system/sw/bin/mount -t sysfs none /tmp mount: only root can use "--types" option
-```
+---
 
-I think that `mount(1)` checks if the user is root -- that's why this doesn't work. This means that we need to call `mount(2)` by ourselves...
-
-@Mic92 (I was going to hit "Comment" but you were faster ~_^) I expect that LXC containers do user maps such that you have UID 0 in new userns -- we, however, need to retain user uid.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19049
+base-commit: 10be782f25a72f84aab5a1725797c1b13c3f5790
