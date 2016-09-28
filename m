@@ -1,17 +1,35 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: easier detection of mass rebuilds
-Date: Wed, 28 Sep 2016 17:27:20 +0000
-Message-ID: <19045.c250237380@nixpkgs.nixlore.dev>
-In-Reply-To: <19045@nixpkgs.nixlore.dev>
-References: <19045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sonic-pi: 2.9.0 -> 2.10.0
+Date: Wed, 28 Sep 2016 17:35:42 +0000
+Message-ID: <19048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19045#issuecomment-250237380
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19048
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another thing that would be interesting is separating mass-darwin-rebuild from mass-rebuild, since the different stdenvs often include different components. So changing python doesn't cause a mass linux rebuild but it does cause a mass darwin rebuild, because the llvm build process depends on python and our toolchain is llvm-based.
+###### Motivation for this change
 
-Either way, eager 👍 from me.
+Update sonic-pi and supercollider.
+
+Build fails by now, because supercollider cannot find Qt - don't know why, though.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19048
+base-commit: 29667f639c8f88b736e8607f36eb713f8b26b6e9
