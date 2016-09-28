@@ -1,15 +1,34 @@
-From: "aherrmann" <aherrmann@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang-tools: New package
-Date: Wed, 28 Sep 2016 07:42:46 +0000
-Message-ID: <19020.c250095085@nixpkgs.nixlore.dev>
-In-Reply-To: <19020@nixpkgs.nixlore.dev>
-References: <19020@nixpkgs.nixlore.dev>
+Subject: Re: Trackpoint stops working sporadically on Lenovo X1 Carbon
+Date: Wed, 28 Sep 2016 07:47:16 +0000
+Message-ID: <19022.c250095970@nixpkgs.nixlore.dev>
+In-Reply-To: <19022@nixpkgs.nixlore.dev>
+References: <19022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19020#issuecomment-250095085
-X-GitHub-Login: aherrmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19022#issuecomment-250095970
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@knedlsepp This package (this PR) relies on those tools being part of clang's output and only creates wrapper scripts around them. I agree that it would be nice to have a cleaner separation. However, as far as I understand, the build of the clang-tools and clang is tightly coupled. For instance, only some of these tools have their own tarball, but e.g. clang-format is actually part of clang's source tree.
+You might want to stop using `hardware.trackpoint` and replace that by `libinput`. Try:
+
+``` nix
+{
+  services.xserver = {
+    libinput.enable = true;
+    synaptics.enable = false;
+
+    config = ''
+      Section "InputClass"
+        Identifier     "Enable libinput for TrackPoint"
+        MatchIsPointer "on"
+        Driver         "libinput"
+        Option         "ScrollMethod" "button"
+        Option         "ScrollButton" "8"
+      EndSection
+    '';
+  };
+}
+```
