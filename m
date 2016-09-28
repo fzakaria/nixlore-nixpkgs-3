@@ -1,19 +1,54 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ps3netsrv: init at 1.1.0
-Date: Wed, 28 Sep 2016 20:22:25 +0000
-Message-ID: <19035.rc81008337@nixpkgs.nixlore.dev>
-In-Reply-To: <19035.rc80952616@nixpkgs.nixlore.dev>
-References: <19035@nixpkgs.nixlore.dev> <19035.rc80952616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lightdm: Fix regression from 29caa185a7e4aaa0d621a4f117f3e8f653261fda
+Date: Wed, 28 Sep 2016 20:25:28 +0000
+Message-ID: <19054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19035#discussion_r81008337
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19054
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/ps3netsrv/default.nix b/pkgs/servers/ps3netsrv/default.nix
-> @@ -0,0 +1,30 @@
-> +{ stdenv, fetchgit, clang, makeWrapper, gnugrep }:
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-you are right, they are relicts from building the nix expression. fixed
+---
+
+29caa185a7e4aaa0d621a4f117f3e8f653261fda introduced a bug where when
+using i3 and no desktopmanager, it would start xterm and not i3.
+
+Example configuration:
+
+```
+services.xserver.displayManager.lightdm.enable = true;
+services.xserver.windowManager.i3.enable = true;
+```
+
+when starting up you would get i3 sort of, but xterm would be started
+as your user-session.
+
+This was fixable by setting:
+
+```
+services.xserver.desktopManager.default = "none";
+```
+
+as well, but this was definitely a surprise which broke my system. I
+don't think this regression was intentional, so here we are fixing it.
+
+Note the default value of `desktopManager.default` is empty, and the example value is `none`. Not sure how those two are substantially different, so I think that justifies the change.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19054
+base-commit: 633fb08a9a8cad8c925175728756c8b958803419
