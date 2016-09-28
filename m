@@ -1,27 +1,33 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mergerfs: init at 2.16.1
-Date: Wed, 28 Sep 2016 14:48:53 +0000
-Message-ID: <19036.rc80935044@nixpkgs.nixlore.dev>
-In-Reply-To: <19036.patch.2960aa7f1b88@nixpkgs.nixlore.dev>
-References: <19036@nixpkgs.nixlore.dev> <19036.patch.2960aa7f1b88@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] telegraf: 1.0.0 -> 1.0.1
+Date: Wed, 28 Sep 2016 14:48:58 +0000
+Message-ID: <19043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19036#discussion_r80935044
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19043
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/mergerfs/default.nix b/pkgs/tools/filesystems/mergerfs/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +
-> +
-> +  meta = {
-> +    homepage = https://github.com/trapexit/mergerfs;
-> +    description = "A FUSE based union filesystem";
-> +    license = stdenv.lib.licenses.isc;
-> +    maintainers = [ stdenv.lib.maintainers.makefu ];
-> +  };
+###### Motivation for this change
 
-Please add `platforms`.
+bugfix release
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19043
+base-commit: e24eaa354fb7293d5582d8a68f2a04d6cf60440e
