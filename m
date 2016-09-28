@@ -1,32 +1,15 @@
-From: "Sergey Mironov" <grrwlf@gmail.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: change smironov email
-Date: Wed, 28 Sep 2016 18:27:00 +0000
-Message-ID: <19049.patch.098113bbffbe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: change smironov email
+Date: Wed, 28 Sep 2016 18:27:05 +0000
+Message-ID: <19049.c250256016@nixpkgs.nixlore.dev>
 In-Reply-To: <19049@nixpkgs.nixlore.dev>
 References: <19049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19049/commits/098113bbffbee5d8894e0e2514c68a7ddb6ccd5b
-X-GitHub-Login: sergei-mironov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19049#issuecomment-250256016
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 24b87a5f36a0..b83bd7ca9f46 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -383,8 +383,8 @@
-   skeidel = "Sven Keidel <svenkeidel@gmail.com>";
-   skrzyp = "Jakub Skrzypnik <jot.skrzyp@gmail.com>";
-   sleexyz = "Sean Lee <freshdried@gmail.com>";
--  smironov = "Sergey Mironov <ierton@gmail.com>";
-   solson = "Scott Olson <scott@solson.me>";
-+  smironov = "Sergey Mironov <grrwlf@gmail.com>";
-   spacefrogg = "Michael Raitza <spacefrogg-nixos@meterriblecrew.net>";
-   spencerjanssen = "Spencer Janssen <spencerjanssen@gmail.com>";
-   spinus = "Tomasz Czyż <tomasz.czyz@gmail.com>";
+@grwlf, thanks for your PR! By analyzing the annotation information on this pull request, we identified @sjagoe, @zimbatm and @edolstra to be potential reviewers
