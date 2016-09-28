@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: armv5tel-linux bootstrap tarball SIGILLs
-Date: Wed, 28 Sep 2016 12:12:07 +0000
-Message-ID: <17988.c250149228@nixpkgs.nixlore.dev>
-In-Reply-To: <17988@nixpkgs.nixlore.dev>
-References: <17988@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable not being updated
+Date: Wed, 28 Sep 2016 16:21:14 +0000
+Message-ID: <17866.c250218558@nixpkgs.nixlore.dev>
+In-Reply-To: <17866@nixpkgs.nixlore.dev>
+References: <17866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17988#issuecomment-250149228
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17866#issuecomment-250218558
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`set -x` in `pkgs/stdenv/linux/scripts/unpack-bootstrap-tools.sh`, I suppose.
+@edolstra: this "broke" the link to unstable releases from bottom of http://nixos.org/nixos/download.html &ndash; the URL doesn't provide a directory listing now (noticed on IRC).
