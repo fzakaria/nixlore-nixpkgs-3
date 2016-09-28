@@ -1,33 +1,33 @@
-From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
+From: "Sergey Mironov" <grrwlf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sox: read enableLame from the config
-Date: Wed, 28 Sep 2016 18:46:39 +0000
-Message-ID: <19051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sox: read enableLame from the config
+Date: Wed, 28 Sep 2016 18:46:40 +0000
+Message-ID: <19051.patch.7b55de24c82a@nixpkgs.nixlore.dev>
+In-Reply-To: <19051@nixpkgs.nixlore.dev>
+References: <19051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19051/commits/7b55de24c82a39e2620320652faef6d7df8f2fde
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-sox is a kind of swiss-army-knife tool for encoding audio. With default configuration it doesn't support popular MP3 format.  This patch plugs in common config option enabling MP3 support.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19051
-base-commit: 58ce50fedfa09eec7ecd7c643987f2f8ec611d41
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2017f6e4faec..99fee58f3e5b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14926,7 +14926,9 @@ in
+     inherit (pkgs.vamp) vampSDK;
+   };
+ 
+-  sox = callPackage ../applications/misc/audio/sox { };
++  sox = callPackage ../applications/misc/audio/sox {
++    enableLame = config.sox.enableLame or false;
++  };
+ 
+   soxr = callPackage ../applications/misc/audio/soxr { };
+ 
