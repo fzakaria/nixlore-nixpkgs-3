@@ -1,21 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: easier detection of mass rebuilds
-Date: Wed, 28 Sep 2016 15:50:09 +0000
-Message-ID: <19045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Bump bash completion to 2.4
+Date: Wed, 28 Sep 2016 15:54:27 +0000
+Message-ID: <19046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19045
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19046
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A wishlist coming from IRC discussion:
-- [x] have a tool that outputs (numerically) how much a change would rebuild (e.g. a PR). `nox review-pr` [(link)](https://github.com/madjar/nox/blob/master/nox/review.py#L93) does something a bit different but it might be easy to modify it.
-- [x] a GitHub bot that determines whether a PR is mass-rebuild.
-  - [x] auto-tag the PR, and/or
-  - [ ] give alert if a mass-rebuild PR is open against a non-staging branch.
-- [ ] a rough time estimate could be done by summing average build time [reported by Hydra](http://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.libreoffice.x86_64-linux#tabs-charts).
+###### Motivation for this change
+
+To update the (very) old version of bash completion. I've been running this for a few days backported to my 16.09 installation without noticing any troubles.
+
+While I was messing with the package I also change the attribute name from `bashCompletion` to `bash-completion`.
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Maintainer CC: @peti
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/19045
+GitHub: https://github.com/NixOS/nixpkgs/pull/19046
+base-commit: bc2a06aa3d88b7d093d84663b210a75c66c93ef0
