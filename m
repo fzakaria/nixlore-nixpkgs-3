@@ -1,33 +1,47 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Grip
-Date: Wed, 28 Sep 2016 21:25:22 +0000
-Message-ID: <19058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grip: enable tests
+Date: Wed, 28 Sep 2016 21:25:23 +0000
+Message-ID: <19058.patch.b1dc000df642@nixpkgs.nixlore.dev>
+In-Reply-To: <19058@nixpkgs.nixlore.dev>
+References: <19058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19058/commits/b1dc000df6425a6a5ea1f17f7293e673322f6987
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-enable missing tests from #19019
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19058
-base-commit: 9ebc98e53dd0b3a0ae71ea8bcdc7b0617c4a588a
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 58666094a93d..8600fe89b9cf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7020,13 +7020,21 @@ in modules // {
+     version = "4.3.2";
+     name = "grip-${version}";
+ 
+-    src = pkgs.fetchurl {
+-      url = "https://files.pythonhosted.org/packages/8b/9d/698a7a3a8b57c28eacac27f269c9d0da228d20ee734edbe9451e3e0f7cde/${name}.zip";
+-      sha256 = "0sr6srp4liqjs6hxcy9kp8g5dzbnyfmwcsy2cn6qszkpp9x25w70";
++    src = pkgs.fetchFromGitHub {
++      owner = "joeyespo";
++      repo = "grip";
++      rev = "v${version}";
++      sha256 = "05a169sfaj280k7gibbc1rznjn43l5m6l1gpl6a5cmp5r8827khs";
+     };
++    buildInputs = with self; [ pytest responses ];
+ 
+     propagatedBuildInputs = with self; [ docopt flask markdown path-and-address pygments requests2 ];
+ 
++    checkPhase = ''
++      export PATH="$PATH:$out/bin"
++      py.test -xm "not assumption"
++    '';
++
+     meta = with stdenv.lib; {
+       description = "Preview GitHub Markdown files like Readme locally before committing them";
+       homepage = https://github.com/joeyespo/grip;
