@@ -1,62 +1,68 @@
-From: "makefu" <makefu@syntax-fehler.de>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wol: init at 0.7.1
-Date: Wed, 28 Sep 2016 10:39:37 +0000
-Message-ID: <19033.patch.16547d49da77@nixpkgs.nixlore.dev>
-In-Reply-To: <19033@nixpkgs.nixlore.dev>
-References: <19033@nixpkgs.nixlore.dev>
+Subject: Avahi issues with 16.09
+Date: Wed, 28 Sep 2016 10:44:47 +0000
+Message-ID: <19034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19033/commits/16547d49da77e4645d922172332f7a53cbb8aa36
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19034
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wol, unlike wakelan, supports wake-on-lan passwords
----
- pkgs/tools/networking/wol/default.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/tools/networking/wol/default.nix
+## Issue description
 
-diff --git a/pkgs/tools/networking/wol/default.nix b/pkgs/tools/networking/wol/default.nix
-new file mode 100644
-index 000000000000..5349abec1614
---- /dev/null
-+++ b/pkgs/tools/networking/wol/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  name = "wol-${version}";
-+  version = "0.7.1";
-+  proj = "wake-on-lan";
-+
-+  enableParallelBuilding = true;
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/${proj}/${name}.tar.gz";
-+    sha256 = "08i6l5lr14mh4n3qbmx6kyx7vjqvzdnh3j9yfvgjppqik2dnq270";
-+  };
-+
-+  meta = {
-+    description = "Implements Wake On LAN functionality in a small program";
-+    homepage = https://sourceforge.net/projects/wake-on-lan/;
-+    license = stdenv.lib.licenses.gpl2;
-+    platforms = stdenv.lib.platforms.linux;
-+    maintainers = with stdenv.lib.maintainers; [ makefu ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ccfccbadea6d..f43e63136ab0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4175,6 +4175,8 @@ in
- 
-   wml = callPackage ../development/web/wml { };
- 
-+  wol = callPackage ../tools/networking/wol { };
-+
-   wring = nodePackages.wring;
- 
-   wrk = callPackage ../tools/networking/wrk { };
+I would like my systems to find each other, and therefore I want to enable Avahi.
+
+I began with
+
+```
+  services.avahi = {
+    enable = true;
+  };
+```
+
+A rebuild results in
+
+```
+Sep 28 12:39:12 fr-desktop systemd[1]: Starting Avahi daemon...
+Sep 28 12:39:12 fr-desktop systemd[1]: Started Avahi daemon.
+Sep 28 12:39:12 fr-desktop avahi-daemon[16600]: Found user 'avahi' (UID 10) and group 'avahi' (GID 10).
+Sep 28 12:39:12 fr-desktop avahi-daemon[16600]: Successfully dropped root privileges.
+Sep 28 12:39:12 fr-desktop avahi-daemon[16600]: avahi-daemon 0.6.32 starting up.
+Sep 28 12:39:12 fr-desktop avahi-daemon[16600]: WARNING: No NSS support for mDNS detected, consider installing nss-mdns!
+Sep 28 12:39:12 fr-desktop systemd[1]: avahi-daemon.service: Main process exited, code=exited, status=255/n/a
+Sep 28 12:39:12 fr-desktop systemd[1]: avahi-daemon.service: Unit entered failed state.
+Sep 28 12:39:12 fr-desktop systemd[1]: avahi-daemon.service: Failed with result 'exit-code'.
+```
+
+For some reason it fails, but wait, there is a warning. Maybe that makes a difference. Let's enable the option `nssmdns`, so
+
+```
+  services.avahi = {
+    enable = true;
+    nssbdns = true;
+  };
+```
+
+Now I get
+
+```
+Sep 28 12:42:34 fr-desktop systemd[1]: Starting Avahi daemon...
+Sep 28 12:42:34 fr-desktop systemd[1]: Started Avahi daemon.
+Sep 28 12:42:34 fr-desktop avahi-daemon[18148]: Found user 'avahi' (UID 10) and group 'avahi' (GID 10).
+Sep 28 12:42:34 fr-desktop avahi-daemon[18148]: Successfully dropped root privileges.
+Sep 28 12:42:34 fr-desktop avahi-daemon[18148]: avahi-daemon 0.6.32 starting up.
+Sep 28 12:42:34 fr-desktop avahi-daemon[18148]: dbus_bus_request_name(): Connection ":1.473" is not allowed to own the service "org.freedesktop.Avahi" due to security policies in the configuration file
+Sep 28 12:42:34 fr-desktop avahi-daemon[18148]: WARNING: Failed to contact D-Bus daemon.
+Sep 28 12:42:34 fr-desktop systemd[1]: avahi-daemon.service: Main process exited, code=exited, status=255/n/a
+Sep 28 12:42:34 fr-desktop systemd[1]: avahi-daemon.service: Unit entered failed state.
+Sep 28 12:42:34 fr-desktop systemd[1]: avahi-daemon.service: Failed with result 'exit-code'.
+```
+
+Why is it not allowed to?
+## Technical details
+- NixOS at 210ebb529b00d013029256c1e2550b26753719cb
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19034
