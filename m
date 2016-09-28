@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oraclejdk7: mark as broken since it is end of life (16.09)
-Date: Wed, 28 Sep 2016 21:52:05 +0000
-Message-ID: <19056.c250311583@nixpkgs.nixlore.dev>
+Date: Wed, 28 Sep 2016 21:53:57 +0000
+Message-ID: <19056.c250311975@nixpkgs.nixlore.dev>
 In-Reply-To: <19056@nixpkgs.nixlore.dev>
 References: <19056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19056#issuecomment-250311583
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19056#issuecomment-250311975
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that maintenance of the public versions has ended more than a year ago: http://www.oracle.com/technetwork/java/javase/downloads/eol-135779.html
+Thanks, @vcunat. Do you know if I did this complete / thoroughly / correctly? That's the only thing I'm unsure of, or I'd have put it straight in.
