@@ -1,27 +1,23 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs doc: add installCheck phase
-Date: Wed, 28 Sep 2016 07:32:53 +0000
-Message-ID: <19027.rc80857231@nixpkgs.nixlore.dev>
-In-Reply-To: <19027.rc80855571@nixpkgs.nixlore.dev>
-References: <19027@nixpkgs.nixlore.dev> <19027.rc80855571@nixpkgs.nixlore.dev>
+Subject: Re: supplicant service fails to start on resume from suspend
+Date: Wed, 28 Sep 2016 07:33:11 +0000
+Message-ID: <19029.c250093366@nixpkgs.nixlore.dev>
+In-Reply-To: <19029@nixpkgs.nixlore.dev>
+References: <19029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19027#discussion_r80857231
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19029#issuecomment-250093366
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv.xml b/doc/stdenv.xml
-> @@ -988,6 +988,42 @@ set debug-file-directory ~/.nix-profile/lib/debug
-> [...]
-> +
-> +  <varlistentry>
-> +    <term><varname>doInstallCheck</varname></term>
-> +    <listitem><para>If set to a non-empty string, the installCheck phase is
-> +    executed, otherwise it is skipped (default).  Thus you should set
-> +
-> +    <programlisting>
-> +doInstallCheck = true;</programlisting>
+It looks like upon resume it gets a disconnect/deinit of the interface and stops, then doesn't start back up when the interface is back up.
 
-Fixed, thanks!
+> Sep 27 21:48:36 shlevy-laptop wpa_supplicant[813]: wlp3s0: WPA: Group rekeying completed with 6
+> Sep 28 03:02:02 shlevy-laptop wpa_supplicant[813]: wlp3s0: CTRL-EVENT-DISCONNECTED bssid=60:33:
+> Sep 28 03:02:02 shlevy-laptop wpa_supplicant[813]: nl80211: deinit ifname=p2p-dev-wlp3s0 disabl
+> Sep 28 03:02:02 shlevy-laptop systemd[1]: Stopping Supplicant wlp3s0...
+> Sep 28 03:02:02 shlevy-laptop wpa_supplicant[813]: p2p-dev-wlp3s0: CTRL-EVENT-TERMINATING
+> Sep 28 03:02:02 shlevy-laptop wpa_supplicant[813]: nl80211: deinit ifname=wlp3s0 disabled_11b_r
+> Sep 28 03:02:02 shlevy-laptop systemd[1]: Stopped Supplicant wlp3s0.
