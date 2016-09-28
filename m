@@ -1,12 +1,12 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] moodle: mark as broken
-Date: Wed, 28 Sep 2016 12:55:50 +0000
-Message-ID: <19040.patch.e2688e072d96@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] opera: mark as broken
+Date: Wed, 28 Sep 2016 12:55:51 +0000
+Message-ID: <19040.patch.d92fe31e04a0@nixpkgs.nixlore.dev>
 In-Reply-To: <19040@nixpkgs.nixlore.dev>
 References: <19040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19040/commits/e2688e072d96f4ae286f8819ea73fca73faa9689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19040/commits/d92fe31e04a06c28223e821d300f767cd41d0e0b
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/NixOS/nixpkgs/issues/18856
 ---
- nixos/modules/services/web-servers/apache-httpd/moodle.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/networking/browsers/opera/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/modules/services/web-servers/apache-httpd/moodle.nix b/nixos/modules/services/web-servers/apache-httpd/moodle.nix
-index 87b1fba5aa10..aa00e89967db 100644
---- a/nixos/modules/services/web-servers/apache-httpd/moodle.nix
-+++ b/nixos/modules/services/web-servers/apache-httpd/moodle.nix
-@@ -63,6 +63,10 @@ let
-         cp -r * $out
-         cp ${moodleConfig} $out/config.php
-       '';
+diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
+index f1d40150eb3b..fe7cb4773710 100644
+--- a/pkgs/applications/networking/browsers/opera/default.nix
++++ b/pkgs/applications/networking/browsers/opera/default.nix
+@@ -84,5 +84,8 @@ stdenv.mkDerivation rec {
+     homepage = http://www.opera.com;
+     description = "Web browser";
+     license = stdenv.lib.licenses.unfree;
 +    # Marked as broken due to needing an update for security issues.
 +    # See: https://github.com/NixOS/nixpkgs/issues/18856
-+    meta.broken = true;
-+
++    broken = true;
    };
- 
- in
+ }
