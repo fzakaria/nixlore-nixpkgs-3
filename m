@@ -1,32 +1,33 @@
-From: "Matej Cotman" <cotman.matej@gmail.com>
+From: "yacinehmito" <yacinehmito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] amazon init: set temp nameserver to resolve nixos.org
-Date: Wed, 28 Sep 2016 10:13:43 +0000
-Message-ID: <19031.patch.8d53fd1906ae@nixpkgs.nixlore.dev>
-In-Reply-To: <19031@nixpkgs.nixlore.dev>
-References: <19031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix termite-with-config's terminfo
+Date: Wed, 28 Sep 2016 10:23:14 +0000
+Message-ID: <19032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19031/commits/8d53fd1906aeddb7ce3a60354862ec15c88911c3
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19032
+X-GitHub-Login: yacinehmito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/amazon-init.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/virtualisation/amazon-init.nix b/nixos/modules/virtualisation/amazon-init.nix
-index 7dec6e8f042e..18abdfc038ba 100644
---- a/nixos/modules/virtualisation/amazon-init.nix
-+++ b/nixos/modules/virtualisation/amazon-init.nix
-@@ -13,6 +13,9 @@ let
- 
-     userData=/etc/ec2-metadata/user-data
- 
-+    # set nameserver to anything, it will be later overwritten to correct entry
-+    echo "nameserver 8.8.8.8" >> /etc/resolv.conf
-+
-     if [ -s "$userData" ]; then
- 
-       # If the user-data looks like it could be a nix expression,
+The level of indirection introduced by termite-with-config didn't mesh
+well with the terminfo database. The shell complained loudly and zsh was unsusable.
+This is solved by using symlinkJoin so the environment is properly propagated.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19032
+base-commit: 90e9ad21061f6b598be5d2d870c2fdc1e852aef2
