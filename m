@@ -1,21 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Removing generated Emacs packages
-Date: Wed, 28 Sep 2016 18:01:23 +0000
-Message-ID: <18934.c250247448@nixpkgs.nixlore.dev>
-In-Reply-To: <18934@nixpkgs.nixlore.dev>
-References: <18934@nixpkgs.nixlore.dev>
+Subject: Re: supplicant service fails to start on resume from suspend
+Date: Wed, 28 Sep 2016 18:02:58 +0000
+Message-ID: <19029.c250248088@nixpkgs.nixlore.dev>
+In-Reply-To: <19029@nixpkgs.nixlore.dev>
+References: <19029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18934#issuecomment-250247448
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19029#issuecomment-250248088
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure that it's realistically possible to push that to 16.09
+I wrote supplicant.nix module because I need a per-device supplicant. You still find the line "FIXME: start a separate wpa_supplicant instance per interface." in the wpa_supplicant.nix module. I didn't touch the wpa_supplicant.nix module because I didn't want to force everyone to update their configuration.nix as the change was not backwards compatible.
 
-The feature-merge window for 16.09 closed last month, I'm only discussing changes to master. I think it's safe to risk breaking master now because users can fall back from unstable to 16.09 without great difficulty.
-
-> I propose merging the following as a start (it deprecates the use of callPackage in emacsPackages, really, but prints a long-ish warning)
-
-Have you checked that this doesn't print a warning when you do `nix-instantiate`? Otherwise, `nix-env` will spew that warning even when the user isn't actually using `emacsPackages`. I've tried to deprecate packages this way before without success.
+As if one module should be removed, I think a per-device supplicant is a desirable feature. But it seems that supplicant.nix isn't used by too many people until now so that it might need some more testing and bug-fixing first before we deprecate the wpa_supplicant.nix module?
