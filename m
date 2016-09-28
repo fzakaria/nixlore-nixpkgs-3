@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable not being updated
-Date: Wed, 28 Sep 2016 16:21:14 +0000
-Message-ID: <17866.c250218558@nixpkgs.nixlore.dev>
-In-Reply-To: <17866@nixpkgs.nixlore.dev>
-References: <17866@nixpkgs.nixlore.dev>
+Subject: Re: armv5tel-linux bootstrap tarball SIGILLs
+Date: Wed, 28 Sep 2016 17:05:00 +0000
+Message-ID: <17988.c250230904@nixpkgs.nixlore.dev>
+In-Reply-To: <17988@nixpkgs.nixlore.dev>
+References: <17988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17866#issuecomment-250218558
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17988#issuecomment-250230904
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra: this "broke" the link to unstable releases from bottom of http://nixos.org/nixos/download.html &ndash; the URL doesn't provide a directory listing now (noticed on IRC).
+Oops, it was busybox after all. I've attached the coredump that I get when manually running `busybox tar` using the one in https://github.com/dezgeg/nixpkgs/commit/30a8a494ddfd489bbaba9f24e2040e096a47bd1f .
+
+[core.base64.txt](https://github.com/NixOS/nixpkgs/files/498801/core.base64.txt)
