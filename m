@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: libEGL.so.1: undefined reference to `wl_proxy_*`
-Date: Wed, 28 Sep 2016 17:59:37 +0000
-Message-ID: <16779.c250246803@nixpkgs.nixlore.dev>
+Date: Wed, 28 Sep 2016 18:16:10 +0000
+Message-ID: <16779.c250252648@nixpkgs.nixlore.dev>
 In-Reply-To: <16779@nixpkgs.nixlore.dev>
 References: <16779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16779#issuecomment-250246803
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16779#issuecomment-250252648
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After more testing, I pushed that work-around to master and 16.09, until we have a better solution (which might take very long to appear). Please, report cases not fixed by this.
+Shouldn't we set `wayland = wayland_1_9` in all-packages.nix then?
 
-Real wayland users might be forced to override it back and avoid using packages from older nixpkgs.
+This workaround has it's justification for 16.09 but I'm really sad seeing it in master.
