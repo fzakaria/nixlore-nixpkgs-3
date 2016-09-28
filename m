@@ -1,32 +1,36 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] confd service: change default etcd port 4001 -> 2379
-Date: Wed, 28 Sep 2016 21:38:20 +0000
-Message-ID: <19060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] confd service: change default etcd port 4001 -> 2379
+Date: Wed, 28 Sep 2016 21:38:21 +0000
+Message-ID: <19060.patch.7d6c02d45aa4@nixpkgs.nixlore.dev>
+In-Reply-To: <19060@nixpkgs.nixlore.dev>
+References: <19060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19060/commits/7d6c02d45aa4320ab51342584bf27408012434fa
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The new officially IANA-assigned port for etcd is 2379. This should be the default for confd.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+New versions of etcd listen on 2379 by default.
+This is also the official IANA assigned port.
 ---
+ nixos/modules/services/misc/confd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ mode change 100644 => 100755 nixos/modules/services/misc/confd.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19060
-base-commit: 9ebc98e53dd0b3a0ae71ea8bcdc7b0617c4a588a
+diff --git a/nixos/modules/services/misc/confd.nix b/nixos/modules/services/misc/confd.nix
+old mode 100644
+new mode 100755
+index 72ec68dee6b3..fe13013286b8
+--- a/nixos/modules/services/misc/confd.nix
++++ b/nixos/modules/services/misc/confd.nix
+@@ -33,7 +33,7 @@ in {
+ 
+     nodes = mkOption {
+       description = "Confd list of nodes to connect to.";
+-      default = [ "http://127.0.0.1:4001" ];
++      default = [ "http://127.0.0.1:2379" ];
+       type = types.listOf types.str;
+     };
+ 
