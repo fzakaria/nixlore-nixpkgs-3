@@ -1,15 +1,31 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivial-builders.nix: add writeShellScriptBin builder
-Date: Wed, 28 Sep 2016 18:38:43 +0000
-Message-ID: <19050.c250259535@nixpkgs.nixlore.dev>
-In-Reply-To: <19050@nixpkgs.nixlore.dev>
-References: <19050@nixpkgs.nixlore.dev>
+Subject: Re: Rewrite chroot-user.rb in C/C++
+Date: Wed, 28 Sep 2016 18:39:06 +0000
+Message-ID: <19047.c250259642@nixpkgs.nixlore.dev>
+In-Reply-To: <19047@nixpkgs.nixlore.dev>
+References: <19047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19050#issuecomment-250259535
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19047#issuecomment-250259642
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grwlf, thanks for your PR! By analyzing the annotation information on this pull request, we identified @edolstra, @nbp and @urkud to be potential reviewers
+@abbradar why do we have to retain user id?
+
+```
+# ./userns_child_exec -U -z whoami
+About to exec whoami
+root
+
+# ./userns_child_exec -U -z touch foo
+About to exec touch
+
+# ./userns_child_exec -U -z ls -l foo
+About to exec ls
+-rw-r--r-- 1 root root     0 28. Sep 20:29 foo
+
+# ls -l foo
+-rw-r--r-- 1 groxxda users     0 28. Sep 20:29 foo
+```
