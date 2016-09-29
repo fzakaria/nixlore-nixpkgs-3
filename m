@@ -1,37 +1,31 @@
 From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/39] gnome3_22.gnome-terminal: substitute gnome-shell dbus file path
-Date: Thu, 29 Sep 2016 14:53:01 +0000
-Message-ID: <19081.patch.76fa7d1c39ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/39] displayManager.gdm: only gnome-session needs to be on path
+Date: Thu, 29 Sep 2016 14:53:02 +0000
+Message-ID: <19081.patch.50adbbe65c73@nixpkgs.nixlore.dev>
 In-Reply-To: <19081@nixpkgs.nixlore.dev>
 References: <19081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19081/commits/76fa7d1c39ed7cb5b40ef498d4c07d89d4ccee0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19081/commits/50adbbe65c735aaf3f09e4c7e1c0c48475b7dfdc
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-instead of copying the file. this avoids name conflicts after the build.
-Alternatively we could remove the file after building.
 ---
- pkgs/desktops/gnome-3/3.22/core/gnome-terminal/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/x11/display-managers/gdm.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.22/core/gnome-terminal/default.nix b/pkgs/desktops/gnome-3/3.22/core/gnome-terminal/default.nix
-index beb019947ce2..6bf920b3e1c7 100644
---- a/pkgs/desktops/gnome-3/3.22/core/gnome-terminal/default.nix
-+++ b/pkgs/desktops/gnome-3/3.22/core/gnome-terminal/default.nix
-@@ -13,9 +13,9 @@ stdenv.mkDerivation rec {
+diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+index 52847d2f8d2c..9d1a62df3496 100644
+--- a/nixos/modules/services/x11/display-managers/gdm.nix
++++ b/nixos/modules/services/x11/display-managers/gdm.nix
+@@ -108,7 +108,7 @@ in
+     systemd.services.display-manager.wants = [ "systemd-machined.service" ];
+     systemd.services.display-manager.after = [ "systemd-machined.service" ];
  
-   # Silly ./configure, it looks for dbus file from gnome-shell in the
-   # installation tree of the package it is configuring.
--  preConfigure = ''
--    mkdir -p "$out/share/dbus-1/interfaces"
--    cp "${gnome3.gnome_shell}/share/dbus-1/interfaces/org.gnome.ShellSearchProvider2.xml" "$out/share/dbus-1/interfaces"
-+  postPatch = ''
-+    substituteInPlace configure --replace '$(eval echo $(eval echo $(eval echo ''${dbusinterfacedir})))/org.gnome.ShellSearchProvider2.xml' "${gnome3.gnome_shell}/share/dbus-1/interfaces/org.gnome.ShellSearchProvider2.xml"
-+    substituteInPlace src/Makefile.in --replace '$(dbusinterfacedir)/org.gnome.ShellSearchProvider2.xml' "${gnome3.gnome_shell}/share/dbus-1/interfaces/org.gnome.ShellSearchProvider2.xml"
-   '';
+-    systemd.services.display-manager.path = [ gnome3.gnome_shell gnome3.caribou pkgs.xorg.xhost pkgs.dbus_tools ];
++    systemd.services.display-manager.path = [ gnome3.gnome_session ];
  
-   # FIXME: enable for gnome3
+     services.dbus.packages = [ gdm ];
+ 
