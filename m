@@ -1,31 +1,38 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "Periklis Tsirakidis" <periklis.tsirakidis@mayflower.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dovecot: enable darwin build
-Date: Thu, 29 Sep 2016 11:34:38 +0000
-Message-ID: <19076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dovecot: enable darwin build
+Date: Thu, 29 Sep 2016 11:34:39 +0000
+Message-ID: <19076.patch.9772f0f9a145@nixpkgs.nixlore.dev>
+In-Reply-To: <19076@nixpkgs.nixlore.dev>
+References: <19076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19076/commits/9772f0f9a145478e756aaaed088d6c650bb03268
 X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [x] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mail/dovecot/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19076
-base-commit: f2e0484292ea6950f99dbe691feb15f00d9d0b84
+diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+index d55425779e65..2be20323f259 100644
+--- a/pkgs/servers/mail/dovecot/default.nix
++++ b/pkgs/servers/mail/dovecot/default.nix
+@@ -62,6 +62,7 @@ stdenv.mkDerivation rec {
+     "--with-lucene"
+     "--with-icu"
+   ] ++ lib.optional (stdenv.isLinux) "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
++    ++ lib.optional (stdenv.isDarwin) "--enable-static"
+     ++ lib.optional withMySQL "--with-mysql"
+     ++ lib.optional withPgSQL "--with-pgsql"
+     ++ lib.optional withSQLite "--with-sqlite";
+@@ -70,6 +71,6 @@ stdenv.mkDerivation rec {
+     homepage = "http://dovecot.org/";
+     description = "Open source IMAP and POP3 email server written with security primarily in mind";
+     maintainers = with stdenv.lib.maintainers; [viric peti rickynils];
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = stdenv.lib.platforms.unix;
+   };
+ }
