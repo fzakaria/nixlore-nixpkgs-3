@@ -1,35 +1,3363 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "Charles Strahan" <charles@cstrahan.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mesos: 0.28.2 -> 1.0.1
-Date: Thu, 29 Sep 2016 01:56:20 +0000
-Message-ID: <19064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesos: 0.28.2 -> 1.0.1
+Date: Thu, 29 Sep 2016 01:56:21 +0000
+Message-ID: <19064.patch.351db21d3424@nixpkgs.nixlore.dev>
+In-Reply-To: <19064@nixpkgs.nixlore.dev>
+References: <19064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19064/commits/351db21d34249a5afee505652f393bf44815db61
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The mesos package was marked broken due to being an old, insecure version, so let's bump it up to the latest version.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/mesos/default.nix      |   84 +-
+ .../cluster/mesos/fetch-mesos-deps.sh         | 2411 +++++++++--------
+ .../networking/cluster/mesos/mesos-deps.nix   |    2 +-
+ .../networking/cluster/mesos/nixos.patch      |  463 ++++
+ .../networking/cluster/mesos/rb51324.patch    |   21 +-
+ .../networking/cluster/mesos/rb51325.patch    |   73 +-
+ pkgs/top-level/all-packages.nix               |    2 +-
+ 7 files changed, 1789 insertions(+), 1267 deletions(-)
+ create mode 100644 pkgs/applications/networking/cluster/mesos/nixos.patch
 
-/cc @kamilchm
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19064
-base-commit: 39acdd24a957b5fa372fb91a391355b43eb154f7
+diff --git a/pkgs/applications/networking/cluster/mesos/default.nix b/pkgs/applications/networking/cluster/mesos/default.nix
+index ac7d94d5c9a8..8857e6ba4e35 100644
+--- a/pkgs/applications/networking/cluster/mesos/default.nix
++++ b/pkgs/applications/networking/cluster/mesos/default.nix
+@@ -2,6 +2,7 @@
+ , automake115x, libtool, unzip, gnutar, jdk, maven, python, wrapPython
+ , setuptools, boto, pythonProtobuf, apr, subversion, gzip, systemd
+ , leveldb, glog, perf, utillinux, libnl, iproute, openssl, libevent
++, ethtool, coreutils
+ , bash
+ }:
+ 
+@@ -10,7 +11,7 @@ let
+   soext = if stdenv.system == "x86_64-darwin" then "dylib" else "so";
+ 
+ in stdenv.mkDerivation rec {
+-  version = "0.28.2";
++  version = "1.0.1";
+   name = "mesos-${version}";
+ 
+   enableParallelBuilding = true;
+@@ -18,7 +19,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://apache/mesos/${version}/${name}.tar.gz";
+-    sha256 = "0wh4h11w5qvqa66fiz0qbm9q48d3jz48mw6mm22bcy9q9wmzrxcn";
++    sha256 = "1hdh2wh11ck98ycfrxfzgivgk2pjl3638vkyw14xj7faj9qxjlz0";
+   };
+ 
+   patches = [
+@@ -29,7 +30,8 @@ in stdenv.mkDerivation rec {
+     ./rb51324.patch
+     ./rb51325.patch
+ 
+-    ./maven_repo.patch
++    # see https://github.com/cstrahan/mesos/tree/nixos-${version}
++    ./nixos.patch
+   ];
+ 
+   buildInputs = [
+@@ -45,59 +47,59 @@ in stdenv.mkDerivation rec {
+   ];
+ 
+   preConfigure = ''
+-    substituteInPlace src/Makefile.am --subst-var-by mavenRepo ${mavenRepo}
++    substituteInPlace 3rdparty/stout/include/stout/os/posix/fork.hpp \
++      --subst-var-by sh ${bash}/bin/bash
+ 
+-    substituteInPlace 3rdparty/libprocess/include/process/subprocess.hpp \
+-      --replace '"sh"' '"${bash}/bin/bash"'
++    substituteInPlace 3rdparty/stout/include/stout/os/posix/shell.hpp \
++      --subst-var-by sh ${bash}/bin/bash
+ 
+-    substituteInPlace 3rdparty/libprocess/3rdparty/stout/include/stout/posix/os.hpp \
+-      --replace '"sh"' '"${bash}/bin/bash"'
++    substituteInPlace src/Makefile.am \
++      --subst-var-by mavenRepo ${mavenRepo}
+ 
+-    substituteInPlace 3rdparty/libprocess/3rdparty/stout/include/stout/os/posix/shell.hpp \
+-      --replace '"sh"' '"${bash}/bin/bash"'
+-
+-    substituteInPlace 3rdparty/libprocess/3rdparty/stout/include/stout/os/posix/fork.hpp \
+-      --replace '"sh"' '"${bash}/bin/bash"'
+-
+-    substituteInPlace src/cli/mesos-scp        \
+-      --replace "'scp " "'${openssh}/bin/scp "
+-
+-    substituteInPlace src/launcher/executor.cpp \
+-      --replace '"sh"' '"${bash}/bin/bash"'
++    substituteInPlace src/cli/mesos-scp \
++      --subst-var-by scp ${openssh}/bin/scp
+ 
+     substituteInPlace src/launcher/fetcher.cpp \
+-      --replace '"gzip' '"${gzip}/bin/gzip'    \
+-      --replace '"tar' '"${gnutar}/bin/tar'    \
+-      --replace '"unzip' '"${unzip}/bin/unzip'
++      --subst-var-by gzip  ${gzip}/bin/gzip \
++      --subst-var-by tar   ${gnutar}/bin/tar \
++      --subst-var-by unzip ${unzip}/bin/unzip
+ 
+     substituteInPlace src/python/cli/src/mesos/cli.py \
+-     --replace "['mesos-resolve'" "['$out/bin/mesos-resolve'"
++      --subst-var-by mesos-resolve $out/bin/mesos-resolve
+ 
+-    substituteInPlace src/slave/containerizer/mesos/launch.cpp \
+-      --replace '"sh"' '"${bash}/bin/bash"'
++    substituteInPlace src/slave/containerizer/mesos/isolators/posix/disk.cpp \
++      --subst-var-by du ${coreutils}/bin/du \
++      --subst-var-by cp ${coreutils}/bin/cp
+ 
+-  '' + lib.optionalString stdenv.isLinux ''
++    substituteInPlace src/slave/containerizer/mesos/provisioner/backends/copy.cpp \
++      --subst-var-by cp ${coreutils}/bin/cp
+ 
+-    substituteInPlace configure.ac             \
+-      --replace /usr/include/libnl3 ${libnl.dev}/include/libnl3
++    substituteInPlace src/uri/fetchers/copy.cpp \
++      --subst-var-by cp ${coreutils}/bin/cp
+ 
+-    substituteInPlace src/linux/perf.cpp       \
+-      --replace '"perf ' '"${perf}/bin/perf '
++    substituteInPlace src/uri/fetchers/curl.cpp \
++      --subst-var-by curl ${curl}/bin/curl
++
++    substituteInPlace src/uri/fetchers/docker.cpp \
++      --subst-var-by curl ${curl}/bin/curl
++
++  '' + lib.optionalString stdenv.isLinux ''
+ 
+-    substituteInPlace src/linux/systemd.cpp \
+-      --replace 'os::realpath("/sbin/init")' '"${systemd}/lib/systemd/systemd"'
++    substituteInPlace src/linux/perf.cpp \
++      --subst-var-by perf ${perf}/bin/perf
+ 
+     substituteInPlace src/slave/containerizer/mesos/isolators/filesystem/shared.cpp \
+-      --replace '"mount ' '"${utillinux}/bin/mount ' \
++      --subst-var-by mount ${utillinux}/bin/mount
+ 
+     substituteInPlace src/slave/containerizer/mesos/isolators/namespaces/pid.cpp \
+-      --replace '"mount ' '"${utillinux}/bin/mount ' \
++      --subst-var-by mount ${utillinux}/bin/mount
+ 
+     substituteInPlace src/slave/containerizer/mesos/isolators/network/port_mapping.cpp \
+-      --replace '"tc ' '"${iproute}/bin/tc '   \
+-      --replace '"ip ' '"${iproute}/bin/ip '   \
+-      --replace '"mount ' '"${utillinux}/bin/mount ' \
+-      --replace '/bin/sh' "${stdenv.shell}"
++      --subst-var-by tc      ${iproute}/bin/tc \
++      --subst-var-by ip      ${iproute}/bin/ip \
++      --subst-var-by mount   ${utillinux}/bin/mount \
++      --subst-var-by sh      ${stdenv.shell} \
++      --subst-var-by ethtool ${ethtool}/sbin/ethtool
+   '';
+ 
+   configureFlags = [
+@@ -113,8 +115,11 @@ in stdenv.mkDerivation rec {
+     "--with-ssl=${openssl.dev}"
+     "--enable-libevent"
+     "--with-libevent=${libevent.dev}"
++    "--with-protobuf=${pythonProtobuf.protobuf}"
++    "PROTOBUF_JAR=${mavenRepo}/com/google/protobuf/protobuf-java/2.6.1/protobuf-java-2.6.1.jar"
+   ] ++ lib.optionals stdenv.isLinux [
+     "--with-network-isolator"
++    "--with-nl=${libnl.dev}"
+   ];
+ 
+   postInstall = ''
+@@ -180,8 +185,5 @@ in stdenv.mkDerivation rec {
+     description = "A cluster manager that provides efficient resource isolation and sharing across distributed applications, or frameworks";
+     maintainers = with maintainers; [ cstrahan kevincox offline rushmorem ];
+     platforms   = platforms.linux;
+-    # Marked as broken due to needing an update for security issues.
+-    # See: https://github.com/NixOS/nixpkgs/issues/18856
+-    broken = true;
+   };
+ }
+diff --git a/pkgs/applications/networking/cluster/mesos/fetch-mesos-deps.sh b/pkgs/applications/networking/cluster/mesos/fetch-mesos-deps.sh
+index bcdae83839fc..f4a4588dbe41 100644
+--- a/pkgs/applications/networking/cluster/mesos/fetch-mesos-deps.sh
++++ b/pkgs/applications/networking/cluster/mesos/fetch-mesos-deps.sh
+@@ -9,1292 +9,1349 @@ function fetchArtifact {
+   curl --fail --location --insecure --retry 3 --max-redirs 20 "$url" --output "$out/$repoPath"
+ }
+ 
+-fetchArtifact org/apache/maven/maven-compat/3.0/maven-compat-3.0.jar
+-fetchArtifact org/apache/maven/maven-profile/2.2.0/maven-profile-2.2.0.jar
+-fetchArtifact org/apache/maven/maven-artifact-manager/2.2.0/maven-artifact-manager-2.2.0.jar
+-fetchArtifact org/apache/maven/maven-project/2.2.0/maven-project-2.2.0.jar
+-fetchArtifact org/apache/maven/maven-plugin-registry/2.2.0/maven-plugin-registry-2.2.0.jar
+-fetchArtifact org/apache/maven/maven-artifact/3.0/maven-artifact-3.0.jar
+-fetchArtifact org/apache/maven/maven-repository-metadata/3.0/maven-repository-metadata-3.0.jar
+-fetchArtifact org/apache/maven/maven-model-builder/3.0/maven-model-builder-3.0.jar
+-fetchArtifact org/apache/maven/maven-core/3.0/maven-core-3.0.jar
+-fetchArtifact org/sonatype/aether/aether-spi/1.7/aether-spi-1.7.jar
+-fetchArtifact org/sonatype/aether/aether-api/1.7/aether-api-1.7.jar
+-fetchArtifact org/sonatype/aether/aether-impl/1.7/aether-impl-1.7.jar
+-fetchArtifact org/sonatype/sisu/sisu-inject-plexus/1.4.2/sisu-inject-plexus-1.4.2.jar
+-fetchArtifact org/codehaus/plexus/plexus-classworlds/2.2.3/plexus-classworlds-2.2.3.jar
+-fetchArtifact org/apache/maven/maven-model/3.0/maven-model-3.0.jar
+-fetchArtifact org/apache/maven/maven-plugin-api/3.0/maven-plugin-api-3.0.jar
+-fetchArtifact org/apache/maven/maven-settings/3.0/maven-settings-3.0.jar
+-fetchArtifact org/apache/maven/maven-settings-builder/3.0/maven-settings-builder-3.0.jar
+-fetchArtifact org/apache/maven/wagon/wagon-provider-api/1.0-beta-6/wagon-provider-api-1.0-beta-6.jar
+-fetchArtifact org/apache/maven/wagon/wagon-provider-api/1.0-alpha-6/wagon-provider-api-1.0-alpha-6.jar
+-fetchArtifact org/apache/maven/wagon/wagon-provider-api/1.0/wagon-provider-api-1.0.jar
+-fetchArtifact org/apache/maven/maven-aether-provider/3.0/maven-aether-provider-3.0.jar
+-fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-30/plexus-container-default-1.0-alpha-30.jar
+-fetchArtifact antlr/antlr/2.7.2/antlr-2.7.2.jar
+-fetchArtifact antlr/antlr/2.7.2/antlr-2.7.2.jar.sha1
+-fetchArtifact antlr/antlr/2.7.2/antlr-2.7.2.pom
+-fetchArtifact antlr/antlr/2.7.2/antlr-2.7.2.pom.sha1
+-fetchArtifact asm/asm/3.2/asm-3.2.pom
+-fetchArtifact asm/asm/3.2/asm-3.2.pom.sha1
+-fetchArtifact asm/asm/3.3.1/asm-3.3.1.jar
+-fetchArtifact asm/asm/3.3.1/asm-3.3.1.jar.sha1
+-fetchArtifact asm/asm/3.3.1/asm-3.3.1.pom
+-fetchArtifact asm/asm/3.3.1/asm-3.3.1.pom.sha1
+-fetchArtifact asm/asm-analysis/3.2/asm-analysis-3.2.jar
+-fetchArtifact asm/asm-analysis/3.2/asm-analysis-3.2.jar.sha1
+-fetchArtifact asm/asm-analysis/3.2/asm-analysis-3.2.pom
+-fetchArtifact asm/asm-analysis/3.2/asm-analysis-3.2.pom.sha1
+-fetchArtifact asm/asm-commons/3.2/asm-commons-3.2.pom
+-fetchArtifact asm/asm-commons/3.2/asm-commons-3.2.pom.sha1
+-fetchArtifact asm/asm-commons/3.3.1/asm-commons-3.3.1.jar
+-fetchArtifact asm/asm-commons/3.3.1/asm-commons-3.3.1.jar.sha1
+-fetchArtifact asm/asm-commons/3.3.1/asm-commons-3.3.1.pom
+-fetchArtifact asm/asm-commons/3.3.1/asm-commons-3.3.1.pom.sha1
+-fetchArtifact asm/asm-parent/3.2/asm-parent-3.2.pom
+-fetchArtifact asm/asm-parent/3.2/asm-parent-3.2.pom.sha1
+-fetchArtifact asm/asm-parent/3.3.1/asm-parent-3.3.1.pom
+-fetchArtifact asm/asm-parent/3.3.1/asm-parent-3.3.1.pom.sha1
+-fetchArtifact asm/asm-tree/3.2/asm-tree-3.2.pom
+-fetchArtifact asm/asm-tree/3.2/asm-tree-3.2.pom.sha1
+-fetchArtifact asm/asm-tree/3.3.1/asm-tree-3.3.1.jar
+-fetchArtifact asm/asm-tree/3.3.1/asm-tree-3.3.1.jar.sha1
+-fetchArtifact asm/asm-tree/3.3.1/asm-tree-3.3.1.pom
+-fetchArtifact asm/asm-tree/3.3.1/asm-tree-3.3.1.pom.sha1
+-fetchArtifact asm/asm-util/3.2/asm-util-3.2.jar
+-fetchArtifact asm/asm-util/3.2/asm-util-3.2.jar.sha1
+-fetchArtifact asm/asm-util/3.2/asm-util-3.2.pom
+-fetchArtifact asm/asm-util/3.2/asm-util-3.2.pom.sha1
+-fetchArtifact avalon-framework/avalon-framework/4.1.3/avalon-framework-4.1.3.pom
+-fetchArtifact avalon-framework/avalon-framework/4.1.3/avalon-framework-4.1.3.pom.sha1
+-fetchArtifact backport-util-concurrent/backport-util-concurrent/3.1/backport-util-concurrent-3.1.jar
+-fetchArtifact backport-util-concurrent/backport-util-concurrent/3.1/backport-util-concurrent-3.1.jar.sha1
+-fetchArtifact backport-util-concurrent/backport-util-concurrent/3.1/backport-util-concurrent-3.1.pom
+-fetchArtifact backport-util-concurrent/backport-util-concurrent/3.1/backport-util-concurrent-3.1.pom.sha1
+-fetchArtifact classworlds/classworlds/1.1-alpha-2/classworlds-1.1-alpha-2.jar
+-fetchArtifact classworlds/classworlds/1.1-alpha-2/classworlds-1.1-alpha-2.pom
+-fetchArtifact classworlds/classworlds/1.1-alpha-2/classworlds-1.1-alpha-2.pom.sha1
+-fetchArtifact classworlds/classworlds/1.1/classworlds-1.1.jar
+-fetchArtifact classworlds/classworlds/1.1/classworlds-1.1.pom
+-fetchArtifact classworlds/classworlds/1.1/classworlds-1.1.pom.sha1
+-fetchArtifact com/google/code/findbugs/jsr305/1.3.9/jsr305-1.3.9.jar
+-fetchArtifact com/google/code/findbugs/jsr305/1.3.9/jsr305-1.3.9.jar.sha1
+-fetchArtifact com/google/code/findbugs/jsr305/1.3.9/jsr305-1.3.9.pom
+-fetchArtifact com/google/code/findbugs/jsr305/1.3.9/jsr305-1.3.9.pom.sha1
+-fetchArtifact com/google/collections/google-collections/1.0/google-collections-1.0.pom
+-fetchArtifact com/google/collections/google-collections/1.0/google-collections-1.0.pom.sha1
+-fetchArtifact com/google/google/1/google-1.pom
+-fetchArtifact com/google/google/1/google-1.pom.sha1
+-fetchArtifact com/google/guava/guava/11.0.2/guava-11.0.2.jar
+-fetchArtifact com/google/guava/guava/11.0.2/guava-11.0.2.jar.sha1
+-fetchArtifact com/google/guava/guava/11.0.2/guava-11.0.2.pom
+-fetchArtifact com/google/guava/guava/11.0.2/guava-11.0.2.pom.sha1
+-fetchArtifact com/google/guava/guava-parent/11.0.2/guava-parent-11.0.2.pom
+-fetchArtifact com/google/guava/guava-parent/11.0.2/guava-parent-11.0.2.pom.sha1
+-fetchArtifact com/google/protobuf/protobuf-java/2.5.0/protobuf-java-2.5.0.jar
+-fetchArtifact com/google/protobuf/protobuf-java/2.5.0/protobuf-java-2.5.0.jar.sha1
+-fetchArtifact com/google/protobuf/protobuf-java/2.5.0/protobuf-java-2.5.0.pom
+-fetchArtifact com/google/protobuf/protobuf-java/2.5.0/protobuf-java-2.5.0.pom.sha1
+-fetchArtifact com/jcraft/jsch/0.1.44-1/jsch-0.1.44-1.jar
+-fetchArtifact com/jcraft/jsch/0.1.44-1/jsch-0.1.44-1.jar.sha1
+-fetchArtifact com/jcraft/jsch/0.1.44-1/jsch-0.1.44-1.pom
+-fetchArtifact com/jcraft/jsch/0.1.44-1/jsch-0.1.44-1.pom.sha1
+-fetchArtifact commons-beanutils/commons-beanutils/1.6/commons-beanutils-1.6.pom
+-fetchArtifact commons-beanutils/commons-beanutils/1.6/commons-beanutils-1.6.pom.sha1
+-fetchArtifact commons-beanutils/commons-beanutils/1.7.0/commons-beanutils-1.7.0.jar
+-fetchArtifact commons-beanutils/commons-beanutils/1.7.0/commons-beanutils-1.7.0.jar.sha1
+-fetchArtifact commons-beanutils/commons-beanutils/1.7.0/commons-beanutils-1.7.0.pom
+-fetchArtifact commons-beanutils/commons-beanutils/1.7.0/commons-beanutils-1.7.0.pom.sha1
+-fetchArtifact commons-chain/commons-chain/1.1/commons-chain-1.1.jar
+-fetchArtifact commons-chain/commons-chain/1.1/commons-chain-1.1.jar.sha1
+-fetchArtifact commons-chain/commons-chain/1.1/commons-chain-1.1.pom
+-fetchArtifact commons-chain/commons-chain/1.1/commons-chain-1.1.pom.sha1
+-fetchArtifact commons-cli/commons-cli/1.0/commons-cli-1.0.jar
+-fetchArtifact commons-cli/commons-cli/1.0/commons-cli-1.0.jar.sha1
+-fetchArtifact commons-cli/commons-cli/1.0/commons-cli-1.0.pom
+-fetchArtifact commons-cli/commons-cli/1.0/commons-cli-1.0.pom.sha1
+-fetchArtifact commons-codec/commons-codec/1.2/commons-codec-1.2.jar
+-fetchArtifact commons-codec/commons-codec/1.2/commons-codec-1.2.jar.sha1
+-fetchArtifact commons-codec/commons-codec/1.2/commons-codec-1.2.pom
+-fetchArtifact commons-codec/commons-codec/1.2/commons-codec-1.2.pom.sha1
+-fetchArtifact commons-codec/commons-codec/1.3/commons-codec-1.3.jar
+-fetchArtifact commons-codec/commons-codec/1.3/commons-codec-1.3.jar.sha1
+-fetchArtifact commons-codec/commons-codec/1.3/commons-codec-1.3.pom
+-fetchArtifact commons-codec/commons-codec/1.3/commons-codec-1.3.pom.sha1
+-fetchArtifact commons-collections/commons-collections/2.0/commons-collections-2.0.pom
+-fetchArtifact commons-collections/commons-collections/2.0/commons-collections-2.0.pom.sha1
+-fetchArtifact commons-collections/commons-collections/2.1/commons-collections-2.1.pom
+-fetchArtifact commons-collections/commons-collections/2.1/commons-collections-2.1.pom.sha1
+-fetchArtifact commons-collections/commons-collections/3.1/commons-collections-3.1.jar
+-fetchArtifact commons-collections/commons-collections/3.1/commons-collections-3.1.jar.sha1
+-fetchArtifact commons-collections/commons-collections/3.1/commons-collections-3.1.pom
+-fetchArtifact commons-collections/commons-collections/3.1/commons-collections-3.1.pom.sha1
+-fetchArtifact commons-collections/commons-collections/3.2.1/commons-collections-3.2.1.jar
+-fetchArtifact commons-collections/commons-collections/3.2.1/commons-collections-3.2.1.jar.sha1
+-fetchArtifact commons-collections/commons-collections/3.2.1/commons-collections-3.2.1.pom
+-fetchArtifact commons-collections/commons-collections/3.2.1/commons-collections-3.2.1.pom.sha1
+-fetchArtifact commons-collections/commons-collections/3.2/commons-collections-3.2.jar
+-fetchArtifact commons-collections/commons-collections/3.2/commons-collections-3.2.jar.sha1
+-fetchArtifact commons-collections/commons-collections/3.2/commons-collections-3.2.pom
+-fetchArtifact commons-collections/commons-collections/3.2/commons-collections-3.2.pom.sha1
+-fetchArtifact commons-digester/commons-digester/1.6/commons-digester-1.6.jar
+-fetchArtifact commons-digester/commons-digester/1.6/commons-digester-1.6.jar.sha1
+-fetchArtifact commons-digester/commons-digester/1.6/commons-digester-1.6.pom
+-fetchArtifact commons-digester/commons-digester/1.6/commons-digester-1.6.pom.sha1
+-fetchArtifact commons-digester/commons-digester/1.8/commons-digester-1.8.jar
+-fetchArtifact commons-digester/commons-digester/1.8/commons-digester-1.8.jar.sha1
+-fetchArtifact commons-digester/commons-digester/1.8/commons-digester-1.8.pom
+-fetchArtifact commons-digester/commons-digester/1.8/commons-digester-1.8.pom.sha1
+-fetchArtifact commons-httpclient/commons-httpclient/3.1/commons-httpclient-3.1.jar
+-fetchArtifact commons-httpclient/commons-httpclient/3.1/commons-httpclient-3.1.jar.sha1
+-fetchArtifact commons-httpclient/commons-httpclient/3.1/commons-httpclient-3.1.pom
+-fetchArtifact commons-httpclient/commons-httpclient/3.1/commons-httpclient-3.1.pom.sha1
+-fetchArtifact commons-io/commons-io/1.3.2/commons-io-1.3.2.jar
+-fetchArtifact commons-io/commons-io/1.3.2/commons-io-1.3.2.jar.sha1
+-fetchArtifact commons-io/commons-io/1.3.2/commons-io-1.3.2.pom
+-fetchArtifact commons-io/commons-io/1.3.2/commons-io-1.3.2.pom.sha1
+-fetchArtifact commons-io/commons-io/1.4/commons-io-1.4.jar
+-fetchArtifact commons-io/commons-io/1.4/commons-io-1.4.jar.sha1
+-fetchArtifact commons-io/commons-io/1.4/commons-io-1.4.pom
+-fetchArtifact commons-io/commons-io/1.4/commons-io-1.4.pom.sha1
+-fetchArtifact commons-lang/commons-lang/2.1/commons-lang-2.1.jar
+-fetchArtifact commons-lang/commons-lang/2.1/commons-lang-2.1.jar.sha1
+-fetchArtifact commons-lang/commons-lang/2.1/commons-lang-2.1.pom
+-fetchArtifact commons-lang/commons-lang/2.1/commons-lang-2.1.pom.sha1
+-fetchArtifact commons-lang/commons-lang/2.4/commons-lang-2.4.jar
+-fetchArtifact commons-lang/commons-lang/2.4/commons-lang-2.4.jar.sha1
+-fetchArtifact commons-lang/commons-lang/2.4/commons-lang-2.4.pom
+-fetchArtifact commons-lang/commons-lang/2.4/commons-lang-2.4.pom.sha1
+-fetchArtifact commons-lang/commons-lang/2.5/commons-lang-2.5.jar
+-fetchArtifact commons-lang/commons-lang/2.5/commons-lang-2.5.jar.sha1
+-fetchArtifact commons-lang/commons-lang/2.5/commons-lang-2.5.pom
+-fetchArtifact commons-lang/commons-lang/2.5/commons-lang-2.5.pom.sha1
+-fetchArtifact commons-lang/commons-lang/2.6/commons-lang-2.6.jar
+-fetchArtifact commons-lang/commons-lang/2.6/commons-lang-2.6.jar.sha1
+-fetchArtifact commons-lang/commons-lang/2.6/commons-lang-2.6.pom
+-fetchArtifact commons-lang/commons-lang/2.6/commons-lang-2.6.pom.sha1
+-fetchArtifact commons-logging/commons-logging/1.0.3/commons-logging-1.0.3.pom
+-fetchArtifact commons-logging/commons-logging/1.0.3/commons-logging-1.0.3.pom.sha1
+-fetchArtifact commons-logging/commons-logging/1.0.4/commons-logging-1.0.4.jar
+-fetchArtifact commons-logging/commons-logging/1.0.4/commons-logging-1.0.4.jar.sha1
+-fetchArtifact commons-logging/commons-logging/1.0.4/commons-logging-1.0.4.pom
+-fetchArtifact commons-logging/commons-logging/1.0.4/commons-logging-1.0.4.pom.sha1
+-fetchArtifact commons-logging/commons-logging/1.0/commons-logging-1.0.pom
+-fetchArtifact commons-logging/commons-logging/1.0/commons-logging-1.0.pom.sha1
+-fetchArtifact commons-logging/commons-logging/1.1.1/commons-logging-1.1.1.jar
+-fetchArtifact commons-logging/commons-logging/1.1.1/commons-logging-1.1.1.jar.sha1
+-fetchArtifact commons-logging/commons-logging/1.1.1/commons-logging-1.1.1.pom
+-fetchArtifact commons-logging/commons-logging/1.1.1/commons-logging-1.1.1.pom.sha1
+-fetchArtifact commons-logging/commons-logging/1.1/commons-logging-1.1.pom
+-fetchArtifact commons-logging/commons-logging/1.1/commons-logging-1.1.pom.sha1
+-fetchArtifact commons-logging/commons-logging-api/1.1/commons-logging-api-1.1.pom
+-fetchArtifact commons-logging/commons-logging-api/1.1/commons-logging-api-1.1.pom.sha1
+-fetchArtifact commons-validator/commons-validator/1.2.0/commons-validator-1.2.0.jar
+-fetchArtifact commons-validator/commons-validator/1.2.0/commons-validator-1.2.0.jar.sha1
+-fetchArtifact commons-validator/commons-validator/1.2.0/commons-validator-1.2.0.pom
+-fetchArtifact commons-validator/commons-validator/1.2.0/commons-validator-1.2.0.pom.sha1
+-fetchArtifact commons-validator/commons-validator/1.3.1/commons-validator-1.3.1.jar
+-fetchArtifact commons-validator/commons-validator/1.3.1/commons-validator-1.3.1.jar.sha1
+-fetchArtifact commons-validator/commons-validator/1.3.1/commons-validator-1.3.1.pom
+-fetchArtifact commons-validator/commons-validator/1.3.1/commons-validator-1.3.1.pom.sha1
+-fetchArtifact com/thoughtworks/qdox/qdox/1.12/qdox-1.12.jar
+-fetchArtifact com/thoughtworks/qdox/qdox/1.12/qdox-1.12.jar.sha1
+-fetchArtifact com/thoughtworks/qdox/qdox/1.12/qdox-1.12.pom
+-fetchArtifact com/thoughtworks/qdox/qdox/1.12/qdox-1.12.pom.sha1
+-fetchArtifact dom4j/dom4j/1.1/dom4j-1.1.jar
+-fetchArtifact dom4j/dom4j/1.1/dom4j-1.1.jar.sha1
+-fetchArtifact dom4j/dom4j/1.1/dom4j-1.1.pom
+-fetchArtifact dom4j/dom4j/1.1/dom4j-1.1.pom.sha1
+-fetchArtifact doxia/doxia-sink-api/1.0-alpha-4/doxia-sink-api-1.0-alpha-4.pom
+-fetchArtifact doxia/doxia-sink-api/1.0-alpha-4/doxia-sink-api-1.0-alpha-4.pom.sha1
+-fetchArtifact javax/servlet/servlet-api/2.3/servlet-api-2.3.pom
+-fetchArtifact javax/servlet/servlet-api/2.3/servlet-api-2.3.pom.sha1
+-fetchArtifact javax/servlet/servlet-api/2.5/servlet-api-2.5.jar
+-fetchArtifact javax/servlet/servlet-api/2.5/servlet-api-2.5.jar.sha1
+-fetchArtifact javax/servlet/servlet-api/2.5/servlet-api-2.5.pom
+-fetchArtifact javax/servlet/servlet-api/2.5/servlet-api-2.5.pom.sha1
+-fetchArtifact junit/junit/3.8.1/junit-3.8.1.jar
+-fetchArtifact junit/junit/3.8.1/junit-3.8.1.jar.sha1
+-fetchArtifact junit/junit/3.8.1/junit-3.8.1.pom
+-fetchArtifact junit/junit/3.8.1/junit-3.8.1.pom.sha1
+-fetchArtifact junit/junit/3.8.2/junit-3.8.2.pom
+-fetchArtifact junit/junit/3.8.2/junit-3.8.2.pom.sha1
+-fetchArtifact junit/junit/4.10/junit-4.10.pom
+-fetchArtifact junit/junit/4.10/junit-4.10.pom.sha1
+-fetchArtifact log4j/log4j/1.2.12/log4j-1.2.12.pom
+-fetchArtifact log4j/log4j/1.2.12/log4j-1.2.12.pom.sha1
+-fetchArtifact log4j/log4j/1.2.14/log4j-1.2.14.jar
+-fetchArtifact log4j/log4j/1.2.14/log4j-1.2.14.jar.sha1
+-fetchArtifact log4j/log4j/1.2.14/log4j-1.2.14.pom
+-fetchArtifact log4j/log4j/1.2.14/log4j-1.2.14.pom.sha1
+-fetchArtifact logkit/logkit/1.0.1/logkit-1.0.1.pom
+-fetchArtifact logkit/logkit/1.0.1/logkit-1.0.1.pom.sha1
+-fetchArtifact org/apache/apache/10/apache-10.pom
+-fetchArtifact org/apache/apache/10/apache-10.pom.sha1
+ fetchArtifact org/apache/apache/11/apache-11.pom
+ fetchArtifact org/apache/apache/11/apache-11.pom.sha1
++fetchArtifact org/apache/apache/10/apache-10.pom
++fetchArtifact org/apache/apache/10/apache-10.pom.sha1
++fetchArtifact org/apache/apache/7/apache-7.pom
++fetchArtifact org/apache/apache/7/apache-7.pom.sha1
++fetchArtifact org/apache/apache/9/apache-9.pom
++fetchArtifact org/apache/apache/9/apache-9.pom.sha1
+ fetchArtifact org/apache/apache/13/apache-13.pom
+ fetchArtifact org/apache/apache/13/apache-13.pom.sha1
+-fetchArtifact org/apache/apache/2/apache-2.pom
+-fetchArtifact org/apache/apache/2/apache-2.pom.sha1
+ fetchArtifact org/apache/apache/3/apache-3.pom
+ fetchArtifact org/apache/apache/3/apache-3.pom.sha1
++fetchArtifact org/apache/apache/6/apache-6.pom
++fetchArtifact org/apache/apache/6/apache-6.pom.sha1
+ fetchArtifact org/apache/apache/4/apache-4.pom
+ fetchArtifact org/apache/apache/4/apache-4.pom.sha1
++fetchArtifact org/apache/apache/2/apache-2.pom
++fetchArtifact org/apache/apache/2/apache-2.pom.sha1
+ fetchArtifact org/apache/apache/5/apache-5.pom
+ fetchArtifact org/apache/apache/5/apache-5.pom.sha1
+-fetchArtifact org/apache/apache/6/apache-6.pom
+-fetchArtifact org/apache/apache/6/apache-6.pom.sha1
+-fetchArtifact org/apache/apache/7/apache-7.pom
+-fetchArtifact org/apache/apache/7/apache-7.pom.sha1
+-fetchArtifact org/apache/apache/9/apache-9.pom
+-fetchArtifact org/apache/apache/9/apache-9.pom.sha1
+-fetchArtifact org/apache/apache-jar-resource-bundle/1.4/apache-jar-resource-bundle-1.4.jar
+-fetchArtifact org/apache/apache-jar-resource-bundle/1.4/apache-jar-resource-bundle-1.4.jar.sha1
+-fetchArtifact org/apache/commons/commons-parent/12/commons-parent-12.pom
+-fetchArtifact org/apache/commons/commons-parent/12/commons-parent-12.pom.sha1
+-fetchArtifact org/apache/commons/commons-parent/17/commons-parent-17.pom
+-fetchArtifact org/apache/commons/commons-parent/17/commons-parent-17.pom.sha1
+-fetchArtifact org/apache/commons/commons-parent/3/commons-parent-3.pom
+-fetchArtifact org/apache/commons/commons-parent/3/commons-parent-3.pom.sha1
+-fetchArtifact org/apache/commons/commons-parent/5/commons-parent-5.pom
+-fetchArtifact org/apache/commons/commons-parent/5/commons-parent-5.pom.sha1
+-fetchArtifact org/apache/commons/commons-parent/7/commons-parent-7.pom
+-fetchArtifact org/apache/commons/commons-parent/7/commons-parent-7.pom.sha1
+-fetchArtifact org/apache/commons/commons-parent/9/commons-parent-9.pom
+-fetchArtifact org/apache/commons/commons-parent/9/commons-parent-9.pom.sha1
+-fetchArtifact org/apache/httpcomponents/httpclient/4.0.2/httpclient-4.0.2.jar
+-fetchArtifact org/apache/httpcomponents/httpclient/4.0.2/httpclient-4.0.2.jar.sha1
+-fetchArtifact org/apache/httpcomponents/httpclient/4.0.2/httpclient-4.0.2.pom
+-fetchArtifact org/apache/httpcomponents/httpclient/4.0.2/httpclient-4.0.2.pom.sha1
+-fetchArtifact org/apache/httpcomponents/httpcomponents-client/4.0.2/httpcomponents-client-4.0.2.pom
+-fetchArtifact org/apache/httpcomponents/httpcomponents-client/4.0.2/httpcomponents-client-4.0.2.pom.sha1
+-fetchArtifact org/apache/httpcomponents/httpcomponents-core/4.0.1/httpcomponents-core-4.0.1.pom
+-fetchArtifact org/apache/httpcomponents/httpcomponents-core/4.0.1/httpcomponents-core-4.0.1.pom.sha1
+-fetchArtifact org/apache/httpcomponents/httpcore/4.0.1/httpcore-4.0.1.jar
+-fetchArtifact org/apache/httpcomponents/httpcore/4.0.1/httpcore-4.0.1.jar.sha1
+-fetchArtifact org/apache/httpcomponents/httpcore/4.0.1/httpcore-4.0.1.pom
+-fetchArtifact org/apache/httpcomponents/httpcore/4.0.1/httpcore-4.0.1.pom.sha1
+-fetchArtifact org/apache/httpcomponents/project/4.0/project-4.0.pom
+-fetchArtifact org/apache/httpcomponents/project/4.0/project-4.0.pom.sha1
+-fetchArtifact org/apache/httpcomponents/project/4.1/project-4.1.pom
+-fetchArtifact org/apache/httpcomponents/project/4.1/project-4.1.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia/1.0-alpha-10/doxia-1.0-alpha-10.pom
+-fetchArtifact org/apache/maven/doxia/doxia/1.0-alpha-10/doxia-1.0-alpha-10.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia/1.0-alpha-7/doxia-1.0-alpha-7.pom
+-fetchArtifact org/apache/maven/doxia/doxia/1.0-alpha-7/doxia-1.0-alpha-7.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia/1.0/doxia-1.0.pom
+-fetchArtifact org/apache/maven/doxia/doxia/1.0/doxia-1.0.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia/1.2/doxia-1.2.pom
+-fetchArtifact org/apache/maven/doxia/doxia/1.2/doxia-1.2.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia/1.3/doxia-1.3.pom
+-fetchArtifact org/apache/maven/doxia/doxia/1.3/doxia-1.3.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-core/1.0/doxia-core-1.0.jar
+-fetchArtifact org/apache/maven/doxia/doxia-core/1.0/doxia-core-1.0.jar.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-core/1.0/doxia-core-1.0.pom
+-fetchArtifact org/apache/maven/doxia/doxia-core/1.0/doxia-core-1.0.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-core/1.3/doxia-core-1.3.jar
+-fetchArtifact org/apache/maven/doxia/doxia-core/1.3/doxia-core-1.3.jar.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-core/1.3/doxia-core-1.3.pom
+-fetchArtifact org/apache/maven/doxia/doxia-core/1.3/doxia-core-1.3.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.0/doxia-decoration-model-1.0.jar
+-fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.0/doxia-decoration-model-1.0.jar.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.0/doxia-decoration-model-1.0.pom
+-fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.0/doxia-decoration-model-1.0.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.2/doxia-decoration-model-1.2.pom
+-fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.2/doxia-decoration-model-1.2.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.3/doxia-decoration-model-1.3.jar
+-fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.3/doxia-decoration-model-1.3.jar.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.3/doxia-decoration-model-1.3.pom
+-fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.3/doxia-decoration-model-1.3.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-logging-api/1.2/doxia-logging-api-1.2.pom
+-fetchArtifact org/apache/maven/doxia/doxia-logging-api/1.2/doxia-logging-api-1.2.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-logging-api/1.3/doxia-logging-api-1.3.jar
+-fetchArtifact org/apache/maven/doxia/doxia-logging-api/1.3/doxia-logging-api-1.3.jar.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-logging-api/1.3/doxia-logging-api-1.3.pom
+-fetchArtifact org/apache/maven/doxia/doxia-logging-api/1.3/doxia-logging-api-1.3.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-module-apt/1.0/doxia-module-apt-1.0.jar
+-fetchArtifact org/apache/maven/doxia/doxia-module-apt/1.0/doxia-module-apt-1.0.jar.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-module-apt/1.0/doxia-module-apt-1.0.pom
+-fetchArtifact org/apache/maven/doxia/doxia-module-apt/1.0/doxia-module-apt-1.0.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-module-apt/1.3/doxia-module-apt-1.3.jar
+-fetchArtifact org/apache/maven/doxia/doxia-module-apt/1.3/doxia-module-apt-1.3.jar.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-module-apt/1.3/doxia-module-apt-1.3.pom
+-fetchArtifact org/apache/maven/doxia/doxia-module-apt/1.3/doxia-module-apt-1.3.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-module-fml/1.0/doxia-module-fml-1.0.jar
+-fetchArtifact org/apache/maven/doxia/doxia-module-fml/1.0/doxia-module-fml-1.0.jar.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-module-fml/1.0/doxia-module-fml-1.0.pom
+-fetchArtifact org/apache/maven/doxia/doxia-module-fml/1.0/doxia-module-fml-1.0.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-module-fml/1.3/doxia-module-fml-1.3.jar
+-fetchArtifact org/apache/maven/doxia/doxia-module-fml/1.3/doxia-module-fml-1.3.jar.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-module-fml/1.3/doxia-module-fml-1.3.pom
+-fetchArtifact org/apache/maven/doxia/doxia-module-fml/1.3/doxia-module-fml-1.3.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-modules/1.0/doxia-modules-1.0.pom
+-fetchArtifact org/apache/maven/doxia/doxia-modules/1.0/doxia-modules-1.0.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-modules/1.3/doxia-modules-1.3.pom
+-fetchArtifact org/apache/maven/doxia/doxia-modules/1.3/doxia-modules-1.3.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-module-xdoc/1.0/doxia-module-xdoc-1.0.jar
+-fetchArtifact org/apache/maven/doxia/doxia-module-xdoc/1.0/doxia-module-xdoc-1.0.jar.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-module-xdoc/1.0/doxia-module-xdoc-1.0.pom
+-fetchArtifact org/apache/maven/doxia/doxia-module-xdoc/1.0/doxia-module-xdoc-1.0.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-module-xdoc/1.3/doxia-module-xdoc-1.3.jar
+-fetchArtifact org/apache/maven/doxia/doxia-module-xdoc/1.3/doxia-module-xdoc-1.3.jar.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-module-xdoc/1.3/doxia-module-xdoc-1.3.pom
+-fetchArtifact org/apache/maven/doxia/doxia-module-xdoc/1.3/doxia-module-xdoc-1.3.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-module-xhtml/1.0/doxia-module-xhtml-1.0.jar
+-fetchArtifact org/apache/maven/doxia/doxia-module-xhtml/1.0/doxia-module-xhtml-1.0.jar.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-module-xhtml/1.0/doxia-module-xhtml-1.0.pom
+-fetchArtifact org/apache/maven/doxia/doxia-module-xhtml/1.0/doxia-module-xhtml-1.0.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-module-xhtml/1.3/doxia-module-xhtml-1.3.jar
+-fetchArtifact org/apache/maven/doxia/doxia-module-xhtml/1.3/doxia-module-xhtml-1.3.jar.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-module-xhtml/1.3/doxia-module-xhtml-1.3.pom
+-fetchArtifact org/apache/maven/doxia/doxia-module-xhtml/1.3/doxia-module-xhtml-1.3.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0-alpha-10/doxia-sink-api-1.0-alpha-10.pom
+-fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0-alpha-10/doxia-sink-api-1.0-alpha-10.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0-alpha-7/doxia-sink-api-1.0-alpha-7.jar
+-fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0-alpha-7/doxia-sink-api-1.0-alpha-7.jar.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0-alpha-7/doxia-sink-api-1.0-alpha-7.pom
+-fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0-alpha-7/doxia-sink-api-1.0-alpha-7.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0/doxia-sink-api-1.0.jar
+-fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0/doxia-sink-api-1.0.jar.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0/doxia-sink-api-1.0.pom
+-fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0/doxia-sink-api-1.0.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.3/doxia-sink-api-1.3.jar
+-fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.3/doxia-sink-api-1.3.jar.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.3/doxia-sink-api-1.3.pom
+-fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.3/doxia-sink-api-1.3.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-site-renderer/1.0/doxia-site-renderer-1.0.jar
+-fetchArtifact org/apache/maven/doxia/doxia-site-renderer/1.0/doxia-site-renderer-1.0.jar.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-site-renderer/1.0/doxia-site-renderer-1.0.pom
+-fetchArtifact org/apache/maven/doxia/doxia-site-renderer/1.0/doxia-site-renderer-1.0.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-site-renderer/1.3/doxia-site-renderer-1.3.jar
+-fetchArtifact org/apache/maven/doxia/doxia-site-renderer/1.3/doxia-site-renderer-1.3.jar.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-site-renderer/1.3/doxia-site-renderer-1.3.pom
+-fetchArtifact org/apache/maven/doxia/doxia-site-renderer/1.3/doxia-site-renderer-1.3.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-sitetools/1.0/doxia-sitetools-1.0.pom
+-fetchArtifact org/apache/maven/doxia/doxia-sitetools/1.0/doxia-sitetools-1.0.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-sitetools/1.2/doxia-sitetools-1.2.pom
+-fetchArtifact org/apache/maven/doxia/doxia-sitetools/1.2/doxia-sitetools-1.2.pom.sha1
+-fetchArtifact org/apache/maven/doxia/doxia-sitetools/1.3/doxia-sitetools-1.3.pom
+-fetchArtifact org/apache/maven/doxia/doxia-sitetools/1.3/doxia-sitetools-1.3.pom.sha1
+-fetchArtifact org/apache/maven/maven/2.0.1/maven-2.0.1.pom
+-fetchArtifact org/apache/maven/maven/2.0.1/maven-2.0.1.pom.sha1
+-fetchArtifact org/apache/maven/maven/2.0.2/maven-2.0.2.pom
+-fetchArtifact org/apache/maven/maven/2.0.2/maven-2.0.2.pom.sha1
+-fetchArtifact org/apache/maven/maven/2.0.5/maven-2.0.5.pom
+-fetchArtifact org/apache/maven/maven/2.0.5/maven-2.0.5.pom.sha1
++fetchArtifact org/apache/maven/plugins/maven-remote-resources-plugin/1.3/maven-remote-resources-plugin-1.3.pom
++fetchArtifact org/apache/maven/plugins/maven-remote-resources-plugin/1.3/maven-remote-resources-plugin-1.3.pom.sha1
++fetchArtifact org/apache/maven/plugins/maven-remote-resources-plugin/1.3/maven-remote-resources-plugin-1.3.jar
++fetchArtifact org/apache/maven/plugins/maven-remote-resources-plugin/1.3/maven-remote-resources-plugin-1.3.jar.sha1
++fetchArtifact org/apache/maven/plugins/maven-plugins/22/maven-plugins-22.pom
++fetchArtifact org/apache/maven/plugins/maven-plugins/22/maven-plugins-22.pom.sha1
++fetchArtifact org/apache/maven/plugins/maven-plugins/18/maven-plugins-18.pom
++fetchArtifact org/apache/maven/plugins/maven-plugins/18/maven-plugins-18.pom.sha1
++fetchArtifact org/apache/maven/plugins/maven-plugins/19/maven-plugins-19.pom
++fetchArtifact org/apache/maven/plugins/maven-plugins/19/maven-plugins-19.pom.sha1
++fetchArtifact org/apache/maven/plugins/maven-plugins/24/maven-plugins-24.pom
++fetchArtifact org/apache/maven/plugins/maven-plugins/24/maven-plugins-24.pom.sha1
++fetchArtifact org/apache/maven/plugins/maven-site-plugin/3.1/maven-site-plugin-3.1.pom
++fetchArtifact org/apache/maven/plugins/maven-site-plugin/3.1/maven-site-plugin-3.1.pom.sha1
++fetchArtifact org/apache/maven/plugins/maven-site-plugin/3.1/maven-site-plugin-3.1.jar
++fetchArtifact org/apache/maven/plugins/maven-site-plugin/3.1/maven-site-plugin-3.1.jar.sha1
++fetchArtifact org/apache/maven/plugins/maven-source-plugin/2.1.2/maven-source-plugin-2.1.2.pom
++fetchArtifact org/apache/maven/plugins/maven-source-plugin/2.1.2/maven-source-plugin-2.1.2.pom.sha1
++fetchArtifact org/apache/maven/plugins/maven-source-plugin/2.1.2/maven-source-plugin-2.1.2.jar
++fetchArtifact org/apache/maven/plugins/maven-source-plugin/2.1.2/maven-source-plugin-2.1.2.jar.sha1
++fetchArtifact org/apache/maven/plugins/maven-gpg-plugin/1.4/maven-gpg-plugin-1.4.pom
++fetchArtifact org/apache/maven/plugins/maven-gpg-plugin/1.4/maven-gpg-plugin-1.4.pom.sha1
++fetchArtifact org/apache/maven/plugins/maven-gpg-plugin/1.4/maven-gpg-plugin-1.4.jar
++fetchArtifact org/apache/maven/plugins/maven-gpg-plugin/1.4/maven-gpg-plugin-1.4.jar.sha1
++fetchArtifact org/apache/maven/plugins/maven-clean-plugin/2.5/maven-clean-plugin-2.5.pom
++fetchArtifact org/apache/maven/plugins/maven-clean-plugin/2.5/maven-clean-plugin-2.5.pom.sha1
++fetchArtifact org/apache/maven/plugins/maven-clean-plugin/2.5/maven-clean-plugin-2.5.jar
++fetchArtifact org/apache/maven/plugins/maven-clean-plugin/2.5/maven-clean-plugin-2.5.jar.sha1
++fetchArtifact org/apache/maven/plugins/maven-resources-plugin/2.5/maven-resources-plugin-2.5.pom
++fetchArtifact org/apache/maven/plugins/maven-resources-plugin/2.5/maven-resources-plugin-2.5.pom.sha1
++fetchArtifact org/apache/maven/plugins/maven-resources-plugin/2.5/maven-resources-plugin-2.5.jar
++fetchArtifact org/apache/maven/plugins/maven-resources-plugin/2.5/maven-resources-plugin-2.5.jar.sha1
++fetchArtifact org/apache/maven/plugins/maven-compiler-plugin/2.5.1/maven-compiler-plugin-2.5.1.pom
++fetchArtifact org/apache/maven/plugins/maven-compiler-plugin/2.5.1/maven-compiler-plugin-2.5.1.pom.sha1
++fetchArtifact org/apache/maven/plugins/maven-compiler-plugin/2.5.1/maven-compiler-plugin-2.5.1.jar
++fetchArtifact org/apache/maven/plugins/maven-compiler-plugin/2.5.1/maven-compiler-plugin-2.5.1.jar.sha1
++fetchArtifact org/apache/maven/plugins/maven-surefire-plugin/2.12/maven-surefire-plugin-2.12.pom
++fetchArtifact org/apache/maven/plugins/maven-surefire-plugin/2.12/maven-surefire-plugin-2.12.pom.sha1
++fetchArtifact org/apache/maven/plugins/maven-surefire-plugin/2.12/maven-surefire-plugin-2.12.jar
++fetchArtifact org/apache/maven/plugins/maven-surefire-plugin/2.12/maven-surefire-plugin-2.12.jar.sha1
++fetchArtifact org/apache/maven/plugins/maven-jar-plugin/2.4/maven-jar-plugin-2.4.pom
++fetchArtifact org/apache/maven/plugins/maven-jar-plugin/2.4/maven-jar-plugin-2.4.pom.sha1
++fetchArtifact org/apache/maven/plugins/maven-jar-plugin/2.4/maven-jar-plugin-2.4.jar
++fetchArtifact org/apache/maven/plugins/maven-jar-plugin/2.4/maven-jar-plugin-2.4.jar.sha1
++fetchArtifact org/apache/maven/plugins/maven-javadoc-plugin/2.8.1/maven-javadoc-plugin-2.8.1.pom
++fetchArtifact org/apache/maven/plugins/maven-javadoc-plugin/2.8.1/maven-javadoc-plugin-2.8.1.pom.sha1
++fetchArtifact org/apache/maven/plugins/maven-javadoc-plugin/2.8.1/maven-javadoc-plugin-2.8.1.jar
++fetchArtifact org/apache/maven/plugins/maven-javadoc-plugin/2.8.1/maven-javadoc-plugin-2.8.1.jar.sha1
++fetchArtifact org/apache/maven/plugins/maven-shade-plugin/2.2/maven-shade-plugin-2.2.pom
++fetchArtifact org/apache/maven/plugins/maven-shade-plugin/2.2/maven-shade-plugin-2.2.pom.sha1
++fetchArtifact org/apache/maven/plugins/maven-shade-plugin/2.2/maven-shade-plugin-2.2.jar
++fetchArtifact org/apache/maven/plugins/maven-shade-plugin/2.2/maven-shade-plugin-2.2.jar.sha1
++fetchArtifact org/apache/maven/plugins/maven-dependency-plugin/2.8/maven-dependency-plugin-2.8.pom
++fetchArtifact org/apache/maven/plugins/maven-dependency-plugin/2.8/maven-dependency-plugin-2.8.pom.sha1
++fetchArtifact org/apache/maven/plugins/maven-dependency-plugin/2.8/maven-dependency-plugin-2.8.jar
++fetchArtifact org/apache/maven/plugins/maven-dependency-plugin/2.8/maven-dependency-plugin-2.8.jar.sha1
++fetchArtifact org/apache/maven/maven-parent/21/maven-parent-21.pom
++fetchArtifact org/apache/maven/maven-parent/21/maven-parent-21.pom.sha1
++fetchArtifact org/apache/maven/maven-parent/16/maven-parent-16.pom
++fetchArtifact org/apache/maven/maven-parent/16/maven-parent-16.pom.sha1
++fetchArtifact org/apache/maven/maven-parent/19/maven-parent-19.pom
++fetchArtifact org/apache/maven/maven-parent/19/maven-parent-19.pom.sha1
++fetchArtifact org/apache/maven/maven-parent/23/maven-parent-23.pom
++fetchArtifact org/apache/maven/maven-parent/23/maven-parent-23.pom.sha1
++fetchArtifact org/apache/maven/maven-parent/5/maven-parent-5.pom
++fetchArtifact org/apache/maven/maven-parent/5/maven-parent-5.pom.sha1
++fetchArtifact org/apache/maven/maven-parent/13/maven-parent-13.pom
++fetchArtifact org/apache/maven/maven-parent/13/maven-parent-13.pom.sha1
++fetchArtifact org/apache/maven/maven-parent/7/maven-parent-7.pom
++fetchArtifact org/apache/maven/maven-parent/7/maven-parent-7.pom.sha1
++fetchArtifact org/apache/maven/maven-parent/6/maven-parent-6.pom
++fetchArtifact org/apache/maven/maven-parent/6/maven-parent-6.pom.sha1
++fetchArtifact org/apache/maven/maven-parent/8/maven-parent-8.pom
++fetchArtifact org/apache/maven/maven-parent/8/maven-parent-8.pom.sha1
++fetchArtifact org/apache/maven/maven-parent/20/maven-parent-20.pom
++fetchArtifact org/apache/maven/maven-parent/20/maven-parent-20.pom.sha1
++fetchArtifact org/apache/maven/maven-parent/10/maven-parent-10.pom
++fetchArtifact org/apache/maven/maven-parent/10/maven-parent-10.pom.sha1
++fetchArtifact org/apache/maven/maven-parent/15/maven-parent-15.pom
++fetchArtifact org/apache/maven/maven-parent/15/maven-parent-15.pom.sha1
++fetchArtifact org/apache/maven/maven-parent/11/maven-parent-11.pom
++fetchArtifact org/apache/maven/maven-parent/11/maven-parent-11.pom.sha1
++fetchArtifact org/apache/maven/maven-parent/9/maven-parent-9.pom
++fetchArtifact org/apache/maven/maven-parent/9/maven-parent-9.pom.sha1
++fetchArtifact org/apache/maven/surefire/surefire/2.12/surefire-2.12.pom
++fetchArtifact org/apache/maven/surefire/surefire/2.12/surefire-2.12.pom.sha1
++fetchArtifact org/apache/maven/surefire/surefire-booter/2.12/surefire-booter-2.12.pom
++fetchArtifact org/apache/maven/surefire/surefire-booter/2.12/surefire-booter-2.12.pom.sha1
++fetchArtifact org/apache/maven/surefire/surefire-booter/2.12/surefire-booter-2.12.jar
++fetchArtifact org/apache/maven/surefire/surefire-booter/2.12/surefire-booter-2.12.jar.sha1
++fetchArtifact org/apache/maven/surefire/surefire-api/2.12/surefire-api-2.12.pom
++fetchArtifact org/apache/maven/surefire/surefire-api/2.12/surefire-api-2.12.pom.sha1
++fetchArtifact org/apache/maven/surefire/surefire-api/2.12/surefire-api-2.12.jar
++fetchArtifact org/apache/maven/surefire/surefire-api/2.12/surefire-api-2.12.jar.sha1
++fetchArtifact org/apache/maven/surefire/maven-surefire-common/2.12/maven-surefire-common-2.12.pom
++fetchArtifact org/apache/maven/surefire/maven-surefire-common/2.12/maven-surefire-common-2.12.pom.sha1
++fetchArtifact org/apache/maven/surefire/maven-surefire-common/2.12/maven-surefire-common-2.12.jar
++fetchArtifact org/apache/maven/surefire/maven-surefire-common/2.12/maven-surefire-common-2.12.jar.sha1
++fetchArtifact org/apache/maven/maven-plugin-api/2.0.6/maven-plugin-api-2.0.6.pom
++fetchArtifact org/apache/maven/maven-plugin-api/2.0.6/maven-plugin-api-2.0.6.pom.sha1
++fetchArtifact org/apache/maven/maven-plugin-api/2.0.6/maven-plugin-api-2.0.6.jar
++fetchArtifact org/apache/maven/maven-plugin-api/2.0.6/maven-plugin-api-2.0.6.jar.sha1
++fetchArtifact org/apache/maven/maven-plugin-api/2.0.1/maven-plugin-api-2.0.1.pom
++fetchArtifact org/apache/maven/maven-plugin-api/2.0.1/maven-plugin-api-2.0.1.pom.sha1
++fetchArtifact org/apache/maven/maven-plugin-api/2.0/maven-plugin-api-2.0.pom
++fetchArtifact org/apache/maven/maven-plugin-api/2.0/maven-plugin-api-2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-plugin-api/2.0.9/maven-plugin-api-2.0.9.pom
++fetchArtifact org/apache/maven/maven-plugin-api/2.0.9/maven-plugin-api-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/maven-plugin-api/2.0.9/maven-plugin-api-2.0.9.jar
++fetchArtifact org/apache/maven/maven-plugin-api/2.0.9/maven-plugin-api-2.0.9.jar.sha1
++fetchArtifact org/apache/maven/maven-plugin-api/3.0/maven-plugin-api-3.0.pom
++fetchArtifact org/apache/maven/maven-plugin-api/3.0/maven-plugin-api-3.0.pom.sha1
++fetchArtifact org/apache/maven/maven-plugin-api/3.0/maven-plugin-api-3.0.jar
++fetchArtifact org/apache/maven/maven-plugin-api/3.0/maven-plugin-api-3.0.jar.sha1
++fetchArtifact org/apache/maven/maven-plugin-api/2.2.1/maven-plugin-api-2.2.1.pom
++fetchArtifact org/apache/maven/maven-plugin-api/2.2.1/maven-plugin-api-2.2.1.pom.sha1
++fetchArtifact org/apache/maven/maven-plugin-api/2.0.8/maven-plugin-api-2.0.8.pom
++fetchArtifact org/apache/maven/maven-plugin-api/2.0.8/maven-plugin-api-2.0.8.pom.sha1
+ fetchArtifact org/apache/maven/maven/2.0.6/maven-2.0.6.pom
+ fetchArtifact org/apache/maven/maven/2.0.6/maven-2.0.6.pom.sha1
++fetchArtifact org/apache/maven/maven/2.0.1/maven-2.0.1.pom
++fetchArtifact org/apache/maven/maven/2.0.1/maven-2.0.1.pom.sha1
+ fetchArtifact org/apache/maven/maven/2.0.8/maven-2.0.8.pom
+ fetchArtifact org/apache/maven/maven/2.0.8/maven-2.0.8.pom.sha1
+-fetchArtifact org/apache/maven/maven/2.0.9/maven-2.0.9.pom
+-fetchArtifact org/apache/maven/maven/2.0.9/maven-2.0.9.pom.sha1
+ fetchArtifact org/apache/maven/maven/2.0/maven-2.0.pom
+ fetchArtifact org/apache/maven/maven/2.0/maven-2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven/2.2.0/maven-2.2.0.pom
+-fetchArtifact org/apache/maven/maven/2.2.0/maven-2.2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven/2.2.1/maven-2.2.1.pom
+-fetchArtifact org/apache/maven/maven/2.2.1/maven-2.2.1.pom.sha1
++fetchArtifact org/apache/maven/maven/2.0.9/maven-2.0.9.pom
++fetchArtifact org/apache/maven/maven/2.0.9/maven-2.0.9.pom.sha1
+ fetchArtifact org/apache/maven/maven/3.0/maven-3.0.pom
+ fetchArtifact org/apache/maven/maven/3.0/maven-3.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-aether-provider/3.0/maven-aether-provider-3.0.pom
+-fetchArtifact org/apache/maven/maven-aether-provider/3.0/maven-aether-provider-3.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-archiver/2.3/maven-archiver-2.3.jar
+-fetchArtifact org/apache/maven/maven-archiver/2.3/maven-archiver-2.3.jar.sha1
+-fetchArtifact org/apache/maven/maven-archiver/2.3/maven-archiver-2.3.pom
+-fetchArtifact org/apache/maven/maven-archiver/2.3/maven-archiver-2.3.pom.sha1
+-fetchArtifact org/apache/maven/maven-archiver/2.4.1/maven-archiver-2.4.1.jar
+-fetchArtifact org/apache/maven/maven-archiver/2.4.1/maven-archiver-2.4.1.jar.sha1
+-fetchArtifact org/apache/maven/maven-archiver/2.4.1/maven-archiver-2.4.1.pom
+-fetchArtifact org/apache/maven/maven-archiver/2.4.1/maven-archiver-2.4.1.pom.sha1
+-fetchArtifact org/apache/maven/maven-archiver/2.4.2/maven-archiver-2.4.2.jar
+-fetchArtifact org/apache/maven/maven-archiver/2.4.2/maven-archiver-2.4.2.jar.sha1
+-fetchArtifact org/apache/maven/maven-archiver/2.4.2/maven-archiver-2.4.2.pom
+-fetchArtifact org/apache/maven/maven-archiver/2.4.2/maven-archiver-2.4.2.pom.sha1
+-fetchArtifact org/apache/maven/maven-archiver/2.5/maven-archiver-2.5.jar
+-fetchArtifact org/apache/maven/maven-archiver/2.5/maven-archiver-2.5.jar.sha1
+-fetchArtifact org/apache/maven/maven-archiver/2.5/maven-archiver-2.5.pom
+-fetchArtifact org/apache/maven/maven-archiver/2.5/maven-archiver-2.5.pom.sha1
+-fetchArtifact org/apache/maven/maven-artifact/2.0.2/maven-artifact-2.0.2.pom
+-fetchArtifact org/apache/maven/maven-artifact/2.0.2/maven-artifact-2.0.2.pom.sha1
+-fetchArtifact org/apache/maven/maven-artifact/2.0.5/maven-artifact-2.0.5.pom
+-fetchArtifact org/apache/maven/maven-artifact/2.0.5/maven-artifact-2.0.5.pom.sha1
+-fetchArtifact org/apache/maven/maven-artifact/2.0.6/maven-artifact-2.0.6.jar
+-fetchArtifact org/apache/maven/maven-artifact/2.0.6/maven-artifact-2.0.6.pom
+-fetchArtifact org/apache/maven/maven-artifact/2.0.6/maven-artifact-2.0.6.pom.sha1
+-fetchArtifact org/apache/maven/maven-artifact/2.0.8/maven-artifact-2.0.8.pom
+-fetchArtifact org/apache/maven/maven-artifact/2.0.8/maven-artifact-2.0.8.pom.sha1
+-fetchArtifact org/apache/maven/maven-artifact/2.0.9/maven-artifact-2.0.9.jar
+-fetchArtifact org/apache/maven/maven-artifact/2.0.9/maven-artifact-2.0.9.pom
+-fetchArtifact org/apache/maven/maven-artifact/2.0.9/maven-artifact-2.0.9.pom.sha1
+-fetchArtifact org/apache/maven/maven-artifact/2.0/maven-artifact-2.0.pom
+-fetchArtifact org/apache/maven/maven-artifact/2.0/maven-artifact-2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-artifact/2.2.0/maven-artifact-2.2.0.pom
+-fetchArtifact org/apache/maven/maven-artifact/2.2.0/maven-artifact-2.2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-artifact/2.2.1/maven-artifact-2.2.1.pom
+-fetchArtifact org/apache/maven/maven-artifact/2.2.1/maven-artifact-2.2.1.pom.sha1
+-fetchArtifact org/apache/maven/maven-artifact/3.0/maven-artifact-3.0.pom
+-fetchArtifact org/apache/maven/maven-artifact/3.0/maven-artifact-3.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-artifact-manager/2.0.2/maven-artifact-manager-2.0.2.pom
+-fetchArtifact org/apache/maven/maven-artifact-manager/2.0.2/maven-artifact-manager-2.0.2.pom.sha1
+-fetchArtifact org/apache/maven/maven-artifact-manager/2.0.5/maven-artifact-manager-2.0.5.pom
+-fetchArtifact org/apache/maven/maven-artifact-manager/2.0.5/maven-artifact-manager-2.0.5.pom.sha1
+-fetchArtifact org/apache/maven/maven-artifact-manager/2.0.6/maven-artifact-manager-2.0.6.jar
+-fetchArtifact org/apache/maven/maven-artifact-manager/2.0.6/maven-artifact-manager-2.0.6.pom
+-fetchArtifact org/apache/maven/maven-artifact-manager/2.0.6/maven-artifact-manager-2.0.6.pom.sha1
+-fetchArtifact org/apache/maven/maven-artifact-manager/2.0.8/maven-artifact-manager-2.0.8.pom
+-fetchArtifact org/apache/maven/maven-artifact-manager/2.0.8/maven-artifact-manager-2.0.8.pom.sha1
+-fetchArtifact org/apache/maven/maven-artifact-manager/2.0.9/maven-artifact-manager-2.0.9.jar
+-fetchArtifact org/apache/maven/maven-artifact-manager/2.0.9/maven-artifact-manager-2.0.9.pom
+-fetchArtifact org/apache/maven/maven-artifact-manager/2.0.9/maven-artifact-manager-2.0.9.pom.sha1
+-fetchArtifact org/apache/maven/maven-artifact-manager/2.0/maven-artifact-manager-2.0.pom
+-fetchArtifact org/apache/maven/maven-artifact-manager/2.0/maven-artifact-manager-2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-artifact-manager/2.2.0/maven-artifact-manager-2.2.0.pom
+-fetchArtifact org/apache/maven/maven-artifact-manager/2.2.0/maven-artifact-manager-2.2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-compat/3.0/maven-compat-3.0.pom
+-fetchArtifact org/apache/maven/maven-compat/3.0/maven-compat-3.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-core/2.0.6/maven-core-2.0.6.jar
+-fetchArtifact org/apache/maven/maven-core/2.0.6/maven-core-2.0.6.pom
+-fetchArtifact org/apache/maven/maven-core/2.0.6/maven-core-2.0.6.pom.sha1
+-fetchArtifact org/apache/maven/maven-core/2.0.9/maven-core-2.0.9.jar
+-fetchArtifact org/apache/maven/maven-core/2.0.9/maven-core-2.0.9.pom
+-fetchArtifact org/apache/maven/maven-core/2.0.9/maven-core-2.0.9.pom.sha1
+-fetchArtifact org/apache/maven/maven-core/2.0/maven-core-2.0.pom
+-fetchArtifact org/apache/maven/maven-core/2.0/maven-core-2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-core/3.0/maven-core-3.0.pom
+-fetchArtifact org/apache/maven/maven-core/3.0/maven-core-3.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-error-diagnostics/2.0.6/maven-error-diagnostics-2.0.6.jar
+-fetchArtifact org/apache/maven/maven-error-diagnostics/2.0.6/maven-error-diagnostics-2.0.6.pom
+-fetchArtifact org/apache/maven/maven-error-diagnostics/2.0.6/maven-error-diagnostics-2.0.6.pom.sha1
+-fetchArtifact org/apache/maven/maven-error-diagnostics/2.0.9/maven-error-diagnostics-2.0.9.jar
+-fetchArtifact org/apache/maven/maven-error-diagnostics/2.0.9/maven-error-diagnostics-2.0.9.pom
+-fetchArtifact org/apache/maven/maven-error-diagnostics/2.0.9/maven-error-diagnostics-2.0.9.pom.sha1
+-fetchArtifact org/apache/maven/maven-error-diagnostics/2.0/maven-error-diagnostics-2.0.pom
+-fetchArtifact org/apache/maven/maven-error-diagnostics/2.0/maven-error-diagnostics-2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-model/2.0.5/maven-model-2.0.5.pom
+-fetchArtifact org/apache/maven/maven-model/2.0.5/maven-model-2.0.5.pom.sha1
+-fetchArtifact org/apache/maven/maven-model/2.0.6/maven-model-2.0.6.jar
++fetchArtifact org/apache/maven/maven/2.2.1/maven-2.2.1.pom
++fetchArtifact org/apache/maven/maven/2.2.1/maven-2.2.1.pom.sha1
++fetchArtifact org/apache/maven/maven/2.2.0/maven-2.2.0.pom
++fetchArtifact org/apache/maven/maven/2.2.0/maven-2.2.0.pom.sha1
++fetchArtifact org/apache/maven/maven/2.0.2/maven-2.0.2.pom
++fetchArtifact org/apache/maven/maven/2.0.2/maven-2.0.2.pom.sha1
++fetchArtifact org/apache/maven/maven/2.0.5/maven-2.0.5.pom
++fetchArtifact org/apache/maven/maven/2.0.5/maven-2.0.5.pom.sha1
+ fetchArtifact org/apache/maven/maven-model/2.0.6/maven-model-2.0.6.pom
+ fetchArtifact org/apache/maven/maven-model/2.0.6/maven-model-2.0.6.pom.sha1
+-fetchArtifact org/apache/maven/maven-model/2.0.8/maven-model-2.0.8.pom
+-fetchArtifact org/apache/maven/maven-model/2.0.8/maven-model-2.0.8.pom.sha1
+-fetchArtifact org/apache/maven/maven-model/2.0.9/maven-model-2.0.9.jar
+-fetchArtifact org/apache/maven/maven-model/2.0.9/maven-model-2.0.9.pom
+-fetchArtifact org/apache/maven/maven-model/2.0.9/maven-model-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/maven-model/2.0.6/maven-model-2.0.6.jar
++fetchArtifact org/apache/maven/maven-model/2.0.6/maven-model-2.0.6.jar.sha1
+ fetchArtifact org/apache/maven/maven-model/2.0/maven-model-2.0.pom
+ fetchArtifact org/apache/maven/maven-model/2.0/maven-model-2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-model/2.2.0/maven-model-2.2.0.pom
+-fetchArtifact org/apache/maven/maven-model/2.2.0/maven-model-2.2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-model/2.2.1/maven-model-2.2.1.pom
+-fetchArtifact org/apache/maven/maven-model/2.2.1/maven-model-2.2.1.pom.sha1
++fetchArtifact org/apache/maven/maven-model/2.0.9/maven-model-2.0.9.pom
++fetchArtifact org/apache/maven/maven-model/2.0.9/maven-model-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/maven-model/2.0.9/maven-model-2.0.9.jar
++fetchArtifact org/apache/maven/maven-model/2.0.9/maven-model-2.0.9.jar.sha1
+ fetchArtifact org/apache/maven/maven-model/3.0/maven-model-3.0.pom
+ fetchArtifact org/apache/maven/maven-model/3.0/maven-model-3.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-model-builder/3.0/maven-model-builder-3.0.pom
+-fetchArtifact org/apache/maven/maven-model-builder/3.0/maven-model-builder-3.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-monitor/2.0.6/maven-monitor-2.0.6.jar
+-fetchArtifact org/apache/maven/maven-monitor/2.0.6/maven-monitor-2.0.6.pom
+-fetchArtifact org/apache/maven/maven-monitor/2.0.6/maven-monitor-2.0.6.pom.sha1
+-fetchArtifact org/apache/maven/maven-monitor/2.0.9/maven-monitor-2.0.9.jar
+-fetchArtifact org/apache/maven/maven-monitor/2.0.9/maven-monitor-2.0.9.pom
+-fetchArtifact org/apache/maven/maven-monitor/2.0.9/maven-monitor-2.0.9.pom.sha1
+-fetchArtifact org/apache/maven/maven-monitor/2.0/maven-monitor-2.0.pom
+-fetchArtifact org/apache/maven/maven-monitor/2.0/maven-monitor-2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-parent/10/maven-parent-10.pom
+-fetchArtifact org/apache/maven/maven-parent/10/maven-parent-10.pom.sha1
+-fetchArtifact org/apache/maven/maven-parent/11/maven-parent-11.pom
+-fetchArtifact org/apache/maven/maven-parent/11/maven-parent-11.pom.sha1
+-fetchArtifact org/apache/maven/maven-parent/13/maven-parent-13.pom
+-fetchArtifact org/apache/maven/maven-parent/13/maven-parent-13.pom.sha1
+-fetchArtifact org/apache/maven/maven-parent/15/maven-parent-15.pom
+-fetchArtifact org/apache/maven/maven-parent/15/maven-parent-15.pom.sha1
+-fetchArtifact org/apache/maven/maven-parent/16/maven-parent-16.pom
+-fetchArtifact org/apache/maven/maven-parent/16/maven-parent-16.pom.sha1
+-fetchArtifact org/apache/maven/maven-parent/19/maven-parent-19.pom
+-fetchArtifact org/apache/maven/maven-parent/19/maven-parent-19.pom.sha1
+-fetchArtifact org/apache/maven/maven-parent/20/maven-parent-20.pom
+-fetchArtifact org/apache/maven/maven-parent/20/maven-parent-20.pom.sha1
+-fetchArtifact org/apache/maven/maven-parent/21/maven-parent-21.pom
+-fetchArtifact org/apache/maven/maven-parent/21/maven-parent-21.pom.sha1
+-fetchArtifact org/apache/maven/maven-parent/23/maven-parent-23.pom
+-fetchArtifact org/apache/maven/maven-parent/23/maven-parent-23.pom.sha1
+-fetchArtifact org/apache/maven/maven-parent/5/maven-parent-5.pom
+-fetchArtifact org/apache/maven/maven-parent/5/maven-parent-5.pom.sha1
+-fetchArtifact org/apache/maven/maven-parent/6/maven-parent-6.pom
+-fetchArtifact org/apache/maven/maven-parent/6/maven-parent-6.pom.sha1
+-fetchArtifact org/apache/maven/maven-parent/7/maven-parent-7.pom
+-fetchArtifact org/apache/maven/maven-parent/7/maven-parent-7.pom.sha1
+-fetchArtifact org/apache/maven/maven-parent/8/maven-parent-8.pom
+-fetchArtifact org/apache/maven/maven-parent/8/maven-parent-8.pom.sha1
+-fetchArtifact org/apache/maven/maven-parent/9/maven-parent-9.pom
+-fetchArtifact org/apache/maven/maven-parent/9/maven-parent-9.pom.sha1
+-fetchArtifact org/apache/maven/maven-plugin-api/2.0.1/maven-plugin-api-2.0.1.pom
+-fetchArtifact org/apache/maven/maven-plugin-api/2.0.1/maven-plugin-api-2.0.1.pom.sha1
+-fetchArtifact org/apache/maven/maven-plugin-api/2.0.6/maven-plugin-api-2.0.6.jar
+-fetchArtifact org/apache/maven/maven-plugin-api/2.0.6/maven-plugin-api-2.0.6.pom
+-fetchArtifact org/apache/maven/maven-plugin-api/2.0.6/maven-plugin-api-2.0.6.pom.sha1
+-fetchArtifact org/apache/maven/maven-plugin-api/2.0.8/maven-plugin-api-2.0.8.pom
+-fetchArtifact org/apache/maven/maven-plugin-api/2.0.8/maven-plugin-api-2.0.8.pom.sha1
+-fetchArtifact org/apache/maven/maven-plugin-api/2.0.9/maven-plugin-api-2.0.9.jar
+-fetchArtifact org/apache/maven/maven-plugin-api/2.0.9/maven-plugin-api-2.0.9.pom
+-fetchArtifact org/apache/maven/maven-plugin-api/2.0.9/maven-plugin-api-2.0.9.pom.sha1
+-fetchArtifact org/apache/maven/maven-plugin-api/2.0/maven-plugin-api-2.0.pom
+-fetchArtifact org/apache/maven/maven-plugin-api/2.0/maven-plugin-api-2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-plugin-api/2.2.1/maven-plugin-api-2.2.1.pom
+-fetchArtifact org/apache/maven/maven-plugin-api/2.2.1/maven-plugin-api-2.2.1.pom.sha1
+-fetchArtifact org/apache/maven/maven-plugin-api/3.0/maven-plugin-api-3.0.pom
+-fetchArtifact org/apache/maven/maven-plugin-api/3.0/maven-plugin-api-3.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-plugin-descriptor/2.0.6/maven-plugin-descriptor-2.0.6.jar
+-fetchArtifact org/apache/maven/maven-plugin-descriptor/2.0.6/maven-plugin-descriptor-2.0.6.pom
+-fetchArtifact org/apache/maven/maven-plugin-descriptor/2.0.6/maven-plugin-descriptor-2.0.6.pom.sha1
+-fetchArtifact org/apache/maven/maven-plugin-descriptor/2.0.9/maven-plugin-descriptor-2.0.9.jar
+-fetchArtifact org/apache/maven/maven-plugin-descriptor/2.0.9/maven-plugin-descriptor-2.0.9.pom
+-fetchArtifact org/apache/maven/maven-plugin-descriptor/2.0.9/maven-plugin-descriptor-2.0.9.pom.sha1
+-fetchArtifact org/apache/maven/maven-plugin-descriptor/2.0/maven-plugin-descriptor-2.0.pom
+-fetchArtifact org/apache/maven/maven-plugin-descriptor/2.0/maven-plugin-descriptor-2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-plugin-parameter-documenter/2.0.6/maven-plugin-parameter-documenter-2.0.6.jar
+-fetchArtifact org/apache/maven/maven-plugin-parameter-documenter/2.0.6/maven-plugin-parameter-documenter-2.0.6.pom
+-fetchArtifact org/apache/maven/maven-plugin-parameter-documenter/2.0.6/maven-plugin-parameter-documenter-2.0.6.pom.sha1
+-fetchArtifact org/apache/maven/maven-plugin-parameter-documenter/2.0.9/maven-plugin-parameter-documenter-2.0.9.jar
+-fetchArtifact org/apache/maven/maven-plugin-parameter-documenter/2.0.9/maven-plugin-parameter-documenter-2.0.9.pom
+-fetchArtifact org/apache/maven/maven-plugin-parameter-documenter/2.0.9/maven-plugin-parameter-documenter-2.0.9.pom.sha1
+-fetchArtifact org/apache/maven/maven-plugin-parameter-documenter/2.0/maven-plugin-parameter-documenter-2.0.pom
+-fetchArtifact org/apache/maven/maven-plugin-parameter-documenter/2.0/maven-plugin-parameter-documenter-2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-plugin-registry/2.0.6/maven-plugin-registry-2.0.6.jar
+-fetchArtifact org/apache/maven/maven-plugin-registry/2.0.6/maven-plugin-registry-2.0.6.pom
+-fetchArtifact org/apache/maven/maven-plugin-registry/2.0.6/maven-plugin-registry-2.0.6.pom.sha1
+-fetchArtifact org/apache/maven/maven-plugin-registry/2.0.8/maven-plugin-registry-2.0.8.pom
+-fetchArtifact org/apache/maven/maven-plugin-registry/2.0.8/maven-plugin-registry-2.0.8.pom.sha1
+-fetchArtifact org/apache/maven/maven-plugin-registry/2.0.9/maven-plugin-registry-2.0.9.jar
+-fetchArtifact org/apache/maven/maven-plugin-registry/2.0.9/maven-plugin-registry-2.0.9.pom
+-fetchArtifact org/apache/maven/maven-plugin-registry/2.0.9/maven-plugin-registry-2.0.9.pom.sha1
+-fetchArtifact org/apache/maven/maven-plugin-registry/2.0/maven-plugin-registry-2.0.pom
+-fetchArtifact org/apache/maven/maven-plugin-registry/2.0/maven-plugin-registry-2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-plugin-registry/2.2.0/maven-plugin-registry-2.2.0.pom
+-fetchArtifact org/apache/maven/maven-plugin-registry/2.2.0/maven-plugin-registry-2.2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-profile/2.0.5/maven-profile-2.0.5.pom
+-fetchArtifact org/apache/maven/maven-profile/2.0.5/maven-profile-2.0.5.pom.sha1
+-fetchArtifact org/apache/maven/maven-profile/2.0.6/maven-profile-2.0.6.jar
+-fetchArtifact org/apache/maven/maven-profile/2.0.6/maven-profile-2.0.6.pom
+-fetchArtifact org/apache/maven/maven-profile/2.0.6/maven-profile-2.0.6.pom.sha1
+-fetchArtifact org/apache/maven/maven-profile/2.0.8/maven-profile-2.0.8.pom
+-fetchArtifact org/apache/maven/maven-profile/2.0.8/maven-profile-2.0.8.pom.sha1
+-fetchArtifact org/apache/maven/maven-profile/2.0.9/maven-profile-2.0.9.jar
+-fetchArtifact org/apache/maven/maven-profile/2.0.9/maven-profile-2.0.9.pom
+-fetchArtifact org/apache/maven/maven-profile/2.0.9/maven-profile-2.0.9.pom.sha1
+-fetchArtifact org/apache/maven/maven-profile/2.0/maven-profile-2.0.pom
+-fetchArtifact org/apache/maven/maven-profile/2.0/maven-profile-2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-profile/2.2.0/maven-profile-2.2.0.pom
+-fetchArtifact org/apache/maven/maven-profile/2.2.0/maven-profile-2.2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-project/2.0.5/maven-project-2.0.5.pom
+-fetchArtifact org/apache/maven/maven-project/2.0.5/maven-project-2.0.5.pom.sha1
+-fetchArtifact org/apache/maven/maven-project/2.0.6/maven-project-2.0.6.jar
++fetchArtifact org/apache/maven/maven-model/3.0/maven-model-3.0.jar
++fetchArtifact org/apache/maven/maven-model/3.0/maven-model-3.0.jar.sha1
++fetchArtifact org/apache/maven/maven-model/2.2.1/maven-model-2.2.1.pom
++fetchArtifact org/apache/maven/maven-model/2.2.1/maven-model-2.2.1.pom.sha1
++fetchArtifact org/apache/maven/maven-model/2.0.8/maven-model-2.0.8.pom
++fetchArtifact org/apache/maven/maven-model/2.0.8/maven-model-2.0.8.pom.sha1
++fetchArtifact org/apache/maven/maven-model/2.2.0/maven-model-2.2.0.pom
++fetchArtifact org/apache/maven/maven-model/2.2.0/maven-model-2.2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-model/2.0.5/maven-model-2.0.5.pom
++fetchArtifact org/apache/maven/maven-model/2.0.5/maven-model-2.0.5.pom.sha1
+ fetchArtifact org/apache/maven/maven-project/2.0.6/maven-project-2.0.6.pom
+ fetchArtifact org/apache/maven/maven-project/2.0.6/maven-project-2.0.6.pom.sha1
+-fetchArtifact org/apache/maven/maven-project/2.0.8/maven-project-2.0.8.pom
+-fetchArtifact org/apache/maven/maven-project/2.0.8/maven-project-2.0.8.pom.sha1
+-fetchArtifact org/apache/maven/maven-project/2.0.9/maven-project-2.0.9.jar
+-fetchArtifact org/apache/maven/maven-project/2.0.9/maven-project-2.0.9.pom
+-fetchArtifact org/apache/maven/maven-project/2.0.9/maven-project-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/maven-project/2.0.6/maven-project-2.0.6.jar
++fetchArtifact org/apache/maven/maven-project/2.0.6/maven-project-2.0.6.jar.sha1
+ fetchArtifact org/apache/maven/maven-project/2.0/maven-project-2.0.pom
+ fetchArtifact org/apache/maven/maven-project/2.0/maven-project-2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-project/2.0.9/maven-project-2.0.9.pom
++fetchArtifact org/apache/maven/maven-project/2.0.9/maven-project-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/maven-project/2.0.9/maven-project-2.0.9.jar
++fetchArtifact org/apache/maven/maven-project/2.0.9/maven-project-2.0.9.jar.sha1
++fetchArtifact org/apache/maven/maven-project/2.0.8/maven-project-2.0.8.pom
++fetchArtifact org/apache/maven/maven-project/2.0.8/maven-project-2.0.8.pom.sha1
+ fetchArtifact org/apache/maven/maven-project/2.2.0/maven-project-2.2.0.pom
+ fetchArtifact org/apache/maven/maven-project/2.2.0/maven-project-2.2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-repository-metadata/2.0.2/maven-repository-metadata-2.0.2.pom
+-fetchArtifact org/apache/maven/maven-repository-metadata/2.0.2/maven-repository-metadata-2.0.2.pom.sha1
+-fetchArtifact org/apache/maven/maven-repository-metadata/2.0.5/maven-repository-metadata-2.0.5.pom
+-fetchArtifact org/apache/maven/maven-repository-metadata/2.0.5/maven-repository-metadata-2.0.5.pom.sha1
+-fetchArtifact org/apache/maven/maven-repository-metadata/2.0.6/maven-repository-metadata-2.0.6.jar
+-fetchArtifact org/apache/maven/maven-repository-metadata/2.0.6/maven-repository-metadata-2.0.6.pom
+-fetchArtifact org/apache/maven/maven-repository-metadata/2.0.6/maven-repository-metadata-2.0.6.pom.sha1
+-fetchArtifact org/apache/maven/maven-repository-metadata/2.0.8/maven-repository-metadata-2.0.8.pom
+-fetchArtifact org/apache/maven/maven-repository-metadata/2.0.8/maven-repository-metadata-2.0.8.pom.sha1
+-fetchArtifact org/apache/maven/maven-repository-metadata/2.0.9/maven-repository-metadata-2.0.9.jar
+-fetchArtifact org/apache/maven/maven-repository-metadata/2.0.9/maven-repository-metadata-2.0.9.pom
+-fetchArtifact org/apache/maven/maven-repository-metadata/2.0.9/maven-repository-metadata-2.0.9.pom.sha1
+-fetchArtifact org/apache/maven/maven-repository-metadata/2.0/maven-repository-metadata-2.0.pom
+-fetchArtifact org/apache/maven/maven-repository-metadata/2.0/maven-repository-metadata-2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-repository-metadata/2.2.0/maven-repository-metadata-2.2.0.pom
+-fetchArtifact org/apache/maven/maven-repository-metadata/2.2.0/maven-repository-metadata-2.2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-repository-metadata/3.0/maven-repository-metadata-3.0.pom
+-fetchArtifact org/apache/maven/maven-repository-metadata/3.0/maven-repository-metadata-3.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-settings/2.0.5/maven-settings-2.0.5.pom
+-fetchArtifact org/apache/maven/maven-settings/2.0.5/maven-settings-2.0.5.pom.sha1
+-fetchArtifact org/apache/maven/maven-settings/2.0.6/maven-settings-2.0.6.jar
++fetchArtifact org/apache/maven/maven-project/2.2.0/maven-project-2.2.0.jar
++fetchArtifact org/apache/maven/maven-project/2.2.0/maven-project-2.2.0.jar.sha1
++fetchArtifact org/apache/maven/maven-project/2.0.5/maven-project-2.0.5.pom
++fetchArtifact org/apache/maven/maven-project/2.0.5/maven-project-2.0.5.pom.sha1
+ fetchArtifact org/apache/maven/maven-settings/2.0.6/maven-settings-2.0.6.pom
+ fetchArtifact org/apache/maven/maven-settings/2.0.6/maven-settings-2.0.6.pom.sha1
+-fetchArtifact org/apache/maven/maven-settings/2.0.8/maven-settings-2.0.8.pom
+-fetchArtifact org/apache/maven/maven-settings/2.0.8/maven-settings-2.0.8.pom.sha1
+-fetchArtifact org/apache/maven/maven-settings/2.0.9/maven-settings-2.0.9.jar
+-fetchArtifact org/apache/maven/maven-settings/2.0.9/maven-settings-2.0.9.pom
+-fetchArtifact org/apache/maven/maven-settings/2.0.9/maven-settings-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/maven-settings/2.0.6/maven-settings-2.0.6.jar
++fetchArtifact org/apache/maven/maven-settings/2.0.6/maven-settings-2.0.6.jar.sha1
+ fetchArtifact org/apache/maven/maven-settings/2.0/maven-settings-2.0.pom
+ fetchArtifact org/apache/maven/maven-settings/2.0/maven-settings-2.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-settings/2.2.0/maven-settings-2.2.0.pom
+-fetchArtifact org/apache/maven/maven-settings/2.2.0/maven-settings-2.2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-settings/2.0.9/maven-settings-2.0.9.pom
++fetchArtifact org/apache/maven/maven-settings/2.0.9/maven-settings-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/maven-settings/2.0.9/maven-settings-2.0.9.jar
++fetchArtifact org/apache/maven/maven-settings/2.0.9/maven-settings-2.0.9.jar.sha1
+ fetchArtifact org/apache/maven/maven-settings/3.0/maven-settings-3.0.pom
+ fetchArtifact org/apache/maven/maven-settings/3.0/maven-settings-3.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-settings-builder/3.0/maven-settings-builder-3.0.pom
+-fetchArtifact org/apache/maven/maven-settings-builder/3.0/maven-settings-builder-3.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-toolchain/1.0/maven-toolchain-1.0.jar
+-fetchArtifact org/apache/maven/maven-toolchain/1.0/maven-toolchain-1.0.pom
+-fetchArtifact org/apache/maven/maven-toolchain/1.0/maven-toolchain-1.0.pom.sha1
+-fetchArtifact org/apache/maven/maven-toolchain/2.0.9/maven-toolchain-2.0.9.pom
+-fetchArtifact org/apache/maven/maven-toolchain/2.0.9/maven-toolchain-2.0.9.jar
+-fetchArtifact org/apache/maven/maven-toolchain/2.0.9/maven-toolchain-2.0.9.pom.sha1
+-fetchArtifact org/apache/maven/plugins/maven-clean-plugin/2.5/maven-clean-plugin-2.5.jar
+-fetchArtifact org/apache/maven/plugins/maven-clean-plugin/2.5/maven-clean-plugin-2.5.jar.sha1
+-fetchArtifact org/apache/maven/plugins/maven-clean-plugin/2.5/maven-clean-plugin-2.5.pom
+-fetchArtifact org/apache/maven/plugins/maven-clean-plugin/2.5/maven-clean-plugin-2.5.pom.sha1
+-fetchArtifact org/apache/maven/plugins/maven-compiler-plugin/2.5.1/maven-compiler-plugin-2.5.1.jar
+-fetchArtifact org/apache/maven/plugins/maven-compiler-plugin/2.5.1/maven-compiler-plugin-2.5.1.jar.sha1
+-fetchArtifact org/apache/maven/plugins/maven-compiler-plugin/2.5.1/maven-compiler-plugin-2.5.1.pom
+-fetchArtifact org/apache/maven/plugins/maven-compiler-plugin/2.5.1/maven-compiler-plugin-2.5.1.pom.sha1
+-fetchArtifact org/apache/maven/plugins/maven-dependency-plugin/2.8/maven-dependency-plugin-2.8.jar
+-fetchArtifact org/apache/maven/plugins/maven-dependency-plugin/2.8/maven-dependency-plugin-2.8.jar.sha1
+-fetchArtifact org/apache/maven/plugins/maven-dependency-plugin/2.8/maven-dependency-plugin-2.8.pom
+-fetchArtifact org/apache/maven/plugins/maven-dependency-plugin/2.8/maven-dependency-plugin-2.8.pom.sha1
+-fetchArtifact org/apache/maven/plugins/maven-gpg-plugin/1.4/maven-gpg-plugin-1.4.jar
+-fetchArtifact org/apache/maven/plugins/maven-gpg-plugin/1.4/maven-gpg-plugin-1.4.jar.sha1
+-fetchArtifact org/apache/maven/plugins/maven-gpg-plugin/1.4/maven-gpg-plugin-1.4.pom
+-fetchArtifact org/apache/maven/plugins/maven-gpg-plugin/1.4/maven-gpg-plugin-1.4.pom.sha1
+-fetchArtifact org/apache/maven/plugins/maven-jar-plugin/2.4/maven-jar-plugin-2.4.jar
+-fetchArtifact org/apache/maven/plugins/maven-jar-plugin/2.4/maven-jar-plugin-2.4.jar.sha1
+-fetchArtifact org/apache/maven/plugins/maven-jar-plugin/2.4/maven-jar-plugin-2.4.pom
+-fetchArtifact org/apache/maven/plugins/maven-jar-plugin/2.4/maven-jar-plugin-2.4.pom.sha1
+-fetchArtifact org/apache/maven/plugins/maven-javadoc-plugin/2.8.1/maven-javadoc-plugin-2.8.1.jar
+-fetchArtifact org/apache/maven/plugins/maven-javadoc-plugin/2.8.1/maven-javadoc-plugin-2.8.1.jar.sha1
+-fetchArtifact org/apache/maven/plugins/maven-javadoc-plugin/2.8.1/maven-javadoc-plugin-2.8.1.pom
+-fetchArtifact org/apache/maven/plugins/maven-javadoc-plugin/2.8.1/maven-javadoc-plugin-2.8.1.pom.sha1
+-fetchArtifact org/apache/maven/plugins/maven-plugins/18/maven-plugins-18.pom
+-fetchArtifact org/apache/maven/plugins/maven-plugins/18/maven-plugins-18.pom.sha1
+-fetchArtifact org/apache/maven/plugins/maven-plugins/19/maven-plugins-19.pom
+-fetchArtifact org/apache/maven/plugins/maven-plugins/19/maven-plugins-19.pom.sha1
+-fetchArtifact org/apache/maven/plugins/maven-plugins/22/maven-plugins-22.pom
+-fetchArtifact org/apache/maven/plugins/maven-plugins/22/maven-plugins-22.pom.sha1
+-fetchArtifact org/apache/maven/plugins/maven-plugins/24/maven-plugins-24.pom
+-fetchArtifact org/apache/maven/plugins/maven-plugins/24/maven-plugins-24.pom.sha1
+-fetchArtifact org/apache/maven/plugins/maven-remote-resources-plugin/1.3/maven-remote-resources-plugin-1.3.jar
+-fetchArtifact org/apache/maven/plugins/maven-remote-resources-plugin/1.3/maven-remote-resources-plugin-1.3.jar.sha1
+-fetchArtifact org/apache/maven/plugins/maven-remote-resources-plugin/1.3/maven-remote-resources-plugin-1.3.pom
+-fetchArtifact org/apache/maven/plugins/maven-remote-resources-plugin/1.3/maven-remote-resources-plugin-1.3.pom.sha1
+-fetchArtifact org/apache/maven/plugins/maven-resources-plugin/2.5/maven-resources-plugin-2.5.jar
+-fetchArtifact org/apache/maven/plugins/maven-resources-plugin/2.5/maven-resources-plugin-2.5.jar.sha1
+-fetchArtifact org/apache/maven/plugins/maven-resources-plugin/2.5/maven-resources-plugin-2.5.pom
+-fetchArtifact org/apache/maven/plugins/maven-resources-plugin/2.5/maven-resources-plugin-2.5.pom.sha1
+-fetchArtifact org/apache/maven/plugins/maven-shade-plugin/2.2/maven-shade-plugin-2.2.jar
+-fetchArtifact org/apache/maven/plugins/maven-shade-plugin/2.2/maven-shade-plugin-2.2.jar.sha1
+-fetchArtifact org/apache/maven/plugins/maven-shade-plugin/2.2/maven-shade-plugin-2.2.pom
+-fetchArtifact org/apache/maven/plugins/maven-shade-plugin/2.2/maven-shade-plugin-2.2.pom.sha1
+-fetchArtifact org/apache/maven/plugins/maven-site-plugin/3.1/maven-site-plugin-3.1.jar
+-fetchArtifact org/apache/maven/plugins/maven-site-plugin/3.1/maven-site-plugin-3.1.jar.sha1
+-fetchArtifact org/apache/maven/plugins/maven-site-plugin/3.1/maven-site-plugin-3.1.pom
+-fetchArtifact org/apache/maven/plugins/maven-site-plugin/3.1/maven-site-plugin-3.1.pom.sha1
+-fetchArtifact org/apache/maven/plugins/maven-source-plugin/2.1.2/maven-source-plugin-2.1.2.jar
+-fetchArtifact org/apache/maven/plugins/maven-source-plugin/2.1.2/maven-source-plugin-2.1.2.jar.sha1
+-fetchArtifact org/apache/maven/plugins/maven-source-plugin/2.1.2/maven-source-plugin-2.1.2.pom
+-fetchArtifact org/apache/maven/plugins/maven-source-plugin/2.1.2/maven-source-plugin-2.1.2.pom.sha1
+-fetchArtifact org/apache/maven/plugins/maven-surefire-plugin/2.12/maven-surefire-plugin-2.12.jar
+-fetchArtifact org/apache/maven/plugins/maven-surefire-plugin/2.12/maven-surefire-plugin-2.12.jar.sha1
+-fetchArtifact org/apache/maven/plugins/maven-surefire-plugin/2.12/maven-surefire-plugin-2.12.pom
+-fetchArtifact org/apache/maven/plugins/maven-surefire-plugin/2.12/maven-surefire-plugin-2.12.pom.sha1
+-fetchArtifact org/apache/maven/reporting/maven-reporting/2.0.6/maven-reporting-2.0.6.pom
+-fetchArtifact org/apache/maven/reporting/maven-reporting/2.0.6/maven-reporting-2.0.6.pom.sha1
+-fetchArtifact org/apache/maven/reporting/maven-reporting/2.0.9/maven-reporting-2.0.9.pom
+-fetchArtifact org/apache/maven/reporting/maven-reporting/2.0.9/maven-reporting-2.0.9.pom.sha1
+-fetchArtifact org/apache/maven/reporting/maven-reporting/2.0/maven-reporting-2.0.pom
+-fetchArtifact org/apache/maven/reporting/maven-reporting/2.0/maven-reporting-2.0.pom.sha1
+-fetchArtifact org/apache/maven/reporting/maven-reporting-api/2.0.6/maven-reporting-api-2.0.6.jar
+-fetchArtifact org/apache/maven/reporting/maven-reporting-api/2.0.6/maven-reporting-api-2.0.6.jar.sha1
++fetchArtifact org/apache/maven/maven-settings/3.0/maven-settings-3.0.jar
++fetchArtifact org/apache/maven/maven-settings/3.0/maven-settings-3.0.jar.sha1
++fetchArtifact org/apache/maven/maven-settings/2.0.8/maven-settings-2.0.8.pom
++fetchArtifact org/apache/maven/maven-settings/2.0.8/maven-settings-2.0.8.pom.sha1
++fetchArtifact org/apache/maven/maven-settings/2.2.0/maven-settings-2.2.0.pom
++fetchArtifact org/apache/maven/maven-settings/2.2.0/maven-settings-2.2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-settings/2.0.5/maven-settings-2.0.5.pom
++fetchArtifact org/apache/maven/maven-settings/2.0.5/maven-settings-2.0.5.pom.sha1
++fetchArtifact org/apache/maven/maven-profile/2.0.6/maven-profile-2.0.6.pom
++fetchArtifact org/apache/maven/maven-profile/2.0.6/maven-profile-2.0.6.pom.sha1
++fetchArtifact org/apache/maven/maven-profile/2.0.6/maven-profile-2.0.6.jar
++fetchArtifact org/apache/maven/maven-profile/2.0.6/maven-profile-2.0.6.jar.sha1
++fetchArtifact org/apache/maven/maven-profile/2.0/maven-profile-2.0.pom
++fetchArtifact org/apache/maven/maven-profile/2.0/maven-profile-2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-profile/2.0.9/maven-profile-2.0.9.pom
++fetchArtifact org/apache/maven/maven-profile/2.0.9/maven-profile-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/maven-profile/2.0.9/maven-profile-2.0.9.jar
++fetchArtifact org/apache/maven/maven-profile/2.0.9/maven-profile-2.0.9.jar.sha1
++fetchArtifact org/apache/maven/maven-profile/2.0.8/maven-profile-2.0.8.pom
++fetchArtifact org/apache/maven/maven-profile/2.0.8/maven-profile-2.0.8.pom.sha1
++fetchArtifact org/apache/maven/maven-profile/2.2.0/maven-profile-2.2.0.pom
++fetchArtifact org/apache/maven/maven-profile/2.2.0/maven-profile-2.2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-profile/2.2.0/maven-profile-2.2.0.jar
++fetchArtifact org/apache/maven/maven-profile/2.2.0/maven-profile-2.2.0.jar.sha1
++fetchArtifact org/apache/maven/maven-profile/2.0.5/maven-profile-2.0.5.pom
++fetchArtifact org/apache/maven/maven-profile/2.0.5/maven-profile-2.0.5.pom.sha1
++fetchArtifact org/apache/maven/maven-artifact-manager/2.0.6/maven-artifact-manager-2.0.6.pom
++fetchArtifact org/apache/maven/maven-artifact-manager/2.0.6/maven-artifact-manager-2.0.6.pom.sha1
++fetchArtifact org/apache/maven/maven-artifact-manager/2.0.6/maven-artifact-manager-2.0.6.jar
++fetchArtifact org/apache/maven/maven-artifact-manager/2.0.6/maven-artifact-manager-2.0.6.jar.sha1
++fetchArtifact org/apache/maven/maven-artifact-manager/2.0/maven-artifact-manager-2.0.pom
++fetchArtifact org/apache/maven/maven-artifact-manager/2.0/maven-artifact-manager-2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-artifact-manager/2.0.9/maven-artifact-manager-2.0.9.pom
++fetchArtifact org/apache/maven/maven-artifact-manager/2.0.9/maven-artifact-manager-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/maven-artifact-manager/2.0.9/maven-artifact-manager-2.0.9.jar
++fetchArtifact org/apache/maven/maven-artifact-manager/2.0.9/maven-artifact-manager-2.0.9.jar.sha1
++fetchArtifact org/apache/maven/maven-artifact-manager/2.0.8/maven-artifact-manager-2.0.8.pom
++fetchArtifact org/apache/maven/maven-artifact-manager/2.0.8/maven-artifact-manager-2.0.8.pom.sha1
++fetchArtifact org/apache/maven/maven-artifact-manager/2.2.0/maven-artifact-manager-2.2.0.pom
++fetchArtifact org/apache/maven/maven-artifact-manager/2.2.0/maven-artifact-manager-2.2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-artifact-manager/2.2.0/maven-artifact-manager-2.2.0.jar
++fetchArtifact org/apache/maven/maven-artifact-manager/2.2.0/maven-artifact-manager-2.2.0.jar.sha1
++fetchArtifact org/apache/maven/maven-artifact-manager/2.0.2/maven-artifact-manager-2.0.2.pom
++fetchArtifact org/apache/maven/maven-artifact-manager/2.0.2/maven-artifact-manager-2.0.2.pom.sha1
++fetchArtifact org/apache/maven/maven-artifact-manager/2.0.5/maven-artifact-manager-2.0.5.pom
++fetchArtifact org/apache/maven/maven-artifact-manager/2.0.5/maven-artifact-manager-2.0.5.pom.sha1
++fetchArtifact org/apache/maven/maven-repository-metadata/2.0.6/maven-repository-metadata-2.0.6.pom
++fetchArtifact org/apache/maven/maven-repository-metadata/2.0.6/maven-repository-metadata-2.0.6.pom.sha1
++fetchArtifact org/apache/maven/maven-repository-metadata/2.0.6/maven-repository-metadata-2.0.6.jar
++fetchArtifact org/apache/maven/maven-repository-metadata/2.0.6/maven-repository-metadata-2.0.6.jar.sha1
++fetchArtifact org/apache/maven/maven-repository-metadata/2.0/maven-repository-metadata-2.0.pom
++fetchArtifact org/apache/maven/maven-repository-metadata/2.0/maven-repository-metadata-2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-repository-metadata/2.0.9/maven-repository-metadata-2.0.9.pom
++fetchArtifact org/apache/maven/maven-repository-metadata/2.0.9/maven-repository-metadata-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/maven-repository-metadata/2.0.9/maven-repository-metadata-2.0.9.jar
++fetchArtifact org/apache/maven/maven-repository-metadata/2.0.9/maven-repository-metadata-2.0.9.jar.sha1
++fetchArtifact org/apache/maven/maven-repository-metadata/3.0/maven-repository-metadata-3.0.pom
++fetchArtifact org/apache/maven/maven-repository-metadata/3.0/maven-repository-metadata-3.0.pom.sha1
++fetchArtifact org/apache/maven/maven-repository-metadata/3.0/maven-repository-metadata-3.0.jar
++fetchArtifact org/apache/maven/maven-repository-metadata/3.0/maven-repository-metadata-3.0.jar.sha1
++fetchArtifact org/apache/maven/maven-repository-metadata/2.0.8/maven-repository-metadata-2.0.8.pom
++fetchArtifact org/apache/maven/maven-repository-metadata/2.0.8/maven-repository-metadata-2.0.8.pom.sha1
++fetchArtifact org/apache/maven/maven-repository-metadata/2.2.0/maven-repository-metadata-2.2.0.pom
++fetchArtifact org/apache/maven/maven-repository-metadata/2.2.0/maven-repository-metadata-2.2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-repository-metadata/2.0.2/maven-repository-metadata-2.0.2.pom
++fetchArtifact org/apache/maven/maven-repository-metadata/2.0.2/maven-repository-metadata-2.0.2.pom.sha1
++fetchArtifact org/apache/maven/maven-repository-metadata/2.0.5/maven-repository-metadata-2.0.5.pom
++fetchArtifact org/apache/maven/maven-repository-metadata/2.0.5/maven-repository-metadata-2.0.5.pom.sha1
++fetchArtifact org/apache/maven/maven-artifact/2.0.6/maven-artifact-2.0.6.pom
++fetchArtifact org/apache/maven/maven-artifact/2.0.6/maven-artifact-2.0.6.pom.sha1
++fetchArtifact org/apache/maven/maven-artifact/2.0.6/maven-artifact-2.0.6.jar
++fetchArtifact org/apache/maven/maven-artifact/2.0.6/maven-artifact-2.0.6.jar.sha1
++fetchArtifact org/apache/maven/maven-artifact/2.0.8/maven-artifact-2.0.8.pom
++fetchArtifact org/apache/maven/maven-artifact/2.0.8/maven-artifact-2.0.8.pom.sha1
++fetchArtifact org/apache/maven/maven-artifact/2.0/maven-artifact-2.0.pom
++fetchArtifact org/apache/maven/maven-artifact/2.0/maven-artifact-2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-artifact/2.0.9/maven-artifact-2.0.9.pom
++fetchArtifact org/apache/maven/maven-artifact/2.0.9/maven-artifact-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/maven-artifact/2.0.9/maven-artifact-2.0.9.jar
++fetchArtifact org/apache/maven/maven-artifact/2.0.9/maven-artifact-2.0.9.jar.sha1
++fetchArtifact org/apache/maven/maven-artifact/3.0/maven-artifact-3.0.pom
++fetchArtifact org/apache/maven/maven-artifact/3.0/maven-artifact-3.0.pom.sha1
++fetchArtifact org/apache/maven/maven-artifact/3.0/maven-artifact-3.0.jar
++fetchArtifact org/apache/maven/maven-artifact/3.0/maven-artifact-3.0.jar.sha1
++fetchArtifact org/apache/maven/maven-artifact/2.2.1/maven-artifact-2.2.1.pom
++fetchArtifact org/apache/maven/maven-artifact/2.2.1/maven-artifact-2.2.1.pom.sha1
++fetchArtifact org/apache/maven/maven-artifact/2.2.0/maven-artifact-2.2.0.pom
++fetchArtifact org/apache/maven/maven-artifact/2.2.0/maven-artifact-2.2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-artifact/2.0.2/maven-artifact-2.0.2.pom
++fetchArtifact org/apache/maven/maven-artifact/2.0.2/maven-artifact-2.0.2.pom.sha1
++fetchArtifact org/apache/maven/maven-artifact/2.0.5/maven-artifact-2.0.5.pom
++fetchArtifact org/apache/maven/maven-artifact/2.0.5/maven-artifact-2.0.5.pom.sha1
++fetchArtifact org/apache/maven/maven-plugin-registry/2.0.6/maven-plugin-registry-2.0.6.pom
++fetchArtifact org/apache/maven/maven-plugin-registry/2.0.6/maven-plugin-registry-2.0.6.pom.sha1
++fetchArtifact org/apache/maven/maven-plugin-registry/2.0.6/maven-plugin-registry-2.0.6.jar
++fetchArtifact org/apache/maven/maven-plugin-registry/2.0.6/maven-plugin-registry-2.0.6.jar.sha1
++fetchArtifact org/apache/maven/maven-plugin-registry/2.0/maven-plugin-registry-2.0.pom
++fetchArtifact org/apache/maven/maven-plugin-registry/2.0/maven-plugin-registry-2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-plugin-registry/2.0.9/maven-plugin-registry-2.0.9.pom
++fetchArtifact org/apache/maven/maven-plugin-registry/2.0.9/maven-plugin-registry-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/maven-plugin-registry/2.0.9/maven-plugin-registry-2.0.9.jar
++fetchArtifact org/apache/maven/maven-plugin-registry/2.0.9/maven-plugin-registry-2.0.9.jar.sha1
++fetchArtifact org/apache/maven/maven-plugin-registry/2.0.8/maven-plugin-registry-2.0.8.pom
++fetchArtifact org/apache/maven/maven-plugin-registry/2.0.8/maven-plugin-registry-2.0.8.pom.sha1
++fetchArtifact org/apache/maven/maven-plugin-registry/2.2.0/maven-plugin-registry-2.2.0.pom
++fetchArtifact org/apache/maven/maven-plugin-registry/2.2.0/maven-plugin-registry-2.2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-plugin-registry/2.2.0/maven-plugin-registry-2.2.0.jar
++fetchArtifact org/apache/maven/maven-plugin-registry/2.2.0/maven-plugin-registry-2.2.0.jar.sha1
++fetchArtifact org/apache/maven/maven-core/2.0.6/maven-core-2.0.6.pom
++fetchArtifact org/apache/maven/maven-core/2.0.6/maven-core-2.0.6.pom.sha1
++fetchArtifact org/apache/maven/maven-core/2.0.6/maven-core-2.0.6.jar
++fetchArtifact org/apache/maven/maven-core/2.0.6/maven-core-2.0.6.jar.sha1
++fetchArtifact org/apache/maven/maven-core/2.0/maven-core-2.0.pom
++fetchArtifact org/apache/maven/maven-core/2.0/maven-core-2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-core/2.0.9/maven-core-2.0.9.pom
++fetchArtifact org/apache/maven/maven-core/2.0.9/maven-core-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/maven-core/2.0.9/maven-core-2.0.9.jar
++fetchArtifact org/apache/maven/maven-core/2.0.9/maven-core-2.0.9.jar.sha1
++fetchArtifact org/apache/maven/maven-core/3.0/maven-core-3.0.pom
++fetchArtifact org/apache/maven/maven-core/3.0/maven-core-3.0.pom.sha1
++fetchArtifact org/apache/maven/maven-core/3.0/maven-core-3.0.jar
++fetchArtifact org/apache/maven/maven-core/3.0/maven-core-3.0.jar.sha1
++fetchArtifact org/apache/maven/maven-plugin-parameter-documenter/2.0.6/maven-plugin-parameter-documenter-2.0.6.pom
++fetchArtifact org/apache/maven/maven-plugin-parameter-documenter/2.0.6/maven-plugin-parameter-documenter-2.0.6.pom.sha1
++fetchArtifact org/apache/maven/maven-plugin-parameter-documenter/2.0.6/maven-plugin-parameter-documenter-2.0.6.jar
++fetchArtifact org/apache/maven/maven-plugin-parameter-documenter/2.0.6/maven-plugin-parameter-documenter-2.0.6.jar.sha1
++fetchArtifact org/apache/maven/maven-plugin-parameter-documenter/2.0/maven-plugin-parameter-documenter-2.0.pom
++fetchArtifact org/apache/maven/maven-plugin-parameter-documenter/2.0/maven-plugin-parameter-documenter-2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-plugin-parameter-documenter/2.0.9/maven-plugin-parameter-documenter-2.0.9.pom
++fetchArtifact org/apache/maven/maven-plugin-parameter-documenter/2.0.9/maven-plugin-parameter-documenter-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/maven-plugin-parameter-documenter/2.0.9/maven-plugin-parameter-documenter-2.0.9.jar
++fetchArtifact org/apache/maven/maven-plugin-parameter-documenter/2.0.9/maven-plugin-parameter-documenter-2.0.9.jar.sha1
+ fetchArtifact org/apache/maven/reporting/maven-reporting-api/2.0.6/maven-reporting-api-2.0.6.pom
+ fetchArtifact org/apache/maven/reporting/maven-reporting-api/2.0.6/maven-reporting-api-2.0.6.pom.sha1
+-fetchArtifact org/apache/maven/reporting/maven-reporting-api/2.0.9/maven-reporting-api-2.0.9.jar
+-fetchArtifact org/apache/maven/reporting/maven-reporting-api/2.0.9/maven-reporting-api-2.0.9.jar.sha1
+-fetchArtifact org/apache/maven/reporting/maven-reporting-api/2.0.9/maven-reporting-api-2.0.9.pom
+-fetchArtifact org/apache/maven/reporting/maven-reporting-api/2.0.9/maven-reporting-api-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/reporting/maven-reporting-api/2.0.6/maven-reporting-api-2.0.6.jar
++fetchArtifact org/apache/maven/reporting/maven-reporting-api/2.0.6/maven-reporting-api-2.0.6.jar.sha1
+ fetchArtifact org/apache/maven/reporting/maven-reporting-api/2.0/maven-reporting-api-2.0.pom
+ fetchArtifact org/apache/maven/reporting/maven-reporting-api/2.0/maven-reporting-api-2.0.pom.sha1
+-fetchArtifact org/apache/maven/reporting/maven-reporting-api/3.0/maven-reporting-api-3.0.jar
+-fetchArtifact org/apache/maven/reporting/maven-reporting-api/3.0/maven-reporting-api-3.0.jar.sha1
++fetchArtifact org/apache/maven/reporting/maven-reporting-api/2.0.9/maven-reporting-api-2.0.9.pom
++fetchArtifact org/apache/maven/reporting/maven-reporting-api/2.0.9/maven-reporting-api-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/reporting/maven-reporting-api/2.0.9/maven-reporting-api-2.0.9.jar
++fetchArtifact org/apache/maven/reporting/maven-reporting-api/2.0.9/maven-reporting-api-2.0.9.jar.sha1
+ fetchArtifact org/apache/maven/reporting/maven-reporting-api/3.0/maven-reporting-api-3.0.pom
+ fetchArtifact org/apache/maven/reporting/maven-reporting-api/3.0/maven-reporting-api-3.0.pom.sha1
+-fetchArtifact org/apache/maven/reporting/maven-reporting-exec/1.0.2/maven-reporting-exec-1.0.2.jar
+-fetchArtifact org/apache/maven/reporting/maven-reporting-exec/1.0.2/maven-reporting-exec-1.0.2.jar.sha1
++fetchArtifact org/apache/maven/reporting/maven-reporting-api/3.0/maven-reporting-api-3.0.jar
++fetchArtifact org/apache/maven/reporting/maven-reporting-api/3.0/maven-reporting-api-3.0.jar.sha1
++fetchArtifact org/apache/maven/reporting/maven-reporting/2.0.6/maven-reporting-2.0.6.pom
++fetchArtifact org/apache/maven/reporting/maven-reporting/2.0.6/maven-reporting-2.0.6.pom.sha1
++fetchArtifact org/apache/maven/reporting/maven-reporting/2.0/maven-reporting-2.0.pom
++fetchArtifact org/apache/maven/reporting/maven-reporting/2.0/maven-reporting-2.0.pom.sha1
++fetchArtifact org/apache/maven/reporting/maven-reporting/2.0.9/maven-reporting-2.0.9.pom
++fetchArtifact org/apache/maven/reporting/maven-reporting/2.0.9/maven-reporting-2.0.9.pom.sha1
+ fetchArtifact org/apache/maven/reporting/maven-reporting-exec/1.0.2/maven-reporting-exec-1.0.2.pom
+ fetchArtifact org/apache/maven/reporting/maven-reporting-exec/1.0.2/maven-reporting-exec-1.0.2.pom.sha1
+-fetchArtifact org/apache/maven/reporting/maven-reporting-impl/2.0.5/maven-reporting-impl-2.0.5.jar
+-fetchArtifact org/apache/maven/reporting/maven-reporting-impl/2.0.5/maven-reporting-impl-2.0.5.jar.sha1
++fetchArtifact org/apache/maven/reporting/maven-reporting-exec/1.0.2/maven-reporting-exec-1.0.2.jar
++fetchArtifact org/apache/maven/reporting/maven-reporting-exec/1.0.2/maven-reporting-exec-1.0.2.jar.sha1
+ fetchArtifact org/apache/maven/reporting/maven-reporting-impl/2.0.5/maven-reporting-impl-2.0.5.pom
+ fetchArtifact org/apache/maven/reporting/maven-reporting-impl/2.0.5/maven-reporting-impl-2.0.5.pom.sha1
+-fetchArtifact org/apache/maven/shared/file-management/1.2.1/file-management-1.2.1.jar
+-fetchArtifact org/apache/maven/shared/file-management/1.2.1/file-management-1.2.1.jar.sha1
+-fetchArtifact org/apache/maven/shared/file-management/1.2.1/file-management-1.2.1.pom
+-fetchArtifact org/apache/maven/shared/file-management/1.2.1/file-management-1.2.1.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-artifact-resolver/1.0/maven-artifact-resolver-1.0.jar
+-fetchArtifact org/apache/maven/shared/maven-artifact-resolver/1.0/maven-artifact-resolver-1.0.jar.sha1
+-fetchArtifact org/apache/maven/shared/maven-artifact-resolver/1.0/maven-artifact-resolver-1.0.pom
+-fetchArtifact org/apache/maven/shared/maven-artifact-resolver/1.0/maven-artifact-resolver-1.0.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.0/maven-common-artifact-filters-1.0.jar
+-fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.0/maven-common-artifact-filters-1.0.jar.sha1
+-fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.0/maven-common-artifact-filters-1.0.pom
+-fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.0/maven-common-artifact-filters-1.0.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.3/maven-common-artifact-filters-1.3.jar
+-fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.3/maven-common-artifact-filters-1.3.jar.sha1
+-fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.3/maven-common-artifact-filters-1.3.pom
+-fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.3/maven-common-artifact-filters-1.3.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.4/maven-common-artifact-filters-1.4.jar
+-fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.4/maven-common-artifact-filters-1.4.jar.sha1
+-fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.4/maven-common-artifact-filters-1.4.pom
+-fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.4/maven-common-artifact-filters-1.4.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-dependency-analyzer/1.4/maven-dependency-analyzer-1.4.jar
+-fetchArtifact org/apache/maven/shared/maven-dependency-analyzer/1.4/maven-dependency-analyzer-1.4.jar.sha1
+-fetchArtifact org/apache/maven/shared/maven-dependency-analyzer/1.4/maven-dependency-analyzer-1.4.pom
+-fetchArtifact org/apache/maven/shared/maven-dependency-analyzer/1.4/maven-dependency-analyzer-1.4.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-dependency-tree/2.1/maven-dependency-tree-2.1.jar
+-fetchArtifact org/apache/maven/shared/maven-dependency-tree/2.1/maven-dependency-tree-2.1.jar.sha1
+-fetchArtifact org/apache/maven/shared/maven-dependency-tree/2.1/maven-dependency-tree-2.1.pom
+-fetchArtifact org/apache/maven/shared/maven-dependency-tree/2.1/maven-dependency-tree-2.1.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-doxia-tools/1.0.2/maven-doxia-tools-1.0.2.jar
+-fetchArtifact org/apache/maven/shared/maven-doxia-tools/1.0.2/maven-doxia-tools-1.0.2.jar.sha1
+-fetchArtifact org/apache/maven/shared/maven-doxia-tools/1.0.2/maven-doxia-tools-1.0.2.pom
+-fetchArtifact org/apache/maven/shared/maven-doxia-tools/1.0.2/maven-doxia-tools-1.0.2.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-doxia-tools/1.4/maven-doxia-tools-1.4.jar
+-fetchArtifact org/apache/maven/shared/maven-doxia-tools/1.4/maven-doxia-tools-1.4.jar.sha1
+-fetchArtifact org/apache/maven/shared/maven-doxia-tools/1.4/maven-doxia-tools-1.4.pom
+-fetchArtifact org/apache/maven/shared/maven-doxia-tools/1.4/maven-doxia-tools-1.4.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-filtering/1.0/maven-filtering-1.0.jar
+-fetchArtifact org/apache/maven/shared/maven-filtering/1.0/maven-filtering-1.0.jar.sha1
+-fetchArtifact org/apache/maven/shared/maven-filtering/1.0/maven-filtering-1.0.pom
+-fetchArtifact org/apache/maven/shared/maven-filtering/1.0/maven-filtering-1.0.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-invoker/2.0.11/maven-invoker-2.0.11.jar
+-fetchArtifact org/apache/maven/shared/maven-invoker/2.0.11/maven-invoker-2.0.11.jar.sha1
+-fetchArtifact org/apache/maven/shared/maven-invoker/2.0.11/maven-invoker-2.0.11.pom
+-fetchArtifact org/apache/maven/shared/maven-invoker/2.0.11/maven-invoker-2.0.11.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-invoker/2.0.9/maven-invoker-2.0.9.jar
+-fetchArtifact org/apache/maven/shared/maven-invoker/2.0.9/maven-invoker-2.0.9.jar.sha1
+-fetchArtifact org/apache/maven/shared/maven-invoker/2.0.9/maven-invoker-2.0.9.pom
+-fetchArtifact org/apache/maven/shared/maven-invoker/2.0.9/maven-invoker-2.0.9.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-plugin-testing-harness/1.1/maven-plugin-testing-harness-1.1.jar
+-fetchArtifact org/apache/maven/shared/maven-plugin-testing-harness/1.1/maven-plugin-testing-harness-1.1.jar.sha1
+-fetchArtifact org/apache/maven/shared/maven-plugin-testing-harness/1.1/maven-plugin-testing-harness-1.1.pom
+-fetchArtifact org/apache/maven/shared/maven-plugin-testing-harness/1.1/maven-plugin-testing-harness-1.1.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-shared-components/10/maven-shared-components-10.pom
+-fetchArtifact org/apache/maven/shared/maven-shared-components/10/maven-shared-components-10.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-shared-components/11/maven-shared-components-11.pom
+-fetchArtifact org/apache/maven/shared/maven-shared-components/11/maven-shared-components-11.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-shared-components/12/maven-shared-components-12.pom
+-fetchArtifact org/apache/maven/shared/maven-shared-components/12/maven-shared-components-12.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-shared-components/15/maven-shared-components-15.pom
+-fetchArtifact org/apache/maven/shared/maven-shared-components/15/maven-shared-components-15.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-shared-components/16/maven-shared-components-16.pom
+-fetchArtifact org/apache/maven/shared/maven-shared-components/16/maven-shared-components-16.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-shared-components/17/maven-shared-components-17.pom
+-fetchArtifact org/apache/maven/shared/maven-shared-components/17/maven-shared-components-17.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-shared-components/19/maven-shared-components-19.pom
+-fetchArtifact org/apache/maven/shared/maven-shared-components/19/maven-shared-components-19.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-shared-components/7/maven-shared-components-7.pom
+-fetchArtifact org/apache/maven/shared/maven-shared-components/7/maven-shared-components-7.pom.sha1
++fetchArtifact org/apache/maven/reporting/maven-reporting-impl/2.0.5/maven-reporting-impl-2.0.5.jar
++fetchArtifact org/apache/maven/reporting/maven-reporting-impl/2.0.5/maven-reporting-impl-2.0.5.jar.sha1
++fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0-alpha-7/doxia-sink-api-1.0-alpha-7.pom
++fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0-alpha-7/doxia-sink-api-1.0-alpha-7.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0-alpha-7/doxia-sink-api-1.0-alpha-7.jar
++fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0-alpha-7/doxia-sink-api-1.0-alpha-7.jar.sha1
++fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0/doxia-sink-api-1.0.pom
++fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0/doxia-sink-api-1.0.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0/doxia-sink-api-1.0.jar
++fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0/doxia-sink-api-1.0.jar.sha1
++fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.3/doxia-sink-api-1.3.pom
++fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.3/doxia-sink-api-1.3.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.3/doxia-sink-api-1.3.jar
++fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.3/doxia-sink-api-1.3.jar.sha1
++fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0-alpha-10/doxia-sink-api-1.0-alpha-10.pom
++fetchArtifact org/apache/maven/doxia/doxia-sink-api/1.0-alpha-10/doxia-sink-api-1.0-alpha-10.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia/1.0-alpha-7/doxia-1.0-alpha-7.pom
++fetchArtifact org/apache/maven/doxia/doxia/1.0-alpha-7/doxia-1.0-alpha-7.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia/1.0/doxia-1.0.pom
++fetchArtifact org/apache/maven/doxia/doxia/1.0/doxia-1.0.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia/1.3/doxia-1.3.pom
++fetchArtifact org/apache/maven/doxia/doxia/1.3/doxia-1.3.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia/1.2/doxia-1.2.pom
++fetchArtifact org/apache/maven/doxia/doxia/1.2/doxia-1.2.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia/1.0-alpha-10/doxia-1.0-alpha-10.pom
++fetchArtifact org/apache/maven/doxia/doxia/1.0-alpha-10/doxia-1.0-alpha-10.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-logging-api/1.3/doxia-logging-api-1.3.pom
++fetchArtifact org/apache/maven/doxia/doxia-logging-api/1.3/doxia-logging-api-1.3.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-logging-api/1.3/doxia-logging-api-1.3.jar
++fetchArtifact org/apache/maven/doxia/doxia-logging-api/1.3/doxia-logging-api-1.3.jar.sha1
++fetchArtifact org/apache/maven/doxia/doxia-logging-api/1.2/doxia-logging-api-1.2.pom
++fetchArtifact org/apache/maven/doxia/doxia-logging-api/1.2/doxia-logging-api-1.2.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-core/1.3/doxia-core-1.3.pom
++fetchArtifact org/apache/maven/doxia/doxia-core/1.3/doxia-core-1.3.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-core/1.3/doxia-core-1.3.jar
++fetchArtifact org/apache/maven/doxia/doxia-core/1.3/doxia-core-1.3.jar.sha1
++fetchArtifact org/apache/maven/doxia/doxia-core/1.0/doxia-core-1.0.pom
++fetchArtifact org/apache/maven/doxia/doxia-core/1.0/doxia-core-1.0.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-core/1.0/doxia-core-1.0.jar
++fetchArtifact org/apache/maven/doxia/doxia-core/1.0/doxia-core-1.0.jar.sha1
++fetchArtifact org/apache/maven/doxia/doxia-module-xhtml/1.3/doxia-module-xhtml-1.3.pom
++fetchArtifact org/apache/maven/doxia/doxia-module-xhtml/1.3/doxia-module-xhtml-1.3.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-module-xhtml/1.3/doxia-module-xhtml-1.3.jar
++fetchArtifact org/apache/maven/doxia/doxia-module-xhtml/1.3/doxia-module-xhtml-1.3.jar.sha1
++fetchArtifact org/apache/maven/doxia/doxia-module-xhtml/1.0/doxia-module-xhtml-1.0.pom
++fetchArtifact org/apache/maven/doxia/doxia-module-xhtml/1.0/doxia-module-xhtml-1.0.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-module-xhtml/1.0/doxia-module-xhtml-1.0.jar
++fetchArtifact org/apache/maven/doxia/doxia-module-xhtml/1.0/doxia-module-xhtml-1.0.jar.sha1
++fetchArtifact org/apache/maven/doxia/doxia-modules/1.3/doxia-modules-1.3.pom
++fetchArtifact org/apache/maven/doxia/doxia-modules/1.3/doxia-modules-1.3.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-modules/1.0/doxia-modules-1.0.pom
++fetchArtifact org/apache/maven/doxia/doxia-modules/1.0/doxia-modules-1.0.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-module-apt/1.3/doxia-module-apt-1.3.pom
++fetchArtifact org/apache/maven/doxia/doxia-module-apt/1.3/doxia-module-apt-1.3.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-module-apt/1.3/doxia-module-apt-1.3.jar
++fetchArtifact org/apache/maven/doxia/doxia-module-apt/1.3/doxia-module-apt-1.3.jar.sha1
++fetchArtifact org/apache/maven/doxia/doxia-module-apt/1.0/doxia-module-apt-1.0.pom
++fetchArtifact org/apache/maven/doxia/doxia-module-apt/1.0/doxia-module-apt-1.0.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-module-apt/1.0/doxia-module-apt-1.0.jar
++fetchArtifact org/apache/maven/doxia/doxia-module-apt/1.0/doxia-module-apt-1.0.jar.sha1
++fetchArtifact org/apache/maven/doxia/doxia-module-xdoc/1.3/doxia-module-xdoc-1.3.pom
++fetchArtifact org/apache/maven/doxia/doxia-module-xdoc/1.3/doxia-module-xdoc-1.3.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-module-xdoc/1.3/doxia-module-xdoc-1.3.jar
++fetchArtifact org/apache/maven/doxia/doxia-module-xdoc/1.3/doxia-module-xdoc-1.3.jar.sha1
++fetchArtifact org/apache/maven/doxia/doxia-module-xdoc/1.0/doxia-module-xdoc-1.0.pom
++fetchArtifact org/apache/maven/doxia/doxia-module-xdoc/1.0/doxia-module-xdoc-1.0.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-module-xdoc/1.0/doxia-module-xdoc-1.0.jar
++fetchArtifact org/apache/maven/doxia/doxia-module-xdoc/1.0/doxia-module-xdoc-1.0.jar.sha1
++fetchArtifact org/apache/maven/doxia/doxia-module-fml/1.3/doxia-module-fml-1.3.pom
++fetchArtifact org/apache/maven/doxia/doxia-module-fml/1.3/doxia-module-fml-1.3.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-module-fml/1.3/doxia-module-fml-1.3.jar
++fetchArtifact org/apache/maven/doxia/doxia-module-fml/1.3/doxia-module-fml-1.3.jar.sha1
++fetchArtifact org/apache/maven/doxia/doxia-module-fml/1.0/doxia-module-fml-1.0.pom
++fetchArtifact org/apache/maven/doxia/doxia-module-fml/1.0/doxia-module-fml-1.0.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-module-fml/1.0/doxia-module-fml-1.0.jar
++fetchArtifact org/apache/maven/doxia/doxia-module-fml/1.0/doxia-module-fml-1.0.jar.sha1
++fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.3/doxia-decoration-model-1.3.pom
++fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.3/doxia-decoration-model-1.3.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.3/doxia-decoration-model-1.3.jar
++fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.3/doxia-decoration-model-1.3.jar.sha1
++fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.2/doxia-decoration-model-1.2.pom
++fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.2/doxia-decoration-model-1.2.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.0/doxia-decoration-model-1.0.pom
++fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.0/doxia-decoration-model-1.0.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.0/doxia-decoration-model-1.0.jar
++fetchArtifact org/apache/maven/doxia/doxia-decoration-model/1.0/doxia-decoration-model-1.0.jar.sha1
++fetchArtifact org/apache/maven/doxia/doxia-sitetools/1.3/doxia-sitetools-1.3.pom
++fetchArtifact org/apache/maven/doxia/doxia-sitetools/1.3/doxia-sitetools-1.3.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-sitetools/1.2/doxia-sitetools-1.2.pom
++fetchArtifact org/apache/maven/doxia/doxia-sitetools/1.2/doxia-sitetools-1.2.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-sitetools/1.0/doxia-sitetools-1.0.pom
++fetchArtifact org/apache/maven/doxia/doxia-sitetools/1.0/doxia-sitetools-1.0.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-site-renderer/1.3/doxia-site-renderer-1.3.pom
++fetchArtifact org/apache/maven/doxia/doxia-site-renderer/1.3/doxia-site-renderer-1.3.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-site-renderer/1.3/doxia-site-renderer-1.3.jar
++fetchArtifact org/apache/maven/doxia/doxia-site-renderer/1.3/doxia-site-renderer-1.3.jar.sha1
++fetchArtifact org/apache/maven/doxia/doxia-site-renderer/1.0/doxia-site-renderer-1.0.pom
++fetchArtifact org/apache/maven/doxia/doxia-site-renderer/1.0/doxia-site-renderer-1.0.pom.sha1
++fetchArtifact org/apache/maven/doxia/doxia-site-renderer/1.0/doxia-site-renderer-1.0.jar
++fetchArtifact org/apache/maven/doxia/doxia-site-renderer/1.0/doxia-site-renderer-1.0.jar.sha1
++fetchArtifact org/apache/maven/maven-error-diagnostics/2.0.6/maven-error-diagnostics-2.0.6.pom
++fetchArtifact org/apache/maven/maven-error-diagnostics/2.0.6/maven-error-diagnostics-2.0.6.pom.sha1
++fetchArtifact org/apache/maven/maven-error-diagnostics/2.0.6/maven-error-diagnostics-2.0.6.jar
++fetchArtifact org/apache/maven/maven-error-diagnostics/2.0.6/maven-error-diagnostics-2.0.6.jar.sha1
++fetchArtifact org/apache/maven/maven-error-diagnostics/2.0/maven-error-diagnostics-2.0.pom
++fetchArtifact org/apache/maven/maven-error-diagnostics/2.0/maven-error-diagnostics-2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-error-diagnostics/2.0.9/maven-error-diagnostics-2.0.9.pom
++fetchArtifact org/apache/maven/maven-error-diagnostics/2.0.9/maven-error-diagnostics-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/maven-error-diagnostics/2.0.9/maven-error-diagnostics-2.0.9.jar
++fetchArtifact org/apache/maven/maven-error-diagnostics/2.0.9/maven-error-diagnostics-2.0.9.jar.sha1
++fetchArtifact org/apache/maven/maven-plugin-descriptor/2.0.6/maven-plugin-descriptor-2.0.6.pom
++fetchArtifact org/apache/maven/maven-plugin-descriptor/2.0.6/maven-plugin-descriptor-2.0.6.pom.sha1
++fetchArtifact org/apache/maven/maven-plugin-descriptor/2.0.6/maven-plugin-descriptor-2.0.6.jar
++fetchArtifact org/apache/maven/maven-plugin-descriptor/2.0.6/maven-plugin-descriptor-2.0.6.jar.sha1
++fetchArtifact org/apache/maven/maven-plugin-descriptor/2.0/maven-plugin-descriptor-2.0.pom
++fetchArtifact org/apache/maven/maven-plugin-descriptor/2.0/maven-plugin-descriptor-2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-plugin-descriptor/2.0.9/maven-plugin-descriptor-2.0.9.pom
++fetchArtifact org/apache/maven/maven-plugin-descriptor/2.0.9/maven-plugin-descriptor-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/maven-plugin-descriptor/2.0.9/maven-plugin-descriptor-2.0.9.jar
++fetchArtifact org/apache/maven/maven-plugin-descriptor/2.0.9/maven-plugin-descriptor-2.0.9.jar.sha1
++fetchArtifact org/apache/maven/maven-monitor/2.0.6/maven-monitor-2.0.6.pom
++fetchArtifact org/apache/maven/maven-monitor/2.0.6/maven-monitor-2.0.6.pom.sha1
++fetchArtifact org/apache/maven/maven-monitor/2.0.6/maven-monitor-2.0.6.jar
++fetchArtifact org/apache/maven/maven-monitor/2.0.6/maven-monitor-2.0.6.jar.sha1
++fetchArtifact org/apache/maven/maven-monitor/2.0/maven-monitor-2.0.pom
++fetchArtifact org/apache/maven/maven-monitor/2.0/maven-monitor-2.0.pom.sha1
++fetchArtifact org/apache/maven/maven-monitor/2.0.9/maven-monitor-2.0.9.pom
++fetchArtifact org/apache/maven/maven-monitor/2.0.9/maven-monitor-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/maven-monitor/2.0.9/maven-monitor-2.0.9.jar
++fetchArtifact org/apache/maven/maven-monitor/2.0.9/maven-monitor-2.0.9.jar.sha1
++fetchArtifact org/apache/maven/shared/maven-artifact-resolver/1.0/maven-artifact-resolver-1.0.pom
++fetchArtifact org/apache/maven/shared/maven-artifact-resolver/1.0/maven-artifact-resolver-1.0.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-artifact-resolver/1.0/maven-artifact-resolver-1.0.jar
++fetchArtifact org/apache/maven/shared/maven-artifact-resolver/1.0/maven-artifact-resolver-1.0.jar.sha1
++fetchArtifact org/apache/maven/shared/maven-shared-components/12/maven-shared-components-12.pom
++fetchArtifact org/apache/maven/shared/maven-shared-components/12/maven-shared-components-12.pom.sha1
+ fetchArtifact org/apache/maven/shared/maven-shared-components/8/maven-shared-components-8.pom
+ fetchArtifact org/apache/maven/shared/maven-shared-components/8/maven-shared-components-8.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-shared-components/7/maven-shared-components-7.pom
++fetchArtifact org/apache/maven/shared/maven-shared-components/7/maven-shared-components-7.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-shared-components/16/maven-shared-components-16.pom
++fetchArtifact org/apache/maven/shared/maven-shared-components/16/maven-shared-components-16.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-shared-components/17/maven-shared-components-17.pom
++fetchArtifact org/apache/maven/shared/maven-shared-components/17/maven-shared-components-17.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-shared-components/15/maven-shared-components-15.pom
++fetchArtifact org/apache/maven/shared/maven-shared-components/15/maven-shared-components-15.pom.sha1
+ fetchArtifact org/apache/maven/shared/maven-shared-components/9/maven-shared-components-9.pom
+ fetchArtifact org/apache/maven/shared/maven-shared-components/9/maven-shared-components-9.pom.sha1
+-fetchArtifact org/apache/maven/shared/maven-shared-io/1.1/maven-shared-io-1.1.jar
+-fetchArtifact org/apache/maven/shared/maven-shared-io/1.1/maven-shared-io-1.1.jar.sha1
++fetchArtifact org/apache/maven/shared/maven-shared-components/19/maven-shared-components-19.pom
++fetchArtifact org/apache/maven/shared/maven-shared-components/19/maven-shared-components-19.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-shared-components/11/maven-shared-components-11.pom
++fetchArtifact org/apache/maven/shared/maven-shared-components/11/maven-shared-components-11.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-shared-components/10/maven-shared-components-10.pom
++fetchArtifact org/apache/maven/shared/maven-shared-components/10/maven-shared-components-10.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.0/maven-common-artifact-filters-1.0.pom
++fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.0/maven-common-artifact-filters-1.0.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.0/maven-common-artifact-filters-1.0.jar
++fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.0/maven-common-artifact-filters-1.0.jar.sha1
++fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.3/maven-common-artifact-filters-1.3.pom
++fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.3/maven-common-artifact-filters-1.3.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.3/maven-common-artifact-filters-1.3.jar
++fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.3/maven-common-artifact-filters-1.3.jar.sha1
++fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.4/maven-common-artifact-filters-1.4.pom
++fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.4/maven-common-artifact-filters-1.4.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.4/maven-common-artifact-filters-1.4.jar
++fetchArtifact org/apache/maven/shared/maven-common-artifact-filters/1.4/maven-common-artifact-filters-1.4.jar.sha1
++fetchArtifact org/apache/maven/shared/maven-plugin-testing-harness/1.1/maven-plugin-testing-harness-1.1.pom
++fetchArtifact org/apache/maven/shared/maven-plugin-testing-harness/1.1/maven-plugin-testing-harness-1.1.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-plugin-testing-harness/1.1/maven-plugin-testing-harness-1.1.jar
++fetchArtifact org/apache/maven/shared/maven-plugin-testing-harness/1.1/maven-plugin-testing-harness-1.1.jar.sha1
++fetchArtifact org/apache/maven/shared/maven-filtering/1.0/maven-filtering-1.0.pom
++fetchArtifact org/apache/maven/shared/maven-filtering/1.0/maven-filtering-1.0.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-filtering/1.0/maven-filtering-1.0.jar
++fetchArtifact org/apache/maven/shared/maven-filtering/1.0/maven-filtering-1.0.jar.sha1
++fetchArtifact org/apache/maven/shared/maven-doxia-tools/1.4/maven-doxia-tools-1.4.pom
++fetchArtifact org/apache/maven/shared/maven-doxia-tools/1.4/maven-doxia-tools-1.4.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-doxia-tools/1.4/maven-doxia-tools-1.4.jar
++fetchArtifact org/apache/maven/shared/maven-doxia-tools/1.4/maven-doxia-tools-1.4.jar.sha1
++fetchArtifact org/apache/maven/shared/maven-doxia-tools/1.0.2/maven-doxia-tools-1.0.2.pom
++fetchArtifact org/apache/maven/shared/maven-doxia-tools/1.0.2/maven-doxia-tools-1.0.2.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-doxia-tools/1.0.2/maven-doxia-tools-1.0.2.jar
++fetchArtifact org/apache/maven/shared/maven-doxia-tools/1.0.2/maven-doxia-tools-1.0.2.jar.sha1
++fetchArtifact org/apache/maven/shared/maven-invoker/2.0.9/maven-invoker-2.0.9.pom
++fetchArtifact org/apache/maven/shared/maven-invoker/2.0.9/maven-invoker-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-invoker/2.0.9/maven-invoker-2.0.9.jar
++fetchArtifact org/apache/maven/shared/maven-invoker/2.0.9/maven-invoker-2.0.9.jar.sha1
++fetchArtifact org/apache/maven/shared/maven-invoker/2.0.11/maven-invoker-2.0.11.pom
++fetchArtifact org/apache/maven/shared/maven-invoker/2.0.11/maven-invoker-2.0.11.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-invoker/2.0.11/maven-invoker-2.0.11.jar
++fetchArtifact org/apache/maven/shared/maven-invoker/2.0.11/maven-invoker-2.0.11.jar.sha1
++fetchArtifact org/apache/maven/shared/maven-dependency-tree/2.1/maven-dependency-tree-2.1.pom
++fetchArtifact org/apache/maven/shared/maven-dependency-tree/2.1/maven-dependency-tree-2.1.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-dependency-tree/2.1/maven-dependency-tree-2.1.jar
++fetchArtifact org/apache/maven/shared/maven-dependency-tree/2.1/maven-dependency-tree-2.1.jar.sha1
++fetchArtifact org/apache/maven/shared/file-management/1.2.1/file-management-1.2.1.pom
++fetchArtifact org/apache/maven/shared/file-management/1.2.1/file-management-1.2.1.pom.sha1
++fetchArtifact org/apache/maven/shared/file-management/1.2.1/file-management-1.2.1.jar
++fetchArtifact org/apache/maven/shared/file-management/1.2.1/file-management-1.2.1.jar.sha1
+ fetchArtifact org/apache/maven/shared/maven-shared-io/1.1/maven-shared-io-1.1.pom
+ fetchArtifact org/apache/maven/shared/maven-shared-io/1.1/maven-shared-io-1.1.pom.sha1
+-fetchArtifact org/apache/maven/surefire/maven-surefire-common/2.12/maven-surefire-common-2.12.jar
+-fetchArtifact org/apache/maven/surefire/maven-surefire-common/2.12/maven-surefire-common-2.12.jar.sha1
+-fetchArtifact org/apache/maven/surefire/maven-surefire-common/2.12/maven-surefire-common-2.12.pom
+-fetchArtifact org/apache/maven/surefire/maven-surefire-common/2.12/maven-surefire-common-2.12.pom.sha1
+-fetchArtifact org/apache/maven/surefire/surefire/2.12/surefire-2.12.pom
+-fetchArtifact org/apache/maven/surefire/surefire/2.12/surefire-2.12.pom.sha1
+-fetchArtifact org/apache/maven/surefire/surefire-api/2.12/surefire-api-2.12.jar
+-fetchArtifact org/apache/maven/surefire/surefire-api/2.12/surefire-api-2.12.jar.sha1
+-fetchArtifact org/apache/maven/surefire/surefire-api/2.12/surefire-api-2.12.pom
+-fetchArtifact org/apache/maven/surefire/surefire-api/2.12/surefire-api-2.12.pom.sha1
+-fetchArtifact org/apache/maven/surefire/surefire-booter/2.12/surefire-booter-2.12.jar
+-fetchArtifact org/apache/maven/surefire/surefire-booter/2.12/surefire-booter-2.12.jar.sha1
+-fetchArtifact org/apache/maven/surefire/surefire-booter/2.12/surefire-booter-2.12.pom
+-fetchArtifact org/apache/maven/surefire/surefire-booter/2.12/surefire-booter-2.12.pom.sha1
+-fetchArtifact org/apache/maven/wagon/wagon/1.0-alpha-6/wagon-1.0-alpha-6.pom
+-fetchArtifact org/apache/maven/wagon/wagon/1.0-alpha-6/wagon-1.0-alpha-6.pom.sha1
+-fetchArtifact org/apache/maven/wagon/wagon/1.0-beta-6/wagon-1.0-beta-6.pom
+-fetchArtifact org/apache/maven/wagon/wagon/1.0-beta-6/wagon-1.0-beta-6.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-shared-io/1.1/maven-shared-io-1.1.jar
++fetchArtifact org/apache/maven/shared/maven-shared-io/1.1/maven-shared-io-1.1.jar.sha1
++fetchArtifact org/apache/maven/shared/maven-dependency-analyzer/1.4/maven-dependency-analyzer-1.4.pom
++fetchArtifact org/apache/maven/shared/maven-dependency-analyzer/1.4/maven-dependency-analyzer-1.4.pom.sha1
++fetchArtifact org/apache/maven/shared/maven-dependency-analyzer/1.4/maven-dependency-analyzer-1.4.jar
++fetchArtifact org/apache/maven/shared/maven-dependency-analyzer/1.4/maven-dependency-analyzer-1.4.jar.sha1
++fetchArtifact org/apache/maven/maven-toolchain/1.0/maven-toolchain-1.0.pom
++fetchArtifact org/apache/maven/maven-toolchain/1.0/maven-toolchain-1.0.pom.sha1
++fetchArtifact org/apache/maven/maven-toolchain/1.0/maven-toolchain-1.0.jar
++fetchArtifact org/apache/maven/maven-toolchain/1.0/maven-toolchain-1.0.jar.sha1
++fetchArtifact org/apache/maven/maven-toolchain/2.0.9/maven-toolchain-2.0.9.pom
++fetchArtifact org/apache/maven/maven-toolchain/2.0.9/maven-toolchain-2.0.9.pom.sha1
++fetchArtifact org/apache/maven/maven-toolchain/2.0.9/maven-toolchain-2.0.9.jar
++fetchArtifact org/apache/maven/maven-toolchain/2.0.9/maven-toolchain-2.0.9.jar.sha1
++fetchArtifact org/apache/maven/maven-archiver/2.5/maven-archiver-2.5.pom
++fetchArtifact org/apache/maven/maven-archiver/2.5/maven-archiver-2.5.pom.sha1
++fetchArtifact org/apache/maven/maven-archiver/2.5/maven-archiver-2.5.jar
++fetchArtifact org/apache/maven/maven-archiver/2.5/maven-archiver-2.5.jar.sha1
++fetchArtifact org/apache/maven/maven-archiver/2.4.2/maven-archiver-2.4.2.pom
++fetchArtifact org/apache/maven/maven-archiver/2.4.2/maven-archiver-2.4.2.pom.sha1
++fetchArtifact org/apache/maven/maven-archiver/2.4.2/maven-archiver-2.4.2.jar
++fetchArtifact org/apache/maven/maven-archiver/2.4.2/maven-archiver-2.4.2.jar.sha1
++fetchArtifact org/apache/maven/maven-archiver/2.3/maven-archiver-2.3.pom
++fetchArtifact org/apache/maven/maven-archiver/2.3/maven-archiver-2.3.pom.sha1
++fetchArtifact org/apache/maven/maven-archiver/2.3/maven-archiver-2.3.jar
++fetchArtifact org/apache/maven/maven-archiver/2.3/maven-archiver-2.3.jar.sha1
++fetchArtifact org/apache/maven/maven-archiver/2.4.1/maven-archiver-2.4.1.pom
++fetchArtifact org/apache/maven/maven-archiver/2.4.1/maven-archiver-2.4.1.pom.sha1
++fetchArtifact org/apache/maven/maven-archiver/2.4.1/maven-archiver-2.4.1.jar
++fetchArtifact org/apache/maven/maven-archiver/2.4.1/maven-archiver-2.4.1.jar.sha1
++fetchArtifact org/apache/maven/wagon/wagon-ssh/1.0/wagon-ssh-1.0.pom
++fetchArtifact org/apache/maven/wagon/wagon-ssh/1.0/wagon-ssh-1.0.pom.sha1
++fetchArtifact org/apache/maven/wagon/wagon-ssh/1.0/wagon-ssh-1.0.jar
++fetchArtifact org/apache/maven/wagon/wagon-ssh/1.0/wagon-ssh-1.0.jar.sha1
++fetchArtifact org/apache/maven/wagon/wagon-providers/1.0/wagon-providers-1.0.pom
++fetchArtifact org/apache/maven/wagon/wagon-providers/1.0/wagon-providers-1.0.pom.sha1
+ fetchArtifact org/apache/maven/wagon/wagon/1.0/wagon-1.0.pom
+ fetchArtifact org/apache/maven/wagon/wagon/1.0/wagon-1.0.pom.sha1
+-fetchArtifact org/apache/maven/wagon/wagon-provider-api/1.0-alpha-6/wagon-provider-api-1.0-alpha-6.pom
+-fetchArtifact org/apache/maven/wagon/wagon-provider-api/1.0-alpha-6/wagon-provider-api-1.0-alpha-6.pom.sha1
+-fetchArtifact org/apache/maven/wagon/wagon-provider-api/1.0-beta-6/wagon-provider-api-1.0-beta-6.pom
+-fetchArtifact org/apache/maven/wagon/wagon-provider-api/1.0-beta-6/wagon-provider-api-1.0-beta-6.pom.sha1
++fetchArtifact org/apache/maven/wagon/wagon/1.0-beta-6/wagon-1.0-beta-6.pom
++fetchArtifact org/apache/maven/wagon/wagon/1.0-beta-6/wagon-1.0-beta-6.pom.sha1
++fetchArtifact org/apache/maven/wagon/wagon/1.0-alpha-6/wagon-1.0-alpha-6.pom
++fetchArtifact org/apache/maven/wagon/wagon/1.0-alpha-6/wagon-1.0-alpha-6.pom.sha1
++fetchArtifact org/apache/maven/wagon/wagon-ssh-common/1.0/wagon-ssh-common-1.0.pom
++fetchArtifact org/apache/maven/wagon/wagon-ssh-common/1.0/wagon-ssh-common-1.0.pom.sha1
++fetchArtifact org/apache/maven/wagon/wagon-ssh-common/1.0/wagon-ssh-common-1.0.jar
++fetchArtifact org/apache/maven/wagon/wagon-ssh-common/1.0/wagon-ssh-common-1.0.jar.sha1
+ fetchArtifact org/apache/maven/wagon/wagon-provider-api/1.0/wagon-provider-api-1.0.pom
+ fetchArtifact org/apache/maven/wagon/wagon-provider-api/1.0/wagon-provider-api-1.0.pom.sha1
+-fetchArtifact org/apache/maven/wagon/wagon-providers/1.0/wagon-providers-1.0.pom
+-fetchArtifact org/apache/maven/wagon/wagon-providers/1.0/wagon-providers-1.0.pom.sha1
+-fetchArtifact org/apache/maven/wagon/wagon-ssh/1.0/wagon-ssh-1.0.jar
+-fetchArtifact org/apache/maven/wagon/wagon-ssh/1.0/wagon-ssh-1.0.jar.sha1
+-fetchArtifact org/apache/maven/wagon/wagon-ssh/1.0/wagon-ssh-1.0.pom
+-fetchArtifact org/apache/maven/wagon/wagon-ssh/1.0/wagon-ssh-1.0.pom.sha1
+-fetchArtifact org/apache/maven/wagon/wagon-ssh-common/1.0/wagon-ssh-common-1.0.jar
+-fetchArtifact org/apache/maven/wagon/wagon-ssh-common/1.0/wagon-ssh-common-1.0.jar.sha1
+-fetchArtifact org/apache/maven/wagon/wagon-ssh-common/1.0/wagon-ssh-common-1.0.pom
+-fetchArtifact org/apache/maven/wagon/wagon-ssh-common/1.0/wagon-ssh-common-1.0.pom.sha1
+-fetchArtifact org/apache/struts/struts-core/1.3.8/struts-core-1.3.8.jar
+-fetchArtifact org/apache/struts/struts-core/1.3.8/struts-core-1.3.8.jar.sha1
+-fetchArtifact org/apache/struts/struts-core/1.3.8/struts-core-1.3.8.pom
+-fetchArtifact org/apache/struts/struts-core/1.3.8/struts-core-1.3.8.pom.sha1
+-fetchArtifact org/apache/struts/struts-master/4/struts-master-4.pom
+-fetchArtifact org/apache/struts/struts-master/4/struts-master-4.pom.sha1
+-fetchArtifact org/apache/struts/struts-parent/1.3.8/struts-parent-1.3.8.pom
+-fetchArtifact org/apache/struts/struts-parent/1.3.8/struts-parent-1.3.8.pom.sha1
+-fetchArtifact org/apache/struts/struts-taglib/1.3.8/struts-taglib-1.3.8.jar
+-fetchArtifact org/apache/struts/struts-taglib/1.3.8/struts-taglib-1.3.8.jar.sha1
+-fetchArtifact org/apache/struts/struts-taglib/1.3.8/struts-taglib-1.3.8.pom
+-fetchArtifact org/apache/struts/struts-taglib/1.3.8/struts-taglib-1.3.8.pom.sha1
+-fetchArtifact org/apache/struts/struts-tiles/1.3.8/struts-tiles-1.3.8.jar
+-fetchArtifact org/apache/struts/struts-tiles/1.3.8/struts-tiles-1.3.8.jar.sha1
+-fetchArtifact org/apache/struts/struts-tiles/1.3.8/struts-tiles-1.3.8.pom
+-fetchArtifact org/apache/struts/struts-tiles/1.3.8/struts-tiles-1.3.8.pom.sha1
+-fetchArtifact org/apache/velocity/velocity/1.5/velocity-1.5.jar
+-fetchArtifact org/apache/velocity/velocity/1.5/velocity-1.5.jar.sha1
++fetchArtifact org/apache/maven/wagon/wagon-provider-api/1.0/wagon-provider-api-1.0.jar
++fetchArtifact org/apache/maven/wagon/wagon-provider-api/1.0/wagon-provider-api-1.0.jar.sha1
++fetchArtifact org/apache/maven/wagon/wagon-provider-api/1.0-beta-6/wagon-provider-api-1.0-beta-6.pom
++fetchArtifact org/apache/maven/wagon/wagon-provider-api/1.0-beta-6/wagon-provider-api-1.0-beta-6.pom.sha1
++fetchArtifact org/apache/maven/wagon/wagon-provider-api/1.0-beta-6/wagon-provider-api-1.0-beta-6.jar
++fetchArtifact org/apache/maven/wagon/wagon-provider-api/1.0-beta-6/wagon-provider-api-1.0-beta-6.jar.sha1
++fetchArtifact org/apache/maven/wagon/wagon-provider-api/1.0-alpha-6/wagon-provider-api-1.0-alpha-6.pom
++fetchArtifact org/apache/maven/wagon/wagon-provider-api/1.0-alpha-6/wagon-provider-api-1.0-alpha-6.pom.sha1
++fetchArtifact org/apache/maven/wagon/wagon-provider-api/1.0-alpha-6/wagon-provider-api-1.0-alpha-6.jar
++fetchArtifact org/apache/maven/wagon/wagon-provider-api/1.0-alpha-6/wagon-provider-api-1.0-alpha-6.jar.sha1
++fetchArtifact org/apache/maven/maven-settings-builder/3.0/maven-settings-builder-3.0.pom
++fetchArtifact org/apache/maven/maven-settings-builder/3.0/maven-settings-builder-3.0.pom.sha1
++fetchArtifact org/apache/maven/maven-settings-builder/3.0/maven-settings-builder-3.0.jar
++fetchArtifact org/apache/maven/maven-settings-builder/3.0/maven-settings-builder-3.0.jar.sha1
++fetchArtifact org/apache/maven/maven-model-builder/3.0/maven-model-builder-3.0.pom
++fetchArtifact org/apache/maven/maven-model-builder/3.0/maven-model-builder-3.0.pom.sha1
++fetchArtifact org/apache/maven/maven-model-builder/3.0/maven-model-builder-3.0.jar
++fetchArtifact org/apache/maven/maven-model-builder/3.0/maven-model-builder-3.0.jar.sha1
++fetchArtifact org/apache/maven/maven-aether-provider/3.0/maven-aether-provider-3.0.pom
++fetchArtifact org/apache/maven/maven-aether-provider/3.0/maven-aether-provider-3.0.pom.sha1
++fetchArtifact org/apache/maven/maven-aether-provider/3.0/maven-aether-provider-3.0.jar
++fetchArtifact org/apache/maven/maven-aether-provider/3.0/maven-aether-provider-3.0.jar.sha1
++fetchArtifact org/apache/maven/maven-compat/3.0/maven-compat-3.0.pom
++fetchArtifact org/apache/maven/maven-compat/3.0/maven-compat-3.0.pom.sha1
++fetchArtifact org/apache/maven/maven-compat/3.0/maven-compat-3.0.jar
++fetchArtifact org/apache/maven/maven-compat/3.0/maven-compat-3.0.jar.sha1
++fetchArtifact org/apache/velocity/velocity/1.7/velocity-1.7.pom
++fetchArtifact org/apache/velocity/velocity/1.7/velocity-1.7.pom.sha1
++fetchArtifact org/apache/velocity/velocity/1.7/velocity-1.7.jar
++fetchArtifact org/apache/velocity/velocity/1.7/velocity-1.7.jar.sha1
+ fetchArtifact org/apache/velocity/velocity/1.5/velocity-1.5.pom
+ fetchArtifact org/apache/velocity/velocity/1.5/velocity-1.5.pom.sha1
++fetchArtifact org/apache/velocity/velocity/1.5/velocity-1.5.jar
++fetchArtifact org/apache/velocity/velocity/1.5/velocity-1.5.jar.sha1
+ fetchArtifact org/apache/velocity/velocity/1.6.2/velocity-1.6.2.pom
+ fetchArtifact org/apache/velocity/velocity/1.6.2/velocity-1.6.2.pom.sha1
+-fetchArtifact org/apache/velocity/velocity/1.7/velocity-1.7.jar
+-fetchArtifact org/apache/velocity/velocity/1.7/velocity-1.7.jar.sha1
+-fetchArtifact org/apache/velocity/velocity/1.7/velocity-1.7.pom
+-fetchArtifact org/apache/velocity/velocity/1.7/velocity-1.7.pom.sha1
+-fetchArtifact org/apache/velocity/velocity-tools/2.0/velocity-tools-2.0.jar
+-fetchArtifact org/apache/velocity/velocity-tools/2.0/velocity-tools-2.0.jar.sha1
+ fetchArtifact org/apache/velocity/velocity-tools/2.0/velocity-tools-2.0.pom
+ fetchArtifact org/apache/velocity/velocity-tools/2.0/velocity-tools-2.0.pom.sha1
+-fetchArtifact org/apache/xbean/xbean/3.4/xbean-3.4.pom
+-fetchArtifact org/apache/xbean/xbean/3.4/xbean-3.4.pom.sha1
+-fetchArtifact org/apache/xbean/xbean-reflect/3.4/xbean-reflect-3.4.pom
+-fetchArtifact org/apache/xbean/xbean-reflect/3.4/xbean-reflect-3.4.pom.sha1
+-fetchArtifact org/beanshell/beanshell/2.0b4/beanshell-2.0b4.pom
+-fetchArtifact org/beanshell/beanshell/2.0b4/beanshell-2.0b4.pom.sha1
+-fetchArtifact org/beanshell/bsh/2.0b4/bsh-2.0b4.jar
+-fetchArtifact org/beanshell/bsh/2.0b4/bsh-2.0b4.jar.sha1
+-fetchArtifact org/beanshell/bsh/2.0b4/bsh-2.0b4.pom
+-fetchArtifact org/beanshell/bsh/2.0b4/bsh-2.0b4.pom.sha1
+-fetchArtifact org/codehaus/codehaus-parent/4/codehaus-parent-4.pom
+-fetchArtifact org/codehaus/codehaus-parent/4/codehaus-parent-4.pom.sha1
+-fetchArtifact org/codehaus/mojo/build-helper-maven-plugin/1.8/build-helper-maven-plugin-1.8.jar
+-fetchArtifact org/codehaus/mojo/build-helper-maven-plugin/1.8/build-helper-maven-plugin-1.8.jar.sha1
+-fetchArtifact org/codehaus/mojo/build-helper-maven-plugin/1.8/build-helper-maven-plugin-1.8.pom
+-fetchArtifact org/codehaus/mojo/build-helper-maven-plugin/1.8/build-helper-maven-plugin-1.8.pom.sha1
+-fetchArtifact org/codehaus/mojo/mojo-parent/30/mojo-parent-30.pom
+-fetchArtifact org/codehaus/mojo/mojo-parent/30/mojo-parent-30.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus/1.0.10/plexus-1.0.10.pom
+-fetchArtifact org/codehaus/plexus/plexus/1.0.10/plexus-1.0.10.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus/1.0.11/plexus-1.0.11.pom
+-fetchArtifact org/codehaus/plexus/plexus/1.0.11/plexus-1.0.11.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus/1.0.12/plexus-1.0.12.pom
+-fetchArtifact org/codehaus/plexus/plexus/1.0.12/plexus-1.0.12.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus/1.0.4/plexus-1.0.4.pom
+-fetchArtifact org/codehaus/plexus/plexus/1.0.4/plexus-1.0.4.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus/1.0.5/plexus-1.0.5.pom
+-fetchArtifact org/codehaus/plexus/plexus/1.0.5/plexus-1.0.5.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus/1.0.8/plexus-1.0.8.pom
+-fetchArtifact org/codehaus/plexus/plexus/1.0.8/plexus-1.0.8.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus/1.0.9/plexus-1.0.9.pom
+-fetchArtifact org/codehaus/plexus/plexus/1.0.9/plexus-1.0.9.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus/2.0.2/plexus-2.0.2.pom
+-fetchArtifact org/codehaus/plexus/plexus/2.0.2/plexus-2.0.2.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus/2.0.3/plexus-2.0.3.pom
+-fetchArtifact org/codehaus/plexus/plexus/2.0.3/plexus-2.0.3.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus/2.0.5/plexus-2.0.5.pom
+-fetchArtifact org/codehaus/plexus/plexus/2.0.5/plexus-2.0.5.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus/2.0.6/plexus-2.0.6.pom
+-fetchArtifact org/codehaus/plexus/plexus/2.0.6/plexus-2.0.6.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus/2.0.7/plexus-2.0.7.pom
+-fetchArtifact org/codehaus/plexus/plexus/2.0.7/plexus-2.0.7.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus/3.0.1/plexus-3.0.1.pom
+-fetchArtifact org/codehaus/plexus/plexus/3.0.1/plexus-3.0.1.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus/3.1/plexus-3.1.pom
+-fetchArtifact org/codehaus/plexus/plexus/3.1/plexus-3.1.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus/3.2/plexus-3.2.pom
+-fetchArtifact org/codehaus/plexus/plexus/3.2/plexus-3.2.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus/3.3.1/plexus-3.3.1.pom
+-fetchArtifact org/codehaus/plexus/plexus/3.3.1/plexus-3.3.1.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus/3.3/plexus-3.3.pom
+-fetchArtifact org/codehaus/plexus/plexus/3.3/plexus-3.3.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-archiver/1.0-alpha-7/plexus-archiver-1.0-alpha-7.jar
+-fetchArtifact org/codehaus/plexus/plexus-archiver/1.0-alpha-7/plexus-archiver-1.0-alpha-7.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-archiver/1.0-alpha-7/plexus-archiver-1.0-alpha-7.pom
+-fetchArtifact org/codehaus/plexus/plexus-archiver/1.0-alpha-7/plexus-archiver-1.0-alpha-7.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-archiver/1.0-alpha-9/plexus-archiver-1.0-alpha-9.jar
+-fetchArtifact org/codehaus/plexus/plexus-archiver/1.0-alpha-9/plexus-archiver-1.0-alpha-9.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-archiver/1.0-alpha-9/plexus-archiver-1.0-alpha-9.pom
+-fetchArtifact org/codehaus/plexus/plexus-archiver/1.0-alpha-9/plexus-archiver-1.0-alpha-9.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-archiver/1.0/plexus-archiver-1.0.jar
+-fetchArtifact org/codehaus/plexus/plexus-archiver/1.0/plexus-archiver-1.0.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-archiver/1.0/plexus-archiver-1.0.pom
+-fetchArtifact org/codehaus/plexus/plexus-archiver/1.0/plexus-archiver-1.0.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-archiver/2.0.1/plexus-archiver-2.0.1.pom
+-fetchArtifact org/codehaus/plexus/plexus-archiver/2.0.1/plexus-archiver-2.0.1.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-archiver/2.1/plexus-archiver-2.1.jar
+-fetchArtifact org/codehaus/plexus/plexus-archiver/2.1/plexus-archiver-2.1.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-archiver/2.1/plexus-archiver-2.1.pom
+-fetchArtifact org/codehaus/plexus/plexus-archiver/2.1/plexus-archiver-2.1.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-archiver/2.3/plexus-archiver-2.3.jar
+-fetchArtifact org/codehaus/plexus/plexus-archiver/2.3/plexus-archiver-2.3.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-archiver/2.3/plexus-archiver-2.3.pom
+-fetchArtifact org/codehaus/plexus/plexus-archiver/2.3/plexus-archiver-2.3.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-classworlds/1.2-alpha-6/plexus-classworlds-1.2-alpha-6.pom
+-fetchArtifact org/codehaus/plexus/plexus-classworlds/1.2-alpha-6/plexus-classworlds-1.2-alpha-6.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-classworlds/1.2-alpha-7/plexus-classworlds-1.2-alpha-7.pom
+-fetchArtifact org/codehaus/plexus/plexus-classworlds/1.2-alpha-7/plexus-classworlds-1.2-alpha-7.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-classworlds/1.2-alpha-9/plexus-classworlds-1.2-alpha-9.pom
+-fetchArtifact org/codehaus/plexus/plexus-classworlds/1.2-alpha-9/plexus-classworlds-1.2-alpha-9.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-classworlds/2.2.2/plexus-classworlds-2.2.2.pom
+-fetchArtifact org/codehaus/plexus/plexus-classworlds/2.2.2/plexus-classworlds-2.2.2.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-classworlds/2.2.3/plexus-classworlds-2.2.3.pom
+-fetchArtifact org/codehaus/plexus/plexus-classworlds/2.2.3/plexus-classworlds-2.2.3.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-compiler/1.9.1/plexus-compiler-1.9.1.pom
+-fetchArtifact org/codehaus/plexus/plexus-compiler/1.9.1/plexus-compiler-1.9.1.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-compiler-api/1.9.1/plexus-compiler-api-1.9.1.jar
+-fetchArtifact org/codehaus/plexus/plexus-compiler-api/1.9.1/plexus-compiler-api-1.9.1.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-compiler-api/1.9.1/plexus-compiler-api-1.9.1.pom
+-fetchArtifact org/codehaus/plexus/plexus-compiler-api/1.9.1/plexus-compiler-api-1.9.1.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-compiler-javac/1.9.1/plexus-compiler-javac-1.9.1.jar
+-fetchArtifact org/codehaus/plexus/plexus-compiler-javac/1.9.1/plexus-compiler-javac-1.9.1.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-compiler-javac/1.9.1/plexus-compiler-javac-1.9.1.pom
+-fetchArtifact org/codehaus/plexus/plexus-compiler-javac/1.9.1/plexus-compiler-javac-1.9.1.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-compiler-manager/1.9.1/plexus-compiler-manager-1.9.1.jar
+-fetchArtifact org/codehaus/plexus/plexus-compiler-manager/1.9.1/plexus-compiler-manager-1.9.1.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-compiler-manager/1.9.1/plexus-compiler-manager-1.9.1.pom
+-fetchArtifact org/codehaus/plexus/plexus-compiler-manager/1.9.1/plexus-compiler-manager-1.9.1.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-compilers/1.9.1/plexus-compilers-1.9.1.pom
+-fetchArtifact org/codehaus/plexus/plexus-compilers/1.9.1/plexus-compilers-1.9.1.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-component-annotations/1.5.4/plexus-component-annotations-1.5.4.pom
+-fetchArtifact org/codehaus/plexus/plexus-component-annotations/1.5.4/plexus-component-annotations-1.5.4.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-component-annotations/1.5.5/plexus-component-annotations-1.5.5.jar
+-fetchArtifact org/codehaus/plexus/plexus-component-annotations/1.5.5/plexus-component-annotations-1.5.5.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-component-annotations/1.5.5/plexus-component-annotations-1.5.5.pom
+-fetchArtifact org/codehaus/plexus/plexus-component-annotations/1.5.5/plexus-component-annotations-1.5.5.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-component-api/1.0-alpha-15/plexus-component-api-1.0-alpha-15.pom
+-fetchArtifact org/codehaus/plexus/plexus-component-api/1.0-alpha-15/plexus-component-api-1.0-alpha-15.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-component-api/1.0-alpha-16/plexus-component-api-1.0-alpha-16.pom
+-fetchArtifact org/codehaus/plexus/plexus-component-api/1.0-alpha-16/plexus-component-api-1.0-alpha-16.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-components/1.1.12/plexus-components-1.1.12.pom
+-fetchArtifact org/codehaus/plexus/plexus-components/1.1.12/plexus-components-1.1.12.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-components/1.1.14/plexus-components-1.1.14.pom
+-fetchArtifact org/codehaus/plexus/plexus-components/1.1.14/plexus-components-1.1.14.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-components/1.1.15/plexus-components-1.1.15.pom
+-fetchArtifact org/codehaus/plexus/plexus-components/1.1.15/plexus-components-1.1.15.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-components/1.1.17/plexus-components-1.1.17.pom
+-fetchArtifact org/codehaus/plexus/plexus-components/1.1.17/plexus-components-1.1.17.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-components/1.1.18/plexus-components-1.1.18.pom
+-fetchArtifact org/codehaus/plexus/plexus-components/1.1.18/plexus-components-1.1.18.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-components/1.1.19/plexus-components-1.1.19.pom
+-fetchArtifact org/codehaus/plexus/plexus-components/1.1.19/plexus-components-1.1.19.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-components/1.1.20/plexus-components-1.1.20.pom
+-fetchArtifact org/codehaus/plexus/plexus-components/1.1.20/plexus-components-1.1.20.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-components/1.1.6/plexus-components-1.1.6.pom
+-fetchArtifact org/codehaus/plexus/plexus-components/1.1.6/plexus-components-1.1.6.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-components/1.1.9/plexus-components-1.1.9.pom
+-fetchArtifact org/codehaus/plexus/plexus-components/1.1.9/plexus-components-1.1.9.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-components/1.2/plexus-components-1.2.pom
+-fetchArtifact org/codehaus/plexus/plexus-components/1.2/plexus-components-1.2.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-components/1.3/plexus-components-1.3.pom
+-fetchArtifact org/codehaus/plexus/plexus-components/1.3/plexus-components-1.3.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-15/plexus-container-default-1.0-alpha-15.pom
+-fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-15/plexus-container-default-1.0-alpha-15.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-20/plexus-container-default-1.0-alpha-20.pom
+-fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-20/plexus-container-default-1.0-alpha-20.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-30/plexus-container-default-1.0-alpha-30.pom
+-fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-30/plexus-container-default-1.0-alpha-30.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-8/plexus-container-default-1.0-alpha-8.pom
+-fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-8/plexus-container-default-1.0-alpha-8.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-9/plexus-container-default-1.0-alpha-9.jar
+-fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-9/plexus-container-default-1.0-alpha-9.pom
+-fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-9/plexus-container-default-1.0-alpha-9.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-9-stable-1/plexus-container-default-1.0-alpha-9-stable-1.jar
+-fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-9-stable-1/plexus-container-default-1.0-alpha-9-stable-1.pom
+-fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-9-stable-1/plexus-container-default-1.0-alpha-9-stable-1.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-container-default/1.5.5/plexus-container-default-1.5.5.pom
+-fetchArtifact org/codehaus/plexus/plexus-container-default/1.5.5/plexus-container-default-1.5.5.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-containers/1.0.3/plexus-containers-1.0.3.pom
+-fetchArtifact org/codehaus/plexus/plexus-containers/1.0.3/plexus-containers-1.0.3.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-containers/1.0-alpha-15/plexus-containers-1.0-alpha-15.pom
+-fetchArtifact org/codehaus/plexus/plexus-containers/1.0-alpha-15/plexus-containers-1.0-alpha-15.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-containers/1.0-alpha-16/plexus-containers-1.0-alpha-16.pom
+-fetchArtifact org/codehaus/plexus/plexus-containers/1.0-alpha-16/plexus-containers-1.0-alpha-16.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-containers/1.0-alpha-20/plexus-containers-1.0-alpha-20.pom
+-fetchArtifact org/codehaus/plexus/plexus-containers/1.0-alpha-20/plexus-containers-1.0-alpha-20.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-containers/1.0-alpha-30/plexus-containers-1.0-alpha-30.pom
+-fetchArtifact org/codehaus/plexus/plexus-containers/1.0-alpha-30/plexus-containers-1.0-alpha-30.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-containers/1.5.4/plexus-containers-1.5.4.pom
+-fetchArtifact org/codehaus/plexus/plexus-containers/1.5.4/plexus-containers-1.5.4.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-containers/1.5.5/plexus-containers-1.5.5.pom
+-fetchArtifact org/codehaus/plexus/plexus-containers/1.5.5/plexus-containers-1.5.5.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-i18n/1.0-beta-7/plexus-i18n-1.0-beta-7.jar
+-fetchArtifact org/codehaus/plexus/plexus-i18n/1.0-beta-7/plexus-i18n-1.0-beta-7.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-i18n/1.0-beta-7/plexus-i18n-1.0-beta-7.pom
+-fetchArtifact org/codehaus/plexus/plexus-i18n/1.0-beta-7/plexus-i18n-1.0-beta-7.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-interactivity/1.0-alpha-6/plexus-interactivity-1.0-alpha-6.pom
+-fetchArtifact org/codehaus/plexus/plexus-interactivity/1.0-alpha-6/plexus-interactivity-1.0-alpha-6.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-interactivity-api/1.0-alpha-4/plexus-interactivity-api-1.0-alpha-4.jar
+-fetchArtifact org/codehaus/plexus/plexus-interactivity-api/1.0-alpha-4/plexus-interactivity-api-1.0-alpha-4.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-interactivity-api/1.0-alpha-4/plexus-interactivity-api-1.0-alpha-4.pom
+-fetchArtifact org/codehaus/plexus/plexus-interactivity-api/1.0-alpha-4/plexus-interactivity-api-1.0-alpha-4.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-interactivity-api/1.0-alpha-6/plexus-interactivity-api-1.0-alpha-6.jar
+-fetchArtifact org/codehaus/plexus/plexus-interactivity-api/1.0-alpha-6/plexus-interactivity-api-1.0-alpha-6.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-interactivity-api/1.0-alpha-6/plexus-interactivity-api-1.0-alpha-6.pom
+-fetchArtifact org/codehaus/plexus/plexus-interactivity-api/1.0-alpha-6/plexus-interactivity-api-1.0-alpha-6.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-interpolation/1.11/plexus-interpolation-1.11.pom
+-fetchArtifact org/codehaus/plexus/plexus-interpolation/1.11/plexus-interpolation-1.11.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-interpolation/1.12/plexus-interpolation-1.12.jar
+-fetchArtifact org/codehaus/plexus/plexus-interpolation/1.12/plexus-interpolation-1.12.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-interpolation/1.12/plexus-interpolation-1.12.pom
+-fetchArtifact org/codehaus/plexus/plexus-interpolation/1.12/plexus-interpolation-1.12.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-interpolation/1.13/plexus-interpolation-1.13.jar
+-fetchArtifact org/codehaus/plexus/plexus-interpolation/1.13/plexus-interpolation-1.13.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-interpolation/1.13/plexus-interpolation-1.13.pom
+-fetchArtifact org/codehaus/plexus/plexus-interpolation/1.13/plexus-interpolation-1.13.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-interpolation/1.14/plexus-interpolation-1.14.jar
+-fetchArtifact org/codehaus/plexus/plexus-interpolation/1.14/plexus-interpolation-1.14.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-interpolation/1.14/plexus-interpolation-1.14.pom
+-fetchArtifact org/codehaus/plexus/plexus-interpolation/1.14/plexus-interpolation-1.14.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-interpolation/1.15/plexus-interpolation-1.15.jar
+-fetchArtifact org/codehaus/plexus/plexus-interpolation/1.15/plexus-interpolation-1.15.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-interpolation/1.15/plexus-interpolation-1.15.pom
+-fetchArtifact org/codehaus/plexus/plexus-interpolation/1.15/plexus-interpolation-1.15.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-io/1.0-alpha-1/plexus-io-1.0-alpha-1.jar
+-fetchArtifact org/codehaus/plexus/plexus-io/1.0-alpha-1/plexus-io-1.0-alpha-1.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-io/1.0-alpha-1/plexus-io-1.0-alpha-1.pom
+-fetchArtifact org/codehaus/plexus/plexus-io/1.0-alpha-1/plexus-io-1.0-alpha-1.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-io/1.0/plexus-io-1.0.jar
+-fetchArtifact org/codehaus/plexus/plexus-io/1.0/plexus-io-1.0.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-io/1.0/plexus-io-1.0.pom
+-fetchArtifact org/codehaus/plexus/plexus-io/1.0/plexus-io-1.0.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-io/2.0.1/plexus-io-2.0.1.pom
+-fetchArtifact org/codehaus/plexus/plexus-io/2.0.1/plexus-io-2.0.1.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-io/2.0.2/plexus-io-2.0.2.jar
+-fetchArtifact org/codehaus/plexus/plexus-io/2.0.2/plexus-io-2.0.2.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-io/2.0.2/plexus-io-2.0.2.pom
+-fetchArtifact org/codehaus/plexus/plexus-io/2.0.2/plexus-io-2.0.2.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-io/2.0.6/plexus-io-2.0.6.jar
+-fetchArtifact org/codehaus/plexus/plexus-io/2.0.6/plexus-io-2.0.6.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-io/2.0.6/plexus-io-2.0.6.pom
+-fetchArtifact org/codehaus/plexus/plexus-io/2.0.6/plexus-io-2.0.6.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-resources/1.0-alpha-5/plexus-resources-1.0-alpha-5.jar
+-fetchArtifact org/codehaus/plexus/plexus-resources/1.0-alpha-5/plexus-resources-1.0-alpha-5.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-resources/1.0-alpha-5/plexus-resources-1.0-alpha-5.pom
+-fetchArtifact org/codehaus/plexus/plexus-resources/1.0-alpha-5/plexus-resources-1.0-alpha-5.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.0.4/plexus-utils-1.0.4.pom
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.0.4/plexus-utils-1.0.4.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.1/plexus-utils-1.1.pom
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.1/plexus-utils-1.1.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.2/plexus-utils-1.2.pom
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.2/plexus-utils-1.2.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.3/plexus-utils-1.3.pom
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.3/plexus-utils-1.3.pom.sha1
++fetchArtifact org/apache/velocity/velocity-tools/2.0/velocity-tools-2.0.jar
++fetchArtifact org/apache/velocity/velocity-tools/2.0/velocity-tools-2.0.jar.sha1
++fetchArtifact org/apache/commons/commons-parent/9/commons-parent-9.pom
++fetchArtifact org/apache/commons/commons-parent/9/commons-parent-9.pom.sha1
++fetchArtifact org/apache/commons/commons-parent/5/commons-parent-5.pom
++fetchArtifact org/apache/commons/commons-parent/5/commons-parent-5.pom.sha1
++fetchArtifact org/apache/commons/commons-parent/7/commons-parent-7.pom
++fetchArtifact org/apache/commons/commons-parent/7/commons-parent-7.pom.sha1
++fetchArtifact org/apache/commons/commons-parent/12/commons-parent-12.pom
++fetchArtifact org/apache/commons/commons-parent/12/commons-parent-12.pom.sha1
++fetchArtifact org/apache/commons/commons-parent/3/commons-parent-3.pom
++fetchArtifact org/apache/commons/commons-parent/3/commons-parent-3.pom.sha1
++fetchArtifact org/apache/commons/commons-parent/17/commons-parent-17.pom
++fetchArtifact org/apache/commons/commons-parent/17/commons-parent-17.pom.sha1
++fetchArtifact org/apache/apache-jar-resource-bundle/1.4/apache-jar-resource-bundle-1.4.jar
++fetchArtifact org/apache/apache-jar-resource-bundle/1.4/apache-jar-resource-bundle-1.4.jar.sha1
++fetchArtifact org/apache/httpcomponents/httpclient/4.0.2/httpclient-4.0.2.pom
++fetchArtifact org/apache/httpcomponents/httpclient/4.0.2/httpclient-4.0.2.pom.sha1
++fetchArtifact org/apache/httpcomponents/httpclient/4.0.2/httpclient-4.0.2.jar
++fetchArtifact org/apache/httpcomponents/httpclient/4.0.2/httpclient-4.0.2.jar.sha1
++fetchArtifact org/apache/httpcomponents/httpcomponents-client/4.0.2/httpcomponents-client-4.0.2.pom
++fetchArtifact org/apache/httpcomponents/httpcomponents-client/4.0.2/httpcomponents-client-4.0.2.pom.sha1
++fetchArtifact org/apache/httpcomponents/project/4.1/project-4.1.pom
++fetchArtifact org/apache/httpcomponents/project/4.1/project-4.1.pom.sha1
++fetchArtifact org/apache/httpcomponents/project/4.0/project-4.0.pom
++fetchArtifact org/apache/httpcomponents/project/4.0/project-4.0.pom.sha1
++fetchArtifact org/apache/httpcomponents/httpcore/4.0.1/httpcore-4.0.1.pom
++fetchArtifact org/apache/httpcomponents/httpcore/4.0.1/httpcore-4.0.1.pom.sha1
++fetchArtifact org/apache/httpcomponents/httpcore/4.0.1/httpcore-4.0.1.jar
++fetchArtifact org/apache/httpcomponents/httpcore/4.0.1/httpcore-4.0.1.jar.sha1
++fetchArtifact org/apache/httpcomponents/httpcomponents-core/4.0.1/httpcomponents-core-4.0.1.pom
++fetchArtifact org/apache/httpcomponents/httpcomponents-core/4.0.1/httpcomponents-core-4.0.1.pom.sha1
++fetchArtifact org/apache/struts/struts-core/1.3.8/struts-core-1.3.8.pom
++fetchArtifact org/apache/struts/struts-core/1.3.8/struts-core-1.3.8.pom.sha1
++fetchArtifact org/apache/struts/struts-core/1.3.8/struts-core-1.3.8.jar
++fetchArtifact org/apache/struts/struts-core/1.3.8/struts-core-1.3.8.jar.sha1
++fetchArtifact org/apache/struts/struts-parent/1.3.8/struts-parent-1.3.8.pom
++fetchArtifact org/apache/struts/struts-parent/1.3.8/struts-parent-1.3.8.pom.sha1
++fetchArtifact org/apache/struts/struts-master/4/struts-master-4.pom
++fetchArtifact org/apache/struts/struts-master/4/struts-master-4.pom.sha1
++fetchArtifact org/apache/struts/struts-taglib/1.3.8/struts-taglib-1.3.8.pom
++fetchArtifact org/apache/struts/struts-taglib/1.3.8/struts-taglib-1.3.8.pom.sha1
++fetchArtifact org/apache/struts/struts-taglib/1.3.8/struts-taglib-1.3.8.jar
++fetchArtifact org/apache/struts/struts-taglib/1.3.8/struts-taglib-1.3.8.jar.sha1
++fetchArtifact org/apache/struts/struts-tiles/1.3.8/struts-tiles-1.3.8.pom
++fetchArtifact org/apache/struts/struts-tiles/1.3.8/struts-tiles-1.3.8.pom.sha1
++fetchArtifact org/apache/struts/struts-tiles/1.3.8/struts-tiles-1.3.8.jar
++fetchArtifact org/apache/struts/struts-tiles/1.3.8/struts-tiles-1.3.8.jar.sha1
++fetchArtifact org/apache/xbean/xbean-reflect/3.4/xbean-reflect-3.4.pom
++fetchArtifact org/apache/xbean/xbean-reflect/3.4/xbean-reflect-3.4.pom.sha1
++fetchArtifact org/apache/xbean/xbean/3.4/xbean-3.4.pom
++fetchArtifact org/apache/xbean/xbean/3.4/xbean-3.4.pom.sha1
++fetchArtifact org/codehaus/mojo/build-helper-maven-plugin/1.8/build-helper-maven-plugin-1.8.pom
++fetchArtifact org/codehaus/mojo/build-helper-maven-plugin/1.8/build-helper-maven-plugin-1.8.pom.sha1
++fetchArtifact org/codehaus/mojo/build-helper-maven-plugin/1.8/build-helper-maven-plugin-1.8.jar
++fetchArtifact org/codehaus/mojo/build-helper-maven-plugin/1.8/build-helper-maven-plugin-1.8.jar.sha1
++fetchArtifact org/codehaus/mojo/mojo-parent/30/mojo-parent-30.pom
++fetchArtifact org/codehaus/mojo/mojo-parent/30/mojo-parent-30.pom.sha1
++fetchArtifact org/codehaus/codehaus-parent/4/codehaus-parent-4.pom
++fetchArtifact org/codehaus/codehaus-parent/4/codehaus-parent-4.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/3.0/plexus-utils-3.0.pom
++fetchArtifact org/codehaus/plexus/plexus-utils/3.0/plexus-utils-3.0.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/3.0/plexus-utils-3.0.jar
++fetchArtifact org/codehaus/plexus/plexus-utils/3.0/plexus-utils-3.0.jar.sha1
+ fetchArtifact org/codehaus/plexus/plexus-utils/1.4.1/plexus-utils-1.4.1.pom
+ fetchArtifact org/codehaus/plexus/plexus-utils/1.4.1/plexus-utils-1.4.1.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.4.2/plexus-utils-1.4.2.pom
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.4.2/plexus-utils-1.4.2.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.4.5/plexus-utils-1.4.5.pom
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.4.5/plexus-utils-1.4.5.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/1.0.4/plexus-utils-1.0.4.pom
++fetchArtifact org/codehaus/plexus/plexus-utils/1.0.4/plexus-utils-1.0.4.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/1.5.8/plexus-utils-1.5.8.pom
++fetchArtifact org/codehaus/plexus/plexus-utils/1.5.8/plexus-utils-1.5.8.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/1.5.8/plexus-utils-1.5.8.jar
++fetchArtifact org/codehaus/plexus/plexus-utils/1.5.8/plexus-utils-1.5.8.jar.sha1
+ fetchArtifact org/codehaus/plexus/plexus-utils/1.4.6/plexus-utils-1.4.6.pom
+ fetchArtifact org/codehaus/plexus/plexus-utils/1.4.6/plexus-utils-1.4.6.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.4.9/plexus-utils-1.4.9.pom
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.4.9/plexus-utils-1.4.9.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.4/plexus-utils-1.4.pom
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.4/plexus-utils-1.4.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.5.10/plexus-utils-1.5.10.jar
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.5.10/plexus-utils-1.5.10.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.5.10/plexus-utils-1.5.10.pom
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.5.10/plexus-utils-1.5.10.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.5.12/plexus-utils-1.5.12.jar
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.5.12/plexus-utils-1.5.12.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.5.12/plexus-utils-1.5.12.pom
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.5.12/plexus-utils-1.5.12.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/1.4.2/plexus-utils-1.4.2.pom
++fetchArtifact org/codehaus/plexus/plexus-utils/1.4.2/plexus-utils-1.4.2.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/1.2/plexus-utils-1.2.pom
++fetchArtifact org/codehaus/plexus/plexus-utils/1.2/plexus-utils-1.2.pom.sha1
+ fetchArtifact org/codehaus/plexus/plexus-utils/1.5.15/plexus-utils-1.5.15.pom
+ fetchArtifact org/codehaus/plexus/plexus-utils/1.5.15/plexus-utils-1.5.15.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.5.1/plexus-utils-1.5.1.pom
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.5.1/plexus-utils-1.5.1.pom.sha1
+ fetchArtifact org/codehaus/plexus/plexus-utils/1.5.5/plexus-utils-1.5.5.pom
+ fetchArtifact org/codehaus/plexus/plexus-utils/1.5.5/plexus-utils-1.5.5.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/1.5.12/plexus-utils-1.5.12.pom
++fetchArtifact org/codehaus/plexus/plexus-utils/1.5.12/plexus-utils-1.5.12.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/1.5.12/plexus-utils-1.5.12.jar
++fetchArtifact org/codehaus/plexus/plexus-utils/1.5.12/plexus-utils-1.5.12.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/2.0.5/plexus-utils-2.0.5.pom
++fetchArtifact org/codehaus/plexus/plexus-utils/2.0.5/plexus-utils-2.0.5.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/2.0.5/plexus-utils-2.0.5.jar
++fetchArtifact org/codehaus/plexus/plexus-utils/2.0.5/plexus-utils-2.0.5.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/1.5.1/plexus-utils-1.5.1.pom
++fetchArtifact org/codehaus/plexus/plexus-utils/1.5.1/plexus-utils-1.5.1.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/1.4/plexus-utils-1.4.pom
++fetchArtifact org/codehaus/plexus/plexus-utils/1.4/plexus-utils-1.4.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/2.0.4/plexus-utils-2.0.4.pom
++fetchArtifact org/codehaus/plexus/plexus-utils/2.0.4/plexus-utils-2.0.4.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/1.4.5/plexus-utils-1.4.5.pom
++fetchArtifact org/codehaus/plexus/plexus-utils/1.4.5/plexus-utils-1.4.5.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/1.3/plexus-utils-1.3.pom
++fetchArtifact org/codehaus/plexus/plexus-utils/1.3/plexus-utils-1.3.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/1.5.10/plexus-utils-1.5.10.pom
++fetchArtifact org/codehaus/plexus/plexus-utils/1.5.10/plexus-utils-1.5.10.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/1.5.10/plexus-utils-1.5.10.jar
++fetchArtifact org/codehaus/plexus/plexus-utils/1.5.10/plexus-utils-1.5.10.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/1.4.9/plexus-utils-1.4.9.pom
++fetchArtifact org/codehaus/plexus/plexus-utils/1.4.9/plexus-utils-1.4.9.pom.sha1
+ fetchArtifact org/codehaus/plexus/plexus-utils/1.5.6/plexus-utils-1.5.6.pom
+ fetchArtifact org/codehaus/plexus/plexus-utils/1.5.6/plexus-utils-1.5.6.pom.sha1
+ fetchArtifact org/codehaus/plexus/plexus-utils/1.5.7/plexus-utils-1.5.7.pom
+ fetchArtifact org/codehaus/plexus/plexus-utils/1.5.7/plexus-utils-1.5.7.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.5.8/plexus-utils-1.5.8.jar
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.5.8/plexus-utils-1.5.8.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.5.8/plexus-utils-1.5.8.pom
+-fetchArtifact org/codehaus/plexus/plexus-utils/1.5.8/plexus-utils-1.5.8.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/2.0.4/plexus-utils-2.0.4.pom
+-fetchArtifact org/codehaus/plexus/plexus-utils/2.0.4/plexus-utils-2.0.4.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/2.0.5/plexus-utils-2.0.5.jar
+-fetchArtifact org/codehaus/plexus/plexus-utils/2.0.5/plexus-utils-2.0.5.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/2.0.5/plexus-utils-2.0.5.pom
+-fetchArtifact org/codehaus/plexus/plexus-utils/2.0.5/plexus-utils-2.0.5.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/2.1/plexus-utils-2.1.pom
+-fetchArtifact org/codehaus/plexus/plexus-utils/2.1/plexus-utils-2.1.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/3.0.10/plexus-utils-3.0.10.pom
+-fetchArtifact org/codehaus/plexus/plexus-utils/3.0.10/plexus-utils-3.0.10.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/3.0.15/plexus-utils-3.0.15.jar
+-fetchArtifact org/codehaus/plexus/plexus-utils/3.0.15/plexus-utils-3.0.15.jar.sha1
+ fetchArtifact org/codehaus/plexus/plexus-utils/3.0.15/plexus-utils-3.0.15.pom
+ fetchArtifact org/codehaus/plexus/plexus-utils/3.0.15/plexus-utils-3.0.15.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/3.0.15/plexus-utils-3.0.15.jar
++fetchArtifact org/codehaus/plexus/plexus-utils/3.0.15/plexus-utils-3.0.15.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/3.0.10/plexus-utils-3.0.10.pom
++fetchArtifact org/codehaus/plexus/plexus-utils/3.0.10/plexus-utils-3.0.10.pom.sha1
+ fetchArtifact org/codehaus/plexus/plexus-utils/3.0.8/plexus-utils-3.0.8.pom
+ fetchArtifact org/codehaus/plexus/plexus-utils/3.0.8/plexus-utils-3.0.8.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/3.0.9/plexus-utils-3.0.9.jar
+-fetchArtifact org/codehaus/plexus/plexus-utils/3.0.9/plexus-utils-3.0.9.jar.sha1
+ fetchArtifact org/codehaus/plexus/plexus-utils/3.0.9/plexus-utils-3.0.9.pom
+ fetchArtifact org/codehaus/plexus/plexus-utils/3.0.9/plexus-utils-3.0.9.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/3.0/plexus-utils-3.0.jar
+-fetchArtifact org/codehaus/plexus/plexus-utils/3.0/plexus-utils-3.0.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-utils/3.0/plexus-utils-3.0.pom
+-fetchArtifact org/codehaus/plexus/plexus-utils/3.0/plexus-utils-3.0.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-velocity/1.1.7/plexus-velocity-1.1.7.jar
+-fetchArtifact org/codehaus/plexus/plexus-velocity/1.1.7/plexus-velocity-1.1.7.jar.sha1
+-fetchArtifact org/codehaus/plexus/plexus-velocity/1.1.7/plexus-velocity-1.1.7.pom
+-fetchArtifact org/codehaus/plexus/plexus-velocity/1.1.7/plexus-velocity-1.1.7.pom.sha1
+-fetchArtifact org/codehaus/plexus/plexus-velocity/1.1.8/plexus-velocity-1.1.8.jar
+-fetchArtifact org/codehaus/plexus/plexus-velocity/1.1.8/plexus-velocity-1.1.8.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/3.0.9/plexus-utils-3.0.9.jar
++fetchArtifact org/codehaus/plexus/plexus-utils/3.0.9/plexus-utils-3.0.9.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/1.1/plexus-utils-1.1.pom
++fetchArtifact org/codehaus/plexus/plexus-utils/1.1/plexus-utils-1.1.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-utils/2.1/plexus-utils-2.1.pom
++fetchArtifact org/codehaus/plexus/plexus-utils/2.1/plexus-utils-2.1.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus/1.0.11/plexus-1.0.11.pom
++fetchArtifact org/codehaus/plexus/plexus/1.0.11/plexus-1.0.11.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus/1.0.4/plexus-1.0.4.pom
++fetchArtifact org/codehaus/plexus/plexus/1.0.4/plexus-1.0.4.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus/2.0.2/plexus-2.0.2.pom
++fetchArtifact org/codehaus/plexus/plexus/2.0.2/plexus-2.0.2.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus/1.0.8/plexus-1.0.8.pom
++fetchArtifact org/codehaus/plexus/plexus/1.0.8/plexus-1.0.8.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus/1.0.5/plexus-1.0.5.pom
++fetchArtifact org/codehaus/plexus/plexus/1.0.5/plexus-1.0.5.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus/2.0.3/plexus-2.0.3.pom
++fetchArtifact org/codehaus/plexus/plexus/2.0.3/plexus-2.0.3.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus/2.0.6/plexus-2.0.6.pom
++fetchArtifact org/codehaus/plexus/plexus/2.0.6/plexus-2.0.6.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus/3.1/plexus-3.1.pom
++fetchArtifact org/codehaus/plexus/plexus/3.1/plexus-3.1.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus/3.0.1/plexus-3.0.1.pom
++fetchArtifact org/codehaus/plexus/plexus/3.0.1/plexus-3.0.1.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus/1.0.10/plexus-1.0.10.pom
++fetchArtifact org/codehaus/plexus/plexus/1.0.10/plexus-1.0.10.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus/1.0.9/plexus-1.0.9.pom
++fetchArtifact org/codehaus/plexus/plexus/1.0.9/plexus-1.0.9.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus/2.0.7/plexus-2.0.7.pom
++fetchArtifact org/codehaus/plexus/plexus/2.0.7/plexus-2.0.7.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus/2.0.5/plexus-2.0.5.pom
++fetchArtifact org/codehaus/plexus/plexus/2.0.5/plexus-2.0.5.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus/1.0.12/plexus-1.0.12.pom
++fetchArtifact org/codehaus/plexus/plexus/1.0.12/plexus-1.0.12.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus/3.3.1/plexus-3.3.1.pom
++fetchArtifact org/codehaus/plexus/plexus/3.3.1/plexus-3.3.1.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus/3.3/plexus-3.3.pom
++fetchArtifact org/codehaus/plexus/plexus/3.3/plexus-3.3.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus/3.2/plexus-3.2.pom
++fetchArtifact org/codehaus/plexus/plexus/3.2/plexus-3.2.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-9-stable-1/plexus-container-default-1.0-alpha-9-stable-1.pom
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-9-stable-1/plexus-container-default-1.0-alpha-9-stable-1.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-9-stable-1/plexus-container-default-1.0-alpha-9-stable-1.jar
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-9-stable-1/plexus-container-default-1.0-alpha-9-stable-1.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-9/plexus-container-default-1.0-alpha-9.pom
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-9/plexus-container-default-1.0-alpha-9.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-9/plexus-container-default-1.0-alpha-9.jar
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-9/plexus-container-default-1.0-alpha-9.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-8/plexus-container-default-1.0-alpha-8.pom
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-8/plexus-container-default-1.0-alpha-8.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-30/plexus-container-default-1.0-alpha-30.pom
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-30/plexus-container-default-1.0-alpha-30.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-30/plexus-container-default-1.0-alpha-30.jar
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-30/plexus-container-default-1.0-alpha-30.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-20/plexus-container-default-1.0-alpha-20.pom
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-20/plexus-container-default-1.0-alpha-20.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-15/plexus-container-default-1.0-alpha-15.pom
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.0-alpha-15/plexus-container-default-1.0-alpha-15.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.5.5/plexus-container-default-1.5.5.pom
++fetchArtifact org/codehaus/plexus/plexus-container-default/1.5.5/plexus-container-default-1.5.5.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-containers/1.0.3/plexus-containers-1.0.3.pom
++fetchArtifact org/codehaus/plexus/plexus-containers/1.0.3/plexus-containers-1.0.3.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-containers/1.5.5/plexus-containers-1.5.5.pom
++fetchArtifact org/codehaus/plexus/plexus-containers/1.5.5/plexus-containers-1.5.5.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-containers/1.5.4/plexus-containers-1.5.4.pom
++fetchArtifact org/codehaus/plexus/plexus-containers/1.5.4/plexus-containers-1.5.4.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-containers/1.0-alpha-30/plexus-containers-1.0-alpha-30.pom
++fetchArtifact org/codehaus/plexus/plexus-containers/1.0-alpha-30/plexus-containers-1.0-alpha-30.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-containers/1.0-alpha-20/plexus-containers-1.0-alpha-20.pom
++fetchArtifact org/codehaus/plexus/plexus-containers/1.0-alpha-20/plexus-containers-1.0-alpha-20.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-containers/1.0-alpha-15/plexus-containers-1.0-alpha-15.pom
++fetchArtifact org/codehaus/plexus/plexus-containers/1.0-alpha-15/plexus-containers-1.0-alpha-15.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-containers/1.0-alpha-16/plexus-containers-1.0-alpha-16.pom
++fetchArtifact org/codehaus/plexus/plexus-containers/1.0-alpha-16/plexus-containers-1.0-alpha-16.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-interactivity-api/1.0-alpha-4/plexus-interactivity-api-1.0-alpha-4.pom
++fetchArtifact org/codehaus/plexus/plexus-interactivity-api/1.0-alpha-4/plexus-interactivity-api-1.0-alpha-4.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-interactivity-api/1.0-alpha-4/plexus-interactivity-api-1.0-alpha-4.jar
++fetchArtifact org/codehaus/plexus/plexus-interactivity-api/1.0-alpha-4/plexus-interactivity-api-1.0-alpha-4.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-interactivity-api/1.0-alpha-6/plexus-interactivity-api-1.0-alpha-6.pom
++fetchArtifact org/codehaus/plexus/plexus-interactivity-api/1.0-alpha-6/plexus-interactivity-api-1.0-alpha-6.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-interactivity-api/1.0-alpha-6/plexus-interactivity-api-1.0-alpha-6.jar
++fetchArtifact org/codehaus/plexus/plexus-interactivity-api/1.0-alpha-6/plexus-interactivity-api-1.0-alpha-6.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-archiver/1.0-alpha-7/plexus-archiver-1.0-alpha-7.pom
++fetchArtifact org/codehaus/plexus/plexus-archiver/1.0-alpha-7/plexus-archiver-1.0-alpha-7.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-archiver/1.0-alpha-7/plexus-archiver-1.0-alpha-7.jar
++fetchArtifact org/codehaus/plexus/plexus-archiver/1.0-alpha-7/plexus-archiver-1.0-alpha-7.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-archiver/2.1/plexus-archiver-2.1.pom
++fetchArtifact org/codehaus/plexus/plexus-archiver/2.1/plexus-archiver-2.1.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-archiver/2.1/plexus-archiver-2.1.jar
++fetchArtifact org/codehaus/plexus/plexus-archiver/2.1/plexus-archiver-2.1.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-archiver/2.0.1/plexus-archiver-2.0.1.pom
++fetchArtifact org/codehaus/plexus/plexus-archiver/2.0.1/plexus-archiver-2.0.1.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-archiver/1.0/plexus-archiver-1.0.pom
++fetchArtifact org/codehaus/plexus/plexus-archiver/1.0/plexus-archiver-1.0.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-archiver/1.0/plexus-archiver-1.0.jar
++fetchArtifact org/codehaus/plexus/plexus-archiver/1.0/plexus-archiver-1.0.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-archiver/1.0-alpha-9/plexus-archiver-1.0-alpha-9.pom
++fetchArtifact org/codehaus/plexus/plexus-archiver/1.0-alpha-9/plexus-archiver-1.0-alpha-9.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-archiver/1.0-alpha-9/plexus-archiver-1.0-alpha-9.jar
++fetchArtifact org/codehaus/plexus/plexus-archiver/1.0-alpha-9/plexus-archiver-1.0-alpha-9.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-archiver/2.3/plexus-archiver-2.3.pom
++fetchArtifact org/codehaus/plexus/plexus-archiver/2.3/plexus-archiver-2.3.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-archiver/2.3/plexus-archiver-2.3.jar
++fetchArtifact org/codehaus/plexus/plexus-archiver/2.3/plexus-archiver-2.3.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-components/1.1.6/plexus-components-1.1.6.pom
++fetchArtifact org/codehaus/plexus/plexus-components/1.1.6/plexus-components-1.1.6.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-components/1.1.14/plexus-components-1.1.14.pom
++fetchArtifact org/codehaus/plexus/plexus-components/1.1.14/plexus-components-1.1.14.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-components/1.1.15/plexus-components-1.1.15.pom
++fetchArtifact org/codehaus/plexus/plexus-components/1.1.15/plexus-components-1.1.15.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-components/1.1.20/plexus-components-1.1.20.pom
++fetchArtifact org/codehaus/plexus/plexus-components/1.1.20/plexus-components-1.1.20.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-components/1.1.19/plexus-components-1.1.19.pom
++fetchArtifact org/codehaus/plexus/plexus-components/1.1.19/plexus-components-1.1.19.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-components/1.1.9/plexus-components-1.1.9.pom
++fetchArtifact org/codehaus/plexus/plexus-components/1.1.9/plexus-components-1.1.9.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-components/1.1.18/plexus-components-1.1.18.pom
++fetchArtifact org/codehaus/plexus/plexus-components/1.1.18/plexus-components-1.1.18.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-components/1.1.12/plexus-components-1.1.12.pom
++fetchArtifact org/codehaus/plexus/plexus-components/1.1.12/plexus-components-1.1.12.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-components/1.1.17/plexus-components-1.1.17.pom
++fetchArtifact org/codehaus/plexus/plexus-components/1.1.17/plexus-components-1.1.17.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-components/1.3/plexus-components-1.3.pom
++fetchArtifact org/codehaus/plexus/plexus-components/1.3/plexus-components-1.3.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-components/1.2/plexus-components-1.2.pom
++fetchArtifact org/codehaus/plexus/plexus-components/1.2/plexus-components-1.2.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-interpolation/1.12/plexus-interpolation-1.12.pom
++fetchArtifact org/codehaus/plexus/plexus-interpolation/1.12/plexus-interpolation-1.12.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-interpolation/1.12/plexus-interpolation-1.12.jar
++fetchArtifact org/codehaus/plexus/plexus-interpolation/1.12/plexus-interpolation-1.12.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-interpolation/1.13/plexus-interpolation-1.13.pom
++fetchArtifact org/codehaus/plexus/plexus-interpolation/1.13/plexus-interpolation-1.13.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-interpolation/1.13/plexus-interpolation-1.13.jar
++fetchArtifact org/codehaus/plexus/plexus-interpolation/1.13/plexus-interpolation-1.13.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-interpolation/1.15/plexus-interpolation-1.15.pom
++fetchArtifact org/codehaus/plexus/plexus-interpolation/1.15/plexus-interpolation-1.15.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-interpolation/1.15/plexus-interpolation-1.15.jar
++fetchArtifact org/codehaus/plexus/plexus-interpolation/1.15/plexus-interpolation-1.15.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-interpolation/1.14/plexus-interpolation-1.14.pom
++fetchArtifact org/codehaus/plexus/plexus-interpolation/1.14/plexus-interpolation-1.14.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-interpolation/1.14/plexus-interpolation-1.14.jar
++fetchArtifact org/codehaus/plexus/plexus-interpolation/1.14/plexus-interpolation-1.14.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-interpolation/1.11/plexus-interpolation-1.11.pom
++fetchArtifact org/codehaus/plexus/plexus-interpolation/1.11/plexus-interpolation-1.11.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-resources/1.0-alpha-5/plexus-resources-1.0-alpha-5.pom
++fetchArtifact org/codehaus/plexus/plexus-resources/1.0-alpha-5/plexus-resources-1.0-alpha-5.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-resources/1.0-alpha-5/plexus-resources-1.0-alpha-5.jar
++fetchArtifact org/codehaus/plexus/plexus-resources/1.0-alpha-5/plexus-resources-1.0-alpha-5.jar.sha1
+ fetchArtifact org/codehaus/plexus/plexus-velocity/1.1.8/plexus-velocity-1.1.8.pom
+ fetchArtifact org/codehaus/plexus/plexus-velocity/1.1.8/plexus-velocity-1.1.8.pom.sha1
+-fetchArtifact org/eclipse/aether/aether/0.9.0.M2/aether-0.9.0.M2.pom
+-fetchArtifact org/eclipse/aether/aether/0.9.0.M2/aether-0.9.0.M2.pom.sha1
+-fetchArtifact org/eclipse/aether/aether-util/0.9.0.M2/aether-util-0.9.0.M2.jar
+-fetchArtifact org/eclipse/aether/aether-util/0.9.0.M2/aether-util-0.9.0.M2.jar.sha1
+-fetchArtifact org/eclipse/aether/aether-util/0.9.0.M2/aether-util-0.9.0.M2.pom
+-fetchArtifact org/eclipse/aether/aether-util/0.9.0.M2/aether-util-0.9.0.M2.pom.sha1
+-fetchArtifact org/eclipse/jetty/jetty-parent/14/jetty-parent-14.pom
+-fetchArtifact org/eclipse/jetty/jetty-parent/14/jetty-parent-14.pom.sha1
+-fetchArtifact org/hamcrest/hamcrest-core/1.1/hamcrest-core-1.1.jar
+-fetchArtifact org/hamcrest/hamcrest-core/1.1/hamcrest-core-1.1.jar.sha1
+-fetchArtifact org/hamcrest/hamcrest-core/1.1/hamcrest-core-1.1.pom
+-fetchArtifact org/hamcrest/hamcrest-core/1.1/hamcrest-core-1.1.pom.sha1
+-fetchArtifact org/hamcrest/hamcrest-parent/1.1/hamcrest-parent-1.1.pom
+-fetchArtifact org/hamcrest/hamcrest-parent/1.1/hamcrest-parent-1.1.pom.sha1
+-fetchArtifact org/jdom/jdom/1.1/jdom-1.1.jar
+-fetchArtifact org/jdom/jdom/1.1/jdom-1.1.jar.sha1
+-fetchArtifact org/jdom/jdom/1.1/jdom-1.1.pom
+-fetchArtifact org/jdom/jdom/1.1/jdom-1.1.pom.sha1
+-fetchArtifact org/mockito/mockito-core/1.8.5/mockito-core-1.8.5.jar
+-fetchArtifact org/mockito/mockito-core/1.8.5/mockito-core-1.8.5.jar.sha1
+-fetchArtifact org/mockito/mockito-core/1.8.5/mockito-core-1.8.5.pom
+-fetchArtifact org/mockito/mockito-core/1.8.5/mockito-core-1.8.5.pom.sha1
+-fetchArtifact org/mortbay/jetty/jetty/6.1.25/jetty-6.1.25.jar
+-fetchArtifact org/mortbay/jetty/jetty/6.1.25/jetty-6.1.25.jar.sha1
+-fetchArtifact org/mortbay/jetty/jetty/6.1.25/jetty-6.1.25.pom
+-fetchArtifact org/mortbay/jetty/jetty/6.1.25/jetty-6.1.25.pom.sha1
+-fetchArtifact org/mortbay/jetty/jetty-parent/10/jetty-parent-10.pom
+-fetchArtifact org/mortbay/jetty/jetty-parent/10/jetty-parent-10.pom.sha1
+-fetchArtifact org/mortbay/jetty/jetty-parent/7/jetty-parent-7.pom
+-fetchArtifact org/mortbay/jetty/jetty-parent/7/jetty-parent-7.pom.sha1
+-fetchArtifact org/mortbay/jetty/jetty-util/6.1.25/jetty-util-6.1.25.jar
+-fetchArtifact org/mortbay/jetty/jetty-util/6.1.25/jetty-util-6.1.25.jar.sha1
+-fetchArtifact org/mortbay/jetty/jetty-util/6.1.25/jetty-util-6.1.25.pom
+-fetchArtifact org/mortbay/jetty/jetty-util/6.1.25/jetty-util-6.1.25.pom.sha1
+-fetchArtifact org/mortbay/jetty/project/6.1.25/project-6.1.25.pom
+-fetchArtifact org/mortbay/jetty/project/6.1.25/project-6.1.25.pom.sha1
+-fetchArtifact org/mortbay/jetty/servlet-api/2.5-20081211/servlet-api-2.5-20081211.jar
+-fetchArtifact org/mortbay/jetty/servlet-api/2.5-20081211/servlet-api-2.5-20081211.jar.sha1
+-fetchArtifact org/mortbay/jetty/servlet-api/2.5-20081211/servlet-api-2.5-20081211.pom
+-fetchArtifact org/mortbay/jetty/servlet-api/2.5-20081211/servlet-api-2.5-20081211.pom.sha1
+-fetchArtifact org/objenesis/objenesis/1.0/objenesis-1.0.jar
+-fetchArtifact org/objenesis/objenesis/1.0/objenesis-1.0.jar.sha1
+-fetchArtifact org/objenesis/objenesis/1.0/objenesis-1.0.pom
+-fetchArtifact org/objenesis/objenesis/1.0/objenesis-1.0.pom.sha1
+-fetchArtifact org/sonatype/aether/aether-api/1.7/aether-api-1.7.pom
+-fetchArtifact org/sonatype/aether/aether-api/1.7/aether-api-1.7.pom.sha1
+-fetchArtifact org/sonatype/aether/aether-impl/1.7/aether-impl-1.7.pom
+-fetchArtifact org/sonatype/aether/aether-impl/1.7/aether-impl-1.7.pom.sha1
+-fetchArtifact org/sonatype/aether/aether-parent/1.7/aether-parent-1.7.pom
+-fetchArtifact org/sonatype/aether/aether-parent/1.7/aether-parent-1.7.pom.sha1
+-fetchArtifact org/sonatype/aether/aether-spi/1.7/aether-spi-1.7.pom
+-fetchArtifact org/sonatype/aether/aether-spi/1.7/aether-spi-1.7.pom.sha1
+-fetchArtifact org/sonatype/aether/aether-util/1.7/aether-util-1.7.jar
+-fetchArtifact org/sonatype/aether/aether-util/1.7/aether-util-1.7.jar.sha1
+-fetchArtifact org/sonatype/aether/aether-util/1.7/aether-util-1.7.pom
+-fetchArtifact org/sonatype/aether/aether-util/1.7/aether-util-1.7.pom.sha1
+-fetchArtifact org/sonatype/forge/forge-parent/10/forge-parent-10.pom
+-fetchArtifact org/sonatype/forge/forge-parent/10/forge-parent-10.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-velocity/1.1.8/plexus-velocity-1.1.8.jar
++fetchArtifact org/codehaus/plexus/plexus-velocity/1.1.8/plexus-velocity-1.1.8.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-velocity/1.1.7/plexus-velocity-1.1.7.pom
++fetchArtifact org/codehaus/plexus/plexus-velocity/1.1.7/plexus-velocity-1.1.7.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-velocity/1.1.7/plexus-velocity-1.1.7.jar
++fetchArtifact org/codehaus/plexus/plexus-velocity/1.1.7/plexus-velocity-1.1.7.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-compiler-api/1.9.1/plexus-compiler-api-1.9.1.pom
++fetchArtifact org/codehaus/plexus/plexus-compiler-api/1.9.1/plexus-compiler-api-1.9.1.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-compiler-api/1.9.1/plexus-compiler-api-1.9.1.jar
++fetchArtifact org/codehaus/plexus/plexus-compiler-api/1.9.1/plexus-compiler-api-1.9.1.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-compiler/1.9.1/plexus-compiler-1.9.1.pom
++fetchArtifact org/codehaus/plexus/plexus-compiler/1.9.1/plexus-compiler-1.9.1.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-compiler-manager/1.9.1/plexus-compiler-manager-1.9.1.pom
++fetchArtifact org/codehaus/plexus/plexus-compiler-manager/1.9.1/plexus-compiler-manager-1.9.1.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-compiler-manager/1.9.1/plexus-compiler-manager-1.9.1.jar
++fetchArtifact org/codehaus/plexus/plexus-compiler-manager/1.9.1/plexus-compiler-manager-1.9.1.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-compiler-javac/1.9.1/plexus-compiler-javac-1.9.1.pom
++fetchArtifact org/codehaus/plexus/plexus-compiler-javac/1.9.1/plexus-compiler-javac-1.9.1.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-compiler-javac/1.9.1/plexus-compiler-javac-1.9.1.jar
++fetchArtifact org/codehaus/plexus/plexus-compiler-javac/1.9.1/plexus-compiler-javac-1.9.1.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-compilers/1.9.1/plexus-compilers-1.9.1.pom
++fetchArtifact org/codehaus/plexus/plexus-compilers/1.9.1/plexus-compilers-1.9.1.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-io/2.0.2/plexus-io-2.0.2.pom
++fetchArtifact org/codehaus/plexus/plexus-io/2.0.2/plexus-io-2.0.2.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-io/2.0.2/plexus-io-2.0.2.jar
++fetchArtifact org/codehaus/plexus/plexus-io/2.0.2/plexus-io-2.0.2.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-io/2.0.1/plexus-io-2.0.1.pom
++fetchArtifact org/codehaus/plexus/plexus-io/2.0.1/plexus-io-2.0.1.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-io/1.0/plexus-io-1.0.pom
++fetchArtifact org/codehaus/plexus/plexus-io/1.0/plexus-io-1.0.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-io/1.0/plexus-io-1.0.jar
++fetchArtifact org/codehaus/plexus/plexus-io/1.0/plexus-io-1.0.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-io/1.0-alpha-1/plexus-io-1.0-alpha-1.pom
++fetchArtifact org/codehaus/plexus/plexus-io/1.0-alpha-1/plexus-io-1.0-alpha-1.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-io/1.0-alpha-1/plexus-io-1.0-alpha-1.jar
++fetchArtifact org/codehaus/plexus/plexus-io/1.0-alpha-1/plexus-io-1.0-alpha-1.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-io/2.0.6/plexus-io-2.0.6.pom
++fetchArtifact org/codehaus/plexus/plexus-io/2.0.6/plexus-io-2.0.6.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-io/2.0.6/plexus-io-2.0.6.jar
++fetchArtifact org/codehaus/plexus/plexus-io/2.0.6/plexus-io-2.0.6.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-interactivity/1.0-alpha-6/plexus-interactivity-1.0-alpha-6.pom
++fetchArtifact org/codehaus/plexus/plexus-interactivity/1.0-alpha-6/plexus-interactivity-1.0-alpha-6.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-component-annotations/1.5.5/plexus-component-annotations-1.5.5.pom
++fetchArtifact org/codehaus/plexus/plexus-component-annotations/1.5.5/plexus-component-annotations-1.5.5.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-component-annotations/1.5.5/plexus-component-annotations-1.5.5.jar
++fetchArtifact org/codehaus/plexus/plexus-component-annotations/1.5.5/plexus-component-annotations-1.5.5.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-component-annotations/1.5.4/plexus-component-annotations-1.5.4.pom
++fetchArtifact org/codehaus/plexus/plexus-component-annotations/1.5.4/plexus-component-annotations-1.5.4.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-classworlds/2.2.3/plexus-classworlds-2.2.3.pom
++fetchArtifact org/codehaus/plexus/plexus-classworlds/2.2.3/plexus-classworlds-2.2.3.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-classworlds/2.2.3/plexus-classworlds-2.2.3.jar
++fetchArtifact org/codehaus/plexus/plexus-classworlds/2.2.3/plexus-classworlds-2.2.3.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-classworlds/1.2-alpha-9/plexus-classworlds-1.2-alpha-9.pom
++fetchArtifact org/codehaus/plexus/plexus-classworlds/1.2-alpha-9/plexus-classworlds-1.2-alpha-9.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-classworlds/1.2-alpha-7/plexus-classworlds-1.2-alpha-7.pom
++fetchArtifact org/codehaus/plexus/plexus-classworlds/1.2-alpha-7/plexus-classworlds-1.2-alpha-7.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-classworlds/1.2-alpha-6/plexus-classworlds-1.2-alpha-6.pom
++fetchArtifact org/codehaus/plexus/plexus-classworlds/1.2-alpha-6/plexus-classworlds-1.2-alpha-6.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-classworlds/2.2.2/plexus-classworlds-2.2.2.pom
++fetchArtifact org/codehaus/plexus/plexus-classworlds/2.2.2/plexus-classworlds-2.2.2.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-i18n/1.0-beta-7/plexus-i18n-1.0-beta-7.pom
++fetchArtifact org/codehaus/plexus/plexus-i18n/1.0-beta-7/plexus-i18n-1.0-beta-7.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-i18n/1.0-beta-7/plexus-i18n-1.0-beta-7.jar
++fetchArtifact org/codehaus/plexus/plexus-i18n/1.0-beta-7/plexus-i18n-1.0-beta-7.jar.sha1
++fetchArtifact org/codehaus/plexus/plexus-component-api/1.0-alpha-15/plexus-component-api-1.0-alpha-15.pom
++fetchArtifact org/codehaus/plexus/plexus-component-api/1.0-alpha-15/plexus-component-api-1.0-alpha-15.pom.sha1
++fetchArtifact org/codehaus/plexus/plexus-component-api/1.0-alpha-16/plexus-component-api-1.0-alpha-16.pom
++fetchArtifact org/codehaus/plexus/plexus-component-api/1.0-alpha-16/plexus-component-api-1.0-alpha-16.pom.sha1
++fetchArtifact org/sonatype/spice/spice-parent/16/spice-parent-16.pom
++fetchArtifact org/sonatype/spice/spice-parent/16/spice-parent-16.pom.sha1
++fetchArtifact org/sonatype/spice/spice-parent/10/spice-parent-10.pom
++fetchArtifact org/sonatype/spice/spice-parent/10/spice-parent-10.pom.sha1
++fetchArtifact org/sonatype/spice/spice-parent/17/spice-parent-17.pom
++fetchArtifact org/sonatype/spice/spice-parent/17/spice-parent-17.pom.sha1
++fetchArtifact org/sonatype/spice/spice-parent/12/spice-parent-12.pom
++fetchArtifact org/sonatype/spice/spice-parent/12/spice-parent-12.pom.sha1
++fetchArtifact org/sonatype/forge/forge-parent/5/forge-parent-5.pom
++fetchArtifact org/sonatype/forge/forge-parent/5/forge-parent-5.pom.sha1
+ fetchArtifact org/sonatype/forge/forge-parent/3/forge-parent-3.pom
+ fetchArtifact org/sonatype/forge/forge-parent/3/forge-parent-3.pom.sha1
++fetchArtifact org/sonatype/forge/forge-parent/10/forge-parent-10.pom
++fetchArtifact org/sonatype/forge/forge-parent/10/forge-parent-10.pom.sha1
+ fetchArtifact org/sonatype/forge/forge-parent/4/forge-parent-4.pom
+ fetchArtifact org/sonatype/forge/forge-parent/4/forge-parent-4.pom.sha1
+-fetchArtifact org/sonatype/forge/forge-parent/5/forge-parent-5.pom
+-fetchArtifact org/sonatype/forge/forge-parent/5/forge-parent-5.pom.sha1
+ fetchArtifact org/sonatype/forge/forge-parent/6/forge-parent-6.pom
+ fetchArtifact org/sonatype/forge/forge-parent/6/forge-parent-6.pom.sha1
+-fetchArtifact org/sonatype/oss/oss-parent/6/oss-parent-6.pom
+-fetchArtifact org/sonatype/oss/oss-parent/6/oss-parent-6.pom.sha1
+-fetchArtifact org/sonatype/oss/oss-parent/7/oss-parent-7.pom
+-fetchArtifact org/sonatype/oss/oss-parent/7/oss-parent-7.pom.sha1
+-fetchArtifact org/sonatype/plexus/plexus-build-api/0.0.4/plexus-build-api-0.0.4.jar
+-fetchArtifact org/sonatype/plexus/plexus-build-api/0.0.4/plexus-build-api-0.0.4.jar.sha1
+ fetchArtifact org/sonatype/plexus/plexus-build-api/0.0.4/plexus-build-api-0.0.4.pom
+ fetchArtifact org/sonatype/plexus/plexus-build-api/0.0.4/plexus-build-api-0.0.4.pom.sha1
+-fetchArtifact org/sonatype/plexus/plexus-cipher/1.4/plexus-cipher-1.4.jar
+-fetchArtifact org/sonatype/plexus/plexus-cipher/1.4/plexus-cipher-1.4.jar.sha1
+-fetchArtifact org/sonatype/plexus/plexus-cipher/1.4/plexus-cipher-1.4.pom
+-fetchArtifact org/sonatype/plexus/plexus-cipher/1.4/plexus-cipher-1.4.pom.sha1
+-fetchArtifact org/sonatype/plexus/plexus-sec-dispatcher/1.3/plexus-sec-dispatcher-1.3.jar
+-fetchArtifact org/sonatype/plexus/plexus-sec-dispatcher/1.3/plexus-sec-dispatcher-1.3.jar.sha1
++fetchArtifact org/sonatype/plexus/plexus-build-api/0.0.4/plexus-build-api-0.0.4.jar
++fetchArtifact org/sonatype/plexus/plexus-build-api/0.0.4/plexus-build-api-0.0.4.jar.sha1
+ fetchArtifact org/sonatype/plexus/plexus-sec-dispatcher/1.3/plexus-sec-dispatcher-1.3.pom
+ fetchArtifact org/sonatype/plexus/plexus-sec-dispatcher/1.3/plexus-sec-dispatcher-1.3.pom.sha1
+-fetchArtifact org/sonatype/sisu/inject/guice-bean/1.4.2/guice-bean-1.4.2.pom
+-fetchArtifact org/sonatype/sisu/inject/guice-bean/1.4.2/guice-bean-1.4.2.pom.sha1
++fetchArtifact org/sonatype/plexus/plexus-sec-dispatcher/1.3/plexus-sec-dispatcher-1.3.jar
++fetchArtifact org/sonatype/plexus/plexus-sec-dispatcher/1.3/plexus-sec-dispatcher-1.3.jar.sha1
++fetchArtifact org/sonatype/plexus/plexus-cipher/1.4/plexus-cipher-1.4.pom
++fetchArtifact org/sonatype/plexus/plexus-cipher/1.4/plexus-cipher-1.4.pom.sha1
++fetchArtifact org/sonatype/plexus/plexus-cipher/1.4/plexus-cipher-1.4.jar
++fetchArtifact org/sonatype/plexus/plexus-cipher/1.4/plexus-cipher-1.4.jar.sha1
++fetchArtifact org/sonatype/oss/oss-parent/6/oss-parent-6.pom
++fetchArtifact org/sonatype/oss/oss-parent/6/oss-parent-6.pom.sha1
++fetchArtifact org/sonatype/oss/oss-parent/7/oss-parent-7.pom
++fetchArtifact org/sonatype/oss/oss-parent/7/oss-parent-7.pom.sha1
++fetchArtifact org/sonatype/sisu/sisu-inject-plexus/1.4.2/sisu-inject-plexus-1.4.2.pom
++fetchArtifact org/sonatype/sisu/sisu-inject-plexus/1.4.2/sisu-inject-plexus-1.4.2.pom.sha1
++fetchArtifact org/sonatype/sisu/sisu-inject-plexus/1.4.2/sisu-inject-plexus-1.4.2.jar
++fetchArtifact org/sonatype/sisu/sisu-inject-plexus/1.4.2/sisu-inject-plexus-1.4.2.jar.sha1
+ fetchArtifact org/sonatype/sisu/inject/guice-plexus/1.4.2/guice-plexus-1.4.2.pom
+ fetchArtifact org/sonatype/sisu/inject/guice-plexus/1.4.2/guice-plexus-1.4.2.pom.sha1
+-fetchArtifact org/sonatype/sisu/sisu-guice/2.1.7/sisu-guice-2.1.7-noaop.jar
+-fetchArtifact org/sonatype/sisu/sisu-guice/2.1.7/sisu-guice-2.1.7-noaop.jar.sha1
+-fetchArtifact org/sonatype/sisu/sisu-guice/2.1.7/sisu-guice-2.1.7.pom
+-fetchArtifact org/sonatype/sisu/sisu-guice/2.1.7/sisu-guice-2.1.7.pom.sha1
++fetchArtifact org/sonatype/sisu/inject/guice-bean/1.4.2/guice-bean-1.4.2.pom
++fetchArtifact org/sonatype/sisu/inject/guice-bean/1.4.2/guice-bean-1.4.2.pom.sha1
+ fetchArtifact org/sonatype/sisu/sisu-inject/1.4.2/sisu-inject-1.4.2.pom
+ fetchArtifact org/sonatype/sisu/sisu-inject/1.4.2/sisu-inject-1.4.2.pom.sha1
+-fetchArtifact org/sonatype/sisu/sisu-inject-bean/1.4.2/sisu-inject-bean-1.4.2.jar
+-fetchArtifact org/sonatype/sisu/sisu-inject-bean/1.4.2/sisu-inject-bean-1.4.2.jar.sha1
+-fetchArtifact org/sonatype/sisu/sisu-inject-bean/1.4.2/sisu-inject-bean-1.4.2.pom
+-fetchArtifact org/sonatype/sisu/sisu-inject-bean/1.4.2/sisu-inject-bean-1.4.2.pom.sha1
+-fetchArtifact org/sonatype/sisu/sisu-inject-plexus/1.4.2/sisu-inject-plexus-1.4.2.pom
+-fetchArtifact org/sonatype/sisu/sisu-inject-plexus/1.4.2/sisu-inject-plexus-1.4.2.pom.sha1
+ fetchArtifact org/sonatype/sisu/sisu-parent/1.4.2/sisu-parent-1.4.2.pom
+ fetchArtifact org/sonatype/sisu/sisu-parent/1.4.2/sisu-parent-1.4.2.pom.sha1
+-fetchArtifact org/sonatype/spice/spice-parent/10/spice-parent-10.pom
+-fetchArtifact org/sonatype/spice/spice-parent/10/spice-parent-10.pom.sha1
+-fetchArtifact org/sonatype/spice/spice-parent/12/spice-parent-12.pom
+-fetchArtifact org/sonatype/spice/spice-parent/12/spice-parent-12.pom.sha1
+-fetchArtifact org/sonatype/spice/spice-parent/16/spice-parent-16.pom
+-fetchArtifact org/sonatype/spice/spice-parent/16/spice-parent-16.pom.sha1
+-fetchArtifact org/sonatype/spice/spice-parent/17/spice-parent-17.pom
+-fetchArtifact org/sonatype/spice/spice-parent/17/spice-parent-17.pom.sha1
+-fetchArtifact org/vafer/jdependency/0.7/jdependency-0.7.jar
+-fetchArtifact org/vafer/jdependency/0.7/jdependency-0.7.jar.sha1
++fetchArtifact org/sonatype/sisu/sisu-inject-bean/1.4.2/sisu-inject-bean-1.4.2.pom
++fetchArtifact org/sonatype/sisu/sisu-inject-bean/1.4.2/sisu-inject-bean-1.4.2.pom.sha1
++fetchArtifact org/sonatype/sisu/sisu-inject-bean/1.4.2/sisu-inject-bean-1.4.2.jar
++fetchArtifact org/sonatype/sisu/sisu-inject-bean/1.4.2/sisu-inject-bean-1.4.2.jar.sha1
++fetchArtifact org/sonatype/sisu/sisu-guice/2.1.7/sisu-guice-2.1.7.pom
++fetchArtifact org/sonatype/sisu/sisu-guice/2.1.7/sisu-guice-2.1.7.pom.sha1
++fetchArtifact org/sonatype/sisu/sisu-guice/2.1.7/sisu-guice-2.1.7-noaop.jar
++fetchArtifact org/sonatype/sisu/sisu-guice/2.1.7/sisu-guice-2.1.7-noaop.jar.sha1
++fetchArtifact org/sonatype/aether/aether-api/1.7/aether-api-1.7.pom
++fetchArtifact org/sonatype/aether/aether-api/1.7/aether-api-1.7.pom.sha1
++fetchArtifact org/sonatype/aether/aether-api/1.7/aether-api-1.7.jar
++fetchArtifact org/sonatype/aether/aether-api/1.7/aether-api-1.7.jar.sha1
++fetchArtifact org/sonatype/aether/aether-parent/1.7/aether-parent-1.7.pom
++fetchArtifact org/sonatype/aether/aether-parent/1.7/aether-parent-1.7.pom.sha1
++fetchArtifact org/sonatype/aether/aether-util/1.7/aether-util-1.7.pom
++fetchArtifact org/sonatype/aether/aether-util/1.7/aether-util-1.7.pom.sha1
++fetchArtifact org/sonatype/aether/aether-util/1.7/aether-util-1.7.jar
++fetchArtifact org/sonatype/aether/aether-util/1.7/aether-util-1.7.jar.sha1
++fetchArtifact org/sonatype/aether/aether-impl/1.7/aether-impl-1.7.pom
++fetchArtifact org/sonatype/aether/aether-impl/1.7/aether-impl-1.7.pom.sha1
++fetchArtifact org/sonatype/aether/aether-impl/1.7/aether-impl-1.7.jar
++fetchArtifact org/sonatype/aether/aether-impl/1.7/aether-impl-1.7.jar.sha1
++fetchArtifact org/sonatype/aether/aether-spi/1.7/aether-spi-1.7.pom
++fetchArtifact org/sonatype/aether/aether-spi/1.7/aether-spi-1.7.pom.sha1
++fetchArtifact org/sonatype/aether/aether-spi/1.7/aether-spi-1.7.jar
++fetchArtifact org/sonatype/aether/aether-spi/1.7/aether-spi-1.7.jar.sha1
++fetchArtifact org/hamcrest/hamcrest-core/1.1/hamcrest-core-1.1.pom
++fetchArtifact org/hamcrest/hamcrest-core/1.1/hamcrest-core-1.1.pom.sha1
++fetchArtifact org/hamcrest/hamcrest-core/1.1/hamcrest-core-1.1.jar
++fetchArtifact org/hamcrest/hamcrest-core/1.1/hamcrest-core-1.1.jar.sha1
++fetchArtifact org/hamcrest/hamcrest-parent/1.1/hamcrest-parent-1.1.pom
++fetchArtifact org/hamcrest/hamcrest-parent/1.1/hamcrest-parent-1.1.pom.sha1
++fetchArtifact org/beanshell/bsh/2.0b4/bsh-2.0b4.pom
++fetchArtifact org/beanshell/bsh/2.0b4/bsh-2.0b4.pom.sha1
++fetchArtifact org/beanshell/bsh/2.0b4/bsh-2.0b4.jar
++fetchArtifact org/beanshell/bsh/2.0b4/bsh-2.0b4.jar.sha1
++fetchArtifact org/beanshell/beanshell/2.0b4/beanshell-2.0b4.pom
++fetchArtifact org/beanshell/beanshell/2.0b4/beanshell-2.0b4.pom.sha1
++fetchArtifact org/mortbay/jetty/jetty/6.1.25/jetty-6.1.25.pom
++fetchArtifact org/mortbay/jetty/jetty/6.1.25/jetty-6.1.25.pom.sha1
++fetchArtifact org/mortbay/jetty/jetty/6.1.25/jetty-6.1.25.jar
++fetchArtifact org/mortbay/jetty/jetty/6.1.25/jetty-6.1.25.jar.sha1
++fetchArtifact org/mortbay/jetty/project/6.1.25/project-6.1.25.pom
++fetchArtifact org/mortbay/jetty/project/6.1.25/project-6.1.25.pom.sha1
++fetchArtifact org/mortbay/jetty/jetty-parent/10/jetty-parent-10.pom
++fetchArtifact org/mortbay/jetty/jetty-parent/10/jetty-parent-10.pom.sha1
++fetchArtifact org/mortbay/jetty/jetty-parent/7/jetty-parent-7.pom
++fetchArtifact org/mortbay/jetty/jetty-parent/7/jetty-parent-7.pom.sha1
++fetchArtifact org/mortbay/jetty/jetty-util/6.1.25/jetty-util-6.1.25.pom
++fetchArtifact org/mortbay/jetty/jetty-util/6.1.25/jetty-util-6.1.25.pom.sha1
++fetchArtifact org/mortbay/jetty/jetty-util/6.1.25/jetty-util-6.1.25.jar
++fetchArtifact org/mortbay/jetty/jetty-util/6.1.25/jetty-util-6.1.25.jar.sha1
++fetchArtifact org/mortbay/jetty/servlet-api/2.5-20081211/servlet-api-2.5-20081211.pom
++fetchArtifact org/mortbay/jetty/servlet-api/2.5-20081211/servlet-api-2.5-20081211.pom.sha1
++fetchArtifact org/mortbay/jetty/servlet-api/2.5-20081211/servlet-api-2.5-20081211.jar
++fetchArtifact org/mortbay/jetty/servlet-api/2.5-20081211/servlet-api-2.5-20081211.jar.sha1
++fetchArtifact org/eclipse/jetty/jetty-parent/14/jetty-parent-14.pom
++fetchArtifact org/eclipse/jetty/jetty-parent/14/jetty-parent-14.pom.sha1
++fetchArtifact org/eclipse/aether/aether-util/0.9.0.M2/aether-util-0.9.0.M2.pom
++fetchArtifact org/eclipse/aether/aether-util/0.9.0.M2/aether-util-0.9.0.M2.pom.sha1
++fetchArtifact org/eclipse/aether/aether-util/0.9.0.M2/aether-util-0.9.0.M2.jar
++fetchArtifact org/eclipse/aether/aether-util/0.9.0.M2/aether-util-0.9.0.M2.jar.sha1
++fetchArtifact org/eclipse/aether/aether/0.9.0.M2/aether-0.9.0.M2.pom
++fetchArtifact org/eclipse/aether/aether/0.9.0.M2/aether-0.9.0.M2.pom.sha1
++fetchArtifact org/mockito/mockito-core/1.8.5/mockito-core-1.8.5.pom
++fetchArtifact org/mockito/mockito-core/1.8.5/mockito-core-1.8.5.pom.sha1
++fetchArtifact org/mockito/mockito-core/1.8.5/mockito-core-1.8.5.jar
++fetchArtifact org/mockito/mockito-core/1.8.5/mockito-core-1.8.5.jar.sha1
++fetchArtifact org/objenesis/objenesis/1.0/objenesis-1.0.pom
++fetchArtifact org/objenesis/objenesis/1.0/objenesis-1.0.pom.sha1
++fetchArtifact org/objenesis/objenesis/1.0/objenesis-1.0.jar
++fetchArtifact org/objenesis/objenesis/1.0/objenesis-1.0.jar.sha1
++fetchArtifact org/jdom/jdom/1.1/jdom-1.1.pom
++fetchArtifact org/jdom/jdom/1.1/jdom-1.1.pom.sha1
++fetchArtifact org/jdom/jdom/1.1/jdom-1.1.jar
++fetchArtifact org/jdom/jdom/1.1/jdom-1.1.jar.sha1
+ fetchArtifact org/vafer/jdependency/0.7/jdependency-0.7.pom
+ fetchArtifact org/vafer/jdependency/0.7/jdependency-0.7.pom.sha1
+-fetchArtifact oro/oro/2.0.8/oro-2.0.8.jar
+-fetchArtifact oro/oro/2.0.8/oro-2.0.8.jar.sha1
++fetchArtifact org/vafer/jdependency/0.7/jdependency-0.7.jar
++fetchArtifact org/vafer/jdependency/0.7/jdependency-0.7.jar.sha1
++fetchArtifact com/google/protobuf/protobuf-java/2.6.1/protobuf-java-2.6.1.pom
++fetchArtifact com/google/protobuf/protobuf-java/2.6.1/protobuf-java-2.6.1.pom.sha1
++fetchArtifact com/google/protobuf/protobuf-java/2.6.1/protobuf-java-2.6.1.jar
++fetchArtifact com/google/protobuf/protobuf-java/2.6.1/protobuf-java-2.6.1.jar.sha1
++fetchArtifact com/google/google/1/google-1.pom
++fetchArtifact com/google/google/1/google-1.pom.sha1
++fetchArtifact com/google/guava/guava/11.0.2/guava-11.0.2.pom
++fetchArtifact com/google/guava/guava/11.0.2/guava-11.0.2.pom.sha1
++fetchArtifact com/google/guava/guava/11.0.2/guava-11.0.2.jar
++fetchArtifact com/google/guava/guava/11.0.2/guava-11.0.2.jar.sha1
++fetchArtifact com/google/guava/guava-parent/11.0.2/guava-parent-11.0.2.pom
++fetchArtifact com/google/guava/guava-parent/11.0.2/guava-parent-11.0.2.pom.sha1
++fetchArtifact com/google/code/findbugs/jsr305/1.3.9/jsr305-1.3.9.pom
++fetchArtifact com/google/code/findbugs/jsr305/1.3.9/jsr305-1.3.9.pom.sha1
++fetchArtifact com/google/code/findbugs/jsr305/1.3.9/jsr305-1.3.9.jar
++fetchArtifact com/google/code/findbugs/jsr305/1.3.9/jsr305-1.3.9.jar.sha1
++fetchArtifact com/google/collections/google-collections/1.0/google-collections-1.0.pom
++fetchArtifact com/google/collections/google-collections/1.0/google-collections-1.0.pom.sha1
++fetchArtifact com/jcraft/jsch/0.1.44-1/jsch-0.1.44-1.pom
++fetchArtifact com/jcraft/jsch/0.1.44-1/jsch-0.1.44-1.pom.sha1
++fetchArtifact com/jcraft/jsch/0.1.44-1/jsch-0.1.44-1.jar
++fetchArtifact com/jcraft/jsch/0.1.44-1/jsch-0.1.44-1.jar.sha1
++fetchArtifact com/thoughtworks/qdox/qdox/1.12/qdox-1.12.pom
++fetchArtifact com/thoughtworks/qdox/qdox/1.12/qdox-1.12.pom.sha1
++fetchArtifact com/thoughtworks/qdox/qdox/1.12/qdox-1.12.jar
++fetchArtifact com/thoughtworks/qdox/qdox/1.12/qdox-1.12.jar.sha1
++fetchArtifact junit/junit/4.10/junit-4.10.pom
++fetchArtifact junit/junit/4.10/junit-4.10.pom.sha1
++fetchArtifact junit/junit/3.8.1/junit-3.8.1.pom
++fetchArtifact junit/junit/3.8.1/junit-3.8.1.pom.sha1
++fetchArtifact junit/junit/3.8.1/junit-3.8.1.jar
++fetchArtifact junit/junit/3.8.1/junit-3.8.1.jar.sha1
++fetchArtifact junit/junit/3.8.2/junit-3.8.2.pom
++fetchArtifact junit/junit/3.8.2/junit-3.8.2.pom.sha1
++fetchArtifact classworlds/classworlds/1.1-alpha-2/classworlds-1.1-alpha-2.pom
++fetchArtifact classworlds/classworlds/1.1-alpha-2/classworlds-1.1-alpha-2.pom.sha1
++fetchArtifact classworlds/classworlds/1.1-alpha-2/classworlds-1.1-alpha-2.jar
++fetchArtifact classworlds/classworlds/1.1-alpha-2/classworlds-1.1-alpha-2.jar.sha1
++fetchArtifact classworlds/classworlds/1.1/classworlds-1.1.pom
++fetchArtifact classworlds/classworlds/1.1/classworlds-1.1.pom.sha1
++fetchArtifact classworlds/classworlds/1.1/classworlds-1.1.jar
++fetchArtifact classworlds/classworlds/1.1/classworlds-1.1.jar.sha1
++fetchArtifact commons-cli/commons-cli/1.0/commons-cli-1.0.pom
++fetchArtifact commons-cli/commons-cli/1.0/commons-cli-1.0.pom.sha1
++fetchArtifact commons-cli/commons-cli/1.0/commons-cli-1.0.jar
++fetchArtifact commons-cli/commons-cli/1.0/commons-cli-1.0.jar.sha1
++fetchArtifact doxia/doxia-sink-api/1.0-alpha-4/doxia-sink-api-1.0-alpha-4.pom
++fetchArtifact doxia/doxia-sink-api/1.0-alpha-4/doxia-sink-api-1.0-alpha-4.pom.sha1
++fetchArtifact commons-collections/commons-collections/3.1/commons-collections-3.1.pom
++fetchArtifact commons-collections/commons-collections/3.1/commons-collections-3.1.pom.sha1
++fetchArtifact commons-collections/commons-collections/3.1/commons-collections-3.1.jar
++fetchArtifact commons-collections/commons-collections/3.1/commons-collections-3.1.jar.sha1
++fetchArtifact commons-collections/commons-collections/3.2.1/commons-collections-3.2.1.pom
++fetchArtifact commons-collections/commons-collections/3.2.1/commons-collections-3.2.1.pom.sha1
++fetchArtifact commons-collections/commons-collections/3.2.1/commons-collections-3.2.1.jar
++fetchArtifact commons-collections/commons-collections/3.2.1/commons-collections-3.2.1.jar.sha1
++fetchArtifact commons-collections/commons-collections/2.0/commons-collections-2.0.pom
++fetchArtifact commons-collections/commons-collections/2.0/commons-collections-2.0.pom.sha1
++fetchArtifact commons-collections/commons-collections/2.1/commons-collections-2.1.pom
++fetchArtifact commons-collections/commons-collections/2.1/commons-collections-2.1.pom.sha1
++fetchArtifact commons-collections/commons-collections/3.2/commons-collections-3.2.pom
++fetchArtifact commons-collections/commons-collections/3.2/commons-collections-3.2.pom.sha1
++fetchArtifact commons-collections/commons-collections/3.2/commons-collections-3.2.jar
++fetchArtifact commons-collections/commons-collections/3.2/commons-collections-3.2.jar.sha1
++fetchArtifact commons-lang/commons-lang/2.4/commons-lang-2.4.pom
++fetchArtifact commons-lang/commons-lang/2.4/commons-lang-2.4.pom.sha1
++fetchArtifact commons-lang/commons-lang/2.4/commons-lang-2.4.jar
++fetchArtifact commons-lang/commons-lang/2.4/commons-lang-2.4.jar.sha1
++fetchArtifact commons-lang/commons-lang/2.1/commons-lang-2.1.pom
++fetchArtifact commons-lang/commons-lang/2.1/commons-lang-2.1.pom.sha1
++fetchArtifact commons-lang/commons-lang/2.1/commons-lang-2.1.jar
++fetchArtifact commons-lang/commons-lang/2.1/commons-lang-2.1.jar.sha1
++fetchArtifact commons-lang/commons-lang/2.5/commons-lang-2.5.pom
++fetchArtifact commons-lang/commons-lang/2.5/commons-lang-2.5.pom.sha1
++fetchArtifact commons-lang/commons-lang/2.5/commons-lang-2.5.jar
++fetchArtifact commons-lang/commons-lang/2.5/commons-lang-2.5.jar.sha1
++fetchArtifact commons-lang/commons-lang/2.6/commons-lang-2.6.pom
++fetchArtifact commons-lang/commons-lang/2.6/commons-lang-2.6.pom.sha1
++fetchArtifact commons-lang/commons-lang/2.6/commons-lang-2.6.jar
++fetchArtifact commons-lang/commons-lang/2.6/commons-lang-2.6.jar.sha1
+ fetchArtifact oro/oro/2.0.8/oro-2.0.8.pom
+ fetchArtifact oro/oro/2.0.8/oro-2.0.8.pom.sha1
+-fetchArtifact sslext/sslext/1.2-0/sslext-1.2-0.jar
+-fetchArtifact sslext/sslext/1.2-0/sslext-1.2-0.jar.sha1
+-fetchArtifact sslext/sslext/1.2-0/sslext-1.2-0.pom
+-fetchArtifact sslext/sslext/1.2-0/sslext-1.2-0.pom.sha1
+-fetchArtifact velocity/velocity/1.5/velocity-1.5.jar
+-fetchArtifact velocity/velocity/1.5/velocity-1.5.jar.sha1
++fetchArtifact oro/oro/2.0.8/oro-2.0.8.jar
++fetchArtifact oro/oro/2.0.8/oro-2.0.8.jar.sha1
+ fetchArtifact velocity/velocity/1.5/velocity-1.5.pom
+ fetchArtifact velocity/velocity/1.5/velocity-1.5.pom.sha1
+-fetchArtifact xerces/xercesImpl/2.9.1/xercesImpl-2.9.1.jar
+-fetchArtifact xerces/xercesImpl/2.9.1/xercesImpl-2.9.1.jar.sha1
++fetchArtifact velocity/velocity/1.5/velocity-1.5.jar
++fetchArtifact velocity/velocity/1.5/velocity-1.5.jar.sha1
+ fetchArtifact xerces/xercesImpl/2.9.1/xercesImpl-2.9.1.pom
+ fetchArtifact xerces/xercesImpl/2.9.1/xercesImpl-2.9.1.pom.sha1
+-fetchArtifact xml-apis/xml-apis/1.0.b2/xml-apis-1.0.b2.jar
+-fetchArtifact xml-apis/xml-apis/1.0.b2/xml-apis-1.0.b2.jar.sha1
+-fetchArtifact xml-apis/xml-apis/1.0.b2/xml-apis-1.0.b2.pom
+-fetchArtifact xml-apis/xml-apis/1.0.b2/xml-apis-1.0.b2.pom.sha1
+-fetchArtifact xml-apis/xml-apis/1.3.04/xml-apis-1.3.04.jar
+-fetchArtifact xml-apis/xml-apis/1.3.04/xml-apis-1.3.04.jar.sha1
++fetchArtifact xerces/xercesImpl/2.9.1/xercesImpl-2.9.1.jar
++fetchArtifact xerces/xercesImpl/2.9.1/xercesImpl-2.9.1.jar.sha1
+ fetchArtifact xml-apis/xml-apis/1.3.04/xml-apis-1.3.04.pom
+ fetchArtifact xml-apis/xml-apis/1.3.04/xml-apis-1.3.04.pom.sha1
++fetchArtifact xml-apis/xml-apis/1.3.04/xml-apis-1.3.04.jar
++fetchArtifact xml-apis/xml-apis/1.3.04/xml-apis-1.3.04.jar.sha1
++fetchArtifact xml-apis/xml-apis/1.0.b2/xml-apis-1.0.b2.pom
++fetchArtifact xml-apis/xml-apis/1.0.b2/xml-apis-1.0.b2.pom.sha1
++fetchArtifact xml-apis/xml-apis/1.0.b2/xml-apis-1.0.b2.jar
++fetchArtifact xml-apis/xml-apis/1.0.b2/xml-apis-1.0.b2.jar.sha1
+ fetchArtifact xml-apis/xml-apis/2.0.2/xml-apis-2.0.2.pom
+ fetchArtifact xml-apis/xml-apis/2.0.2/xml-apis-2.0.2.pom.sha1
++fetchArtifact commons-logging/commons-logging/1.1.1/commons-logging-1.1.1.pom
++fetchArtifact commons-logging/commons-logging/1.1.1/commons-logging-1.1.1.pom.sha1
++fetchArtifact commons-logging/commons-logging/1.1.1/commons-logging-1.1.1.jar
++fetchArtifact commons-logging/commons-logging/1.1.1/commons-logging-1.1.1.jar.sha1
++fetchArtifact commons-logging/commons-logging/1.0.3/commons-logging-1.0.3.pom
++fetchArtifact commons-logging/commons-logging/1.0.3/commons-logging-1.0.3.pom.sha1
++fetchArtifact commons-logging/commons-logging/1.1/commons-logging-1.1.pom
++fetchArtifact commons-logging/commons-logging/1.1/commons-logging-1.1.pom.sha1
++fetchArtifact commons-logging/commons-logging/1.0/commons-logging-1.0.pom
++fetchArtifact commons-logging/commons-logging/1.0/commons-logging-1.0.pom.sha1
++fetchArtifact commons-logging/commons-logging/1.0.4/commons-logging-1.0.4.pom
++fetchArtifact commons-logging/commons-logging/1.0.4/commons-logging-1.0.4.pom.sha1
++fetchArtifact commons-logging/commons-logging/1.0.4/commons-logging-1.0.4.jar
++fetchArtifact commons-logging/commons-logging/1.0.4/commons-logging-1.0.4.jar.sha1
++fetchArtifact commons-logging/commons-logging-api/1.1/commons-logging-api-1.1.pom
++fetchArtifact commons-logging/commons-logging-api/1.1/commons-logging-api-1.1.pom.sha1
++fetchArtifact commons-codec/commons-codec/1.3/commons-codec-1.3.pom
++fetchArtifact commons-codec/commons-codec/1.3/commons-codec-1.3.pom.sha1
++fetchArtifact commons-codec/commons-codec/1.3/commons-codec-1.3.jar
++fetchArtifact commons-codec/commons-codec/1.3/commons-codec-1.3.jar.sha1
++fetchArtifact commons-codec/commons-codec/1.2/commons-codec-1.2.pom
++fetchArtifact commons-codec/commons-codec/1.2/commons-codec-1.2.pom.sha1
++fetchArtifact commons-codec/commons-codec/1.2/commons-codec-1.2.jar
++fetchArtifact commons-codec/commons-codec/1.2/commons-codec-1.2.jar.sha1
++fetchArtifact javax/servlet/servlet-api/2.5/servlet-api-2.5.pom
++fetchArtifact javax/servlet/servlet-api/2.5/servlet-api-2.5.pom.sha1
++fetchArtifact javax/servlet/servlet-api/2.5/servlet-api-2.5.jar
++fetchArtifact javax/servlet/servlet-api/2.5/servlet-api-2.5.jar.sha1
++fetchArtifact javax/servlet/servlet-api/2.3/servlet-api-2.3.pom
++fetchArtifact javax/servlet/servlet-api/2.3/servlet-api-2.3.pom.sha1
++fetchArtifact commons-beanutils/commons-beanutils/1.7.0/commons-beanutils-1.7.0.pom
++fetchArtifact commons-beanutils/commons-beanutils/1.7.0/commons-beanutils-1.7.0.pom.sha1
++fetchArtifact commons-beanutils/commons-beanutils/1.7.0/commons-beanutils-1.7.0.jar
++fetchArtifact commons-beanutils/commons-beanutils/1.7.0/commons-beanutils-1.7.0.jar.sha1
++fetchArtifact commons-beanutils/commons-beanutils/1.6/commons-beanutils-1.6.pom
++fetchArtifact commons-beanutils/commons-beanutils/1.6/commons-beanutils-1.6.pom.sha1
++fetchArtifact commons-digester/commons-digester/1.8/commons-digester-1.8.pom
++fetchArtifact commons-digester/commons-digester/1.8/commons-digester-1.8.pom.sha1
++fetchArtifact commons-digester/commons-digester/1.8/commons-digester-1.8.jar
++fetchArtifact commons-digester/commons-digester/1.8/commons-digester-1.8.jar.sha1
++fetchArtifact commons-digester/commons-digester/1.6/commons-digester-1.6.pom
++fetchArtifact commons-digester/commons-digester/1.6/commons-digester-1.6.pom.sha1
++fetchArtifact commons-digester/commons-digester/1.6/commons-digester-1.6.jar
++fetchArtifact commons-digester/commons-digester/1.6/commons-digester-1.6.jar.sha1
++fetchArtifact log4j/log4j/1.2.12/log4j-1.2.12.pom
++fetchArtifact log4j/log4j/1.2.12/log4j-1.2.12.pom.sha1
++fetchArtifact log4j/log4j/1.2.14/log4j-1.2.14.pom
++fetchArtifact log4j/log4j/1.2.14/log4j-1.2.14.pom.sha1
++fetchArtifact log4j/log4j/1.2.14/log4j-1.2.14.jar
++fetchArtifact log4j/log4j/1.2.14/log4j-1.2.14.jar.sha1
++fetchArtifact logkit/logkit/1.0.1/logkit-1.0.1.pom
++fetchArtifact logkit/logkit/1.0.1/logkit-1.0.1.pom.sha1
++fetchArtifact avalon-framework/avalon-framework/4.1.3/avalon-framework-4.1.3.pom
++fetchArtifact avalon-framework/avalon-framework/4.1.3/avalon-framework-4.1.3.pom.sha1
++fetchArtifact commons-chain/commons-chain/1.1/commons-chain-1.1.pom
++fetchArtifact commons-chain/commons-chain/1.1/commons-chain-1.1.pom.sha1
++fetchArtifact commons-chain/commons-chain/1.1/commons-chain-1.1.jar
++fetchArtifact commons-chain/commons-chain/1.1/commons-chain-1.1.jar.sha1
++fetchArtifact commons-validator/commons-validator/1.3.1/commons-validator-1.3.1.pom
++fetchArtifact commons-validator/commons-validator/1.3.1/commons-validator-1.3.1.pom.sha1
++fetchArtifact commons-validator/commons-validator/1.3.1/commons-validator-1.3.1.jar
++fetchArtifact commons-validator/commons-validator/1.3.1/commons-validator-1.3.1.jar.sha1
++fetchArtifact commons-validator/commons-validator/1.2.0/commons-validator-1.2.0.pom
++fetchArtifact commons-validator/commons-validator/1.2.0/commons-validator-1.2.0.pom.sha1
++fetchArtifact commons-validator/commons-validator/1.2.0/commons-validator-1.2.0.jar
++fetchArtifact commons-validator/commons-validator/1.2.0/commons-validator-1.2.0.jar.sha1
++fetchArtifact dom4j/dom4j/1.1/dom4j-1.1.pom
++fetchArtifact dom4j/dom4j/1.1/dom4j-1.1.pom.sha1
++fetchArtifact dom4j/dom4j/1.1/dom4j-1.1.jar
++fetchArtifact dom4j/dom4j/1.1/dom4j-1.1.jar.sha1
++fetchArtifact sslext/sslext/1.2-0/sslext-1.2-0.pom
++fetchArtifact sslext/sslext/1.2-0/sslext-1.2-0.pom.sha1
++fetchArtifact sslext/sslext/1.2-0/sslext-1.2-0.jar
++fetchArtifact sslext/sslext/1.2-0/sslext-1.2-0.jar.sha1
++fetchArtifact antlr/antlr/2.7.2/antlr-2.7.2.pom
++fetchArtifact antlr/antlr/2.7.2/antlr-2.7.2.pom.sha1
++fetchArtifact antlr/antlr/2.7.2/antlr-2.7.2.jar
++fetchArtifact antlr/antlr/2.7.2/antlr-2.7.2.jar.sha1
++fetchArtifact commons-io/commons-io/1.4/commons-io-1.4.pom
++fetchArtifact commons-io/commons-io/1.4/commons-io-1.4.pom.sha1
++fetchArtifact commons-io/commons-io/1.4/commons-io-1.4.jar
++fetchArtifact commons-io/commons-io/1.4/commons-io-1.4.jar.sha1
++fetchArtifact commons-io/commons-io/1.3.2/commons-io-1.3.2.pom
++fetchArtifact commons-io/commons-io/1.3.2/commons-io-1.3.2.pom.sha1
++fetchArtifact commons-io/commons-io/1.3.2/commons-io-1.3.2.jar
++fetchArtifact commons-io/commons-io/1.3.2/commons-io-1.3.2.jar.sha1
++fetchArtifact commons-httpclient/commons-httpclient/3.1/commons-httpclient-3.1.pom
++fetchArtifact commons-httpclient/commons-httpclient/3.1/commons-httpclient-3.1.pom.sha1
++fetchArtifact commons-httpclient/commons-httpclient/3.1/commons-httpclient-3.1.jar
++fetchArtifact commons-httpclient/commons-httpclient/3.1/commons-httpclient-3.1.jar.sha1
++fetchArtifact asm/asm/3.3.1/asm-3.3.1.pom
++fetchArtifact asm/asm/3.3.1/asm-3.3.1.pom.sha1
++fetchArtifact asm/asm/3.3.1/asm-3.3.1.jar
++fetchArtifact asm/asm/3.3.1/asm-3.3.1.jar.sha1
++fetchArtifact asm/asm/3.2/asm-3.2.pom
++fetchArtifact asm/asm/3.2/asm-3.2.pom.sha1
++fetchArtifact asm/asm-parent/3.3.1/asm-parent-3.3.1.pom
++fetchArtifact asm/asm-parent/3.3.1/asm-parent-3.3.1.pom.sha1
++fetchArtifact asm/asm-parent/3.2/asm-parent-3.2.pom
++fetchArtifact asm/asm-parent/3.2/asm-parent-3.2.pom.sha1
++fetchArtifact asm/asm-commons/3.3.1/asm-commons-3.3.1.pom
++fetchArtifact asm/asm-commons/3.3.1/asm-commons-3.3.1.pom.sha1
++fetchArtifact asm/asm-commons/3.3.1/asm-commons-3.3.1.jar
++fetchArtifact asm/asm-commons/3.3.1/asm-commons-3.3.1.jar.sha1
++fetchArtifact asm/asm-commons/3.2/asm-commons-3.2.pom
++fetchArtifact asm/asm-commons/3.2/asm-commons-3.2.pom.sha1
++fetchArtifact asm/asm-tree/3.3.1/asm-tree-3.3.1.pom
++fetchArtifact asm/asm-tree/3.3.1/asm-tree-3.3.1.pom.sha1
++fetchArtifact asm/asm-tree/3.3.1/asm-tree-3.3.1.jar
++fetchArtifact asm/asm-tree/3.3.1/asm-tree-3.3.1.jar.sha1
++fetchArtifact asm/asm-tree/3.2/asm-tree-3.2.pom
++fetchArtifact asm/asm-tree/3.2/asm-tree-3.2.pom.sha1
++fetchArtifact asm/asm-analysis/3.2/asm-analysis-3.2.pom
++fetchArtifact asm/asm-analysis/3.2/asm-analysis-3.2.pom.sha1
++fetchArtifact asm/asm-analysis/3.2/asm-analysis-3.2.jar
++fetchArtifact asm/asm-analysis/3.2/asm-analysis-3.2.jar.sha1
++fetchArtifact asm/asm-util/3.2/asm-util-3.2.pom
++fetchArtifact asm/asm-util/3.2/asm-util-3.2.pom.sha1
++fetchArtifact asm/asm-util/3.2/asm-util-3.2.jar
++fetchArtifact asm/asm-util/3.2/asm-util-3.2.jar.sha1
++fetchArtifact backport-util-concurrent/backport-util-concurrent/3.1/backport-util-concurrent-3.1.pom
++fetchArtifact backport-util-concurrent/backport-util-concurrent/3.1/backport-util-concurrent-3.1.pom.sha1
++fetchArtifact backport-util-concurrent/backport-util-concurrent/3.1/backport-util-concurrent-3.1.jar
++fetchArtifact backport-util-concurrent/backport-util-concurrent/3.1/backport-util-concurrent-3.1.jar.sha1
+ 
+ stopNest
+diff --git a/pkgs/applications/networking/cluster/mesos/mesos-deps.nix b/pkgs/applications/networking/cluster/mesos/mesos-deps.nix
+index b6fcbaafbb10..1edb4a755d89 100644
+--- a/pkgs/applications/networking/cluster/mesos/mesos-deps.nix
++++ b/pkgs/applications/networking/cluster/mesos/mesos-deps.nix
+@@ -6,7 +6,7 @@ stdenv.mkDerivation {
+ 
+   outputHashAlgo = "sha256";
+   outputHashMode = "recursive";
+-  outputHash = "12c6z5yvp60v57f6nijifp14i56bb5614hac1qg528s9liaf8vml";
++  outputHash = "066ikswavq3l37x1s3pfdncyj77pvpa0kj14ax5dqb9njmsg0s11";
+ 
+   buildInputs = [ curl ];
+ 
+diff --git a/pkgs/applications/networking/cluster/mesos/nixos.patch b/pkgs/applications/networking/cluster/mesos/nixos.patch
+new file mode 100644
+index 000000000000..032357e452db
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/mesos/nixos.patch
+@@ -0,0 +1,463 @@
++diff --git a/3rdparty/stout/include/stout/os/posix/fork.hpp b/3rdparty/stout/include/stout/os/posix/fork.hpp
++index a29967d..290b98b 100644
++--- a/3rdparty/stout/include/stout/os/posix/fork.hpp
+++++ b/3rdparty/stout/include/stout/os/posix/fork.hpp
++@@ -369,7 +369,7 @@ private:
++     if (exec.isSome()) {
++       // Execute the command (via '/bin/sh -c command').
++       const char* command = exec.get().command.c_str();
++-      execlp("sh", "sh", "-c", command, (char*) nullptr);
+++      execlp("@sh@", "sh", "-c", command, (char*) nullptr);
++       EXIT(EXIT_FAILURE)
++         << "Failed to execute '" << command << "': " << os::strerror(errno);
++     } else if (wait.isSome()) {
++diff --git a/3rdparty/stout/include/stout/os/posix/shell.hpp b/3rdparty/stout/include/stout/os/posix/shell.hpp
++index 1d73ae5..9bf89b5 100644
++--- a/3rdparty/stout/include/stout/os/posix/shell.hpp
+++++ b/3rdparty/stout/include/stout/os/posix/shell.hpp
++@@ -37,7 +37,7 @@ namespace Shell {
++ // received by the callee, usually the command name and `arg1` is the
++ // second command argument received by the callee.
++ 
++-constexpr const char* name = "sh";
+++constexpr const char* name = "@sh@";
++ constexpr const char* arg0 = "sh";
++ constexpr const char* arg1 = "-c";
++ 
++diff --git a/src/Makefile.am b/src/Makefile.am
++index 28dd151..36fc6ec 100644
++--- a/src/Makefile.am
+++++ b/src/Makefile.am
++@@ -1528,7 +1528,8 @@ if HAS_JAVA
++ 
++ $(MESOS_JAR): $(MESOS_JAR_SOURCE) $(MESOS_JAR_GENERATED) java/mesos.pom
++ 	@echo "Building mesos-$(PACKAGE_VERSION).jar ..."
++-	@cd $(abs_top_builddir)/src/java && $(MVN) -B -f mesos.pom clean package
+++	@cd $(abs_top_builddir)/src/java && $(MVN) -B -f mesos.pom -Dmaven.repo.local=@mavenRepo@ clean package
+++
++ 
++ # Convenience library for JNI bindings.
++ # TODO(Charles Reiss): We really should be building the Java library
++diff --git a/src/cli/mesos-scp b/src/cli/mesos-scp
++index a71ab07..feed8c4 100755
++--- a/src/cli/mesos-scp
+++++ b/src/cli/mesos-scp
++@@ -19,7 +19,7 @@ if sys.version_info < (2,6,0):
++ 
++ 
++ def scp(host, src, dst):
++-    cmd = 'scp -pr %s %s' % (src, host + ':' + dst)
+++    cmd = '@scp@ -pr %s %s' % (src, host + ':' + dst)
++     try:
++         process = subprocess.Popen(
++             cmd,
++diff --git a/src/launcher/fetcher.cpp b/src/launcher/fetcher.cpp
++index 4456c28..e22c8fc 100644
++--- a/src/launcher/fetcher.cpp
+++++ b/src/launcher/fetcher.cpp
++@@ -68,13 +68,13 @@ static Try<bool> extract(
++       strings::endsWith(sourcePath, ".tar.bz2") ||
++       strings::endsWith(sourcePath, ".txz") ||
++       strings::endsWith(sourcePath, ".tar.xz")) {
++-    command = "tar -C '" + destinationDirectory + "' -xf";
+++    command = "@tar@ -C '" + destinationDirectory + "' -xf";
++   } else if (strings::endsWith(sourcePath, ".gz")) {
++     string pathWithoutExtension = sourcePath.substr(0, sourcePath.length() - 3);
++     string filename = Path(pathWithoutExtension).basename();
++-    command = "gzip -dc > '" + destinationDirectory + "/" + filename + "' <";
+++    command = "@gzip@ -dc > '" + destinationDirectory + "/" + filename + "' <";
++   } else if (strings::endsWith(sourcePath, ".zip")) {
++-    command = "unzip -o -d '" + destinationDirectory + "'";
+++    command = "@unzip@ -o -d '" + destinationDirectory + "'";
++   } else {
++     return false;
++   }
++@@ -162,7 +162,7 @@ static Try<string> copyFile(
++     const string& sourcePath,
++     const string& destinationPath)
++ {
++-  const string command = "cp '" + sourcePath + "' '" + destinationPath + "'";
+++  const string command = "@cp@ '" + sourcePath + "' '" + destinationPath + "'";
++ 
++   LOG(INFO) << "Copying resource with command:" << command;
++ 
++diff --git a/src/linux/perf.cpp b/src/linux/perf.cpp
++index ea823b3..170f54d 100644
++--- a/src/linux/perf.cpp
+++++ b/src/linux/perf.cpp
++@@ -125,7 +125,7 @@ private:
++     // NOTE: The watchdog process places perf in its own process group
++     // and will kill the perf process when the parent dies.
++     Try<Subprocess> _perf = subprocess(
++-        "perf",
+++        "@perf@",
++         argv,
++         Subprocess::PIPE(),
++         Subprocess::PIPE(),
++@@ -319,7 +319,7 @@ bool valid(const set<string>& events)
++   ostringstream command;
++ 
++   // Log everything to stderr which is then redirected to /dev/null.
++-  command << "perf stat --log-fd 2";
+++  command << "@perf@ stat --log-fd 2";
++   foreach (const string& event, events) {
++     command << " --event " << event;
++   }
++diff --git a/src/linux/systemd.cpp b/src/linux/systemd.cpp
++index 619aa27..c1cbfe4 100644
++--- a/src/linux/systemd.cpp
+++++ b/src/linux/systemd.cpp
++@@ -196,12 +196,19 @@ bool exists()
++   // This is static as the init system should not change while we are running.
++   static const bool exists = []() -> bool {
++     // (1) Test whether `/sbin/init` links to systemd.
++-    const Result<string> realpath = os::realpath("/sbin/init");
++-    if (realpath.isError() || realpath.isNone()) {
++-      LOG(WARNING) << "Failed to test /sbin/init for systemd environment: "
++-                   << realpath.error();
++-
++-      return false;
+++    // cstrahan: first assume we're on NixOS, then try non-NixOS
+++    Result<string> realpath = os::realpath("/run/current-system/systemd/lib/systemd/systemd");
+++    Result<string> realpathNixOS = realpath;
+++    if (realpathNixOS.isError() || realpathNixOS.isNone()) {
+++      Result<string> realpathNonNixOS = realpath = os::realpath("/sbin/init");
+++      if (realpathNonNixOS.isError() || realpathNonNixOS.isNone()) {
+++        LOG(WARNING) << "Failed to test /run/current-system/systemd/lib/systemd/systemd for systemd environment: "
+++                     << realpathNixOS.error();
+++        LOG(WARNING) << "Failed to test /sbin/init for systemd environment: "
+++                     << realpathNonNixOS.error();
+++
+++        return false;
+++      }
++     }
++ 
++     CHECK_SOME(realpath);
++diff --git a/src/python/cli/src/mesos/cli.py b/src/python/cli/src/mesos/cli.py
++index f342992..354abf4 100644
++--- a/src/python/cli/src/mesos/cli.py
+++++ b/src/python/cli/src/mesos/cli.py
++@@ -40,7 +40,7 @@ def resolve(master):
++     import subprocess
++ 
++     process = subprocess.Popen(
++-        ['mesos-resolve', master],
+++        ['@mesos-resolve@', master],
++         stdin=None,
++         stdout=subprocess.PIPE,
++         stderr=subprocess.PIPE,
++diff --git a/src/slave/containerizer/mesos/isolators/filesystem/shared.cpp b/src/slave/containerizer/mesos/isolators/filesystem/shared.cpp
++index 51d1518..783adb5 100644
++--- a/src/slave/containerizer/mesos/isolators/filesystem/shared.cpp
+++++ b/src/slave/containerizer/mesos/isolators/filesystem/shared.cpp
++@@ -204,7 +204,7 @@ Future<Option<ContainerLaunchInfo>> SharedFilesystemIsolatorProcess::prepare(
++     }
++ 
++     launchInfo.add_pre_exec_commands()->set_value(
++-        "mount -n --bind " + hostPath + " " + volume.container_path());
+++        "@mount@ -n --bind " + hostPath + " " + volume.container_path());
++   }
++ 
++   return launchInfo;
++diff --git a/src/slave/containerizer/mesos/isolators/namespaces/pid.cpp b/src/slave/containerizer/mesos/isolators/namespaces/pid.cpp
++index b41e266..e07c163 100644
++--- a/src/slave/containerizer/mesos/isolators/namespaces/pid.cpp
+++++ b/src/slave/containerizer/mesos/isolators/namespaces/pid.cpp
++@@ -163,7 +163,7 @@ Future<Option<ContainerLaunchInfo>> NamespacesPidIsolatorProcess::prepare(
++   // containers cannot see the namespace bind mount of other
++   // containers.
++   launchInfo.add_pre_exec_commands()->set_value(
++-      "mount -n --bind " + string(PID_NS_BIND_MOUNT_MASK_DIR) +
+++      "@mount@ -n --bind " + string(PID_NS_BIND_MOUNT_MASK_DIR) +
++       " " + string(PID_NS_BIND_MOUNT_ROOT));
++ 
++   // Mount /proc for the container's pid namespace to show the
++@@ -176,9 +176,9 @@ Future<Option<ContainerLaunchInfo>> NamespacesPidIsolatorProcess::prepare(
++   // -n flag so the mount is not added to the mtab where it will not
++   // be correctly removed with the namespace terminates.
++   launchInfo.add_pre_exec_commands()->set_value(
++-      "mount none /proc --make-private -o rec");
+++      "@mount@ none /proc --make-private -o rec");
++   launchInfo.add_pre_exec_commands()->set_value(
++-      "mount -n -t proc proc /proc -o nosuid,noexec,nodev");
+++      "@mount@ -n -t proc proc /proc -o nosuid,noexec,nodev");
++ 
++   return launchInfo;
++ }
++diff --git a/src/slave/containerizer/mesos/isolators/network/port_mapping.cpp b/src/slave/containerizer/mesos/isolators/network/port_mapping.cpp
++index 79ee960..d55a353 100644
++--- a/src/slave/containerizer/mesos/isolators/network/port_mapping.cpp
+++++ b/src/slave/containerizer/mesos/isolators/network/port_mapping.cpp
++@@ -1392,19 +1392,19 @@ Try<Isolator*> PortMappingIsolatorProcess::create(const Flags& flags)
++   // Check the availability of a few Linux commands that we will use.
++   // We use the blocking os::shell here because 'create' will only be
++   // invoked during initialization.
++-  Try<string> checkCommandTc = os::shell("tc filter show");
+++  Try<string> checkCommandTc = os::shell("@tc@ filter show");
++   if (checkCommandTc.isError()) {
++     return Error("Check command 'tc' failed: " + checkCommandTc.error());
++   }
++ 
++   // NOTE: loopback device always exists.
++-  Try<string> checkCommandEthtool = os::shell("ethtool -k lo");
+++  Try<string> checkCommandEthtool = os::shell("@ethtool@ -k lo");
++   if (checkCommandEthtool.isError()) {
++     return Error("Check command 'ethtool' failed: "
++                  + checkCommandEthtool.error());
++   }
++ 
++-  Try<string> checkCommandIp = os::shell("ip link show");
+++  Try<string> checkCommandIp = os::shell("@ip@ link show");
++   if (checkCommandIp.isError()) {
++     return Error("Check command 'ip' failed: " + checkCommandIp.error());
++   }
++@@ -1924,9 +1924,9 @@ Try<Isolator*> PortMappingIsolatorProcess::create(const Flags& flags)
++     // visible. It's OK to use the blocking os::shell here because
++     // 'create' will only be invoked during initialization.
++     Try<string> mount = os::shell(
++-        "mount --bind %s %s && "
++-        "mount --make-slave %s && "
++-        "mount --make-shared %s",
+++        "@mount@ --bind %s %s && "
+++        "@mount@ --make-slave %s && "
+++        "@mount@ --make-shared %s",
++         bindMountRoot->c_str(),
++         bindMountRoot->c_str(),
++         bindMountRoot->c_str(),
++@@ -1943,8 +1943,8 @@ Try<Isolator*> PortMappingIsolatorProcess::create(const Flags& flags)
++       // shared mount yet (possibly due to slave crash while preparing
++       // the work directory mount). It's safe to re-do the following.
++       Try<string> mount = os::shell(
++-          "mount --make-slave %s && "
++-          "mount --make-shared %s",
+++          "@mount@ --make-slave %s && "
+++          "@mount@ --make-shared %s",
++           bindMountRoot->c_str(),
++           bindMountRoot->c_str());
++ 
++@@ -1963,8 +1963,8 @@ Try<Isolator*> PortMappingIsolatorProcess::create(const Flags& flags)
++           // so that they are in different peer groups.
++           if (entry.shared() == bindMountEntry->shared()) {
++             Try<string> mount = os::shell(
++-                "mount --make-slave %s && "
++-                "mount --make-shared %s",
+++                "@mount@ --make-slave %s && "
+++                "@mount@ --make-shared %s",
++                 bindMountRoot->c_str(),
++                 bindMountRoot->c_str());
++ 
++@@ -3916,13 +3916,13 @@ string PortMappingIsolatorProcess::scripts(Info* info)
++ {
++   ostringstream script;
++ 
++-  script << "#!/bin/sh\n";
+++  script << "#!@sh@\n";
++   script << "set -xe\n";
++ 
++   // Mark the mount point PORT_MAPPING_BIND_MOUNT_ROOT() as slave
++   // mount so that changes in the container will not be propagated to
++   // the host.
++-  script << "mount --make-rslave " << bindMountRoot << "\n";
+++  script << "@mount@ --make-rslave " << bindMountRoot << "\n";
++ 
++   // Disable IPv6 when IPv6 module is loaded as IPv6 packets won't be
++   // forwarded anyway.
++@@ -3930,7 +3930,7 @@ string PortMappingIsolatorProcess::scripts(Info* info)
++          << " echo 1 > /proc/sys/net/ipv6/conf/all/disable_ipv6\n";
++ 
++   // Configure lo and eth0.
++-  script << "ip link set " << lo << " address " << hostMAC
+++  script << "@ip@ link set " << lo << " address " << hostMAC
++          << " mtu " << hostEth0MTU << " up\n";
++ 
++   // NOTE: This is mostly a kernel issue: in veth_xmit() the kernel
++@@ -3939,12 +3939,12 @@ string PortMappingIsolatorProcess::scripts(Info* info)
++   // when we receive a packet with a bad checksum. Disabling rx
++   // checksum offloading ensures the TCP layer will checksum and drop
++   // it.
++-  script << "ethtool -K " << eth0 << " rx off\n";
++-  script << "ip link set " << eth0 << " address " << hostMAC << " up\n";
++-  script << "ip addr add " << hostIPNetwork  << " dev " << eth0 << "\n";
+++  script << "@ethtool@ -K " << eth0 << " rx off\n";
+++  script << "@ip@ link set " << eth0 << " address " << hostMAC << " up\n";
+++  script << "@ip@ addr add " << hostIPNetwork  << " dev " << eth0 << "\n";
++ 
++   // Set up the default gateway to match that of eth0.
++-  script << "ip route add default via " << hostDefaultGateway << "\n";
+++  script << "@ip@ route add default via " << hostDefaultGateway << "\n";
++ 
++   // Restrict the ephemeral ports that can be used by the container.
++   script << "echo " << info->ephemeralPorts.lower() << " "
++@@ -3973,19 +3973,19 @@ string PortMappingIsolatorProcess::scripts(Info* info)
++   }
++ 
++   // Set up filters on lo and eth0.
++-  script << "tc qdisc add dev " << lo << " ingress\n";
++-  script << "tc qdisc add dev " << eth0 << " ingress\n";
+++  script << "@tc@ qdisc add dev " << lo << " ingress\n";
+++  script << "@tc@ qdisc add dev " << eth0 << " ingress\n";
++ 
++   // Allow talking between containers and from container to host.
++   // TODO(chzhcn): Consider merging the following two filters.
++-  script << "tc filter add dev " << lo << " parent " << ingress::HANDLE
+++  script << "@tc@ filter add dev " << lo << " parent " << ingress::HANDLE
++          << " protocol ip"
++          << " prio " << Priority(IP_FILTER_PRIORITY, NORMAL).get() << " u32"
++          << " flowid ffff:0"
++          << " match ip dst " << hostIPNetwork.address()
++          << " action mirred egress redirect dev " << eth0 << "\n";
++ 
++-  script << "tc filter add dev " << lo << " parent " << ingress::HANDLE
+++  script << "@tc@ filter add dev " << lo << " parent " << ingress::HANDLE
++          << " protocol ip"
++          << " prio " << Priority(IP_FILTER_PRIORITY, NORMAL).get() << " u32"
++          << " flowid ffff:0"
++@@ -3996,7 +3996,7 @@ string PortMappingIsolatorProcess::scripts(Info* info)
++   foreach (const PortRange& range,
++            getPortRanges(info->nonEphemeralPorts + info->ephemeralPorts)) {
++     // Local traffic inside a container will not be redirected to eth0.
++-    script << "tc filter add dev " << lo << " parent " << ingress::HANDLE
+++    script << "@tc@ filter add dev " << lo << " parent " << ingress::HANDLE
++            << " protocol ip"
++            << " prio " << Priority(IP_FILTER_PRIORITY, HIGH).get() << " u32"
++            << " flowid ffff:0"
++@@ -4005,7 +4005,7 @@ string PortMappingIsolatorProcess::scripts(Info* info)
++ 
++     // Traffic going to host loopback IP and ports assigned to this
++     // container will be redirected to lo.
++-    script << "tc filter add dev " << eth0 << " parent " << ingress::HANDLE
+++    script << "@tc@ filter add dev " << eth0 << " parent " << ingress::HANDLE
++            << " protocol ip"
++            << " prio " << Priority(IP_FILTER_PRIORITY, NORMAL).get() << " u32"
++            << " flowid ffff:0"
++@@ -4017,14 +4017,14 @@ string PortMappingIsolatorProcess::scripts(Info* info)
++   }
++ 
++   // Do not forward the ICMP packet if the destination IP is self.
++-  script << "tc filter add dev " << lo << " parent " << ingress::HANDLE
+++  script << "@tc@ filter add dev " << lo << " parent " << ingress::HANDLE
++          << " protocol ip"
++          << " prio " << Priority(ICMP_FILTER_PRIORITY, NORMAL).get() << " u32"
++          << " flowid ffff:0"
++          << " match ip protocol 1 0xff"
++          << " match ip dst " << hostIPNetwork.address() << "\n";
++ 
++-  script << "tc filter add dev " << lo << " parent " << ingress::HANDLE
+++  script << "@tc@ filter add dev " << lo << " parent " << ingress::HANDLE
++          << " protocol ip"
++          << " prio " << Priority(ICMP_FILTER_PRIORITY, NORMAL).get() << " u32"
++          << " flowid ffff:0"
++@@ -4033,9 +4033,9 @@ string PortMappingIsolatorProcess::scripts(Info* info)
++          << net::IPNetwork::LOOPBACK_V4().address() << "\n";
++ 
++   // Display the filters created on eth0 and lo.
++-  script << "tc filter show dev " << eth0
+++  script << "@tc@ filter show dev " << eth0
++          << " parent " << ingress::HANDLE << "\n";
++-  script << "tc filter show dev " << lo
+++  script << "@tc@ filter show dev " << lo
++          << " parent " << ingress::HANDLE << "\n";
++ 
++   // If throughput limit for container egress traffic exists, use HTB
++@@ -4047,9 +4047,9 @@ string PortMappingIsolatorProcess::scripts(Info* info)
++   // throughput. TBF requires other parameters such as 'burst' that
++   // HTB already has default values for.
++   if (egressRateLimitPerContainer.isSome()) {
++-    script << "tc qdisc add dev " << eth0 << " root handle "
+++    script << "@tc@ qdisc add dev " << eth0 << " root handle "
++            << CONTAINER_TX_HTB_HANDLE << " htb default 1\n";
++-    script << "tc class add dev " << eth0 << " parent "
+++    script << "@tc@ class add dev " << eth0 << " parent "
++            << CONTAINER_TX_HTB_HANDLE << " classid "
++            << CONTAINER_TX_HTB_CLASS_ID << " htb rate "
++            << egressRateLimitPerContainer.get().bytes() * 8 << "bit\n";
++@@ -4060,12 +4060,12 @@ string PortMappingIsolatorProcess::scripts(Info* info)
++     // fq_codel, which has a larger buffer and better control on
++     // buffer bloat.
++     // TODO(cwang): Verity that fq_codel qdisc is available.
++-    script << "tc qdisc add dev " << eth0
+++    script << "@tC@ qdisc add dev " << eth0
++            << " parent " << CONTAINER_TX_HTB_CLASS_ID << " fq_codel\n";
++ 
++     // Display the htb qdisc and class created on eth0.
++-    script << "tc qdisc show dev " << eth0 << "\n";
++-    script << "tc class show dev " << eth0 << "\n";
+++    script << "@tc@ qdisc show dev " << eth0 << "\n";
+++    script << "@tc@ class show dev " << eth0 << "\n";
++   }
++ 
++   return script.str();
++diff --git a/src/slave/containerizer/mesos/isolators/posix/disk.cpp b/src/slave/containerizer/mesos/isolators/posix/disk.cpp
++index 3dfe7ad..4288666 100644
++--- a/src/slave/containerizer/mesos/isolators/posix/disk.cpp
+++++ b/src/slave/containerizer/mesos/isolators/posix/disk.cpp
++@@ -492,7 +492,7 @@ private:
++     // NOTE: The monitor watchdog will watch the parent process and kill
++     // the 'du' process in case that the parent die.
++     Try<Subprocess> s = subprocess(
++-        "du",
+++        "@du@",
++         command,
++         Subprocess::PATH("/dev/null"),
++         Subprocess::PIPE(),
++diff --git a/src/slave/containerizer/mesos/provisioner/backends/copy.cpp b/src/slave/containerizer/mesos/provisioner/backends/copy.cpp
++index b9f6d7a..0fcf455 100644
++--- a/src/slave/containerizer/mesos/provisioner/backends/copy.cpp
+++++ b/src/slave/containerizer/mesos/provisioner/backends/copy.cpp
++@@ -141,7 +141,7 @@ Future<Nothing> CopyBackendProcess::_provision(
++ #endif // __APPLE__ || __FreeBSD__
++ 
++   Try<Subprocess> s = subprocess(
++-      "cp",
+++      "@cp@",
++       args,
++       Subprocess::PATH("/dev/null"),
++       Subprocess::PATH("/dev/null"),
++diff --git a/src/uri/fetchers/copy.cpp b/src/uri/fetchers/copy.cpp
++index f095ad6..ee0c2a7 100644
++--- a/src/uri/fetchers/copy.cpp
+++++ b/src/uri/fetchers/copy.cpp
++@@ -88,7 +88,7 @@ Future<Nothing> CopyFetcherPlugin::fetch(
++   const vector<string> argv = {"cp", "-a", uri.path(), directory};
++ 
++   Try<Subprocess> s = subprocess(
++-      "cp",
+++      "@cp@",
++       argv,
++       Subprocess::PATH("/dev/null"),
++       Subprocess::PIPE(),
++diff --git a/src/uri/fetchers/curl.cpp b/src/uri/fetchers/curl.cpp
++index cc3f9ee..691d2d9 100644
++--- a/src/uri/fetchers/curl.cpp
+++++ b/src/uri/fetchers/curl.cpp
++@@ -98,7 +98,7 @@ Future<Nothing> CurlFetcherPlugin::fetch(
++   };
++ 
++   Try<Subprocess> s = subprocess(
++-      "curl",
+++      "@curl@",
++       argv,
++       Subprocess::PATH("/dev/null"),
++       Subprocess::PIPE(),
++diff --git a/src/uri/fetchers/docker.cpp b/src/uri/fetchers/docker.cpp
++index 211be6f..d7e3771 100644
++--- a/src/uri/fetchers/docker.cpp
+++++ b/src/uri/fetchers/docker.cpp
++@@ -113,7 +113,7 @@ static Future<http::Response> curl(
++ 
++   // TODO(jieyu): Kill the process if discard is called.
++   Try<Subprocess> s = subprocess(
++-      "curl",
+++      "@curl@",
++       argv,
++       Subprocess::PATH("/dev/null"),
++       Subprocess::PIPE(),
++@@ -212,7 +212,7 @@ static Future<int> download(
++ 
++   // TODO(jieyu): Kill the process if discard is called.
++   Try<Subprocess> s = subprocess(
++-      "curl",
+++      "@curl@",
++       argv,
++       Subprocess::PATH("/dev/null"),
++       Subprocess::PIPE(),
+diff --git a/pkgs/applications/networking/cluster/mesos/rb51324.patch b/pkgs/applications/networking/cluster/mesos/rb51324.patch
+index abcd6d065dbc..68ef866161fe 100644
+--- a/pkgs/applications/networking/cluster/mesos/rb51324.patch
++++ b/pkgs/applications/networking/cluster/mesos/rb51324.patch
+@@ -1,17 +1,16 @@
+-diff --git a/3rdparty/libprocess/3rdparty/stout/include/stout/os/ls.hpp b/3rdparty/libprocess/3rdparty/stout/include/stout/os/ls.hpp
+-index f8da9ef74a885cc39424b3e50cebca905d88ca44..25e2bec6415f2382291cf8da5c0a8c44cf882d27 100644
+---- a/3rdparty/libprocess/3rdparty/stout/include/stout/os/ls.hpp
+-+++ b/3rdparty/libprocess/3rdparty/stout/include/stout/os/ls.hpp
+-@@ -18,6 +18,8 @@
++diff --git a/3rdparty/stout/include/stout/os/ls.hpp b/3rdparty/stout/include/stout/os/ls.hpp
++index f8da9ef..6d549d3 100644
++--- a/3rdparty/stout/include/stout/os/ls.hpp
+++++ b/3rdparty/stout/include/stout/os/ls.hpp
++@@ -18,6 +18,7 @@
+  #else
+  #include <dirent.h>
+  #endif // __WINDOWS__
+ +
+-+#include <errno.h>
+  #include <stdlib.h>
+  
+  #include <list>
+-@@ -26,8 +28,6 @@
++@@ -26,8 +27,6 @@
+  #include <stout/error.hpp>
+  #include <stout/try.hpp>
+  
+@@ -20,17 +19,17 @@ index f8da9ef74a885cc39424b3e50cebca905d88ca44..25e2bec6415f2382291cf8da5c0a8c44
+  
+  namespace os {
+  
+-@@ -36,36 +36,32 @@ inline Try<std::list<std::string>> ls(const std::string& directory)
++@@ -36,36 +35,32 @@ inline Try<std::list<std::string>> ls(const std::string& directory)
+    DIR* dir = opendir(directory.c_str());
+  
+-   if (dir == NULL) {
++   if (dir == nullptr) {
+ -    // Preserve `opendir` error.
+      return ErrnoError("Failed to opendir '" + directory + "'");
+    }
+  
+ -  dirent* temp = (dirent*) malloc(os::dirent_size(dir));
+ -
+--  if (temp == NULL) {
++-  if (temp == nullptr) {
+ -    // Preserve `malloc` error.
+ -    ErrnoError error("Failed to allocate directory entries");
+ -    closedir(dir);
+@@ -41,7 +40,7 @@ index f8da9ef74a885cc39424b3e50cebca905d88ca44..25e2bec6415f2382291cf8da5c0a8c44
+    struct dirent* entry;
+ -  int error;
+  
+--  while ((error = readdir_r(dir, temp, &entry)) == 0 && entry != NULL) {
++-  while ((error = readdir_r(dir, temp, &entry)) == 0 && entry != nullptr) {
+ +  // Zero `errno` before starting to call `readdir`. This is necessary
+ +  // to allow us to determine when `readdir` returns an error.
+ +  errno = 0;
+diff --git a/pkgs/applications/networking/cluster/mesos/rb51325.patch b/pkgs/applications/networking/cluster/mesos/rb51325.patch
+index 9c6eb7bebbea..5c5ce00730bb 100644
+--- a/pkgs/applications/networking/cluster/mesos/rb51325.patch
++++ b/pkgs/applications/networking/cluster/mesos/rb51325.patch
+@@ -1,34 +1,35 @@
+-diff -Naur a/3rdparty/libprocess/3rdparty/stout/include/Makefile.am b/3rdparty/libprocess/3rdparty/stout/include/Makefile.am
+---- a/3rdparty/libprocess/3rdparty/stout/include/Makefile.am	2016-09-02 15:20:04.834457344 +0200
+-+++ b/3rdparty/libprocess/3rdparty/stout/include/Makefile.am	2016-09-02 15:21:00.190983981 +0200
+-@@ -62,7 +62,6 @@
+-   stout/os/chroot.hpp			\
+-   stout/os/close.hpp			\
+-   stout/os/constants.hpp		\
+--  stout/os/direntsize.hpp		\
+-   stout/os/environment.hpp		\
+-   stout/os/exists.hpp			\
+-   stout/os/fcntl.hpp			\
+-@@ -101,7 +100,6 @@
+-   stout/os/posix/bootid.hpp		\
+-   stout/os/posix/chown.hpp		\
+-   stout/os/posix/chroot.hpp		\
+--  stout/os/posix/direntsize.hpp		\
+-   stout/os/posix/exists.hpp		\
+-   stout/os/posix/fcntl.hpp		\
+-   stout/os/posix/fork.hpp		\
+-@@ -118,7 +116,6 @@
+-   stout/os/raw/environment.hpp		\
+-   stout/os/windows/bootid.hpp		\
+-   stout/os/windows/chroot.hpp		\
+--  stout/os/windows/direntsize.hpp	\
+-   stout/os/windows/exists.hpp		\
+-   stout/os/windows/fcntl.hpp		\
+-   stout/os/windows/fork.hpp		\
+-diff --git a/3rdparty/libprocess/3rdparty/stout/include/stout/os/direntsize.hpp b/3rdparty/libprocess/3rdparty/stout/include/stout/os/direntsize.hpp
++diff --git a/3rdparty/stout/include/Makefile.am b/3rdparty/stout/include/Makefile.am
++index 1f2ee85..b0b08d8 100644
++--- a/3rdparty/stout/include/Makefile.am
+++++ b/3rdparty/stout/include/Makefile.am
++@@ -64,7 +64,6 @@ nobase_include_HEADERS =			\
++   stout/os/chroot.hpp				\
++   stout/os/close.hpp				\
++   stout/os/constants.hpp			\
++-  stout/os/direntsize.hpp			\
++   stout/os/environment.hpp			\
++   stout/os/exists.hpp				\
++   stout/os/fcntl.hpp				\
++@@ -108,7 +107,6 @@ nobase_include_HEADERS =			\
++   stout/os/posix/chown.hpp			\
++   stout/os/posix/chroot.hpp			\
++   stout/os/posix/close.hpp			\
++-  stout/os/posix/direntsize.hpp			\
++   stout/os/posix/exists.hpp			\
++   stout/os/posix/fcntl.hpp			\
++   stout/os/posix/fork.hpp			\
++@@ -134,7 +132,6 @@ nobase_include_HEADERS =			\
++   stout/os/windows/bootid.hpp			\
++   stout/os/windows/chroot.hpp			\
++   stout/os/windows/close.hpp			\
++-  stout/os/windows/direntsize.hpp		\
++   stout/os/windows/exists.hpp			\
++   stout/os/windows/fcntl.hpp			\
++   stout/os/windows/fork.hpp			\
++diff --git a/3rdparty/stout/include/stout/os/direntsize.hpp b/3rdparty/stout/include/stout/os/direntsize.hpp
+ deleted file mode 100644
+-index 819f99a89862491e99873bdedc603317b91266b0..0000000000000000000000000000000000000000
+---- a/3rdparty/libprocess/3rdparty/stout/include/stout/os/direntsize.hpp
++index 819f99a..0000000
++--- a/3rdparty/stout/include/stout/os/direntsize.hpp
+ +++ /dev/null
+ @@ -1,26 +0,0 @@
+ -// Licensed under the Apache License, Version 2.0 (the "License");
+@@ -57,10 +58,10 @@ index 819f99a89862491e99873bdedc603317b91266b0..00000000000000000000000000000000
+ -
+ -
+ -#endif // __STOUT_OS_DIRENTSIZE_HPP__
+-diff --git a/3rdparty/libprocess/3rdparty/stout/include/stout/os/posix/direntsize.hpp b/3rdparty/libprocess/3rdparty/stout/include/stout/os/posix/direntsize.hpp
++diff --git a/3rdparty/stout/include/stout/os/posix/direntsize.hpp b/3rdparty/stout/include/stout/os/posix/direntsize.hpp
+ deleted file mode 100644
+-index 9d8f72eb607a288e77f92b39b91542ff5eb2fa21..0000000000000000000000000000000000000000
+---- a/3rdparty/libprocess/3rdparty/stout/include/stout/os/posix/direntsize.hpp
++index 9d8f72e..0000000
++--- a/3rdparty/stout/include/stout/os/posix/direntsize.hpp
+ +++ /dev/null
+ @@ -1,42 +0,0 @@
+ -// Licensed under the Apache License, Version 2.0 (the "License");
+@@ -105,10 +106,10 @@ index 9d8f72eb607a288e77f92b39b91542ff5eb2fa21..00000000000000000000000000000000
+ -} // namespace os {
+ -
+ -#endif // __STOUT_OS_POSIX_DIRENTSIZE_HPP__
+-diff --git a/3rdparty/libprocess/3rdparty/stout/include/stout/os/windows/direntsize.hpp b/3rdparty/libprocess/3rdparty/stout/include/stout/os/windows/direntsize.hpp
++diff --git a/3rdparty/stout/include/stout/os/windows/direntsize.hpp b/3rdparty/stout/include/stout/os/windows/direntsize.hpp
+ deleted file mode 100644
+-index 7c8c7a06f478b3a80341a874494cff21f71fc397..0000000000000000000000000000000000000000
+---- a/3rdparty/libprocess/3rdparty/stout/include/stout/os/windows/direntsize.hpp
++index 7c8c7a0..0000000
++--- a/3rdparty/stout/include/stout/os/windows/direntsize.hpp
+ +++ /dev/null
+ @@ -1,43 +0,0 @@
+ -// Licensed under the Apache License, Version 2.0 (the "License");
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 58eda14f3b83..85b4c9316bd4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5384,7 +5384,7 @@ in
+   mesos = callPackage ../applications/networking/cluster/mesos {
+     sasl = cyrus_sasl;
+     inherit (pythonPackages) python boto setuptools wrapPython;
+-    pythonProtobuf = pythonPackages.protobuf2_5;
++    pythonProtobuf = pythonPackages.protobuf2_6;
+     perf = linuxPackages.perf;
+   };
+ 
