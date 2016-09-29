@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyopenssl: 16.0.0 -> 16.1.0
-Date: Thu, 29 Sep 2016 15:09:05 +0000
-Message-ID: <18836.c250494734@nixpkgs.nixlore.dev>
-In-Reply-To: <18836@nixpkgs.nixlore.dev>
-References: <18836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dockerTools: add docs to docker build functions
+Date: Thu, 29 Sep 2016 15:20:21 +0000
+Message-ID: <19024.c250498012@nixpkgs.nixlore.dev>
+In-Reply-To: <19024@nixpkgs.nixlore.dev>
+References: <19024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18836#issuecomment-250494734
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19024#issuecomment-250498012
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nlewo I don't see any additional changes..?
+Can you squash the first 3 commits into one?
