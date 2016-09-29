@@ -1,37 +1,25 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mplus-outline-fonts: 059 -> 061
-Date: Thu, 29 Sep 2016 11:53:53 +0000
-Message-ID: <19077.patch.6d1ed76c746b@nixpkgs.nixlore.dev>
-In-Reply-To: <19077@nixpkgs.nixlore.dev>
-References: <19077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: 0.12.0 -> 0.13.0
+Date: Thu, 29 Sep 2016 11:56:39 +0000
+Message-ID: <19074.c250445911@nixpkgs.nixlore.dev>
+In-Reply-To: <19074@nixpkgs.nixlore.dev>
+References: <19074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19077/commits/6d1ed76c746bc456fba0883ed2636c3f397f0552
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19074#issuecomment-250445911
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/mplus-outline-fonts/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I would fix this the lazy way by making a copy of the `bitcoin.nix` file and then hard reset the branch to match the master branch. Then move the changed file back to `pkgs/applications/altcoins/bitcoin.nix` and make a new commit with that file. Then do a force push.
 
-diff --git a/pkgs/data/fonts/mplus-outline-fonts/default.nix b/pkgs/data/fonts/mplus-outline-fonts/default.nix
-index 22a5245ec40c..e3d09adba57b 100644
---- a/pkgs/data/fonts/mplus-outline-fonts/default.nix
-+++ b/pkgs/data/fonts/mplus-outline-fonts/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "mplus-${version}";
--  version = "059";
-+  version = "061";
- 
-   src = fetchurl {
--    url = "mirror://sourceforgejp/mplus-fonts/62344/mplus-TESTFLIGHT-059.tar.xz";
--    sha256 = "09dzdgqqflpijd3c30m38cyidshawfp4nz162xhn91j9w09y2qkq";
-+    url = "mirror://sourceforgejp/mplus-fonts/62344/mplus-TESTFLIGHT-${version}.tar.xz";
-+    sha256 = "1yrv65l2y8f9jmpalqb5iiay7z1x3754mnqpgp2bax72g8k8728g";
-   };
- 
-   phases = [ "unpackPhase" "installPhase" ];
+The necessary commands are probably something like
+
+```
+$ cp pkgs/applications/altcoins/bitcoin.nix tmp-bitcoin.nix
+$ git reset --hard upstream/master
+$ cp tmp-bitcoin.nix pkgs/applications/altcoins/bitcoin.nix
+$ git commit -am 'bitcoin: 0.12.0 -> 0.13.0'
+$ git push --force
+```
