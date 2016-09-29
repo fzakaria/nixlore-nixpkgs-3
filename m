@@ -1,35 +1,47 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] groonga: 6.0.8 -> 6.0.9
-Date: Thu, 29 Sep 2016 09:34:37 +0000
-Message-ID: <19072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] groonga: 6.0.8 -> 6.0.9
+Date: Thu, 29 Sep 2016 09:34:38 +0000
+Message-ID: <19072.patch.4a542031b225@nixpkgs.nixlore.dev>
+In-Reply-To: <19072@nixpkgs.nixlore.dev>
+References: <19072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19072/commits/4a542031b22586452d36edbbbd56c92a61ec0c2c
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update groonga to latest version. ([release notes](http://groonga.org/en/blog/2016/09/29/groonga-6.0.9.html))
-
-Also added an `installCheck` basic test.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/search/groonga/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19072
-base-commit: 3b90dd69d00c910606202ceb86cae92beaf53f38
+diff --git a/pkgs/servers/search/groonga/default.nix b/pkgs/servers/search/groonga/default.nix
+index 7025ddbc12bf..8587134ad39a 100644
+--- a/pkgs/servers/search/groonga/default.nix
++++ b/pkgs/servers/search/groonga/default.nix
+@@ -7,11 +7,11 @@
+ stdenv.mkDerivation rec {
+ 
+   name    = "groonga-${version}";
+-  version = "6.0.8";
++  version = "6.0.9";
+ 
+   src = fetchurl {
+     url    = "http://packages.groonga.org/source/groonga/${name}.tar.gz";
+-    sha256 = "05mp6zkavxj87nbx0jr48rpjjcf7fzdczxa93sxp4zq2dsnn5s5r";
++    sha256 = "1n7kf25yimgy9wy04hv5qvp4rzdzdr0ar92lhwms812qkhp3i4mq";
+   };
+ 
+   buildInputs = with stdenv.lib; [ pkgconfig mecab kytea libedit ] ++
+@@ -24,6 +24,10 @@ stdenv.mkDerivation rec {
+     ${optionalString lz4Support "--with-lz4"}
+   '';
+ 
++  doInstallCheck = true;
++
++  installCheckPhase = "$out/bin/groonga --version";
++
+   meta = with stdenv.lib; {
+     homepage = http://groonga.org/;
+     description = "An open-source fulltext search engine and column store";
