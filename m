@@ -1,25 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pypoppler: init at 0.12.2
-Date: Thu, 29 Sep 2016 12:52:05 +0000
-Message-ID: <19078.c250456945@nixpkgs.nixlore.dev>
-In-Reply-To: <19078@nixpkgs.nixlore.dev>
-References: <19078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] confd service: change default etcd port 4001 -> 2379
+Date: Thu, 29 Sep 2016 12:59:51 +0000
+Message-ID: <19060.merged.1475153991@nixpkgs.nixlore.dev>
+In-Reply-To: <19060@nixpkgs.nixlore.dev>
+References: <19060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19078#issuecomment-250456945
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19060
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NIX_CFLAGS_COMPILE was needed.
-However, now we get
-
-```
-poppler.c: In function 'py_poppler_add_constants':
-poppler.c:4504:53: error: 'POPPLER_TYPE_ORIENTATION' undeclared (first use in this function)
-   pyg_enum_add(module, "Orientation", strip_prefix, POPPLER_TYPE_ORIENTATION);
-                                                     ^
-poppler.c:4504:53: note: each undeclared identifier is reported only once for each function it appears in
-error: command 'gcc' failed with exit status 1
-```
+Merged into master as e2c7f7135d0c5a2611bb2899823e92f2f33a03b1.
