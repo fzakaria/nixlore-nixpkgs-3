@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bge: init at 3.1
-Date: Thu, 29 Sep 2016 12:51:38 +0000
-Message-ID: <19073.c250456818@nixpkgs.nixlore.dev>
-In-Reply-To: <19073@nixpkgs.nixlore.dev>
-References: <19073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oraclejdk7: remove due to end of life
+Date: Thu, 29 Sep 2016 12:52:02 +0000
+Message-ID: <19057.merged.1475153522@nixpkgs.nixlore.dev>
+In-Reply-To: <19057@nixpkgs.nixlore.dev>
+References: <19057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19073#issuecomment-250456818
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19057
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heh, looks like review race condition :)
+Merged into master as fdada558c009976f08b1462a77c3a304dd3539dc.
