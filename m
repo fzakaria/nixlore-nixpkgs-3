@@ -1,28 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mplus-outline-fonts: 059 -> 061
-Date: Thu, 29 Sep 2016 11:53:52 +0000
-Message-ID: <19077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mplus-outline-fonts: 059 -> 061
+Date: Thu, 29 Sep 2016 11:53:53 +0000
+Message-ID: <19077.c250445394@nixpkgs.nixlore.dev>
+In-Reply-To: <19077@nixpkgs.nixlore.dev>
+References: <19077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19077
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19077#issuecomment-250445394
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19077
-base-commit: a9166d143d8a9b9db9e2e903abbb4ce3a27a26ae
+@romildo, thanks for your PR! By analyzing the annotation information on this pull request, we identified @henrytill and @edolstra to be potential reviewers
