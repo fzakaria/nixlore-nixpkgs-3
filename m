@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: go get x509: failed to load system roots and no roots provided
-Date: Mon, 19 Sep 2016 06:46:35 +0000
-Message-ID: <10875.closed.1474267595@nixpkgs.nixlore.dev>
-In-Reply-To: <10875@nixpkgs.nixlore.dev>
-References: <10875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin: stringi: fix broken configure on darwin
+Date: Thu, 29 Sep 2016 05:36:42 +0000
+Message-ID: <10711.closed.1475127402@nixpkgs.nixlore.dev>
+In-Reply-To: <10711@nixpkgs.nixlore.dev>
+References: <10711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10875
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10711
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
