@@ -1,31 +1,45 @@
 From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/39] evolutiondataserver parallel building
-Date: Thu, 29 Sep 2016 14:53:18 +0000
-Message-ID: <19081.patch.e667a3ab748e@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/39] nspr fix
+Date: Thu, 29 Sep 2016 14:53:19 +0000
+Message-ID: <19081.patch.bccc55c61220@nixpkgs.nixlore.dev>
 In-Reply-To: <19081@nixpkgs.nixlore.dev>
 References: <19081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19081/commits/e667a3ab748e645f337a1ab5c274de59ba07d88d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19081/commits/bccc55c61220acab54ed032d6dc0b28adb175aa9
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/3.22/core/evolution-data-server/default.nix         | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/desktops/gnome-3/3.22/core/epiphany/default.nix | 2 +-
+ pkgs/desktops/gnome-3/3.22/core/folks/default.nix    | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.22/core/evolution-data-server/default.nix b/pkgs/desktops/gnome-3/3.22/core/evolution-data-server/default.nix
-index 6b13b726296e..b67795ea59c1 100644
---- a/pkgs/desktops/gnome-3/3.22/core/evolution-data-server/default.nix
-+++ b/pkgs/desktops/gnome-3/3.22/core/evolution-data-server/default.nix
-@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
-   configureFlags = [ "--disable-uoa" "--disable-google-auth" ]
-                    ++ stdenv.lib.optional valaSupport "--enable-vala-bindings";
+diff --git a/pkgs/desktops/gnome-3/3.22/core/epiphany/default.nix b/pkgs/desktops/gnome-3/3.22/core/epiphany/default.nix
+index f29ee583db6a..e38d075befcf 100644
+--- a/pkgs/desktops/gnome-3/3.22/core/epiphany/default.nix
++++ b/pkgs/desktops/gnome-3/3.22/core/epiphany/default.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+                   gdk_pixbuf gnome3.defaultIconTheme librsvg which gnome_common
+                   gcr avahi gnome3.gsettings_desktop_schemas gnome3.dconf ];
  
-+  enableParallelBuilding = true;
-+
-   preFixup = ''
-     for f in "$out/libexec/"*; do
-       wrapProgram "$f" --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
+-  NIX_CFLAGS_COMPILE = "-I${nspr.dev}/include/nspr -I${nss.dev}/include/nss -I${glib.dev}/include/gio-unix-2.0";
++  NIX_CFLAGS_COMPILE = "-I${nss.dev}/include/nss -I${glib.dev}/include/gio-unix-2.0";
+ 
+   enableParallelBuilding = true;
+ 
+diff --git a/pkgs/desktops/gnome-3/3.22/core/folks/default.nix b/pkgs/desktops/gnome-3/3.22/core/folks/default.nix
+index 790cf7959ce5..f5d67e4dae80 100644
+--- a/pkgs/desktops/gnome-3/3.22/core/folks/default.nix
++++ b/pkgs/desktops/gnome-3/3.22/core/folks/default.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = "--disable-fatal-warnings";
+ 
+-  NIX_CFLAGS_COMPILE = ["-I${nspr.dev}/include/nspr" "-I${nss.dev}/include/nss"
++  NIX_CFLAGS_COMPILE = ["-I${nss.dev}/include/nss"
+                         "-I${dbus_glib.dev}/include/dbus-1.0" "-I${dbus_libs.dev}/include/dbus-1.0"];
+ 
+   enableParallelBuilding = true;
