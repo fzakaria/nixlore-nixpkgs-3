@@ -1,22 +1,33 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "frontsideair" <frontsideair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: add user target support
-Date: Thu, 29 Sep 2016 08:39:40 +0000
-Message-ID: <19069.r2092651@nixpkgs.nixlore.dev>
-In-Reply-To: <19069@nixpkgs.nixlore.dev>
-References: <19069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flow 0.30.0 -> 0.32.0
+Date: Thu, 29 Sep 2016 08:41:18 +0000
+Message-ID: <19070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19069#pullrequestreview-2092651
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19070
+X-GitHub-Login: frontsideair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure about the other three. They are already available as unitOptions.
-What do we gain by abstracting every option that is supported by systemd and rebuilding it's configuration parser, despite of additional maintenance?
+###### Motivation for this change
 
-(here)[https://github.com/NixOS/nixpkgs/pull/18320#r77526514] @edolstra suggested to even remove the type checking.
+Flow updated upstream
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Imo the abstraction would be helpful if we supported another service supervisor, and that supervisor also supported the abstracted options. I don't even know if any one other than systemd supports `RefuseManualStart`... 
+---
 
-For `documentation` I think it's ok becaues it's a very common option... I know this is a very subjective line I draw here :wink:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19070
+base-commit: 3b90dd69d00c910606202ceb86cae92beaf53f38
