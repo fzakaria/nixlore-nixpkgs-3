@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libui: darwin compatibility
-Date: Thu, 29 Sep 2016 03:56:22 +0000
-Message-ID: <19028.c250364535@nixpkgs.nixlore.dev>
-In-Reply-To: <19028@nixpkgs.nixlore.dev>
-References: <19028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] amazon ec2 and ami fixes
+Date: Thu, 29 Sep 2016 05:38:32 +0000
+Message-ID: <19031.c250374821@nixpkgs.nixlore.dev>
+In-Reply-To: <19031@nixpkgs.nixlore.dev>
+References: <19031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19028#issuecomment-250364535
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19031#issuecomment-250374821
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Yeah, at least it builds correctly.
+I could have sworn there was some rationale for _only_ fetching the metadata the first time around, but I can't remember what that might be (if anything). If there is such a rationale, we _really_ ought to document the reason in that script :pray: 
+
+Otherwise, this looks great to me.
