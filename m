@@ -1,23 +1,16 @@
-From: "jxy" <jxy@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GCC has unwanted flags
-Date: Thu, 29 Sep 2016 16:23:47 +0000
-Message-ID: <18995.c250517470@nixpkgs.nixlore.dev>
-In-Reply-To: <18995@nixpkgs.nixlore.dev>
-References: <18995@nixpkgs.nixlore.dev>
+Subject: Re: systemd.time manpage broken
+Date: Thu, 29 Sep 2016 16:25:25 +0000
+Message-ID: <18986.c250518029@nixpkgs.nixlore.dev>
+In-Reply-To: <18986@nixpkgs.nixlore.dev>
+References: <18986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18995#issuecomment-250517470
-X-GitHub-Login: jxy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18986#issuecomment-250518029
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this is why recently gdb suddenly tells me different things in my code and gcc no longer does a good job optimizing my code.  I almost thought gcc 5.4 had optimization regressions.
-
-How do I get back a reasonable working gcc?  Which nixpkgs version should I revert to?
-
-Does this mean I should put `hardeningDisable = [ "all" ];` in all of my custom nix files for my HPC production code, eg, mpich3?
-
-I'm using nixpkgs on a ubuntu without root privilege.
-
-It is NOT okay to leave `-O`anything in `extraAfter`!
+I have just noticed the man page for gpg-agent has the same problem: it's repeated 4 times.
+It's not systemd's fault.
