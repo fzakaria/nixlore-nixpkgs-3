@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 2
-Date: Thu, 29 Sep 2016 13:10:30 +0000
-Message-ID: <19075.c250461303@nixpkgs.nixlore.dev>
-In-Reply-To: <19075@nixpkgs.nixlore.dev>
-References: <19075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flow 0.30.0 -> 0.32.0
+Date: Thu, 29 Sep 2016 13:17:18 +0000
+Message-ID: <19070.r2135149@nixpkgs.nixlore.dev>
+In-Reply-To: <19070@nixpkgs.nixlore.dev>
+References: <19070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19075#issuecomment-250461303
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19070#pullrequestreview-2135149
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade straight to 2.3.12? There were mostly bug fixes in this version.
+LGTM. Passed nox-review locally.
