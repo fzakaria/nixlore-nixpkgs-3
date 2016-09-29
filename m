@@ -1,31 +1,34 @@
 From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/39] gdm module: enable user dbus session
-Date: Thu, 29 Sep 2016 14:53:11 +0000
-Message-ID: <19081.patch.56d24b8e1dbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/39] patch gnome-session path in desktop file
+Date: Thu, 29 Sep 2016 14:53:12 +0000
+Message-ID: <19081.patch.a1a364102a87@nixpkgs.nixlore.dev>
 In-Reply-To: <19081@nixpkgs.nixlore.dev>
 References: <19081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19081/commits/56d24b8e1dbba112288308268a384c1e7f363027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19081/commits/a1a364102a872325638ecc0c5ba570f9b5bde86c
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/display-managers/gdm.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/desktops/gnome-3/3.22/core/gnome-session/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-index 8ae5a096bcbe..d3aa63fd4284 100644
---- a/nixos/modules/services/x11/display-managers/gdm.nix
-+++ b/nixos/modules/services/x11/display-managers/gdm.nix
-@@ -111,6 +111,8 @@ in
+diff --git a/pkgs/desktops/gnome-3/3.22/core/gnome-session/default.nix b/pkgs/desktops/gnome-3/3.22/core/gnome-session/default.nix
+index 135e833e9b46..8dec630354ce 100644
+--- a/pkgs/desktops/gnome-3/3.22/core/gnome-session/default.nix
++++ b/pkgs/desktops/gnome-3/3.22/core/gnome-session/default.nix
+@@ -13,6 +13,11 @@ stdenv.mkDerivation rec {
  
-     services.dbus.packages = [ gdm ];
- 
-+    systemd.user.services.dbus.wantedBy = [ "default.target" ];
-+
-     programs.dconf.profiles.gdm = "${gdm}/share/dconf/profile/gdm";
- 
-     # Use AutomaticLogin if delay is zero, because it's immediate.
+   # FIXME: glib binaries shouldn't be in .dev!
+   preFixup = ''
++    for desktopFile in $(grep -rl "Exec=gnome-session" $out/share)
++    do
++      echo "Patching gnome-session path in: $desktopFile"
++      sed -i "s,^Exec=gnome-session,Exec=$out/bin/gnome-session," $desktopFile
++    done
+     wrapProgram "$out/bin/gnome-session" \
+       --prefix PATH : "${glib.dev}/bin" \
+       --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
