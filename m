@@ -1,15 +1,15 @@
-From: "adnelson" <adnelson@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dockerTools: add docs to docker build functions
-Date: Thu, 29 Sep 2016 17:31:19 +0000
-Message-ID: <19024.c250535879@nixpkgs.nixlore.dev>
-In-Reply-To: <19024@nixpkgs.nixlore.dev>
-References: <19024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightyear: init at 9420f9e
+Date: Thu, 29 Sep 2016 17:35:41 +0000
+Message-ID: <19003.c250537057@nixpkgs.nixlore.dev>
+In-Reply-To: <19003@nixpkgs.nixlore.dev>
+References: <19003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19024#issuecomment-250535879
-X-GitHub-Login: adnelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19003#issuecomment-250537057
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed
+Thanks, @Mic92!
