@@ -1,35 +1,46 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@speartail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnu global: 6.5.4 -> 6.5.5
-Date: Thu, 29 Sep 2016 02:43:16 +0000
-Message-ID: <19065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnu global: 6.5.4 -> 6.5.5
+Date: Thu, 29 Sep 2016 02:43:17 +0000
+Message-ID: <19065.patch.76aa997f209c@nixpkgs.nixlore.dev>
+In-Reply-To: <19065@nixpkgs.nixlore.dev>
+References: <19065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19065/commits/76aa997f209c017ed7e76623f846fc47dcc3cb71
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Because clearly 6.5.5 is 0.0.1 better than 6.5.4.
-
-`nox-review wip` ftw, thanks @fridh!
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/global/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19065
-base-commit: 88a1ca397726dc241d8dd1e37a0d6e5074d5c55b
+diff --git a/pkgs/development/tools/misc/global/default.nix b/pkgs/development/tools/misc/global/default.nix
+index 3d09bc92cd30..d609b3b664cc 100644
+--- a/pkgs/development/tools/misc/global/default.nix
++++ b/pkgs/development/tools/misc/global/default.nix
+@@ -3,11 +3,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "global-6.5.4";
++  name = "global-${version}";
++  version = "6.5.5";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/global/${name}.tar.gz";
+-    sha256 = "19hxajpwld6qx0faz4rzyh1hfs25ycjmws6bas8pavx4hskf05mg";
++    sha256 = "0yyg91qw8399lnxfai4bxkh9yq71qdwp9kvadgzp05cdqni44nxw";
+   };
+ 
+   nativeBuildInputs = [ libtool makeWrapper ];
+@@ -51,7 +52,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = http://www.gnu.org/software/global/;
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ pSub ];
++    maintainers = with maintainers; [ pSub peterhoeg ];
+     platforms = platforms.unix;
+   };
+ }
