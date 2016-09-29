@@ -1,46 +1,15 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnu global: 6.5.4 -> 6.5.5
-Date: Thu, 29 Sep 2016 02:43:17 +0000
-Message-ID: <19065.patch.76aa997f209c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu global: 6.5.4 -> 6.5.5
+Date: Thu, 29 Sep 2016 02:43:18 +0000
+Message-ID: <19065.c250356701@nixpkgs.nixlore.dev>
 In-Reply-To: <19065@nixpkgs.nixlore.dev>
 References: <19065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19065/commits/76aa997f209c017ed7e76623f846fc47dcc3cb71
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19065#issuecomment-250356701
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/global/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/global/default.nix b/pkgs/development/tools/misc/global/default.nix
-index 3d09bc92cd30..d609b3b664cc 100644
---- a/pkgs/development/tools/misc/global/default.nix
-+++ b/pkgs/development/tools/misc/global/default.nix
-@@ -3,11 +3,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "global-6.5.4";
-+  name = "global-${version}";
-+  version = "6.5.5";
- 
-   src = fetchurl {
-     url = "mirror://gnu/global/${name}.tar.gz";
--    sha256 = "19hxajpwld6qx0faz4rzyh1hfs25ycjmws6bas8pavx4hskf05mg";
-+    sha256 = "0yyg91qw8399lnxfai4bxkh9yq71qdwp9kvadgzp05cdqni44nxw";
-   };
- 
-   nativeBuildInputs = [ libtool makeWrapper ];
-@@ -51,7 +52,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = http://www.gnu.org/software/global/;
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ pSub ];
-+    maintainers = with maintainers; [ pSub peterhoeg ];
-     platforms = platforms.unix;
-   };
- }
+@peterhoeg, thanks for your PR! By analyzing the annotation information on this pull request, we identified @pSub, @codyopel and @jwiegley to be potential reviewers
