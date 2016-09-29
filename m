@@ -1,23 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Samba (nmbd) 4.3.11 crashes
-Date: Wed, 28 Sep 2016 23:22:10 +0000
-Message-ID: <19013.c250329920@nixpkgs.nixlore.dev>
-In-Reply-To: <19013@nixpkgs.nixlore.dev>
-References: <19013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add AMDGPU-PRO driver
+Date: Thu, 29 Sep 2016 00:37:41 +0000
+Message-ID: <18861.c250340808@nixpkgs.nixlore.dev>
+In-Reply-To: <18861@nixpkgs.nixlore.dev>
+References: <18861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19013#issuecomment-250329920
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18861#issuecomment-250340808
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heh, we have disabled bundling any libs in samba (including tevent) but the problematic file is still used, as if I delete it I get an error even though I made tevent put it into `$out/include`:
+Yeah, it's a last resort.  It's not RPATH..  As far as I can tell it's stuff like DRI_DRIVER_INSTALL_DIR, which comes from autoconf and is compiled to a string literal.  It's possible that some of it can be overridden by environment variables, but that's not very nix-friendly either.
+
+Now that the replaced paths are guaranteed to be the same length, it should be pretty safe (/run/lib vs /usr/lib).  Is this an ok way of using /run/?  It seems better than trying to create a /usr/lib, if that's even possible.
+
+The problematic replacement was:
 
 ```
-../source3/lib/events.c:22:40: fatal error: lib/tevent/tevent_internal.h: No such file or directory
+/usr/lib/i386-linux-gnu => 
+/run/opengl-driver-32/lib
 ```
 
-That really undermined my confidence that samba can compile reliably against separate tevent (without tweaking their build system). I believe we should bundle it for now, as almost no other package uses tevent and it might save us some more surprises in future.
-
-Can you test that samba runs OK after #19062?
+Even replacing with /run/ paths is kind of hacky.   It should really be using /nix/store/, but obviously those are far too long.
