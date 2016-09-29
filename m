@@ -1,15 +1,23 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] R modules h5 and rhdf5
-Date: Thu, 29 Sep 2016 14:17:19 +0000
-Message-ID: <19017.merged.1475158639@nixpkgs.nixlore.dev>
-In-Reply-To: <19017@nixpkgs.nixlore.dev>
-References: <19017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: enable the darwin platform
+Date: Thu, 29 Sep 2016 14:19:51 +0000
+Message-ID: <18990.rc81147278@nixpkgs.nixlore.dev>
+In-Reply-To: <18990.rc80598353@nixpkgs.nixlore.dev>
+References: <18990@nixpkgs.nixlore.dev> <18990.rc80598353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19017
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18990#discussion_r81147278
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39acdd24a957b5fa372fb91a391355b43eb154f7.
+> diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+> @@ -34,6 +34,6 @@ stdenv.mkDerivation rec {
+>      description = "Open Source Continuous File Synchronization";
+>      license = stdenv.lib.licenses.mpl20;
+>      maintainers = with stdenv.lib.maintainers; [ pshendry joko peterhoeg ];
+> -    platforms = with stdenv.lib.platforms; linux ++ freebsd ++ openbsd ++ netbsd;
+> +    platforms = with stdenv.lib.platforms; linux ++ freebsd ++ openbsd ++ netbsd ++ darwin;
+
+yes. I think `platforms.unix` should be safe in this case
