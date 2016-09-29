@@ -1,15 +1,15 @@
 From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `useSetUID` has no default value
-Date: Thu, 29 Sep 2016 18:41:41 +0000
-Message-ID: <19087.closed.1475174501@nixpkgs.nixlore.dev>
-In-Reply-To: <19087@nixpkgs.nixlore.dev>
-References: <19087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba4: fix crashes by bundling tevent
+Date: Thu, 29 Sep 2016 18:44:17 +0000
+Message-ID: <19062.c250555642@nixpkgs.nixlore.dev>
+In-Reply-To: <19062@nixpkgs.nixlore.dev>
+References: <19062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19062#issuecomment-250555642
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Maybe we should use _all_ the bundled libraries? Otherwise I'm concerned that Samba will have two versions of `tevent` in its RPATH (since `ldb` also depends on `tevent`).
