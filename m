@@ -1,31 +1,37 @@
 From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/39] gnome3.gvfs module: make systemd services available
-Date: Thu, 29 Sep 2016 14:53:00 +0000
-Message-ID: <19081.patch.e8ade4ff789d@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/39] gnome3_22.gnome-terminal: substitute gnome-shell dbus file path
+Date: Thu, 29 Sep 2016 14:53:01 +0000
+Message-ID: <19081.patch.76fa7d1c39ed@nixpkgs.nixlore.dev>
 In-Reply-To: <19081@nixpkgs.nixlore.dev>
 References: <19081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19081/commits/e8ade4ff789d66245255c6951b8f2674c537d929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19081/commits/76fa7d1c39ed7cb5b40ef498d4c07d89d4ccee0b
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+instead of copying the file. this avoids name conflicts after the build.
+Alternatively we could remove the file after building.
 ---
- nixos/modules/services/desktops/gnome3/gvfs.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/desktops/gnome-3/3.22/core/gnome-terminal/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/desktops/gnome3/gvfs.nix b/nixos/modules/services/desktops/gnome3/gvfs.nix
-index a07cdadbb12b..6bbabe8d3c56 100644
---- a/nixos/modules/services/desktops/gnome3/gvfs.nix
-+++ b/nixos/modules/services/desktops/gnome3/gvfs.nix
-@@ -37,6 +37,8 @@ in
+diff --git a/pkgs/desktops/gnome-3/3.22/core/gnome-terminal/default.nix b/pkgs/desktops/gnome-3/3.22/core/gnome-terminal/default.nix
+index beb019947ce2..6bf920b3e1c7 100644
+--- a/pkgs/desktops/gnome-3/3.22/core/gnome-terminal/default.nix
++++ b/pkgs/desktops/gnome-3/3.22/core/gnome-terminal/default.nix
+@@ -13,9 +13,9 @@ stdenv.mkDerivation rec {
  
-     services.dbus.packages = [ gnome3.gvfs ];
+   # Silly ./configure, it looks for dbus file from gnome-shell in the
+   # installation tree of the package it is configuring.
+-  preConfigure = ''
+-    mkdir -p "$out/share/dbus-1/interfaces"
+-    cp "${gnome3.gnome_shell}/share/dbus-1/interfaces/org.gnome.ShellSearchProvider2.xml" "$out/share/dbus-1/interfaces"
++  postPatch = ''
++    substituteInPlace configure --replace '$(eval echo $(eval echo $(eval echo ''${dbusinterfacedir})))/org.gnome.ShellSearchProvider2.xml' "${gnome3.gnome_shell}/share/dbus-1/interfaces/org.gnome.ShellSearchProvider2.xml"
++    substituteInPlace src/Makefile.in --replace '$(dbusinterfacedir)/org.gnome.ShellSearchProvider2.xml' "${gnome3.gnome_shell}/share/dbus-1/interfaces/org.gnome.ShellSearchProvider2.xml"
+   '';
  
-+    systemd.packages = [ gnome3.gvfs ];
-+
-     services.udev.packages = [ pkgs.libmtp.bin ];
- 
-   };
+   # FIXME: enable for gnome3
