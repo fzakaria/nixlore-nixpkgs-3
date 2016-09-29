@@ -1,70 +1,46 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bean-add: init at 2016-10-01
-Date: Thu, 29 Sep 2016 15:11:18 +0000
-Message-ID: <19083.patch.fe726ca7336c@nixpkgs.nixlore.dev>
-In-Reply-To: <19083@nixpkgs.nixlore.dev>
-References: <19083@nixpkgs.nixlore.dev>
+Subject: Can't query attribute set emacsPackagesNg on channel branch nixos-16.09
+Date: Thu, 29 Sep 2016 15:11:49 +0000
+Message-ID: <19084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19083/commits/fe726ca7336cf03b7b7ca2e50a7ac7c0927692a6
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19084
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../office/beancount/bean-add.nix             | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/applications/office/beancount/bean-add.nix
+## Issue description
 
-diff --git a/pkgs/applications/office/beancount/bean-add.nix b/pkgs/applications/office/beancount/bean-add.nix
-new file mode 100644
-index 000000000000..fea82274bb91
---- /dev/null
-+++ b/pkgs/applications/office/beancount/bean-add.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, fetchFromGitHub, python3Packages }:
-+
-+stdenv.mkDerivation rec {
-+  name = "bean-add-2016-10-01";
-+
-+  src = fetchFromGitHub {
-+    owner = "simon-v";
-+    repo = "bean-add";
-+    rev = "ea0c21090a9af171e60f325a3a4de810a565aba7";
-+    sha256 = "11xx3p29z40xwc9m9ajn1lrkphyyi6kr9ww7f761lj3y8h7q5jcr";
-+  };
-+
-+  propagatedBuildInputs = with python3Packages; [ python readline ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin/
-+    cp bean-add $out/bin/bean-add
-+    chmod +x $out/bin/bean-add
-+  '';
-+
-+  meta = {
-+    homepage = https://github.com/simon-v/bean-add/;
-+    description = "beancount transaction entry assistant";
-+
-+    # The (only) source file states:
-+    #   License: "Do what you feel is right, but don't be a jerk" public license.
-+
-+    maintainers = with stdenv.lib.maintainers; [ matthiasbeyer ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0722743bf8ae..aa2fe2501aaa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15184,6 +15184,8 @@ in
-       pythonPackages = python3Packages;
-   };
- 
-+  bean-add = callPackage ../applications/office/beancount/bean-add.nix { };
-+
-   beret = callPackage ../games/beret { };
- 
-   bitsnbots = callPackage ../games/bitsnbots {
+Some sort of issue in the emacsPackagesNg in the nixos-16.09 channel that breaks querying (okay in prior nixos channel releases and nixpkgs-unstable too).
+### Steps to reproduce
+
+``` bash
+nix-env --show-trace --query --available --attr-path --attr nixpkgs.emacsPackagesNg
+```
+
+```
+error: while evaluating ‘override’ at /nix/store/q50r17ccfm9ip0dy7ncbfznl79w7bxyi-nixpkgs/nixpkgs/lib/customisation.nix:60:22, called from /nix/store/q50r17ccfm9ip0dy7ncbfznl79w7bxyi-nixpkgs/nixpkgs/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix:38:16:
+while evaluating ‘makeOverridable’ at /nix/store/q50r17ccfm9ip0dy7ncbfznl79w7bxyi-nixpkgs/nixpkgs/lib/customisation.nix:54:24, called from /nix/store/q50r17ccfm9ip0dy7ncbfznl79w7bxyi-nixpkgs/nixpkgs/lib/customisation.nix:60:31:
+anonymous function at /nix/store/q50r17ccfm9ip0dy7ncbfznl79w7bxyi-nixpkgs/nixpkgs/pkgs/applications/editors/emacs-modes/melpa-stable-generated.nix:485:27 called with unexpected argument ‘company’, at /nix/store/q50r17ccfm9ip0dy7ncbfznl79w7bxyi-nixpkgs/nixpkgs/lib/customisation.nix:56:12
+```
+
+compare this to nxpkgs-unstable channel
+
+``` bash
+nix-env --show-trace --query --available --attr-path --attr nixpkgs-unstable.emacsPackagesNg
+```
+
+```
+nixpkgs-unstable.emacsPackagesNg.emacs                            emacs-25.1
+nixpkgs-unstable.emacsPackagesNg.aa-edit-mode                     emacs-aa-edit-mode-20160227.2217
+nixpkgs-unstable.emacsPackagesNg.abc-mode                         emacs-abc-mode-20140225.944
+...
+```
+## Technical details
+- System: CentOS release 6.7 (Final) (also in my friend's NixOS 16.09beta480)
+- Nix version: nix-env (Nix) 1.10
+- Nixpkgs version: 16.09pre91019.8d0901c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19084
