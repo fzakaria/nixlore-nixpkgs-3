@@ -1,15 +1,22 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] confd service: change default etcd port 4001 -> 2379
-Date: Thu, 29 Sep 2016 13:22:24 +0000
-Message-ID: <19060.c250464186@nixpkgs.nixlore.dev>
-In-Reply-To: <19060@nixpkgs.nixlore.dev>
-References: <19060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot: enable darwin build
+Date: Thu, 29 Sep 2016 13:27:39 +0000
+Message-ID: <19076.rc81135451@nixpkgs.nixlore.dev>
+In-Reply-To: <19076.patch.9772f0f9a145@nixpkgs.nixlore.dev>
+References: <19076@nixpkgs.nixlore.dev> <19076.patch.9772f0f9a145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19060#issuecomment-250464186
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19076#discussion_r81135451
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bachp sounds like this ought to be included in 16.09 as well, is that right?
+> diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+> @@ -62,6 +62,7 @@ stdenv.mkDerivation rec {
+>      "--with-lucene"
+>      "--with-icu"
+>    ] ++ lib.optional (stdenv.isLinux) "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
+> +    ++ lib.optional (stdenv.isDarwin) "--enable-static"
+
+Please add a comment here or in the commit message explaining why this setting is necessary.
