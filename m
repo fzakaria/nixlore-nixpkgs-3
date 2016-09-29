@@ -1,13 +1,13 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: add user target support
-Date: Thu, 29 Sep 2016 07:48:51 +0000
-Message-ID: <19069.rc81081279@nixpkgs.nixlore.dev>
-In-Reply-To: <19069.rc81077596@nixpkgs.nixlore.dev>
-References: <19069@nixpkgs.nixlore.dev> <19069.rc81077596@nixpkgs.nixlore.dev>
+Date: Thu, 29 Sep 2016 08:31:51 +0000
+Message-ID: <19069.rc81087721@nixpkgs.nixlore.dev>
+In-Reply-To: <19069.patch.1049fd49ed3e@nixpkgs.nixlore.dev>
+References: <19069@nixpkgs.nixlore.dev> <19069.patch.1049fd49ed3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19069#discussion_r81081279
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19069#discussion_r81087721
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,8 +18,8 @@ Content-Transfer-Encoding: 8bit
 >      };
 >  
 > +    documentation = mkOption {
-> +      default = "";
-> +      type = types.str;
+> +      default = [];
+> +      type = types.listOf types.str;
 > +      description = "A space-separated list of URIs referencing documentation for this unit or its configuration.";
 
-Good idea, done.
+Nit: since you converted it to `listOf`, please also remove "space-separated"
