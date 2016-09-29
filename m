@@ -1,17 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] amazon ec2 and ami fixes
-Date: Thu, 29 Sep 2016 05:38:32 +0000
-Message-ID: <19031.c250374821@nixpkgs.nixlore.dev>
-In-Reply-To: <19031@nixpkgs.nixlore.dev>
-References: <19031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyopenssl: 16.0.0 -> 16.1.0
+Date: Thu, 29 Sep 2016 06:29:39 +0000
+Message-ID: <18836.c250381707@nixpkgs.nixlore.dev>
+In-Reply-To: <18836@nixpkgs.nixlore.dev>
+References: <18836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19031#issuecomment-250374821
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18836#issuecomment-250381707
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could have sworn there was some rationale for _only_ fetching the metadata the first time around, but I can't remember what that might be (if anything). If there is such a rationale, we _really_ ought to document the reason in that script :pray: 
-
-Otherwise, this looks great to me.
+@LnL7 As for the previous version (16.0.0), tests are then disabled.
