@@ -1,22 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot: enable darwin build
-Date: Thu, 29 Sep 2016 14:05:25 +0000
-Message-ID: <19076.rc81143935@nixpkgs.nixlore.dev>
-In-Reply-To: <19076.rc81135451@nixpkgs.nixlore.dev>
-References: <19076@nixpkgs.nixlore.dev> <19076.rc81135451@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/39] gnome3_22: call for testing
+Date: Thu, 29 Sep 2016 14:52:43 +0000
+Message-ID: <19081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19076#discussion_r81143935
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19081
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-> @@ -62,6 +62,7 @@ stdenv.mkDerivation rec {
->      "--with-lucene"
->      "--with-icu"
->    ] ++ lib.optional (stdenv.isLinux) "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
-> +    ++ lib.optional (stdenv.isDarwin) "--enable-static"
+**There are many updates that do not only affect gnome3.22 in this PR (at the top). Can we merge them individually? Some may already be in staging, or part of an open PR.**
 
-ok. then your approach sounds saner to me.
+~~I did not succeed in updating gdm (yet), so I kept it at 3.14 :disappointed: When I find time I'll look into it again.~~ 
+gdm 3.22 works [more infos](https://github.com/NixOS/nixpkgs/pull/19081#issuecomment-251256745)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19081
+base-commit: bffdf2c0d8117bbed748be3c01262400ac3bc1dd
