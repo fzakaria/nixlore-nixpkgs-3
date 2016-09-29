@@ -1,16 +1,33 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "stefanwouldgo" <stefanwouldgo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bge: init at 3.1
-Date: Thu, 29 Sep 2016 09:49:59 +0000
-Message-ID: <19073.c250421135@nixpkgs.nixlore.dev>
-In-Reply-To: <19073@nixpkgs.nixlore.dev>
-References: <19073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoin: 0.12.0 -> 0.13.0
+Date: Thu, 29 Sep 2016 09:52:08 +0000
+Message-ID: <19074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19073#issuecomment-250421135
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19074
+X-GitHub-Login: stefanwouldgo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please clean the history and squash the commits.
-And I think the inherit stuff in `all-packages.nix` is not required.
+###### Motivation for this change
+
+upstream update
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19074
+base-commit: 4c0b07ce1eb680f67cb28cf952ef14657779cf6a
