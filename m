@@ -1,38 +1,58 @@
 From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/39] libsoup: libgnome_keyring -> libgnome_keyring3
-Date: Thu, 29 Sep 2016 14:52:45 +0000
-Message-ID: <19081.patch.1a1605cc3281@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/39] cogl: 1.22.0 -> 1.22.2, enable wayland support
+Date: Thu, 29 Sep 2016 14:52:46 +0000
+Message-ID: <19081.patch.9513304f6175@nixpkgs.nixlore.dev>
 In-Reply-To: <19081@nixpkgs.nixlore.dev>
 References: <19081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19081/commits/1a1605cc32816522d5e28b1069972dfc1049630b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19081/commits/9513304f61750481684445c635bf857bf9aa121b
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libsoup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/cogl/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
-index 1489ab627742..030d800f4a5b 100644
---- a/pkgs/development/libraries/libsoup/default.nix
-+++ b/pkgs/development/libraries/libsoup/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, glib, libxml2, pkgconfig
--, gnomeSupport ? true, libgnome_keyring, sqlite, glib_networking, gobjectIntrospection
-+, gnomeSupport ? true, libgnome_keyring3, sqlite, glib_networking, gobjectIntrospection
- , valaSupport ? true, vala_0_32
- , libintlOrEmpty
- , intltool, python }:
-@@ -28,7 +28,7 @@ stdenv.mkDerivation {
-     ++ stdenv.lib.optionals valaSupport [ vala_0_32 ];
-   nativeBuildInputs = [ pkgconfig ];
-   propagatedBuildInputs = [ glib libxml2 gobjectIntrospection ]
--    ++ stdenv.lib.optionals gnomeSupport [ libgnome_keyring ];
-+    ++ stdenv.lib.optionals gnomeSupport [ libgnome_keyring3 ];
-   passthru.propagatedUserEnvPackages = [ glib_networking.out ];
+diff --git a/pkgs/development/libraries/cogl/default.nix b/pkgs/development/libraries/cogl/default.nix
+index 88bb67077490..1ac34f7608bc 100644
+--- a/pkgs/development/libraries/cogl/default.nix
++++ b/pkgs/development/libraries/cogl/default.nix
+@@ -1,17 +1,17 @@
+ { stdenv, fetchurl, pkgconfig, mesa_noglu, glib, gdk_pixbuf, xorg, libintlOrEmpty
+-, pangoSupport ? true, pango, cairo, gobjectIntrospection
++, pangoSupport ? true, pango, cairo, gobjectIntrospection, wayland
+ , gstreamerSupport ? true, gst_all_1 }:
  
-   # glib_networking is a runtime dependency, not a compile-time dependency
+ let
+   ver_maj = "1.22";
+-  ver_min = "0";
++  ver_min = "2";
+ in
+ stdenv.mkDerivation rec {
+   name = "cogl-${ver_maj}.${ver_min}";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/cogl/${ver_maj}/${name}.tar.xz";
+-    sha256 = "689dfb5d14fc1106e9d2ded0f7930dcf7265d0bc84fa846b4f03941633eeaa91";
++    sha256 = "03f0ha3qk7ca0nnkkcr1garrm1n1vvfqhkz9lwjm592fnv6ii9rr";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+@@ -19,11 +19,13 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--enable-introspection"
+     "--enable-kms-egl-platform"
++    "--enable-wayland-egl-platform"
++    "--enable-wayland-egl-server"
+   ] ++ stdenv.lib.optional gstreamerSupport "--enable-cogl-gst"
+     ++ stdenv.lib.optionals (!stdenv.isDarwin) [ "--enable-gles1" "--enable-gles2" ];
+ 
+   propagatedBuildInputs = with xorg; [
+-      glib gdk_pixbuf gobjectIntrospection
++      glib gdk_pixbuf gobjectIntrospection wayland
+       mesa_noglu libXrandr libXfixes libXcomposite libXdamage
+     ]
+     ++ libintlOrEmpty
