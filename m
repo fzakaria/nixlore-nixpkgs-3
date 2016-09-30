@@ -1,15 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pump.io service: remove
-Date: Fri, 30 Sep 2016 10:14:19 +0000
-Message-ID: <18615.c250709723@nixpkgs.nixlore.dev>
-In-Reply-To: <18615@nixpkgs.nixlore.dev>
-References: <18615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus: add socket activation but do not enable it
+Date: Fri, 30 Sep 2016 10:39:38 +0000
+Message-ID: <18777.c250714065@nixpkgs.nixlore.dev>
+In-Reply-To: <18777@nixpkgs.nixlore.dev>
+References: <18777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18615#issuecomment-250709723
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18777#issuecomment-250714065
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @domenkozar, sorry about the hassle.
+Pushed to 16.09, verified that dbus is successfully reloaded on 16.03 -> 16.09 upgrade.
