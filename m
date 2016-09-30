@@ -1,33 +1,31 @@
-From: "cryptix" <cryptix@users.noreply.github.com>
+From: "Henry" <cryptix@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpointmatcher: only build on linux 64bit platform
-Date: Fri, 30 Sep 2016 10:55:58 +0000
-Message-ID: <19101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpointmatcher: only build on linux 64bit platform
+Date: Fri, 30 Sep 2016 10:55:59 +0000
+Message-ID: <19101.patch.f21231752549@nixpkgs.nixlore.dev>
+In-Reply-To: <19101@nixpkgs.nixlore.dev>
+References: <19101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19101/commits/f2123175254961c625c387f94572b68cd8c5617f
 X-GitHub-Login: cryptix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Hydra [pointed out to me](https://hydra.nixos.org/build/41344008/nixlog/3#line-32) that this library is only supported on 64bit systems.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libpointmatcher/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19101
-base-commit: 8b09ba32d3d42392480c9691f0964dfc934de730
+diff --git a/pkgs/development/libraries/libpointmatcher/default.nix b/pkgs/development/libraries/libpointmatcher/default.nix
+index 96e6dca965dc..2b8fc1fcc8f7 100644
+--- a/pkgs/development/libraries/libpointmatcher/default.nix
++++ b/pkgs/development/libraries/libpointmatcher/default.nix
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     inherit (src.meta) homepage;
+     description = "An \"Iterative Closest Point\" library for 2-D/3-D mapping in robotic";
+     license = licenses.bsd3;
+-    platforms   = platforms.linux;
++    platforms = [ "x86_64-linux" ];
+     maintainers = with maintainers; [ cryptix ];
+   };
+ }
