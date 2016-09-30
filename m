@@ -1,17 +1,22 @@
-From: "cessationoftime" <cessationoftime@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logstash: wrapProgram to provide jre at runtime
-Date: Fri, 30 Sep 2016 12:33:39 +0000
-Message-ID: <19096.c250733063@nixpkgs.nixlore.dev>
-In-Reply-To: <19096@nixpkgs.nixlore.dev>
-References: <19096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus: 1.5.13 -> 1.5.14
+Date: Fri, 30 Sep 2016 12:35:20 +0000
+Message-ID: <19094.rc81330126@nixpkgs.nixlore.dev>
+In-Reply-To: <19094.patch.9caa721e66a0@nixpkgs.nixlore.dev>
+References: <19094@nixpkgs.nixlore.dev> <19094.patch.9caa721e66a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19096#issuecomment-250733063
-X-GitHub-Login: cessationoftime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19094#discussion_r81330126
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They probably just ship anything you might need.  Apparently people use rspec to test Logstash configurations to make sure they do not break anything before deploying a config change 
+> diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
+> @@ -29,12 +30,14 @@ stdenv.mkDerivation rec {
+>      "--disable-memconf"
+>      "--enable-ui"
+>      "--enable-python-library"
+> +    "--with-emoji-json-file=${nodePackages.emojione}/lib/node_modules/emojione/emoji.json"
 
-I don't know anything about ruby or jruby so I don't think I will be fixing rspec myself, at least not at this time.  I don't even know logstash yet, I'm just trying to get it up and running so I can learn it.
+Does this pull nodejs as a dependency?
