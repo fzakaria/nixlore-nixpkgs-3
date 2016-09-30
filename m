@@ -1,15 +1,15 @@
 From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs-24.5 macport build fails on OS X
-Date: Thu, 29 Sep 2016 22:42:00 +0000
-Message-ID: <12863.closed.1475188920@nixpkgs.nixlore.dev>
-In-Reply-To: <12863@nixpkgs.nixlore.dev>
-References: <12863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix emacs-24.5 build on OS X
+Date: Fri, 30 Sep 2016 22:16:49 +0000
+Message-ID: <12864.c250865162@nixpkgs.nixlore.dev>
+In-Reply-To: <12864@nixpkgs.nixlore.dev>
+References: <12864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12864#issuecomment-250865162
 X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This PR is now irrelevant.
