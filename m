@@ -1,27 +1,20 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpp_ethereum: 1.2.9 -> 1.3.0
-Date: Fri, 30 Sep 2016 23:48:11 +0000
-Message-ID: <19009.rc81435499@nixpkgs.nixlore.dev>
-In-Reply-To: <19009.rc81339890@nixpkgs.nixlore.dev>
-References: <19009@nixpkgs.nixlore.dev> <19009.rc81339890@nixpkgs.nixlore.dev>
+Subject: Re: Bug Fix Bonanza: Triage Vulnerabilities Since 16.03 (Vulnerability Roundup 1)
+Date: Fri, 30 Sep 2016 23:57:16 +0000
+Message-ID: <18856.c250877789@nixpkgs.nixlore.dev>
+In-Reply-To: <18856@nixpkgs.nixlore.dev>
+References: <18856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19009#discussion_r81435499
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18856#issuecomment-250877789
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/cpp-ethereum/default.nix b/pkgs/applications/misc/cpp-ethereum/default.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "ethereum";
-> +    repo = "cpp-ethereum";
-> +    rev = "62ab9522e58df9f28d2168ea27999a214b16ea96";
-> +    sha256 = "1fxgpqhmjhpv0zzs1m3yf9h8mh25dqpa7pmcfy7f9qiqpfdr4zq9";
-> +  };
-> +
-> +  cmakeFlags = with stdenv.lib; concatStringsSep " " ([ "-DCMAKE_BUILD_TYPE=Release" ] ++ extraCmakeFlags);
+Reminder! If you'd like stickers, submit your info to the google form: https://docs.google.com/forms/d/e/1FAIpQLSfjFnUsxrecrCOYshBQFB20YsuMWwhSYf_sDwwy59HbV37ppQ/viewform
 
-`CMAKE_BUILD_TYPE=Release` is given explicitly by the Nix by default
+They just came in the mail. The look like this:
+
+![img_1475](https://cloud.githubusercontent.com/assets/76716/19010008/0567fefa-8748-11e6-9d92-776ca0a4ead4.JPG)
+![img_1476](https://cloud.githubusercontent.com/assets/76716/19010009/056d353c-8748-11e6-8737-5a2c3fb17428.JPG)
