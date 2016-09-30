@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus: 1.5.13 -> 1.5.14
-Date: Fri, 30 Sep 2016 14:18:40 +0000
-Message-ID: <19094.merged.1475245120@nixpkgs.nixlore.dev>
-In-Reply-To: <19094@nixpkgs.nixlore.dev>
-References: <19094@nixpkgs.nixlore.dev>
+Subject: Re: Trouble building libreoffice-fresh (5.2.1.2)
+Date: Fri, 30 Sep 2016 14:24:43 +0000
+Message-ID: <19071.c250757703@nixpkgs.nixlore.dev>
+In-Reply-To: <19071@nixpkgs.nixlore.dev>
+References: <19071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19094
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19071#issuecomment-250757703
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65f44f3f3a40509c0a80cadbb2a9f9bd37cd48dc.
+I can create and delete both in my tmpfs partition and on ZFS. Anything else I could try?
+
+@7c6f434c, is libreoffice-fresh building for you and everyone else?
