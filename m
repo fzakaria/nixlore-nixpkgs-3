@@ -1,31 +1,15 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker-machine: enable for darwin
-Date: Fri, 30 Sep 2016 14:42:33 +0000
-Message-ID: <19106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-machine: enable for darwin
+Date: Fri, 30 Sep 2016 14:42:34 +0000
+Message-ID: <19106.c250762485@nixpkgs.nixlore.dev>
+In-Reply-To: <19106@nixpkgs.nixlore.dev>
+References: <19106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19106
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19106#issuecomment-250762485
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [x] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19106
-base-commit: 65f44f3f3a40509c0a80cadbb2a9f9bd37cd48dc
+@periklis, thanks for your PR! By analyzing the annotation information on this pull request, we identified @mikefaille to be a potential reviewer
