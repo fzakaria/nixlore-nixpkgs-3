@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Trackpoint stops working sporadically on Lenovo X1 Carbon
-Date: Fri, 30 Sep 2016 14:44:02 +0000
-Message-ID: <19022.c250762859@nixpkgs.nixlore.dev>
-In-Reply-To: <19022@nixpkgs.nixlore.dev>
-References: <19022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightdm: Fix regression from 29caa185a7e4aaa0d621a4f117f3e8f653261fda
+Date: Fri, 30 Sep 2016 15:25:39 +0000
+Message-ID: <19054.c250774103@nixpkgs.nixlore.dev>
+In-Reply-To: <19054@nixpkgs.nixlore.dev>
+References: <19054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19022#issuecomment-250762859
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19054#issuecomment-250774103
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we make libinput the default in nixos?
+The problem here is actually that `windowManager.default` is `none` if you don't set it explicitly. If you set `windowManager.default = "i3"` everything works as expected: `i3` and `xterm` are both started.
+
+I don't know how this used to work in the past. I couldn't find any code that automatically sets `windowManager.default` based on the window managers that are enabled.
