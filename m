@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] input-fonts: init at 2016-10-06
-Date: Fri, 30 Sep 2016 14:59:26 +0000
-Message-ID: <19080.c250767098@nixpkgs.nixlore.dev>
-In-Reply-To: <19080@nixpkgs.nixlore.dev>
-References: <19080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix restart of socket-activated services, particularly journald
+Date: Fri, 30 Sep 2016 15:31:14 +0000
+Message-ID: <19108.merged.1475249474@nixpkgs.nixlore.dev>
+In-Reply-To: <19108@nixpkgs.nixlore.dev>
+References: <19108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19080#issuecomment-250767098
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19108
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't the _unfree_ license enough for that? It already has to be explicitly enabled in the configuration in order to install the package.
+Merged into master as d454f9cca2dec6b52fe7428c674f8ba3262ee63b.
