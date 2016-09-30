@@ -1,17 +1,22 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "binarin" <binarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: supplicant service fails to start on resume from suspend
-Date: Fri, 30 Sep 2016 12:40:14 +0000
-Message-ID: <19029.c250734275@nixpkgs.nixlore.dev>
-In-Reply-To: <19029@nixpkgs.nixlore.dev>
-References: <19029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs: add an option to install the C source
+Date: Fri, 30 Sep 2016 12:45:14 +0000
+Message-ID: <18985.rc81331471@nixpkgs.nixlore.dev>
+In-Reply-To: <18985.patch.9c3852538c52@nixpkgs.nixlore.dev>
+References: <18985@nixpkgs.nixlore.dev> <18985.patch.9c3852538c52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19029#issuecomment-250734275
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18985#discussion_r81331471
+X-GitHub-Login: binarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, just apply your patch, thanks for asking.
+> diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
+> @@ -85,13 +85,14 @@ stdenv.mkDerivation {
+>       done
+>  
+>       siteStart="$out/share/emacs/site-lisp/site-start.el"
+> +     siteStartByteCompiled="$siteStart"c
 
-Systemd never stops amazing me, here I don't understand why a "wantedBy xyz.device" in the supplicant.service works, but a "wants supplicant.service" in the xyz.device (as specified in the udev rule) does not. I might be missing somethings, but I'm glad you found a way to fix the issue. Thanks!
+trailing `c`
