@@ -1,15 +1,27 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emacs: add an option to install the C source
-Date: Fri, 30 Sep 2016 13:29:13 +0000
-Message-ID: <18985.c250744396@nixpkgs.nixlore.dev>
-In-Reply-To: <18985@nixpkgs.nixlore.dev>
-References: <18985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp_ethereum: 1.2.9 -> 1.3.0
+Date: Fri, 30 Sep 2016 13:37:47 +0000
+Message-ID: <19009.rc81339890@nixpkgs.nixlore.dev>
+In-Reply-To: <19009.patch.05001557ca28@nixpkgs.nixlore.dev>
+References: <19009@nixpkgs.nixlore.dev> <19009.patch.05001557ca28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18985#issuecomment-250744396
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19009#discussion_r81339890
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra I'm not sure I understand the question. I don't know if putting the sources in a separate output is any useful except maybe to maximize reuse of the Emacs binary in the nix cache for people wanting the C sources and people not wanting the C sources.
+> diff --git a/pkgs/applications/misc/cpp-ethereum/default.nix b/pkgs/applications/misc/cpp-ethereum/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "ethereum";
+> +    repo = "cpp-ethereum";
+> +    rev = "62ab9522e58df9f28d2168ea27999a214b16ea96";
+> +    sha256 = "1fxgpqhmjhpv0zzs1m3yf9h8mh25dqpa7pmcfy7f9qiqpfdr4zq9";
+> +  };
+> +
+> +  cmakeFlags = with stdenv.lib; concatStringsSep " " ([ "-DCMAKE_BUILD_TYPE=Release" ] ++ extraCmakeFlags);
+
+I know this was like this already, but it's strictly unnecessary to concatenate these values, lists are normalized by Nix before being passed to the builder via the environment.
