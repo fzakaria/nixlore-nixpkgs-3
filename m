@@ -1,13 +1,13 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ibus: 1.5.13 -> 1.5.14
-Date: Fri, 30 Sep 2016 12:37:21 +0000
-Message-ID: <19094.rc81330424@nixpkgs.nixlore.dev>
+Date: Fri, 30 Sep 2016 12:42:49 +0000
+Message-ID: <19094.rc81331150@nixpkgs.nixlore.dev>
 In-Reply-To: <19094.rc81330126@nixpkgs.nixlore.dev>
 References: <19094@nixpkgs.nixlore.dev> <19094.rc81330126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19094#discussion_r81330424
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19094#discussion_r81331150
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,5 @@ Content-Transfer-Encoding: 8bit
 >      "--enable-python-library"
 > +    "--with-emoji-json-file=${nodePackages.emojione}/lib/node_modules/emojione/emoji.json"
 
-IIUC, it is a build-time dependency only. We should check it's not retained at run-time.
+Just `emojione` and it actually use only one file from it.
+Neither `emojione` or `nodejs` are in the `nix-store -qR` list.
