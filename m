@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update to chromium causes yellow boxes in the UI
-Date: Fri, 30 Sep 2016 22:42:16 +0000
-Message-ID: <17958.c250868839@nixpkgs.nixlore.dev>
-In-Reply-To: <17958@nixpkgs.nixlore.dev>
-References: <17958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newpkg: gnuradio-gsm , gnuradio-ais, gnuradio-rds, libosmocore-0.9.0
+Date: Fri, 30 Sep 2016 23:51:18 +0000
+Message-ID: <18018.merged.1475279478@nixpkgs.nixlore.dev>
+In-Reply-To: <18018@nixpkgs.nixlore.dev>
+References: <18018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17958#issuecomment-250868839
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18018
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Set to 16.09, since the issue persists in the 16.09 release branch still)
+Merged into master as 1bd4c08606475f2ed2ee76dbee7bc996e87e6804.
