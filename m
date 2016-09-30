@@ -1,17 +1,15 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: supplicant service fails to start on resume from suspend
-Date: Fri, 30 Sep 2016 00:41:33 +0000
-Message-ID: <19029.c250630826@nixpkgs.nixlore.dev>
-In-Reply-To: <19029@nixpkgs.nixlore.dev>
-References: <19029@nixpkgs.nixlore.dev>
+Subject: Re: stack_1_2_0 fails to build on OSX
+Date: Fri, 30 Sep 2016 00:49:32 +0000
+Message-ID: <18942.c250631817@nixpkgs.nixlore.dev>
+In-Reply-To: <18942@nixpkgs.nixlore.dev>
+References: <18942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19029#issuecomment-250630826
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18942#issuecomment-250631817
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy Unfortunately, I can't test #19093 at the moment myself on a real system, do you maybe have a possibility of doing so?
-
-@globin Let's merge the modules then once this issue is fixed?
+Possibly related to https://github.com/commercialhaskell/stack/issues/2629 ? (I provide a workaround in [this comment](https://github.com/commercialhaskell/stack/issues/2629#issuecomment-250631128))
