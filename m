@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torcs: 1.3.5 -> 1.3.7
-Date: Fri, 30 Sep 2016 12:02:30 +0000
-Message-ID: <19103.c250727581@nixpkgs.nixlore.dev>
-In-Reply-To: <19103@nixpkgs.nixlore.dev>
-References: <19103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tarsnap service: fix multiple simultaneous archives with a single key
+Date: Fri, 30 Sep 2016 12:08:09 +0000
+Message-ID: <19089.c250728549@nixpkgs.nixlore.dev>
+In-Reply-To: <19089@nixpkgs.nixlore.dev>
+References: <19089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19103#issuecomment-250727581
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19089#issuecomment-250728549
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rushmorem, thanks for your PR! By analyzing the annotation information on this pull request, we identified @urkud, @edolstra and @globin to be potential reviewers
+If this isn't backported, is there a way we can communicate to users that multiple cache dirs on the same key may cause backups to fail?
