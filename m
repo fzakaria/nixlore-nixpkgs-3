@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix restart of socket-activated services, particularly journald
-Date: Fri, 30 Sep 2016 14:51:41 +0000
-Message-ID: <19108.c250764912@nixpkgs.nixlore.dev>
-In-Reply-To: <19108@nixpkgs.nixlore.dev>
-References: <19108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] input-fonts: init at 2016-10-06
+Date: Fri, 30 Sep 2016 14:59:26 +0000
+Message-ID: <19080.c250767098@nixpkgs.nixlore.dev>
+In-Reply-To: <19080@nixpkgs.nixlore.dev>
+References: <19080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19108#issuecomment-250764912
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19080#issuecomment-250767098
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar, thanks for your PR! By analyzing the annotation information on this pull request, we identified @edolstra, @rickynils and @bluescreen303 to be potential reviewers
+Isn't the _unfree_ license enough for that? It already has to be explicitly enabled in the configuration in order to install the package.
