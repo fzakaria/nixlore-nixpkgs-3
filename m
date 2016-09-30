@@ -1,41 +1,15 @@
-From: "dudebout" <dudebout@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emacs: add an option to install the C source
-Date: Fri, 30 Sep 2016 13:14:07 +0000
-Message-ID: <18985.c250741160@nixpkgs.nixlore.dev>
-In-Reply-To: <18985@nixpkgs.nixlore.dev>
-References: <18985@nixpkgs.nixlore.dev>
+Subject: Re: supplicant service fails to start on resume from suspend
+Date: Fri, 30 Sep 2016 13:21:03 +0000
+Message-ID: <19029.c250742595@nixpkgs.nixlore.dev>
+In-Reply-To: <19029@nixpkgs.nixlore.dev>
+References: <19029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18985#issuecomment-250741160
-X-GitHub-Login: dudebout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19029#issuecomment-250742595
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@binarin that trailing c is taking a .el and making a .elc. That is the
-expected behavior.
-
-On Sep 30, 2016 8:46 AM, "Alexey Lebedeff" notifications@github.com wrote:
-
-> ## _@binarin_ requested changes on this pull request.
-> 
-> In pkgs/build-support/emacs/wrapper.nix
-> https://github.com/NixOS/nixpkgs/pull/18985#pullrequestreview-2318936:
-> 
-> > @@ -85,13 +85,14 @@ stdenv.mkDerivation {
-> >       done
-> 
-> ```
->   siteStart="$out/share/emacs/site-lisp/site-start.el"
-> ```
-> -     siteStartByteCompiled="$siteStart"c
-> 
-> trailing c
-> 
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/18985#pullrequestreview-2318936,
-> or mute the thread
-> https://github.com/notifications/unsubscribe-auth/AAXVmoAjH0g7R8qkmb8655j0P-53vUmAks5qvQSNgaJpZM4KG_-p
-> .
+Yeah I didn't see that udev rule before, it _should_ be doing the same thing as my patch... Oh well. Will push.
