@@ -1,17 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: User `pulse` is missing
-Date: Thu, 29 Sep 2016 07:34:41 +0000
-Message-ID: <5403.c250392687@nixpkgs.nixlore.dev>
-In-Reply-To: <5403@nixpkgs.nixlore.dev>
-References: <5403@nixpkgs.nixlore.dev>
+Subject: Re: Make fish easily configurable as a default shell
+Date: Fri, 30 Sep 2016 01:35:11 +0000
+Message-ID: <5331.c250637319@nixpkgs.nixlore.dev>
+In-Reply-To: <5331@nixpkgs.nixlore.dev>
+References: <5331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5403#issuecomment-250392687
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5331#issuecomment-250637319
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This user gets added to the system, if a systemwide pulseaudio daemon is activated: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/config/pulseaudio.nix#L259
+Can anyone who got this working update the wiki?
 
-One solution would be to only include this to only activate it, when the service is activated.
+https://nixos.org/wiki/Fish
+
+Currently says
+
+> At the moment it’s not possible to use fish as login shell. But you can always start it as default shell of your terminal emulator.
+
+Is this still true? What do I do in my config file if I want to use fish as my shell?
