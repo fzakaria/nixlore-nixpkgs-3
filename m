@@ -1,15 +1,30 @@
-From: "dipinhora" <dipinhora@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clang link time optimization not working on OSX
-Date: Fri, 30 Sep 2016 20:36:22 +0000
-Message-ID: <19098.c250846156@nixpkgs.nixlore.dev>
-In-Reply-To: <19098@nixpkgs.nixlore.dev>
-References: <19098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cockroachdb: beta-20160915 -> beta-20160929
+Date: Fri, 30 Sep 2016 20:53:22 +0000
+Message-ID: <19111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19098#issuecomment-250846156
-X-GitHub-Login: dipinhora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19111
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the pointers. I'll see if I can make any progress. I'll test on linux also to prevent breaking it.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19111
+base-commit: 26a7e0784fe985c4faf4f2bee0a6a621b52c2fe9
