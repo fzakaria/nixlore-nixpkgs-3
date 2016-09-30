@@ -1,8 +1,8 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] fava: init at 1.0
-Date: Fri, 30 Sep 2016 07:57:02 +0000
-Message-ID: <15785.closed.1475222222@nixpkgs.nixlore.dev>
+Date: Fri, 30 Sep 2016 07:57:04 +0000
+Message-ID: <15785.reopened.1475222224@nixpkgs.nixlore.dev>
 In-Reply-To: <15785@nixpkgs.nixlore.dev>
 References: <15785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
