@@ -1,17 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "cessationoftime" <cessationoftime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] flake8: 2.5.4 -> 3.0.4
-Date: Fri, 30 Sep 2016 12:29:17 +0000
-Message-ID: <19104.r2316853@nixpkgs.nixlore.dev>
-In-Reply-To: <19104@nixpkgs.nixlore.dev>
-References: <19104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logstash: wrapProgram to provide jre at runtime
+Date: Fri, 30 Sep 2016 12:33:39 +0000
+Message-ID: <19096.c250733063@nixpkgs.nixlore.dev>
+In-Reply-To: <19096@nixpkgs.nixlore.dev>
+References: <19096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19104#pullrequestreview-2316853
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19096#issuecomment-250733063
+X-GitHub-Login: cessationoftime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+They probably just ship anything you might need.  Apparently people use rspec to test Logstash configurations to make sure they do not break anything before deploying a config change 
 
-works for except the missing test dependencies.
+I don't know anything about ruby or jruby so I don't think I will be fixing rspec myself, at least not at this time.  I don't even know logstash yet, I'm just trying to get it up and running so I can learn it.
