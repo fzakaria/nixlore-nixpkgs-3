@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Migrate to Python 3 as default install
-Date: Fri, 30 Sep 2016 08:15:01 +0000
-Message-ID: <18185.c250686403@nixpkgs.nixlore.dev>
-In-Reply-To: <18185@nixpkgs.nixlore.dev>
-References: <18185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgrey: init at 1.36
+Date: Fri, 30 Sep 2016 09:02:52 +0000
+Message-ID: <18452.c250695793@nixpkgs.nixlore.dev>
+In-Reply-To: <18452@nixpkgs.nixlore.dev>
+References: <18452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18185#issuecomment-250686403
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18452#issuecomment-250695793
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`patchShebangs` doesn't patch a `#!/usr/bin/python` to a Python 3.x path. We could add a symbolic link from `python` to `python3` in the Python 3.x derivations. Any idea what other distributions do?
+can we get this in, before another service takes a uid/gid?
