@@ -1,15 +1,21 @@
-From: "mikael-andersson" <mikael-andersson@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Trackpoint stops working sporadically on Lenovo X1 Carbon
-Date: Fri, 30 Sep 2016 21:07:10 +0000
-Message-ID: <19022.c250852425@nixpkgs.nixlore.dev>
-In-Reply-To: <19022@nixpkgs.nixlore.dev>
-References: <19022@nixpkgs.nixlore.dev>
+Subject: Re: Trying to figure out lm-sensors
+Date: Fri, 30 Sep 2016 21:23:35 +0000
+Message-ID: <18991.c250855686@nixpkgs.nixlore.dev>
+In-Reply-To: <18991@nixpkgs.nixlore.dev>
+References: <18991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19022#issuecomment-250852425
-X-GitHub-Login: mikael-andersson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18991#issuecomment-250855686
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DamienCassou Yes, I will be glad to help contributing to the documentation. I just wonder, your suggestion above that seemed to solve my problem, is this applicable for all hardware or is it just because of my hardware, i.e. Lenovo X1 Carbon? I suppose it is more or less what Mic92 asks for as well.
+@erlandsona: Maybe this configuration.nix file snippet will help you:
+
+``` nix
+  # Enable many sensors (try running "sensors" now and see the
+  # difference). Module names were found by running "sudo sensors-detect".
+  boot.kernelModules = [ "coretemp" "nct6775" ];
+```
