@@ -2,14 +2,14 @@ From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ion3: groff -> mandoc & fix build
 Date: Fri, 30 Sep 2016 23:01:07 +0000
-Message-ID: <18746.c250871513@nixpkgs.nixlore.dev>
+Message-ID: <18746.closed.1475276467@nixpkgs.nixlore.dev>
 In-Reply-To: <18746@nixpkgs.nixlore.dev>
 References: <18746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18746#issuecomment-250871513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18746
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed for now. When mandoc upstream gets the standalone database I'll update it's package and revisit the issue.
+Closed without merging.
