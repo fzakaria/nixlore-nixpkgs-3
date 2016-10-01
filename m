@@ -1,47 +1,69 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] bind: enable seccomp on linux
-Date: Sat, 01 Oct 2016 22:22:36 +0000
-Message-ID: <19146.patch.96b1d15e0cea@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] dhcp: 4.3.3 -> 4.3.4
+Date: Sat, 01 Oct 2016 22:22:37 +0000
+Message-ID: <19146.patch.d5adf2cc0bd4@nixpkgs.nixlore.dev>
 In-Reply-To: <19146@nixpkgs.nixlore.dev>
 References: <19146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19146/commits/96b1d15e0cea240e019c2a896d03a61121368f89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19146/commits/d5adf2cc0bd4d1d436dd81f33a8503a6db8e1762
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/bind/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Uses shipped version of libbind now.
 
-diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-index 5890f9a53b61..309b033bca25 100644
---- a/pkgs/servers/dns/bind/default.nix
-+++ b/pkgs/servers/dns/bind/default.nix
-@@ -1,4 +1,5 @@
--{ stdenv, fetchurl, openssl, libtool, perl, libxml2 }:
-+{ stdenv, fetchurl, openssl, libtool, perl, libxml2
-+, libseccomp ? null }:
+Fix CVE-2016-2774 & CVE-2015-8605.
+
+cc #18856
+---
+ pkgs/tools/networking/dhcp/default.nix | 22 +++++-----------------
+ 1 file changed, 5 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/tools/networking/dhcp/default.nix b/pkgs/tools/networking/dhcp/default.nix
+index c3cdaffcc27f..e7a593ff830c 100644
+--- a/pkgs/tools/networking/dhcp/default.nix
++++ b/pkgs/tools/networking/dhcp/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, perl, file, nettools, iputils, iproute, makeWrapper
+-, coreutils, gnused, bind, openldap ? null
++, coreutils, gnused, openldap ? null
+ }:
  
- let version = "9.10.4-P3"; in
+ stdenv.mkDerivation rec {
+   name = "dhcp-${version}";
+-  version = "4.3.3";
+-  
++  version = "4.3.4";
++
+   src = fetchurl {
+     url = "http://ftp.isc.org/isc/dhcp/${version}/${name}.tar.gz";
+-    sha256 = "1pjy4lylx7dww1fp2mk5ikya5vxaf97z70279j81n74vn12ljg2m";
++    sha256 = "0zk0imll6bfyp9p4ndn8h6s4ifijnw5bhixswifr5rnk7pp5l4gm";
+   };
  
-@@ -15,7 +16,8 @@ stdenv.mkDerivation rec {
-   patches = [ ./dont-keep-configure-flags.patch ./remove-mkdir-var.patch ] ++
-     stdenv.lib.optional stdenv.isDarwin ./darwin-openssl-linking-fix.patch;
+   patches =
+@@ -23,21 +23,9 @@ stdenv.mkDerivation rec {
+       ./set-hostname.patch
+     ];
  
--  buildInputs = [ openssl libtool perl libxml2 ];
-+  buildInputs = [ openssl libtool perl libxml2 ] ++
-+    stdenv.lib.optional stdenv.isLinux libseccomp;
+-  # Fixes "socket.c:591: error: invalid application of 'sizeof' to
+-  # incomplete type 'struct in6_pktinfo'".  See
+-  # http://www.mail-archive.com/blfs-book@linuxfromscratch.org/msg13013.html
+-  #
+-  # Also adds the ability to run dhcpd as a non-root user / group
+-  NIX_CFLAGS_COMPILE = "-D_GNU_SOURCE -DPARANOIA";
+-
+-  # It would automatically add -Werror, which disables build in gcc 4.4
+-  # due to an uninitialized variable.
+-  CFLAGS = "-g -O2 -Wall";
+-
+-  buildInputs = [ perl makeWrapper openldap bind ];
++  buildInputs = [ perl makeWrapper openldap ];
  
    configureFlags = [
-     "--localstatedir=/var"
-@@ -31,6 +33,7 @@ stdenv.mkDerivation rec {
-     "--without-pkcs11"
-     "--without-purify"
-     "--without-python"
-+    "--enable-seccomp"
-   ];
- 
-   postInstall = ''
+-    "--with-libbind=${bind.dev}"
+     "--enable-failover"
+     "--enable-execute"
+     "--enable-tracing"
