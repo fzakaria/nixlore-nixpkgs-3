@@ -1,33 +1,36 @@
-From: "goetzst" <goetzst@users.noreply.github.com>
+From: =?utf-8?q?Stefan_G=C3=B6tz?= <stefan.goetz@uni-ulm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] youtube-dl: 2016-09-19 -> 2016-09-27
-Date: Sat, 01 Oct 2016 10:48:39 +0000
-Message-ID: <19123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] youtube-dl: 2016-09-19 -> 2016-09-27
+Date: Sat, 01 Oct 2016 10:48:40 +0000
+Message-ID: <19123.patch.d49b5cd452fa@nixpkgs.nixlore.dev>
+In-Reply-To: <19123@nixpkgs.nixlore.dev>
+References: <19123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19123/commits/d49b5cd452fa2c09fd157481b2d39618ef7e0276
 X-GitHub-Login: goetzst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Montly youtube-dl update.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19123
-base-commit: 11d7e936246842f0362935611d73406104d8c6ed
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index 750443ace3ac..1233cb09c78d 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -14,11 +14,11 @@ with stdenv.lib;
+ buildPythonApplication rec {
+ 
+   name = "youtube-dl-${version}";
+-  version = "2016.09.19";
++  version = "2016.09.27";
+ 
+   src = fetchurl {
+     url = "https://yt-dl.org/downloads/${version}/${name}.tar.gz";
+-    sha256 = "276637e83525778a83d0457f6b9fbc29d6109bc8366d43125432ce835d28545e";
++    sha256 = "dfae0d25cb515d17e7145b7ab0edf0c85f77ef4975aefe46719fdef0a5d4a879";
+   };
+ 
+   buildInputs = [ makeWrapper zip ] ++ optional generateManPage pandoc;
