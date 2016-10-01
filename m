@@ -1,69 +1,33 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Mathias Schreck" <schreck.mathias@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] dhcp: 4.3.3 -> 4.3.4
-Date: Sat, 01 Oct 2016 22:22:37 +0000
-Message-ID: <19146.patch.d5adf2cc0bd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] nodejs: 6.6.0 -> 6.7.0
+Date: Sat, 01 Oct 2016 22:22:38 +0000
+Message-ID: <19146.patch.5b21c716c619@nixpkgs.nixlore.dev>
 In-Reply-To: <19146@nixpkgs.nixlore.dev>
 References: <19146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19146/commits/d5adf2cc0bd4d1d436dd81f33a8503a6db8e1762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19146/commits/5b21c716c619199ab2aabbe9912b9d234f1a5516
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses shipped version of libbind now.
-
-Fix CVE-2016-2774 & CVE-2015-8605.
-
-cc #18856
 ---
- pkgs/tools/networking/dhcp/default.nix | 22 +++++-----------------
- 1 file changed, 5 insertions(+), 17 deletions(-)
+ pkgs/development/web/nodejs/v6.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/dhcp/default.nix b/pkgs/tools/networking/dhcp/default.nix
-index c3cdaffcc27f..e7a593ff830c 100644
---- a/pkgs/tools/networking/dhcp/default.nix
-+++ b/pkgs/tools/networking/dhcp/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchurl, perl, file, nettools, iputils, iproute, makeWrapper
--, coreutils, gnused, bind, openldap ? null
-+, coreutils, gnused, openldap ? null
- }:
+diff --git a/pkgs/development/web/nodejs/v6.nix b/pkgs/development/web/nodejs/v6.nix
+index ad941f80d50e..f5d6e52ee441 100644
+--- a/pkgs/development/web/nodejs/v6.nix
++++ b/pkgs/development/web/nodejs/v6.nix
+@@ -8,8 +8,8 @@ let
+   inherit (darwin.apple_sdk.frameworks) CoreServices ApplicationServices;
  
- stdenv.mkDerivation rec {
-   name = "dhcp-${version}";
--  version = "4.3.3";
--  
-+  version = "4.3.4";
-+
-   src = fetchurl {
-     url = "http://ftp.isc.org/isc/dhcp/${version}/${name}.tar.gz";
--    sha256 = "1pjy4lylx7dww1fp2mk5ikya5vxaf97z70279j81n74vn12ljg2m";
-+    sha256 = "0zk0imll6bfyp9p4ndn8h6s4ifijnw5bhixswifr5rnk7pp5l4gm";
-   };
- 
-   patches =
-@@ -23,21 +23,9 @@ stdenv.mkDerivation rec {
-       ./set-hostname.patch
-     ];
- 
--  # Fixes "socket.c:591: error: invalid application of 'sizeof' to
--  # incomplete type 'struct in6_pktinfo'".  See
--  # http://www.mail-archive.com/blfs-book@linuxfromscratch.org/msg13013.html
--  #
--  # Also adds the ability to run dhcpd as a non-root user / group
--  NIX_CFLAGS_COMPILE = "-D_GNU_SOURCE -DPARANOIA";
--
--  # It would automatically add -Werror, which disables build in gcc 4.4
--  # due to an uninitialized variable.
--  CFLAGS = "-g -O2 -Wall";
--
--  buildInputs = [ perl makeWrapper openldap bind ];
-+  buildInputs = [ perl makeWrapper openldap ];
- 
-   configureFlags = [
--    "--with-libbind=${bind.dev}"
-     "--enable-failover"
-     "--enable-execute"
-     "--enable-tracing"
+ in import ./nodejs.nix (args // rec {
+-  version = "6.6.0";
+-  sha256 = "0cqswab9idbz5kzj50fnalg1zrircmbn9qga0cr33lvjnv98a134";
++  version = "6.7.0";
++  sha256 = "1r9vvnczjczqs29ja8gmbqgsfgkg0dph4qkaxb3yh7mb98r2ic6f";
+   extraBuildInputs = stdenv.lib.optionals stdenv.isDarwin
+     [ CoreServices ApplicationServices ];
+   preBuild = stdenv.lib.optionalString stdenv.isDarwin ''
