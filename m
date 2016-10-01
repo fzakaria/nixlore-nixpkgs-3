@@ -1,27 +1,34 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] fava: init at 1.0
-Date: Sat, 01 Oct 2016 14:16:33 +0000
-Message-ID: <15785.rc81450832@nixpkgs.nixlore.dev>
-In-Reply-To: <15785.rc81450076@nixpkgs.nixlore.dev>
-References: <15785@nixpkgs.nixlore.dev> <15785.rc81450076@nixpkgs.nixlore.dev>
+Date: Sat, 01 Oct 2016 15:29:05 +0000
+Message-ID: <15785.c250918250@nixpkgs.nixlore.dev>
+In-Reply-To: <15785@nixpkgs.nixlore.dev>
+References: <15785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15785#discussion_r81450832
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15785#issuecomment-250918250
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -1870,6 +1870,24 @@ in modules // {
-> [...]
-> +    name = "beancount-pygments-lexer-${version}";
-> +
-> +    src = pkgs.fetchurl {
-> +      url = "mirror://pypi/b/beancount-pygments-lexer/${name}.tar.gz";
-> +      sha256 = "0qil39ckf6jhlgjwlxjrfphmx5zs9zhp0b92mrw99kbi06f1qcdq";
-> +    };
-> +
-> +    buildInputs = with self; [ pygments ];
+javascript/css must be compiled with nodejs. Fortunately this is already done in the release tarball.
+So you just have to switch the source:
 
-Nope, I'm not. I would need to change it to `propagatedBuildInputs`, am I right?
+``` patch
+diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
+index b87d86a..067c48d 100644
+--- a/pkgs/applications/office/fava/default.nix
++++ b/pkgs/applications/office/fava/default.nix
+@@ -53,8 +53,8 @@ python3Packages.buildPythonApplication rec {
+   name = "fava-${version}";
+
+   src = fetchurl {
+-    url = "https://github.com/aumayr/fava/archive/v${version}.tar.gz";
+-    sha256 = "0jj4prv9f8h4zzynw006gvlg5m7ccwhrgrgdlklncpvb1rkarzjc";
++    url = "https://github.com/aumayr/fava/releases/download/v${version}/beancount-fava-${version}.tar.gz";
++    sha256 = "1a5ws0amy2wf9vh4rxk9vn8822zfyizfprhrlnndwfps6mxd63np";
+   };
+
+   propagatedBuildInputs = with python3Packages;
+```
