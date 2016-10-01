@@ -1,22 +1,22 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: Don't set argv[0]
-Date: Sat, 01 Oct 2016 18:40:30 +0000
-Message-ID: <19140.rc81455774@nixpkgs.nixlore.dev>
-In-Reply-To: <19140.patch.24f2e0161d68@nixpkgs.nixlore.dev>
-References: <19140@nixpkgs.nixlore.dev> <19140.patch.24f2e0161d68@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: build embedded, uwsgi: enable php plugin
+Date: Sat, 01 Oct 2016 18:51:59 +0000
+Message-ID: <19139.rc81456111@nixpkgs.nixlore.dev>
+In-Reply-To: <19139.rc81454882@nixpkgs.nixlore.dev>
+References: <19139@nixpkgs.nixlore.dev> <19139.rc81454882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19140#discussion_r81455774
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19139#discussion_r81456111
+X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
-> @@ -114,6 +114,7 @@ let
->        wrapProgram $out/bin/factorio                                \
->          --prefix LD_LIBRARY_PATH : /run/opengl-driver/lib:$libPath \
->          --run "$out/share/factorio/update-config.sh"               \
-> +        --argv0 "" \
+> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+> @@ -228,6 +232,7 @@ let
+>          pdo_mysqlSupport = config.php.pdo_mysql or true;
+>          libxml2Support = config.php.libxml2 or true;
+>          apxs2Support = config.php.apxs2 or (!stdenv.isDarwin);
+> +        embedSupport = config.php.embed or false;
 
-add e.g. `# HACK this prevents crashes when mods != []`
+No. Only one SAPI can be built at a time, either "apxs2" or "embed" in this case.
