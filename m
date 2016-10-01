@@ -1,13 +1,13 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [WIP] nixos-doc: add reviewing contributions chapter
-Date: Sat, 01 Oct 2016 10:04:42 +0000
-Message-ID: <18972.rc81447560@nixpkgs.nixlore.dev>
+Date: Sat, 01 Oct 2016 10:09:50 +0000
+Message-ID: <18972.rc81447635@nixpkgs.nixlore.dev>
 In-Reply-To: <18972.rc81446717@nixpkgs.nixlore.dev>
 References: <18972@nixpkgs.nixlore.dev> <18972.rc81446717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18972#discussion_r81447560
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18972#discussion_r81447635
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +$ git fetch channels nixos-unstable <co xml:id='reviewing-rebase-2' />
 > +$ git fetch origin pull/PRNUMBER/head:PRNUMBER <co xml:id='reviewing-rebase-3' />
 
-Thanks, done. My git skills are not so good, but I think the previous command was missing the base brach so I added it. Please let me know if it is not needed or there is some better way to do it.
+I usually just prefix the local branch name with `pr-`: `git fetch origin pull/PRNUMBER/head:pr-PRNUMBER` to avoid any potential clash and still have it named in a convenient way.
