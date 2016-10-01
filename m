@@ -1,70 +1,78 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "schneefux" <schneefux+commit@schneefux.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] php: build embedded, uwsgi: enable php plugin
-Date: Sat, 01 Oct 2016 17:38:37 +0000
-Message-ID: <19139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] php: add embedded package
+Date: Sat, 01 Oct 2016 17:38:38 +0000
+Message-ID: <19139.patch.fe0c14e1ce7f@nixpkgs.nixlore.dev>
+In-Reply-To: <19139@nixpkgs.nixlore.dev>
+References: <19139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19139/commits/fe0c14e1ce7f50d872fd7c4629cc5478bf4e9fda
 X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows to run uwsgi with the PHP plugin.
-The plugin needs embedded PHP, so I added php70-embed. (@globin)
-
-Usage example:
-
-``` nginx
-location ~ (index)\.php$ {
-  include ${pkgs.nginx}/conf/uwsgi_params;
-  uwsgi_modifier1 14;
-  uwsgi_pass unix:/run/uwsgi/php.sock;
-}
-```
-
-``` nix
-services.uwsgi = {
-  enable = true;
-  user = "nginx";
-  group = "nginx";
-  instance = {
-    type = "emperor";
-    vassals = {
-      php = {
-        type = "normal";
-        socket = "/run/uwsgi/php.sock";
-        master = true;
-
-        processes = 16;
-        cheaper = 1;
-        php-sapi-name = "apache";
-        php-allowed-ext = [ ".php" ".inc" ];
-        socket-modifier1 = 14;
-        php-index = "index.php";
-
-        php-set = "date.timezone=Europe/Berlin";
-        env = "NEXTCLOUD_CONFIG_DIR=/var/www/nextcloud/config";
-
-        plugins = [ "php" ];
-      };
-    };
-  };
-  plugins = [ "php" ];
-```
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/19139
-base-commit: a4868509923aebd66b2aa9aa1d260d882e159b5e
+ pkgs/development/interpreters/php/default.nix | 9 ++++++++-
+ pkgs/top-level/all-packages.nix               | 8 ++++++++
+ 2 files changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 1a5bed6d20b9..920bf2c3207a 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -38,6 +38,10 @@ let
+           buildInputs = [apacheHttpd];
+         };
+ 
++        embed = {
++          configureFlags = ["--enable-embed"];
++        };
++
+         # Extensions
+         imap = {
+           configureFlags = [
+@@ -230,6 +234,7 @@ let
+         pdo_mysqlSupport = config.php.pdo_mysql or true;
+         libxml2Support = config.php.libxml2 or true;
+         apxs2Support = config.php.apxs2 or (!stdenv.isDarwin);
++        embedSupport = config.php.embed or false;
+         bcmathSupport = config.php.bcmath or true;
+         socketsSupport = config.php.sockets or true;
+         curlSupport = config.php.curl or true;
+@@ -263,13 +268,15 @@ let
+ 
+       configurePhase = ''
+         # Don't record the configure flags since this causes unnecessary
+-        # runtime dependencies.
++        # runtime dependencies - except for php-embed, as uwsgi needs them.
++        ${lib.optionalString (!(config.php.embed or false)) ''
+         for i in main/build-defs.h.in scripts/php-config.in; do
+           substituteInPlace $i \
+             --replace '@CONFIGURE_COMMAND@' '(omitted)' \
+             --replace '@CONFIGURE_OPTIONS@' "" \
+             --replace '@PHP_LDFLAGS@' ""
+         done
++        ''}
+ 
+         [[ -z "$libxml2" ]] || export PATH=$PATH:$libxml2/bin
+         ./configure --with-config-file-scan-dir=/etc/php.d --with-config-file-path=$out/etc --prefix=$out $configureFlags
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7c247b5dddf6..bebb17761cb9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5720,6 +5720,14 @@ in
+     php70
+     php71;
+ 
++  php-embed = php71-embed;
++
++  php71-embed = php71.override {
++    config.php.embed = true;
++    config.php.apxs2 = false;
++  };
++
++
+   picoc = callPackage ../development/interpreters/picoc {};
+ 
+   picolisp = callPackage ../development/interpreters/picolisp {};
