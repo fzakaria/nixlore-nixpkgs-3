@@ -1,54 +1,61 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python-slob: init at 2016-03-04
-Date: Sat, 01 Oct 2016 22:22:55 +0000
-Message-ID: <19146.patch.e3760e5ade1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] xdxf2slob: init at 2015-06-30
+Date: Sat, 01 Oct 2016 22:22:56 +0000
+Message-ID: <19146.patch.d945046be936@nixpkgs.nixlore.dev>
 In-Reply-To: <19146@nixpkgs.nixlore.dev>
 References: <19146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19146/commits/e3760e5ade1d5da7fa3f8fe3e1efd363685b973f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19146/commits/d945046be9367912c80ec951eb9cfbf8f8815449
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ pkgs/tools/misc/xdxf2slob/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/tools/misc/xdxf2slob/default.nix
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 33d63cd24bd1..7798cc322af7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -22338,6 +22338,31 @@ in modules // {
-     };
-   };
- 
-+  slob = buildPythonPackage rec {
-+    name = "slob-unstable-2016-03-04";
+diff --git a/pkgs/tools/misc/xdxf2slob/default.nix b/pkgs/tools/misc/xdxf2slob/default.nix
+new file mode 100644
+index 000000000000..b5c3f9371459
+--- /dev/null
++++ b/pkgs/tools/misc/xdxf2slob/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, fetchFromGitHub, python3Packages }:
 +
-+    disabled = !isPy3k;
++python3Packages.buildPythonApplication rec {
++  name = "xdxf2slob-unstable-2015-06-30";
 +
-+    src = pkgs.fetchFromGitHub {
-+      owner = "itkach";
-+      repo = "slob";
-+      rev = "31ad0e769360a5b10a4893f686587bb8e48c3895";
-+      sha256 = "06yn510178awhjsvy88cpjz7rlmyviqd5g58gc8gf4ivyqdlqbsl";
-+    };
-+
-+    propagatedBuildInputs = [ self.PyICU ];
-+
-+    checkPhase = "python3 -m unittest slob";
-+
-+    meta = {
-+      homepage = https://github.com/itkach/slob/;
-+      description = "Reference implementation of the slob (sorted list of blobs) format";
-+      license = licenses.gpl3;
-+      platforms = platforms.all;
-+      maintainers = [ maintainers.rycee ];
-+    };
++  src = fetchFromGitHub {
++    owner = "itkach";
++    repo = "xdxf2slob";
++    rev = "6831b93c3db8c73200900fa4ddcb17350a677e1b";
++    sha256 = "0m3dnc3816ja3kmik1wabb706dkqdf5sxvabwgf2rcrq891xcddd";
 +  };
 +
-   slowaes = buildPythonPackage rec {
-     name = "slowaes-${version}";
-     version = "0.1a1";
++  propagatedBuildInputs = [ python3Packages.PyICU python3Packages.slob ];
++
++  meta = with stdenv.lib; {
++    description = "Tool to convert XDXF dictionary files to slob format";
++    homepage = https://github.com/itkach/xdxf2slob/;
++    license = licenses.gpl3;
++    maintainer = [ maintainers.rycee ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 404965ccf52b..7beaceb558cd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4230,6 +4230,8 @@ in
+ 
+   xdummy = callPackage ../tools/misc/xdummy { };
+ 
++  xdxf2slob = callPackage ../tools/misc/xdxf2slob { };
++
+   xe-guest-utilities = callPackage ../tools/virtualization/xe-guest-utilities { };
+ 
+   xflux = callPackage ../tools/misc/xflux { };
