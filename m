@@ -1,15 +1,23 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wayland, weston: 1.11.0 -> 1.12.0
-Date: Sat, 01 Oct 2016 07:19:08 +0000
-Message-ID: <18810.merged.1475306348@nixpkgs.nixlore.dev>
-In-Reply-To: <18810@nixpkgs.nixlore.dev>
-References: <18810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp_ethereum: 1.2.9 -> 1.3.0
+Date: Sat, 01 Oct 2016 08:50:03 +0000
+Message-ID: <19009.rc81446528@nixpkgs.nixlore.dev>
+In-Reply-To: <19009.patch.05001557ca28@nixpkgs.nixlore.dev>
+References: <19009@nixpkgs.nixlore.dev> <19009.patch.05001557ca28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18810
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19009#discussion_r81446528
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76b0efd42e2aa530139d1dffef8a460072ad2e84.
+> diff --git a/pkgs/applications/misc/cpp-ethereum/default.nix b/pkgs/applications/misc/cpp-ethereum/default.nix
+> @@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+>      sha256 = "1fxgpqhmjhpv0zzs1m3yf9h8mh25dqpa7pmcfy7f9qiqpfdr4zq9";
+>    };
+>  
+> -  cmakeFlags = with stdenv.lib; concatStringsSep " " ([ "-DCMAKE_BUILD_TYPE=Release" ] ++ extraCmakeFlags);
+> +  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" extraCmakeFlags ];
+
+ "-DCMAKE_BUILD_TYPE=Release" should be already included by default.
