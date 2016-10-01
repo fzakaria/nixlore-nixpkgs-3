@@ -1,8 +1,8 @@
 From: "erlandsona" <erlandsona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Trying to figure out lm-sensors
-Date: Sat, 01 Oct 2016 16:07:52 +0000
-Message-ID: <18991.closed.1475338072@nixpkgs.nixlore.dev>
+Date: Sat, 01 Oct 2016 16:15:03 +0000
+Message-ID: <18991.reopened.1475338503@nixpkgs.nixlore.dev>
 In-Reply-To: <18991@nixpkgs.nixlore.dev>
 References: <18991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
