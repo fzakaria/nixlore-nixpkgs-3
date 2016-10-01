@@ -1,50 +1,35 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] linux-3.10: fix build by upstream patch
-Date: Sat, 01 Oct 2016 22:23:11 +0000
-Message-ID: <19146.patch.ff5cf3abff4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] mesa_drivers: work around #16779
+Date: Sat, 01 Oct 2016 22:23:12 +0000
+Message-ID: <19146.patch.7a003eb9d52b@nixpkgs.nixlore.dev>
 In-Reply-To: <19146@nixpkgs.nixlore.dev>
 References: <19146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19146/commits/ff5cf3abff4f1a24d4a8379475c895ccd001c734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19146/commits/7a003eb9d52bc0210308af473e706c065a21aa40
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This works around missing newer wayland symbols when running
+some older packages on a system with updated opengl drivers.
+We have no good solution yet, unfortunately. This commit might
+break packages that rely on new wayland features, but those
+should be a minority.
 ---
- pkgs/os-specific/linux/kernel/patches.nix | 9 +++++++++
- pkgs/top-level/all-packages.nix           | 2 +-
- 2 files changed, 10 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index b15d66278d91..d4e9f1e72750 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -139,4 +139,13 @@ rec {
-     };
- 
-   cpu-cgroup-v2 = import ./cpu-cgroup-v2-patches;
-+
-+  lguest_entry-linkage =
-+    { name = "lguest-asmlinkage.patch";
-+      patch = fetchpatch {
-+        url = "https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git"
-+            + "/patch/drivers/lguest/x86/core.c?id=cdd77e87eae52";
-+        sha256 = "04xlx6al10cw039av6jkby7gx64zayj8m1k9iza40sw0fydcfqhc";
-+    };
-+  };
- }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6f3b1ff94b83..d467382cfaa7 100644
+index d467382cfaa7..e301871b9dc3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10674,7 +10674,7 @@ in
-   };
- 
-   linux_3_10 = callPackage ../os-specific/linux/kernel/linux-3.10.nix {
--    kernelPatches = with kernelPatches; [ bridge_stp_helper ]
-+    kernelPatches = with kernelPatches; [ bridge_stp_helper lguest_entry-linkage ]
-       ++ lib.optionals ((platform.kernelArch or null) == "mips")
-       [ kernelPatches.mips_fpureg_emu
-         kernelPatches.mips_fpu_sigill
+@@ -8314,6 +8314,7 @@ in
+   mesa_drivers = mesaDarwinOr (
+     let mo = mesa_noglu.override {
+       grsecEnabled = config.grsecurity or false;
++      wayland = wayland_1_9; # work-around for #16779
+     };
+     in mo.drivers
+   );
