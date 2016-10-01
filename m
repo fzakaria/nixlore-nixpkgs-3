@@ -1,15 +1,16 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "erlandsona" <erlandsona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.uniemoji: init at 2016-09-20
-Date: Sat, 01 Oct 2016 02:57:29 +0000
-Message-ID: <18815.c250888420@nixpkgs.nixlore.dev>
-In-Reply-To: <18815@nixpkgs.nixlore.dev>
-References: <18815@nixpkgs.nixlore.dev>
+Subject: Re: Trying to figure out lm-sensors
+Date: Sat, 01 Oct 2016 02:58:46 +0000
+Message-ID: <18991.c250888467@nixpkgs.nixlore.dev>
+In-Reply-To: <18991@nixpkgs.nixlore.dev>
+References: <18991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18815#issuecomment-250888420
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18991#issuecomment-250888467
+X-GitHub-Login: erlandsona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, the latest [ibus](https://github.com/NixOS/nixpkgs/pull/19094) (1.5.14) also have a native emoji input mode.
+Extra info... I've got a Killer Networking 1535 wireless chip in the machine... maybe this is relevant for networking?
+http://www.killernetworking.com/product-support/knowledge-base/17-linux
