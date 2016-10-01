@@ -1,32 +1,17 @@
-From: "Svein Ove Aas" <sveina@gmail.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factorio: Don't set argv[0]
-Date: Sat, 01 Oct 2016 17:56:56 +0000
-Message-ID: <19140.patch.24f2e0161d68@nixpkgs.nixlore.dev>
-In-Reply-To: <19140@nixpkgs.nixlore.dev>
-References: <19140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scalafmt: 0.3.1 -> 0.4.2
+Date: Sat, 01 Oct 2016 18:25:34 +0000
+Message-ID: <19141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19140/commits/24f2e0161d6824e641cdbbd454456a9709e28e67
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19141
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed to let its auto-restart function work, e.g. when changing the mod
-setup.
----
- pkgs/games/factorio/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Updates scalafmt to newest version.
 
-diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
-index b7a25a29c1c9..fe01667f5318 100644
---- a/pkgs/games/factorio/default.nix
-+++ b/pkgs/games/factorio/default.nix
-@@ -114,6 +114,7 @@ let
-       wrapProgram $out/bin/factorio                                \
-         --prefix LD_LIBRARY_PATH : /run/opengl-driver/lib:$libPath \
-         --run "$out/share/factorio/update-config.sh"               \
-+        --argv0 "" \
-         --add-flags "-c \$HOME/.factorio/config.cfg ${optionalString (mods != []) "--mod-directory=${modDir}"}"
- 
-         # TODO Currently, every time a mod is changed/added/removed using the
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19141
+base-commit: 8b5c1190d61fc935977ad3e7353d9a78e0b8be77
