@@ -1,20 +1,27 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [WIP] nixos-doc: add reviewing contributions chapter
-Date: Sat, 01 Oct 2016 10:10:01 +0000
-Message-ID: <18972.c250904435@nixpkgs.nixlore.dev>
-In-Reply-To: <18972@nixpkgs.nixlore.dev>
-References: <18972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enpass: init at 5.3.0
+Date: Sat, 01 Oct 2016 10:16:03 +0000
+Message-ID: <18868.rc81447720@nixpkgs.nixlore.dev>
+In-Reply-To: <18868.patch.98895f5b6765@nixpkgs.nixlore.dev>
+References: <18868@nixpkgs.nixlore.dev> <18868.patch.98895f5b6765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18972#issuecomment-250904435
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18868#discussion_r81447720
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rasendubi Thanks for all the feedback! applied.
+> diff --git a/pkgs/tools/security/enpass/default.nix b/pkgs/tools/security/enpass/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +    gtk2
+> +    pango
+> +    cairo
+> +    atk
+> +    gdk_pixbuf
+> +    jasper
+> +  ];
+> +    libPath = stdenv.lib.makeLibraryPath ([
 
-@all 
-
-I think this could take forever if we try to make it perfect for first iteration, so I propose to add a header to this section like "The following section is a draft and reviewing policy is still being discussed." and merge it after if we agree this is good enough, so we can at least have a base policy for reviewing.
-What do you think?
+Check your indentation - you're slipping into four spaces here where 2 spaces is common
