@@ -1,15 +1,45 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Susan Potter" <me@susanpotter.net>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kibana: fix 4.6.0 for i686
+Subject: [PATCH 1/1] kibana: fix 4.6.0 for i686
 Date: Sat, 01 Oct 2016 19:55:34 +0000
-Message-ID: <19144.c250933839@nixpkgs.nixlore.dev>
+Message-ID: <19144.patch.c3e57f3095d3@nixpkgs.nixlore.dev>
 In-Reply-To: <19144@nixpkgs.nixlore.dev>
 References: <19144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19144#issuecomment-250933839
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19144/commits/c3e57f3095d3c5e4631a5978702226ee2b6bd8cd
+X-GitHub-Login: mbbx6spp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mbbx6spp, thanks for your PR! By analyzing the history of the files in this pull request, we identified @offlinehacker, @rickynils and @dezgeg to be potential reviewers.
+---
+ pkgs/development/tools/misc/kibana/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/kibana/default.nix b/pkgs/development/tools/misc/kibana/default.nix
+index d851741405ff..677ffa49c998 100644
+--- a/pkgs/development/tools/misc/kibana/default.nix
++++ b/pkgs/development/tools/misc/kibana/default.nix
+@@ -3,8 +3,12 @@
+ with stdenv.lib;
+ let
+   inherit (builtins) elemAt;
++  archOverrides = {
++    "i686" = "x86";
++  };
+   info = splitString "-" stdenv.system;
+-  arch = elemAt info 0;
++  arch = (elemAt info 0);
++  elasticArch = archOverrides."${arch}" or arch;
+   plat = elemAt info 1;
+   shas = {
+     "x86_64-linux"  = "1md3y3a8rxvf37lnfc56kbirv2rjl68pa5672yxhfmjngrr20rcw";
+@@ -16,7 +20,7 @@ in stdenv.mkDerivation rec {
+   version = "4.6.0";
+ 
+   src = fetchurl {
+-    url = "https://download.elastic.co/kibana/kibana/${name}-${plat}-${arch}.tar.gz";
++    url = "https://download.elastic.co/kibana/kibana/${name}-${plat}-${elasticArch}.tar.gz";
+     sha256 = shas."${stdenv.system}";
+   };
+ 
