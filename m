@@ -1,65 +1,32 @@
-From: "makefu" <makefu@syntax-fehler.de>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] f3: init at 6.0
-Date: Sat, 01 Oct 2016 22:22:42 +0000
-Message-ID: <19146.patch.36e0aedae7b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] asterisk: mark as broken
+Date: Sat, 01 Oct 2016 22:22:43 +0000
+Message-ID: <19146.patch.990c2be0080a@nixpkgs.nixlore.dev>
 In-Reply-To: <19146@nixpkgs.nixlore.dev>
 References: <19146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19146/commits/36e0aedae7b3dc044fe981fcfaf3730cb0c18a99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19146/commits/990c2be0080a89b779fff71a7b322bd8e18658d5
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/NixOS/nixpkgs/issues/18856
 ---
- pkgs/tools/filesystems/f3/default.nix | 26 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/tools/filesystems/f3/default.nix
+ pkgs/servers/asterisk/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/tools/filesystems/f3/default.nix b/pkgs/tools/filesystems/f3/default.nix
-new file mode 100644
-index 000000000000..e7f20b1e6b3d
---- /dev/null
-+++ b/pkgs/tools/filesystems/f3/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  name = "f3-${version}";
-+  version = "6.0";
-+
-+  enableParallelBuilding = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "AltraMayor";
-+    repo = "f3";
-+    rev = "v${version}";
-+    sha256 = "1azi10ba0h9z7m0gmfnyymmfqb8380k9za8hn1rrw1s442hzgnz2";
-+  };
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+  patchPhase = "sed -i 's/-oroot -groot//' Makefile";
-+
-+  meta = {
-+    description = "Fight Flash Fraud";
-+    homepage = http://oss.digirati.com.br/f3/;
-+    license = stdenv.lib.licenses.gpl2;
-+    platforms = stdenv.lib.platforms.linux;
-+    maintainers = with stdenv.lib.maintainers; [ makefu ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ccfccbadea6d..df04c4809f16 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -815,6 +815,8 @@ in
- 
-   ent = callPackage ../tools/misc/ent { };
- 
-+  f3 = callPackage ../tools/filesystems/f3 { };
-+
-   facter = callPackage ../tools/system/facter {
-     ruby = ruby_2_1;
+diff --git a/pkgs/servers/asterisk/default.nix b/pkgs/servers/asterisk/default.nix
+index bb45f0a00e6e..ed772e7b247f 100644
+--- a/pkgs/servers/asterisk/default.nix
++++ b/pkgs/servers/asterisk/default.nix
+@@ -57,5 +57,8 @@ stdenv.mkDerivation rec {
+     homepage = http://www.asterisk.org/;
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ auntie ];
++    # Marked as broken due to needing an update for security issues.
++    # See: https://github.com/NixOS/nixpkgs/issues/18856
++    broken = true;
    };
+ }
