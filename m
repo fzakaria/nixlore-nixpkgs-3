@@ -1,15 +1,32 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Svein Ove Aas" <sveina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: Don't set argv[0]
+Subject: [PATCH 1/1] factorio: Don't set argv[0]
 Date: Sat, 01 Oct 2016 17:56:56 +0000
-Message-ID: <19140.c250926856@nixpkgs.nixlore.dev>
+Message-ID: <19140.patch.24f2e0161d68@nixpkgs.nixlore.dev>
 In-Reply-To: <19140@nixpkgs.nixlore.dev>
 References: <19140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19140#issuecomment-250926856
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19140/commits/24f2e0161d6824e641cdbbd454456a9709e28e67
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Baughn, thanks for your PR! By analyzing the history of the files in this pull request, we identified @elitak, @vikstrous and @mpscholten to be potential reviewers.
+This is needed to let its auto-restart function work, e.g. when changing the mod
+setup.
+---
+ pkgs/games/factorio/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
+index b7a25a29c1c9..fe01667f5318 100644
+--- a/pkgs/games/factorio/default.nix
++++ b/pkgs/games/factorio/default.nix
+@@ -114,6 +114,7 @@ let
+       wrapProgram $out/bin/factorio                                \
+         --prefix LD_LIBRARY_PATH : /run/opengl-driver/lib:$libPath \
+         --run "$out/share/factorio/update-config.sh"               \
++        --argv0 "" \
+         --add-flags "-c \$HOME/.factorio/config.cfg ${optionalString (mods != []) "--mod-directory=${modDir}"}"
+ 
+         # TODO Currently, every time a mod is changed/added/removed using the
