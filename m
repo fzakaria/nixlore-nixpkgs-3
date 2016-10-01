@@ -1,27 +1,25 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ayyess" <ayyess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linenoise: init at git-2016-09-30
-Date: Sat, 01 Oct 2016 09:14:58 +0000
-Message-ID: <19117.rc81446828@nixpkgs.nixlore.dev>
-In-Reply-To: <19117.rc81446817@nixpkgs.nixlore.dev>
-References: <19117@nixpkgs.nixlore.dev> <19117.rc81446817@nixpkgs.nixlore.dev>
+Subject: Emby has runtime dependancy on FFmpeg
+Date: Sat, 01 Oct 2016 09:26:18 +0000
+Message-ID: <19118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19117#discussion_r81446828
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19118
+X-GitHub-Login: ayyess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/linenoise/default.nix b/pkgs/development/libraries/linenoise/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  stdenv.mkDerivation rec {
-> +    name = "linenoise-${version}";
-> +    version = "1.0.10";  # Its version 1.0 plus 10 commits
-> +
-> +    src = fetchFromGitHub {
-> +      owner = "antirez";
-> +      repo = "linenoise";
-> +      rev = "c894b9e59f02203dbe4e2be657572cf88c4230c3";
+## Issue description
 
-or at least, use the tag they used for the version
+Emby uses ffmpeg for transcoding media and for generating thumbnails. Emby fails to find the FFmpeg binary during the setup wizard but `/run/current-system/sw/bin/ffmpeg` can be specified manually if FFmpeg has been installed separately.
+### Steps to reproduce
+
+Add `emby.enable = true` to `/etc/nixos/configuration.nix`, browse to `localhost:8096`, and advance through the wizard.
+## Technical details
+- System: 17.03pre92039.adfcc2d (Gorilla)
+- Nix version:nix-env (Nix) 1.11.4
+- Nixpkgs version: 17.03pre92039.adfcc2d
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19118
