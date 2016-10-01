@@ -1,39 +1,34 @@
-From: "Jorge and Stefan" <info@bitcoinprivacy.net>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] bitcoin: 0.12.0 -> 0.13.0
-Date: Sat, 01 Oct 2016 22:24:06 +0000
-Message-ID: <19146.patch.3e705bf02f04@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] freerdp: Mark stable as broken
+Date: Sat, 01 Oct 2016 22:24:07 +0000
+Message-ID: <19146.patch.4c0b07ce1eb6@nixpkgs.nixlore.dev>
 In-Reply-To: <19146@nixpkgs.nixlore.dev>
 References: <19146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19146/commits/3e705bf02f04743814e08f7e866ab6e8ac85a09b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19146/commits/4c0b07ce1eb680f67cb28cf952ef14657779cf6a
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/altcoins/bitcoin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+re: https://github.com/NixOS/nixpkgs/issues/19075 #19075
+re: https://lwn.net/Vulnerabilities/702121/
+re: https://lwn.net/Vulnerabilities/604034/
 
-diff --git a/pkgs/applications/altcoins/bitcoin.nix b/pkgs/applications/altcoins/bitcoin.nix
-index 7b4e7d54f323..40d82914bf75 100644
---- a/pkgs/applications/altcoins/bitcoin.nix
-+++ b/pkgs/applications/altcoins/bitcoin.nix
-@@ -6,14 +6,14 @@ with stdenv.lib;
- stdenv.mkDerivation rec{
+Other distributions seem to have switched to Unstable instead.
+---
+ pkgs/applications/networking/remote/freerdp/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/remote/freerdp/default.nix b/pkgs/applications/networking/remote/freerdp/default.nix
+index cf1a8552b25e..05ec51d66814 100644
+--- a/pkgs/applications/networking/remote/freerdp/default.nix
++++ b/pkgs/applications/networking/remote/freerdp/default.nix
+@@ -62,5 +62,6 @@ stdenv.mkDerivation rec {
  
-   name = "bitcoin" + (toString (optional (!withGui) "d")) + "-" + version;
--  core_version = "0.12.0";
-+  core_version = "0.13.0";
-   version = core_version;
- 
-   src = fetchurl {
-     urls = [ "https://bitcoin.org/bin/bitcoin-core-${core_version}/bitcoin-${version}.tar.gz"
-              "mirror://sourceforge/bitcoin/Bitcoin/bitcoin-${core_version}/bitcoin-${version}.tar.gz"
-            ];
--    sha256 = "0f1cda66c841a548a07cc37e80b0727354b1236d9f374c7d44362acdb85eb3e1";
-+    sha256 = "0c7d7049689bb17f4256f1e5ec20777f42acef61814d434b38e6c17091161cda";
+     license = stdenv.lib.licenses.free;
+     platforms = stdenv.lib.platforms.linux;
++    broken = true;
    };
- 
-   buildInputs = [ pkgconfig autoreconfHook openssl db48 boost zlib
+ }
