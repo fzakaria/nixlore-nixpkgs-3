@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Functions to change and merge module options
-Date: Sat, 01 Oct 2016 15:58:40 +0000
-Message-ID: <18922.merged.1475337520@nixpkgs.nixlore.dev>
-In-Reply-To: <18922@nixpkgs.nixlore.dev>
-References: <18922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightdm: Fix regression from 29caa185a7e4aaa0d621a4f117f3e8f653261fda
+Date: Sat, 01 Oct 2016 16:01:42 +0000
+Message-ID: <19054.c250920146@nixpkgs.nixlore.dev>
+In-Reply-To: <19054@nixpkgs.nixlore.dev>
+References: <19054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18922
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19054#issuecomment-250920146
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 206851b166944537b357bf754bd828abe9e284d5.
+As a workaround, after the revert `services.xserver.displayManager.lightdm.extraSeatDefaults = "user-session = whatever-you-want";` should work.
