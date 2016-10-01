@@ -1,27 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Ruby gem home
-Date: Sat, 01 Oct 2016 22:19:48 +0000
-Message-ID: <18792.rc81459608@nixpkgs.nixlore.dev>
-In-Reply-To: <18792.rc80725442@nixpkgs.nixlore.dev>
-References: <18792@nixpkgs.nixlore.dev> <18792.rc80725442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkDerivation: add overrideAttrs function
+Date: Sat, 01 Oct 2016 22:22:41 +0000
+Message-ID: <18660.c250941226@nixpkgs.nixlore.dev>
+In-Reply-To: <18660@nixpkgs.nixlore.dev>
+References: <18660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18792#discussion_r81459608
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18660#issuecomment-250941226
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/ruby/parse_version.nix b/pkgs/development/interpreters/ruby/parse_version.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +  assert test_210.gitTag == "v2_1_10";
-> +
-> +  assert test_240.newVersioning == true;
-> +  assert test_240.postfix == "preview4";
-> +  assert test_240.patch == null;
-> +  assert test_240.gitTag == "v2_4_0_preview4";
-> +
-> +  parseVersion
-
-I removed the parsing and so the tests are not useful anymore.
+@abbradar This PR just adds a new function but doesn't use it anywhere yet, (unlike the old PR which changes overrideDerivation), so those benchmarks will just report the same thing both times. A blind search/replace doesn't seem like a good idea as the new `overrideAttrs` has slightly different semantics and will act differently in some cases, so I think using a few selected test cases would be best. Can you help me pick a few (important) packages that currently use `overrideDerivation` that I can bench after switching to `overrideAttrs`?
