@@ -1,34 +1,41 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] glib{mm,-networking} -> 2.50.0 [-> staging]
-Date: Sat, 01 Oct 2016 10:15:52 +0000
-Message-ID: <19121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] glib-networking: 2.46.1 -> 2.50.0
+Date: Sat, 01 Oct 2016 10:15:53 +0000
+Message-ID: <19121.patch.c850aa04169a@nixpkgs.nixlore.dev>
+In-Reply-To: <19121@nixpkgs.nixlore.dev>
+References: <19121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19121/commits/c850aa04169a925c2a391d71a5d029d28a571956
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-glib was already updated to 2.50.0 in staging with #18849 
-these two libraries should probably match the glib version.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/glib-networking/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19121
-base-commit: 97bfc2fac92d90c668ae1ec078356d0bd0a9ddb7
+diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
+index 5c7b3123cb6f..422b7f4c58c6 100644
+--- a/pkgs/development/libraries/glib-networking/default.nix
++++ b/pkgs/development/libraries/glib-networking/default.nix
+@@ -2,15 +2,15 @@
+ , gsettings_desktop_schemas }:
+ 
+ let
+-  ver_maj = "2.46";
+-  ver_min = "1";
++  ver_maj = "2.50";
++  ver_min = "0";
+ in
+ stdenv.mkDerivation rec {
+   name = "glib-networking-${ver_maj}.${ver_min}";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/glib-networking/${ver_maj}/${name}.tar.xz";
+-    sha256 = "1cchmi08jpjypgmm9i7xzh5qfg2q5k61kry9ns8mhw3z44a440ym";
++    sha256 = "3f1a442f3c2a734946983532ce59ed49120319fdb10c938447c373d5e5286bee";
+   };
+ 
+   outputs = [ "out" "dev" ]; # to deal with propagatedBuildInputs
