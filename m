@@ -1,36 +1,40 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk+3: 3.22.0 -> 3.22.1 [=> staging]
-Date: Sat, 01 Oct 2016 09:46:40 +0000
-Message-ID: <19120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk+3: 3.22.0 -> 3.22.1
+Date: Sat, 01 Oct 2016 09:46:41 +0000
+Message-ID: <19120.patch.66727f891946@nixpkgs.nixlore.dev>
+In-Reply-To: <19120@nixpkgs.nixlore.dev>
+References: <19120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19120/commits/66727f891946bec14a00ebb196e512cb51162cb5
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-quite some bugfixes
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-#18848 hasn't hit master yet.
+ pkgs/development/libraries/gtk+/3.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-CC @vcunat @lethalman
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19120
-base-commit: 97bfc2fac92d90c668ae1ec078356d0bd0a9ddb7
+diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
+index c4b5c56c341f..7b58f4cad427 100644
+--- a/pkgs/development/libraries/gtk+/3.x.nix
++++ b/pkgs/development/libraries/gtk+/3.x.nix
+@@ -13,7 +13,7 @@ with stdenv.lib;
+ 
+ let
+   ver_maj = "3.22";
+-  ver_min = "0";
++  ver_min = "1";
+   version = "${ver_maj}.${ver_min}";
+ in
+ stdenv.mkDerivation rec {
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gtk+/${ver_maj}/gtk+-${version}.tar.xz";
+-    sha256 = "0d21qx0j7awm69jlfx7z7vqddbqarylqifl2bfbfrv779dcbpl48";
++    sha256 = "127c8c5cfc32681f9ab3cb542eb0d5c16c1c02faba68bf8fcac9a3cf278ef471";
+   };
+ 
+   outputs = [ "out" "dev" ];
