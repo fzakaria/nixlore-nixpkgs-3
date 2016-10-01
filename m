@@ -1,31 +1,36 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Tomas Hlavaty" <tom@logand.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbcl: 1.3.9 -> 1.3.10
-Date: Sat, 01 Oct 2016 10:49:29 +0000
-Message-ID: <19124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbcl: 1.3.9 -> 1.3.10
+Date: Sat, 01 Oct 2016 10:49:30 +0000
+Message-ID: <19124.patch.4c3a232bbdb5@nixpkgs.nixlore.dev>
+In-Reply-To: <19124@nixpkgs.nixlore.dev>
+References: <19124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19124/commits/4c3a232bbdb5f3d4cf7df3979dc0695a7d833644
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/sbcl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19124
-base-commit: 11d7e936246842f0362935611d73406104d8c6ed
+diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
+index 3e660bf5b500..788160b5888b 100644
+--- a/pkgs/development/compilers/sbcl/default.nix
++++ b/pkgs/development/compilers/sbcl/default.nix
+@@ -9,11 +9,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name    = "sbcl-${version}";
+-  version = "1.3.9";
++  version = "1.3.10";
+ 
+   src = fetchurl {
+     url    = "mirror://sourceforge/project/sbcl/sbcl/${version}/${name}-source.tar.bz2";
+-    sha256 = "0vnya755gn1xqjf3crfd1fn9rjzr7p5pjli5mbaxy4wi6za0j3xg";
++    sha256 = "0xspp04y0l0yxfi1zyv0qsj9b6px5i88xpannwpc45mkj6nplmja";
+   };
+ 
+   patchPhase = ''
