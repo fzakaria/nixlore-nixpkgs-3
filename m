@@ -1,33 +1,64 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Trinity on nixos
-Date: Sat, 01 Oct 2016 22:22:33 +0000
-Message-ID: <19146@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] nixpkgs doc: add installCheck phase
+Date: Sat, 01 Oct 2016 22:22:34 +0000
+Message-ID: <19146.patch.41d62fdea863@nixpkgs.nixlore.dev>
+In-Reply-To: <19146@nixpkgs.nixlore.dev>
+References: <19146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19146/commits/41d62fdea86339fb25e1f9a2414fe1e04fd704e1
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A new branch for Trinity on NixOS
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/stdenv.xml | 35 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19146
-base-commit: 48999a953b3cad3752c5f845484d1e573335a45e
+diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+index c17d7c51ae21..3da3dd8df96e 100644
+--- a/doc/stdenv.xml
++++ b/doc/stdenv.xml
+@@ -988,6 +988,41 @@ set debug-file-directory ~/.nix-profile/lib/debug
+ 
+ </section>
+ 
++<section xml:id="ssec-installCheck-phase"><title>The installCheck phase</title>
++
++<para>The installCheck phase checks whether the package was installed
++correctly by running its test suite against the installed directories.
++The default <function>installCheck</function> calls <command>make
++installcheck</command>.</para>
++
++<variablelist>
++  <title>Variables controlling the installCheck phase</title>
++
++  <varlistentry>
++    <term><varname>doInstallCheck</varname></term>
++    <listitem><para>If set to a non-empty string, the installCheck phase is
++    executed, otherwise it is skipped (default).  Thus you should set
++
++    <programlisting>doInstallCheck = true;</programlisting>
++
++    in the derivation to enable install checks.</para></listitem>
++  </varlistentry>
++
++  <varlistentry>
++    <term><varname>preInstallCheck</varname></term>
++    <listitem><para>Hook executed at the start of the installCheck
++    phase.</para></listitem>
++  </varlistentry>
++
++  <varlistentry>
++    <term><varname>postInstallCheck</varname></term>
++    <listitem><para>Hook executed at the end of the installCheck
++    phase.</para></listitem>
++  </varlistentry>
++
++</variablelist>
++
++</section>
+ 
+ <section xml:id="ssec-distribution-phase"><title>The distribution
+ phase</title>
