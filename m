@@ -1,61 +1,33 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "schneefux" <schneefux+commit@schneefux.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uwsgi: enable cgi plugin
-Date: Sat, 01 Oct 2016 16:11:09 +0000
-Message-ID: <19137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uwsgi: enable cgi plugin
+Date: Sat, 01 Oct 2016 16:11:10 +0000
+Message-ID: <19137.patch.ad9db0a1e87b@nixpkgs.nixlore.dev>
+In-Reply-To: <19137@nixpkgs.nixlore.dev>
+References: <19137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19137/commits/ad9db0a1e87b0f89f228b0bcb8747df450e831bc
 X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How to use it with nginx and PHP:
-
-``` nginx
-location ~ (index)\.php$ {
-  include ${pkgs.nginx}/conf/uwsgi_params;
-  uwsgi_modifier1 9;
-  uwsgi_pass unix:/run/uwsgi/cgi.sock;
-}
-```
-
-``` nix
-services.uwsgi = {
-  enable = true;
-  user = "nginx";
-  group = "nginx";
-  instance = {
-    type = "emperor";
-    vassals = {
-      mycgi = {
-        type = "normal";
-        socket = "/run/uwsgi/cgi.sock";
-        async = 50;
-        ugreen = true;
-        cgi = "/var/www/webapp";
-        cgi-allowed-ext = ".php";
-        cgi-helper = ".php=${pkgs.php}/bin/php-cgi";
-        plugins = [ "cgi" ];
-      };
-    };
-  };
-  plugins = [ "cgi" ];
-};
-```
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/19137
-base-commit: 7c2077306e23b239746975c25bcad4ceb3f787d2
+ pkgs/servers/uwsgi/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/servers/uwsgi/default.nix b/pkgs/servers/uwsgi/default.nix
+index dd6eeff616f0..ac2130d2917c 100644
+--- a/pkgs/servers/uwsgi/default.nix
++++ b/pkgs/servers/uwsgi/default.nix
+@@ -25,6 +25,10 @@ let pythonPlugin = pkg : lib.nameValuePair "python${if pkg ? isPy2 then "2" else
+                     path = "plugins/rack";
+                     inputs = [ ruby ];
+                   })
++                  (lib.nameValuePair "cgi" {
++                    path = "plugins/cgi";
++                    inputs = [ ];
++                  })
+                 ];
+ 
+     getPlugin = name:
