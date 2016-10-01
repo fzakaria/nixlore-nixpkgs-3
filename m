@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ibus does not work with any toolkit
-Date: Sat, 01 Oct 2016 16:18:25 +0000
-Message-ID: <19134.c250921086@nixpkgs.nixlore.dev>
-In-Reply-To: <19134@nixpkgs.nixlore.dev>
-References: <19134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtk-vnc: remove gtk2 support, 0.5.3 -> 0.6.0
+Date: Sat, 01 Oct 2016 16:20:49 +0000
+Message-ID: <19133.c250921220@nixpkgs.nixlore.dev>
+In-Reply-To: <19133@nixpkgs.nixlore.dev>
+References: <19133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19134#issuecomment-250921086
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19133#issuecomment-250921220
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I have it working okay for both Qt, GTK2 and X11 apps on XFCE with a similar configuration (different engines).
-
-EDIT: I realized that such a comment is not particularly helpful -- sorry!
+If it is unused, then there is no value in keeping the option.
