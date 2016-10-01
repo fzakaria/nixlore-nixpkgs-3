@@ -1,15 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [WIP] nixos-doc: add reviewing contributions chapter
-Date: Sat, 01 Oct 2016 14:11:12 +0000
-Message-ID: <18972.c250914419@nixpkgs.nixlore.dev>
-In-Reply-To: <18972@nixpkgs.nixlore.dev>
-References: <18972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flannel: update, add nixos module, add tests
+Date: Sat, 01 Oct 2016 15:22:23 +0000
+Message-ID: <19016.c250917899@nixpkgs.nixlore.dev>
+In-Reply-To: <19016@nixpkgs.nixlore.dev>
+References: <19016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18972#issuecomment-250914419
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19016#issuecomment-250917899
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, didn't had time to put the warning, squash the commits and make linebreaks at 80 chars, is that fine to merge in current state?
+Fixed typos, cool, let's merge.
