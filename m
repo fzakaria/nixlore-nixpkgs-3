@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove redundant -DCMAKE_BUILD_TYPE=Release flags
-Date: Sat, 01 Oct 2016 14:14:34 +0000
-Message-ID: <18000.closed.1475331274@nixpkgs.nixlore.dev>
-In-Reply-To: <18000@nixpkgs.nixlore.dev>
-References: <18000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Scidavis
+Date: Sat, 01 Oct 2016 14:30:58 +0000
+Message-ID: <17978.c250915348@nixpkgs.nixlore.dev>
+In-Reply-To: <17978@nixpkgs.nixlore.dev>
+References: <17978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18000
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17978#issuecomment-250915348
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+If by "finished" you mean the python problem being fixed then no.
