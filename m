@@ -1,15 +1,15 @@
-From: "dudebout" <dudebout@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emacs: add an option to install the C source
-Date: Sat, 01 Oct 2016 00:38:06 +0000
-Message-ID: <18985.c250881347@nixpkgs.nixlore.dev>
-In-Reply-To: <18985@nixpkgs.nixlore.dev>
-References: <18985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.uniemoji: init at 2016-09-20
+Date: Sat, 01 Oct 2016 02:57:29 +0000
+Message-ID: <18815.c250888420@nixpkgs.nixlore.dev>
+In-Reply-To: <18815@nixpkgs.nixlore.dev>
+References: <18815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18985#issuecomment-250881347
-X-GitHub-Login: dudebout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18815#issuecomment-250888420
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`emacs.src` will give you the tarball containing all the sources plus licence, Makefile etc. What we are after here is a small subset of it, just the C source, untarred, with some configuration to let emacs expose it to the user seamlessly. With this in place, you just install emacs, and with one keybinding (M-., if you were curious ;-)) you can find the location of any lisp or C definition. The lisp part was already there, and we are just putting the C part in place.
+FYI, the latest [ibus](https://github.com/NixOS/nixpkgs/pull/19094) (1.5.14) also have a native emoji input mode.
