@@ -1,15 +1,19 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BEAM packages support umbrella tracking issue (Erlang, Elixir, LFE, etc.)
-Date: Fri, 30 Sep 2016 09:50:14 +0000
-Message-ID: <11748.c250705191@nixpkgs.nixlore.dev>
-In-Reply-To: <11748@nixpkgs.nixlore.dev>
-References: <11748@nixpkgs.nixlore.dev>
+Subject: Re: Many of our NixOS services run as root and shouldn't
+Date: Sun, 02 Oct 2016 16:16:56 +0000
+Message-ID: <11908.c250979432@nixpkgs.nixlore.dev>
+In-Reply-To: <11908@nixpkgs.nixlore.dev>
+References: <11908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11748#issuecomment-250705191
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11908#issuecomment-250979432
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar, no problem. I've closed because the issue hasn't been updated for ~9 months - seems like nobody cares about it and the work is abandoned. I would be glad to be proven wrong.
+Many services need to bind to a port < 1024 and require either running as root (and maybe dropping the privileges), some iptables forwarding trick or a capabilities setting. This restriction was considered a security feature but actually makes things worse and it's still here basically for no other reason than the historical one. It can be disable in the kernel with
+```
+#define PROT_SOCK 0
+```
+What do you think about it?
