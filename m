@@ -1,50 +1,33 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add .editorconfig
-Date: Sun, 02 Oct 2016 20:15:02 +0000
-Message-ID: <19170.patch.1c1143288495@nixpkgs.nixlore.dev>
-In-Reply-To: <19170@nixpkgs.nixlore.dev>
-References: <19170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] udpt: init at 2016-02-20
+Date: Sun, 02 Oct 2016 20:15:19 +0000
+Message-ID: <19171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19170/commits/1c1143288495b33ab9a35ef58708417b6d401450
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19171
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automaticially adjust editor to nixpkgs codingstyle (https://nixos.org/nixpkgs/manual/#chap-conventions)
----
- .editorconfig | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
- create mode 100644 .editorconfig
+###### Motivation for this change
 
-diff --git a/.editorconfig b/.editorconfig
-new file mode 100644
-index 000000000000..969e613536b4
---- /dev/null
-+++ b/.editorconfig
-@@ -0,0 +1,24 @@
-+# EditorConfig configuration for nixpkgs
-+# http://EditorConfig.org
-+
-+# Top-most EditorConfig file
-+root = true
-+
-+# Unix-style newlines with a newline ending every file, utf-8 charset
-+[*]
-+end_of_line = lf
-+insert_final_newline = true
-+trim_trailing_whitespace = true
-+charset = utf-8
-+
-+# see https://nixos.org/nixpkgs/manual/#chap-conventions
-+
-+# Match nix/ruby files, set indent to spaces with width of two
-+[*.{nix,rb}]
-+indent_style = space
-+indent_size = 2
-+
-+# Match shell/python/perl scripts, set indent to spaces with width of four
-+[*.{sh,py,pl}]
-+indent_style = space
-+indent_size = 4
+Adds an udp torrent tracker. This PR is in preparation to the udpt nix module i have in use.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19171
+base-commit: 1b255790b42e01791227d3b40b26bf690c09df6f
