@@ -1,15 +1,19 @@
-From: "sheenobu" <sheenobu@users.noreply.github.com>
+From: "ryanartecona" <ryanartecona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r8168: init at 8.041.01
-Date: Sat, 01 Oct 2016 22:02:45 +0000
-Message-ID: <14274.c250940315@nixpkgs.nixlore.dev>
-In-Reply-To: <14274@nixpkgs.nixlore.dev>
-References: <14274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsamplerate, libdvdcss: fix darwin build
+Date: Sun, 02 Oct 2016 00:37:43 +0000
+Message-ID: <14534.c250946416@nixpkgs.nixlore.dev>
+In-Reply-To: <14534@nixpkgs.nixlore.dev>
+References: <14534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14274#issuecomment-250940315
-X-GitHub-Login: sheenobu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14534#issuecomment-250946416
+X-GitHub-Login: ryanartecona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Looks like kernel 4.3 was removed in 16.03 1e1d6ec . The machine this patch was for still has ethernet issues (on 4.4.19 right now)
+Thanks, @FRidh!
+
+It looks like libsamplerate has been fixed on darwin separately already in e2fdd74a41fb8859f72e4f26636df79b046caee5. I removed the commit which did basically that same thing in this branch.
+
+I rebased the libdvdcss commit onto current master. A local darwin build after the rebase seems to still work.
