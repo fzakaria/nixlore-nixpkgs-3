@@ -1,15 +1,15 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/45] Replace Network-interfaces.target
-Date: Sun, 02 Oct 2016 12:39:22 +0000
-Message-ID: <18491.c250969341@nixpkgs.nixlore.dev>
+Date: Sun, 02 Oct 2016 13:52:39 +0000
+Message-ID: <18491.c250972309@nixpkgs.nixlore.dev>
 In-Reply-To: <18491@nixpkgs.nixlore.dev>
 References: <18491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18491#issuecomment-250969341
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18491#issuecomment-250972309
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @joachifm :tada: Let me know if there's something I can do. I'm happy to help out to get these changes merged
+@groxxda could you run a few of the nixos tests that might be affected? In particular, stuff like misc, etcd, openssh, firewall, and any other that looks important to you.
