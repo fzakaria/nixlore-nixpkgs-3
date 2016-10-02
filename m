@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libEGL.so.1: undefined reference to `wl_proxy_*`
-Date: Sun, 02 Oct 2016 13:47:03 +0000
-Message-ID: <16779.c250972074@nixpkgs.nixlore.dev>
-In-Reply-To: <16779@nixpkgs.nixlore.dev>
-References: <16779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] restore rclone
+Date: Sun, 02 Oct 2016 15:48:27 +0000
+Message-ID: <16619.c250977930@nixpkgs.nixlore.dev>
+In-Reply-To: <16619@nixpkgs.nixlore.dev>
+References: <16619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16779#issuecomment-250972074
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16619#issuecomment-250977930
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm now fairly confident that adopting [libglvnd](https://github.com/NVIDIA/libglvnd) is the way to go; I'm looking into details ATM. I believe it will result into various GL-related improvements (including multi-vendor setups, non-NixOS, closure sizes, etc.). Some users report (slight) performance degradation, but I suppose we'll bear it and hope upstream will reduce that in future. EDIT: note that libglvnd is most likely far too big change to make it into 16.09.
+Merged in ce8d2aad27722480ace6ef9d6ffb9a6aae4a8a97
