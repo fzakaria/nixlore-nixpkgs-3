@@ -1,32 +1,35 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] udpt: enable pie hardening
-Date: Sun, 02 Oct 2016 20:15:21 +0000
-Message-ID: <19171.patch.f62188d8a69c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] udpt: fix build with fortify hardening
+Date: Sun, 02 Oct 2016 20:15:22 +0000
+Message-ID: <19171.patch.c6612df37a13@nixpkgs.nixlore.dev>
 In-Reply-To: <19171@nixpkgs.nixlore.dev>
 References: <19171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19171/commits/f62188d8a69c65139d367f772bed3a35fc79601c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19171/commits/c6612df37a13e72f7a105bda9fcf8b1ebd8e9784
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suitable for a network facing daemon.
 ---
- pkgs/servers/udpt/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/servers/udpt/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/servers/udpt/default.nix b/pkgs/servers/udpt/default.nix
-index d864df1c7b75..2abb64ac9820 100644
+index 2abb64ac9820..4fc4ccff177e 100644
 --- a/pkgs/servers/udpt/default.nix
 +++ b/pkgs/servers/udpt/default.nix
-@@ -6,6 +6,8 @@ stdenv.mkDerivation rec {
+@@ -17,6 +17,12 @@ stdenv.mkDerivation rec {
  
-   enableParallelBuilding = true;
+   buildInputs = [ boost sqlite ];
  
-+  hardeningEnable = [ "pie" ];
++  postPatch = ''
++    # Enabling optimization (implied by fortify hardening) causes htons
++    # to be re-defined as a macro, turning this use of :: into a syntax error.
++    sed -i '104a#undef htons' src/udpTracker.cpp
++  '';
 +
-   src = fetchFromGitHub {
-     owner = "naim94a";
-     repo = "udpt";
+   installPhase = ''
+     mkdir -p $out/bin $out/etc/
+     cp udpt $out/bin
