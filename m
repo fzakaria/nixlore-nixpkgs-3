@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: truecrypt: symbol lookup error: /run/opengl-driver/lib/libEGL.so.1: undefined symbol: wl_proxy_marshal_constructor_versioned
-Date: Sun, 02 Oct 2016 12:32:10 +0000
-Message-ID: <19162.closed.1475411530@nixpkgs.nixlore.dev>
-In-Reply-To: <19162@nixpkgs.nixlore.dev>
-References: <19162@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs expression broken by python package `uncompyle6`
+Date: Sun, 02 Oct 2016 12:33:20 +0000
+Message-ID: <19160.c250969071@nixpkgs.nixlore.dev>
+In-Reply-To: <19160@nixpkgs.nixlore.dev>
+References: <19160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19162
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19160#issuecomment-250969071
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+`pythonPackages.hypothesis` builds fine, too. Is there anything else to check @mdorman ? Thanks for catching this.
