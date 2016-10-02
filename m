@@ -1,41 +1,61 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] pythonPackages.mccabe fixup, hypothesis: 3.1.0 -> 3.5.2, flake8: 2.5.4 -> 2.6.2
-Date: Sun, 02 Oct 2016 11:23:50 +0000
-Message-ID: <19158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] Revert "mccabe_0_4: init at 0.4.0. Apparently, flake8 of the current default version needs older mccabe"
+Date: Sun, 02 Oct 2016 11:23:51 +0000
+Message-ID: <19158.patch.3b7fcc031ee2@nixpkgs.nixlore.dev>
+In-Reply-To: <19158@nixpkgs.nixlore.dev>
+References: <19158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19158/commits/3b7fcc031ee23a45e7089b4a41345fd420cb8a83
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-mccabe was reverted in https://github.com/NixOS/nixpkgs/commit/25dcdc58d05a3e9421116a8bedd3a47815faf1f4 and the old version inited in https://github.com/NixOS/nixpkgs/commit/8eae96d70c18f2a1015796e8aa0ff84463f4711c
-so we have the old version twice.
-
-I also updated flake8 2.x to the latest released version to get rid of pep8
-And while at it updated hypothesis.
-We can split the hypothesis update I you prefer, but I built everything yesteday (3x webkit24x ...)
-
-follow up to #19132 
-cc @FRidh @7c6f434c 
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+This reverts commit 8eae96d70c18f2a1015796e8aa0ff84463f4711c.
 
 ---
 
+mccabe was already reverted
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/19158
-base-commit: 4822ac1a181a5c7f4f960bc019412ed265c44119
+ pkgs/top-level/python-packages.nix | 20 +-------------------
+ 1 file changed, 1 insertion(+), 19 deletions(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e1d658a0b5ba..09f93953a8c5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10547,7 +10547,7 @@ in modules // {
+     };
+ 
+     buildInputs = with self; [ nose mock ];
+-    propagatedBuildInputs = with self; [ pyflakes pep8 mccabe_0_4 ];
++    propagatedBuildInputs = with self; [ pyflakes pep8 mccabe ];
+ 
+     meta = {
+       description = "Code checking using pep8 and pyflakes";
+@@ -13498,24 +13498,6 @@ in modules // {
+     };
+   });
+ 
+-  mccabe_0_4 = buildPythonPackage (rec {
+-    name = "mccabe-0.4.0";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/m/mccabe/${name}.tar.gz";
+-      sha256 = "0yr08a36h8lqlif10l4xcikbbig7q8f41gqywir7rrvnv3mi4aws";
+-    };
+-
+-    buildInputs = with self; [ pytestrunner pytest ];
+-
+-    meta = {
+-      description = "McCabe checker, plugin for flake8";
+-      homepage = "https://github.com/flintwork/mccabe";
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ garbas ];
+-    };
+-  });
+-
+ 
+   mechanize = buildPythonPackage (rec {
+     name = "mechanize-0.2.5";
