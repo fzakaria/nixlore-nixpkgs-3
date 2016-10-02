@@ -1,16 +1,33 @@
-From: "joelmo" <joelmo@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jre8: minimize minimal build and add more GUI dependencies to the regular one
-Date: Sun, 02 Oct 2016 18:12:57 +0000
-Message-ID: <19167.c250985794@nixpkgs.nixlore.dev>
-In-Reply-To: <19167@nixpkgs.nixlore.dev>
-References: <19167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [16.09] wayland: revert global version back to 1.9 [-> staging]
+Date: Sun, 02 Oct 2016 18:20:46 +0000
+Message-ID: <19168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19167#issuecomment-250985794
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19168
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree that applications should use system settings where possible. Btw now that gtk support is enabled am not sure that the infinality patch is needed if font rendering is provided by gtk. The infinality patch I believe make java use system defaults for font rendering, I don't know how to check if the DPI match.
-I don't know what is best but the options you linked too can also be set by a wrapper.
+###### Motivation for this change
+
+Using an old wayland only for mesa breaks stuff at runtime (kde for example).
+It's better to have a consistent wayland for every package including mesa.
+
+I would be _very_ surprised if this breaks stuff that worked before.
+
+CC @vcunat (original change) @ttuegel (kde) @domenkozar (release) 
+
+ref comments https://github.com/NixOS/nixpkgs/commit/7a003eb9d52bc0210308af473e706c065a21aa40
+ref #16779 
+
+I filed this against staging because it causes a bigger rebuild and release is very near. Imo it should be merged into staging as soon as possible. Merging into release-16.09 could still be discussed, but we would get a full evaluation sooner.
+###### Things done
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19168
+base-commit: 3d11b24f1f50fbfeb79d2d88e340aabaf725f01c
