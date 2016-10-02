@@ -1,31 +1,37 @@
-From: "np" <np@users.noreply.github.com>
+From: "Nicolas Pouillard" <nicolas.pouillard@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Update TREZOR related python packages
-Date: Sun, 02 Oct 2016 22:08:53 +0000
-Message-ID: <19178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythonPackages.hidapi: 0.7.99.post12 -> 0.7.99.post15
+Date: Sun, 02 Oct 2016 22:08:54 +0000
+Message-ID: <19178.patch.9f7c84b8f5e6@nixpkgs.nixlore.dev>
+In-Reply-To: <19178@nixpkgs.nixlore.dev>
+References: <19178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19178/commits/9f7c84b8f5e63112bc5172072a97796569634be6
 X-GitHub-Login: np
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19178
-base-commit: 1b255790b42e01791227d3b40b26bf690c09df6f
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2ba366dd909d..ef012e9af291 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -29405,12 +29405,12 @@ in modules // {
+   };
+ 
+   hidapi = buildPythonPackage rec{
+-    version = "0.7.99.post12";
++    version = "0.7.99.post15";
+     name = "hidapi-${version}";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/h/hidapi/${name}.tar.gz";
+-      sha256 = "1jaj0y5vn5yk033q01wacsz379mf3sy66d6gz072ycfr5rahcp59";
++      sha256 = "09wlr1d7mx80974bsq62j4pk80234jgl7ip4br0y43q6999dpcr0";
+     };
+ 
+     propagatedBuildInputs = with self; [ pkgs.libusb1 pkgs.udev cython ];
