@@ -1,38 +1,38 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] fluentd: simplify
-Date: Sun, 02 Oct 2016 22:46:05 +0000
-Message-ID: <19180.patch.a4506d9b7aec@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] lolcat: simplify
+Date: Sun, 02 Oct 2016 22:46:06 +0000
+Message-ID: <19180.patch.0f6e3a3cdedf@nixpkgs.nixlore.dev>
 In-Reply-To: <19180@nixpkgs.nixlore.dev>
 References: <19180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19180/commits/a4506d9b7aec420951dc9065ef08462042f24ce5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19180/commits/0f6e3a3cdedf4b632f77c4a8e0fd65e20c260fe7
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/fluentd/default.nix | 8 +++-----
+ pkgs/tools/misc/lolcat/default.nix | 8 +++-----
  1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/fluentd/default.nix b/pkgs/tools/misc/fluentd/default.nix
-index 4c5de7448409..25e083b6bf57 100644
---- a/pkgs/tools/misc/fluentd/default.nix
-+++ b/pkgs/tools/misc/fluentd/default.nix
-@@ -1,12 +1,10 @@
- { stdenv, lib, bundlerEnv, ruby, curl }:
+diff --git a/pkgs/tools/misc/lolcat/default.nix b/pkgs/tools/misc/lolcat/default.nix
+index 21355652d3e3..21377d7bfa4a 100644
+--- a/pkgs/tools/misc/lolcat/default.nix
++++ b/pkgs/tools/misc/lolcat/default.nix
+@@ -2,12 +2,10 @@
+ , pkgconfig, which }:
  
  bundlerEnv {
--  name = "fluentd-0.14.0";
+-  name = "lolcat-42.1.0";
 -
    inherit ruby;
 -  gemfile = ./Gemfile;
 -  lockfile = ./Gemfile.lock;
 -  gemset = ./gemset.nix;
 +
-+  pname = "fluentd";
++  pname = "lolcat";
 +  gemdir = ./.;
  
    meta = with lib; {
-     description = "A data collector";
+     description = "A rainbow version of cat";
