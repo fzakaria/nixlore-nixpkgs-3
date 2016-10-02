@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `boot.cleanTmpDir=true` removes files in /tmp too late
-Date: Fri, 30 Sep 2016 12:58:24 +0000
-Message-ID: <4825.c250737894@nixpkgs.nixlore.dev>
-In-Reply-To: <4825@nixpkgs.nixlore.dev>
-References: <4825@nixpkgs.nixlore.dev>
+Subject: Re: Don't conflate dependencies in `setup.sh`
+Date: Sun, 02 Oct 2016 00:19:31 +0000
+Message-ID: <4855.c250945838@nixpkgs.nixlore.dev>
+In-Reply-To: <4855@nixpkgs.nixlore.dev>
+References: <4855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4825#issuecomment-250737894
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4855#issuecomment-250945838
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar is it better to make a change in documentation to spell a big warning, or just remove the option?
+#18660 adds a new `overrideAttrs` function, which is essentially a fixed version of `overrideDerivation`.
