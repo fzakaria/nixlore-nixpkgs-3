@@ -1,15 +1,15 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass: add procps dep only on linux
-Date: Sun, 02 Oct 2016 16:57:42 +0000
-Message-ID: <19165.merged.1475427462@nixpkgs.nixlore.dev>
-In-Reply-To: <19165@nixpkgs.nixlore.dev>
-References: <19165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jre8: minimize minimal build and add more GUI dependencies to the regular one
+Date: Sun, 02 Oct 2016 16:58:21 +0000
+Message-ID: <19167.c250981727@nixpkgs.nixlore.dev>
+In-Reply-To: <19167@nixpkgs.nixlore.dev>
+References: <19167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19165
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19167#issuecomment-250981727
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3732d1d2c3e6a4b98fbc4ade018f380ea869401f.
+I also propose prefix'ing several Java options to `java` to enable GTK backend by default -- this way it still can be overridden but gives much nicer user experience. I haven't done this yet though -- I'm interested in feedback on this idea first.
