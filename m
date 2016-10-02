@@ -1,44 +1,19 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] asciidoctor: simplify
-Date: Sun, 02 Oct 2016 22:46:07 +0000
-Message-ID: <19180.patch.aa018638582d@nixpkgs.nixlore.dev>
-In-Reply-To: <19180@nixpkgs.nixlore.dev>
-References: <19180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: workaround CVE-2016-2779
+Date: Sun, 02 Oct 2016 22:52:57 +0000
+Message-ID: <19175.c251001894@nixpkgs.nixlore.dev>
+In-Reply-To: <19175@nixpkgs.nixlore.dev>
+References: <19175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19180/commits/aa018638582d77f0be503ad2a68ad42ead9d886a
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19175#issuecomment-251001894
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/asciidoctor/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+Doesn't build here, hash mismatch:
 
-diff --git a/pkgs/tools/typesetting/asciidoctor/default.nix b/pkgs/tools/typesetting/asciidoctor/default.nix
-index dd90444d6af6..495a5fcf8821 100644
---- a/pkgs/tools/typesetting/asciidoctor/default.nix
-+++ b/pkgs/tools/typesetting/asciidoctor/default.nix
-@@ -1,19 +1,9 @@
- { stdenv, lib, bundlerEnv, ruby_2_2, curl }:
- 
- bundlerEnv rec {
--  name = "asciidoctor-${version}";
--  version = "1.5.4";
--
-+  pname = "asciidoctor";
-   ruby = ruby_2_2;
--  gemfile = ./Gemfile;
--  lockfile = ./Gemfile.lock;
--  gemset = ./gemset.nix;
--
--  # Delete dependencies' executables
--  postBuild = ''
--    find $out/bin -type f -not -wholename '*bin/asciidoctor*' -print0 \
--    | xargs -0 rm
--  '';
-+  gemdir = ./.;
- 
-   meta = with lib; {
-     description = "A faster Asciidoc processor written in Ruby";
+```
+output path ‘/nix/store/cijxbvqli3llzkkgx8xvwmgg327mxnq7-?id=8e4925016875c6a4f2ab4f833ba66f0fc57396a2’ has sha256 hash ‘0kmigkq4s1b1ijrq8vcg2a5cw4qnm065m7cb1jn1q1f4x99ycy60’ when ‘1ykwy1l7x8nnmfmyzxi4fsb6gwbgclyc90pr257m9lc9k96sicax’ was expected
+```
