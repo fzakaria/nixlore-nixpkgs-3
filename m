@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/59] Reworking test infrastructure
-Date: Sun, 02 Oct 2016 12:01:05 +0000
-Message-ID: <18142.c250967880@nixpkgs.nixlore.dev>
-In-Reply-To: <18142@nixpkgs.nixlore.dev>
-References: <18142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/45] Replace Network-interfaces.target
+Date: Sun, 02 Oct 2016 12:11:55 +0000
+Message-ID: <18491.c250968281@nixpkgs.nixlore.dev>
+In-Reply-To: <18491@nixpkgs.nixlore.dev>
+References: <18491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18142#issuecomment-250967880
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18491#issuecomment-250968281
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW: I really like this change. I will miss being able to look in nixos/tests to see all of them, but I do like it.
+I'm working on integrating this today, going to do some testing and stuff just to be sure we're not breaking the world :)
