@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wayland, weston: 1.11.0 -> 1.12.0
-Date: Sun, 02 Oct 2016 08:56:36 +0000
-Message-ID: <18810.c250961153@nixpkgs.nixlore.dev>
-In-Reply-To: <18810@nixpkgs.nixlore.dev>
-References: <18810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkDerivation: add overrideAttrs function
+Date: Sun, 02 Oct 2016 09:02:38 +0000
+Message-ID: <18660.c250961387@nixpkgs.nixlore.dev>
+In-Reply-To: <18660@nixpkgs.nixlore.dev>
+References: <18660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18810#issuecomment-250961153
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18660#issuecomment-250961387
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There were also bugfix releases on 1.11, should we backport 1.11.1 versions to 16.09?
+You are right, fixed; I was going to bed around this time and was sleepy -- sorry! Disclosure: personally I have urges to just merge this because IMO it's better to have a sane `overrideDerivation` even at a performance cost. However, others may not be so passionate about it, so we need numbers to present.
 
-You/we can; I would call that optional. These fixes don't seem important to me, but I may be wrong, as they warranted a release. https://lists.freedesktop.org/archives/wayland-devel/2016-September/031120.html
+Also notice that there're very few `overrideDerivation` calls in nixpkgs and it's generally considered slow, so I don't think performance penalty of _actual_ `overrideAttrs` calls need to be measured (I don't think it has much more impact that just a `callPackage` from what I see) -- rather we are interested only in added overhead for `makeOverridable`.
