@@ -1,15 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openshot-qt: 2.0.7 -> 2.1.0
-Date: Sun, 02 Oct 2016 21:22:45 +0000
-Message-ID: <19172.merged.1475443365@nixpkgs.nixlore.dev>
-In-Reply-To: <19172@nixpkgs.nixlore.dev>
-References: <19172@nixpkgs.nixlore.dev>
+Subject: Re: glibc: getaddrinfo only returns ipv4 address for localhost even if ipv6 is enabled
+Date: Sun, 02 Oct 2016 21:27:33 +0000
+Message-ID: <19148.c250997270@nixpkgs.nixlore.dev>
+In-Reply-To: <19148@nixpkgs.nixlore.dev>
+References: <19148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19172
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19148#issuecomment-250997270
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 284bd1c378da302c5d6ae9548a5415a71cb6f6ff.
+Found the issue: The difference is in the file `/etc/host.conf`. On archlinux, this file contains the following line:
+
+```
+multi on
+```
+
+NixOS doesn't use a non-default `/etc/host.conf`, so `multi` is set to its default value, which is off.
+
+From `man host.conf`:
+
+```
+multi  Valid values are on and off.  If set to on, the resolver library will return all valid addresses for a
+       host that appears in the /etc/hosts file, instead of only the first.  This is off by  default,  as  it
+       may cause a substantial performance loss at sites with large hosts files.
+```
