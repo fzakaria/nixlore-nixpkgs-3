@@ -1,15 +1,15 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot log in with GDM display manager to a (GNOME 3 session in a) new user account
-Date: Sun, 02 Oct 2016 17:41:33 +0000
-Message-ID: <19164.c250983989@nixpkgs.nixlore.dev>
-In-Reply-To: <19164@nixpkgs.nixlore.dev>
-References: <19164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jre8: minimize minimal build and add more GUI dependencies to the regular one
+Date: Sun, 02 Oct 2016 17:48:06 +0000
+Message-ID: <19167.c250984370@nixpkgs.nixlore.dev>
+In-Reply-To: <19167@nixpkgs.nixlore.dev>
+References: <19167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19164#issuecomment-250983989
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19167#issuecomment-250984370
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is there something relevant in the journal? (`journalctl -u display-manager` or maybe just `journalctl -xb`)
+I don't understand why prefixing gives better user experience here. Do you want that to have better control if you set `pkgs.minimal = true`?
