@@ -1,19 +1,17 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "DavidEGrayson" <DavidEGrayson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Bundler env bins
-Date: Sun, 02 Oct 2016 23:36:14 +0000
-Message-ID: <19180.c251004066@nixpkgs.nixlore.dev>
-In-Reply-To: <19180@nixpkgs.nixlore.dev>
-References: <19180@nixpkgs.nixlore.dev>
+Subject: Re: GCC cannot print its configuration options
+Date: Sun, 02 Oct 2016 23:36:23 +0000
+Message-ID: <19151.c251004071@nixpkgs.nixlore.dev>
+In-Reply-To: <19151@nixpkgs.nixlore.dev>
+References: <19151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19180#issuecomment-251004066
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19151#issuecomment-251004071
+X-GitHub-Login: DavidEGrayson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing I'd be cautious of: some gems might expect that the executables of their dependencies are available via `$PATH`. How would you feel about this:
-1. Create all the binstubs
-2. If `pname` is set, wrap the drv from step 1 in a new drv that symlinks only the corresponding binstubs (basically what some of the existing packages are already doing manually).
+I think mangling the hashes would just require one line that calls `sed` inside of the top-level `configure` file and modifies the variable `TOPLEVEL_CONFIGURE_ARGUMENTS`,
 
-Sorry if I'm making things more difficult than might seem necessary; I'd just like to avoid possible confusion down the road, and also make sure that the interface won't likely require changes down the road.
+Does anyone know in particular what build-time dependencies GCC has which are listed in the configuration arguments and are not run-time dependencies?  If those dependencies are small then maybe we should just have the full configure flags be printed and not try to mangle anything.
