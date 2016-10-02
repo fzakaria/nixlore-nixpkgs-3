@@ -1,19 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "davorb" <davorb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] fava: init at 1.0
-Date: Sat, 01 Oct 2016 16:31:27 +0000
-Message-ID: <15785.c250921803@nixpkgs.nixlore.dev>
-In-Reply-To: <15785@nixpkgs.nixlore.dev>
-References: <15785@nixpkgs.nixlore.dev>
+Subject: Re: neovim fails to enable syntax highlighting as non-root user
+Date: Sun, 02 Oct 2016 10:57:12 +0000
+Message-ID: <15805.c250965552@nixpkgs.nixlore.dev>
+In-Reply-To: <15805@nixpkgs.nixlore.dev>
+References: <15805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15785#issuecomment-250921803
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15805#issuecomment-250965552
+X-GitHub-Login: davorb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fava used `py.test` for testing. Add  `pythonPackages.pytest` to buildInputs and
-
-```
-checkPhase = "py.test";
-```
+@luispedro that issue seems to have been closed, without this problem having been fixed.
