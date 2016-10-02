@@ -1,34 +1,45 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: K3b doesn't work
-Date: Sun, 02 Oct 2016 09:29:55 +0000
-Message-ID: <19154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud-news-updater: init at 9.0.2
+Date: Sun, 02 Oct 2016 10:33:29 +0000
+Message-ID: <19155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19154
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19155
+X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Added the Python updater for the Nextcloud RSS reader app.
+Execute it in a cron like this:
 
-Hello! I'm trying to write files to a CD and getting error:
-
+``` nix
+systemd.services.nextcloud-news-cron = {
+  script = "${pkgs.nextcloud-news-updater}/bin/nextcloud-news-updater -i 30 --mode singlerun ${pkgs.nextcloud}";
+  environment = { NEXTCLOUD_CONFIG_DIR = "/etc/nextcloud"; };
+};
+systemd.timers.nextcloud-news-cron = {
+  enable = true;
+  partOf = [ "nextcloud-news-cron.service" ];
+  timerConfig = {
+    OnCalendar = "*-*-* *:00,30:00";
+    Persistent = true;
+  };
+};
 ```
-cdrecord has no permission to open the device
-You may use K3bsetup to solve this problem
-```
-
-Running K3bsetup results in `/home/foobar/.nix-profile/bin/k3bsetup: line 16: kcmshell4: command not found`.
-
-For example 1 month ago k3b worked 100%.
-### Steps to reproduce
-
-`nix-env -i k3b`
-## Technical details
-- System: (NixOS: `17.03pre92039.adfcc2d`)
-
-cc @ttuegel
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/19154
+GitHub: https://github.com/NixOS/nixpkgs/pull/19155
+base-commit: 8eae96d70c18f2a1015796e8aa0ff84463f4711c
