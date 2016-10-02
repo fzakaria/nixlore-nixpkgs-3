@@ -1,38 +1,44 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] lolcat: simplify
-Date: Sun, 02 Oct 2016 22:46:06 +0000
-Message-ID: <19180.patch.0f6e3a3cdedf@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] asciidoctor: simplify
+Date: Sun, 02 Oct 2016 22:46:07 +0000
+Message-ID: <19180.patch.aa018638582d@nixpkgs.nixlore.dev>
 In-Reply-To: <19180@nixpkgs.nixlore.dev>
 References: <19180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19180/commits/0f6e3a3cdedf4b632f77c4a8e0fd65e20c260fe7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19180/commits/aa018638582d77f0be503ad2a68ad42ead9d886a
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/lolcat/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/tools/typesetting/asciidoctor/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/tools/misc/lolcat/default.nix b/pkgs/tools/misc/lolcat/default.nix
-index 21355652d3e3..21377d7bfa4a 100644
---- a/pkgs/tools/misc/lolcat/default.nix
-+++ b/pkgs/tools/misc/lolcat/default.nix
-@@ -2,12 +2,10 @@
- , pkgconfig, which }:
+diff --git a/pkgs/tools/typesetting/asciidoctor/default.nix b/pkgs/tools/typesetting/asciidoctor/default.nix
+index dd90444d6af6..495a5fcf8821 100644
+--- a/pkgs/tools/typesetting/asciidoctor/default.nix
++++ b/pkgs/tools/typesetting/asciidoctor/default.nix
+@@ -1,19 +1,9 @@
+ { stdenv, lib, bundlerEnv, ruby_2_2, curl }:
  
- bundlerEnv {
--  name = "lolcat-42.1.0";
+ bundlerEnv rec {
+-  name = "asciidoctor-${version}";
+-  version = "1.5.4";
 -
-   inherit ruby;
++  pname = "asciidoctor";
+   ruby = ruby_2_2;
 -  gemfile = ./Gemfile;
 -  lockfile = ./Gemfile.lock;
 -  gemset = ./gemset.nix;
-+
-+  pname = "lolcat";
+-
+-  # Delete dependencies' executables
+-  postBuild = ''
+-    find $out/bin -type f -not -wholename '*bin/asciidoctor*' -print0 \
+-    | xargs -0 rm
+-  '';
 +  gemdir = ./.;
  
    meta = with lib; {
-     description = "A rainbow version of cat";
+     description = "A faster Asciidoc processor written in Ruby";
