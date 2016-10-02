@@ -1,15 +1,28 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: workaround CVE-2016-2779
-Date: Sun, 02 Oct 2016 21:46:23 +0000
-Message-ID: <19175.c250998375@nixpkgs.nixlore.dev>
-In-Reply-To: <19175@nixpkgs.nixlore.dev>
-References: <19175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opentracker: init module
+Date: Sun, 02 Oct 2016 21:47:14 +0000
+Message-ID: <19176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19175#issuecomment-250998375
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19176
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and most likely already installed, because of systemd.
+###### Motivation for this change
+
+Implements services.opentracker for easy enabling of an opentracker service via systemd.
+Main motivation for the change is that the current torrent tests simply run `opentracker &` before starting torrent clients which is pretty crude.
+###### Things done
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19176
+base-commit: 08cb89ae19f3e6f61627b27382fe08e6a9173bf8
