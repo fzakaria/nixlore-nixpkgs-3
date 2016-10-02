@@ -1,15 +1,31 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "np" <np@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "mesa_drivers: work around #16779"
-Date: Sun, 02 Oct 2016 21:57:30 +0000
-Message-ID: <19177.c250998974@nixpkgs.nixlore.dev>
-In-Reply-To: <19177@nixpkgs.nixlore.dev>
-References: <19177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Update TREZOR related python packages
+Date: Sun, 02 Oct 2016 22:08:53 +0000
+Message-ID: <19178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19177#issuecomment-250998974
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19178
+X-GitHub-Login: np
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, something else must be triggering an anomalous rebuild on my end!
+###### Motivation for this change
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19178
+base-commit: 1b255790b42e01791227d3b40b26bf690c09df6f
