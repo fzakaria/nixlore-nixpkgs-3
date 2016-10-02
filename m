@@ -1,61 +1,56 @@
-From: "Alexander Ried" <ried@mytum.de>
+From: "Martin Bornhold" <martin@rhodecode.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] Revert "mccabe_0_4: init at 0.4.0. Apparently, flake8 of the current default version needs older mccabe"
-Date: Sun, 02 Oct 2016 11:23:51 +0000
-Message-ID: <19158.patch.3b7fcc031ee2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] pythonPackages.mccabe_0_5: init 0.5.2
+Date: Sun, 02 Oct 2016 11:23:52 +0000
+Message-ID: <19158.patch.ad99006e47cd@nixpkgs.nixlore.dev>
 In-Reply-To: <19158@nixpkgs.nixlore.dev>
 References: <19158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19158/commits/3b7fcc031ee23a45e7089b4a41345fd420cb8a83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19158/commits/ad99006e47cde282a14d387c59b65db073830a88
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 8eae96d70c18f2a1015796e8aa0ff84463f4711c.
-
+Signed-off-by: Alexander Ried <ried@mytum.de>
 ---
-
-mccabe was already reverted
----
- pkgs/top-level/python-packages.nix | 20 +-------------------
- 1 file changed, 1 insertion(+), 19 deletions(-)
+ pkgs/top-level/python-packages.nix | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e1d658a0b5ba..09f93953a8c5 100644
+index 09f93953a8c5..079a8e1bcb98 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10547,7 +10547,7 @@ in modules // {
+@@ -10567,7 +10567,7 @@ in modules // {
      };
  
-     buildInputs = with self; [ nose mock ];
--    propagatedBuildInputs = with self; [ pyflakes pep8 mccabe_0_4 ];
-+    propagatedBuildInputs = with self; [ pyflakes pep8 mccabe ];
+     buildInputs = with self; [ nose mock pytestrunner pytest ];
+-    propagatedBuildInputs = with self; [ pyflakes mccabe enum34 configparser pycodestyle ];
++    propagatedBuildInputs = with self; [ pyflakes mccabe_0_5 enum34 configparser pycodestyle ];
  
-     meta = {
-       description = "Code checking using pep8 and pyflakes";
-@@ -13498,24 +13498,6 @@ in modules // {
+     patches = [
+       ../development/python-modules/flake8/move-pytest-config-to-pytest-ini.patch
+@@ -13498,6 +13498,23 @@ in modules // {
      };
    });
  
--  mccabe_0_4 = buildPythonPackage (rec {
--    name = "mccabe-0.4.0";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/m/mccabe/${name}.tar.gz";
--      sha256 = "0yr08a36h8lqlif10l4xcikbbig7q8f41gqywir7rrvnv3mi4aws";
--    };
--
--    buildInputs = with self; [ pytestrunner pytest ];
--
--    meta = {
--      description = "McCabe checker, plugin for flake8";
--      homepage = "https://github.com/flintwork/mccabe";
--      license = licenses.mit;
--      maintainers = with maintainers; [ garbas ];
--    };
--  });
--
++  mccabe_0_5 = buildPythonPackage (rec {
++    name = "mccabe-0.5.2";
++
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/m/mccabe/${name}.tar.gz";
++      sha256 = "1zss8c5cn8wvxsbjzv70dxymybh3cjzrjl19vxfbnyvmidng0wrl";
++    };
++
++    buildInputs = with self; [ pytestrunner pytest ];
++
++    meta = {
++      description = "McCabe checker, plugin for flake8";
++      homepage = "https://github.com/flintwork/mccabe";
++      license = licenses.mit;
++      maintainers = with maintainers; [ ];
++    };
++  });
  
    mechanize = buildPythonPackage (rec {
      name = "mechanize-0.2.5";
