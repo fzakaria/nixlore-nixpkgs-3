@@ -1,27 +1,22 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opentracker: init module
-Date: Sun, 02 Oct 2016 23:11:14 +0000
-Message-ID: <19176.rc81480381@nixpkgs.nixlore.dev>
-In-Reply-To: <19176.patch.e9039c8b5acb@nixpkgs.nixlore.dev>
-References: <19176@nixpkgs.nixlore.dev> <19176.patch.e9039c8b5acb@nixpkgs.nixlore.dev>
+Date: Sun, 02 Oct 2016 23:11:48 +0000
+Message-ID: <19176.rc81480392@nixpkgs.nixlore.dev>
+In-Reply-To: <19176@nixpkgs.nixlore.dev>
+References: <19176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19176#discussion_r81480381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19176#discussion_r81480392
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/opentracker.nix b/nixos/modules/services/torrent/opentracker.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    options.services.opentracker = api;
-> +    config = lib.mkIf cfg.enable imp;
-> +  };
-> +
-> +  api = {
-> +    enable = mkEnableOption "opentracker";
-> +
-> +    package = mkOption {
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -276,6 +276,7 @@
+>        telegraf = 256;
+>        gitlab-runner = 257;
+>        postgrey = 258;
+> +      opentracker = 259;
 
-Why is this useful?
+Why does this service need a static uid?
