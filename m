@@ -1,15 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: make it easy to apply kernel patches
-Date: Thu, 29 Sep 2016 10:57:11 +0000
-Message-ID: <15095.c250434433@nixpkgs.nixlore.dev>
-In-Reply-To: <15095@nixpkgs.nixlore.dev>
-References: <15095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radare2: 0.9.7 -> 0.10.2
+Date: Sun, 02 Oct 2016 15:20:49 +0000
+Message-ID: <15272.c250976579@nixpkgs.nixlore.dev>
+In-Reply-To: <15272@nixpkgs.nixlore.dev>
+References: <15272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15095#issuecomment-250434433
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15272#issuecomment-250976579
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed, but it's going to be released tomorrow so that ship is already gone. We can talk about backporting once it's stable enough in the master branch.
+merged in 081c5494acd16369749604d4328595c81eb8e85b
+libuna was not required to build radare2
