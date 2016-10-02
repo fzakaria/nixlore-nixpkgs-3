@@ -1,17 +1,17 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plan9port build broken on non-nixos
-Date: Sun, 02 Oct 2016 00:22:40 +0000
-Message-ID: <19055.c250945948@nixpkgs.nixlore.dev>
-In-Reply-To: <19055@nixpkgs.nixlore.dev>
-References: <19055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wayland, weston: 1.11.0 -> 1.12.0
+Date: Sun, 02 Oct 2016 08:56:36 +0000
+Message-ID: <18810.c250961153@nixpkgs.nixlore.dev>
+In-Reply-To: <18810@nixpkgs.nixlore.dev>
+References: <18810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19055#issuecomment-250945948
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18810#issuecomment-250961153
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this is a new issue, it's possibly the freetype dependency I needed to add in https://github.com/NixOS/nixpkgs/commit/e852a8e8b609bcd2cce1747fb4d6645d4620504a#diff-4a837f76e3d9d56ba0aabaab7351ad6a to make fontsrv work properly.
+> There were also bugfix releases on 1.11, should we backport 1.11.1 versions to 16.09?
 
-Try reverting the references to _freetype_ in _builder.sh_ and _default.nix_ and see if that helps.
+You/we can; I would call that optional. These fixes don't seem important to me, but I may be wrong, as they warranted a release. https://lists.freedesktop.org/archives/wayland-devel/2016-September/031120.html
