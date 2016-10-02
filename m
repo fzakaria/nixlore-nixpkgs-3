@@ -1,27 +1,33 @@
-From: "JorgeMartinezPizarro" <JorgeMartinezPizarro@users.noreply.github.com>
+From: "rszibele" <rszibele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bge: init at 3.1
-Date: Sun, 02 Oct 2016 12:05:10 +0000
-Message-ID: <19073.rc81469031@nixpkgs.nixlore.dev>
-In-Reply-To: <19073.rc81445976@nixpkgs.nixlore.dev>
-References: <19073@nixpkgs.nixlore.dev> <19073.rc81445976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notepadqq: init at 0.53.0
+Date: Sun, 02 Oct 2016 12:08:47 +0000
+Message-ID: <19161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19073#discussion_r81469031
-X-GitHub-Login: JorgeMartinezPizarro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19161
+X-GitHub-Login: rszibele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/bge/default.nix b/pkgs/servers/bge/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +stdenv.mkDerivation {
-> +  name = "bge-3.1";
-> +
-> +  meta = {
-> +    description = "A blockchain analysis server";
-> +    longDescription = "Bitcoin Graph Explorer is a live bitcoin blockchain analysis server including a REST API. It is written in Scala.";
-> +    homepage = "https://bitcoinprivacy.net";
-> +    maintainers =  with maintainers; [ jorgemartinezpizarro stefanwouldgo ];
+###### Motivation for this change
 
-Yes, I confirm it
+I was missing this package for personal use and have decided to add it.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19161
+base-commit: c2ee2a723f4d97de650e972e69c03acb5c2197da
