@@ -1,15 +1,19 @@
-From: "adnelson" <adnelson@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dockerTools: add docs to docker build functions
-Date: Mon, 03 Oct 2016 20:14:25 +0000
-Message-ID: <19024.c251213503@nixpkgs.nixlore.dev>
-In-Reply-To: <19024@nixpkgs.nixlore.dev>
-References: <19024@nixpkgs.nixlore.dev>
+Subject: Re: systemd.time manpage broken
+Date: Mon, 03 Oct 2016 20:14:31 +0000
+Message-ID: <18986.c251213522@nixpkgs.nixlore.dev>
+In-Reply-To: <18986@nixpkgs.nixlore.dev>
+References: <18986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19024#issuecomment-251213503
-X-GitHub-Login: adnelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18986#issuecomment-251213522
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I was getting some permission denied errors because folders have the potential to overwrite each other during the copy contents phase; I switched to using `rsync` instead which seems like a good upgrade over `cp` anyway. As to the `pullImage` function, it seems to be broken; either the API has changed or we're using it wrong. Oh well :(
+When I use groff directly, it renders correctly:
+
+```
+gzip -cd /nix/store/43icf5nc2yvcbxbq5814vnjnfbrgi806-systemd-231-man/share/man/man7/systemd.time.7.gz | groff -man -Tascii|less
+```
