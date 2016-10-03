@@ -1,27 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentracker: init module
-Date: Mon, 03 Oct 2016 14:00:52 +0000
-Message-ID: <19176.rc81555631@nixpkgs.nixlore.dev>
-In-Reply-To: <19176.rc81480381@nixpkgs.nixlore.dev>
-References: <19176@nixpkgs.nixlore.dev> <19176.rc81480381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: workaround CVE-2016-2779
+Date: Mon, 03 Oct 2016 14:07:57 +0000
+Message-ID: <19175.c251115048@nixpkgs.nixlore.dev>
+In-Reply-To: <19175@nixpkgs.nixlore.dev>
+References: <19175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19176#discussion_r81555631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19175#issuecomment-251115048
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/opentracker.nix b/nixos/modules/services/torrent/opentracker.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    options.services.opentracker = api;
-> +    config = lib.mkIf cfg.enable imp;
-> +  };
-> +
-> +  api = {
-> +    enable = mkEnableOption "opentracker";
-> +
-> +    package = mkOption {
-
-But why would you want that in this case. That's more important than what other modules are doing.
+@Mic92 just curious, did you happen to use `fetchurl` before switching to `fetchpatch` (and if so, did you change the hash after switching fetch method)?
