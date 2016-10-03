@@ -1,47 +1,33 @@
-From: "Michael Raskin" <7c6f434c@mail.ru>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] spark_parser: init at 1.4.0
-Date: Mon, 03 Oct 2016 16:54:31 +0000
-Message-ID: <19199.patch.aad0b7108c9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] flashplayer: preferLocalBuild = true;
+Date: Mon, 03 Oct 2016 16:54:32 +0000
+Message-ID: <19199.patch.a745f87b7f6c@nixpkgs.nixlore.dev>
 In-Reply-To: <19199@nixpkgs.nixlore.dev>
 References: <19199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19199/commits/aad0b7108c9f7120fe1a35c890dd3e01db2b1d84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19199/commits/a745f87b7f6c67e602fd45e93757a5749c89bd9c
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The builder does almost nothing, and I hate to have to copy hundreds of
+megabytes to a builds slave because of that.
 ---
- pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ .../browsers/mozilla-plugins/flashplayer-11/default.nix         | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 17effa8558ff..e0451e65baf7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -23446,6 +23446,24 @@ in modules // {
-     };
-   };
+diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
+index aa724c2d3c5a..39a917394681 100644
+--- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
++++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
+@@ -94,6 +94,8 @@ stdenv.mkDerivation rec {
+   dontStrip = true;
+   dontPatchELF = true;
  
-+  spark_parser = buildPythonPackage (rec {
-+    name = "${pname}-${version}";
-+    pname = "spark_parser";
-+    version = "1.4.0";
-+    src = pkgs.fetchurl {
-+      url = "mirror://pypi/s/${pname}/${name}.tar.gz";
-+      sha256 = "1r7d07kw4asgajvhq1gzln4g1qi2r13jw0s8c7d5z3g4kp8y0br8";
-+    };
-+    buildInputs = with self; [nose];
-+    propagatedBuildInputs = [];
-+    meta = {
-+      description = ''An Early-Algorithm Context-free grammar Parser'';
-+      homepage = "https://github.com/rocky/python-spark";
-+      license = licenses.mit;
-+      maintainers = with maintainers; [raskin];
-+      platforms = platforms.all;
-+    };
-+  });
++  preferLocalBuild = true;
++
+   outputs = [ "out" ] ++ lib.optional is-i686 "sa";
  
-   sphinx = buildPythonPackage (rec {
-     name = "${pname}-${version}";
+   installPhase = ''
