@@ -1,15 +1,19 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xserver: replace XKB_BINDIR with compile time option
-Date: Mon, 03 Oct 2016 14:08:34 +0000
-Message-ID: <19196.c251115232@nixpkgs.nixlore.dev>
-In-Reply-To: <19196@nixpkgs.nixlore.dev>
-References: <19196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add Rambox and Franz messengers
+Date: Mon, 03 Oct 2016 14:12:31 +0000
+Message-ID: <19197.r2526376@nixpkgs.nixlore.dev>
+In-Reply-To: <19197@nixpkgs.nixlore.dev>
+References: <19197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19196#issuecomment-251115232
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19197#pullrequestreview-2526376
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch in itself looks good to me, but if `gdm` doesn't inherit the environment, then presumably it will also lack the other environment variables that we pass to the X server? (`LD_LIBRARY_PATH`, `XORG_DRI_DRIVER_PATH`)
+Approved.
+
+Looks general ok. if Rambox would be built from source, it could support more platforms. Also for Franz there are more download links.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
