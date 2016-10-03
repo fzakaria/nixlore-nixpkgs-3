@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk+3: 3.22.0 -> 3.22.1 [=> staging]
-Date: Mon, 03 Oct 2016 08:36:09 +0000
-Message-ID: <19120.merged.1475483769@nixpkgs.nixlore.dev>
-In-Reply-To: <19120@nixpkgs.nixlore.dev>
-References: <19120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd-boot: port builder to python3
+Date: Mon, 03 Oct 2016 08:47:18 +0000
+Message-ID: <19102.merged.1475484438@nixpkgs.nixlore.dev>
+In-Reply-To: <19102@nixpkgs.nixlore.dev>
+References: <19102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19102
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 26e39566afe38488a4e3b4da045431f0ca4eaabe.
+Merged into master as 08cb89ae19f3e6f61627b27382fe08e6a9173bf8.
