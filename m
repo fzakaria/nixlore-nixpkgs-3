@@ -1,46 +1,63 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/35] lxqt: standard patch applied to several lxqt packages
-Date: Mon, 03 Oct 2016 22:25:54 +0000
-Message-ID: <19212.patch.3757a24ced4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/35] libqtxdg: init at 2.0.0
+Date: Mon, 03 Oct 2016 22:25:55 +0000
+Message-ID: <19212.patch.c8def0a3ac2f@nixpkgs.nixlore.dev>
 In-Reply-To: <19212@nixpkgs.nixlore.dev>
 References: <19212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19212/commits/3757a24ced4e427635bca790bd8567c9cbbe063e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19212/commits/c8def0a3ac2f3496b9972a6ea23e8a5adaad6968
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/default.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/desktops/lxqt/base/libqtxdg/default.nix | 25 ++++++++++++++++++++
+ pkgs/desktops/lxqt/default.nix               |  3 +++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/desktops/lxqt/base/libqtxdg/default.nix
 
+diff --git a/pkgs/desktops/lxqt/base/libqtxdg/default.nix b/pkgs/desktops/lxqt/base/libqtxdg/default.nix
+new file mode 100644
+index 000000000000..47d3fb2e91c3
+--- /dev/null
++++ b/pkgs/desktops/lxqt/base/libqtxdg/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchFromGitHub, cmake, qt5 }:
++
++stdenv.mkDerivation rec {
++  name = "libqtxdg-${version}";
++  version = "2.0.0";
++
++  src = fetchFromGitHub {
++    owner = "lxde";
++    repo = "libqtxdg";
++    rev = version;
++    sha256 = "1s5jw4q6gcivk7mc95ir9q2nry4yyhfwy039ddf5ymh79nynv8vy";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [ qt5.qtbase qt5.qtsvg ];
++
++  meta = with stdenv.lib; {
++    description = "Qt implementation of freedesktop.org xdg specs";
++    homepage = https://github.com/lxde/libqtxdg;
++    license = licenses.lgpl21;
++    maintainers = with maintainers; [ romildo ];
++    platforms = with platforms; unix;
++  };
++}
 diff --git a/pkgs/desktops/lxqt/default.nix b/pkgs/desktops/lxqt/default.nix
-index 61f1c85dc891..1216c81b872a 100644
+index 1216c81b872a..9f2710ab823c 100644
 --- a/pkgs/desktops/lxqt/default.nix
 +++ b/pkgs/desktops/lxqt/default.nix
-@@ -7,5 +7,23 @@ let
+@@ -26,4 +26,7 @@ let
+       echo --------------------------------------------------------
+     '';
  
-     # For compiling information, see:
-     # - https://github.com/lxde/lxqt/wiki/Building-from-source  
-+      
-+    standardPatch = ''
-+      for file in $(find . -name CMakeLists.txt); do
-+        substituteInPlace $file \
-+          --replace "DESTINATION \''${LXQT_ETC_XDG_DIR}" "DESTINATION etc/xdg" \
-+          --replace "DESTINATION \"\''${LXQT_ETC_XDG_DIR}" "DESTINATION \"etc/xdg" \
-+          --replace "DESTINATION \"\''${LXQT_SHARE_DIR}" "DESTINATION \"share/lxqt" \
-+          --replace "DESTINATION \"\''${LXQT_GRAPHICS_DIR}" "DESTINATION \"share/lxqt/graphhics" \
-+          --replace "DESTINATION \"\''${QT_PLUGINS_DIR}" "DESTINATION \"lib/qt5/plugins" \
-+          --replace "\''${LXQT_TRANSLATIONS_DIR}" share/lxqt/translations
-+        echo ============================
-+        echo $file
-+        grep --color=always DESTINATION $file || true
-+        grep --color=always share/lxqt/translations $file || true
-+        grep --color=always platformthemes $file || true
-+      done
-+      echo --------------------------------------------------------
-+    '';
- 
++    ### BASE
++    libqtxdg = callPackage ./base/libqtxdg { };
++
  in self
