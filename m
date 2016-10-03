@@ -1,20 +1,38 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networking: enable "multi on" in resolver settings
-Date: Mon, 03 Oct 2016 15:29:34 +0000
-Message-ID: <19185.c251138303@nixpkgs.nixlore.dev>
-In-Reply-To: <19185@nixpkgs.nixlore.dev>
-References: <19185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustc: fix build on darwin
+Date: Mon, 03 Oct 2016 15:31:00 +0000
+Message-ID: <19198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19185#issuecomment-251138303
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19198
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nhooyr `man host.conf` works on my NixOS system:
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-$ man -w host.conf 
-/nix/store/29x1w0qmbxkns17zzj2f6ldnc3xp2dl3-man-pages-4.07/share/man/man5/host.conf.5.gz
-```
+---
+
+The OS is identified as "10.4" rather than "osx". This commit removes
+the 'rt' build script's hard coding of the "osx" suffix when building on
+darwin since the cmake configuration falls back to building a 10.4
+compatible libclang_rt.
+
+We also defuse a failing test involving how the system responds to unsetting the `HOME` environment variable as this is the only failing test on darwin with nixpkgs `rust-1.11..0`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19198
+base-commit: 3ca28283bf42b5ad68d28e2b328db3cabd2c9213
