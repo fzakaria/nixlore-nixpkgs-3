@@ -1,15 +1,34 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "mstarzyk" <mstarzyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: workaround CVE-2016-2779
-Date: Mon, 03 Oct 2016 20:50:20 +0000
-Message-ID: <19175.c251222801@nixpkgs.nixlore.dev>
-In-Reply-To: <19175@nixpkgs.nixlore.dev>
-References: <19175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Nim
+Date: Mon, 03 Oct 2016 20:52:17 +0000
+Message-ID: <19208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19175#issuecomment-251222801
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19208
+X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 that could explain the mismatch. `fetchpatch` does some stuff to the patch that might change its hash, but for fixed outputs Nix will happily return an existing output that matches the hash provided. So if you started out with `nix-prefetch-url` and then switched to `fetchpatch` you might never notice the difference.
+###### Motivation for this change
+
+Upgrade Nim to the latest version 0.15.
+Upgrade Nim package manager Nimble to the latest version 0.7.8.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19208
+base-commit: f12fcfebe252dd603d04edadf929a3f8de73d2e6
