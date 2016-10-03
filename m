@@ -1,35 +1,66 @@
 From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] wicd: get closer to upstream service definition
-Date: Mon, 03 Oct 2016 16:53:42 +0000
-Message-ID: <19199.patch.9819cdc71a79@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] softether: improve service dependencies
+Date: Mon, 03 Oct 2016 16:53:43 +0000
+Message-ID: <19199.patch.fbf0abf4af3c@nixpkgs.nixlore.dev>
 In-Reply-To: <19199@nixpkgs.nixlore.dev>
 References: <19199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19199/commits/9819cdc71a796fa89825baf463f96cf51672de18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19199/commits/fbf0abf4af3c5c5cc2366488f8867bf858cff741
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-taken from
-http://bazaar.launchpad.net/~wicd-devel/wicd/experimental/view/head:/other/wicd.service
 ---
- nixos/modules/services/networking/wicd.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/modules/services/networking/softether.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/networking/wicd.nix b/nixos/modules/services/networking/wicd.nix
-index 9e5a437b4856..03c6bd28aaba 100644
---- a/nixos/modules/services/networking/wicd.nix
-+++ b/nixos/modules/services/networking/wicd.nix
-@@ -26,7 +26,9 @@ with lib;
-     environment.systemPackages = [pkgs.wicd];
- 
-     systemd.services.wicd = {
--      after = [ "network-interfaces.target" ];
-+      after = [ "network-pre.target" ];
-+      before = [ "network.target" ];
-+      wants = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
-       script = "${pkgs.wicd}/sbin/wicd -f";
-     };
+diff --git a/nixos/modules/services/networking/softether.nix b/nixos/modules/services/networking/softether.nix
+index 5e49efc3aa3a..16530078b978 100644
+--- a/nixos/modules/services/networking/softether.nix
++++ b/nixos/modules/services/networking/softether.nix
+@@ -63,7 +63,6 @@ in
+         ];
+       systemd.services."softether-init" = {
+         description = "SoftEther VPN services initial task";
+-        wantedBy = [ "network-interfaces.target" ];
+         serviceConfig = {
+           Type = "oneshot";
+           RemainAfterExit = false;
+@@ -84,8 +83,9 @@ in
+     (mkIf (cfg.vpnserver.enable) {
+       systemd.services.vpnserver = {
+         description = "SoftEther VPN Server";
+-        after = [ "softether-init.service" ];
+-        wantedBy = [ "network-interfaces.target" ];
++        after = [ "softether-init.service" "network.target" ];
++        wants = [ "softether-init.service" ];
++        wantedBy = [ "multi-user.target" ];
+         serviceConfig = {
+           Type = "forking";
+           ExecStart = "${pkg}/bin/vpnserver start";
+@@ -104,8 +104,9 @@ in
+     (mkIf (cfg.vpnbridge.enable) {
+       systemd.services.vpnbridge = {
+         description = "SoftEther VPN Bridge";
+-        after = [ "softether-init.service" ];
+-        wantedBy = [ "network-interfaces.target" ];
++        after = [ "softether-init.service" "network.target" ];
++        wants = [ "softether-init.service" ];
++        wantedBy = [ "multi-user.target" ];
+         serviceConfig = {
+           Type = "forking";
+           ExecStart = "${pkg}/bin/vpnbridge start";
+@@ -124,8 +125,9 @@ in
+     (mkIf (cfg.vpnclient.enable) {
+       systemd.services.vpnclient = {
+         description = "SoftEther VPN Client";
+-        after = [ "softether-init.service" ];
+-        wantedBy = [ "network-interfaces.target" ];
++        after = [ "softether-init.service" "network.target" ];
++        wants = [ "softether-init.service" ];
++        wantedBy = [ "multi-user.target" ];
+         serviceConfig = {
+           Type = "forking";
+           ExecStart = "${pkg}/bin/vpnclient start";
