@@ -1,12 +1,12 @@
 From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] imread: 0.5.1 -> 0.6
-Date: Mon, 03 Oct 2016 10:54:04 +0000
-Message-ID: <19189.rc81528465@nixpkgs.nixlore.dev>
+Date: Mon, 03 Oct 2016 10:54:15 +0000
+Message-ID: <19189.rc81528494@nixpkgs.nixlore.dev>
 In-Reply-To: <19189.rc81523569@nixpkgs.nixlore.dev>
 References: <19189@nixpkgs.nixlore.dev> <19189.rc81523569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19189#discussion_r81528465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19189#discussion_r81528494
 X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      homepage = https://readthedocs.org/projects/imread/;
 > +      homepage = http://imread.readthedocs.io/en/latest/;
 
-Good catch. I was updating to the readthedocs.io domain and copied and pasted an HTTP version.
+Fixed now.
