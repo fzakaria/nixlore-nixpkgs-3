@@ -1,17 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] dunst service: init [wip, stalled]
-Date: Mon, 03 Oct 2016 07:39:36 +0000
-Message-ID: <19183.c251044563@nixpkgs.nixlore.dev>
-In-Reply-To: <19183@nixpkgs.nixlore.dev>
-References: <19183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Bundler env bins
+Date: Mon, 03 Oct 2016 07:40:25 +0000
+Message-ID: <19180.c251044687@nixpkgs.nixlore.dev>
+In-Reply-To: <19180@nixpkgs.nixlore.dev>
+References: <19180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19183#issuecomment-251044563
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19180#issuecomment-251044687
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> BTW, I'm happy to grant you commit access to my fork if you'd like to work collaboratively on polishing this up.
+Since I've already gone down that path once, I found that the Gemfile.lock doesn't contain any information about the gem groups. For that reason, working backwards to create a deterministic Gemfile is rather hard if you want to actually use it in applications that use `Bundler.setup(:test)` or the like.
 
-No, I'm happy with either sending you commits to cherry-pick or (what's more likely) let you do the stuff (helping where I can, but my semester starts tomorrow and I'm not sure I can help that much anyways).
+In theory I could extract that information in a more-or-less hacky way in Bundix, basically building my own DSL that only listens to `group` and `gem` calls.
+I made a quick demo for how I imagine it would work. Of course this will fail for some Gemfiles...
+
+https://gist.github.com/manveru/dcd16bc85e05016869a517fd4ffa558c
