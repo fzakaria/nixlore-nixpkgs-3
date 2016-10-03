@@ -1,39 +1,39 @@
 From: "Alex Ivanov" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] rambox: init at 0.4.4
-Date: Mon, 03 Oct 2016 13:41:35 +0000
-Message-ID: <19197.patch.51cd05c8fc75@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] franz: init at 4.0.4
+Date: Mon, 03 Oct 2016 13:41:36 +0000
+Message-ID: <19197.patch.756fece17dfe@nixpkgs.nixlore.dev>
 In-Reply-To: <19197@nixpkgs.nixlore.dev>
 References: <19197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19197/commits/51cd05c8fc7558d3c5382f5bf85f16dba94e3f90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19197/commits/756fece17dfe1f6247b6efd794465aa27cdcf7ca
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/rambox/default.nix     | 39 +++++++++++++++++++
+ .../instant-messengers/franz/default.nix      | 43 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/rambox/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/franz/default.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/rambox/default.nix b/pkgs/applications/networking/instant-messengers/rambox/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/franz/default.nix b/pkgs/applications/networking/instant-messengers/franz/default.nix
 new file mode 100644
-index 000000000000..f3aa363f3d51
+index 000000000000..71b5aaafaae6
 --- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/rambox/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/applications/networking/instant-messengers/franz/default.nix
+@@ -0,0 +1,43 @@
 +{ stdenv, fetchurl
 +, xorg, gtk2, atk, glib, pango, gdk_pixbuf, cairo, freetype, fontconfig
 +, gnome2, dbus, nss, nspr, alsaLib, cups, expat, udev, libnotify }:
 +
 +stdenv.mkDerivation rec {
-+  version = "0.4.4";
-+  name = "rambox-${version}";
++  version = "4.0.4";
++  name = "franz-${version}";
 +  src = fetchurl {
-+    url = "https://github.com/saenzramiro/rambox/releases/download/${version}/Rambox-${version}-x64.tar.gz";
-+    sha256 = "05xwabwij7fyifrypahcplymz46k01rzrwgp5gn79hh023w259i0";
++    url = "https://github.com/meetfranz/franz-app/releases/download/4.0.4/Franz-linux-x64-${version}.tgz";
++    sha256 = "0ssym0jfrig474g6j67g1jfybjkxnyhbqqjvrs8z6ihwlyd3rrk5";
 +  };
 +
 +  phases = [ "unpackPhase" "installPhase" ];
@@ -47,32 +47,36 @@ index 000000000000..f3aa363f3d51
 +   udev libnotify
 +  ];
 +
-+  installPhase = ''
-+    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" Rambox
-+    patchelf --set-rpath "$out/share/rambox:${stdenv.lib.makeLibraryPath deps}" Rambox
++  unpackPhase = ''
++    tar xzf $src
++  '';
 +
-+    mkdir -p $out/bin $out/share/rambox
-+    cp -r * $out/share/rambox
-+    ln -s $out/share/rambox/Rambox $out/bin
++  installPhase = ''
++    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" Franz
++    patchelf --set-rpath "$out/share/franz:${stdenv.lib.makeLibraryPath deps}" Franz
++
++    mkdir -p $out/bin $out/share/franz
++    cp -r * $out/share/franz
++    ln -s $out/share/franz/Franz $out/bin
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Free and Open Source messaging and emailing app that combines common web applications into one";
-+    homepage = http://rambox.pro;
-+    license = licenses.mit;
++    description = "A free messaging app that combines chat & messaging services into one application";
++    homepage = http://meetfranz.com;
++    license = licenses.free;
 +    platforms = ["x86_64-linux"];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d6a1d44ae9db..ccadebde527b 100644
+index ccadebde527b..8ac467b9960d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3350,6 +3350,8 @@ in
+@@ -1680,6 +1680,8 @@ in
  
-   radvd = callPackage ../tools/networking/radvd { };
+   fprint_demo = callPackage ../tools/security/fprint_demo { };
  
-+  rambox = callPackage ../applications/networking/instant-messengers/rambox { };
++  franz = callPackage ../applications/networking/instant-messengers/franz { };
 +
-   ranger = callPackage ../applications/misc/ranger { };
+   freeipmi = callPackage ../tools/system/freeipmi {};
  
-   rarcrack = callPackage ../tools/security/rarcrack { };
+   freetalk = callPackage ../applications/networking/instant-messengers/freetalk { };
