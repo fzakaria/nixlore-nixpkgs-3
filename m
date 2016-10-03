@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] util-linux: workaround CVE-2016-2779
-Date: Mon, 03 Oct 2016 21:18:04 +0000
-Message-ID: <19175.c251230071@nixpkgs.nixlore.dev>
+Date: Mon, 03 Oct 2016 21:21:07 +0000
+Message-ID: <19175.c251230855@nixpkgs.nixlore.dev>
 In-Reply-To: <19175@nixpkgs.nixlore.dev>
 References: <19175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19175#issuecomment-251230071
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19175#issuecomment-251230855
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ported to staging-16.09, too.
+@Mic92 to clarify, my comment was only to offer an explanation for why the hash might look okay locally but fail elsewhere.
