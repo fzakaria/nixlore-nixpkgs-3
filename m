@@ -1,15 +1,35 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] Merge pull request #19156 from apeyroux/init/c14
-Date: Mon, 03 Oct 2016 16:54:34 +0000
-Message-ID: <19199.patch.c2ee2a723f4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] network-interfaces-scripted: DefaultDependencies is a unitConfig
+Date: Mon, 03 Oct 2016 16:54:35 +0000
+Message-ID: <19199.patch.fc0dc65f416c@nixpkgs.nixlore.dev>
 In-Reply-To: <19199@nixpkgs.nixlore.dev>
 References: <19199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19199/commits/c2ee2a723f4d97de650e972e69c03acb5c2197da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19199/commits/fc0dc65f416ccc3e5cc4acfca7aaf93b50890670
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c2ee2a723f4d97de650e972e69c03acb5c2197da is a merge and has no patch of its own.]
+Ref: 072c1dcc4a319b80ffd4a41165cebacdbb17275a
+---
+ nixos/modules/tasks/network-interfaces-scripted.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
+index c8b48b995a0a..6a8f20bab5b6 100644
+--- a/nixos/modules/tasks/network-interfaces-scripted.nix
++++ b/nixos/modules/tasks/network-interfaces-scripted.nix
+@@ -67,9 +67,10 @@ in
+             serviceConfig = {
+               Type = "oneshot";
+               RemainAfterExit = true;
+-              DefaultDependencies = false;
+             };
+ 
++            unitConfig.DefaultDependencies = false;
++
+             script =
+               ''
+                 # Set the static DNS configuration, if given.
