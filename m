@@ -1,33 +1,38 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] purple-hangouts-hg: 2016-08-31 -> 2016-10-01
-Date: Mon, 03 Oct 2016 00:49:30 +0000
-Message-ID: <19181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] purple-hangouts-hg: 2016-08-31 -> 2016-10-01
+Date: Mon, 03 Oct 2016 00:49:31 +0000
+Message-ID: <19181.patch.eaa11f3493f3@nixpkgs.nixlore.dev>
+In-Reply-To: <19181@nixpkgs.nixlore.dev>
+References: <19181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19181/commits/eaa11f3493f36753e47a55bb59342762d5c0c619
 X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Stability fixes
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../pidgin-plugins/purple-hangouts/default.nix              | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19181
-base-commit: 1b255790b42e01791227d3b40b26bf690c09df6f
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-hangouts/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-hangouts/default.nix
+index 13b9b6e3401a..7134b3179d0e 100644
+--- a/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-hangouts/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-hangouts/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "purple-hangouts-hg-${version}";
+-  version = "2016-08-31";
++  version = "2016-10-01";
+ 
+   src = fetchhg {
+     url = "https://bitbucket.org/EionRobb/purple-hangouts/";
+-    rev = "1c0286e48e92";
+-    sha256 = "0iv1isa8brm89nvmwrvxjm5ymx4svqrz3gf5yciqzf6kpc82gnxr";
++    rev = "00e28b7";
++    sha256 = "08jllhhww3cqlw6dg9w1hli3havdfzb47grcdl184537gl2bl49d";
+   };
+ 
+   buildInputs = [ pidgin glib json_glib protobuf protobufc ];
