@@ -1,36 +1,27 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sonic-pi: 2.9.0 -> 2.10.0
-Date: Mon, 03 Oct 2016 11:07:03 +0000
-Message-ID: <19048.rc81530053@nixpkgs.nixlore.dev>
-In-Reply-To: <19048.patch.88d68844cc9d@nixpkgs.nixlore.dev>
-References: <19048@nixpkgs.nixlore.dev> <19048.patch.88d68844cc9d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: use service files from upstream when possible
+Date: Mon, 03 Oct 2016 13:13:39 +0000
+Message-ID: <18973.rc81546939@nixpkgs.nixlore.dev>
+In-Reply-To: <18973.rc81512282@nixpkgs.nixlore.dev>
+References: <18973@nixpkgs.nixlore.dev> <18973.rc81512282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19048#discussion_r81530053
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18973#discussion_r81546939
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
-> @@ -3,18 +3,16 @@
+> diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+> @@ -25,15 +25,28 @@ stdenv.mkDerivation rec {
 > [...]
->    name = "supercollider-${version}";
->    version = "3.7.2";
->  
-> -
->    src = fetchurl {
-> -    url = "https://github.com/supercollider/supercollider/releases/download/Version-${version}/SuperCollider-${version}-Source-linux.tar.bz2";
-> -    sha256 = "1mybxcnl7flliz74kdfnvh18v5dwd9zbdsw2kc7wpl4idcly1n0s";
-> +    url = "https://github.com/supercollider/supercollider/archive/Version-${version}.tar.gz";
+> -    mkdir -p $out/bin
+> +    mkdir -p $out/bin $out/etc/systemd/{system,user}
+> +
+>      cp bin/* $out/bin
+> +
+> +    substitute etc/linux-systemd/system/syncthing-resume.service \
+> +               $out/etc/systemd/system/syncthing-resume.service \
+> +               --replace /usr/bin/pkill ${procps}/bin/pkill
 
-I believe we can use `fetchFromGitHub` now:
-
-``` nix
-fetchFromGitHub {
-  owner = "supercollider";
-  repo = "supercollider";
-  rev = "Version-${version}";
-  sha256 = "...";
-}
-```
+Yes, `procfs` is not cross-platform. It should be there on Solaris and FreeBSD but not on macOS/OS X.
