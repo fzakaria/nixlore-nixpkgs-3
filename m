@@ -1,15 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Caps lock indicator light does not work during stage 1 boot
-Date: Thu, 29 Sep 2016 16:13:55 +0000
-Message-ID: <12456.c250514351@nixpkgs.nixlore.dev>
-In-Reply-To: <12456@nixpkgs.nixlore.dev>
-References: <12456@nixpkgs.nixlore.dev>
+Subject: Re: Unable to set GTKLookAndFeel in Java (Swing) applications
+Date: Mon, 03 Oct 2016 02:07:42 +0000
+Message-ID: <12472.c251013282@nixpkgs.nixlore.dev>
+In-Reply-To: <12472@nixpkgs.nixlore.dev>
+References: <12472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12456#issuecomment-250514351
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12472#issuecomment-251013282
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@IreneKnapp do you have any updates?
+See https://github.com/NixOS/nixpkgs/pull/19167 for an attempt to fix this -- I'm interested in feedback.
