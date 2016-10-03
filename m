@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] syncthing: use service files from upstream when possible
-Date: Mon, 03 Oct 2016 08:56:15 +0000
-Message-ID: <18973.rc81512282@nixpkgs.nixlore.dev>
-In-Reply-To: <18973.patch.4fe5d061a06c@nixpkgs.nixlore.dev>
-References: <18973@nixpkgs.nixlore.dev> <18973.patch.4fe5d061a06c@nixpkgs.nixlore.dev>
+Date: Mon, 03 Oct 2016 09:26:01 +0000
+Message-ID: <18973.rc81516427@nixpkgs.nixlore.dev>
+In-Reply-To: <18973.rc81512282@nixpkgs.nixlore.dev>
+References: <18973@nixpkgs.nixlore.dev> <18973.rc81512282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18973#discussion_r81512282
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18973#discussion_r81516427
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +               $out/etc/systemd/system/syncthing-resume.service \
 > +               --replace /usr/bin/pkill ${procps}/bin/pkill
 
-adding this dependency by default possible breaks non-linux ports. see https://github.com/NixOS/nixpkgs/pull/19165
+Because `procps` is not available on `!linux`?
