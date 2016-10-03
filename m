@@ -1,27 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: use service files from upstream when possible
-Date: Mon, 03 Oct 2016 09:26:01 +0000
-Message-ID: <18973.rc81516427@nixpkgs.nixlore.dev>
-In-Reply-To: <18973.rc81512282@nixpkgs.nixlore.dev>
-References: <18973@nixpkgs.nixlore.dev> <18973.rc81512282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp_ethereum: 1.2.9 -> 1.3.0
+Date: Mon, 03 Oct 2016 10:58:07 +0000
+Message-ID: <19009.merged.1475492287@nixpkgs.nixlore.dev>
+In-Reply-To: <19009@nixpkgs.nixlore.dev>
+References: <19009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18973#discussion_r81516427
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19009
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-> @@ -25,15 +25,28 @@ stdenv.mkDerivation rec {
-> [...]
-> -    mkdir -p $out/bin
-> +    mkdir -p $out/bin $out/etc/systemd/{system,user}
-> +
->      cp bin/* $out/bin
-> +
-> +    substitute etc/linux-systemd/system/syncthing-resume.service \
-> +               $out/etc/systemd/system/syncthing-resume.service \
-> +               --replace /usr/bin/pkill ${procps}/bin/pkill
-
-Because `procps` is not available on `!linux`?
+Merged into master as 2ce23db2c81aa240df1789f1475967539fc8db90.
