@@ -1,17 +1,23 @@
 From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot log in with GDM display manager to a (GNOME 3 session in a) new user account
-Date: Mon, 03 Oct 2016 10:15:13 +0000
-Message-ID: <19164.c251072117@nixpkgs.nixlore.dev>
-In-Reply-To: <19164@nixpkgs.nixlore.dev>
-References: <19164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imread: 0.5.1 -> 0.6
+Date: Mon, 03 Oct 2016 10:16:32 +0000
+Message-ID: <19189.rc81523569@nixpkgs.nixlore.dev>
+In-Reply-To: <19189.patch.43f13dacb901@nixpkgs.nixlore.dev>
+References: <19189@nixpkgs.nixlore.dev> <19189.patch.43f13dacb901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19164#issuecomment-251072117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19189#discussion_r81523569
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexeymuranov unfortunately the journal is not complete because the test user does not have enough permissions. I suspect that the error is logged by X which is run as root.
-Can you look at the full journal, e.g. `sudo journalctl -xb` or add user test to either `adm`, `wheel` or `systemd-journal` group?
-and also check if there is something in `/var/log/X.0.log`?
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -7258,7 +7258,7 @@ in modules // {
+>  
+>      meta = with stdenv.lib; {
+>        description = "Python package to load images as numpy arrays";
+> -      homepage = https://readthedocs.org/projects/imread/;
+> +      homepage = http://imread.readthedocs.io/en/latest/;
+
+no https anymore? :stuck_out_tongue:
