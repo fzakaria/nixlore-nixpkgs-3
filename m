@@ -1,34 +1,54 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] networking: enable "multi on" in resolver settings
-Date: Mon, 03 Oct 2016 07:31:23 +0000
-Message-ID: <19185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] networking: enable "multi on" in resolver settings
+Date: Mon, 03 Oct 2016 07:31:24 +0000
+Message-ID: <19185.patch.4792af66c3a7@nixpkgs.nixlore.dev>
+In-Reply-To: <19185@nixpkgs.nixlore.dev>
+References: <19185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19185/commits/4792af66c3a70ae4b21e45a7fbd2cf6462cd6a69
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 this allows to return ipv4/ipv6 addresses for the same host in /etc/hosts.
 fixes #19148
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/networking.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19185
-base-commit: ef8e8afb487de89d9aa988edef78d47783e17784
+diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
+index 952f62569c93..fdc782b0579e 100644
+--- a/nixos/modules/config/networking.nix
++++ b/nixos/modules/config/networking.nix
+@@ -29,6 +29,19 @@ in
+       '';
+     };
+ 
++    networking.hostConf = lib.mkOption {
++      type = types.lines;
++      default = "multi on";
++      example = ''
++        multi on
++        reorder on
++        trim lan
++      '';
++      description = ''
++        The contents of <filename>/etc/host.conf</filename>. See also <citerefentry><refentrytitle>host.conf</refentrytitle><manvolnum>5</manvolnum></citerefentry>.
++      '';
++    };
++
+     networking.dnsSingleRequest = lib.mkOption {
+       type = types.bool;
+       default = false;
+@@ -171,6 +184,9 @@ in
+             ${cfg.extraHosts}
+           '';
+ 
++        # /etc/host.conf: resolver configuration file
++        "host.conf".text = cfg.hostConf;
++
+         # /etc/resolvconf.conf: Configuration for openresolv.
+         "resolvconf.conf".text =
+             ''
