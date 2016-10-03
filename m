@@ -1,37 +1,59 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] pass: add procps dep only on linux (#19165)
-Date: Mon, 03 Oct 2016 16:54:46 +0000
-Message-ID: <19199.patch.3732d1d2c3e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] opencv: Use multiple outputs and prevent runtime dependency on GCC
+Date: Mon, 03 Oct 2016 16:54:47 +0000
+Message-ID: <19199.patch.5cf9d386e012@nixpkgs.nixlore.dev>
 In-Reply-To: <19199@nixpkgs.nixlore.dev>
 References: <19199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19199/commits/3732d1d2c3e6a4b98fbc4ade018f380ea869401f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19199/commits/5cf9d386e012eea66c17672e4fbb6e41d4496846
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #18929
 ---
- pkgs/tools/security/pass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/opencv/default.nix      |  8 ++++++++
+ .../libraries/opencv/no-build-info.patch           | 14 ++++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/libraries/opencv/no-build-info.patch
 
-diff --git a/pkgs/tools/security/pass/default.nix b/pkgs/tools/security/pass/default.nix
-index 01d5dff4d751..b0137619f0c1 100644
---- a/pkgs/tools/security/pass/default.nix
-+++ b/pkgs/tools/security/pass/default.nix
-@@ -68,11 +68,11 @@ stdenv.mkDerivation rec {
-     git
-     gnupg
-     gnused
--    procps
-     pwgen
-     tree
-     which
--  ] ++ ifEnable x11Support [ dmenu xclip xdotool ]);
-+  ] ++ stdenv.lib.optional stdenv.isLinux procps
-+    ++ ifEnable x11Support [ dmenu xclip xdotool ]);
+diff --git a/pkgs/development/libraries/opencv/default.nix b/pkgs/development/libraries/opencv/default.nix
+index d7f4367739f3..fd66d5bd41ea 100644
+--- a/pkgs/development/libraries/opencv/default.nix
++++ b/pkgs/development/libraries/opencv/default.nix
+@@ -28,6 +28,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1k29rxlvrhgc5hadg2nc50wa3d2ls9ndp373257p756a0aividxh";
+   };
  
-   postFixup = ''
-     # Fix program name in --help
++  patches =
++    [ # Don't include a copy of the CMake status output in the
++      # build. This causes a runtime dependency on GCC.
++      ./no-build-info.patch
++    ];
++
++  outputs = [ "out" "dev" ];
++
+   buildInputs =
+        [ zlib ]
+     ++ lib.optional enablePython pythonPackages.python
+diff --git a/pkgs/development/libraries/opencv/no-build-info.patch b/pkgs/development/libraries/opencv/no-build-info.patch
+new file mode 100644
+index 000000000000..4ee9701583a0
+--- /dev/null
++++ b/pkgs/development/libraries/opencv/no-build-info.patch
+@@ -0,0 +1,14 @@
++diff -ru -x '*~' opencv-2.4.13-orig/modules/core/src/system.cpp opencv-2.4.13/modules/core/src/system.cpp
++--- opencv-2.4.13-orig/modules/core/src/system.cpp	1970-01-01 01:00:01.000000000 +0100
+++++ opencv-2.4.13/modules/core/src/system.cpp	2016-10-02 18:44:53.674181762 +0200
++@@ -442,9 +442,7 @@
++ 
++ const std::string& getBuildInformation()
++ {
++-    static std::string build_info =
++-#include "version_string.inc"
++-    ;
+++    static std::string build_info = "(build info elided)";
++     return build_info;
++ }
++ 
