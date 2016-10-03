@@ -1,15 +1,27 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: workaround CVE-2016-2779
-Date: Mon, 03 Oct 2016 21:21:07 +0000
-Message-ID: <19175.c251230855@nixpkgs.nixlore.dev>
-In-Reply-To: <19175@nixpkgs.nixlore.dev>
-References: <19175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] dunst service: init [wip, stalled]
+Date: Mon, 03 Oct 2016 21:25:50 +0000
+Message-ID: <19183.rc81643597@nixpkgs.nixlore.dev>
+In-Reply-To: <19183.rc81507845@nixpkgs.nixlore.dev>
+References: <19183@nixpkgs.nixlore.dev> <19183.rc81507845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19175#issuecomment-251230855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19183#discussion_r81643597
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 to clarify, my comment was only to offer an explanation for why the hash might look okay locally but fail elsewhere.
+> diff --git a/nixos/modules/services/desktops/dunst.nix b/nixos/modules/services/desktops/dunst.nix
+> @@ -0,0 +1,463 @@
+> [...]
+> +
+> +###### implementation
+> +
+> +  config = mkIf cfg.enable {
+> +    environment.systemPackages = [ pkgs.dunst ];
+> +    systemd.user.services.dunst = {
+> +      description = "Dunst: lightweight and customizable notification daemon";
+> +      wantedBy = [ "default.target" ];
+
+Unfortunately, this also makes it a little bit awkward to deal with user services for which a graphical target would make sense (i.e., what happens if user logs into console only).
