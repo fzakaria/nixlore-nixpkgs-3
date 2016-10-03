@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Travis-CI generates false-positives for Haskell packages
-Date: Mon, 26 Sep 2016 10:36:38 +0000
-Message-ID: <7304.c249535980@nixpkgs.nixlore.dev>
-In-Reply-To: <7304@nixpkgs.nixlore.dev>
-References: <7304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Configure NixOS from EC2 user-data
+Date: Mon, 03 Oct 2016 13:21:14 +0000
+Message-ID: <7370.c251103859@nixpkgs.nixlore.dev>
+In-Reply-To: <7370@nixpkgs.nixlore.dev>
+References: <7370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7304#issuecomment-249535980
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7370#issuecomment-251103859
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe not, no. I’m still hoping for hydra Github integration. ;)
+I've observed the behavior @aycanirican describes, in 16.03.  Would the script fit better in `boot.initrd.network.postCommands`?
