@@ -1,15 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Add Rambox and Franz messengers
-Date: Mon, 03 Oct 2016 16:03:10 +0000
-Message-ID: <19197.c251147699@nixpkgs.nixlore.dev>
+Date: Mon, 03 Oct 2016 16:41:28 +0000
+Message-ID: <19197.c251157659@nixpkgs.nixlore.dev>
 In-Reply-To: <19197@nixpkgs.nixlore.dev>
 References: <19197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19197#issuecomment-251147699
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19197#issuecomment-251157659
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 thank you much! Unfortunately I failed to build Rambox from sources for now. Both Rambox and Franz do provide i386-linux builds as well, I could add support for them, however don't know how to test them (have only x86_64-linux NixOS).
+Well regarding the state of npm packaging, your current package is probably simpler, then building from source.
+You can test i686 by doing:
+```
+nix-build -E 'with import <nixpkgs> { }; callPackage_i686 ./default.nix { }'
+```
+in the package directory and then inspect the software located behind the `result` symlink.
