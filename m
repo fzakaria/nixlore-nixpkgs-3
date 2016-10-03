@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zsh-syntax-highlighting: init at 0.4.1
-Date: Mon, 03 Oct 2016 15:51:16 +0000
-Message-ID: <19179.c251144341@nixpkgs.nixlore.dev>
-In-Reply-To: <19179@nixpkgs.nixlore.dev>
-References: <19179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add Rambox and Franz messengers
+Date: Mon, 03 Oct 2016 16:03:10 +0000
+Message-ID: <19197.c251147699@nixpkgs.nixlore.dev>
+In-Reply-To: <19197@nixpkgs.nixlore.dev>
+References: <19197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19179#issuecomment-251144341
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19197#issuecomment-251147699
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to adapt the source line a little (https://github.com/NixOS/nixpkgs/commit/9f34b5595e28e64f80f6615eb99cbd5b98b97529#diff-0740f57e63af61694d14796286cb9204R132), but then it worked. Thanks!
+@Mic92 thank you much! Unfortunately I failed to build Rambox from sources for now. Both Rambox and Franz do provide i386-linux builds as well, I could add support for them, however don't know how to test them (have only x86_64-linux NixOS).
