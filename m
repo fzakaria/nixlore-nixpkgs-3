@@ -1,35 +1,48 @@
-From: "apeyroux" <apeyroux@users.noreply.github.com>
+From: "Alexandre Peyroux" <alex@px.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] jsbeautifier: init 1.6.4
-Date: Mon, 03 Oct 2016 18:24:19 +0000
-Message-ID: <19206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jsbeautifier: init 1.6.4
+Date: Mon, 03 Oct 2016 18:24:20 +0000
+Message-ID: <19206.patch.78ec7972151e@nixpkgs.nixlore.dev>
+In-Reply-To: <19206@nixpkgs.nixlore.dev>
+References: <19206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19206/commits/78ec7972151e809cf2610ef80484f91c96ed53b8
 X-GitHub-Login: apeyroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This little beautifier will reformat and reindent bookmarklets, ugly JavaScript, unpack scripts packed by Dean Edward’s popular packer, as well as deobfuscate scripts processed by javascriptobfuscator.com.
-
-https://github.com/beautify-web/js-beautify
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19206
-base-commit: 96a1e782a627da8d2a149cbc42162b104b216558
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e6fcbb6b3b13..be9352fb65dc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7415,6 +7415,25 @@ in modules // {
+     };
+   };
+ 
++  jsbeautifier = buildPythonApplication rec {
++    name = "jsbeautifier-1.6.4";
++
++    propagatedBuildInputs = with self; [ six ];
++
++    buildInputs = with self; [ EditorConfig pytest six ];
++
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/j/jsbeautifier/${name}.tar.gz";
++      sha256 = "074n8f4ncz5pf0jkkf6i6by30qnaj5208sszaf9p86kgdigcdaf8";
++    };
++
++    meta = {
++      homepage    = "http://jsbeautifier.org";
++      description = "JavaScript unobfuscator and beautifier.";
++      license     = stdenv.lib.licenses.mit;
++    };
++  };
++
+   jsonpatch = buildPythonPackage rec {
+     name = "jsonpatch-1.11";
+ 
