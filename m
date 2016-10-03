@@ -1,27 +1,33 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentracker: init module
-Date: Mon, 03 Oct 2016 14:43:40 +0000
-Message-ID: <19176.rc81564398@nixpkgs.nixlore.dev>
-In-Reply-To: <19176.rc81480435@nixpkgs.nixlore.dev>
-References: <19176@nixpkgs.nixlore.dev> <19176.rc81480435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add Rambox and Franz messengers
+Date: Mon, 03 Oct 2016 14:49:33 +0000
+Message-ID: <19197.rc81565658@nixpkgs.nixlore.dev>
+In-Reply-To: <19197.rc81555130@nixpkgs.nixlore.dev>
+References: <19197@nixpkgs.nixlore.dev> <19197.rc81555130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19176#discussion_r81564398
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19197#discussion_r81565658
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/opentracker.nix b/nixos/modules/services/torrent/opentracker.nix
-> @@ -0,0 +1,73 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/franz/default.nix b/pkgs/applications/networking/instant-messengers/franz/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +      description = ''
-> +        Configuration Arguments for opentracker
-> +        See https://erdgeist.org/arts/software/opentracker/ for all params
-> +      '';
-> +      default = "";
-> +    };
+> +    ln -s $out/share/franz/Franz $out/bin
+> +  '';
 > +
-> +    user = mkOption {
+> +  meta = with stdenv.lib; {
+> +    description = "A free messaging app that combines chat & messaging services into one application";
+> +    homepage = http://meetfranz.com;
+> +    license = licenses.free;
+> +    platforms = ["x86_64-linux"];
 
-removed the code. It might be a good idea to have a pointer to a `good` sample for implementing nixos modules - https://nixos.org/nixos/manual/index.html#sec-writing-modules is pretty much the worst example tbh, it doesn't even use `mkEnableOption`
+since this package mainly unpack the tar archive:
+
+```
+hydraPlatforms = [];
+```
+
+would save a view megabyte each rebuild.
