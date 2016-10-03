@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asymptote: fix build on Darwin
-Date: Mon, 03 Oct 2016 17:25:47 +0000
-Message-ID: <19200.c251169069@nixpkgs.nixlore.dev>
-In-Reply-To: <19200@nixpkgs.nixlore.dev>
-References: <19200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] help2man: fix hash
+Date: Mon, 03 Oct 2016 17:26:44 +0000
+Message-ID: <19199.merged.1475515604@nixpkgs.nixlore.dev>
+In-Reply-To: <19199@nixpkgs.nixlore.dev>
+References: <19199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19200#issuecomment-251169069
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19199
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl, thanks for your PR! By analyzing the history of the files in this pull request, we identified @7c6f434c, @vcunat and @abbradar to be potential reviewers.
+Merged into staging as 888f6a1280370de4f8268e0bae8d4b49d4db4cbc.
