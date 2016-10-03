@@ -1,102 +1,88 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/35] pcmanfm-qt: use version from the LXQt desktop
-Date: Mon, 03 Oct 2016 22:26:24 +0000
-Message-ID: <19212.patch.49bb8488163d@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/35] compton-conf: init at 0.2.0
+Date: Mon, 03 Oct 2016 22:26:25 +0000
+Message-ID: <19212.patch.0d7056331db7@nixpkgs.nixlore.dev>
 In-Reply-To: <19212@nixpkgs.nixlore.dev>
 References: <19212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19212/commits/49bb8488163dca4e7caaab07c5f2f6cadc2a2918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19212/commits/0d7056331db7072e2a003a0d60ecc1dc822d728b
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pcmanfm-qt is part of the LXQt desktop. With the addition of LXQt to
-nixpkgs, including a newer package for pcmanfm-qt, the older one is
-removed and the entry in all-packages refers to the one in lxqt.
 ---
- pkgs/applications/misc/pcmanfm-qt/default.nix | 60 -------------------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 1 insertion(+), 61 deletions(-)
- delete mode 100644 pkgs/applications/misc/pcmanfm-qt/default.nix
+ .../services/x11/desktop-managers/lxqt.nix    |  1 +
+ pkgs/desktops/lxqt/default.nix                |  1 +
+ .../lxqt/optional/compton-conf/default.nix    | 37 +++++++++++++++++++
+ 3 files changed, 39 insertions(+)
+ create mode 100644 pkgs/desktops/lxqt/optional/compton-conf/default.nix
 
-diff --git a/pkgs/applications/misc/pcmanfm-qt/default.nix b/pkgs/applications/misc/pcmanfm-qt/default.nix
-deleted file mode 100644
-index 5b270f15fb6d..000000000000
---- a/pkgs/applications/misc/pcmanfm-qt/default.nix
-+++ /dev/null
-@@ -1,60 +0,0 @@
--{ stdenv
--, fetchFromGitHub
--, cmake
--, pkgconfig
--, qt5
--, menu-cache
--, libfm
--, elementary-icon-theme
--}:
--
--let
--  version = "0.11.0";
--
--  buildInputsCommon = [ cmake pkgconfig qt5.qtbase qt5.qttools qt5.qtx11extras menu-cache libfm ];
--
--  libfm-qt = stdenv.mkDerivation rec {
--    name    = "${pname}-${version}";
--    pname   = "libfm-qt";
--
--    src = fetchFromGitHub {
--      owner  = "lxde";
--      repo   = pname;
--      rev    = version;
--      sha256 = "0a8rd0m66l6n2jl7fin74byyy69pyc6rgnfkpmkbi6561l903592";
--    };
--
--    buildInputs = buildInputsCommon;
--  };
--
--in stdenv.mkDerivation rec {
--  name    = "${pname}-${version}";
--  pname   = "pcmanfm-qt";
--
--  src = fetchFromGitHub {
--    owner  = "lxde";
--    repo   = pname;
--    rev    = version;
--    sha256 = "139l8m32sqcjmydppbv24iqnfsbl5b4rqmqzdayvlh6haf1ihinn";
--  };
--
--
--  buildInputs = buildInputsCommon ++ [ libfm-qt qt5.makeQtWrapper ];
--
--  postPatch = ''
--    substituteInPlace pcmanfm/settings.cpp --replace \"elementary\" \"Elementary\"
--  '';
--
--  postInstall = ''
--    wrapQtProgram $out/bin/pcmanfm-qt \
--      --prefix XDG_DATA_DIRS : "${elementary-icon-theme}/share"
--  '';
--
--  meta = with stdenv.lib; {
--    homepage    = "https://github.com/lxde/pcmanfm-qt";
--    license     = licenses.gpl2Plus;
--    description = "File manager with QT interface";
--    maintainers = with maintainers; [ obadz ];
--    platforms   = platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 95ba61ec87fd..6ecdd0434036 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13704,7 +13704,7 @@ in
+diff --git a/nixos/modules/services/x11/desktop-managers/lxqt.nix b/nixos/modules/services/x11/desktop-managers/lxqt.nix
+index aac2de6ff5d1..c4fe207df912 100644
+--- a/nixos/modules/services/x11/desktop-managers/lxqt.nix
++++ b/nixos/modules/services/x11/desktop-managers/lxqt.nix
+@@ -37,6 +37,7 @@ in
+       pkgs.libfm
+       pkgs.libfm-extra
+       pkgs.lxmenu-data
++      pkgs.lxqt.compton-conf
+       pkgs.lxqt.libfm-qt
+       pkgs.lxqt.liblxqt
+       pkgs.lxqt.libqtxdg
+diff --git a/pkgs/desktops/lxqt/default.nix b/pkgs/desktops/lxqt/default.nix
+index e531a4ee9473..123b5f94acff 100644
+--- a/pkgs/desktops/lxqt/default.nix
++++ b/pkgs/desktops/lxqt/default.nix
+@@ -56,6 +56,7 @@ let
  
-   pcmanfm = callPackage ../applications/misc/pcmanfm { };
+     ### OPTIONAL
+     qterminal = callPackage ./optional/qterminal { };
++    compton-conf = callPackage ./optional/compton-conf { };
+    
+   };
  
--  pcmanfm-qt = callPackage ../applications/misc/pcmanfm-qt { };
-+  pcmanfm-qt = lxqt.pcmanfm-qt;
- 
-   pcmanx-gtk2 = callPackage ../applications/misc/pcmanx-gtk2 { };
- 
+diff --git a/pkgs/desktops/lxqt/optional/compton-conf/default.nix b/pkgs/desktops/lxqt/optional/compton-conf/default.nix
+new file mode 100644
+index 000000000000..45717fe31e20
+--- /dev/null
++++ b/pkgs/desktops/lxqt/optional/compton-conf/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, qt5, kde5, lxqt, libconfig }:
++
++stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
++  pname = "compton-conf";
++  version = "0.2.0";
++
++  srcs = fetchFromGitHub {
++    owner = "lxde";
++    repo = pname;
++    rev = version;
++    sha256 = "04svxawa8l0ciflrspkzi13nnl7bljmfwwrgxn5lb3sw6qdcmdlk";
++  };
++
++  nativeBuildInputs = [ cmake pkgconfig ];
++
++  buildInputs = [
++    qt5.qtbase
++    qt5.qttools
++    qt5.qtx11extras
++    qt5.qtsvg
++    kde5.kwindowsystem
++    lxqt.liblxqt
++    lxqt.libqtxdg
++    libconfig
++  ];
++
++  cmakeFlags = [ "-DPULL_TRANSLATIONS=NO" ];
++
++  meta = with stdenv.lib; {
++    description = "GUI configuration tool for compton X composite manager";
++    homepage = https://github.com/lxde/compton-conf;
++    license = licenses.lgpl21;
++    maintainers = with maintainers; [ romildo ];
++    platforms = with platforms; unix;
++  };
++}
