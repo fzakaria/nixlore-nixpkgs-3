@@ -1,54 +1,65 @@
 From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno.fuenfstueck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python-capstone: init at 3.0.4
-Date: Mon, 03 Oct 2016 16:54:40 +0000
-Message-ID: <19199.patch.f0fa27a1c2fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python-ropper: init at 1.10.10
+Date: Mon, 03 Oct 2016 16:54:41 +0000
+Message-ID: <19199.patch.ef23c2e4c8cf@nixpkgs.nixlore.dev>
 In-Reply-To: <19199@nixpkgs.nixlore.dev>
 References: <19199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19199/commits/f0fa27a1c2fbf9a22daac06b49f0dfa809afec0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19199/commits/ef23c2e4c8cfcdcc66693b815c3f6d5a1e04b306
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ pkgs/top-level/python-packages.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e0451e65baf7..af79386e6135 100644
+index af79386e6135..9dcf31fe9898 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2136,6 +2136,31 @@ in modules // {
+@@ -10562,6 +10562,21 @@ in modules // {
      };
    };
  
-+  capstone = buildPythonPackage rec {
-+    name = "capstone-3.0.4";
++  filebytes = buildPythonPackage rec {
++    name = "filebytes-0.9.12";
 +    src = pkgs.fetchurl {
-+      url = "mirror://pypi/c/capstone/${name}.tar.gz";
-+      sha256 = "945d3b8c3646a1c3914824c416439e2cf2df8969dd722c8979cdcc23b40ad225";
++      url = "mirror://pypi/f/filebytes/${name}.tar.gz";
++      sha256 = "6cd1c4ca823f6541c963a317e55382609789802dedad08209f4d038369e3f0ac";
 +    };
-+    patches = [
-+      (pkgs.fetchpatch {
-+        stripLen = 2;
-+        url = "https://patch-diff.githubusercontent.com/raw/aquynh/capstone/pull/783/commits/23fe9f36622573c747e2bab6119ff245437bf276.patch";
-+        sha256 = "0yizqrdlxqxn16873593kdx2vrr7gvvilhgcf9xy6hr0603d3m5r";
-+      })
-+    ];
-+    postPatch = ''
-+      patchShebangs src/make.sh
-+    '';
 +    propagatedBuildInputs = [ ];
 +    meta = with pkgs.stdenv.lib; {
-+      homepage = "http://www.capstone-engine.org/";
-+      license = licenses.bsdOriginal;
-+      description = "Capstone disassembly engine";
++      homepage = "https://scoding.de/filebytes-introduction";
++      license = licenses.gpl2;
++      description = "Scripts to parse ELF, PE, Mach-O and OAT (Android Runtime)";
 +      maintainers = with maintainers; [ bennofs ];
 +    };
 +  };
 +
-   cgroup-utils = buildPythonPackage rec {
-     version = "0.6";
-     name = "cgroup-utils-${version}";
+   flake8 = buildPythonPackage rec {
+     name = "flake8-${version}";
+     version = "2.6.2";
+@@ -21850,6 +21865,20 @@ in modules // {
+      };
+   };
+ 
++  ropper = buildPythonApplication rec {
++    name = "ropper-1.10.10";
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/r/ropper/${name}.tar.gz";
++      sha256 = "1676e07947a19df9d17002307a7555c2647a4224d6f2869949e8fc4bd18f2e87";
++    };
++    propagatedBuildInputs = with self; [ capstone filebytes readline ];
++    meta = with pkgs.stdenv.lib; {
++      homepage = "";
++      license = "";
++      description = "Show information about files in different file formats";
++      maintainers = with maintainers; [ bennofs ];
++    };
++  };
+ 
+ 
+   routes = buildPythonPackage rec {
