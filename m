@@ -1,19 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add Rambox and Franz messengers
-Date: Mon, 03 Oct 2016 14:12:31 +0000
-Message-ID: <19197.r2526376@nixpkgs.nixlore.dev>
-In-Reply-To: <19197@nixpkgs.nixlore.dev>
-References: <19197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentracker: init module
+Date: Mon, 03 Oct 2016 14:12:32 +0000
+Message-ID: <19176.rc81557820@nixpkgs.nixlore.dev>
+In-Reply-To: <19176.rc81480435@nixpkgs.nixlore.dev>
+References: <19176@nixpkgs.nixlore.dev> <19176.rc81480435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19197#pullrequestreview-2526376
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19176#discussion_r81557820
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/torrent/opentracker.nix b/nixos/modules/services/torrent/opentracker.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +      description = ''
+> +        Configuration Arguments for opentracker
+> +        See https://erdgeist.org/arts/software/opentracker/ for all params
+> +      '';
+> +      default = "";
+> +    };
+> +
+> +    user = mkOption {
 
-Looks general ok. if Rambox would be built from source, it could support more platforms. Also for Franz there are more download links.
-
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+It's probably used too much, I suspect it has proliferated mainly because it's seen in existing modules.
