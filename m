@@ -1,15 +1,31 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] dunst service: init [wip, stalled]
-Date: Mon, 03 Oct 2016 05:36:46 +0000
-Message-ID: <19183.c251030124@nixpkgs.nixlore.dev>
-In-Reply-To: <19183@nixpkgs.nixlore.dev>
-References: <19183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Termite 12
+Date: Mon, 03 Oct 2016 06:22:48 +0000
+Message-ID: <19184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19183#issuecomment-251030124
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19184
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like while the notification server is running, it isn't respecting our configuration. When I run the service manually using the command in the unit file, it does respect the configuration. Any ideas @matthiasbeyer? BTW, I'm happy to grant you commit access to my fork if you'd like to work collaboratively on polishing this up.
+###### Motivation for this change
+
+A newer version of termite was released.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19184
+base-commit: b10ed9772ad6eec63559093d96735f0ef22ae368
