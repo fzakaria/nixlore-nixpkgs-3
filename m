@@ -1,21 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update TREZOR related python packages
-Date: Mon, 03 Oct 2016 07:54:25 +0000
-Message-ID: <19178.c251046697@nixpkgs.nixlore.dev>
-In-Reply-To: <19178@nixpkgs.nixlore.dev>
-References: <19178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: xserver typematic configuration options
+Date: Mon, 03 Oct 2016 08:03:51 +0000
+Message-ID: <19143.c251048145@nixpkgs.nixlore.dev>
+In-Reply-To: <19143@nixpkgs.nixlore.dev>
+References: <19143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19178#issuecomment-251046697
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19143#issuecomment-251048145
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-from travis:
-
-```
-Found duplicated packages in closure for dependency 'protobuf': 
-  protobuf 2.6.1 (/nix/store/xqyid386bwh1cm7x0my9561829gbii7z-python2.7-protobuf-2.6.1/lib/python2.7/site-packages)
-  protobuf 3.0.0 (/nix/store/axx1la20z6dzs4hg5q2nmkbbpkmlnpxx-python2.7-protobuf-3.0.0/lib/python2.7/site-packages)
-```
+Given the positive reactions and the fact that I've tested this on my machine, I'm going to merge. If we want to bike-shed the option names, I'm okay with someone changing them as they see fit.
