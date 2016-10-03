@@ -1,111 +1,84 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/35] lxqt service: init at 0.11
-Date: Mon, 03 Oct 2016 22:26:19 +0000
-Message-ID: <19212.patch.f3e8bfa8237b@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/35] lxqt: fix small issues in nix expressions
+Date: Mon, 03 Oct 2016 22:26:20 +0000
+Message-ID: <19212.patch.49ed3ab705c4@nixpkgs.nixlore.dev>
 In-Reply-To: <19212@nixpkgs.nixlore.dev>
 References: <19212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19212/commits/f3e8bfa8237b75892b470dca116763db62a34c4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19212/commits/49ed3ab705c463efa59724ea9a8f57e16f0b99b0
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/x11/desktop-managers/default.nix |  2 +-
- .../services/x11/desktop-managers/lxqt.nix    | 72 +++++++++++++++++++
- 2 files changed, 73 insertions(+), 1 deletion(-)
- create mode 100644 nixos/modules/services/x11/desktop-managers/lxqt.nix
+ nixos/modules/services/x11/desktop-managers/lxqt.nix | 1 +
+ pkgs/desktops/lxqt/core/lxqt-panel/default.nix       | 4 +++-
+ pkgs/desktops/lxqt/default.nix                       | 8 +++++---
+ 3 files changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
-index 1ea7b5ccf16a..31412ae70142 100644
---- a/nixos/modules/services/x11/desktop-managers/default.nix
-+++ b/nixos/modules/services/x11/desktop-managers/default.nix
-@@ -19,7 +19,7 @@ in
-   # E.g., if KDE is enabled, it supersedes xterm.
-   imports = [
-     ./none.nix ./xterm.nix ./xfce.nix ./kde4.nix ./kde5.nix
--    ./enlightenment.nix ./gnome3.nix ./kodi.nix
-+    ./lxqt.nix ./enlightenment.nix ./gnome3.nix ./kodi.nix
-   ];
- 
-   options = {
 diff --git a/nixos/modules/services/x11/desktop-managers/lxqt.nix b/nixos/modules/services/x11/desktop-managers/lxqt.nix
-new file mode 100644
-index 000000000000..0349d61abbcd
---- /dev/null
+index 0349d61abbcd..4a89ee880ca2 100644
+--- a/nixos/modules/services/x11/desktop-managers/lxqt.nix
 +++ b/nixos/modules/services/x11/desktop-managers/lxqt.nix
-@@ -0,0 +1,72 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+
-+  xcfg = config.services.xserver;
-+  cfg = xcfg.desktopManager.lxqt;
-+
-+in
-+
-+{
-+  options = {
-+
-+    services.xserver.desktopManager.lxqt.enable = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = "Enable the LXQt desktop manager";
-+    };
-+
+@@ -31,6 +31,7 @@ in
+     };
+ 
+     environment.systemPackages = [
++      pkgs.kde5.kwindowsystem # provides some QT5 plugins needed by lxqt-panel
+       pkgs.kde5.oxygen-icons5 # default icon theme
+       pkgs.libfm
+       pkgs.libfm-extra
+diff --git a/pkgs/desktops/lxqt/core/lxqt-panel/default.nix b/pkgs/desktops/lxqt/core/lxqt-panel/default.nix
+index 844aa3f82498..d5786444fadb 100644
+--- a/pkgs/desktops/lxqt/core/lxqt-panel/default.nix
++++ b/pkgs/desktops/lxqt/core/lxqt-panel/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv, fetchFromGitHub, cmake, pkgconfig, qt5, kde5, lxqt, xorg,
+-libstatgrab, lm_sensors, libpulseaudio, alsaLib, menu-cache, lxmenu-data }:
++libstatgrab, lm_sensors, libpulseaudio, alsaLib, menu-cache,
++lxmenu-data }:
+ 
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+@@ -23,6 +24,7 @@ stdenv.mkDerivation rec {
+     qt5.libdbusmenu
+     kde5.kwindowsystem
+     kde5.solid
++    kde5.kguiaddons
+     lxqt.liblxqt
+     lxqt.libqtxdg
+     lxqt.lxqt-globalkeys
+diff --git a/pkgs/desktops/lxqt/default.nix b/pkgs/desktops/lxqt/default.nix
+index ad5bed349dbd..d559d2954370 100644
+--- a/pkgs/desktops/lxqt/default.nix
++++ b/pkgs/desktops/lxqt/default.nix
+@@ -6,8 +6,8 @@ let
+   self = rec {
+ 
+     # For compiling information, see:
+-    # - https://github.com/lxde/lxqt/wiki/Building-from-source  
+-      
++    # - https://github.com/lxde/lxqt/wiki/Building-from-source
++  
+     standardPatch = ''
+       for file in $(find . -name CMakeLists.txt); do
+         substituteInPlace $file \
+@@ -21,7 +21,7 @@ let
+         echo $file
+         grep --color=always DESTINATION $file || true
+         grep --color=always share/lxqt/translations $file || true
+-        grep --color=always platformthemes $file || true
++        grep --color=always platform $file || true
+       done
+       echo --------------------------------------------------------
+     '';
+@@ -56,5 +56,7 @@ let
+ 
+     ### OPTIONAL
+     qterminal = callPackage ./optional/qterminal { };
++   
 +  };
-+
-+
-+  config = mkIf (xcfg.enable && cfg.enable) {
-+
-+    services.xserver.desktopManager.session = singleton {
-+      name = "lxqt";
-+      start = ''
-+        exec ${pkgs.lxqt.lxqt-common}/bin/startlxqt
-+      '';
-+    };
-+
-+    environment.systemPackages = [
-+      pkgs.kde5.oxygen-icons5 # default icon theme
-+      pkgs.libfm
-+      pkgs.libfm-extra
-+      pkgs.lxmenu-data
-+      pkgs.lxqt.libfm-qt
-+      pkgs.lxqt.liblxqt
-+      pkgs.lxqt.libqtxdg
-+      pkgs.lxqt.libsysstat
-+      pkgs.lxqt.lxqt-about
-+      pkgs.lxqt.lxqt-admin
-+      pkgs.lxqt.lxqt-common
-+      pkgs.lxqt.lxqt-config
-+      pkgs.lxqt.lxqt-globalkeys
-+      pkgs.lxqt.lxqt-l10n
-+      pkgs.lxqt.lxqt-notificationd
-+      pkgs.lxqt.lxqt-openssh-askpass
-+      pkgs.lxqt.lxqt-panel
-+      pkgs.lxqt.lxqt-policykit
-+      pkgs.lxqt.lxqt-powermanagement
-+      pkgs.lxqt.lxqt-qtplugin
-+      pkgs.lxqt.lxqt-runner
-+      pkgs.lxqt.lxqt-session
-+      pkgs.lxqt.lxqt-sudo
-+      pkgs.lxqt.pavucontrol-qt
-+      pkgs.lxqt.pcmanfm-qt
-+      pkgs.lxqt.qterminal
-+      pkgs.lxqt.qtermwidget
-+      pkgs.menu-cache
-+      pkgs.openbox # default window manager
-+    ];
-+
-+    # Link some extra directories in /run/current-system/software/share
-+    environment.pathsToLink = [
-+      "/share/lxqt"
-+      "/share/desktop-directories"
-+    ];
-+
-+  };
-+}
+ 
+ in self
