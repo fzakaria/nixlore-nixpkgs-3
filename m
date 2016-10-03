@@ -1,40 +1,38 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.django_1_10: 1.10.1 -> 1.10.2
-Date: Mon, 03 Oct 2016 12:11:50 +0000
-Message-ID: <19193.patch.aec9c88a9842@nixpkgs.nixlore.dev>
-In-Reply-To: <19193@nixpkgs.nixlore.dev>
-References: <19193@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] Optionalize more kernel features
+Date: Mon, 03 Oct 2016 12:32:49 +0000
+Message-ID: <19194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19193/commits/aec9c88a9842af38dab578cb50d042909dfaf7b5
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19194
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a bugfix release.
+###### Motivation for this change
 
-See https://docs.djangoproject.com/en/1.10/releases/1.10.2/
+Make it possible to disable some kernel features which are not required for NixOS.
+Hopefully by having smaller commits it is more clear that these features can be disabled safely (compare with #18058). I have been running this configuration without any issues.
+
+If this is accepted, expect more in the same vein.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2ba366dd909d..9f10b13c577c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9431,12 +9431,12 @@ in modules // {
- 
-   django_1_10 = buildPythonPackage rec {
-     name = "Django-${version}";
--    version = "1.10.1";
-+    version = "1.10.2";
-     disabled = pythonOlder "2.7";
- 
-     src = pkgs.fetchurl {
-       url = "http://www.djangoproject.com/m/releases/1.10/${name}.tar.gz";
--      sha256 = "1wr438yykg0m5s9xini36hc826di55jm6by8syplczxnbjrcbrnn";
-+      sha256 = "1qdwgkwlq5wl0wn247d9gid49xpz4qggk0lcdqxq8d7v1cmg29z1";
-     };
- 
-     patches = [
+cc @spacekitteh, who is likely interested in this
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19194
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
