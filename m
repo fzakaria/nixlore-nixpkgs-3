@@ -1,27 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urxvtd service: init
-Date: Mon, 03 Oct 2016 21:49:27 +0000
-Message-ID: <19209.rc81647555@nixpkgs.nixlore.dev>
-In-Reply-To: <19209.patch.543494b815f7@nixpkgs.nixlore.dev>
-References: <19209@nixpkgs.nixlore.dev> <19209.patch.543494b815f7@nixpkgs.nixlore.dev>
+Subject: Re: Cannot log in with GDM display manager to a (GNOME 3 session in a) new user account
+Date: Mon, 03 Oct 2016 21:57:05 +0000
+Message-ID: <19164.c251239411@nixpkgs.nixlore.dev>
+In-Reply-To: <19164@nixpkgs.nixlore.dev>
+References: <19164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19209#discussion_r81647555
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19164#issuecomment-251239411
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/urxvtd.nix b/nixos/modules/services/x11/urxvtd.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +
-> +  options.services.urxvtd.enable = mkOption {
-> +    type = types.bool;
-> +    default = false;
-> +    example = true;
-> +    description = ''
-> +      Enable urxvtd, the urxvt terminal daemon. To use urxvtd, run
-> +      export RXVT_SOCKET=/run/user/your-uid/urxvtd-socket and then
-
-It would be great if we could set this in `environment.variables` but that would affect every user. Is there some other way?
+Indeed, i changed to `lightdm` and could log in well.  Moreover, after the first login, i switched back to `gdm` and could log in too.  The issue must be in `gdm` i guess.
