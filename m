@@ -1,32 +1,15 @@
-From: "Ricardo M. Correia" <rcorreia@wizy.org>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos.acme: make timer persistent
-Date: Mon, 03 Oct 2016 17:35:33 +0000
-Message-ID: <19201.patch.16234769046a@nixpkgs.nixlore.dev>
-In-Reply-To: <19201@nixpkgs.nixlore.dev>
-References: <19201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add Rambox and Franz messengers
+Date: Mon, 03 Oct 2016 17:37:52 +0000
+Message-ID: <19197.merged.1475516272@nixpkgs.nixlore.dev>
+In-Reply-To: <19197@nixpkgs.nixlore.dev>
+References: <19197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19201/commits/16234769046a1edb4451fbdf0745c09a6c158527
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19197
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes sure that if the system was powered off when the timer was
-supposed to trigger, it will run the next time the system boots up.
----
- nixos/modules/security/acme.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-index 1a2b8779e007..12736e57b4a6 100644
---- a/nixos/modules/security/acme.nix
-+++ b/nixos/modules/security/acme.nix
-@@ -282,6 +282,7 @@ in
-           timerConfig = {
-             OnCalendar = cfg.renewInterval;
-             Unit = "acme-${cert}.service";
-+            Persistent = "yes";
-           };
-         })
-       );
+Merged into master as 58b6c8407111a8b6b886964387ad753fd4972ab3.
