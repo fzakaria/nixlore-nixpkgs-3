@@ -1,45 +1,43 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/35] pcmanfm-qt: init at 0.11.1
-Date: Mon, 03 Oct 2016 22:26:15 +0000
-Message-ID: <19212.patch.d16c535224ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/35] qterminal: init at 0.7.0
+Date: Mon, 03 Oct 2016 22:26:16 +0000
+Message-ID: <19212.patch.3900ec6be6f8@nixpkgs.nixlore.dev>
 In-Reply-To: <19212@nixpkgs.nixlore.dev>
 References: <19212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19212/commits/d16c535224ee736883ee3a54a77c6344fb4d0faa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19212/commits/3900ec6be6f875ab0624d2f65c73695339fd16da
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../desktops/lxqt/core/pcmanfm-qt/default.nix | 43 +++++++++++++++++++
- pkgs/desktops/lxqt/default.nix                |  1 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/desktops/lxqt/core/pcmanfm-qt/default.nix
+ .../lxqt/optional/qterminal/default.nix       | 37 +++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/desktops/lxqt/optional/qterminal/default.nix
 
-diff --git a/pkgs/desktops/lxqt/core/pcmanfm-qt/default.nix b/pkgs/desktops/lxqt/core/pcmanfm-qt/default.nix
+diff --git a/pkgs/desktops/lxqt/optional/qterminal/default.nix b/pkgs/desktops/lxqt/optional/qterminal/default.nix
 new file mode 100644
-index 000000000000..bc9cf774017f
+index 000000000000..7f0f66c6fbe4
 --- /dev/null
-+++ b/pkgs/desktops/lxqt/core/pcmanfm-qt/default.nix
-@@ -0,0 +1,43 @@
-+{ stdenv, fetchFromGitHub, cmake, pkgconfig, qt5, kde5, lxqt, xorg, libfm,
-+menu-cache, lxmenu-data }:
++++ b/pkgs/desktops/lxqt/optional/qterminal/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchFromGitHub, cmake, qt5, kde5, lxqt }:
 +
 +stdenv.mkDerivation rec {
 +  name = "${pname}-${version}";
-+  pname = "pcmanfm-qt";
-+  version = "0.11.1";
++  pname = "qterminal";
++  version = "0.7.0";
 +
 +  srcs = fetchFromGitHub {
 +    owner = "lxde";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "04fv23glcnfiszam90iy3gvn2sigyk8zj8a1s43wz8fgjijnws32";
++    sha256 = "1g8d66h8avk094wvgqw0mgl9caamdig6bnn4vawshn4j7y8g4n7v";
 +  };
 +
-+  nativeBuildInputs = [ cmake pkgconfig ];
++  nativeBuildInputs = [ cmake ];
 +
 +  buildInputs = [
 +    qt5.qtbase
@@ -49,32 +47,16 @@ index 000000000000..bc9cf774017f
 +    kde5.kwindowsystem
 +    lxqt.liblxqt
 +    lxqt.libqtxdg
-+    lxqt.libfm-qt
-+    xorg.libpthreadstubs
-+    xorg.libXdmcp
-+    libfm
-+    menu-cache
-+    lxmenu-data
++    lxqt.qtermwidget
 +  ];
 +
 +  cmakeFlags = [ "-DPULL_TRANSLATIONS=NO" ];
 +
 +  meta = with stdenv.lib; {
-+    description = "File manager and desktop icon manager (Qt port of PCManFM and libfm)";
-+    homepage = https://github.com/lxde/pcmanfm-qt;
++    description = "A lightweight Qt-based terminal emulator";
++    homepage = https://github.com/lxde/qterminal;
 +    license = licenses.gpl2;
 +    maintainers = with maintainers; [ romildo ];
 +    platforms = with platforms; unix;
 +  };
 +}
-diff --git a/pkgs/desktops/lxqt/default.nix b/pkgs/desktops/lxqt/default.nix
-index 1b20d2b1746d..b847e5ef94bd 100644
---- a/pkgs/desktops/lxqt/default.nix
-+++ b/pkgs/desktops/lxqt/default.nix
-@@ -52,5 +52,6 @@ let
-     ### CORE 2
-     lxqt-panel = callPackage ./core/lxqt-panel { };
-     lxqt-runner = callPackage ./core/lxqt-runner { };
-+    pcmanfm-qt = callPackage ./core/pcmanfm-qt { };
- 
- in self
