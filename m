@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml: use ocaml.version instead of parseDrvName and ocaml_version
-Date: Mon, 03 Oct 2016 11:40:25 +0000
-Message-ID: <19192.c251085853@nixpkgs.nixlore.dev>
-In-Reply-To: <19192@nixpkgs.nixlore.dev>
-References: <19192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imread: 0.5.1 -> 0.6
+Date: Mon, 03 Oct 2016 12:08:50 +0000
+Message-ID: <19189.merged.1475496530@nixpkgs.nixlore.dev>
+In-Reply-To: <19189@nixpkgs.nixlore.dev>
+References: <19189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19192#issuecomment-251085853
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19189
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aske, thanks for your PR! By analyzing the history of the files in this pull request, we identified @vbgl, @regnat and @thoughtpolice to be potential reviewers.
+Merged into master as ef8e8afb487de89d9aa988edef78d47783e17784.
