@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fetchdir
-Date: Tue, 04 Oct 2016 02:12:35 +0000
-Message-ID: <18613.closed.1475547155@nixpkgs.nixlore.dev>
-In-Reply-To: <18613@nixpkgs.nixlore.dev>
-References: <18613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs: add an option to install the C source
+Date: Tue, 04 Oct 2016 07:36:44 +0000
+Message-ID: <18985.c251315806@nixpkgs.nixlore.dev>
+In-Reply-To: <18985@nixpkgs.nixlore.dev>
+References: <18985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18613
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18985#issuecomment-251315806
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+LGTM. +1 for merging.
