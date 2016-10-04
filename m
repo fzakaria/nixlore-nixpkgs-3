@@ -1,21 +1,27 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `who` and `w` doesn't show the X session and X consoles when using slim or SDDM for DM
-Date: Tue, 04 Oct 2016 14:57:41 +0000
-Message-ID: <19220.c251413385@nixpkgs.nixlore.dev>
-In-Reply-To: <19220@nixpkgs.nixlore.dev>
-References: <19220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lsof-4.89: fixed for Darwin.
+Date: Tue, 04 Oct 2016 14:58:56 +0000
+Message-ID: <19222.rc81776710@nixpkgs.nixlore.dev>
+In-Reply-To: <19222.patch.86dc8ad0fd65@nixpkgs.nixlore.dev>
+References: <19222@nixpkgs.nixlore.dev> <19222.patch.86dc8ad0fd65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19220#issuecomment-251413385
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19222#discussion_r81776710
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to works with gdm 3.22 on master:
+> diff --git a/pkgs/development/tools/misc/lsof/default.nix b/pkgs/development/tools/misc/lsof/default.nix
+> @@ -22,12 +25,14 @@ stdenv.mkDerivation rec {
+> [...]
+> 
+> -  preBuild = "sed -i Makefile -e 's/^CFGF=/&	-DHASIPv6=1/;';";
+> +  preBuild = "sed -i Makefile -e 's/^CFGF=/&	-DHASIPv6=1/;' -e s/-lcurses/-lncurses/ ;";
+> 
+>    configurePhase = ''
+>      # Stop build scripts from searching global include paths
+> -    export LSOF_INCLUDE=/$(md5sum <(echo $name) | awk '{print $1}')
+> +    # export LSOF_INCLUDE=/$(md5sum <(echo $name) | awk '{print $1}')
 
-```
-who -H -p -u
-NAME     LINE         TIME             IDLE          PID COMMENT
-groxxda  tty2         2016-10-03 16:46  old         1249 (:0)
-```
+do we want this on other platforms?
