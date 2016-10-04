@@ -1,20 +1,39 @@
-From: "winks" <winks@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Missing 'clean up' reference in nix-env help
-Date: Tue, 04 Oct 2016 08:07:45 +0000
-Message-ID: <19216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arduino: 1.6.9 -> 1.6.12
+Date: Tue, 04 Oct 2016 08:25:23 +0000
+Message-ID: <19211.c251325347@nixpkgs.nixlore.dev>
+In-Reply-To: <19211@nixpkgs.nixlore.dev>
+References: <19211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19216
-X-GitHub-Login: winks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19211#issuecomment-251325347
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Build fails for me:
 
-I only found about `nix-collect-garbage` after some searching (not long, but still) because (as a beginner) I had only used `nix-env` and `nix-channel`. I would have expected to find something in the `nix-env` man page (there is something about  `--delete-generations` but it's not helpful), even just a reference. 
-- System: Debian
-- Nix version: nix-env (Nix) 1.11.4
+```
+...
+untar-unzip-download:
+      [get] Getting: https://github.com/arduino-libraries/Firmata/archive/2.5.3.zip
+      [get] To: /tmp/nix-build-arduino-1.6.12.drv-0/Arduino-1.6.12-src/build/Firmata-2.5.3.zip
+      [get] Error getting https://github.com/arduino-libraries/Firmata/archive/2.5.3.zip to /tmp/nix-build-arduino-1.6.12.drv-0/Arduino-1.6.12-src/build/Firmata-2.5.3.zip
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/19216
+untar-unzip-checksum:
+     [echo] Testing checksum of "Firmata-2.5.3.zip"
+ [checksum] Could not find file /tmp/nix-build-arduino-1.6.12.drv-0/Arduino-1.6.12-src/build/Firmata-2.5.3.zip to generate checksum for.
+
+BUILD FAILED
+/tmp/nix-build-arduino-1.6.12.drv-0/Arduino-1.6.12-src/build/build.xml:102: The following error occurred while executing this line:
+/tmp/nix-build-arduino-1.6.12.drv-0/Arduino-1.6.12-src/build/build.xml:627: The following error occurred while executing this line:
+/tmp/nix-build-arduino-1.6.12.drv-0/Arduino-1.6.12-src/build/build.xml:207: The following error occurred while executing this line:
+/tmp/nix-build-arduino-1.6.12.drv-0/Arduino-1.6.12-src/build/build.xml:224: The following error occurred while executing this line:
+/tmp/nix-build-arduino-1.6.12.drv-0/Arduino-1.6.12-src/build/build.xml:242: The following error occurred while executing this line:
+/tmp/nix-build-arduino-1.6.12.drv-0/Arduino-1.6.12-src/build/build.xml:830: Could not find file /tmp/nix-build-arduino-1.6.12.drv-0/Arduino-1.6.12-src/build/Firmata-2.5.3.zip to generate checksum for.
+
+Total time: 5 seconds
+builder for ‘/nix/store/0w4dfnvcsvjzr63npfysk172znykjx9d-arduino-1.6.12.drv’ failed with exit code 1
+error: build of ‘/nix/store/0w4dfnvcsvjzr63npfysk172znykjx9d-arduino-1.6.12.drv’ failed
+```
