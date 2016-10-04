@@ -1,32 +1,19 @@
-From: "kvz" <kvz@users.noreply.github.com>
+From: "cransom" <cransom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] smokeping: init at 2.6.11
-Date: Tue, 04 Oct 2016 14:43:43 +0000
-Message-ID: <17090.c251409096@nixpkgs.nixlore.dev>
+Date: Tue, 04 Oct 2016 15:38:15 +0000
+Message-ID: <17090.c251425686@nixpkgs.nixlore.dev>
 In-Reply-To: <17090@nixpkgs.nixlore.dev>
 References: <17090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17090#issuecomment-251409096
-X-GitHub-Login: kvz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17090#issuecomment-251425686
+X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @cransom thanks so much for this! Already profiting from it.
+@kvz no problem to mention me here. I'll update my profile to expose email, I didn't realize that was hidden and there's no real reason for that.
 
-I have two questions about this. I'd like to run smokeping with `--static=/var/lib/smokeping/cache` so that my existing Nginx can serve its cache directory, rather than having an added `thttpd` serving cgi. I ran into some problems trying to overwrite `systemd.services.smokeping.script` as I don't think I have access to the `configPath` from outside your derivative, correct? I suppose the job would then also need to be changed to a one-off per minute kinda thing. Not sure what the best route would be. Currently hacking around this via
+The cached images should already be available to nginx at `/var/lib/smokeping/cache` without changing anything else, but I haven't tested it that way. If you had a config snippet to share to duplicate, I'd be glad to look at it.
 
-```
-  services.cron = {
-    enable = true;
-    systemCronJobs = [
-      "* * * * * smokeping /var/lib/smokeping-one-off.sh 2>&1 |logger --tag smokeping"
-    ];
-  };
-```
-
-but i'm just as disgusted by this as you likely are (and you haven't even seen what unholiness is going on in that bash script).
-
-Second question, the `Curl` probe is working for me, but the `FPing` probe not so much. It's reporting: `### assuming you are using an fping copy reporting in milliseconds`. Any idea?
-
-I hope you don't mind me reaching you here, I could not find an email address from you via your GH profile.
+As for fping, I noticed that earlier when I rolled it out to another machine. I have a fix for that, I've just been busy the past month and haven't had the time to do some final testing and send a PR upstream. https://github.com/cransom/nixpkgs/commit/dd75991ac80ef806f05008422874eb362100b753 is that fix and you can see it's due to fping not being setuid.
