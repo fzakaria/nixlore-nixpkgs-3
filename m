@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pysaml depends on pythonFull?
-Date: Tue, 04 Oct 2016 20:32:18 +0000
-Message-ID: <19225.c251504320@nixpkgs.nixlore.dev>
-In-Reply-To: <19225@nixpkgs.nixlore.dev>
-References: <19225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corebird: 1.3.2 -> 1.3.3
+Date: Tue, 04 Oct 2016 20:32:29 +0000
+Message-ID: <19215.merged.1475613149@nixpkgs.nixlore.dev>
+In-Reply-To: <19215@nixpkgs.nixlore.dev>
+References: <19215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19225#issuecomment-251504320
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19215
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This goes back to an earlier question I raised about how much is this whole "minimal python" thing buying us in the grand scheme of things? Is it 100MB of closure difference or a handful? At first glance (as a relative newcomer to the python infrastructure but not to Nix), it feels like it's making things less accessible to newbies in hard-to-discover ways. Like Newbie does `nix-env -iA python` and ends up with a python that doesn't ship `dbm` or ncurses support, which makes them think that Nix is weird and stupid.
+Merged into master as ea111244f5511890584b987eebb999ce39e7f8e3.
