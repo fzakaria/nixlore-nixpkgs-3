@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "dudebout" <dudebout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd.time manpage broken
-Date: Mon, 03 Oct 2016 23:25:36 +0000
-Message-ID: <18986.c251255646@nixpkgs.nixlore.dev>
-In-Reply-To: <18986@nixpkgs.nixlore.dev>
-References: <18986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs: add an option to install the C source
+Date: Tue, 04 Oct 2016 00:12:55 +0000
+Message-ID: <18985.c251262881@nixpkgs.nixlore.dev>
+In-Reply-To: <18985@nixpkgs.nixlore.dev>
+References: <18985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18986#issuecomment-251255646
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18985#issuecomment-251262881
+X-GitHub-Login: dudebout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But what does man use, if there is no groff in the path?!
+Should we go ahead with this one, and we can revisit creating a "source" output later?
