@@ -1,21 +1,16 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Many of our NixOS services run as root and shouldn't
-Date: Sun, 02 Oct 2016 20:01:12 +0000
-Message-ID: <11908.c250992065@nixpkgs.nixlore.dev>
+Date: Tue, 04 Oct 2016 10:52:05 +0000
+Message-ID: <11908.c251356419@nixpkgs.nixlore.dev>
 In-Reply-To: <11908@nixpkgs.nixlore.dev>
 References: <11908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11908#issuecomment-250992065
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11908#issuecomment-251356419
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't see why this restriction "makes things worse"
-
-In my opinion It makes things more complicated by requiring another step before running the program with really no benefit.
-
-> I wouldn't want a rogue process to be able to bind on port 22!
-
-If sshd or some other server it's running already it won't be able to bind, and if there's none what's the problem with that? You shouldn't rely on the port number for security. You have to verify the fingerprint (for ssh) or a certificate (for a webserver).
+@spacekitteh with gnome 3.22 we can run x without root privileges (see #19081)
+But making it work with all display managers is probably hard
