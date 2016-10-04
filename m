@@ -1,15 +1,22 @@
-From: "samuelrivas" <samuelrivas@users.noreply.github.com>
+From: "nand0p" <nand0p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge remote-tracking branch 'origin/master' into crafty
-Date: Tue, 04 Oct 2016 18:02:48 +0000
-Message-ID: <19229.patch.55286552d38a@nixpkgs.nixlore.dev>
-In-Reply-To: <19229@nixpkgs.nixlore.dev>
-References: <19229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildbot: 0.9.0rc3 -> 0.9.0rc4
+Date: Tue, 04 Oct 2016 18:13:38 +0000
+Message-ID: <19230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19229/commits/55286552d38aec0505844e2df982d510305c9c45
-X-GitHub-Login: samuelrivas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19230
+X-GitHub-Login: nand0p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 55286552d38aec0505844e2df982d510305c9c45 is a merge and has no patch of its own.]
+buildbot: 0.9.0rc3 -> 0.9.0rc4
+- upgrade to rc4
+- un-hardcode path in logwatcher
+- fix shebang in wrapper
+- add gpl2 license
+- remove duplicate wrapper
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19230
+base-commit: 10217972014788ec4b756773c602b39e5e3b7e14
