@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghcHEAD: update to latest upstream (20160930).
-Date: Tue, 04 Oct 2016 18:51:45 +0000
-Message-ID: <19228.merged.1475607105@nixpkgs.nixlore.dev>
-In-Reply-To: <19228@nixpkgs.nixlore.dev>
-References: <19228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Optionalize more kernel features
+Date: Tue, 04 Oct 2016 18:54:03 +0000
+Message-ID: <19194.c251479250@nixpkgs.nixlore.dev>
+In-Reply-To: <19194@nixpkgs.nixlore.dev>
+References: <19194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19228
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19194#issuecomment-251479250
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98a750b4a8efd62a823e7dcd8209be879f4ae926.
+If we're going to add `?` to (nearly) every kernel option, we may as well either a) disable the check that options are used, and remove all the `?`; or b) add an option to disable that check for people who want to override the default config.
