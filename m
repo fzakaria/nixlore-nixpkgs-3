@@ -1,15 +1,25 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pysaml depends on pythonFull?
-Date: Tue, 04 Oct 2016 15:43:59 +0000
-Message-ID: <19225.c251427382@nixpkgs.nixlore.dev>
-In-Reply-To: <19225@nixpkgs.nixlore.dev>
-References: <19225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lsof-4.89: fixed for Darwin.
+Date: Tue, 04 Oct 2016 15:45:59 +0000
+Message-ID: <19222.rc81787934@nixpkgs.nixlore.dev>
+In-Reply-To: <19222.rc81767396@nixpkgs.nixlore.dev>
+References: <19222@nixpkgs.nixlore.dev> <19222.rc81767396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19225#issuecomment-251427382
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19222#discussion_r81787934
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like we don't build `dbm` extension when whitelisting for minimal python.
+> diff --git a/pkgs/development/tools/misc/lsof/dfile.patch b/pkgs/development/tools/misc/lsof/dfile.patch
+> @@ -0,0 +1,18 @@
+> +--- lsof_4.89_src/dialects/darwin/libproc/dfile.c	2014-10-30 12:39:46.000000000 +0100
+> ++++ lsof_4.89_src/dialects/darwin/libproc/dfile_new.c	2016-10-04 13:44:58.000000000 +0200
+> +@@ -286,13 +286,13 @@
+> + 
+> + #if	defined(PROC_FP_GUARDED)
+> + 	if (extra > 1)
+> +-	    putchar(`,');
+
+It didn't.
