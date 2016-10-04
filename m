@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: 4.7 -> 5.4
-Date: Tue, 04 Oct 2016 18:54:31 +0000
-Message-ID: <19233.c251479387@nixpkgs.nixlore.dev>
-In-Reply-To: <19233@nixpkgs.nixlore.dev>
-References: <19233@nixpkgs.nixlore.dev>
+Subject: Re: clang is slow on NixOS
+Date: Tue, 04 Oct 2016 19:08:24 +0000
+Message-ID: <19195.c251483102@nixpkgs.nixlore.dev>
+In-Reply-To: <19195@nixpkgs.nixlore.dev>
+References: <19195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19233#issuecomment-251479387
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19195#issuecomment-251483102
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@HappyEnte, thanks for your PR! By analyzing the history of the files in this pull request, we identified @magnetophon, @cillianderoiste and @bjornfor to be potential reviewers.
+I expect the reason is our building of llvm as many separate shared libs, which is said to be a deprecated combination. We fixed that since 3.8 by building as a single shared lib; IIRC this won't be easy to backport to older versions.
