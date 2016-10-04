@@ -1,51 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lsof-4.89: fixed for Darwin.
-Date: Tue, 04 Oct 2016 14:55:44 +0000
-Message-ID: <19222.c251412749@nixpkgs.nixlore.dev>
-In-Reply-To: <19222@nixpkgs.nixlore.dev>
-References: <19222@nixpkgs.nixlore.dev>
+Subject: Re: `who` and `w` doesn't show the X session and X consoles when using slim or SDDM for DM
+Date: Tue, 04 Oct 2016 14:57:41 +0000
+Message-ID: <19220.c251413385@nixpkgs.nixlore.dev>
+In-Reply-To: <19220@nixpkgs.nixlore.dev>
+References: <19220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19222#issuecomment-251412749
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19220#issuecomment-251413385
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-some stylistic nitpicks:
-``` patch
-diff --git a/pkgs/development/tools/misc/lsof/default.nix b/pkgs/development/tools/misc/lsof/default.nix
-index 0095f85..238823b 100644
---- a/pkgs/development/tools/misc/lsof/default.nix
-+++ b/pkgs/development/tools/misc/lsof/default.nix
-@@ -1,11 +1,10 @@
--{ stdenv, fetchurl }:
--let pkgs = import <nixpkgs> {};
--in
-+{ stdenv, fetchurl, ncurses }:
-+
- stdenv.mkDerivation rec {
-   name = "lsof-${version}";
-   version = "4.89";
+Seems to works with gdm 3.22 on master:
 
--  buildInputs = [ pkgs.ncurses ];
-+  buildInputs = [ ncurses ];
-
-   src = fetchurl {
-     urls =
-@@ -25,10 +24,12 @@ stdenv.mkDerivation rec {
-   };
-
-   unpackPhase = "tar xvjf $src; cd lsof_*; tar xvf lsof_*.tar; sourceRoot=$( echo lsof_*/); ";
--  
-+
-   patches = [ ./dfile.patch ];
-
--  preBuild = "sed -i Makefile -e 's/^CFGF=/&   -DHASIPv6=1/;' -e s/-lcurses/-lncurses/ ;";
-+  preBuild = ''
-+    sed -i Makefile -e 's/^CFGF=/& -DHASIPv6=1/;' -e 's/-lcurses/-lncurses/'
-+  '';
-
-   configurePhase = ''
-     # Stop build scripts from searching global include paths
+```
+who -H -p -u
+NAME     LINE         TIME             IDLE          PID COMMENT
+groxxda  tty2         2016-10-03 16:46  old         1249 (:0)
 ```
