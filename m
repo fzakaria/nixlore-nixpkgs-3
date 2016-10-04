@@ -1,15 +1,37 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "HappyEnt" <HappyEnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Optionalize more kernel features
-Date: Tue, 04 Oct 2016 18:54:03 +0000
-Message-ID: <19194.c251479250@nixpkgs.nixlore.dev>
-In-Reply-To: <19194@nixpkgs.nixlore.dev>
-References: <19194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ardour: 4.7 -> 5.4
+Date: Tue, 04 Oct 2016 18:54:21 +0000
+Message-ID: <19233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19194#issuecomment-251479250
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19233
+X-GitHub-Login: HappyEnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we're going to add `?` to (nearly) every kernel option, we may as well either a) disable the check that options are used, and remove all the `?`; or b) add an option to disable that check for people who want to override the default config.
+###### Motivation for this change
+
+There was a new major release and a few minor ones.
+`fetchFromGitHub` had to be exchanged with `fetchgit`, because GitHub fails to generate
+new releases for Ardour since a few releases. It seems like that will stay like that for quite some
+time. Since there are no alternative tarball mirrors, I believe its best to fetch the sources with `fetchgit`,
+until there is some supported tarball mirror available again.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19233
+base-commit: 98a750b4a8efd62a823e7dcd8209be879f4ae926
