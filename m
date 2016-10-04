@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sddm: fix missing X server logs
-Date: Tue, 04 Oct 2016 21:23:45 +0000
-Message-ID: <19235.c251518022@nixpkgs.nixlore.dev>
-In-Reply-To: <19235@nixpkgs.nixlore.dev>
-References: <19235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] lxqt: init at 0.11
+Date: Tue, 04 Oct 2016 21:37:34 +0000
+Message-ID: <19212.c251521327@nixpkgs.nixlore.dev>
+In-Reply-To: <19212@nixpkgs.nixlore.dev>
+References: <19212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19235#issuecomment-251518022
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19212#issuecomment-251521327
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aske, thanks for your PR! By analyzing the history of the files in this pull request, we identified @abbradar, @bennofs and @ttuegel to be potential reviewers.
+I have tested on a VM using a minimal configuration and it works for me. As I am not yet using it extensively some issues may appear. Once merged it will be easier to do more extensive tests.
+
+The LXQt optional packages (besides `qterminal`) will be added after merging.
