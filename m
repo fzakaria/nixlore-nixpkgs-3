@@ -1,21 +1,20 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard: add module
-Date: Mon, 03 Oct 2016 13:02:39 +0000
-Message-ID: <17933.c251099953@nixpkgs.nixlore.dev>
-In-Reply-To: <17933@nixpkgs.nixlore.dev>
-References: <17933@nixpkgs.nixlore.dev>
+Subject: Re: Add Apache Guacamole
+Date: Tue, 04 Oct 2016 05:54:05 +0000
+Message-ID: <17879.c251302445@nixpkgs.nixlore.dev>
+In-Reply-To: <17879@nixpkgs.nixlore.dev>
+References: <17879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17933#issuecomment-251099953
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17879#issuecomment-251302445
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the review, I squashed the commits and removed the WIP flag so the PR is now ready to merge.
+@tomberek
+Yeah, I just grab the WAR as well, arguably it is more the Nix way to build it from source but I was just looking to get something working rather than something clean :).
 
-> It should be written with 077. If it's readable by the world, this is bad, since it contains private key material.
+My expression for the server is pretty similar, but instead of wrapping `guacd` I used `dontPatchELF = 1;` to avoid removing the RPATHs for the dynamically linked libraries. Also I didn't bother to support as many protocols (e.g. RDP) as I didn't need them for that environment.
 
-Unfortunately, actually any file in the Nix store is world readable, handling private files in the nix store is an open and complex [problem](https://github.com/NixOS/nix/issues/8).
-
-This is well known problem and other modules also suffer this limitation, but I am afraid there is nothing that can be done in this PR scope to fix that.
+[Here](http://sprunge.us/UMDf?nixos)'s my service expression, but I doubt it will be very helpful. It's kind of a mess, fairly specific to my own setup (which e.g. has a reverse-proxy in front of guacamole, not covered therein), and I haven't altered the tomcat service expression to be any better.
