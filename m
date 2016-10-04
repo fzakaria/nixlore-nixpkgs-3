@@ -1,31 +1,40 @@
-From: "jonafato" <jonafato@users.noreply.github.com>
+From: "Jon Banafato" <jon@jonafato.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] corebird: 1.3.2 -> 1.3.3
-Date: Tue, 04 Oct 2016 01:08:22 +0000
-Message-ID: <19215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] corebird: 1.3.2 -> 1.3.3
+Date: Tue, 04 Oct 2016 01:08:23 +0000
+Message-ID: <19215.patch.e45a242ee206@nixpkgs.nixlore.dev>
+In-Reply-To: <19215@nixpkgs.nixlore.dev>
+References: <19215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19215/commits/e45a242ee20665f95314097dafadb7e78f4bc004
 X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Update corebird to the latest release.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/19215
-base-commit: 38dbb8008d9103c139bc0fb3f9580acb10fd2fcf
+ pkgs/applications/networking/corebird/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/corebird/default.nix b/pkgs/applications/networking/corebird/default.nix
+index add45f162bec..3ceb9c4d8164 100644
+--- a/pkgs/applications/networking/corebird/default.nix
++++ b/pkgs/applications/networking/corebird/default.nix
+@@ -2,14 +2,14 @@
+ , automake, autoconf, libtool, pkgconfig, gnome3, gst_all_1, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.3.2";
++  version = "1.3.3";
+   name = "corebird-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "baedert";
+     repo = "corebird";
+     rev = version;
+-    sha256 = "1ps4l37dyj2pmzcly9jb95y7cqa8zm8hyfja5prsqj7pbka1fibn";
++    sha256 = "09k0jrhjqrmpvyz5pf1g7wkidflkhpvw5869a95vnhfxjd45kzs3";
+   };
+ 
+   preConfigure = ''
