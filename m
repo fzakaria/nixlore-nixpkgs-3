@@ -1,25 +1,24 @@
-From: "jhhuh" <jhhuh@users.noreply.github.com>
+From: "aske" <aske@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lsof-4.89: fixed for Darwin.
-Date: Tue, 04 Oct 2016 21:38:19 +0000
-Message-ID: <19222.rc81859783@nixpkgs.nixlore.dev>
-In-Reply-To: <19222.rc81767396@nixpkgs.nixlore.dev>
-References: <19222@nixpkgs.nixlore.dev> <19222.rc81767396@nixpkgs.nixlore.dev>
+Subject: Verify that X server logs are written to the journal
+Date: Tue, 04 Oct 2016 21:48:16 +0000
+Message-ID: <19236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19222#discussion_r81859783
-X-GitHub-Login: jhhuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19236
+X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/lsof/dfile.patch b/pkgs/development/tools/misc/lsof/dfile.patch
-> @@ -0,0 +1,18 @@
-> +--- lsof_4.89_src/dialects/darwin/libproc/dfile.c	2014-10-30 12:39:46.000000000 +0100
-> ++++ lsof_4.89_src/dialects/darwin/libproc/dfile_new.c	2016-10-04 13:44:58.000000000 +0200
-> +@@ -286,13 +286,13 @@
-> + 
-> + #if	defined(PROC_FP_GUARDED)
-> + 	if (extra > 1)
-> +-	    putchar(`,');
+Xorg logging behavior was changed in  d84741a4bfb6ed2531ec7154479c147d2c9a737c, though, for example there was no support in `sddm` for this working correctly and logs were silently discarded.
+So, it would be better to check whether all  display managers are working as expected with those changes.
 
-I was curious about that, too.
+If someone wants to help -- please check if `journalctl -u display-manager.service` contains X logs and write a comment with your display manager here.
+- [x] `kdm` fixed in d84741a4bfb6ed2531ec7154479c147d2c9a737c
+- [x] `sddm` fixed in #19235
+- [ ] `gdm`
+- [x] `slim`
+- [ ] `lightdm`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19236
