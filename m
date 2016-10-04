@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Nim
-Date: Tue, 04 Oct 2016 20:16:25 +0000
-Message-ID: <19208.rc81843610@nixpkgs.nixlore.dev>
+Date: Tue, 04 Oct 2016 20:19:58 +0000
+Message-ID: <19208.rc81844334@nixpkgs.nixlore.dev>
 In-Reply-To: <19208.rc81639621@nixpkgs.nixlore.dev>
 References: <19208@nixpkgs.nixlore.dev> <19208.rc81639621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19208#discussion_r81843610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19208#discussion_r81844334
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    buildInputs = [ nim ];
 
-Unfortunately I can also not test/build mac os x: 
-There is `install_name_tool` to modify the rpath, there are some examples in nixpkgs, how it supposed to be used.
-Maybe I get something working.
+Why is rpath actually needed?
