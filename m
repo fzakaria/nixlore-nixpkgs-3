@@ -1,27 +1,34 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Vim plugins n grammar
-Date: Wed, 05 Oct 2016 09:22:46 +0000
-Message-ID: <19244.rc81932553@nixpkgs.nixlore.dev>
-In-Reply-To: <19244.rc81919486@nixpkgs.nixlore.dev>
-References: <19244@nixpkgs.nixlore.dev> <19244.rc81919486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rtkit: add patch from debian to remove ControlGroup stanza
+Date: Wed, 05 Oct 2016 09:24:01 +0000
+Message-ID: <19250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19244#discussion_r81932553
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19250
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/languagetool/default.nix b/pkgs/tools/text/languagetool/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    done
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://languagetool.org";
-> +    license = licenses.lgpg21Plus;
-> +    maintainers = with maintainers; [ edwtjo ];
-> +    descrption = "A proofreading program for English, French German, Polish, ad more.";
+###### Motivation for this change
 
-Also dot at the end
+The support was removed in systemd 205, and since then our journal is cluttered.  
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+fixes log clutter:
+systemd[1]: [/nix/store/....-rtkit-0.11/etc/systemd/system/rtkit-daemon.service:32] Unknown lvalue 'ControlGroup' in section 'Service'
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19250
+base-commit: 2f0d0cd05a91955a5aa554102f2a176b4d6ccf3c
