@@ -1,27 +1,16 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: After upgrading to 16.09, cannot log in with GNOME 3.
-Date: Wed, 05 Oct 2016 18:11:37 +0000
-Message-ID: <19269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinyfugue: init at 50b8
+Date: Wed, 05 Oct 2016 18:15:59 +0000
+Message-ID: <19224.c251755127@nixpkgs.nixlore.dev>
+In-Reply-To: <19224@nixpkgs.nixlore.dev>
+References: <19224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19269
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19224#issuecomment-251755127
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-After upgrading NixOS to 16.09, trying to log in with GNOME 3 does not work: the screen is changing a few times and i am put back to the login prompt (`lightdm`).
-
-I can still log in from console or with Xmonad.
-### Steps to reproduce
-
-Try to log in with GNOME 3 desktop.
-## Technical details
-- NixOS: `16.09.680.4e14fd5 (Flounder)`.
-- Nix version: `1.11.4`.
-- Nixpkgs version: `16.09.680.4e14fd5`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/19269
+I am currently downloading this box here: https://github.com/AndrewDryga/vagrant-box-osx
+maybe I can test more stuff on os x then.
