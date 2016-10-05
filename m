@@ -1,34 +1,20 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openjpeg: 2.1.1 -> 2.1.2 for CVE-2016-7163
-Date: Wed, 05 Oct 2016 22:35:21 +0000
-Message-ID: <19275.patch.db2e9b274c39@nixpkgs.nixlore.dev>
-In-Reply-To: <19275@nixpkgs.nixlore.dev>
-References: <19275@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 3
+Date: Wed, 05 Oct 2016 22:35:22 +0000
+Message-ID: <19253.c251819385@nixpkgs.nixlore.dev>
+In-Reply-To: <19253@nixpkgs.nixlore.dev>
+References: <19253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19275/commits/db2e9b274c392b904ed51c2f7d8ac6420c70995b
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19253#issuecomment-251819385
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openjpeg/2.1.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+bash in stable will be fixed by: https://github.com/NixOS/nixpkgs/pull/19274
+for master I would propose an update to 4.4: 
 
-diff --git a/pkgs/development/libraries/openjpeg/2.1.nix b/pkgs/development/libraries/openjpeg/2.1.nix
-index d59ceb9f7a9d..00cd4103c8f7 100644
---- a/pkgs/development/libraries/openjpeg/2.1.nix
-+++ b/pkgs/development/libraries/openjpeg/2.1.nix
-@@ -1,8 +1,8 @@
- { callPackage, ... } @ args:
- 
- callPackage ./generic.nix (args // rec {
--  version = "2.1.1";
-+  version = "2.1.2";
-   branch = "2.1";
--  revision = "v2.1.1";
--  sha256 = "1hrn10byrlw7hb7hwv2zvff89rxy3bsbn0im5ki4kdk63jw5p601";
-+  revision = "v2.1.2";
-+  sha256 = "0kdcl9sqjz0vagli4ad6bxq1r8ma086m0prpkm5x3dxp37hpjp8h";
- })
+**Update** 4.4 was already merged into staging in the past: https://github.com/NixOS/nixpkgs/pull/18676
+It was later reverted for the non-interactive version -> there we need to upgrade bash as well 40a6918af379a8fa06661b5c229bff6101fb0784
+@vcunat
