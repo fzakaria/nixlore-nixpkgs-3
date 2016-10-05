@@ -1,15 +1,20 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv3: darwin compatibility
-Date: Wed, 05 Oct 2016 15:41:20 +0000
-Message-ID: <19261.c251712855@nixpkgs.nixlore.dev>
-In-Reply-To: <19261@nixpkgs.nixlore.dev>
-References: <19261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtkit: add patch from debian to remove ControlGroup stanza
+Date: Wed, 05 Oct 2016 15:54:10 +0000
+Message-ID: <19250.c251716593@nixpkgs.nixlore.dev>
+In-Reply-To: <19250@nixpkgs.nixlore.dev>
+References: <19250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19261#issuecomment-251712855
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19250#issuecomment-251716593
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just found an issue with install names that I may as well sort out in this PR.
+The other two patches are already included: 
+http://git.0pointer.net/rtkit.git/commit/?id=88d4082ef6caf6b071d749dca1c50e7edde914cc
+and
+http://git.0pointer.net/rtkit.git/commit/?id=d550837387e4185ebcde1023702580e35eb441e7
+
+I think only the first one is relevant for nixos.
