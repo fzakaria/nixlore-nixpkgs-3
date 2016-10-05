@@ -1,44 +1,30 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] kexectools: 2.0.12 -> 2.0.13, disable pic hardening
-Date: Wed, 05 Oct 2016 15:05:36 +0000
-Message-ID: <19263.patch.c0aba0bf3ad7@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] nixos/audit: don't try disabling audit if disabled in kernel
+Date: Wed, 05 Oct 2016 15:05:37 +0000
+Message-ID: <19263.patch.511c113dac48@nixpkgs.nixlore.dev>
 In-Reply-To: <19263@nixpkgs.nixlore.dev>
 References: <19263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/c0aba0bf3ad7f71b9996bb8994e7dc4cd0b056e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/511c113dac4857ec097aa7f2b6ba4729102050cf
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kexec was broken before due to pic hardening.
 ---
- pkgs/os-specific/linux/kexectools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/security/audit.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/kexectools/default.nix b/pkgs/os-specific/linux/kexectools/default.nix
-index cb30de44a81a..ca6d317ddf6f 100644
---- a/pkgs/os-specific/linux/kexectools/default.nix
-+++ b/pkgs/os-specific/linux/kexectools/default.nix
-@@ -2,17 +2,17 @@
+diff --git a/nixos/modules/security/audit.nix b/nixos/modules/security/audit.nix
+index ebfe594d0c71..95f8696c6422 100644
+--- a/nixos/modules/security/audit.nix
++++ b/nixos/modules/security/audit.nix
+@@ -14,6 +14,7 @@ let
  
- stdenv.mkDerivation rec {
-   name = "kexec-tools-${version}";
--  version = "2.0.12";
-+  version = "2.0.13";
- 
-   src = fetchurl {
-     urls = [
-       "mirror://kernel/linux/utils/kernel/kexec/${name}.tar.xz"
-       "http://horms.net/projects/kexec/kexec-tools/${name}.tar.xz"
-     ];
--    sha256 = "03cj7w2l5fqn72xfhl4q6z0zbziwkp9bfn0gs7gaf9i44jv6gkhl";
-+    sha256 = "1k75p9h29xx57l1c69ravm4pg9pmriqxmwja12hgrnvi251ayjw7";
-   };
- 
--  hardeningDisable = [ "format" ];
-+  hardeningDisable = [ "format" "pic" ];
- 
-   buildInputs = [ zlib ];
- 
+   disableScript = pkgs.writeScript "audit-disable" ''
+     #!${pkgs.stdenv.shell} -eu
++    grep audit=0 /proc/cmdline && exit 0
+     # Explicitly disable everything, as otherwise journald might start it.
+     auditctl -D
+     auditctl -e 0 -a task,never
