@@ -1,26 +1,49 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtkit: apply security relevant patch
-Date: Wed, 05 Oct 2016 16:39:39 +0000
-Message-ID: <19265.rc82016223@nixpkgs.nixlore.dev>
-In-Reply-To: <19265.patch.c684eb756a01@nixpkgs.nixlore.dev>
-References: <19265@nixpkgs.nixlore.dev> <19265.patch.c684eb756a01@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.10.0 -> 2.10.1
+Date: Wed, 05 Oct 2016 16:44:50 +0000
+Message-ID: <19248.c251730548@nixpkgs.nixlore.dev>
+In-Reply-To: <19248@nixpkgs.nixlore.dev>
+References: <19248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19265#discussion_r82016223
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19248#issuecomment-251730548
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/rtkit/default.nix b/pkgs/os-specific/linux/rtkit/default.nix
-> @@ -13,10 +13,17 @@ stdenv.mkDerivation rec {
->    ];
->  
->    patches = [
-> +    # Drop removed ControlGroup stanza
->      (fetchpatch {
-> -      url = "https://anonscm.debian.org/cgit/pkg-multimedia/rtkit.git/plain/debian/patches/0002-Drop-Removed-ControlGroup-stanza.patch?id=21f2c6be6985c777cbf113c67043353406744050";
-> +      url = "http://git.0pointer.net/rtkit.git/patch/?id=6c28e20c0be2f616a025059fda0ffac84e7f4f17";
->        sha256 = "0lsxk5nv08i1wjb4xh20i5fcwg3x0qq0k4f8bc0r9cczph2sv7ck";
+fontconfig needs git to create a new mac os x release bundle.
+I could disable it by using:
 
-hash changed to `0lsxk5nv08i1wjb4xh20i5fcwg3x0qq0k4f8bc0r9cczph2sv7ck`
+``` patch
+diff --git a/pkgs/tools/misc/fontforge/default.nix b/pkgs/tools/misc/fontforge/default.nix
+index ba1154a..7517dc2 100644
+--- a/pkgs/tools/misc/fontforge/default.nix
++++ b/pkgs/tools/misc/fontforge/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, fetchpatch, lib
+-, autoconf, automake, gnum4, libtool, git, perl, gnulib, uthash, pkgconfig, gettext
++, autoconf, automake, gnum4, libtool, perl, gnulib, uthash, pkgconfig, gettext
+ , python, freetype, zlib, glib, libungif, libpng, libjpeg, libtiff, libxml2, pango
+ , withGTK ? false, gtk2
+ , withPython ? true
+@@ -17,6 +17,9 @@ stdenv.mkDerivation rec {
+     sha256 = "15nacq84n9gvlzp3slpmfrrbh57kfb6lbdlc46i7aqgci4qv6fg0";
+   };
+
++  # git isn't really used, but configuration fails without it
++  GIT=/usr/bin/env;
++
+   patches = [(fetchpatch {
+     name = "use-system-uthash.patch";
+     url = "http://pkgs.fedoraproject.org/cgit/fontforge.git/plain/"
+@@ -27,7 +30,7 @@ stdenv.mkDerivation rec {
+
+   # FIXME: git isn't really used, but configuration fails without it
+   buildInputs = [
+-    git autoconf automake gnum4 libtool perl pkgconfig gettext uthash
++    autoconf automake gnum4 libtool perl pkgconfig gettext uthash
+     python freetype zlib glib libungif libpng libjpeg libtiff libxml2
+   ]
+     ++ lib.optionals withGTK [ gtk2 pango ]
+```
