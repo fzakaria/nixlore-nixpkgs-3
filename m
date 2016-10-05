@@ -1,19 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asymptote: fix build on Darwin
-Date: Wed, 05 Oct 2016 12:44:51 +0000
-Message-ID: <19200.r2903696@nixpkgs.nixlore.dev>
-In-Reply-To: <19200@nixpkgs.nixlore.dev>
-References: <19200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jasper: 1.900.1 -> 1.900.2
+Date: Wed, 05 Oct 2016 12:48:46 +0000
+Message-ID: <19252.rc81964034@nixpkgs.nixlore.dev>
+In-Reply-To: <19252.patch.0dd13814519d@nixpkgs.nixlore.dev>
+References: <19252@nixpkgs.nixlore.dev> <19252.patch.0dd13814519d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19200#pullrequestreview-2903696
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19252#discussion_r81964034
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/jasper/default.nix b/pkgs/development/libraries/jasper/default.nix
+> @@ -1,37 +1,17 @@
+>  { stdenv, fetchurl, fetchpatch, unzip, libjpeg, autoreconfHook }:
 
-LGTM -- I tested it built OK on Linux, but not on Darwin. May be able to do so today.
-
-Reviewed-by: grahamc <grahamc@users.noreply.github.com>
+Nit: `unzip` is now unused, as far as I can tell.
