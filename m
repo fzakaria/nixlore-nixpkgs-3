@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivial-builders.nix: add writeShellScriptBin builder
-Date: Wed, 05 Oct 2016 08:46:24 +0000
-Message-ID: <19050.c251617308@nixpkgs.nixlore.dev>
-In-Reply-To: <19050@nixpkgs.nixlore.dev>
-References: <19050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: use service files from upstream when possible
+Date: Wed, 05 Oct 2016 09:34:53 +0000
+Message-ID: <18973.rc81934687@nixpkgs.nixlore.dev>
+In-Reply-To: <18973.rc81512282@nixpkgs.nixlore.dev>
+References: <18973@nixpkgs.nixlore.dev> <18973.rc81512282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19050#issuecomment-251617308
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18973#discussion_r81934687
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at nixpkgs there are more instances where `writeShellScript` could be used instead of the specialized form, which installs scripts to bin.
+> diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+> @@ -25,15 +25,28 @@ stdenv.mkDerivation rec {
+> [...]
+> -    mkdir -p $out/bin
+> +    mkdir -p $out/bin $out/etc/systemd/{system,user}
+> +
+>      cp bin/* $out/bin
+> +
+> +    substitute etc/linux-systemd/system/syncthing-resume.service \
+> +               $out/etc/systemd/system/syncthing-resume.service \
+> +               --replace /usr/bin/pkill ${procps}/bin/pkill
+
+Absolutely - those files are only relevant on Linux anyway. I'll sort it out later. Thanks for the feedback @Mic92
