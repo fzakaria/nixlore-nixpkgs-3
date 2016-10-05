@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tornado: 4.4.1 -> 4.4.2
-Date: Wed, 05 Oct 2016 15:03:01 +0000
-Message-ID: <19260.merged.1475679781@nixpkgs.nixlore.dev>
-In-Reply-To: <19260@nixpkgs.nixlore.dev>
-References: <19260@nixpkgs.nixlore.dev>
+Subject: Re: Tomahawk Segmentation Fault on start
+Date: Wed, 05 Oct 2016 15:03:43 +0000
+Message-ID: <19238.c251701648@nixpkgs.nixlore.dev>
+In-Reply-To: <19238@nixpkgs.nixlore.dev>
+References: <19238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19260
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19238#issuecomment-251701648
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 197b9ec1237579f1b9de88ea1560de4f48306b80.
+is your profile corrupt? can you temporary rename:
+
+```
+mv /home/meyer/.local/share/Tomahawk/ /home/meyer/.local/share/Tomahawk-backup
+```
