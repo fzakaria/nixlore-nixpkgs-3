@@ -1,23 +1,33 @@
-From: "aske" <aske@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sddm: fix missing X server logs
-Date: Wed, 05 Oct 2016 16:48:49 +0000
-Message-ID: <19235.rc82018051@nixpkgs.nixlore.dev>
-In-Reply-To: <19235.rc81910973@nixpkgs.nixlore.dev>
-References: <19235@nixpkgs.nixlore.dev> <19235.rc81910973@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/22] Python package updates
+Date: Wed, 05 Oct 2016 16:50:24 +0000
+Message-ID: <19266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19235#discussion_r82018051
-X-GitHub-Login: aske
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19266
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
-> @@ -14,7 +14,7 @@ let
->    xserverWrapper = pkgs.writeScript "xserver-wrapper" ''
->      #!/bin/sh
->      ${concatMapStrings (n: "export ${n}=\"${getAttr n xEnv}\"\n") (attrNames xEnv)}
-> -    exec ${dmcfg.xserverBin} ${dmcfg.xserverArgs} "$@"
-> +    exec systemd-cat ${dmcfg.xserverBin} ${dmcfg.xserverArgs} "$@"
+###### Motivation for this change
 
-@groxxda I believe it was fixed in #19108, systemd-journald should just restart now on rebuild  (and restarts don't break the pipe, as was concluded in #16096).
+Package updates. Tested builds at https://headcounter.org/hydra/jobset/iElectric/python-wip
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19266
+base-commit: 92d2416280f1d8289b67b240bee5ab187577067f
