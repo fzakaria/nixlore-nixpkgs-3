@@ -1,63 +1,99 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] dropbox: 8.4.19 -> 8.4.21 (#18079)
-Date: Wed, 05 Oct 2016 15:04:44 +0000
-Message-ID: <19263.patch.84543c40e54e@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] nixos doc: add modules meta-attributes (#18078)
+Date: Wed, 05 Oct 2016 15:04:45 +0000
+Message-ID: <19263.patch.e9f4873188d5@nixpkgs.nixlore.dev>
 In-Reply-To: <19263@nixpkgs.nixlore.dev>
 References: <19263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/84543c40e54efe25bf8bf2477cefb690fa25b242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/e9f4873188d57d8bdc3706c285e68aa59c8defb6
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally, we set proper permissions on the files in the output.
 ---
- pkgs/applications/networking/dropbox/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ .../manual/development/meta-attributes.xml    | 62 +++++++++++++++++++
+ .../manual/development/writing-modules.xml    |  1 +
+ 2 files changed, 63 insertions(+)
+ create mode 100644 nixos/doc/manual/development/meta-attributes.xml
 
-diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
-index eadd85d46487..b98e7eea14b5 100644
---- a/pkgs/applications/networking/dropbox/default.nix
-+++ b/pkgs/applications/networking/dropbox/default.nix
-@@ -23,17 +23,17 @@
- let
-   # NOTE: When updating, please also update in current stable,
-   # as older versions stop working
--  version = "8.4.19";
-+  version = "8.4.21";
-   sha256 =
-     {
--      "x86_64-linux" = "0pm43cklsm41mg463mz0ypvbladm2mz65s7ar9z4k4hgjrhyh67j";
--      "i686-linux" = "0myz8s2xdl034zb4548fgzz2f5gfvzfr1nwp50fh3f3hmf6frgp3";
-+      "x86_64-linux" = "1nihmr99mzyjhhdlg39j6g0m6hqgdz80lgrjdw1nnh38vq4fgbnq";
-+      "i686-linux"   = "09jfdc8isjcpvgnvfykawlvdq65ng0dg6b54m4vdswk58ggndvlq";
-     }."${stdenv.system}" or (throw "system ${stdenv.system} not supported");
- 
-   arch =
-     {
-       "x86_64-linux" = "x86_64";
--      "i686-linux" = "x86";
-+      "i686-linux"   = "x86";
-     }."${stdenv.system}" or (throw "system ${stdenv.system} not supported");
- 
-   # relative location where the dropbox libraries are stored
-@@ -74,7 +74,7 @@ in stdenv.mkDerivation {
- 
-   installPhase = ''
-     mkdir -p "$out/${appdir}"
--    cp -r "dropbox-lnx.${arch}-${version}"/* "$out/${appdir}/"
-+    cp -r --no-preserve=mode "dropbox-lnx.${arch}-${version}"/* "$out/${appdir}/"
- 
-     rm "$out/${appdir}/libdrm.so.2"
-     rm "$out/${appdir}/libffi.so.6"
-@@ -104,6 +104,8 @@ in stdenv.mkDerivation {
-     RPATH="${ldpath}:$out/${appdir}"
-     makeWrapper "$out/${appdir}/dropbox" "$out/bin/dropbox" \
-       --prefix LD_LIBRARY_PATH : "$RPATH"
+diff --git a/nixos/doc/manual/development/meta-attributes.xml b/nixos/doc/manual/development/meta-attributes.xml
+new file mode 100644
+index 000000000000..cebd16c2a9d0
+--- /dev/null
++++ b/nixos/doc/manual/development/meta-attributes.xml
+@@ -0,0 +1,62 @@
++<section xmlns="http://docbook.org/ns/docbook"
++        xmlns:xlink="http://www.w3.org/1999/xlink"
++        xmlns:xi="http://www.w3.org/2001/XInclude"
++        version="5.0"
++        xml:id="sec-meta-attributes">
 +
-+    chmod 755 $out/${appdir}/dropbox
-   '';
++<title>Meta-attributes</title>
++
++<para>Like Nix packages, NixOS modules can declare meta-attributes to provide 
++  extra information.  Module meta-attributes are defined in the 
++  <filename 
++    xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/misc/meta.nix">meta.nix</filename> 
++  special module.</para>
++
++<para><literal>meta</literal> is a top level attribute like 
++  <literal>options</literal> and <literal>config</literal>. Available 
++  meta-attributes are <literal>maintainers</literal> and 
++  <literal>doc</literal>.</para>
++
++<para>Each of the meta-attributes must be defined at most once per module 
++  file.</para>
++
++<programlisting>
++{ config, lib, pkgs, ... }:
++{
++  options = {
++    ...
++  };
++  
++  config = {
++    ...
++  };
++  
++  meta = {
++    maintainers = with lib.maintainers; [ ericsagnes ]; <co 
++      xml:id='modules-meta-1' />
++    doc = ./default.xml; <co xml:id='modules-meta-2' />
++  };
++}
++</programlisting>
++
++<calloutlist>
++ <callout arearefs='modules-meta-1'>
++  <para>
++    <varname>maintainers</varname> contains a list of the module maintainers.
++  </para>
++ </callout>
++
++ <callout arearefs='modules-meta-2'>
++  <para>
++    <varname>doc</varname> point to a valid docbook file containing the module 
++    documentation, its contents are automatically added to the <xref 
++      linkend="ch-configuration"/>.
++    Changes to a module documentation must be checked to be non-breaking by 
++    building the NixOS manual.
++  </para>
++  <programlisting>$ nix-build nixos/release.nix -A manual</programlisting>
++ </callout>
++
++</calloutlist>
++
++</section>
+diff --git a/nixos/doc/manual/development/writing-modules.xml b/nixos/doc/manual/development/writing-modules.xml
+index 971e586f20bd..a68b122ce022 100644
+--- a/nixos/doc/manual/development/writing-modules.xml
++++ b/nixos/doc/manual/development/writing-modules.xml
+@@ -177,5 +177,6 @@ in {
  
-   fixupPhase = ''
+ <xi:include href="option-declarations.xml" />
+ <xi:include href="option-def.xml" />
++<xi:include href="meta-attributes.xml" />
+ 
+ </chapter>
