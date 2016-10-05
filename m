@@ -1,15 +1,31 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] accountsservice: 0.6.42 -> 0.6.43
-Date: Wed, 05 Oct 2016 14:34:59 +0000
-Message-ID: <19258.c251692968@nixpkgs.nixlore.dev>
-In-Reply-To: <19258@nixpkgs.nixlore.dev>
-References: <19258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh-syntax-highlighting: enable build for darwin
+Date: Wed, 05 Oct 2016 14:45:08 +0000
+Message-ID: <19259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19258#issuecomment-251692968
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19259
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@groxxda, thanks for your PR! By analyzing the history of the files in this pull request, we identified @lethalman, @rbvermaa and @pSub to be potential reviewers.
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19259
+base-commit: 78b5ce35ce26c3d71c43c6bd4dec6f3269c5bafc
