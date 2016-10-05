@@ -1,26 +1,25 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtkit: apply security relevant patch
-Date: Wed, 05 Oct 2016 18:18:05 +0000
-Message-ID: <19265.rc82036769@nixpkgs.nixlore.dev>
-In-Reply-To: <19265.rc82016223@nixpkgs.nixlore.dev>
-References: <19265@nixpkgs.nixlore.dev> <19265.rc82016223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.10.0 -> 2.10.1
+Date: Wed, 05 Oct 2016 18:21:09 +0000
+Message-ID: <19248.c251756551@nixpkgs.nixlore.dev>
+In-Reply-To: <19248@nixpkgs.nixlore.dev>
+References: <19248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19265#discussion_r82036769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19248#issuecomment-251756551
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/rtkit/default.nix b/pkgs/os-specific/linux/rtkit/default.nix
-> @@ -13,10 +13,17 @@ stdenv.mkDerivation rec {
->    ];
->  
->    patches = [
-> +    # Drop removed ControlGroup stanza
->      (fetchpatch {
-> -      url = "https://anonscm.debian.org/cgit/pkg-multimedia/rtkit.git/plain/debian/patches/0002-Drop-Removed-ControlGroup-stanza.patch?id=21f2c6be6985c777cbf113c67043353406744050";
-> +      url = "http://git.0pointer.net/rtkit.git/patch/?id=6c28e20c0be2f616a025059fda0ffac84e7f4f17";
->        sha256 = "0lsxk5nv08i1wjb4xh20i5fcwg3x0qq0k4f8bc0r9cczph2sv7ck";
+strange, I thought I have also sandbox enabled:
 
-which means it did not change :)
+``` nix
+# /etc/nixos/configuration.nix
+
+nix = {
+  extraOptions = ''
+    build-use-sandbox = true
+  ''
+}
+```
