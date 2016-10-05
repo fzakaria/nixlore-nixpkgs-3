@@ -2,14 +2,14 @@ From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Vim plugins n grammar
 Date: Wed, 05 Oct 2016 13:10:26 +0000
-Message-ID: <19244.c251669677@nixpkgs.nixlore.dev>
+Message-ID: <19244.closed.1475673026@nixpkgs.nixlore.dev>
 In-Reply-To: <19244@nixpkgs.nixlore.dev>
 References: <19244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19244#issuecomment-251669677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19244
 X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks guys!
+Closed without merging.
