@@ -1,12 +1,12 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/22] pythonPackages.scikitlearn: 0.17.1 -> 0.18
-Date: Wed, 05 Oct 2016 16:50:35 +0000
-Message-ID: <19266.patch.4dee695764db@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/22] pythonPackages.Theano: 0.8.1 -> 0.8.2
+Date: Wed, 05 Oct 2016 16:50:36 +0000
+Message-ID: <19266.patch.ee843b79ce2f@nixpkgs.nixlore.dev>
 In-Reply-To: <19266@nixpkgs.nixlore.dev>
 References: <19266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19266/commits/4dee695764dbd7ad7787be238fe20c6285f172eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19266/commits/ee843b79ce2fa892d5e8850e5a86b3eb201d6ee5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,22 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8a43c1fc637e..4b19354e8dc1 100644
+index 4b19354e8dc1..b33018632fb4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -22300,12 +22300,12 @@ in modules // {
+@@ -22912,13 +22912,13 @@ in modules // {
+   };
  
-   scikitlearn = buildPythonPackage rec {
-     name = "scikit-learn-${version}";
--    version = "0.17.1";
-+    version = "0.18";
-     disabled = stdenv.isi686;  # https://github.com/scikit-learn/scikit-learn/issues/5534
+   Theano = buildPythonPackage rec {
+-    name = "Theano-0.8.1";
++    name = "Theano-0.8.2";
+ 
+     disabled = isPyPy || pythonOlder "2.6" || (isPy3k && pythonOlder "3.3");
  
      src = pkgs.fetchurl {
-       url = "mirror://pypi/s/scikit-learn/${name}.tar.gz";
--      sha256 = "9f4cf58e57d81783289fc503caaed1f210bab49b7a6f680bf3c04b1e0a96e5f0";
-+      sha256 = "240009789d6495240b332e059cbd2499f4d2981c93873983c9e1d5189f90315f";
+       url = "mirror://pypi/T/Theano/${name}.tar.gz";
+-      sha256 = "17dikk94r8bzkxg976srqlhj5c7phs9gl837iabyfdpixkbrl79g";
++      sha256 = "7463c8f7ed1a787bf881f36d38a38607150186697e7ce7e78bfb94b7c6af8930";
      };
  
-     buildInputs = with self; [ nose pillow pkgs.gfortran pkgs.glibcLocales ];
+     #preCheck = ''
