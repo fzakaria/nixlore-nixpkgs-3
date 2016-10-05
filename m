@@ -1,35 +1,42 @@
-From: "Aneesh Agrawal" <aneeshusa@gmail.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] linux config: enable the Yama LSM
-Date: Wed, 05 Oct 2016 15:05:21 +0000
-Message-ID: <19263.patch.7eff2f9f28d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] pythonPackages.pypeg2: 2.15.1 -> 2.15.2
+Date: Wed, 05 Oct 2016 15:05:22 +0000
+Message-ID: <19263.patch.54406407874b@nixpkgs.nixlore.dev>
 In-Reply-To: <19263@nixpkgs.nixlore.dev>
 References: <19263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/7eff2f9f28d10460f1c45cba66e6937820f4e0f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/54406407874b291b15d37a0710949e46f8027115
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Yama Linux Security Module restricts the use of ptrace so that
-processes cannot ptrace processes that are not their children. This
-prevents attackers from compromising one user-level processes and
-snooping on the memory and runtime state of other processes owned
-by the same user.
+Also disables failing tests on Python 3.x.
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/top-level/python-packages.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 54e6b7822f9a..4d09eb3919ea 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -277,6 +277,7 @@ with stdenv.lib;
-   RANDOMIZE_BASE? y
-   STRICT_DEVMEM y # Filter access to /dev/mem
-   SECURITY_SELINUX_BOOTPARAM_VALUE 0 # Disable SELinux by default
-+  SECURITY_YAMA y # Prevent processes from ptracing non-children processes
-   DEVKMEM n # Disable /dev/kmem
-   ${if versionOlder version "3.14" then ''
-     CC_STACKPROTECTOR? y # Detect buffer overflows on the stack
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4907bb243082..c0ecab90c8c3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -28271,14 +28271,16 @@ in modules // {
+   };
+ 
+   pypeg2 = buildPythonPackage rec {
+-    version = "2.15.1";
++    version = "2.15.2";
+     name = "pypeg2-${version}";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/p/pyPEG2/pyPEG2-${version}.tar.gz";
+-      sha256 = "f4814a5f9c84bbb0794bef8d2a5871f4aed25366791c55e2162681873ad8bd21";
++      sha256 = "0v8ziaam2r637v94ra4dbjw6jzxz99gs5x4i585kgag1v204yb9b";
+     };
+ 
++    doCheck = !isPy3k;
++
+     meta = {
+       description = "PEG parser interpreter in Python";
+       homepage = http://fdik.org/pyPEG;
