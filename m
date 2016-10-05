@@ -1,42 +1,31 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "nand0p" <nand0p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.tornado: 4.4.1 -> 4.4.2
-Date: Wed, 05 Oct 2016 14:50:04 +0000
-Message-ID: <19260.patch.e380a84ad93a@nixpkgs.nixlore.dev>
-In-Reply-To: <19260@nixpkgs.nixlore.dev>
-References: <19260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbot: 0.9.0rc3 -> 0.9.0rc4
+Date: Wed, 05 Oct 2016 14:53:22 +0000
+Message-ID: <19230.rc81991528@nixpkgs.nixlore.dev>
+In-Reply-To: <19230.rc81844776@nixpkgs.nixlore.dev>
+References: <19230@nixpkgs.nixlore.dev> <19230.rc81844776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19260/commits/e380a84ad93ab60f8751fe8a430558372e6a7734
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19230#discussion_r81991528
+X-GitHub-Login: nand0p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release details:
-http://www.tornadoweb.org/en/stable/releases/v4.4.2.html
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/build-managers/buildbot/default.nix b/pkgs/development/tools/build-managers/buildbot/default.nix
+> @@ -61,22 +57,26 @@ pythonPackages.buildPythonApplication (rec {
+> [...]
+>      sed -i.bak -e '69,84d' buildbot/test/unit/test_www_config.py
+> +
+> +    # un-hardcode path to tail
+> +    sed -i.bak 's|/usr/bin/tail|tail|' buildbot/scripts/logwatcher.py
+>    '';
+>  
+>    postFixup = ''
+> -    buildPythonPath "$out"
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 07456c0f68bd..9e5c3ebbfea1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -26720,7 +26720,7 @@ in modules // {
- 
-   tornado = buildPythonPackage rec {
-     name = "tornado-${version}";
--    version = "4.4.1";
-+    version = "4.4.2";
- 
-     propagatedBuildInputs = with self; [ backports_abc backports_ssl_match_hostname certifi singledispatch ];
- 
-@@ -26732,7 +26732,7 @@ in modules // {
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/t/tornado/${name}.tar.gz";
--      sha256 = "371d0cf3d56c47accc66116a77ad558d76eebaa8458a6b677af71ca606522146";
-+      sha256 = "1k7d90afm5pivam90a37nqiz9wlmakvnsfymp3p43kcqz29gk618";
-     };
-   };
- 
+this pr is updating the existing wrapper with the correct shebang.
+
+im not sure why the `PYTHONPATH` is not being set properly by `buildPythonApplication`, but without this wrapper, buildbot does not start up. it just hangs with no output.  this is related to https://github.com/NixOS/nixpkgs/pull/18667
+
+EDIT: @FRidh pulled `buildPythonPath` and `patchPythonScript`. this should be ready to merge now.
