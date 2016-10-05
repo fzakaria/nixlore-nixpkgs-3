@@ -1,15 +1,17 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Scidavis
-Date: Wed, 05 Oct 2016 12:09:33 +0000
-Message-ID: <17978.c251656461@nixpkgs.nixlore.dev>
-In-Reply-To: <17978@nixpkgs.nixlore.dev>
-References: <17978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard: add module
+Date: Wed, 05 Oct 2016 14:20:03 +0000
+Message-ID: <17933.c251688549@nixpkgs.nixlore.dev>
+In-Reply-To: <17933@nixpkgs.nixlore.dev>
+References: <17933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17978#issuecomment-251656461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17933#issuecomment-251688549
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you want to disable python support if its not working?
+When I tried the example, I noticed that empty ExecStart= entries were generated.
+To fix this I just made the user defined commands list instead, which also saves some code:
+https://github.com/Mic92/nixpkgs/commit/826baaa86551c7d06b321e4072acf65710ae8c34
