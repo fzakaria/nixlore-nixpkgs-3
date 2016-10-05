@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtkit: add patch from debian to remove ControlGroup stanza
-Date: Wed, 05 Oct 2016 11:14:10 +0000
-Message-ID: <19250.merged.1475666050@nixpkgs.nixlore.dev>
-In-Reply-To: <19250@nixpkgs.nixlore.dev>
-References: <19250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jasper: 1.900.1 -> 1.900.2
+Date: Wed, 05 Oct 2016 11:14:42 +0000
+Message-ID: <19252.c251646916@nixpkgs.nixlore.dev>
+In-Reply-To: <19252@nixpkgs.nixlore.dev>
+References: <19252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19252#issuecomment-251646916
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a83caad0adfa0a306e8ce2873374e43bdc38aea.
+(I opened a PR for @vcunat's sake, to see if this should go to staging. What do you think?)
