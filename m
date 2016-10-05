@@ -1,37 +1,35 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/22] pythonPackages.uncertainties: 2.4.8.1 -> 3.0.1
-Date: Wed, 05 Oct 2016 16:50:37 +0000
-Message-ID: <19266.patch.9364cb0feb24@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/22] pythonPackages.numpy: 1.11.1 -> 1.11.2
+Date: Wed, 05 Oct 2016 16:50:38 +0000
+Message-ID: <19266.patch.8d42c1e95db8@nixpkgs.nixlore.dev>
 In-Reply-To: <19266@nixpkgs.nixlore.dev>
 References: <19266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19266/commits/9364cb0feb24c7eefcecc652ded2ced7ba15b24e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19266/commits/8d42c1e95db8b14359a5f932462acd7d75c5e01b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b33018632fb4..8143e84b0da2 100644
+index 8143e84b0da2..1eba496b84d6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -27941,11 +27941,11 @@ in modules // {
+@@ -15480,10 +15480,10 @@ in modules // {
+   };
  
-   uncertainties = buildPythonPackage rec {
-     name = "uncertainties-${version}";
--    version = "2.4.8.1";
-+    version = "3.0.1";
- 
+   numpy_1_11 = self.buildNumpyPackage rec {
+-    version = "1.11.1";
++    version = "1.11.2";
      src = pkgs.fetchurl {
--       url = "https://github.com/lebigot/uncertainties/archive/${version}.tar.gz";
--       sha256 = "1j5z0h5l3plsywsmwjpaggkr6rn5cjxw0lhkwgl6a8a25f8bz4pz";
-+       url = "mirror://pypi/u/uncertainties/${name}.tar.gz";
-+       sha256 = "de0765cac6911e5afa93ee941063a07b4a98dbd9c314c5eea4ab14bfff0054a4";
+       url = "mirror://pypi/n/numpy/numpy-${version}.tar.gz";
+-      sha256 = "1kbpsnqfabpbczh3ly2d4jrwq2d1gqlshlpk5dm8bk3r77284h6w";
++      sha256 = "04db2fbd64e2e7c68e740b14402b25af51418fc43a59d9e54172b38b906b0f69";
      };
+   };
  
-     buildInputs = with self; [ nose numpy ];
