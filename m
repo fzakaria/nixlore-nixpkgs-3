@@ -1,30 +1,40 @@
-From: "HappyEnt" <HappyEnt@users.noreply.github.com>
+From: "reinhardt" <reinhardt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: 4.7 -> 5.4
-Date: Wed, 05 Oct 2016 07:39:49 +0000
-Message-ID: <19233.rc81915278@nixpkgs.nixlore.dev>
-In-Reply-To: <19233.rc81839940@nixpkgs.nixlore.dev>
-References: <19233@nixpkgs.nixlore.dev> <19233.rc81839940@nixpkgs.nixlore.dev>
+Subject: SSH X forwarding broken
+Date: Wed, 05 Oct 2016 07:42:26 +0000
+Message-ID: <19246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19233#discussion_r81915278
-X-GitHub-Login: HappyEnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19246
+X-GitHub-Login: reinhardt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11893,14 +11893,19 @@ in
-> [...]
->  
->    ardour3 =  callPackage ../applications/audio/ardour/ardour3.nix {
->      inherit (gnome2) libgnomecanvas libgnomecanvasmm;
->      inherit (vamp) vampSDK;
->    };
->  
-> -  ardour4 =  callPackage ../applications/audio/ardour {
-> +  ardour4 =  callPackage ../applications/audio/ardour/ardour4.nix {
+## Issue description
 
-I left it in because it seems like there are still some midi related bugs in the new release. 
-Also with each new release the binary name gets a suffix with the major version number
-(e.g. for 4.7 its `ardour4`, and for 5.4 now `ardour5`. So it seems like it would make sense that
-both versions are available, which is also like  [they are handled for fedora](https://admin.fedoraproject.org/pkgdb/packages/ardour%2A/)
+X forwarding over ssh fails. No window opens, warning/error see below.
+### Steps to reproduce
+
+```
+local:~$ ssh -Y remote
+Warning: No xauth data; using fake authentication data for X11 forwarding.
+remote:~$ hgk
+Invalid MIT-MAGIC-COOKIE-1 keyInvalid MIT-MAGIC-COOKIE-1 keyapplication-specific initialization failed: couldn't connect to display "localhost:10.0"
+```
+### Analysis and workaround
+
+strace has a line
+
+`stat("/usr/X11R6/bin/xauth", 0x7ffde1c22f80) = -1 ENOENT (No such file or directory)`
+
+Symlinking xauth to /usr/X11R6/bin/xauth fixes the issue:
+
+`ln -s /run/current-system/sw/bin/xauth /usr/X11R6/bin/xauth`
+## Technical details
+- System: 17.03pre92039.adfcc2d (Gorilla)
+- Nix version: nix-env (Nix) 1.11.4
+- Nixpkgs version: 17.03pre92039.adfcc2d
+- SSH version: OpenSSH_7.3p1, OpenSSL 1.0.2i  22 Sep 2016
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19246
