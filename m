@@ -1,74 +1,35 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] grsecurity: remove legacy attributes
-Date: Wed, 05 Oct 2016 15:04:39 +0000
-Message-ID: <19263.patch.86fc7b464f71@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] kernel config: set DEBUG_STACKOVERFLOW regardless of features.grsecurity
+Date: Wed, 05 Oct 2016 15:04:40 +0000
+Message-ID: <19263.patch.7b90393a8b07@nixpkgs.nixlore.dev>
 In-Reply-To: <19263@nixpkgs.nixlore.dev>
 References: <19263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/86fc7b464f71e2883667822f99a413c36753eabe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/7b90393a8b076a495dfb88ea4af0f810a48c8b57
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No need to carry these into the next release.
+features.grsecurity has actually been unset for a long time, with no
+ill effect on grsec kernel builds so this conditional looks useless.
 ---
- pkgs/top-level/all-packages.nix | 44 ---------------------------------
- 1 file changed, 44 deletions(-)
+ pkgs/os-specific/linux/kernel/common-config.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6be053dbd386..ded4af1dba0d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11425,50 +11425,6 @@ in
-     '';
-   };
- 
--  # grsecurity: legacy
--
--  grsecurity_base_linux_3_14 = throw "grsecurity stable is no longer supported";
--  grsecurity_base_linux_4_4  = throw "grsecurity stable is no longer supported";
--
--  linuxPackages_grsec_desktop_3_14    = throw "linuxPackages_grsec_desktop has been removed";
--  linuxPackages_grsec_desktop_4_4    = throw "linuxPackages_grsec_desktop has been removed";
--  linuxPackages_grsec_desktop_4_5    = throw "linuxPackages_grsec_desktop has been removed";
--  linuxPackages_grsec_desktop_latest    = throw "linuxPackages_grsec_desktop has been removed";
--
--  linuxPackages_grsec_server_3_14     = throw "linuxPackages_grsec_server has been removed";
--  linuxPackages_grsec_server_4_4     = throw "linuxPackages_grsec_server has been removed";
--  linuxPackages_grsec_server_4_5     = throw "linuxPackages_grsec_server has been removed";
--  linuxPackages_grsec_server_latest     = throw "linuxPackages_grsec_server has been removed";
--
--  linuxPackages_grsec_server_xen_3_14 = throw "linuxPackages_grsec_server_xen has been removed";
--  linuxPackages_grsec_server_xen_4_4 = throw "linuxPackages_grsec_server_xen has been removed";
--  linuxPackages_grsec_server_xen_4_5 = throw "linuxPackages_grsec_server_xen has been removed";
--  linuxPackages_grsec_server_xen_latest = throw "linuxPackages_grsec_server_xen has been removed";
--
--  linux_grsec_desktop_3_14    = throw "grsecurity stable is no longer supported";
--  linux_grsec_desktop_4_4    = throw "grsecurity stable is no longer supported";
--  linux_grsec_desktop_4_5    = throw "linux_grsec_desktop has been removed";
--  linux_grsec_desktop_latest    = throw "linux_grsec_desktop has been removed";
--
--  linux_grsec_server_3_14     = throw "grsecurity stable is no longer supported";
--  linux_grsec_server_4_4     = throw "grsecurity stable is no longer supported";
--  linux_grsec_server_4_5     = throw "linux_grsec_server has been removed";
--  linux_grsec_server_latest     = throw "linux_grsec_server_latest has been removed";
--
--  linux_grsec_server_xen_3_14 = throw "grsecurity stable is no longer supported";
--  linux_grsec_server_xen_4_4 = throw "grsecurity stable is no longer supported";
--  linux_grsec_server_xen_4_5 = throw "linux_grsec_server_xen has been removed";
--  linux_grsec_server_xen_latest = throw "linux_grsec_server_xen has been removed";
--
--  linux_grsec_stable_desktop    = self.linux_grsec_desktop_3_14;
--  linux_grsec_stable_server     = self.linux_grsec_server_3_14;
--  linux_grsec_stable_server_xen = self.linux_grsec_server_xen_3_14;
--
--  linux_grsec_testing_desktop    = self.linux_grsec_desktop_latest;
--  linux_grsec_testing_server     = self.linux_grsec_server_latest;
--  linux_grsec_testing_server_xen = self.linux_grsec_server_xen_latest;
--
--
-   # ChromiumOS kernels
-   linuxPackages_chromiumos_3_14 = recurseIntoAttrs (self.linuxPackagesFor self.linux_chromiumos_3_14 linuxPackages_chromiumos_3_14);
-   linuxPackages_chromiumos_3_18 = recurseIntoAttrs (self.linuxPackagesFor self.linux_chromiumos_3_18 linuxPackages_chromiumos_3_18);
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index e8d52cc240f0..95b1319e9819 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -35,9 +35,7 @@ with stdenv.lib;
+   DEBUG_DEVRES n
+   DEBUG_NX_TEST n
+   DEBUG_STACK_USAGE n
+-  ${optionalString (!(features.grsecurity or false)) ''
+-    DEBUG_STACKOVERFLOW n
+-  ''}
++  DEBUG_STACKOVERFLOW n
+   RCU_TORTURE_TEST n
+   SCHEDSTATS n
+   DETECT_HUNG_TASK y
