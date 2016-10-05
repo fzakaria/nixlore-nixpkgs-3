@@ -1,31 +1,31 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "Periklis Tsirakidis" <periklis.tsirakidis@mayflower.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-syntax-highlighting: enable build for darwin
-Date: Wed, 05 Oct 2016 14:45:08 +0000
-Message-ID: <19259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-syntax-highlighting: enable build for darwin
+Date: Wed, 05 Oct 2016 14:45:09 +0000
+Message-ID: <19259.patch.c55937fab48e@nixpkgs.nixlore.dev>
+In-Reply-To: <19259@nixpkgs.nixlore.dev>
+References: <19259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19259/commits/c55937fab48ea3d7775958bec2206815751058b8
 X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [x] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/zsh-syntax-highlighting/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19259
-base-commit: 78b5ce35ce26c3d71c43c6bd4dec6f3269c5bafc
+diff --git a/pkgs/shells/zsh-syntax-highlighting/default.nix b/pkgs/shells/zsh-syntax-highlighting/default.nix
+index 301ad13fa738..792a8875db4d 100644
+--- a/pkgs/shells/zsh-syntax-highlighting/default.nix
++++ b/pkgs/shells/zsh-syntax-highlighting/default.nix
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+     description = "Fish shell like syntax highlighting for Zsh";
+     homepage = "https://github.com/zsh-users/zsh-syntax-highlighting";
+     license = licenses.bsd3;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = [ maintainers.loskutov ];
+   };
+ }
