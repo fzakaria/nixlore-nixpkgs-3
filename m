@@ -1,36 +1,27 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c-ares: 1.10.0 -> 1.12.0 for CVE-2016-5180
-Date: Wed, 05 Oct 2016 23:28:40 +0000
-Message-ID: <19276.patch.387fc044752e@nixpkgs.nixlore.dev>
-In-Reply-To: <19276@nixpkgs.nixlore.dev>
-References: <19276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urxvtd service: init
+Date: Wed, 05 Oct 2016 23:46:57 +0000
+Message-ID: <19209.rc82094435@nixpkgs.nixlore.dev>
+In-Reply-To: <19209.rc81647555@nixpkgs.nixlore.dev>
+References: <19209@nixpkgs.nixlore.dev> <19209.rc81647555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19276/commits/387fc044752e288ce4815f39956660bf185ab771
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19209#discussion_r82094435
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/c-ares/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/x11/urxvtd.nix b/nixos/modules/services/x11/urxvtd.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +
+> +  options.services.urxvtd.enable = mkOption {
+> +    type = types.bool;
+> +    default = false;
+> +    example = true;
+> +    description = ''
+> +      Enable urxvtd, the urxvt terminal daemon. To use urxvtd, run
+> +      export RXVT_SOCKET=/run/user/your-uid/urxvtd-socket and then
 
-diff --git a/pkgs/development/libraries/c-ares/default.nix b/pkgs/development/libraries/c-ares/default.nix
-index eb68a7b9a910..482cf9fdfadd 100644
---- a/pkgs/development/libraries/c-ares/default.nix
-+++ b/pkgs/development/libraries/c-ares/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "c-ares-1.10.0";
-+  name = "c-ares-1.12.0";
- 
-   src = fetchurl {
-     url = "http://c-ares.haxx.se/download/${name}.tar.gz";
--    sha256 = "1nyka87yf2jfd0y6sspll0yxwb8zi7kyvajrdbjmh4axc5s1cw1x";
-+    sha256 = "1yv5ygkd813glz8hbagykgp1hlb6450chig061hr7pyw7i0gk4l6";
-   };
- 
-   meta = with stdenv.lib; {
+@rnhmjoj What do you mean by "add the unit"? What command would a user enter at a shell that would do that? Sorry for my lack of knowledge
