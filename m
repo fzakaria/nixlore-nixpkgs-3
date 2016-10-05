@@ -1,31 +1,35 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv3: darwin compatibility
-Date: Wed, 05 Oct 2016 20:53:31 +0000
-Message-ID: <19261.c251796241@nixpkgs.nixlore.dev>
-In-Reply-To: <19261@nixpkgs.nixlore.dev>
-References: <19261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsigcxx 2.8.0 -> 2.10.0 [-> staging]
+Date: Wed, 05 Oct 2016 21:21:18 +0000
+Message-ID: <19273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19261#issuecomment-251796241
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19273
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc My test with building with two `pythonPackage`s seems to have worked. After changing the opencv3 package to support that, I was able to do,
+###### Motivation for this change
 
-```
-nix-shell --pure -p python35Packages.opencv3
-$ python3
-Python 3.5.2 (default, Oct  1 2016, 17:04:44) 
-[GCC 4.2.1 Compatible Clang 3.7.1 (tags/RELEASE_371/final)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> import cv2
->>> cv2.__version__
-'3.1.0'
->>> 
-```
+needed for glibmm ( #19121 )
 
-with the caveat that my `PYTHONPATH` had a python 2.7 reference that `--pure` didn't get rid of so I had to manually prune that off.
+http://hydra.nixos.org/build/41612268
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-So my suggestion above works, but it does unconditionally pull `python27Packages` into the `opencv3` build.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19273
+base-commit: 07d12fbef1c59bcd9077de9d2606e7fa811bd93d
