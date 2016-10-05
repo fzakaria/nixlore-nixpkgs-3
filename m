@@ -1,13 +1,13 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "aske" <aske@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sddm: fix missing X server logs
-Date: Wed, 05 Oct 2016 16:45:11 +0000
-Message-ID: <19235.rc82017320@nixpkgs.nixlore.dev>
+Date: Wed, 05 Oct 2016 16:48:49 +0000
+Message-ID: <19235.rc82018051@nixpkgs.nixlore.dev>
 In-Reply-To: <19235.rc81910973@nixpkgs.nixlore.dev>
 References: <19235@nixpkgs.nixlore.dev> <19235.rc81910973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19235#discussion_r82017320
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19235#discussion_r82018051
+X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,12 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    exec ${dmcfg.xserverBin} ${dmcfg.xserverArgs} "$@"
 > +    exec systemd-cat ${dmcfg.xserverBin} ${dmcfg.xserverArgs} "$@"
 
-No this is almost certainly worse than the current situation. Have a look at the initial issue that lead to removal of `systemd-cat` in that line:
-https://github.com/NixOS/nixpkgs/issues/16096
-
-@abbradar clearly states that applications **fail** when the pipe is lost.
-So we have either
-- no logging, or
-- applications crashing after system rebuild
-
-i vote for the first option.
+@groxxda I believe it was fixed in #19108, systemd-journald should just restart now on rebuild  (and restarts don't break the pipe, as was concluded in #16096).
