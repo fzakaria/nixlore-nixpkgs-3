@@ -1,15 +1,38 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: esqueleto does not compile
-Date: Wed, 05 Oct 2016 14:31:55 +0000
-Message-ID: <19247.c251692063@nixpkgs.nixlore.dev>
-In-Reply-To: <19247@nixpkgs.nixlore.dev>
-References: <19247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] accountsservice: 0.6.42 -> 0.6.43
+Date: Wed, 05 Oct 2016 14:34:57 +0000
+Message-ID: <19258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19247#issuecomment-251692063
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19258
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-prowdsponsor/esqueleto#137 links to two PRs: https://github.com/prowdsponsor/esqueleto/issues/149 and https://github.com/prowdsponsor/esqueleto/issues/150 which might fix the issue. @meteficha is maintainer and would ideally look at the PRs. Barring that, I'm not sure what the nixy solution is here. The packaging of Haskell has changed in 16.09. For my project odftestserver, which uses esqueleto, I'm sticking to using the 16.03 of nixpkgs branch for now.
+###### Motivation for this change
+
+new version
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+the patch for nixbld is not needed anymore since accountsservice now
+excludes all users with shell set to nologin.
+Previously this was only done for users in range 500 - minimum_uid
+(1000).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19258
+base-commit: 78b5ce35ce26c3d71c43c6bd4dec6f3269c5bafc
