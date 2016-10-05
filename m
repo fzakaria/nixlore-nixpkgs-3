@@ -1,23 +1,33 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sddm: fix missing X server logs
-Date: Wed, 05 Oct 2016 08:09:17 +0000
-Message-ID: <19235.rc81920100@nixpkgs.nixlore.dev>
-In-Reply-To: <19235.rc81910973@nixpkgs.nixlore.dev>
-References: <19235@nixpkgs.nixlore.dev> <19235.rc81910973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: 2.10.0 -> 2.10.1
+Date: Wed, 05 Oct 2016 08:39:25 +0000
+Message-ID: <19248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19235#discussion_r81920100
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19248
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
-> @@ -14,7 +14,7 @@ let
->    xserverWrapper = pkgs.writeScript "xserver-wrapper" ''
->      #!/bin/sh
->      ${concatMapStrings (n: "export ${n}=\"${getAttr n xEnv}\"\n") (attrNames xEnv)}
-> -    exec ${dmcfg.xserverBin} ${dmcfg.xserverArgs} "$@"
-> +    exec systemd-cat ${dmcfg.xserverBin} ${dmcfg.xserverArgs} "$@"
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`restart` does not trigger the bug. Only `stop` followed by `start`. (I did not test this pr, just a general comment)
+---
+
+Not yet tested!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19248
+base-commit: 2f0d0cd05a91955a5aa554102f2a176b4d6ccf3c
