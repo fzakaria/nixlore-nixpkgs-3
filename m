@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php fpm: add systemd support
-Date: Wed, 05 Oct 2016 15:36:39 +0000
-Message-ID: <19264.merged.1475681799@nixpkgs.nixlore.dev>
-In-Reply-To: <19264@nixpkgs.nixlore.dev>
-References: <19264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtkit: add patch from debian to remove ControlGroup stanza
+Date: Wed, 05 Oct 2016 15:37:00 +0000
+Message-ID: <19250.c251711554@nixpkgs.nixlore.dev>
+In-Reply-To: <19250@nixpkgs.nixlore.dev>
+References: <19250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19264
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19250#issuecomment-251711554
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92d2416280f1d8289b67b240bee5ab187577067f.
+The last patch is not necessary because rtkit has a dedicated user in our case and therefor does not have capabilities to drop.
