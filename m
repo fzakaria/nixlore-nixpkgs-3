@@ -1,65 +1,58 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] swt: 3.7.2 -> 4.5
-Date: Wed, 05 Oct 2016 15:05:32 +0000
-Message-ID: <19263.patch.3d1de072e61d@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] sakura: 3.2.0 -> 3.3.4
+Date: Wed, 05 Oct 2016 15:05:33 +0000
+Message-ID: <19263.patch.664c943795e9@nixpkgs.nixlore.dev>
 In-Reply-To: <19263@nixpkgs.nixlore.dev>
 References: <19263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/3d1de072e61ddcf0dc7e6bd36e315a77df92c40e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/664c943795e95b5d6aaaf4671fa15bb5afd50184
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/java/swt/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/applications/misc/sakura/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix           | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/java/swt/default.nix b/pkgs/development/libraries/java/swt/default.nix
-index 454190ebdfb0..7953bdd8412d 100644
---- a/pkgs/development/libraries/java/swt/default.nix
-+++ b/pkgs/development/libraries/java/swt/default.nix
-@@ -7,20 +7,20 @@ let
-   platformMap = {
-     "x86_64-linux" =
-       { platform = "gtk-linux-x86_64";
--        sha256 = "0hq48zfqx2p0fqr0rlabnz2pdj0874k19918a4dbj0fhzkhrh959"; };
-+        sha256 = "1qq0pjll6030v4ml0hifcaaik7sx3fl7ghybfdw95vsvxafwp2ff"; };
-     "i686-linux" =
-       { platform = "gtk-linux-x86";
--        sha256 = "10si8kmc7c9qmbpzs76609wkfb784pln3qpmra73gb3fbk7z8caf"; };
-+        sha256 = "03mhzraikcs4fsz7d3h5af9pw1bbcfd6dglsvbk2ciwimy9zj30q"; };
-     "x86_64-darwin" =
-       { platform = "cocoa-macosx-x86_64";
--        sha256 = "1565gg63ssrl04fh355vf9mnmq8qwwki3zpc3ybm7bylgkfwc9h4"; };
-+        sha256 = "00k1mfbncvyh8klgmk0891w8jwnd5niqb16j1j8yacrm2smmlb05"; };
-   };
+diff --git a/pkgs/applications/misc/sakura/default.nix b/pkgs/applications/misc/sakura/default.nix
+index 3febcfb17fb1..75866cbb971b 100644
+--- a/pkgs/applications/misc/sakura/default.nix
++++ b/pkgs/applications/misc/sakura/default.nix
+@@ -1,17 +1,17 @@
+-{ stdenv, fetchurl, cmake, pkgconfig, gtk3, perl, vte }:
++{ stdenv, fetchurl, cmake, pkgconfig, gtk3, perl, vte, pcre, glib }:
  
-   metadata = assert platformMap ? ${stdenv.system}; platformMap.${stdenv.system};
+ stdenv.mkDerivation rec {
+   name = "sakura-${version}";
+-  version = "3.2.0";
++  version = "3.3.4";
  
- in stdenv.mkDerivation rec {
--  version = "3.7.2";
--  fullVersion = "${version}-201202080800";
-+  version = "4.5";
-+  fullVersion = "${version}-201506032000";
-   name = "swt-${version}";
- 
-   hardeningDisable = [ "format" ];
-@@ -29,13 +29,14 @@ in stdenv.mkDerivation rec {
-   # releases of SWT.  So we just grab a binary release and extract
-   # "src.zip" from that.
    src = fetchurl {
--    url = "http://archive.eclipse.org/eclipse/downloads/drops/R-${fullVersion}/${name}-${metadata.platform}.zip";
-+    url = "http://archive.eclipse.org/eclipse/downloads/drops4/R-${fullVersion}/${name}-${metadata.platform}.zip";
-     sha256 = metadata.sha256;
+     url = "http://launchpad.net/sakura/trunk/${version}/+download/${name}.tar.bz2";
+-    sha256 = "1pfvc35kckrzik5wx8ywhkhclr52rfp2syg46ix2nsdm72q6dl90";
++    sha256 = "1fnkrkzf2ysav1ljgi4y4w8kvbwiwgmg1462xhizlla8jqa749r7";
    };
  
-   sourceRoot = ".";
+   nativeBuildInputs = [ cmake perl pkgconfig ];
  
--  buildInputs = [ unzip jdk pkgconfig gtk libXtst libXi mesa webkit libsoup ];
-+  nativeBuildInputs = [ unzip pkgconfig ];
-+  buildInputs = [ jdk gtk libXtst libXi mesa webkit libsoup xorg.libXt ];
+-  buildInputs = [ gtk3 vte ];
++  buildInputs = [ gtk3 vte pcre glib ];
  
-   NIX_LFLAGS = (map (x: "-L${lib.getLib x}/lib") [ xorg.libX11 pango gdk_pixbuf glib ]) ++
-     [ "-lX11" "-lpango-1.0" "-lgdk_pixbuf-2.0" "-lglib-2.0" ];
+   meta = with stdenv.lib; {
+     description = "A terminal emulator based on GTK and VTE";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4da0487dc9f3..3daaafd873cf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14661,7 +14661,7 @@ in
+   udevil = callPackage ../applications/misc/udevil {};
+ 
+   sakura = callPackage ../applications/misc/sakura {
+-    vte = gnome3.vte_290;
++    vte = gnome3.vte;
+   };
+ 
+   sbagen = callPackage ../applications/misc/sbagen { };
