@@ -1,32 +1,72 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] Revert "gcc: default to gcc6"
-Date: Wed, 05 Oct 2016 15:05:42 +0000
-Message-ID: <19263.patch.677ec6fc82a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] terminator: fix build and use buildPythonApplication
+Date: Wed, 05 Oct 2016 15:05:43 +0000
+Message-ID: <19263.patch.a18f9d2fe90b@nixpkgs.nixlore.dev>
 In-Reply-To: <19263@nixpkgs.nixlore.dev>
 References: <19263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/677ec6fc82a7b8fd5e9ae6116d54cd7c18695c4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/a18f9d2fe90b52795257e2504df882c2ac2e4941
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 4816a6f8359e02b3b8d5755b2b594e44ad45824c.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/misc/terminator/default.nix | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fabfa79e7fd2..9e2172647981 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4457,7 +4457,7 @@ in
+diff --git a/pkgs/applications/misc/terminator/default.nix b/pkgs/applications/misc/terminator/default.nix
+index 7ca5f962403c..f18fcf7871c5 100644
+--- a/pkgs/applications/misc/terminator/default.nix
++++ b/pkgs/applications/misc/terminator/default.nix
+@@ -1,27 +1,27 @@
+-{ stdenv, fetchurl, python, pygtk, notify, keybinder, vte, gettext, intltool
+-, makeWrapper
++{ stdenv, fetchurl, buildPythonApplication, python2Packages, pango, notify, keybinder, vte, gettext, intltool, file
+ }:
  
-   gambit = callPackage ../development/compilers/gambit { };
+-stdenv.mkDerivation rec {
++buildPythonApplication rec {
+   name = "terminator-${version}";
+   version = "0.98";
+-  
++
+   src = fetchurl {
+     url = "https://launchpad.net/terminator/trunk/${version}/+download/${name}.tar.gz";
+     sha256 = "1h965z06dsfk38byyhnsrscd9r91qm92ggwgjrh7xminzsgqqv8a";
+   };
+-  
+-  buildInputs = [
+-    python pygtk notify keybinder vte gettext intltool makeWrapper
++
++  nativeBuildInputs = [ file ];
++
++  pythonPath = with python2Packages; [
++    pygtk pygobject vte keybinder notify gettext pango
+   ];
  
--  gcc = gcc6;
-+  gcc = gcc5;
+-  installPhase = ''
+-    python setup.py --without-icon-cache install --prefix="$out"
++  postPatch = ''
++    patchShebangs .
++  '';
  
-   wrapCCMulti = cc:
-     if system == "x86_64-linux" then lowPrio (
+-    for file in "$out"/bin/*; do
+-        wrapProgram "$file" \
+-            --prefix PYTHONPATH : "$(toPythonPath $out):$PYTHONPATH"
+-    done
++  checkPhase = ''
++    ./run_tests
+   '';
+ 
+   meta = with stdenv.lib; {
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = http://gnometerminator.blogspot.no/p/introduction.html;
+     license = licenses.gpl2;
+-    maintainers = [ maintainers.bjornfor ];
++    maintainers = with maintainers; [ bjornfor globin ];
+     platforms = platforms.linux;
+   };
+ }
