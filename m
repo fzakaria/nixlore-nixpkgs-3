@@ -1,15 +1,35 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjpeg: 2.1.1 -> 2.1.2 for CVE-2016-7163
-Date: Wed, 05 Oct 2016 22:35:22 +0000
-Message-ID: <19275.c251819382@nixpkgs.nixlore.dev>
-In-Reply-To: <19275@nixpkgs.nixlore.dev>
-References: <19275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] c-ares: 1.10.0 -> 1.12.0 for CVE-2016-5180
+Date: Wed, 05 Oct 2016 23:28:39 +0000
+Message-ID: <19276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19275#issuecomment-251819382
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19276
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Fuuzetsu and @codyopel to be potential reviewers.
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/issues/19253
+https://lwn.net/Alerts/702291/
+https://c-ares.haxx.se/changelog.html
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19276
+base-commit: 638d4b4d7147c975ee181bdb14048c63a571a9be
