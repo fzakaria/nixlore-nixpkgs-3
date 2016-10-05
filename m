@@ -1,27 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crafty: 23.4 -> 25.0.1 (and: fix the build, remove obsolete options)
-Date: Wed, 05 Oct 2016 11:41:59 +0000
-Message-ID: <19229.rc81954013@nixpkgs.nixlore.dev>
-In-Reply-To: <19229.patch.cc79c1c9f05e@nixpkgs.nixlore.dev>
-References: <19229@nixpkgs.nixlore.dev> <19229.patch.cc79c1c9f05e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour: 4.7 -> 5.4
+Date: Wed, 05 Oct 2016 11:43:29 +0000
+Message-ID: <19233.rc81954224@nixpkgs.nixlore.dev>
+In-Reply-To: <19233.patch.73a03e3a18ab@nixpkgs.nixlore.dev>
+References: <19233@nixpkgs.nixlore.dev> <19233.patch.73a03e3a18ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19229#discussion_r81954013
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19233#discussion_r81954224
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/crafty/default.nix b/pkgs/games/crafty/default.nix
-> @@ -1,658 +1,64 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11893,14 +11893,19 @@ in
 > [...]
-> +    mkdir "craftysrc"
-> +    unzip $src -d craftysrc
-> +    gunzip -c $startPgn > "craftysrc/start.pgn"
-> +  '';
+> -  ardour4 =  callPackage ../applications/audio/ardour {
+> +  ardour4 =  callPackage ../applications/audio/ardour/ardour4.nix {
+> +    inherit (gnome2) libgnomecanvas libgnomecanvasmm;
+> +    inherit (vamp) vampSDK;
+> +  };
 > +
-> +  buildPhase = ''
-> +    cd craftysrc
-> +    make unix-gcc
+> +  ardour5 =  callPackage ../applications/audio/ardour {
+>      inherit (gnome2) libgnomecanvas libgnomecanvasmm;
 
-so the assumption that this line build on both platforms?
+I wonder if ardour5 can handle gnome3? gnome2 is geting pretty old I think.
