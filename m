@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpshell: wrap with gppcscconnectionplugin
-Date: Wed, 05 Oct 2016 15:10:17 +0000
-Message-ID: <19159.merged.1475680217@nixpkgs.nixlore.dev>
-In-Reply-To: <19159@nixpkgs.nixlore.dev>
-References: <19159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bin bash cleanup
+Date: Wed, 05 Oct 2016 15:16:01 +0000
+Message-ID: <19125.merged.1475680561@nixpkgs.nixlore.dev>
+In-Reply-To: <19125@nixpkgs.nixlore.dev>
+References: <19125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19159
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19125
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0d77698bfb18d435a99ff2ffe4ca807cb0f9002.
+Merged into master as 1bd8d7710ea35d3d65245d9c316c86ca0f428ece.
