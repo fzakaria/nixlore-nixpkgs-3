@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtkit: add patch from debian to remove ControlGroup stanza
-Date: Wed, 05 Oct 2016 15:37:00 +0000
-Message-ID: <19250.c251711554@nixpkgs.nixlore.dev>
-In-Reply-To: <19250@nixpkgs.nixlore.dev>
-References: <19250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv3: darwin compatibility
+Date: Wed, 05 Oct 2016 15:41:20 +0000
+Message-ID: <19261.c251712855@nixpkgs.nixlore.dev>
+In-Reply-To: <19261@nixpkgs.nixlore.dev>
+References: <19261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19250#issuecomment-251711554
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19261#issuecomment-251712855
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last patch is not necessary because rtkit has a dedicated user in our case and therefor does not have capabilities to drop.
+I just found an issue with install names that I may as well sort out in this PR.
