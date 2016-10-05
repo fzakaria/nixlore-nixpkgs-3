@@ -1,49 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.10.0 -> 2.10.1
-Date: Wed, 05 Oct 2016 16:44:50 +0000
-Message-ID: <19248.c251730548@nixpkgs.nixlore.dev>
-In-Reply-To: <19248@nixpkgs.nixlore.dev>
-References: <19248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sddm: fix missing X server logs
+Date: Wed, 05 Oct 2016 16:45:11 +0000
+Message-ID: <19235.rc82017320@nixpkgs.nixlore.dev>
+In-Reply-To: <19235.rc81910973@nixpkgs.nixlore.dev>
+References: <19235@nixpkgs.nixlore.dev> <19235.rc81910973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19248#issuecomment-251730548
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19235#discussion_r82017320
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fontconfig needs git to create a new mac os x release bundle.
-I could disable it by using:
+> diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
+> @@ -14,7 +14,7 @@ let
+>    xserverWrapper = pkgs.writeScript "xserver-wrapper" ''
+>      #!/bin/sh
+>      ${concatMapStrings (n: "export ${n}=\"${getAttr n xEnv}\"\n") (attrNames xEnv)}
+> -    exec ${dmcfg.xserverBin} ${dmcfg.xserverArgs} "$@"
+> +    exec systemd-cat ${dmcfg.xserverBin} ${dmcfg.xserverArgs} "$@"
 
-``` patch
-diff --git a/pkgs/tools/misc/fontforge/default.nix b/pkgs/tools/misc/fontforge/default.nix
-index ba1154a..7517dc2 100644
---- a/pkgs/tools/misc/fontforge/default.nix
-+++ b/pkgs/tools/misc/fontforge/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, fetchpatch, lib
--, autoconf, automake, gnum4, libtool, git, perl, gnulib, uthash, pkgconfig, gettext
-+, autoconf, automake, gnum4, libtool, perl, gnulib, uthash, pkgconfig, gettext
- , python, freetype, zlib, glib, libungif, libpng, libjpeg, libtiff, libxml2, pango
- , withGTK ? false, gtk2
- , withPython ? true
-@@ -17,6 +17,9 @@ stdenv.mkDerivation rec {
-     sha256 = "15nacq84n9gvlzp3slpmfrrbh57kfb6lbdlc46i7aqgci4qv6fg0";
-   };
+No this is almost certainly worse than the current situation. Have a look at the initial issue that lead to removal of `systemd-cat` in that line:
+https://github.com/NixOS/nixpkgs/issues/16096
 
-+  # git isn't really used, but configuration fails without it
-+  GIT=/usr/bin/env;
-+
-   patches = [(fetchpatch {
-     name = "use-system-uthash.patch";
-     url = "http://pkgs.fedoraproject.org/cgit/fontforge.git/plain/"
-@@ -27,7 +30,7 @@ stdenv.mkDerivation rec {
+@abbradar clearly states that applications **fail** when the pipe is lost.
+So we have either
+- no logging, or
+- applications crashing after system rebuild
 
-   # FIXME: git isn't really used, but configuration fails without it
-   buildInputs = [
--    git autoconf automake gnum4 libtool perl pkgconfig gettext uthash
-+    autoconf automake gnum4 libtool perl pkgconfig gettext uthash
-     python freetype zlib glib libungif libpng libjpeg libtiff libxml2
-   ]
-     ++ lib.optionals withGTK [ gtk2 pango ]
-```
+i vote for the first option.
