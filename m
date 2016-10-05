@@ -1,17 +1,17 @@
-From: "KibaFox" <KibaFox@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinyfugue: init at 50b8
-Date: Wed, 05 Oct 2016 17:31:41 +0000
-Message-ID: <19224.c251743083@nixpkgs.nixlore.dev>
-In-Reply-To: <19224@nixpkgs.nixlore.dev>
-References: <19224@nixpkgs.nixlore.dev>
+Subject: Re: Add polkit.packages
+Date: Wed, 05 Oct 2016 17:35:05 +0000
+Message-ID: <19256.c251743994@nixpkgs.nixlore.dev>
+In-Reply-To: <19256@nixpkgs.nixlore.dev>
+References: <19256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19224#issuecomment-251743083
-X-GitHub-Login: KibaFox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19256#issuecomment-251743994
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for approving my changes, @joachifm!
+This is good time for incompatible changes, and I think this is a good one. I'm not sure about how much users intentionally add something to `environment.systemPackages` to get it in polkit. It seems to me that it's mostly done by us (modules from DMs etc.) so the amount of breakage won't be so bad.
 
-I got a message back from the Hydra Build Daemon that says it's failing for the Darwin platform.  Would you know if there's a way to test changes on Macs without having any Apple hardware?
+This should be mentioned in release notes if implemented.
