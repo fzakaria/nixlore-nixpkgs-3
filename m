@@ -1,42 +1,34 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "obadz" <obadz-git@obadz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] lttng-modules: 2.6.3 -> 2.8.0
-Date: Wed, 05 Oct 2016 15:04:50 +0000
-Message-ID: <19263.patch.c11ee97b19cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] musl: disable stackprotector hardening
+Date: Wed, 05 Oct 2016 15:04:51 +0000
+Message-ID: <19263.patch.0038c3c78a3b@nixpkgs.nixlore.dev>
 In-Reply-To: <19263@nixpkgs.nixlore.dev>
 References: <19263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/c11ee97b19cf2e9981a781c8ebaa078987bad876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/0038c3c78a3b52bb6e07e391bd6c4448f8d1db93
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Full changelog at
-https://git.lttng.org/?p=lttng-modules.git;a=blob_plain;f=ChangeLog;hb=4d484e547c486f902a60216dc421cb891b772431
-
-Built against linux and linux_latest
-
-cc @bjornfor
+Prevents busybox segfault
 ---
- pkgs/os-specific/linux/lttng-modules/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/musl/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/lttng-modules/default.nix b/pkgs/os-specific/linux/lttng-modules/default.nix
-index eeef64c70833..10551c080770 100644
---- a/pkgs/os-specific/linux/lttng-modules/default.nix
-+++ b/pkgs/os-specific/linux/lttng-modules/default.nix
-@@ -3,11 +3,11 @@
- stdenv.mkDerivation rec {
-   pname = "lttng-modules-${version}";
-   name = "${pname}-${kernel.version}";
--  version = "2.6.3";
-+  version = "2.8.0";
+diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
+index 43e30e600f91..637a5405ad6a 100644
+--- a/pkgs/os-specific/linux/musl/default.nix
++++ b/pkgs/os-specific/linux/musl/default.nix
+@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
-     url = "http://lttng.org/files/lttng-modules/lttng-modules-${version}.tar.bz2";
--    sha256 = "0sk7cyjf5ylmxqrrrz5zmmw4c0dmxh1f98aj870gmcnxfa76y4mx";
-+    sha256 = "0a9xwq0kgpx1y800l232h524f19g3py6cnxff10j9p01q6lzhrxh";
-   };
+   enableParallelBuilding = true;
  
-   hardeningDisable = [ "pic" ];
++  # required to avoid busybox segfaulting on startup when invoking
++  # nix-build "<nixpkgs/pkgs/stdenv/linux/make-bootstrap-tools.nix>"
++  hardeningDisable = [ "stackprotector" ];
++
+   preConfigure = ''
+     configureFlagsArray+=("--syslibdir=$out/lib")
+   '';
