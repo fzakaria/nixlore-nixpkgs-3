@@ -1,12 +1,12 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] glibc: enable stackprotection hardening
-Date: Wed, 05 Oct 2016 15:06:02 +0000
-Message-ID: <19263.patch.440219e3ee42@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] glibc: enable stackprotection hardening
+Date: Wed, 05 Oct 2016 15:06:03 +0000
+Message-ID: <19263.patch.3ba99f83a7ac@nixpkgs.nixlore.dev>
 In-Reply-To: <19263@nixpkgs.nixlore.dev>
 References: <19263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/440219e3ee42d8cc2ef84039db8fee9a03e7b78b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/3ba99f83a7acd8644880b62aea5e3b31e1f1b57a
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,7 +30,7 @@ From https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=511811:
  2 files changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index cf54acef6806..f043654ef3f8 100644
+index 15c455b7afb8..4e03293fdf96 100644
 --- a/pkgs/development/libraries/glibc/common.nix
 +++ b/pkgs/development/libraries/glibc/common.nix
 @@ -82,7 +82,7 @@ stdenv.mkDerivation ({
