@@ -1,19 +1,33 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "mattbillenstein" <mattbillenstein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] lxqt: init at 0.11
-Date: Wed, 05 Oct 2016 00:36:40 +0000
-Message-ID: <19212.c251552854@nixpkgs.nixlore.dev>
-In-Reply-To: <19212@nixpkgs.nixlore.dev>
-References: <19212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mongodb: fix build on OSX by adding Security framework
+Date: Wed, 05 Oct 2016 03:35:04 +0000
+Message-ID: <19239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19212#issuecomment-251552854
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19239
+X-GitHub-Login: mattbillenstein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! I had once an attempt to bring LXQt to NixOS but was somewhat disappointed in the end (I think multi-monitor support was somehow broken at that time) and abandoned it.
+###### Motivation for this change
 
-Two small issues from 5 minute testing in a VM:
-- No start menu icon (is this perhaps intended?);
-- `lxqt-config-monitor` doesn't work.
+Fix mongodb build on OSX
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [X] OS X
+  - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19239
+base-commit: 83df0e7b18f3856d631a66243f5ad57571b1306c
