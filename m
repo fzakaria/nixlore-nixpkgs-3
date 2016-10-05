@@ -1,31 +1,38 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] linuxPackages: default to 4.7
-Date: Wed, 05 Oct 2016 15:05:49 +0000
-Message-ID: <19263.patch.f0b455101bf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] zfstools: add missing dependency on attr
+Date: Wed, 05 Oct 2016 15:05:50 +0000
+Message-ID: <19263.patch.b62951421f36@nixpkgs.nixlore.dev>
 In-Reply-To: <19263@nixpkgs.nixlore.dev>
 References: <19263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/f0b455101bf979a6f39a0d4f5c3204343411ae99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/b62951421f365feafc7e17144772a456ce37f4dd
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/zfs/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 13b3d82a6d13..106ebf09639b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11450,7 +11450,7 @@ in
-   };
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 96a576ab3c05..72784c33aebf 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, utillinux, nukeReferences, coreutils
++{ stdenv, fetchFromGitHub, autoreconfHook, utillinux, nukeReferences
++, coreutils, attr
+ , configFile ? "all"
  
-   # The current default kernel / kernel modules.
--  linuxPackages = self.linuxPackages_4_6;
-+  linuxPackages = self.linuxPackages_4_7;
-   linux = self.linuxPackages.kernel;
+ # Userspace dependencies
+@@ -33,7 +34,7 @@ stdenv.mkDerivation rec {
  
-   # Update this when adding the newest kernel major version!
+   buildInputs = [ autoreconfHook nukeReferences ]
+     ++ optionals buildKernel [ spl ]
+-    ++ optionals buildUser [ zlib libuuid python ];
++    ++ optionals buildUser [ zlib libuuid python attr ];
+ 
+   # for zdb to get the rpath to libgcc_s, needed for pthread_cancel to work
+   NIX_CFLAGS_LINK = "-lgcc_s";
