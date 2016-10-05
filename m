@@ -1,15 +1,23 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.10.0 -> 2.10.1
-Date: Wed, 05 Oct 2016 08:39:27 +0000
-Message-ID: <19248.c251615820@nixpkgs.nixlore.dev>
-In-Reply-To: <19248@nixpkgs.nixlore.dev>
-References: <19248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reviewing-contributions.xml: fix typo
+Date: Wed, 05 Oct 2016 08:42:27 +0000
+Message-ID: <19249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19248#issuecomment-251615820
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19249
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh, thanks for your PR! By analyzing the history of the files in this pull request, we identified @phanimahesh, @peti and @edolstra to be potential reviewers.
+###### Motivation for this change
+
+see https://github.com/NixOS/nixpkgs/blob/6bfbb7a07ca452a954dda851f3dbc3c853b52566/pkgs/top-level/all-packages.nix#L185
+###### Things done
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19249
+base-commit: 2f0d0cd05a91955a5aa554102f2a176b4d6ccf3c
