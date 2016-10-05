@@ -1,31 +1,15 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "oida" <oida@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] socat2pre: enable ip6 on darwin
-Date: Wed, 05 Oct 2016 15:05:12 +0000
-Message-ID: <19263.patch.e0a780126ff3@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] Merge branch 'production'
+Date: Wed, 05 Oct 2016 15:05:13 +0000
+Message-ID: <19263.patch.ca4522ff0c50@nixpkgs.nixlore.dev>
 In-Reply-To: <19263@nixpkgs.nixlore.dev>
 References: <19263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/e0a780126ff3b3e2842c565e9ad84ffaeae05768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/ca4522ff0c501efb51ccef69b1bd774364bda2c7
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/socat/2.x.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/socat/2.x.nix b/pkgs/tools/networking/socat/2.x.nix
-index 1f25e002159f..11af161893fb 100644
---- a/pkgs/tools/networking/socat/2.x.nix
-+++ b/pkgs/tools/networking/socat/2.x.nix
-@@ -10,8 +10,6 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ openssl ];
- 
--  configureFlags = stdenv.lib.optionalString stdenv.isDarwin "--disable-ip6";
--
-   patches = stdenv.lib.singleton ./libressl-fixes.patch ;
- 
-   meta = with stdenv.lib; {
+[nixlore: commit ca4522ff0c501efb51ccef69b1bd774364bda2c7 is a merge and has no patch of its own.]
