@@ -1,15 +1,27 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: esqueleto does not compile
-Date: Wed, 05 Oct 2016 13:48:41 +0000
-Message-ID: <19247.c251679681@nixpkgs.nixlore.dev>
-In-Reply-To: <19247@nixpkgs.nixlore.dev>
-References: <19247@nixpkgs.nixlore.dev>
+Subject: Add polkit.packages
+Date: Wed, 05 Oct 2016 14:07:41 +0000
+Message-ID: <19256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19247#issuecomment-251679681
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19256
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix ships a package that does not compile. That's a bug in Nix. This issue is not invalid. The solution is to remove the package, downgrade the package to a working version or patch the package.
+## Issue description
+
+Currently one must add a package that provides a polkit policy file to `environment.systemPackages`. This also adds any other directory the package has to the system path.
+
+Alternatively we can do something like we do for systemd and dbus:
+Add an option `polkit.packages` and add packages that provide policy files there.
+
+I'd like to get thoughts on this before I implement anything.
+
+polkit maintainer, @urkud seems inactive?
+
+not sure whom to cc....
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19256
