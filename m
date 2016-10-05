@@ -1,15 +1,30 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptpython: init at 0.35
-Date: Wed, 05 Oct 2016 20:14:00 +0000
-Message-ID: <19272.merged.1475698440@nixpkgs.nixlore.dev>
-In-Reply-To: <19272@nixpkgs.nixlore.dev>
-References: <19272@nixpkgs.nixlore.dev>
+Subject: Re: After upgrading to 16.09, cannot log in with GNOME 3.
+Date: Wed, 05 Oct 2016 20:17:28 +0000
+Message-ID: <19269.c251786767@nixpkgs.nixlore.dev>
+In-Reply-To: <19269@nixpkgs.nixlore.dev>
+References: <19269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19272
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19269#issuecomment-251786767
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44bf933d9979466a9393ec305e1cdbe3515f7fa1.
+``` nix
+{
+  services.xserver.enable = true;
+  services.xserver.layout = "us";
+  services.xserver.xkbOptions = "eurosign:e";
+  services.xserver.videoDrivers = [ "intel" "nouveau" ];
+
+  services.xserver.windowManager.xmonad.enable = true;
+  services.xserver.windowManager.xmonad.enableContribAndExtras = true;
+
+  services.xserver.displayManager.lightdm.enable = true;
+  services.xserver.desktopManager.gnome3.enable = true;
+
+  services.xserver.multitouch.enable = true;
+}
+```
