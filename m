@@ -1,39 +1,44 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] gstreamer-plugins-bad: add deps for HLS & H.265
-Date: Wed, 05 Oct 2016 15:05:35 +0000
-Message-ID: <19263.patch.5669bb6b8d9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] kexectools: 2.0.12 -> 2.0.13, disable pic hardening
+Date: Wed, 05 Oct 2016 15:05:36 +0000
+Message-ID: <19263.patch.c0aba0bf3ad7@nixpkgs.nixlore.dev>
 In-Reply-To: <19263@nixpkgs.nixlore.dev>
 References: <19263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/5669bb6b8d9b96dcbd750c0739519cf794cd9b2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19263/commits/c0aba0bf3ad7f71b9996bb8994e7dc4cd0b056e3
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+kexec was broken before due to pic hardening.
 ---
- pkgs/development/libraries/gstreamer/bad/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/kexectools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index a91acdbb0086..513532655f8a 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -6,6 +6,7 @@
- , wildmidi, fluidsynth, libvdpau, wayland
- , libwebp, xvidcore, gnutls, mjpegtools
- , mesa, libintlOrEmpty
-+, openssl, x265, libxml2
- }:
+diff --git a/pkgs/os-specific/linux/kexectools/default.nix b/pkgs/os-specific/linux/kexectools/default.nix
+index cb30de44a81a..ca6d317ddf6f 100644
+--- a/pkgs/os-specific/linux/kexectools/default.nix
++++ b/pkgs/os-specific/linux/kexectools/default.nix
+@@ -2,17 +2,17 @@
  
- assert faacSupport -> faac != null;
-@@ -45,7 +46,7 @@ stdenv.mkDerivation rec {
-     openjpeg libopus librsvg
-     fluidsynth libvdpau
-     libwebp xvidcore gnutls mesa
--    mjpegtools
-+    mjpegtools openssl x265 libxml2
-   ]
-     ++ libintlOrEmpty
-     ++ optional faacSupport faac
+ stdenv.mkDerivation rec {
+   name = "kexec-tools-${version}";
+-  version = "2.0.12";
++  version = "2.0.13";
+ 
+   src = fetchurl {
+     urls = [
+       "mirror://kernel/linux/utils/kernel/kexec/${name}.tar.xz"
+       "http://horms.net/projects/kexec/kexec-tools/${name}.tar.xz"
+     ];
+-    sha256 = "03cj7w2l5fqn72xfhl4q6z0zbziwkp9bfn0gs7gaf9i44jv6gkhl";
++    sha256 = "1k75p9h29xx57l1c69ravm4pg9pmriqxmwja12hgrnvi251ayjw7";
+   };
+ 
+-  hardeningDisable = [ "format" ];
++  hardeningDisable = [ "format" "pic" ];
+ 
+   buildInputs = [ zlib ];
+ 
