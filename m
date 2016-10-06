@@ -1,15 +1,43 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "TikhonJelvis" <TikhonJelvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] input-fonts: init at 2016-10-06
-Date: Thu, 06 Oct 2016 18:17:41 +0000
-Message-ID: <19080.c252045558@nixpkgs.nixlore.dev>
-In-Reply-To: <19080@nixpkgs.nixlore.dev>
-References: <19080@nixpkgs.nixlore.dev>
+Subject: Electron fails to build on OSX because assertion fails in libcap/default.nix
+Date: Thu, 06 Oct 2016 18:17:46 +0000
+Message-ID: <19308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19080#issuecomment-252045558
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19308
+X-GitHub-Login: TikhonJelvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using `requireFile` to _get_ the source (the user will have to download the fonts himself and add it to the Nix store). The license now is `proprietary`.
+## Issue description
+
+The `electron-1.2.2` package fails to build on OS X because an assertion fails:
+
+```
+installing ‘electron-1.2.2’
+error: assertion failed at /nix/store/2k70j2jyvj7z27l4gwf5mx1l8n8zg3ai-nixpkgs-17.03pre93030.548bcd0/nixpkgs/pkgs/os-specific/linux/libcap/default.nix:2:1
+```
+
+Since `libcap` is in `os-specific/linux`, I'm guessing the `electron` package should check whether it's on Linux before requiring it as a dependency. 
+
+The failed assertion:
+
+```
+{ stdenv, fetchurl, attr, perl, pam ? null }:
+assert pam != null -> stdenv.isLinux;
+```
+### Steps to reproduce
+
+On OS X:
+
+```
+nix-env -i electron
+```
+## Technical details
+- System: OS X 10.11.6
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: 17.03pre93030.548bcd0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19308
