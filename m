@@ -1,27 +1,22 @@
-From: "nand0p" <nand0p@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: 0.9.0rc3 -> 0.9.0rc4
-Date: Thu, 06 Oct 2016 14:42:06 +0000
-Message-ID: <19230.rc82204504@nixpkgs.nixlore.dev>
-In-Reply-To: <19230.rc81844776@nixpkgs.nixlore.dev>
-References: <19230@nixpkgs.nixlore.dev> <19230.rc81844776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: added Rename
+Date: Thu, 06 Oct 2016 14:49:39 +0000
+Message-ID: <19298.c251986060@nixpkgs.nixlore.dev>
+In-Reply-To: <19298@nixpkgs.nixlore.dev>
+References: <19298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19230#discussion_r82204504
-X-GitHub-Login: nand0p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19298#issuecomment-251986060
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/buildbot/default.nix b/pkgs/development/tools/build-managers/buildbot/default.nix
-> @@ -61,22 +57,26 @@ pythonPackages.buildPythonApplication (rec {
-> [...]
->      sed -i.bak -e '69,84d' buildbot/test/unit/test_www_config.py
-> +
-> +    # un-hardcode path to tail
-> +    sed -i.bak 's|/usr/bin/tail|tail|' buildbot/scripts/logwatcher.py
->    '';
->  
->    postFixup = ''
-> -    buildPythonPath "$out"
+I don't really understand the "motivation for this change" 
 
-yes, this is needed, otherwise buildbot does not start up. it just hangs with no output.
+> The vim plugins were pretty old.
+
+especially since you are adding a pretty old plugin :laughing: 
+But the version of this plugin should probably be 2011-08-23:
+
+> Latest commit b240f28  on Aug 23, 2011
