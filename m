@@ -1,15 +1,15 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-syntax-highlighting: enable build for darwin
-Date: Thu, 06 Oct 2016 07:21:46 +0000
-Message-ID: <19259.c251886108@nixpkgs.nixlore.dev>
-In-Reply-To: <19259@nixpkgs.nixlore.dev>
-References: <19259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urxvtd service: init
+Date: Thu, 06 Oct 2016 07:35:45 +0000
+Message-ID: <19209.c251888575@nixpkgs.nixlore.dev>
+In-Reply-To: <19209@nixpkgs.nixlore.dev>
+References: <19209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19259#issuecomment-251886108
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19209#issuecomment-251888575
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 as @loskutov mentioned, we osx users have to maintain our rc-files and configs by hand with some tricks, since we don't have the beautiful abstrastion of nixos services/modules/etc. The same goes for any service-like package (e.g. postgresql). I've to careful maintain my launchd plist files as long as services don't abstract/support launchd.
+Another option could be writing a desktop manager service (like for [xterm](https://github.com/NixOS/nixpkgs/blob/56904d7c423f2b13b37fbd29f39bbb4b52bc7824/nixos/modules/services/x11/desktop-managers/xterm.nix)) which starts urxvtd and maybe open a first terminal window with urxvt.
