@@ -1,24 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "stefanwouldgo" <stefanwouldgo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to add a user to the sudoers
-Date: Thu, 06 Oct 2016 05:17:23 +0000
-Message-ID: <19283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bge: init at 3.1
+Date: Thu, 06 Oct 2016 05:29:50 +0000
+Message-ID: <19073.rc82119308@nixpkgs.nixlore.dev>
+In-Reply-To: <19073.rc81608354@nixpkgs.nixlore.dev>
+References: <19073@nixpkgs.nixlore.dev> <19073.rc81608354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19283
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19073#discussion_r82119308
+X-GitHub-Login: stefanwouldgo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello.
-I'm using "NixOS KDE 16.09".
-I have created a user, but I am in trouble I do not know the way that I want to add to the sudoers.
-Please professor how to add a user to sudoers.
-### Steps to reproduce
-## Technical details
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-- Nix version: (run `nix-env --version`)
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+> diff --git a/pkgs/servers/bge/default.nix b/pkgs/servers/bge/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +    buildPhase = let
+> +      sbtBootDir = "./.sbt/boot/";
+> +      sbtIvyHome = "/var/tmp/`whoami`/.ivy";
+> +      sbtOpts = "-XX:PermSize=190m -Dsbt.boot.directory=${sbtBootDir} -Dsbt.ivy.home=${sbtIvyHome}";
+> +      in ''
+> +        mkdir -p ${sbtBootDir}
+> +        mkdir -p ${sbtIvyHome}
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/19283
+is this maybe a duplicate of this bug: https://github.com/NixOS/nix/issues/759 ?
