@@ -1,43 +1,15 @@
-From: "TikhonJelvis" <TikhonJelvis@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Electron fails to build on OSX because assertion fails in libcap/default.nix
-Date: Thu, 06 Oct 2016 18:17:46 +0000
-Message-ID: <19308@nixpkgs.nixlore.dev>
+Subject: Re: The pythonFull vs. python distinction causes (me) a lot of pain
+Date: Thu, 06 Oct 2016 18:23:24 +0000
+Message-ID: <19255.c252047183@nixpkgs.nixlore.dev>
+In-Reply-To: <19255@nixpkgs.nixlore.dev>
+References: <19255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19308
-X-GitHub-Login: TikhonJelvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19255#issuecomment-252047183
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-The `electron-1.2.2` package fails to build on OS X because an assertion fails:
-
-```
-installing ‘electron-1.2.2’
-error: assertion failed at /nix/store/2k70j2jyvj7z27l4gwf5mx1l8n8zg3ai-nixpkgs-17.03pre93030.548bcd0/nixpkgs/pkgs/os-specific/linux/libcap/default.nix:2:1
-```
-
-Since `libcap` is in `os-specific/linux`, I'm guessing the `electron` package should check whether it's on Linux before requiring it as a dependency. 
-
-The failed assertion:
-
-```
-{ stdenv, fetchurl, attr, perl, pam ? null }:
-assert pam != null -> stdenv.isLinux;
-```
-### Steps to reproduce
-
-On OS X:
-
-```
-nix-env -i electron
-```
-## Technical details
-- System: OS X 10.11.6
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: 17.03pre93030.548bcd0
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/19308
+A disadvantage of using multiple outputs is also that `nix-shell -p python3 python3.tkinter` won't give `tkinter` on `PYTHONPATH`. If we instead build `tkinter` like we do other modules (or use the approach done with 2.7) that should be possible.
