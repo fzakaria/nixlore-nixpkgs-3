@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: v1.0.3 -> v1.2.4
-Date: Fri, 23 Sep 2016 07:20:10 +0000
-Message-ID: <16024.c249120599@nixpkgs.nixlore.dev>
-In-Reply-To: <16024@nixpkgs.nixlore.dev>
-References: <16024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Simavr 1.3
+Date: Thu, 06 Oct 2016 20:17:55 +0000
+Message-ID: <15961.c252076298@nixpkgs.nixlore.dev>
+In-Reply-To: <15961@nixpkgs.nixlore.dev>
+References: <15961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16024#issuecomment-249120599
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15961#issuecomment-252076298
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rushmorem Thanks. I guess I shouldn't try to find stuff on github using my mobile phone ;)
+@goodrone @joachifm What's the status of this PR? I don't see anything specific holding it up.
