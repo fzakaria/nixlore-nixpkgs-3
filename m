@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 3
-Date: Thu, 06 Oct 2016 10:49:00 +0000
-Message-ID: <19253.c251928711@nixpkgs.nixlore.dev>
-In-Reply-To: <19253@nixpkgs.nixlore.dev>
-References: <19253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgpdump: init at v0.31
+Date: Thu, 06 Oct 2016 11:03:42 +0000
+Message-ID: <19257.merged.1475751822@nixpkgs.nixlore.dev>
+In-Reply-To: <19257@nixpkgs.nixlore.dev>
+References: <19257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19253#issuecomment-251928711
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19257
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds great, thank you so much, @FRidh!
+Merged into master as 5f64eacf6afc0bbe67116a1b9c2fa88e14e78358.
