@@ -1,39 +1,58 @@
-From: "luispedro" <luispedro@users.noreply.github.com>
+From: "Luis Pedro Coelho" <luis@luispedro.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.biopython : init at 1.68
-Date: Thu, 06 Oct 2016 11:32:29 +0000
-Message-ID: <19296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.biopython : init at 1.68
+Date: Thu, 06 Oct 2016 11:32:30 +0000
+Message-ID: <19296.patch.8ff62102cb82@nixpkgs.nixlore.dev>
+In-Reply-To: <19296@nixpkgs.nixlore.dev>
+References: <19296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19296/commits/8ff62102cb8272a86f8640e0538648a92d8b1cc2
 X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds biopython, a widely used set of bioinformatics libraries for Python
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-
-New package, no dependants
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-
-Library, no binaries.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
 BioPython is a set of bioinformatics utilities in Python.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/19296
-base-commit: c4752348271494ffb9ddce03e2fb7aedf0394000
+ pkgs/top-level/python-packages.nix | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d37f684c468e..44e4f03ea997 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2056,6 +2056,34 @@ in modules // {
+     };
+   };
+ 
++  biopython = buildPythonPackage rec {
++    name = "biopython-${version}";
++    version = "1.68";
++
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/b/biopython/${name}.tar.gz";
++      sha256 = "07qc7nz0k77y8hf8s18rscvibvm91zw0kkq7ylrhisf8vp8hkp6i";
++    };
++
++    propagatedBuildInputs = with self; [ numpy ];
++    # Checks try to write to $HOME, which does not work with nix
++    doCheck = false;
++    meta = {
++      description = "Python library for bioinformatics";
++
++      longDescription = ''
++        Biopython is a set of freely available tools for biological computation
++        written in Python by an international team of developers. It is a
++        distributed collaborative effort to develop Python libraries and
++        applications which address the needs of current and future work in
++        bioinformatics.
++      '';
++
++      homepage = http://biopython.org/wiki/Documentation;
++      maintainers = with maintainers; [ luispedro ];
++    };
++  };
++
+   bedup = buildPythonPackage rec {
+     version = "0.10.1";
+     name = "bedup-${version}";
