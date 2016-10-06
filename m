@@ -1,38 +1,57 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Python: move tkinter into separate output
-Date: Thu, 06 Oct 2016 17:01:16 +0000
-Message-ID: <19307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] Python 3.5: tkinter in separate output
+Date: Thu, 06 Oct 2016 17:01:17 +0000
+Message-ID: <19307.patch.5be3caf5dc19@nixpkgs.nixlore.dev>
+In-Reply-To: <19307@nixpkgs.nixlore.dev>
+References: <19307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19307/commits/5be3caf5dc193f9ad7f2a4382fd07b8d2b1e878f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See issue #19255 and #1819.
-- Unify expressions of different interpreters
-- Reduce closure size of Python 3.x interpreters
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-## To do
-- [ ] fix expressions that use the modules that were removed
-- [ ] update docs
+ .../interpreters/python/cpython/3.5/default.nix       | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19307
-base-commit: 3dab3b6fd69d5759f5afb0a3fc0c852d289a5c74
+diff --git a/pkgs/development/interpreters/python/cpython/3.5/default.nix b/pkgs/development/interpreters/python/cpython/3.5/default.nix
+index 84488e7e05c3..b7d9bb076375 100644
+--- a/pkgs/development/interpreters/python/cpython/3.5/default.nix
++++ b/pkgs/development/interpreters/python/cpython/3.5/default.nix
+@@ -27,6 +27,7 @@ let
+   pythonVersion = majorVersion;
+   version = "${majorVersion}.${minorVersion}${minorVersionSuffix}";
+   libPrefix = "python${majorVersion}";
++  sitePackages = "lib/${libPrefix}/site-packages";
+ 
+   buildInputs = filter (p: p != null) [
+     zlib
+@@ -108,10 +109,17 @@ stdenv.mkDerivation {
+ 
+     # FIXME: should regenerate this.
+     rm $out/lib/python${majorVersion}/__pycache__/_sysconfigdata.cpython*
++
++    # tkinter goes in a separate output
++    mkdir -p $tkinter/${sitePackages}
++    mv $out/lib/${libPrefix}/tkinter $tkinter/${sitePackages}/
++    mv $out/lib/${libPrefix}/lib-dynload/_tkinter* $tkinter/${sitePackages}/tkinter
+   '';
+ 
++  outputs = ["out" "tkinter"];
++
+   passthru = rec {
+-    inherit libPrefix;
++    inherit libPrefix sitePackages;
+     zlibSupport = zlib != null;
+     sqliteSupport = sqlite != null;
+     dbSupport = false;
+@@ -124,7 +132,6 @@ stdenv.mkDerivation {
+     isPy3 = true;
+     isPy35 = true;
+     is_py3k = true;  # deprecated
+-    sitePackages = "lib/${libPrefix}/site-packages";
+     interpreter = "${self}/bin/${executable}";
+   };
+ 
