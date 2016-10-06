@@ -1,27 +1,36 @@
-From: "stefanwouldgo" <stefanwouldgo@users.noreply.github.com>
+From: "DerTim1" <DerTim1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bge: init at 3.1
-Date: Thu, 06 Oct 2016 05:29:50 +0000
-Message-ID: <19073.rc82119308@nixpkgs.nixlore.dev>
-In-Reply-To: <19073.rc81608354@nixpkgs.nixlore.dev>
-References: <19073@nixpkgs.nixlore.dev> <19073.rc81608354@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/85] Fix/openldap
+Date: Thu, 06 Oct 2016 05:48:49 +0000
+Message-ID: <19284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19073#discussion_r82119308
-X-GitHub-Login: stefanwouldgo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19284
+X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/bge/default.nix b/pkgs/servers/bge/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +    buildPhase = let
-> +      sbtBootDir = "./.sbt/boot/";
-> +      sbtIvyHome = "/var/tmp/`whoami`/.ivy";
-> +      sbtOpts = "-XX:PermSize=190m -Dsbt.boot.directory=${sbtBootDir} -Dsbt.ivy.home=${sbtIvyHome}";
-> +      in ''
-> +        mkdir -p ${sbtBootDir}
-> +        mkdir -p ${sbtIvyHome}
+###### Motivation for this change
 
-is this maybe a duplicate of this bug: https://github.com/NixOS/nix/issues/759 ?
+Add configDir Option to openldap-module to use a slap.d-config-dir instead of slapd.conf (useful for migration from an existing ldap-server
+Enable module support (build-option) for openldap package (major support for existing ldap-setups)
+
+P.S.: Sorry, new to GitHub, I may messed up something with the branches... :-/
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS 16.09
+  - [ ] OS X
+  - [x] Linux (Nix on Ubuntu 16.04)
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19284
+base-commit: 66d622fbd0f2561b841b629179ffb914eff8147f
