@@ -1,27 +1,33 @@
-From: "jhhuh" <jhhuh@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lsof-4.89: fixed for Darwin.
-Date: Thu, 06 Oct 2016 13:29:26 +0000
-Message-ID: <19222.rc82187813@nixpkgs.nixlore.dev>
-In-Reply-To: <19222.rc81785467@nixpkgs.nixlore.dev>
-References: <19222@nixpkgs.nixlore.dev> <19222.rc81785467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins: added Rename
+Date: Thu, 06 Oct 2016 13:31:50 +0000
+Message-ID: <19298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19222#discussion_r82187813
-X-GitHub-Login: jhhuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19298
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/lsof/default.nix b/pkgs/development/tools/misc/lsof/default.nix
-> @@ -22,12 +25,14 @@ stdenv.mkDerivation rec {
-> [...]
-> 
-> -  preBuild = "sed -i Makefile -e 's/^CFGF=/&	-DHASIPv6=1/;';";
-> +  preBuild = "sed -i Makefile -e 's/^CFGF=/&	-DHASIPv6=1/;' -e s/-lcurses/-lncurses/ ;";
-> 
->    configurePhase = ''
->      # Stop build scripts from searching global include paths
-> -    export LSOF_INCLUDE=/$(md5sum <(echo $name) | awk '{print $1}')
-> +    # export LSOF_INCLUDE=/$(md5sum <(echo $name) | awk '{print $1}')
+###### Motivation for this change
 
-Oops, 'stdenv.libc' is missing on linux. Now I changed it to 'stdenv.cc.libc'.
+Add Rename plugin.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19298
+base-commit: e3deccc0d7a42b0ae1d5e337cd6b0b9488c2295a
