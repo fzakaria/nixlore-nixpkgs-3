@@ -1,31 +1,15 @@
-From: "samuelrivas" <samuelrivas@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crafty: 23.4 -> 25.0.1 (and: fix the build, remove obsolete options)
-Date: Thu, 06 Oct 2016 21:52:28 +0000
-Message-ID: <19229.c252099508@nixpkgs.nixlore.dev>
-In-Reply-To: <19229@nixpkgs.nixlore.dev>
-References: <19229@nixpkgs.nixlore.dev>
+Subject: Re: Electron fails to build on OSX because assertion fails in libcap/default.nix
+Date: Thu, 06 Oct 2016 22:00:39 +0000
+Message-ID: <19308.c252101117@nixpkgs.nixlore.dev>
+In-Reply-To: <19308@nixpkgs.nixlore.dev>
+References: <19308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19229#issuecomment-252099508
-X-GitHub-Login: samuelrivas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19308#issuecomment-252101117
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cool, let me know if you find problems!
-
-On 6 October 2016 at 10:04, Jörg Thalheim notifications@github.com wrote:
-
-> let's test with hydra until I get my osx vm up and running.
-> 
-> —
-> You are receiving this because you modified the open/close state.
-> Reply to this email directly, view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/19229#issuecomment-251894013, or mute
-> the thread
-> https://github.com/notifications/unsubscribe-auth/AAGkt1SmJtQM3hqYud41nZa34ZvxSDniks5qxKubgaJpZM4KN-k6
-> .
-
-## 
-
-Samuel
+If I look at the electron expression today, it looks like it has a few things that assume Linux, presumably because it uses a precompiled binary rather than a source release. It might need some work before it works on OSX. The current expression seems to be using `patchelf`, `libXscreensaver`, and the url mentions linux. Might be worth coordinating with @travisbhartwell to figure out how to make it more friendly to other platforms?
