@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: added Rename
-Date: Thu, 06 Oct 2016 13:31:54 +0000
-Message-ID: <19298.c251962164@nixpkgs.nixlore.dev>
-In-Reply-To: <19298@nixpkgs.nixlore.dev>
-References: <19298@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 3
+Date: Thu, 06 Oct 2016 13:41:14 +0000
+Message-ID: <19253.c251964437@nixpkgs.nixlore.dev>
+In-Reply-To: <19253@nixpkgs.nixlore.dev>
+References: <19253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19298#issuecomment-251962164
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19253#issuecomment-251964437
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@asymmetric, thanks for your PR! By analyzing the history of the files in this pull request, we identified @jagajaga, @garbas and @MarcWeber to be potential reviewers.
+@fpletz oops, I already sent a patch ^ should we not apply / port it? also: I want to leave this open until bash gets merged to release-16.09 and master is fully resolved.
