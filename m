@@ -1,27 +1,35 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] camingo-code: init at 1.0
-Date: Thu, 06 Oct 2016 23:41:38 +0000
-Message-ID: <19310.rc82307691@nixpkgs.nixlore.dev>
-In-Reply-To: <19310.patch.18d7e2ac33db@nixpkgs.nixlore.dev>
-References: <19310@nixpkgs.nixlore.dev> <19310.patch.18d7e2ac33db@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib: deprecation, warnRenamed, release constants
+Date: Thu, 06 Oct 2016 23:46:12 +0000
+Message-ID: <19315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19310#discussion_r82307691
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19315
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/camingo-code/default.nix b/pkgs/data/fonts/camingo-code/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  installPhase = ''
-> +    mkdir -p $out/share/fonts/truetype
-> +    mkdir -p $out/share/doc/${name}
-> +    cp -v camingo-code/*.ttf $out/share/fonts/truetype/
-> +    cp -v camingo-code/*.txt $out/share/doc/${name}/
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
+Introduce the concept of attribute deprecation.
+A new library contains deprecation functions (for now only
+`renamedWarning`) that annotate functions and print a deprecation
+warning.
 
-Please provide a `license` attribute.
+In order to manage time until a symbol is removed, we introduce release
+constants that are used in the warning messages and contain release
+names and dates.
+
+The printed warning only uses a trace message at the moment, this should
+be improved.
+
+As an example, `opusTools` is renamed to `opus-tools`, with the
+reasoning that the related `vorbis-tools` uses a different naming
+scheme. Users on master will immediately get a warning, users of stable
+channels can find out about the changed attribute from the changelog
+when they update to a new release.
+
+cc @edolstra @aszlig @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19315
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
