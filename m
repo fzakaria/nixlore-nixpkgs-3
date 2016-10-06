@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontconfig: 2.11.1 -> 2.12.1
-Date: Thu, 06 Oct 2016 15:54:37 +0000
-Message-ID: <19302.c252006010@nixpkgs.nixlore.dev>
-In-Reply-To: <19302@nixpkgs.nixlore.dev>
-References: <19302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] gnome3_22: call for testing
+Date: Thu, 06 Oct 2016 15:54:54 +0000
+Message-ID: <19081.c252006078@nixpkgs.nixlore.dev>
+In-Reply-To: <19081@nixpkgs.nixlore.dev>
+References: <19081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19302#issuecomment-252006010
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19081#issuecomment-252006078
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@groxxda, thanks for your PR! By analyzing the history of the files in this pull request, we identified @bflyblue, @lethalman and @domenkozar to be potential reviewers.
+When starting plain Emacs, I get
+
+```
+** (emacs:2953): WARNING **: Error retrieving accessibility bus address: org.freedesktop.systemd1.NoSuchUnit: Unit at-spi-dbus-bus.service not found.
+```
