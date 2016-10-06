@@ -1,15 +1,27 @@
-From: "pschuprikov" <pschuprikov@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSH X forwarding broken
-Date: Thu, 06 Oct 2016 23:10:46 +0000
-Message-ID: <19246.c252113747@nixpkgs.nixlore.dev>
-In-Reply-To: <19246@nixpkgs.nixlore.dev>
-References: <19246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camingo-code: init at 1.0
+Date: Thu, 06 Oct 2016 23:41:38 +0000
+Message-ID: <19310.rc82307691@nixpkgs.nixlore.dev>
+In-Reply-To: <19310.patch.18d7e2ac33db@nixpkgs.nixlore.dev>
+References: <19310@nixpkgs.nixlore.dev> <19310.patch.18d7e2ac33db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19246#issuecomment-252113747
-X-GitHub-Login: pschuprikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19310#discussion_r82307691
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was wrong, I looked at the wrong revision. The last line should be [this](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/ssh/sshd.nix#L88) one. Now everything is clear.
+> diff --git a/pkgs/data/fonts/camingo-code/default.nix b/pkgs/data/fonts/camingo-code/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  installPhase = ''
+> +    mkdir -p $out/share/fonts/truetype
+> +    mkdir -p $out/share/doc/${name}
+> +    cp -v camingo-code/*.ttf $out/share/fonts/truetype/
+> +    cp -v camingo-code/*.txt $out/share/doc/${name}/
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+
+Please provide a `license` attribute.
