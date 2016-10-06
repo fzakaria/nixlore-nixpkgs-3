@@ -1,26 +1,31 @@
-From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: scribus scripts cannot find Tkinter
-Date: Thu, 06 Oct 2016 08:19:25 +0000
-Message-ID: <19292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdman: enable build for darwin
+Date: Thu, 06 Oct 2016 08:24:16 +0000
+Message-ID: <19293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19292
-X-GitHub-Login: FlorentBecker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19293
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-The python scripts included with scribus (at least the calendar wizard) fail with "cannot find Tkinter".
-### Steps to reproduce
-
-install scribus. run it and select Scripts > Calendar Wizard.
-## Technical details
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...) 16.09pre85931.125ffff
-- Nix version: (run `nix-env --version`) nix-env (Nix) 1.11.2
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-  "16.09pre85931.125ffff"
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/19292
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19293
+base-commit: 91f947130ffa2a774a554430d5ed50339b70ad28
