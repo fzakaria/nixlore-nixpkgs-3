@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bash: 4.3 -> 4.4
-Date: Thu, 06 Oct 2016 13:57:12 +0000
-Message-ID: <18676.closed.1475762232@nixpkgs.nixlore.dev>
-In-Reply-To: <18676@nixpkgs.nixlore.dev>
-References: <18676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxslt: 1.1.28 -> 1.1.29
+Date: Thu, 06 Oct 2016 14:51:42 +0000
+Message-ID: <19041.merged.1475765502@nixpkgs.nixlore.dev>
+In-Reply-To: <19041@nixpkgs.nixlore.dev>
+References: <19041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18676
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19041
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as dafd585f9df3f8f65dd01ad08a9812746d266d09.
