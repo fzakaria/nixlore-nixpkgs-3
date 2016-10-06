@@ -1,30 +1,24 @@
-From: "dipinhora" <dipin@sendence.com>
+From: "TikhonJelvis" <TikhonJelvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] clang 3.9: pass along llvm for cc-wrapper.
-Date: Thu, 06 Oct 2016 22:15:07 +0000
-Message-ID: <19312.patch.ae4c8b26d0a7@nixpkgs.nixlore.dev>
-In-Reply-To: <19312@nixpkgs.nixlore.dev>
-References: <19312@nixpkgs.nixlore.dev>
+Subject: Re: Electron fails to build on OSX because assertion fails in libcap/default.nix
+Date: Thu, 06 Oct 2016 22:24:50 +0000
+Message-ID: <19308.c252105818@nixpkgs.nixlore.dev>
+In-Reply-To: <19308@nixpkgs.nixlore.dev>
+References: <19308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19312/commits/ae4c8b26d0a7b8f4af072b2857a7a5fc59c0a72a
-X-GitHub-Login: dipinhora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19308#issuecomment-252105818
+X-GitHub-Login: TikhonJelvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/3.9/clang/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+I've been trying to write a version for OS X myself.
 
-diff --git a/pkgs/development/compilers/llvm/3.9/clang/default.nix b/pkgs/development/compilers/llvm/3.9/clang/default.nix
-index e75da0e9717e..8c452d50d8f7 100644
---- a/pkgs/development/compilers/llvm/3.9/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/3.9/clang/default.nix
-@@ -43,6 +43,7 @@ let
-     passthru = {
-       lib = self; # compatibility with gcc, so that `stdenv.cc.cc.lib` works on both
-       isClang = true;
-+      inherit llvm;
-     } // stdenv.lib.optionalAttrs stdenv.isLinux {
-       inherit gcc;
-     };
+There's already a couple of issues (https://github.com/NixOS/nixpkgs/issues/17073 and https://github.com/NixOS/nixpkgs/issues/6689) for building Electron from source, but apparently it's quite difficult—certainly beyond my Nix knowledge to fix.
+
+Would it be possible to install Electron on OS X using a binary provided by Electron? I can fetch the Darwin binary as easily as the Linux one, but there are a few things I don't know:
+- what do I need to do with the `Electron.app` file after I downloaded and extracted it?
+- do I need some equivalent of `patchelf` to make external binaries work on OS X with Nix?
+- what does `makeWrapper` do and would I need it for OS X as well?
+
+I don't know if installing binaries like this is really practical on OS X or not, but if it is I could definitely work on updating the Electron derivation.
