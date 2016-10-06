@@ -1,27 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: 0.9.0rc3 -> 0.9.0rc4
-Date: Thu, 06 Oct 2016 07:50:01 +0000
-Message-ID: <19230.rc82133023@nixpkgs.nixlore.dev>
-In-Reply-To: <19230.rc81844776@nixpkgs.nixlore.dev>
-References: <19230@nixpkgs.nixlore.dev> <19230.rc81844776@nixpkgs.nixlore.dev>
+Subject: Re: Screen tearing with DRI3 enabled on Intel
+Date: Thu, 06 Oct 2016 07:51:37 +0000
+Message-ID: <19231.c251891609@nixpkgs.nixlore.dev>
+In-Reply-To: <19231@nixpkgs.nixlore.dev>
+References: <19231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19230#discussion_r82133023
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19231#issuecomment-251891609
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/buildbot/default.nix b/pkgs/development/tools/build-managers/buildbot/default.nix
-> @@ -61,22 +57,26 @@ pythonPackages.buildPythonApplication (rec {
-> [...]
->      sed -i.bak -e '69,84d' buildbot/test/unit/test_www_config.py
-> +
-> +    # un-hardcode path to tail
-> +    sed -i.bak 's|/usr/bin/tail|tail|' buildbot/scripts/logwatcher.py
->    '';
->  
->    postFixup = ''
-> -    buildPythonPath "$out"
-
-I don't understand what you mean here. Is this still needed, yes or no?
+Thanks. This behavior is consistent, with what I heard of from T440s user.
