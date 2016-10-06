@@ -1,33 +1,36 @@
-From: "mattias01" <mattias01@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: azure-cli version 0.10.5 not able to deploy NixOS on Azure.
-Date: Thu, 06 Oct 2016 16:05:32 +0000
-Message-ID: <19303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libmbim: 1.12.2 -> 1.14.0
+Date: Thu, 06 Oct 2016 16:12:06 +0000
+Message-ID: <19304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19303
-X-GitHub-Login: mattias01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19304
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-azure-cli version 0.10.5 is not able to deploy NixOS on Azure. Tested with 16.3 and unstable .vhd images.
-It tries to create and start the vm but fails due to a timeout (~20-30mins).
-### Steps to reproduce
+new version
+needed to update networkmanager
 
-Follow the instructions on https://nixos.org/nixos/download.html to create an instance on azure.
-Note: 
-the syntax in the instructions needs to be adjusted slightly to work with azure-cli version 0.10.5.
-"--type" -> "--sku-name"
-*-address-prefix needs valid CIDR notation:
-10.0.0.1/16 -> 10.0.0.0/16
-10.0.1.1/24 -> 10.0.1.0/24
-## Technical details
-- System: Windows, Ubuntu on windows
-## Workaround
-
-Revert to version 0.9.17 of azure-cli. (other later versions might work as well, but have not been tested)
+cc maintainer @wkennington 
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/19303
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19304
+base-commit: 667c2fb02571eac5d73e30fa5bc4f15178ec96dd
