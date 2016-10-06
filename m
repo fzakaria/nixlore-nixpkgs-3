@@ -1,35 +1,31 @@
-From: "witkamp" <witkamp@users.noreply.github.com>
+From: "Theodore Witkamp" <theodore.witkamp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackage.wai-cors: Disable cabal check
-Date: Thu, 06 Oct 2016 00:18:01 +0000
-Message-ID: <19277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackage.wai-cors: Disable cabal check
+Date: Thu, 06 Oct 2016 00:18:02 +0000
+Message-ID: <19277.patch.d4566400c984@nixpkgs.nixlore.dev>
+In-Reply-To: <19277@nixpkgs.nixlore.dev>
+References: <19277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19277/commits/d4566400c984d3a5fe41e0a20acf3898d2063f6f
 X-GitHub-Login: witkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This package did not build and was a build input to PostgREST.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
 External program is used in tests.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/19277
-base-commit: 638d4b4d7147c975ee181bdb14048c63a571a9be
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 657b25afbe52..b997c5634c2c 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -275,6 +275,7 @@ self: super: {
+   xmlgen = dontCheck super.xmlgen;
+   hapistrano = dontCheck super.hapistrano;
+   HerbiePlugin = dontCheck super.HerbiePlugin;
++  wai-cors = dontCheck super.wai-cors;
+ 
+   # These packages try to access the network.
+   amqp = dontCheck super.amqp;
