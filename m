@@ -1,15 +1,24 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgpdump: init at v0.31
-Date: Thu, 06 Oct 2016 11:03:42 +0000
-Message-ID: <19257.merged.1475751822@nixpkgs.nixlore.dev>
-In-Reply-To: <19257@nixpkgs.nixlore.dev>
-References: <19257@nixpkgs.nixlore.dev>
+Subject: How to display the Thunderbird on the menu
+Date: Thu, 06 Oct 2016 11:05:09 +0000
+Message-ID: <19295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19257
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19295
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f64eacf6afc0bbe67116a1b9c2fa88e14e78358.
+Hello.
+I'm using "NixOS KDE 16.09".
+I installed Thunderbird, but it does not appear in the menu.
+Please professor how to display the Thunderbird on the menu.
+### Steps to reproduce
+## Technical details
+- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+- Nix version: (run `nix-env --version`)
+- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19295
