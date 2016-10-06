@@ -1,43 +1,42 @@
-From: "Ignat Loskutov" <loskutov@google.com>
+From: "System administrator" <root@nixoflukes.home.active-group.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 83/85] sway: 0.8 -> 0.9
-Date: Thu, 06 Oct 2016 05:50:12 +0000
-Message-ID: <19284.patch.dbde90db82dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 84/85] openldap: enable modules
+Date: Thu, 06 Oct 2016 05:50:13 +0000
+Message-ID: <19284.patch.9ad8634f3b8a@nixpkgs.nixlore.dev>
 In-Reply-To: <19284@nixpkgs.nixlore.dev>
 References: <19284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19284/commits/dbde90db82ddbf226fe518a1ef53ca73a79af3a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19284/commits/9ad8634f3b8aed50d00bb1c8053a6256457cbb0c
 X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b577f2997e9990f3d5447c351d192404a163263c)
-
-Fixes build against recent wlc (c45f525cbcdafe2d5777dc398ac61c233c1d2f56)
 ---
- pkgs/applications/window-managers/sway/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/openldap/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-index 62b0b9c11eab..df4a33fbd461 100644
---- a/pkgs/applications/window-managers/sway/default.nix
-+++ b/pkgs/applications/window-managers/sway/default.nix
-@@ -4,7 +4,7 @@
- }:
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index a99cc51de4a3..81a41084d7c4 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, openssl, cyrus_sasl, db, groff }:
++{ stdenv, fetchurl, openssl, cyrus_sasl, db, groff , libtool }:
  
- let
--  version = "0.8";
-+  version = "0.9";
- in
-   stdenv.mkDerivation rec {
-     name = "sway-${version}";
-@@ -13,7 +13,7 @@ in
-       owner = "Sircmpwn";
-       repo = "sway";
-       rev = "${version}";
--      sha256 = "10i62cn1z7fwg0jwkskmzcaha39lprkl4zvkp59jr5wvpjligdq3";
-+      sha256 = "0qqqg23rknxnjcgvkfrx3pijqc3dvi74qmmavq07vy2qfs1xlwg0";
-     };
+ stdenv.mkDerivation rec {
+   name = "openldap-2.4.44";
+@@ -13,11 +13,12 @@ stdenv.mkDerivation rec {
  
-     nativeBuildInputs = [ makeWrapper cmake pkgconfig asciidoc libxslt docbook_xsl ];
+   enableParallelBuilding = true;
+ 
+-  buildInputs = [ openssl cyrus_sasl db groff ];
++  buildInputs = [ openssl cyrus_sasl db groff libtool ];
+ 
+   configureFlags =
+     [ "--enable-overlays"
+       "--disable-dependency-tracking"   # speeds up one-time build
++      "--enable-modules"
+     ] ++ stdenv.lib.optional (openssl == null) "--without-tls"
+       ++ stdenv.lib.optional (cyrus_sasl == null) "--without-cyrus-sasl"
+       ++ stdenv.lib.optional stdenv.isFreeBSD "--with-pic";
