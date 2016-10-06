@@ -1,19 +1,15 @@
 From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LightDM shows the nixbld users
-Date: Thu, 06 Oct 2016 16:03:54 +0000
-Message-ID: <19291.c252008827@nixpkgs.nixlore.dev>
-In-Reply-To: <19291@nixpkgs.nixlore.dev>
-References: <19291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig: 2.11.1 -> 2.12.1
+Date: Thu, 06 Oct 2016 16:04:32 +0000
+Message-ID: <19302.c252009018@nixpkgs.nixlore.dev>
+In-Reply-To: <19302@nixpkgs.nixlore.dev>
+References: <19302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19291#issuecomment-252008827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19302#issuecomment-252009018
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should simply build lightdm with accountsservice support and enable `services.accounts-daemon` from the lightdm module.
-
-Apart, this looks like a regression. We set hidden-users (and also hidden-shells) in lightdm/users.conf which should take care of it.
-
-Can you check the contents of `/etc/lightdm/users.conf` ?
+Not sure if this is mass-rebuild-worthy? But staging was just merged to master anyway..
