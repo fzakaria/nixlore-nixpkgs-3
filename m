@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "pschuprikov" <pschuprikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] get_iplayer: 2.94 -> 2.97
-Date: Thu, 06 Oct 2016 22:51:01 +0000
-Message-ID: <19313.c252110389@nixpkgs.nixlore.dev>
-In-Reply-To: <19313@nixpkgs.nixlore.dev>
-References: <19313@nixpkgs.nixlore.dev>
+Subject: Re: SSH X forwarding broken
+Date: Thu, 06 Oct 2016 23:02:37 +0000
+Message-ID: <19246.c252112404@nixpkgs.nixlore.dev>
+In-Reply-To: <19246@nixpkgs.nixlore.dev>
+References: <19246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19313#issuecomment-252110389
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19246#issuecomment-252112404
+X-GitHub-Login: pschuprikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yotann, thanks for your PR! By analyzing the history of the files in this pull request, we identified @rvl, @rbvermaa and @dezgeg to be potential reviewers.
+I stumbled into this problem today. 
+
+After looking through the code my first thought was that this [line](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/ssh/sshd.nix#L231) explains the behavior we see. Since `openssh.forwardX11` appears to be an ultimate variable that influences `programs.ssh.setXAuthLocation`. Everything else has lower priority. 
+
+But then I looked at this [line](https://github.com/NixOS/nixpkgs/blob/f3c32cb2c1344c9a831bb9e4f47c1b20527dbe0b/nixos/modules/services/networking/ssh/sshd.nix#L88). And now  it started to look like an infinite recursion of some sort that resolves to `false`.
