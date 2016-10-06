@@ -1,34 +1,34 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] Python 3.4: move tkinter into own output
-Date: Thu, 06 Oct 2016 17:01:18 +0000
-Message-ID: <19307.patch.716bdd8a7ecc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] Python 3.6: move tkinter into own output
+Date: Thu, 06 Oct 2016 17:01:19 +0000
+Message-ID: <19307.patch.4864082fd75e@nixpkgs.nixlore.dev>
 In-Reply-To: <19307@nixpkgs.nixlore.dev>
 References: <19307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19307/commits/716bdd8a7ecc1dbd952b67cce4af65b7cf19af06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19307/commits/4864082fd75eebbb249a1c60c58bb3b21982e2bf
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python/cpython/3.4/default.nix            | 22 +++++++++++++++++--
+ .../python/cpython/3.6/default.nix            | 22 +++++++++++++++++--
  1 file changed, 20 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/3.4/default.nix b/pkgs/development/interpreters/python/cpython/3.4/default.nix
-index 78f5972e10fb..add7680d4b6b 100644
---- a/pkgs/development/interpreters/python/cpython/3.4/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/3.4/default.nix
-@@ -28,6 +28,7 @@ let
+diff --git a/pkgs/development/interpreters/python/cpython/3.6/default.nix b/pkgs/development/interpreters/python/cpython/3.6/default.nix
+index 3f25640afeaa..32f1e8b25c9e 100644
+--- a/pkgs/development/interpreters/python/cpython/3.6/default.nix
++++ b/pkgs/development/interpreters/python/cpython/3.6/default.nix
+@@ -29,6 +29,7 @@ let
    pythonVersion = majorVersion;
    version = "${majorVersion}.${minorVersion}${minorVersionSuffix}";
    libPrefix = "python${majorVersion}";
 +  sitePackages = "lib/${libPrefix}/site-packages";
  
    buildInputs = filter (p: p != null) [
-     zlib
-@@ -102,8 +103,26 @@ stdenv.mkDerivation {
+     glibc
+@@ -103,8 +104,26 @@ stdenv.mkDerivation {
      echo "manylinux1_compatible=False" >> $out/lib/${libPrefix}/_manylinux.py
    '';
  
@@ -56,9 +56,9 @@ index 78f5972e10fb..add7680d4b6b 100644
      zlibSupport = zlib != null;
      sqliteSupport = sqlite != null;
      dbSupport = db != null;
-@@ -116,7 +135,6 @@ stdenv.mkDerivation {
+@@ -117,7 +136,6 @@ stdenv.mkDerivation {
      isPy3 = true;
-     isPy34 = true;
+     isPy35 = true;
      is_py3k = true;  # deprecated
 -    sitePackages = "lib/${libPrefix}/site-packages";
      interpreter = "${self}/bin/${executable}";
