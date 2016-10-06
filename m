@@ -1,34 +1,15 @@
-From: "Rok Garbas" <rok@garbas.si>
+From: "DerTim1" <DerTim1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/85] spl: mark it broken on kernels higher then 4.7
-Date: Thu, 06 Oct 2016 05:49:38 +0000
-Message-ID: <19284.patch.a3f2c9d8413c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_50/85]_Merge_branch_'broken-spl-on-kernel-4.7'_of_git://?= =?utf-8?q?github.com/garbas/ni=E2=80=A6?=
+Date: Thu, 06 Oct 2016 05:49:39 +0000
+Message-ID: <19284.patch.a27f1dc013b0@nixpkgs.nixlore.dev>
 In-Reply-To: <19284@nixpkgs.nixlore.dev>
 References: <19284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19284/commits/a3f2c9d8413c3c3d437e5af11443df67ee19af4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19284/commits/a27f1dc013b07af641239f0fedd72e8d35c967e7
 X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-until new spl version is release
----
- pkgs/os-specific/linux/spl/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/spl/default.nix b/pkgs/os-specific/linux/spl/default.nix
-index d5a235084d4d..fa4953be7f9e 100644
---- a/pkgs/os-specific/linux/spl/default.nix
-+++ b/pkgs/os-specific/linux/spl/default.nix
-@@ -60,6 +60,9 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ jcumming wizeman wkennington ];
--    broken = (kernel.features.grsecurity or false);
-+    broken = kernel.features.grsecurity or
-+            # spl marked as broken until following patch is released
-+            # https://github.com/zfsonlinux/spl/commit/fdbc1ba99d1f4d3958189079eee9b6c957e0264b
-+            (versionAtLeast  kernel.version "4.7");
-   };
- }
+[nixlore: commit a27f1dc013b07af641239f0fedd72e8d35c967e7 is a merge and has no patch of its own.]
