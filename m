@@ -1,54 +1,51 @@
 From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] modemmanager: 1.4.6 -> 1.6.2
-Date: Thu, 06 Oct 2016 16:22:34 +0000
-Message-ID: <19306.patch.52fc8b6b5f46@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] networkmanagerapplet: 1.2.2 -> 1.4.2
+Date: Thu, 06 Oct 2016 16:22:35 +0000
+Message-ID: <19306.patch.308efd6c8a95@nixpkgs.nixlore.dev>
 In-Reply-To: <19306@nixpkgs.nixlore.dev>
 References: <19306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19306/commits/52fc8b6b5f46984a64cf9e8811c426defa15c739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19306/commits/308efd6c8a95f2415488fc0550dd3c43b73e9a37
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now supports systemd resume
+Needs ModemManager for configuration of WWAN and jansson for
+team configuration editing.
 ---
- pkgs/tools/networking/modemmanager/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/tools/networking/network-manager-applet/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/modemmanager/default.nix b/pkgs/tools/networking/modemmanager/default.nix
-index 77c71f38331c..9fe4b4421a7f 100644
---- a/pkgs/tools/networking/modemmanager/default.nix
-+++ b/pkgs/tools/networking/modemmanager/default.nix
-@@ -1,17 +1,18 @@
--{ stdenv, fetchurl, udev, libgudev, polkit, dbus_glib, ppp, intltool, pkgconfig, libmbim, libqmi }:
-+{ stdenv, fetchurl, udev, libgudev, polkit, dbus_glib, ppp, intltool, pkgconfig
-+, libmbim, libqmi, systemd }:
+diff --git a/pkgs/tools/networking/network-manager-applet/default.nix b/pkgs/tools/networking/network-manager-applet/default.nix
+index 7f6620af4c95..0cb5c92abec8 100644
+--- a/pkgs/tools/networking/network-manager-applet/default.nix
++++ b/pkgs/tools/networking/network-manager-applet/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, intltool, pkgconfig, libglade, networkmanager, gnome3
+-, libnotify, libsecret, polkit, isocodes
++, libnotify, libsecret, polkit, isocodes, modemmanager
+ , mobile_broadband_provider_info, glib_networking, gsettings_desktop_schemas
+-, makeWrapper, udev, libgudev, hicolor_icon_theme }:
++, makeWrapper, udev, libgudev, hicolor_icon_theme, jansson }:
  
  stdenv.mkDerivation rec {
-   name = "ModemManager-${version}";
--  version = "1.4.6";
-+  version = "1.6.2";
+   name    = "${pname}-${version}";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "http://www.freedesktop.org/software/ModemManager/${name}.tar.xz";
--    sha256 = "1kd5nn5rm88c8rgmzwy2fsf3cr7fai7r85mi61kcby0hcgsapv8c";
-+    sha256 = "14v31j916h63z7af107rias1zbb2y94p3jg77zhzhrn1v6c46m74";
+     url    = "mirror://gnome/sources/${pname}/${networkmanager.major}/${name}.tar.xz";
+-    sha256 = "02b42e7c17c9cd6c840563750da92ce58da1ec621df7f0c2402016026e727756";
++    sha256 = "431b7b4876638c6a537c8bf9c91a9250532b3d960b22b056df554695a81e4499";
    };
  
-   nativeBuildInputs = [ intltool pkgconfig ];
- 
--  buildInputs = [ udev libgudev polkit dbus_glib ppp libmbim libqmi ];
-+  buildInputs = [ udev libgudev polkit dbus_glib ppp libmbim libqmi systemd ];
- 
-   configureFlags = [
-     "--with-polkit"
-@@ -19,6 +20,7 @@ stdenv.mkDerivation rec {
-     "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
-     "--sysconfdir=/etc"
-     "--localstatedir=/var"
-+    "--with-suspend-resume=systemd"
+   configureFlags = [ "--sysconfdir=/etc" ];
+@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     gnome3.gtk libglade networkmanager libnotify libsecret gsettings_desktop_schemas
+     polkit isocodes makeWrapper udev libgudev gnome3.gconf gnome3.libgnome_keyring
++    modemmanager jansson
    ];
  
-   installFlags = [ "DESTDIR=\${out}" ];
+   nativeBuildInputs = [ intltool pkgconfig ];
