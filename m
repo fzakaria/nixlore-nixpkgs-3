@@ -1,15 +1,27 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to add a user to the sudoers
-Date: Thu, 06 Oct 2016 07:47:54 +0000
-Message-ID: <19283.c251890940@nixpkgs.nixlore.dev>
-In-Reply-To: <19283@nixpkgs.nixlore.dev>
-References: <19283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbot: 0.9.0rc3 -> 0.9.0rc4
+Date: Thu, 06 Oct 2016 07:50:01 +0000
+Message-ID: <19230.rc82133023@nixpkgs.nixlore.dev>
+In-Reply-To: <19230.rc81844776@nixpkgs.nixlore.dev>
+References: <19230@nixpkgs.nixlore.dev> <19230.rc81844776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19283#issuecomment-251890940
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19230#discussion_r82133023
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@usuha You should not ask such questions on the issue tracker. Questions are for sites like http://unix.stackexchange.com/ or the IRC channel. The issue tracker is essentially for bugs.
+> diff --git a/pkgs/development/tools/build-managers/buildbot/default.nix b/pkgs/development/tools/build-managers/buildbot/default.nix
+> @@ -61,22 +57,26 @@ pythonPackages.buildPythonApplication (rec {
+> [...]
+>      sed -i.bak -e '69,84d' buildbot/test/unit/test_www_config.py
+> +
+> +    # un-hardcode path to tail
+> +    sed -i.bak 's|/usr/bin/tail|tail|' buildbot/scripts/logwatcher.py
+>    '';
+>  
+>    postFixup = ''
+> -    buildPythonPath "$out"
+
+I don't understand what you mean here. Is this still needed, yes or no?
