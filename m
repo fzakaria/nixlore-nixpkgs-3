@@ -1,27 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bge: init at 3.1
-Date: Thu, 06 Oct 2016 01:09:48 +0000
-Message-ID: <19073.rc82102149@nixpkgs.nixlore.dev>
-In-Reply-To: <19073.rc81608354@nixpkgs.nixlore.dev>
-References: <19073@nixpkgs.nixlore.dev> <19073.rc81608354@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 3
+Date: Thu, 06 Oct 2016 01:14:32 +0000
+Message-ID: <19253.c251843234@nixpkgs.nixlore.dev>
+In-Reply-To: <19253@nixpkgs.nixlore.dev>
+References: <19253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19073#discussion_r82102149
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19253#issuecomment-251843234
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/bge/default.nix b/pkgs/servers/bge/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +    buildPhase = let
-> +      sbtBootDir = "./.sbt/boot/";
-> +      sbtIvyHome = "/var/tmp/`whoami`/.ivy";
-> +      sbtOpts = "-XX:PermSize=190m -Dsbt.boot.directory=${sbtBootDir} -Dsbt.ivy.home=${sbtIvyHome}";
-> +      in ''
-> +        mkdir -p ${sbtBootDir}
-> +        mkdir -p ${sbtIvyHome}
-
-NixOS with sandboxing enabled.
+@fpletz Could you take a look at openssh? I'm not sure we're vulnerable...
