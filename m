@@ -1,36 +1,45 @@
-From: "DerTim1" <DerTim1@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/85] Fix/openldap
-Date: Thu, 06 Oct 2016 05:48:49 +0000
-Message-ID: <19284@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/85] Set channel and version to 16.09
+Date: Thu, 06 Oct 2016 05:48:50 +0000
+Message-ID: <19284.patch.d6b08acd1cca@nixpkgs.nixlore.dev>
+In-Reply-To: <19284@nixpkgs.nixlore.dev>
+References: <19284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19284/commits/d6b08acd1ccac0d9d502c4b635e00b04d3387f06
 X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add configDir Option to openldap-module to use a slap.d-config-dir instead of slapd.conf (useful for migration from an existing ldap-server
-Enable module support (build-option) for openldap package (major support for existing ldap-setups)
-
-P.S.: Sorry, new to GitHub, I may messed up something with the branches... :-/
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS 16.09
-  - [ ] OS X
-  - [x] Linux (Nix on Ubuntu 16.04)
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/misc/version.nix | 2 +-
+ nixos/release.nix              | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19284
-base-commit: 66d622fbd0f2561b841b629179ffb914eff8147f
+diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+index 2ecdbdbf3925..d2c23b9e6e05 100644
+--- a/nixos/modules/misc/version.nix
++++ b/nixos/modules/misc/version.nix
+@@ -78,7 +78,7 @@ in
+     defaultChannel = mkOption {
+       internal = true;
+       type = types.str;
+-      default = https://nixos.org/channels/nixos-unstable;
++      default = https://nixos.org/channels/nixos-16.09;
+       description = "Default NixOS channel to which the root user is subscribed.";
+     };
+ 
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 70a7ba5af89d..5eb03dc18a39 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -9,7 +9,7 @@ let
+ 
+   version = fileContents ../.version;
+   versionSuffix =
+-    (if stableBranch then "." else "pre") + "${toString nixpkgs.revCount}.${nixpkgs.shortRev}";
++    (if stableBranch then "." else "beta") + "${toString (nixpkgs.revCount - 90538)}.${nixpkgs.shortRev}";
+ 
+   forAllSystems = genAttrs supportedSystems;
+ 
