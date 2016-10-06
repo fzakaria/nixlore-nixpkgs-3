@@ -1,33 +1,35 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mpw segfaults
-Date: Thu, 06 Oct 2016 02:10:34 +0000
-Message-ID: <19280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php-fpm: add reload support
+Date: Thu, 06 Oct 2016 03:02:17 +0000
+Message-ID: <19281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19280
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19281
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-When I run `mpw`, it segfaults!
+Further to #19264, upstream recommends sending USR2 for a graceful reload.
 
-dmesg:
-
-```
-[137483.894693] mpw[22067]: segfault at 8 ip 000000000040727b sp 00007fff182659e0 error 4 in mpw[400000+a000]
-[137582.376629] mpw[24286]: segfault at 0 ip 000000000040727b sp 00007ffc5dc462c0 error 4 in mpw[400000+a000]
-```
-### Steps to reproduce
-1. Install mpw
-2. Run it
-3. Feed it some made up information
-4. Watch it segfault
-## Technical details
-- System: 17.03.git.241de40 (Gorilla)
-- Nixpkgs version: same
+cc: @domenkozar
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/19280
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19281
+base-commit: 66d622fbd0f2561b841b629179ffb914eff8147f
