@@ -1,24 +1,33 @@
-From: "TikhonJelvis" <TikhonJelvis@users.noreply.github.com>
+From: "yotann" <yotann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron fails to build on OSX because assertion fails in libcap/default.nix
-Date: Thu, 06 Oct 2016 22:24:50 +0000
-Message-ID: <19308.c252105818@nixpkgs.nixlore.dev>
-In-Reply-To: <19308@nixpkgs.nixlore.dev>
-References: <19308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] get_iplayer: 2.94 -> 2.97
+Date: Thu, 06 Oct 2016 22:50:59 +0000
+Message-ID: <19313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19308#issuecomment-252105818
-X-GitHub-Login: TikhonJelvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19313
+X-GitHub-Login: yotann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been trying to write a version for OS X myself.
+###### Motivation for this change
 
-There's already a couple of issues (https://github.com/NixOS/nixpkgs/issues/17073 and https://github.com/NixOS/nixpkgs/issues/6689) for building Electron from source, but apparently it's quite difficult—certainly beyond my Nix knowledge to fix.
+New version. Also add metadata and add dependence on atomicparsley (recommended by upstream and used by default if available).
 
-Would it be possible to install Electron on OS X using a binary provided by Electron? I can fetch the Darwin binary as easily as the Linux one, but there are a few things I don't know:
-- what do I need to do with the `Electron.app` file after I downloaded and extracted it?
-- do I need some equivalent of `patchelf` to make external binaries work on OS X with Nix?
-- what does `makeWrapper` do and would I need it for OS X as well?
+Removed VLC dependency and `patchPhase`. VLC is no longer used as of 2.95; the `patchPhase` formerly fixed get_iplayer's updater script, which was removed.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I don't know if installing binaries like this is really practical on OS X or not, but if it is I could definitely work on updating the Electron derivation.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19313
+base-commit: 874411c0e31bcd86afdd9657882cab5dcd6f36ea
