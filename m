@@ -1,15 +1,15 @@
-From: "svenkeidel" <svenkeidel@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeal: 0.2.1 -> 0.3.0
-Date: Thu, 06 Oct 2016 06:39:18 +0000
-Message-ID: <19282.c251879438@nixpkgs.nixlore.dev>
-In-Reply-To: <19282@nixpkgs.nixlore.dev>
-References: <19282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] gnome3_22: call for testing
+Date: Thu, 06 Oct 2016 06:40:08 +0000
+Message-ID: <19081.c251879552@nixpkgs.nixlore.dev>
+In-Reply-To: <19081@nixpkgs.nixlore.dev>
+References: <19081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19282#issuecomment-251879438
-X-GitHub-Login: svenkeidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19081#issuecomment-251879552
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-👍
+@DamienCassou do you want me to rebase onto staging? A few packages have been built there already
