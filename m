@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "hschaeidt" <hschaeidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Fix snmp exporter
+Subject: [PATCH 003/100] Merge remote-tracking branch 'upstream/master'
 Date: Fri, 07 Oct 2016 08:53:03 +0000
-Message-ID: <19319.c252186940@nixpkgs.nixlore.dev>
+Message-ID: <19319.patch.fddbb6f6ecf3@nixpkgs.nixlore.dev>
 In-Reply-To: <19319@nixpkgs.nixlore.dev>
 References: <19319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319#issuecomment-252186940
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/fddbb6f6ecf3fa0f40dd5cbebe5bad946e15645f
+X-GitHub-Login: hschaeidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hschaeidt, thanks for your PR! By analyzing the history of the files in this pull request, we identified @offlinehacker, @letac and @pesterhazy to be potential reviewers.
+[nixlore: commit fddbb6f6ecf3fa0f40dd5cbebe5bad946e15645f is a merge and has no patch of its own.]
