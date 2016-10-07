@@ -1,38 +1,42 @@
-From: "Kranium Gikos Mendoza" <kranium@gikos.net>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] gpxsee: 2.16 -> 2.17 (#18075)
-Date: Fri, 07 Oct 2016 08:53:51 +0000
-Message-ID: <19319.patch.30c62a704705@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] runit: optionally build static runit{,-init}
+Date: Fri, 07 Oct 2016 08:53:52 +0000
+Message-ID: <19319.patch.96a403e5d4ad@nixpkgs.nixlore.dev>
 In-Reply-To: <19319@nixpkgs.nixlore.dev>
 References: <19319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/30c62a704705ff841fc91ad4d64210e4c1dc0e57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/96a403e5d4ad15eacbf96d6cd042dd13320a2b62
 X-GitHub-Login: hschaeidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+May be useful in initrd along with statically linked busybox.
 ---
- pkgs/applications/misc/gpxsee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/system/runit/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
-index 58575af462a2..edc8bbc3f77e 100644
---- a/pkgs/applications/misc/gpxsee/default.nix
-+++ b/pkgs/applications/misc/gpxsee/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/system/runit/default.nix b/pkgs/tools/system/runit/default.nix
+index 87cf720b981e..54899cb14df5 100644
+--- a/pkgs/tools/system/runit/default.nix
++++ b/pkgs/tools/system/runit/default.nix
+@@ -1,4 +1,6 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchurl
++, static ? false
++}:
  
  stdenv.mkDerivation rec {
-   name = "gpxsee-${version}";
--  version = "2.16";
-+  version = "2.17";
+   name = "runit-${version}";
+@@ -15,7 +17,9 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner = "tumic0";
-     repo = "GPXSee";
-     rev = version;
--    sha256 = "0xqmjh071my9klxlk5afx8r673zlknq84n7ain6mz9i8n9m1gviv";
-+    sha256 = "1422kgj972ydasqqm0k02qf3v2py7if2ibri7yjg8awqilacy6by";
-   };
+   doCheck = true;
  
-   nativeBuildInputs = [ qmakeHook ];
+-  postPatch = ''
++  buildInputs = stdenv.lib.optionals static [ stdenv.cc.libc stdenv.cc.libc.static ];
++
++  postPatch = stdenv.lib.optionalString (!static) ''
+     sed -i 's,-static,,g' src/Makefile
+   '';
+ 
