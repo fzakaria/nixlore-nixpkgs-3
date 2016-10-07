@@ -1,31 +1,15 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "hschaeidt" <hschaeidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] nspr: fix bad merge
-Date: Fri, 07 Oct 2016 08:53:01 +0000
-Message-ID: <19319.patch.63a1cfd434bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] Merge remote-tracking branch 'upstream/staging'
+Date: Fri, 07 Oct 2016 08:53:02 +0000
+Message-ID: <19319.patch.41fdade7a5d8@nixpkgs.nixlore.dev>
 In-Reply-To: <19319@nixpkgs.nixlore.dev>
 References: <19319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/63a1cfd434bf3318fd94acc880bbc9b7d60929ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/41fdade7a5d8cea813a97045d9d4d8c69548b034
 X-GitHub-Login: hschaeidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nspr/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
-index f45de877803e..fcd073ab8736 100644
---- a/pkgs/development/libraries/nspr/default.nix
-+++ b/pkgs/development/libraries/nspr/default.nix
-@@ -30,8 +30,6 @@ stdenv.mkDerivation {
-     moveToOutput share "$dev" # just aclocal
-   '';
- 
--  buildInputs = [] ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
--
-   enableParallelBuilding = true;
- 
-   meta = {
+[nixlore: commit 41fdade7a5d8cea813a97045d9d4d8c69548b034 is a merge and has no patch of its own.]
