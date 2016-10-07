@@ -1,30 +1,37 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Tristan Helmich" <tristan.helmich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] fix merge
-Date: Fri, 07 Oct 2016 08:54:29 +0000
-Message-ID: <19319.patch.dce30587dcb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] graylog: 2.0.3 -> 2.1.0
+Date: Fri, 07 Oct 2016 08:54:30 +0000
+Message-ID: <19319.patch.b7370040828a@nixpkgs.nixlore.dev>
 In-Reply-To: <19319@nixpkgs.nixlore.dev>
 References: <19319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/dce30587dcb7e442a8340c175f0d3d489f994404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/b7370040828a26b573c80b12c611af08ea6e749f
 X-GitHub-Login: hschaeidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/openldap/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/tools/misc/graylog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
-index e6f3390ce4fa..8d1d54c85058 100644
---- a/pkgs/development/libraries/openldap/default.nix
-+++ b/pkgs/development/libraries/openldap/default.nix
-@@ -44,7 +44,6 @@ stdenv.mkDerivation rec {
-   #    Delete these to let patchelf discover the right path instead.
-   #    FIXME: that one can be removed when https://github.com/NixOS/patchelf/pull/98
-   #    is in Nixpkgs patchelf.
-->>>>>>> upstream/master
-   preFixup = ''
-     sed -e 's,-lsasl2,-L${cyrus_sasl.out}/lib -lsasl2,' \
-         -e 's,-lssl,-L${openssl.out}/lib -lssl,' \
+diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
+index c4b099956251..5a007a0ac727 100644
+--- a/pkgs/tools/misc/graylog/default.nix
++++ b/pkgs/tools/misc/graylog/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.0.3";
++  version = "2.1.0";
+   name = "graylog-${version}";
+ 
+   src = fetchurl {
+     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
+-    sha256 = "1p6gl36g3ips5ry2mqcfsr49siki5lx7xhqjl0sy9bsx26vnzgrc";
++    sha256 = "09rcgjxnv235a9rvyfcfdjvmr3rjb0jg5sph8sqvzgspvas9pgvn";
+   };
+ 
+   dontBuild = true;
