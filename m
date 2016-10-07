@@ -1,15 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] get_iplayer: 2.94 -> 2.97
-Date: Fri, 07 Oct 2016 07:48:03 +0000
-Message-ID: <19313.c252175006@nixpkgs.nixlore.dev>
-In-Reply-To: <19313@nixpkgs.nixlore.dev>
-References: <19313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] gnome3_22: call for testing
+Date: Fri, 07 Oct 2016 07:55:14 +0000
+Message-ID: <19081.c252176324@nixpkgs.nixlore.dev>
+In-Reply-To: <19081@nixpkgs.nixlore.dev>
+References: <19081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19313#issuecomment-252175006
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19081#issuecomment-252176324
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works with Bake Off :cookie: :cake: :custard: :+1:
+@groxxda I vote for merging that awesome work today and adding you as a Gnome maintainer. There will be time later to fix the problems we find.
