@@ -1,52 +1,41 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] gnupg21: remove obsolete patch
-Date: Fri, 07 Oct 2016 08:53:12 +0000
-Message-ID: <19319.patch.dadcf6e31353@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] slock: add patch to fix CVE-2016-6866
+Date: Fri, 07 Oct 2016 08:53:13 +0000
+Message-ID: <19319.patch.c35a35999283@nixpkgs.nixlore.dev>
 In-Reply-To: <19319@nixpkgs.nixlore.dev>
 References: <19319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/dadcf6e31353361292767bfc50ef97d689da29a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/c35a359992836a61116e6f5259fb34e766b944b0
 X-GitHub-Login: hschaeidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/gnupg/21.nix                  |  4 ----
- pkgs/tools/security/gnupg/fix-gpgsm-linking.patch | 11 -----------
- 2 files changed, 15 deletions(-)
- delete mode 100644 pkgs/tools/security/gnupg/fix-gpgsm-linking.patch
+ pkgs/misc/screensavers/slock/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/gnupg/21.nix b/pkgs/tools/security/gnupg/21.nix
-index cb0f8590ce3b..34042d802ccb 100644
---- a/pkgs/tools/security/gnupg/21.nix
-+++ b/pkgs/tools/security/gnupg/21.nix
-@@ -27,10 +27,6 @@ stdenv.mkDerivation rec {
-     readline libusb gnutls adns openldap zlib bzip2
-   ];
- 
--  # gpgsm-linking is fixed by commit (c49c43d7) in the gnupg master branch;
--  # fix-gpgsm-linking.patch should be dropped after gnupg 2.1.15 is released
--  patches = [ ./fix-gpgsm-linking.patch ];
--
-   postPatch = stdenv.lib.optionalString stdenv.isLinux ''
-     sed -i 's,"libpcsclite\.so[^"]*","${pcsclite}/lib/libpcsclite.so",g' scd/scdaemon.c
-   ''; #" fix Emacs syntax highlighting :-(
-diff --git a/pkgs/tools/security/gnupg/fix-gpgsm-linking.patch b/pkgs/tools/security/gnupg/fix-gpgsm-linking.patch
-deleted file mode 100644
-index 290d43f5b0d4..000000000000
---- a/pkgs/tools/security/gnupg/fix-gpgsm-linking.patch
-+++ /dev/null
-@@ -1,11 +0,0 @@
----- a/tests/gpgscm/Makefile.in
--+++ b/tests/gpgscm/Makefile.in
--@@ -457,7 +457,7 @@
-- 	scheme-config.h opdefines.h scheme.c scheme.h scheme-private.h
-- 
-- gpgscm_LDADD = $(LDADD) $(common_libs) \
---	$(NETLIBS) $(LIBICONV) $(LIBREADLINE) \
--+	$(NETLIBS) $(LIBICONV) $(LIBREADLINE) $(LIBINTL) \
-- 	$(LIBGCRYPT_LIBS) $(GPG_ERROR_LIBS)
-- 
-- t_child_SOURCES = t-child.c
+diff --git a/pkgs/misc/screensavers/slock/default.nix b/pkgs/misc/screensavers/slock/default.nix
+index 4e419b6cbb6d..8c4d5f9abc2a 100644
+--- a/pkgs/misc/screensavers/slock/default.nix
++++ b/pkgs/misc/screensavers/slock/default.nix
+@@ -1,10 +1,17 @@
+-{ stdenv, fetchurl, xproto, libX11, libXext, libXrandr }:
++{ stdenv, fetchurl, fetchpatch, xproto, libX11, libXext, libXrandr }:
+ stdenv.mkDerivation rec {
+   name = "slock-1.3";
+   src = fetchurl {
+     url = "http://dl.suckless.org/tools/${name}.tar.gz";
+     sha256 = "065xa9hl7zn0lv2f7yjxphqsa35rg6dn9hv10gys0sh4ljpa7d5s";
+   };
++  patches = [
++    (fetchpatch {
++      url = "http://s1m0n.dft-labs.eu/files/slock/slock.c.patch";
++      addPrefixes = true;
++      sha256 = "1g79y8yi04lnw9pyydxjh5hrw6cyqg2l0h5nv8qz62w844n4psi6";
++    })
++  ];
+   buildInputs = [ xproto libX11 libXext libXrandr ];
+   installFlags = "DESTDIR=\${out} PREFIX=";
+   meta = with stdenv.lib; {
