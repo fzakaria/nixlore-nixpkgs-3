@@ -1,15 +1,15 @@
-From: "gabesoft" <gabesoft@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] camingo-code: init at 1.0
-Date: Fri, 07 Oct 2016 00:53:05 +0000
-Message-ID: <19310.c252127943@nixpkgs.nixlore.dev>
-In-Reply-To: <19310@nixpkgs.nixlore.dev>
-References: <19310@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 3
+Date: Fri, 07 Oct 2016 01:13:29 +0000
+Message-ID: <19253.closed.1475802809@nixpkgs.nixlore.dev>
+In-Reply-To: <19253@nixpkgs.nixlore.dev>
+References: <19253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19310#issuecomment-252127943
-X-GitHub-Login: gabesoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19253
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed
+Closed.
