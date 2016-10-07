@@ -1,48 +1,33 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: timedatectl status always reports UTC timezone
-Date: Fri, 07 Oct 2016 20:48:50 +0000
-Message-ID: <19339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix xml validation error in NixOS releases documentation
+Date: Fri, 07 Oct 2016 20:50:56 +0000
+Message-ID: <19340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19339
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19340
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-`timedatectl status` is meant to show the current timezone. It doesn't.
-
-(I have some reason to believe that this is connected to Steam game failures, but still working on that. In any case...)
-### Steps to reproduce
-
-Set time.timeZone to anything other than UTC. Rebuild your system. Run `timedatectl status`
-
-The output will be in UTC, with no timezone shown:
-
-```
-$  timedatectl status
-  Local time: Fri 2016-10-07 20:42:31 UTC
-  Universal time: Fri 2016-10-07 20:42:31 UTC
-  RTC time: Fri 2016-10-07 20:42:31
-  Time zone: n/a (UTC, +0000)
-  Network time on: n/a
-  NTP synchronized: yes
-  RTC in local TZ: no
-
-$ date
-Fri Oct  7 21:46:16 IST 2016
-
-$ grep timeZone /etc/nixos/configuration.nix
-  time.timeZone = "Europe/Dublin";
-```
-
-`timedatectl list-timezones` lists only UTC.
-## Technical details
-- System: 17.03pre92039.adfcc2d (Gorilla)
-- Nix version: nix-env (Nix) 1.11.4
-- Nixpkgs version: 17.03pre92039.adfcc2d
+Schema validation failes because the `&` in the url is interpreted as XML entity.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/19339
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19340
+base-commit: 7e5a393e8cf9ed1f46baf0b5160450ba76dabe70
