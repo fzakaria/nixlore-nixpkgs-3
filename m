@@ -1,33 +1,34 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] redmine: mark as broken
-Date: Fri, 07 Oct 2016 10:10:11 +0000
-Message-ID: <19321.patch.f90e98232171@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] cryptopp: mark as broken
+Date: Fri, 07 Oct 2016 10:10:12 +0000
+Message-ID: <19321.patch.41fbcc240013@nixpkgs.nixlore.dev>
 In-Reply-To: <19321@nixpkgs.nixlore.dev>
 References: <19321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19321/commits/f90e982321719d866d6e92e7c4e6f797ab872e60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19321/commits/41fbcc24001366eb2d446c467efb8b0223cad094
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/NixOS/nixpkgs/issues/18856
-(cherry picked from commit f9c9c1dac85444be95e970bced3d7dbbf7c7086d)
+(cherry picked from commit 32ed8343877421e116413254944cbfe9455de4cb)
 ---
- pkgs/applications/version-management/redmine/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/libraries/crypto++/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/redmine/default.nix b/pkgs/applications/version-management/redmine/default.nix
-index 0cb498fec069..f2786b15f344 100644
---- a/pkgs/applications/version-management/redmine/default.nix
-+++ b/pkgs/applications/version-management/redmine/default.nix
-@@ -67,5 +67,8 @@ in stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-     maintainers = [ maintainers.garbas ];
-     license = licenses.gpl2;
+diff --git a/pkgs/development/libraries/crypto++/default.nix b/pkgs/development/libraries/crypto++/default.nix
+index 940af8c44e91..6fbd9451c564 100644
+--- a/pkgs/development/libraries/crypto++/default.nix
++++ b/pkgs/development/libraries/crypto++/default.nix
+@@ -45,6 +45,8 @@ stdenv.mkDerivation rec {
+     license = licenses.boost;
+     platforms = platforms.all;
+     maintainers = [ ];
 +    # Marked as broken due to needing an update for security issues.
 +    # See: https://github.com/NixOS/nixpkgs/issues/18856
 +    broken = true;
    };
  }
+-
