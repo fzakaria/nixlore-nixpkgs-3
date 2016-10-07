@@ -1,15 +1,33 @@
-From: "reinhardt" <reinhardt@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSH X forwarding broken
-Date: Fri, 07 Oct 2016 04:56:24 +0000
-Message-ID: <19246.c252153025@nixpkgs.nixlore.dev>
-In-Reply-To: <19246@nixpkgs.nixlore.dev>
-References: <19246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ponymix: fix build
+Date: Fri, 07 Oct 2016 06:20:24 +0000
+Message-ID: <19317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19246#issuecomment-252153025
-X-GitHub-Login: reinhardt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19317
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So does that explain why setting setXAuthLocation alone still gets me the error?
+###### Motivation for this change
+
+Fix ponymix build. (The source was broken)
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19317
+base-commit: b2c94025297d65b874c4597143e60f716ac8f939
