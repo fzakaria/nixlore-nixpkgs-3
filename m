@@ -1,40 +1,38 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] utillinux: 2.28 -> 2.28.1
-Date: Fri, 07 Oct 2016 08:53:06 +0000
-Message-ID: <19319.patch.66bac1ad4825@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] libseccomp: 2.3.0 -> 2.3.1
+Date: Fri, 07 Oct 2016 08:53:07 +0000
+Message-ID: <19319.patch.7872633ba547@nixpkgs.nixlore.dev>
 In-Reply-To: <19319@nixpkgs.nixlore.dev>
 References: <19319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/66bac1ad4825c05edc235396de02c3cc7c0b57c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/7872633ba547eb012326310e798b8eb9006e88ed
 X-GitHub-Login: hschaeidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/util-linux/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libseccomp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-index 5c3a0d78d992..4d4a22fc720d 100644
---- a/pkgs/os-specific/linux/util-linux/default.nix
-+++ b/pkgs/os-specific/linux/util-linux/default.nix
-@@ -2,11 +2,14 @@
+diff --git a/pkgs/development/libraries/libseccomp/default.nix b/pkgs/development/libraries/libseccomp/default.nix
+index e30271aaa384..a086ae890bd0 100644
+--- a/pkgs/development/libraries/libseccomp/default.nix
++++ b/pkgs/development/libraries/libseccomp/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, getopt }:
+ 
+-let version = "2.3.0"; in
++let version = "2.3.1"; in
  
  stdenv.mkDerivation rec {
-   name = "util-linux-${version}";
--  version = "2.28";
-+  version = stdenv.lib.concatStringsSep "." ([ majorVersion ]
-+    ++ stdenv.lib.optional (patchVersion != "") patchVersion);
-+  majorVersion = "2.28";
-+  patchVersion = "1";
+   name = "libseccomp-${version}";
  
    src = fetchurl {
--    url = "mirror://kernel/linux/utils/util-linux/v${version}/${name}.tar.xz";
--    sha256 = "1fql204qn3098j34yd358l85ffp7a4kqjf7jf1qk2b4al7i4fn1r";
-+    url = "mirror://kernel/linux/utils/util-linux/v${majorVersion}/${name}.tar.xz";
-+    sha256 = "03xnaw3c7pavxvvh1vnimcr44hlhhf25whawiyv8dxsflfj4xkiy";
+     url = "https://github.com/seccomp/libseccomp/releases/download/v${version}/libseccomp-${version}.tar.gz";
+-    sha256 = "07chdgr87aayn6sjm94y6gisl4j6si1hr9cqhs09l9bqfnky6mnp";
++    sha256 = "0asnlkzqms520r0dra08dzcz5hh6hs7lkajfw9wij3vrd0hxsnzz";
    };
  
-   patches = [
+   buildInputs = [ getopt ];
