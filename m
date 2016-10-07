@@ -1,72 +1,64 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] arcanist: 20160516 -> 20160825
-Date: Fri, 07 Oct 2016 08:53:19 +0000
-Message-ID: <19319.patch.6651ec9600f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] nginx module: add index and tryFiles
+Date: Fri, 07 Oct 2016 08:53:20 +0000
+Message-ID: <19319.patch.43d2b58c5dc5@nixpkgs.nixlore.dev>
 In-Reply-To: <19319@nixpkgs.nixlore.dev>
 References: <19319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/6651ec9600f3a39f0410754bb0b2087d53b05043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/43d2b58c5dc5aae8c1b69fa70524c1af8e5f141a
 X-GitHub-Login: hschaeidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/misc/arcanist/default.nix           | 30 ++++++++++---------
- 1 file changed, 16 insertions(+), 14 deletions(-)
+ .../services/web-servers/nginx/default.nix    |  2 ++
+ .../web-servers/nginx/location-options.nix    | 21 +++++++++++++++++--
+ 2 files changed, 21 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/arcanist/default.nix b/pkgs/development/tools/misc/arcanist/default.nix
-index 49e5c67572bf..33b782098c5f 100644
---- a/pkgs/development/tools/misc/arcanist/default.nix
-+++ b/pkgs/development/tools/misc/arcanist/default.nix
-@@ -1,33 +1,35 @@
--{ stdenv, fetchgit, php, flex, makeWrapper }:
-+{ stdenv, fetchFromGitHub, php, flex, makeWrapper }:
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 6890319b63bb..eab9889e89b3 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -165,6 +165,8 @@ let
+   mkLocations = locations: concatStringsSep "\n" (mapAttrsToList (location: config: ''
+     location ${location} {
+       ${optionalString (config.proxyPass != null) "proxy_pass ${config.proxyPass};"}
++      ${optionalString (config.index != null) "index ${config.index};"}
++      ${optionalString (config.tryFiles != null) "try_files ${config.tryFiles};"}
+       ${optionalString (config.root != null) "root ${config.root};"}
+       ${config.extraConfig}
+     }
+diff --git a/nixos/modules/services/web-servers/nginx/location-options.nix b/nixos/modules/services/web-servers/nginx/location-options.nix
+index 8aaa3e96f800..e1885b160664 100644
+--- a/nixos/modules/services/web-servers/nginx/location-options.nix
++++ b/nixos/modules/services/web-servers/nginx/location-options.nix
+@@ -14,8 +14,25 @@ with lib;
+       default = null;
+       example = "http://www.example.org/";
+       description = ''
+-        Adds proxy_pass directive and sets default proxy headers Host, X-Real-Ip
+-        and X-Forwarded-For.
++        Adds proxy_pass directive.
++      '';
++    };
++
++    index = mkOption {
++      type = types.nullOr types.str;
++      default = null;
++      example = "index.php index.html";
++      description = ''
++        Adds index directive.
++      '';
++    };
++
++    tryFiles = mkOption {
++      type = types.nullOr types.str;
++      default = null;
++      example = "$uri =404";
++      description = ''
++        Adds try_files directive.
+       '';
+     };
  
- let
--  libphutil = fetchgit {
--    url    = "git://github.com/phacility/libphutil.git";
--    rev    = "b25e0477b280ca3e8345bb97cd55e95bcb5023ec";
--    sha256 = "04l1am6k3xcjya3dscjb3vacg0fklbzqiv84qqi98rq3b3mgyhz8";
-+  libphutil = fetchFromGitHub {
-+    owner = "phacility";
-+    repo = "libphutil";
-+    rev = "5fd1af8b4f2b9631e2ceb06bd88d21f2416123c2";
-+    sha256 = "06zkfkgwni8prr3cnsbf1h4s30k4v00y8ll1bcl6282xynnh3gf6";
-   };
--  arcanist = fetchgit {
--    url    = "git://github.com/phacility/arcanist.git";
--    rev    = "2234c8cacc21ce61c9c10e8e5918b6a63cc38fc8";
--    sha256 = "1c0wsgg10v94iy8dwa8pw4qcxafn7nvb9s57x2ps4a08lxakimn0";
-+  arcanist = fetchFromGitHub {
-+    owner = "phacility";
-+    repo = "arcanist";
-+    rev = "9e82ef979e8148c43b9b8439025d505b1219e213";
-+    sha256 = "0h7ny8wr3cjn105gyzhd4qmhhccd0ilalslsdjj10nxxw2cgn193";
-   };
- in
- stdenv.mkDerivation rec {
-   name    = "arcanist-${version}";
--  version = "20160516";
-+  version = "20160825";
- 
-   src = [ arcanist libphutil ];
-   buildInputs = [ php makeWrapper flex ];
- 
-   unpackPhase = "true";
-   buildPhase = ''
--    ORIG=`pwd`
-     cp -R ${libphutil} libphutil
-     cp -R ${arcanist} arcanist
-     chmod +w -R libphutil arcanist
--    cd libphutil/support/xhpast
--    make clean all install
--    cd $ORIG
-+    (
-+      cd libphutil/support/xhpast
-+      make clean all install
-+    )
-   '';
-   installPhase = ''
-     mkdir -p $out/bin $out/libexec
