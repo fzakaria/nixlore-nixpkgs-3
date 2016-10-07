@@ -1,47 +1,33 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] toDerivation: Provide "out" and "outputName" attributes
+Subject: [PATCH 0/1] esqueleto: fix compilation with ghc-8.0.1
 Date: Fri, 07 Oct 2016 10:10:20 +0000
-Message-ID: <19321.patch.5eba6ee3cf1d@nixpkgs.nixlore.dev>
-In-Reply-To: <19321@nixpkgs.nixlore.dev>
-References: <19321@nixpkgs.nixlore.dev>
+Message-ID: <19322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19321/commits/5eba6ee3cf1d4bac1e4485dbc92e6e0272bc9c32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19322
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1c043e0749bd29f1393aa5375dd8962d744643e0)
----
- lib/attrsets.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 539eeb7b1721..1f381c5e7213 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -296,12 +296,17 @@ rec {
- 
-   /* Converts a store path to a fake derivation. */
-   toDerivation = path:
--    let path' = builtins.storePath path; in
--    { type = "derivation";
--      name = builtins.unsafeDiscardStringContext (builtins.substring 33 (-1) (baseNameOf path'));
--      outPath = path';
--      outputs = [ "out" ];
--    };
-+    let
-+      path' = builtins.storePath path;
-+      res =
-+        { type = "derivation";
-+          name = builtins.unsafeDiscardStringContext (builtins.substring 33 (-1) (baseNameOf path'));
-+          outPath = path';
-+          outputs = [ "out" ];
-+          out = res;
-+          outputName = "out";
-+        };
-+    in res;
- 
- 
-   /* If `cond' is true, return the attribute set `as',
+https://github.com/NixOS/nixpkgs/issues/19247
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19322
+base-commit: baaac05adb19ac9f280ef335a4520ec1f4b2432c
