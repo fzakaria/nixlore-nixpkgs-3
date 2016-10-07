@@ -1,35 +1,38 @@
 From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] forkstat: 0.01.13 -> 0.01.14 (#18076)
-Date: Fri, 07 Oct 2016 08:53:50 +0000
-Message-ID: <19319.patch.6b642c7b5c44@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] gpxsee: 2.16 -> 2.17 (#18075)
+Date: Fri, 07 Oct 2016 08:53:51 +0000
+Message-ID: <19319.patch.30c62a704705@nixpkgs.nixlore.dev>
 In-Reply-To: <19319@nixpkgs.nixlore.dev>
 References: <19319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/6b642c7b5c440cd12a3df413bd71430efbd00f72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/30c62a704705ff841fc91ad4d64210e4c1dc0e57
 X-GitHub-Login: hschaeidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/forkstat/default.nix | 4 ++--
+ pkgs/applications/misc/gpxsee/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/forkstat/default.nix b/pkgs/os-specific/linux/forkstat/default.nix
-index 3a253003e8e1..a0478af912c8 100644
---- a/pkgs/os-specific/linux/forkstat/default.nix
-+++ b/pkgs/os-specific/linux/forkstat/default.nix
-@@ -2,10 +2,10 @@
+diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
+index 58575af462a2..edc8bbc3f77e 100644
+--- a/pkgs/applications/misc/gpxsee/default.nix
++++ b/pkgs/applications/misc/gpxsee/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   name = "forkstat-${version}";
--  version = "0.01.13";
-+  version = "0.01.14";
-   src = fetchurl {
-     url = "http://kernel.ubuntu.com/~cking/tarballs/forkstat/forkstat-${version}.tar.gz";
--    sha256 = "12dmqpv0q3x166sya93rhcj7vs4868x7y7lwfwv9l54hhirpamhq";
-+    sha256 = "0yj3mhf9b2nm8fnz4vf2fqdd8417g30p2sgv3ilq3zwy4hbg9bav";
+   name = "gpxsee-${version}";
+-  version = "2.16";
++  version = "2.17";
+ 
+   src = fetchFromGitHub {
+     owner = "tumic0";
+     repo = "GPXSee";
+     rev = version;
+-    sha256 = "0xqmjh071my9klxlk5afx8r673zlknq84n7ain6mz9i8n9m1gviv";
++    sha256 = "1422kgj972ydasqqm0k02qf3v2py7if2ibri7yjg8awqilacy6by";
    };
-   installFlags = [ "DESTDIR=$(out)" ];
-   postInstall = ''
+ 
+   nativeBuildInputs = [ qmakeHook ];
