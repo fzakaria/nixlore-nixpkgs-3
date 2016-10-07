@@ -1,37 +1,137 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] libupnp: 1.6.19 -> 1.6.20 for CVE-2016-6255
-Date: Fri, 07 Oct 2016 10:09:22 +0000
-Message-ID: <19321.patch.9cc75ca2b486@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] wordpress: 4.3.1 -> 4.6.1 + add a test
+Date: Fri, 07 Oct 2016 10:09:23 +0000
+Message-ID: <19321.patch.c32d890924c6@nixpkgs.nixlore.dev>
 In-Reply-To: <19321@nixpkgs.nixlore.dev>
 References: <19321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19321/commits/9cc75ca2b486d37f3b59ad066d5151f907d26adc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19321/commits/c32d890924c643645c8b4a453e4f2916cae595c5
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 60a004cf0c75b63aabd6a08d3f5680700f240d69)
+(cherry picked from commit 4671806183e05e839fa4fe9459079ad527e52905)
 ---
- pkgs/development/libraries/pupnp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../web-servers/apache-httpd/wordpress.nix    | 11 ++--
+ nixos/tests/wordpress.nix                     | 60 +++++++++++++++++++
+ 2 files changed, 66 insertions(+), 5 deletions(-)
+ create mode 100644 nixos/tests/wordpress.nix
 
-diff --git a/pkgs/development/libraries/pupnp/default.nix b/pkgs/development/libraries/pupnp/default.nix
-index 2138e1689b39..b1d2b1fd92ec 100644
---- a/pkgs/development/libraries/pupnp/default.nix
-+++ b/pkgs/development/libraries/pupnp/default.nix
-@@ -1,11 +1,11 @@
- { fetchurl, stdenv }:
+diff --git a/nixos/modules/services/web-servers/apache-httpd/wordpress.nix b/nixos/modules/services/web-servers/apache-httpd/wordpress.nix
+index 937b2698ce9b..007c7669d8ac 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/wordpress.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/wordpress.nix
+@@ -5,7 +5,8 @@ with lib;
  
- stdenv.mkDerivation rec {
--  name = "libupnp-1.6.19";
-+  name = "libupnp-1.6.20";
+ let
  
-   src = fetchurl {
-     url = "mirror://sourceforge/pupnp/${name}.tar.bz2";
--    sha256 = "0amjv4lypvclmi4vim2qdyw5xa6v4x50zjgf682vahqjc0wjn55k";
-+    sha256 = "0qrsdsb1qm85hc4jy04qph895613d148f0x1mmk6z99y3q43fdgf";
-   };
+-  version = "4.3.1";
++  # Upgrading? We have a test! nix-build ./nixos/tests/wordpress.nix
++  version = "4.6.1";
+   fullversion = "${version}";
  
-   hardeningDisable = [ "fortify" ];
+   # Our bare-bones wp-config.php file using the above settings
+@@ -74,7 +75,7 @@ let
+       owner = "WordPress";
+       repo = "WordPress";
+       rev = "${fullversion}";
+-      sha256 = "1rk10vcv4z9p04hfzc0wkbilrgx7m9ssyr6c3w6vw3vl1bcgqxza";
++      sha256 = "0n82xgjg1ry2p73hhgpslnkdzrma5n6hxxq76s7qskkzj0qjfvpn";
+     };
+     installPhase = ''
+       mkdir -p $out
+@@ -98,7 +99,7 @@ let
+       # symlink additional plugin(s)
+       ${concatMapStrings (plugin: "ln -s ${plugin} $out/wp-content/plugins/${plugin.name}\n") (config.plugins) }
+ 
+-      # symlink additional translation(s) 
++      # symlink additional translation(s)
+       mkdir -p $out/wp-content/languages
+       ${concatMapStrings (language: "ln -s ${language}/*.mo ${language}/*.po $out/wp-content/languages/\n") (selectedLanguages) }
+     '';
+@@ -123,7 +124,7 @@ in
+   options = {
+     dbHost = mkOption {
+       default = "localhost";
+-      description = "The location of the database server.";  
++      description = "The location of the database server.";
+       example = "localhost";
+     };
+     dbName = mkOption {
+@@ -253,7 +254,7 @@ in
+       done
+       ${pkgs.mysql}/bin/mysql -e 'CREATE DATABASE ${config.dbName};'
+       ${pkgs.mysql}/bin/mysql -e 'GRANT ALL ON ${config.dbName}.* TO ${config.dbUser}@localhost IDENTIFIED BY "${config.dbPassword}";'
+-    else 
++    else
+       echo "Good, no need to do anything database related."
+     fi
+   '';
+diff --git a/nixos/tests/wordpress.nix b/nixos/tests/wordpress.nix
+new file mode 100644
+index 000000000000..afee1f7f6dd4
+--- /dev/null
++++ b/nixos/tests/wordpress.nix
+@@ -0,0 +1,60 @@
++import ./make-test.nix ({ pkgs, ... }:
++
++{
++  name = "wordpress";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ grahamc ]; # under duress!
++  };
++
++  nodes =
++    { web =
++        { config, pkgs, ... }:
++        {
++          services.mysql.enable = true;
++          services.mysql.package = pkgs.mysql;
++          services.mysql.initialScript = pkgs.writeText "start.sql" ''
++            CREATE DATABASE wordpress;
++	    CREATE USER 'wordpress'@'localhost' IDENTIFIED BY 'wordpress';
++            GRANT ALL on wordpress.* TO 'wordpress'@'localhost';
++          '';
++
++          services.httpd = {
++            enable = true;
++            logPerVirtualHost = true;
++            adminAddr="js@lastlog.de";
++            extraModules = [
++              { name = "php7"; path = "${pkgs.php}/modules/libphp7.so"; }
++            ];
++
++            virtualHosts = [
++              {
++                hostName = "wordpress";
++                extraSubservices =
++                  [
++                    {
++                      serviceType = "wordpress";
++                      dbPassword = "wordpress";
++                      wordpressUploads = "/data/uploads";
++                      languages = [ "de_DE" "en_GB" ];
++                    }
++                  ];
++              }
++            ];
++          };
++        };
++    };
++
++  testScript =
++    { nodes, ... }:
++    ''
++      startAll;
++
++      $web->waitForUnit("mysql");
++      $web->waitForUnit("httpd");
++
++      $web->succeed("curl -L 127.0.0.1:80 | grep 'Welcome to the famous'");
++
++
++    '';
++
++})
