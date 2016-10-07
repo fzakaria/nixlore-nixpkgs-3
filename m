@@ -1,55 +1,46 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] sage: fix build
-Date: Fri, 07 Oct 2016 08:54:08 +0000
-Message-ID: <19319.patch.652ac93f204e@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] rtags: git-2016-04-29 -> 2.3
+Date: Fri, 07 Oct 2016 08:54:09 +0000
+Message-ID: <19319.patch.44d9a54a19f9@nixpkgs.nixlore.dev>
 In-Reply-To: <19319@nixpkgs.nixlore.dev>
 References: <19319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/652ac93f204ec08e77fadc32bf47daa5fe7c48e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/44d9a54a19f9db3e3f28577a83f5a8decb33baac
 X-GitHub-Login: hschaeidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #17842
+should fix the darwin build
 ---
- pkgs/applications/science/math/sage/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/tools/rtags/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/science/math/sage/default.nix b/pkgs/applications/science/math/sage/default.nix
-index 6e0b4313b47d..9e17fe60c295 100644
---- a/pkgs/applications/science/math/sage/default.nix
-+++ b/pkgs/applications/science/math/sage/default.nix
-@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
-   name = "sage-6.8";
+diff --git a/pkgs/development/tools/rtags/default.nix b/pkgs/development/tools/rtags/default.nix
+index 06ab4ffed3ca..959681c7e1a8 100644
+--- a/pkgs/development/tools/rtags/default.nix
++++ b/pkgs/development/tools/rtags/default.nix
+@@ -2,8 +2,7 @@
  
-   src = fetchurl {
--    url = "mirror://sagemath/${name}.tar.gz";
-+    url = "http://old.files.sagemath.org/src-old/${name}.tar.gz";
-     sha256 = "102mrzzi215g1xn5zgcv501x9sghwg758jagx2jixvg1rj2jijj9";
-   };
+ stdenv.mkDerivation rec {
+   name = "rtags-${version}";
+-  version = "git-2016-04-29";
+-  rev = "233543d343bf86fa31c35ee21242fa2da3a965ab";
++  version = "2.3";
  
-@@ -18,11 +18,14 @@ stdenv.mkDerivation rec {
+   buildInputs = [ cmake llvmPackages.llvm openssl llvmPackages.clang emacs ];
  
-   enableParallelBuilding = true;
- 
-+  hardeningDisable = [ "format" ];
-+
-   preConfigure = ''
-     export SAGE_NUM_THREADS=$NIX_BUILD_CORES
-     export SAGE_ATLAS_ARCH=fast
-     mkdir -p $out/sageHome
-     export HOME=$out/sageHome
-+    export CPPFLAGS="-P"
+@@ -13,10 +12,10 @@ stdenv.mkDerivation rec {
    '';
  
-   preBuild = "patchShebangs build";
-@@ -30,7 +33,6 @@ stdenv.mkDerivation rec {
-   installPhase = ''DESTDIR=$out make install'';
+   src = fetchgit {
+-    inherit rev;
++    rev = "refs/tags/v${version}";
+     fetchSubmodules = true;
+     url = "https://github.com/andersbakken/rtags.git";
+-    sha256 = "10j1s7kvnd5823p1kgx3hyca9jz9j27y6xk0q208p095wf8hk105";
++    sha256 = "05kzch88x2wiimygfli6vsr9i5hzgkybsya8qx4zvb6daip4b7yf";
+   };
  
    meta = {
--    broken = true;
-     homepage = "http://www.sagemath.org";
-     description = "A free open source mathematics software system";
-     license = stdenv.lib.licenses.gpl2Plus;
