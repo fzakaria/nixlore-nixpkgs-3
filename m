@@ -1,19 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goDeps: support fetchFromGitHub to fetch Go libs
-Date: Fri, 07 Oct 2016 08:32:50 +0000
-Message-ID: <19311.c252183031@nixpkgs.nixlore.dev>
-In-Reply-To: <19311@nixpkgs.nixlore.dev>
-References: <19311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] styx: init at 0.1.0
+Date: Fri, 07 Oct 2016 08:38:16 +0000
+Message-ID: <19318.merged.1475829496@nixpkgs.nixlore.dev>
+In-Reply-To: <19318@nixpkgs.nixlore.dev>
+References: <19318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19311#issuecomment-252183031
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19318
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I think that would be useful as a general idea.
-
-There should be a way to say `./fetchSources ./deps.nix` where deps.nix is in the NIXON or JSON format. Then it's easy to build tools that look for upstream releases and update just those files.
-
-I am currently thinking in the same lines related to multi-arch binary releases. There should be a way to say `nix-prefetch-url -A mypackage.src.all` and get the sha of all the archs. Ideally nix-prefetch-url also generates the deps.nix format and then we're gold :)
+Merged into master as 86afc6f1457ee8bbb1162ad62c5520dd96117d68.
