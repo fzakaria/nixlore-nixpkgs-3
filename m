@@ -1,15 +1,19 @@
-From: "cko" <cko@users.noreply.github.com>
+From: "reinhardt" <reinhardt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arduino: 1.6.9 -> 1.6.12
-Date: Fri, 07 Oct 2016 09:49:27 +0000
-Message-ID: <19211.c252199784@nixpkgs.nixlore.dev>
-In-Reply-To: <19211@nixpkgs.nixlore.dev>
-References: <19211@nixpkgs.nixlore.dev>
+Subject: Re: SSH X forwarding broken
+Date: Fri, 07 Oct 2016 10:03:02 +0000
+Message-ID: <19246.c252204090@nixpkgs.nixlore.dev>
+In-Reply-To: <19246@nixpkgs.nixlore.dev>
+References: <19246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19211#issuecomment-252199784
-X-GitHub-Login: cko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19246#issuecomment-252204090
+X-GitHub-Login: reinhardt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@binarin I updated the PR. Could you have a look if I removed the right things?
+Ah, I see, thanks!
+
+So I'm assuming there was some change to all this that broke my config. Since I know what to do now I'm OK with not digging any deeper and closing this.
+
+Thank you everyone!
