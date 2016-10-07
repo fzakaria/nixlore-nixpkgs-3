@@ -1,63 +1,55 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] vim-indent-guides: init at 2016-04-17
-Date: Fri, 07 Oct 2016 08:54:07 +0000
-Message-ID: <19319.patch.df4fb8b22fe5@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] sage: fix build
+Date: Fri, 07 Oct 2016 08:54:08 +0000
+Message-ID: <19319.patch.652ac93f204e@nixpkgs.nixlore.dev>
 In-Reply-To: <19319@nixpkgs.nixlore.dev>
 References: <19319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/df4fb8b22fe51088ec7db54eecbf376e69e625b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/652ac93f204ec08e77fadc32bf47daa5fe7c48e3
 X-GitHub-Login: hschaeidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+closes #17842
 ---
- pkgs/misc/vim-plugins/default.nix      | 14 +++++++++++++-
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 14 insertions(+), 1 deletion(-)
+ pkgs/applications/science/math/sage/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 6a49103a2f7a..67ea56be8477 100644
---- a/pkgs/misc/vim-plugins/default.nix
-+++ b/pkgs/misc/vim-plugins/default.nix
-@@ -13,7 +13,8 @@ in
+diff --git a/pkgs/applications/science/math/sage/default.nix b/pkgs/applications/science/math/sage/default.nix
+index 6e0b4313b47d..9e17fe60c295 100644
+--- a/pkgs/applications/science/math/sage/default.nix
++++ b/pkgs/applications/science/math/sage/default.nix
+@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
+   name = "sage-6.8";
  
- # TL;DR
- # Add your plugin to ./vim-plugin-names
--# Generate via `vim-plugin-names-to-nix`
-+# Regenerate via `nix-build -Q -A vimPlugins.pluginnames2nix; ./result/bin/vim-plugin-names-to-nix`
-+# Copy the generated expression(s) into this file.
- # If plugin is complicated then make changes to ./vim2nix/additional-nix-code
- 
- # This attrs contains two sections:
-@@ -885,6 +886,17 @@ rec {
- 
+   src = fetchurl {
+-    url = "mirror://sagemath/${name}.tar.gz";
++    url = "http://old.files.sagemath.org/src-old/${name}.tar.gz";
+     sha256 = "102mrzzi215g1xn5zgcv501x9sghwg758jagx2jixvg1rj2jijj9";
    };
  
-+  vim-indent-guides = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "vim-indent-guides-2016-04-17";
-+    src = fetchgit {
-+      url = "git://github.com/nathanaelkane/vim-indent-guides";
-+      rev = "018298ead9d3aa9cd3b4ae222f81022a33978b09";
-+      sha256 = "0zyrs9r3vza2kqhqir6qpkygy6yljpn877bvycspv89ljzczmwrs";
-+    };
-+    dependencies = [];
+@@ -18,11 +18,14 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  hardeningDisable = [ "format" ];
 +
-+  };
-+
-   vim-stylish-haskell = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "vim-stylish-haskell-2015-05-10";
-     src = fetchgit {
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 8f09ea935ed9..6cef8885ce0b 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -68,6 +68,7 @@
- "github:mhinz/vim-startify"
- "github:mkasa/lushtags"
- "github:mpickering/hlint-refactor-vim"
-+"github:nathanaelkane/vim-indent-guides"
- "github:nbouscal/vim-stylish-haskell"
- "github:neovimhaskell/haskell-vim"
- "github:osyo-manga/shabadou.vim"
+   preConfigure = ''
+     export SAGE_NUM_THREADS=$NIX_BUILD_CORES
+     export SAGE_ATLAS_ARCH=fast
+     mkdir -p $out/sageHome
+     export HOME=$out/sageHome
++    export CPPFLAGS="-P"
+   '';
+ 
+   preBuild = "patchShebangs build";
+@@ -30,7 +33,6 @@ stdenv.mkDerivation rec {
+   installPhase = ''DESTDIR=$out make install'';
+ 
+   meta = {
+-    broken = true;
+     homepage = "http://www.sagemath.org";
+     description = "A free open source mathematics software system";
+     license = stdenv.lib.licenses.gpl2Plus;
