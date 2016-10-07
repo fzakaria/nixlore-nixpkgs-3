@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix xml validation error in NixOS releases documentation
-Date: Fri, 07 Oct 2016 21:44:23 +0000
-Message-ID: <19340.merged.1475876663@nixpkgs.nixlore.dev>
-In-Reply-To: <19340@nixpkgs.nixlore.dev>
-References: <19340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umlet: 13.3 -> 14.2
+Date: Fri, 07 Oct 2016 21:51:26 +0000
+Message-ID: <19336.merged.1475877086@nixpkgs.nixlore.dev>
+In-Reply-To: <19336@nixpkgs.nixlore.dev>
+References: <19336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19340
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19336
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dadf6fc1d02edf4341468655d6b3a5a3db1d6d53.
+Merged into master as 1dcfa0df6a7d5ec1755fc209cc567f6b0b4be512.
