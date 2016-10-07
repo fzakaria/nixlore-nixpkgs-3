@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mariadb-client depends on gcc at runtime
-Date: Fri, 07 Oct 2016 20:51:00 +0000
-Message-ID: <19338.c252357916@nixpkgs.nixlore.dev>
-In-Reply-To: <19338@nixpkgs.nixlore.dev>
-References: <19338@nixpkgs.nixlore.dev>
+Subject: Re: Python: pip collision
+Date: Fri, 07 Oct 2016 21:11:29 +0000
+Message-ID: <19327.c252362152@nixpkgs.nixlore.dev>
+In-Reply-To: <19327@nixpkgs.nixlore.dev>
+References: <19327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19338#issuecomment-252357916
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19327#issuecomment-252362152
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/12898 and https://github.com/NixOS/nixpkgs/issues/5895
+Actually, this is not the bootstrapped pip. It's a collision between the pip that comes with Python 3, and the pip that's in the package in `python-packages.nix`. But with bootstrapped binaries that might indeed be a good idea. In this case setting the priority is sufficient.
