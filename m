@@ -1,37 +1,32 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocaml-camlidl: fix build on darwin
-Date: Fri, 07 Oct 2016 17:11:38 +0000
-Message-ID: <19333.patch.3d729db2ac66@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ocaml-expat: fix build on darwin
+Date: Fri, 07 Oct 2016 17:11:39 +0000
+Message-ID: <19333.patch.4620423495e1@nixpkgs.nixlore.dev>
 In-Reply-To: <19333@nixpkgs.nixlore.dev>
 References: <19333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19333/commits/3d729db2ac66d264d4c67984fc3b14eed2b86db4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19333/commits/4620423495e186c412a7c6ff75c676ef096edf98
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/camlidl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/expat/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/ocaml/camlidl/default.nix b/pkgs/development/tools/ocaml/camlidl/default.nix
-index 093e90dd47f3..feedd8835485 100644
---- a/pkgs/development/tools/ocaml/camlidl/default.nix
-+++ b/pkgs/development/tools/ocaml/camlidl/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, makeWrapper, gcc, ocaml, ncurses}:
-+{ stdenv, fetchurl, makeWrapper, ocaml, ncurses }:
- 
- let
-   pname = "camlidl";
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     mv config/Makefile.unix config/Makefile
-     substituteInPlace config/Makefile --replace BINDIR=/usr/local/bin BINDIR=$out
-     substituteInPlace config/Makefile --replace OCAMLLIB=/usr/local/lib/ocaml OCAMLLIB=$out/lib/ocaml/${ocaml.version}/site-lib/camlidl
--    substituteInPlace config/Makefile --replace CPP=/lib/cpp CPP=${gcc}/bin/cpp
-+    substituteInPlace config/Makefile --replace CPP=/lib/cpp CPP=${stdenv.cc}/bin/cpp
-     mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/camlidl/caml
+diff --git a/pkgs/development/ocaml-modules/expat/default.nix b/pkgs/development/ocaml-modules/expat/default.nix
+index 0ecb135b4e8f..5fcc317d9408 100644
+--- a/pkgs/development/ocaml-modules/expat/default.nix
++++ b/pkgs/development/ocaml-modules/expat/default.nix
+@@ -28,7 +28,8 @@ stdenv.mkDerivation rec {
+     substituteInPlace "unittest.ml" \
+       --replace "/home/maas/xml-samples/REC-xml-19980210.xml.txt" "${testcase}"
+     substituteInPlace Makefile --replace "EXPAT_LIBDIR=/usr/local/lib" "EXPAT_LIBDIR=${expat.out}/lib" \
+-    substituteInPlace Makefile --replace "EXPAT_INCDIR=/usr/local/include" "EXPAT_INCDIR=${expat.dev}/include" \
++      --replace "EXPAT_INCDIR=/usr/local/include" "EXPAT_INCDIR=${expat.dev}/include" \
++      --replace "gcc" "\$(CC)"
    '';
  
+   configurePhase = "true";  	# Skip configure
