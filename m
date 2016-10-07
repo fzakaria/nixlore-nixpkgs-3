@@ -1,46 +1,31 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] systemd: apply patch to fix #18158
-Date: Fri, 07 Oct 2016 08:54:24 +0000
-Message-ID: <19319.patch.16f30f523b2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] neo4j module: backward compat
+Date: Fri, 07 Oct 2016 08:54:25 +0000
+Message-ID: <19319.patch.49acfd31b0c2@nixpkgs.nixlore.dev>
 In-Reply-To: <19319@nixpkgs.nixlore.dev>
 References: <19319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/16f30f523b2f9eb24c36bc12b61cbb8a16769faf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/49acfd31b0c282c70bcfa816ce32909b8f1b308a
 X-GitHub-Login: hschaeidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See:
- - https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=834367
- - https://github.com/systemd/systemd/issues/3842
 ---
- pkgs/os-specific/linux/systemd/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ nixos/modules/services/databases/neo4j.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index eff515c3dad1..d02f7291df52 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, pkgconfig, intltool, gperf, libcap, kmod
-+{ stdenv, fetchFromGitHub, fetchpatch, pkgconfig, intltool, gperf, libcap, kmod
- , zlib, xz, pam, acl, cryptsetup, libuuid, m4, utillinux, libffi
- , glib, kbd, libxslt, coreutils, libgcrypt, libgpgerror, libapparmor, audit, lz4
- , kexectools, libmicrohttpd, linuxHeaders ? stdenv.cc.libc.linuxHeaders, libseccomp
-@@ -20,6 +20,14 @@ stdenv.mkDerivation rec {
-     sha256 = "021b7filp1dlhic1iv54b821w7mj5595njvzns939pmn636ry4m5";
-   };
- 
-+  patches = [
-+    # Fixes tty issues, see #18158. Remove when upgrading to systemd 232.
-+    (fetchpatch {
-+      url = "https://github.com/systemd/systemd/commit/bd64d82c1c0e3fe2a5f9b3dd9132d62834f50b2d.patch";
-+      sha256 = "1gc9fxdlnfmjhbi77xfwcb5mkhryjsdi0rmbh2lq2qq737iyqqwm";
-+    })
-+  ];
-+
-   /* gave up for now!
-   outputs = [ "out" "libudev" "doc" ]; # maybe: "dev"
-   # note: there are many references to ${systemd}/...
+diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
+index 7cffb8a96815..f33952d943b5 100644
+--- a/nixos/modules/services/databases/neo4j.nix
++++ b/nixos/modules/services/databases/neo4j.nix
+@@ -11,6 +11,8 @@ let
+     dbms.directories.data=${cfg.dataDir}/data
+     dbms.directories.metrics=${cfg.dataDir}/metrics
+     dbms.directories.plugins=${cfg.dataDir}/plugins
++    dbms.allow_format_migration=true
++    dbms.security.auth_enabled=false
+     dbms.connector.http.type=HTTP
+     dbms.connector.http.enabled=true
+     dbms.connector.http.address=${cfg.listenAddress}:${toString cfg.port}
