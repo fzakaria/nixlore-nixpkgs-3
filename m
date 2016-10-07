@@ -1,46 +1,35 @@
 From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] facter: 3.1.8 -> 3.4.1
-Date: Fri, 07 Oct 2016 08:53:49 +0000
-Message-ID: <19319.patch.19fe04977600@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] forkstat: 0.01.13 -> 0.01.14 (#18076)
+Date: Fri, 07 Oct 2016 08:53:50 +0000
+Message-ID: <19319.patch.6b642c7b5c44@nixpkgs.nixlore.dev>
 In-Reply-To: <19319@nixpkgs.nixlore.dev>
 References: <19319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/19fe04977600741ae94b8362bb9678ee2a435d3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/6b642c7b5c440cd12a3df413bd71430efbd00f72
 X-GitHub-Login: hschaeidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/facter/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/forkstat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/system/facter/default.nix b/pkgs/tools/system/facter/default.nix
-index 0ebfe36f59dc..83936ca65a5e 100644
---- a/pkgs/tools/system/facter/default.nix
-+++ b/pkgs/tools/system/facter/default.nix
-@@ -1,11 +1,11 @@
--{ stdenv, fetchurl, boost, cmake, curl, leatherman, libyamlcpp, openssl, ruby, utillinux }:
-+{ stdenv, fetchurl, boost, cmake, cpp-hocon, curl, leatherman, libyamlcpp, openssl, ruby, utillinux }:
+diff --git a/pkgs/os-specific/linux/forkstat/default.nix b/pkgs/os-specific/linux/forkstat/default.nix
+index 3a253003e8e1..a0478af912c8 100644
+--- a/pkgs/os-specific/linux/forkstat/default.nix
++++ b/pkgs/os-specific/linux/forkstat/default.nix
+@@ -2,10 +2,10 @@
  
  stdenv.mkDerivation rec {
-   name = "facter-${version}";
--  version = "3.1.8";
-+  version = "3.4.1";
+   name = "forkstat-${version}";
+-  version = "0.01.13";
++  version = "0.01.14";
    src = fetchurl {
-     url = "https://downloads.puppetlabs.com/facter/${name}.tar.gz";
--    sha256 = "1fhfjf5bm5kyjiady14fxhpp7hdrkgx56vsvdbqj82km0xqcxpj9";
-+    sha256 = "1vvvqni68l3hmnxi8jp0n2rwzxyh1vmgv6xa2954h94dfax6dmcj";
+     url = "http://kernel.ubuntu.com/~cking/tarballs/forkstat/forkstat-${version}.tar.gz";
+-    sha256 = "12dmqpv0q3x166sya93rhcj7vs4868x7y7lwfwv9l54hhirpamhq";
++    sha256 = "0yj3mhf9b2nm8fnz4vf2fqdd8417g30p2sgv3ilq3zwy4hbg9bav";
    };
- 
-   cmakeFlags = [ "-DFACTER_RUBY=${ruby}/lib/libruby.so" ];
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   # since we cant expand $out in cmakeFlags
-   preConfigure = "cmakeFlags+=\" -DRUBY_LIB_INSTALL=$out/lib/ruby\"";
- 
--  buildInputs = [ boost cmake curl leatherman libyamlcpp openssl ruby utillinux ];
-+  buildInputs = [ boost cmake cpp-hocon curl leatherman libyamlcpp openssl ruby utillinux ];
- 
-   meta = with stdenv.lib; {
-     homepage = https://github.com/puppetlabs/facter;
+   installFlags = [ "DESTDIR=$(out)" ];
+   postInstall = ''
