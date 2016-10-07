@@ -1,40 +1,46 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Ji-Haeng Huh" <jhhuh.note@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] anki: update to version 2.0.36
-Date: Fri, 07 Oct 2016 16:03:17 +0000
-Message-ID: <19332.patch.2eeab5e3b2e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] bup-0.28.1: A fix for darwin. Unmatched patch removed (already merged in the current release). {pyxattr,acl,fuse} are removed from the dependencies for OSX
+Date: Fri, 07 Oct 2016 16:03:18 +0000
+Message-ID: <19332.patch.2af931f20324@nixpkgs.nixlore.dev>
 In-Reply-To: <19332@nixpkgs.nixlore.dev>
 References: <19332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19332/commits/2eeab5e3b2e3f3ccd3c8fe55c367c71d2959a900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19332/commits/2af931f203247d23a18630534b9dc17c5ec99288
 X-GitHub-Login: jhhuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/anki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/backup/bup/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
-index a298b379c0f8..cb20bb516c9b 100644
---- a/pkgs/games/anki/default.nix
-+++ b/pkgs/games/anki/default.nix
-@@ -7,7 +7,7 @@
- }:
+diff --git a/pkgs/tools/backup/bup/default.nix b/pkgs/tools/backup/bup/default.nix
+index f1774507225e..a5b225f0996c 100644
+--- a/pkgs/tools/backup/bup/default.nix
++++ b/pkgs/tools/backup/bup/default.nix
+@@ -22,12 +22,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [ git pythonPackages.python ];
+   nativeBuildInputs = [ pandoc perl makeWrapper ];
  
- let
--    version = "2.0.35";
-+    version = "2.0.36";
- in
- stdenv.mkDerivation rec {
-     name = "anki-${version}";
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-         "http://ankisrs.net/download/mirror/${name}.tgz"
-         "http://ankisrs.net/download/mirror/archive/${name}.tgz"
-       ];
--      sha256 = "1d7k38xzw1nbg83d1aqxf2f76fv3hn2fry99k3vf4lgmhndj52mv";
-+      sha256 = "070p0jmx6cy7kp9bfcgpgkzpyqkcj81wy8gmacns03n5rlq8487v";
-     };
+-  patches = optional stdenv.isDarwin (fetchurl {
+-    url = "https://github.com/bup/bup/commit/75d089e7cdb7a7eb4d69c352f56dad5ad3aa1f97.diff";
+-    sha256 = "05kp47p30a45ip0fg090vijvzc7ijr0alc3y8kjl6bvv3gliails";
+-    name = "darwin_10_10.patch";
+-  });
+-
+   postPatch = ''
+     patchShebangs .
+     substituteInPlace Makefile --replace "-Werror" ""
+@@ -49,7 +43,9 @@ stdenv.mkDerivation rec {
+     wrapProgram $out/bin/bup \
+       --prefix PATH : ${git}/bin \
+       --prefix PYTHONPATH : ${concatStringsSep ":" (map (x: "$(toPythonPath ${x})")
+-        (with pythonPackages; [ pyxattr pylibacl setuptools fuse tornado ]))}
++        (with pythonPackages;
++         [ setuptools tornado ]
++         ++ stdenv.lib.optional (!stdenv.isDarwin) [ pyxattr pylibacl fuse ]))}
+   '';
  
-     pythonPath = [ pyqt4 pysqlite sqlalchemy pyaudio beautifulsoup httplib2 ]
+   meta = {
