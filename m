@@ -1,33 +1,52 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] nixos system path: add rsync back
-Date: Fri, 07 Oct 2016 10:10:02 +0000
-Message-ID: <19321.patch.5e86b8a1dd01@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] linux-3.10: fix build by upstream patch
+Date: Fri, 07 Oct 2016 10:10:03 +0000
+Message-ID: <19321.patch.5a75cbf3b407@nixpkgs.nixlore.dev>
 In-Reply-To: <19321@nixpkgs.nixlore.dev>
 References: <19321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19321/commits/5e86b8a1dd0192cc024ec995d7c41a62ee95862c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19321/commits/5a75cbf3b40774b509ae194dba55a1269d42d62a
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was used anyway, and we did this on master
-(I don't think 16.09 should be "ahead of" master). See:
-https://github.com/NixOS/nixpkgs/commit/0aa75206705afc
+(cherry picked from commit ff5cf3abff4f1a24d4a8379475c895ccd001c734)
+It actually only fixes i686.
 ---
- nixos/modules/config/system-path.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/os-specific/linux/kernel/patches.nix | 9 +++++++++
+ pkgs/top-level/all-packages.nix           | 2 +-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
-index 169c86a2eae7..7644ae5e8a56 100644
---- a/nixos/modules/config/system-path.nix
-+++ b/nixos/modules/config/system-path.nix
-@@ -34,6 +34,7 @@ let
-       config.programs.ssh.package
-       pkgs.perl
-       pkgs.procps
-+      pkgs.rsync # used by nixos-install anyway
-       pkgs.strace
-       pkgs.su
-       pkgs.time
+diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
+index 60051c082fae..d499cf631e9b 100644
+--- a/pkgs/os-specific/linux/kernel/patches.nix
++++ b/pkgs/os-specific/linux/kernel/patches.nix
+@@ -139,4 +139,13 @@ rec {
+     };
+ 
+   cpu-cgroup-v2 = import ./cpu-cgroup-v2-patches;
++
++  lguest_entry-linkage =
++    { name = "lguest-asmlinkage.patch";
++      patch = fetchpatch {
++        url = "https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git"
++            + "/patch/drivers/lguest/x86/core.c?id=cdd77e87eae52";
++        sha256 = "04xlx6al10cw039av6jkby7gx64zayj8m1k9iza40sw0fydcfqhc";
++    };
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 26b695edf511..f2f4dc60f03f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11155,7 +11155,7 @@ in
+   };
+ 
+   linux_3_10 = callPackage ../os-specific/linux/kernel/linux-3.10.nix {
+-    kernelPatches = with kernelPatches; [ bridge_stp_helper ]
++    kernelPatches = with kernelPatches; [ bridge_stp_helper lguest_entry-linkage ]
+       ++ lib.optionals ((platform.kernelArch or null) == "mips")
+       [ kernelPatches.mips_fpureg_emu
+         kernelPatches.mips_fpu_sigill
