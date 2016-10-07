@@ -1,38 +1,37 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] libseccomp: 2.3.0 -> 2.3.1
-Date: Fri, 07 Oct 2016 08:53:07 +0000
-Message-ID: <19319.patch.7872633ba547@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] redis: 3.2.2 -> 3.2.3
+Date: Fri, 07 Oct 2016 08:53:08 +0000
+Message-ID: <19319.patch.216119b463ea@nixpkgs.nixlore.dev>
 In-Reply-To: <19319@nixpkgs.nixlore.dev>
 References: <19319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/7872633ba547eb012326310e798b8eb9006e88ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/216119b463ea86e2539238e43f09589932672e97
 X-GitHub-Login: hschaeidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libseccomp/default.nix | 4 ++--
+ pkgs/servers/nosql/redis/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libseccomp/default.nix b/pkgs/development/libraries/libseccomp/default.nix
-index e30271aaa384..a086ae890bd0 100644
---- a/pkgs/development/libraries/libseccomp/default.nix
-+++ b/pkgs/development/libraries/libseccomp/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, getopt }:
- 
--let version = "2.3.0"; in
-+let version = "2.3.1"; in
+diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
+index 69d6377b664a..7dbdf5f04a2b 100644
+--- a/pkgs/servers/nosql/redis/default.nix
++++ b/pkgs/servers/nosql/redis/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, lua }:
  
  stdenv.mkDerivation rec {
-   name = "libseccomp-${version}";
+-  version = "3.2.2";
++  version = "3.2.3";
+   name = "redis-${version}";
  
    src = fetchurl {
-     url = "https://github.com/seccomp/libseccomp/releases/download/v${version}/libseccomp-${version}.tar.gz";
--    sha256 = "07chdgr87aayn6sjm94y6gisl4j6si1hr9cqhs09l9bqfnky6mnp";
-+    sha256 = "0asnlkzqms520r0dra08dzcz5hh6hs7lkajfw9wij3vrd0hxsnzz";
+     url = "http://download.redis.io/releases/${name}.tar.gz";
+-    sha256 = "05cf63502b2248b5d39588962100bfa4fcb47dabd56931a8cb60b301b1d8daea";
++    sha256 = "05az2g3gna5lkhh6x1a5m6yardbiig1l4ysggldlk5if8ww9qkk7";
    };
  
-   buildInputs = [ getopt ];
+   buildInputs = [ lua ];
