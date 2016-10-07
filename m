@@ -1,20 +1,17 @@
-From: "davorb" <davorb@users.noreply.github.com>
+From: "y-usuzumi" <y-usuzumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perl warning: setting locale failed
-Date: Tue, 04 Oct 2016 03:35:39 +0000
-Message-ID: <8398.c251287741@nixpkgs.nixlore.dev>
-In-Reply-To: <8398@nixpkgs.nixlore.dev>
-References: <8398@nixpkgs.nixlore.dev>
+Subject: Re: Too slow downloads from cache
+Date: Fri, 07 Oct 2016 07:25:39 +0000
+Message-ID: <8502.c252171421@nixpkgs.nixlore.dev>
+In-Reply-To: <8502@nixpkgs.nixlore.dev>
+References: <8502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8398#issuecomment-251287741
-X-GitHub-Login: davorb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8502#issuecomment-252171421
+X-GitHub-Login: y-usuzumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case anyone else is having this issue, I fixed it by adding the following to my `.zshrc`:
+I'm from China. The download sometimes just drops to 0kb/s.
 
-```
-export LANG=en_US.UTF-8
-export LC_ALL=en_US.UTF-8
-```
+I'm new to NixOS. There might be some possible mirroring mechanism no?
