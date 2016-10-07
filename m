@@ -1,65 +1,46 @@
 From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] cpp-hocon: init at 0.1.2
-Date: Fri, 07 Oct 2016 08:53:47 +0000
-Message-ID: <19319.patch.e053cd78838a@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] leatherman: 0.7.5 -> 0.9.0
+Date: Fri, 07 Oct 2016 08:53:48 +0000
+Message-ID: <19319.patch.1a26c5a74dc9@nixpkgs.nixlore.dev>
 In-Reply-To: <19319@nixpkgs.nixlore.dev>
 References: <19319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/e053cd78838a4daee7c1762c8d91f20fe7e3f874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/1a26c5a74dc9e94c76099baee97a099850991417
 X-GitHub-Login: hschaeidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/cpp-hocon/default.nix           | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/libraries/cpp-hocon/default.nix
+ pkgs/development/libraries/leatherman/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/cpp-hocon/default.nix b/pkgs/development/libraries/cpp-hocon/default.nix
-new file mode 100644
-index 000000000000..3c4fe70c19d4
---- /dev/null
-+++ b/pkgs/development/libraries/cpp-hocon/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchFromGitHub, cmake, boost, curl, leatherman }:
-+
-+stdenv.mkDerivation rec {
-+  name = "cpp-hocon-${version}";
-+  version = "0.1.2";
-+
-+  src = fetchFromGitHub {
-+    sha256 = "0v2mnak6fh13dkl25lfvw1la2dfjqrh3lq1d40r3a52m56vwflrg";
-+    rev = version;
-+    repo = "cpp-hocon";
-+    owner = "puppetlabs";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [ boost curl leatherman ];
-+
-+  meta = with stdenv.lib; {
-+    inherit (src.meta) homepage;
-+    description = " A C++ port of the Typesafe Config library";
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.womfoo ];
-+    platforms = platforms.linux;
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d744273fe016..6be053dbd386 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7065,6 +7065,8 @@ in
+diff --git a/pkgs/development/libraries/leatherman/default.nix b/pkgs/development/libraries/leatherman/default.nix
+index a4b007fa399d..bc62a04808ff 100644
+--- a/pkgs/development/libraries/leatherman/default.nix
++++ b/pkgs/development/libraries/leatherman/default.nix
+@@ -2,10 +2,10 @@
  
-   cppdb = callPackage ../development/libraries/cppdb { };
+ stdenv.mkDerivation rec {
+   name = "leatherman-${version}";
+-  version = "0.7.5";
++  version = "0.9.0";
  
-+  cpp-hocon = callPackage ../development/libraries/cpp-hocon { };
-+
-   cpp-netlib = callPackage ../development/libraries/cpp-netlib { };
+   src = fetchFromGitHub {
+-    sha256 = "103qzhjhgw7jh0xcaxag735wfm6q35xprq5wmdimfhhmmrmjr51g";
++    sha256 = "18nidasykbwdd9qzwc8pnzhczy6acr3rsxwvv2v3j5gq3nbsk2mc";
+     rev = version;
+     repo = "leatherman";
+     owner = "puppetlabs";
+@@ -13,10 +13,6 @@ stdenv.mkDerivation rec {
  
-   cppcms = callPackage ../development/libraries/cppcms { };
+   buildInputs = [ boost cmake curl ];
+ 
+-  # curl upgrade to 7.50.0 (#17152) broke the curl mock tests, disabling for now
+-  # upstream bug raised https://tickets.puppetlabs.com/browse/LTH-108
+-  cmakeFlags = [ "-DLEATHERMAN_MOCK_CURL=OFF" ];
+-
+   meta = with stdenv.lib; {
+     homepage = https://github.com/puppetlabs/leatherman/;  
+     description = "A collection of C++ and CMake utility libraries";
