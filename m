@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "dudebout" <dudebout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs Cleanup
-Date: Fri, 07 Oct 2016 14:13:50 +0000
-Message-ID: <18720.c252263277@nixpkgs.nixlore.dev>
-In-Reply-To: <18720@nixpkgs.nixlore.dev>
-References: <18720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs: add an option to install the C source
+Date: Fri, 07 Oct 2016 14:17:22 +0000
+Message-ID: <18985.c252264164@nixpkgs.nixlore.dev>
+In-Reply-To: <18985@nixpkgs.nixlore.dev>
+References: <18985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18720#issuecomment-252263277
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18985#issuecomment-252264164
+X-GitHub-Login: dudebout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @oxij
+Any objection?
