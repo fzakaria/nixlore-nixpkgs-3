@@ -1,85 +1,42 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] nixos doc: module meta attribute section cleanup
-Date: Fri, 07 Oct 2016 08:54:03 +0000
-Message-ID: <19319.patch.d1da98e1bd5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] lttng-modules: 2.6.3 -> 2.8.0
+Date: Fri, 07 Oct 2016 08:54:04 +0000
+Message-ID: <19319.patch.c11ee97b19cf@nixpkgs.nixlore.dev>
 In-Reply-To: <19319@nixpkgs.nixlore.dev>
 References: <19319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/d1da98e1bd5fffe1b4555bdf489beda7f2dc8e22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/c11ee97b19cf2e9981a781c8ebaa078987bad876
 X-GitHub-Login: hschaeidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/development/meta-attributes.xml    | 32 +++++++++----------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+Full changelog at
+https://git.lttng.org/?p=lttng-modules.git;a=blob_plain;f=ChangeLog;hb=4d484e547c486f902a60216dc421cb891b772431
 
-diff --git a/nixos/doc/manual/development/meta-attributes.xml b/nixos/doc/manual/development/meta-attributes.xml
-index cebd16c2a9d0..de0870314dcb 100644
---- a/nixos/doc/manual/development/meta-attributes.xml
-+++ b/nixos/doc/manual/development/meta-attributes.xml
-@@ -4,20 +4,20 @@
-         version="5.0"
-         xml:id="sec-meta-attributes">
+Built against linux and linux_latest
+
+cc @bjornfor
+---
+ pkgs/os-specific/linux/lttng-modules/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/lttng-modules/default.nix b/pkgs/os-specific/linux/lttng-modules/default.nix
+index eeef64c70833..10551c080770 100644
+--- a/pkgs/os-specific/linux/lttng-modules/default.nix
++++ b/pkgs/os-specific/linux/lttng-modules/default.nix
+@@ -3,11 +3,11 @@
+ stdenv.mkDerivation rec {
+   pname = "lttng-modules-${version}";
+   name = "${pname}-${kernel.version}";
+-  version = "2.6.3";
++  version = "2.8.0";
  
--<title>Meta-attributes</title>
-+<title>Meta Attributes</title>
- 
--<para>Like Nix packages, NixOS modules can declare meta-attributes to provide 
--  extra information.  Module meta-attributes are defined in the 
--  <filename 
--    xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/misc/meta.nix">meta.nix</filename> 
-+<para>Like Nix packages, NixOS modules can declare meta-attributes to provide
-+  extra information. Module meta attributes are defined in the
-+  <filename
-+    xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/misc/meta.nix">meta.nix</filename>
-   special module.</para>
- 
--<para><literal>meta</literal> is a top level attribute like 
--  <literal>options</literal> and <literal>config</literal>. Available 
--  meta-attributes are <literal>maintainers</literal> and 
-+<para><literal>meta</literal> is a top level attribute like
-+  <literal>options</literal> and <literal>config</literal>. Available
-+  meta-attributes are <literal>maintainers</literal> and
-   <literal>doc</literal>.</para>
- 
--<para>Each of the meta-attributes must be defined at most once per module 
-+<para>Each of the meta-attributes must be defined at most once per module
-   file.</para>
- 
- <programlisting>
-@@ -26,13 +26,13 @@
-   options = {
-     ...
+   src = fetchurl {
+     url = "http://lttng.org/files/lttng-modules/lttng-modules-${version}.tar.bz2";
+-    sha256 = "0sk7cyjf5ylmxqrrrz5zmmw4c0dmxh1f98aj870gmcnxfa76y4mx";
++    sha256 = "0a9xwq0kgpx1y800l232h524f19g3py6cnxff10j9p01q6lzhrxh";
    };
--  
-+
-   config = {
-     ...
-   };
--  
-+
-   meta = {
--    maintainers = with lib.maintainers; [ ericsagnes ]; <co 
-+    maintainers = with lib.maintainers; [ ericsagnes ]; <co
-       xml:id='modules-meta-1' />
-     doc = ./default.xml; <co xml:id='modules-meta-2' />
-   };
-@@ -48,11 +48,11 @@
  
-  <callout arearefs='modules-meta-2'>
-   <para>
--    <varname>doc</varname> point to a valid docbook file containing the module 
--    documentation, its contents are automatically added to the <xref 
-+    <varname>doc</varname> points to a valid DocBook file containing the module
-+    documentation. Its contents is automatically added to <xref
-       linkend="ch-configuration"/>.
--    Changes to a module documentation must be checked to be non-breaking by 
--    building the NixOS manual.
-+    Changes to a module documentation have to be checked to not break
-+    building the NixOS manual:
-   </para>
-   <programlisting>$ nix-build nixos/release.nix -A manual</programlisting>
-  </callout>
+   hardeningDisable = [ "pic" ];
