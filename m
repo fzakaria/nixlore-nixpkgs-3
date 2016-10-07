@@ -1,59 +1,40 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] mpv: 0.18.1 -> 0.19.0
-Date: Fri, 07 Oct 2016 08:53:05 +0000
-Message-ID: <19319.patch.95b2119bbeef@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] utillinux: 2.28 -> 2.28.1
+Date: Fri, 07 Oct 2016 08:53:06 +0000
+Message-ID: <19319.patch.66bac1ad4825@nixpkgs.nixlore.dev>
 In-Reply-To: <19319@nixpkgs.nixlore.dev>
 References: <19319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/95b2119bbeef4d19c9056959cceaec7fa591a4fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19319/commits/66bac1ad4825c05edc235396de02c3cc7c0b57c6
 X-GitHub-Login: hschaeidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mpv/default.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ pkgs/os-specific/linux/util-linux/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 23f6daf0d61a..7eea4dc2d697 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -1,5 +1,6 @@
--{ stdenv, fetchurl, docutils, makeWrapper, perl, pkgconfig, python, which
--, ffmpeg, freefont_ttf, freetype, libass, libpthreadstubs, lua, lua5_sockets
-+{ stdenv, fetchurl, fetchFromGitHub, docutils, makeWrapper, perl, pkgconfig
-+, python, which, ffmpeg, freefont_ttf, freetype, libass, libpthreadstubs
-+, lua, lua5_sockets
- , libuchardet, rubberband
- , x11Support ? true, libX11 ? null, libXext ? null, mesa ? null, libXxf86vm ? null
- , xineramaSupport ? true, libXinerama ? null
-@@ -54,19 +55,21 @@ let
-   # for purity reasons this behavior should be avoided.
-   wafVersion = "1.8.12";
-   waf = fetchurl {
--    urls = [ "http://ftp.waf.io/pub/release/waf-${wafVersion}"
--             "http://waf.io/waf-${wafVersion}" ];
-+    urls = [ "http://waf.io/waf-${wafVersion}"
-+             "http://www.freehackers.org/~tnagy/release/waf-${wafVersion}" ];
-     sha256 = "12y9c352zwliw0zk9jm2lhynsjcf5jy0k1qch1c1av8hnbm2pgq1";
-   };
- in
+diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+index 5c3a0d78d992..4d4a22fc720d 100644
+--- a/pkgs/os-specific/linux/util-linux/default.nix
++++ b/pkgs/os-specific/linux/util-linux/default.nix
+@@ -2,11 +2,14 @@
  
  stdenv.mkDerivation rec {
-   name = "mpv-${version}";
--  version = "0.18.1";
-+  version = "0.19.0";
+   name = "util-linux-${version}";
+-  version = "2.28";
++  version = stdenv.lib.concatStringsSep "." ([ majorVersion ]
++    ++ stdenv.lib.optional (patchVersion != "") patchVersion);
++  majorVersion = "2.28";
++  patchVersion = "1";
  
--  src = fetchurl {
--    url = "https://github.com/mpv-player/mpv/archive/v${version}.tar.gz";
--    sha256 = "0ab3lkvx1j06x7qlp9m4r4zk28dr7z8ki3w4kfgkpm2axizxa4z4";
-+  src = fetchFromGitHub {
-+    owner = "mpv-player";
-+    repo = "mpv";
-+    rev = "v${version}";
-+    sha256 = "14rbglrcplhkf16ik4fbcv7k27lz6h4glfayr12ylh98srmsscqa";
+   src = fetchurl {
+-    url = "mirror://kernel/linux/utils/util-linux/v${version}/${name}.tar.xz";
+-    sha256 = "1fql204qn3098j34yd358l85ffp7a4kqjf7jf1qk2b4al7i4fn1r";
++    url = "mirror://kernel/linux/utils/util-linux/v${majorVersion}/${name}.tar.xz";
++    sha256 = "03xnaw3c7pavxvvh1vnimcr44hlhhf25whawiyv8dxsflfj4xkiy";
    };
  
-   patchPhase = ''
+   patches = [
