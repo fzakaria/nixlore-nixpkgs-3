@@ -1,35 +1,15 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] esqueleto: fix compilation with ghc-8.0.1
-Date: Fri, 07 Oct 2016 15:02:06 +0000
-Message-ID: <19331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esqueleto: fix compilation with ghc-8.0.1
+Date: Fri, 07 Oct 2016 15:02:07 +0000
+Message-ID: <19331.c252276218@nixpkgs.nixlore.dev>
+In-Reply-To: <19331@nixpkgs.nixlore.dev>
+References: <19331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19331
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19331#issuecomment-252276218
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/issues/19247
-
-patch from here: https://github.com/prowdsponsor/esqueleto/pull/150
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19331
-base-commit: 2c3b10ea650170627aad939432b13e3bf2841da7
+@vandenoever, thanks for your PR! By analyzing the history of the files in this pull request, we identified @peti, @acowley and @bennofs to be potential reviewers.
