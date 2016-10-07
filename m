@@ -1,15 +1,22 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb: 1.0.0-beta3 -> 1.0.2
-Date: Fri, 07 Oct 2016 13:42:13 +0000
-Message-ID: <19326.c252255158@nixpkgs.nixlore.dev>
-In-Reply-To: <19326@nixpkgs.nixlore.dev>
-References: <19326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lf: init at 2016-10-02
+Date: Fri, 07 Oct 2016 13:43:21 +0000
+Message-ID: <19325.rc82391088@nixpkgs.nixlore.dev>
+In-Reply-To: <19325.patch.8d17e634651e@nixpkgs.nixlore.dev>
+References: <19325@nixpkgs.nixlore.dev> <19325.patch.8d17e634651e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19326#issuecomment-252255158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19325#discussion_r82391088
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks!
+> diff --git a/pkgs/tools/misc/lf/default.nix b/pkgs/tools/misc/lf/default.nix
+> @@ -0,0 +1,31 @@
+> +{ stdenv, buildGoPackage, fetchFromGitHub }:
+> +
+> +buildGoPackage rec {
+> +  name = "lf-unstable-${version}";
+
+please drop the unstable prefix
