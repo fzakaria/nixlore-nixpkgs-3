@@ -1,12 +1,12 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sxhkd-unstable: init at 2016-08-29
-Date: Sat, 08 Oct 2016 05:36:32 +0000
-Message-ID: <19350.c252404491@nixpkgs.nixlore.dev>
-In-Reply-To: <19350@nixpkgs.nixlore.dev>
-References: <19350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bspwm-unstable: init at 2016-09-30
+Date: Sat, 08 Oct 2016 05:36:41 +0000
+Message-ID: <19347.c252404496@nixpkgs.nixlore.dev>
+In-Reply-To: <19347@nixpkgs.nixlore.dev>
+References: <19347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19350#issuecomment-252404491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19347#issuecomment-252404496
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
