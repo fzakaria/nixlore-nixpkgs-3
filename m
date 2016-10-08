@@ -1,15 +1,15 @@
-From: "mazhe" <mazhe@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freebsd: stdenv path after /usr/bin
-Date: Tue, 04 Oct 2016 10:59:32 +0000
-Message-ID: <16549.closed.1475578772@nixpkgs.nixlore.dev>
-In-Reply-To: <16549@nixpkgs.nixlore.dev>
-References: <16549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Enhance gnupg experience on OS X
+Date: Sat, 08 Oct 2016 14:22:02 +0000
+Message-ID: <16286.c252427132@nixpkgs.nixlore.dev>
+In-Reply-To: <16286@nixpkgs.nixlore.dev>
+References: <16286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16549
-X-GitHub-Login: mazhe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16286#issuecomment-252427132
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+😎
