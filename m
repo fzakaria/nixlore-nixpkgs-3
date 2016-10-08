@@ -1,19 +1,33 @@
-From: "TikhonJelvis" <TikhonJelvis@users.noreply.github.com>
+From: "Phreyr" <Phreyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron fails to build on OSX because assertion fails in libcap/default.nix
-Date: Sat, 08 Oct 2016 03:42:38 +0000
-Message-ID: <19308.c252400330@nixpkgs.nixlore.dev>
-In-Reply-To: <19308@nixpkgs.nixlore.dev>
-References: <19308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bspwm-unstable: init at 2016-09-30
+Date: Sat, 08 Oct 2016 03:50:31 +0000
+Message-ID: <19347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19308#issuecomment-252400330
-X-GitHub-Login: TikhonJelvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19347
+X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Anyway, is there a reason you want to use Electron on Nix Mac?
+###### Motivation for this change
 
-Philosophically, I want to manage everything with Nix: I don't even have homebrew installed. (It's a work computer, so I haven't needed anything Nix couldn't handle.)
+Adding the git version of bspwm.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] macOS
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-More practically, I want to create a friendly Nix wrapper around a Haskell project that uses Electron to make it easy to install on both OS X and Linux. People on my team at work all have Nix and use OS X, so this can save them a lot of time over manually fiddling with Electron.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19347
+base-commit: 6a380c20e02e7c36fb357d450c609180fafe5e47
