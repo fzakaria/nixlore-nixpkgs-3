@@ -1,28 +1,24 @@
-From: "Ji-Haeng Huh" <jihaeng.huh@gmail.com>
+From: "jhhuh" <jhhuh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jre8_headless: 'minimal' attribute is added to 'openjdk-darwin/8.nix' so that jre8_headless can be evaluated without an error
-Date: Sat, 08 Oct 2016 04:10:15 +0000
-Message-ID: <19348.patch.3b66a3df27b4@nixpkgs.nixlore.dev>
-In-Reply-To: <19348@nixpkgs.nixlore.dev>
-References: <19348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jre8: minimize minimal build and add more GUI dependencies to the regular one
+Date: Sat, 08 Oct 2016 04:13:41 +0000
+Message-ID: <19167.rc82495266@nixpkgs.nixlore.dev>
+In-Reply-To: <19167.patch.a15c9433376c@nixpkgs.nixlore.dev>
+References: <19167@nixpkgs.nixlore.dev> <19167.patch.a15c9433376c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19348/commits/3b66a3df27b4197f084fbee38cff9ef4720071fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19167#discussion_r82495266
 X-GitHub-Login: jhhuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk-darwin/8.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4875,6 +4876,9 @@ in
+>    jre8 = lib.setName "openjre-${lib.getVersion pkgs.openjdk8.jre}"
+>      (lib.addMetaAttrs { outputsToInstall = [ "jre" ]; }
+>        (openjdk8.jre // { outputs = [ "jre" ]; }));
+> +  jre8_headless = lib.setName "openjre-${lib.getVersion pkgs.openjdk8.jre}-headless"
+> +    (lib.addMetaAttrs { outputsToInstall = [ "jre" ]; }
+> +      ((openjdk8.override { minimal = true; }).jre // { outputs = [ "jre" ]; }));
 
-diff --git a/pkgs/development/compilers/openjdk-darwin/8.nix b/pkgs/development/compilers/openjdk-darwin/8.nix
-index bcafca16022e..a1d3bc81afad 100644
---- a/pkgs/development/compilers/openjdk-darwin/8.nix
-+++ b/pkgs/development/compilers/openjdk-darwin/8.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, unzip, setJavaClassPath }:
-+{ stdenv, fetchurl, unzip, setJavaClassPath, minimal ? false }:
- let
-   jdk = stdenv.mkDerivation {
-     name = "zulu1.8.0_66-8.11.0.1";
+It made an error in darwin. Simply adding an attribute 'minimal' to 'openjdk-darwin' seems to fix (#19348), but I am not sure if it makes sense at all since I am not familiar with jdk.
