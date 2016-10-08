@@ -1,27 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.matplotlib: 1.5.1 -> 1.5.3
-Date: Sat, 08 Oct 2016 21:41:27 +0000
-Message-ID: <19368.rc82510278@nixpkgs.nixlore.dev>
-In-Reply-To: <19368.patch.f910a4e638d4@nixpkgs.nixlore.dev>
-References: <19368@nixpkgs.nixlore.dev> <19368.patch.f910a4e638d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Bundler env bins
+Date: Sat, 08 Oct 2016 21:44:53 +0000
+Message-ID: <19180.c252450175@nixpkgs.nixlore.dev>
+In-Reply-To: <19180@nixpkgs.nixlore.dev>
+References: <19180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19368#discussion_r82510278
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19180#issuecomment-252450175
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-> @@ -18,11 +18,11 @@ assert enableTk -> (tcl != null)
-> [...]
->    name = "matplotlib-${version}";
-> -  version = "1.5.1";
-> +  version = "1.5.3";
->  
->    src = fetchurl {
->      url = "mirror://pypi/m/matplotlib/${name}.tar.gz";
-> -    sha256 = "3ab8d968eac602145642d0db63dd8d67c85e9a5444ce0e2ecb2a8fedc7224d40";
-> +    sha256 = "1g7bhr6v3wdxyx29rfxgf57l9w19s79cdlpyi0h4y0c5ywwxr9d0";
+So right now the `gemdir` just takes the directory path where the Gemfile and friends are located. I converted a bunch of derivations but more are available for conversion.
 
-this checksum is incorrect. it is too short
+The bins are including bundler again by default as I was hitting some issues on some packages. So if you want to limit the bins the only option is to use the pname or remove during postInstall.
+
+I think this PR is ready to be merged, let me know if you see any major blockers.
