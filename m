@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: 4.4.23 -> 4.4.24
-Date: Sat, 08 Oct 2016 12:25:23 +0000
-Message-ID: <19346.c252421862@nixpkgs.nixlore.dev>
-In-Reply-To: <19346@nixpkgs.nixlore.dev>
-References: <19346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix device wait in containers
+Date: Sat, 08 Oct 2016 12:25:39 +0000
+Message-ID: <19128.c252421881@nixpkgs.nixlore.dev>
+In-Reply-To: <19128@nixpkgs.nixlore.dev>
+References: <19128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19346#issuecomment-252421862
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19128#issuecomment-252421881
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All stable kernel bumps should go into 16.09
+LGTM, but needs a rebase to resolve the conflicts. Maybe you could squash a few of the commits?
