@@ -1,18 +1,33 @@
 From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: Fix oh-my-zsh's loading of ~/.oh-my-zsh
-Date: Sat, 08 Oct 2016 00:29:20 +0000
-Message-ID: <19342.c252389895@nixpkgs.nixlore.dev>
-In-Reply-To: <19342@nixpkgs.nixlore.dev>
-References: <19342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: 4.8.0 -> 4.8.1
+Date: Sat, 08 Oct 2016 00:30:35 +0000
+Message-ID: <19344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19342#issuecomment-252389895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19344
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do you reliably find the latest one?
+###### Motivation for this change
 
-I have this right now but it is an ugly hack:
-`export ZSH=$(ls -d /nix/store/*oh-my-zsh-git* -t | grep -v '.*drv' | head -1)/share/oh-my-zsh/`
+Updated kernel
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19344
+base-commit: 02d7fbb678b7ee1749466143202c9651b428cd0f
