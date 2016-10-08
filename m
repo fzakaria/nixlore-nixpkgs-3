@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "jhhuh" <jhhuh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: Fix oh-my-zsh's loading of ~/.oh-my-zsh
-Date: Sat, 08 Oct 2016 14:21:09 +0000
-Message-ID: <19342.c252427088@nixpkgs.nixlore.dev>
-In-Reply-To: <19342@nixpkgs.nixlore.dev>
-References: <19342@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_jre8=5Fheadless:_'minimal'_attribute_is_added_t?= =?utf-8?q?o_'openjdk-darwin/8.nix'=E2=80=A6?=
+Date: Sat, 08 Oct 2016 14:33:59 +0000
+Message-ID: <19348.c252427734@nixpkgs.nixlore.dev>
+In-Reply-To: <19348@nixpkgs.nixlore.dev>
+References: <19348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19342#issuecomment-252427088
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19348#issuecomment-252427734
+X-GitHub-Login: jhhuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, OK. I have `oh-my-zsh` installed as a system package... May have to move it out of there...
+@abbradar Thanks for your fix. It seems like a better solution. :)
