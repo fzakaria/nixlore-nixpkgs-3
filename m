@@ -1,19 +1,18 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Bundler env bins
-Date: Sat, 08 Oct 2016 21:44:53 +0000
-Message-ID: <19180.c252450175@nixpkgs.nixlore.dev>
-In-Reply-To: <19180@nixpkgs.nixlore.dev>
-References: <19180@nixpkgs.nixlore.dev>
+Subject: Documentation needed: Purpose of nativeBuildInputs
+Date: Sat, 08 Oct 2016 21:45:25 +0000
+Message-ID: <19370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19180#issuecomment-252450175
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19370
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So right now the `gemdir` just takes the directory path where the Gemfile and friends are located. I converted a bunch of derivations but more are available for conversion.
+It is not at all clear to me what the difference to `buildInputs` is.
 
-The bins are including bundler again by default as I was hitting some issues on some packages. So if you want to limit the bins the only option is to use the pname or remove during postInstall.
+See also https://github.com/NixOS/nixpkgs/issues/1915
 
-I think this PR is ready to be merged, let me know if you see any major blockers.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19370
