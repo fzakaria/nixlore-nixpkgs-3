@@ -1,15 +1,36 @@
-From: "jhhuh" <jhhuh@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_jre8=5Fheadless:_'minimal'_attribute_is_added_t?= =?utf-8?q?o_'openjdk-darwin/8.nix'=E2=80=A6?=
-Date: Sat, 08 Oct 2016 14:33:59 +0000
-Message-ID: <19348.c252427734@nixpkgs.nixlore.dev>
-In-Reply-To: <19348@nixpkgs.nixlore.dev>
-References: <19348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Enable Yama lsm follow up
+Date: Sat, 08 Oct 2016 14:52:01 +0000
+Message-ID: <19359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19348#issuecomment-252427734
-X-GitHub-Login: jhhuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19359
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar Thanks for your fix. It seems like a better solution. :)
+###### Motivation for this change
+
+Follow-up to #14392.
+Building this locally now.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @fpletz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19359
+base-commit: a000ed181cd8fe23809892c13393491dfeeba1d1
