@@ -1,38 +1,33 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: 4.8.0 -> 4.8.1
-Date: Sat, 08 Oct 2016 00:30:36 +0000
-Message-ID: <19344.patch.15c18dac978d@nixpkgs.nixlore.dev>
-In-Reply-To: <19344@nixpkgs.nixlore.dev>
-References: <19344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: 4.7.6 -> 4.7.7
+Date: Sat, 08 Oct 2016 00:33:08 +0000
+Message-ID: <19345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19344/commits/15c18dac978dc6f12832516a8ac256cd25b5077e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19345
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-4.8.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.8.nix b/pkgs/os-specific/linux/kernel/linux-4.8.nix
-index 5c2112686235..d7164d729402 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.8.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.8.nix
-@@ -1,13 +1,12 @@
- { stdenv, fetchurl, perl, buildLinux, ... } @ args:
- 
- import ./generic.nix (args // rec {
--  version = "4.8";
--  modDirVersion = "4.8.0";
-+  version = "4.8.1";
-   extraMeta.branch = "4.8";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "3e9150065f193d3d94bcf46a1fe9f033c7ef7122ab71d75a7fb5a2f0c9a7e11a";
-+    sha256 = "0rcqgi91jz5iyx1nrd4qjmvh0sgqjpqj94bwjh56c21nkxxiahg6";
-   };
- 
-   kernelPatches = args.kernelPatches;
+Updated kernel
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19345
+base-commit: 02d7fbb678b7ee1749466143202c9651b428cd0f
