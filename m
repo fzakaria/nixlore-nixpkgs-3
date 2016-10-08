@@ -1,27 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchipfs: draft
-Date: Sat, 08 Oct 2016 14:13:34 +0000
-Message-ID: <18296.rc82503110@nixpkgs.nixlore.dev>
-In-Reply-To: <18296.patch.63dbd0fb03ff@nixpkgs.nixlore.dev>
-References: <18296@nixpkgs.nixlore.dev> <18296.patch.63dbd0fb03ff@nixpkgs.nixlore.dev>
+Subject: Re: The state of Nix on OS X
+Date: Sat, 08 Oct 2016 20:50:28 +0000
+Message-ID: <18506.c252447691@nixpkgs.nixlore.dev>
+In-Reply-To: <18506@nixpkgs.nixlore.dev>
+References: <18506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18296#discussion_r82503110
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18506#issuecomment-252447691
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/hello/default.nix b/pkgs/applications/misc/hello/default.nix
-> @@ -1,11 +1,12 @@
-> [...]
->  stdenv.mkDerivation rec {
->    name = "hello-2.10";
->  
-> -  src = fetchurl {
-> -    url = "mirror://gnu/hello/${name}.tar.gz";
-> -    sha256 = "0ssi1wpaf7plaswqqjwigppsg5fyh99vdlb9kzl7c9lng89ndq1i";
-> +  src = fetchipfs {
-> +    url    = "https://ftp.gnu.org/gnu/hello/hello-2.10.tar.gz";
-
-I think it would make sense to be able to specify a `fetch*` function here so other fetchers would also be supported, like `fetchFromGitHub`?
+@dhess in short, we impurely link to the libSystem.dylib because we have to, and use a fixed set of headers because we can. One day perhaps we'll be able to build our own libSystem (or at least the libc constituents of it) but in the meantime we've attempted to maximize purity by downloading a fixed set of headers and then linking against a subset of libsystem. More recently, I removed that "subset" code, but I think I'll have to put it back due to these changes. I'm looking into that now.
