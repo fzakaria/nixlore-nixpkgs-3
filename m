@@ -1,15 +1,15 @@
-From: "timor" <timor@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slic3r gui fails
-Date: Sat, 08 Oct 2016 11:11:03 +0000
-Message-ID: <19271.c252418880@nixpkgs.nixlore.dev>
-In-Reply-To: <19271@nixpkgs.nixlore.dev>
-References: <19271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] f2fs-tools: 1.6.1 -> 1.7.0
+Date: Sat, 08 Oct 2016 11:44:58 +0000
+Message-ID: <19352.merged.1475927098@nixpkgs.nixlore.dev>
+In-Reply-To: <19352@nixpkgs.nixlore.dev>
+References: <19352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19271#issuecomment-252418880
-X-GitHub-Login: timor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19352
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried out slic3r on a recent 16.09. Same problem here.
+Merged into master as 56c9c71f13f904ecc535852a1cd97ebd2dc8d2f4.
