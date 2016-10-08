@@ -1,27 +1,26 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogs: init module
-Date: Sat, 08 Oct 2016 16:54:33 +0000
-Message-ID: <19363.rc82505878@nixpkgs.nixlore.dev>
-In-Reply-To: <19363.patch.67c451206005@nixpkgs.nixlore.dev>
-References: <19363@nixpkgs.nixlore.dev> <19363.patch.67c451206005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sxhkd-unstable: init at 2016-08-29
+Date: Sat, 08 Oct 2016 17:01:57 +0000
+Message-ID: <19350.c252435967@nixpkgs.nixlore.dev>
+In-Reply-To: <19350@nixpkgs.nixlore.dev>
+References: <19350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19363#discussion_r82505878
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19350#issuecomment-252435967
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gogs.nix b/nixos/modules/services/misc/gogs.nix
-> @@ -0,0 +1,195 @@
-> [...]
-> +        description = "Group account under which Gogs runs.";
-> +      };
-> +
-> +      database = {
-> +        type = mkOption {
-> +          type = types.str;
-> +          default = "sqlite3";
-> +          description = "Database engine to use. Either `mysql`, `postgres`or `sqlite3`.";
+Just put it inside the meta set e.g.:
 
-If there is only a limited number of possible values you can use `types.enum` like for example [here](https://github.com/NixOS/nixpkgs/blob/56904d7c423f2b13b37fbd29f39bbb4b52bc7824/nixos/modules/virtualisation/docker.nix#L43).
+```
+meta = with stdenv.lib; {
+  description = "Simple X hotkey daemon (git version)";
+  inherit (src.meta) homepage;
+  license = licenses.bsd2;
+  platforms = platforms.linux;
+};
+```
+
+The rest looks good as far as I can tell :wink:
