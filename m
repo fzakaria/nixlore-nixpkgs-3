@@ -1,63 +1,71 @@
 From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] valadoc: init at 2016-10-09
-Date: Sun, 09 Oct 2016 18:10:34 +0000
-Message-ID: <19399.patch.e0faee950cfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] maintainers: rename lukasepple according to github account name
+Date: Sun, 09 Oct 2016 18:10:35 +0000
+Message-ID: <19399.patch.3fb2993cb3d1@nixpkgs.nixlore.dev>
 In-Reply-To: <19399@nixpkgs.nixlore.dev>
 References: <19399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19399/commits/e0faee950cfc677e7ce8dcd46a6175f221241fbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19399/commits/3fb2993cb3d1dbd78a45d201b9ad747836f21015
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/valadoc/default.nix | 24 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/tools/valadoc/default.nix
+ lib/maintainers.nix                                             | 2 +-
+ pkgs/development/libraries/libgee/0.8.nix                       | 2 +-
+ pkgs/os-specific/linux/firmware/intel2200BGFirmware/default.nix | 2 +-
+ pkgs/tools/backup/rdup/default.nix                              | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/valadoc/default.nix b/pkgs/development/tools/valadoc/default.nix
-new file mode 100644
-index 000000000000..3bea824c4c33
---- /dev/null
-+++ b/pkgs/development/tools/valadoc/default.nix
-@@ -0,0 +1,24 @@
-+{stdenv, fetchgit, gnome3, automake, autoconf, which, libtool, pkgconfig, graphviz, glib, libgee_0_8, gobjectIntrospection, expat}:
-+stdenv.mkDerivation rec {
-+  version = "2016-10-09";
-+  name = "valadoc-unstable-${version}";
-+
-+  src = fetchgit {
-+    url = "git://git.gnome.org/valadoc";
-+    rev = "37756970379d1363453562e9f2af2c354d172fb4";
-+    sha256 = "1s9sf6f0srh5sqqikswnb3bgwv5s1r9bd4n10hs2lzfmh7z227qb";
-+  };
-+
-+  nativeBuildInputs = [ automake autoconf which gnome3.vala libtool pkgconfig gobjectIntrospection ];
-+  buildInputs = [ graphviz glib libgee_0_8 expat ];
-+
-+  preConfigure = "./autogen.sh";
-+
-+  meta = with stdenv.lib; {
-+    description = "valadoc is a documentation generator for generating API documentation from Vala source code";
-+    homepage = http://valadoc.org;
-+    license = stdenv.lib.licenses.gpl2;
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index c4644f0c2e0d..f5c8d505cc02 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -240,7 +240,7 @@
+   lucas8 = "Luc Chabassier <luc.linux@mailoo.org>";
+   ludo = "Ludovic Courtès <ludo@gnu.org>";
+   luispedro = "Luis Pedro Coelho <luis@luispedro.org>";
+-  lukasepple = "Lukas Epple <post@lukasepple.de>";
++  sternenseemann = "Lukas Epple <post@lukasepple.de>";
+   lukego = "Luke Gorrie <luke@snabb.co>";
+   lw = "Sergey Sofeychuk <lw@fmap.me>";
+   madjar = "Georges Dubus <georges.dubus@compiletoi.net>";
+diff --git a/pkgs/development/libraries/libgee/0.8.nix b/pkgs/development/libraries/libgee/0.8.nix
+index 84d9fbb47bfa..aba06d861078 100644
+--- a/pkgs/development/libraries/libgee/0.8.nix
++++ b/pkgs/development/libraries/libgee/0.8.nix
+@@ -22,6 +22,6 @@ stdenv.mkDerivation rec {
+     license = licenses.lgpl21Plus;
+     platforms = platforms.linux;
+     homepage = "http://live.gnome.org/Libgee";
+-    maintainers = with maintainers; [ abbradar ];
 +    maintainers = with maintainers; [ sternenseemann ];
-+    platforms = with platforms; linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f3c370f1d3c3..669d398cef9f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5200,6 +5200,8 @@ in
- 
-   vala_0_32 = callPackage ../development/compilers/vala/0.32.nix { };
- 
-+  valadoc = callPackage ../development/tools/valadoc { };
-+
-   vs90wrapper = callPackage ../development/compilers/vs90wrapper { };
- 
-   wla-dx = callPackage ../development/compilers/wla-dx { };
+   };
+ }
+diff --git a/pkgs/os-specific/linux/firmware/intel2200BGFirmware/default.nix b/pkgs/os-specific/linux/firmware/intel2200BGFirmware/default.nix
+index bfcef1d9c1aa..c87023bf336d 100644
+--- a/pkgs/os-specific/linux/firmware/intel2200BGFirmware/default.nix
++++ b/pkgs/os-specific/linux/firmware/intel2200BGFirmware/default.nix
+@@ -29,7 +29,7 @@ stdenv.mkDerivation {
+     description = "Firmware for Intel 2200BG cards";
+     homepage = http://ipw2200.sourceforge.net/firmware.php;
+     license = stdenv.lib.licenses.unfreeRedistributableFirmware;
+-    maintainers = with maintainers; [ lukasepple ];
++    maintainers = with maintainers; [ sternenseemann ];
+     platforms = with platforms; linux;
+   };
+ }
+diff --git a/pkgs/tools/backup/rdup/default.nix b/pkgs/tools/backup/rdup/default.nix
+index 8ca07e2c8235..33e3c77db887 100644
+--- a/pkgs/tools/backup/rdup/default.nix
++++ b/pkgs/tools/backup/rdup/default.nix
+@@ -19,6 +19,6 @@ stdenv.mkDerivation rec {
+     homepage    = "https://github.com/miekg/rdup";
+     license    = stdenv.lib.licenses.gpl3;
+     platforms   = stdenv.lib.platforms.linux;
+-    maintainers = with stdenv.lib.maintainers; [ lukasepple ];
++    maintainers = with stdenv.lib.maintainers; [ sternenseemann ];
+   };
+ }
