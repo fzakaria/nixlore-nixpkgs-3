@@ -1,80 +1,50 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] Enable the runuser command from util-linux
-Date: Sun, 09 Oct 2016 00:47:52 +0000
-Message-ID: <19374.patch.5f9ef3380008@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] openresolv: 3.7.0 -> 3.8.1
+Date: Sun, 09 Oct 2016 00:47:53 +0000
+Message-ID: <19374.patch.14df509f3eca@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/5f9ef33800085852e547212121513906699040da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/14df509f3ecaf8354f4e47d1972a08e76be846de
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #14701.
-
-(cherry picked from commit 98102ebd92ab52e198271dce02515023baa7d6d5)
+(cherry picked from commit d0857bb1e6c8e221228f2d71fa8d6c29cbe09460)
 ---
- nixos/modules/programs/shadow.nix |  1 -
- nixos/modules/security/pam.nix    | 21 ++++++++++++++++++++-
- 2 files changed, 20 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/openresolv/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/programs/shadow.nix b/nixos/modules/programs/shadow.nix
-index 878c9cc0cf09..ce4d46e19bf9 100644
---- a/nixos/modules/programs/shadow.nix
-+++ b/nixos/modules/programs/shadow.nix
-@@ -99,7 +99,6 @@ in
-         groupdel = { rootOK = true; };
-         login = { startSession = true; allowNullPassword = true; showMotd = true; updateWtmp = true; };
-         chpasswd = { rootOK = true; };
--        chgpasswd = { rootOK = true; };
-       };
+diff --git a/pkgs/tools/networking/openresolv/default.nix b/pkgs/tools/networking/openresolv/default.nix
+index 4b9f868bf1b7..7d9062c08db7 100644
+--- a/pkgs/tools/networking/openresolv/default.nix
++++ b/pkgs/tools/networking/openresolv/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, makeWrapper, coreutils }:
  
-     security.setuidPrograms = [ "su" "chfn" ]
-diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-index 77815cd6dcc1..814dd21b53de 100644
---- a/nixos/modules/security/pam.nix
-+++ b/nixos/modules/security/pam.nix
-@@ -105,6 +105,16 @@ let
-         '';
-       };
+ stdenv.mkDerivation rec {
+-  name = "openresolv-3.7.0";
++  name = "openresolv-3.8.1";
  
-+      setEnvironment = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = ''
-+          Whether the service should set the environment variables
-+          listed in <option>environment.sessionVariables</option>
-+          using <literal>pam_env.so</literal>.
-+        '';
-+      };
-+
-       setLoginUid = mkOption {
-         type = types.bool;
-         description = ''
-@@ -284,7 +294,9 @@ let
-               "password optional ${pkgs.samba}/lib/security/pam_smbpass.so nullok use_authtok try_first_pass"}
- 
-           # Session management.
--          session required pam_env.so envfile=${config.system.build.pamEnvironment}
-+          ${optionalString cfg.setEnvironment ''
-+            session required pam_env.so envfile=${config.system.build.pamEnvironment}
-+          ''}
-           session required pam_unix.so
-           ${optionalString cfg.setLoginUid
-               "session ${
-@@ -477,6 +489,13 @@ in
-         vlock = {};
-         xlock = {};
-         xscreensaver = {};
-+
-+        runuser = { rootOK = true; unixAuth = false; setEnvironment = false; };
-+
-+        /* FIXME: should runuser -l start a systemd session? Currently
-+           it complains "Cannot create session: Already running in a
-+           session". */
-+        runuser-l = { rootOK = true; unixAuth = false; };
-       };
- 
+   src = fetchurl {
+-    url = "mirror://roy/openresolv/${name}.tar.bz2";
+-    sha256 = "1pimiipic4m90f832rgw3ayqrh457qfymcpfpj9iidb5c4phnz4b";
++    url = "mirror://roy/openresolv/${name}.tar.xz";
++    sha256 = "0hqxvrhc4r310hr59bwi1vbl16my27pdlnbrnbqqihiav67xfnfj";
    };
+ 
+   buildInputs = [ makeWrapper ];
+@@ -17,9 +17,9 @@ stdenv.mkDerivation rec {
+       SYSCONFDIR=/etc
+       SBINDIR=$out/sbin
+       LIBEXECDIR=$out/libexec/resolvconf
+-      VARDIR=/var/run/resolvconf
++      VARDIR=/run/resolvconf
+       MANDIR=$out/share/man
+-      RESTARTCMD="false \1"
++      RESTARTCMD=false
+       EOF
+     '';
+ 
