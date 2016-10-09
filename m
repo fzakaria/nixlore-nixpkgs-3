@@ -1,19 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update the packaged Bazel to 0.3.2, and also make it actually work.
-Date: Sun, 09 Oct 2016 04:57:02 +0000
-Message-ID: <19380.r3419119@nixpkgs.nixlore.dev>
-In-Reply-To: <19380@nixpkgs.nixlore.dev>
-References: <19380@nixpkgs.nixlore.dev>
+Subject: Re: scribus scripts cannot find Tkinter
+Date: Sun, 09 Oct 2016 06:31:37 +0000
+Message-ID: <19292.c252467994@nixpkgs.nixlore.dev>
+In-Reply-To: <19292@nixpkgs.nixlore.dev>
+References: <19292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19380#pullrequestreview-3419119
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19292#issuecomment-252467994
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This looks great - I'll wait for another reviewer to look over the changes, but FHSUserEnv does seem like the right approach to me.
-
-Reviewed-by: benley <benley@users.noreply.github.com>
+just adding python.modules.tkinter should fix this.
