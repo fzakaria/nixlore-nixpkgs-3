@@ -1,60 +1,75 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] subversion: Remove openssl.dev from the runtime closure
-Date: Sun, 09 Oct 2016 00:47:39 +0000
-Message-ID: <19374.patch.97953b455cae@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] Add a warning about using requireFile
+Date: Sun, 09 Oct 2016 00:47:40 +0000
+Message-ID: <19374.patch.1077c83cd013@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/97953b455cae5cb00e7679f3a8e222251718c3e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/1077c83cd013633d3b03b816ae82b9b3424dcfee
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 81447b6a598f76fae60ab8467da452f6c74259a7)
+(cherry picked from commit 030e20f759d5a4e4962eabd4069fd06ae059e6f3)
 ---
- .../version-management/subversion/default.nix    | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/build-support/trivial-builders.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
-index 223a10fb983c..034bde6911ec 100644
---- a/pkgs/applications/version-management/subversion/default.nix
-+++ b/pkgs/applications/version-management/subversion/default.nix
-@@ -7,7 +7,7 @@
- , saslSupport ? false
- , stdenv, fetchurl, apr, aprutil, zlib, sqlite
- , apacheHttpd ? null, expat, swig ? null, jdk ? null, python ? null, perl ? null
--, sasl ? null, serf ? null
-+, sasl ? null, serf ? null, openssl
- }:
- 
- assert bdbSupport -> aprutil.bdbSupport;
-@@ -29,7 +29,7 @@ let
-   # Can't do separate $lib and $bin, as libs reference bins
-   outputs = [ "out" "dev" "man" ];
- 
--    buildInputs = [ zlib apr aprutil sqlite ]
-+    buildInputs = [ zlib apr aprutil sqlite openssl ]
-       ++ stdenv.lib.optional httpSupport serf
-       ++ stdenv.lib.optional pythonBindings python
-       ++ stdenv.lib.optional perlBindings perl
-@@ -75,11 +75,13 @@ let
-       mkdir -p $out/share/bash-completion/completions
-       cp tools/client-side/bash_completion $out/share/bash-completion/completions/subversion
- 
--    for f in $out/lib/*.la; do
--      substituteInPlace $f --replace "${expat.dev}/lib" "${expat.out}/lib"
--      substituteInPlace $f --replace "${zlib.dev}/lib" "${zlib.out}/lib"
--      substituteInPlace $f --replace "${sqlite.dev}/lib" "${sqlite.out}/lib"
--    done
-+      for f in $out/lib/*.la; do
-+        substituteInPlace $f \
-+          --replace "${expat.dev}/lib" "${expat.out}/lib" \
-+          --replace "${zlib.dev}/lib" "${zlib.out}/lib" \
-+          --replace "${sqlite.dev}/lib" "${sqlite.out}/lib" \
-+          --replace "${openssl.dev}/lib" "${openssl.out}/lib"
-+      done
+diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+index 8775286b1172..692ac685d62d 100644
+--- a/pkgs/build-support/trivial-builders.nix
++++ b/pkgs/build-support/trivial-builders.nix
+@@ -97,12 +97,16 @@ rec {
+       done < graph
      '';
  
-     inherit perlBindings pythonBindings;
++
+   # Quickly create a set of symlinks to derivations.
+   # entries is a list of attribute sets like { name = "name" ; path = "/nix/store/..."; }
+   linkFarm = name: entries: runCommand name {} ("mkdir -p $out; cd $out; \n" +
+     (lib.concatMapStrings (x: "ln -s '${x.path}' '${x.name}';\n") entries));
+ 
+-  # Require file
++
++  # Print an error message if the file with the specified name and
++  # hash doesn't exist in the Nix store. Do not use this function; it
++  # produces packages that cannot be built automatically.
+   requireFile = { name ? null
+                 , sha256 ? null
+                 , sha1 ? null
+@@ -115,8 +119,8 @@ rec {
+     let msg =
+       if message != null then message
+       else ''
+-        Unfortunately, we may not download file ${name_} automatically.
+-        Please, go to ${url} to download it yourself, and add it to the Nix store
++        Unfortunately, we cannot download file ${name_} automatically.
++        Please go to ${url} to download it yourself, and add it to the Nix store
+         using either
+           nix-store --add-fixed ${hashAlgo} ${name_}
+         or
+@@ -143,6 +147,7 @@ rec {
+       '';
+     };
+ 
++
+   # Search in the environment if the same program exists with a set uid or
+   # set gid bit.  If it exists, run the first program found, otherwise run
+   # the default binary.
+@@ -168,12 +173,14 @@ rec {
+         exec ${bin} "$@"
+       '';
+ 
++
+   # Copy a path to the Nix store.
+   # Nix automatically copies files to the store before stringifying paths.
+   # If you need the store path of a file, ${copyPathToStore <path>} can be
+   # shortened to ${<path>}.
+   copyPathToStore = builtins.filterSource (p: t: true);
+ 
++
+   # Copy a list of paths to the Nix store.
+   copyPathsToStore = builtins.map copyPathToStore;
+ 
