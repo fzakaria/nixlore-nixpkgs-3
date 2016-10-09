@@ -1,55 +1,71 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] Let services.openssh.forwardX11 imply programs.ssh.setXAuthLocation
-Date: Sun, 09 Oct 2016 00:47:49 +0000
-Message-ID: <19374.patch.3c97ddc01d24@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] Make the default fonts conditional on services.xserver.enable
+Date: Sun, 09 Oct 2016 00:47:50 +0000
+Message-ID: <19374.patch.6f78babb2f7b@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/3c97ddc01d241f16722de86ae973a2ef2cbb09bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/6f78babb2f7b8fcba4ad72baa5aefc5ae61aee0e
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f3c32cb2c1344c9a831bb9e4f47c1b20527dbe0b)
----
- nixos/modules/programs/ssh.nix                 | 4 +++-
- nixos/modules/services/networking/ssh/sshd.nix | 2 ++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+We were pulling in 44 MiB of fonts in the default configuration, which
+is a bit excessive for headless configurations like EC2
+instances. Note that dejavu_minimal ensures that remote X11-forwarded
+applications still have a basic font regardless.
 
-diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
-index cc835081c9f9..b6fd9868f98f 100644
---- a/nixos/modules/programs/ssh.nix
-+++ b/nixos/modules/programs/ssh.nix
-@@ -56,7 +56,6 @@ in
+(cherry picked from commit 5b5c2fb9c08e3e9ee4ed27fce7863055d3c896d1)
+---
+ nixos/modules/config/fonts/fonts.nix   | 12 +++++++++++-
+ nixos/modules/services/x11/xserver.nix |  2 ++
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/config/fonts/fonts.nix b/nixos/modules/config/fonts/fonts.nix
+index f913b8c33e56..af3d93fc1bc4 100644
+--- a/nixos/modules/config/fonts/fonts.nix
++++ b/nixos/modules/config/fonts/fonts.nix
+@@ -11,17 +11,27 @@ with lib;
+       # TODO: find another name for it.
+       fonts = mkOption {
+         type = types.listOf types.path;
++        default = [];
+         example = literalExample "[ pkgs.dejavu_fonts ]";
+         description = "List of primary font paths.";
+       };
  
-       setXAuthLocation = mkOption {
-         type = types.bool;
--        default = config.services.xserver.enable;
-         description = ''
-           Whether to set the path to <command>xauth</command> for X11-forwarded connections.
-           This causes a dependency on X11 packages.
-@@ -165,6 +164,9 @@ in
++      enableDefaultFonts = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Enable a basic set of fonts providing several font styles
++          and families and reasonable coverage of Unicode.
++        '';
++      };
++
+     };
+ 
+   };
  
    config = {
  
-+    programs.ssh.setXAuthLocation =
-+      mkDefault (config.services.xserver.enable || config.programs.ssh.forwardX11);
-+
-     assertions =
-       [ { assertion = cfg.forwardX11 -> cfg.setXAuthLocation;
-           message = "cannot enable X11 forwarding without setting XAuth location";
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index f900ef494abf..ef186a20f932 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -227,6 +227,8 @@ in
+-    fonts.fonts =
++    fonts.fonts = mkIf config.fonts.enableDefaultFonts
+       [
+         pkgs.xorg.fontbhlucidatypewriter100dpi
+         pkgs.xorg.fontbhlucidatypewriter75dpi
+diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+index b03f70385b1f..6c6a1e79ed0e 100644
+--- a/nixos/modules/services/x11/xserver.nix
++++ b/nixos/modules/services/x11/xserver.nix
+@@ -654,6 +654,8 @@ in
+         ${xrandrMonitorSections}
+       '';
  
-   config = mkIf cfg.enable {
- 
-+    programs.ssh.setXAuthLocation = mkForce cfg.forwardX11;
++    fonts.enableDefaultFonts = mkDefault true;
 +
-     users.extraUsers.sshd =
-       { isSystemUser = true;
-         description = "SSH privilege separation user";
+   };
+ 
+ }
