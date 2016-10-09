@@ -1,31 +1,28 @@
-From: =?utf-8?q?St=C3=A9phane_Jourdois?= <sjourdois@gmail.com>
+From: "cko" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssh: always enable with-kerberos on darwin
-Date: Sun, 09 Oct 2016 10:39:53 +0000
-Message-ID: <19387.patch.1e32c6a205bd@nixpkgs.nixlore.dev>
-In-Reply-To: <19387@nixpkgs.nixlore.dev>
-References: <19387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-extras: 4.1.0 -> 4.2.0
+Date: Sun, 09 Oct 2016 10:46:16 +0000
+Message-ID: <19388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19387/commits/1e32c6a205bd37107f81443b888b1daa56bf6392
-X-GitHub-Login: sjourdois
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19388
+X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Things done
+- [x] Tested using sandboxing
+  `nix-env --option build-use-sandbox true -f . -iA gitAndTools.git-extras` 
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 23d487a455a8..f4b3b314e758 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2984,7 +2984,7 @@ in
-   openssh =
-     callPackage ../tools/networking/openssh {
-       hpnSupport = false;
--      withKerberos = false;
-+      withKerberos = if stdenv.isDarwin then true else false;
-       etcDir = "/etc/ssh";
-       pam = if stdenv.isLinux then pam else null;
-     };
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19388
+base-commit: 30accf4d3e2280455703dc6b51430701863902ab
