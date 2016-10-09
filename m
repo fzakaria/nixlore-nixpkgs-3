@@ -1,47 +1,47 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] minio: Init at 20160821
-Date: Sun, 09 Oct 2016 00:48:00 +0000
-Message-ID: <19374.patch.68ce118c5531@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] minio-client: Init at 20160821
+Date: Sun, 09 Oct 2016 00:48:01 +0000
+Message-ID: <19374.patch.392374235bd4@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/68ce118c5531fa906645b5cf5b869f2adf31a891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/392374235bd4bded762387e499393574c8c766a9
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2597562d42fe7143330804e767a325119d1bd3c9)
+(cherry picked from commit 039ac38d1e38c0a7c0d1c44667c2d9d56a2ec561)
 ---
- pkgs/servers/minio/default.nix  | 39 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
+ .../tools/networking/minio-client/default.nix | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
  2 files changed, 41 insertions(+)
- create mode 100644 pkgs/servers/minio/default.nix
+ create mode 100644 pkgs/tools/networking/minio-client/default.nix
 
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
+diff --git a/pkgs/tools/networking/minio-client/default.nix b/pkgs/tools/networking/minio-client/default.nix
 new file mode 100644
-index 000000000000..ee37107858b3
+index 000000000000..258a81570c03
 --- /dev/null
-+++ b/pkgs/servers/minio/default.nix
++++ b/pkgs/tools/networking/minio-client/default.nix
 @@ -0,0 +1,39 @@
 +{ lib, stdenv, fetchurl, go }:
 +
 +stdenv.mkDerivation rec {
-+  name = "minio-${shortVersion}";
++  name = "minio-client-${shortVersion}";
 +
 +  shortVersion = "20160821";
-+  longVersion = "2016-08-21T02:44:47Z";
++  longVersion = "2016-08-21T03:02:49Z";
 +
 +  src = fetchurl {
-+    url = "https://github.com/minio/minio/archive/RELEASE.${lib.replaceStrings [":"] ["-"] longVersion}.tar.gz";
-+    sha256 = "159196bnb4b7f00jh9gll9kqqxq1ifxv1kg5bd6yjpqf5qca4pkn";
++    url = "https://github.com/minio/mc/archive/RELEASE.${lib.replaceStrings [":"] ["-"] longVersion}.tar.gz";
++    sha256 = "1qnslwfspbvzawxrrym27agw79x8sgcafk7d0yakncjyg6vmdkka";
 +  };
 +
 +  buildInputs = [ go ];
 +
 +  unpackPhase = ''
-+    d=$TMPDIR/src/github.com/minio/minio
++    d=$TMPDIR/src/github.com/minio/mc
 +    mkdir -p $d
 +    tar xf $src -C $d --strip-component 1
 +    export GOPATH=$TMPDIR
@@ -50,30 +50,30 @@ index 000000000000..ee37107858b3
 +
 +  buildPhase = ''
 +    mkdir -p $out/bin
-+    go build -o $out/bin/minio \
-+      --ldflags "-X github.com/minio/minio/cmd.Version=${longVersion}"
++    go build -o $out/bin/minio-client \
++      --ldflags "-X github.com/minio/mc/cmd.Version=${longVersion}"
 +  '';
 +
-+  installPhase = "true";
++  installPhase = "ln -s minio-client $out/bin/mc";
 +
 +  meta = {
-+    homepage = https://www.minio.io/;
-+    description = "An S3-compatible object storage server";
++    homepage = https://github.com/minio/mc;
++    description = "A replacement for ls, cp, mkdir, diff and rsync commands for filesystems and object storage";
 +    maintainers = [ lib.maintainers.eelco ];
 +    platforms = lib.platforms.linux;
 +    license = lib.licenses.asl20;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a88724c52229..cc9dae987c8d 100644
+index cc9dae987c8d..eb65a534df05 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10383,6 +10383,8 @@ in
+@@ -2608,6 +2608,8 @@ in
  
-   mfi = callPackage ../servers/mfi { };
+   mimetic = callPackage ../development/libraries/mimetic { };
  
-+  minio = callPackage ../servers/minio { };
++  minio-client = callPackage ../tools/networking/minio-client { };
 +
-   # Backwards compatibility.
-   mod_dnssd = pkgs.apacheHttpdPackages.mod_dnssd;
-   mod_fastcgi = pkgs.apacheHttpdPackages.mod_fastcgi;
+   minissdpd = callPackage ../tools/networking/minissdpd { };
+ 
+   miniupnpc = callPackage ../tools/networking/miniupnpc { };
