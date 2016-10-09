@@ -1,59 +1,49 @@
-From: "Thomas Tuegel" <ttuegel@gmail.com>
+From: "Rickard Nilsson" <rickynils@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] spotify: unpack into temporary directory to fix output permissions
-Date: Sun, 09 Oct 2016 00:46:48 +0000
-Message-ID: <19374.patch.6c34d85fb4cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] grafana: 3.1.0 -> 3.1.1
+Date: Sun, 09 Oct 2016 00:46:49 +0000
+Message-ID: <19374.patch.7ed2dcde38c4@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/6c34d85fb4cf79fe0e459b0f1370fa472e28c835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/7ed2dcde38c4bf62008cc3a6c9a1862f65ad243e
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f2806a09c49d74eb58a123a06f312067ae71fbc1)
+(cherry picked from commit e551b3a5240d698c371ffee66c66883103718252)
 ---
- pkgs/applications/audio/spotify/default.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ pkgs/servers/monitoring/grafana/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
-index c1e824dabdac..6fb3b8f44fc2 100644
---- a/pkgs/applications/audio/spotify/default.nix
-+++ b/pkgs/applications/audio/spotify/default.nix
-@@ -56,15 +56,22 @@ stdenv.mkDerivation {
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index 884785699a69..de9f75b87cc9 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -1,8 +1,8 @@
+ { lib, buildGoPackage, fetchurl, fetchFromGitHub, phantomjs2 }:
  
-   buildInputs = [ dpkg makeWrapper ];
+ buildGoPackage rec {
+-  version = "3.1.0";
+-  ts = "1468321182";
++  version = "3.1.1";
++  ts = "1470047149";
+   name = "grafana-v${version}";
+   goPackagePath = "github.com/grafana/grafana";
  
--  unpackPhase = "true";
-+  unpackPhase = ''
-+    runHook preUnpack
-+    dpkg-deb -x $src .
-+    runHook postUnpack
-+  '';
-+
-+  configurePhase = "runHook preConfigure; runHook postConfigure";
-+  buildPhase = "runHook preBuild; runHook postBuild";
+@@ -10,12 +10,12 @@ buildGoPackage rec {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "grafana";
+-    sha256 = "1p3qp3p4wsb7m2lvdcrc1wz5mxqwqsj5xfqp28hkbfdqh3lblh42";
++    sha256 = "066qypjl9i0yl9jgqxh2fk6m4scrf84sfdl7b1jxgyq3c7zdzyvk";
+   };
  
-   installPhase =
-     ''
-+      runHook preInstall
-+
-       libdir=$out/lib/spotify
-       mkdir -p $libdir
--      dpkg-deb -x $src $out
--      mv $out/usr/* $out/
--      rm -rf $out/usr
-+      mv ./usr/* $out/
+   srcStatic = fetchurl {
+     url = "https://grafanarel.s3.amazonaws.com/builds/grafana-${version}-${ts}.linux-x64.tar.gz";
+-    sha256 = "174w0bx5cqriy77dyk9xsnmdskykzmgbyjczwb5kkp6j8vp7b0fs";
++    sha256 = "0zywijk9lg7pzql28r8vswyjixkljfjznbqy7lp5wlq1mmihmxr0";
+   };
  
-       # Work around Spotify referring to a specific minor version of
-       # OpenSSL.
-@@ -96,6 +103,8 @@ stdenv.mkDerivation {
-         ln -s "$out/share/spotify/icons/spotify-linux-$i.png" \
-           "$out/share/icons/hicolor/$ixi/apps/spotify-client.png"
-       done
-+
-+      runHook postInstall
-     '';
- 
-   dontStrip = true;
+   preBuild = "export GOPATH=$GOPATH:$NIX_BUILD_TOP/go/src/${goPackagePath}/Godeps/_workspace";
