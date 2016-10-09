@@ -1,26 +1,25 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enpass: init at 5.3.0
-Date: Sun, 09 Oct 2016 11:16:11 +0000
-Message-ID: <18868.rc82520327@nixpkgs.nixlore.dev>
-In-Reply-To: <18868.rc81447753@nixpkgs.nixlore.dev>
-References: <18868@nixpkgs.nixlore.dev> <18868.rc81447753@nixpkgs.nixlore.dev>
+Subject: Re: GHC-8.0.1: Loading temp shared object failed
+Date: Sun, 09 Oct 2016 13:42:19 +0000
+Message-ID: <18558.c252487035@nixpkgs.nixlore.dev>
+In-Reply-To: <18558@nixpkgs.nixlore.dev>
+References: <18558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18868#discussion_r82520327
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18558#issuecomment-252487035
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/enpass/default.nix b/pkgs/tools/security/enpass/default.nix
-> @@ -0,0 +1,86 @@
-> +{stdenv, fetchurl, dpkg, patchelf, openssl, xorg
-> +, glib, mesa, libpulseaudio, zlib, dbus, fontconfig, freetype
-> +, gtk2, pango, atk, cairo, gdk_pixbuf, jasper, xkeyboardconfig
-> +, makeWrapper , makeDesktopItem, python}:
-> +let
-> +  data = import ./data.nix;
-> +  # used of both wrappers and libpath
-> +  uselibs = with xorg; [
+OK hardening seems to cause the problem because if I extend the derivation arguments with: 
 
-i ended up being able to merge
+``` nix
+{ } // (if lib.hasPrefix "16.09" lib.nixpkgsVersion
+        then { hardeningDisable = [ "bindnow" ]; }
+        else {})
+```
+
+the package builds successfully using `nix-build`!
+
+Now I just need to figure out how to get it building in a `nix-shell`. Any ideas how to disable the `bindnow` hardening flag inside a nix-shell?
