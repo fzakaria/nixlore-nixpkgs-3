@@ -1,74 +1,179 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] atlassian-confluence: init at 5.10.4
-Date: Sun, 09 Oct 2016 10:33:13 +0000
-Message-ID: <19386.patch.e7ff1f9fb9f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] confluence module: init
+Date: Sun, 09 Oct 2016 10:33:14 +0000
+Message-ID: <19386.patch.e8513ec0196d@nixpkgs.nixlore.dev>
 In-Reply-To: <19386@nixpkgs.nixlore.dev>
 References: <19386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19386/commits/e7ff1f9fb9f51dba144b0a2c8e1b5082b611aa59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19386/commits/e8513ec0196d4a4fef22392ddfe72370364e8b76
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/atlassian/confluence.nix | 35 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/servers/atlassian/confluence.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../web-apps/atlassian/confluence.nix         | 141 ++++++++++++++++++
+ 2 files changed, 142 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/atlassian/confluence.nix
 
-diff --git a/pkgs/servers/atlassian/confluence.nix b/pkgs/servers/atlassian/confluence.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 26e5d625848d..7a2bd30ac5d2 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -480,6 +480,7 @@
+   ./services/ttys/agetty.nix
+   ./services/ttys/gpm.nix
+   ./services/ttys/kmscon.nix
++  ./services/web-apps/atlassian/confluence.nix
+   ./services/web-apps/mattermost.nix
+   ./services/web-apps/nixbot.nix
+   ./services/web-apps/pump.io.nix
+diff --git a/nixos/modules/services/web-apps/atlassian/confluence.nix b/nixos/modules/services/web-apps/atlassian/confluence.nix
 new file mode 100644
-index 000000000000..302ff47bc20c
+index 000000000000..2d9287577de8
 --- /dev/null
-+++ b/pkgs/servers/atlassian/confluence.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchurl }:
++++ b/nixos/modules/services/web-apps/atlassian/confluence.nix
+@@ -0,0 +1,141 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  name = "atlassian-confluence-${version}";
-+  version = "5.10.4";
++with lib;
 +
-+  src = fetchurl {
-+    url = "https://www.atlassian.com/software/confluence/downloads/binary/${name}.tar.gz";
-+    sha256 = "07v31lr2jyh90ynjv6f61jh8wkry6lx02nm3yra02920k4y0w22a";
++let
++
++  cfg = config.services.confluence;
++
++  pkg = pkgs.atlassian-confluence;
++
++in
++
++{
++  options = {
++    services.confluence = {
++      enable = mkEnableOption "Atlassian Confluence service";
++
++      user = mkOption {
++        type = types.str;
++        default = "confluence";
++        description = "User which runs confluence.";
++      };
++
++      group = mkOption {
++        type = types.str;
++        default = "confluence";
++        description = "Group which runs confluence.";
++      };
++
++      home = mkOption {
++        type = types.str;
++        default = "/var/lib/confluence";
++        description = "Home directory of the confluence instance.";
++      };
++
++      listenAddress = mkOption {
++        type = types.str;
++        default = "127.0.0.1";
++        description = "Address to listen on.";
++      };
++
++      listenPort = mkOption {
++        type = types.int;
++        default = 8090;
++        description = "Port to listen on.";
++      };
++
++      catalinaOptions = mkOption {
++        type = types.listOf types.str;
++        default = [];
++        example = [ "-Xms1024m" "-Xmx2048m" "-Dconfluence.disable.peopledirectory.all=true" ];
++        description = "Java options to pass to catalina/tomcat.";
++      };
++
++      proxy = {
++        enable = mkEnableOption "proxy support";
++
++        name = mkOption {
++          type = types.str;
++          example = "confluence.example.com";
++          description = "Virtual hostname at the proxy";
++        };
++
++        port = mkOption {
++          type = types.int;
++          default = 443;
++          example = 80;
++          description = "Port used at the proxy";
++        };
++
++        scheme = mkOption {
++          type = types.str;
++          default = "https";
++          example = "http";
++          description = "Protocol used at the proxy.";
++        };
++      };
++
++      jrePackage = let
++        jreSwitch = unfree: free: if config.nixpkgs.config.allowUnfree or false then unfree else free;
++      in mkOption {
++        type = types.package;
++        default = jreSwitch pkgs.oraclejre8 pkgs.openjdk8.jre;
++        defaultText = jreSwitch "pkgs.oraclejre8" "pkgs.openjdk8.jre";
++        example = literalExample "pkgs.openjdk8.jre";
++        description = "Java Runtime to use for Confluence. Note that Atlassian recommends the Oracle JRE.";
++      };
++    };
 +  };
 +
-+  phases = [ "unpackPhase" "buildPhase" "installPhase" ];
++  config = mkIf cfg.enable {
++    users.extraUsers."${cfg.user}" = {
++      isSystemUser = true;
++      group = cfg.group;
++    };
 +
-+  buildPhase = ''
-+    echo "confluence.home=/run/confluence/home" > confluence/WEB-INF/classes/confluence-init.properties
-+    mv conf/server.xml conf/server.xml.dist
-+    ln -sf /run/confluence/home/deploy conf/Standalone
-+    ln -sf /run/confluence/server.xml conf/server.xml
-+    rm -r logs; ln -sf /run/confluence/logs/ .
-+    rm -r work; ln -sf /run/confluence/work/ .
-+    rm -r temp; ln -sf /run/confluence/temp/ .
-+  '';
++    users.extraGroups."${cfg.group}" = {};
 +
-+  installPhase = ''
-+    cp -rva . $out
-+    patchShebangs $out/bin
-+  '';
++    systemd.services.confluence = {
++      description = "Atlassian Confluence";
 +
-+  meta = with stdenv.lib; {
-+    description = "Team collaboration software written in Java and mainly used in corporate environments";
-+    homepage = https://www.atlassian.com/software/confluence;
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ fpletz globin ];
++      wantedBy = [ "multi-user.target" ];
++      requires = [ "postgresql.service" ];
++      after = [ "postgresql.service" ];
++
++      path = [ cfg.jrePackage ];
++
++      environment = {
++        CONF_USER = cfg.user;
++        JAVA_HOME = "${cfg.jrePackage}";
++        CATALINA_OPTS = concatStringsSep " " cfg.catalinaOptions;
++      };
++
++      preStart = ''
++        mkdir -p ${cfg.home}/{logs,work,temp,deploy}
++
++        mkdir -p /run/confluence
++        ln -sf ${cfg.home}/{logs,work,temp,server.xml} /run/confluence
++        ln -sf ${cfg.home} /run/confluence/home
++
++        chown -R ${cfg.user} ${cfg.home}
++
++        sed -e 's,port="8090",port="${toString cfg.listenPort}" address="${cfg.listenAddress}",' \
++        '' + (lib.optionalString cfg.proxy.enable ''
++          -e 's,protocol="org.apache.coyote.http11.Http11NioProtocol",protocol="org.apache.coyote.http11.Http11NioProtocol" proxyName="${cfg.proxy.name}" proxyPort="${toString cfg.proxy.port}" scheme="${cfg.proxy.scheme}",' \
++        '') + ''
++          ${pkg}/conf/server.xml.dist > ${cfg.home}/server.xml
++      '';
++
++      script = "${pkg}/bin/start-confluence.sh -fg";
++      stopScript  = "${pkg}/bin/stop-confluence.sh";
++
++      serviceConfig = {
++        User = cfg.user;
++        Group = cfg.group;
++        PrivateTmp = true;
++        PermissionsStartOnly = true;
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0df33d522e67..28e802aa2526 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9798,6 +9798,8 @@ in
- 
-   archiveopteryx = callPackage ../servers/mail/archiveopteryx/default.nix { };
- 
-+  atlassian-confluence = callPackage ../servers/atlassian/confluence.nix { };
-+
-   cadvisor = callPackage ../servers/monitoring/cadvisor { };
- 
-   cassandra_1_2 = callPackage ../servers/nosql/cassandra/1.2.nix { };
