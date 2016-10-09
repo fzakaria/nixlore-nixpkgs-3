@@ -1,35 +1,31 @@
-From: "aherrmann" <aherrmann@users.noreply.github.com>
+From: "Andreas Herrmann" <andreash87@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] diagrams-pgf
-Date: Sun, 09 Oct 2016 15:15:21 +0000
-Message-ID: <19394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] texrunner: Fix build
+Date: Sun, 09 Oct 2016 15:15:22 +0000
+Message-ID: <19394.patch.50aff7e07b1b@nixpkgs.nixlore.dev>
+In-Reply-To: <19394@nixpkgs.nixlore.dev>
+References: <19394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19394/commits/50aff7e07b1b25d8ec89a0d774cfd9c7ea0664e8
 X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix the Haskell package `diagrams-pgf`, and its dependency `texrunner`.
-
-CC @peti 
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Tests fail due to nonexistent tex executables.
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19394
-base-commit: 901be068e52bb501d9c1549cee339f5d4d7681c8
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index b997c5634c2c..4e9f723b6ccd 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -269,6 +269,7 @@ self: super: {
+   snowball = dontCheck super.snowball;
+   sophia = dontCheck super.sophia;
+   test-sandbox = dontCheck super.test-sandbox;
++  texrunner = dontCheck super.texrunner;
+   users-postgresql-simple = dontCheck super.users-postgresql-simple;
+   wai-middleware-hmac = dontCheck super.wai-middleware-hmac;
+   xkbcommon = dontCheck super.xkbcommon;
