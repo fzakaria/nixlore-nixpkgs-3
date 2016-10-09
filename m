@@ -1,30 +1,35 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "aherrmann" <aherrmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] HylaFAX+: init at 5.5.8
-Date: Sun, 09 Oct 2016 15:11:53 +0000
-Message-ID: <19392.rc82524340@nixpkgs.nixlore.dev>
-In-Reply-To: <19392.rc82523803@nixpkgs.nixlore.dev>
-References: <19392@nixpkgs.nixlore.dev> <19392.rc82523803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] diagrams-pgf
+Date: Sun, 09 Oct 2016 15:15:21 +0000
+Message-ID: <19394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19392#discussion_r82524340
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19394
+X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/hylafaxp.nix b/nixos/modules/services/networking/hylafaxp.nix
-> @@ -0,0 +1,187 @@
-> [...]
-> +    ## spool
-> +    cp -r ${pkgs.hylafaxp}/share/hylafax/var/spool/hylafax /var/spool
-> +    cat ${etcConfig} - > /var/spool/hylafax/etc/config
-> +    cat ${etcHostsHfaxd} - > /var/spool/hylafax/etc/hosts.hfaxd
-> +    ${pkgs.ghostscript}/bin/gs -q -sDEVICE=tiffg3 -sFONTPATH="${pkgs.ghostscript}/share/ghostscript/fonts ${pkgs.ghostscript}/share/ghostscript/${pkgs.ghostscript.version}/Resource/Init ${pkgs.ghostscript}/share/ghostscript/${pkgs.ghostscript.version}/lib ${pkgs.ghostscript}/share/ghostscript/${pkgs.ghostscript.version}/Resource/Font ${pkgs.ghostscript}/share/ghostscript/fonts ${pkgs.ghostscript}/share/fonts/default/ghostscript ${pkgs.ghostscript}/share/fonts/default/Type1 ${pkgs.ghostscript}/share/fonts/default/TrueType" /var/spool/hylafax/bin/genfontmap.ps > /var/spool/hylafax/etc/Fontmap.HylaFAX 2>/dev/null
-> +    ${concatStringsSep ";" (zipListsWith (a: b: "cp " + a + " /var/spool/hylafax/etc/config." + b) etcConfigDevs etcDevs)};
-> +    chmod 0755 /var/spool/hylafax
-> +    ls -A /var/spool/hylafax/ | grep -v -E 'recvq|log' | ${pkgs.gawk}/bin/awk '{print "/var/spool/hylafax/"$1}' | xargs chmod -R 0755
+###### Motivation for this change
 
-```
-shopt -s extglob nullglob
-chmod 0755 /var/spool/hylafax/!(recvq|log)/**/
-```
+Fix the Haskell package `diagrams-pgf`, and its dependency `texrunner`.
+
+CC @peti 
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19394
+base-commit: 901be068e52bb501d9c1549cee339f5d4d7681c8
