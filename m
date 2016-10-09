@@ -1,74 +1,185 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] atlassian-crowd: init at 2.10.1
-Date: Sun, 09 Oct 2016 10:33:17 +0000
-Message-ID: <19386.patch.f29cdaa36d52@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] crowd module: init
+Date: Sun, 09 Oct 2016 10:33:18 +0000
+Message-ID: <19386.patch.e5b929a70afa@nixpkgs.nixlore.dev>
 In-Reply-To: <19386@nixpkgs.nixlore.dev>
 References: <19386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19386/commits/f29cdaa36d52ee4bd3724965eb74d78c6ec7eec4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19386/commits/e5b929a70afa38b253737040da8631ea82890df0
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/atlassian/crowd.nix | 36 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  1 +
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/servers/atlassian/crowd.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/web-apps/atlassian/crowd.nix     | 147 ++++++++++++++++++
+ 2 files changed, 148 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/atlassian/crowd.nix
 
-diff --git a/pkgs/servers/atlassian/crowd.nix b/pkgs/servers/atlassian/crowd.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 8fe97ca3896f..e9b172bab844 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -481,6 +481,7 @@
+   ./services/ttys/gpm.nix
+   ./services/ttys/kmscon.nix
+   ./services/web-apps/atlassian/confluence.nix
++  ./services/web-apps/atlassian/crowd.nix
+   ./services/web-apps/atlassian/jira.nix
+   ./services/web-apps/mattermost.nix
+   ./services/web-apps/nixbot.nix
+diff --git a/nixos/modules/services/web-apps/atlassian/crowd.nix b/nixos/modules/services/web-apps/atlassian/crowd.nix
 new file mode 100644
-index 000000000000..d84ddd00882b
+index 000000000000..5e79678023da
 --- /dev/null
-+++ b/pkgs/servers/atlassian/crowd.nix
-@@ -0,0 +1,36 @@
-+{ stdenv, fetchurl, home ? "/var/lib/crowd" }:
++++ b/nixos/modules/services/web-apps/atlassian/crowd.nix
+@@ -0,0 +1,147 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  name = "atlassian-crowd-${version}";
-+  version = "2.10.1";
++with lib;
 +
-+  src = fetchurl {
-+    url = "https://www.atlassian.com/software/crowd/downloads/binary/${name}.tar.gz";
-+    sha256 = "1pl4wyqvzqb97ql23530amslrrsysi0fmmnzpihhgqhvhwf57sc6";
++let
++
++  cfg = config.services.crowd;
++
++  pkg = pkgs.atlassian-crowd;
++
++in
++
++{
++  options = {
++    services.crowd = {
++      enable = mkEnableOption "Atlassian Crowd service";
++
++      user = mkOption {
++        type = types.str;
++        default = "crowd";
++        description = "User which runs Crowd.";
++      };
++
++      group = mkOption {
++        type = types.str;
++        default = "crowd";
++        description = "Group which runs Crowd.";
++      };
++
++      home = mkOption {
++        type = types.str;
++        default = "/var/lib/crowd";
++        description = "Home directory of the Crowd instance.";
++      };
++
++      listenAddress = mkOption {
++        type = types.str;
++        default = "127.0.0.1";
++        description = "Address to listen on.";
++      };
++
++      listenPort = mkOption {
++        type = types.int;
++        default = 8092;
++        description = "Port to listen on.";
++      };
++
++      catalinaOptions = mkOption {
++        type = types.listOf types.str;
++        default = [];
++        example = [ "-Xms1024m" "-Xmx2048m" ];
++        description = "Java options to pass to catalina/tomcat.";
++      };
++
++      proxy = {
++        enable = mkEnableOption "reverse proxy support";
++
++        name = mkOption {
++          type = types.str;
++          example = "crowd.example.com";
++          description = "Virtual hostname at the proxy";
++        };
++
++        port = mkOption {
++          type = types.int;
++          default = 443;
++          example = 80;
++          description = "Port used at the proxy";
++        };
++
++        scheme = mkOption {
++          type = types.str;
++          default = "https";
++          example = "http";
++          description = "Protocol used at the proxy.";
++        };
++
++        secure = mkOption {
++          type = types.bool;
++          default = true;
++          example = false;
++          description = "Whether the connections to the proxy should be considered secure.";
++        };
++      };
++
++      jrePackage = let
++        jreSwitch = unfree: free: if config.nixpkgs.config.allowUnfree or false then unfree else free;
++      in mkOption {
++        type = types.package;
++        default = jreSwitch pkgs.oraclejre8 pkgs.openjdk8.jre;
++        defaultText = jreSwitch "pkgs.oraclejre8" "pkgs.openjdk8.jre";
++        example = literalExample "pkgs.openjdk8.jre";
++        description = "Java Runtime to use for Crowd. Note that Atlassian recommends the Oracle JRE.";
++      };
++    };
 +  };
 +
-+  phases = [ "unpackPhase" "buildPhase" "installPhase" "fixupPhase" ];
++  config = mkIf cfg.enable {
++    users.extraUsers."${cfg.user}" = {
++      isSystemUser = true;
++      group = cfg.group;
++    };
 +
-+  buildPhase = ''
-+    mv apache-tomcat/conf/server.xml apache-tomcat/conf/server.xml.dist
-+    ln -s /run/atlassian-crowd/server.xml apache-tomcat/conf/server.xml
++    users.extraGroups."${cfg.group}" = {};
 +
-+    rm -rf apache-tomcat/work
-+    ln -s /run/atlassian-crowd/work apache-tomcat/work
++    systemd.services.atlassian-crowd = {
++      description = "Atlassian Crowd";
 +
-+    substituteInPlace apache-tomcat/bin/startup.sh --replace start run
++      wantedBy = [ "multi-user.target" ];
++      requires = [ "postgresql.service" ];
++      after = [ "postgresql.service" ];
 +
-+    echo "crowd.home=${home}" > crowd-webapp/WEB-INF/classes/crowd-init.properties
-+  '';
++      path = [ cfg.jrePackage ];
 +
-+  installPhase = ''
-+    cp -rva . $out
-+  '';
++      environment = {
++        JAVA_HOME = "${cfg.jrePackage}";
++        CATALINA_OPTS = concatStringsSep " " cfg.catalinaOptions;
++        CATALINA_TMPDIR = "/tmp";
++      };
 +
-+  meta = with stdenv.lib; {
-+    description = "Single sign-on and identity management tool";
-+    homepage = https://www.atlassian.com/software/crowd;
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ fpletz globin ];
++      preStart = ''
++        mkdir -p ${cfg.home}/{logs,work}
++
++        mkdir -p /run/atlassian-crowd
++        ln -sf ${cfg.home}/{work,server.xml} /run/atlassian-crowd
++
++        chown -R ${cfg.user} ${cfg.home}
++
++        sed -e 's,port="8095",port="${toString cfg.listenPort}" address="${cfg.listenAddress}",' \
++        '' + (lib.optionalString cfg.proxy.enable ''
++          -e 's,compression="on",compression="off" protocol="HTTP/1.1" proxyName="${cfg.proxy.name}" proxyPort="${toString cfg.proxy.port}" scheme="${cfg.proxy.scheme}" secure="${toString cfg.proxy.secure}",' \
++        '') + ''
++          ${pkg}/apache-tomcat/conf/server.xml.dist > ${cfg.home}/server.xml
++      '';
++
++      script = "${pkg}/start_crowd.sh";
++      #stopScript  = "${pkg}/bin/stop_crowd.sh";
++
++      serviceConfig = {
++        User = cfg.user;
++        Group = cfg.group;
++        PrivateTmp = true;
++        PermissionsStartOnly = true;
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2bc9967e2e04..257d241a32e3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9799,6 +9799,7 @@ in
-   archiveopteryx = callPackage ../servers/mail/archiveopteryx/default.nix { };
- 
-   atlassian-confluence = callPackage ../servers/atlassian/confluence.nix { };
-+  atlassian-crowd = callPackage ../servers/atlassian/crowd.nix { };
-   atlassian-jira = callPackage ../servers/atlassian/jira.nix { };
- 
-   cadvisor = callPackage ../servers/monitoring/cadvisor { };
