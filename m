@@ -1,37 +1,49 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Viktor Stanchev" <me@viktorstanchev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] mesa_drivers: work around #16779
-Date: Sun, 09 Oct 2016 00:47:12 +0000
-Message-ID: <19374.patch.4cf7839305df@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] factorio: 0.13.13 -> 0.13.20
+Date: Sun, 09 Oct 2016 00:47:13 +0000
+Message-ID: <19374.patch.6f21a368b812@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/4cf7839305df45d83b97fd14b27169b7d6a56ff7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/6f21a368b8128a53a384220b5e1f31ae3fcddc89
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works around missing newer wayland symbols when running
-some older packages on a system with updated opengl drivers.
-We have no good solution yet, unfortunately. This commit might
-break packages that rely on new wayland features, but those
-should be a minority.
-
-(cherry picked from commit 7a003eb9d52bc0210308af473e706c065a21aa40)
+(cherry picked from commit 4ed934313fa8ff5ab56b26d9a2fd418bf16950da)
+Upstream removes older versions.
 ---
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/games/factorio/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f2f4dc60f03f..d6ce280bc6d2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8777,6 +8777,7 @@ in
-   mesa_drivers = mesaDarwinOr (
-     let mo = mesa_noglu.override {
-       grsecEnabled = config.grsecurity or false;
-+      wayland = wayland_1_9; # work-around for #16779
+diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
+index bb6cffdb1224..b7a25a29c1c9 100644
+--- a/pkgs/games/factorio/default.nix
++++ b/pkgs/games/factorio/default.nix
+@@ -10,7 +10,7 @@ assert releaseType == "alpha" || releaseType == "headless";
+ 
+ with stdenv.lib;
+ let
+-  version = "0.13.13";
++  version = "0.13.20";
+   isHeadless = releaseType == "headless";
+ 
+   arch = if stdenv.system == "x86_64-linux" then {
+@@ -27,12 +27,12 @@ let
+     url = "https://www.factorio.com/get-download/${version}/${releaseType}/${arch.inUrl}";
+     name = "factorio_${releaseType}_${arch.inTar}-${version}.tar.gz";
+     x64 = {
+-      headless = fetchurl        { inherit name url; sha256 = "1ip0h2kh16s07nk6xqpm0i0yb0x32zn306414j15gqg3j0j0mzpn"; };
+-      alpha = authenticatedFetch { inherit      url; sha256 = "1hvj51cggp6cbxyndbl4z07kadzxxk3diiqkkv0jm9s0nrwvq9zr"; };
++      headless = fetchurl        { inherit name url; sha256 = "0nf1sxcgnbx52iwx7jgkjxass10lzz1iyskvgk0gq3ky9cg4ixfb"; };
++      alpha = authenticatedFetch { inherit      url; sha256 = "0rgjdxdcqf9m3ghzr076q3xi1g01ix14jldjwn6jgnvggzqkph9l"; };
      };
-     in mo.drivers
-   );
+     i386 = {
+       headless = abort "Factorio 32-bit headless binaries are not available for download.";
+-      alpha = authenticatedFetch { inherit      url; sha256 = "14dwlakn7z8jziy0hgm3nskr7chp7753z1dakxlymz9h5653cx8b"; };
++      alpha = authenticatedFetch { inherit      url; sha256 = "0hda2z1q22xanl328kic5q09ck59mr3aa5cy4dbjv86s4dx9kxfq"; };
+     };
+   };
+ 
