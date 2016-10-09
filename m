@@ -1,31 +1,30 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt: Add xscreensaver to systemPackages
-Date: Sun, 09 Oct 2016 02:58:22 +0000
-Message-ID: <19377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt: Add xscreensaver to systemPackages
+Date: Sun, 09 Oct 2016 02:58:23 +0000
+Message-ID: <19377.patch.19779be53685@nixpkgs.nixlore.dev>
+In-Reply-To: <19377@nixpkgs.nixlore.dev>
+References: <19377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19377/commits/19779be53685a239c4bf401e4dbb6ce9175f983b
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Lock screen does not work without xscreensaver. See https://github.com/NixOS/nixpkgs/pull/19212#issuecomment-252443790.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/19377
-base-commit: 0d59fc1169654fa1f77e17ad73099895af7bba4d
+ nixos/modules/services/x11/desktop-managers/lxqt.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/lxqt.nix b/nixos/modules/services/x11/desktop-managers/lxqt.nix
+index ed05882f4c02..d69f3cba8ccd 100644
+--- a/nixos/modules/services/x11/desktop-managers/lxqt.nix
++++ b/nixos/modules/services/x11/desktop-managers/lxqt.nix
+@@ -66,6 +66,7 @@ in
+       pkgs.menu-cache
+       pkgs.openbox # default window manager
+       pkgs.qt5.qtsvg # provides QT5 plugins for svg icons
++      pkgs.xscreensaver
+     ];
+ 
+     # Link some extra directories in /run/current-system/software/share
