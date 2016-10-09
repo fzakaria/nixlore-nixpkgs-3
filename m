@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Android SDK packages could contain JARs with sources
-Date: Sun, 09 Oct 2016 10:19:34 +0000
-Message-ID: <18918.c252478015@nixpkgs.nixlore.dev>
-In-Reply-To: <18918@nixpkgs.nixlore.dev>
-References: <18918@nixpkgs.nixlore.dev>
+Subject: Re: stack_1_2_0 fails to build on OSX
+Date: Sun, 09 Oct 2016 10:50:58 +0000
+Message-ID: <18942.c252479320@nixpkgs.nixlore.dev>
+In-Reply-To: <18942@nixpkgs.nixlore.dev>
+References: <18942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18918#issuecomment-252478015
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18942#issuecomment-252479320
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created PR #19385.
+`nixos-unstable` is currently 10 days old. (http://howoldis.herokuapp.com/)
