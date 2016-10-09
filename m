@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC-8.0.1: Loading temp shared object failed
-Date: Sun, 09 Oct 2016 20:06:33 +0000
-Message-ID: <18558.c252509202@nixpkgs.nixlore.dev>
-In-Reply-To: <18558@nixpkgs.nixlore.dev>
-References: <18558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pump.io: git-2015-11-09 -> 1.0.0
+Date: Sun, 09 Oct 2016 21:04:44 +0000
+Message-ID: <18697.c252512583@nixpkgs.nixlore.dev>
+In-Reply-To: <18697@nixpkgs.nixlore.dev>
+References: <18697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18558#issuecomment-252509202
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18697#issuecomment-252512583
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti other people seem to get [related errors](https://github.com/LumiGuide/haskell-opencv/issues/65#issuecomment-252408724). Do you think it makes sense to disable `bindnow` for all haskell packages?
+@rvl is https://github.com/NixOS/nixpkgs/pull/18574 and https://github.com/NixOS/nixpkgs/pull/18622 already in release-16.09 included?
