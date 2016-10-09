@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] quick-der library, asn2quickder + hexio tools
-Date: Sun, 09 Oct 2016 06:34:19 +0000
-Message-ID: <17579.r3067747@nixpkgs.nixlore.dev>
-In-Reply-To: <17579@nixpkgs.nixlore.dev>
-References: <17579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add documentation about writing NixOS documentation
+Date: Sun, 09 Oct 2016 11:39:08 +0000
+Message-ID: <17622.merged.1476013148@nixpkgs.nixlore.dev>
+In-Reply-To: <17622@nixpkgs.nixlore.dev>
+References: <17622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17579#pullrequestreview-3067747
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17622
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as da5c0220aa42e8bde1664463d8b1d2bebc861714.
