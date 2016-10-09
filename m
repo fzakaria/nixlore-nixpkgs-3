@@ -1,37 +1,44 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] moinmoin: 1.9.7 -> 1.9.8
-Date: Sun, 09 Oct 2016 00:47:06 +0000
-Message-ID: <19374.patch.70b42e2a37ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] zsh: do not export HISTFILE, HISTSIZE, SAVEHIST
+Date: Sun, 09 Oct 2016 00:47:07 +0000
+Message-ID: <19374.patch.d9e2cd551d7a@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/70b42e2a37eee75900c19e47e51640044599106f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/d9e2cd551d7adacb08b6b123c14f761810c923cc
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 63d08188c167e6966c8796da3f1c08bf67a00747)
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Every interactive zsh sources /etc/zshrc (see STARTUP/SHUTDOWN FILES in zshautll(1))
+Therefor every interactive zsh process will respect the content of these variables.
+Using `export` will also lead to child processes inheriting this value.
+This leads to problems, if other interactive shells are spawned such as bash,
+because they use an incomptabible history format (without timestamps).
+There seems to be also cases, where the local HISTSIZE in ~/.zshrc is
+not sourced but /etc/zshrc, which leads to history truncation in other shells.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a61189005a75..f7dbe1cfd584 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13579,11 +13579,11 @@ in modules // {
-   moinmoin = buildPythonPackage (rec {
-     name = "moinmoin-${ver}";
-     disabled = isPy3k;
--    ver = "1.9.7";
-+    ver = "1.9.8";
+(cherry picked from commit 9049ab1a3b8bd27eda01c605b9dc4d2993e73caf)
+---
+ nixos/modules/programs/zsh/zsh.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
+index 1b8b7a79593e..59f81266164f 100644
+--- a/nixos/modules/programs/zsh/zsh.nix
++++ b/nixos/modules/programs/zsh/zsh.nix
+@@ -99,9 +99,9 @@ in
  
-     src = pkgs.fetchurl {
-       url = "http://static.moinmo.in/files/moin-${ver}.tar.gz";
--      sha256 = "f4ba1b5c956bd96d2a61e27e68d297aa63d1afbc80d5740e139dcdf0affb4db5";
-+      sha256 = "19hi16iy75lpx9ch799djc4hr4gai5rmvi542n29x6zhikysfjx7";
-     };
+       interactiveShellInit = ''
+         # history defaults
+-        export SAVEHIST=2000
+-        export HISTSIZE=2000
+-        export HISTFILE=$HOME/.zsh_history
++        SAVEHIST=2000
++        HISTSIZE=2000
++        HISTFILE=$HOME/.zsh_history
  
-     meta = {
+         setopt HIST_IGNORE_DUPS SHARE_HISTORY HIST_FCNTL_LOCK
+ 
