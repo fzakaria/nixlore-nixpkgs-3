@@ -1,60 +1,58 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] runInMachine: Support passAsFile
-Date: Sun, 09 Oct 2016 00:48:02 +0000
-Message-ID: <19374.patch.569d531e603d@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] gdrivefs: 0.14.3 -> 0.14.8
+Date: Sun, 09 Oct 2016 00:48:03 +0000
+Message-ID: <19374.patch.d97b17b136cc@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/569d531e603dcb3d07ca40db66e901c3a2c2d27f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/d97b17b136cc04b5e0601ea7219175fdc36ca84a
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to rewrite attributes passed via files to their location in
-/tmp/xchg in the VM. Otherwise functions like runCommand don't work.
-
-(cherry picked from commit 75baee8523f62b75a0cf350a8360ce8f3e3c3695)
+(cherry picked from commit 5d670ed65c544312864c5cc616d5528d42921d85)
 ---
- nixos/lib/testing.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ pkgs/top-level/all-packages.nix    |  2 ++
+ pkgs/top-level/python-packages.nix | 11 +++++------
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/lib/testing.nix b/nixos/lib/testing.nix
-index 61b214bfba8c..b177146a56b1 100644
---- a/nixos/lib/testing.nix
-+++ b/nixos/lib/testing.nix
-@@ -157,9 +157,7 @@ rec {
-         ${coreutils}/bin/mkdir -p $TMPDIR
-         cd $TMPDIR
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eb65a534df05..95cfa7818039 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -829,6 +829,8 @@ in
  
--        $origBuilder $origArgs
--
--        exit $?
-+        exec $origBuilder $origArgs
-       '';
+   fzy = callPackage ../tools/misc/fzy { };
  
-       testScript = ''
-@@ -172,9 +170,20 @@ rec {
-       '';
- 
-       vmRunCommand = writeText "vm-run" ''
-+        xchg=vm-state-client/xchg
-         ${coreutils}/bin/mkdir $out
--        ${coreutils}/bin/mkdir -p vm-state-client/xchg
--        export > vm-state-client/xchg/saved-env
-+        ${coreutils}/bin/mkdir -p $xchg
++  gdrivefs = python27Packages.gdrivefs;
 +
-+        for i in $passAsFile; do
-+          i2=''${i}Path
-+          _basename=$(${coreutils}/bin/basename ''${!i2})
-+          ${coreutils}/bin/cp ''${!i2} $xchg/$_basename
-+          eval $i2=/tmp/xchg/$_basename
-+          ${coreutils}/bin/ls -la $xchg
-+        done
-+        unset i i2 _basename
-+
-+        export > $xchg/saved-env
-         export tests='${testScript}'
-         ${testDriver}/bin/nixos-test-driver ${vm.config.system.build.vm}/bin/run-*-vm
-       ''; # */
+   gencfsm = callPackage ../tools/security/gencfsm { };
+ 
+   genromfs = callPackage ../tools/filesystems/genromfs { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f7dbe1cfd584..f44f3d4ad391 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11063,15 +11063,14 @@ in modules // {
+   };
+ 
+   gdrivefs = buildPythonPackage rec {
+-    version = "0.14.3";
++    version = "0.14.8";
+     name = "gdrivefs-${version}";
++    namePrefix = "";
+     disabled = !isPy27;
+ 
+-    src = pkgs.fetchFromGitHub {
+-      sha256 = "1ljkh1871lwzn5lhhgbmbf2hfnbnajr3ddz3q5n1kid25qb3l086";
+-      rev = version;
+-      repo = "GDriveFS";
+-      owner = "dsoprea";
++    src = pkgs.fetchurl {
++      url = "https://github.com/dsoprea/GDriveFS/archive/${version}.tar.gz";
++      sha256 = "1dch10ajkp567pwvssvz1v5c0hxfyd8wf9qd7j1gfybh7f7hyzvw";
+     };
+ 
+     buildInputs = with self; [ gipc greenlet httplib2 six ];
