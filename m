@@ -1,60 +1,37 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] mupdf: fix build, add security patch
-Date: Sun, 09 Oct 2016 00:46:25 +0000
-Message-ID: <19374.patch.a26de019659b@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] libdwarf: 20121130 -> 20160613
+Date: Sun, 09 Oct 2016 00:46:26 +0000
+Message-ID: <19374.patch.fcb41707f1e8@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/a26de019659bb38c206d66d56b57e030d9ab8ad3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/fcb41707f1e8341e6df0d5f3647455c24a491782
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken due to 42b08b743c6de17f706c2fdf766d67ad0786bfe8.
-
-PIC is enabled by default by our hardening flags.
-
-(cherry picked from commit fa184ee6fd4ada99294acdfc3b6ca10a75d23ea0)
+(cherry picked from commit 8a484d778e12d66c2228d0e7feef18c854154787)
 ---
- pkgs/applications/misc/mupdf/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/libdwarf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
-index d52f88ad553d..e1926ce386f7 100644
---- a/pkgs/applications/misc/mupdf/default.nix
-+++ b/pkgs/applications/misc/mupdf/default.nix
-@@ -18,15 +18,19 @@ stdenv.mkDerivation rec {
-       url = "http://git.ghostscript.com/?p=mupdf.git;a=commitdiff_plain;h=39b0f07dd960f34e7e6bf230ffc3d87c41ef0f2e;hp=fa1936405b6a84e5c9bb440912c23d532772f958";
-       sha256 = "1g9fkd1f5rx1z043vr9dj4934qf7i4nkvbwjc61my9azjrrc3jv7";
-     })
-+    (fetchpatch {
-+      name = "mupdf-696941-fix-use-after-free.patch";
-+      url = "http://git.ghostscript.com/?p=mupdf.git;a=patch;h=fa1936405b6a84e5c9bb440912c23d532772f958";
-+      sha256 = "02j9b6my1h3rb0sz9yp6gi7c4ldi3mz0z9s5i8g9cl0arxyzys5h";
-+    })
-     # Compatibility with new openjpeg
-     (fetchpatch {
--      name = "mupdf-1.5-openjpeg-2.1.0.patch";
--      url = "https://git.archlinux.org/svntogit/community.git/plain/trunk/mupdf-1.5-openjpeg-2.1.0.patch?h=packages/mupdf&id=ca5e3ef6c7788ccfb6011d785078bc47762f19e5";
--      sha256 = "0f18793q9fd22h3lclm8wahvc8az4v08an6lzy8mczrkl8mcgm3k";
-+      name = "mupdf-1.9a-openjpeg-2.1.1.patch";
-+      url = "https://git.archlinux.org/svntogit/community.git/plain/mupdf/trunk/0001-mupdf-openjpeg.patch?id=9083dac2a398bfe694d31a0c6a0a839c5a756e53";
-+      sha256 = "14ndgy3w1sl25km9bcc2zfcxrcihqjw1sdzkpcw5g1mi7gcgxp3g";
-     })
-   ];
+diff --git a/pkgs/development/libraries/libdwarf/default.nix b/pkgs/development/libraries/libdwarf/default.nix
+index 2378eb915a86..ec10619ba567 100644
+--- a/pkgs/development/libraries/libdwarf/default.nix
++++ b/pkgs/development/libraries/libdwarf/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv, fetchurl, libelf }:
  
--  NIX_CFLAGS_COMPILE= [ "-fPIC" ];
-   makeFlags = [ "prefix=$(out)" ];
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ zlib libX11 libXcursor libXext harfbuzz mesa libXrandr libXinerama freetype libjpeg jbig2dec openjpeg ];
-@@ -78,7 +82,7 @@ stdenv.mkDerivation rec {
-     repositories.git = git://git.ghostscript.com/mupdf.git;
-     description = "Lightweight PDF viewer and toolkit written in portable C";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ viric vrthra ];
-+    maintainers = with maintainers; [ viric vrthra fpletz ];
-     platforms = platforms.linux;
+ stdenv.mkDerivation rec {
+-  name = "libdwarf-20121130";
+-  
++  name = "libdwarf-20160613";
++
+   src = fetchurl {
+-    url = http://reality.sgiweb.org/davea/libdwarf-20121130.tar.gz;
++    url = "http://www.prevanders.net/${name}.tar.gz";
+     sha256 = "1nfdfn5xf3n485pvpb853awyxxnvrg207i0wmrr7bhk8fcxdxbn0";
    };
- }
+ 
