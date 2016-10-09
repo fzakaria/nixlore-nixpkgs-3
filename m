@@ -1,44 +1,53 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] zsh: do not export HISTFILE, HISTSIZE, SAVEHIST
-Date: Sun, 09 Oct 2016 00:47:07 +0000
-Message-ID: <19374.patch.d9e2cd551d7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] libxslt: 1.1.28 -> 1.1.29
+Date: Sun, 09 Oct 2016 00:47:08 +0000
+Message-ID: <19374.patch.115dbef7b6ca@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/d9e2cd551d7adacb08b6b123c14f761810c923cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/115dbef7b6ca547311eab129e6b92c64866a463f
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Every interactive zsh sources /etc/zshrc (see STARTUP/SHUTDOWN FILES in zshautll(1))
-Therefor every interactive zsh process will respect the content of these variables.
-Using `export` will also lead to child processes inheriting this value.
-This leads to problems, if other interactive shells are spawned such as bash,
-because they use an incomptabible history format (without timestamps).
-There seems to be also cases, where the local HISTSIZE in ~/.zshrc is
-not sourced but /etc/zshrc, which leads to history truncation in other shells.
-
-(cherry picked from commit 9049ab1a3b8bd27eda01c605b9dc4d2993e73caf)
+(cherry picked from commit dafd585f9df3f8f65dd01ad08a9812746d266d09)
 ---
- nixos/modules/programs/zsh/zsh.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libxslt/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
-index 1b8b7a79593e..59f81266164f 100644
---- a/nixos/modules/programs/zsh/zsh.nix
-+++ b/nixos/modules/programs/zsh/zsh.nix
-@@ -99,9 +99,9 @@ in
+diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
+index f1b69447fac5..b97a17996611 100644
+--- a/pkgs/development/libraries/libxslt/default.nix
++++ b/pkgs/development/libraries/libxslt/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, fetchpatch, libxml2, findXMLCatalogs }:
  
-       interactiveShellInit = ''
-         # history defaults
--        export SAVEHIST=2000
--        export HISTSIZE=2000
--        export HISTFILE=$HOME/.zsh_history
-+        SAVEHIST=2000
-+        HISTSIZE=2000
-+        HISTFILE=$HOME/.zsh_history
+ stdenv.mkDerivation rec {
+-  name = "libxslt-1.1.28";
++  name = "libxslt-1.1.29";
  
-         setopt HIST_IGNORE_DUPS SHARE_HISTORY HIST_FCNTL_LOCK
+   src = fetchurl {
+     url = "http://xmlsoft.org/sources/${name}.tar.gz";
+-    sha256 = "13029baw9kkyjgr7q3jccw2mz38amq7mmpr5p3bh775qawd1bisz";
++    sha256 = "1klh81xbm9ppzgqk339097i39b7fnpmlj8lzn8bpczl3aww6x5xm";
+   };
+ 
+   patches = stdenv.lib.optional stdenv.isSunOS ./patch-ah.patch
+@@ -14,14 +14,7 @@ stdenv.mkDerivation rec {
+           name = "mingw.patch";
+           url = "http://git.gnome.org/browse/libxslt/patch/?id=ab5810bf27cd63";
+           sha256 = "0kkqq3fv2k3q86al38vp6zwxazpvp5kslcjnmrq4ax5cm2zvsjk3";
+-        })
+-    ++ [
+-      (fetchpatch {
+-        name = "CVE-2015-7995.patch";
+-        url = "http://git.gnome.org/browse/libxslt/patch/?id=7ca19df892ca22";
+-        sha256 = "1xzg0q94dzbih9nvqp7g9ihz0a3qb0w23l1158m360z9smbi8zbd";
+-      })
+-    ];
++        });
+ 
+   outputs = [ "bin" "dev" "out" "doc" ];
  
