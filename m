@@ -1,40 +1,33 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] libxslt: drop patch already included in release
-Date: Sun, 09 Oct 2016 00:47:09 +0000
-Message-ID: <19374.patch.6b79dbb7636a@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] nixos system path: add rsync back
+Date: Sun, 09 Oct 2016 00:47:10 +0000
+Message-ID: <19374.patch.5e86b8a1dd01@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/6b79dbb7636a72f01abf5c2a1880263c755389bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/5e86b8a1dd0192cc024ec995d7c41a62ee95862c
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't test building on MinGW, but this commit can't make it worse.
-
-(cherry picked from commit 06d8dd3ed406dab462b6c9d0afc56060e06c3f74)
+I was used anyway, and we did this on master
+(I don't think 16.09 should be "ahead of" master). See:
+https://github.com/NixOS/nixpkgs/commit/0aa75206705afc
 ---
- pkgs/development/libraries/libxslt/default.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ nixos/modules/config/system-path.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
-index b97a17996611..2afbfc2fe997 100644
---- a/pkgs/development/libraries/libxslt/default.nix
-+++ b/pkgs/development/libraries/libxslt/default.nix
-@@ -8,13 +8,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1klh81xbm9ppzgqk339097i39b7fnpmlj8lzn8bpczl3aww6x5xm";
-   };
- 
--  patches = stdenv.lib.optional stdenv.isSunOS ./patch-ah.patch
--    ++ stdenv.lib.optional (stdenv.cross.libc or null == "msvcrt")
--        (fetchpatch {
--          name = "mingw.patch";
--          url = "http://git.gnome.org/browse/libxslt/patch/?id=ab5810bf27cd63";
--          sha256 = "0kkqq3fv2k3q86al38vp6zwxazpvp5kslcjnmrq4ax5cm2zvsjk3";
--        });
-+  patches = stdenv.lib.optional stdenv.isSunOS ./patch-ah.patch;
- 
-   outputs = [ "bin" "dev" "out" "doc" ];
- 
+diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
+index 169c86a2eae7..7644ae5e8a56 100644
+--- a/nixos/modules/config/system-path.nix
++++ b/nixos/modules/config/system-path.nix
+@@ -34,6 +34,7 @@ let
+       config.programs.ssh.package
+       pkgs.perl
+       pkgs.procps
++      pkgs.rsync # used by nixos-install anyway
+       pkgs.strace
+       pkgs.su
+       pkgs.time
