@@ -1,37 +1,37 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] libressl_2_4: 2.4.2 -> 2.4.3
-Date: Sun, 09 Oct 2016 00:47:05 +0000
-Message-ID: <19374.patch.2e422e28ed62@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] moinmoin: 1.9.7 -> 1.9.8
+Date: Sun, 09 Oct 2016 00:47:06 +0000
+Message-ID: <19374.patch.70b42e2a37ee@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/2e422e28ed627cb27cacacf21b3497d9c1552a3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/70b42e2a37eee75900c19e47e51640044599106f
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f749a16662810824f56d2b3b044e3b458b1d1790)
+(cherry picked from commit 63d08188c167e6966c8796da3f1c08bf67a00747)
 ---
- pkgs/development/libraries/libressl/2.4.nix | 4 ++--
+ pkgs/top-level/python-packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libressl/2.4.nix b/pkgs/development/libraries/libressl/2.4.nix
-index 43f9244d7a80..6db9df2a59e2 100644
---- a/pkgs/development/libraries/libressl/2.4.nix
-+++ b/pkgs/development/libraries/libressl/2.4.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a61189005a75..f7dbe1cfd584 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13579,11 +13579,11 @@ in modules // {
+   moinmoin = buildPythonPackage (rec {
+     name = "moinmoin-${ver}";
+     disabled = isPy3k;
+-    ver = "1.9.7";
++    ver = "1.9.8";
  
- stdenv.mkDerivation rec {
-   name = "libressl-${version}";
--  version = "2.4.2";
-+  version = "2.4.3";
+     src = pkgs.fetchurl {
+       url = "http://static.moinmo.in/files/moin-${ver}.tar.gz";
+-      sha256 = "f4ba1b5c956bd96d2a61e27e68d297aa63d1afbc80d5740e139dcdf0affb4db5";
++      sha256 = "19hi16iy75lpx9ch799djc4hr4gai5rmvi542n29x6zhikysfjx7";
+     };
  
-   src = fetchurl {
-     url    = "mirror://openbsd/LibreSSL/${name}.tar.gz";
--    sha256 = "1qyrcyzrrn6r9cqvm66ib72qyr65q4hrdyiq1vb24a6nwmwdg1sz";
-+    sha256 = "03ln2ac9cv0pbz3109yjk7cr5yxqfk8ld6g61k9sgrs7wbrjcmxx";
-   };
- 
-   enableParallelBuilding = true;
+     meta = {
