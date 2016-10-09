@@ -1,31 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "sjourdois" <sjourdois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update the packaged Bazel to 0.3.2, and also make it actually work.
-Date: Sun, 09 Oct 2016 10:38:08 +0000
-Message-ID: <19380.rc82519843@nixpkgs.nixlore.dev>
-In-Reply-To: <19380.patch.81c82bb5d6ff@nixpkgs.nixlore.dev>
-References: <19380@nixpkgs.nixlore.dev> <19380.patch.81c82bb5d6ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssh: always enable with-kerberos on darwin
+Date: Sun, 09 Oct 2016 10:39:52 +0000
+Message-ID: <19387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19380#discussion_r82519843
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19387
+X-GitHub-Login: sjourdois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-> @@ -1,35 +1,70 @@
-> [...]
-> +  version = "0.3.2";
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = http://github.com/bazelbuild/bazel/;
-> +    description = "Build tool that builds code quickly and reliably";
-> +    license = licenses.asl20;
-> +    maintainers = [ maintainers.philandstuff ];
-> +    platforms = [ "x86_64-linux" ];
+###### Motivation for this change
 
-i686 also worked for me. I think it is fair to say:
+On darwin, /etc/ssh/ssh_config uses GSSAPIAuthentication and GSSAPIDelegateCredential, which is enabled by kerberos optional feature. Enabling this feature by default on darwin makes all packages depending on "openssh" (e.g. git) work on darwin without editing this system file.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-platforms = platforms.linux;
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19387
+base-commit: 4725a092db4f2bb7f30c4e5dc84ddb8be7116be4
