@@ -1,47 +1,34 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] toDerivation: Provide "out" and "outputName" attributes
-Date: Sun, 09 Oct 2016 00:47:28 +0000
-Message-ID: <19374.patch.5eba6ee3cf1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] google-talk-plugin: Prevent a dependency on gcc
+Date: Sun, 09 Oct 2016 00:47:29 +0000
+Message-ID: <19374.patch.54ed5a322663@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/5eba6ee3cf1d4bac1e4485dbc92e6e0272bc9c32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/54ed5a3226639563c6c489d3814a2cd39ee4c896
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1c043e0749bd29f1393aa5375dd8962d744643e0)
+(cherry picked from commit da3e6d6edaa177dcf97f7c50ba690c9d0632fedf)
 ---
- lib/attrsets.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ .../browsers/mozilla-plugins/google-talk-plugin/default.nix   | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 539eeb7b1721..1f381c5e7213 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -296,12 +296,17 @@ rec {
+diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/google-talk-plugin/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/google-talk-plugin/default.nix
+index 0f549be9ac46..50dfed9fe95a 100644
+--- a/pkgs/applications/networking/browsers/mozilla-plugins/google-talk-plugin/default.nix
++++ b/pkgs/applications/networking/browsers/mozilla-plugins/google-talk-plugin/default.nix
+@@ -98,6 +98,10 @@ stdenv.mkDerivation rec {
+       mkdir -p $(dirname $preload)
+       gcc -shared ${./preload.c} -o $preload -ldl -DOUT=\"$out\" -fPIC
+       echo $preload > $plugins/extra-ld-preload
++
++      # Prevent a dependency on gcc.
++      strip -S $preload
++      patchELF $preload
+     '';
  
-   /* Converts a store path to a fake derivation. */
-   toDerivation = path:
--    let path' = builtins.storePath path; in
--    { type = "derivation";
--      name = builtins.unsafeDiscardStringContext (builtins.substring 33 (-1) (baseNameOf path'));
--      outPath = path';
--      outputs = [ "out" ];
--    };
-+    let
-+      path' = builtins.storePath path;
-+      res =
-+        { type = "derivation";
-+          name = builtins.unsafeDiscardStringContext (builtins.substring 33 (-1) (baseNameOf path'));
-+          outPath = path';
-+          outputs = [ "out" ];
-+          out = res;
-+          outputName = "out";
-+        };
-+    in res;
- 
- 
-   /* If `cond' is true, return the attribute set `as',
+   dontStrip = true;
