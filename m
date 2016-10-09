@@ -1,38 +1,37 @@
-From: "Thomas Tuegel" <ttuegel@gmail.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] dropbox: 10.4.26 -> 11.4.20
-Date: Sun, 09 Oct 2016 00:46:29 +0000
-Message-ID: <19374.patch.3518fa1ea937@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] libupnp: 1.6.19 -> 1.6.20 for CVE-2016-6255
+Date: Sun, 09 Oct 2016 00:46:30 +0000
+Message-ID: <19374.patch.9cc75ca2b486@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/3518fa1ea937113217d3e27e13d79cc2024531ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/9cc75ca2b486d37f3b59ad066d5151f907d26adc
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 240552cba1af2543a66e0e6b8149da2ed44415b6)
+(cherry picked from commit 60a004cf0c75b63aabd6a08d3f5680700f240d69)
 ---
- pkgs/applications/networking/dropbox/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/pupnp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
-index 9a185503cd9a..1b4e3e7d19f0 100644
---- a/pkgs/applications/networking/dropbox/default.nix
-+++ b/pkgs/applications/networking/dropbox/default.nix
-@@ -23,11 +23,11 @@
- let
-   # NOTE: When updating, please also update in current stable,
-   # as older versions stop working
--  version = "10.4.26";
-+  version = "11.4.20";
-   sha256 =
-     {
--      "x86_64-linux" = "00d9lkrp32va7smvr06zkws63laphxpbc2aqjl6jb6l5hfp4y76j";
--      "i686-linux"   = "1wx03dijxc3kijrfd253rry573c6s53am1hkgga5fjmnv8na0218";
-+      "x86_64-linux" = "1mnjc00y1vs3c22hqf328idgsrrlq097kld67ab9q8d6l8r8qkr6";
-+      "i686-linux"   = "1s7m56if2wq34sc8aq46xnhrrnbhnsfi85jw0yp4dpcdwv6s38v5";
-     }."${stdenv.system}" or (throw "system ${stdenv.system} not supported");
+diff --git a/pkgs/development/libraries/pupnp/default.nix b/pkgs/development/libraries/pupnp/default.nix
+index 2138e1689b39..b1d2b1fd92ec 100644
+--- a/pkgs/development/libraries/pupnp/default.nix
++++ b/pkgs/development/libraries/pupnp/default.nix
+@@ -1,11 +1,11 @@
+ { fetchurl, stdenv }:
  
-   arch =
+ stdenv.mkDerivation rec {
+-  name = "libupnp-1.6.19";
++  name = "libupnp-1.6.20";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/pupnp/${name}.tar.bz2";
+-    sha256 = "0amjv4lypvclmi4vim2qdyw5xa6v4x50zjgf682vahqjc0wjn55k";
++    sha256 = "0qrsdsb1qm85hc4jy04qph895613d148f0x1mmk6z99y3q43fdgf";
+   };
+ 
+   hardeningDisable = [ "fortify" ];
