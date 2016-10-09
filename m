@@ -1,43 +1,66 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] mariadb: Don't install mysqlbug
-Date: Sun, 09 Oct 2016 00:47:44 +0000
-Message-ID: <19374.patch.397764035e4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] no-x-libs.nix: Ensure that dbus doesn't use X11
+Date: Sun, 09 Oct 2016 00:47:45 +0000
+Message-ID: <19374.patch.705bba2000dd@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/397764035e4dccc9a2d8eb39446880afa9ea5cbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/705bba2000dde98d96761383e55bd40bfe483967
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This causes a dependency on gcc.
+It appears that packageOverrides no longer overrides aliases, so
+aliases like
 
-(cherry picked from commit 33da338bde291c664eb124ad8948a311c81ed221)
+  dbus_tools = self.dbus.out;
+  dbus_daemon = self.dbus.daemon;
+
+now use the old, non-overriden version of dbus. That seems like a
+pretty serious regression in general, but for this particular problem,
+I've fixed it by replacing dbus_daemon by dbus.daemon and dbus_tools
+by dbus.
+
+(cherry picked from commit ba70ce28ae4032a4674634c2a00615f7a0908357)
 ---
- pkgs/servers/sql/mariadb/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/modules/services/system/dbus.nix | 4 ++--
+ pkgs/top-level/all-packages.nix        | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 795477c85605..ebaecd2bb875 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -14,7 +14,6 @@ mariadb = everything // {
-   lib = client; # compat. with the old mariadb split
- };
+diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
+index 8bcd6f01656d..6c4833afbe8b 100644
+--- a/nixos/modules/services/system/dbus.nix
++++ b/nixos/modules/services/system/dbus.nix
+@@ -84,7 +84,7 @@ in
  
--
- common = rec { # attributes common to both builds
-   version = "10.1.17";
+   config = mkIf cfg.enable {
  
-@@ -155,6 +154,9 @@ everything = stdenv.mkDerivation (common // {
-   postInstall = common.postInstall + ''
-     rm -r "$out"/{mysql-test,sql-bench,data} # Don't need testing data
-     rm "$out"/share/man/man1/mysql-test-run.pl.1
-+
-+    # Don't install mysqlbug to prevent a dependency on gcc.
-+    rm $out/bin/mysqlbug
-   '';
- });
+-    environment.systemPackages = [ pkgs.dbus.daemon pkgs.dbus_tools ];
++    environment.systemPackages = [ pkgs.dbus.daemon pkgs.dbus ];
  
+     environment.etc = singleton
+       { source = configDir;
+@@ -104,7 +104,7 @@ in
+ 
+     security.setuidOwners = singleton
+       { program = "dbus-daemon-launch-helper";
+-        source = "${pkgs.dbus_daemon.out}/libexec/dbus-daemon-launch-helper";
++        source = "${pkgs.dbus.daemon}/libexec/dbus-daemon-launch-helper";
+         owner = "root";
+         group = "messagebus";
+         setuid = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 59201c622af8..a88724c52229 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7126,7 +7126,7 @@ in
+   dbus-sharp-glib-1_0 = callPackage ../development/libraries/dbus-sharp-glib/dbus-sharp-glib-1.0.nix { };
+   dbus-sharp-glib-2_0 = callPackage ../development/libraries/dbus-sharp-glib { };
+ 
+-  # Should we deprecate these? Currently there are many references.
++  # FIXME: deprecate these.
+   dbus_tools = self.dbus.out;
+   dbus_libs = self.dbus;
+   dbus_daemon = self.dbus.daemon;
