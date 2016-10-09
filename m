@@ -1,37 +1,41 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] libdwarf: 20121130 -> 20160613
-Date: Sun, 09 Oct 2016 00:46:26 +0000
-Message-ID: <19374.patch.fcb41707f1e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] webkitgtk: 2.12.4 -> 2.12.5
+Date: Sun, 09 Oct 2016 00:46:27 +0000
+Message-ID: <19374.patch.8ebdbdcc5d1b@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/fcb41707f1e8341e6df0d5f3647455c24a491782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/8ebdbdcc5d1b8f5efed6f52892666fde3a73faeb
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8a484d778e12d66c2228d0e7feef18c854154787)
+(cherry picked from commit 56903afbf14fe0af33fdc80a142b73960a6513c4)
 ---
- pkgs/development/libraries/libdwarf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/webkitgtk/2.12.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdwarf/default.nix b/pkgs/development/libraries/libdwarf/default.nix
-index 2378eb915a86..ec10619ba567 100644
---- a/pkgs/development/libraries/libdwarf/default.nix
-+++ b/pkgs/development/libraries/libdwarf/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, fetchurl, libelf }:
- 
+diff --git a/pkgs/development/libraries/webkitgtk/2.12.nix b/pkgs/development/libraries/webkitgtk/2.12.nix
+index 3de8a9420824..38d8b7ac75a7 100644
+--- a/pkgs/development/libraries/webkitgtk/2.12.nix
++++ b/pkgs/development/libraries/webkitgtk/2.12.nix
+@@ -11,7 +11,7 @@ assert enableGeoLocation -> geoclue2 != null;
+ with stdenv.lib;
  stdenv.mkDerivation rec {
--  name = "libdwarf-20121130";
--  
-+  name = "libdwarf-20160613";
-+
+   name = "webkitgtk-${version}";
+-  version = "2.12.4";
++  version = "2.12.5";
+ 
+   meta = {
+     description = "Web content rendering engine, GTK+ port";
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+ 
    src = fetchurl {
--    url = http://reality.sgiweb.org/davea/libdwarf-20121130.tar.gz;
-+    url = "http://www.prevanders.net/${name}.tar.gz";
-     sha256 = "1nfdfn5xf3n485pvpb853awyxxnvrg207i0wmrr7bhk8fcxdxbn0";
+     url = "http://webkitgtk.org/releases/${name}.tar.xz";
+-    sha256 = "0xwsc2lpb4q55vdgmwljx43219l0sa6r5mqs3bmw3fwsb5vk2ka2";
++    sha256 = "0h0wig413399wws6l88mn1nnjbqb42vb55yvz8az39b4p1a7h53b";
    };
  
+   patches = [ ./finding-harfbuzz-icu.patch ];
