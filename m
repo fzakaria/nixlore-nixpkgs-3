@@ -1,41 +1,59 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] spotify: 1.0.37.152 -> 1.0.38.171
-Date: Sun, 09 Oct 2016 00:46:47 +0000
-Message-ID: <19374.patch.96f4683bb8b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] spotify: unpack into temporary directory to fix output permissions
+Date: Sun, 09 Oct 2016 00:46:48 +0000
+Message-ID: <19374.patch.6c34d85fb4cf@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/96f4683bb8b7d1c67e2feaa23b8917d8d9965264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/6c34d85fb4cf79fe0e459b0f1370fa472e28c835
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8e83bb42201ddc9a2e4e9ac028c7b645476bd482)
+(cherry picked from commit f2806a09c49d74eb58a123a06f312067ae71fbc1)
 ---
- pkgs/applications/audio/spotify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/spotify/default.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
-index e0d89d809a75..c1e824dabdac 100644
+index c1e824dabdac..6fb3b8f44fc2 100644
 --- a/pkgs/applications/audio/spotify/default.nix
 +++ b/pkgs/applications/audio/spotify/default.nix
-@@ -6,7 +6,7 @@ assert stdenv.system == "x86_64-linux";
- 
- let
-   # Please update the stable branch!
--  version = "1.0.37.152.gc83ea995-42";
-+  version = "1.0.38.171.g5e1cd7b2-22";
- 
-   deps = [
-     alsaLib
-@@ -51,7 +51,7 @@ stdenv.mkDerivation {
-   src =
-     fetchurl {
-       url = "http://repository-origin.spotify.com/pool/non-free/s/spotify-client/spotify-client_${version}_amd64.deb";
--      sha256 = "00hd5q3cn9dzgphkpswd5y06k9phiqhhmb3frwdkcnb1d4pnp9cx";
-+      sha256 = "0mhrbcw92g11czwcclnbwz1pk1jgap4xlya7dqsrcyb50azmv450";
-     };
+@@ -56,15 +56,22 @@ stdenv.mkDerivation {
  
    buildInputs = [ dpkg makeWrapper ];
+ 
+-  unpackPhase = "true";
++  unpackPhase = ''
++    runHook preUnpack
++    dpkg-deb -x $src .
++    runHook postUnpack
++  '';
++
++  configurePhase = "runHook preConfigure; runHook postConfigure";
++  buildPhase = "runHook preBuild; runHook postBuild";
+ 
+   installPhase =
+     ''
++      runHook preInstall
++
+       libdir=$out/lib/spotify
+       mkdir -p $libdir
+-      dpkg-deb -x $src $out
+-      mv $out/usr/* $out/
+-      rm -rf $out/usr
++      mv ./usr/* $out/
+ 
+       # Work around Spotify referring to a specific minor version of
+       # OpenSSL.
+@@ -96,6 +103,8 @@ stdenv.mkDerivation {
+         ln -s "$out/share/spotify/icons/spotify-linux-$i.png" \
+           "$out/share/icons/hicolor/$ixi/apps/spotify-client.png"
+       done
++
++      runHook postInstall
+     '';
+ 
+   dontStrip = true;
