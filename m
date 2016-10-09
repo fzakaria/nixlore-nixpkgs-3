@@ -1,34 +1,25 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "cransom" <cransom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] runInMachine: Unset another variable
-Date: Sun, 09 Oct 2016 00:48:04 +0000
-Message-ID: <19374.patch.7d673259765c@nixpkgs.nixlore.dev>
-In-Reply-To: <19374@nixpkgs.nixlore.dev>
-References: <19374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smokeping module: fix missing js, broken alerts
+Date: Sun, 09 Oct 2016 00:53:24 +0000
+Message-ID: <19367.rc82512397@nixpkgs.nixlore.dev>
+In-Reply-To: <19367.rc82512126@nixpkgs.nixlore.dev>
+References: <19367@nixpkgs.nixlore.dev> <19367.rc82512126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/7d673259765cf05695959d6791f0cec34b13e9f4
-X-GitHub-Login: Phreyr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19367#discussion_r82512397
+X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @cstrahan.
+> diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
+> @@ -85,6 +101,12 @@ in
+>          example = "somewhere.example.com";
+>          description = "DNS name for the urls generated in the cgi.";
+>        };
+> +      linkStyle = mkOption {
+> +        type = types.enum ["original" "absolute" "relative"];
+> +        default = "relative";
+> +        example = "somewhere.example.com";
 
-(cherry picked from commit 4dcb685af940efd74a7b2b66ae917129ef232d83)
----
- nixos/lib/testing.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/lib/testing.nix b/nixos/lib/testing.nix
-index b177146a56b1..109959cd5126 100644
---- a/nixos/lib/testing.nix
-+++ b/nixos/lib/testing.nix
-@@ -181,7 +181,7 @@ rec {
-           eval $i2=/tmp/xchg/$_basename
-           ${coreutils}/bin/ls -la $xchg
-         done
--        unset i i2 _basename
-+        unset i i2 _basename xchg
- 
-         export > $xchg/saved-env
-         export tests='${testScript}'
+Fixed.
