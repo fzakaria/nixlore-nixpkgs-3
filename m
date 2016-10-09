@@ -1,27 +1,34 @@
 From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.matplotlib: 1.5.1 -> 1.5.3
-Date: Sun, 09 Oct 2016 23:12:05 +0000
-Message-ID: <19368.rc82534315@nixpkgs.nixlore.dev>
-In-Reply-To: <19368.rc82510278@nixpkgs.nixlore.dev>
-References: <19368@nixpkgs.nixlore.dev> <19368.rc82510278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb: 10.1.17 -> 10.1.18
+Date: Sun, 09 Oct 2016 23:13:09 +0000
+Message-ID: <19408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19368#discussion_r82534315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19408
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-> @@ -18,11 +18,11 @@ assert enableTk -> (tcl != null)
-> [...]
->    name = "matplotlib-${version}";
-> -  version = "1.5.1";
-> +  version = "1.5.3";
->  
->    src = fetchurl {
->      url = "mirror://pypi/m/matplotlib/${name}.tar.gz";
-> -    sha256 = "3ab8d968eac602145642d0db63dd8d67c85e9a5444ce0e2ecb2a8fedc7224d40";
-> +    sha256 = "1g7bhr6v3wdxyx29rfxgf57l9w19s79cdlpyi0h4y0c5ywwxr9d0";
+###### Motivation for this change
 
-@rycee Thank you, I had suspected something like that :) No need for me to dig for the answer :D
+Update
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+#19338
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19408
+base-commit: 7098404505003887b62cdee10ee74dfa56ead741
