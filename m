@@ -1,39 +1,15 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "Phreyr" <Phreyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] samba: 4.3.8 -> 4.3.11
-Date: Sun, 09 Oct 2016 00:47:15 +0000
-Message-ID: <19374.patch.7fe41bb79169@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] Merge branch 'release-16.09' into staging-16.09
+Date: Sun, 09 Oct 2016 00:47:16 +0000
+Message-ID: <19374.patch.31f93601d517@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/7fe41bb79169fd4d91ec31c5bf5605cb047c1a6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/31f93601d5178629c2bf35dd0436ef15b6c8ef79
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 50e2161ee1b3ed9c107d6bc0c63df6463d11da64)
-Picked only the update part. It contains multiple vulnerability fixes.
-/cc #18856.
----
- pkgs/servers/samba/4.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 2368ba18a494..1abd420c2d0e 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -18,11 +18,11 @@
- with lib;
- 
- stdenv.mkDerivation rec {
--  name = "samba-4.3.8";
-+  name = "samba-4.3.11";
- 
-   src = fetchurl {
-     url = "mirror://samba/pub/samba/stable/${name}.tar.gz";
--    sha256 = "041b5frh4ikcka922aqhqjvlv4w2s7jycyykpvsknj0a79ncd79p";
-+    sha256 = "1v2grwivm6rasz1ganbybs0ikz1lydaniy65kxf1v8rl1qqngach";
-   };
- 
-   patches =
+[nixlore: commit 31f93601d5178629c2bf35dd0436ef15b6c8ef79 is a merge and has no patch of its own.]
