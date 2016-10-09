@@ -1,17 +1,21 @@
-From: "erlandsona" <erlandsona@users.noreply.github.com>
+From: "nixy" <nixy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: Audio HOWTO
-Date: Sun, 09 Oct 2016 02:11:57 +0000
-Message-ID: <13213.c252459683@nixpkgs.nixlore.dev>
-In-Reply-To: <13213@nixpkgs.nixlore.dev>
-References: <13213@nixpkgs.nixlore.dev>
+Subject: Re: wiki: Linode
+Date: Sun, 09 Oct 2016 05:31:19 +0000
+Message-ID: <13177.c252465902@nixpkgs.nixlore.dev>
+In-Reply-To: <13177@nixpkgs.nixlore.dev>
+References: <13177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13213#issuecomment-252459683
-X-GitHub-Login: erlandsona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13177#issuecomment-252465902
+X-GitHub-Login: nixy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going through some of this this weekend while I've got time to work on my nix configs for my new Acer Predator. I'm trying to setup an alternative Music Production Workstation to use based on Nix that I can use to replace my OSX Logic Pro X Setup... I'm super tired of Apple forcing pro-sumers to buy new hardware every few years just to get the latest software. Story of my life for the past ten years before I became a developer.
+I have a [draft](https://gist.github.com/nixy/e964240d301e0db513463f11bbb22d26) done and I am working on making some improvements to the NixOS experience on Linode as a whole.
 
-Could I help move this section of the Wiki into the Manual for helping new users setup sound in the future? The #nixos channel has been so helpful this past week, I'm just trying to give back since I'm still a newb.
+In particular all of Linode's tools don't support partitioned disks, as they exclusively use partitionless disks. NixOS currently doesn't support this, but #19379 once merged will allow NixOS to be installed on a partitionless disk. This will let all of Linode's tools such as backups and password resets work with NixOS.
+
+I am also considering making a script to automate the process and provide a "basic" configuration automatically. That would be a installation of NixOS with the normal Linode tools, that is sshd with root access allowed and some other goodies.
+
+This should make using NixOS on Linode much more pleasant. But, this means the guide is a little meaty. I think it might be a bit too large for the NixOS manual directly. Is it possible to break the manual into pages and link to those pages? This will allow the documentation to go more in depth about particular areas and provide examples/walkthroughs without making the manual unreadable.
