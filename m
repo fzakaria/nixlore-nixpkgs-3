@@ -1,27 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gogs: init at v0.9.97
-Date: Sun, 09 Oct 2016 15:09:12 +0000
-Message-ID: <19361.rc82524290@nixpkgs.nixlore.dev>
-In-Reply-To: <19361.patch.3a1da126a172@nixpkgs.nixlore.dev>
-References: <19361@nixpkgs.nixlore.dev> <19361.patch.3a1da126a172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] HylaFAX+: init at 5.5.8
+Date: Sun, 09 Oct 2016 15:11:53 +0000
+Message-ID: <19392.rc82524340@nixpkgs.nixlore.dev>
+In-Reply-To: <19392.rc82523803@nixpkgs.nixlore.dev>
+References: <19392@nixpkgs.nixlore.dev> <19392.rc82523803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19361#discussion_r82524290
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19392#discussion_r82524340
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gogs/deps.nix b/pkgs/applications/version-management/gogs/deps.nix
-> @@ -0,0 +1,452 @@
+> diff --git a/nixos/modules/services/networking/hylafaxp.nix b/nixos/modules/services/networking/hylafaxp.nix
+> @@ -0,0 +1,187 @@
 > [...]
-> +      type = "git";
-> +      url = "https://github.com/lib/pq";
-> +      rev = "50761b0867bd1d9d069276790bcd4a3bccf2324a";
-> +      sha256 = "1bz46slzri958wdnvlvyx12bp3pmy8iny5m0m16i3n8h1q84dhp5";
-> +    };
-> +  }
-> +  {
-> +    goPackagePath = "github.com/mattn/go-sqlite3";
+> +    ## spool
+> +    cp -r ${pkgs.hylafaxp}/share/hylafax/var/spool/hylafax /var/spool
+> +    cat ${etcConfig} - > /var/spool/hylafax/etc/config
+> +    cat ${etcHostsHfaxd} - > /var/spool/hylafax/etc/hosts.hfaxd
+> +    ${pkgs.ghostscript}/bin/gs -q -sDEVICE=tiffg3 -sFONTPATH="${pkgs.ghostscript}/share/ghostscript/fonts ${pkgs.ghostscript}/share/ghostscript/${pkgs.ghostscript.version}/Resource/Init ${pkgs.ghostscript}/share/ghostscript/${pkgs.ghostscript.version}/lib ${pkgs.ghostscript}/share/ghostscript/${pkgs.ghostscript.version}/Resource/Font ${pkgs.ghostscript}/share/ghostscript/fonts ${pkgs.ghostscript}/share/fonts/default/ghostscript ${pkgs.ghostscript}/share/fonts/default/Type1 ${pkgs.ghostscript}/share/fonts/default/TrueType" /var/spool/hylafax/bin/genfontmap.ps > /var/spool/hylafax/etc/Fontmap.HylaFAX 2>/dev/null
+> +    ${concatStringsSep ";" (zipListsWith (a: b: "cp " + a + " /var/spool/hylafax/etc/config." + b) etcConfigDevs etcDevs)};
+> +    chmod 0755 /var/spool/hylafax
+> +    ls -A /var/spool/hylafax/ | grep -v -E 'recvq|log' | ${pkgs.gawk}/bin/awk '{print "/var/spool/hylafax/"$1}' | xargs chmod -R 0755
 
-this probably needs the sqlite package
+```
+shopt -s extglob nullglob
+chmod 0755 /var/spool/hylafax/!(recvq|log)/**/
+```
