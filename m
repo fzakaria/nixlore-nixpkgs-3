@@ -1,61 +1,36 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmake: Enable parallel build during bootstrap phase.
-Date: Sun, 09 Oct 2016 21:50:04 +0000
-Message-ID: <19406.patch.da7074201e8d@nixpkgs.nixlore.dev>
-In-Reply-To: <19406@nixpkgs.nixlore.dev>
-References: <19406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.matplotlib: 1.5.1 -> 1.5.3
+Date: Sun, 09 Oct 2016 22:11:29 +0000
+Message-ID: <19368.rc82532935@nixpkgs.nixlore.dev>
+In-Reply-To: <19368.rc82510278@nixpkgs.nixlore.dev>
+References: <19368@nixpkgs.nixlore.dev> <19368.rc82510278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19406/commits/da7074201e8d8318167e7f404cc445447eefb11f
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19368#discussion_r82532935
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Convert cmake 2.8's configureFlags to array
-* Set --parallel flag in preConfigure so NIX_BUILD_CORES is expanded.
----
- pkgs/development/tools/build-managers/cmake/2.8.nix    | 10 +++++++---
- .../development/tools/build-managers/cmake/default.nix |  1 +
- 2 files changed, 8 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+> @@ -18,11 +18,11 @@ assert enableTk -> (tcl != null)
+> [...]
+>    name = "matplotlib-${version}";
+> -  version = "1.5.1";
+> +  version = "1.5.3";
+>  
+>    src = fetchurl {
+>      url = "mirror://pypi/m/matplotlib/${name}.tar.gz";
+> -    sha256 = "3ab8d968eac602145642d0db63dd8d67c85e9a5444ce0e2ecb2a8fedc7224d40";
+> +    sha256 = "1g7bhr6v3wdxyx29rfxgf57l9w19s79cdlpyi0h4y0c5ywwxr9d0";
 
-diff --git a/pkgs/development/tools/build-managers/cmake/2.8.nix b/pkgs/development/tools/build-managers/cmake/2.8.nix
-index d824c3e2c964..d15083544b4d 100644
---- a/pkgs/development/tools/build-managers/cmake/2.8.nix
-+++ b/pkgs/development/tools/build-managers/cmake/2.8.nix
-@@ -50,9 +50,12 @@ stdenv.mkDerivation rec {
-   CMAKE_PREFIX_PATH = concatStringsSep ":"
-     (concatMap (p: [ (p.dev or p) (p.out or p) ]) buildInputs);
- 
--  configureFlags =
--    "--docdir=/share/doc/${name} --mandir=/share/man --system-libs --no-system-libarchive"
--    + stdenv.lib.optionalString useQt4 " --qt-gui";
-+  configureFlags = [
-+    "--docdir=/share/doc/${name}"
-+    "--mandir=/share/man"
-+    "--system-libs"
-+    "--no-system-libarchive"
-+   ] ++ stdenv.lib.optional useQt4 "--qt-gui";
- 
-   setupHook = ./setup-hook.sh;
- 
-@@ -66,6 +69,7 @@ stdenv.mkDerivation rec {
-         --subst-var-by glibc_bin ${getBin glibc} \
-         --subst-var-by glibc_dev ${getDev glibc} \
-         --subst-var-by glibc_lib ${getLib glibc}
-+      configureFlags="--parallel=''${NIX_BUILD_CORES:-1} $configureFlags"
-     '';
- 
-   meta = {
-diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-index 52822178c023..8167978062e3 100644
---- a/pkgs/development/tools/build-managers/cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/cmake/default.nix
-@@ -52,6 +52,7 @@ stdenv.mkDerivation rec {
-         --subst-var-by glibc_lib ${getLib glibc}
-       substituteInPlace Modules/FindCxxTest.cmake \
-         --replace "$""{PYTHON_EXECUTABLE}" ${stdenv.shell}
-+      configureFlags="--parallel=''${NIX_BUILD_CORES:-1} $configureFlags"
-     '';
-   configureFlags =
-     [ "--docdir=share/doc/${name}"
+The longer format is in base 16 (= hexadecimal) and the other one is in base 32. They are just two ways to write down a 256-bit checksum.
+
+It is possible to convert between them using the `nix-hash` tool. For example
+
+```
+rycee@beta:~$ nix-hash --type sha256 --to-base16 1g7bhr6v3wdxyx29rfxgf57l9w19s79cdlpyi0h4y0c5ywwxr9d0
+a0a5dc39f785014f2088fed2c6d2d129f0444f71afbb9c44f7bdf1b14d86ebbc
+rycee@beta:~$ nix-hash --type sha256 --to-base32 a0a5dc39f785014f2088fed2c6d2d129f0444f71afbb9c44f7bdf1b14d86ebbc
+1g7bhr6v3wdxyx29rfxgf57l9w19s79cdlpyi0h4y0c5ywwxr9d0
+```
