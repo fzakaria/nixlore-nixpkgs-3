@@ -1,17 +1,24 @@
-From: "DavidEGrayson" <DavidEGrayson@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-prefetch-git: fix json output.
-Date: Sun, 09 Oct 2016 16:33:36 +0000
-Message-ID: <19369.c252496734@nixpkgs.nixlore.dev>
-In-Reply-To: <19369@nixpkgs.nixlore.dev>
-References: <19369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-db: wrap groff instead of compiling in
+Date: Sun, 09 Oct 2016 16:47:48 +0000
+Message-ID: <19323.rc82526196@nixpkgs.nixlore.dev>
+In-Reply-To: <19323.rc82495588@nixpkgs.nixlore.dev>
+References: <19323@nixpkgs.nixlore.dev> <19323.rc82495588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19369#issuecomment-252496734
-X-GitHub-Login: DavidEGrayson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19323#discussion_r82526196
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haskell would be a good choice!  Some other developers and I made a related utility using Haskell:
+> diff --git a/pkgs/tools/misc/man-db/default.nix b/pkgs/tools/misc/man-db/default.nix
+> @@ -12,8 +12,7 @@ stdenv.mkDerivation rec {
+>    outputMan = "out"; # users will want `man man` to work
+>  
+>    nativeBuildInputs = [ pkgconfig ];
+> -  buildInputs = [ libpipeline db groff ];
+> -  troff="${groff}/bin/groff";
+> +  buildInputs = [ libpipeline db groff makeWrapper ];
 
-https://github.com/expipiplus1/update-nix-fetchgit
+fix’d
