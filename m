@@ -1,27 +1,15 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "cko" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogs: init module
-Date: Sun, 09 Oct 2016 10:51:31 +0000
-Message-ID: <19363.rc82519996@nixpkgs.nixlore.dev>
-In-Reply-To: <19363.rc82505878@nixpkgs.nixlore.dev>
-References: <19363@nixpkgs.nixlore.dev> <19363.rc82505878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arduino: 1.6.9 -> 1.6.12 (second try)
+Date: Sun, 09 Oct 2016 10:59:13 +0000
+Message-ID: <19335.c252479663@nixpkgs.nixlore.dev>
+In-Reply-To: <19335@nixpkgs.nixlore.dev>
+References: <19335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19363#discussion_r82519996
-X-GitHub-Login: schneefux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19335#issuecomment-252479663
+X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gogs.nix b/nixos/modules/services/misc/gogs.nix
-> @@ -0,0 +1,195 @@
-> [...]
-> +        description = "Group account under which Gogs runs.";
-> +      };
-> +
-> +      database = {
-> +        type = mkOption {
-> +          type = types.str;
-> +          default = "sqlite3";
-> +          description = "Database engine to use. Either `mysql`, `postgres`or `sqlite3`.";
-
-Done, thank you.
+@sternenseemann you need to add `nix.useSandbox = true;` to your nixos configuration to enable a fully sandboxed build for this package.
