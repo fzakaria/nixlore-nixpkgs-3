@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-extras: 4.1.0 -> 4.2.0
-Date: Sun, 09 Oct 2016 12:08:13 +0000
-Message-ID: <19388.merged.1476014893@nixpkgs.nixlore.dev>
-In-Reply-To: <19388@nixpkgs.nixlore.dev>
-References: <19388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt: 1.7.0 -> 1.7.1
+Date: Sun, 09 Oct 2016 12:08:38 +0000
+Message-ID: <19389.merged.1476014918@nixpkgs.nixlore.dev>
+In-Reply-To: <19389@nixpkgs.nixlore.dev>
+References: <19389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19389
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9270aa6677c07f42e79ff25e6c2166c3a5e239af.
+Merged into master as 78fdf21710e947f3f0552e4754fc38bcb6363d92.
