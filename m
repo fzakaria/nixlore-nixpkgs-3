@@ -1,15 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CVE-2016-2779: util-linux -> su/runuser
-Date: Sun, 09 Oct 2016 17:17:11 +0000
-Message-ID: <19174.c252499105@nixpkgs.nixlore.dev>
-In-Reply-To: <19174@nixpkgs.nixlore.dev>
-References: <19174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kops: init at 1.4.0
+Date: Sun, 09 Oct 2016 17:28:41 +0000
+Message-ID: <19398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19174#issuecomment-252499105
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19398
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mhm this might cause regressions: https://github.com/karelzak/util-linux/commit/c39447445c12a21a85e42bc8dd7d70091298349d
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19398
+base-commit: ca6b9be5d197f19a59862f9c64b17fcda77e463d
