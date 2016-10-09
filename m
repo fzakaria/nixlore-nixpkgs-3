@@ -1,33 +1,30 @@
-From: "nathan-gs" <nathan-gs@users.noreply.github.com>
+From: "Nathan Bijnens" <nathan@nathan.gs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix #19382 set ownership of /var/empty to root:root
-Date: Sun, 09 Oct 2016 10:03:01 +0000
-Message-ID: <19383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix #19382 set ownership of /var/empty to root:root
+Date: Sun, 09 Oct 2016 10:03:02 +0000
+Message-ID: <19383.patch.4ed85933db8b@nixpkgs.nixlore.dev>
+In-Reply-To: <19383@nixpkgs.nixlore.dev>
+References: <19383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19383/commits/4ed85933db8b056b72214fb38e2095e1414e1c49
 X-GitHub-Login: nathan-gs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See #19382.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [x] OS X
-  - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/activation/activation-script.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19383
-base-commit: 4168706d4fd35dc9c83d22725bede9b97b87750b
+diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
+index 4a16a6762935..dcf105eb7844 100644
+--- a/nixos/modules/system/activation/activation-script.nix
++++ b/nixos/modules/system/activation/activation-script.nix
+@@ -145,6 +145,7 @@ in
+         ${pkgs.e2fsprogs}/bin/chattr -f -i /var/empty || true
+         find /var/empty -mindepth 1 -delete
+         chmod 0555 /var/empty
++        chown root:root /var/empty
+         ${pkgs.e2fsprogs}/bin/chattr -f +i /var/empty || true
+       '';
+ 
