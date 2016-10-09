@@ -1,41 +1,65 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] webkitgtk: 2.12.4 -> 2.12.5
-Date: Sun, 09 Oct 2016 00:46:27 +0000
-Message-ID: <19374.patch.8ebdbdcc5d1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] qemu: 2.6.1 -> 2.7.0
+Date: Sun, 09 Oct 2016 00:46:28 +0000
+Message-ID: <19374.patch.500be7290cd6@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/8ebdbdcc5d1b8f5efed6f52892666fde3a73faeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/500be7290cd631453ffcb0eae3a82fd82fc068be
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 56903afbf14fe0af33fdc80a142b73960a6513c4)
+(cherry picked from commit 5e259952953a1dfffc7922b2429fbd697e9ec74d)
 ---
- pkgs/development/libraries/webkitgtk/2.12.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../virtualization/qemu/default.nix           | 20 +++----------------
+ 1 file changed, 3 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/libraries/webkitgtk/2.12.nix b/pkgs/development/libraries/webkitgtk/2.12.nix
-index 3de8a9420824..38d8b7ac75a7 100644
---- a/pkgs/development/libraries/webkitgtk/2.12.nix
-+++ b/pkgs/development/libraries/webkitgtk/2.12.nix
-@@ -11,7 +11,7 @@ assert enableGeoLocation -> geoclue2 != null;
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "webkitgtk-${version}";
--  version = "2.12.4";
-+  version = "2.12.5";
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index e431501cf292..f1ee4426d97c 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -15,7 +15,7 @@
  
-   meta = {
-     description = "Web content rendering engine, GTK+ port";
+ with stdenv.lib;
+ let
+-  version = "2.6.1";
++  version = "2.7.0";
+   audio = optionalString (hasSuffix "linux" stdenv.system) "alsa,"
+     + optionalString pulseSupport "pa,"
+     + optionalString sdlSupport "sdl,";
 @@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "http://webkitgtk.org/releases/${name}.tar.xz";
--    sha256 = "0xwsc2lpb4q55vdgmwljx43219l0sa6r5mqs3bmw3fwsb5vk2ka2";
-+    sha256 = "0h0wig413399wws6l88mn1nnjbqb42vb55yvz8az39b4p1a7h53b";
+     url = "http://wiki.qemu.org/download/qemu-${version}.tar.bz2";
+-    sha256 = "1l88iqk0swqccrnjwczgl9arqsvy77bis862zxajy7z3dqdzshj9";
++    sha256 = "0lqyz01z90nvxpc3nx4djbci7hx62cwvs5zwd6phssds0sap6vij";
    };
  
-   patches = [ ./finding-harfbuzz-icu.patch ];
+   buildInputs =
+@@ -47,22 +47,8 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./no-etc-install.patch
+-    (fetchpatch {
+-      url = "http://git.qemu.org/?p=qemu.git;a=patch;h=fff39a7ad09da07ef490de05c92c91f22f8002f2";
+-      name = "9pfs-forbid-illegal-path-names.patch";
+-      sha256 = "081j85p6m7s1cfh3aq1i2av2fsiarlri9gs939s0wvc6pdyb4b70";
+-    })
+-    (fetchpatch {
+-      url = "http://git.qemu.org/?p=qemu.git;a=patch;h=805b5d98c649d26fc44d2d7755a97f18e62b438a";
+-      name = "9pfs-forbid-.-and-..-in-file-names.patch";
+-      sha256 = "0km6knll492dx745gx37bi6dhmz08cmjiyf479ajkykp0aljii24";
+-    })
+-    (fetchpatch {
+-      url = "http://git.qemu.org/?p=qemu.git;a=patch;h=56f101ecce0eafd09e2daf1c4eeb1377d6959261";
+-      name = "9pfs-directory-traversal-CVE-2016-7116.patch";
+-      sha256 = "06pr070qj19w5mjxr36bcqxmgpiczncigqsbwfc8ncjhm1h7dmry";
+-    })
+   ];
++  hardeningDisable = [ "stackprotector" ];
+ 
+   configureFlags =
+     [ "--smbd=smbd" # use `smbd' from $PATH
