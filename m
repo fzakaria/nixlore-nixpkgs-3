@@ -1,15 +1,22 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stack_1_2_0 fails to build on OSX
-Date: Sun, 09 Oct 2016 15:36:37 +0000
-Message-ID: <18942.reopened.1476027397@nixpkgs.nixlore.dev>
-In-Reply-To: <18942@nixpkgs.nixlore.dev>
-References: <18942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enpass: init at 5.3.0
+Date: Sun, 09 Oct 2016 17:54:14 +0000
+Message-ID: <18868.rc82527630@nixpkgs.nixlore.dev>
+In-Reply-To: <18868.rc80234998@nixpkgs.nixlore.dev>
+References: <18868@nixpkgs.nixlore.dev> <18868.rc80234998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18942
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18868#discussion_r82527630
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/tools/security/enpass/default.nix b/pkgs/tools/security/enpass/default.nix
+> @@ -0,0 +1,80 @@
+> +{stdenv, fetchurl, dpkg, patchelf, openssl, xorg
+> +, glib, mesa, libpulseaudio, zlib, dbus, fontconfig, freetype
+> +, gtk2, pango, atk, cairo, gdk_pixbuf, jasper, xkeyboardconfig
+> +, makeWrapper , makeDesktopItem, ...}:
+
+done
