@@ -1,67 +1,63 @@
 From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libgee_0_8: init at 0.8.6
-Date: Sun, 09 Oct 2016 18:10:33 +0000
-Message-ID: <19399.patch.011f3d700d85@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] valadoc: init at 2016-10-09
+Date: Sun, 09 Oct 2016 18:10:34 +0000
+Message-ID: <19399.patch.e0faee950cfc@nixpkgs.nixlore.dev>
 In-Reply-To: <19399@nixpkgs.nixlore.dev>
 References: <19399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19399/commits/011f3d700d853b9e5061493853e57ac378f1c1a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19399/commits/e0faee950cfc677e7ce8dcd46a6175f221241fbb
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-some vala packages require this specific version
 ---
- pkgs/development/libraries/libgee/0.8.nix | 27 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/libraries/libgee/0.8.nix
+ pkgs/development/tools/valadoc/default.nix | 24 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/tools/valadoc/default.nix
 
-diff --git a/pkgs/development/libraries/libgee/0.8.nix b/pkgs/development/libraries/libgee/0.8.nix
+diff --git a/pkgs/development/tools/valadoc/default.nix b/pkgs/development/tools/valadoc/default.nix
 new file mode 100644
-index 000000000000..84d9fbb47bfa
+index 000000000000..3bea824c4c33
 --- /dev/null
-+++ b/pkgs/development/libraries/libgee/0.8.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchurl, pkgconfig, glib }:
-+
-+let
-+  ver_maj = "0.8";
-+  ver_min = "6";
-+in
++++ b/pkgs/development/tools/valadoc/default.nix
+@@ -0,0 +1,24 @@
++{stdenv, fetchgit, gnome3, automake, autoconf, which, libtool, pkgconfig, graphviz, glib, libgee_0_8, gobjectIntrospection, expat}:
 +stdenv.mkDerivation rec {
-+  name = "libgee-${ver_maj}.${ver_min}";
++  version = "2016-10-09";
++  name = "valadoc-unstable-${version}";
 +
-+  src = fetchurl {
-+    url = "https://download.gnome.org/sources/libgee/${ver_maj}/${name}.tar.xz";
-+    sha256 = "1mp3bfghc8qh2v8h2pfhksda22mgy2d5ygm1jr3bir544nr8i4fg";
++  src = fetchgit {
++    url = "git://git.gnome.org/valadoc";
++    rev = "37756970379d1363453562e9f2af2c354d172fb4";
++    sha256 = "1s9sf6f0srh5sqqikswnb3bgwv5s1r9bd4n10hs2lzfmh7z227qb";
 +  };
 +
-+  buildInputs = [ glib ];
-+  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ automake autoconf which gnome3.vala libtool pkgconfig gobjectIntrospection ];
++  buildInputs = [ graphviz glib libgee_0_8 expat ];
 +
-+  doCheck = true;
++  preConfigure = "./autogen.sh";
 +
 +  meta = with stdenv.lib; {
-+    description = "Utility library providing GObject-based interfaces and classes for commonly used data structures";
-+    license = licenses.lgpl21Plus;
-+    platforms = platforms.linux;
-+    homepage = "http://live.gnome.org/Libgee";
-+    maintainers = with maintainers; [ abbradar ];
++    description = "valadoc is a documentation generator for generating API documentation from Vala source code";
++    homepage = http://valadoc.org;
++    license = stdenv.lib.licenses.gpl2;
++    maintainers = with maintainers; [ sternenseemann ];
++    platforms = with platforms; linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 03e69e9ae732..f3c370f1d3c3 100644
+index f3c370f1d3c3..669d398cef9f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7646,6 +7646,8 @@ in
+@@ -5200,6 +5200,8 @@ in
  
-   libgee_0_6 = callPackage ../development/libraries/libgee/0.6.nix { };
+   vala_0_32 = callPackage ../development/compilers/vala/0.32.nix { };
  
-+  libgee_0_8 = callPackage ../development/libraries/libgee/0.8.nix { };
++  valadoc = callPackage ../development/tools/valadoc { };
 +
-   libgig = callPackage ../development/libraries/libgig { };
+   vs90wrapper = callPackage ../development/compilers/vs90wrapper { };
  
-   libgnome_keyring = callPackage ../development/libraries/libgnome-keyring { };
+   wla-dx = callPackage ../development/compilers/wla-dx { };
