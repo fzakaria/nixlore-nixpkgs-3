@@ -1,40 +1,39 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] apr-util: Drop dependency on openssl.dev in out
-Date: Sun, 09 Oct 2016 00:47:37 +0000
-Message-ID: <19374.patch.962738a0455c@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] xscreensaver: Drop runtime dependency on mesa_noglu.dev and glu.dev
+Date: Sun, 09 Oct 2016 00:47:38 +0000
+Message-ID: <19374.patch.642e5bd611a0@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/962738a0455cf81e758fa502f857660ee4314bd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/642e5bd611a0c7c8f9593a86095a717f2bd179bd
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6abfb2bd641ce68c3180bc420152629db511e7bf)
+(cherry picked from commit cd901eac5f16884ff5de5cd92172612767beeb0c)
 ---
- pkgs/development/libraries/apr-util/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/misc/screensavers/xscreensaver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/apr-util/default.nix b/pkgs/development/libraries/apr-util/default.nix
-index 81e8a8a52f9f..1829b3306ebc 100644
---- a/pkgs/development/libraries/apr-util/default.nix
-+++ b/pkgs/development/libraries/apr-util/default.nix
-@@ -43,11 +43,14 @@ stdenv.mkDerivation rec {
-     ++ optional ldapSupport openldap
-     ++ optional stdenv.isFreeBSD cyrus_sasl;
+diff --git a/pkgs/misc/screensavers/xscreensaver/default.nix b/pkgs/misc/screensavers/xscreensaver/default.nix
+index 3540119e6656..c1cb5239f626 100644
+--- a/pkgs/misc/screensavers/xscreensaver/default.nix
++++ b/pkgs/misc/screensavers/xscreensaver/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, pkgconfig, bc, perl, pam, libXext, libXScrnSaver, libX11
+-, libXrandr, libXmu, libXxf86vm, libXrender, libXxf86misc, libjpeg, mesa, gtk
++, libXrandr, libXmu, libXxf86vm, libXrender, libXxf86misc, libjpeg, mesa_noglu, gtk
+ , libxml2, libglade, intltool, xorg, makeWrapper, gle
+ , forceInstallAllHacks ? false
+ }:
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+   };
  
--  # Give apr1 access to sed for runtime invocations
-   postInstall = ''
-     for f in $out/lib/*.la $out/lib/apr-util-1/*.la; do
--      substituteInPlace $f --replace "${expat.dev}/lib" "${expat.out}/lib"
-+      substituteInPlace $f \
-+        --replace "${expat.dev}/lib" "${expat.out}/lib" \
-+        --replace "${openssl.dev}/lib" "${openssl.out}/lib"
-     done
-+
-+    # Give apr1 access to sed for runtime invocations.
-     wrapProgram $dev/bin/apu-1-config --prefix PATH : "${gnused}/bin"
-   '';
- 
+   buildInputs =
+-    [ pkgconfig bc perl libjpeg mesa gtk libxml2 libglade pam
++    [ pkgconfig bc perl libjpeg mesa_noglu gtk libxml2 libglade pam
+       libXext libXScrnSaver libX11 libXrandr libXmu libXxf86vm libXrender
+       libXxf86misc intltool xorg.appres makeWrapper gle
+     ];
