@@ -1,25 +1,27 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smokeping module: fix missing js, broken alerts
-Date: Sun, 09 Oct 2016 00:24:51 +0000
-Message-ID: <19367.rc82512126@nixpkgs.nixlore.dev>
-In-Reply-To: <19367.patch.74558c88fb52@nixpkgs.nixlore.dev>
-References: <19367@nixpkgs.nixlore.dev> <19367.patch.74558c88fb52@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] afpfs-ng: init at 0.8.2
+Date: Sun, 09 Oct 2016 00:40:01 +0000
+Message-ID: <19373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19367#discussion_r82512126
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19373
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
-> @@ -85,6 +101,12 @@ in
->          example = "somewhere.example.com";
->          description = "DNS name for the urls generated in the cgi.";
->        };
-> +      linkStyle = mkOption {
-> +        type = types.enum ["original" "absolute" "relative"];
-> +        default = "relative";
-> +        example = "somewhere.example.com";
+###### Things done
+- [x] Tested using sandboxing
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using (new package)
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I think `example` and `type` are incompatible
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19373
+base-commit: ca6b9be5d197f19a59862f9c64b17fcda77e463d
