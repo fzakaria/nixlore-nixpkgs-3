@@ -1,27 +1,27 @@
 From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gogs: init at v0.9.97
-Date: Sun, 09 Oct 2016 10:51:05 +0000
-Message-ID: <19361.rc82519993@nixpkgs.nixlore.dev>
-In-Reply-To: <19361.rc82506464@nixpkgs.nixlore.dev>
-References: <19361@nixpkgs.nixlore.dev> <19361.rc82506464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogs: init module
+Date: Sun, 09 Oct 2016 10:51:31 +0000
+Message-ID: <19363.rc82519996@nixpkgs.nixlore.dev>
+In-Reply-To: <19363.rc82505878@nixpkgs.nixlore.dev>
+References: <19363@nixpkgs.nixlore.dev> <19363.rc82505878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19361#discussion_r82519993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19363#discussion_r82519996
 X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gogs/default.nix b/pkgs/applications/version-management/gogs/default.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/nixos/modules/services/misc/gogs.nix b/nixos/modules/services/misc/gogs.nix
+> @@ -0,0 +1,195 @@
 > [...]
-> +, git, bash, openssh, pam
-> +, sqliteSupport ? true
-> +#, pamSupport ? false
-> +}:
+> +        description = "Group account under which Gogs runs.";
+> +      };
 > +
-> +buildGoPackage rec {
-> +  name = "gogs-${version}";
-> +  version = "v0.9.97";
+> +      database = {
+> +        type = mkOption {
+> +          type = types.str;
+> +          default = "sqlite3";
+> +          description = "Database engine to use. Either `mysql`, `postgres`or `sqlite3`.";
 
-@primeos @groxxda `v` is removed.
+Done, thank you.
