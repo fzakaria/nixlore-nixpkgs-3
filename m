@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtpass: 1.1.3 -> 1.1.4
-Date: Sun, 09 Oct 2016 10:14:20 +0000
-Message-ID: <19384.c252477826@nixpkgs.nixlore.dev>
-In-Reply-To: <19384@nixpkgs.nixlore.dev>
-References: <19384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update the packaged Bazel to 0.3.2, and also make it actually work.
+Date: Sun, 09 Oct 2016 10:16:10 +0000
+Message-ID: <19380.c252477892@nixpkgs.nixlore.dev>
+In-Reply-To: <19380@nixpkgs.nixlore.dev>
+References: <19380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19384#issuecomment-252477826
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19380#issuecomment-252477892
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg, thanks for your PR! By analyzing the history of the files in this pull request, we identified @hrdinka, @nathan7 and @abbradar to be potential reviewers.
+cc maintainer @philandstuff
