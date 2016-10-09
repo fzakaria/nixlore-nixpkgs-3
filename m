@@ -1,37 +1,39 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] libusbredir: 0.7 -> 0.7.1
-Date: Sun, 09 Oct 2016 00:46:38 +0000
-Message-ID: <19374.patch.181167447a91@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] firebird: 2.5.2.26540-0 -> 2.5.6.27020-0
+Date: Sun, 09 Oct 2016 00:46:39 +0000
+Message-ID: <19374.patch.7cd52ef8cba6@nixpkgs.nixlore.dev>
 In-Reply-To: <19374@nixpkgs.nixlore.dev>
 References: <19374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/181167447a91e955786cf1305c49843e77246ba9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19374/commits/7cd52ef8cba6b8b4aad72676be7c6a3498ce58ed
 X-GitHub-Login: Phreyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0a9d07c66bef4098ce0bd7e1c364e386e6bbb121)
+(cherry picked from commit ecec0414748be6a04bfc0c9e5e9e4be806e58ce4)
 ---
- pkgs/development/libraries/usbredir/default.nix | 4 ++--
+ pkgs/servers/firebird/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/usbredir/default.nix b/pkgs/development/libraries/usbredir/default.nix
-index f970a63ff12e..a115c93c90e3 100644
---- a/pkgs/development/libraries/usbredir/default.nix
-+++ b/pkgs/development/libraries/usbredir/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/servers/firebird/default.nix b/pkgs/servers/firebird/default.nix
+index 3e258ee6d3f1..18d8bf5cd195 100644
+--- a/pkgs/servers/firebird/default.nix
++++ b/pkgs/servers/firebird/default.nix
+@@ -1,5 +1,5 @@
+ {stdenv, fetchurl, libedit, ncurses, automake, autoconf, libtool
+-, 
++,
+   # icu = null: use icu which comes with firebird
+ 
+   # icu = pkgs.icu => you may have trouble sharing database files with windows
+@@ -38,7 +38,7 @@
+ */
  
  stdenv.mkDerivation rec {
-   name = "usbredir-${version}";
--  version = "0.7";
-+  version = "0.7.1";
+-  version = "2.5.2.26540-0";
++  version = "2.5.6.27020-0";
+   name = "firebird-${version}";
  
-   src = fetchurl {
-     url = "http://spice-space.org/download/usbredir/${name}.tar.bz2";
--    sha256 = "1ah64271r83lvh8hrpkxzv0iwpga1wkrfkx4rkljpijx5dqs0qqa";
-+    sha256 = "1wsnmk4wjpdhbn1zaxg6bmyxspcki2zgy0am9lk037rnl4krwzj0";
-   };
- 
-   buildInputs = [ pkgconfig libusb ];
+   # enableParallelBuilding = false; build fails
