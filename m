@@ -1,15 +1,16 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "sjourdois" <sjourdois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature request: packages for MariaDB
-Date: Mon, 10 Oct 2016 13:05:39 +0000
-Message-ID: <19425.c252612630@nixpkgs.nixlore.dev>
-In-Reply-To: <19425@nixpkgs.nixlore.dev>
-References: <19425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: always enable with-kerberos on darwin
+Date: Mon, 10 Oct 2016 13:52:19 +0000
+Message-ID: <19387.c252625735@nixpkgs.nixlore.dev>
+In-Reply-To: <19387@nixpkgs.nixlore.dev>
+References: <19387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19425#issuecomment-252612630
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19387#issuecomment-252625735
+X-GitHub-Login: sjourdois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought our mysql attributes were just aliases for MariaDB. The NixOS module you point at does mention MySQL all over the place but is using MariaDB under the hood, as I remember. I suppose we could probably change the human text to reflect that?
+I tried on fresh installs of OS X 10.9 (Mavericks) to 10.12 (Sierra), and those lines are always commented. I wonder what happened on my system (as I never reinstalled in 3 years, perhaps some software I installed one day...) ?
+I'll leave this open for some time then close it unless most say here that they would like this feature nevertheless.
