@@ -1,20 +1,32 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS lacks linux modules.builtin file
-Date: Mon, 10 Oct 2016 16:50:53 +0000
-Message-ID: <19426.c252677082@nixpkgs.nixlore.dev>
-In-Reply-To: <19426@nixpkgs.nixlore.dev>
-References: <19426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcaca: fix missing darwin inputs
+Date: Mon, 10 Oct 2016 17:09:35 +0000
+Message-ID: <19429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19426#issuecomment-252677082
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19429
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I, too, don't have this file on 16.03 and 16.09:
+###### Motivation for this change
 
-```
-$ ls -l /run/current-system/kernel-modules/lib/modules/$(uname -r)/modules.builtin*
--r--r--r-- 1 root root 0 Jan  1  1970 /run/current-system/kernel-modules/lib/modules/4.4.19/modules.builtin.bin
-```
+http://hydra.nixos.org/build/41806046/log
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] OS X
+  - [x] No changes on other platforms
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19429
+base-commit: 577fc11cdd063cc38392da4e67cb87d893ecf11a
