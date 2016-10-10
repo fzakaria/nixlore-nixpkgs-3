@@ -1,18 +1,18 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "nhooyr" <nhooyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update facetimehd for 4.8
-Date: Mon, 10 Oct 2016 01:04:21 +0000
-Message-ID: <19410@nixpkgs.nixlore.dev>
+Subject: proposal: use netcat-openbsd as default netcat and remove netcat as a default package
+Date: Mon, 10 Oct 2016 02:29:45 +0000
+Message-ID: <19411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19410
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19411
+X-GitHub-Login: nhooyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The facetimehd kernel driver for 16.09 doesn't compile on the 4.8 series kernel. An upstream fix is available, see: https://github.com/patjak/bcwc_pcie/issues/92
+The reason for switching over to BSD netcat is that the GNU netcat does not support IPv6. I found this very surprising because it would dial on IPv4 localhost while my application was listening on IPv6 localhost.
 
-We should update master to `mainline`, and backport the patch somehow to 16.09.
+Also, I don't think this should be a default package because I don't think anything else that is default depends on it. If anyone wants it, they can easily install it.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/19410
+GitHub: https://github.com/NixOS/nixpkgs/issues/19411
