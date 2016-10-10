@@ -1,28 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang is slow on NixOS
-Date: Mon, 10 Oct 2016 20:30:59 +0000
-Message-ID: <19195.c252737664@nixpkgs.nixlore.dev>
-In-Reply-To: <19195@nixpkgs.nixlore.dev>
-References: <19195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: 10.1.17 -> 10.1.18
+Date: Mon, 10 Oct 2016 20:34:04 +0000
+Message-ID: <19408.r3568956@nixpkgs.nixlore.dev>
+In-Reply-To: <19408@nixpkgs.nixlore.dev>
+References: <19408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19195#issuecomment-252737664
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19408#pullrequestreview-3568956
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't seem to apply to Darwin:
+Approved.
 
-```
-[nix-shell:~/clangtest]$ time -p /usr/bin/clang test.c
-real 0.06
-user 0.04
-sys 0.01
-
-[nix-shell:~/clangtest]$ time -p clang test.c
-real 0.06
-user 0.03
-sys 0.02
-
-```
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
