@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fake Xcode derivation
-Date: Sat, 01 Oct 2016 21:29:01 +0000
-Message-ID: <12604.c250938736@nixpkgs.nixlore.dev>
-In-Reply-To: <12604@nixpkgs.nixlore.dev>
-References: <12604@nixpkgs.nixlore.dev>
+Subject: Re: darcs-to-git fails to build
+Date: Mon, 10 Oct 2016 20:07:42 +0000
+Message-ID: <12870.c252732375@nixpkgs.nixlore.dev>
+In-Reply-To: <12870@nixpkgs.nixlore.dev>
+References: <12870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12604#issuecomment-250938736
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12870#issuecomment-252732375
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is this still relevant?
+With the release of 16.09, 16.03 is currently unmaintained. Given this fact and the fact we don't know which commit fixes the issue, I'm closing this.
