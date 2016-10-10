@@ -1,15 +1,15 @@
-From: "ksf" <ksf@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fglrx crashing on startup with xorg 1.17.4 on flounder
-Date: Mon, 10 Oct 2016 16:15:46 +0000
-Message-ID: <19407.c252668545@nixpkgs.nixlore.dev>
-In-Reply-To: <19407@nixpkgs.nixlore.dev>
-References: <19407@nixpkgs.nixlore.dev>
+Subject: Re: Rust update to 1.12.0
+Date: Mon, 10 Oct 2016 16:33:52 +0000
+Message-ID: <19428.c252673015@nixpkgs.nixlore.dev>
+In-Reply-To: <19428@nixpkgs.nixlore.dev>
+References: <19428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19407#issuecomment-252668545
-X-GitHub-Login: ksf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19428#issuecomment-252673015
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's 4.4.23, which is the default for flounder.
+You likely need to update the bootstrap-binaries (in `bootstrap.nix`) too. Rust stable is bootstrapped from the previous stable version and uses a hack (a secret key) to enable nightly-features in the stable-compiler. If the secret key doesn't match, you get error messages exactly like this.
