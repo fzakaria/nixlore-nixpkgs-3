@@ -1,23 +1,33 @@
-From: "sheenobu" <sheenobu@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_7: make $out/bin a link to $GOROOT/share/go/bin
-Date: Mon, 10 Oct 2016 06:07:01 +0000
-Message-ID: <19413.rc82546677@nixpkgs.nixlore.dev>
-In-Reply-To: <19413.rc82546143@nixpkgs.nixlore.dev>
-References: <19413@nixpkgs.nixlore.dev> <19413.rc82546143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] styx: 0.1.0 -> 0.2.0
+Date: Mon, 10 Oct 2016 06:34:02 +0000
+Message-ID: <19414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19413#discussion_r82546677
-X-GitHub-Login: sheenobu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19414
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.7.nix b/pkgs/development/compilers/go/1.7.nix
-> @@ -138,7 +138,7 @@ stdenv.mkDerivation rec {
->  
->    preFixup = ''
->      rm -r $out/share/go/pkg/bootstrap
-> -    mv $out/share/go/bin $out/bin
-> +    ln -s $out/share/go/bin $out/bin
+###### Motivation for this change
 
-No idea. Pinging @avnik .
+Update styx to the latest version.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19414
+base-commit: 905239db28e1b82625c325059b6c305c90d44c24
