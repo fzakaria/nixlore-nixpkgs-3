@@ -1,15 +1,28 @@
-From: "samuelrivas" <samuelrivas@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crafty: 23.4 -> 25.0.1 (and: fix the build, remove obsolete options)
-Date: Mon, 10 Oct 2016 11:06:06 +0000
-Message-ID: <19229.c252588544@nixpkgs.nixlore.dev>
-In-Reply-To: <19229@nixpkgs.nixlore.dev>
-References: <19229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qps: init at 1.10.16
+Date: Mon, 10 Oct 2016 11:09:06 +0000
+Message-ID: <19420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19229#issuecomment-252588544
-X-GitHub-Login: samuelrivas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19420
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't find crafty in hydra? Where should I look for it?
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19420
+base-commit: a98d782896b9e04108056a470f8152351f6c7190
