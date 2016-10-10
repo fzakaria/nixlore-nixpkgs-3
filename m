@@ -1,21 +1,21 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "pradeepcheers" <pradeepcheers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim module: init
-Date: Mon, 10 Oct 2016 22:21:58 +0000
-Message-ID: <19438.c252761760@nixpkgs.nixlore.dev>
-In-Reply-To: <19438@nixpkgs.nixlore.dev>
-References: <19438@nixpkgs.nixlore.dev>
+Subject: Unable to install NixOS on Thinkpad x1 carbon
+Date: Mon, 10 Oct 2016 22:26:38 +0000
+Message-ID: <19440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19438#issuecomment-252761760
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19440
+X-GitHub-Login: pradeepcheers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm I moved it to the `programs` namespace and removed the `install` option - thanks :smile:
+## Unable to install NixOS
 
-I additionally changed `mkForce` to `mkOverride 900` so that it produces an error message if both `services.emacs.defaultEditor` and `programs.vim.defaultEditor` are set:
+I'm trying to install NixOS 16.09 on my Thinkpad x1 carbon. I followed the instructions from the following links but after `nixos-install` and `reboot` commands for some reason the installation is not saving into the boot partition (If removed the bootable USB then I have been prompted with blue bios screen).  Then I need to restart the whole procedure again! I tried few time and now not sure what is missing!
 
-```
-error: The option `environment.variables.EDITOR' is defined multiple times, in `/root/nixpkgs/nixos/modules/services/editors/emacs.nix' and `/root/nixpkgs/nixos/modules/programs/vim.nix'.
-```
+Installing NixOS - Chris Martin
+https://gist.github.com/martijnvermaat/76f2e24d0239470dd71050358b4d5134
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19440
