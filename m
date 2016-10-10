@@ -1,27 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "samuelrivas" <samuelrivas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: linkchecker runtime error
-Date: Mon, 10 Oct 2016 11:05:26 +0000
-Message-ID: <19419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crafty: 23.4 -> 25.0.1 (and: fix the build, remove obsolete options)
+Date: Mon, 10 Oct 2016 11:06:06 +0000
+Message-ID: <19229.c252588544@nixpkgs.nixlore.dev>
+In-Reply-To: <19229@nixpkgs.nixlore.dev>
+References: <19229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19419
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19229#issuecomment-252588544
+X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-linkchecker fails to run due to dependency (requests2) version mismatch.
-It is strange because nixpkgs requests2 version is 2.11.1 and should satisfy the requirement.
-### Steps to reproduce
-
-```
-$ nix-shell -p $(nix-build -A linkchecker https://github.com/nixos/nixpkgs-channels/archive/nixos-unstable.tar.gz) --run "linkchecker"
-This program requires Python requests 2.2.0 or later.
-```
-
-cc linkchecker maintainer @peterhoeg
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/19419
+I can't find crafty in hydra? Where should I look for it?
