@@ -1,17 +1,19 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesos: 0.28.2 -> 1.0.1
-Date: Mon, 10 Oct 2016 10:56:06 +0000
-Message-ID: <19064.c252586783@nixpkgs.nixlore.dev>
-In-Reply-To: <19064@nixpkgs.nixlore.dev>
-References: <19064@nixpkgs.nixlore.dev>
+Subject: Re: Updating EC2 instances form 16.03 to 16.09 Breaks Booting
+Date: Mon, 10 Oct 2016 11:00:13 +0000
+Message-ID: <19412.c252587642@nixpkgs.nixlore.dev>
+In-Reply-To: <19412@nixpkgs.nixlore.dev>
+References: <19412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19064#issuecomment-252586783
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19412#issuecomment-252587642
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kevincox I run it with NixOps and VirtualBox (https://github.com/kamilchm/nix-mesos/blob/master/single-vm.nix) and simple commands works for me after applying this patch https://github.com/apache/mesos/commit/d25cafa30af94323fbd17dd220d7fdf7563e2f2a
-Docker is fine even without it.
-I'll be testing universal containerizer now.
+D'oh, @edolstra, I was so tired when I wrote this bug report I didn't even consider that these might be useful details, or someone else would work on this bug :)
+
+AMI: nixos-15.09.1134.19a3dd8-x86_64-pv-ebs (ami-a4a1a7ce)
+Instance Type: m1.small
+Provisioned through NixOps.
