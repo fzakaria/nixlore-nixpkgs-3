@@ -1,15 +1,48 @@
-From: "cko" <cko@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arduino: 1.6.9 -> 1.6.12 (second try)
-Date: Mon, 10 Oct 2016 20:18:07 +0000
-Message-ID: <19335.c252734713@nixpkgs.nixlore.dev>
-In-Reply-To: <19335@nixpkgs.nixlore.dev>
-References: <19335@nixpkgs.nixlore.dev>
+Subject: Re: clang is slow on NixOS
+Date: Mon, 10 Oct 2016 20:23:30 +0000
+Message-ID: <19195.c252735897@nixpkgs.nixlore.dev>
+In-Reply-To: <19195@nixpkgs.nixlore.dev>
+References: <19195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19335#issuecomment-252734713
-X-GitHub-Login: cko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19195#issuecomment-252735897
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann it allows network access while building. So it can download dependencies which are listed in `build/build.xml` but are not explicitly declared in `downloads.nix`, which shouldn't happen. (in my rudimentary understanding)
+Tested on Gentoo+Nix.
+
+Gentoo's clang:
+
+```
+rasen@ashmalko ~/nixpkgs> time -p clang 1.c -o 1
+real 0.05
+user 0.03
+sys 0.01
+```
+
+Nix gcc:
+
+```
+rasen@ashmalko ~/nixpkgs> nix build gcc
+/nix/store/iw2br69qgvcwgq2klcsr7a05iwwx5hwh-gcc-wrapper-5.4.0
+rasen@ashmalko ~/nixpkgs> time -p ./result/bin/gcc 1.c -o 1
+real 0.05
+user 0.03
+sys 0.00
+```
+
+Nix clang:
+
+```
+rasen@ashmalko ~/nixpkgs> nix build clang
+/nix/store/ljhps7xdrk4hn8x7fcn0nlqa9v6d49a7-clang-wrapper-3.7.1
+rasen@ashmalko ~/nixpkgs> time -p ./result/bin/clang 1.c -o 1
+real 0.43
+user 0.40
+sys 0.02
+```
+
+So the issue is not NixOS-specific.
