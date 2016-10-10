@@ -1,15 +1,25 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC-8.0.1: Loading temp shared object failed
-Date: Mon, 10 Oct 2016 21:18:08 +0000
-Message-ID: <18558.c252748901@nixpkgs.nixlore.dev>
-In-Reply-To: <18558@nixpkgs.nixlore.dev>
-References: <18558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] huginn: init at 2016-09-14
+Date: Mon, 10 Oct 2016 22:22:57 +0000
+Message-ID: <18590.rc82694150@nixpkgs.nixlore.dev>
+In-Reply-To: <18590.patch.5c5c952f7fd9@nixpkgs.nixlore.dev>
+References: <18590@nixpkgs.nixlore.dev> <18590.patch.5c5c952f7fd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18558#issuecomment-252748901
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18590#discussion_r82694150
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti other than the error I referenced (which I'm not sure is even caused by `bindnow`) I don't know of any other packages that fail. So yes, maybe it's better to leave it enabled as it is now and fix packages on a case by case basis.
+> diff --git a/pkgs/applications/misc/huginn/Gemfile b/pkgs/applications/misc/huginn/Gemfile
+> @@ -0,0 +1,169 @@
+> +Encoding.default_external = Encoding::UTF_8
+
+This file could be probably replaced by
+
+```
+source "https://rubygems.org"
+
+gem 'huginn', git: "https://github.com/cantino/huginn.git", ref: '005be58d30181b1e0ca5b29cc9a8729ee0d7bcab'
+```
