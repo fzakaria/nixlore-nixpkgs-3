@@ -1,18 +1,33 @@
-From: "apeyroux" <apeyroux@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update btsync to resilio
-Date: Mon, 10 Oct 2016 20:46:35 +0000
-Message-ID: <19436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pakcs: fixed for darwin
+Date: Mon, 10 Oct 2016 20:46:51 +0000
+Message-ID: <19437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19436
-X-GitHub-Login: apeyroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19437
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BitTorrent Sync (btsync) change to resilio https://www.resilio.com/. 
-- We keep the old btsync?
-- We are creating a new package or is it just a new version of btsync?
+###### Motivation for this change
+
+Fix and build PAKCS and dependencies on macOS.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/19436
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19437
+base-commit: 9617f6116411ec824955bef274673dcfb5998a11
