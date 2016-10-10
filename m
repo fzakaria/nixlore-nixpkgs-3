@@ -1,28 +1,30 @@
-From: "timor" <timor@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: simple-scan has no icons in toolbar
-Date: Mon, 10 Oct 2016 12:06:49 +0000
-Message-ID: <19423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meson: 0.32 -> 0.35
+Date: Mon, 10 Oct 2016 12:17:25 +0000
+Message-ID: <19424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19423
-X-GitHub-Login: timor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19424
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Installed simple-scan. There are only place-holder icons in the toolbar.
-### Steps to reproduce
-
-`nix-env -i simple-scan`
-run `simple-scan`
-
-look at toolbar with only place-holder icons
-## Technical details
-- System: NixOS: 16.09.git.e47a15a
-- Nix version:nix-env (Nix) 1.11.4
-- Nixpkgs version: "16.09.git.e47a15a"
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/19423
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19424
+base-commit: a98d782896b9e04108056a470f8152351f6c7190
