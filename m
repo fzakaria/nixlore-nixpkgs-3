@@ -1,66 +1,69 @@
 From: "Alex Ivanov" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] swiProlog: fixed for darwin
-Date: Mon, 10 Oct 2016 20:46:54 +0000
-Message-ID: <19437.patch.e9e69993b209@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pakcs: fixed for darwin
+Date: Mon, 10 Oct 2016 20:46:55 +0000
+Message-ID: <19437.patch.1fa5aceda8f5@nixpkgs.nixlore.dev>
 In-Reply-To: <19437@nixpkgs.nixlore.dev>
 References: <19437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19437/commits/e9e69993b209e6a93a5605378c403c09b9264279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19437/commits/1fa5aceda8f5ffa4b9cb6217ded9f40dbe876189
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/swi-prolog/default.nix          | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+ .../compilers/pakcs/case-insensitive.patch    | 19 +++++++++++++++++++
+ pkgs/development/compilers/pakcs/default.nix  |  7 +++++--
+ 2 files changed, 24 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/compilers/pakcs/case-insensitive.patch
 
-diff --git a/pkgs/development/compilers/swi-prolog/default.nix b/pkgs/development/compilers/swi-prolog/default.nix
-index b6d6388c74b9..79f7e5256b21 100644
---- a/pkgs/development/compilers/swi-prolog/default.nix
-+++ b/pkgs/development/compilers/swi-prolog/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, gmp, readline, openssl, libjpeg, unixODBC, zlib
- , libXinerama, libXft, libXpm, libSM, libXt, freetype, pkgconfig
--, fontconfig
-+, fontconfig, makeWrapper ? stdenv.isDarwin
- }:
+diff --git a/pkgs/development/compilers/pakcs/case-insensitive.patch b/pkgs/development/compilers/pakcs/case-insensitive.patch
+new file mode 100644
+index 000000000000..e46558c25208
+--- /dev/null
++++ b/pkgs/development/compilers/pakcs/case-insensitive.patch
+@@ -0,0 +1,19 @@
++--- www/Makefile.orig	2016-10-10 21:04:36.000000000 +0300
+++++ pakcs-1.14.0/www/Makefile	2016-10-10 21:07:56.000000000 +0300
++@@ -6,7 +6,7 @@ all: submitform Registry
++ submitform: SubmitForm.curry $(LIBDIR)/HtmlCgi.curry \
++ 	    $(LIBDIR)/NamedSocket.curry $(LIBDIR)/CPNS.curry
++ 	$(REPL) $(REPL_OPTS) :load SubmitForm :save :q
++-	mv SubmitForm submitform
+++	mv SubmitForm submitform.orig && mv submitform.orig submitform
++ 
++ Registry: Registry.curry $(LIBDIR)/HtmlCgi.curry
++ 	$(REPL) $(REPL_OPTS) :load Registry :save :q
++--- currytools/erd2curry/Makefile.orig	2016-10-10 21:13:49.000000000 +0300
+++++ pakcs-1.14.0/currytools/erd2curry/Makefile	2016-10-10 21:21:14.000000000 +0300
++@@ -32,4 +32,4 @@ uninstall: clean
++ erd2curry: $(DEPS)
++ 	# create saved state for top-level function "main":
++ 	$(REPL) $(REPL_OPTS) :load ERD2Curry :save "main \"$(CURDIR)\"" :q
++-	mv ERD2Curry $@
+++	mv ERD2Curry $@.orig && mv $@.orig $@
+diff --git a/pkgs/development/compilers/pakcs/default.nix b/pkgs/development/compilers/pakcs/default.nix
+index 92b916ccb8e1..ca790d027e03 100644
+--- a/pkgs/development/compilers/pakcs/default.nix
++++ b/pkgs/development/compilers/pakcs/default.nix
+@@ -82,7 +82,10 @@ stdenv.mkDerivation rec {
  
- let
-@@ -15,7 +15,8 @@ stdenv.mkDerivation {
-   };
+   buildInputs = [ swiPrologLocked makeWrapper glibcLocales rlwrap tk which ];
  
-   buildInputs = [ gmp readline openssl libjpeg unixODBC libXinerama
--    libXft libXpm libSM libXt zlib freetype pkgconfig fontconfig ];
-+    libXft libXpm libSM libXt zlib freetype pkgconfig fontconfig ]
-+  ++ stdenv.lib.optional stdenv.isDarwin makeWrapper;
+-  patches = [ ./adjust-buildsystem.patch ];
++  patches = [
++    ./adjust-buildsystem.patch
++    ./case-insensitive.patch
++  ];
  
-   hardeningDisable = [ "format" ];
+   configurePhase = ''
+     # Phony HOME.
+@@ -151,6 +154,6 @@ stdenv.mkDerivation rec {
+     '';
  
-@@ -23,12 +24,24 @@ stdenv.mkDerivation {
- 
-   buildFlags = "world";
- 
-+  # For macOS: still not fixed in upstream: "abort trap 6" when called
-+  # through symlink, so wrap binary.
-+  # We reinvent wrapProgram here but omit argv0 pass in order to not
-+  # break PAKCS package build. This is also safe for SWI-Prolog, since
-+  # there is no wrapping environment and hence no need to spoof $0
-+  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
-+    local prog="$out/bin/swipl"
-+    local hidden="$(dirname "$prog")/.$(basename "$prog")"-wrapped
-+    mv $prog $hidden
-+    makeWrapper $hidden $prog
-+  '';
-+
-   meta = {
-     homepage = http://www.swi-prolog.org/;
-     description = "A Prolog compiler and interpreter";
-     license = "LGPL";
- 
+     maintainers = [ stdenv.lib.maintainers.gnidorah ];
 -    platforms = stdenv.lib.platforms.linux;
 +    platforms = stdenv.lib.platforms.unix;
-     maintainers = [ stdenv.lib.maintainers.peti ];
    };
  }
