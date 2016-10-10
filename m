@@ -1,30 +1,34 @@
 From: "Alex Ivanov" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] unixODBC: enable build for darwin
-Date: Mon, 10 Oct 2016 20:46:52 +0000
-Message-ID: <19437.patch.4e87ea7f73b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] erlangR16_odbc: fixed for darwin
+Date: Mon, 10 Oct 2016 20:46:53 +0000
+Message-ID: <19437.patch.82986b736963@nixpkgs.nixlore.dev>
 In-Reply-To: <19437@nixpkgs.nixlore.dev>
 References: <19437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19437/commits/4e87ea7f73b12015be642a19dae1e3de577621b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19437/commits/82986b7369630ccc5d9bad3b95ea29fc23715881
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/unixODBC/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/unixODBC/default.nix b/pkgs/development/libraries/unixODBC/default.nix
-index e40f362a3b10..99ab8a056162 100644
---- a/pkgs/development/libraries/unixODBC/default.nix
-+++ b/pkgs/development/libraries/unixODBC/default.nix
-@@ -15,6 +15,6 @@ stdenv.mkDerivation rec {
-     description = "ODBC driver manager for Unix";
-     homepage = http://www.unixodbc.org/;
-     license = licenses.lgpl2;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cbca06d25957..ba6c99456ea8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5287,7 +5287,10 @@ in
+   erlangR16 = callPackage ../development/interpreters/erlang/R16.nix {
+     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
    };
- }
+-  erlangR16_odbc = callPackage ../development/interpreters/erlang/R16.nix { odbcSupport = true; };
++  erlangR16_odbc = callPackage ../development/interpreters/erlang/R16.nix {
++    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
++    odbcSupport = true;
++  };
+   erlangR17 = callPackage ../development/interpreters/erlang/R17.nix {
+     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
+   };
