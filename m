@@ -1,15 +1,16 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arduino: 1.6.9 -> 1.6.12 (second try)
-Date: Tue, 11 Oct 2016 06:39:59 +0000
-Message-ID: <19335.c252826451@nixpkgs.nixlore.dev>
-In-Reply-To: <19335@nixpkgs.nixlore.dev>
-References: <19335@nixpkgs.nixlore.dev>
+Subject: Re: LightDM shows the nixbld users
+Date: Tue, 11 Oct 2016 07:49:32 +0000
+Message-ID: <19291.c252838067@nixpkgs.nixlore.dev>
+In-Reply-To: <19291@nixpkgs.nixlore.dev>
+References: <19291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19335#issuecomment-252826451
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19291#issuecomment-252838067
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cko how does it even build on hydra without network access?
+To note: removing `services.xserver.desktopManager.gnome3.enable = true;` solved the issue.
+So the problem was coming from a bad interaction between LightDM, Gnome3, and possibly XFCE.
