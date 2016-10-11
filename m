@@ -1,41 +1,35 @@
-From: "regnat" <rg@regnat.ovh>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] selfoss : 2.15 -> 2016-07-31
-Date: Tue, 11 Oct 2016 11:53:49 +0000
-Message-ID: <19448.patch.eb182f421777@nixpkgs.nixlore.dev>
-In-Reply-To: <19448@nixpkgs.nixlore.dev>
-References: <19448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] timezone service: use /etc/zoneinfo instead of tzinfo directly
+Date: Tue, 11 Oct 2016 11:56:09 +0000
+Message-ID: <19449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19448/commits/eb182f421777665fa306f4c720c36f7a1bcc4888
-X-GitHub-Login: thufschmitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19449
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/selfoss/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/web-apps/selfoss/default.nix b/pkgs/servers/web-apps/selfoss/default.nix
-index 9b11e1261372..1606cc9e76bf 100644
---- a/pkgs/servers/web-apps/selfoss/default.nix
-+++ b/pkgs/servers/web-apps/selfoss/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub }:
- 
- stdenv.mkDerivation rec {
--  name = "selfoss-${version}";
--  version = "2.15";
-+  name = "selfoss-unstable-${version}";
-+  version = "2016-07-31";
- 
-   src = fetchFromGitHub {
-     owner = "SSilence";
-     repo = "selfoss";
--    rev = version;
--    sha256 = "0ljpyd354yalpnqwj6xk9b9mq4h6p8jbqznapj7nvfybas8faq15";
-+    rev = "ceb431ad9208e2c5e31dafe593c75e5eb8b65cf7";
-+    sha256 = "00vrpw7sb95x6lwpaxrlzxyj98k98xblqcrjr236ykv0ha97xv30";
-   };
- 
-   buildPhases = ["unpackPhase" "installPhase"];
+Partially fixes #19339. Also probably fixes some other uses of timezones in systemd. Needs https://github.com/NixOS/systemd/pull/7 to fully fix the bug, but can be merged separately.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Tested in a VM with https://github.com/NixOS/systemd/pull/7 applied to systemd. `timedatectl` now works properly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19449
+base-commit: 7b3073e8fa6335a79f8f64ea72d879bc8fc3e53e
