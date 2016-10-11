@@ -1,35 +1,33 @@
-From: "regnat" <rg@regnat.ovh>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ppx-variants-conv : add variantslib in propagated buildInputs
-Date: Tue, 11 Oct 2016 11:29:13 +0000
-Message-ID: <19446.patch.e116ef464d3c@nixpkgs.nixlore.dev>
-In-Reply-To: <19446@nixpkgs.nixlore.dev>
-References: <19446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rambox, franz: make menu item
+Date: Tue, 11 Oct 2016 11:29:58 +0000
+Message-ID: <19447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19446/commits/e116ef464d3c559929aea6510f91f350795d320f
-X-GitHub-Login: thufschmitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19447
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/janestreet/ppx-variants-conv.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/ppx-variants-conv.nix b/pkgs/development/ocaml-modules/janestreet/ppx-variants-conv.nix
-index e5efb786a943..9bc1cbb59e46 100644
---- a/pkgs/development/ocaml-modules/janestreet/ppx-variants-conv.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/ppx-variants-conv.nix
-@@ -1,10 +1,10 @@
- {stdenv, buildOcamlJane,
-- ppx_core, ppx_tools, ppx_type_conv, sexplib}:
-+ ppx_core, ppx_tools, ppx_type_conv, sexplib, variantslib}:
- 
- buildOcamlJane rec {
-   name = "ppx_variants_conv";
-   hash = "0kgal8b9yh7wrd75hllb9fyl6zbksfnr9k7pykpzdm3js98dirhn";
--  propagatedBuildInputs = [ ppx_core ppx_tools ppx_type_conv sexplib];
-+  propagatedBuildInputs = [ ppx_core ppx_tools ppx_type_conv sexplib variantslib ];
- 
-   meta = with stdenv.lib; {
-     description = "Generation of accessor and iteration functions for ocaml variant types";
+Make desktop items for Rambox and Franz
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19447
+base-commit: fa6011f40198c679bbd73d41ae59e1673e761487
