@@ -1,31 +1,23 @@
-From: "dipinhora" <dipinhora@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ponyc: 2016-07-26 -> 0.5.1
-Date: Tue, 11 Oct 2016 22:42:35 +0000
-Message-ID: <19457.rc82904837@nixpkgs.nixlore.dev>
-In-Reply-To: <19457.rc82890284@nixpkgs.nixlore.dev>
-References: <19457@nixpkgs.nixlore.dev> <19457.rc82890284@nixpkgs.nixlore.dev>
+Subject: Re: Unable to install NixOS on Thinkpad x1 carbon
+Date: Tue, 11 Oct 2016 22:45:16 +0000
+Message-ID: <19440.c253069509@nixpkgs.nixlore.dev>
+In-Reply-To: <19440@nixpkgs.nixlore.dev>
+References: <19440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19457#discussion_r82904837
-X-GitHub-Login: dipinhora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19440#issuecomment-253069509
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-> @@ -1,54 +1,85 @@
-> [...]
->    # Disable problematic networking tests
->    patches = [ ./disable-tests.patch ];
->  
->    preBuild = ''
->      # Fix tests
->      substituteInPlace packages/process/_test.pony \
-> -        --replace "/bin/cat" "${coreutils}/bin/cat"
-> +        --replace "/bin" "${coreutils}/bin"
+So I also encountered that error when installing NixOS -- the one about needing a BOOT partition for grub to work with GPT....
 
-Adding `coreutils` to `PATH` or `buildInputs` doesn't help because `_test.pony` explicitly look for `/bin/echo` and `/bin/cat`.
+And the solution was to do exactly what it indicated:
 
-I've updated the search string for the `substituteInPlace` to be rooted so that it will only match a `/bin` at the beginning of a path and not in the middle of the path.
+Create a partition on the device I was trying to install grub onto (/dev/sda it looks like for you), I made mine 5MB, and set the partition type to "BIOS boot" (using cfdisk).  I used the rest as my partition for NixOS, I'm not sure what you're putting on /dev/sda (an efi partition?) but use the rest of it as you see fit.
 
-Let me know if this still is too brittle or if you guys have any suggestions on how to handle this in a not so brittle manner.
+After that, my install worked as expected... hopefully yours will too!
+
+Hope this helps! :)
