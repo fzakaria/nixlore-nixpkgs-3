@@ -1,15 +1,33 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packet-python: init at 1.31
-Date: Tue, 11 Oct 2016 21:18:09 +0000
-Message-ID: <19461.merged.1476220689@nixpkgs.nixlore.dev>
-In-Reply-To: <19461@nixpkgs.nixlore.dev>
-References: <19461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sit interfaces: fix dependency tracking
+Date: Tue, 11 Oct 2016 21:19:55 +0000
+Message-ID: <19464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19461
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19464
+X-GitHub-Login: kampfschlaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dd3f7d4e96a1a971f2b9d28fc47c5b4931408de.
+###### Motivation for this change
+
+I broke the evaluation of nixos in #19128. This should fix the dependencies of sit-devices.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19464
+base-commit: 550df4dc47db5fb2f4911ef318ce941ba22da4f4
