@@ -1,15 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: change default superuser
-Date: Mon, 10 Oct 2016 20:51:21 +0000
-Message-ID: <18144.closed.1476132681@nixpkgs.nixlore.dev>
-In-Reply-To: <18144@nixpkgs.nixlore.dev>
-References: <18144@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox nixos guest missing 3D acceleration
+Date: Tue, 11 Oct 2016 07:56:05 +0000
+Message-ID: <18457.c252839349@nixpkgs.nixlore.dev>
+In-Reply-To: <18457@nixpkgs.nixlore.dev>
+References: <18457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18144
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18457#issuecomment-252839349
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sure, they are installed. I also made the guest nixos module put virtualbox_dri.so to /run/opengl-driver/lib/dri, but that did not help.
+
+My X log only says:
+
+```
+vboxvideo: kernel driver found, not loading.
+modeset(0): using drv /dev/dri/card0
+...
+AIGLX: Screen 0 is not DRI2 compatible
+AIGLX: reverting to software rendering
+```
+
+I tried with 'modeset' in cmdline too, no difference.
