@@ -1,15 +1,21 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "dipinhora" <dipinhora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: powerline-config tmux setup fails in 16.09 due to out-of-date powerline vs. new tmux
-Date: Tue, 11 Oct 2016 22:32:20 +0000
-Message-ID: <19466.c253066892@nixpkgs.nixlore.dev>
-In-Reply-To: <19466@nixpkgs.nixlore.dev>
-References: <19466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 2016-07-26 -> 0.5.1
+Date: Tue, 11 Oct 2016 22:39:53 +0000
+Message-ID: <19457.rc82904496@nixpkgs.nixlore.dev>
+In-Reply-To: <19457.rc82890461@nixpkgs.nixlore.dev>
+References: <19457@nixpkgs.nixlore.dev> <19457.rc82890461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19466#issuecomment-253066892
-X-GitHub-Login: therealpxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19457#discussion_r82904496
+X-GitHub-Login: dipinhora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The simple fix ([updating powerline](https://github.com/therealpxc/nixpkgs/commit/6f41624689c1511fe09884ce44a017a1e04593f4)) seems to work, but I haven't examined the fix to see if it causes other problems or misses some files in the new release or anything like that.
+> diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+> @@ -1,54 +1,85 @@
+> -{stdenv, glibc, fetchFromGitHub, llvm, makeWrapper, openssl, pcre2, coreutils }:
+> +{ stdenv, fetchFromGitHub, llvm, makeWrapper, pcre2, coreutils, which, libressl,
+> +  cc ? stdenv.cc, lto ? (if stdenv.isDarwin then false else true) }:
+
+Thanks. Fixed.
