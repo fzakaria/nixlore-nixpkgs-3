@@ -1,23 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: fix 'nproc not found' on darwin
-Date: Tue, 11 Oct 2016 15:12:55 +0000
-Message-ID: <19450.rc82815891@nixpkgs.nixlore.dev>
-In-Reply-To: <19450.rc82812127@nixpkgs.nixlore.dev>
-References: <19450@nixpkgs.nixlore.dev> <19450.rc82812127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gthumb: 3.4.3 -> 3.4.4
+Date: Tue, 11 Oct 2016 15:39:35 +0000
+Message-ID: <19454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19450#discussion_r82815891
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19454
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-> @@ -118,7 +118,7 @@ let
->          ] ++ optionals x11Support [ tcl tk xlibsWrapper libX11 ]
->      )
->      ++ optional zlibSupport zlib
-> -    ++ optional stdenv.isDarwin CF;
-> +    ++ optionals stdenv.isDarwin [ coreutils CF ];
+###### Motivation for this change
 
-I personally prefer to be as explicit as possible with `buildInputs` and `propagatedBuildInputs` in order to prevent situations like https://github.com/NixOS/nixpkgs/issues/12300 but its far from common practice in Nixpkgs.
+Minor version update.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19454
+base-commit: 67005e3c792556d48047dcf69970e76ac6b0eee9
