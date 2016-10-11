@@ -1,19 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dipinhora" <dipinhora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix device wait in containers
-Date: Tue, 11 Oct 2016 19:41:11 +0000
-Message-ID: <19128.c253022556@nixpkgs.nixlore.dev>
-In-Reply-To: <19128@nixpkgs.nixlore.dev>
-References: <19128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] packet-python: init at 1.31
+Date: Tue, 11 Oct 2016 19:57:51 +0000
+Message-ID: <19461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19128#issuecomment-253022556
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19461
+X-GitHub-Login: dipinhora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks evaluation of nixos tests; I verified by reverting the merge locally. Test case:
+###### Motivation for this change
 
-```
-$ nix-build nixos/release.nix -A tests.networking.scripted.sit.x86_64-linux --dry-run
-```
+Add python library for Packet.net api
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19461
+base-commit: 945da0166c5f0343c9c52c714c9fbcb8c631e41e
