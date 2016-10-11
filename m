@@ -1,20 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Upgrade default gcc to 6.x
-Date: Tue, 11 Oct 2016 15:57:51 +0000
-Message-ID: <19456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: 2.50.0 -> 2.50.1
+Date: Tue, 11 Oct 2016 16:00:58 +0000
+Message-ID: <19455.c252961866@nixpkgs.nixlore.dev>
+In-Reply-To: <19455@nixpkgs.nixlore.dev>
+References: <19455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19456
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19455#issuecomment-252961866
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Title says all. This will be nice to have for 17.03.
-
-We should set up a branch+jobset with gcc 6 to see how much breaks.
-
-http://hydra.nixos.org/jobset/nixos/gcc-6
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/19456
+This would trigger a mass rebuild, would it not?
