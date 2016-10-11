@@ -1,29 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: 11.2.202.635 -> 11.2.202.637 (security fix)
-Date: Tue, 11 Oct 2016 22:29:03 +0000
-Message-ID: <19451.c253066073@nixpkgs.nixlore.dev>
-In-Reply-To: <19451@nixpkgs.nixlore.dev>
-References: <19451@nixpkgs.nixlore.dev>
+Subject: Re: powerline-config tmux setup fails in 16.09 due to out-of-date powerline vs. new tmux
+Date: Tue, 11 Oct 2016 22:32:20 +0000
+Message-ID: <19466.c253066892@nixpkgs.nixlore.dev>
+In-Reply-To: <19466@nixpkgs.nixlore.dev>
+References: <19466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19451#issuecomment-253066073
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19466#issuecomment-253066892
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already done. 
-
-On October 12, 2016 1:28:15 AM GMT+03:00, "Jörg Thalheim" notifications@github.com wrote:
-
-> Does this need a backport?
-> 
-> ## 
-> 
-> You are receiving this because you modified the open/close state.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/19451#issuecomment-253065910
-
-## 
-
-Sent from my Android device with K-9 Mail. Please excuse my brevity.
+The simple fix ([updating powerline](https://github.com/therealpxc/nixpkgs/commit/6f41624689c1511fe09884ce44a017a1e04593f4)) seems to work, but I haven't examined the fix to see if it causes other problems or misses some files in the new release or anything like that.
