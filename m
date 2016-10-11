@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrade default gcc to 6.x
-Date: Tue, 11 Oct 2016 16:28:19 +0000
-Message-ID: <19456.c252969654@nixpkgs.nixlore.dev>
-In-Reply-To: <19456@nixpkgs.nixlore.dev>
-References: <19456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gthumb: 3.4.3 -> 3.4.4
+Date: Tue, 11 Oct 2016 16:49:12 +0000
+Message-ID: <19454.merged.1476204552@nixpkgs.nixlore.dev>
+In-Reply-To: <19454@nixpkgs.nixlore.dev>
+References: <19454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19456#issuecomment-252969654
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19454
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a separate issue really.
+Merged into master as 5f3ddfb0fe85b23c3ae72957617e101c64660919.
