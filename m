@@ -1,33 +1,36 @@
-From: "dipinhora" <dipinhora@users.noreply.github.com>
+From: "dipinhora" <dipin@sendence.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boto: 2.41.0 -> 2.42.0
-Date: Tue, 11 Oct 2016 18:37:11 +0000
-Message-ID: <19458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boto: 2.41.0 -> 2.42.0
+Date: Tue, 11 Oct 2016 18:37:12 +0000
+Message-ID: <19458.patch.7aac81d93aa0@nixpkgs.nixlore.dev>
+In-Reply-To: <19458@nixpkgs.nixlore.dev>
+References: <19458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19458/commits/7aac81d93aa0c733658f36252d6d173428d91653
 X-GitHub-Login: dipinhora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update boto to 2.42.0
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [x] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19458
-base-commit: 945da0166c5f0343c9c52c714c9fbcb8c631e41e
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 52531d62103a..5b55135add84 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2888,11 +2888,11 @@ in modules // {
+ 
+   boto = buildPythonPackage rec {
+     name = "boto-${version}";
+-    version = "2.41.0";
++    version = "2.42.0";
+ 
+     src = pkgs.fetchurl {
+       url = "https://github.com/boto/boto/archive/${version}.tar.gz";
+-      sha256 = "1n33bfbkpijyy6awjq7a8lrw4hw2lmwv5l7j0am6d34gpa8my75l";
++      sha256 = "04ywn8xszk57s87jnkv4j1hswc6ra7z811y9lawfvhvnfshrpx5d";
+     };
+ 
+     checkPhase = ''
