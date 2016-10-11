@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] timezone service: use /etc/zoneinfo instead of tzinfo directly
-Date: Tue, 11 Oct 2016 14:39:06 +0000
-Message-ID: <19449.merged.1476196746@nixpkgs.nixlore.dev>
-In-Reply-To: <19449@nixpkgs.nixlore.dev>
-References: <19449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ppx-variants-conv : add variantslib in propagatedBuildInputs
+Date: Tue, 11 Oct 2016 14:53:40 +0000
+Message-ID: <19446.merged.1476197620@nixpkgs.nixlore.dev>
+In-Reply-To: <19446@nixpkgs.nixlore.dev>
+References: <19446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19449
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19446
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de9c5f54084438bec93bb5d18a81f700cb938268.
+Merged into master as 048e8dbe8fe59a41479db2678e9767846a38a04e.
