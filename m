@@ -1,21 +1,19 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixpkgs-unstable has not updated in several days
-Date: Tue, 11 Oct 2016 19:31:48 +0000
-Message-ID: <19460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix device wait in containers
+Date: Tue, 11 Oct 2016 19:41:11 +0000
+Message-ID: <19128.c253022556@nixpkgs.nixlore.dev>
+In-Reply-To: <19128@nixpkgs.nixlore.dev>
+References: <19128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19460
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19128#issuecomment-253022556
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-### Steps to reproduce
-## Technical details
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-- Nix version: (run `nix-env --version`)
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+This breaks evaluation of nixos tests; I verified by reverting the merge locally. Test case:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/19460
+```
+$ nix-build nixos/release.nix -A tests.networking.scripted.sit.x86_64-linux --dry-run
+```
