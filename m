@@ -1,27 +1,23 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Bundler env bins
-Date: Tue, 11 Oct 2016 08:01:01 +0000
-Message-ID: <19180.rc82741111@nixpkgs.nixlore.dev>
-In-Reply-To: <19180.patch.1657d28895c4@nixpkgs.nixlore.dev>
-References: <19180@nixpkgs.nixlore.dev> <19180.patch.1657d28895c4@nixpkgs.nixlore.dev>
+Subject: GHCJS builds on NixOS-16.09 but is marked as broken
+Date: Tue, 11 Oct 2016 08:06:21 +0000
+Message-ID: <19443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19180#discussion_r82741111
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19443
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/hiera-eyaml/default.nix b/pkgs/tools/system/hiera-eyaml/default.nix
-> @@ -1,22 +1,9 @@
-> [...]
-> -
-> -  buildCommand = ''
-> -    mkdir -p $out/bin
-> -    ln -s ${env}/bin/eyaml $out/bin/eyaml
-> -  '';
-> +bundlerEnv {
-> +  inherit ruby;
-> +  pName = "hiera-eyaml";
+@peti I just installed GHCJS on a recent nixos-16.09 using `{ allowBroken = true; }` and it succeeds to build:
 
-Here also.
+```
+nix-build -A haskell.compiler.ghcjs                    
+/nix/store/kcwpwm0jl9sm33pvawp581a53s5lg8q4-ghcjs-0.2.0
+```
+
+So I think https://github.com/NixOS/nixpkgs/commit/8f07d4bd780a24dcf33be46d8cbfc6163fcdde0e can be reverted.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19443
