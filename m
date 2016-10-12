@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libXvMC: 1.0.9 -> 1.0.10 for CVE-2016-7953
-Date: Wed, 12 Oct 2016 20:45:15 +0000
-Message-ID: <19485.closed.1476305115@nixpkgs.nixlore.dev>
-In-Reply-To: <19485@nixpkgs.nixlore.dev>
-References: <19485@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 4
+Date: Wed, 12 Oct 2016 20:47:23 +0000
+Message-ID: <19481.c253334375@nixpkgs.nixlore.dev>
+In-Reply-To: <19481@nixpkgs.nixlore.dev>
+References: <19481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19481#issuecomment-253334375
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The X ones were fixed in f755299 (only in staging ATM).
