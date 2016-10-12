@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] A couple of vulkan utilities
-Date: Wed, 12 Oct 2016 12:20:18 +0000
-Message-ID: <14404.c253198138@nixpkgs.nixlore.dev>
-In-Reply-To: <14404@nixpkgs.nixlore.dev>
-References: <14404@nixpkgs.nixlore.dev>
+Subject: Re: The python version of docker-registry is deprecated
+Date: Wed, 12 Oct 2016 14:00:25 +0000
+Message-ID: <14129.closed.1476280825@nixpkgs.nixlore.dev>
+In-Reply-To: <14129@nixpkgs.nixlore.dev>
+References: <14129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14404#issuecomment-253198138
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14129
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've rebased on master.
+Closed.
