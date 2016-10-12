@@ -1,27 +1,18 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rambox, franz: make menu item
-Date: Wed, 12 Oct 2016 07:17:14 +0000
-Message-ID: <19447.rc82947942@nixpkgs.nixlore.dev>
-In-Reply-To: <19447.rc82947472@nixpkgs.nixlore.dev>
-References: <19447@nixpkgs.nixlore.dev> <19447.rc82947472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetch*: print a trace warning about md5 deprecation
+Date: Wed, 12 Oct 2016 07:25:46 +0000
+Message-ID: <19334.c253139024@nixpkgs.nixlore.dev>
+In-Reply-To: <19334@nixpkgs.nixlore.dev>
+References: <19334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19447#discussion_r82947942
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19334#issuecomment-253139024
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/rambox/default.nix b/pkgs/applications/networking/instant-messengers/rambox/default.nix
-> @@ -32,6 +48,9 @@ stdenv.mkDerivation rec {
->      mkdir -p $out/bin $out/share/rambox
->      cp -r * $out/share/rambox
->      ln -s $out/share/rambox/Rambox $out/bin
-> +
-> +    mkdir -p $out/share/applications
-> +    ln -s ${desktopItem}/share/applications/* $out/share/applications
+> @globin @7c6f434c nixpkgs is now blocked due to all md5 packages: http://hydra.nixos.org/build/41815250/nixlog/1/raw
 
-@Mic92 I was inspired by
-https://github.com/NixOS/nixpkgs/blob/354fd3728952c229fee4f2924737c601d7ab4725/pkgs/games/orthorobot/default.nix#L15
-https://github.com/NixOS/nixpkgs/blob/354fd3728952c229fee4f2924737c601d7ab4725/pkgs/games/orthorobot/default.nix#L52
-In this case path to icon in desktop file will be path to downloaded icon in nix store. Or this is not a good way to do things?
+Hydra blocks on warnings? That's news to me… Does it block on all 
+traces? I have just replaced `lib.warn` with `lib.info` to check.
