@@ -1,19 +1,33 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesos: 0.28.2 -> 1.0.1
-Date: Wed, 12 Oct 2016 08:48:26 +0000
-Message-ID: <19064.c253155405@nixpkgs.nixlore.dev>
-In-Reply-To: <19064@nixpkgs.nixlore.dev>
-References: <19064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdal: disable python support on darwin
+Date: Wed, 12 Oct 2016 08:49:19 +0000
+Message-ID: <19474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19064#issuecomment-253155405
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19474
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are a lot of things to do here.
-New mesos containerizer needs its own dependencies that I'm trying to track now.
-I've encountered problems with sandbox permissions when I set marathon user other than `root`.
-Mesos fetcher needs `gzip` in PATH to unpack `uris`.
-Furthermore, we should to rename `mesos-slave` service to `mesos-agent` to follow changes in 1.0.
+###### Motivation for this change
+
+Enabling python support on darwin results in a build failure.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19474
+base-commit: 2ca883338389b7ab995924a0cab0211993bdf1da
