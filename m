@@ -1,27 +1,22 @@
 From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fix Darwin stdenv to work on Sierra
-Date: Wed, 12 Oct 2016 18:11:57 +0000
-Message-ID: <19470.rc83065487@nixpkgs.nixlore.dev>
-In-Reply-To: <19470.rc83064883@nixpkgs.nixlore.dev>
-References: <19470@nixpkgs.nixlore.dev> <19470.rc83064883@nixpkgs.nixlore.dev>
+Date: Wed, 12 Oct 2016 18:12:16 +0000
+Message-ID: <19470.rc83065563@nixpkgs.nixlore.dev>
+In-Reply-To: <19470.rc83065137@nixpkgs.nixlore.dev>
+References: <19470@nixpkgs.nixlore.dev> <19470.rc83065137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19470#discussion_r83065487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19470#discussion_r83065563
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/3.7/llvm.nix b/pkgs/development/compilers/llvm/3.7/llvm.nix
-> @@ -35,6 +35,18 @@ in stdenv.mkDerivation rec {
-> [...]
-> +  # paths. This mostly exists because sandbox builds don't work very well on Darwin
-> +  # and sometimes you get weird behavior if CMake finds go in your system path.
-> +  # This would be far prettier if there were a CMake option to just disable bindings
-> +  # but from what I can tell, there isn't such a thing. The file in question only
-> +  # contains `if(WIN32)` conditions to check whether to disable bindings, so making
-> +  # those always succeed has the net effect of disabling all bindings.
-> +  prePatch = ''
-> +    substituteInPlace cmake/config-ix.cmake --replace "if(WIN32)" "if(1)"
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
+> @@ -56,9 +56,40 @@ appleDerivation rec {
+>      # The startup object files
+>      cp ${Csu}/lib/* $out/lib
+>  
+> -    # OMG impurity
 
-Yeah 😄
+It is, yeah.
