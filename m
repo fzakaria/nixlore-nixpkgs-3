@@ -1,15 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "goetzst" <goetzst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] youtube-dl: 2016.09.27 -> 2016.10.07
-Date: Wed, 12 Oct 2016 11:23:10 +0000
-Message-ID: <19476.c253187260@nixpkgs.nixlore.dev>
+Date: Wed, 12 Oct 2016 11:24:09 +0000
+Message-ID: <19476.c253187429@nixpkgs.nixlore.dev>
 In-Reply-To: <19476@nixpkgs.nixlore.dev>
 References: <19476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19476#issuecomment-253187260
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19476#issuecomment-253187429
+X-GitHub-Login: goetzst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-e.g. https://github.com/rg3/youtube-dl/issues/10900. `2016.10.07` was released 5 days ago and already there's a fix for broken downloads from Vimeo.
+not a problem. You can do that or create a pull requests if you think they are necessary I don't mind :D. I should probably get back to checking their issues more frequently too though.
