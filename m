@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taskserver : use pythonPackage.buildPythonPackage
-Date: Wed, 12 Oct 2016 16:10:26 +0000
-Message-ID: <19490.c253259620@nixpkgs.nixlore.dev>
-In-Reply-To: <19490@nixpkgs.nixlore.dev>
-References: <19490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix Darwin stdenv to work on Sierra
+Date: Wed, 12 Oct 2016 16:10:44 +0000
+Message-ID: <19470.c253259699@nixpkgs.nixlore.dev>
+In-Reply-To: <19470@nixpkgs.nixlore.dev>
+References: <19470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19490#issuecomment-253259620
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19470#issuecomment-253259699
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@regnat, thanks for your PR! By analyzing the history of the files in this pull request, we identified @aszlig, @matthiasbeyer and @dezgeg to be potential reviewers.
+Yes, a34ec1517fc76dca1d3aa1cd3f04a04ef4109753 built for me on El Cap.
