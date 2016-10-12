@@ -1,17 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dipinhora" <dipinhora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 4
-Date: Wed, 12 Oct 2016 13:51:33 +0000
-Message-ID: <19481.c253219103@nixpkgs.nixlore.dev>
-In-Reply-To: <19481@nixpkgs.nixlore.dev>
-References: <19481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix Darwin stdenv to work on Sierra
+Date: Wed, 12 Oct 2016 14:41:07 +0000
+Message-ID: <19470.c253232400@nixpkgs.nixlore.dev>
+In-Reply-To: <19470@nixpkgs.nixlore.dev>
+References: <19470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19481#issuecomment-253219103
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19470#issuecomment-253232400
+X-GitHub-Login: dipinhora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel I see, okay. Cool -- thank you!
-
-Should we also backport it anyway? It seems the problem could affect other software too.
+I had to remove some of the newly added symbols to get this to work on my OS X 10.10.5 machine. See diff at: https://gist.github.com/dipinhora/a9917d90c59e4475b52457ae0bebc24b
