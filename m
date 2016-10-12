@@ -1,17 +1,33 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simple-scan: 3.21 -> 3.22
-Date: Wed, 12 Oct 2016 13:27:40 +0000
-Message-ID: <19482.r3871965@nixpkgs.nixlore.dev>
-In-Reply-To: <19482@nixpkgs.nixlore.dev>
-References: <19482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mysqltuner: init at 1.6.18
+Date: Wed, 12 Oct 2016 13:28:22 +0000
+Message-ID: <19488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19482#pullrequestreview-3871965
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19488
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
+The script runs, but haven't actually used it (yet).
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19488
+base-commit: 80ca889586d705e20f319a736ff0cff13f7b6053
