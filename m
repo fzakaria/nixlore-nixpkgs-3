@@ -1,23 +1,19 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Python: use separate output for tkinter
-Date: Wed, 12 Oct 2016 12:44:17 +0000
-Message-ID: <19309.c253202931@nixpkgs.nixlore.dev>
-In-Reply-To: <19309@nixpkgs.nixlore.dev>
-References: <19309@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 4
+Date: Wed, 12 Oct 2016 12:52:58 +0000
+Message-ID: <19481.c253204845@nixpkgs.nixlore.dev>
+In-Reply-To: <19481@nixpkgs.nixlore.dev>
+References: <19481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19309#issuecomment-253202931
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19481#issuecomment-253204845
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh ah, not really sure there. My main issue is that many people probably don't know that tkinter is meant to be bundled with python, and my general approach when I find a failing dependency is to just look for it in pythonPackages. One possibility might be just to put this in pythonPackages:
+@ttuegel we need to patch kcoreaddons with https://quickgit.kde.org/?p=kcoreaddons.git&a=commitdiff&h=96e562d9138c100498da38e4c5b4091a226dde12&o=plain
 
-```
-{
-  tkinter = error "tkinter isn't quite like other python derivations, so you should refer to it by python.tkinter instead of pythonPackages.tkinter";
-}
-```
+see: https://www.kde.org/info/security/advisory-20161006-1.txt
 
-That said, it would be nicest if it could look and feel like a conventional derivation. Either way, you understand the trade-offs here a lot better than I do so I'll trust your judgment on this 😄
+I'm not sure how to apply this patch. Could you send in a PR?
