@@ -1,29 +1,17 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "alltom" <alltom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: julia-git miss libLLVM.so
-Date: Wed, 12 Oct 2016 07:44:44 +0000
-Message-ID: <19472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix Darwin stdenv to work on Sierra
+Date: Wed, 12 Oct 2016 08:13:17 +0000
+Message-ID: <19470.c253147904@nixpkgs.nixlore.dev>
+In-Reply-To: <19470@nixpkgs.nixlore.dev>
+References: <19470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19472
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19470#issuecomment-253147904
+X-GitHub-Login: alltom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+I would test this, but I'm having some trouble getting started. [The "Hacking" section of the manual](http://nixos.org/nix/manual/#chap-hacking) seems to require that you already have nix installed, and [the nixpkgs README](https://github.com/NixOS/nixpkgs) only mentions NixOS instructions. Is it possible to bootstrap on macOS?
 
-If I add to a nix-shell environment julia-git, I can enter the environment but julia does not work.
-### Steps to reproduce
-
-Use this [nix-shell](https://gist.github.com/nico202/4aff0037f63993f871caa59bedaafe0d).
-## Technical details
-
-```
-/nix/store/5izbllvwhvwawaqw23c82rbns5gd9fmg-julia-0.5.0-dev-2016-06-10/bin/julia: error while loading shared libraries: libLLVM-3.7.1.so: cannot open shared object file: No such file or directory
-```
-- System: 17.03pre92039.adfcc2d (Gorilla)
-- Nix version: nix-env (Nix) 1.11.4
-- Nixpkgs version: "17.03pre92039.adfcc2d"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/19472
+(I'd originally installed nix using [the `try-reflex` script in reflex-platform](https://github.com/reflex-frp/reflex-platform), which installs a binary distribution of nix, but I deleted that installation when all the binaries stopped working after the upgrade.)
