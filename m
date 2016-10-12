@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2016.09.27 -> 2016.10.07
-Date: Wed, 12 Oct 2016 09:43:15 +0000
-Message-ID: <19476.c253167487@nixpkgs.nixlore.dev>
-In-Reply-To: <19476@nixpkgs.nixlore.dev>
-References: <19476@nixpkgs.nixlore.dev>
+Subject: dockerTools.buildImage breaks with docker 1.12.1
+Date: Wed, 12 Oct 2016 09:48:20 +0000
+Message-ID: <19477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19476#issuecomment-253167487
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19477
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@asymmetric, thanks for your PR! By analyzing the history of the files in this pull request, we identified @goetzst, @Profpatsch and @peti to be potential reviewers.
+## Issue description
+
+I just updated my server to 16.09 which introduced docker 1.12.1 - the same dockerTools that worked fine before now fails with: 
+
+```
+ApplyLayer duplicates of file paths not supported stdout: {"layerSize":310}
+```
+### Steps to reproduce
+
+This is the hard part - my problem occurs in an internal project that I cannot share. I am merging several layers and this worked just fine before but now fails with the above error. 
+## Technical details
+- System: 16.09pre-git (Flounder)
+- Nix version: 1.11.4
+- Nixpkgs version: "15.09.505.7adab11"
+
+---
+
+\cc @lethalman can you have a look at this?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19477
