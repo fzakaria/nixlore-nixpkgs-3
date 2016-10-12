@@ -1,15 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "dipinhora" <dipinhora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix Darwin stdenv to work on Sierra
-Date: Wed, 12 Oct 2016 16:47:18 +0000
-Message-ID: <19470.c253269918@nixpkgs.nixlore.dev>
-In-Reply-To: <19470@nixpkgs.nixlore.dev>
-References: <19470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vagrant: add darwin support
+Date: Wed, 12 Oct 2016 17:02:08 +0000
+Message-ID: <19402.c253273980@nixpkgs.nixlore.dev>
+In-Reply-To: <19402@nixpkgs.nixlore.dev>
+References: <19402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19470#issuecomment-253269918
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19402#issuecomment-253273980
+X-GitHub-Login: dipinhora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also running a build on a 10.11.6 box of mine, but it'll be a few hours before I know whether guile worked on there. Thanks for trying this out!
+It worked for me on an OS X 10.10.5 machine. Not sure why I don't see the same error as @LnL7  but I built using the following command after cherry-picking the fix onto the current master: `NIX_PATH=nixpkgs=/Users/dipinhora/nixpkgs/ nix-shell --pure --keep-failed  -p vagrant`
+
+In case it helps, the output of `env VAGRANT_DEBUG_LAUNCHER=1 vagrant --help` can be found at: https://gist.github.com/dipinhora/4e898968b20e1155fcc78867131d68c1
