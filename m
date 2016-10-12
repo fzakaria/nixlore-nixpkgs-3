@@ -1,17 +1,44 @@
-From: "djvdorp" <djvdorp@users.noreply.github.com>
+From: "vklquevs" <vklquevs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Exec format error when trying to switch NixOS (16.09) architecture
-Date: Wed, 12 Oct 2016 19:53:42 +0000
-Message-ID: <19471.c253319811@nixpkgs.nixlore.dev>
-In-Reply-To: <19471@nixpkgs.nixlore.dev>
-References: <19471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] guile_ncurses: Fix failure to load module
+Date: Wed, 12 Oct 2016 19:54:35 +0000
+Message-ID: <19494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19471#issuecomment-253319811
-X-GitHub-Login: djvdorp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19494
+X-GitHub-Login: vklquevs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not getting further yet, but also mentioning @Fuuzetsu here since he seems to have [suggested this same approach in the past](https://botbot.me/freenode/nixos/msg/41063457/) to [another user with the same question](https://botbot.me/freenode/nixos/msg/41086952/) @magnetophon.
+###### Motivation for this change
 
-I think @svanderburg might also have an idea on the matter, since his blogposts on Nix(OS) seem to contain very deep knowledge on the subjects covered there that seem a bit related.
+The `guile_ncurses` package does not work, as it cannot find its own shared library. This patch updates every reference to the shared library name (`libguile-ncurses`) to use its absolute path.
+
+(RE #19493: the only other module with this problem is `guile-opengl`).
+
+Motivating example:
+
+```
+$ nix-shell -p guile -p guile_ncurses --run "guile -c '(use-modules (ncurses curses))'"
+[...]
+ERROR: In procedure load-extension:
+ERROR: In procedure dynamic-link: file: "libguile-ncurses", message: "file not found"
+```
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19494
+base-commit: 1371499530aa99f2568c4dd350eb815fa653501a
