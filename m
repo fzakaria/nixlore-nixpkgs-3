@@ -1,18 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetch*: print a trace warning about md5 deprecation
-Date: Wed, 12 Oct 2016 07:25:46 +0000
-Message-ID: <19334.c253139024@nixpkgs.nixlore.dev>
-In-Reply-To: <19334@nixpkgs.nixlore.dev>
-References: <19334@nixpkgs.nixlore.dev>
+Subject: julia-git miss libLLVM.so
+Date: Wed, 12 Oct 2016 07:44:44 +0000
+Message-ID: <19472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19334#issuecomment-253139024
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19472
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @globin @7c6f434c nixpkgs is now blocked due to all md5 packages: http://hydra.nixos.org/build/41815250/nixlog/1/raw
+## Issue description
 
-Hydra blocks on warnings? That's news to me… Does it block on all 
-traces? I have just replaced `lib.warn` with `lib.info` to check.
+If I add to a nix-shell environment julia-git, I can enter the environment but julia does not work.
+### Steps to reproduce
+
+Use this [nix-shell](https://gist.github.com/nico202/4aff0037f63993f871caa59bedaafe0d).
+## Technical details
+
+```
+/nix/store/5izbllvwhvwawaqw23c82rbns5gd9fmg-julia-0.5.0-dev-2016-06-10/bin/julia: error while loading shared libraries: libLLVM-3.7.1.so: cannot open shared object file: No such file or directory
+```
+- System: 17.03pre92039.adfcc2d (Gorilla)
+- Nix version: nix-env (Nix) 1.11.4
+- Nixpkgs version: "17.03pre92039.adfcc2d"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19472
