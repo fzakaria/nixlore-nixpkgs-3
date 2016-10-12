@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: v0.16 -> 0.17
-Date: Wed, 12 Oct 2016 11:22:00 +0000
-Message-ID: <19475.c253187043@nixpkgs.nixlore.dev>
-In-Reply-To: <19475@nixpkgs.nixlore.dev>
-References: <19475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: 2016.09.27 -> 2016.10.07
+Date: Wed, 12 Oct 2016 11:23:10 +0000
+Message-ID: <19476.c253187260@nixpkgs.nixlore.dev>
+In-Reply-To: <19476@nixpkgs.nixlore.dev>
+References: <19476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19475#issuecomment-253187043
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19476#issuecomment-253187260
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+e.g. https://github.com/rg3/youtube-dl/issues/10900. `2016.10.07` was released 5 days ago and already there's a fix for broken downloads from Vimeo.
