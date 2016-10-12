@@ -1,15 +1,15 @@
-From: "Myrl" <Myrl@users.noreply.github.com>
+From: "flosse" <flosse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Override options of modules (documentation wanted)
-Date: Tue, 11 Oct 2016 10:30:48 +0000
-Message-ID: <16884.c252873618@nixpkgs.nixlore.dev>
-In-Reply-To: <16884@nixpkgs.nixlore.dev>
-References: <16884@nixpkgs.nixlore.dev>
+Subject: Re: rustc/cargo outdated in nixos 16.03
+Date: Wed, 12 Oct 2016 11:10:20 +0000
+Message-ID: <16776.c253184928@nixpkgs.nixlore.dev>
+In-Reply-To: <16776@nixpkgs.nixlore.dev>
+References: <16776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16884#issuecomment-252873618
-X-GitHub-Login: Myrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16776#issuecomment-253184928
+X-GitHub-Login: flosse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp What does the trailing `config = {};` do?
+I think we'll have this issue in every stable nixos release because the release cycle of rust stable is smaller (6 weeks) than the nixos ones. So I'd expect that `1.11.0` will cause troubles within a few month :-\
