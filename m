@@ -1,47 +1,23 @@
-From: "runeksvendsen" <runeksvendsen@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: double-conversion: Fails to build on OSX
-Date: Wed, 12 Oct 2016 22:32:04 +0000
-Message-ID: <19497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: disable format hardening
+Date: Wed, 12 Oct 2016 22:36:23 +0000
+Message-ID: <19495.rc83113549@nixpkgs.nixlore.dev>
+In-Reply-To: <19495.patch.c5a772815266@nixpkgs.nixlore.dev>
+References: <19495@nixpkgs.nixlore.dev> <19495.patch.c5a772815266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19497
-X-GitHub-Login: runeksvendsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19495#discussion_r83113549
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+> @@ -43,6 +43,9 @@ stdenv.mkDerivation rec {
+>  
+>    enableParallelBuilding = true;
+>  
+> +  # darwin build fails with format hardening since v7.12
+> +  hardeningDisable = [ "format" ];
 
-I'm trying to build my server for the first time using nix and stack (using `stack --nix build`). But I get an error saying "Missing C library: stdc++" while building `double-conversion`. I can't find this library in nixpkgs, however, so that's why I'm asking here. Is it a bug in `double-conversion`, or am I doing something wrong?
-### Steps to reproduce
-
-```
-git clone https://github.com/runeksvendsen/restful-payment-channel-server.git
-cd restful-payment-channel-server/
-stack --nix build
-```
-## Technical details
-
-Terminal error log:
-
-```
---  While building package double-conversion-2.0.1.0 using:
-      /Users/rune/.stack/setup-exe-cache/x86_64-osx-nix/setup-Simple-Cabal-1.24.0.0-ghc-8.0.1 --builddir=.stack-work/dist/x86_64-osx-nix/Cabal-1.24.0.0 configure --with-ghc=/nix/store/7h5dcdfh1599ff9zmnqxq253x2q56za0-ghc-8.0.1/bin/ghc --with-ghc-pkg=/nix/store/7h5dcdfh1599ff9zmnqxq253x2q56za0-ghc-8.0.1/bin/ghc-pkg --user --package-db=clear --package-db=global --package-db=/Users/rune/.stack/snapshots/x86_64-osx-nix/lts-7.1/8.0.1/pkgdb --libdir=/Users/rune/.stack/snapshots/x86_64-osx-nix/lts-7.1/8.0.1/lib --bindir=/Users/rune/.stack/snapshots/x86_64-osx-nix/lts-7.1/8.0.1/bin --datadir=/Users/rune/.stack/snapshots/x86_64-osx-nix/lts-7.1/8.0.1/share --libexecdir=/Users/rune/.stack/snapshots/x86_64-osx-nix/lts-7.1/8.0.1/libexec --sysconfdir=/Users/rune/.stack/snapshots/x86_64-osx-nix/lts-7.1/8.0.1/etc --docdir=/Users/rune/.stack/snapshots/x86_64-osx-nix/lts-7.1/8.0.1/doc/double-conversion-2.0.1.0 --htmldir=/Users/rune/.stack/snapshots/x86_64-osx-nix/lts-7.1/8.0.1/doc/double-conversion-2.0.1.0 --haddockdir=/Users/rune/.stack/snapshots/x86_64-osx-nix/lts-7.1/8.0.1/doc/double-conversion-2.0.1.0 --dependency=base=base-4.9.0.0 --dependency=bytestring=bytestring-0.10.8.1 --dependency=ghc-prim=ghc-prim-0.5.0.0 --dependency=integer-gmp=integer-gmp-1.0.0.1 --dependency=text=text-1.2.2.1-5QpmrLQApEZ4Ly9nMHWY0s --extra-include-dirs=/nix/store/7h5dcdfh1599ff9zmnqxq253x2q56za0-ghc-8.0.1/include --extra-include-dirs=/usr/local/include --extra-lib-dirs=/nix/store/7h5dcdfh1599ff9zmnqxq253x2q56za0-ghc-8.0.1/lib --extra-lib-dirs=/usr/local/lib
-    Process exited with code: ExitFailure 1
-    Logs have been written to: /Users/rune/IdeaProjects/restful-payment-channel-server/.stack-work/logs/double-conversion-2.0.1.0.log
-
-    Configuring double-conversion-2.0.1.0...
-    setup-Simple-Cabal-1.24.0.0-ghc-8.0.1: Missing dependency on a foreign
-    library:
-    * Missing C library: stdc++
-    This problem can usually be solved by installing the system package that
-    provides this library (you may need the "-dev" version). If the library is
-    already installed but in a non-standard location then you can use the flags
-    --extra-include-dirs= and --extra-lib-dirs= to specify where it is.
-```
-- System: OSX 10.11.6
-- Nix version: nix-env (Nix) 1.11.4
-- Nixpkgs version: 17.03pre93141.e3deccc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/19497
+Perhaps make that conditional on `isDarwin`? Might as well use the hardening where we can.
