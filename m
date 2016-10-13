@@ -1,22 +1,15 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Avahi-daemon is stopped after suspend/resume cycle
-Date: Thu, 13 Oct 2016 21:49:21 +0000
-Message-ID: <19525.c253649017@nixpkgs.nixlore.dev>
-In-Reply-To: <19525@nixpkgs.nixlore.dev>
-References: <19525@nixpkgs.nixlore.dev>
+Subject: Re: rPackages.car is broken due to missing dependency
+Date: Thu, 13 Oct 2016 21:57:56 +0000
+Message-ID: <19527.c253650946@nixpkgs.nixlore.dev>
+In-Reply-To: <19527@nixpkgs.nixlore.dev>
+References: <19527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19525#issuecomment-253649017
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19527#issuecomment-253650946
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The comment one line above:
-
-```
-        # Receive restart event after resume
-        partOf = [ "post-resume.target" ];
-```
-
-suggests that this should cause avahi to be started after resume.
+Turns out, we're going to have to fix `nlopt`. They've fixed it in the master branch, but have yet to release a new version: https://github.com/stevengj/nlopt/issues/87. If it doesn't get done soon, we should consider supporting Octave 3.x in order to un-break dozens of R packages.
