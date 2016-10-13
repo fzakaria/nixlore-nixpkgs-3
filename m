@@ -1,89 +1,27 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rancher-compose: init at 0.10.0
-Date: Thu, 13 Oct 2016 07:36:36 +0000
-Message-ID: <19506.patch.d60b74e7db54@nixpkgs.nixlore.dev>
-In-Reply-To: <19506@nixpkgs.nixlore.dev>
-References: <19506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-x11: 367.35 -> 367.57
+Date: Thu, 13 Oct 2016 07:38:13 +0000
+Message-ID: <19467.rc83158250@nixpkgs.nixlore.dev>
+In-Reply-To: <19467.patch.b98c0a668e72@nixpkgs.nixlore.dev>
+References: <19467@nixpkgs.nixlore.dev> <19467.patch.b98c0a668e72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19506/commits/d60b74e7db545a2d64ed255c4a0093843b8653e9
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19467#discussion_r83158250
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../rancher-compose/default.nix               | 39 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  6 ++-
- 2 files changed, 44 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/virtualization/rancher-compose/default.nix
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+> @@ -12,28 +12,30 @@ assert (!libsOnly) -> kernel != null;
+> [...]
+> +        sha256 = "1fw87nvbf8dmy7clwmm7jwp842c78mkz9bcb060wbihsywkfkm23";
+>        }
+>      else if stdenv.system == "x86_64-linux" then
+>        fetchurl {
+> -        url = "http://download.nvidia.com/XFree86/Linux-x86_64/${versionNumber}/NVIDIA-Linux-x86_64-${versionNumber}-no-compat32.run";
+> -        sha256 = "0m4k8f0212l63h22wk6hgi8fbfsgxqih5mizsw4ixqqmjd75av4a";
+> +        url = "http://us.download.nvidia.com/XFree86/Linux-x86_64/${versionNumber}/NVIDIA-Linux-x86_64-${versionNumber}.run";
+> +        sha256 = "0lc87bgr29l9idhy2a4bsplkwx9r0dz9kjhcc5xq2xqkkyr5sqd1";
 
-diff --git a/pkgs/applications/virtualization/rancher-compose/default.nix b/pkgs/applications/virtualization/rancher-compose/default.nix
-new file mode 100644
-index 000000000000..5e2b1cef5d89
---- /dev/null
-+++ b/pkgs/applications/virtualization/rancher-compose/default.nix
-@@ -0,0 +1,39 @@
-+{ lib, buildGoPackage, fetchFromGitHub }:
-+
-+let
-+  generic = { version, sha256 }: buildGoPackage rec {
-+    name = "rancher-compose-${version}";
-+
-+    goPackagePath = "github.com/rancher/rancher-compose";
-+
-+    src = fetchFromGitHub {
-+      owner = "rancher";
-+      repo = "rancher-compose";
-+      rev = "v${version}";
-+      inherit sha256;
-+    };
-+
-+    excludedPackages = "scripts";
-+
-+    meta = with lib; {
-+      description = "Docker compose compatible client to deploy to Rancher";
-+      homepage = "https://docs.rancher.com/rancher/rancher-compose/";
-+      license = licenses.asl20;
-+      platforms = platforms.unix;
-+      maintainers = [maintainers.mic92];
-+    };
-+  };
-+in {
-+  # should point to a version compatible
-+  # with the latest stable release of rancher
-+  rancher-compose = generic {
-+    version = "0.9.2";
-+    sha256 = "1wlsdjaa4j2b3c034hb6zci5h900b1msimmshz5h4g5hiaqb3khq";
-+  };
-+
-+  # for rancher v1.2.0-pre3+
-+  rancher-compose_0_10 = generic {
-+    version = "0.10.0";
-+    sha256 = "17f3ya4qq0dzk4wvhgxp0lh9p8c87kpq7hmh3g21ashzqwmcflxl";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 35307c947f09..4db812b53c0c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2305,7 +2305,7 @@ in
-   less = callPackage ../tools/misc/less { };
- 
-   lf = callPackage ../tools/misc/lf {};
--  
-+
-   lhasa = callPackage ../tools/compression/lhasa {};
- 
-   libcpuid = callPackage ../tools/misc/libcpuid { };
-@@ -14174,6 +14174,10 @@ in
-     fltk = fltk13;
-   };
- 
-+  inherit (callPackage ../applications/virtualization/rancher-compose {})
-+    rancher-compose
-+    rancher-compose_0_10;
-+
-   renoise = callPackage ../applications/audio/renoise {
-     demo = false;
-   };
+Please, use the generic `http://download.nvidia.com`. From experience, the `us.` URLs make _everyone_ download from the US which isn't good.
