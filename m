@@ -1,38 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixy" <nixy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS Firewall should automatically allow ports for enabled services.
-Date: Thu, 13 Oct 2016 05:46:23 +0000
-Message-ID: <19504.c253419955@nixpkgs.nixlore.dev>
+Date: Thu, 13 Oct 2016 05:52:10 +0000
+Message-ID: <19504.c253420636@nixpkgs.nixlore.dev>
 In-Reply-To: <19504@nixpkgs.nixlore.dev>
 References: <19504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19504#issuecomment-253419955
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19504#issuecomment-253420636
+X-GitHub-Login: nixy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Currently the NixOS firewall will block all ports by default,
+While it is true that services can be configured to enable their ports, as @tohl mentions not all users want this.
 
-That is the behaviour I expect.
+Adding an option to the NixOS firewall that would say "Yes I want services to enable their ports" would allow services to conveniently enable their ports, while giving users the freedom to disable that option and manage all their ports manually.
 
-> except for port 22 if openssh is enabled.
+Right now there are no options specifying whether services should be allowed to configure the firewall. This means that if they are doing it, like openssh, they aren't giving users the flexibility of choice. It also means that most services won't be written to enable their ports as the only way to do so is without the users explicit consent.
 
-I put port 22 explicitly into my firewall config.  IMHO no service
-should enable this itself so I don't really like this.
-
-> Why does this special behavior apply only to ssh? It would be very
-> nice if we could create an option for the firewall that would allow
-> services to automatically allow traffic to their specified ports.
-> 
-> This will smooth out a pretty big pain point, because while blocking all traffic
-> by default is good security practice it can be really disorienting for users.
-> NixOS declarative nature means we know which services are enabled and on which
-> ports they should be listening. This means the firewall can automatically listen
-> only on ports with configured services.
-> 
-> This would require all services that listen on ports to support this, but I think
-> it would be a phenomenal idea that would make it way easier for people to get
-> started with NixOS.
-
-You could as well get the same effect by turning the firewall off.
+I believe adding an option to the firewall module that services could then respect would be an ideal solution as it would allow more flexibility then we currently have.
