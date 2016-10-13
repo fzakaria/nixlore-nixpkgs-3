@@ -1,32 +1,23 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: networking.interfaces.<name?>.ip4 address lost after suspend
-Date: Thu, 13 Oct 2016 18:03:49 +0000
-Message-ID: <19521@nixpkgs.nixlore.dev>
+Subject: rootfs tarball
+Date: Thu, 13 Oct 2016 18:05:35 +0000
+Message-ID: <19522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19521
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19522
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+I would like to build a NixOS `Dockerfile` from scratch.
+For this, it is easiest to have a `rootfs.tar.xz`.
+Running something like `NIXOS_CONFIG=/home/nequi/dev/DevSetup/docker/configuration.nix nix-build -A config.system.build.tarball --argstr system x86_64-linux` will give me a tarball, which I assume to be the rootfs under a different name.
 
-A static IPv4 address set with the `networking.interfaces.<name?>.ip4` interface is lost after the manchine has been suspended. When the machine wakes up again, the interface has no address.
-### Steps to reproduce
-``` nix
-  networking.interfaces.enp2s0 = {
-    ip4 = [ { address = "192.168.9.1"; prefixLength = 24; } ];
-  };
-```
-```
-$ nixos-rebuild test
-(see that interface has IPv4 address
-(enter suspended mode + wake up)
-(see that interface has no address)
-```
-## Technical details
-- System: NixOS 16.09
+This tarball does not quite work for me but that is not what this is about.
+
+Is there a place on Hydra that keeps the tarballs used to create the ISOs for official releases?
+I tried looking through some evaluations but could not find anything.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/19521
+GitHub: https://github.com/NixOS/nixpkgs/issues/19522
