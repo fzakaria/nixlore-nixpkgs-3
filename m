@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nhooyr" <nhooyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homeassistant: [WIP] init at 0.30.2
-Date: Thu, 13 Oct 2016 15:58:58 +0000
-Message-ID: <19508.c253557234@nixpkgs.nixlore.dev>
-In-Reply-To: <19508@nixpkgs.nixlore.dev>
-References: <19508@nixpkgs.nixlore.dev>
+Subject: Re: silver-searcher does not build on macOS Sierra
+Date: Thu, 13 Oct 2016 16:01:39 +0000
+Message-ID: <19503.c253558014@nixpkgs.nixlore.dev>
+In-Reply-To: <19503@nixpkgs.nixlore.dev>
+References: <19503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19508#issuecomment-253557234
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19503#issuecomment-253558014
+X-GitHub-Login: nhooyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(hmm, but that should actually work now since https://github.com/NixOS/nix/commit/06bbfb6004942bfcddd930e746ee7a2bfe5c3872)
+Seems to work now thanks!
