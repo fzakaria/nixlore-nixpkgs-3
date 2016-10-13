@@ -1,32 +1,35 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make `overridePackages` extend rather than replace existing overrides
-Date: Thu, 13 Oct 2016 17:58:52 +0000
-Message-ID: <19496.c253589559@nixpkgs.nixlore.dev>
-In-Reply-To: <19496@nixpkgs.nixlore.dev>
-References: <19496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml-react: fix hash
+Date: Thu, 13 Oct 2016 17:59:31 +0000
+Message-ID: <19520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19496#issuecomment-253589559
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19520
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've wanted this ever since I discovered @roconnor's dynamic-binding/object system[1][2], as seen in the wonderful `haskellPackages` infrastructure (from which I extracted the `makeExtensible` function).
+###### Motivation for this change
 
-The current solution isn't ideal, and the behavior clearly isn't what we'd like (as is evident in https://github.com/NixOS/nixpkgs/pull/18483).
+Wrong hash - the package had been updated but the hash hadn't.
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-# The way we currently override packages:
-nixpkgs.config.packageOverrides = super: let self = super.pkgs; in
- rec {
-   # ... overrides ...
- };
-```
+---
 
-I believe this approach would be an improvement from both a UI and semantic point of view.
+The package had been updated from 1.1.0 -> 1.2.0 but the hash hadn't.
 
-:+1: 
-
-[1] http://r6.ca/blog/20140422T142911Z.html
-[2] http://lists.science.uu.nl/pipermail/nix-dev/2014-May/013272.html
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19520
+base-commit: 6d9fe5dc8ae1d4114d2047eb9d0eb16696714dc5
