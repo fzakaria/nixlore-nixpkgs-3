@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pakcs: fixed for darwin
-Date: Thu, 13 Oct 2016 16:29:20 +0000
-Message-ID: <19437.rc83257083@nixpkgs.nixlore.dev>
-In-Reply-To: <19437.rc82686833@nixpkgs.nixlore.dev>
-References: <19437@nixpkgs.nixlore.dev> <19437.rc82686833@nixpkgs.nixlore.dev>
+Subject: Re: Steam: determine whether libGL.so.1 is present
+Date: Thu, 13 Oct 2016 16:31:21 +0000
+Message-ID: <19518.c253566064@nixpkgs.nixlore.dev>
+In-Reply-To: <19518@nixpkgs.nixlore.dev>
+References: <19518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19437#discussion_r83257083
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19518#issuecomment-253566064
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swi-prolog/default.nix b/pkgs/development/compilers/swi-prolog/default.nix
-> @@ -15,20 +15,30 @@ stdenv.mkDerivation {
-> [...]
->    buildFlags = "world";
->  
-> +  # still not fixed in upstream: abort trap 6 when called through
-> +  # symlink on macos, so wrap binary
-> +  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
-> +    local prog="$out/bin/swipl"
-> +    local hidden="$(dirname "$prog")/.$(basename "$prog")"-wrapped
-> +    mv $prog $hidden
-
-@copumpkin Thank you!
+current device has a bumblbeee on a lenovo W541
