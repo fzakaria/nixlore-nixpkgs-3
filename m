@@ -1,15 +1,22 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pakcs: fixed for darwin
-Date: Thu, 13 Oct 2016 12:08:06 +0000
-Message-ID: <19437.merged.1476360486@nixpkgs.nixlore.dev>
-In-Reply-To: <19437@nixpkgs.nixlore.dev>
-References: <19437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: enable credential-osxkeychain for darwin
+Date: Thu, 13 Oct 2016 12:29:31 +0000
+Message-ID: <19459.rc83204047@nixpkgs.nixlore.dev>
+In-Reply-To: <19459.patch.641a1e433a20@nixpkgs.nixlore.dev>
+References: <19459@nixpkgs.nixlore.dev> <19459.patch.641a1e433a20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19437
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19459#discussion_r83204047
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e2fe0127b824b103f2edfa0675c27b37ef8ef95.
+> diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+> @@ -7,6 +7,7 @@
+>  , withManual ? true
+>  , pythonSupport ? true
+>  , sendEmailSupport
+> +, darwin
+
+Maybe this should be a flag instead, like "osxkeychainSupport"?
