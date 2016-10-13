@@ -1,15 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs-unstable has not updated in several days
-Date: Thu, 13 Oct 2016 16:25:42 +0000
-Message-ID: <19460.c253564613@nixpkgs.nixlore.dev>
-In-Reply-To: <19460@nixpkgs.nixlore.dev>
-References: <19460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pakcs: fixed for darwin
+Date: Thu, 13 Oct 2016 16:29:20 +0000
+Message-ID: <19437.rc83257083@nixpkgs.nixlore.dev>
+In-Reply-To: <19437.rc82686833@nixpkgs.nixlore.dev>
+References: <19437@nixpkgs.nixlore.dev> <19437.rc82686833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19460#issuecomment-253564613
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19437#discussion_r83257083
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @copumpkin
+> diff --git a/pkgs/development/compilers/swi-prolog/default.nix b/pkgs/development/compilers/swi-prolog/default.nix
+> @@ -15,20 +15,30 @@ stdenv.mkDerivation {
+> [...]
+>    buildFlags = "world";
+>  
+> +  # still not fixed in upstream: abort trap 6 when called through
+> +  # symlink on macos, so wrap binary
+> +  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
+> +    local prog="$out/bin/swipl"
+> +    local hidden="$(dirname "$prog")/.$(basename "$prog")"-wrapped
+> +    mv $prog $hidden
+
+@copumpkin Thank you!
