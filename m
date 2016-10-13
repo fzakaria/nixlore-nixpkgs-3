@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] gnome3_22: call for testing
-Date: Thu, 13 Oct 2016 17:54:11 +0000
-Message-ID: <19081.c253588160@nixpkgs.nixlore.dev>
-In-Reply-To: <19081@nixpkgs.nixlore.dev>
-References: <19081@nixpkgs.nixlore.dev>
+Subject: Re: slic3r gui fails
+Date: Thu, 13 Oct 2016 17:56:30 +0000
+Message-ID: <19271.c253588851@nixpkgs.nixlore.dev>
+In-Reply-To: <19271@nixpkgs.nixlore.dev>
+References: <19271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19081#issuecomment-253588160
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19271#issuecomment-253588851
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gtkmm2 had an interaction with a commit that's most likely not reachable from your PR.
+Hm, I get segfault (after upgrading OpenGL to 0.70):
+
+```
+$ ./result/bin/slic3r --gui
+Segmentation fault
+```
