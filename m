@@ -1,38 +1,32 @@
 From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/26] nova: temporary run it as root to handle iptables
-Date: Thu, 13 Oct 2016 20:29:42 +0000
-Message-ID: <19529.patch.744f33736531@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/26] neutron: Fix a conflict on /etc/ethertype file between iptables and ebtables
+Date: Thu, 13 Oct 2016 20:29:43 +0000
+Message-ID: <19529.patch.111855e5e519@nixpkgs.nixlore.dev>
 In-Reply-To: <19529@nixpkgs.nixlore.dev>
 References: <19529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19529/commits/744f3373653129f5d821c145533eab8b6b668c29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19529/commits/111855e5e5198a9d51282d44925484e6d0c4cfad
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/nova.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/virtualisation/neutron.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/virtualisation/nova.nix b/nixos/modules/virtualisation/nova.nix
-index f04ce29ccec2..b8634a0667c9 100644
---- a/nixos/modules/virtualisation/nova.nix
-+++ b/nixos/modules/virtualisation/nova.nix
-@@ -257,12 +257,12 @@ in {
- 	    keystone --os-auth-url http://localhost:5000/v2.0 --os-username ${cfg.keystoneAdminUsername} --os-password ${cfg.keystoneAdminPassword} --os-tenant-name ${cfg.keystoneAdminTenant} user-role-add --tenant service --user nova --role admin
-         fi
-         '';
--      path = with pkgs; [ cfg.package mysql openssl config.programs.ssh.package "/var/setuid-wrappers/" pkgs.curl pkgs.pythonPackages.keystoneclient pkgs.gawk ];
-+      path = with pkgs; [ cfg.package mysql openssl config.programs.ssh.package "/var/setuid-wrappers/" pkgs.curl pkgs.pythonPackages.keystoneclient pkgs.gawk pkgs.iptables ];
-       serviceConfig = {
-         PermissionsStartOnly = true; # preStart must be run as root
-         TimeoutStartSec = "900"; # 15min for initial db migrations
--        User = "nova";
--        Group = "nova";
-+        # User = "nova";
-+        # Group = "nova";
-         ExecStart = "${cfg.package}/bin/nova-api --config-file=${novaConf}";
-       };
-     };
+diff --git a/nixos/modules/virtualisation/neutron.nix b/nixos/modules/virtualisation/neutron.nix
+index 9f5c5b8799dc..55a98e21dc2f 100644
+--- a/nixos/modules/virtualisation/neutron.nix
++++ b/nixos/modules/virtualisation/neutron.nix
+@@ -118,7 +118,8 @@ let
+   '';
+   utils_env = pkgs.buildEnv {
+     name = "utils";
+-    paths = with pkgs; [package_set ebtables bridge-utils iproute procps conntrack_tools iputils dnsmasq coreutils iptables ipset ];
++    paths = with pkgs; [package_set ebtables bridge-utils iproute procps conntrack_tools iputils dnsmasq coreutils  ipset
++      (lib.overrideDerivation iptables (attrs: { configureFlags = iptables.configureFlags + '' --disable-nftables''; })) ];
+   };
+   package_set = pkgs.python.buildEnv.override {
+     extraLibs = [ cfg.package ] ++ cfg.extraPackages;
