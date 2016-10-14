@@ -1,21 +1,19 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thunderbird doesn't start with grsecurity enabled
-Date: Fri, 14 Oct 2016 12:03:17 +0000
-Message-ID: <19403.c253781676@nixpkgs.nixlore.dev>
-In-Reply-To: <19403@nixpkgs.nixlore.dev>
-References: <19403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fetchdata and fetchmulti
+Date: Fri, 14 Oct 2016 12:04:58 +0000
+Message-ID: <19540.c253781924@nixpkgs.nixlore.dev>
+In-Reply-To: <19540@nixpkgs.nixlore.dev>
+References: <19540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19403#issuecomment-253781676
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19540#issuecomment-253781924
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay. Thank you for testing.
+:+1:
 
-Whether hardening is enabled during the build shouldn't matter here.
+i imagine there are many other situations where `fetchmulti` could be used. is there a way to grep for those cases?
 
-The `paxctl` output you showed suggests the marking didn't "take" for some reason, how vexing ... Forcibly setting `m` on the thunderbird binary does work (this is how I tested it, building thunderbird is infeasible for me). 
-
-All I can think of right now is that `paxctl` and `patchelf` may be interacting badly, so `paxctl` might need to run after the fixup phase.
+also do we need to document this? are other fetch\* functions documented?
