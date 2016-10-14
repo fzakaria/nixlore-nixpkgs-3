@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mypy-lang: 0.4.3 -> 0.4.5
-Date: Fri, 14 Oct 2016 18:52:12 +0000
-Message-ID: <19557.c253889608@nixpkgs.nixlore.dev>
-In-Reply-To: <19557@nixpkgs.nixlore.dev>
-References: <19557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gthumb: hicolor_icon_theme dependency
+Date: Fri, 14 Oct 2016 19:07:19 +0000
+Message-ID: <19556.c253893864@nixpkgs.nixlore.dev>
+In-Reply-To: <19556@nixpkgs.nixlore.dev>
+References: <19556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19557#issuecomment-253889608
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19556#issuecomment-253893864
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wizeman, thanks for your PR! By analyzing the history of the files in this pull request, we identified @martingms to be a potential reviewer.
+Sorry for the noise, I was working with the repo outdated and I didn't realize that already the version is updated.
