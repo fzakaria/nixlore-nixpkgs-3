@@ -1,27 +1,35 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "djvdorp" <djvdorp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vertex-theme: 20160329 -> 20161009
-Date: Fri, 14 Oct 2016 16:46:30 +0000
-Message-ID: <19541.rc83459166@nixpkgs.nixlore.dev>
-In-Reply-To: <19541.patch.6ed72b2c1ac8@nixpkgs.nixlore.dev>
-References: <19541@nixpkgs.nixlore.dev> <19541.patch.6ed72b2c1ac8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sakura: 3.2.0 -> 3.3.4
+Date: Fri, 14 Oct 2016 16:55:53 +0000
+Message-ID: <19550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19541#discussion_r83459166
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19550
+X-GitHub-Login: djvdorp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/themes/vertex/default.nix b/pkgs/misc/themes/vertex/default.nix
-> @@ -1,33 +1,38 @@
-> -{ stdenv, fetchFromGitHub, autoreconfHook, gtk3, pkgconfig }:
-> +{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, gnome3, gtk-engine-murrine }:
->  
->  stdenv.mkDerivation rec {
-> -  name = "theme-vertex-${version}";
-> -  version = "20160329";
-> +  name = "${pname}-${version}";
+###### Motivation for this change
 
-I would prefer to keep the `theme-vertex` name, mainly because changing it would break my NixOS installation. If changing the name is important then an alias should be set up for the old name.
+The current package in stable (16.09) is broken, the one in unstable (master) works.
+See related issue: https://github.com/NixOS/nixpkgs/issues/16584
+I think in this case it might be good to fix stable (16.09) fast so others don't have the same inconvenience, but please let me know if this is not the correct way to approach or solve this, this is my first contribution here.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Note, the theme installed by this package are called Vertex, Vertex-Dark, and Vertex-Light. When creating the package I initially used `vertex` as name, later I decided to add `theme-` in the beginning to highlight that this package installs a theme. I put `theme-` in the beginning to make alphanumeric sorting of package names put various themes close together. At the time I was planning on packaging a number of themes but ended up only packaging Vertex :-)
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19550
+base-commit: 53612bb0f5511d1c1c4b27bcffc2484ea7c44b89
