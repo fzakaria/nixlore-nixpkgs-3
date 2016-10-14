@@ -1,31 +1,28 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homeassistant: [WIP] init at 0.30.2
-Date: Fri, 14 Oct 2016 10:23:31 +0000
-Message-ID: <19508.c253763808@nixpkgs.nixlore.dev>
-In-Reply-To: <19508@nixpkgs.nixlore.dev>
-References: <19508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] moka-icon-theme: 2016-06-07 -> 2016-10-06
+Date: Fri, 14 Oct 2016 10:34:28 +0000
+Message-ID: <19547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19508#issuecomment-253763808
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19547
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So for the time being, what would you recommend for packaging home assistant?
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The way I see it, we can do one of the following:
-
-1) Package the bare minimum (ie the server without any modules and its requirements). Then let it download via PIP as it launches.
-
-2) Item 1 + how ever many additional modules I can be bothered to manually write expressions for.
-
-3) Use pypi2nix on the `requirements_all.txt` file and use it as an external source.
-
-4) Wait for a more elegant solution.
-
-2 seems a bit pointless as there will be modules that require PIP anyway and there is not much difference between having 70% and 97% of the packages dynamically installed.
-
-3 requires additional work on the part of the person using home assistant which doesn't seem like a nice solution.
-
-That really only leaves us with option 1.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19547
+base-commit: 942dbf89c6120cb5b52fb2ab456855d1fbf2994e
