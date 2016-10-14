@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "2chilled" <2chilled@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man-db: wrap groff instead of compiling in
-Date: Fri, 14 Oct 2016 07:26:06 +0000
-Message-ID: <19323.closed.1476429966@nixpkgs.nixlore.dev>
-In-Reply-To: <19323@nixpkgs.nixlore.dev>
-References: <19323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zk-shell:: init at 1.0.0
+Date: Fri, 14 Oct 2016 07:27:44 +0000
+Message-ID: <19538.rc83369899@nixpkgs.nixlore.dev>
+In-Reply-To: <19538.rc83368548@nixpkgs.nixlore.dev>
+References: <19538@nixpkgs.nixlore.dev> <19538.rc83368548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19323
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19538#discussion_r83369899
+X-GitHub-Login: 2chilled
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/misc/zk-shell/default.nix b/pkgs/applications/misc/zk-shell/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +buildPythonApplication rec {
+> +  version = "1.0.0";
+> +  name = "zk-shell-" + version;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "rgs1";
+> +    repo = "zk_shell";
+> +    rev = "a59979de4e0c3747378a88e93e79a76ba34d2458";
+
+fixed
