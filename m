@@ -1,17 +1,34 @@
-From: "ryanartecona" <ryanartecona@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: add darwin support
-Date: Thu, 13 Oct 2016 23:10:19 +0000
-Message-ID: <19402.c253664979@nixpkgs.nixlore.dev>
-In-Reply-To: <19402@nixpkgs.nixlore.dev>
-References: <19402@nixpkgs.nixlore.dev>
+Subject: light-locker is broken
+Date: Fri, 14 Oct 2016 00:15:02 +0000
+Message-ID: <19535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19402#issuecomment-253664979
-X-GitHub-Login: ryanartecona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19535
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 Ok. Still, weird.
+## Issue description
 
-Definitely not certain I'm doing this right, but my attempt at dtrussing the thing failed. If I `sudo dtruss result/bin/vagrant`, it only tells me what the launcher is doing, even if I pass `-f` to follow children. If I instead `sudo dtruss -f -t open  result/embedded/bin/ruby result/embedded/gems/gems/vagrant-1.8.6/lib/vagrant/pre-rubygems.rb --help`, I get some stuff that looks relevant, but nothing about bundler loading, except for an error that gets printed before any of the dtruss output starts. [gist here](https://gist.github.com/ryanartecona/3830e20a289e2d07d8525b9e9e174fbe).
+```
+pkgs/development > light-locker
+
+** (process:25121): WARNING **: Schema "apps.light-locker" not found. Not storing runtime settings.
+
+** (light-locker:25121): WARNING **: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+process 25121: arguments to dbus_message_new_method_call() were incorrect, assertion "path != NULL" failed in file dbus-message.c line 1363.
+This is normally a bug in some application using the D-Bus library.
+  D-Bus not built with -rdynamic so unable to print a backtrace
+zsh: abort      light-locker
+```
+### Steps to reproduce
+1. `nix-env -i light-locker`
+2. `light-locker`
+## Technical details
+
+17.03.git.2b300c9 (Gorilla)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19535
