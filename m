@@ -1,15 +1,28 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blueman: hicolor_icon_theme dependency
-Date: Fri, 14 Oct 2016 10:34:59 +0000
-Message-ID: <19544.c253766212@nixpkgs.nixlore.dev>
-In-Reply-To: <19544@nixpkgs.nixlore.dev>
-References: <19544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] faba-mono-icons: fix repository name
+Date: Fri, 14 Oct 2016 10:41:59 +0000
+Message-ID: <19548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19544#issuecomment-253766212
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19548
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19548
+base-commit: 7619bea1fe9378d395975598016fe82f75e6ef4b
