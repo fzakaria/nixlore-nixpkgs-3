@@ -1,8 +1,8 @@
 From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Steam: determine whether libGL.so.1 is present
-Date: Fri, 14 Oct 2016 04:08:00 +0000
-Message-ID: <19518.closed.1476418080@nixpkgs.nixlore.dev>
+Date: Fri, 14 Oct 2016 04:08:02 +0000
+Message-ID: <19518.reopened.1476418082@nixpkgs.nixlore.dev>
 In-Reply-To: <19518@nixpkgs.nixlore.dev>
 References: <19518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
