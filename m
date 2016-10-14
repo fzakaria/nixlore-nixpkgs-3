@@ -1,86 +1,87 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] kindlegen: use fetchOneOf
-Date: Fri, 14 Oct 2016 09:28:40 +0000
-Message-ID: <19540.patch.1154479a5057@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] renoise: use fetchOneOf
+Date: Fri, 14 Oct 2016 09:28:41 +0000
+Message-ID: <19540.patch.f4e939efcbbf@nixpkgs.nixlore.dev>
 In-Reply-To: <19540@nixpkgs.nixlore.dev>
 References: <19540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19540/commits/1154479a50576cb7be15dd9e8929b50ca1c5a0cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19540/commits/f4e939efcbbf8ab8fe20a6f693a859258b7c968a
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/kindlegen/default.nix | 52 +++++++++++---------
- 1 file changed, 29 insertions(+), 23 deletions(-)
+ pkgs/applications/audio/renoise/default.nix | 56 ++++++++++-----------
+ 1 file changed, 28 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/kindlegen/default.nix b/pkgs/tools/typesetting/kindlegen/default.nix
-index 159119a8a710..f7ec60a09db2 100644
---- a/pkgs/tools/typesetting/kindlegen/default.nix
-+++ b/pkgs/tools/typesetting/kindlegen/default.nix
-@@ -1,34 +1,40 @@
--{ fetchurl, stdenv }:
-+{ stdenv, fetchOneOf }:
+diff --git a/pkgs/applications/audio/renoise/default.nix b/pkgs/applications/audio/renoise/default.nix
+index 91e8f1be6ece..2147faa17bb3 100644
+--- a/pkgs/applications/audio/renoise/default.nix
++++ b/pkgs/applications/audio/renoise/default.nix
+@@ -1,36 +1,36 @@
+-{ stdenv, lib, requireFile, demo, fetchurl, libX11, libXext, libXcursor, libXrandr, libjack2, alsaLib, ... }:
+-
++{ stdenv, lib, fetchOneOf, demo
++, libX11, libXext, libXcursor, libXrandr, libjack2, alsaLib, ...
++}:
++let
++  demoStr = if demo then "-demo" else "";
++in
+ stdenv.mkDerivation rec {
+   name = "renoise";
  
- let
-   version = "2.9";
-   fileVersion = builtins.replaceStrings [ "." ] [ "_" ] version;
--
--  sha256 = {
--    "x86_64-linux"  = "15i20kzhdcmi94w7wfhqbl6j20v47cdakjm2mn3x8w495iddna4q";
--    "i686-linux"    = "15i20kzhdcmi94w7wfhqbl6j20v47cdakjm2mn3x8w495iddna4q";
--    "x86_64-darwin" = "0zniyn0s41fxqrajbgwxbcsj5vzf9m7a6yvdz2b11mphr00kpbbs";
--    "i686-darwin"   = "0zniyn0s41fxqrajbgwxbcsj5vzf9m7a6yvdz2b11mphr00kpbbs";
--    "x86_64-cygwin" = "02slfh1bbpijay4skj85cjiv7z43ha8vm5aa1lwiqjk86qbl1f3h";
--    "i686-cygwin"   = "02slfh1bbpijay4skj85cjiv7z43ha8vm5aa1lwiqjk86qbl1f3h";
--  }."${stdenv.system}" or (throw "system #{stdenv.system.} is not supported");
--
--  url = {
--    "x86_64-linux"  = "http://kindlegen.s3.amazonaws.com/kindlegen_linux_2.6_i386_v${fileVersion}.tar.gz";
--    "i686-linux"    = "http://kindlegen.s3.amazonaws.com/kindlegen_linux_2.6_i386_v${fileVersion}.tar.gz";
--    "x86_64-darwin" = "http://kindlegen.s3.amazonaws.com/KindleGen_Mac_i386_v${fileVersion}.zip";
--    "i686-darwin"   = "http://kindlegen.s3.amazonaws.com/KindleGen_Mac_i386_v${fileVersion}.zip";
--    "x86_64-cygwin" = "http://kindlegen.s3.amazonaws.com/kindlegen_win32_v${fileVersion}.zip";
--    "i686-cygwin"   = "http://kindlegen.s3.amazonaws.com/kindlegen_win32_v${fileVersion}.zip";
--  }."${stdenv.system}" or (throw "system #{stdenv.system.} is not supported");
-+  baseURL = "http://kindlegen.s3.amazonaws.com";
-+  src = fetchOneOf stdenv.system {
-+    "x86_64-linux"  = {
-+      url = "${baseURL}/kindlegen_linux_2.6_i386_v${fileVersion}.tar.gz";
-+      sha256 = "15i20kzhdcmi94w7wfhqbl6j20v47cdakjm2mn3x8w495iddna4q";
+   buildInputs = [ libX11 libXext libXcursor libXrandr alsaLib libjack2 ];
+ 
+-  src =
+-    if stdenv.system == "x86_64-linux" then
+-        if demo then
+-        fetchurl {
+-            url = "http://files.renoise.com/demo/Renoise_3_0_1_Demo_x86_64.tar.bz2";
+-            sha256 = "1q7f94wz2dbz659kpp53a3n1qyndsk0pkb29lxdff4pc3ddqwykg";
+-        }
+-        else
+-        requireFile {
+-            url = "http://backstage.renoise.com/frontend/app/index.html#/login";
+-            name = "rns_3_0_1_linux_x86_64.tar.gz";
+-            sha256 = "1yb5w5jrg9dk9fg5rfvfk6p0rxn4r4i32vxp2l9lzhbs02pv15wd";
+-        }
+-    else if stdenv.system == "i686-linux" then
+-        if demo then
+-        fetchurl {
+-            url = "http://files.renoise.com/demo/Renoise_3_0_1_Demo_x86.tar.bz2";
+-            sha256 = "0dgqvib4xh2yhgh2wajj11wsb6xiiwgfkhyz32g8vnyaij5q8f58";
+-        }
+-        else
+-        requireFile {
+-            url = "http://backstage.renoise.com/frontend/app/index.html#/login";
+-            name = "rns_3_0_1_reg_x86.tar.gz";
+-            sha256 = "1swax2jz0gswdpzz8alwjfd8rhigc2yfspj7p8wvdvylqrf7n8q7";
+-        }
+-    else throw "platform is not suppored by Renoise";
++  src = fetchOneOf "${stdenv.system}${demoStr}" {
++    "x86_64-linux-demo" = {
++      url = "http://files.renoise.com/demo/Renoise_3_0_1_Demo_x86_64.tar.bz2";
++      sha256 = "1q7f94wz2dbz659kpp53a3n1qyndsk0pkb29lxdff4pc3ddqwykg";
 +    };
-+    "i686-linux"    = {
-+      url = "${baseURL}/kindlegen_linux_2.6_i386_v${fileVersion}.tar.gz";
-+      sha256 = "15i20kzhdcmi94w7wfhqbl6j20v47cdakjm2mn3x8w495iddna4q";
++    "x86_64-linux" = {
++      fetcher = "requireFile";
++      url = "http://backstage.renoise.com/frontend/app/index.html#/login";
++      name = "rns_3_0_1_linux_x86_64.tar.gz";
++      sha256 = "1yb5w5jrg9dk9fg5rfvfk6p0rxn4r4i32vxp2l9lzhbs02pv15wd";
 +    };
-+    "x86_64-darwin" = {
-+      url = "${baseURL}/KindleGen_Mac_i386_v${fileVersion}.zip";
-+      sha256 = "0zniyn0s41fxqrajbgwxbcsj5vzf9m7a6yvdz2b11mphr00kpbbs";
++    "i686-linux-demo" = {
++      url = "http://files.renoise.com/demo/Renoise_3_0_1_Demo_x86.tar.bz2";
++      sha256 = "0dgqvib4xh2yhgh2wajj11wsb6xiiwgfkhyz32g8vnyaij5q8f58";
 +    };
-+    "i686-darwin"   = {
-+      url = "${baseURL}/KindleGen_Mac_i386_v${fileVersion}.zip";
-+      sha256 = "0zniyn0s41fxqrajbgwxbcsj5vzf9m7a6yvdz2b11mphr00kpbbs";
-+    };
-+    "x86_64-cygwin" = {
-+      url = "${baseURL}/kindlegen_win32_v${fileVersion}.zip";
-+      sha256 = "02slfh1bbpijay4skj85cjiv7z43ha8vm5aa1lwiqjk86qbl1f3h";
-+    };
-+    "i686-cygwin"   = {
-+      url = "${baseURL}/kindlegen_win32_v${fileVersion}.zip";
-+      sha256 = "02slfh1bbpijay4skj85cjiv7z43ha8vm5aa1lwiqjk86qbl1f3h";
++    "i686-linux" = {
++      fetcher = "requireFile";
++      url = "http://backstage.renoise.com/frontend/app/index.html#/login";
++      name = "rns_3_0_1_reg_x86.tar.gz";
++      sha256 = "1swax2jz0gswdpzz8alwjfd8rhigc2yfspj7p8wvdvylqrf7n8q7";
 +    };
 +  };
  
- in stdenv.mkDerivation rec {
-   name = "kindlegen-${version}";
- 
--  src = fetchurl {
--    inherit url;
--    inherit sha256;
--  };
-+  inherit src;
- 
-   sourceRoot = ".";
- 
+   installPhase = ''
+     cp -r Resources $out
