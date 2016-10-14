@@ -1,15 +1,15 @@
-From: "frontsideair" <frontsideair@users.noreply.github.com>
+From: "alltom" <alltom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Link `.bin` on node module installation
-Date: Thu, 13 Oct 2016 13:30:46 +0000
-Message-ID: <17538.closed.1476365446@nixpkgs.nixlore.dev>
-In-Reply-To: <17538@nixpkgs.nixlore.dev>
-References: <17538@nixpkgs.nixlore.dev>
+Subject: Re: Illegal Instruction: 4 on macOS 10.12 Sierra
+Date: Fri, 14 Oct 2016 22:44:56 +0000
+Message-ID: <17372.c253937448@nixpkgs.nixlore.dev>
+In-Reply-To: <17372@nixpkgs.nixlore.dev>
+References: <17372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17538
-X-GitHub-Login: frontsideair
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17372#issuecomment-253937448
+X-GitHub-Login: alltom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+nixpkgs? Is that not how it works? I'll just try installing everything again.
