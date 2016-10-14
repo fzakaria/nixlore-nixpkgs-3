@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thunderbird doesn't start with grsecurity enabled
-Date: Fri, 14 Oct 2016 13:19:17 +0000
-Message-ID: <19403.c253796785@nixpkgs.nixlore.dev>
-In-Reply-To: <19403@nixpkgs.nixlore.dev>
-References: <19403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enlightenment: 0.21.2 -> 0.21.3
+Date: Fri, 14 Oct 2016 13:25:37 +0000
+Message-ID: <19539.merged.1476451537@nixpkgs.nixlore.dev>
+In-Reply-To: <19539@nixpkgs.nixlore.dev>
+References: <19539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19403#issuecomment-253796785
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19539
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You'd have to remount it read-write, as in `mount -o remount,rw /nix/store`, but it's not something I recommend doing :)
+Merged into master as 4c413459758f64a5b06c171f409dfd74cee4b346.
