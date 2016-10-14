@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "derchrisuk" <derchrisuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netdata: 1.0.0 -> 1.4.0
+Subject: [PATCH 0/2] netdata: 1.0.0 -> 1.4.0
 Date: Fri, 14 Oct 2016 10:08:48 +0000
-Message-ID: <19545.c253760827@nixpkgs.nixlore.dev>
-In-Reply-To: <19545@nixpkgs.nixlore.dev>
-References: <19545@nixpkgs.nixlore.dev>
+Message-ID: <19545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19545#issuecomment-253760827
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19545
+X-GitHub-Login: derchrisuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@derchrisuk, thanks for your PR! By analyzing the history of the files in this pull request, we identified @lethalman to be a potential reviewer.
+###### Motivation for this change
+
+Version bump from 1.0.0 to 1.4.0
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19545
+base-commit: 942dbf89c6120cb5b52fb2ab456855d1fbf2994e
