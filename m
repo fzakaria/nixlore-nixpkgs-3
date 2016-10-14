@@ -1,87 +1,77 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] renoise: use fetchOneOf
-Date: Fri, 14 Oct 2016 09:28:41 +0000
-Message-ID: <19540.patch.f4e939efcbbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] openjdk: use fetchOneOf
+Date: Fri, 14 Oct 2016 09:28:42 +0000
+Message-ID: <19540.patch.3af379c7891c@nixpkgs.nixlore.dev>
 In-Reply-To: <19540@nixpkgs.nixlore.dev>
 References: <19540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19540/commits/f4e939efcbbf8ab8fe20a6f693a859258b7c968a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19540/commits/3af379c7891c3c78b5135af9a8c95d5483eb9039
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/renoise/default.nix | 56 ++++++++++-----------
- 1 file changed, 28 insertions(+), 28 deletions(-)
+ .../compilers/openjdk/bootstrap.nix           | 45 ++++++++-----------
+ 1 file changed, 19 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/applications/audio/renoise/default.nix b/pkgs/applications/audio/renoise/default.nix
-index 91e8f1be6ece..2147faa17bb3 100644
---- a/pkgs/applications/audio/renoise/default.nix
-+++ b/pkgs/applications/audio/renoise/default.nix
-@@ -1,36 +1,36 @@
--{ stdenv, lib, requireFile, demo, fetchurl, libX11, libXext, libXcursor, libXrandr, libjack2, alsaLib, ... }:
--
-+{ stdenv, lib, fetchOneOf, demo
-+, libX11, libXext, libXcursor, libXrandr, libjack2, alsaLib, ...
-+}:
-+let
-+  demoStr = if demo then "-demo" else "";
-+in
- stdenv.mkDerivation rec {
-   name = "renoise";
+diff --git a/pkgs/development/compilers/openjdk/bootstrap.nix b/pkgs/development/compilers/openjdk/bootstrap.nix
+index 48a22638813f..d994e884996c 100644
+--- a/pkgs/development/compilers/openjdk/bootstrap.nix
++++ b/pkgs/development/compilers/openjdk/bootstrap.nix
+@@ -1,35 +1,28 @@
+-{ stdenv, runCommand, glibc, fetchurl, file
++{ stdenv, runCommand, glibc, fetchOneOf, file
  
-   buildInputs = [ libX11 libXext libXcursor libXrandr alsaLib libjack2 ];
+ , version
+ }:
  
--  src =
--    if stdenv.system == "x86_64-linux" then
--        if demo then
--        fetchurl {
--            url = "http://files.renoise.com/demo/Renoise_3_0_1_Demo_x86_64.tar.bz2";
--            sha256 = "1q7f94wz2dbz659kpp53a3n1qyndsk0pkb29lxdff4pc3ddqwykg";
--        }
--        else
--        requireFile {
--            url = "http://backstage.renoise.com/frontend/app/index.html#/login";
--            name = "rns_3_0_1_linux_x86_64.tar.gz";
--            sha256 = "1yb5w5jrg9dk9fg5rfvfk6p0rxn4r4i32vxp2l9lzhbs02pv15wd";
--        }
--    else if stdenv.system == "i686-linux" then
--        if demo then
--        fetchurl {
--            url = "http://files.renoise.com/demo/Renoise_3_0_1_Demo_x86.tar.bz2";
--            sha256 = "0dgqvib4xh2yhgh2wajj11wsb6xiiwgfkhyz32g8vnyaij5q8f58";
--        }
--        else
--        requireFile {
--            url = "http://backstage.renoise.com/frontend/app/index.html#/login";
--            name = "rns_3_0_1_reg_x86.tar.gz";
--            sha256 = "1swax2jz0gswdpzz8alwjfd8rhigc2yfspj7p8wvdvylqrf7n8q7";
--        }
--    else throw "platform is not suppored by Renoise";
-+  src = fetchOneOf "${stdenv.system}${demoStr}" {
-+    "x86_64-linux-demo" = {
-+      url = "http://files.renoise.com/demo/Renoise_3_0_1_Demo_x86_64.tar.bz2";
-+      sha256 = "1q7f94wz2dbz659kpp53a3n1qyndsk0pkb29lxdff4pc3ddqwykg";
+ let
+   # !!! These should be on nixos.org
+-  src = if glibc.system == "x86_64-linux" then
+-    (if version == "8" then
+-      fetchurl {
+-        url = "https://www.dropbox.com/s/a0lsq2ig4uguky5/openjdk8-bootstrap-x86_64-linux.tar.xz?dl=1";
+-        sha256 = "18zqx6jhm3lizn9hh6ryyqc9dz3i96pwaz8f6nxfllk70qi5gvks";
+-      }
+-    else if version == "7" then
+-      fetchurl {
+-        url = "https://www.dropbox.com/s/rssfbeommrfbsjf/openjdk7-bootstrap-x86_64-linux.tar.xz?dl=1";
+-        sha256 = "024gg2sgg4labxbc1nhn8lxls2p7d9h3b82hnsahwaja2pm1hbra";
+-      }
+-    else throw "No bootstrap for version")
+-  else if glibc.system == "i686-linux" then
+-    (if version == "8" then
+-      fetchurl {
+-        url = "https://www.dropbox.com/s/rneqjhlerijsw74/openjdk8-bootstrap-i686-linux.tar.xz?dl=1";
+-        sha256 = "1yx04xh8bqz7amg12d13rw5vwa008rav59mxjw1b9s6ynkvfgqq9";
+-      }
+-    else if version == "7" then
+-      fetchurl {
+-        url = "https://www.dropbox.com/s/6xe64td7eg2wurs/openjdk7-bootstrap-i686-linux.tar.xz?dl=1";
+-        sha256 = "0xwqjk1zx8akziw8q9sbjc1rs8s7c0w6mw67jdmmi26cwwp8ijnx";
+-      }
+-    else throw "No bootstrap for version")
+-  else throw "No bootstrap for system";
++  src = fetchOneOf "${glibc.system}-jdk${version}" {
++    "x86_64-linux-jdk7" = {
++      url = "https://www.dropbox.com/s/rssfbeommrfbsjf/openjdk7-bootstrap-x86_64-linux.tar.xz?dl=1";
++      sha256 = "024gg2sgg4labxbc1nhn8lxls2p7d9h3b82hnsahwaja2pm1hbra";
 +    };
-+    "x86_64-linux" = {
-+      fetcher = "requireFile";
-+      url = "http://backstage.renoise.com/frontend/app/index.html#/login";
-+      name = "rns_3_0_1_linux_x86_64.tar.gz";
-+      sha256 = "1yb5w5jrg9dk9fg5rfvfk6p0rxn4r4i32vxp2l9lzhbs02pv15wd";
++    "x86_64-linux-jdk8" = {
++      url = "https://www.dropbox.com/s/a0lsq2ig4uguky5/openjdk8-bootstrap-x86_64-linux.tar.xz?dl=1";
++      sha256 = "18zqx6jhm3lizn9hh6ryyqc9dz3i96pwaz8f6nxfllk70qi5gvks";
 +    };
-+    "i686-linux-demo" = {
-+      url = "http://files.renoise.com/demo/Renoise_3_0_1_Demo_x86.tar.bz2";
-+      sha256 = "0dgqvib4xh2yhgh2wajj11wsb6xiiwgfkhyz32g8vnyaij5q8f58";
++    "i686-linux-jdk7" = {
++      url = "https://www.dropbox.com/s/6xe64td7eg2wurs/openjdk7-bootstrap-i686-linux.tar.xz?dl=1";
++      sha256 = "0xwqjk1zx8akziw8q9sbjc1rs8s7c0w6mw67jdmmi26cwwp8ijnx";
 +    };
-+    "i686-linux" = {
-+      fetcher = "requireFile";
-+      url = "http://backstage.renoise.com/frontend/app/index.html#/login";
-+      name = "rns_3_0_1_reg_x86.tar.gz";
-+      sha256 = "1swax2jz0gswdpzz8alwjfd8rhigc2yfspj7p8wvdvylqrf7n8q7";
++    "i686-linux-jdk8" = {
++      url = "https://www.dropbox.com/s/rneqjhlerijsw74/openjdk8-bootstrap-i686-linux.tar.xz?dl=1";
++      sha256 = "1yx04xh8bqz7amg12d13rw5vwa008rav59mxjw1b9s6ynkvfgqq9";
 +    };
 +  };
  
-   installPhase = ''
-     cp -r Resources $out
+   bootstrap = runCommand "openjdk-bootstrap" {
+     passthru.home = "${bootstrap}/lib/openjdk";
