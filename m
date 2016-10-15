@@ -1,68 +1,57 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] fpc: use fetchOneOf
-Date: Sat, 15 Oct 2016 16:05:38 +0000
-Message-ID: <19582.patch.13ba455baa98@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] nvidia-cg-toolkit: use fetchOneOf
+Date: Sat, 15 Oct 2016 16:05:39 +0000
+Message-ID: <19582.patch.1c58cf186301@nixpkgs.nixlore.dev>
 In-Reply-To: <19582@nixpkgs.nixlore.dev>
 References: <19582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19582/commits/13ba455baa983858b73f5a7517cf377ca033b409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19582/commits/1c58cf186301b4eaf6ba4ccacaf8d85039dffec3
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/fpc/binary.nix  | 24 ++++++++++------------
- pkgs/development/compilers/fpc/default.nix |  4 ++--
- 2 files changed, 13 insertions(+), 15 deletions(-)
+ .../compilers/nvidia-cg-toolkit/default.nix   | 24 +++++++++----------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/compilers/fpc/binary.nix b/pkgs/development/compilers/fpc/binary.nix
-index 0ecf4437c9a2..2dda2b74021f 100644
---- a/pkgs/development/compilers/fpc/binary.nix
-+++ b/pkgs/development/compilers/fpc/binary.nix
-@@ -1,20 +1,18 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchOneOf }:
+diff --git a/pkgs/development/compilers/nvidia-cg-toolkit/default.nix b/pkgs/development/compilers/nvidia-cg-toolkit/default.nix
+index ab71090b3580..e738c7ced74c 100644
+--- a/pkgs/development/compilers/nvidia-cg-toolkit/default.nix
++++ b/pkgs/development/compilers/nvidia-cg-toolkit/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, patchelf }:
++{ lib, stdenv, fetchOneOf, patchelf }:
  
- stdenv.mkDerivation {
-   name = "fpc-2.6.0-binary";
+ assert stdenv ? glibc;
+ 
+@@ -9,18 +9,16 @@ stdenv.mkDerivation rec {
+ 
+   name = "nvidia-cg-toolkit-${version}";
  
 -  src =
--    if stdenv.system == "i686-linux" then
+-    if stdenv.system == "x86_64-linux" then
 -      fetchurl {
--        url = "mirror://sourceforge/project/freepascal/Linux/2.6.0/fpc-2.6.0.i386-linux.tar";
--        sha256 = "08yklvrfxvk59bxsd4rh1i6s3cjn0q06dzjs94h9fbq3n1qd5zdf";
+-        url = "http://developer.download.nvidia.com/cg/Cg_${version}/Cg-${version}_${date}_x86_64.tgz";
+-        sha256 = "e8ff01e6cc38d1b3fd56a083f5860737dbd2f319a39037528fb1a74a89ae9878";
 -      }
--    else if stdenv.system == "x86_64-linux" then
+-    else if stdenv.system == "i686-linux" then
 -      fetchurl {
--        url = "mirror://sourceforge/project/freepascal/Linux/2.6.0/fpc-2.6.0.x86_64-linux.tar";
--        sha256 = "0k9vi75k39y735fng4jc2vppdywp82j4qhzn7x4r6qjkad64d8lx";
+-        url = "http://developer.download.nvidia.com/cg/Cg_${version}/Cg-${version}_${date}_x86.tgz";
+-        sha256 = "cef3591e436f528852db0e8c145d3842f920e0c89bcfb219c466797cb7b18879";
 -      }
--    else throw "Not supported on ${stdenv.system}.";
+-    else throw "nvidia-cg-toolkit does not support platform ${stdenv.system}";
 +  src = fetchOneOf stdenv.system {
-+    "i686-linux" = {
-+      url = "mirror://sourceforge/project/freepascal/Linux/2.6.0/fpc-2.6.0.i386-linux.tar";
-+      sha256 = "08yklvrfxvk59bxsd4rh1i6s3cjn0q06dzjs94h9fbq3n1qd5zdf";
-+    };
 +    "x86_64-linux" = {
-+      url = "mirror://sourceforge/project/freepascal/Linux/2.6.0/fpc-2.6.0.x86_64-linux.tar";
-+      sha256 = "0k9vi75k39y735fng4jc2vppdywp82j4qhzn7x4r6qjkad64d8lx";
++      url = "http://developer.download.nvidia.com/cg/Cg_${version}/Cg-${version}_${date}_x86_64.tgz";
++      sha256 = "e8ff01e6cc38d1b3fd56a083f5860737dbd2f319a39037528fb1a74a89ae9878";
++    };
++    "i686-linux" = {
++      url = "http://developer.download.nvidia.com/cg/Cg_${version}/Cg-${version}_${date}_x86.tgz";
++      sha256 = "cef3591e436f528852db0e8c145d3842f920e0c89bcfb219c466797cb7b18879";
 +    };
 +  };
  
-   builder = ./binary-builder.sh;
- 
-diff --git a/pkgs/development/compilers/fpc/default.nix b/pkgs/development/compilers/fpc/default.nix
-index 2f4cb10bd4db..84c27346775f 100644
---- a/pkgs/development/compilers/fpc/default.nix
-+++ b/pkgs/development/compilers/fpc/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchurl, gawk }:
-+{ stdenv, fetchurl, fetchOneOf, gawk }:
- 
--let startFPC = import ./binary.nix { inherit stdenv fetchurl; }; in
-+let startFPC = import ./binary.nix { inherit stdenv fetchOneOf; }; in
- 
- stdenv.mkDerivation rec {
-   version = "3.0.0";
+   installPhase = ''
+     for b in cgc cgfxcat cginfo
