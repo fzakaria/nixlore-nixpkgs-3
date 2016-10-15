@@ -1,39 +1,89 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] Fetch one of
-Date: Sat, 15 Oct 2016 16:05:25 +0000
-Message-ID: <19582@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] fetchOneOf: easy multi-arch support
+Date: Sat, 15 Oct 2016 16:05:26 +0000
+Message-ID: <19582.patch.5d296868277d@nixpkgs.nixlore.dev>
+In-Reply-To: <19582@nixpkgs.nixlore.dev>
+References: <19582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19582/commits/5d296868277d640863cd2692ec4c431fe71fca38
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-it's currently painful to update sha256s with multi-arch sources (binary packages). With fetchmulti it's possible to do `nix-prefetch-url . -A mypackage.src.all` and get all the hashes out.
-
-This is a continuation of #19540 with more packages converted.
-
-@garbas firefox-bin is the biggest-one left that I could find. It has some heuristic to select the locale which we might consider removing?
-
-@edolstra this PR only introduces the `fetchOneOf` since the previous PR had a bit of a mix of concerns.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Useful for binary releases
 ---
+ pkgs/build-support/fetch-one-of/default.nix | 46 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  5 +++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/build-support/fetch-one-of/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19582
-base-commit: 5a5d051ed0e8fc9247c8d9e0530c46cbf10c1847
+diff --git a/pkgs/build-support/fetch-one-of/default.nix b/pkgs/build-support/fetch-one-of/default.nix
+new file mode 100644
+index 000000000000..d9f25f9a6a16
+--- /dev/null
++++ b/pkgs/build-support/fetch-one-of/default.nix
+@@ -0,0 +1,46 @@
++{ lib, fetchers }:
++
++# Similar to fetchdata but allows to switch on an attribute
++#
++# Example usage:
++#
++#     fetchmulti stdenv.system {
++#        "x86_64-linux" = {
++#          url = "http://example.com/x86-linux.tar.gz";
++#          sha256 = "...";
++#        };
++#        "i686-linux" = {
++#          url = "http://example.com/i686-linux.tar.gz";
++#          sha256 = "...";
++#        };
++#     }
++#
++# All the urls are exposed on the `all' attribute which allows to run
++# `nix-fetchetch-url -A mypackage.src.all` to calculate the checksums of the:q
++#
++# FIXME: right now nix-prefetch-url only work if one of the keys match the
++#        current plaform
++#
++key: data:
++let
++  fetchdata = { fetcher ? "fetchurl", ... }@attrs:
++    let
++      # TODO: add heuristic based on the input data instead
++      fetcher' =
++        fetchers."${fetcher}" or
++          (throw "fetcher of type `${fetcher}' not supported");
++      attrs' = builtins.removeAttrs attrs ["fetcher"];
++    in
++      fetcher' attrs';
++
++  attrs = data."${key}" or (throw "source for `${key}' is not available");
++
++  # A list of all the fetcher urls
++  urls = lib.foldl
++    (sum: v: ((fetchdata v).urls or []) ++ sum)
++    []
++    (builtins.attrValues data);
++in
++  (fetchdata attrs) // { all = { inherit urls; }; }
++
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a49f4a1a1822..43d9127d657c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -262,6 +262,11 @@ in
+   } // removeAttrs args [ "repo" "rev" ]) // { inherit rev; };
+ 
+   fetchNuGet = callPackage ../build-support/fetchnuget { };
++
++  fetchOneOf = callPackage ../build-support/fetch-one-of {
++    fetchers = pkgs;
++  };
++
+   buildDotnetPackage = callPackage ../build-support/build-dotnet-package { };
+ 
+   resolveMirrorURLs = {url}: fetchurl {
