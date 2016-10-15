@@ -1,41 +1,33 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivaldi: 1.4.589.29-1 -> 1.4.589.38-1
-Date: Sat, 15 Oct 2016 02:15:19 +0000
-Message-ID: <19566.patch.71732441fb69@nixpkgs.nixlore.dev>
-In-Reply-To: <19566@nixpkgs.nixlore.dev>
-References: <19566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pakcs: add kkallio as maintainer
+Date: Sat, 15 Oct 2016 02:30:08 +0000
+Message-ID: <19567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19566/commits/71732441fb692f6330b2de0f2545055f97f24473
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19567
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/vivaldi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
-index 8509140552ea..df08fadfbdf9 100644
---- a/pkgs/applications/networking/browsers/vivaldi/default.nix
-+++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
-@@ -11,15 +11,15 @@
- 
- let
-   version = "1.4";
--  build = "589.29-1";
-+  build = "589.38-1";
-   fullVersion = "stable_${version}.${build}";
- 
-   info = if stdenv.is64bit then {
-       arch = "amd64";
--      sha256 = "14sb58qrqnqcpkzacwnwfln558p018zargppxq21p5ic8s92v1g6";
-+      sha256 = "08qdpl5dkb2snpqlk3rsqlyl9rfas9v6bbcw2p4kzazhinak5hv3";
-     } else {
-       arch = "i386";
--      sha256 = "0c4l9ji5xlxwzcjsrvxjkx53j76y777fj6hh7plfkkanlrfkryac";
-+      sha256 = "0wpaglc1aaam5bqxgvf5zwcbr0xll8yj63l19q792l51j1vkv56q";
-     };
- 
- in stdenv.mkDerivation rec {
+[Bring back](https://github.com/nixos/nixpkgs/blob/7c3fa29e3028e946220252912b5dab50787ce82f/pkgs/development/compilers/pakcs/default.nix#L107) Karn Kallio as maintainer since he has not explicitly requested to drop maintainership.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19567
+base-commit: d2238cc9f0d44361f63b6d99fadb794623bb963b
