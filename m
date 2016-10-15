@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Generate new R packages [help needed]
-Date: Sat, 15 Oct 2016 05:02:20 +0000
-Message-ID: <19532.c253963252@nixpkgs.nixlore.dev>
-In-Reply-To: <19532@nixpkgs.nixlore.dev>
-References: <19532@nixpkgs.nixlore.dev>
+Subject: Re: Upgrade default gcc to 6.x
+Date: Sat, 15 Oct 2016 07:47:44 +0000
+Message-ID: <19456.c253969142@nixpkgs.nixlore.dev>
+In-Reply-To: <19456@nixpkgs.nixlore.dev>
+References: <19456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19532#issuecomment-253963252
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19456#issuecomment-253969142
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My explanation at https://github.com/NixOS/nixpkgs/pull/19532#issuecomment-253827977 did not help at all convey an idea how to fix those evaluation errors?
+I don't think it will need much "merge work".
