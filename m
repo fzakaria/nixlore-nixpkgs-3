@@ -1,25 +1,25 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] a2ps: fix build
-Date: Sat, 15 Oct 2016 14:45:39 +0000
-Message-ID: <19483.c253988482@nixpkgs.nixlore.dev>
-In-Reply-To: <19483@nixpkgs.nixlore.dev>
-References: <19483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fetchdata and fetchmulti
+Date: Sat, 15 Oct 2016 14:45:53 +0000
+Message-ID: <19540.c253988490@nixpkgs.nixlore.dev>
+In-Reply-To: <19540@nixpkgs.nixlore.dev>
+References: <19540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19483#issuecomment-253988482
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19540#issuecomment-253988490
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this fix it for good?
+Thanks for the reviews! I realize my vision isn't complete here and it's more of a 20% review.
 
-@grahamc As far as I could tell, yes.
+The problem I am trying to solve is that it takes a lot of time to update packages. Most of the time it's enough to bump the version and update the sha256 but right now it's hard to automate that because the data is mixed with the mkDerivation bits. First bump the version, then run `nix-prefetch-url` and copy-and-paste the sha256 back into the file. My thinking is that if that data would be externalized then it would make things easier to automate.
 
-You know how make detects object files needing recompilations or not and reports `make: `foobar.o' is up to date.`and the likes? I'm guessing\* parallel \ prolong builds create a date\time deviation between whatever autotools uses to determine this which leads to a parser recompilation. That is, an m4\yacc dependency.
+Right now all I am doing in this PR is to move all the data into a pure nix (NIXON) declaration (which explain why fetcher is also a string) with the idea that in a further PRs I will be able to move that out to a separate file. I also converted a couple of files to `fetchOneOf` to demonstrate how it would work but there are a lot left to do.
 
-Anecdotally, I've run the the build 20 times with m4\yacc and haven't seen a failure while doing the same without m4\yacc and seeing failures 9/20 times.
+I want us to get into a situation where the source data can live in a separate file (eg: `fetchdata import ./source.nix`) and have a tool that's able to update that external file either automatically by finding the list of upstream releases or manually with the user giving the version that he wants. If we have that we can also notify the maintainers of new releases and get a better sense of which parts of nixpkgs need more work.
 
-Btw, if you have other packages having parallel builds troubles, it will be worth looking at the logs to see similar yacc\m4 issues and adding those there as well. It can potentially save a lot of hydra compute time assuming I'm right about all of this.
+If we can agree on the `fetcher` as a key and that interface in general I am happy to just propose the `fetchOneOf` fetcher in this PR and wait for the more complete picture to form before introducing the `fetchdata` function into nixpkgs.
 
-*Stressing the "guess" part here since I haven't looked at the code to verify this.
+What do you think?
