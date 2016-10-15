@@ -1,15 +1,33 @@
 From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pakcs: add kkallio as maintainer
-Date: Sat, 15 Oct 2016 02:33:18 +0000
-Message-ID: <19567.merged.1476498798@nixpkgs.nixlore.dev>
-In-Reply-To: <19567@nixpkgs.nixlore.dev>
-References: <19567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker: 1.12.1 -> 1.12.2
+Date: Sat, 15 Oct 2016 02:47:53 +0000
+Message-ID: <19568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19568
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43564312f660e13dc773e2f7a194f6c6f4dd55c5.
+###### Motivation for this change
+
+Update
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19568
+base-commit: 43564312f660e13dc773e2f7a194f6c6f4dd55c5
