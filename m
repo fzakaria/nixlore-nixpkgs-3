@@ -1,23 +1,33 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broadcom-sta: Support linux-4.8
-Date: Sat, 15 Oct 2016 12:07:53 +0000
-Message-ID: <19577.rc83530957@nixpkgs.nixlore.dev>
-In-Reply-To: <19577.patch.37bc2c0bbff1@nixpkgs.nixlore.dev>
-References: <19577@nixpkgs.nixlore.dev> <19577.patch.37bc2c0bbff1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] facetimehd: 2016-05-02 -> 2016-10-09
+Date: Sat, 15 Oct 2016 12:09:06 +0000
+Message-ID: <19578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19577#discussion_r83530957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19578
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
-> @@ -16,7 +16,7 @@ stdenv.mkDerivation {
->  
->    src = fetchurl {
->      url = "http://www.broadcom.com/docs/linux_sta/${tarball}";
-> -    sha256 = hashes.${stdenv.system};
-> +    sha256 = hashes."${stdenv.system}";
+###### Motivation for this change
 
-This is to fix syntax highlighting.
+facetimehd doesn't work on 4.8 without the newer version, and the newer version doesn't work on anything older than 4.8. any idea on a better way to fix this? I'd like this in 16.09 too.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19578
+base-commit: 5e1c84e475ea4f5763885b2eb5be821441a6837e
