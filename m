@@ -2,14 +2,14 @@ From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] i3lock-fancy: 2016-05-05 -> 2016-10-13
 Date: Sat, 15 Oct 2016 11:29:04 +0000
-Message-ID: <19572.c253978676@nixpkgs.nixlore.dev>
+Message-ID: <19572.closed.1476530944@nixpkgs.nixlore.dev>
 In-Reply-To: <19572@nixpkgs.nixlore.dev>
 References: <19572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19572#issuecomment-253978676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19572
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged in 5e1c84e.
+Closed without merging.
