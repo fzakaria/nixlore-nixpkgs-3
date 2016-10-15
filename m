@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ZNC: 1.6.2 -> 1.6.3, push 2015-12-07 -> 2016-07-28, module refactor
-Date: Sat, 15 Oct 2016 18:50:02 +0000
-Message-ID: <17394.rc83537817@nixpkgs.nixlore.dev>
-In-Reply-To: <17394.patch.56ac17a55aa8@nixpkgs.nixlore.dev>
-References: <17394@nixpkgs.nixlore.dev> <17394.patch.56ac17a55aa8@nixpkgs.nixlore.dev>
+Date: Sat, 15 Oct 2016 18:51:06 +0000
+Message-ID: <17394.rc83537827@nixpkgs.nixlore.dev>
+In-Reply-To: <17394.rc83537817@nixpkgs.nixlore.dev>
+References: <17394@nixpkgs.nixlore.dev> <17394.rc83537817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17394#discussion_r83537817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17394#discussion_r83537827
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >      src = fetchgit {
 
-I do not see any git submodules here. So this could be also downloaded using fetchFromGitHub.
+Apart from that the rest looks good to me.
