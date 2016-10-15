@@ -1,21 +1,33 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screengrab: init at 2016-02-24
-Date: Sat, 15 Oct 2016 00:09:02 +0000
-Message-ID: <19561.c253947809@nixpkgs.nixlore.dev>
-In-Reply-To: <19561@nixpkgs.nixlore.dev>
-References: <19561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lightdm: 1.19.4 -> 1.19.5
+Date: Sat, 15 Oct 2016 01:34:04 +0000
+Message-ID: <19562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19561#issuecomment-253947809
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19562
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 thanks for the fix.
+###### Motivation for this change
 
-For some days I have been reading about [`patchelf`](https://nixos.org/patchelf.html), as I knew the error message is related to the run-time path set in binaries. But I was not sure how to fix it.
+Update
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-In particular the article [http://sandervanderburg.blogspot.com.br/2015/10/deploying-prebuilt-binary-software-with.html](http://sandervanderburg.blogspot.com.br/2015/10/deploying-prebuilt-binary-software-with.html) has been helpful.
+---
 
-Now that I better understand it, I found a simpler fix by putting `-DCMAKE_INSTALL_LIBDIR=lib` into `cmakeFlags`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19562
+base-commit: d2238cc9f0d44361f63b6d99fadb794623bb963b
