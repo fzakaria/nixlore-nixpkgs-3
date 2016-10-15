@@ -1,33 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vivaldi: 1.4.589.29-1 -> 1.4.589.38-1
-Date: Sat, 15 Oct 2016 02:15:18 +0000
-Message-ID: <19566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 1.4.589.29-1 -> 1.4.589.38-1
+Date: Sat, 15 Oct 2016 02:15:19 +0000
+Message-ID: <19566.c253956586@nixpkgs.nixlore.dev>
+In-Reply-To: <19566@nixpkgs.nixlore.dev>
+References: <19566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19566
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19566#issuecomment-253956586
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19566
-base-commit: d2238cc9f0d44361f63b6d99fadb794623bb963b
+@NeQuissimus, thanks for your PR! By analyzing the history of the files in this pull request, we identified @romildo, @otwieracz and @edolstra to be potential reviewers.
