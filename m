@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] module system: type merging for enum, nullOr and listOf
-Date: Fri, 14 Oct 2016 21:19:32 +0000
-Message-ID: <18380.c253922176@nixpkgs.nixlore.dev>
-In-Reply-To: <18380@nixpkgs.nixlore.dev>
-References: <18380@nixpkgs.nixlore.dev>
+Subject: Re: Failing Darwin packages
+Date: Sat, 15 Oct 2016 02:52:01 +0000
+Message-ID: <18067.c253958262@nixpkgs.nixlore.dev>
+In-Reply-To: <18067@nixpkgs.nixlore.dev>
+References: <18067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18380#issuecomment-253922176
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18067#issuecomment-253958262
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm me? I'm not very familiar with the inner workings of the module system. From a general PL perspective, I'd consider making extensibililty opt-in--i.e. have `closedEnum` and `openEnum`--but I haven't thought about the specifics of the nixpkgs usecase.
-
-Also, while I'm in general happy to review things note I don't have push access.
+https://github.com/NixOS/nixpkgs/commit/fc4c0d4ba173f7ef9021f31c360da525b0b91e0e should fix `talloc`
