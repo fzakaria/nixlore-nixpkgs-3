@@ -1,17 +1,31 @@
 From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Optionalize more kernel features
-Date: Sat, 15 Oct 2016 21:12:36 +0000
-Message-ID: <19194.c254011476@nixpkgs.nixlore.dev>
-In-Reply-To: <19194@nixpkgs.nixlore.dev>
-References: <19194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesos: 0.28.2 -> 1.0.1
+Date: Sat, 15 Oct 2016 21:30:46 +0000
+Message-ID: <19064.c254012341@nixpkgs.nixlore.dev>
+In-Reply-To: <19064@nixpkgs.nixlore.dev>
+References: <19064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19194#issuecomment-254011476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19064#issuecomment-254012341
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Alternately I saw @cstrahan assigned himself to #12158, so maybe that will happen sooner rather than later.
+@kamilchm 
 
-Dunno when I might get to it, though...
+> New mesos containerizer needs its own dependencies that I'm trying to track now.
+
+Which dependencies? (unless you mean e.g. `gzip`, as you point out later on)
+
+> I've encountered problems with sandbox permissions when I set marathon user other than root.
+
+I'll have to try that out; any idea what's going on there?
+
+> Mesos fetcher needs gzip in PATH to unpack uris.
+
+I tried to patch out all the relative paths to executables -- did I miss some?
+
+> Furthermore, we should to rename mesos-slave service to mesos-agent to follow changes in 1.0.
+
+ :+1:
