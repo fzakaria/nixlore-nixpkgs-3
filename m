@@ -1,89 +1,86 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] fetchOneOf: easy multi-arch support
-Date: Sat, 15 Oct 2016 16:05:26 +0000
-Message-ID: <19582.patch.5d296868277d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] kindlegen: use fetchOneOf
+Date: Sat, 15 Oct 2016 16:05:27 +0000
+Message-ID: <19582.patch.9d82f550de96@nixpkgs.nixlore.dev>
 In-Reply-To: <19582@nixpkgs.nixlore.dev>
 References: <19582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19582/commits/5d296868277d640863cd2692ec4c431fe71fca38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19582/commits/9d82f550de969bf25c3dbcb489909068e04f1e17
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Useful for binary releases
 ---
- pkgs/build-support/fetch-one-of/default.nix | 46 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  5 +++
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/build-support/fetch-one-of/default.nix
+ pkgs/tools/typesetting/kindlegen/default.nix | 52 +++++++++++---------
+ 1 file changed, 29 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/build-support/fetch-one-of/default.nix b/pkgs/build-support/fetch-one-of/default.nix
-new file mode 100644
-index 000000000000..d9f25f9a6a16
---- /dev/null
-+++ b/pkgs/build-support/fetch-one-of/default.nix
-@@ -0,0 +1,46 @@
-+{ lib, fetchers }:
-+
-+# Similar to fetchdata but allows to switch on an attribute
-+#
-+# Example usage:
-+#
-+#     fetchmulti stdenv.system {
-+#        "x86_64-linux" = {
-+#          url = "http://example.com/x86-linux.tar.gz";
-+#          sha256 = "...";
-+#        };
-+#        "i686-linux" = {
-+#          url = "http://example.com/i686-linux.tar.gz";
-+#          sha256 = "...";
-+#        };
-+#     }
-+#
-+# All the urls are exposed on the `all' attribute which allows to run
-+# `nix-fetchetch-url -A mypackage.src.all` to calculate the checksums of the:q
-+#
-+# FIXME: right now nix-prefetch-url only work if one of the keys match the
-+#        current plaform
-+#
-+key: data:
-+let
-+  fetchdata = { fetcher ? "fetchurl", ... }@attrs:
-+    let
-+      # TODO: add heuristic based on the input data instead
-+      fetcher' =
-+        fetchers."${fetcher}" or
-+          (throw "fetcher of type `${fetcher}' not supported");
-+      attrs' = builtins.removeAttrs attrs ["fetcher"];
-+    in
-+      fetcher' attrs';
-+
-+  attrs = data."${key}" or (throw "source for `${key}' is not available");
-+
-+  # A list of all the fetcher urls
-+  urls = lib.foldl
-+    (sum: v: ((fetchdata v).urls or []) ++ sum)
-+    []
-+    (builtins.attrValues data);
-+in
-+  (fetchdata attrs) // { all = { inherit urls; }; }
-+
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a49f4a1a1822..43d9127d657c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -262,6 +262,11 @@ in
-   } // removeAttrs args [ "repo" "rev" ]) // { inherit rev; };
+diff --git a/pkgs/tools/typesetting/kindlegen/default.nix b/pkgs/tools/typesetting/kindlegen/default.nix
+index 159119a8a710..f7ec60a09db2 100644
+--- a/pkgs/tools/typesetting/kindlegen/default.nix
++++ b/pkgs/tools/typesetting/kindlegen/default.nix
+@@ -1,34 +1,40 @@
+-{ fetchurl, stdenv }:
++{ stdenv, fetchOneOf }:
  
-   fetchNuGet = callPackage ../build-support/fetchnuget { };
-+
-+  fetchOneOf = callPackage ../build-support/fetch-one-of {
-+    fetchers = pkgs;
+ let
+   version = "2.9";
+   fileVersion = builtins.replaceStrings [ "." ] [ "_" ] version;
+-
+-  sha256 = {
+-    "x86_64-linux"  = "15i20kzhdcmi94w7wfhqbl6j20v47cdakjm2mn3x8w495iddna4q";
+-    "i686-linux"    = "15i20kzhdcmi94w7wfhqbl6j20v47cdakjm2mn3x8w495iddna4q";
+-    "x86_64-darwin" = "0zniyn0s41fxqrajbgwxbcsj5vzf9m7a6yvdz2b11mphr00kpbbs";
+-    "i686-darwin"   = "0zniyn0s41fxqrajbgwxbcsj5vzf9m7a6yvdz2b11mphr00kpbbs";
+-    "x86_64-cygwin" = "02slfh1bbpijay4skj85cjiv7z43ha8vm5aa1lwiqjk86qbl1f3h";
+-    "i686-cygwin"   = "02slfh1bbpijay4skj85cjiv7z43ha8vm5aa1lwiqjk86qbl1f3h";
+-  }."${stdenv.system}" or (throw "system #{stdenv.system.} is not supported");
+-
+-  url = {
+-    "x86_64-linux"  = "http://kindlegen.s3.amazonaws.com/kindlegen_linux_2.6_i386_v${fileVersion}.tar.gz";
+-    "i686-linux"    = "http://kindlegen.s3.amazonaws.com/kindlegen_linux_2.6_i386_v${fileVersion}.tar.gz";
+-    "x86_64-darwin" = "http://kindlegen.s3.amazonaws.com/KindleGen_Mac_i386_v${fileVersion}.zip";
+-    "i686-darwin"   = "http://kindlegen.s3.amazonaws.com/KindleGen_Mac_i386_v${fileVersion}.zip";
+-    "x86_64-cygwin" = "http://kindlegen.s3.amazonaws.com/kindlegen_win32_v${fileVersion}.zip";
+-    "i686-cygwin"   = "http://kindlegen.s3.amazonaws.com/kindlegen_win32_v${fileVersion}.zip";
+-  }."${stdenv.system}" or (throw "system #{stdenv.system.} is not supported");
++  baseURL = "http://kindlegen.s3.amazonaws.com";
++  src = fetchOneOf stdenv.system {
++    "x86_64-linux"  = {
++      url = "${baseURL}/kindlegen_linux_2.6_i386_v${fileVersion}.tar.gz";
++      sha256 = "15i20kzhdcmi94w7wfhqbl6j20v47cdakjm2mn3x8w495iddna4q";
++    };
++    "i686-linux"    = {
++      url = "${baseURL}/kindlegen_linux_2.6_i386_v${fileVersion}.tar.gz";
++      sha256 = "15i20kzhdcmi94w7wfhqbl6j20v47cdakjm2mn3x8w495iddna4q";
++    };
++    "x86_64-darwin" = {
++      url = "${baseURL}/KindleGen_Mac_i386_v${fileVersion}.zip";
++      sha256 = "0zniyn0s41fxqrajbgwxbcsj5vzf9m7a6yvdz2b11mphr00kpbbs";
++    };
++    "i686-darwin"   = {
++      url = "${baseURL}/KindleGen_Mac_i386_v${fileVersion}.zip";
++      sha256 = "0zniyn0s41fxqrajbgwxbcsj5vzf9m7a6yvdz2b11mphr00kpbbs";
++    };
++    "x86_64-cygwin" = {
++      url = "${baseURL}/kindlegen_win32_v${fileVersion}.zip";
++      sha256 = "02slfh1bbpijay4skj85cjiv7z43ha8vm5aa1lwiqjk86qbl1f3h";
++    };
++    "i686-cygwin"   = {
++      url = "${baseURL}/kindlegen_win32_v${fileVersion}.zip";
++      sha256 = "02slfh1bbpijay4skj85cjiv7z43ha8vm5aa1lwiqjk86qbl1f3h";
++    };
 +  };
-+
-   buildDotnetPackage = callPackage ../build-support/build-dotnet-package { };
  
-   resolveMirrorURLs = {url}: fetchurl {
+ in stdenv.mkDerivation rec {
+   name = "kindlegen-${version}";
+ 
+-  src = fetchurl {
+-    inherit url;
+-    inherit sha256;
+-  };
++  inherit src;
+ 
+   sourceRoot = ".";
+ 
