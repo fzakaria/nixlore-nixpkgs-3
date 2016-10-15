@@ -1,15 +1,26 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Illegal Instruction: 4 on macOS 10.12 Sierra
-Date: Fri, 14 Oct 2016 22:46:38 +0000
-Message-ID: <17372.c253937716@nixpkgs.nixlore.dev>
-In-Reply-To: <17372@nixpkgs.nixlore.dev>
-References: <17372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ZNC: 1.6.2 -> 1.6.3, push 2015-12-07 -> 2016-07-28, module refactor
+Date: Sat, 15 Oct 2016 18:50:02 +0000
+Message-ID: <17394.rc83537817@nixpkgs.nixlore.dev>
+In-Reply-To: <17394.patch.56ac17a55aa8@nixpkgs.nixlore.dev>
+References: <17394@nixpkgs.nixlore.dev> <17394.patch.56ac17a55aa8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17372#issuecomment-253937716
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17394#discussion_r83537817
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, sorry, nixpkgs doesn't really get official releases. We have an automated build/test process on hydra.nixos.org that will update a channel when things succeed. It looks like it hasn't updated yet so I'm not sure a full reinstall will help you yet, but it should fairly soon.
+> diff --git a/pkgs/applications/networking/znc/modules.nix b/pkgs/applications/networking/znc/modules.nix
+> @@ -95,13 +95,13 @@ in rec {
+>  
+>    push = zncDerivation rec {
+>      name = "znc-push-${version}";
+> -    version = "git-2015-12-07";
+> +    version = "git-2016-07-28";
+>      module_name = "push";
+>  
+>      src = fetchgit {
+
+I do not see any git submodules here. So this could be also downloaded using fetchFromGitHub.
