@@ -1,15 +1,25 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qlipper: init at 2016-09-26
-Date: Sat, 15 Oct 2016 10:48:48 +0000
-Message-ID: <19575.c253976777@nixpkgs.nixlore.dev>
-In-Reply-To: <19575@nixpkgs.nixlore.dev>
-References: <19575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3lock-fancy: 2016-05-05 -> 2016-10-13
+Date: Sat, 15 Oct 2016 11:02:18 +0000
+Message-ID: <19572.rc83530056@nixpkgs.nixlore.dev>
+In-Reply-To: <19572.rc83528288@nixpkgs.nixlore.dev>
+References: <19572@nixpkgs.nixlore.dev> <19572.rc83528288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19575#issuecomment-253976777
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19572#discussion_r83530056
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally the latest LXQt application that is missing in nixpkgs.
+> diff --git a/pkgs/applications/window-managers/i3/lock-fancy.nix b/pkgs/applications/window-managers/i3/lock-fancy.nix
+> @@ -3,13 +3,13 @@
+>  }:
+>  
+>  stdenv.mkDerivation rec {
+> -  rev = "b7196aaff72b90bb6ea0464a9f7b37d140db3230";
+> -  name = "i3lock-fancy-2016-05-05_rev${builtins.substring 0 7 rev}";
+> +  rev = "546ce2e71bd2339f2134904c7d22062e86105b46";
+> +  name = "i3lock-fancy-2016-10-13_rev${builtins.substring 0 7 rev}";
+
+:+1: to `i3lock-fancy-unstable-2016-10-13_rev...`
