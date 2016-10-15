@@ -1,67 +1,49 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] libspotify: use fetchOneOf
-Date: Sat, 15 Oct 2016 16:05:33 +0000
-Message-ID: <19582.patch.5f3744a2a628@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] opendylan: use fetchOneOf
+Date: Sat, 15 Oct 2016 16:05:34 +0000
+Message-ID: <19582.patch.c4556b01faaa@nixpkgs.nixlore.dev>
 In-Reply-To: <19582@nixpkgs.nixlore.dev>
 References: <19582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19582/commits/5f3744a2a628f448a53a6a489f687dd975658ea9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19582/commits/c4556b01faaafc7698df960875ab8143e479108a
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libspotify/default.nix          | 34 ++++++++-----------
- 1 file changed, 15 insertions(+), 19 deletions(-)
+ pkgs/development/compilers/opendylan/bin.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/libspotify/default.nix b/pkgs/development/libraries/libspotify/default.nix
-index 951a939cbfbf..9cf5800e7caf 100644
---- a/pkgs/development/libraries/libspotify/default.nix
-+++ b/pkgs/development/libraries/libspotify/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, libspotify, alsaLib, readline, pkgconfig, apiKey, unzip, gnused }:
-+{ stdenv, fetchOneOf, libspotify, alsaLib, readline, pkgconfig, apiKey, unzip, gnused }:
+diff --git a/pkgs/development/compilers/opendylan/bin.nix b/pkgs/development/compilers/opendylan/bin.nix
+index 8382be7a2091..6ba40736b34d 100644
+--- a/pkgs/development/compilers/opendylan/bin.nix
++++ b/pkgs/development/compilers/opendylan/bin.nix
+@@ -1,19 +1,20 @@
+ # Binaries provided by Open Dylan to be used to bootstrap from source.
+ # The binaries can also be used as is.
+-{stdenv, fetchurl, patchelf, boehmgc, gnused, gcc, makeWrapper}:
++{stdenv, fetchOneOf, patchelf, boehmgc, gnused, gcc, makeWrapper}:
  
- let
-   version = "12.1.51";
-@@ -10,24 +10,20 @@ then throw "Check https://developer.spotify.com/technologies/libspotify/ for a t
- else stdenv.mkDerivation {
-   name = "libspotify-${version}";
+ stdenv.mkDerivation {
+   name = "opendylan-2013.2";
  
--  src =
--    if stdenv.system == "x86_64-linux" then
--      fetchurl {
--        url    = "https://developer.spotify.com/download/libspotify/libspotify-${version}-Linux-x86_64-release.tar.gz";
--        sha256 = "0n0h94i4xg46hfba95n3ypah93crwb80bhgsg00f6sms683lx8a3";
--      }
--    else if stdenv.system == "x86_64-darwin" then
--      fetchurl {
--        url    = "https://developer.spotify.com/download/libspotify/libspotify-${version}-Darwin-universal.zip";
--        sha256 = "1gcgrc8arim3hnszcc886lmcdb4iigc08abkaa02l6gng43ky1c0";
--      }
--    else if stdenv.system == "i686-linux" then
--      fetchurl {
--        url    = "https://developer.spotify.com/download/libspotify/libspotify-${version}-Linux-i686-release.tar.gz";
--        sha256 = "1bjmn64gbr4p9irq426yap4ipq9rb84zsyhjjr7frmmw22xb86ll";
--      }
--    else
--      null;
+-  src = if stdenv.system == "x86_64-linux" then fetchurl {
 +  src = fetchOneOf stdenv.system {
 +    "x86_64-linux" = {
-+      url    = "https://developer.spotify.com/download/libspotify/libspotify-${version}-Linux-x86_64-release.tar.gz";
-+      sha256 = "0n0h94i4xg46hfba95n3ypah93crwb80bhgsg00f6sms683lx8a3";
-+    };
-+    "x86_64-darwin" = {
-+      url    = "https://developer.spotify.com/download/libspotify/libspotify-${version}-Darwin-universal.zip";
-+      sha256 = "1gcgrc8arim3hnszcc886lmcdb4iigc08abkaa02l6gng43ky1c0";
+       url = http://opendylan.org/downloads/opendylan/2013.2/opendylan-2013.2-x86_64-linux.tar.bz2;
+       sha256 = "035brbw3hm7zrs593q4zc42yglj1gmmkw3b1r7zzlw3ks4i2lg7h";
+-    }
+-    else if stdenv.system == "i686-linux" then fetchurl {
 +    };
 +    "i686-linux" = {
-+      url    = "https://developer.spotify.com/download/libspotify/libspotify-${version}-Linux-i686-release.tar.gz";
-+      sha256 = "1bjmn64gbr4p9irq426yap4ipq9rb84zsyhjjr7frmmw22xb86ll";
+       url = http://opendylan.org/downloads/opendylan/2013.2/opendylan-2013.2-x86-linux.tar.bz2;
+       sha256 = "0c61ihvblcsjrw6ncr8x8ylhskcrqs8pajs4mg5di36cvqw12nq5";
+-    }
+-    else throw "platform ${stdenv.system} not supported.";
 +    };
 +  };
  
-   dontBuild = true;
+   buildInputs = [ patchelf boehmgc gnused makeWrapper ];
  
