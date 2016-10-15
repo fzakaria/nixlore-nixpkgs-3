@@ -1,17 +1,33 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "zohl" <zohl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: roxterm segfault
-Date: Sat, 15 Oct 2016 14:53:57 +0000
-Message-ID: <19579.c253988932@nixpkgs.nixlore.dev>
-In-Reply-To: <19579@nixpkgs.nixlore.dev>
-References: <19579@nixpkgs.nixlore.dev>
+Subject: nix-shell fails with "Argument list too long" for an npm package
+Date: Sat, 15 Oct 2016 15:56:56 +0000
+Message-ID: <19581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19579#issuecomment-253988932
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19581
+X-GitHub-Login: zohl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried updating to roxterm 2.9.7 and it did not fix it. We might need to switch to roxterm 3, but that brings new dependencies which I don't fully understand (like "po4a"), so not sure what to do about this...
+## Issue description
 
-I switched to using gnome-terminal for now.
+When I try to build `nodePackages.eslint` on master branch everything goes fine. Running nix-shell for the same package fails with message: 
+
+```
+Can't exec "bash": Argument list too long at /run/current-system/sw/bin/nix-shell line 309.
+Died at /run/current-system/sw/bin/nix-shell line 310.
+```
+### Steps to reproduce
+
+```
+nix-build -A nodePackages.eslint  ~/path/to/nixpkgs # ok
+nix-shell -A nodePackages.eslint  ~/path/to/nixpkgs # errored
+```
+## Technical details
+- System: nixos-version: 16.09.git.f4d07ac (Flounder)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: "15.09.1076.9220f03"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19581
