@@ -1,60 +1,38 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] google-music-manager: use fetchOneOf
-Date: Sat, 15 Oct 2016 16:05:42 +0000
-Message-ID: <19582.patch.9f29bc9afc87@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Fetch one of
+Date: Sat, 15 Oct 2016 16:20:53 +0000
+Message-ID: <19582.c253994197@nixpkgs.nixlore.dev>
 In-Reply-To: <19582@nixpkgs.nixlore.dev>
 References: <19582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19582/commits/9f29bc9afc87fdf20544023c764793ce0c8a0609
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19582#issuecomment-253994197
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/google-musicmanager/default.nix     | 22 +++++++++----------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+I don't like the use of strings like `fetchurl` and `requireFile`. Why not use the functions directly? I doubt the actual fetchers used (and that need to listed as arguments) will need to change often, so this seems just as amenable to automated generation/updates:
 
-diff --git a/pkgs/applications/audio/google-musicmanager/default.nix b/pkgs/applications/audio/google-musicmanager/default.nix
-index 72bec52b2663..ebd2908de6c1 100644
---- a/pkgs/applications/audio/google-musicmanager/default.nix
-+++ b/pkgs/applications/audio/google-musicmanager/default.nix
-@@ -1,10 +1,6 @@
--{ stdenv, fetchurl, readline, patchelf, ncurses, qt48, libidn, expat, flac
-+{ stdenv, fetchOneOf, readline, patchelf, ncurses, qt48, libidn, expat, flac
- , libvorbis }:
- 
--assert stdenv.system == "x86_64-linux" || stdenv.system == "i686-linux";
--let
--  archUrl = name: arch: "http://dl.google.com/linux/musicmanager/deb/pool/main/g/google-musicmanager-beta/${name}_${arch}.deb";
--in
- stdenv.mkDerivation rec {
-   version = "beta_1.0.243.1116-r0"; # friendly to nix-env version sorting algo
-   product = "google-musicmanager";
-@@ -16,16 +12,18 @@ stdenv.mkDerivation rec {
-   # curl http://dl.google.com/linux/musicmanager/deb/dists/stable/main/binary-amd64/Packages
-   # which will contain the links to all available *.debs for the arch.
- 
--  src = if stdenv.system == "x86_64-linux"
--    then fetchurl {
--      url    = archUrl name "amd64";
-+  src = fetchOneOf stdenv.system {
-+    "x86_64-linux" = {
-+      url = "http://dl.google.com/linux/musicmanager/deb/pool/main/g/google-musicmanager-beta/${name}_amd64.deb";
-       sha256 = "54f97f449136e173492d36084f2c01244b84f02d6e223fb8a40661093e0bec7c";
--    }
--    else fetchurl {
--        url    = archUrl name "i386";
--        sha256 = "121a7939015e2270afa3f1c73554102e2b4f2e6a31482ff7be5e7c28dd101d3c";
-     };
-+    "i686-linux" = {
-+      url = "http://dl.google.com/linux/musicmanager/deb/pool/main/g/google-musicmanager-beta/${name}_i386.deb";
-+      sha256 = "121a7939015e2270afa3f1c73554102e2b4f2e6a31482ff7be5e7c28dd101d3c";
-+    };
-+  };
- 
-+  # FIXME: use dpkg -x
-   unpackPhase = ''
-     ar vx ${src}
-     tar -xvf data.tar.lzma
+```
+src = {
+  "x86_64-linux-demo" = fetchurl {
+    url = "http://files.renoise.com/demo/Renoise_3_0_1_Demo_x86_64.tar.bz2";
+    sha256 = "1q7f94wz2dbz659kpp53a3n1qyndsk0pkb29lxdff4pc3ddqwykg";
+  };
+  "x86_64-linux" = requireFile {
+    url = "http://backstage.renoise.com/frontend/app/index.html#/login";
+    name = "rns_3_0_1_linux_x86_64.tar.gz";
+    sha256 = "1yb5w5jrg9dk9fg5rfvfk6p0rxn4r4i32vxp2l9lzhbs02pv15wd";
+  };
+  "i686-linux-demo" = fetchurl {
+    url = "http://files.renoise.com/demo/Renoise_3_0_1_Demo_x86.tar.bz2";
+    sha256 = "0dgqvib4xh2yhgh2wajj11wsb6xiiwgfkhyz32g8vnyaij5q8f58";
+  };
+  "i686-linux" = requireFile {
+    url = "http://backstage.renoise.com/frontend/app/index.html#/login";
+    name = "rns_3_0_1_reg_x86.tar.gz";
+    sha256 = "1swax2jz0gswdpzz8alwjfd8rhigc2yfspj7p8wvdvylqrf7n8q7";
+  };
+}."${stdenv.system}${demoStr}";
+```
