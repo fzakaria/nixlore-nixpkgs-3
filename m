@@ -1,30 +1,44 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <micheleguerinirocco@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkvtoolnix: fix GUI not being built
-Date: Sat, 15 Oct 2016 22:03:56 +0000
-Message-ID: <19584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkvtoolnix: fix GUI not being built
+Date: Sat, 15 Oct 2016 22:03:57 +0000
+Message-ID: <19584.patch.a188c80e58d6@nixpkgs.nixlore.dev>
+In-Reply-To: <19584@nixpkgs.nixlore.dev>
+References: <19584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19584/commits/a188c80e58d661a2a9884144646d83e70cf654a9
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-With `qt5.qtbase` the configure script will skip building the GUI because some dependency is missing
-###### Things done
-- [x] Tested using sandboxing
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/mkvtoolnix/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19584
-base-commit: 796264a708d85987e0e6a528203ade20462f3f9c
+diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
+index 0d02377b7140..c2b506b051ff 100644
+--- a/pkgs/applications/video/mkvtoolnix/default.nix
++++ b/pkgs/applications/video/mkvtoolnix/default.nix
+@@ -19,12 +19,17 @@ stdenv.mkDerivation rec {
+     sha256 = "1dyhlpik8d9z78dg47cha313r0dm9fcjg6hzkmzd2ng9yrq5pmdy";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig autoconf automake gettext ruby ];
++  nativeBuildInputs = [
++    autoconf automake
++    pkgconfig gettext ruby
++  ];
+ 
+   buildInputs = [
+-    expat file xdg_utils boost libebml zlib libmatroska libogg
+-    libvorbis flac
+-  ] ++ optional withGUI qt5.qtbase;
++    expat file xdg_utils
++    boost libebml zlib
++    libmatroska libogg libvorbis flac
++    (optional withGUI qt5.full)
++  ];
+ 
+   preConfigure = "./autogen.sh; patchShebangs .";
+   buildPhase   = "./drake -j $NIX_BUILD_CORES";
