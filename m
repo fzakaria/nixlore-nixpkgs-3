@@ -1,31 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Failing Darwin packages
-Date: Sat, 15 Oct 2016 04:46:54 +0000
-Message-ID: <18067.c253962703@nixpkgs.nixlore.dev>
+Date: Sat, 15 Oct 2016 06:17:39 +0000
+Message-ID: <18067.c253965833@nixpkgs.nixlore.dev>
 In-Reply-To: <18067@nixpkgs.nixlore.dev>
 References: <18067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18067#issuecomment-253962703
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18067#issuecomment-253965833
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure! I vaguely remember something but on my phone now. I'm going to
-devote some time this weekend fixing Nix to build on Darwin and then
-starting to fix the sandbox (hard to fix that if Nix doesn't build :P)
-On Sat, Oct 15, 2016 at 00:37 Matthew Justin Bauer notifications@github.com
-wrote:
-
-> @copumpkin https://github.com/copumpkin Is there an open issue for
-> Darwin sandboxing? The only information I can find of it is from the old
-> wiki page: https://nixos.org/wiki/Nix_on_OS_X#Darwin_Sandboxes.
-> 
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/18067#issuecomment-253962381,
-> or mute the thread
-> https://github.com/notifications/unsubscribe-auth/AAAKPzF_jgdPEsgLYUfYt8IucEw0Djdaks5q0FiWgaJpZM4JvBx1
-> .
+I've been using sandboxing for a little while now; it's really essential for avoiding "works for me" problems. The killer about fixing it in nixpkgs is that changing the sandbox definition there requires rebuilding everything. It's not that onerous to run `sandbox-exec -f nix.sb -- nix-build ...`, but it might be nicer if such ad hoc sandboxing was offered by the nix command line tools themselves.
