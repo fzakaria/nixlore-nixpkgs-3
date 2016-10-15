@@ -1,15 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fetchdata and fetchmulti
-Date: Sat, 15 Oct 2016 15:06:46 +0000
-Message-ID: <19540.c253989714@nixpkgs.nixlore.dev>
-In-Reply-To: <19540@nixpkgs.nixlore.dev>
-References: <19540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mfcj6510dw: init at 3.0.0-1
+Date: Sat, 15 Oct 2016 15:09:14 +0000
+Message-ID: <19499.rc83533865@nixpkgs.nixlore.dev>
+In-Reply-To: <19499.rc83155727@nixpkgs.nixlore.dev>
+References: <19499@nixpkgs.nixlore.dev> <19499.rc83155727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19540#issuecomment-253989714
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19499#discussion_r83533865
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas for now my approach to finding multi-arch binaries is to grep for `x86_64.*\.tar` but it's not perfect
+> diff --git a/pkgs/misc/cups/drivers/mfcj6510dwlpr/default.nix b/pkgs/misc/cups/drivers/mfcj6510dwlpr/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    patchelf --set-interpreter ${pkgsi686Linux.stdenv.cc.libc.out}/lib/ld-linux.so.2 \
+> +      --set-rpath $out/opt/brother/Printers/mfcj6510dw/inf:$out/opt/brother/Printers/mfcj6510dw/lpd \
+> +      $out/opt/brother/Printers/mfcj6510dw/lpd/brmfcj6510dwfilter
+> +    patchelf --set-interpreter ${pkgsi686Linux.stdenv.cc.libc.out}/lib/ld-linux.so.2 $out/usr/bin/brprintconf_mfcj6510dw
+> +
+> +    #stripping a hardcoded path.
+> +    ${utillinux}/bin/hexdump -ve '1/1 "%.2X"' $out/usr/bin/brprintconf_mfcj6510dw | \
+> +    sed 's.2F6F70742F62726F746865722F5072696E746572732F25732F696E662F6272257366756E63.62726d66636a36353130647766756e63000000000000000000000000000000000000000000.' | \
+
+@Mic92 sure I'll give it a shot.
