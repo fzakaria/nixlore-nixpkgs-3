@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python: add C++ compiler support for distutils
-Date: Sat, 15 Oct 2016 22:06:56 +0000
-Message-ID: <19585.c254013984@nixpkgs.nixlore.dev>
-In-Reply-To: <19585@nixpkgs.nixlore.dev>
-References: <19585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] facetimehd: 2016-05-02 -> 2016-10-09
+Date: Sat, 15 Oct 2016 22:35:20 +0000
+Message-ID: <19578.c254015213@nixpkgs.nixlore.dev>
+In-Reply-To: <19578@nixpkgs.nixlore.dev>
+References: <19578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19585#issuecomment-254013984
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19578#issuecomment-254015213
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl, thanks for your PR! By analyzing the history of the files in this pull request, we identified @cstrahan, @vbgl and @FRidh to be potential reviewers.
+Fixes https://github.com/NixOS/nixpkgs/issues/19410
