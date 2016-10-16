@@ -1,48 +1,35 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qt gstreamer plugin does not work
-Date: Sun, 16 Oct 2016 01:29:59 +0000
-Message-ID: <19587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add dante package & accompanying service module
+Date: Sun, 16 Oct 2016 04:26:36 +0000
+Message-ID: <19588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19587
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19588
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When developing a qt5 application using qtmultitmedia, this message is printed to stderr:
-```
- defaultServiceProvider::requestService(): no service found for - "org.qt-project.qt.mediaplayer"
-```
-Maybe has something to do with that qt_gstreamer1 uses qt4? maybe could be updated to use qt5 instead?
+###### Motivation for this change
 
-My nix-shell looks like this:
-```
-with import <nixpkgs> {}; {
-  tmpAoeu = stdenv.mkDerivation {
-    name = "tmpAoeu";
+Adds package and service module for the Dante SOCKS v4 & v5 proxy server.
 
-    hardeningDisable = [ "all" ];
-    buildInputs = [
-      cmake
-      qtcreator
-      qt5.full
-      gst_all_1.gstreamer
-      gst_all_1.gst-plugins-base
-      gst_all_1.gst-plugins-good
-      gst_all_1.gst-plugins-ugly
-      gst_all_1.gst-plugins-bad
-      gst_all_1.gst-libav
-      gst_plugins_base
-      gst_plugins_bad
-      gst_plugins_good
-      gst_plugins_ugly
-      qt_gstreamer1
-    ];
-  };
-}
-```
-NixOS 17.03pre92039.adfcc2d (Gorilla)
+Service module is pretty minimal as Dante/sockd's configuration is both pretty flexible and a stable format, not sure how much benefit there is in tightly wrapping it.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/19587
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19588
+base-commit: 69e649503f7d8fefff1d86bcab468faa37917473
