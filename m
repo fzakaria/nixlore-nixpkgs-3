@@ -1,44 +1,43 @@
 From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] google-authenticator: rename from googleAuthenticator
-Date: Sun, 16 Oct 2016 16:46:06 +0000
-Message-ID: <19603.patch.f87e998c513c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] google-authenticator: adopt package
+Date: Sun, 16 Oct 2016 16:46:07 +0000
+Message-ID: <19603.patch.31b4fcd0b743@nixpkgs.nixlore.dev>
 In-Reply-To: <19603@nixpkgs.nixlore.dev>
 References: <19603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19603/commits/f87e998c513c9e7c04b4ba16bec03107d53eac22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19603/commits/31b4fcd0b7438cb2d69537f0fb1ed3ec85fd6b0f
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/aliases.nix      | 1 +
- pkgs/top-level/all-packages.nix | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/google-authenticator/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 14c3e513d6c6..a594feb9e48f 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -51,6 +51,7 @@ doNotDisplayTwice rec {
-   fuse_zip = fuse-zip; # added 2016-04-27
-   gettextWithExpat = gettext; # 2016-02-19
-   git-hub = gitAndTools.git-hub; # added 2016-04-29
-+  googleAuthenticator = google-authenticator # added 2016-10-16
-   grantlee5 = qt5.grantlee;  # added 2015-12-19
-   gupnptools = gupnp-tools;  # added 2015-12-19
-   gnustep-make = gnustep.make; # added 2016-7-6
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 00b05fce30f8..cd279127fb69 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1876,7 +1876,7 @@ in
-   # rename to upower-notify?
-   go-upower-notify = callPackage ../tools/misc/upower-notify { };
+diff --git a/pkgs/os-specific/linux/google-authenticator/default.nix b/pkgs/os-specific/linux/google-authenticator/default.nix
+index 3402f7a7013f..0e5f62083829 100644
+--- a/pkgs/os-specific/linux/google-authenticator/default.nix
++++ b/pkgs/os-specific/linux/google-authenticator/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pam, qrencode }:
++{ stdenv, lib, fetchurl, pam, qrencode }:
  
--  googleAuthenticator = callPackage ../os-specific/linux/google-authenticator { };
-+  google-authenticator = callPackage ../os-specific/linux/google-authenticator { };
+ stdenv.mkDerivation rec {
+   name = "google-authenticator-1.0";
+@@ -20,10 +20,11 @@ stdenv.mkDerivation rec {
+     cp google-authenticator $out/bin
+   '';
  
-   google-cloud-sdk = callPackage ../tools/admin/google-cloud-sdk { };
- 
+-  meta = {
++  meta = with lib; {
+     homepage = https://code.google.com/p/google-authenticator/;
+     description = "Two-step verification, with pam module";
+-    license = stdenv.lib.licenses.asl20;
+-    platforms = stdenv.lib.platforms.linux;
++    license = licenses.asl20;
++    maintainers = with maintainers; [ aneeshusa ];
++    platforms = platforms.linux;
+   };
+ }
