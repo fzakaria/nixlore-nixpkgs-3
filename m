@@ -1,17 +1,33 @@
 From: "aske" <aske@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Expose mkOcamlPackages
-Date: Sun, 16 Oct 2016 18:05:28 +0000
-Message-ID: <19602.c254063072@nixpkgs.nixlore.dev>
-In-Reply-To: <19602@nixpkgs.nixlore.dev>
-References: <19602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml-ng: export mkOcamlPackages
+Date: Sun, 16 Oct 2016 18:15:05 +0000
+Message-ID: <19605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19602#issuecomment-254063072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19605
 X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I'll make the change in a minute.
+###### Motivation for this change
 
-Also, just being curious -- what kind of changes have you made to the compiler?
+Fixes #19602.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19605
+base-commit: 8d80ad4175b6c29f085a62549e96a3bd1e9950f0
