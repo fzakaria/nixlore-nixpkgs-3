@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incorrect Home Directory Permissions
-Date: Tue, 11 Oct 2016 14:33:52 +0000
-Message-ID: <10888.c252934883@nixpkgs.nixlore.dev>
-In-Reply-To: <10888@nixpkgs.nixlore.dev>
-References: <10888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bring Darwin frameworks and libs into scope in all packages by default
+Date: Sun, 16 Oct 2016 21:43:44 +0000
+Message-ID: <10653.c254077279@nixpkgs.nixlore.dev>
+In-Reply-To: <10653@nixpkgs.nixlore.dev>
+References: <10653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10888#issuecomment-252934883
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10653#issuecomment-254077279
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I've experienced that too recently on master.
+@copumpkin, @vbgl, @acowley, @grahamc, could you help to rebase this?
