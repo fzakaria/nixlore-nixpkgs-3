@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "dipinhora" <dipinhora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Python: use separate output for tkinter
-Date: Sun, 16 Oct 2016 02:25:18 +0000
-Message-ID: <19309.c254023226@nixpkgs.nixlore.dev>
-In-Reply-To: <19309@nixpkgs.nixlore.dev>
-References: <19309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 2016-07-26 -> 0.5.1
+Date: Sun, 16 Oct 2016 03:51:22 +0000
+Message-ID: <19457.c254025769@nixpkgs.nixlore.dev>
+In-Reply-To: <19457@nixpkgs.nixlore.dev>
+References: <19457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19309#issuecomment-254023226
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19457#issuecomment-254025769
+X-GitHub-Login: dipinhora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, it actually seems to have broken the python build, which prevents bootstrap 😢
+Updated to the recently released 0.5.1.
