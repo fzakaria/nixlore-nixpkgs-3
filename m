@@ -1,51 +1,17 @@
-From: "derchris" <derchris@me.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] add default values for listen, add module to modules list
-Date: Sun, 16 Oct 2016 21:59:48 +0000
-Message-ID: <19607.patch.1bd67c99a563@nixpkgs.nixlore.dev>
-In-Reply-To: <19607@nixpkgs.nixlore.dev>
-References: <19607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python: no separate output for tkinter but build interpreter twice
+Date: Sun, 16 Oct 2016 22:02:41 +0000
+Message-ID: <19594.c254078337@nixpkgs.nixlore.dev>
+In-Reply-To: <19594@nixpkgs.nixlore.dev>
+References: <19594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19607/commits/1bd67c99a563d8e32703f82d5882809dc3e31f45
-X-GitHub-Login: derchrisuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19594#issuecomment-254078337
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix            | 1 +
- nixos/modules/services/backup/bareos.nix | 3 ++-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+Okay, this appears to have fixed the Darwin stdenv bootstrap in staging, thanks! I'd probably leave `pythonFull = python.withPackages (p: [ p.tkinter ])` definition in here just because it's likely to be in a lot of people's development environment definitions.
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 2daa0854fa4e..fd00c37b2289 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -122,6 +122,7 @@
-   ./services/audio/ympd.nix
-   ./services/backup/almir.nix
-   ./services/backup/bacula.nix
-+  ./services/backup/bareos.nix
-   ./services/backup/crashplan.nix
-   ./services/backup/mysql-backup.nix
-   ./services/backup/postgresql-backup.nix
-diff --git a/nixos/modules/services/backup/bareos.nix b/nixos/modules/services/backup/bareos.nix
-index 0f5acc7be630..9bce1bb481b1 100644
---- a/nixos/modules/services/backup/bareos.nix
-+++ b/nixos/modules/services/backup/bareos.nix
-@@ -80,13 +80,14 @@ in {
-           options = {
-             protocol = mkOption {
-               type = types.enum ["ipv4" "ipv6"];
-+              default = "ipv4";
-               description = ''
-                 IP type, IPv4 or IPv6.
-               '';
-             };
-             addr = mkOption {
-               type = types.nullOr types.str;
--              default = null;
-+              default = "127.0.0.1";
-               description = ''
-                 IP address client should listen on.
-               '';
+I'd also be okay with merging this ASAP because staging is broken right now 😄
