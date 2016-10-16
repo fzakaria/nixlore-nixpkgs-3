@@ -1,15 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Was exercism dropped from nixpkgs?
-Date: Sun, 16 Oct 2016 18:49:14 +0000
-Message-ID: <19597.c254065800@nixpkgs.nixlore.dev>
-In-Reply-To: <19597@nixpkgs.nixlore.dev>
-References: <19597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: fix GUI not being built
+Date: Sun, 16 Oct 2016 19:44:29 +0000
+Message-ID: <19584.c254069476@nixpkgs.nixlore.dev>
+In-Reply-To: <19584@nixpkgs.nixlore.dev>
+References: <19584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19597#issuecomment-254065800
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19584#issuecomment-254069476
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed! For some reason it did not appear in `pkgs/top-level/all-packages.nix` and thus was forgotten from this pull request. Not being a Go developer myself, I'm not sure how I could restore it properly.
+Well, it seems I have messed up my local branch. You are totally right.
