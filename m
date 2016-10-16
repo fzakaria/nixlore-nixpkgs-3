@@ -1,12 +1,12 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nvidia-x11: 367.35 -> 367.57
-Date: Sun, 16 Oct 2016 14:56:11 +0000
-Message-ID: <19467.rc83552916@nixpkgs.nixlore.dev>
+Date: Sun, 16 Oct 2016 15:09:09 +0000
+Message-ID: <19467.rc83553186@nixpkgs.nixlore.dev>
 In-Reply-To: <19467.rc83158250@nixpkgs.nixlore.dev>
 References: <19467@nixpkgs.nixlore.dev> <19467.rc83158250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19467#discussion_r83552916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19467#discussion_r83553186
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        url = "http://us.download.nvidia.com/XFree86/Linux-x86_64/${versionNumber}/NVIDIA-Linux-x86_64-${versionNumber}.run";
 > +        sha256 = "0lc87bgr29l9idhy2a4bsplkwx9r0dz9kjhcc5xq2xqkkyr5sqd1";
 
-Sorry @vcunat, but the download.nvidia.com wasn't providing this file at this time, and I was only able to reliably find it on the US mirror.
+I just verified their other mirrors and found they now contain this version. I just pushed an update to fix it to both release-16.09 and unstable.
