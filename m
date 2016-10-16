@@ -1,35 +1,25 @@
-From: "Ruben Maher" <r@rkm.id.au>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: Pass required --report-stats opt
-Date: Sun, 16 Oct 2016 08:10:42 +0000
-Message-ID: <19591.patch.443d83394782@nixpkgs.nixlore.dev>
-In-Reply-To: <19591@nixpkgs.nixlore.dev>
-References: <19591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: fix GUI not being built
+Date: Sun, 16 Oct 2016 08:51:27 +0000
+Message-ID: <19584.c254035199@nixpkgs.nixlore.dev>
+In-Reply-To: <19584@nixpkgs.nixlore.dev>
+References: <19584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19591/commits/443d83394782c108e1c0d8ddf44c0b11dd180770
-X-GitHub-Login: eqyiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19584#issuecomment-254035199
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/matrix-synapse.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+The current nix expression works (at least for me). So why the change of the dependency on Qt5? 
 
-diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
-index 4145f8fa957a..b5be7f95c69c 100644
---- a/nixos/modules/services/misc/matrix-synapse.nix
-+++ b/nixos/modules/services/misc/matrix-synapse.nix
-@@ -561,7 +561,11 @@ in {
-           mkdir -p /var/lib/matrix-synapse
-           chmod 700 /var/lib/matrix-synapse
-           chown -R matrix-synapse:matrix-synapse /var/lib/matrix-synapse
--          ${cfg.package}/bin/homeserver --config-path ${configFile} --keys-directory /var/lib/matrix-synapse/ --generate-keys
-+          ${cfg.package}/bin/homeserver \
-+            --config-path ${configFile} \
-+            --keys-directory /var/lib/matrix-synapse/ \
-+            --generate-keys \
-+            --report-stats ${if cfg.report_stats then "yes" else "no"}
-         fi
-       '';
-       serviceConfig = {
+The dependency on `qt5.qtbase` in `buildInputs` has been discussed in https://github.com/NixOS/nixpkgs/pull/18871. See in particular the comment from  @dezgeg https://github.com/NixOS/nixpkgs/pull/18871#discussion_r80229866.:
+
+> Actually you should just move it outside the list, like:
+> 
+> ] ++ optional withGUI qt5.qtbase;
+> 
+> ...because now you have a one-element list containing qt5.qtbase in buildInputs, which confuses mkDerivation.
+
+With that `qt5.qtbase` is enough for building the GUI of `mkvtoolnix`.
