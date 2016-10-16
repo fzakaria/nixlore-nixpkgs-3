@@ -1,29 +1,25 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python: add C++ compiler support for distutils
-Date: Sun, 16 Oct 2016 17:18:19 +0000
-Message-ID: <19585.rc83555605@nixpkgs.nixlore.dev>
-In-Reply-To: <19585.rc83554264@nixpkgs.nixlore.dev>
-References: <19585@nixpkgs.nixlore.dev> <19585.rc83554264@nixpkgs.nixlore.dev>
+Date: Sun, 16 Oct 2016 17:20:45 +0000
+Message-ID: <19585.rc83555648@nixpkgs.nixlore.dev>
+In-Reply-To: <19585.rc83554302@nixpkgs.nixlore.dev>
+References: <19585@nixpkgs.nixlore.dev> <19585.rc83554302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19585#discussion_r83555605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19585#discussion_r83555648
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-> @@ -55,6 +55,13 @@ let
-> [...]
+> diff --git a/pkgs/development/python-modules/numpy.nix b/pkgs/development/python-modules/numpy.nix
+> @@ -12,6 +12,12 @@ in buildPythonPackage (args // rec {
+>    buildInputs = args.buildInputs or [ gfortran nose ];
+>    propagatedBuildInputs = args.propagatedBuildInputs or [ passthru.blas ];
 >  
-> +      # Patch from http://bugs.python.org/issue1222585 adapted to work with
-> +      # `patch -p1' and with last hunk removed
-> +      # Upstream distutils is calling C compiler to compile C++ code, which
-> +      # only works for GCC and Apple Clang. This makes distutils to call C++
-> +      # compiler when needed.
-> +      ./python-2.7-distutils-C++.patch
-> +
+> +  patches = lib.optionals isPy27 [
+> +    # See cpython 2.7 patches.
+> +    # numpy.distutils is used by cython during it's check phase
+> +    ./numpy-distutils-C++.patch
 
-You can see in the original issue http://bugs.python.org/issue1222585 that distutils were considered frozen at the time, so this has became a won't fix. This Arfrever person was maintaining it outside of the source tree. The patch is supposed to fix things that get compiled with non-gcc on any platform, but the main target is of course Darwin.
-
-There are also patches presented for python 3.3 and 3.4, it doesn't look like it made to python 3.5. I personally don't consciously use any python3 software and I don't know if they use distutils or if they use C++ code at all.
+I made this patch myself. I don't see the point of reporting the issue before the main distutils patch is merged to python2, which won't happen.
