@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Platform-specific git credential helper is not installed on OS X
-Date: Sun, 16 Oct 2016 11:03:31 +0000
-Message-ID: <14933.closed.1476615811@nixpkgs.nixlore.dev>
-In-Reply-To: <14933@nixpkgs.nixlore.dev>
-References: <14933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] setup.sh: substitute uses only valid bash names
+Date: Sun, 16 Oct 2016 12:19:30 +0000
+Message-ID: <14907.c254043774@nixpkgs.nixlore.dev>
+In-Reply-To: <14907@nixpkgs.nixlore.dev>
+References: <14907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14933
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14907#issuecomment-254043774
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Yes, explained in 577fefe1d36. (We've always been attempting those bogus substitutions, only it was silent.)
