@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: deprecation, warnRenamed, release constants
-Date: Sun, 16 Oct 2016 11:22:26 +0000
-Message-ID: <19315.c254041130@nixpkgs.nixlore.dev>
-In-Reply-To: <19315@nixpkgs.nixlore.dev>
-References: <19315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cmake: Improve build when stdenv.glibc isn't present, bootstrap in parallel
+Date: Sun, 16 Oct 2016 11:48:12 +0000
+Message-ID: <19514.c254042267@nixpkgs.nixlore.dev>
+In-Reply-To: <19514@nixpkgs.nixlore.dev>
+References: <19514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19315#issuecomment-254041130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19514#issuecomment-254042267
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ref. about problems with `nix-env`: https://github.com/NixOS/nixpkgs/commit/8e8e23de33
+Yeah, this should be tested on Darwin before merging (I can only confirm it evaluates).
