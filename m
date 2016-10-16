@@ -1,33 +1,44 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [WIP] Adopt google authenticator
-Date: Sun, 16 Oct 2016 16:46:05 +0000
-Message-ID: <19603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] google-authenticator: rename from googleAuthenticator
+Date: Sun, 16 Oct 2016 16:46:06 +0000
+Message-ID: <19603.patch.f87e998c513c@nixpkgs.nixlore.dev>
+In-Reply-To: <19603@nixpkgs.nixlore.dev>
+References: <19603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19603/commits/f87e998c513c9e7c04b4ba16bec03107d53eac22
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The existing URL for the Google Authenticator source has been taken down. I have asked the maintainers to make a new release, and will update this PR with the new version once it is out.
-
-I am planning to send a separate PR for a google-authenticator PAM module that I have been using in the near future.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/19603
-base-commit: 8cbdd9d0c290e294a9d783c8868e738db05c9ce2
+ pkgs/top-level/aliases.nix      | 1 +
+ pkgs/top-level/all-packages.nix | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 14c3e513d6c6..a594feb9e48f 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -51,6 +51,7 @@ doNotDisplayTwice rec {
+   fuse_zip = fuse-zip; # added 2016-04-27
+   gettextWithExpat = gettext; # 2016-02-19
+   git-hub = gitAndTools.git-hub; # added 2016-04-29
++  googleAuthenticator = google-authenticator # added 2016-10-16
+   grantlee5 = qt5.grantlee;  # added 2015-12-19
+   gupnptools = gupnp-tools;  # added 2015-12-19
+   gnustep-make = gnustep.make; # added 2016-7-6
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 00b05fce30f8..cd279127fb69 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1876,7 +1876,7 @@ in
+   # rename to upower-notify?
+   go-upower-notify = callPackage ../tools/misc/upower-notify { };
+ 
+-  googleAuthenticator = callPackage ../os-specific/linux/google-authenticator { };
++  google-authenticator = callPackage ../os-specific/linux/google-authenticator { };
+ 
+   google-cloud-sdk = callPackage ../tools/admin/google-cloud-sdk { };
+ 
