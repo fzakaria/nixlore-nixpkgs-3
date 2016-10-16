@@ -1,29 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "derchrisuk" <derchrisuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Python: no separate output for tkinter but build interpreter twice
-Date: Sun, 16 Oct 2016 21:58:48 +0000
-Message-ID: <19594.c254078118@nixpkgs.nixlore.dev>
-In-Reply-To: <19594@nixpkgs.nixlore.dev>
-References: <19594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] bareos: add service module for bareos
+Date: Sun, 16 Oct 2016 21:59:44 +0000
+Message-ID: <19607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19594#issuecomment-254078118
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19607
+X-GitHub-Login: derchrisuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct
+###### Motivation for this change
 
-On Oct 16, 2016 11:43 PM, "Daniel Peebles" notifications@github.com wrote:
+Added a new service module for bareos.
+At this time only the client side has been added.
+Bareos server side will be added later.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> @FRidh https://github.com/FRidh just to make sure I understand this
-> properly, the old pythonFull boils down to python.withPackages (p: [
-> p.tkinter ]) after this, right?
-> 
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/19594#issuecomment-254077234, or mute
-> the thread
-> https://github.com/notifications/unsubscribe-auth/ACB87w207AsWrW4LaUbTclDO5Dj0EgTiks5q0ppngaJpZM4KX9ba
-> .
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19607
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
