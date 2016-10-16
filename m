@@ -1,15 +1,24 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Python: no separate output for tkinter but build interpreter twice
-Date: Sun, 16 Oct 2016 22:26:17 +0000
-Message-ID: <19594.c254079661@nixpkgs.nixlore.dev>
-In-Reply-To: <19594@nixpkgs.nixlore.dev>
-References: <19594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python: add C++ compiler support for distutils
+Date: Sun, 16 Oct 2016 22:37:13 +0000
+Message-ID: <19585.rc83562082@nixpkgs.nixlore.dev>
+In-Reply-To: <19585.rc83554310@nixpkgs.nixlore.dev>
+References: <19585@nixpkgs.nixlore.dev> <19585.rc83554310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19594#issuecomment-254079661
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19585#discussion_r83562082
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyone mind if I merge?
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4146,9 +4146,16 @@ in {
+>      # For testing
+>      nativeBuildInputs = with self; [ numpy pkgs.ncurses ];
+>  
+> +    # cython's testsuite requires npy_isinf to return sign of the infinity, but
+> +    # a C99 conformant is only required to return a non zero value
+> +    patches = [ ../development/python-modules/cython_test.patch ];
+
+cython/cython#1491
