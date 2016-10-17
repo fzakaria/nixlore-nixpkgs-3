@@ -1,15 +1,27 @@
-From: "scolobb" <scolobb@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bibtex2html: init at 1.98
-Date: Mon, 17 Oct 2016 15:01:13 +0000
-Message-ID: <19627.c254233159@nixpkgs.nixlore.dev>
-In-Reply-To: <19627@nixpkgs.nixlore.dev>
-References: <19627@nixpkgs.nixlore.dev>
+Date: Mon, 17 Oct 2016 15:05:18 +0000
+Message-ID: <19627.rc83663683@nixpkgs.nixlore.dev>
+In-Reply-To: <19627.patch.40bc398aa077@nixpkgs.nixlore.dev>
+References: <19627@nixpkgs.nixlore.dev> <19627.patch.40bc398aa077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19627#issuecomment-254233159
-X-GitHub-Login: scolobb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19627#discussion_r83663683
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I try to debug this package with `nix-shell`, it tells me it cannot create the corresponding directory under `/nix/store` ("Read-only file system").  The same thing happens with other OCaml packages, so I suppose the issue is not related to `bibtex2html`.
+> diff --git a/pkgs/tools/misc/bibtex2html/default.nix b/pkgs/tools/misc/bibtex2html/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = http://www.lri.fr/~filliatr/ftp/bibtex2html/bibtex2html-1.98.tar.gz;
+> +    sha256 = "1mh6hxmc9qv05hgjc11m2zh5mk9mk0kaqp59pny18ypqgfws09g9";
+> +  };
+> +
+> +  buildInputs = [ ocaml findlib ];
+> +
+
+findlib is not necessary to build `bibtex2html`
