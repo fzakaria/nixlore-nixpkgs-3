@@ -1,31 +1,33 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt gstreamer plugin does not work
-Date: Mon, 17 Oct 2016 14:43:28 +0000
-Message-ID: <19587.c254227830@nixpkgs.nixlore.dev>
-In-Reply-To: <19587@nixpkgs.nixlore.dev>
-References: <19587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Python: change default to `python3`
+Date: Mon, 17 Oct 2016 14:47:35 +0000
+Message-ID: <19626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19587#issuecomment-254227830
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19626
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the binaries need to be "wrapped" with GST_PLUGIN_PATH environment variable. Here is how I once wrapped a Qt application:
+###### Motivation for this change
 
-``` nix
-    installPhase = ''
-      make install
+https://github.com/NixOS/nixpkgs/issues/18185
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-      # Wrap with GStreamer and Qt plugins
-      wrapProgram "$out/bin/qt-app" \
-          --prefix QT_PLUGIN_PATH : \
-             ${stdenv.lib.makeSearchPath "/lib/qt5/plugins" [ qt5Full ]} \
-          --prefix QML2_IMPORT_PATH : \
-              ${stdenv.lib.makeSearchPath "lib/qt5/qml/" [ qt5Full ]} \
-          --prefix GST_PLUGIN_PATH : \
-          "${with gst_all_1; stdenv.lib.makeSearchPath "lib/gstreamer-1.0" [ gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly ]}" \
-          --prefix NIX_PROFILES : "${qt5Full}"
-    '';
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19626
+base-commit: 2ce45fbf0d491209758faf57522568e91ff88874
