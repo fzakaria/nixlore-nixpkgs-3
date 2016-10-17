@@ -1,15 +1,31 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: Pass required --report-stats opt
-Date: Mon, 17 Oct 2016 19:04:46 +0000
-Message-ID: <19591.c254301946@nixpkgs.nixlore.dev>
-In-Reply-To: <19591@nixpkgs.nixlore.dev>
-References: <19591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tox: bump version to 2.4.1
+Date: Mon, 17 Oct 2016 19:06:02 +0000
+Message-ID: <19630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19591#issuecomment-254301946
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19630
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The line immediately before the lines you highlighted guards that check with `if config_args.generate_config`, which afaict we are not passing. The option should be harmless, but shouldn't be necessary. I'd like to understand what exactly @eqyiel observed rather than just reverting the change and forgetting about it, so we can determine if there's a bug elsewhere (perhaps even upstream).
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19630
+base-commit: 42cc06c2dfc7aa30d3d7fbda5ce8bb5e818224c0
