@@ -1,15 +1,16 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peruse: init at 1.1
-Date: Mon, 17 Oct 2016 12:24:03 +0000
-Message-ID: <19621.c254192534@nixpkgs.nixlore.dev>
-In-Reply-To: <19621@nixpkgs.nixlore.dev>
-References: <19621@nixpkgs.nixlore.dev>
+Subject: Re: pmount isn't installed with suid root
+Date: Mon, 17 Oct 2016 12:50:29 +0000
+Message-ID: <19617.c254198092@nixpkgs.nixlore.dev>
+In-Reply-To: <19617@nixpkgs.nixlore.dev>
+References: <19617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19621#issuecomment-254192534
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19617#issuecomment-254198092
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since `kirigami` is a Tier 1 library, I think it should go in `qt5LibsFun` so that it gets built for every available version of Qt. That will also give us a seamless transition when it eventually moves into Frameworks.
+Here is a hint: http://nixos.org/nixos/manual/options.html#opt-security.setuidPrograms
+An example of configuration for slock: https://nixos.org/wiki/Slock
