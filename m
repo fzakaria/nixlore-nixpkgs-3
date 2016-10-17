@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: fix detection of unsupported linker flags on cygwin
-Date: Mon, 17 Oct 2016 14:27:50 +0000
-Message-ID: <19625.c254223188@nixpkgs.nixlore.dev>
-In-Reply-To: <19625@nixpkgs.nixlore.dev>
-References: <19625@nixpkgs.nixlore.dev>
+Subject: Re: How to fix "warning: not applying UID change ..." warnings
+Date: Mon, 17 Oct 2016 14:37:47 +0000
+Message-ID: <19599.c254226192@nixpkgs.nixlore.dev>
+In-Reply-To: <19599@nixpkgs.nixlore.dev>
+References: <19599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19625#issuecomment-254223188
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19599#issuecomment-254226192
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@corngood, thanks for your PR! By analyzing the history of the files in this pull request, we identified @fpletz, @edolstra and @gridaphobe to be potential reviewers.
+AFAIK, you have to do that manually, with e.g. find/chown/usermod.
