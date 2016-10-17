@@ -1,15 +1,33 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "scolobb" <scolobb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-optimise.timer empty
-Date: Mon, 17 Oct 2016 14:49:39 +0000
-Message-ID: <19610.c254229663@nixpkgs.nixlore.dev>
-In-Reply-To: <19610@nixpkgs.nixlore.dev>
-References: <19610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bibtex2html: init at 1.98
+Date: Mon, 17 Oct 2016 14:59:21 +0000
+Message-ID: <19627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19610#issuecomment-254229663
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19627
+X-GitHub-Login: scolobb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How would I set the service to run?
+###### Motivation for this change
+
+Add `bibtex2html`—a convenient tool for converting BibTeX bibliographies to HTML.
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19627
+base-commit: ba42683e9afd8f3195d2c9659bb5f9f368ea0560
