@@ -1,15 +1,24 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screenFetch: 2016-01-13 -> 2016-10-11
-Date: Mon, 17 Oct 2016 07:01:44 +0000
-Message-ID: <19609.merged.1476687704@nixpkgs.nixlore.dev>
-In-Reply-To: <19609@nixpkgs.nixlore.dev>
-References: <19609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python: add C++ compiler support for distutils
+Date: Mon, 17 Oct 2016 07:18:35 +0000
+Message-ID: <19585.rc83587510@nixpkgs.nixlore.dev>
+In-Reply-To: <19585.rc83554310@nixpkgs.nixlore.dev>
+References: <19585@nixpkgs.nixlore.dev> <19585.rc83554310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19609
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19585#discussion_r83587510
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58e552fc6d63a5e1daa1adcdad601cdbbdf74569.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4146,9 +4146,16 @@ in {
+>      # For testing
+>      nativeBuildInputs = with self; [ numpy pkgs.ncurses ];
+>  
+> +    # cython's testsuite requires npy_isinf to return sign of the infinity, but
+> +    # a C99 conformant is only required to return a non zero value
+> +    patches = [ ../development/python-modules/cython_test.patch ];
+
+thanks
