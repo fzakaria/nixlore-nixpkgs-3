@@ -1,23 +1,31 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "imuli" <imuli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlterm: fix mouse keybinding with numlock
-Date: Mon, 17 Oct 2016 17:12:03 +0000
-Message-ID: <19613.rc83689952@nixpkgs.nixlore.dev>
-In-Reply-To: <19613.rc83639282@nixpkgs.nixlore.dev>
-References: <19613@nixpkgs.nixlore.dev> <19613.rc83639282@nixpkgs.nixlore.dev>
+Subject: localectl fails to find x11 keyboard definitions
+Date: Mon, 17 Oct 2016 17:37:44 +0000
+Message-ID: <19629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19613#discussion_r83689952
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19629
+X-GitHub-Login: imuli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/mlterm/default.nix b/pkgs/applications/misc/mlterm/default.nix
-> @@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
->      harfbuzz fribidi m17n_lib openssl libssh2
->    ];
->  
-> +  patches = [ ./x_shortcut.c.patch ]; #fixes numlock in 3.7.2. https://bitbucket.org/arakiken/mlterm/commits/4820d42c7abfe1760a5ea35492c83be469c642b3
-> +
+## Issue description
 
-seems redundant but I guess it can't hurt.
+`localectl` (apparently part of `systemd`) looks in `/usr/share/X11/xkb` for keyboard definitions, not `/etc/X11/xkb' or '/nix/store/.../`.
+### Steps to reproduce
+
+```
+$ localectl list-x11-keymap-options
+Failed to open keyboard mapping list. No such file or directory
+
+$ strace localectl list-x11-keymap-options |& grep xkb
+open("/usr/share/X11/xkb/rules/base.lst", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+```
+## Technical details
+- System: 16.09.733.246c937 (Flounder)
+- Nix version: nix-env (Nix) 1.11.4
+- Nixpkgs version: 16.09.733.246c937"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19629
