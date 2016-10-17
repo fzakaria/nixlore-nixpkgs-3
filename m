@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bash4 or Fish shell
-Date: Mon, 17 Oct 2016 14:23:51 +0000
-Message-ID: <19519.closed.1476714231@nixpkgs.nixlore.dev>
-In-Reply-To: <19519@nixpkgs.nixlore.dev>
-References: <19519@nixpkgs.nixlore.dev>
+Subject: Re: slic3r gui fails
+Date: Mon, 17 Oct 2016 14:48:31 +0000
+Message-ID: <19271.c254229342@nixpkgs.nixlore.dev>
+In-Reply-To: <19271@nixpkgs.nixlore.dev>
+References: <19271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19519
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19271#issuecomment-254229342
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@timor: Hm, your opengl bump is exactly like mine, so there must be something else.
