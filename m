@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make `overridePackages` extend rather than replace existing overrides
-Date: Mon, 17 Oct 2016 21:13:38 +0000
-Message-ID: <19496.c254335878@nixpkgs.nixlore.dev>
-In-Reply-To: <19496@nixpkgs.nixlore.dev>
-References: <19496@nixpkgs.nixlore.dev>
+Subject: Re: Update facetimehd for 4.8
+Date: Mon, 17 Oct 2016 22:10:24 +0000
+Message-ID: <19410.c254349744@nixpkgs.nixlore.dev>
+In-Reply-To: <19410@nixpkgs.nixlore.dev>
+References: <19410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19496#issuecomment-254335878
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19410#issuecomment-254349744
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cstrahan yeah, typing that last comment I realized just how confusing those identifiers are. All the more reason for standardizing on `extend` long-term :).
+Thanks for working on the fix. Haven't hit any issues in 4.8 so far.
+
+I'm also in favor or switching to mainline but I couldn't find anything upstream that mentions deprecating their master branch. Any sources?
