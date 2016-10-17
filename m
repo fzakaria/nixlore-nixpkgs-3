@@ -1,15 +1,17 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "nhooyr" <nhooyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: Pass required --report-stats opt
-Date: Mon, 17 Oct 2016 03:14:34 +0000
-Message-ID: <19591.c254103419@nixpkgs.nixlore.dev>
-In-Reply-To: <19591@nixpkgs.nixlore.dev>
-References: <19591@nixpkgs.nixlore.dev>
+Subject: Re: openssh ssh_exchange_identification
+Date: Mon, 17 Oct 2016 05:08:52 +0000
+Message-ID: <19589.c254113711@nixpkgs.nixlore.dev>
+In-Reply-To: <19589@nixpkgs.nixlore.dev>
+References: <19589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19591#issuecomment-254103419
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19589#issuecomment-254113711
+X-GitHub-Login: nhooyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's odd, it's been running fine here. Are you sure your config file is being read properly?
+This is happening because of https://github.com/NixOS/nixpkgs/blob/cd673d3c260558678b8bf7b60feec4a19d762b2d/nixos/modules/services/networking/ssh/sshd.nix#L262
+
+I'll create a PR with a fix tomorrow.
