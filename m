@@ -1,35 +1,16 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guile: 2.0.12 -> 2.0.13 (for CVE)
-Date: Mon, 17 Oct 2016 07:50:01 +0000
-Message-ID: <19614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guile: 2.0.12 -> 2.0.13
+Date: Mon, 17 Oct 2016 07:50:02 +0000
+Message-ID: <19614.patch.c959cc3d9cb3@nixpkgs.nixlore.dev>
+In-Reply-To: <19614@nixpkgs.nixlore.dev>
+References: <19614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19614/commits/c959cc3d9cb39248f6a6a22532ad546ed11a0e9b
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-This is a maintenance release on the stable series, containing
-security fixes.
-
-Once merges into `master`, I’ll cherry-pick it into `release-16.09`
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
 
 This is a maintenance release on the stable series, containing
 security fixes.
@@ -38,7 +19,25 @@ It addresses CVE-2016-8606
 
 See http://lists.gnu.org/archive/html/info-gnu/2016-10/msg00009.html
 for upstream announcement
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/19614
-base-commit: 58e552fc6d63a5e1daa1adcdad601cdbbdf74569
+ pkgs/development/interpreters/guile/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/guile/default.nix b/pkgs/development/interpreters/guile/default.nix
+index 8679c7122c9b..97f8f61a98e6 100644
+--- a/pkgs/development/interpreters/guile/default.nix
++++ b/pkgs/development/interpreters/guile/default.nix
+@@ -7,11 +7,11 @@
+  else stdenv.mkDerivation)
+ 
+ (rec {
+-  name = "guile-2.0.12";
++  name = "guile-2.0.13";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/guile/${name}.tar.xz";
+-    sha256 = "1sdpjq0jf1h65w29q0zprj4x6kdp5jskkvbnlwphy9lvdxrqg0fy";
++    sha256 = "12yqkr974y91ylgw6jnmci2v90i90s7h9vxa4zk0sai8vjnz4i1p";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper gawk pkgconfig ];
