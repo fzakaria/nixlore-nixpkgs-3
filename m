@@ -1,27 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python: add C++ compiler support for distutils
-Date: Mon, 17 Oct 2016 07:18:48 +0000
-Message-ID: <19585.rc83587523@nixpkgs.nixlore.dev>
-In-Reply-To: <19585.rc83554264@nixpkgs.nixlore.dev>
-References: <19585@nixpkgs.nixlore.dev> <19585.rc83554264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frotz: init at 2.44
+Date: Mon, 17 Oct 2016 07:25:04 +0000
+Message-ID: <19595.rc83588101@nixpkgs.nixlore.dev>
+In-Reply-To: <19595.rc83553246@nixpkgs.nixlore.dev>
+References: <19595@nixpkgs.nixlore.dev> <19595.rc83553246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19585#discussion_r83587523
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19595#discussion_r83588101
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-> @@ -55,6 +55,13 @@ let
+> diff --git a/pkgs/games/frotz/default.nix b/pkgs/games/frotz/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
->  
-> +      # Patch from http://bugs.python.org/issue1222585 adapted to work with
-> +      # `patch -p1' and with last hunk removed
-> +      # Upstream distutils is calling C compiler to compile C++ code, which
-> +      # only works for GCC and Apple Clang. This makes distutils to call C++
-> +      # compiler when needed.
-> +      ./python-2.7-distutils-C++.patch
 > +
+> +  buildInputs = [ ncurses ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = http://frotz.sourceforge.net/;
+> +    description = "A z-machine interpreter for Infocom games and other interactive fiction.";
+> +    platforms = stdenv.lib.platforms.unix;
+> +    license = licenses.gpl2;
 
-That's fine as well.
+Sure, I don't mind.
