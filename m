@@ -1,25 +1,35 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frotz: init at 2.44
-Date: Mon, 17 Oct 2016 07:26:00 +0000
-Message-ID: <19595.rc83588201@nixpkgs.nixlore.dev>
-In-Reply-To: <19595.rc83553155@nixpkgs.nixlore.dev>
-References: <19595@nixpkgs.nixlore.dev> <19595.rc83553155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mlterm: fix mouse keybinding with numlock
+Date: Mon, 17 Oct 2016 07:49:15 +0000
+Message-ID: <19613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19595#discussion_r83588201
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19613
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/frotz/default.nix b/pkgs/games/frotz/default.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenv, fetchgit, ncurses }:
-> +
-> +stdenv.mkDerivation rec {
-> +  version = "2.44";
-> +  name = "frotz-${version}";
-> +
-> +  src = fetchgit {
+###### Motivation for this change
 
-Huh!  My mistake on multiple counts, then.
+a patch for a very annoying bug upstream fixed ( https://bitbucket.org/arakiken/mlterm/commits/4820d42c7abfe1760a5ea35492c83be469c642b3 ) but has yet point release.
+
+tested in stable pulling from both master or stable rebase.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19613
+base-commit: 42cc06c2dfc7aa30d3d7fbda5ce8bb5e818224c0
