@@ -1,51 +1,33 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: useNetworkd overwrites gateway if ipv4 and ipv6 are both specified
-Date: Mon, 17 Oct 2016 10:21:20 +0000
-Message-ID: <19620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] peruse: init at 1.1
+Date: Mon, 17 Oct 2016 10:25:29 +0000
+Message-ID: <19621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19621
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Specifying the following configuration breaks the creation of the default gateway:
-
-``` nix
-networking = {
-  useNetworkd = true;
-  defaultGateway = "1.2.3.4";
-  defaultGateway6 = "2400:0:0::1";
-};
-```
-
-Only the ipv6 gateway is configured, not the ipv4 gateway leaving the machine unable to connect.
-
-Removing the ipv6 configuration makes it work again.
-
-I think the following code is to blame:
-
-``` nix
-genericNetwork = override: {
-  DHCP = override (dhcpStr cfg.useDHCP);
-} // optionalAttrs (cfg.defaultGateway != null) {
-  gateway = override [ cfg.defaultGateway ];
-} // optionalAttrs (cfg.defaultGateway6 != null) {
-  gateway = override [ cfg.defaultGateway6 ];
-} // optionalAttrs (domains != [ ]) {
-  domains = override domains;
-};
-```
-### Steps to reproduce
-
-As above.
-## Technical details
-- NixOS: 17.03.git.231592aM (Gorilla)
-- Nix: nix-env (Nix) 1.11.4
-- nixpkgs: 17.03.git.f82c855M
+The `peruse` part is straight forward, but I have no idea if `kirigami` is handled properly being an official KDE library. @ttuegel, any thoughts?
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/19620
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19621
+base-commit: 0cbcb08d22625bd3dd55ede6488e8f8ea814fcbe
