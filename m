@@ -1,15 +1,35 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "nhooyr" <nhooyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: 0.2.8.8 -> 0.2.8.9
-Date: Mon, 17 Oct 2016 22:48:47 +0000
-Message-ID: <19634.c254357241@nixpkgs.nixlore.dev>
-In-Reply-To: <19634@nixpkgs.nixlore.dev>
-References: <19634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sshd: separate key generation into another service
+Date: Mon, 17 Oct 2016 23:38:52 +0000
+Message-ID: <19635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19634#issuecomment-254357241
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19635
+X-GitHub-Login: nhooyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm, thanks for your PR! By analyzing the history of the files in this pull request, we identified @civodul, @thoughtpolice and @viric to be potential reviewers.
+###### Motivation for this change
+
+~~Quick and dirty~~ fix for #19589.
+
+~~In the future, I think we should use a separate key generation service.~~ (done)
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19635
+base-commit: ed5d146e9d0d62900d7aadd91b679682c25be800
