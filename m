@@ -1,43 +1,35 @@
-From: "Ram Kromberg" <ramkromberg@mail.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sam: 2016-09-15 -> 2016-10-08
-Date: Mon, 17 Oct 2016 07:52:07 +0000
-Message-ID: <19615.patch.fc5bd4986fe7@nixpkgs.nixlore.dev>
-In-Reply-To: <19615@nixpkgs.nixlore.dev>
-References: <19615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vis: 2016-08-24 -> 2016-10-09
+Date: Mon, 17 Oct 2016 07:52:41 +0000
+Message-ID: <19616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19615/commits/fc5bd4986fe731998af2cd1567fc85276dfeda9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19616
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/deadpixi-sam/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/deadpixi-sam/default.nix b/pkgs/applications/editors/deadpixi-sam/default.nix
-index 03b920ffab0d..d1ed4826c682 100644
---- a/pkgs/applications/editors/deadpixi-sam/default.nix
-+++ b/pkgs/applications/editors/deadpixi-sam/default.nix
-@@ -1,14 +1,16 @@
- { stdenv, fetchFromGitHub, freetype, libX11, libXt, libXft
-+, version ? "2016-10-08"
-+, rev ? "a17c4a9c2a1af2de0a756fe16d482e0db88c0541"
-+, sha256 ? "03xmfzlijz4gbmr7l0pb1gl9kmlz1ab3hr8d51innvlasy4g6xgj"
- }:
- 
- stdenv.mkDerivation rec {
--  name = "deadpixi-sam-unstable";
--  version = "2016-09-15";
-+  inherit version;
-+  name = "deadpixi-sam-unstable-${version}";
-     src = fetchFromGitHub {
-+      inherit sha256 rev;
-       owner = "deadpixi";
-       repo = "sam";
--      rev = "a6a8872246e8634d884b0ce52bc3be9770ab1b0f";
--      sha256 = "1zr8dl0vp1xic3dq69h4bp2fcxsjhrzasfl6ayvkibjd6z5dn07p";
-     };
- 
-   postPatch = ''
+maintenance.
+
+tested in stable pulling from both master or stable rebase.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19616
+base-commit: 58e552fc6d63a5e1daa1adcdad601cdbbdf74569
