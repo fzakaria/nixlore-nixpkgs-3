@@ -1,27 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "imuli" <imuli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Added package for dehydrated.
-Date: Tue, 18 Oct 2016 16:55:34 +0000
-Message-ID: <19651.rc83900556@nixpkgs.nixlore.dev>
-In-Reply-To: <19651.patch.b73c036314de@nixpkgs.nixlore.dev>
-References: <19651@nixpkgs.nixlore.dev> <19651.patch.b73c036314de@nixpkgs.nixlore.dev>
+Subject: Re: localectl fails to find x11 keyboard definitions
+Date: Tue, 18 Oct 2016 17:00:59 +0000
+Message-ID: <19629.c254572071@nixpkgs.nixlore.dev>
+In-Reply-To: <19629@nixpkgs.nixlore.dev>
+References: <19629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19651#discussion_r83900556
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19629#issuecomment-254572071
+X-GitHub-Login: imuli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/dehydrated/default.nix b/pkgs/tools/admin/dehydrated/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "lukas2511";
-> +    repo = "dehydrated";
-> +    rev = "ec49a4433b48a7bc8f178d06dad3f55cff24bdf3";
-> +    sha256 = "0prg940ykbsfb4w48bc03j5abycg8v7f9rg9x3kcva37y8ml0jsp";
-> +  };
-> +
-> +  buildInputs = [ makeWrapper ];
-
-`makeWrapper` should be in `nativeBuildInputs`.
+I also came across this on my quest to get my personal keyboard layout working, but didn't run into your problem. And yeah, that patch doesn't look like it's the culprit here.
