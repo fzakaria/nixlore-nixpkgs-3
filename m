@@ -1,24 +1,28 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "phanimahesh" <phanimahesh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchbower: ability to fetch local package
-Date: Tue, 18 Oct 2016 11:45:59 +0000
-Message-ID: <19644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marp: 0.0.8 -> 0.0.9
+Date: Tue, 18 Oct 2016 12:27:18 +0000
+Message-ID: <19645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19644
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19645
+X-GitHub-Login: phanimahesh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[bower2nix](https://github.com/rvl/bower2nix/issues/7) now supports parsing relative paths such as `../foo` in `bower.json` dependency specification.
-
-I wonder how we should support that in `fetchbower`? Or maybe it's more feasible to chain `buildBowerComponents`, but somehow `bower2nix` should support that then.
-
-The common use cases:
-- two bower packages in the same source repository
-- private git repositories that would need authentication logic, it's easier to use git submodules and thus we have again a relative path dependency
-
-cc @rvl
+Update Marp
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/19644
+GitHub: https://github.com/NixOS/nixpkgs/pull/19645
+base-commit: 5456d8f00729a5591d66208bd175cee24bd6fb59
