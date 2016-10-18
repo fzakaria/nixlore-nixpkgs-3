@@ -1,31 +1,32 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "Periklis Tsirakidis" <periklis.tsirakidis@mayflower.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] php: fix darwin build
-Date: Tue, 18 Oct 2016 16:02:59 +0000
-Message-ID: <19655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] php: fix darwin build
+Date: Tue, 18 Oct 2016 16:03:00 +0000
+Message-ID: <19655.patch.b336be90cc3e@nixpkgs.nixlore.dev>
+In-Reply-To: <19655@nixpkgs.nixlore.dev>
+References: <19655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19655/commits/b336be90cc3e7e15140aa1dbc1a98c8a18323506
 X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [x] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/php/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19655
-base-commit: 80224ed1d11a40d78ba8b9b38670ab0066da5c0d
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 5bed153dcf82..c4493fa380da 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -19,7 +19,8 @@ let
+ 
+       enableParallelBuilding = true;
+ 
+-      buildInputs = [ flex bison pkgconfig systemd ];
++      buildInputs = [ flex bison pkgconfig ]
++      ++ lib.optional stdenv.isLinux [systemd ];
+ 
+       configureFlags = [
+         "EXTENSION_DIR=$(out)/lib/php/extensions"
