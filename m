@@ -1,35 +1,61 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] Add fastjet, hepmc, yoda, rivet, lhapdf, herwig, pythia, sacrifice, nlojet++
-Date: Tue, 18 Oct 2016 22:58:29 +0000
-Message-ID: <19666@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] fastjet: init at 3.2.0
+Date: Tue, 18 Oct 2016 22:58:30 +0000
+Message-ID: <19666.patch.b7db7cc30ca8@nixpkgs.nixlore.dev>
+In-Reply-To: <19666@nixpkgs.nixlore.dev>
+References: <19666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19666/commits/b7db7cc30ca80cbf54ef6c69f155e74916e2f629
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This provides packages for several high energy physics packages, including most known Pythia and Herwig codes. The additions are presented together because of dependencies between packages.
-
-The derivations are mostly done in a standard way, with two exceptions. Rivet uses texlive to render it's plots which brings some minor complications with paths. Also rivet-buildanalysis utility is supposed to invoke the same compiler that rivet was compiled with, so there is a dirty hack to call the cc-wrapper in runtime. The other package, lhapdf, is designed to install it's data files into $prefix/usr/share, which is not a nix way approach. A nix expression to install these data files to a separate store paths is provided. `preferLocalBuild = true` prevents the data files from being cached with Hydra.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [x] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/physics/fastjet/default.nix     | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/libraries/physics/fastjet/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19666
-base-commit: 7b4a9cd5f3aeabe3abcc7b71fa550ca0754880f8
+diff --git a/pkgs/development/libraries/physics/fastjet/default.nix b/pkgs/development/libraries/physics/fastjet/default.nix
+new file mode 100644
+index 000000000000..93c4320e78a1
+--- /dev/null
++++ b/pkgs/development/libraries/physics/fastjet/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  name = "fastjet-${version}";
++  version = "3.2.0";
++
++  src = fetchurl {
++    url = "http://fastjet.fr/repo/fastjet-${version}.tar.gz";
++    sha256 = "1qvmab7l4ps5xd1wvmblgpzyhkbs2gff41qgyg7r7b9nlgqjgacn";
++  };
++
++  configureFlags = "--enable-allcxxplugins";
++
++  enableParallelBuilding = true;
++
++  meta = {
++    description = "A software package for jet finding in pp and e+e− collisions";
++    license     = stdenv.lib.licenses.gpl2;
++    homepage    = http://fastjet.fr/;
++    platforms   = stdenv.lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c228aa0a68ca..8062ffba6db6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16689,6 +16689,8 @@ in
+ 
+   ### SCIENCE / PHYSICS
+ 
++  fastjet = callPackage ../development/libraries/physics/fastjet { };
++
+   geant4 = callPackage ../development/libraries/physics/geant4 {
+     enableMultiThreading = true;
+     enableG3toG4         = false;
