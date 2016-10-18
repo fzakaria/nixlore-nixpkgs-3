@@ -1,70 +1,99 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] pythia: init at 8.219
-Date: Tue, 18 Oct 2016 22:58:36 +0000
-Message-ID: <19666.patch.6aa5dc11f168@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] sacrifice: init at 1.0.0
+Date: Tue, 18 Oct 2016 22:58:37 +0000
+Message-ID: <19666.patch.3324d8dc72df@nixpkgs.nixlore.dev>
 In-Reply-To: <19666@nixpkgs.nixlore.dev>
 References: <19666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19666/commits/6aa5dc11f168a7d30bfe7b94cc0c23990f6ccc7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19666/commits/3324d8dc72df46985473e6c22413cf2cb0336771
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/physics/pythia/default.nix      | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/libraries/physics/pythia/default.nix
+ .../science/physics/sacrifice/compat.patch    | 12 ++++++
+ .../science/physics/sacrifice/default.nix     | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 3 files changed, 54 insertions(+)
+ create mode 100644 pkgs/applications/science/physics/sacrifice/compat.patch
+ create mode 100644 pkgs/applications/science/physics/sacrifice/default.nix
 
-diff --git a/pkgs/development/libraries/physics/pythia/default.nix b/pkgs/development/libraries/physics/pythia/default.nix
+diff --git a/pkgs/applications/science/physics/sacrifice/compat.patch b/pkgs/applications/science/physics/sacrifice/compat.patch
 new file mode 100644
-index 000000000000..5a422a1c7c15
+index 000000000000..c66b91b76280
 --- /dev/null
-+++ b/pkgs/development/libraries/physics/pythia/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, fetchurl, boost, fastjet, hepmc, lhapdf, rsync, zlib }:
++++ b/pkgs/applications/science/physics/sacrifice/compat.patch
+@@ -0,0 +1,12 @@
++diff --git a/src/PythiaMain.cxx b/src/PythiaMain.cxx
++index 0e5ddd2..2b626ab 100644
++--- a/src/PythiaMain.cxx
+++++ b/src/PythiaMain.cxx
++@@ -96,7 +96,6 @@ int main(int argc, char **argv){
++   HepMCConverter pythiaToHepMC;
++ 
++   pythiaToHepMC.set_store_pdf(true);
++-  pythiaToHepMC.set_crash_on_problem(true);
++   
++   if(photosHandler.isEnabled()){
++     photosHandler.initialise();
+diff --git a/pkgs/applications/science/physics/sacrifice/default.nix b/pkgs/applications/science/physics/sacrifice/default.nix
+new file mode 100644
+index 000000000000..b2e642d6cde8
+--- /dev/null
++++ b/pkgs/applications/science/physics/sacrifice/default.nix
+@@ -0,0 +1,38 @@
++{ stdenv, fetchurl, boost, hepmc, lhapdf, pythia }:
 +
 +stdenv.mkDerivation rec {
-+  name = "pythia-${version}";
-+  version = "8.219";
++  name = "sacrifice-${version}";
++  version = "1.0.0";
 +
 +  src = fetchurl {
-+    url = "http://home.thep.lu.se/~torbjorn/pythia8/pythia${builtins.replaceStrings ["."] [""] version}.tgz";
-+    sha256 = "13fhphddl0jir8jyjvj6a9qz14wiv02q9lby8mcdyv8gsw0ir8hy";
++    url = "http://www.hepforge.org/archive/agile/Sacrifice-1.0.0.tar.gz";
++    sha256 = "10bvpq63kmszy1habydwncm0j1dgvam0fkrmvkgbkvf804dcjp6g";
 +  };
 +
-+  buildInputs = [ boost fastjet hepmc zlib rsync lhapdf ];
++  buildInputs = [ boost hepmc lhapdf pythia ];
++
++  patches = [
++    ./compat.patch
++  ];
 +
 +  preConfigure = ''
-+    patchShebangs ./configure
++    substituteInPlace configure --replace HAVE_LCG=yes HAVE_LCG=no
++  ''
++  + stdenv.lib.optionalString stdenv.isDarwin ''
++    substituteInPlace configure --replace LIB_SUFFIX=\"so\" LIB_SUFFIX=\"dylib\"
 +  '';
 +
 +  configureFlags = [
-+    "--enable-shared"
-+    "--with-hepmc2=${hepmc}"
++    "--with-HepMC=${hepmc}"
++    "--with-pythia=${pythia}"
 +  ];
 +
 +  enableParallelBuilding = true;
 +
 +  meta = {
-+    description = "A program for the generation of high-energy physics events";
++    description = "A standalone contribution to AGILe for steering Pythia 8";
 +    license     = stdenv.lib.licenses.gpl2;
-+    homepage    = http://home.thep.lu.se/~torbjorn/Pythia.html;
++    homepage    = https://agile.hepforge.org/trac/wiki/Sacrifice;
 +    platforms   = stdenv.lib.platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7276ea05dcf4..ff7778bf0ac4 100644
+index ff7778bf0ac4..a36ba245027e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16723,6 +16723,8 @@ in
+@@ -16366,6 +16366,10 @@ in
+     cmake = cmakeCurses;
+   });
  
-   lhapdf = callPackage ../development/libraries/physics/lhapdf { };
- 
-+  pythia = callPackage ../development/libraries/physics/pythia { };
++  ### PHYSICS
 +
-   rivet = callPackage ../development/libraries/physics/rivet { };
++  sacrifice = callPackage ../applications/science/physics/sacrifice {};
++
+   ### SCIENCE/PROGRAMMING
  
-   thepeg = callPackage ../development/libraries/physics/thepeg { };
+   plm = callPackage ../applications/science/programming/plm { };
