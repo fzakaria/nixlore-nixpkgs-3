@@ -1,15 +1,33 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: localectl fails to find x11 keyboard definitions
+Subject: [PATCH 0/1] linux_4_4: 4.4.24 -> 4.4.25
 Date: Tue, 18 Oct 2016 14:14:11 +0000
-Message-ID: <19629.c254520387@nixpkgs.nixlore.dev>
-In-Reply-To: <19629@nixpkgs.nixlore.dev>
-References: <19629@nixpkgs.nixlore.dev>
+Message-ID: <19647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19629#issuecomment-254520387
-X-GitHub-Login: laMudri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19647
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, so reverting that commit fixes my issue (that my version of [this](https://gist.github.com/binarin/380eda7b08a1c230abbc186887fc5823) wasn't working), but I don't know whether it's relevant to you. I still get the same outputs for those commands.
+###### Motivation for this change
+
+Update
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19647
+base-commit: 2b1af4fe7c7e78116b2adf8ac8681948ae13c791
