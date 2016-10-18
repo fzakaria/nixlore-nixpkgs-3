@@ -1,17 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python: change default to `python3`
-Date: Tue, 18 Oct 2016 12:55:30 +0000
-Message-ID: <19626.c254498134@nixpkgs.nixlore.dev>
-In-Reply-To: <19626@nixpkgs.nixlore.dev>
-References: <19626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opera: 12.16-1860 -> 40.0.2308.81
+Date: Tue, 18 Oct 2016 12:56:27 +0000
+Message-ID: <19646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19626#issuecomment-254498134
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19646
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it compares to staging evaluation that was mostly canceled, so there might be more failures
+###### Motivation for this change
 
-Indeed, there's a bit more failures http://hydra.nixos.org/eval/1297698?compare=1297372
+unbreak opera
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19646
+base-commit: dace6a176d39c6f3f520337178c6ed62debf50a8
