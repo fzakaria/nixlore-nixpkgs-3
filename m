@@ -1,99 +1,99 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] sacrifice: init at 1.0.0
-Date: Tue, 18 Oct 2016 22:58:37 +0000
-Message-ID: <19666.patch.3324d8dc72df@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] nlojet++: init at 4.1.3
+Date: Tue, 18 Oct 2016 22:58:38 +0000
+Message-ID: <19666.patch.1feb89897e04@nixpkgs.nixlore.dev>
 In-Reply-To: <19666@nixpkgs.nixlore.dev>
 References: <19666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19666/commits/3324d8dc72df46985473e6c22413cf2cb0336771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19666/commits/1feb89897e04f34cd576c19c53af8973369b72df
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/physics/sacrifice/compat.patch    | 12 ++++++
- .../science/physics/sacrifice/default.nix     | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
+ .../libraries/physics/nlojet/default.nix      | 22 ++++++++++++++
+ .../physics/nlojet/nlojet_clang_fix.patch     | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
  3 files changed, 54 insertions(+)
- create mode 100644 pkgs/applications/science/physics/sacrifice/compat.patch
- create mode 100644 pkgs/applications/science/physics/sacrifice/default.nix
+ create mode 100644 pkgs/development/libraries/physics/nlojet/default.nix
+ create mode 100644 pkgs/development/libraries/physics/nlojet/nlojet_clang_fix.patch
 
-diff --git a/pkgs/applications/science/physics/sacrifice/compat.patch b/pkgs/applications/science/physics/sacrifice/compat.patch
+diff --git a/pkgs/development/libraries/physics/nlojet/default.nix b/pkgs/development/libraries/physics/nlojet/default.nix
 new file mode 100644
-index 000000000000..c66b91b76280
+index 000000000000..bece84faf211
 --- /dev/null
-+++ b/pkgs/applications/science/physics/sacrifice/compat.patch
-@@ -0,0 +1,12 @@
-+diff --git a/src/PythiaMain.cxx b/src/PythiaMain.cxx
-+index 0e5ddd2..2b626ab 100644
-+--- a/src/PythiaMain.cxx
-++++ b/src/PythiaMain.cxx
-+@@ -96,7 +96,6 @@ int main(int argc, char **argv){
-+   HepMCConverter pythiaToHepMC;
-+ 
-+   pythiaToHepMC.set_store_pdf(true);
-+-  pythiaToHepMC.set_crash_on_problem(true);
-+   
-+   if(photosHandler.isEnabled()){
-+     photosHandler.initialise();
-diff --git a/pkgs/applications/science/physics/sacrifice/default.nix b/pkgs/applications/science/physics/sacrifice/default.nix
-new file mode 100644
-index 000000000000..b2e642d6cde8
---- /dev/null
-+++ b/pkgs/applications/science/physics/sacrifice/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchurl, boost, hepmc, lhapdf, pythia }:
++++ b/pkgs/development/libraries/physics/nlojet/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, fetchurl, fetchpatch }:
 +
 +stdenv.mkDerivation rec {
-+  name = "sacrifice-${version}";
-+  version = "1.0.0";
++  name = "nlojet++";
++  version = "4.1.3";
 +
 +  src = fetchurl {
-+    url = "http://www.hepforge.org/archive/agile/Sacrifice-1.0.0.tar.gz";
-+    sha256 = "10bvpq63kmszy1habydwncm0j1dgvam0fkrmvkgbkvf804dcjp6g";
++    url = "http://desy.de/~znagy/hep-programs/nlojet++/nlojet++-${version}.tar.gz";
++    sha256 = "18qfn5kjzvnyh29x40zm2maqzfmrnay9r58n8pfpq5lcphdhhv8p";
 +  };
 +
-+  buildInputs = [ boost hepmc lhapdf pythia ];
-+
 +  patches = [
-+    ./compat.patch
++    ./nlojet_clang_fix.patch
 +  ];
-+
-+  preConfigure = ''
-+    substituteInPlace configure --replace HAVE_LCG=yes HAVE_LCG=no
-+  ''
-+  + stdenv.lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace configure --replace LIB_SUFFIX=\"so\" LIB_SUFFIX=\"dylib\"
-+  '';
-+
-+  configureFlags = [
-+    "--with-HepMC=${hepmc}"
-+    "--with-pythia=${pythia}"
-+  ];
-+
-+  enableParallelBuilding = true;
 +
 +  meta = {
-+    description = "A standalone contribution to AGILe for steering Pythia 8";
++    homepage    = "http://www.desy.de/~znagy/Site/NLOJet++.html";
 +    license     = stdenv.lib.licenses.gpl2;
-+    homepage    = https://agile.hepforge.org/trac/wiki/Sacrifice;
++    description = "Implementation of calculation of the hadron jet cross sections";
 +    platforms   = stdenv.lib.platforms.unix;
 +  };
 +}
+diff --git a/pkgs/development/libraries/physics/nlojet/nlojet_clang_fix.patch b/pkgs/development/libraries/physics/nlojet/nlojet_clang_fix.patch
+new file mode 100644
+index 000000000000..917c57e8cb47
+--- /dev/null
++++ b/pkgs/development/libraries/physics/nlojet/nlojet_clang_fix.patch
+@@ -0,0 +1,30 @@
++diff -rupN nlojet++-4.1.3-orig/nlo-hep/hep-lorentz/bits/hep-lorentzvector_complex.h nlojet++-4.1.3/nlo-hep/hep-lorentz/bits/hep-lorentzvector_complex.h
++--- nlojet++-4.1.3-orig/nlo-hep/hep-lorentz/bits/hep-lorentzvector_complex.h	2010-05-11 11:06:00.000000000 -0400
+++++ nlojet++-4.1.3/nlo-hep/hep-lorentz/bits/hep-lorentzvector_complex.h	2014-08-23 03:22:51.000000000 -0400
++@@ -26,8 +26,11 @@
++ namespace nlo {
++ 
++   //   Spacializations
+++  template<>
++   class lorentzvector<std::complex<float> >;
+++  template<>
++   class lorentzvector<std::complex<double> >;
+++  template<>
++   class lorentzvector<std::complex<long double> >;
++   
++   template<>
++diff -rupN nlojet++-4.1.3-orig/nlo-hep/hep-lorentz/bits/hep-threevector_complex.h nlojet++-4.1.3/nlo-hep/hep-lorentz/bits/hep-threevector_complex.h
++--- nlojet++-4.1.3-orig/nlo-hep/hep-lorentz/bits/hep-threevector_complex.h	2010-05-11 11:06:00.000000000 -0400
+++++ nlojet++-4.1.3/nlo-hep/hep-lorentz/bits/hep-threevector_complex.h	2014-08-23 03:23:09.000000000 -0400
++@@ -26,8 +26,11 @@
++ namespace nlo {
++   
++   //    Specializations
+++  template<>
++   class threevector<std::complex<float> >;
+++  template<>
++   class threevector<std::complex<double> >;
+++  template<>
++   class threevector<std::complex<long double> >;
++   
++   template<>
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ff7778bf0ac4..a36ba245027e 100644
+index a36ba245027e..cf9d2daaf5ab 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16366,6 +16366,10 @@ in
-     cmake = cmakeCurses;
-   });
+@@ -16727,6 +16727,8 @@ in
  
-+  ### PHYSICS
-+
-+  sacrifice = callPackage ../applications/science/physics/sacrifice {};
-+
-   ### SCIENCE/PROGRAMMING
+   lhapdf = callPackage ../development/libraries/physics/lhapdf { };
  
-   plm = callPackage ../applications/science/programming/plm { };
++  nlojet = callPackage ../development/libraries/physics/nlojet { };
++
+   pythia = callPackage ../development/libraries/physics/pythia { };
+ 
+   rivet = callPackage ../development/libraries/physics/rivet { };
