@@ -1,15 +1,15 @@
-From: "dipinhora" <dipinhora@users.noreply.github.com>
+From: "cmfwyp" <cmfwyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Clang link time optimization for darwin
-Date: Mon, 17 Oct 2016 23:57:29 +0000
-Message-ID: <19312.c254368658@nixpkgs.nixlore.dev>
-In-Reply-To: <19312@nixpkgs.nixlore.dev>
-References: <19312@nixpkgs.nixlore.dev>
+Subject: Re: hplip broken on 16.09
+Date: Tue, 18 Oct 2016 03:46:02 +0000
+Message-ID: <19469.c254399173@nixpkgs.nixlore.dev>
+In-Reply-To: <19469@nixpkgs.nixlore.dev>
+References: <19469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19312#issuecomment-254368658
-X-GitHub-Login: dipinhora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19469#issuecomment-254399173
+X-GitHub-Login: cmfwyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat No, LTO works on Linux. See: PR #19457 for a derivation that uses it.
+This might be related to the recent Python 3 changes in Nixpkgs: http://hplipopensource.com/node/372. Also, 3.16.5 is not the latest hplip version.
