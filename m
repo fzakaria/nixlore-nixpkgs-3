@@ -1,12 +1,12 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_4_4: 4.4.24 -> 4.4.25
-Date: Tue, 18 Oct 2016 23:21:28 +0000
-Message-ID: <19647.c254667410@nixpkgs.nixlore.dev>
-In-Reply-To: <19647@nixpkgs.nixlore.dev>
-References: <19647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_4_7: 4.7.7 -> 4.7.8
+Date: Tue, 18 Oct 2016 23:21:33 +0000
+Message-ID: <19648.c254667425@nixpkgs.nixlore.dev>
+In-Reply-To: <19648@nixpkgs.nixlore.dev>
+References: <19648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19647#issuecomment-254667410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19648#issuecomment-254667425
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
