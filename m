@@ -1,29 +1,31 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-optimise.timer empty
-Date: Tue, 18 Oct 2016 15:55:28 +0000
-Message-ID: <19610.c254552951@nixpkgs.nixlore.dev>
-In-Reply-To: <19610@nixpkgs.nixlore.dev>
-References: <19610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] php: fix darwin build
+Date: Tue, 18 Oct 2016 16:02:59 +0000
+Message-ID: <19655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19610#issuecomment-254552951
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19655
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabling `nix.optimise.automatic` seems to work.
-Why does this option not show up at https://nixos.org/nixos/manual/options.html ?
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-And is this the timer we expect? Does Unit not have to be filled in?
+---
 
-```
-zsh 322 # systemctl cat nix-optimise.timer             
-# /nix/store/28fgr06z1pp1kyirqfc65p1vz058lna0-unit-nix-optimise.timer/nix-optimise.timer
-[Unit]
-
-[Timer]
-OnCalendar=18:00
-```
-
-(Note that I changed `nix.optimise.dates` to `[ "18:00" ]`)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19655
+base-commit: 80224ed1d11a40d78ba8b9b38670ab0066da5c0d
