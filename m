@@ -1,15 +1,15 @@
-From: "cmfwyp" <cmfwyp@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hplip broken on 16.09
-Date: Tue, 18 Oct 2016 03:46:02 +0000
-Message-ID: <19469.c254399173@nixpkgs.nixlore.dev>
-In-Reply-To: <19469@nixpkgs.nixlore.dev>
-References: <19469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wallabag: init at 2.1.1
+Date: Tue, 18 Oct 2016 11:21:20 +0000
+Message-ID: <19528.c254478975@nixpkgs.nixlore.dev>
+In-Reply-To: <19528@nixpkgs.nixlore.dev>
+References: <19528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19469#issuecomment-254399173
-X-GitHub-Login: cmfwyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19528#issuecomment-254478975
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be related to the recent Python 3 changes in Nixpkgs: http://hplipopensource.com/node/372. Also, 3.16.5 is not the latest hplip version.
+@schneefux, could you provide an example NixOS configuration here? That'd make it much easier for someone / me to test this out and get it merged.
