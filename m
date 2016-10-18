@@ -1,23 +1,27 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_testing: 4.8-rc6 -> 4.9-rc1
-Date: Tue, 18 Oct 2016 15:20:40 +0000
-Message-ID: <19652.rc83879323@nixpkgs.nixlore.dev>
-In-Reply-To: <19652.patch.51c9c2f8515b@nixpkgs.nixlore.dev>
-References: <19652@nixpkgs.nixlore.dev> <19652.patch.51c9c2f8515b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Rename keepassx2-http to keepassx-reboot
+Date: Tue, 18 Oct 2016 15:21:31 +0000
+Message-ID: <19638.rc83879523@nixpkgs.nixlore.dev>
+In-Reply-To: <19638.rc83793753@nixpkgs.nixlore.dev>
+References: <19638@nixpkgs.nixlore.dev> <19638.rc83793753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19652#discussion_r83879323
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19638#discussion_r83879523
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -180,7 +180,7 @@ with stdenv.lib;
->    VGA_SWITCHEROO y # Hybrid graphics support
->    DRM_GMA600 y
->    DRM_GMA3600 y
-> -  ${optionalString (versionAtLeast version "4.5") ''
-> +  ${optionalString (versionAtLeast version "4.5" && (versionOlder version "4.9")) ''
+> diff --git a/pkgs/applications/misc/keepassx/reboot.nix b/pkgs/applications/misc/keepassx/reboot.nix
+> @@ -1,23 +1,23 @@
+>  { stdenv, fetchFromGitHub, cmake, libgcrypt, qt5, zlib, libmicrohttpd, libXtst }:
+>  
+>  stdenv.mkDerivation rec {
+> -  name = "keepassx2-http-unstable-${version}";
+> -  version = "2016-05-27";
+> +  name = "keepassx-reboot-${version}";
+> +  version = "2.0.3-http";
 
-torvalds/linux@c64474e4f72f21aec4ae27eab39b563cfd25561d
+`2.0.3-http` is the name of the tag being fetched from GitHub. If the version name is going to be a problem, I can decouple the version from the tag name. If it's not an issue, it's probably good to remain consistent with the source repository.
+
+Let me know how I should proceed here.
