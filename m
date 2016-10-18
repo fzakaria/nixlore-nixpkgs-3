@@ -1,15 +1,21 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wallabag: init at 2.1.1
-Date: Tue, 18 Oct 2016 11:21:20 +0000
-Message-ID: <19528.c254478975@nixpkgs.nixlore.dev>
-In-Reply-To: <19528@nixpkgs.nixlore.dev>
-References: <19528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow access to /dev/net/tun inside containers (port to 16.09)
+Date: Tue, 18 Oct 2016 11:26:00 +0000
+Message-ID: <19523.c254479921@nixpkgs.nixlore.dev>
+In-Reply-To: <19523@nixpkgs.nixlore.dev>
+References: <19523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19528#issuecomment-254478975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19523#issuecomment-254479921
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schneefux, could you provide an example NixOS configuration here? That'd make it much easier for someone / me to test this out and get it merged.
+Hi,
+
+I'm not sure this is a change eligible for backporting to stable, however perhaps so. Usually the only backports are security fixes and major bugfixes. This one seems a bit more minor / enhancement category.
+
+That said, I'm not any sort of final decider on that, so I'll ping some people.
+
+Thank you!
