@@ -1,15 +1,17 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Python: change default to `python3`
-Date: Tue, 18 Oct 2016 21:20:58 +0000
-Message-ID: <19626.c254642927@nixpkgs.nixlore.dev>
+Date: Tue, 18 Oct 2016 21:25:10 +0000
+Message-ID: <19626.c254643980@nixpkgs.nixlore.dev>
 In-Reply-To: <19626@nixpkgs.nixlore.dev>
 References: <19626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19626#issuecomment-254642927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19626#issuecomment-254643980
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've merged into staging everything except the actual switch to Python 3.
+@copumpkin all llvm except for 3.4 were building fine.
+
+correction: llvm 3.7 needed python 2 because of a bytes - str issue.
