@@ -1,31 +1,36 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.channels: 0.17.2 -> 0.17.3
-Date: Tue, 18 Oct 2016 09:04:13 +0000
-Message-ID: <19640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.channnels: 0.17.2 -> 0.17.3
+Date: Tue, 18 Oct 2016 09:04:14 +0000
+Message-ID: <19640.patch.eed0730fd09b@nixpkgs.nixlore.dev>
+In-Reply-To: <19640@nixpkgs.nixlore.dev>
+References: <19640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19640/commits/eed0730fd09b4165532a76f390bd4857fb0c248d
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19640
-base-commit: 30c3e503f689b70d50c9b87f1a5af6ee26efc621
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index edd7bb62207b..b7ed8d4e9f0b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2235,11 +2235,11 @@ in modules // {
+ 
+   channels = buildPythonPackage rec {
+     name = "channels-${version}";
+-    version = "0.17.2";
++    version = "0.17.3";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/c/channels/${name}.tar.gz";
+-      sha256 = "1a7fzm25sm3qqgxf7j3hml2lkipvf0yapdg4rkk7x3m11zm0xgv9";
++      sha256 = "03nalz0mqjxqlgqwkmranair2c1amry2aw52dd78ihf07dfinnc9";
+     };
+ 
+     # Files are missing in the distribution
