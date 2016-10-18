@@ -1,18 +1,22 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: localectl fails to find x11 keyboard definitions
-Date: Tue, 18 Oct 2016 23:45:37 +0000
-Message-ID: <19629.c254671284@nixpkgs.nixlore.dev>
-In-Reply-To: <19629@nixpkgs.nixlore.dev>
-References: <19629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oblogout: init at 0.2
+Date: Tue, 18 Oct 2016 23:50:35 +0000
+Message-ID: <19667.c254672008@nixpkgs.nixlore.dev>
+In-Reply-To: <19667@nixpkgs.nixlore.dev>
+References: <19667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19629#issuecomment-254671284
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19667#issuecomment-254672008
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It probably has not worked before my patch: [localectl source](https://github.com/systemd/systemd/blob/cf647b69baee4c478d3909c327e3d917e1563f44/src/locale/localectl.c#L397)
+`oblogout` looks for a configuration file in `/etc`:
 
-Fixing this to read from `/etc/X11/xkb/..` should be straight forward.
-Having systemd depend on xkb seems like a bad idea to me.
+```
+$ result/bin/oblogout 
+2016-10-18 21:49:39,791 - root - ERROR - Invalid config file: /etc/oblogout.conf
+```
+
+How to handle that in NixOS?
