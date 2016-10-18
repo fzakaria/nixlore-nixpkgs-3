@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "tg-x" <tg-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python: change default to `python3`
-Date: Tue, 18 Oct 2016 21:25:10 +0000
-Message-ID: <19626.c254643980@nixpkgs.nixlore.dev>
-In-Reply-To: <19626@nixpkgs.nixlore.dev>
-References: <19626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add config.services.xserver.windowManager.sway
+Date: Tue, 18 Oct 2016 21:29:39 +0000
+Message-ID: <19663.c254645036@nixpkgs.nixlore.dev>
+In-Reply-To: <19663@nixpkgs.nixlore.dev>
+References: <19663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19626#issuecomment-254643980
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19663#issuecomment-254645036
+X-GitHub-Login: tg-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin all llvm except for 3.4 were building fine.
-
-correction: llvm 3.7 needed python 2 because of a bytes - str issue.
+yes, the display manager still runs on X, this just adds the option to select sway, that would run in a wayland session
