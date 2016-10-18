@@ -1,17 +1,25 @@
-From: "TikhonJelvis" <TikhonJelvis@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron fails to build on OSX because assertion fails in libcap/default.nix
-Date: Tue, 18 Oct 2016 18:22:29 +0000
-Message-ID: <19308.c254594874@nixpkgs.nixlore.dev>
-In-Reply-To: <19308@nixpkgs.nixlore.dev>
-References: <19308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [RFC][WIP] vim module: support pkg and vimrc specification
+Date: Tue, 18 Oct 2016 19:55:56 +0000
+Message-ID: <19502.c254620650@nixpkgs.nixlore.dev>
+In-Reply-To: <19502@nixpkgs.nixlore.dev>
+References: <19502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19308#issuecomment-254594874
-X-GitHub-Login: TikhonJelvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19502#issuecomment-254620650
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer The binary distribution of Electron comes as a .app bundle. I put together a .nix expression that downloads and unpacks Electron.app from the .zip file and puts it in `$out/Applications`—but I'm not sure it does what I want. At the very least, it doesn't seem to put `electron` into my path. How should I install a .app file?
+Hey @jagajaga thanks for your feedback but could you please elaborate a bit more on this?
 
-Thanks for the help!
+Edit: To be clear I'm a bit confused, especially since I just figured out that you've been the one who merged my previous PR #19438...
+
+I personally think that adding these options is a good idea but of course I could be wrong. If you didn't respond with the "thumb-down" reaction by accident I would be interested what you think is wrong with this so that I could hopefully improve it or understand why this change is a bad idea - Thanks :smile: 
+
+From the new "Reviewing contributions" chapter (NixOS Manual):
+
+> When reviewing a pull request, please always be nice and polite. Controversial changes can lead to controversial opinions, but it is important to respect every community members and their work.
+> 
+> GitHub provides reactions, they are a simple and quick way to provide feedback to pull-requests or any comments. The thumb-down reaction should be used with care and if possible accompanied with some explanations so the submitter has directions to improve his contribution.
