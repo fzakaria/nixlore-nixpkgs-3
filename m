@@ -1,20 +1,21 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "cko" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add config.services.xserver.windowManager.sway
-Date: Tue, 18 Oct 2016 22:25:54 +0000
-Message-ID: <19663.c254657478@nixpkgs.nixlore.dev>
-In-Reply-To: <19663@nixpkgs.nixlore.dev>
-References: <19663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs-0_10: remove
+Date: Tue, 18 Oct 2016 22:27:06 +0000
+Message-ID: <19665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19663#issuecomment-254657478
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19665
+X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the work. Obviously this should not be part of `services.xserver`, but fixing this is a whole other issue. So it's probably ok for now.
+###### Motivation for this change
 
-Another thing:
-At least GDM decides which session (x or wayland) is needed by looking at the **path** of the `.desktop` file. If I remember correctly, support for `GDM-Session-Type` (or similar) was dropped again.
+node.js 0.10 reaches end of LTS in a few days (see https://github.com/nodejs/LTS for details). Therefore I removed it and set 3 dependant packages to broken as they don't build anymore
 
-I would really appreciate it, if you tested this with gdm 3.22 from #19081 which itself uses wayland instead of X and see if it works. I might give it a shot myself when I find time.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19665
+base-commit: ba42683e9afd8f3195d2c9659bb5f9f368ea0560
