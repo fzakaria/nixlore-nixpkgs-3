@@ -1,24 +1,28 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: fix darwin build
-Date: Tue, 18 Oct 2016 19:34:20 +0000
-Message-ID: <19655.rc83933006@nixpkgs.nixlore.dev>
-In-Reply-To: <19655.rc83895646@nixpkgs.nixlore.dev>
-References: <19655@nixpkgs.nixlore.dev> <19655.rc83895646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aria2: 1.27.1 -> 1.28.0
+Date: Tue, 18 Oct 2016 19:48:35 +0000
+Message-ID: <19661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19655#discussion_r83933006
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19661
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-> @@ -19,7 +19,8 @@ let
->  
->        enableParallelBuilding = true;
->  
-> -      buildInputs = [ flex bison pkgconfig systemd ];
-> +      buildInputs = [ flex bison pkgconfig ]
-> +      ++ lib.optional stdenv.isLinux [systemd ];
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`--with-fpm-systemd` apparently, which tells it to manage its fastcgi processes via systemd
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19661
+base-commit: 598d824198f2da60b92fdbc6983634ca1c9ab6de
