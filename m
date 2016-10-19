@@ -1,51 +1,44 @@
 From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] move dictd* in toplevel dicts to dictdDBs
-Date: Wed, 19 Oct 2016 06:41:04 +0000
-Message-ID: <19675.patch.f59a1ee66006@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos: dictd config location; bind to cfg
+Date: Wed, 19 Oct 2016 06:41:05 +0000
+Message-ID: <19675.patch.642366d103a4@nixpkgs.nixlore.dev>
 In-Reply-To: <19675@nixpkgs.nixlore.dev>
 References: <19675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19675/commits/f59a1ee660060232891789cef8951cb9dfd9aeb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19675/commits/642366d103a458079a46d3a3943c71eddbcf0cbb
 X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/dict/dictd-db.nix  | 4 +++-
- pkgs/top-level/all-packages.nix | 4 ----
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ nixos/modules/services/misc/dictd.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/dict/dictd-db.nix b/pkgs/servers/dict/dictd-db.nix
-index 995a643d7efd..500ac6fd47bf 100644
---- a/pkgs/servers/dict/dictd-db.nix
-+++ b/pkgs/servers/dict/dictd-db.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, callPackage }:
+diff --git a/nixos/modules/services/misc/dictd.nix b/nixos/modules/services/misc/dictd.nix
+index ef744439c3d6..17c5e3315477 100644
+--- a/nixos/modules/services/misc/dictd.nix
++++ b/nixos/modules/services/misc/dictd.nix
+@@ -2,6 +2,10 @@
  
- let
-  # Probably a bug in some FreeDict release files, but easier to trivially
-@@ -82,4 +82,6 @@ in rec {
-     dbName = "mueller-names";
-     locale = "en_UK";
-   };
-+  wordnet = callPackage ./dictd-wordnet.nix {};
-+  wiktionary = callPackage ./dictd-wiktionary.nix {};
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 85e1336deb45..e6b5a75221dc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9817,10 +9817,6 @@ in
+ with lib;
  
-   dictDBCollector = callPackage ../servers/dict/dictd-db-collector.nix {};
++let
++  cfg = config.services.dictd;
++in
++
+ {
  
--  dictdWiktionary = callPackage ../servers/dict/dictd-wiktionary.nix {};
--
--  dictdWordnet = callPackage ../servers/dict/dictd-wordnet.nix {};
--
-   diod = callPackage ../servers/diod { lua = lua5_1; };
+   ###### interface
+@@ -34,8 +38,8 @@ with lib;
  
-   #dnschain = callPackage ../servers/dnschain { };
+   config = let dictdb = pkgs.dictDBCollector { dictlist = map (x: {
+                name = x.name;
+-               filename = x; } ) config.services.dictd.DBs; };
+-  in mkIf config.services.dictd.enable {
++               filename = x; } ) cfg.DBs; };
++  in mkIf cfg.enable {
+ 
+     # get the command line client on system path to make some use of the service
+     environment.systemPackages = [ pkgs.dict ];
