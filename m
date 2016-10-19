@@ -1,23 +1,35 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] league-of-moveable-type: fix raleway integration
-Date: Wed, 19 Oct 2016 18:01:00 +0000
-Message-ID: <19688.rc84130483@nixpkgs.nixlore.dev>
-In-Reply-To: <19688.patch.d1c2341c8942@nixpkgs.nixlore.dev>
-References: <19688@nixpkgs.nixlore.dev> <19688.patch.d1c2341c8942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] devpi-client: 2.3.2 -> 2.7.0
+Date: Wed, 19 Oct 2016 18:31:22 +0000
+Message-ID: <19699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19688#discussion_r84130483
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19699
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/league-of-moveable-type/default.nix b/pkgs/data/fonts/league-of-moveable-type/default.nix
-> @@ -23,6 +23,8 @@ stdenv.mkDerivation rec {
->    installPhase = ''
->      mkdir -p $out/share/fonts/truetype
->      cp */*.otf $out/share/fonts/truetype
-> +    # for Raleway, where the fonts are already in /share/…
-> +    cp */share/fonts/truetype/*.otf $out/share/fonts/truetype
+###### Motivation for this change
 
-Hmm, it is a bit odd that the OTF files are placed in `$out/share/fonts/truetype` in this package. Conventionally they should be in `$out/share/fonts/opentype`.
+I am using devpi-common for my internal devpi packages and these require the latest version. Together with this i bumped the devpi-client to the latest version which provides a couple of enhancements.
+
+Right now devpi-client will not build for py3k due to unicode errors but this is a no-issue because right now py2 is used by default. I have opened an issue for this at upstream ( https://bitbucket.org/hpk42/devpi/issues/374/unicodedecodeerror-when-building-for-py3k )
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19699
+base-commit: 2c6faf39e68624d524543e30f7dfe7d49063e072
