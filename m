@@ -1,15 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm_39: fix on darwin
-Date: Wed, 19 Oct 2016 16:19:46 +0000
-Message-ID: <19674.c254863901@nixpkgs.nixlore.dev>
-In-Reply-To: <19674@nixpkgs.nixlore.dev>
-References: <19674@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 5
+Date: Wed, 19 Oct 2016 16:31:18 +0000
+Message-ID: <19678.c254867291@nixpkgs.nixlore.dev>
+In-Reply-To: <19678@nixpkgs.nixlore.dev>
+References: <19678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19674#issuecomment-254863901
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19678#issuecomment-254867291
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for tracking it down! Disabling during bootstrap makes sense.
+I think I must have done something wrong. Trying it again, even the updated stable does not build, with the same issue I mentioned in the PR.
