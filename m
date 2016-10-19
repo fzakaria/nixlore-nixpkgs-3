@@ -1,36 +1,16 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.types.loeOf: treat <elem> as [<elem>]
-Date: Wed, 19 Oct 2016 00:39:38 +0000
-Message-ID: <19670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.types.loeOf: treat <elem> as [<elem>]
+Date: Wed, 19 Oct 2016 00:39:39 +0000
+Message-ID: <19670.patch.583d99c207a8@nixpkgs.nixlore.dev>
+In-Reply-To: <19670@nixpkgs.nixlore.dev>
+References: <19670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19670/commits/583d99c207a83f411a8fa65fa520848f8715969d
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-Having to check for null element and empty list is error prone.
-
-I think this has the potential to break stuff, but probably only things that miraculously worked..
-
-I wrote this some time ago when #18172 was merged. Of course this would not have prevented #19610 because that specific code uses `either str (listOf str)`..
-
-There are probably places in nixpkgs that could be removed if this is merged (apply functions that do the same at the moment)
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
 
 This makes the usage of loeOf more uniform because it automatically
 wraps single elements inside a list so it always returns a list.
@@ -39,15 +19,46 @@ The user no longer has to check if a single element or a list with one
 element was passed.
 
 This also allows merging multiple definitions when they are not lists:
-
-```
 file1: option = "a";
 file2: option = [ "b" ];
 results in: option = [ "a" "b" ];
-```
-
-(previously this was an error)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/19670
-base-commit: ba42683e9afd8f3195d2c9659bb5f9f368ea0560
+ lib/types.nix | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
+
+diff --git a/lib/types.nix b/lib/types.nix
+index 991fa0e5c291..395a17f2958f 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -179,16 +179,21 @@ rec {
+       name = "element or list of ${elemType.name}s";
+       check = x: isList x || elemType.check x;
+       merge = loc: defs:
+-        let
+-          defs' = filterOverrides defs;
+-          res = (head defs').value;
+-        in
+-        if isList res then concatLists (getValues defs')
+-        else if lessThan 1 (length defs') then
+-          throw "The option `${showOption loc}' is defined multiple times, in ${showFiles (getFiles defs)}."
+-        else if !isString res then
+-          throw "The option `${showOption loc}' does not have a string value, in ${showFiles (getFiles defs)}."
+-        else res;
++        map (x: x.value) (filter (x: x ? value) (concatLists (imap (n: def:
++          if isList def.value then
++            imap (m: def':
++              (mergeDefinitions
++                (loc ++ ["[definition ${toString n}-entry ${toString m}]"])
++                elemType
++                [{ inherit (def) file; value = def'; }]
++              ).optionalValue
++            ) def.value
++          else
++            singleton (mergeDefinitions loc elemType [ def ]).optionalValue
++        ) defs)));
++      getSubOptions = prefix: elemType.getSubOptions (prefix ++ ["*"]);
++      getSubModules = elemType.getSubModules;
++      substSubModules = m: loeOf (elemType.substSubModules m);
+     };
+ 
+     uniq = elemType: mkOptionType {
