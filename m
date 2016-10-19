@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: 3.1.3 -> 3.1.4
-Date: Wed, 19 Oct 2016 12:51:09 +0000
-Message-ID: <19683.c254802886@nixpkgs.nixlore.dev>
-In-Reply-To: <19683@nixpkgs.nixlore.dev>
-References: <19683@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 5
+Date: Wed, 19 Oct 2016 13:03:42 +0000
+Message-ID: <19678.c254805998@nixpkgs.nixlore.dev>
+In-Reply-To: <19678@nixpkgs.nixlore.dev>
+References: <19678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19683#issuecomment-254802886
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19678#issuecomment-254805998
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc, thanks for your PR! By analyzing the history of the files in this pull request, we identified @l2dy, @LnL7 and @vcunat to be potential reviewers.
+@grahamc ok for me. Should I do it myself? /cc @lethalman @groxxda
