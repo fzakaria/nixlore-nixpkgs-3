@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "uwap" <uwap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lighttpd: add Nextcloud sub-service
-Date: Wed, 19 Oct 2016 19:41:17 +0000
-Message-ID: <19703.c254918898@nixpkgs.nixlore.dev>
-In-Reply-To: <19703@nixpkgs.nixlore.dev>
-References: <19703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] quassel-webserver: init at 2.1.1
+Date: Wed, 19 Oct 2016 20:39:00 +0000
+Message-ID: <19704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19703#issuecomment-254918898
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19704
+X-GitHub-Login: uwap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @offlinehacker and @abbradar to be potential reviewers.
+###### Motivation for this change
+
+Bring the [qussel-webserver](https://github.com/magne4000/quassel-webserver) to NixOS!
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19704
+base-commit: 1026bebee61a1664605cf58136164e47478bc2f3
