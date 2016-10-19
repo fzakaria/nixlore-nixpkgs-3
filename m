@@ -1,36 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] league-of-moveable-type: fix raleway integration
-Date: Wed, 19 Oct 2016 19:18:16 +0000
-Message-ID: <19688.c254913332@nixpkgs.nixlore.dev>
-In-Reply-To: <19688@nixpkgs.nixlore.dev>
-References: <19688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tracker: 1.8.0 -> 1.10.1 (16.09)
+Date: Wed, 19 Oct 2016 19:33:13 +0000
+Message-ID: <19702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19688#issuecomment-254913332
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19702
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Like @rycee said, I would do the following: 
+###### Motivation for this change
 
-``` patch
-diff --git a/pkgs/data/fonts/league-of-moveable-type/default.nix b/pkgs/data/fonts/league-of-moveable-type/default.nix
-index 4228105..684f837 100644
---- a/pkgs/data/fonts/league-of-moveable-type/default.nix
-+++ b/pkgs/data/fonts/league-of-moveable-type/default.nix
-@@ -21,10 +21,10 @@ stdenv.mkDerivation rec {
-   sourceRoot = ".";
+Contribute to #19678.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-   installPhase = ''
--    mkdir -p $out/share/fonts/truetype
--    cp */*.otf $out/share/fonts/truetype
-+    mkdir -p $out/share/fonts/opentype
-+    cp */*.otf $out/share/fonts/opentype
-     # for Raleway, where the fonts are already in /share/…
--    cp */share/fonts/truetype/*.otf $out/share/fonts/truetype
-+    cp */share/fonts/truetype/*.otf $out/share/fonts/opentype
-   '';
+---
 
-   meta = {
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19702
+base-commit: 7b18287f9d8aa015a91dc5e66ce82d8e31d3cce2
