@@ -1,35 +1,65 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <makefu@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] devpi-client: 2.3.2 -> 2.7.0
-Date: Wed, 19 Oct 2016 18:31:22 +0000
-Message-ID: <19699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] devpi-client: 2.3.2 -> 2.7.0
+Date: Wed, 19 Oct 2016 18:31:23 +0000
+Message-ID: <19699.patch.63dc801899df@nixpkgs.nixlore.dev>
+In-Reply-To: <19699@nixpkgs.nixlore.dev>
+References: <19699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19699/commits/63dc801899df20af143f6a54d2553290983264ff
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I am using devpi-common for my internal devpi packages and these require the latest version. Together with this i bumped the devpi-client to the latest version which provides a couple of enhancements.
-
-Right now devpi-client will not build for py3k due to unicode errors but this is a no-issue because right now py2 is used by default. I have opened an issue for this at upstream ( https://bitbucket.org/hpk42/devpi/issues/374/unicodedecodeerror-when-building-for-py3k )
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+devpi-common: 2.0.8 -> 3.0.1
 ---
+ pkgs/development/tools/devpi-client/default.nix | 4 ++--
+ pkgs/top-level/python-packages.nix              | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19699
-base-commit: 2c6faf39e68624d524543e30f7dfe7d49063e072
+diff --git a/pkgs/development/tools/devpi-client/default.nix b/pkgs/development/tools/devpi-client/default.nix
+index c33a277d6b24..f724b65dd823 100644
+--- a/pkgs/development/tools/devpi-client/default.nix
++++ b/pkgs/development/tools/devpi-client/default.nix
+@@ -2,11 +2,11 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   name = "devpi-client-${version}";
+-  version = "2.3.2";
++  version = "2.7.0";
+ 
+   src = fetchurl {
+     url = "mirror://pypi/d/devpi-client/${name}.tar.gz";
+-    sha256 = "22484d6a1ccc957d3e4f857e428244fb27c042baedd3bf28fe7522cd89d8ff45";
++    sha256 = "0z7vaf0a66n82mz0vx122pbynjvkhp2mjf9lskgyv09y3bxzzpj3";
+   };
+ 
+   doCheck = false;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 652c9cf5c4be..043bc604501b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3151,11 +3151,11 @@ in {
+ 
+   devpi-common = buildPythonPackage rec {
+     name = "devpi-common";
+-    version = "2.0.8";
++    version = "3.0.1";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/d/devpi-common/devpi-common-${version}.tar.gz";
+-      sha256 = "a059c4099002d4af8f3ccfc8a9f4bf133b20ea404049b21a31fc1003e1d79452";
++      sha256 = "0l3a7iyk596x6pvzg7604lzzi012qszr804fqn6f517zcy1xz23j";
+     };
+ 
+     propagatedBuildInputs = [ self.requests2 self.py ];
+@@ -3164,7 +3164,7 @@ in {
+       homepage = https://bitbucket.org/hpk42/devpi;
+       description = "Utilities jointly used by devpi-server and devpi-client";
+       license = licenses.mit;
+-      maintainers = with maintainers; [ lewo ];
++      maintainers = with maintainers; [ lewo makefu ];
+     };
+   };
+ 
