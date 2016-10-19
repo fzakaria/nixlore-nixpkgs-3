@@ -1,25 +1,24 @@
-From: "jonafato" <jonafato@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Rename keepassx2-http to keepassx-reboot
-Date: Wed, 19 Oct 2016 01:04:31 +0000
-Message-ID: <19638.rc83981821@nixpkgs.nixlore.dev>
-In-Reply-To: <19638.rc83793753@nixpkgs.nixlore.dev>
-References: <19638@nixpkgs.nixlore.dev> <19638.rc83793753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: fix darwin build
+Date: Wed, 19 Oct 2016 01:08:28 +0000
+Message-ID: <19655.rc83982141@nixpkgs.nixlore.dev>
+In-Reply-To: <19655.rc83895646@nixpkgs.nixlore.dev>
+References: <19655@nixpkgs.nixlore.dev> <19655.rc83895646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19638#discussion_r83981821
-X-GitHub-Login: jonafato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19655#discussion_r83982141
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/keepassx/reboot.nix b/pkgs/applications/misc/keepassx/reboot.nix
-> @@ -1,23 +1,23 @@
->  { stdenv, fetchFromGitHub, cmake, libgcrypt, qt5, zlib, libmicrohttpd, libXtst }:
+> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+> @@ -19,7 +19,8 @@ let
 >  
->  stdenv.mkDerivation rec {
-> -  name = "keepassx2-http-unstable-${version}";
-> -  version = "2016-05-27";
-> +  name = "keepassx-reboot-${version}";
-> +  version = "2.0.3-http";
+>        enableParallelBuilding = true;
+>  
+> -      buildInputs = [ flex bison pkgconfig systemd ];
+> +      buildInputs = [ flex bison pkgconfig ]
+> +      ++ lib.optional stdenv.isLinux [systemd ];
 
-@RamKromberg I've updated the commit to just use `2.0.3` as the version and `${version}-http` for the current tag. This should account for new tags that will likely drop the `-http` suffix.
+phpfpm now uses the `sd_notify` interface to signal its readiness during startup. Added in #19264. Apologies for breaking the build for mac users!
