@@ -1,15 +1,21 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: WeeChat fails to build on OS X
-Date: Wed, 19 Oct 2016 13:21:29 +0000
-Message-ID: <19684.c254810340@nixpkgs.nixlore.dev>
-In-Reply-To: <19684@nixpkgs.nixlore.dev>
-References: <19684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] league-of-moveable-type: fix raleway integration
+Date: Wed, 19 Oct 2016 13:24:20 +0000
+Message-ID: <19688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19684#issuecomment-254810340
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19688
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've see the `res_9_init` missing symbol thing before, but haven't had a chance to track down where it should be and why it isn't there. If anyone wants to poke around and answer those questions, I'd appreciate it!
+The raleway fonts need to be copied from their /share folder to be
+included properly.
+
+Found out that I could test it via `fc-list | grep -i rale`, and everything seems to work now.
+cc @Mic92 since you merged the first PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19688
+base-commit: 3926d235d50bb54634184671942011e08d34f533
