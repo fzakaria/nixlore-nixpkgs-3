@@ -1,15 +1,32 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cc-wrapper doesn't process @option files
-Date: Wed, 19 Oct 2016 12:05:44 +0000
-Message-ID: <19680.c254793092@nixpkgs.nixlore.dev>
-In-Reply-To: <19680@nixpkgs.nixlore.dev>
-References: <19680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghostscript: 9.18 -> 9.20 for multiple CVEs
+Date: Wed, 19 Oct 2016 12:10:20 +0000
+Message-ID: <19681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19680#issuecomment-254793092
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19681
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, I'm looking into options to seriously simplify our wrappers, in part because of this issue, but it will probably be a while so :+1:  on the general concept here.
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/issues/19678
+https://lwn.net/Vulnerabilities/703324/
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19681
+base-commit: e376ed81dc2ed64dd9b74099f315f09e3a02d01f
