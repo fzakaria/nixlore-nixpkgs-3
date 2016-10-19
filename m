@@ -1,29 +1,33 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd.timers: automatically convert string to list
-Date: Wed, 19 Oct 2016 01:35:54 +0000
-Message-ID: <19668.rc83984160@nixpkgs.nixlore.dev>
-In-Reply-To: <19668.rc83984041@nixpkgs.nixlore.dev>
-References: <19668@nixpkgs.nixlore.dev> <19668.rc83984041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vmfs-tools: init at 2016-01-16
+Date: Wed, 19 Oct 2016 01:50:17 +0000
+Message-ID: <19671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19668#discussion_r83984160
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19671
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -777,15 +777,15 @@ in
-> [...]
->      # Generate timer units for all services that have a ‘startAt’ value.
->      systemd.user.timers =
->        mapAttrs (name: service:
->          { wantedBy = [ "timers.target" ];
->            timerConfig.OnCalendar = service.startAt;
->          })
-> -        (filterAttrs (name: service: service.startAt != "") cfg.user.services);
-> +        (filterAttrs (name: service: service.startAt != []) cfg.user.services);
+###### Motivation for this change
 
-@NeQuissimus i changed the default to a list and added an apply function that automatically converts strings to a list.
-I think the apply function will be called if a module or other user sets the value..
-This should hopefully not break anything :see_no_evil:
+The binaries run, but I haven't tried it yet against VMFS volumes. I will later this week though.
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19671
+base-commit: ba42683e9afd8f3195d2c9659bb5f9f368ea0560
