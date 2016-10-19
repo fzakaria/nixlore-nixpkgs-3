@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2016.10.16 -> 2016.10.19
-Date: Wed, 19 Oct 2016 21:34:19 +0000
-Message-ID: <19700.c254947662@nixpkgs.nixlore.dev>
-In-Reply-To: <19700@nixpkgs.nixlore.dev>
-References: <19700@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 5
+Date: Wed, 19 Oct 2016 21:39:27 +0000
+Message-ID: <19678.c254948899@nixpkgs.nixlore.dev>
+In-Reply-To: <19678@nixpkgs.nixlore.dev>
+References: <19678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19700#issuecomment-254947662
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19678#issuecomment-254948899
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built locally, thanks. (I miss you travis, sniff)
+Just came across this. I think we should include Oracle JDK and MySQL
+
+http://www.oracle.com/technetwork/security-advisory/cpuoct2016-2881722.html
