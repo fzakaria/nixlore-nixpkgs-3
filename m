@@ -1,37 +1,45 @@
-From: "Damien Cassou" <damien@cassou.me>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tracker: 1.8.0 -> 1.10.1
-Date: Wed, 19 Oct 2016 19:33:14 +0000
-Message-ID: <19702.patch.c16d57a18d0b@nixpkgs.nixlore.dev>
-In-Reply-To: <19702@nixpkgs.nixlore.dev>
-References: <19702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/lighttpd: add Nextcloud sub-service
+Date: Wed, 19 Oct 2016 19:41:12 +0000
+Message-ID: <19703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19702/commits/c16d57a18d0bb99899284ffa1316c87a7c01ae4e
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19703
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/3.20/core/tracker/src.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/gnome-3/3.20/core/tracker/src.nix b/pkgs/desktops/gnome-3/3.20/core/tracker/src.nix
-index 0ac540f42494..dae2459233ae 100644
---- a/pkgs/desktops/gnome-3/3.20/core/tracker/src.nix
-+++ b/pkgs/desktops/gnome-3/3.20/core/tracker/src.nix
-@@ -1,11 +1,11 @@
- fetchurl: rec {
--  major = "1.8";
--  minor = "0";
-+  major = "1.10";
-+  minor = "1";
-   name = "tracker-${major}.${minor}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/tracker/${major}/${name}.tar.xz";
--    sha256 = "0zchaahk4w7dwanqk1vx0qgnyrlzlp81krwawfx3mv5zffik27x1";
-+    sha256 = "14a13wbsx2ragscdwb47df4cr0sn42sl1pfwvlrndggbm367isk7";
-   };
- 
- }
+Add a simple module that enables Nextcloud + lighttpd + sqlite.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Basic usage:
+
+``` nix
+  services.lighttpd = {
+    enable = true;
+    nextcloud.enable = true;
+  };
+```
+
+Visit http(s)://server.example/nextcoud to complete the setup. (Remember to
+setup HTTPS in your webserver.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19703
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
