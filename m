@@ -1,37 +1,36 @@
-From: "goetzst" <goetzst@users.noreply.github.com>
+From: =?utf-8?q?Stefan_G=C3=B6tz?= <stefan.goetz@uni-ulm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] youtube-dl: 2016.10.16 -> 2016.10.19
-Date: Wed, 19 Oct 2016 18:33:50 +0000
-Message-ID: <19700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] youtube-dl: 2016.10.16 -> 2016.10.19
+Date: Wed, 19 Oct 2016 18:33:51 +0000
+Message-ID: <19700.patch.985a25e99e4a@nixpkgs.nixlore.dev>
+In-Reply-To: <19700@nixpkgs.nixlore.dev>
+References: <19700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19700/commits/985a25e99e4a1c2bc36e1fdc3ba5bc6648af72f9
 X-GitHub-Login: goetzst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-update youtube-dl to version 2016.10.19
-most notable changes:
-- youtube: Fix --no-playlist behavior for youtu.be/id URLs
-- Added support for urskola.se
-- Detect f4m audio-only formats
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19700
-base-commit: 9cd8b4e2d7846d897787963d5a2e11d3c12f30e1
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index 77360de1f731..6b49a8120a48 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -14,11 +14,11 @@ with stdenv.lib;
+ buildPythonApplication rec {
+ 
+   name = "youtube-dl-${version}";
+-  version = "2016.10.16";
++  version = "2016.10.19";
+ 
+   src = fetchurl {
+     url = "https://yt-dl.org/downloads/${version}/${name}.tar.gz";
+-    sha256 = "0ff39cbc17b4a73957238ab94ff5f05de2b7d833b0af3e2caf1df51eeeeacc60";
++    sha256 = "ed8d4a247c4cfffe2a1171b4f9c20be19e84d96bcf3716f46988c8503b1b7713";
+   };
+ 
+   buildInputs = [ makeWrapper zip ] ++ optional generateManPage pandoc;
