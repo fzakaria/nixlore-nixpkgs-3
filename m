@@ -1,21 +1,36 @@
-From: "scolobb" <scolobb@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bibtex2html: init at 1.98
-Date: Wed, 19 Oct 2016 19:15:46 +0000
-Message-ID: <19627.c254912709@nixpkgs.nixlore.dev>
-In-Reply-To: <19627@nixpkgs.nixlore.dev>
-References: <19627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] league-of-moveable-type: fix raleway integration
+Date: Wed, 19 Oct 2016 19:18:16 +0000
+Message-ID: <19688.c254913332@nixpkgs.nixlore.dev>
+In-Reply-To: <19688@nixpkgs.nixlore.dev>
+References: <19688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19627#issuecomment-254912709
-X-GitHub-Login: scolobb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19688#issuecomment-254913332
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-``` bash
-nix-shell ~/nixpkgs -A "$pkgname" --command "export out=~/tmp/$pkgname; cd ~/tmp/$pkgname; return"
+Like @rycee said, I would do the following: 
+
+``` patch
+diff --git a/pkgs/data/fonts/league-of-moveable-type/default.nix b/pkgs/data/fonts/league-of-moveable-type/default.nix
+index 4228105..684f837 100644
+--- a/pkgs/data/fonts/league-of-moveable-type/default.nix
++++ b/pkgs/data/fonts/league-of-moveable-type/default.nix
+@@ -21,10 +21,10 @@ stdenv.mkDerivation rec {
+   sourceRoot = ".";
+
+   installPhase = ''
+-    mkdir -p $out/share/fonts/truetype
+-    cp */*.otf $out/share/fonts/truetype
++    mkdir -p $out/share/fonts/opentype
++    cp */*.otf $out/share/fonts/opentype
+     # for Raleway, where the fonts are already in /share/…
+-    cp */share/fonts/truetype/*.otf $out/share/fonts/truetype
++    cp */share/fonts/truetype/*.otf $out/share/fonts/opentype
+   '';
+
+   meta = {
 ```
-
-This what I usually do to debug my packages: run `nix-shell` for `$pkgname`, and before dropping me into interactive environment, set `out` to point to a temporary directory and `cd` into it.  The `return` at the end ensures that `nix-shell` launches an interactive shell instead of just executing the commands and exiting.
-
-(Thanks for reviewing and merging the pull request.)
