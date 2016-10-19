@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsd: 4.1.12 -> 4.1.13 for CVE-2016-6173
-Date: Wed, 19 Oct 2016 13:10:07 +0000
-Message-ID: <19685.c254807498@nixpkgs.nixlore.dev>
-In-Reply-To: <19685@nixpkgs.nixlore.dev>
-References: <19685@nixpkgs.nixlore.dev>
+Subject: Re: cc-wrapper doesn't process @option files
+Date: Wed, 19 Oct 2016 13:15:01 +0000
+Message-ID: <19680.c254808678@nixpkgs.nixlore.dev>
+In-Reply-To: <19680@nixpkgs.nixlore.dev>
+References: <19680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19685#issuecomment-254807498
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19680#issuecomment-254808678
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc, thanks for your PR! By analyzing the history of the files in this pull request, we identified @hrdinka, @aszlig and @vcunat to be potential reviewers.
+It gets rid of the cc wrapper and the ld wrapper could probably be removed by adding a simple patch to ld (haven't checked that yet though)
