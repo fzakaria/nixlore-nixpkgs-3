@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Electron: Added support for OS X.
-Date: Wed, 19 Oct 2016 17:10:48 +0000
-Message-ID: <19696.c254878348@nixpkgs.nixlore.dev>
-In-Reply-To: <19696@nixpkgs.nixlore.dev>
-References: <19696@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 5
+Date: Wed, 19 Oct 2016 17:13:47 +0000
+Message-ID: <19678.c254879117@nixpkgs.nixlore.dev>
+In-Reply-To: <19678@nixpkgs.nixlore.dev>
+References: <19678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19696#issuecomment-254878348
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19678#issuecomment-254879117
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TikhonJelvis, thanks for your PR! By analyzing the history of the files in this pull request, we identified @abbradar, @fluffynukeit and @ejlo to be potential reviewers.
+@aszlig I don't really know anything about chromium, gyp, or gn, and so don't feel brave enough to take on the project of upgrading chromium in this case. Thank you for having maintained Chromium this whole time. Unless someone else steps up, I'm going to leave chromium unchecked on this issue, knowing you're on it :)
