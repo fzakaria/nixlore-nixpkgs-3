@@ -1,24 +1,15 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: fix darwin build
-Date: Wed, 19 Oct 2016 07:35:47 +0000
-Message-ID: <19655.rc84011518@nixpkgs.nixlore.dev>
-In-Reply-To: <19655.rc83895646@nixpkgs.nixlore.dev>
-References: <19655@nixpkgs.nixlore.dev> <19655.rc83895646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: Pass required --report-stats opt
+Date: Wed, 19 Oct 2016 08:08:32 +0000
+Message-ID: <19591.c254743570@nixpkgs.nixlore.dev>
+In-Reply-To: <19591@nixpkgs.nixlore.dev>
+References: <19591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19655#discussion_r84011518
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19591#issuecomment-254743570
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-> @@ -19,7 +19,8 @@ let
->  
->        enableParallelBuilding = true;
->  
-> -      buildInputs = [ flex bison pkgconfig systemd ];
-> +      buildInputs = [ flex bison pkgconfig ]
-> +      ++ lib.optional stdenv.isLinux [systemd ];
-
-@vbgl done
+@grahamc Sounds like a good plan to me. It looks like it was a misdiagnosis, and @eqyiel seems to be on top of the real issue. We likely haven't encountered this before because most users tend to explicitly configure real SSL certs from the start.
