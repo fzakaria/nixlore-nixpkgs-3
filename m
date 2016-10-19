@@ -1,15 +1,27 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmst: 2016.04.03 -> 2016.10.03
-Date: Wed, 19 Oct 2016 03:24:26 +0000
-Message-ID: <19657.merged.1476847466@nixpkgs.nixlore.dev>
-In-Reply-To: <19657@nixpkgs.nixlore.dev>
-References: <19657@nixpkgs.nixlore.dev>
+Subject: llvm_39 llvm-config changes
+Date: Wed, 19 Oct 2016 03:31:29 +0000
+Message-ID: <19672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19657
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19672
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b4a9cd5f3aeabe3abcc7b71fa550ca0754880f8.
+## Issue description
+
+The addition of the `lib` output also changes the user interface (!) of `llvm-config`.
+### Steps to reproduce
+
+`llvm-config` must now be invoked with nix-specific flags, `--link-static` or `--link-shared`.
+## Problem
+
+This means that any downstream uses of `llvm-config` will need nix-specific patches, which is not going to fly in my world at least.
+## Question
+
+Would having an `llvm_39-full` variant in `nixpkgs` that doesn't require special support be okay?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19672
