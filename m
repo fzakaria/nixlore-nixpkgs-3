@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 5
-Date: Wed, 19 Oct 2016 16:14:12 +0000
-Message-ID: <19678.c254862332@nixpkgs.nixlore.dev>
-In-Reply-To: <19678@nixpkgs.nixlore.dev>
-References: <19678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm_39: fix on darwin
+Date: Wed, 19 Oct 2016 16:19:46 +0000
+Message-ID: <19674.c254863901@nixpkgs.nixlore.dev>
+In-Reply-To: <19674@nixpkgs.nixlore.dev>
+References: <19674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19678#issuecomment-254862332
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19674#issuecomment-254863901
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus I wonder about only upgrading stable (that one worked ok, right?) and holding off on the other two, in order to get it out. @aszlig?
+Thanks for tracking it down! Disabling during bootstrap makes sense.
