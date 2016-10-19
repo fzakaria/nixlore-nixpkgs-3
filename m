@@ -1,15 +1,15 @@
-From: "fuzzy-id" <fuzzy-id@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: timesyncd on 16.03
-Date: Wed, 19 Oct 2016 05:56:16 +0000
-Message-ID: <16894.c254717604@nixpkgs.nixlore.dev>
+Date: Wed, 19 Oct 2016 10:17:17 +0000
+Message-ID: <16894.closed.1476872237@nixpkgs.nixlore.dev>
 In-Reply-To: <16894@nixpkgs.nixlore.dev>
 References: <16894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16894#issuecomment-254717604
-X-GitHub-Login: fuzzy-id
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16894
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't get this issue anymore since upgrading to NixOS 16.09.
+Closed.
