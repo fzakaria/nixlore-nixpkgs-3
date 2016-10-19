@@ -1,37 +1,39 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] systemd.timers: automatically convert string to list
-Date: Wed, 19 Oct 2016 00:30:44 +0000
-Message-ID: <19668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] systemd.timers.startOn: automatically convert string to list
+Date: Wed, 19 Oct 2016 00:30:45 +0000
+Message-ID: <19668.patch.c9941c4b5ef7@nixpkgs.nixlore.dev>
+In-Reply-To: <19668@nixpkgs.nixlore.dev>
+References: <19668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19668/commits/c9941c4b5ef7acc1cb8d734acb383410d99c01ba
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-488f0d9cb362342081ece69e6ef52cd4adf4fa5a introduced the possibility to set startAt to a list.
-When we generate the timer units, we only check for `startOn != ""`.
-Instead of checking for empty string and empty list, wrap strings automatically in a list and only check for empty list.
-
-nix-optimise module was wrongly using optional instead of optionals on a list, causing another list wrapped around it.
-
-Fixes #19610 
-
-CC @NeQuissimus (bug report) @Profpatsch (introduced startAt as list)
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/systemd-unit-options.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19668
-base-commit: ba42683e9afd8f3195d2c9659bb5f9f368ea0560
+diff --git a/nixos/modules/system/boot/systemd-unit-options.nix b/nixos/modules/system/boot/systemd-unit-options.nix
+index 731b1701e00d..4c3fc30358c1 100644
+--- a/nixos/modules/system/boot/systemd-unit-options.nix
++++ b/nixos/modules/system/boot/systemd-unit-options.nix
+@@ -316,7 +316,7 @@ in rec {
+ 
+     startAt = mkOption {
+       type = with types; either str (listOf str);
+-      default = "";
++      default = [];
+       example = "Sun 14:00:00";
+       description = ''
+         Automatically start this unit at the given date/time, which
+@@ -326,6 +326,7 @@ in rec {
+         to adding a corresponding timer unit with
+         <option>OnCalendar</option> set to the value given here.
+       '';
++      apply = v: if isList v then v else [ v ];
+     };
+ 
+   };
