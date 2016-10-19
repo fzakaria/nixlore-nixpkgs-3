@@ -1,21 +1,31 @@
-From: "forficate" <forficate@users.noreply.github.com>
+From: "aycanirican" <aycanirican@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: WeeChat fails to build on OS X
-Date: Wed, 19 Oct 2016 14:05:06 +0000
-Message-ID: <19684.c254822605@nixpkgs.nixlore.dev>
-In-Reply-To: <19684@nixpkgs.nixlore.dev>
-References: <19684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssldump: init at 09b3
+Date: Wed, 19 Oct 2016 14:16:33 +0000
+Message-ID: <19689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19684#issuecomment-254822605
-X-GitHub-Login: forficate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19689
+X-GitHub-Login: aycanirican
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't know how to read the message, I was searching for `Undefined symbols for architecture x86_64`.
+###### Motivation for this change
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Searching for `res_9_init` I think it comes from `libresolv` on Darwin searching around.
+---
 
-I can see `libresolv` listed in `pkgs/os-specific/darwin/apple-source-releases/default.nix`, `pkgs/os-specific/darwin/apple-source-releases/libresolve/default.nix` and `pkgs/os-specific/darwin/apple-source-releases/Libsytem/default.nix` .
-
-Only just started using nixpkgs so not sure how to pull it in to the Weechat derivation and test etc.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19689
+base-commit: 59f12d9394281f36d7c335a1ba22b012c0ab7c06
