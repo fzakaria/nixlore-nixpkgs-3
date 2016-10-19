@@ -1,15 +1,16 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] udpt: init at 2016-02-20
-Date: Wed, 19 Oct 2016 13:36:04 +0000
-Message-ID: <19171.c254814202@nixpkgs.nixlore.dev>
-In-Reply-To: <19171@nixpkgs.nixlore.dev>
-References: <19171@nixpkgs.nixlore.dev>
+Subject: Re: Mismatch between /etc/systemd/user and /run/current-system/sw/lib/systemd/user
+Date: Wed, 19 Oct 2016 14:40:33 +0000
+Message-ID: <19110.c254833405@nixpkgs.nixlore.dev>
+In-Reply-To: <19110@nixpkgs.nixlore.dev>
+References: <19110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19171#issuecomment-254814202
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19110#issuecomment-254833405
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 seems upstream fixed the issue with https://github.com/naim94a/udpt/commit/e826b58ea0ae3eebc771d4aa38d7d0998cd8a4e3 . i will test this later on
+Nope that's the wrong fix. Our systemd uses the files from `/etc/systemd/user` and a file ends up there if you add the package to `systemd.packages`. This works as intended.
+This issue is about `/run/current-system/sw/lib/systemd/...` being there when it should not since it's misleading.
