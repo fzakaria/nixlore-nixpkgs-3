@@ -1,31 +1,15 @@
-From: "despairblue" <despairblue@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zeal: 0.3.0 -> 0.3.1
-Date: Thu, 20 Oct 2016 09:51:35 +0000
-Message-ID: <19717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeal: 0.3.0 -> 0.3.1
+Date: Thu, 20 Oct 2016 09:51:36 +0000
+Message-ID: <19717.c255061374@nixpkgs.nixlore.dev>
+In-Reply-To: <19717@nixpkgs.nixlore.dev>
+References: <19717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19717
-X-GitHub-Login: despairblue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19717#issuecomment-255061374
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` **against nixos-unstable not master**
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19717
-base-commit: d05d063572915a9e9a5955566ac7c797e97ca405
+@despairblue, thanks for your PR! By analyzing the history of the files in this pull request, we identified @peterhoeg, @svenkeidel and @abbradar to be potential reviewers.
