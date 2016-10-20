@@ -1,17 +1,16 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracker: 1.8.0 -> 1.10.1 (16.09)
-Date: Thu, 20 Oct 2016 07:14:14 +0000
-Message-ID: <19702.c255027349@nixpkgs.nixlore.dev>
-In-Reply-To: <19702@nixpkgs.nixlore.dev>
-References: <19702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devpi-client: 2.3.2 -> 2.7.0
+Date: Thu, 20 Oct 2016 07:21:28 +0000
+Message-ID: <19699.c255028533@nixpkgs.nixlore.dev>
+In-Reply-To: <19699@nixpkgs.nixlore.dev>
+References: <19699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19702#issuecomment-255027349
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19699#issuecomment-255028533
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with you @lethalman, this PR was not necessarily a good idea. I did that while doing other stuff and didn't think too much about it. I just answered to #19678. I didn't even test the binary (as you can see in the checkboxes).
-
-What do we do now?
+I've put a fix for this package in staging, d0bf57ae852f6d02d97857776315dd4277303c9c
+I will merge this when staging has been merged into master.
