@@ -1,15 +1,27 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssldump: init at 09b3
-Date: Thu, 20 Oct 2016 17:20:30 +0000
-Message-ID: <19689.merged.1476984030@nixpkgs.nixlore.dev>
-In-Reply-To: <19689@nixpkgs.nixlore.dev>
-References: <19689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Tensorflowcudnn
+Date: Thu, 20 Oct 2016 17:21:24 +0000
+Message-ID: <19701.rc84333463@nixpkgs.nixlore.dev>
+In-Reply-To: <19701.rc84294745@nixpkgs.nixlore.dev>
+References: <19701@nixpkgs.nixlore.dev> <19701.rc84294745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19689
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19701#discussion_r84333463
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa82166070242f66ba372f2da918d2aeb5a57696.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -30090,6 +30090,41 @@ in modules // {
+> [...]
+> +
+> +    src = pkgs.fetchurl {
+> +      url = "https://storage.googleapis.com/tensorflow/linux/gpu/tensorflow-${version}-cp27-none-linux_x86_64.whl";
+> +      sha256 = "1r8zlz95sw7bnjzg5zdbpa9dj8wmp8cvvgyl9sv3amsscagnnfj5";
+> +    };
+> +
+> +    buildInputs = with self; [ pkgs.swig ];
+> +    propagatedBuildInputs = with self; [ numpy six protobuf3_0 pkgs.cudatoolkit75 pkgs.cudnn5_cudatoolkit75 pkgs.gcc49 self.mock ];
+
+Yea, not sure why but fails at runtime without.
