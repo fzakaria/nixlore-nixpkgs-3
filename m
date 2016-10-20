@@ -1,19 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild boot fails when xorg-server build script tries to open directories under /var/tmp
-Date: Thu, 20 Oct 2016 10:46:16 +0000
-Message-ID: <19673.c255072560@nixpkgs.nixlore.dev>
-In-Reply-To: <19673@nixpkgs.nixlore.dev>
-References: <19673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracker: 1.8.0 -> 1.10.1 (16.09)
+Date: Thu, 20 Oct 2016 10:47:32 +0000
+Message-ID: <19702.c255072807@nixpkgs.nixlore.dev>
+In-Reply-To: <19702@nixpkgs.nixlore.dev>
+References: <19702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19673#issuecomment-255072560
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19702#issuecomment-255072807
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why would /etc/nix/nix.conf override? Is it because nix-daemon was already started without useSandbox so that takes priority?
-
-Yes, if you modify nix.conf you generally need to restart nix-daemon.
-
-BTW, a safer way to do that is to NOT remount /nix/store rw but instead, make `/etc/nix/nix.conf` not a symlink but a normal file.
+Hey, yeah, we should revert this. I was looking again and think I misinterpreted the bug report. I've verified it hasn't been released to users yet, so I think reverting is A-OK.
