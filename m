@@ -1,48 +1,33 @@
 From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 5
-Date: Thu, 20 Oct 2016 00:13:34 +0000
-Message-ID: <19678.c254976263@nixpkgs.nixlore.dev>
-In-Reply-To: <19678@nixpkgs.nixlore.dev>
-References: <19678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mysql: 5.5.52 -> 5.5.53
+Date: Thu, 20 Oct 2016 00:37:58 +0000
+Message-ID: <19708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19678#issuecomment-254976263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19708
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MySQL:
-http://www.oracle.com/technetwork/security-advisory/cpuoct2016-2881722.html#AppendixMSQL
+###### Motivation for this change
 
-_Fixed CVEs_
-- CVE-2016-6304
-- CVE-2016-6662
-- CVE-2016-5617
-- CVE-2016-5616
-- CVE-2016-5625
-- CVE-2016-5609
-- CVE-2016-5612
-- CVE-2016-5624
-- CVE-2016-5626
-- CVE-2016-5627
-- CVE-2016-3492
-- CVE-2016-7440
-- CVE-2016-5628
-- CVE-2016-5629
-- CVE-2016-3495
-- CVE-2016-5630
-- CVE-2016-5507
-- CVE-2016-5631
-- CVE-2016-5632
-- CVE-2016-5633
-- CVE-2016-5634
-- CVE-2016-5635
-- CVE-2016-8289
-- CVE-2016-8287
-- CVE-2016-8290
-- CVE-2016-5584
-- CVE-2016-8283
-- CVE-2016-8288
-- CVE-2016-8286
-- CVE-2016-8284
+See #19678
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19708
+base-commit: 5076c0a5d3de503cee83eb07c54ac443610a3ff0
