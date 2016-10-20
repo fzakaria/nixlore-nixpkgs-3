@@ -1,15 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 5
-Date: Thu, 20 Oct 2016 02:31:46 +0000
-Message-ID: <19678.closed.1476930706@nixpkgs.nixlore.dev>
-In-Reply-To: <19678@nixpkgs.nixlore.dev>
-References: <19678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Backport KDE 5.8.2 upgrades to release-16.09
+Date: Thu, 20 Oct 2016 02:37:24 +0000
+Message-ID: <19706.c254994084@nixpkgs.nixlore.dev>
+In-Reply-To: <19706@nixpkgs.nixlore.dev>
+References: <19706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19678
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19706#issuecomment-254994084
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> any thoughts @ttuegel?
+
+It looks like it needs the KDE Frameworks 5.26 update to be backported, too.
