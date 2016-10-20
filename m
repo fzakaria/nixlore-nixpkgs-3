@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stack_1_2_0 fails to build on OSX
-Date: Thu, 20 Oct 2016 11:34:23 +0000
-Message-ID: <18942.closed.1476963263@nixpkgs.nixlore.dev>
-In-Reply-To: <18942@nixpkgs.nixlore.dev>
-References: <18942@nixpkgs.nixlore.dev>
+Subject: Re: Add more topic labels (was: [Nix-dev] Skillset labels)
+Date: Thu, 20 Oct 2016 16:07:01 +0000
+Message-ID: <18579.c255151171@nixpkgs.nixlore.dev>
+In-Reply-To: <18579@nixpkgs.nixlore.dev>
+References: <18579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18942
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18579#issuecomment-255151171
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+We should clarify what "needs: feedback" means and maybe split it into two separate labels to distinguish whether feedback from maintainer or reporter is needed.
