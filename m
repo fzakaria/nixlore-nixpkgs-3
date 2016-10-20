@@ -1,15 +1,16 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "cko" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build kernel-4.7.7
-Date: Thu, 20 Oct 2016 11:26:17 +0000
-Message-ID: <19698.c255079836@nixpkgs.nixlore.dev>
-In-Reply-To: <19698@nixpkgs.nixlore.dev>
-References: <19698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spark: 1.6.0 -> 1.6.2
+Date: Thu, 20 Oct 2016 11:30:27 +0000
+Message-ID: <19705.c255080591@nixpkgs.nixlore.dev>
+In-Reply-To: <19705@nixpkgs.nixlore.dev>
+References: <19705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19698#issuecomment-255079836
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19705#issuecomment-255080591
+X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build succeeds on 16.09 (https://hydra.nixos.org/build/42376325) and unstable (https://hydra.nixos.org/build/41905516), but the tests only fail on the latter branch, giving the same error as in the OP.  As far as grsec is concerned, the 16.09 branch should be equivalent to master. How vexing ...
+The mesos package was set broken a couple of weeks ago (#19040) as version 0.28.2 has a security issue. There are some efforts to package mesos version 1.0.1 (#19064), but it's not fully done yet.
+The spark package doesn't build with mesos being broken, even if the dependency is just optional.
