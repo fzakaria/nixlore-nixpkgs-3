@@ -1,18 +1,31 @@
-From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
+From: "despairblue" <despairblue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ocaml build system is not documented in nixpgs manual
-Date: Thu, 20 Oct 2016 09:49:43 +0000
-Message-ID: <19716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zeal: 0.3.0 -> 0.3.1
+Date: Thu, 20 Oct 2016 09:51:35 +0000
+Message-ID: <19717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19716
-X-GitHub-Login: FlorentBecker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19717
+X-GitHub-Login: despairblue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-The nixpkgs manual has a section for many programming language, but not ocaml. buildOcaml should be documented there.
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` **against nixos-unstable not master**
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/19716
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19717
+base-commit: d05d063572915a9e9a5955566ac7c797e97ca405
