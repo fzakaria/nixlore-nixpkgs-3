@@ -1,15 +1,15 @@
-From: "goetzst" <goetzst@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipse-modeling: Helios(3.6) -> Neon.1(4.6.1)
-Date: Thu, 20 Oct 2016 16:44:53 +0000
-Message-ID: <19721.c255161480@nixpkgs.nixlore.dev>
-In-Reply-To: <19721@nixpkgs.nixlore.dev>
-References: <19721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nspawn module: optionSet -> submodule
+Date: Thu, 20 Oct 2016 16:45:25 +0000
+Message-ID: <19722.merged.1476981925@nixpkgs.nixlore.dev>
+In-Reply-To: <19722@nixpkgs.nixlore.dev>
+References: <19722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19721#issuecomment-255161480
-X-GitHub-Login: goetzst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19722
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I thought I should keep with the tradition and just add a newer versions on top of the older versions (even though that file looks pretty messy already).
+Merged into master as 42093f359270b196671384424510bb2d866fb8dc.
