@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Added package for dehydrated.
-Date: Thu, 20 Oct 2016 11:32:10 +0000
-Message-ID: <19651.c255080877@nixpkgs.nixlore.dev>
-In-Reply-To: <19651@nixpkgs.nixlore.dev>
-References: <19651@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build kernel-4.7.7
+Date: Thu, 20 Oct 2016 12:12:19 +0000
+Message-ID: <19698.c255088531@nixpkgs.nixlore.dev>
+In-Reply-To: <19698@nixpkgs.nixlore.dev>
+References: <19698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19651#issuecomment-255080877
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19698#issuecomment-255088531
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+(As an aside, if you're using this system for anything, building from master is not a good choice).
