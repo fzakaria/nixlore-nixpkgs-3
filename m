@@ -1,17 +1,15 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot log in with GDM display manager to a (GNOME 3 session in a) new user account
-Date: Thu, 20 Oct 2016 19:03:21 +0000
-Message-ID: <19164.c255198014@nixpkgs.nixlore.dev>
-In-Reply-To: <19164@nixpkgs.nixlore.dev>
-References: <19164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix riemann-health service (add missing procps dependency)
+Date: Thu, 20 Oct 2016 20:11:43 +0000
+Message-ID: <19262.merged.1476994303@nixpkgs.nixlore.dev>
+In-Reply-To: <19262@nixpkgs.nixlore.dev>
+References: <19262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19164#issuecomment-255198014
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19262
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, i can log in with pure **xterm** and with **xterm + xmonad**. 
-
-But this comment belong to issue #19269.
+Merged into master as 5f886fb8cbb920177dec99c84035305259aeb1d4.
