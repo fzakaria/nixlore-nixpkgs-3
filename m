@@ -1,15 +1,44 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] league-of-moveable-type: fix raleway integration
-Date: Wed, 19 Oct 2016 23:18:01 +0000
-Message-ID: <19688.c254968220@nixpkgs.nixlore.dev>
-In-Reply-To: <19688@nixpkgs.nixlore.dev>
-References: <19688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oraclejdk: 8u101/102 -> 8u111/112
+Date: Thu, 20 Oct 2016 00:02:33 +0000
+Message-ID: <19707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19688#issuecomment-254968220
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19707
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I changed both packages to opentype folders.
+###### Motivation for this change
+
+Security update, as mentioned in #19678 
+
+More information at http://www.oracle.com/technetwork/security-advisory/cpuoct2016-2881722.html#AppendixJAVA
+
+_Fixed CVEs_
+- CVE-2016-5556
+- CVE-2016-5568
+- CVE-2016-5582
+- CVE-2016-5573
+- CVE-2016-5597
+- CVE-2016-5554
+- CVE-2016-5542
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19707
+base-commit: 5076c0a5d3de503cee83eb07c54ac443610a3ff0
