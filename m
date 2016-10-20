@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: Patch CVE-2016-8858
-Date: Thu, 20 Oct 2016 21:12:43 +0000
-Message-ID: <19730.merged.1476997963@nixpkgs.nixlore.dev>
-In-Reply-To: <19730@nixpkgs.nixlore.dev>
-References: <19730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eclipse: cleanup (#19723)
+Date: Thu, 20 Oct 2016 21:14:21 +0000
+Message-ID: <19728.c255230294@nixpkgs.nixlore.dev>
+In-Reply-To: <19728@nixpkgs.nixlore.dev>
+References: <19728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19730
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19728#issuecomment-255230294
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d10b58cc1e4a09faf3f4b0413a5b1a8fa14e571.
+Sorry, I clicked the wrong commit, header is gone, yes.
