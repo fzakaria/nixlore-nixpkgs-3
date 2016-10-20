@@ -1,15 +1,33 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "goetzst" <goetzst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtiff: patch for many CVEs
-Date: Thu, 20 Oct 2016 15:28:54 +0000
-Message-ID: <19710.c255140156@nixpkgs.nixlore.dev>
-In-Reply-To: <19710@nixpkgs.nixlore.dev>
-References: <19710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eclipse-modeling: Helios(3.6) -> Neon.1(4.6.1)
+Date: Thu, 20 Oct 2016 15:39:15 +0000
+Message-ID: <19721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19710#issuecomment-255140156
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19721
+X-GitHub-Login: goetzst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, does this need a port to 16.09?
+###### Motivation for this change
+
+eclipse modeling tools are out of date (2011)
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS (only x86_64)
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19721
+base-commit: 4de7cbdf04940da9715925d6db25509e661c79c8
