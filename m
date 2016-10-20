@@ -1,19 +1,37 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eclipse: cleanup (#19723)
-Date: Thu, 20 Oct 2016 18:54:04 +0000
-Message-ID: <19728.c255195554@nixpkgs.nixlore.dev>
-In-Reply-To: <19728@nixpkgs.nixlore.dev>
-References: <19728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssh: Patch CVE-2016-8858
+Date: Thu, 20 Oct 2016 18:57:39 +0000
+Message-ID: <19730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19728#issuecomment-255195554
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19730
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not convinced that this isn't a mess anymore..
-Do we really have to keep all the old versions?
-I can think of reasons to keep old versions of the **platform** around, but not for all other eclipse distributions. I'd simply drop them.
+###### Motivation for this change
 
-Also the header will likely rot very soon :eyes:
+http://seclists.org/oss-sec/2016/q4/185
+
+Building + testing this now; should finish shortly;
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Also add myself as a maintainer.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19730
+base-commit: 11cbeda6751b4a85700cfb696ecd813bbc0bf4f5
