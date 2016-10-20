@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: 9.18 -> 9.20 for multiple CVEs
-Date: Thu, 20 Oct 2016 00:58:45 +0000
-Message-ID: <19681.merged.1476925125@nixpkgs.nixlore.dev>
-In-Reply-To: <19681@nixpkgs.nixlore.dev>
-References: <19681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus: 1.10.10 -> 1.10.12 for CVE-2015-0245
+Date: Thu, 20 Oct 2016 00:59:00 +0000
+Message-ID: <19682.merged.1476925140@nixpkgs.nixlore.dev>
+In-Reply-To: <19682@nixpkgs.nixlore.dev>
+References: <19682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19682
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d9a2c191f010e4877b4d7e6662d1c2c6f1c5e6e.
+Merged into master as 700214d71c49110b272fa3f7084bcc62d2c9b646.
