@@ -1,15 +1,15 @@
-From: "goetzst" <goetzst@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eclipse: cleanup (#19723)
-Date: Thu, 20 Oct 2016 21:11:27 +0000
-Message-ID: <19728.c255229528@nixpkgs.nixlore.dev>
-In-Reply-To: <19728@nixpkgs.nixlore.dev>
-References: <19728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtiff: patch for many CVEs
+Date: Thu, 20 Oct 2016 21:11:41 +0000
+Message-ID: <19710.merged.1476997901@nixpkgs.nixlore.dev>
+In-Reply-To: <19710@nixpkgs.nixlore.dev>
+References: <19710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19728#issuecomment-255229528
-X-GitHub-Login: goetzst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19710
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-squashed it
+Merged into master as e9e34e0a36f908568ead38eeda4065c3f2fc12a2.
