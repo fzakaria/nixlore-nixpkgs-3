@@ -1,29 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "despairblue" <despairblue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] quassel-webserver: init at 2.1.1
-Date: Thu, 20 Oct 2016 09:10:11 +0000
-Message-ID: <19704.rc84240902@nixpkgs.nixlore.dev>
-In-Reply-To: <19704.patch.81835ae59a5e@nixpkgs.nixlore.dev>
-References: <19704@nixpkgs.nixlore.dev> <19704.patch.81835ae59a5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atom: 1.11.1 -> 1.11.2
+Date: Thu, 20 Oct 2016 09:15:23 +0000
+Message-ID: <19715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19704#discussion_r84240902
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19715
+X-GitHub-Login: despairblue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/quassel-webserver.nix b/nixos/modules/services/web-apps/quassel-webserver.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +      };
-> +      quasselCoreHost = mkOption {
-> +        default = "";
-> +        type = types.str;
-> +        description = "The default host of the quassel core";
-> +      };
-> +      quasselCorePort = mkOption {
-> +        default = 4242;
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` **although with unstable, not master**
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-type = type.int;
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19715
+base-commit: 09d736d8e93cc2e865aa58cd8ee23647123cf854
