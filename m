@@ -1,17 +1,35 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "mkawalec" <mkawalec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DBus is broken on Xfce
-Date: Fri, 21 Oct 2016 12:28:04 +0000
-Message-ID: <19750.c255366517@nixpkgs.nixlore.dev>
-In-Reply-To: <19750@nixpkgs.nixlore.dev>
-References: <19750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openconnect: use openconnect linked against gnutls by default
+Date: Fri, 21 Oct 2016 12:29:21 +0000
+Message-ID: <19752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19750#issuecomment-255366517
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19752
+X-GitHub-Login: mkawalec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I did jump from a (pretty old) previous channel -- adfcc2d9531e78bf6a9e3b56e2f4fc873cb3d87b, so there might be many things involved. Maybe I'll do a bisect if I come up with a clever automated test for this.
+###### Motivation for this change
 
-EDIT: I read your message incorrectly, I assumed that you mean "commit with the bug is much later than the security update" (and in meantime other dbus-related things were touched). Doesn't make bisect a bad idea though, but first I'll try on current master.
+OpenSSL Openconnect cannot connect to Juniper VPNs and fails with a nondescriptive message (`cannot establish SSL connection`). Gnutls-linked Openconnect doesn't have this bug and it's already used by Arch (https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/openconnect) and possibly other distros.
+###### Things done
+
+This is just a change of a default openconnect alias, so I haven't ran the tests. Should I?
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19752
+base-commit: 80c2920925fc79ea02ba864b7324bbf7d2bc016d
