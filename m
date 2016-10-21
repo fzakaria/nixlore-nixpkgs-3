@@ -1,19 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `drive` can't pull files, needs update
-Date: Fri, 21 Oct 2016 11:03:43 +0000
-Message-ID: <19749.c255353919@nixpkgs.nixlore.dev>
-In-Reply-To: <19749@nixpkgs.nixlore.dev>
-References: <19749@nixpkgs.nixlore.dev>
+Subject: DBus is broken on Xfce
+Date: Fri, 21 Oct 2016 11:13:18 +0000
+Message-ID: <19750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19749#issuecomment-255353919
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19750
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the following works for you, can open it as a pull request:
+## Issue description
+
+When starting Xfce after an update, I get this:
 
 ```
-https://gist.github.com/anonymous/c76c620c789b099f06b60108232b3676
+$ echo $DBUS_SESSION_BUS_ADDRESS 
+unix:abstract=/tmp/dbus-yvEWqzlS5z,guid=ce9642d21b094b432feae6cf5809f6bb;unix:abstract=/tmp/dbus-SZQEK1FwoS,guid=2276c0f34b70c1db887a93125809f6bb
+$ ls /tmp/dbus-yvEWqzlS5z
+ls: cannot access '/tmp/dbus-yvEWqzlS5z': No such file or directory
 ```
+
+All applications that require DBus fail to start (e.g. taffybar).
+### Steps to reproduce
+1. Start Xfce session;
+2. Run anything dbus-dependent;
+3. Observe an error.
+## Technical details
+- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...) 09e4b78b48fa9b5da00f44d2c01f0f9f16c3d406 (with unrelated patches on top)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19750
