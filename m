@@ -1,35 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brackets: 1.5 -> 1.7
-Date: Fri, 21 Oct 2016 23:44:04 +0000
-Message-ID: <19762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brackets: 1.5 -> 1.7
+Date: Fri, 21 Oct 2016 23:44:05 +0000
+Message-ID: <19762.c255490456@nixpkgs.nixlore.dev>
+In-Reply-To: <19762@nixpkgs.nixlore.dev>
+References: <19762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19762
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19762#issuecomment-255490456
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #19760
-
-Update, package was broken
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19762
-base-commit: fd1e79aa255cd2bfd6ea98743eab05e9acc0c0d3
+@NeQuissimus, thanks for your PR! By analyzing the history of the files in this pull request, we identified @matejc, @aske and @edolstra to be potential reviewers.
