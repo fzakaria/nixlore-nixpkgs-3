@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avro-cpp: 1.7.5 -> 1.8.1 + using boost 1.55 -> 1.60
-Date: Fri, 21 Oct 2016 17:07:49 +0000
-Message-ID: <19755.merged.1477069669@nixpkgs.nixlore.dev>
-In-Reply-To: <19755@nixpkgs.nixlore.dev>
-References: <19755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 9.4.2 -> 9.5.0
+Date: Fri, 21 Oct 2016 17:20:14 +0000
+Message-ID: <19756.c255429293@nixpkgs.nixlore.dev>
+In-Reply-To: <19756@nixpkgs.nixlore.dev>
+References: <19756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19755
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19756#issuecomment-255429293
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5b057335b3cf16ecbfb696ede8c06512474245f.
+I have executed the binary, and the GUI opens without problems. But I did not extensively test the functionality of the GUI, as there are many things it can do.
