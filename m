@@ -1,17 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build kernel-4.7.7
-Date: Fri, 21 Oct 2016 02:42:01 +0000
-Message-ID: <19698.c255280146@nixpkgs.nixlore.dev>
-In-Reply-To: <19698@nixpkgs.nixlore.dev>
-References: <19698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Python: change default to `python3`
+Date: Fri, 21 Oct 2016 02:56:55 +0000
+Message-ID: <19626.c255281818@nixpkgs.nixlore.dev>
+In-Reply-To: <19626@nixpkgs.nixlore.dev>
+References: <19626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19698#issuecomment-255280146
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19626#issuecomment-255281818
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hrm, I'm stumped, it works here, on current master. I've no idea what could account for this discrepancy ...
-
-Can you try e.g., `nix-build /path/to/development/checkout -A linux_grsec_nixos.configfile`, ensuring there are no overrides and whatnot?
+I tried merging this into staging and building the darwin stdenv and I didn't notice any difference during the bootstrap. Is LLVM pulling in python2 explicitly?
