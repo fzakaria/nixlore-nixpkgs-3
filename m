@@ -1,27 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "mrobbetts" <mrobbetts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add fastjet, hepmc, yoda, rivet, lhapdf, herwig, pythia, sacrifice, nlojet++
-Date: Fri, 21 Oct 2016 00:56:20 +0000
-Message-ID: <19666.rc84403755@nixpkgs.nixlore.dev>
-In-Reply-To: <19666.rc84362326@nixpkgs.nixlore.dev>
-References: <19666@nixpkgs.nixlore.dev> <19666.rc84362326@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build kernel-4.7.7
+Date: Fri, 21 Oct 2016 01:41:29 +0000
+Message-ID: <19698.c255272891@nixpkgs.nixlore.dev>
+In-Reply-To: <19698@nixpkgs.nixlore.dev>
+References: <19698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19666#discussion_r84403755
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19698#issuecomment-255272891
+X-GitHub-Login: mrobbetts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/physics/fastjet/default.nix b/pkgs/development/libraries/physics/fastjet/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  meta = {
-> +    description = "A software package for jet finding in pp and e+e− collisions";
-> +    license     = stdenv.lib.licenses.gpl2;
-> +    homepage    = http://fastjet.fr/;
-> +    platforms   = stdenv.lib.platforms.unix;
+@joachifm, ah, that all makes sense. I will probably change my configuration when I get a minute.
 
-Effectively, yes. But what is the advantage of having my name and email in meta.maintainers? Will I get notifications from hydra? For the rest we rely on mentions-bot anyway.
+Also, thanks for pushing the update. Unfortunately, I'm still getting the same failure with it :/
+
+(also: disabling grsecurity and hitting rebuild really _does_ seem to work on my machine -- the build hasn't finished yet, as with you, but it has progressed way beyond the usual point of failure)
