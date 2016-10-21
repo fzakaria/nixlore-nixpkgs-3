@@ -1,15 +1,18 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build kernel-4.7.7
-Date: Fri, 21 Oct 2016 04:53:41 +0000
-Message-ID: <19698.c255293224@nixpkgs.nixlore.dev>
-In-Reply-To: <19698@nixpkgs.nixlore.dev>
-References: <19698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.loeOf: treat <elem> as [<elem>]
+Date: Fri, 21 Oct 2016 05:01:41 +0000
+Message-ID: <19670.c255294026@nixpkgs.nixlore.dev>
+In-Reply-To: <19670@nixpkgs.nixlore.dev>
+References: <19670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19698#issuecomment-255293224
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19670#issuecomment-255294026
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I've reproduced this now. I'm fairly sure it's caused by da36847d925058fd86f027b64cc712c57be11ad8. With that commit, building a NixOS system with grsecurity fails, reverting it fixes the problem. cc @cstrahan
+I agree that having `loeOf` can be confusing. It should be marked as deprecated, so no new uses are introduced.
+
+It's only valid use case is to add support for lists to _existing_ options without breaking existing code.
+I think it's better than having `either [ elem (listOf elem) ]` in various places because it's error prone (see initial motivation for this change).
