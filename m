@@ -1,17 +1,27 @@
-From: "cheecheeo" <cheecheeo@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openconnect: use openconnect linked against gnutls by default
-Date: Fri, 21 Oct 2016 18:33:38 +0000
-Message-ID: <19752.c255438609@nixpkgs.nixlore.dev>
-In-Reply-To: <19752@nixpkgs.nixlore.dev>
-References: <19752@nixpkgs.nixlore.dev>
+Subject: CPU frequency is always pushed at max on NixOS
+Date: Fri, 21 Oct 2016 18:56:19 +0000
+Message-ID: <19757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19752#issuecomment-255438609
-X-GitHub-Login: cheecheeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19757
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-👍 
+## Issue description
 
-My only concern is openconnect_gnutls not working for someone on non-juniper vpn.
+On a laptop with Intel Skylake 6300HQ CPU frequency is always seen pushed to max on NixOS, no matter which kernel version I use or whether I'm on battery or not; while frequency is seen lowered fine on Ubuntu. Am I missing something?
+### Steps to reproduce
+
+lscpu | grep MHz
+powertop
+both NixOS installer and installed system are affected
+## Technical details
+- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+- Nix version: (run `nix-env --version`)
+- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19757
