@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mrobbetts" <mrobbetts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CPU frequency is always pushed at max on NixOS
-Date: Fri, 21 Oct 2016 18:56:19 +0000
-Message-ID: <19757@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build kernel-4.7.7
+Date: Fri, 21 Oct 2016 19:41:34 +0000
+Message-ID: <19698.c255448806@nixpkgs.nixlore.dev>
+In-Reply-To: <19698@nixpkgs.nixlore.dev>
+References: <19698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19757
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19698#issuecomment-255448806
+X-GitHub-Login: mrobbetts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+@joachifm, thanks for looking into this! If it helps, the command you gave me completes just fine.
 
-On a laptop with Intel Skylake 6300HQ CPU frequency is always seen pushed to max on NixOS, no matter which kernel version I use or whether I'm on battery or not; while frequency is seen lowered fine on Ubuntu. Am I missing something?
-### Steps to reproduce
-
-lscpu | grep MHz
-powertop
-both NixOS installer and installed system are affected
-## Technical details
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-- Nix version: (run `nix-env --version`)
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/19757
+Well done finding the offending commit. I'm curious though: since that commit landed in April, do you know why it has only broken things now? I've been using grsecurity on my nixos machine for a few months with no problems.
