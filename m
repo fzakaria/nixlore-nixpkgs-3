@@ -1,31 +1,21 @@
-From: "Alexander Ried" <ried@mytum.de>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] termite: use vte-select-text from gnome3_20
-Date: Fri, 21 Oct 2016 03:50:16 +0000
-Message-ID: <19743.patch.50e72f813b0c@nixpkgs.nixlore.dev>
-In-Reply-To: <19743@nixpkgs.nixlore.dev>
-References: <19743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.loeOf: treat <elem> as [<elem>]
+Date: Fri, 21 Oct 2016 04:05:54 +0000
+Message-ID: <19670.c255288837@nixpkgs.nixlore.dev>
+In-Reply-To: <19670@nixpkgs.nixlore.dev>
+References: <19670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19743/commits/50e72f813b0c13a3f47882f5c78b1dc4c7d168e2
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19670#issuecomment-255288837
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Well that issue is about loaOf, not loeOf.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 49209b1aabf2..958c8b85d9f3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14616,7 +14616,7 @@ in
-   };
- 
-   termite = callPackage ../applications/misc/termite {
--    vte = gnome3.vte-select-text;
-+    vte = gnome3_20.vte-select-text;
-   };
- 
-   tesseract = callPackage ../applications/graphics/tesseract { };
+Oops, my bad.
+
+> While loeOf is also there to support backwards compatibility, this PR addresses the mergability problem.
+
+Does this PR just turn `loeOf` into a `listOf` where you can set a single value without using `singleton`?
