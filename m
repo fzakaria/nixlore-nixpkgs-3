@@ -1,17 +1,21 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "nand0p" <nand0p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build kernel-4.7.7
-Date: Fri, 21 Oct 2016 20:38:56 +0000
-Message-ID: <19698.c255459382@nixpkgs.nixlore.dev>
-In-Reply-To: <19698@nixpkgs.nixlore.dev>
-References: <19698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildbot: 0.9.0rc4 -> 0.9.0.post1
+Date: Fri, 21 Oct 2016 21:12:42 +0000
+Message-ID: <19759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19698#issuecomment-255459382
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19759
+X-GitHub-Login: nand0p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mrobbetts the changes to `linuxPackages` & related nixos module options didn't land in master until after 16.09 was released. The patch was under development for quite a while so it's probably been amended over and over again, retaining the original commit date.
+buildbot: 0.9.0rc4 -> 0.9.0.post1
+- updates buildbot to version 9 release
+- adds nixos configuration module
+- fixes buildbot-www package deps
+- re-hardcode path to tail
 
-Unfortunately, the new code is a bit too dense for me to quickly ascertain exactly what is happening, so I'd have to trace it out, perhaps over the weekend, but @cstrahan knows better than I how it's supposed to work. Until then I can only suggest switching to 16.09 or reverting locally.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19759
+base-commit: 516e177d9894c091a374e589a94f4577ccde9aba
