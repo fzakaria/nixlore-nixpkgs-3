@@ -1,33 +1,68 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] avro-cpp: 1.7.5 -> 1.8.1 + using boost 1.55 -> 1.60
-Date: Fri, 21 Oct 2016 15:41:06 +0000
-Message-ID: <19755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] avro-cpp: 1.7.5 -> 1.8.1 + using boost 1.55 -> 1.60
+Date: Fri, 21 Oct 2016 15:41:07 +0000
+Message-ID: <19755.patch.b587e953a113@nixpkgs.nixlore.dev>
+In-Reply-To: <19755@nixpkgs.nixlore.dev>
+References: <19755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19755/commits/b587e953a11388b23a4d2d7277e0501a04a5cb73
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'm currently trying to package iRods. I need avro-cpp to be linked with boost 1.60 instead of boost 1.55. So I upgraded it and made the changes for boost 1.60 support.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/avro-c++/default.nix | 13 +++++++++----
+ pkgs/top-level/all-packages.nix                 |  2 +-
+ 2 files changed, 10 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19755
-base-commit: 1e66aa6e5e1294e99d2288015cc9e5e904465cbf
+diff --git a/pkgs/development/libraries/avro-c++/default.nix b/pkgs/development/libraries/avro-c++/default.nix
+index 2cd03253e7e4..1214a8c974cf 100644
+--- a/pkgs/development/libraries/avro-c++/default.nix
++++ b/pkgs/development/libraries/avro-c++/default.nix
+@@ -1,22 +1,27 @@
+-{ stdenv, fetchurl, cmake, boost155, pythonPackages
++{ stdenv, fetchurl, cmake, boost, pythonPackages
+ }:
+ 
+-let version = "1.7.5"; in
++let version = "1.8.1"; in
+ 
+ stdenv.mkDerivation {
+   name = "avro-c++-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://apache/avro/avro-${version}/cpp/avro-cpp-${version}.tar.gz";
+-    sha256 = "064ssbbgrc3hyalzj8rn119bsrnyk1vlpkhl8gghv96jgqbpdyb3";
++    sha256 = "6559755ac525e908e42a2aa43444576cba91e522fe989088ee7f70c169bcc403";
+   };
+ 
+   buildInputs = [
+     cmake
+-    boost155
++    boost
+     pythonPackages.python
+   ];
+ 
++  preConfigure = ''
++    substituteInPlace test/SchemaTests.cc --replace "BOOST_CHECKPOINT" "BOOST_TEST_CHECKPOINT"
++    substituteInPlace test/buffertest.cc --replace "BOOST_MESSAGE" "BOOST_TEST_MESSAGE"
++  '';
++
+   enableParallelBuilding = true;
+ 
+   meta = {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d15ea58090d6..b28b17e278ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -564,7 +564,7 @@ in
+     qt4Support = config.avahi.qt4Support or false;
+   };
+ 
+-  avro-cpp = callPackage ../development/libraries/avro-c++ { };
++  avro-cpp = callPackage ../development/libraries/avro-c++ { boost = boost160; };
+ 
+   aws = callPackage ../tools/virtualization/aws { };
+ 
