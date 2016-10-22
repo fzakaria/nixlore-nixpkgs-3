@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neo4j: 2.1.3 -> 3.0.6
-Date: Sat, 22 Oct 2016 17:49:43 +0000
-Message-ID: <19601.c255543148@nixpkgs.nixlore.dev>
-In-Reply-To: <19601@nixpkgs.nixlore.dev>
-References: <19601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gnome3: default to 3.22
+Date: Sat, 22 Oct 2016 17:54:20 +0000
+Message-ID: <19743.merged.1477158860@nixpkgs.nixlore.dev>
+In-Reply-To: <19743@nixpkgs.nixlore.dev>
+References: <19743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19601#issuecomment-255543148
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19743
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into staging as 459da7b86ecbbd0816c20e6c7cce0ab4e5b08915.
