@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP gnome3: remove 3.20
-Date: Sat, 22 Oct 2016 18:00:46 +0000
-Message-ID: <19745.c255543794@nixpkgs.nixlore.dev>
-In-Reply-To: <19745@nixpkgs.nixlore.dev>
-References: <19745@nixpkgs.nixlore.dev>
+Subject: Re: Heroku CLI does not work
+Date: Sat, 22 Oct 2016 18:02:42 +0000
+Message-ID: <19776.c255543911@nixpkgs.nixlore.dev>
+In-Reply-To: <19776@nixpkgs.nixlore.dev>
+References: <19776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19745#issuecomment-255543794
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19776#issuecomment-255543911
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should wait a couple weeks so that it can serve as fallback for people having problems with 3.22.
+known issue, pull request not yet finished: https://github.com/NixOS/nixpkgs/pull/18532
