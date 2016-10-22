@@ -1,56 +1,69 @@
 From: "Florent Becker" <florent.becker@ens-lyon.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pgocaml: 2.2 -> 2.3
-Date: Sat, 22 Oct 2016 09:34:36 +0000
-Message-ID: <19765.patch.a52c1b484017@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] eliom: modernize derivation
+Date: Sat, 22 Oct 2016 09:34:37 +0000
+Message-ID: <19765.patch.ac69382453c6@nixpkgs.nixlore.dev>
 In-Reply-To: <19765@nixpkgs.nixlore.dev>
 References: <19765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19765/commits/a52c1b484017d57ec1a7a9bb3a7add8bcabc11a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19765/commits/ac69382453c61a17ec0669e449dac33d7e13c3a6
 X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes the build system from mkDerivation to buildOcaml
 ---
- .../ocaml-modules/pgocaml/default.nix          | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ .../ocaml-modules/eliom/default.nix           | 26 +++++++------------
+ 1 file changed, 9 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/pgocaml/default.nix b/pkgs/development/ocaml-modules/pgocaml/default.nix
-index 6b9ae97ad54e..a8b3ed158625 100644
---- a/pkgs/development/ocaml-modules/pgocaml/default.nix
-+++ b/pkgs/development/ocaml-modules/pgocaml/default.nix
-@@ -1,14 +1,17 @@
--{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, camlp4, calendar, csv, ocaml_pcre }:
-+{ stdenv, fetchurl, buildOcaml, calendar, csv, re }:
+diff --git a/pkgs/development/ocaml-modules/eliom/default.nix b/pkgs/development/ocaml-modules/eliom/default.nix
+index 219f104271d3..293faad2301d 100644
+--- a/pkgs/development/ocaml-modules/eliom/default.nix
++++ b/pkgs/development/ocaml-modules/eliom/default.nix
+@@ -1,15 +1,10 @@
+-{ stdenv, fetchurl, ocaml, findlib, which, ocsigen_server, ocsigen_deriving,
++{ buildOcaml, stdenv, fetchurl, which, ocsigen_server, ocsigen_deriving, ocaml,
+   js_of_ocaml, ocaml_react, ocaml_lwt, calendar, cryptokit, tyxml,
+   ipaddr, ocamlnet, ocaml_ssl, ocaml_pcre, ocaml_optcomp,
+-  reactivedata, opam, ppx_tools, camlp4}:
++  reactivedata, opam, ppx_tools, ppx_deriving, camlp4}:
  
--stdenv.mkDerivation {
--  name = "ocaml-pgocaml-2.2";
-+buildOcaml {
-+  name = "pgocaml";
-+  version = "2.3";
-   src = fetchurl {
--    url = http://forge.ocamlcore.org/frs/download.php/1506/pgocaml-2.2.tgz;
--    sha256 = "0x0dhlz2rqxpwfdqi384f9fn0ng2irifadmxfm2b4gcz7y1cl9rh";
-+    url = https://github.com/darioteixeira/pgocaml/archive/v2.3.tar.gz;
-+    sha256 = "18lymxlvcf4nwxawkidq3pilsp5rhl0l8ifq6pjk3ssjlx9w53pg";
-   };
+-let ocamlVersion = (stdenv.lib.getVersion ocaml);
+-  in
+-
+-(
+-assert stdenv.lib.versionAtLeast ocamlVersion "4";
+-
+-stdenv.mkDerivation rec
++let ocamlVersion = (stdenv.lib.getVersion ocaml); in
++buildOcaml rec
+ {
+   pname = "eliom";
+   version = "5.0.0";
+@@ -22,12 +17,11 @@ stdenv.mkDerivation rec
  
--  buildInputs = [ ocaml findlib ocamlbuild camlp4 ];
--  propagatedBuildInputs = [ calendar csv ocaml_pcre ];
-+  buildInputs = [ ];
-+  propagatedBuildInputs = [ calendar csv re ];
-+
-+  configureFlags = [ "--enable-p4" ];
+   patches = [ ./camlp4.patch ];
  
-   createFindlibDestdir = true;
+-  buildInputs = [ocaml which ocsigen_server findlib ocsigen_deriving
+-                 js_of_ocaml ocaml_optcomp opam ppx_tools camlp4 ];
++  buildInputs = [ which ocaml_optcomp opam ppx_tools camlp4 ];
  
-@@ -16,7 +19,6 @@ stdenv.mkDerivation {
-     description = "An interface to PostgreSQL databases for OCaml applications";
-     homepage = http://pgocaml.forge.ocamlcore.org/;
-     license = licenses.lgpl2;
+-  propagatedBuildInputs = [ ocaml_lwt reactivedata tyxml ipaddr
+-                            calendar cryptokit ocamlnet ocaml_react ocaml_ssl
+-                            ocaml_pcre ];
++  propagatedBuildInputs = [ ocaml_lwt reactivedata tyxml ipaddr ocsigen_server ppx_deriving
++                            ocsigen_deriving js_of_ocaml
++                            calendar cryptokit ocamlnet ocaml_react ocaml_ssl ocaml_pcre ];
+ 
+   preConfigure = stdenv.lib.optionalString (!stdenv.lib.versionAtLeast ocamlVersion "4.02") ''
+       export PPX=false
+@@ -57,8 +51,6 @@ stdenv.mkDerivation rec
+ 
+     license = stdenv.lib.licenses.lgpl21;
+ 
 -    platforms = ocaml.meta.platforms or [];
-     maintainers = with maintainers; [ vbgl ];
+-
+     maintainers = [ stdenv.lib.maintainers.gal_bolle ];
    };
- }
+-})
++}
