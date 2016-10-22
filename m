@@ -1,15 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 3 dependency bloat
-Date: Fri, 14 Oct 2016 09:23:11 +0000
-Message-ID: <12333.closed.1476436991@nixpkgs.nixlore.dev>
-In-Reply-To: <12333@nixpkgs.nixlore.dev>
-References: <12333@nixpkgs.nixlore.dev>
+Subject: Re: Caps lock indicator light does not work during stage 1 boot
+Date: Sat, 22 Oct 2016 20:25:27 +0000
+Message-ID: <12456.c255551824@nixpkgs.nixlore.dev>
+In-Reply-To: <12456@nixpkgs.nixlore.dev>
+References: <12456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12333
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12456#issuecomment-255551824
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I am not surprised that udev rules do not help in stage 1 boot with an encrypted root partition.
+To made this work `kbd-ctrlllock` would have to be included in initramfs.
