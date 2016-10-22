@@ -1,15 +1,16 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: 4.8.3 -> 4.8.4
-Date: Sat, 22 Oct 2016 16:24:26 +0000
-Message-ID: <19772.c255537989@nixpkgs.nixlore.dev>
-In-Reply-To: <19772@nixpkgs.nixlore.dev>
-References: <19772@nixpkgs.nixlore.dev>
+Subject: Re: CPU frequency is always pushed at max on NixOS
+Date: Sat, 22 Oct 2016 16:24:46 +0000
+Message-ID: <19757.c255538009@nixpkgs.nixlore.dev>
+In-Reply-To: <19757@nixpkgs.nixlore.dev>
+References: <19757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19772#issuecomment-255537989
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19757#issuecomment-255538009
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nothing terrifying from what I can tell, one buffer-overflow...
+@Mic92 I believe it should be either ondemand or powersave (for recent Intel CPUs) https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/config/power-management.nix#L72
+But setting to powersave is still not fixed, that's why I got performance.
