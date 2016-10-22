@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv.hasLicense: ? supports nested lookup
-Date: Sat, 22 Oct 2016 15:23:09 +0000
-Message-ID: <19769.c255534521@nixpkgs.nixlore.dev>
-In-Reply-To: <19769@nixpkgs.nixlore.dev>
-References: <19769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] font-manager: 2016-06-04 -> 0.7.3
+Date: Sat, 22 Oct 2016 15:38:52 +0000
+Message-ID: <19768.merged.1477150732@nixpkgs.nixlore.dev>
+In-Reply-To: <19768@nixpkgs.nixlore.dev>
+References: <19768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19769#issuecomment-255534521
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19768
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@groxxda, thanks for your PR! By analyzing the history of the files in this pull request, we identified @wmertens, @edolstra and @pikajude to be potential reviewers.
+Merged into master as cb5f6e792a6c840a53c9dec6c19a5ce5a833a6f9.
