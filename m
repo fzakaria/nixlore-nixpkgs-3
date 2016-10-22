@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch to systemd-networkd
-Date: Mon, 26 Sep 2016 15:26:23 +0000
-Message-ID: <10001.c249603688@nixpkgs.nixlore.dev>
-In-Reply-To: <10001@nixpkgs.nixlore.dev>
-References: <10001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add the hg version of pygame for python3 support
+Date: Sat, 22 Oct 2016 09:51:26 +0000
+Message-ID: <9916.c255518665@nixpkgs.nixlore.dev>
+In-Reply-To: <9916@nixpkgs.nixlore.dev>
+References: <9916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10001#issuecomment-249603688
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9916#issuecomment-255518665
+X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, not being able to support wifi configurations makes it unsuitable as the default option at least...
+This is now redundant with pygame-git.
