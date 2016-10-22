@@ -1,15 +1,33 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "KaiHa" <KaiHa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: disable some hardening flags
-Date: Sat, 22 Oct 2016 20:33:19 +0000
-Message-ID: <19781.merged.1477168399@nixpkgs.nixlore.dev>
-In-Reply-To: <19781@nixpkgs.nixlore.dev>
-References: <19781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nitrokey-app: 0.4.0 -> 0.5.1
+Date: Sat, 22 Oct 2016 20:34:02 +0000
+Message-ID: <19786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19781
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19786
+X-GitHub-Login: KaiHa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23cb4174474926206b263c618c26ade1b3c82657.
+###### Motivation for this change
+
+Update nitrokey to latest version
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19786
+base-commit: 23cb4174474926206b263c618c26ade1b3c82657
