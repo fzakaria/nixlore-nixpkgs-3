@@ -1,26 +1,36 @@
-From: "KaiHa" <KaiHa@users.noreply.github.com>
+From: "forficate" <forficate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnupg: take libusb include path from pkg-config
-Date: Sat, 22 Oct 2016 12:41:32 +0000
-Message-ID: <19734.rc84576425@nixpkgs.nixlore.dev>
-In-Reply-To: <19734.rc84439416@nixpkgs.nixlore.dev>
-References: <19734@nixpkgs.nixlore.dev> <19734.rc84439416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weechat: Fixed Darwin build issues
+Date: Sat, 22 Oct 2016 13:42:25 +0000
+Message-ID: <19767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19734#discussion_r84576425
-X-GitHub-Login: KaiHa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19767
+X-GitHub-Login: forficate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/gnupg/fix-libusb-include-path.patch b/pkgs/tools/security/gnupg/fix-libusb-include-path.patch
-> @@ -0,0 +1,11 @@
-> +--- a/configure
-> ++++ b/configure
-> +@@ -8872,7 +8872,7 @@
-> +    { $as_echo "$as_me:${as_lineno-$LINENO}: checking libusb include dir" >&5
-> + $as_echo_n "checking libusb include dir... " >&6; }
-> +    usb_incdir_found="no"
-> +-   for _incdir in "" "/usr/include/libusb-1.0" "/usr/local/include/libusb-1.0"; do
-> ++   for _incdir in "" "/usr/include/libusb-1.0" "/usr/local/include/libusb-1.0" "$($PKG_CONFIG --variable=includedir libusb-1.0)/libusb-1.0"; do
+###### Motivation for this change
 
-Done
+Fixes #19684. WeeChat fails to build on Darwin due to res_9_init missing symbol.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS). 
+- Built on platform(s)
+  - [ ] NixOS
+  - [X] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Build was failing with res_9_init missing on OS X. Resolved with a little help from
+https://github.com/Homebrew/homebrew-core/pull/4427.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19767
+base-commit: 35bcfdbbfb06b50124afdd714426faced16a097e
