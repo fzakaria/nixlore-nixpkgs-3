@@ -1,15 +1,27 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ratpoison: reduce closure size
-Date: Sat, 22 Oct 2016 19:09:43 +0000
-Message-ID: <19784.c255547747@nixpkgs.nixlore.dev>
-In-Reply-To: <19784@nixpkgs.nixlore.dev>
-References: <19784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildbot: 0.9.0rc4 -> 0.9.0.post1
+Date: Sat, 22 Oct 2016 19:26:26 +0000
+Message-ID: <19759.rc84583664@nixpkgs.nixlore.dev>
+In-Reply-To: <19759.rc84559259@nixpkgs.nixlore.dev>
+References: <19759@nixpkgs.nixlore.dev> <19759.rc84559259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19784#issuecomment-255547747
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19759#discussion_r84583664
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm, thanks for your PR! By analyzing the history of the files in this pull request, we identified @AndersonTorres, @peti and @civodul to be potential reviewers.
+> diff --git a/nixos/modules/services/continuous-integration/buildbot/default.nix b/nixos/modules/services/continuous-integration/buildbot/default.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +      path = cfg.packages;
+> +
+> +      preStart = "${pkgs.buildbot-ui}/bin/buildbot create-master master";
+> +
+> +      script = "${pkgs.buildbot-ui}/bin/buildbot start master";
+> +
+> +      postStart = ''
+> +        until [[ $(${pkgs.curl}/bin/curl -s --head -w '\n%{http_code}' http://localhost:${toString cfg.port} | tail -n1) =~ ^(200|403)$ ]]; do
+
+Do we have any services with an "After" dependency on this?
