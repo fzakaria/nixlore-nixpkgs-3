@@ -1,19 +1,33 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-0_10: remove
-Date: Sat, 22 Oct 2016 12:07:52 +0000
-Message-ID: <19665.c255524737@nixpkgs.nixlore.dev>
-In-Reply-To: <19665@nixpkgs.nixlore.dev>
-References: <19665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes: 1.2.4 -> 1.4.0
+Date: Sat, 22 Oct 2016 12:19:08 +0000
+Message-ID: <19766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19665#issuecomment-255524737
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19766
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andrewrk would you like to fix groovebasin before it is marked as broken?
+###### Motivation for this change
 
-@vbgl would you like to fix opa before it is marked as broken?
+While there's other pull request from me around which updates nixos module, i didn't had time to fully test the module, so i decided to do pull request with new kubernetes first, since some people(and me) want to have it.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I propose we merge in 24hrs unless we hear back.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19766
+base-commit: ef12f4eab193e3e2e30a2d02f3ec190012c011af
