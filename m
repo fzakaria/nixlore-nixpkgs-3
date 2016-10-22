@@ -1,16 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CPU frequency is always pushed at max on NixOS
-Date: Sat, 22 Oct 2016 16:24:46 +0000
-Message-ID: <19757.c255538009@nixpkgs.nixlore.dev>
-In-Reply-To: <19757@nixpkgs.nixlore.dev>
-References: <19757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd.timers: automatically convert string to list
+Date: Sat, 22 Oct 2016 16:25:24 +0000
+Message-ID: <19668.c255538040@nixpkgs.nixlore.dev>
+In-Reply-To: <19668@nixpkgs.nixlore.dev>
+References: <19668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19757#issuecomment-255538009
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19668#issuecomment-255538040
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 I believe it should be either ondemand or powersave (for recent Intel CPUs) https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/config/power-management.nix#L72
-But setting to powersave is still not fixed, that's why I got performance.
+``` nix
+apply = v: if isList v then v else (throwDeprecationWarning [ v ]);
+```
+
+and move to `type = listOf [ str ];` with next release.
