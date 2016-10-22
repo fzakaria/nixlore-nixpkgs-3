@@ -1,13 +1,13 @@
-From: "hharnisc" <hharnisc@users.noreply.github.com>
+From: "aske" <aske@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Hyperterm: 0.7.6 -> (Hyper) 0.8.3
-Date: Sat, 22 Oct 2016 19:32:45 +0000
-Message-ID: <19782.rc84583749@nixpkgs.nixlore.dev>
+Date: Sat, 22 Oct 2016 19:47:05 +0000
+Message-ID: <19782.rc84583988@nixpkgs.nixlore.dev>
 In-Reply-To: <19782.rc84583706@nixpkgs.nixlore.dev>
 References: <19782@nixpkgs.nixlore.dev> <19782.rc84583706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19782#discussion_r84583749
-X-GitHub-Login: hharnisc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19782#discussion_r84583988
+X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +  name = "hyper-${version}";
 >    src = fetchurl {
 
-Thanks for getting to this so quickly! I'll make that change now.
+Oh, I've missed that package was written with dpkg in mind, sorry! If you don't want to rewrite it to compile from source just leave it as it was.
+
+Also adding `hyperterm = self.hyper;` will be probably a good idea, so nothing will break for users.
