@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clisp: fails to build on Darwin
-Date: Sat, 22 Oct 2016 16:03:58 +0000
-Message-ID: <19088.c255536834@nixpkgs.nixlore.dev>
-In-Reply-To: <19088@nixpkgs.nixlore.dev>
-References: <19088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gogs: init at v0.9.97
+Date: Sat, 22 Oct 2016 17:03:29 +0000
+Message-ID: <19361.c255540437@nixpkgs.nixlore.dev>
+In-Reply-To: <19361@nixpkgs.nixlore.dev>
+References: <19361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19088#issuecomment-255536834
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19361#issuecomment-255540437
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, this error is due to xindy depending on clisp, which is rather niche stuff in texlive. As a work-around, it's well possible that smaller parts than the full texlive may work. Docs: http://nixos.org/nixpkgs/manual/#sec-language-texlive
+@schneefux by default only the `update` hook containing gogs should by affected, right?
