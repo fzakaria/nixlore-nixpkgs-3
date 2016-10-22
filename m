@@ -1,18 +1,29 @@
 From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wallabag: init at 2.1.1
-Date: Sat, 22 Oct 2016 15:19:18 +0000
-Message-ID: <19528.c255534284@nixpkgs.nixlore.dev>
-In-Reply-To: <19528@nixpkgs.nixlore.dev>
-References: <19528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gogs: init at v0.9.97
+Date: Sat, 22 Oct 2016 15:34:45 +0000
+Message-ID: <19361.c255535192@nixpkgs.nixlore.dev>
+In-Reply-To: <19361@nixpkgs.nixlore.dev>
+References: <19361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19528#issuecomment-255534284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19361#issuecomment-255535192
 X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 2.1.2.
+@Mic92 
 
-@grahamc Here is [a gist](https://gist.github.com/schneefux/f1f945426fc37234067437eab61864c1) with a simple `configuration.nix` and installation instructions.
-The configuration files are changed every update, so one needs to copy `/app/config/*.yml` to `$WALLABAG_DATA`.
+> the alternative would be sed regexp.
+
+What do you think about
+
+``` bash
+HOOKS=$(find ${cfg.repositoryRoot} -mindepth 4 -maxdepth 4 -type f -wholename "*git/hooks/*")
+sed -i 's,"/nix/store/[a-z0-9.-]+/bin/gogs,${pkgs.gogs.bin}/bin/gogs,g' $HOOKS
+sed -i 's,"/nix/store/[a-z0-9.-]+/bin/env,${pkgs.coreutils.bin}/bin/env,g' $HOOKS
+sed -i 's,"/nix/store/[a-z0-9.-]+/bin/perl,${pkgs.perl.bin}/bin/perl,g' $HOOKS
+sed -i 's,"/nix/store/[a-z0-9.-]+/bin/bash,${pkgs.bash.bin}/bin/bash,g' $HOOKS
+```
+
+?
