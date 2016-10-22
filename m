@@ -1,15 +1,24 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zk-shell:: init at 1.0.0
-Date: Sat, 22 Oct 2016 02:46:19 +0000
-Message-ID: <19538.c255502864@nixpkgs.nixlore.dev>
-In-Reply-To: <19538@nixpkgs.nixlore.dev>
-References: <19538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: build embedded, uwsgi: enable php plugin
+Date: Sat, 22 Oct 2016 06:44:37 +0000
+Message-ID: <19139.rc84571555@nixpkgs.nixlore.dev>
+In-Reply-To: <19139.patch.0c4628dc30c8@nixpkgs.nixlore.dev>
+References: <19139@nixpkgs.nixlore.dev> <19139.patch.0c4628dc30c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19538#issuecomment-255502864
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19139#discussion_r84571555
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, nevermind, sorry.
+> diff --git a/pkgs/servers/uwsgi/default.nix b/pkgs/servers/uwsgi/default.nix
+> @@ -4,7 +4,8 @@
+>  , pam, withPAM ? false
+>  , systemd, withSystemd ? false
+>  , python2, python3, ncurses
+> -, ruby
+> +, ruby, php-embed
+> +, openldap
+
+openldap is not used.
