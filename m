@@ -2,14 +2,14 @@ From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `drive` can't pull files, needs update
 Date: Sat, 22 Oct 2016 14:46:52 +0000
-Message-ID: <19749.c255532634@nixpkgs.nixlore.dev>
+Message-ID: <19749.closed.1477147612@nixpkgs.nixlore.dev>
 In-Reply-To: <19749@nixpkgs.nixlore.dev>
 References: <19749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19749#issuecomment-255532634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19749
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged.
+Closed.
