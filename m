@@ -1,40 +1,33 @@
-From: "dbrock" <dbrock@users.noreply.github.com>
+From: "dpaetzel" <dpaetzel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update Solidity compiler to latest version
-Date: Sun, 23 Oct 2016 14:39:54 +0000
-Message-ID: <19697.rc84597378@nixpkgs.nixlore.dev>
-In-Reply-To: <19697.rc84313503@nixpkgs.nixlore.dev>
-References: <19697@nixpkgs.nixlore.dev> <19697.rc84313503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] urlscan: init at 0.8.3
+Date: Sun, 23 Oct 2016 14:42:15 +0000
+Message-ID: <19801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19697#discussion_r84597378
-X-GitHub-Login: dbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19801
+X-GitHub-Login: dpaetzel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
-> @@ -1,16 +1,20 @@
-> [...]
->      repo = "solidity";
->      rev = "v${version}";
-> -    sha256 = "1cynqwy8wr63l3l4wv9z6shhcy6lq0q8pbsh3nav0dg9qgj9sg57";
-> +    sha256 = "1d5x3psz8a9z9jnm30aspfvrpd9kblr14cn5vyl21p27x2vdlzr4";
->    };
->  
-> +  patchPhase = ''
-> +    echo >commit_hash.txt af6afb0415761b53721f89c7f65064807f41cbd3
+###### Motivation for this change
 
-a) Without it, I get this error:
+urlscan improves upon urlview by a few features like showing context around each selectable url.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-CMake Error at cmake/scripts/buildinfo.cmake:52 (message):
-  Unable to determine commit hash.  Either compile from within git repository
-  or supply a file called commit_hash.txt
-```
+---
 
-b) How would I do that? It needs to be in the source directory while building. I don't know enough about Nix to figure out how to do that. I tried this and it didn't work:
-
-```
-  commitHashFile = pkgs.writeText "commit_hash.txt"
-    "af6afb0415761b53721f89c7f65064807f41cbd3";
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19801
+base-commit: 9088abc3379e4febf595bb4ae90423331e9c756c
