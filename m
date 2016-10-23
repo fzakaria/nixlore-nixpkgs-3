@@ -1,15 +1,15 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-utils: fix dependency on gnused in $PATH
-Date: Sun, 23 Oct 2016 08:43:07 +0000
-Message-ID: <15737.c255576360@nixpkgs.nixlore.dev>
-In-Reply-To: <15737@nixpkgs.nixlore.dev>
-References: <15737@nixpkgs.nixlore.dev>
+Subject: Re: glibc-locales fails to compile and install on a prefixed nix installation.
+Date: Sun, 23 Oct 2016 13:07:23 +0000
+Message-ID: <15910.c255587596@nixpkgs.nixlore.dev>
+In-Reply-To: <15910@nixpkgs.nixlore.dev>
+References: <15910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15737#issuecomment-255576360
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15910#issuecomment-255587596
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar sorry for interfering, feel free to re-open it, but in any way, I am updating #17015 this week, so hopefully this PR won't be needed.
+I ran into this today while performing a `nixos-install` from nix-channel 16.09. Shamelessly changing the file seems to make it continue to the rest of the install process… I have no idea though what I broke.
