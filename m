@@ -1,16 +1,15 @@
-From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kdeDerivation / kdeApp should be documented in the manual
-Date: Sun, 23 Oct 2016 11:02:17 +0000
-Message-ID: <19793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Sawfish: 1.11.90 -> 1.12.0
+Date: Sun, 23 Oct 2016 11:06:47 +0000
+Message-ID: <19792.merged.1477220807@nixpkgs.nixlore.dev>
+In-Reply-To: <19792@nixpkgs.nixlore.dev>
+References: <19792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19793
-X-GitHub-Login: FlorentBecker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19792
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the correct way to create a package for an application using kde5 is through kdeCallpackage and kdeDerivation, while kdeApp should be used for "official" kde applications. Is that so? If so, it should be documented in the nixpkgs manual.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/19793
+Merged into master as 0a3968edc70106623680a23610ce4181bd307764.
