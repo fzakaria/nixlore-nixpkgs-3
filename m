@@ -1,12 +1,12 @@
 From: "Jookia" <Jookia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nftables module: Add new module for nftables firewall settings
-Date: Sat, 22 Oct 2016 09:35:52 +0000
-Message-ID: <18842.rc84573727@nixpkgs.nixlore.dev>
+Date: Sun, 23 Oct 2016 00:00:55 +0000
+Message-ID: <18842.rc84587442@nixpkgs.nixlore.dev>
 In-Reply-To: <18842.rc84371773@nixpkgs.nixlore.dev>
 References: <18842@nixpkgs.nixlore.dev> <18842.rc84371773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18842#discussion_r84573727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18842#discussion_r84587442
 X-GitHub-Login: Jookia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        ExecStop = "${pkgs.nftables}/bin/nft flush ruleset";
 > +        ExecReload = pkgs.writeScript "nftables-atomic-reload" ''
 
-Wow, yeah. That looks MUCH better. I assumed I had a quick one-liner using shell pipes to fix this, but re-reading my code it looks awful. The github issue didn't show the rest of the code, sorry.
+Fixed!
