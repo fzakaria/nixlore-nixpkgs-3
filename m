@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kid3: 3.3.0 -> 3.4.2
-Date: Sun, 23 Oct 2016 01:54:28 +0000
-Message-ID: <19791.c255564823@nixpkgs.nixlore.dev>
-In-Reply-To: <19791@nixpkgs.nixlore.dev>
-References: <19791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnupg: take libusb include path from pkg-config
+Date: Sun, 23 Oct 2016 06:11:55 +0000
+Message-ID: <19734.c255571750@nixpkgs.nixlore.dev>
+In-Reply-To: <19734@nixpkgs.nixlore.dev>
+References: <19734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19791#issuecomment-255564823
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19734#issuecomment-255571750
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres, thanks for your PR! By analyzing the history of the files in this pull request, we identified @zimbatm, @matthiasbeyer and @Fuuzetsu to be potential reviewers.
+@KaiHa I don't see how it is being used here. I checked all executable and none is linked against libusb. Or does gpg use `dlopen` at runtime?
