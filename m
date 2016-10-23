@@ -1,15 +1,19 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Have hydra mark available PRs
-Date: Sun, 23 Oct 2016 12:02:17 +0000
-Message-ID: <19773.c255584828@nixpkgs.nixlore.dev>
-In-Reply-To: <19773@nixpkgs.nixlore.dev>
-References: <19773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gThumb: add defaultIconTheme dependency
+Date: Sun, 23 Oct 2016 12:07:00 +0000
+Message-ID: <19796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19773#issuecomment-255584828
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19796
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was thinking about this in the context of updates that fix vulnerabilities. Once we commit the fix, it still takes a little while until users can pull the update off the channels. How do users know when the update is available?
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/issues/19790
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19796
+base-commit: b231edcdaf5534e6657b9f8b5569b1b344170a3f
