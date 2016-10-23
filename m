@@ -1,15 +1,17 @@
-From: "phunehehe" <phunehehe@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opera: 12.16-1860 -> 40.0.2308.81
-Date: Sun, 23 Oct 2016 08:46:19 +0000
-Message-ID: <19646.c255576487@nixpkgs.nixlore.dev>
-In-Reply-To: <19646@nixpkgs.nixlore.dev>
-References: <19646@nixpkgs.nixlore.dev>
+Subject: Re: Gthumb is missing icons
+Date: Sun, 23 Oct 2016 09:14:55 +0000
+Message-ID: <19790.c255577547@nixpkgs.nixlore.dev>
+In-Reply-To: <19790@nixpkgs.nixlore.dev>
+References: <19790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19646#issuecomment-255576487
-X-GitHub-Login: phunehehe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19790#issuecomment-255577547
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus @grahamc updated and tested in a NixOS VM :wave:
+Could You attach a picture?
+I don't have this problem, perhaps something missing in your configuration.nix?
+Regards
