@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opa: update
-Date: Sun, 23 Oct 2016 16:18:31 +0000
-Message-ID: <19806.c255597576@nixpkgs.nixlore.dev>
-In-Reply-To: <19806@nixpkgs.nixlore.dev>
-References: <19806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sudo: 1.8.18 -> 1.8.18p1
+Date: Sun, 23 Oct 2016 16:18:32 +0000
+Message-ID: <19807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19806#issuecomment-255597576
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19807
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl, thanks for your PR! By analyzing the history of the files in this pull request, we identified @dezgeg, @edolstra and @7c6f434c to be potential reviewers.
+###### Motivation for this change
+
+Update sudo to the last version
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19807
+base-commit: 2406387fd6312beebc0800bd347d10dd1178e9a8
