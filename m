@@ -1,52 +1,37 @@
 From: "Stefan Siegl" <stesie@brokenpipe.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] idea.idea-{community,ultimate}: 2016.2.4 -> 2016.2.5
-Date: Sun, 23 Oct 2016 20:49:57 +0000
-Message-ID: <19814.patch.6118997803b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] idea.ruby-mine: 2016.2.2 -> 2016.2.4
+Date: Sun, 23 Oct 2016 20:49:58 +0000
+Message-ID: <19814.patch.bce4118a8782@nixpkgs.nixlore.dev>
 In-Reply-To: <19814@nixpkgs.nixlore.dev>
 References: <19814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19814/commits/6118997803b022ceaff3e92cbe9af2d202ccb14b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19814/commits/bce4118a8782b4bca14d648873ce7654b933b8db
 X-GitHub-Login: stesie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/idea/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/editors/idea/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/idea/default.nix b/pkgs/applications/editors/idea/default.nix
-index a4521c0f9a75..ce4685b7cfdf 100644
+index ce4685b7cfdf..110adae88779 100644
 --- a/pkgs/applications/editors/idea/default.nix
 +++ b/pkgs/applications/editors/idea/default.nix
-@@ -156,12 +156,12 @@ in
+@@ -204,12 +204,12 @@ in
  
-   idea-community = buildIdea rec {
-     name = "idea-community-${version}";
--    version = "2016.2.4";
-+    version = "2016.2.5";
-     description = "Integrated Development Environment (IDE) by Jetbrains, community edition";
-     license = stdenv.lib.licenses.asl20;
-     src = fetchurl {
-       url = "https://download.jetbrains.com/idea/ideaIC-${version}.tar.gz";
--      sha256 = "0hk7z402qvkaa6hkhh4wsqxki2bnai5qkd2r0ngvy8kd71svrldz";
-+      sha256 = "0d1pssnrn36fibwsyjh30fsd5hn7qw3nljdnwg40q52skilcdk0v";
-     };
-     wmClass = "jetbrains-idea-ce";
-   };
-@@ -192,12 +192,12 @@ in
- 
-   idea-ultimate = buildIdea rec {
-     name = "idea-ultimate-${version}";
--    version = "2016.2.4";
-+    version = "2016.2.5";
-     description = "Integrated Development Environment (IDE) by Jetbrains, requires paid license";
+   ruby-mine = buildRubyMine rec {
+     name = "ruby-mine-${version}";
+-    version = "2016.2.2";
++    version = "2016.2.4";
+     description = "The Most Intelligent Ruby and Rails IDE";
      license = stdenv.lib.licenses.unfree;
      src = fetchurl {
-       url = "https://download.jetbrains.com/idea/ideaIU-${version}.tar.gz";
--      sha256 = "165nchdnbyp85r2w0riv87j77lb7r492dkwrvm8q7qjnlfgznh7r";
-+      sha256 = "0g8v3fw3610gyi25x489vlb72200rgb3b4rwh0igr4w35gwdv91h";
+       url = "https://download.jetbrains.com/ruby/RubyMine-${version}.tar.gz";
+-      sha256 = "1ck4axjbrvq2n1j2rvf9a2f7dqvalg2b8sqy9n9qkzdn04szaqsl";
++      sha256 = "14c1afkmny78vj434y46nja3v9smzcqsfdkhr83bqic1a0h4g84w";
      };
-     wmClass = "jetbrains-idea";
+     wmClass = "jetbrains-rubymine";
    };
