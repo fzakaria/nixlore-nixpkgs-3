@@ -1,12 +1,12 @@
 From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] HylaFAX+: init at 5.5.8
-Date: Sun, 23 Oct 2016 08:05:00 +0000
-Message-ID: <19392.rc84591849@nixpkgs.nixlore.dev>
-In-Reply-To: <19392.rc84574081@nixpkgs.nixlore.dev>
-References: <19392@nixpkgs.nixlore.dev> <19392.rc84574081@nixpkgs.nixlore.dev>
+Date: Sun, 23 Oct 2016 08:24:45 +0000
+Message-ID: <19392.rc84592042@nixpkgs.nixlore.dev>
+In-Reply-To: <19392.patch.31a5b0d2e3dd@nixpkgs.nixlore.dev>
+References: <19392@nixpkgs.nixlore.dev> <19392.patch.31a5b0d2e3dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19392#discussion_r84591849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19392#discussion_r84592042
 X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,21 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/hylafaxp.nix b/nixos/modules/services/networking/hylafaxp.nix
 > @@ -0,0 +1,262 @@
 > [...]
-> +    chown -R "uucp:uucp" "/etc/hylafax"
-> +    chmod -R 0755 /etc/hylafax
-> +    ## spool
-> +    cp -r ${pkgs.hylafaxp}/share/hylafax/var/spool/hylafax /var/spool
-> +    ${if (config.services.hylafaxp.config != "") then "cat ${_config} - > /var/spool/hylafax/etc/config" else ""}
-> +    ${if (config.services.hylafaxp.hfaxd.hosts != "") then "cat ${_hosts_hfaxd} - > /var/spool/hylafax/etc/hosts.hfaxd" else ""}
-> +    ${if (config.services.hylafaxp.faxDispatch != "") then "cat ${_FaxDispatch} - > /var/spool/hylafax/etc/FaxDispatch" else ""}
-> +    ${pkgs.ghostscript}/bin/gs -q -sDEVICE=tiffg3 -sFONTPATH="${pkgs.ghostscript}/share/ghostscript/fonts ${pkgs.ghostscript}/share/ghostscript/${pkgs.ghostscript.version}/Resource/Init ${pkgs.ghostscript}/share/ghostscript/${pkgs.ghostscript.version}/lib ${pkgs.ghostscript}/share/ghostscript/${pkgs.ghostscript.version}/Resource/Font ${pkgs.ghostscript}/share/ghostscript/fonts ${pkgs.ghostscript}/share/fonts/default/ghostscript ${pkgs.ghostscript}/share/fonts/default/Type1 ${pkgs.ghostscript}/share/fonts/default/TrueType" /var/spool/hylafax/bin/genfontmap.ps > /var/spool/hylafax/etc/Fontmap.HylaFAX 2>/dev/null
+> +
+> +      services =
+> +      let
+> +        mkFaxgettyService = dev:
+> +          assert dev != "";
+> +          nameValuePair "hylafaxp-faxgetty-${dev}" {
+> +            description = "faxgetty ${dev}: HylaFAX+ front-door process";
+> +            after = optionals (dev!="dummy") [ "hylafaxp-setup.service" "hylafaxp-faxq.service" "${dev}.device" ];
 
-@Mic92 maybe replacing FONTPATH with a nix variable will help a little?
+@Mic92 This one sucks but I'm not sure how to clean it up.
+
+I'd like to condition this entire let..in.. construct by config.services.hylafaxp.devs and move the error message*\* to the setupscript.
+
+It's quite ugly and convoluted in an already complex structure but I don't know how to do the condition so I ended up recycling the unit to display the error so the unit won't be a total waste.
+
+Similarly, there are also a few setupScript config.services.hylafaxp.devs if statements I'm not particularly happy about.
+
+*\* letting the user know they should run faxsetup and update config.services.hylafaxp.devs accordingly
