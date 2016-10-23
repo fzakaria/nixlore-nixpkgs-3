@@ -1,12 +1,12 @@
 From: "Stefan Siegl" <stesie@brokenpipe.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] idea.ruby-mine: 2016.2.2 -> 2016.2.4
-Date: Sun, 23 Oct 2016 20:49:58 +0000
-Message-ID: <19814.patch.bce4118a8782@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] idea.webstorm: 2016.2.2 -> 2016.2.4
+Date: Sun, 23 Oct 2016 20:49:59 +0000
+Message-ID: <19814.patch.f52f4477cd71@nixpkgs.nixlore.dev>
 In-Reply-To: <19814@nixpkgs.nixlore.dev>
 References: <19814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19814/commits/bce4118a8782b4bca14d648873ce7654b933b8db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19814/commits/f52f4477cd7141278c2f8463bbe83cf317fbd8ff
 X-GitHub-Login: stesie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/idea/default.nix b/pkgs/applications/editors/idea/default.nix
-index ce4685b7cfdf..110adae88779 100644
+index 110adae88779..96ed8532eae2 100644
 --- a/pkgs/applications/editors/idea/default.nix
 +++ b/pkgs/applications/editors/idea/default.nix
-@@ -204,12 +204,12 @@ in
+@@ -288,12 +288,12 @@ in
  
-   ruby-mine = buildRubyMine rec {
-     name = "ruby-mine-${version}";
+   webstorm = buildWebStorm rec {
+     name = "webstorm-${version}";
 -    version = "2016.2.2";
 +    version = "2016.2.4";
-     description = "The Most Intelligent Ruby and Rails IDE";
+     description = "Professional IDE for Web and JavaScript development";
      license = stdenv.lib.licenses.unfree;
      src = fetchurl {
-       url = "https://download.jetbrains.com/ruby/RubyMine-${version}.tar.gz";
--      sha256 = "1ck4axjbrvq2n1j2rvf9a2f7dqvalg2b8sqy9n9qkzdn04szaqsl";
-+      sha256 = "14c1afkmny78vj434y46nja3v9smzcqsfdkhr83bqic1a0h4g84w";
+       url = "https://download.jetbrains.com/webstorm/WebStorm-${version}.tar.gz";
+-      sha256 = "0n2fvhjasklshyfcbwwn6wahzld8x65bid08245awdqv33p87bq6";
++      sha256 = "1h61l44xnbcdb26q8ylb25sj3rs43nxki203i2jra2i6j5jzxrvg";
      };
-     wmClass = "jetbrains-rubymine";
+     wmClass = "jetbrains-webstorm";
    };
