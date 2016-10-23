@@ -1,38 +1,35 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "kierdavis" <kierdavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vnstat: add option to start vnstatd
-Date: Sun, 23 Oct 2016 20:28:36 +0000
-Message-ID: <19809.rc84603884@nixpkgs.nixlore.dev>
-In-Reply-To: <19809.rc84600632@nixpkgs.nixlore.dev>
-References: <19809@nixpkgs.nixlore.dev> <19809.rc84600632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unigine-valley: init at 1.0-1
+Date: Sun, 23 Oct 2016 20:37:03 +0000
+Message-ID: <19813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19809#discussion_r84603884
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19813
+X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/vnstat.nix b/nixos/modules/services/monitoring/vnstat.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.vnstat = {
-> +      description = "vnStat network traffic monitor";
-> +      path = [ pkgs.coreutils ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig.ExecStart = "${pkgs.vnstat}/bin/vnstatd -n";
-> +      serviceConfig.ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+###### Motivation for this change
 
-systemd supports lots of mechanisms for isolating services. For example, you can do
+Add Unigine Valley GPU benchmarking application. Provides one executable, `valley`, which starts the launcher (from which you can configure graphics settings before beginning the benchmark).
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-``` nix
-let # for syntax highlighting only
-serviceConfig = {
-  ProtectHome = true;
-  PrivateDevices = true;
-  PrivateTmp = true;
-}
-```
+---
 
-to have the service run with an empty /home, a minimal /dev and a private /tmp. See `systemd.exec(5)` and `systemd.resource-control(5)` for details. As long as the service is running with full privileges, these directives mainly serve to reduce the risk of accidental data loss/information leaking, so it'd be better if it also ran under an unprivileged account.
+Sandboxing tested by setting `nix.useSandbox = true` and running `nix-shell -I nixpkgs=. -p unigine-valley --run valley` in a local checkout of this branch.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19813
+base-commit: fcc353908c34240b422429d7f46c28c9a51fb3d2
