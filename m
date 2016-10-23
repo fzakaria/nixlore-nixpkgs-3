@@ -1,15 +1,15 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gyp: Fix sandboxed build on stdenvDarwinPure
-Date: Thu, 29 Sep 2016 05:36:39 +0000
-Message-ID: <10140.closed.1475127399@nixpkgs.nixlore.dev>
-In-Reply-To: <10140@nixpkgs.nixlore.dev>
-References: <10140@nixpkgs.nixlore.dev>
+Subject: Re: nix-build isn't working with GHCJS
+Date: Sun, 23 Oct 2016 16:35:32 +0000
+Message-ID: <10148.c255598516@nixpkgs.nixlore.dev>
+In-Reply-To: <10148@nixpkgs.nixlore.dev>
+References: <10148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10140
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10148#issuecomment-255598516
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This should've been fixed. Can you provide an example how to reproduce?
