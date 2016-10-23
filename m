@@ -1,31 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vmandela" <vmandela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update Solidity compiler to latest version
-Date: Sun, 23 Oct 2016 15:46:10 +0000
-Message-ID: <19697.rc84598428@nixpkgs.nixlore.dev>
-In-Reply-To: <19697.rc84313503@nixpkgs.nixlore.dev>
-References: <19697@nixpkgs.nixlore.dev> <19697.rc84313503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grabserial: 1.7.0 -> 1.9.3
+Date: Sun, 23 Oct 2016 15:56:25 +0000
+Message-ID: <19804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19697#discussion_r84598428
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19804
+X-GitHub-Login: vmandela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
-> @@ -1,16 +1,20 @@
-> [...]
->      repo = "solidity";
->      rev = "v${version}";
-> -    sha256 = "1cynqwy8wr63l3l4wv9z6shhcy6lq0q8pbsh3nav0dg9qgj9sg57";
-> +    sha256 = "1d5x3psz8a9z9jnm30aspfvrpd9kblr14cn5vyl21p27x2vdlzr4";
->    };
->  
-> +  patchPhase = ''
-> +    echo >commit_hash.txt af6afb0415761b53721f89c7f65064807f41cbd3
+###### Motivation for this change
 
-``` sh
-cp ${commitHashFile} commit_hash.txt
-```
+Upgrade to the latest release available on github
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-would be a solution here. But I don't see the advantage over echo.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19804
+base-commit: 0bb07f6d7b485975af7fc96f09ebf1582fcde508
