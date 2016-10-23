@@ -2,14 +2,14 @@ From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Gthumb is missing icons
 Date: Sun, 23 Oct 2016 14:04:29 +0000
-Message-ID: <19790.c255590481@nixpkgs.nixlore.dev>
+Message-ID: <19790.closed.1477231469@nixpkgs.nixlore.dev>
 In-Reply-To: <19790@nixpkgs.nixlore.dev>
 References: <19790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19790#issuecomment-255590481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19790
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pull request was merged
+Closed.
