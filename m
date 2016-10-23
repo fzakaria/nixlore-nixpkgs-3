@@ -1,31 +1,28 @@
-From: "Reno Reckling" <exi@wthack.de>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gThumb: add defaultIconTheme dependency
-Date: Sun, 23 Oct 2016 12:07:01 +0000
-Message-ID: <19796.patch.ee655bc659e2@nixpkgs.nixlore.dev>
-In-Reply-To: <19796@nixpkgs.nixlore.dev>
-References: <19796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.merlin: 2.5.0 -> 2.5.1
+Date: Sun, 23 Oct 2016 12:56:32 +0000
+Message-ID: <19797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19796/commits/ee655bc659e274e201b7beb59cdd77e5335e7585
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19797
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/gthumb/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/applications/graphics/gthumb/default.nix b/pkgs/applications/graphics/gthumb/default.nix
-index adcba908a8fa..8aa2cf8f9f13 100644
---- a/pkgs/applications/graphics/gthumb/default.nix
-+++ b/pkgs/applications/graphics/gthumb/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-   buildInputs = with gnome3;
-     [ itstool libxml2 intltool glib gtk gsettings_desktop_schemas dconf
-       exiv2 libjpeg libtiff gstreamer libraw libsoup libsecret libchamplain
--      librsvg libwebp json_glib webkit lcms2 bison flex hicolor_icon_theme ];
-+      librsvg libwebp json_glib webkit lcms2 bison flex hicolor_icon_theme defaultIconTheme ];
- 
-   enableParallelBuilding = true;
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19797
+base-commit: b231edcdaf5534e6657b9f8b5569b1b344170a3f
