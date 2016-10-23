@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: 1.8.18 -> 1.8.18p1
-Date: Sun, 23 Oct 2016 16:18:34 +0000
-Message-ID: <19807.c255597579@nixpkgs.nixlore.dev>
-In-Reply-To: <19807@nixpkgs.nixlore.dev>
-References: <19807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-0_10: remove
+Date: Sun, 23 Oct 2016 16:20:10 +0000
+Message-ID: <19665.c255597679@nixpkgs.nixlore.dev>
+In-Reply-To: <19665@nixpkgs.nixlore.dev>
+References: <19665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19807#issuecomment-255597579
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19665#issuecomment-255597679
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mimadrid, thanks for your PR! By analyzing the history of the files in this pull request, we identified @groxxda, @chrisfarms and @edolstra to be potential reviewers.
+I’ve just submitted a PR that fixes the build of `opa` with a recent `node_js`. Hope this helps.
