@@ -1,15 +1,27 @@
-From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
+From: "DerTim1" <DerTim1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update the packaged Bazel to 0.3.2, and also make it actually work.
-Date: Mon, 24 Oct 2016 04:20:47 +0000
-Message-ID: <19380.c255645155@nixpkgs.nixlore.dev>
-In-Reply-To: <19380@nixpkgs.nixlore.dev>
-References: <19380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: enable module support
+Date: Mon, 24 Oct 2016 05:29:24 +0000
+Message-ID: <19288.rc84622534@nixpkgs.nixlore.dev>
+In-Reply-To: <19288.rc84573334@nixpkgs.nixlore.dev>
+References: <19288@nixpkgs.nixlore.dev> <19288.rc84573334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19380#issuecomment-255645155
-X-GitHub-Login: IreneKnapp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19288#discussion_r84622534
+X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh. From the log, it's not obvious to me why it would be failing. I hope to have time to debug further sometime this week; any pointers on how Hydra differs from a local environment would be appreciated.
+> diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+> @@ -13,12 +15,17 @@ stdenv.mkDerivation rec {
+> [...]
+> +    ;
+>  
+>    configureFlags =
+>      [ "--enable-overlays"
+>        "--disable-dependency-tracking"   # speeds up one-time build
+> -    ] ++ stdenv.lib.optional (openssl == null) "--without-tls"
+> +    ]
+> +      ++ stdenv.lib.optional enableModules [ "--enable-modules" "LDFLAGS=-L$out/lib" ]
+
+I think you can tell the builder a search path for libraries
