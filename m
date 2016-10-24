@@ -1,27 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nand0p" <nand0p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pulseaudio works incorrectly
-Date: Mon, 24 Oct 2016 14:25:47 +0000
-Message-ID: <19695.c255755478@nixpkgs.nixlore.dev>
-In-Reply-To: <19695@nixpkgs.nixlore.dev>
-References: <19695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildbot: 0.9.0rc4 -> 0.9.0.post1
+Date: Mon, 24 Oct 2016 14:35:58 +0000
+Message-ID: <19759.rc84701230@nixpkgs.nixlore.dev>
+In-Reply-To: <19759.rc84559259@nixpkgs.nixlore.dev>
+References: <19759@nixpkgs.nixlore.dev> <19759.rc84559259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19695#issuecomment-255755478
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19759#discussion_r84701230
+X-GitHub-Login: nand0p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga you could debug this using strace. Applications use unix sockets to connect to pulseaudio.
+> diff --git a/nixos/modules/services/continuous-integration/buildbot/default.nix b/nixos/modules/services/continuous-integration/buildbot/default.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +      path = cfg.packages;
+> +
+> +      preStart = "${pkgs.buildbot-ui}/bin/buildbot create-master master";
+> +
+> +      script = "${pkgs.buildbot-ui}/bin/buildbot start master";
+> +
+> +      postStart = ''
+> +        until [[ $(${pkgs.curl}/bin/curl -s --head -w '\n%{http_code}' http://localhost:${toString cfg.port} | tail -n1) =~ ^(200|403)$ ]]; do
 
-``` bash
-$ strace -o /tmp/trace mpv ~/Musik/song.mp3
-Ctrl-C
-
-$ less /tmp/trace
-...
-connect(12, {sa_family=AF_UNIX, sun_path="/run/user/1000/pulse/native"}
-...
-```
-
-1000 is your user id.
+buildbot worker would need buildbot master running to come up successfully
