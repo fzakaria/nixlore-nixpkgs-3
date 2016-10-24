@@ -1,17 +1,17 @@
-From: "vmandela" <vmandela@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby-zoom: init at 4.1.0
-Date: Mon, 24 Oct 2016 09:49:04 +0000
-Message-ID: <19799.c255696295@nixpkgs.nixlore.dev>
-In-Reply-To: <19799@nixpkgs.nixlore.dev>
-References: <19799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add autopairs and editorconfig vim plugins
+Date: Mon, 24 Oct 2016 10:03:17 +0000
+Message-ID: <19803.c255699471@nixpkgs.nixlore.dev>
+In-Reply-To: <19803@nixpkgs.nixlore.dev>
+References: <19803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19799#issuecomment-255696295
-X-GitHub-Login: vmandela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19803#issuecomment-255699471
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm, thank you for pointing out the solution.
+> i don't belive in automagically
 
-I have modified the global gem-config and I am able to build and run the tool successfully. I have updated the pull request with the working commit.
+I works :angry:
