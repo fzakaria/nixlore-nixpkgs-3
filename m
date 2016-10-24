@@ -1,13 +1,13 @@
-From: "nand0p" <nand0p@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buildbot: 0.9.0rc4 -> 0.9.0.post1
-Date: Mon, 24 Oct 2016 14:35:58 +0000
-Message-ID: <19759.rc84701230@nixpkgs.nixlore.dev>
+Date: Mon, 24 Oct 2016 14:37:07 +0000
+Message-ID: <19759.rc84701490@nixpkgs.nixlore.dev>
 In-Reply-To: <19759.rc84559259@nixpkgs.nixlore.dev>
 References: <19759@nixpkgs.nixlore.dev> <19759.rc84559259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19759#discussion_r84701230
-X-GitHub-Login: nand0p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19759#discussion_r84701490
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      postStart = ''
 > +        until [[ $(${pkgs.curl}/bin/curl -s --head -w '\n%{http_code}' http://localhost:${toString cfg.port} | tail -n1) =~ ^(200|403)$ ]]; do
 
-buildbot worker would need buildbot master running to come up successfully
+@nand0p would you run a worker on the same machine as a master?
