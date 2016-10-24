@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pulseaudio works incorrectly
-Date: Mon, 24 Oct 2016 10:22:44 +0000
-Message-ID: <19695.c255703324@nixpkgs.nixlore.dev>
-In-Reply-To: <19695@nixpkgs.nixlore.dev>
-References: <19695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remind: fix tkremind
+Date: Mon, 24 Oct 2016 10:24:50 +0000
+Message-ID: <19654.c255703729@nixpkgs.nixlore.dev>
+In-Reply-To: <19654@nixpkgs.nixlore.dev>
+References: <19654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19695#issuecomment-255703324
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19654#issuecomment-255703729
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that everything is trying to use alsa... Ideas?
+@grahamc Fixed
