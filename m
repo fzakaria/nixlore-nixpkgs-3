@@ -1,28 +1,19 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pdfjam needs pdflatex
-Date: Mon, 24 Oct 2016 14:43:34 +0000
-Message-ID: <19826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv.hasLicense: ? supports nested lookup
+Date: Mon, 24 Oct 2016 14:52:40 +0000
+Message-ID: <19769.c255763451@nixpkgs.nixlore.dev>
+In-Reply-To: <19769@nixpkgs.nixlore.dev>
+References: <19769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19826
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19769#issuecomment-255763451
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+@Mic92 I only evaluated once so the time measurement is not accurate. But it should be faster :smiley:   
 
-after installing pdfjam i tried to use pdfjoin,
-the command failed complaining about a missing pdflatex
+The memory consumption is accurate though.
 
-local installation of texlife fixed the issue
-
-however pdfjoin seems to be to old to uspport more recent pdf files, so i wont follow up
-### Steps to reproduce
-## Technical details
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-- Nix version: (run `nix-env --version`)
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/19826
+Of course the actual numbers also depend on the settings of allowUnfree and customized licence while/blacklists.
