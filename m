@@ -1,17 +1,33 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "tboettch" <tboettch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] octave: darwin fix
-Date: Mon, 24 Oct 2016 19:22:55 +0000
-Message-ID: <19816.c255839241@nixpkgs.nixlore.dev>
-In-Reply-To: <19816@nixpkgs.nixlore.dev>
-References: <19816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerTools: Fix loop typo.
+Date: Mon, 24 Oct 2016 19:33:57 +0000
+Message-ID: <19839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19816#issuecomment-255839241
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19839
+X-GitHub-Login: tboettch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What I meant was something more like the [`julia` definition](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L4980). Since this aspect of `octave` seems to only be a problem on `darwin`, we could say `openblas = if stdenv.isDarwin openblasCompat else openblas;` when calling the `octave` function from `all-packages`.
+###### Motivation for this change
 
-I don't know how important this consistency is, but some effort was taken to rationalize the various numerical computation components by @ttuegel I think.
+Typo in the layer extraction logic causes only a single layer to be de-duplicated, rather than all layers.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19839
+base-commit: f300842697d0579da47509a67429375ab4f44b73
