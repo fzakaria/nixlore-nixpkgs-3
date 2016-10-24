@@ -1,17 +1,27 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] octave: darwin fix
-Date: Mon, 24 Oct 2016 21:22:15 +0000
-Message-ID: <19816.c255870030@nixpkgs.nixlore.dev>
-In-Reply-To: <19816@nixpkgs.nixlore.dev>
-References: <19816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Tensorflowcudnn
+Date: Mon, 24 Oct 2016 21:43:04 +0000
+Message-ID: <19701.rc84790368@nixpkgs.nixlore.dev>
+In-Reply-To: <19701.rc84293654@nixpkgs.nixlore.dev>
+References: <19701@nixpkgs.nixlore.dev> <19701.rc84293654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19816#issuecomment-255870030
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19701#discussion_r84790368
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with the misgivings about putting logic in `all-packages`, but I think it's the way `openblasCompat` is meant to be used (as an override for a package that depends on `openblas`). Likewise for `julia`, really, where the package calls its parameter `openblas`, but `openblasCompat` is swapped in. If you were to `callPackage` `julia` yourself, you'd have to get it right.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -14066,11 +14066,11 @@ in modules // {
+>    };
+>  
+>    mock = buildPythonPackage (rec {
+> -    name = "mock-1.3.0";
+> +    name = "mock-2.0.0";
 
-I truly don't have strong feelings on this, and I'm fine taking some maintenance responsibility whichever way we go with this PR in case it becomes a question again in the future. I can't merge in any case, so someone else will have to chime in.
+OK, build finished, and I restarted a few times to make sure I got a stable point. I now get these errors:
+
+https://gist.github.com/teh/d1d4fe3bcae794581abea0d6adbaf329
+
+But bizarrely when I pick out individual ones they build fine. Do you have any way of approaching this? I could of course add `mock-2_0_0` but at some point we probably have to make the jump, no?
