@@ -1,41 +1,44 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost: support for libcxx and specific clang version
-Date: Mon, 24 Oct 2016 18:55:07 +0000
-Message-ID: <19834.rc84758083@nixpkgs.nixlore.dev>
-In-Reply-To: <19834.patch.2970659bb1ec@nixpkgs.nixlore.dev>
-References: <19834@nixpkgs.nixlore.dev> <19834.patch.2970659bb1ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnutls: Build in parallel, cited problems were fixed upstream.
+Date: Mon, 24 Oct 2016 18:56:25 +0000
+Message-ID: <19835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19834#discussion_r84758083
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19835
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-> @@ -40,12 +41,19 @@ let
-> [...]
->    layout = if taggedLayout then "tagged" else "system";
->  
-> +  libcxxflags = if enableLibcxx then
-> +                  "-nostdinc++ -I${llvmPackages.libcxx}/include/c++/v1"
-> +                else
-> +                  "";
-> +
->    cflags = if enablePIC && enableExceptions then
+###### Motivation for this change
 
-maybe this could be rewritten from scratch, because it already looks convoluted without this patch.
+gnutls builds significantly faster when done in parallel, especially tests!
 
-``` nix
-cflags = ''${lib.optionalString enablePic "-fPIC"} ${lib.optionalString enableExceptions "-fexceptions"} ${lib.optionalString enableLibcxx "-nostdinc++ -I${llvmPackages.libcxx}/include/c++/v1"}''
-linkflags = ...
-cxxflags = ...
-```
+This was previously disabled for various reasons which have since
+been resolved upstream.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-and then add those below, where cflags is used:
+---
 
-``` nix
- ''cflags="${cflags}" linkflags="${linkflags}" ...''
-```
+The systemkey problem was fixed in 3.4.15 [1].
 
-and alternative would be building a list using `lib.optional` and then joining it.
+The guileBindings issue was fixed 3 years ago, and is included
+in all versions of gnutls we use today [2].
+
+[1] https://gitlab.com/gnutls/gnutls/commit/25d2f643c04bb3315fc045d14204f51f4fc97d01
+[2] https://gitlab.com/gnutls/gnutls/commit/0d34b03f0e5e5eac5e04c795cce2655b52b7cfc9
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19835
+base-commit: ffca975de7cbb1eeb9a75261479cbfa2c54ccead
