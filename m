@@ -1,19 +1,23 @@
-From: "kierdavis" <kierdavis@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: samsung cups drivers fail to build due tu cups/gcc package changes (multiple outputs)
-Date: Sun, 23 Oct 2016 19:16:18 +0000
-Message-ID: <16238.c255608003@nixpkgs.nixlore.dev>
-In-Reply-To: <16238@nixpkgs.nixlore.dev>
-References: <16238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Enhance gnupg experience on OS X
+Date: Mon, 24 Oct 2016 01:31:21 +0000
+Message-ID: <16286.rc84611639@nixpkgs.nixlore.dev>
+In-Reply-To: <16286.rc82954113@nixpkgs.nixlore.dev>
+References: <16286@nixpkgs.nixlore.dev> <16286.rc82954113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16238#issuecomment-255608003
-X-GitHub-Login: kierdavis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16286#discussion_r84611639
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @spinus @nckx @jokogr 
+> diff --git a/pkgs/tools/security/gnupg/20.nix b/pkgs/tools/security/gnupg/20.nix
+> @@ -3,13 +3,13 @@
+>  
+>  # Each of the dependencies below are optional.
+>  # Gnupg can be built without them at the cost of reduced functionality.
+> -, pinentry ? null, x11Support ? true
+> +, pinentry ? null, guiSupport ? true
 
-I'm also experiencing this issue; the package is uninstallable in its current state. Are we able to merge what we've got so far (i.e @jokogr's fork), even though scanner support is broken? IMO a partially working package is better than no package.
-
-I'm happy to test @jokogr's fork and submit a PR for it, but I wanted to run it by you first.
+pinentry can have backends other than x11, so the rename makes sense.
