@@ -1,17 +1,17 @@
-From: "philip-wernersbach" <philip-wernersbach@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesos module: add running tasks in service tests
-Date: Mon, 24 Oct 2016 19:15:27 +0000
-Message-ID: <19825.c255837283@nixpkgs.nixlore.dev>
-In-Reply-To: <19825@nixpkgs.nixlore.dev>
-References: <19825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] emacs-packages: 2016-10-24
+Date: Mon, 24 Oct 2016 19:16:34 +0000
+Message-ID: <19838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19825#issuecomment-255837283
-X-GitHub-Login: philip-wernersbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19838
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would I be able to run these tests on CentOS with Nix and Nixpkgs installed? If so, how?
+No removals this time.
 
-Also, does this test the `curl` impurity described [here](https://github.com/NixOS/nixpkgs/pull/19064#issuecomment-255836517)?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19838
+base-commit: ffca975de7cbb1eeb9a75261479cbfa2c54ccead
