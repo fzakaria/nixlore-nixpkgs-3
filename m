@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdeFramework: performance optimization
-Date: Mon, 24 Oct 2016 16:22:12 +0000
-Message-ID: <19827.merged.1477326132@nixpkgs.nixlore.dev>
-In-Reply-To: <19827@nixpkgs.nixlore.dev>
-References: <19827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundler: 1.13.1 -> 1.13.6
+Date: Mon, 24 Oct 2016 16:22:54 +0000
+Message-ID: <19830.merged.1477326174@nixpkgs.nixlore.dev>
+In-Reply-To: <19830@nixpkgs.nixlore.dev>
+References: <19830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19827
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19830
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5d284ff3f797338fb4c11d92e334072b5f37dda.
+Merged into master as b7ef7fc15a691ba58f3126251cd84f6a23f54e35.
