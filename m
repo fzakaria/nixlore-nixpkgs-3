@@ -1,19 +1,33 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "2chilled" <2chilled@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesos module: add running tasks in service tests
-Date: Mon, 24 Oct 2016 18:17:14 +0000
-Message-ID: <19825.r5506785@nixpkgs.nixlore.dev>
-In-Reply-To: <19825@nixpkgs.nixlore.dev>
-References: <19825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pyload: init at stable
+Date: Mon, 24 Oct 2016 18:26:30 +0000
+Message-ID: <19833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19825#pullrequestreview-5506785
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19833
+X-GitHub-Login: 2chilled
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-This looks really good!  Just a few tiny comments/questions
+Provide a nice download tool on nix
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: benley <benley@users.noreply.github.com>
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19833
+base-commit: 0896dbde46a8a3f249fe409c77be2f7474731a18
