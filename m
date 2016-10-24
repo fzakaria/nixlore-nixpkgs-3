@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv.hasLicense: ? supports nested lookup
-Date: Mon, 24 Oct 2016 13:19:12 +0000
-Message-ID: <19769.merged.1477315152@nixpkgs.nixlore.dev>
-In-Reply-To: <19769@nixpkgs.nixlore.dev>
-References: <19769@nixpkgs.nixlore.dev>
+Subject: Phase out 4.7.x kernel
+Date: Mon, 24 Oct 2016 14:11:52 +0000
+Message-ID: <19822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19769
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19822
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d5630fac9c918ea66e230a779e3d968750a3cf1.
+The 4.7.x kernel series has been EOL'd. How do we generally phase out kernels?
+Just remove them and set an alias in `all-packages` that spits out an error message?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19822
