@@ -1,22 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mstarzyk" <mstarzyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] XTerm: fix app-defaults, fixes menu options
-Date: Mon, 24 Oct 2016 19:07:39 +0000
-Message-ID: <19818.rc84760696@nixpkgs.nixlore.dev>
-In-Reply-To: <19818.patch.016d6eaa9d6e@nixpkgs.nixlore.dev>
-References: <19818@nixpkgs.nixlore.dev> <19818.patch.016d6eaa9d6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nim: 0.15.0 -> 0.15.2
+Date: Mon, 24 Oct 2016 19:11:35 +0000
+Message-ID: <19836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19818#discussion_r84760696
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19836
+X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/xterm/default.nix b/pkgs/applications/misc/xterm/default.nix
-> @@ -30,6 +30,7 @@ stdenv.mkDerivation rec {
->      "--enable-luit"
->      "--enable-mini-luit"
->      "--with-tty-group=tty"
-> +    "--with-app-defaults=$(out)/lib/X11/app-defaults"
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-So this option is not respected, or we do have to set `XAPPLRESDIR` below?
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19836
+base-commit: ffca975de7cbb1eeb9a75261479cbfa2c54ccead
