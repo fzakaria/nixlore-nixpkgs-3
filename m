@@ -1,15 +1,27 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avro-c++: added support of libcxx with clang
-Date: Mon, 24 Oct 2016 17:52:51 +0000
-Message-ID: <19832.c255814791@nixpkgs.nixlore.dev>
-In-Reply-To: <19832@nixpkgs.nixlore.dev>
-References: <19832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesos module: add running tasks in service tests
+Date: Mon, 24 Oct 2016 18:10:36 +0000
+Message-ID: <19825.rc84748060@nixpkgs.nixlore.dev>
+In-Reply-To: <19825.patch.b4cb9c381381@nixpkgs.nixlore.dev>
+References: <19825@nixpkgs.nixlore.dev> <19825.patch.b4cb9c381381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19832#issuecomment-255814791
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19825#discussion_r84748060
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bzizou, thanks for your PR! By analyzing the history of the files in this pull request, we identified @rasendubi to be a potential reviewer.
+> diff --git a/nixos/tests/mesos_test.py b/nixos/tests/mesos_test.py
+> @@ -0,0 +1,62 @@
+> [...]
+> +        uri.value = self.download_uri
+> +        task.command.value = "cat test.result"
+> +        driver.launchTasks(offer.id, [task])
+> +
+> +    def statusUpdate(self, driver, update):
+> +        if update.state == mesos_pb2.TASK_FAILED:
+> +            driver.stop()      
+> +            sys.exit(1)
+
+Will this end up logging anything useful for debugging if it fails?
