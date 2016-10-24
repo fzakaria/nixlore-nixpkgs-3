@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] octave: darwin fix
-Date: Mon, 24 Oct 2016 21:08:59 +0000
-Message-ID: <19816.c255866788@nixpkgs.nixlore.dev>
+Date: Mon, 24 Oct 2016 21:22:15 +0000
+Message-ID: <19816.c255870030@nixpkgs.nixlore.dev>
 In-Reply-To: <19816@nixpkgs.nixlore.dev>
 References: <19816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19816#issuecomment-255866788
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19816#issuecomment-255870030
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I was creating this PR I thought that this would be only a temporary solution so that somebody interested in octave on darwin could eventually fix this properly. What you propose does provide a slightly better interface for overrides, but it also sweeps the problem under the rug (top-packages) where it will be less visible. I don't have a specific preference here, so if you are still sure, I can update the PR in a little while.
+I agree with the misgivings about putting logic in `all-packages`, but I think it's the way `openblasCompat` is meant to be used (as an override for a package that depends on `openblas`). Likewise for `julia`, really, where the package calls its parameter `openblas`, but `openblasCompat` is swapped in. If you were to `callPackage` `julia` yourself, you'd have to get it right.
+
+I truly don't have strong feelings on this, and I'm fine taking some maintenance responsibility whichever way we go with this PR in case it becomes a question again in the future. I can't merge in any case, so someone else will have to chime in.
