@@ -1,43 +1,33 @@
-From: "Matthias Herrmann" <matthias.mh.herrmann@googlemail.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pycurl: add missing shared library
-Date: Mon, 24 Oct 2016 18:26:32 +0000
-Message-ID: <19833.patch.9431130f4bae@nixpkgs.nixlore.dev>
-In-Reply-To: <19833@nixpkgs.nixlore.dev>
-References: <19833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boost: support for libcxx and specific clang version
+Date: Mon, 24 Oct 2016 18:38:38 +0000
+Message-ID: <19834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19833/commits/9431130f4baef6907312d461fd79d38e44485464
-X-GitHub-Login: 2chilled
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19834
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9f44a6428194..386d2d75e946 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19260,7 +19260,7 @@ in modules // {
-       sha256 = "0hqsap82zklhi5fxhc69kxrwzb0g9566f7sdpz7f9gyxkmyam839";
-     };
- 
--    propagatedBuildInputs = with self; [ pkgs.curl pkgs.openssl ];
-+    propagatedBuildInputs = with self; [ pkgs.curl pkgs.openssl.out ];
- 
-     # error: invalid command 'test'
-     doCheck = false;
-@@ -19270,6 +19270,11 @@ in modules // {
-       export PYCURL_SSL_LIBRARY=openssl
-     '';
- 
-+    #TODO no idea why this is needed
-+    postInstall = ''
-+      ln -s ${pkgs.openssl.out}/lib/libcrypto* $out/lib/
-+    '';
-+
-     meta = {
-       homepage = http://pycurl.sourceforge.net/;
-       description = "Python wrapper for libcurl";
+Currently in the process of creating packages for iRods, I need a boost version compiled with a specific version of clang and libcxx. I added support for libcxx and possible override of the clang version.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19834
+base-commit: ffca975de7cbb1eeb9a75261479cbfa2c54ccead
