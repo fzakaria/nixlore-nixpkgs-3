@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Enhance gnupg experience on OS X
-Date: Mon, 24 Oct 2016 01:31:21 +0000
-Message-ID: <16286.rc84611639@nixpkgs.nixlore.dev>
+Date: Mon, 24 Oct 2016 03:12:02 +0000
+Message-ID: <16286.rc84616148@nixpkgs.nixlore.dev>
 In-Reply-To: <16286.rc82954113@nixpkgs.nixlore.dev>
 References: <16286@nixpkgs.nixlore.dev> <16286.rc82954113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16286#discussion_r84611639
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16286#discussion_r84616148
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -, pinentry ? null, x11Support ? true
 > +, pinentry ? null, guiSupport ? true
 
-pinentry can have backends other than x11, so the rename makes sense.
+The big reason not to is to not break this for people with config overrides set up.
