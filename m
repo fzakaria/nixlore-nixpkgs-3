@@ -1,33 +1,33 @@
-From: "tboettch" <tboettch@users.noreply.github.com>
+From: "Tom Boettcher" <tboett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dockerTools: Fix loop typo.
-Date: Mon, 24 Oct 2016 19:33:57 +0000
-Message-ID: <19839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dockerTools: Fix loop typo.
+Date: Mon, 24 Oct 2016 19:33:58 +0000
+Message-ID: <19839.patch.30b09b862037@nixpkgs.nixlore.dev>
+In-Reply-To: <19839@nixpkgs.nixlore.dev>
+References: <19839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19839/commits/30b09b862037cf61c02e021c355846bbba07d253
 X-GitHub-Login: tboettch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Typo in the layer extraction logic causes only a single layer to be de-duplicated, rather than all layers.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This typo was causing only a single layer to be de-duplicated,
+rather than all parent layers.
 ---
+ pkgs/build-support/docker/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19839
-base-commit: f300842697d0579da47509a67429375ab4f44b73
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index b3db68a665dc..5f0a23853e4e 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -438,7 +438,7 @@ rec {
+                      < image/repositories)
+ 
+           for l in image/*/layer.tar; do
+-            ls_tar image/*/layer.tar >> baseFiles
++            ls_tar $l >> baseFiles
+           done
+         fi
+ 
