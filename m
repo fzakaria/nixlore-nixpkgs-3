@@ -1,15 +1,17 @@
-From: "mrobbetts" <mrobbetts@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build kernel-4.7.7
-Date: Mon, 24 Oct 2016 03:24:06 +0000
-Message-ID: <19698.c255640245@nixpkgs.nixlore.dev>
-In-Reply-To: <19698@nixpkgs.nixlore.dev>
-References: <19698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] octave: darwin fix
+Date: Mon, 24 Oct 2016 04:20:59 +0000
+Message-ID: <19816.c255645172@nixpkgs.nixlore.dev>
+In-Reply-To: <19816@nixpkgs.nixlore.dev>
+References: <19816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19698#issuecomment-255640245
-X-GitHub-Login: mrobbetts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19816#issuecomment-255645172
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm, thanks! FWIW, it builds fine for me now and seems to be working perfectly.
+The `fltk` fix is good. I have a similar fix locally that I was going to PR soon. 
+
+The `openblas` change seems strange to me. I've used `octave` on Darwin for a while now; what change introduced the new breakage?
