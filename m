@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: remove 4.7
-Date: Tue, 25 Oct 2016 01:59:31 +0000
-Message-ID: <19841.merged.1477360771@nixpkgs.nixlore.dev>
-In-Reply-To: <19841@nixpkgs.nixlore.dev>
-References: <19841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: Build in parallel, cited problems were fixed upstream.
+Date: Tue, 25 Oct 2016 02:03:54 +0000
+Message-ID: <19835.merged.1477361034@nixpkgs.nixlore.dev>
+In-Reply-To: <19835@nixpkgs.nixlore.dev>
+References: <19835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19841
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19835
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3f7d626c164ae591a067f78bfcbb06fc3a588b9.
+Merged into master as 6dc6147d8f3257935ebfc71aa1faf6b3b305de53.
