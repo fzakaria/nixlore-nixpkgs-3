@@ -1,32 +1,16 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "Brian McKenna" <bmckenna@atlassian.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell: Remove lib directory if no active libraries
-Date: Tue, 25 Oct 2016 05:53:42 +0000
-Message-ID: <19848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell: Remove lib directory if no active libraries
+Date: Tue, 25 Oct 2016 05:53:43 +0000
+Message-ID: <19848.patch.909fc3f97022@nixpkgs.nixlore.dev>
+In-Reply-To: <19848@nixpkgs.nixlore.dev>
+References: <19848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19848/commits/909fc3f9702268de681f4906ffe35e115e1fadd5
 X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-I want to compile statically linked Haskell binaries with small closures so that I can put them into Docker images.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
 
 Currently we can't compile static executables if the .cabal file
 contains a section for both executables and libraries.
@@ -48,11 +32,23 @@ directory had references to GHC.
 
 After this change, the closure should only contain base things like GMP
 and glibc.
-
 ---
+ pkgs/development/haskell-modules/generic-builder.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-@peti @shajra
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19848
-base-commit: 6dc6147d8f3257935ebfc71aa1faf6b3b305de53
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 2b597532b44d..f39f97a230cd 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -259,7 +259,10 @@ stdenv.mkDerivation ({
+   installPhase = ''
+     runHook preInstall
+ 
+-    ${if !hasActiveLibrary then "${setupCommand} install" else ''
++    ${if !hasActiveLibrary then ''
++      ${setupCommand} install
++      rm -rf $out/lib
++    '' else ''
+       ${setupCommand} copy
+       local packageConfDir="$out/lib/${ghc.name}/package.conf.d"
+       local packageConfFile="$packageConfDir/${pname}-${version}.conf"
