@@ -1,37 +1,38 @@
-From: "goetzst" <goetzst@users.noreply.github.com>
+From: =?utf-8?q?Stefan_G=C3=B6tz?= <stefan.goetz@uni-ulm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpv: 0.20.0 -> 0.21.0
-Date: Tue, 25 Oct 2016 22:07:03 +0000
-Message-ID: <19873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpv: 0.20.0 -> 0.21.0
+Date: Tue, 25 Oct 2016 22:07:04 +0000
+Message-ID: <19873.patch.5b87efce9501@nixpkgs.nixlore.dev>
+In-Reply-To: <19873@nixpkgs.nixlore.dev>
+References: <19873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19873/commits/5b87efce950139f7b168949e8453a1d091a869c4
 X-GitHub-Login: goetzst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-update mpv
-changes see: 
-https://github.com/mpv-player/mpv/releases
-or
-https://git.srsfckn.biz/mpv/log/?qt=range&q=v0.20.0..v0.21.0
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/mpv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19873
-base-commit: 4db8ca39cf56a3b32af9fd589b81bf487a6b43c3
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index 88b2f9d09459..b41eae41a5cb 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -77,13 +77,13 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   name = "mpv-${version}";
+-  version = "0.20.0";
++  version = "0.21.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mpv-player";
+     repo  = "mpv";
+     rev    = "v${version}";
+-    sha256 = "0zp852b505lr2gllqylg2xrc8sgw9b1xjn1c7px36hzddny15c16";
++    sha256 = "1v1qfppysi0qn40q9z7cx9gs7pcrz2hn1g44iynygvgj29h1gify";
+   };
+ 
+   patchPhase = ''
