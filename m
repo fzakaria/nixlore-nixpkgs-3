@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add libcxxStdenv attribute to recent llvm package sets
-Date: Tue, 25 Oct 2016 14:30:16 +0000
-Message-ID: <19859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: 2016.10.19 -> 2016.10.25
+Date: Tue, 25 Oct 2016 14:30:17 +0000
+Message-ID: <19858.merged.1477405817@nixpkgs.nixlore.dev>
+In-Reply-To: <19858@nixpkgs.nixlore.dev>
+References: <19858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19859
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19858
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19859
-base-commit: b7aebdbf7053c494efac2f5f47ec59e520a78993
+Merged into master as dad62ec21a61df7589743ab577a76d620980008c.
