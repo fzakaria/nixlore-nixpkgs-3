@@ -1,15 +1,27 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: 3.3.24 -> 3.3.25
-Date: Tue, 25 Oct 2016 20:39:24 +0000
-Message-ID: <19842.c256168751@nixpkgs.nixlore.dev>
-In-Reply-To: <19842@nixpkgs.nixlore.dev>
-References: <19842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.matplotlib: put tests in separate output
+Date: Tue, 25 Oct 2016 20:39:49 +0000
+Message-ID: <19870.rc84995819@nixpkgs.nixlore.dev>
+In-Reply-To: <19870@nixpkgs.nixlore.dev>
+References: <19870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19842#issuecomment-256168751
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19870#discussion_r84995819
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hrm. I guess I misread. Thank you, I'm glad you didn't :)
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -69,13 +69,13 @@ python.stdenv.mkDerivation (builtins.removeAttrs attrs ["disabled"] // {
+> [...]
+> +  postFixup = ''
+>      wrapPythonPrograms
+>    '' + lib.optionalString catchConflicts ''
+>      # check if we have two packages with the same name in closure and fail
+>      # this shouldn't happen, something went wrong with dependencies specs
+>      ${python.interpreter} ${./catch_conflicts.py}
+> -  '';
+> +  '' + attrs.postFixup or '''';
+
+I think `""` is more clear than `''''`.
