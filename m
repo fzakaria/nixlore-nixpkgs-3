@@ -1,20 +1,34 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't query attribute set emacsPackagesNg on channel branch nixos-16.09
-Date: Tue, 25 Oct 2016 18:19:01 +0000
-Message-ID: <19084.c256120536@nixpkgs.nixlore.dev>
-In-Reply-To: <19084@nixpkgs.nixlore.dev>
-References: <19084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] gnome3_22: call for testing
+Date: Tue, 25 Oct 2016 18:21:27 +0000
+Message-ID: <19081.c256121975@nixpkgs.nixlore.dev>
+In-Reply-To: <19081@nixpkgs.nixlore.dev>
+References: <19081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19084#issuecomment-256120536
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19081#issuecomment-256121975
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think /cc @ttuegel as I have no competency in that piece of code.
+Does it work? Did you guy test it? Merge :)
 
-(FYI, in general, its a good idea to use `git blame` on related files to
-mention people in issues as mention bot doesn't process them since there
-are no code changes. I found this issue by pure chance since I filter
-everything about "emacs" into my inbox and read it from time to time.)
+On Thu, Oct 20, 2016 at 6:02 PM, Vladimír Čunát notifications@github.com
+wrote:
+
+> If yes, and you have used the resulting gnome for a bit, I see no reason
+> not to merge to master. (Except for a forward-porting pass, but that might
+> better be postponed to 3.20 removal.)
+> 
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/19081#issuecomment-255165928, or mute
+> the thread
+> https://github.com/notifications/unsubscribe-auth/AAdWmMs_UNRbf3NpQiQu0t-IDmUDs8v9ks5q156WgaJpZM4KKFp0
+> .
+
+## 
+
+NixOS Linux http://nixos.org
