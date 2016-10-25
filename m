@@ -1,42 +1,33 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unifont: 9.0.02 -> 9.0.03
-Date: Tue, 25 Oct 2016 02:44:56 +0000
-Message-ID: <19845.patch.d51f1a3dd3ea@nixpkgs.nixlore.dev>
-In-Reply-To: <19845@nixpkgs.nixlore.dev>
-References: <19845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifont_upper: 9.0.01 -> 9.0.03
+Date: Tue, 25 Oct 2016 02:45:13 +0000
+Message-ID: <19846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19845/commits/d51f1a3dd3ea70fb77c7af91d0db229e4b49d197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19846
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/unifont/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/unifont/default.nix b/pkgs/data/fonts/unifont/default.nix
-index f18305ea3e6a..b4078720d0a3 100644
---- a/pkgs/data/fonts/unifont/default.nix
-+++ b/pkgs/data/fonts/unifont/default.nix
-@@ -2,16 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   name = "unifont-${version}";
--  version = "9.0.02";
-+  version = "9.0.03";
- 
-   ttf = fetchurl {
-     url = "http://fossies.org/linux/unifont/font/precompiled/${name}.ttf";
--    sha256 = "14a254gpfyr2ssmbxqwfvh6166vc4klnx2vgz4nybx52bnr9qfkm";
-+    sha256 = "00j97r658xl33zgi66glgbx2s7j9q52cj4iq7z1rrf3p38xzgbff";
-   };
- 
-   pcf = fetchurl {
-     url = "http://fossies.org/linux/unifont/font/precompiled/${name}.pcf.gz";
--    sha256 = "07wn2hlx1x22d2nil0zgsrlgy9b2hdhwly37sr70shp8lkba7wn2";
-+    sha256 = "1w3gaz8afc3q7svgm4hmgjhvi9pxkmgsib8sscgi52c7ff0mhq9f";
-   };
- 
-   buildInputs = [ mkfontscale mkfontdir ];
+Update
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19846
+base-commit: 6dc6147d8f3257935ebfc71aa1faf6b3b305de53
