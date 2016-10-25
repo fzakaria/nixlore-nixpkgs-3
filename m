@@ -1,68 +1,73 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] pythonPackages.apptools: init at 4.4.0
-Date: Tue, 25 Oct 2016 11:59:32 +0000
-Message-ID: <19853.patch.2418c19e4371@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] pythonPackages.pyface: init at 5.1.0
+Date: Tue, 25 Oct 2016 11:59:33 +0000
+Message-ID: <19853.patch.f92721e25c45@nixpkgs.nixlore.dev>
 In-Reply-To: <19853@nixpkgs.nixlore.dev>
 References: <19853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19853/commits/2418c19e437193ccf138d988cab1c5bdbdb9bff5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19853/commits/f92721e25c45db6a0e314c5f2e0b6480f6d4030e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/apptools/default.nix       | 28 +++++++++++++++++++
+ .../python-modules/pyface/default.nix         | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/apptools/default.nix
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyface/default.nix
 
-diff --git a/pkgs/development/python-modules/apptools/default.nix b/pkgs/development/python-modules/apptools/default.nix
+diff --git a/pkgs/development/python-modules/pyface/default.nix b/pkgs/development/python-modules/pyface/default.nix
 new file mode 100644
-index 000000000000..9c8a23e714d8
+index 000000000000..625d560cddd4
 --- /dev/null
-+++ b/pkgs/development/python-modules/apptools/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/pyface/default.nix
+@@ -0,0 +1,33 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, traitsui
-+, configobj
++, pygments
++, traits
++, nose
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "apptools";
-+  name = "apptools-${version}";
-+  version = "4.4.0";
++  pname = "pyface";
++  name = "pyface-${version}";
++  version = "5.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "73f5c2344d8d36b81f164e9e576425749e91342cf9e8615f3d72627af0de86b7";
++    sha256 = "d5951f51887e776d5b0ae0ce240c12ad350fe76af63ee96b7a07dda688ba68c4";
 +  };
 +
-+  # No tests
-+  doCheck = false;
++  checkInputs = [ nose ];
++  propagatedBuildInputs = [ pygments traits ];
 +
-+  propagatedBuildInputs = [ traitsui configobj ];
++  # Lot of NotImplementedError
++  doCheck = false;
++  checkPhase = ''
++    nosetests
++  '';
 +
 +  meta = {
-+    description = "Application tools";
-+    homepage = https://docs.enthought.com/apptools;
++    description = "Traits-capable windowing framework";
++    homepage = https://docs.enthought.com/pyface;
 +    license = lib.licenses.bsd3;
 +  };
 +}
 \ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 588f9651b071..2585f2e6782f 100644
+index 2585f2e6782f..1e50f455698e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -588,6 +588,8 @@ in {
-     };
-   };
+@@ -18169,6 +18169,8 @@ in {
  
-+  apptools = callPackage ../development/python-modules/apptools { };
+   pyext = callPackage ../development/python-modules/pyext { };
+ 
++  pyface = callPackage ../development/python-modules/pyface { };
 +
-   apsw = callPackage ../development/python-modules/apsw {};
- 
-   astor = callPackage ../development/python-modules/astor {};
+   pyfantom = buildPythonPackage rec {
+      name = "pyfantom-${version}";
+      version = "unstable-2013-12-18";
