@@ -1,16 +1,27 @@
-From: "derchrisuk" <derchrisuk@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bareos: add service module for bareos
-Date: Tue, 25 Oct 2016 07:42:57 +0000
-Message-ID: <19607.c255960951@nixpkgs.nixlore.dev>
-In-Reply-To: <19607@nixpkgs.nixlore.dev>
-References: <19607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avro-c++: added support of libcxx with clang
+Date: Tue, 25 Oct 2016 07:48:03 +0000
+Message-ID: <19832.c255962043@nixpkgs.nixlore.dev>
+In-Reply-To: <19832@nixpkgs.nixlore.dev>
+References: <19832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19607#issuecomment-255960951
-X-GitHub-Login: derchrisuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19832#issuecomment-255962043
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added it to the module list.
-As for the evaluation error, for now, I added a default value for both listen type and address.
+Maybe, but I couldn't change the clang version and always got clang 3.7. But I need to use clang 3.8.
+My call is:
+
+```
+avro-cpp` = avro-cpp.override {
+      llvmPackages = llvmPackages_38;
+      boost = boost160clang38;
+      libcxxSupport = true;
+ };
+```
+
+If I use `stdenv = clangStdenv;`, I still get clang 3.7, even if I put `clang=clang_38`
+Is there a better way?
