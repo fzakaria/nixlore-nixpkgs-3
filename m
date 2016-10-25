@@ -1,15 +1,21 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmusicbrainz5: 5.0.1 -> 5.1.0
-Date: Tue, 25 Oct 2016 20:08:10 +0000
-Message-ID: <19865.c256160652@nixpkgs.nixlore.dev>
-In-Reply-To: <19865@nixpkgs.nixlore.dev>
-References: <19865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] reaver-wps-t6x
+Date: Tue, 25 Oct 2016 20:09:19 +0000
+Message-ID: <19869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19865#issuecomment-256160652
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19869
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done!
+###### Motivation for this change
+
+reaver-wps has been forked with some bugfix, and the fork supports pixiewps (faster and offline wps cracking).
+I added both the packages, but the original version of reaver-wps is still present.
+@viric Let me know what do you think
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19869
+base-commit: 5993326d77c42bd219d84044d89748605329004c
