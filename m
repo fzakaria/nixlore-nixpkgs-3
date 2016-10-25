@@ -1,15 +1,27 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen service: fix iptables race condition in xen-bridge.service
-Date: Tue, 25 Oct 2016 08:04:57 +0000
-Message-ID: <19851.c255965655@nixpkgs.nixlore.dev>
-In-Reply-To: <19851@nixpkgs.nixlore.dev>
-References: <19851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyload: init at stable
+Date: Tue, 25 Oct 2016 08:10:25 +0000
+Message-ID: <19833.rc84849858@nixpkgs.nixlore.dev>
+In-Reply-To: <19833.patch.a22c990e3300@nixpkgs.nixlore.dev>
+References: <19833@nixpkgs.nixlore.dev> <19833.patch.a22c990e3300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19851#issuecomment-255965655
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19833#discussion_r84849858
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@michalpalka, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @lethalman and @peti to be potential reviewers.
+> diff --git a/pkgs/applications/networking/pyload/default.nix b/pkgs/applications/networking/pyload/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    # gets merged in next release version of pyload
+> +    let configParserPatch = fetchurl {
+> +      url = "https://patch-diff.githubusercontent.com/raw/pyload/pyload/pull/2625.patch";
+> +      sha256 = "0v8l840yxgzlbcxnm7cd4ipc52bbs798lnbyd6f9nrd85ih1nsfl";
+> +    };
+> +    in [configParserPatch];
+> +
+> +  pythonWithPkgs = (python.withPackages (ps: with ps; [
+
+this needs to be in a let expression instead of passing it as an argument to mkDerivation
