@@ -1,25 +1,33 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "guillaumekoenig" <guillaumekoenig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmusicbrainz5: 5.0.1 -> 5.1.0
-Date: Tue, 25 Oct 2016 16:19:47 +0000
-Message-ID: <19865.rc84942365@nixpkgs.nixlore.dev>
-In-Reply-To: <19865.patch.7ad7691ffcdf@nixpkgs.nixlore.dev>
-References: <19865@nixpkgs.nixlore.dev> <19865.patch.7ad7691ffcdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reno: init at 1.8.0
+Date: Tue, 25 Oct 2016 16:48:10 +0000
+Message-ID: <19866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19865#discussion_r84942365
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19866
+X-GitHub-Login: guillaumekoenig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libmusicbrainz/5.x.nix b/pkgs/development/libraries/libmusicbrainz/5.x.nix
-> @@ -7,8 +7,8 @@ stdenv.mkDerivation rec {
->  
->    src = fetchurl {
->      url = "https://github.com/downloads/metabrainz/libmusicbrainz/${name}.tar.gz";
-> -    md5 = "a0406b94c341c2b52ec0fe98f57cadf3";
-> -  };
-> +    sha256 = "1mc2vfsnyky49s25yc64zijjmk4a8qgknqw21l5n58sra0f5x9qw";
-> +};
+###### Motivation for this change
 
-Gonna fix that quickly.
+Add reno 1.8.0, a python tool for managing release notes.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19866
+base-commit: fa4167c0a13cbe0d97b9c88d91b86845a8c4e740
