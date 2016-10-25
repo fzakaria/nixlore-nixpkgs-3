@@ -1,48 +1,33 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] pythonPackages.mayavi: init at 4.5.0
-Date: Tue, 25 Oct 2016 11:59:36 +0000
-Message-ID: <19853.patch.8552a1deaf1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] netcdfcxx4: add hdf5 to passthru
+Date: Tue, 25 Oct 2016 11:59:37 +0000
+Message-ID: <19853.patch.553f39cc9c00@nixpkgs.nixlore.dev>
 In-Reply-To: <19853@nixpkgs.nixlore.dev>
 References: <19853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19853/commits/8552a1deaf1f975ce51508b434aa5f5b9490ee90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19853/commits/553f39cc9c004f17be495ad832936acc0f52f17d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/development/libraries/netcdf-cxx4/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 77ec214df5c4..fd2c843cc8ff 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12675,6 +12675,25 @@ in {
-     inherit (pkgs.darwin.apple_sdk.frameworks) Cocoa;
-   };
+diff --git a/pkgs/development/libraries/netcdf-cxx4/default.nix b/pkgs/development/libraries/netcdf-cxx4/default.nix
+index bf7b5397345a..8a10e9c00155 100644
+--- a/pkgs/development/libraries/netcdf-cxx4/default.nix
++++ b/pkgs/development/libraries/netcdf-cxx4/default.nix
+@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
+   buildInputs = [ netcdf hdf5 curl ];
+   doCheck = true;
  
-+  mayavi = buildPythonPackage rec {
-+    name = "mayavi-${version}";
-+    version = "4.5.0";
-+
-+    src = pkgs.fetchurl {
-+      url = "mirror://pypi/m/mayavi/${name}.tar.gz";
-+      sha256 = "363dbd127477d9a6a7558ef852ecfe48f4688c3f631c1ede2dead78115e8f0a8";
-+    };
-+
-+    buildInputs = [ pkgs.vtk ];
-+    propagatedBuildInputs = with self; [ apptools traits traitsui numpy ];
-+
-+    meta = {
-+      description = "The Mayavi scientific data 3-dimensional visualizer";
-+      homepage = http://docs.enthought.com/mayavi/mayavi/;
-+      license = licenses.bsd3;
-+      maintainer = with maintainers; [ fridh ];
-+    };
++  passthru = {
++    inherit hdf5;
 +  };
- 
-   mccabe = callPackage ../development/python-modules/mccabe { };
- 
++
+   meta = {
+     description = "C++ API to manipulate netcdf files";
+     homepage = "http://www.unidata.ucar.edu/software/netcdf/";
