@@ -1,27 +1,27 @@
 From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avro-c++: added support of libcxx with clang
-Date: Tue, 25 Oct 2016 07:48:03 +0000
-Message-ID: <19832.c255962043@nixpkgs.nixlore.dev>
-In-Reply-To: <19832@nixpkgs.nixlore.dev>
-References: <19832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: support for libcxx and specific clang version
+Date: Tue, 25 Oct 2016 07:51:10 +0000
+Message-ID: <19834.rc84846956@nixpkgs.nixlore.dev>
+In-Reply-To: <19834.rc84758083@nixpkgs.nixlore.dev>
+References: <19834@nixpkgs.nixlore.dev> <19834.rc84758083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19832#issuecomment-255962043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19834#discussion_r84846956
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe, but I couldn't change the clang version and always got clang 3.7. But I need to use clang 3.8.
-My call is:
+> diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+> @@ -40,12 +41,19 @@ let
+> [...]
+>    layout = if taggedLayout then "tagged" else "system";
+>  
+> +  libcxxflags = if enableLibcxx then
+> +                  "-nostdinc++ -I${llvmPackages.libcxx}/include/c++/v1"
+> +                else
+> +                  "";
+> +
+>    cflags = if enablePIC && enableExceptions then
 
-```
-avro-cpp` = avro-cpp.override {
-      llvmPackages = llvmPackages_38;
-      boost = boost160clang38;
-      libcxxSupport = true;
- };
-```
-
-If I use `stdenv = clangStdenv;`, I still get clang 3.7, even if I put `clang=clang_38`
-Is there a better way?
+OK, thank you. Currently testing the mod with nox-review...
