@@ -1,15 +1,31 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opa: update
-Date: Tue, 25 Oct 2016 16:09:23 +0000
-Message-ID: <19806.c256081612@nixpkgs.nixlore.dev>
-In-Reply-To: <19806@nixpkgs.nixlore.dev>
-References: <19806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libmusicbrainz5: 5.0.1 -> 5.1.0
+Date: Tue, 25 Oct 2016 16:18:21 +0000
+Message-ID: <19865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19806#issuecomment-256081612
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19865
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report. It appears that the (recently updated) `zarith` package would not build when `/usr/bin/env` is not available. I’ve just added a commit that should address this issue.
+###### Motivation for this change
+
+Include new release and use a sha256 hash.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19865
+base-commit: be32a53097ffa13152c852d52d0bd762e10a9c1c
