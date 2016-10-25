@@ -1,38 +1,116 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Timofei Kushnir" <timophey@ecotelecom.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos: fix kernel override logic
-Date: Tue, 25 Oct 2016 12:55:43 +0000
-Message-ID: <19855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fix kernel override logic
+Date: Tue, 25 Oct 2016 12:55:44 +0000
+Message-ID: <19855.patch.8a697247139b@nixpkgs.nixlore.dev>
+In-Reply-To: <19855@nixpkgs.nixlore.dev>
+References: <19855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19855/commits/8a697247139bc0f7b6a60089e4b908d804bdd4f9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Unfortunately, after [patch](https://github.com/NixOS/nixpkgs/commit/da36847d925058fd86f027b64cc712c57be11ad8) for pull request #15095 was applied, kernel derivation build parameters override logic was broken. For example, [this](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/testing/minimal-kernel.nix#L16) code will not work anymore. So, neither `configurePhase`, nor `postUnpack`, nor any other parameter can be overriden or set anymore. This disables any changes to kernel build logic from user-side without patching the `nixpkgs` sources.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/kernel.nix     | 19 ++++++++++++++++---
+ nixos/modules/testing/minimal-kernel.nix | 24 +++++++++++++++++++-----
+ 2 files changed, 35 insertions(+), 8 deletions(-)
 
-This patch will provide new logic for kernel build parameter override process. Also it fixes the `minimal-kernel.nix` to fit the new logic.
-
----
-
-/cc @cstrahan
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19855
-base-commit: 76b696d7dbdc3b43adcaa7c794e7a90a71127be8
+diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+index e751ff141f70..00c5fdc5ddfb 100644
+--- a/nixos/modules/system/boot/kernel.nix
++++ b/nixos/modules/system/boot/kernel.nix
+@@ -4,7 +4,7 @@ with lib;
+ 
+ let
+ 
+-  inherit (config.boot) kernelPatches;
++  inherit (config.boot) kernelPatches kernelOverrides;
+ 
+   inherit (config.boot.kernelPackages) kernel;
+ 
+@@ -24,9 +24,9 @@ in
+     boot.kernelPackages = mkOption {
+       default = pkgs.linuxPackages;
+       apply = kernelPackages: kernelPackages.extend (self: super: {
+-        kernel = super.kernel.override {
++        kernel = overrideDerivation (super.kernel.override {
+           kernelPatches = super.kernel.kernelPatches ++ kernelPatches;
+-        };
++        }) (origAttrs: kernelOverrides origAttrs);
+       });
+       # We don't want to evaluate all of linuxPackages for the manual
+       # - some of it might not even evaluate correctly.
+@@ -53,6 +53,19 @@ in
+       description = "A list of additional patches to apply to the kernel.";
+     };
+ 
++    boot.kernelOverrides = mkOption {
++      default = origAttrs: {};
++      example = literalExample ''
++        origAttrs: {
++          postUnpack = '''
++            rm -f .config
++          ''';
++        }
++      '';
++      defaultText = "origAttrs: {}";
++      description = "Overrides for kernel derivation.";
++    };
++
+     boot.kernelParams = mkOption {
+       type = types.listOf types.str;
+       default = [ ];
+diff --git a/nixos/modules/testing/minimal-kernel.nix b/nixos/modules/testing/minimal-kernel.nix
+index a463cb803ade..51df7e99453f 100644
+--- a/nixos/modules/testing/minimal-kernel.nix
++++ b/nixos/modules/testing/minimal-kernel.nix
+@@ -1,18 +1,31 @@
+ { config, pkgs, lib, ... }:
+ 
++with builtins;
++
+ let
+-  configfile = builtins.storePath (builtins.toFile "config" (lib.concatStringsSep "\n"
+-    (map (builtins.getAttr "configLine") config.system.requiredKernelConfig))
++  removeAttrs = e: k: filter (x: x."${k}" != e."${k}");
++
++  uniqueAttrs = list: key:
++    if list == [] then []
++    else
++      let
++        x = head list;
++        xs = uniqueAttrs (lib.drop 1 list) key;
++      in [x] ++ removeAttrs x key xs;
++
++  uniqueReqKernConfig = uniqueAttrs config.system.requiredKernelConfig "configLine";
++
++  configfile = storePath (toFile "config" (lib.concatStringsSep "\n"
++    (map (getAttr "configLine") uniqueReqKernConfig))
+   );
+ 
+   origKernel = pkgs.buildLinux {
+     inherit (pkgs.linux) src version;
+     inherit configfile;
+     allowImportFromDerivation = true;
+-    kernelPatches = [ pkgs.kernelPatches.cifs_timeout_2_6_38 ];
+   };
+ 
+-  kernel = origKernel // (derivation (origKernel.drvAttrs // {
++  kernelOverrides = origAttrs: derivation (origKernel.drvAttrs // {
+     configurePhase = ''
+       runHook preConfigure
+       mkdir ../build
+@@ -20,9 +33,10 @@ let
+       make $makeFlags "''${makeFlagsArray[@]}" KCONFIG_ALLCONFIG=${configfile} allnoconfig
+       runHook postConfigure
+     '';
+-  }));
++  });
+ 
+    kernelPackages = pkgs.linuxPackagesFor kernel;
+ in {
++  boot.kernelOverrides = kernelOverrides;
+   boot.kernelPackages = kernelPackages;
+ }
