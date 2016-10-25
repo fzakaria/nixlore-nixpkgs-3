@@ -1,39 +1,33 @@
-From: "KaiHa" <KaiHa@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnupg: take libusb include path from pkg-config
-Date: Tue, 25 Oct 2016 18:26:00 +0000
-Message-ID: <19734.c256126317@nixpkgs.nixlore.dev>
-In-Reply-To: <19734@nixpkgs.nixlore.dev>
-References: <19734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oh-my-zsh: 2016-10-08 -> 2016-10-25
+Date: Tue, 25 Oct 2016 18:30:08 +0000
+Message-ID: <19868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19734#issuecomment-256126317
-X-GitHub-Login: KaiHa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19868
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was no special reason why I have not removed those paths. I have
-simply not thought about it. I will remove the paths and update the
-PR. 
+###### Motivation for this change
 
-On Fri, Oct 21, 2016 at 01:36:40AM -0700, Peter Simons wrote:
+Update
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> peti commented on this pull request.
-> 
-> > @@ -0,0 +1,11 @@
-> > +--- a/configure
-> > ++++ b/configure
-> > +@@ -8872,7 +8872,7 @@
-> > -    { $as_echo "$as_me:${as_lineno-$LINENO}: checking libusb include dir" >&5
-> > - $as_echo_n "checking libusb include dir... " >&6; }
-> > -    usb_incdir_found="no"
-> >   +-   for _incdir in "" "/usr/include/libusb-1.0" "/usr/local/include/libusb-1.0"; do
-> >   ++   for _incdir in "" "/usr/include/libusb-1.0" "/usr/local/include/libusb-1.0" "$($PKG_CONFIG --variable=includedir libusb-1.0)/libusb-1.0"; do
-> 
-> Why didn't you remove those impure paths from the list? Nix builds should never use those locations.
-> 
-> ## 
-> 
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/19734#pullrequestreview-5218001
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19868
+base-commit: be32a53097ffa13152c852d52d0bd762e10a9c1c
