@@ -1,27 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vnstat: add option to start vnstatd
-Date: Tue, 25 Oct 2016 10:59:33 +0000
-Message-ID: <19809.rc84877441@nixpkgs.nixlore.dev>
-In-Reply-To: <19809.rc84774891@nixpkgs.nixlore.dev>
-References: <19809@nixpkgs.nixlore.dev> <19809.rc84774891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] twitterBootstrap3: init at 3.3.7
+Date: Tue, 25 Oct 2016 11:11:51 +0000
+Message-ID: <19852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19809#discussion_r84877441
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19852
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/vnstat.nix b/nixos/modules/services/monitoring/vnstat.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +    systemd.services.vnstat = {
-> +      description = "vnStat network traffic monitor";
-> +      path = [ pkgs.coreutils ];
-> +      after = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      unitConfig.documentation = "man:vnstatd(1) man:vnstat(1) man:vnstat.conf(5)";
-> +      preStart = "chmod 755 /var/lib/vnstat";
+Add version 3 of bootstrap, just the dist (no building from less).
 
-I'm thinking of the case where vnstatd no longer owns the folder, yes. I don't think it's weird to ensure consistent ownership, why do you think so?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19852
+base-commit: 6d70dd2760d36647a2a726e084514d401377ac76
