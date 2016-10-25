@@ -1,34 +1,19 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] gnome3_22: call for testing
-Date: Tue, 25 Oct 2016 18:21:27 +0000
-Message-ID: <19081.c256121975@nixpkgs.nixlore.dev>
-In-Reply-To: <19081@nixpkgs.nixlore.dev>
-References: <19081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [RFC][WIP] vim module: support pkg and vimrc specification
+Date: Tue, 25 Oct 2016 20:44:23 +0000
+Message-ID: <19502.c256170099@nixpkgs.nixlore.dev>
+In-Reply-To: <19502@nixpkgs.nixlore.dev>
+References: <19502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19081#issuecomment-256121975
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19502#issuecomment-256170099
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does it work? Did you guy test it? Merge :)
+Hey @jagajaga I guess you don't happen to still remember a link to that discussion, right?
 
-On Thu, Oct 20, 2016 at 6:02 PM, Vladimír Čunát notifications@github.com
-wrote:
+If you do I'd be interested as I consider having a short discussion about that (at least in the IRC channel). And I guess there could've probably been some exceptions for programs like vim (imho having a customized system-wide vimrc could make sense). And looking at the other programs we still have "/etc/atoprc", "/etc/profile", "etc/bashrc", "etc/fish/config.fish", "/etc/screenrc", ... (not all of them are directly accessible via an option tho) - even "/etc/nanorc"!
 
-> If yes, and you have used the resulting gnome for a bit, I see no reason
-> not to merge to master. (Except for a forward-porting pass, but that might
-> better be postponed to 3.20 removal.)
-> 
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/19081#issuecomment-255165928, or mute
-> the thread
-> https://github.com/notifications/unsubscribe-auth/AAdWmMs_UNRbf3NpQiQu0t-IDmUDs8v9ks5q156WgaJpZM4KKFp0
-> .
-
-## 
-
-NixOS Linux http://nixos.org
+PS: Good luck with learning colemak then :)
