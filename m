@@ -1,16 +1,19 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reaver-wps-t6x
-Date: Tue, 25 Oct 2016 20:12:01 +0000
-Message-ID: <19869.c256161618@nixpkgs.nixlore.dev>
-In-Reply-To: <19869@nixpkgs.nixlore.dev>
-References: <19869@nixpkgs.nixlore.dev>
+Subject: Re: X server randomly terminates
+Date: Tue, 25 Oct 2016 20:14:10 +0000
+Message-ID: <19840.c256162182@nixpkgs.nixlore.dev>
+In-Reply-To: <19840@nixpkgs.nixlore.dev>
+References: <19840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19869#issuecomment-256161618
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19840#issuecomment-256162182
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry wrong commit, fixing pixiewps right now
-EDIT: **FIXED**
+@NeQuissimus No, I'm not. I will try disabling Bluetooth. Thanks for looking, though!
+
+I've also fixed the Xresources errors, to no avail. 
+
+I'll post a log of the next crash after Bluetooth is disabled.
