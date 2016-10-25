@@ -1,20 +1,17 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] boost: support for libcxx and specific clang version
-Date: Tue, 25 Oct 2016 12:38:33 +0000
-Message-ID: <19834.c256022864@nixpkgs.nixlore.dev>
+Date: Tue, 25 Oct 2016 12:41:56 +0000
+Message-ID: <19834.c256023582@nixpkgs.nixlore.dev>
 In-Reply-To: <19834@nixpkgs.nixlore.dev>
 References: <19834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19834#issuecomment-256022864
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19834#issuecomment-256023582
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin : 
+cc @shlevy who I think made `libcxxStdenv`. The obvious thing would be to make a `libcxx38Stdenv` and so on, but ideally we'd factor that stuff out a bit more. For example, `clangStdenv` is just `llvmPackages.stdenv`, but `libcxxStdenv` doesn't appear to have a similar analog.
 
-> My sense is that if you used clangStdenv, you'd automatically get the -nostdinc and libcxx in scope, as well as toolset = "clang" and so on.
-
-Yes, you're right. Not with clangStdenv, but It correctly builds against libcxx with libcxxStdenv actually.
-My problem is that I need to build boost with clang_38 (not clang_37 which is the default) and I'm probably doing something wrong as it fails...
+Also, it'd help us help you if you said how it fails 😄
