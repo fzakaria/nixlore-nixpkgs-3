@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python: add C++ compiler support for distutils
-Date: Tue, 25 Oct 2016 12:16:28 +0000
-Message-ID: <19585.merged.1477397788@nixpkgs.nixlore.dev>
-In-Reply-To: <19585@nixpkgs.nixlore.dev>
-References: <19585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tensorflow: 0.9.0 -> 0.10.0, support for Darwin
+Date: Tue, 25 Oct 2016 12:21:18 +0000
+Message-ID: <19821.c256019193@nixpkgs.nixlore.dev>
+In-Reply-To: <19821@nixpkgs.nixlore.dev>
+References: <19821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19585
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19821#issuecomment-256019193
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fea23020fef87f20fe81477d33eb9b8ca72e7f2e.
+@jhhuh if you can rebase against my branch that @FRidh already merged this should be fine. I think you can update `platforms   = platforms.linux` to include darwin as well. I can't test darwin so if it breaks I'll refer to you.
