@@ -1,15 +1,36 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "ayyess" <ayyess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow: 0.9.0 -> 0.10.0, support for Darwin
-Date: Tue, 25 Oct 2016 12:21:18 +0000
-Message-ID: <19821.c256019193@nixpkgs.nixlore.dev>
-In-Reply-To: <19821@nixpkgs.nixlore.dev>
-References: <19821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] mlocate: init at version 0.26
+Date: Tue, 25 Oct 2016 12:34:48 +0000
+Message-ID: <19854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19821#issuecomment-256019193
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19854
+X-GitHub-Login: ayyess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jhhuh if you can rebase against my branch that @FRidh already merged this should be fine. I think you can update `platforms   = platforms.linux` to include darwin as well. I can't test darwin so if it breaks I'll refer to you.
+###### Motivation for this change
+
+Add the option to use the mlocate implementation of locate.
+
+`mlocate` binary has been tested but module has not. 
+Is `${cfg.locate}/bin/updatedb` the correct way to choose between packages?
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19854
+base-commit: 76b696d7dbdc3b43adcaa7c794e7a90a71127be8
