@@ -1,19 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC][WIP] vim module: support pkg and vimrc specification
-Date: Tue, 25 Oct 2016 20:44:23 +0000
-Message-ID: <19502.c256170099@nixpkgs.nixlore.dev>
-In-Reply-To: <19502@nixpkgs.nixlore.dev>
-References: <19502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] gnome3_22: call for testing
+Date: Tue, 25 Oct 2016 21:26:24 +0000
+Message-ID: <19081.c256180901@nixpkgs.nixlore.dev>
+In-Reply-To: <19081@nixpkgs.nixlore.dev>
+References: <19081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19502#issuecomment-256170099
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19081#issuecomment-256180901
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @jagajaga I guess you don't happen to still remember a link to that discussion, right?
+@lethalman: it was merged to staging, as I wrote in my previous post. Hydra hasn't finished rebuilding yet, due to some previous unrelated evaluation errors, but staging might be mergeable in about a day, if there aren't many build regressions.
 
-If you do I'd be interested as I consider having a short discussion about that (at least in the IRC channel). And I guess there could've probably been some exceptions for programs like vim (imho having a customized system-wide vimrc could make sense). And looking at the other programs we still have "/etc/atoprc", "/etc/profile", "etc/bashrc", "etc/fish/config.fish", "/etc/screenrc", ... (not all of them are directly accessible via an option tho) - even "/etc/nanorc"!
-
-PS: Good luck with learning colemak then :)
+I'm briefly testing my system now, but that doesn't use gnome3 except a couple apps.
