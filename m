@@ -1,19 +1,20 @@
-From: "joelmo" <joelmo@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild boot fails when xorg-server build script tries to open directories under /var/tmp
-Date: Wed, 26 Oct 2016 19:59:34 +0000
-Message-ID: <19673.c256459914@nixpkgs.nixlore.dev>
-In-Reply-To: <19673@nixpkgs.nixlore.dev>
-References: <19673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 53 -> 54
+Date: Wed, 26 Oct 2016 20:02:35 +0000
+Message-ID: <19565.c256460721@nixpkgs.nixlore.dev>
+In-Reply-To: <19565@nixpkgs.nixlore.dev>
+References: <19565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19673#issuecomment-256459914
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19565#issuecomment-256460721
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same problem. Everything under /var/tmp gets copied to `/nix/store/...-xorg-server-1.18.4/share/X11/xkb/compiled`.
+EDIT: builds and run
+EDIT2: huh, even though pepperflash is deactivated, it works in my build `You have version 23,0,0,162 installed`; doesn't show up in chrome://components/ though. What sorcery is this?
 
-Maybe it can be fixed by being more specific here: https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/x11/xorg/overrides.nix#L462
+I rebased and squashed everything in https://github.com/NixOS/nixpkgs/compare/master...bendlas:chromium-54
 
-Say `ln -s /var/tmp/systemd-private-* $out...`?
+if somebody wants to take care of pepperflash right now, you can do so on top of that branch, otherwise I recommend pushing this w/o pepperflash, for now.
