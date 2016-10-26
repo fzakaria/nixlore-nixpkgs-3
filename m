@@ -1,31 +1,22 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] opensmtpd service: remove redundant wants network.target
-Date: Wed, 26 Oct 2016 01:08:32 +0000
-Message-ID: <19874.patch.ab1e216942a2@nixpkgs.nixlore.dev>
-In-Reply-To: <19874@nixpkgs.nixlore.dev>
-References: <19874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Cjdns module enhancments
+Date: Wed, 26 Oct 2016 01:10:12 +0000
+Message-ID: <19875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19874/commits/ab1e216942a227d00ac8aaad84df6483335b14d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19875
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already part of normal bootup.
----
- nixos/modules/services/mail/opensmtpd.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/mail/opensmtpd.nix b/nixos/modules/services/mail/opensmtpd.nix
-index f048a382ca42..5856b4697553 100644
---- a/nixos/modules/services/mail/opensmtpd.nix
-+++ b/nixos/modules/services/mail/opensmtpd.nix
-@@ -102,7 +102,6 @@ in {
-       };
-     in {
-       wantedBy = [ "multi-user.target" ];
--      wants = [ "network.target" ];
-       after = [ "network.target" ];
-       preStart = ''
-         mkdir -p /var/spool/smtpd
+Assorted cleanup and refactoring.
+###### Things done
+
+Ran the VM test for cjdns.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19875
+base-commit: b86310fccf878825e34530ae17051ad3c209f3bf
