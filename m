@@ -1,22 +1,17 @@
-From: "vmandela" <vmandela@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby-zoom: init at 4.1.0
-Date: Wed, 26 Oct 2016 11:59:47 +0000
-Message-ID: <19799.rc85105910@nixpkgs.nixlore.dev>
-In-Reply-To: <19799.rc85089369@nixpkgs.nixlore.dev>
-References: <19799@nixpkgs.nixlore.dev> <19799.rc85089369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesos module: add running tasks in service tests
+Date: Wed, 26 Oct 2016 12:08:38 +0000
+Message-ID: <19825.c256328237@nixpkgs.nixlore.dev>
+In-Reply-To: <19825@nixpkgs.nixlore.dev>
+References: <19825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19799#discussion_r85105910
-X-GitHub-Login: vmandela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19825#issuecomment-256328237
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/ruby-zoom/default.nix b/pkgs/tools/text/ruby-zoom/default.nix
-> @@ -0,0 +1,18 @@
-> +{ lib, bundlerEnv, ruby, stdenv }:
-> +
-> +bundlerEnv {
-> +  name = "ruby-zoom-4.1.0";
+@benley thx for comments, I fixed all.
 
-I made this change now and tested it. Updated commit is pushed to the PR.
+@philip-wernersbach could you provide `curl` test case in form of a `TaskInfo` or `mesos-execute` command? It would be helpful to reproduce the issue.
