@@ -1,17 +1,34 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb: make v1.0.2 default, remove 0.13
-Date: Wed, 26 Oct 2016 15:14:44 +0000
-Message-ID: <19888.r5878731@nixpkgs.nixlore.dev>
-In-Reply-To: <19888@nixpkgs.nixlore.dev>
-References: <19888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] irods: init at 4.2.0
+Date: Wed, 26 Oct 2016 15:21:19 +0000
+Message-ID: <19898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19888#pullrequestreview-5878731
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19898
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking good thanks.
+###### Motivation for this change
 
-You can probably also remove the abstraction if we're keeping only 1 version.
+New packages for the iRods filesystem http://irods.org/
+
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19898
+base-commit: a8ff94ec95cb407f0322dfac680718051d5c9abf
