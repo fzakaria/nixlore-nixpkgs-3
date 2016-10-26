@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitlab cache directory
-Date: Wed, 26 Oct 2016 11:35:01 +0000
-Message-ID: <19828.c256321733@nixpkgs.nixlore.dev>
-In-Reply-To: <19828@nixpkgs.nixlore.dev>
-References: <19828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add libcxxStdenv attribute to recent llvm package sets
+Date: Wed, 26 Oct 2016 11:39:09 +0000
+Message-ID: <19859.c256322508@nixpkgs.nixlore.dev>
+In-Reply-To: <19859@nixpkgs.nixlore.dev>
+References: <19859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19828#issuecomment-256321733
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19859#issuecomment-256322508
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you show us a log where this is happening and when exactly does this happen? I'm running gitlab with the NixOS module without any problems. As you've discovered, all assets should already be precompiled.
+OK, then, so there's no bug into llvm... it's normal when we use "-isystem".
+This threads explains why: http://stackoverflow.com/questions/37218953/isystem-on-a-system-include-directory-causes-errors
+So, I tested replacing `-isystem` by `-I` into $NIX_CXXSTDLIB_COMPILE, and guess what... boost compiles like a charm...
