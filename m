@@ -1,33 +1,22 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python: add C++ compiler support for distutils
-Date: Wed, 26 Oct 2016 15:41:57 +0000
-Message-ID: <19585.c256387898@nixpkgs.nixlore.dev>
-In-Reply-To: <19585@nixpkgs.nixlore.dev>
-References: <19585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add libcxxStdenv attribute to recent llvm package sets
+Date: Wed, 26 Oct 2016 15:43:25 +0000
+Message-ID: <19859.c256388562@nixpkgs.nixlore.dev>
+In-Reply-To: <19859@nixpkgs.nixlore.dev>
+References: <19859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19585#issuecomment-256387898
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19859#issuecomment-256388562
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, because this patch depends on the other one
+Yeah 3.8 added a bunch of include_next calls that were painful for a while. For me it caused a bunch of pain a while back due to a bug in the cc-wrapper. Not sure if this is similar...
 
-> 26 окт. 2016 г., в 10:45, Frederik Rietdijk notifications@github.com написал(а):
+> On Oct 26, 2016, at 06:42, Shea Levy notifications@github.com wrote:
 > 
-> @FRidh commented on this pull request.
-> 
-> In pkgs/development/python-modules/numpy.nix:
-> 
-> > @@ -12,6 +12,12 @@ in buildPythonPackage (args // rec {
-> >    buildInputs = args.buildInputs or [ gfortran nose ];
-> >    propagatedBuildInputs = args.propagatedBuildInputs or [ passthru.blas ];
-> -  patches = lib.optionals isPy27 [
-> -    # See cpython 2.7 patches.
-> -    # numpy.distutils is used by cython during it's check phase
-> -    ./numpy-distutils-C++.patch
->   it should probably be lib.optionals (isPy27 && !(stdenv.cc.isGNU or false))
+> Ah! libc++'s math.h has #include_next . So it should come first.
 > 
 > —
 > You are receiving this because you were mentioned.
