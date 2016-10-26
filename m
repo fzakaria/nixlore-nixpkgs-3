@@ -1,15 +1,15 @@
 From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 5.1.6 -> 5.1.8 for many CVEs:
-Date: Wed, 26 Oct 2016 12:58:47 +0000
-Message-ID: <19887.c256339174@nixpkgs.nixlore.dev>
-In-Reply-To: <19887@nixpkgs.nixlore.dev>
-References: <19887@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 6
+Date: Wed, 26 Oct 2016 13:01:36 +0000
+Message-ID: <19884.c256339811@nixpkgs.nixlore.dev>
+In-Reply-To: <19884@nixpkgs.nixlore.dev>
+References: <19884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19887#issuecomment-256339174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19884#issuecomment-256339811
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't "reverse patch detected" just mean that the patch is already applied?!
+I'll take care of the kernel notifications. We need to update 4.1.x
