@@ -1,21 +1,28 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add libcxxStdenv attribute to recent llvm package sets
-Date: Wed, 26 Oct 2016 12:38:37 +0000
-Message-ID: <19859.c256334621@nixpkgs.nixlore.dev>
-In-Reply-To: <19859@nixpkgs.nixlore.dev>
-References: <19859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] influxdb: make v1.0.2 default, remove 0.13
+Date: Wed, 26 Oct 2016 12:43:07 +0000
+Message-ID: <19888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19859#issuecomment-256334621
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19888
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy : no, but it's as simple as:
+###### Motivation for this change
 
-```
-boost160libcxx38 = callPackage ../development/libraries/boost/1.60.nix { 
-    stdenv = llvmPackages_38.libcxxStdenv;                                 
-};                                                                       
-```
+I was surprised not getting the latest version, when pulling influxdb.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  ## \- [x] NixOS
+
+@zimbatm Is the old version still needed? Breaking changes are not to bad for the new version.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19888
+base-commit: e66bd723eec040e2a766854afb253d3d92568ee6
