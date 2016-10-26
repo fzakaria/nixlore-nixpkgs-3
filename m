@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] A couple of vulkan utilities
-Date: Sat, 22 Oct 2016 18:04:46 +0000
-Message-ID: <14404.c255544050@nixpkgs.nixlore.dev>
-In-Reply-To: <14404@nixpkgs.nixlore.dev>
-References: <14404@nixpkgs.nixlore.dev>
+Subject: Re: Building 16.03 fails because of sqlalchemy test (?)
+Date: Wed, 26 Oct 2016 09:57:47 +0000
+Message-ID: <14380.c256302338@nixpkgs.nixlore.dev>
+In-Reply-To: <14380@nixpkgs.nixlore.dev>
+References: <14380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14404#issuecomment-255544050
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14380#issuecomment-256302338
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's strange. In any case, now the commit isn't in this PR and I noticed because I tried just `nix-instantiate` first...
+Both packages now build on 16.09, please reopen if issue persist. Also SQLAlchemy 7 has been removed.
