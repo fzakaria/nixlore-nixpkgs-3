@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] gnome3_22: call for testing
-Date: Wed, 26 Oct 2016 11:09:11 +0000
-Message-ID: <19081.merged.1477480151@nixpkgs.nixlore.dev>
-In-Reply-To: <19081@nixpkgs.nixlore.dev>
-References: <19081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: enable module support
+Date: Wed, 26 Oct 2016 13:14:38 +0000
+Message-ID: <19288.c256343309@nixpkgs.nixlore.dev>
+In-Reply-To: <19288@nixpkgs.nixlore.dev>
+References: <19288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19081
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19288#issuecomment-256343309
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4094d63dea7fafb8529ceaaa195f8e81e5dbe8a3.
+@DerTim1 I think you can skip `enablesModules` option. If somebody need it, it can be added again.
