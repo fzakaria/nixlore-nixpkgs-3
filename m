@@ -1,17 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Cjdns module enhancments
-Date: Wed, 26 Oct 2016 16:06:05 +0000
-Message-ID: <19875.c256397014@nixpkgs.nixlore.dev>
-In-Reply-To: <19875@nixpkgs.nixlore.dev>
-References: <19875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc-arm-embedded: fix ncurses for gdb
+Date: Wed, 26 Oct 2016 16:38:05 +0000
+Message-ID: <19880.c256406308@nixpkgs.nixlore.dev>
+In-Reply-To: <19880@nixpkgs.nixlore.dev>
+References: <19880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19875#issuecomment-256397014
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19880#issuecomment-256406308
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does it fix /etc/hosts generation? This did not work correctly last time I tried, e.g. the same host was added several time instead of many hosts added once each.
-
-The keys in the input attrset are unique by construction and we traverse it only once, so I'm fairly confident the output will contain at most one entry per peer. Please test if you can. I failed to realize there was an actual bug in the original.
+Applied to master (6f1f1d86c1f6a82b44099d744cc52d150321e07e) and release-16.09 (0de7eeb3728252682e9d59d59592bc1c82aadfb7). Thanks.
