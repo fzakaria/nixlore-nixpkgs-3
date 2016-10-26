@@ -1,35 +1,15 @@
-From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lmdb: 0.9.16 -> 0.9.18
-Date: Wed, 26 Oct 2016 04:04:23 +0000
-Message-ID: <19879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmdb: 0.9.16 -> 0.9.18
+Date: Wed, 26 Oct 2016 04:04:24 +0000
+Message-ID: <19879.c256244236@nixpkgs.nixlore.dev>
+In-Reply-To: <19879@nixpkgs.nixlore.dev>
+References: <19879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19879
-X-GitHub-Login: TravisWhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19879#issuecomment-256244236
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update.
-
-Only broken reverse dep is 'caffe', which seems to be broken anyway.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19879
-base-commit: d333ec501d37077d326f8912ad6a3e1905a78a15
+@TravisWhitaker, thanks for your PR! By analyzing the history of the files in this pull request, we identified @wkennington and @jb55 to be potential reviewers.
