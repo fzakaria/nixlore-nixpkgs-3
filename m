@@ -1,16 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Use .tbd files for pure Darwin builds even against impure runtimes
-Date: Wed, 26 Oct 2016 21:03:26 +0000
-Message-ID: <19906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: 3.18.42 -> 3.18.44
+Date: Wed, 26 Oct 2016 21:11:58 +0000
+Message-ID: <19894.c256478437@nixpkgs.nixlore.dev>
+In-Reply-To: <19894@nixpkgs.nixlore.dev>
+References: <19894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19906
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19894#issuecomment-256478437
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will likely be a sweeping change but should make some impure things a lot cleaner and less questionably legal.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/19906
+I pushed an update to your branch, @NeQuissimus, adding a hash.
