@@ -1,39 +1,44 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.sequence: 0.6 -> 0.8
-Date: Wed, 26 Oct 2016 17:25:40 +0000
-Message-ID: <19901.patch.29f3eaef7ad4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ocamlPackages.containers: 0.18 -> 0.20
+Date: Wed, 26 Oct 2016 17:25:41 +0000
+Message-ID: <19901.patch.0336a06d0e75@nixpkgs.nixlore.dev>
 In-Reply-To: <19901@nixpkgs.nixlore.dev>
 References: <19901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19901/commits/29f3eaef7ad4d2cd0ea3ae70e34d3f02ece3e50f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19901/commits/0336a06d0e759bd6bad1db25c665b23433ad2450
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/sequence/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/containers/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/sequence/default.nix b/pkgs/development/ocaml-modules/sequence/default.nix
-index a87a13fd3960..ae973178d137 100644
---- a/pkgs/development/ocaml-modules/sequence/default.nix
-+++ b/pkgs/development/ocaml-modules/sequence/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub, ocaml, findlib, ocamlbuild, qtest, ounit }:
+diff --git a/pkgs/development/ocaml-modules/containers/default.nix b/pkgs/development/ocaml-modules/containers/default.nix
+index 4719cd300c19..19d91e44dcde 100644
+--- a/pkgs/development/ocaml-modules/containers/default.nix
++++ b/pkgs/development/ocaml-modules/containers/default.nix
+@@ -4,10 +4,9 @@
+ let
  
--let version = "0.6"; in
-+let version = "0.8"; in
+   mkpath = p:
+-    let v = stdenv.lib.getVersion ocaml; in
+-      "${p}/lib/ocaml/${v}/site-lib";
++      "${p}/lib/ocaml/${ocaml.version}/site-lib";
  
- stdenv.mkDerivation {
-   name = "ocaml-sequence-${version}";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation {
+-  version = "0.18";
++  version = "0.20";
+ 
+ in
+ 
+@@ -18,7 +17,7 @@ stdenv.mkDerivation {
      owner = "c-cube";
-     repo = "sequence";
+     repo = "ocaml-containers";
      rev = "${version}";
--    sha256 = "0mky5qas3br2x4y14dzcky212z624ydqnx8mw8w00x0c1xjpafkb";
-+    sha256 = "1y9nkz6g4plnbk1pcdbvs7f719r48zxrp3gsaxyq1vg98i9h8qr3";
+-    sha256 = "169j8vqg8h70wbldjg610jqikfk23ggw8zypmpzv3piym5p1dfiw";
++    sha256 = "1gwflgdbvj293cwi434aafrsgpdgj2sv7r1ghm4l4k5xn17l0qzg";
    };
  
-   buildInputs = [ ocaml findlib ocamlbuild qtest ounit ];
+   buildInputs = [ ocaml findlib ocamlbuild cppo gen sequence qtest ounit ocaml_oasis qcheck ];
