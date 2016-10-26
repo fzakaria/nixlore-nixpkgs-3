@@ -1,27 +1,33 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opa: update
-Date: Wed, 26 Oct 2016 17:42:47 +0000
-Message-ID: <19806.c256423785@nixpkgs.nixlore.dev>
-In-Reply-To: <19806@nixpkgs.nixlore.dev>
-References: <19806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] yices: 2.3.1 -> 2.5.1, run tests and build parallel
+Date: Wed, 26 Oct 2016 18:04:24 +0000
+Message-ID: <19902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19806#issuecomment-256423785
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19902
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-▶ cat /proc/cpuinfo | grep 'model name' -B 4 | grep -v processor | sort | uniq
---
-cpu family      : 6
-model           : 78
-model name      : Intel(R) Core(TM) m3-6Y30 CPU @ 0.90GHz
-vendor_id       : GenuineIntel
+###### Motivation for this change
 
-▶ uname -a
-Linux nixus 4.8.4 #1-NixOS SMP Sat Oct 22 10:41:00 UTC 2016 x86_64 GNU/Linux                                                                                                                                                                                   
-▶ nixos-version
-17.03pre94330.d333ec5 (Gorilla)
-```
+Update and some minor improvements (parallel building, run tests).
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19902
+base-commit: ca2b03439f31dca0beee0d9b492dd18db78315cd
