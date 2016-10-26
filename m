@@ -1,15 +1,27 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Libiconv in build inputs leads to subtly broken cflags on Linux
-Date: Wed, 26 Oct 2016 15:50:18 +0000
-Message-ID: <19895.c256391650@nixpkgs.nixlore.dev>
-In-Reply-To: <19895@nixpkgs.nixlore.dev>
-References: <19895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lighttpd: add Nextcloud sub-service
+Date: Wed, 26 Oct 2016 15:53:07 +0000
+Message-ID: <19703.rc85156472@nixpkgs.nixlore.dev>
+In-Reply-To: <19703.rc84184890@nixpkgs.nixlore.dev>
+References: <19703@nixpkgs.nixlore.dev> <19703.rc84184890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19895#issuecomment-256391650
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19703#discussion_r85156472
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, to make it "no big deal" to have glibc as a build input, we probably want some nix-support file that the cc-wrapper setup hook checks to disable adding the `isystem` etc. flags, and then a glibc setup hook to add idirafter. Sound good?
+> diff --git a/nixos/modules/services/web-servers/lighttpd/nextcloud.nix b/nixos/modules/services/web-servers/lighttpd/nextcloud.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +  };
+> +
+> +  config = mkIf (config.services.lighttpd.enable && cfg.enable) {
+> +
+> +    systemd.services.lighttpd.preStart =
+> +      ''
+> +        echo "Setting up Nextcloud in ${cfg.installPrefix}/"
+> +        ${pkgs.rsync}/bin/rsync -a "${cfg.package}/" "${cfg.installPrefix}/"
+
+Sweet!
