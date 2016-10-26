@@ -1,44 +1,22 @@
-From: "michalpalka" <michalpalka@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xen: xen-bridge serves invalid netmask
-Date: Wed, 26 Oct 2016 10:01:58 +0000
-Message-ID: <19883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby-zoom: init at 4.1.0
+Date: Wed, 26 Oct 2016 10:06:25 +0000
+Message-ID: <19799.rc85089369@nixpkgs.nixlore.dev>
+In-Reply-To: <19799.patch.219b9d508667@nixpkgs.nixlore.dev>
+References: <19799@nixpkgs.nixlore.dev> <19799.patch.219b9d508667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19883
-X-GitHub-Login: michalpalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19799#discussion_r85089369
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/tools/text/ruby-zoom/default.nix b/pkgs/tools/text/ruby-zoom/default.nix
+> @@ -0,0 +1,18 @@
+> +{ lib, bundlerEnv, ruby, stdenv }:
+> +
+> +bundlerEnv {
+> +  name = "ruby-zoom-4.1.0";
 
-The xen-bridge.service serves an invalid netmask over DHCP to VMs.
-### Steps to reproduce
-
-Start with a NixOS host with Xen dom0 enabled using the following option in `/etc/nixos/configuration.nix`.
-
-```
-virtualisation.xen.enable = true;
-```
-
-By default, the VMs’ network controllers will be connected to a bridge `xenbr0` set up by the xen-bridge.service. The network on `xenbr0` is set to `172.16.0.0/16`, but the VMs set up their networks as `172.16.0.0/12`.
-### Analysis
-
-The VMs get their networks configured using DHCP, through dnsmasq running on dom0. Looking at the DHCP exchange using `tcpdump` reveals that the netmask sent to the clients (VMs) is `172.16.0.0` instead of `255.255.0.0`, as DHCP option 1 (shown below).
-
-```
-Subnet-Mask Option 1, length 4: 172.16.0.0
-```
-
-The DHCP client on the VM side is likely ignoring the invalid netmask, and guessing a `/12` netmask instead.
-
-The problem can be fixed by removing the wrong netmask from the dnsmasq configuration file. Then, dnsmasq will infer the correct netmask by looking at how xenbr0 is configured.
-
-Will submit a PR.
-## Technical details
-- System: `17.03.git.28aa92d (Gorilla)`
-- Nix version: `nix-env (Nix) 1.11.4`
-- Nixpkgs version: `"17.03.git.28aa92d"`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/19883
+If you set `pname = "ruby-zoom";` then the version is automatically derived from the gemset.nix and only the ruby-zoom bins will be exposed to the user.
