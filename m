@@ -1,15 +1,15 @@
-From: "jhhuh" <jhhuh@users.noreply.github.com>
+From: "gridaphobe" <gridaphobe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow: 0.9.0 -> 0.10.0, support for Darwin
-Date: Wed, 26 Oct 2016 20:22:16 +0000
-Message-ID: <19821.c256465656@nixpkgs.nixlore.dev>
-In-Reply-To: <19821@nixpkgs.nixlore.dev>
-References: <19821@nixpkgs.nixlore.dev>
+Subject: Re: Libiconv in build inputs leads to subtly broken cflags on Linux
+Date: Wed, 26 Oct 2016 20:39:55 +0000
+Message-ID: <19895.c256470209@nixpkgs.nixlore.dev>
+In-Reply-To: <19895@nixpkgs.nixlore.dev>
+References: <19895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19821#issuecomment-256465656
-X-GitHub-Login: jhhuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19895#issuecomment-256470209
+X-GitHub-Login: gridaphobe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidhThanks for the comments. Yes, I will check your PR. @teh Yes, let me do the rebase.
+Does that solve the original problem? If so, it sounds pretty clean!
