@@ -1,37 +1,32 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kernel: 3.12.63 -> 3.12.66
-Date: Wed, 26 Oct 2016 13:15:40 +0000
-Message-ID: <19893.patch.e5e84ecbbdc2@nixpkgs.nixlore.dev>
-In-Reply-To: <19893@nixpkgs.nixlore.dev>
-References: <19893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kernel: 3.18.42 -> 3.18.44
+Date: Wed, 26 Oct 2016 13:16:07 +0000
+Message-ID: <19894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19893/commits/e5e84ecbbdc2477499626a9815c4ec8c265b18da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19894
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-3.12.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+#19884
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-3.12.nix b/pkgs/os-specific/linux/kernel/linux-3.12.nix
-index e14d722ad5df..48f12307bd15 100644
---- a/pkgs/os-specific/linux/kernel/linux-3.12.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-3.12.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, perl, buildLinux, ... } @ args:
- 
- import ./generic.nix (args // rec {
--  version = "3.12.63";
-+  version = "3.12.66";
-   extraMeta.branch = "3.12";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v3.x/linux-${version}.tar.xz";
--    sha256 = "0srg7xd68n10b28c3l5qa4dx5qr84ci7fdn48wcj79y7h2s0367x";
-+    sha256 = "02nac7sr0c1h10mxp5azlsmz0gsr7qllsn2hibjknhk7jg8ry8cc";
-   };
- 
-   kernelPatches = args.kernelPatches;
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19894
+base-commit: 524d362754872aeba9b6f6e717fddbd9c23fa3da
