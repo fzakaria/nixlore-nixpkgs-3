@@ -1,20 +1,35 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "hce" <hce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 53 -> 54
-Date: Wed, 26 Oct 2016 20:02:35 +0000
-Message-ID: <19565.c256460721@nixpkgs.nixlore.dev>
-In-Reply-To: <19565@nixpkgs.nixlore.dev>
-References: <19565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add libsndfile and flac as dependencies
+Date: Wed, 26 Oct 2016 20:03:16 +0000
+Message-ID: <19904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19565#issuecomment-256460721
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19904
+X-GitHub-Login: hce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EDIT: builds and run
-EDIT2: huh, even though pepperflash is deactivated, it works in my build `You have version 23,0,0,162 installed`; doesn't show up in chrome://components/ though. What sorcery is this?
+###### Motivation for this change
 
-I rebased and squashed everything in https://github.com/NixOS/nixpkgs/compare/master...bendlas:chromium-54
+Adding these libraries as dependencies allows openmpt123 to convert the modules to .wav files instead of playing them back in real time.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-if somebody wants to take care of pepperflash right now, you can do so on top of that branch, otherwise I recommend pushing this w/o pepperflash, for now.
+---
+
+This allows openmpt123 to convert modules to .wav files
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19904
+base-commit: 236a32069a50537620fc41e8867f106f21ca6239
