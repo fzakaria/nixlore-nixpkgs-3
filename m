@@ -1,27 +1,35 @@
-From: "canndrew" <canndrew@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hplip: "ImportError: No module named scanext"
-Date: Wed, 26 Oct 2016 03:24:06 +0000
-Message-ID: <19878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lmdb: 0.9.16 -> 0.9.18
+Date: Wed, 26 Oct 2016 04:04:23 +0000
+Message-ID: <19879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19878
-X-GitHub-Login: canndrew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19879
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-A very similar issue to https://github.com/NixOS/nixpkgs/issues/279
+Update.
 
-I'm trying use an hp scanner on NixOS. If I try to use a scanner tool like simple-scan or xsane they complain about missing drivers. I've installed the hplip package and followed the instructions on the wiki [here](https://nixos.org/wiki/Scanners).
-
-hplip comes with a tool called `hp-scan`. If I run it it complains 'hplip: "ImportError: No module named scanext"'. This can be worked around by modifying the `PYTHONPATH` env variable to point into the hplip python directory in /nix/store. However if I do that it then complains "error: No device selected/specified or that supports this functionality". If I specify the device on the command line it says "error: 'DeskJet_3630' device doesn't support this feature (or) Invalid printer name".
-
-Any idea what to do about this? The package clearly isn't setup properly if I need to fiddle with paths to make things run, but I don't know if that's causing the larger issue of it not finding the scanner.
-- System: 17.03.git.09e4b78 (Gorilla)
-- Nix version: nix-env (Nix) 1.11.4
-- Nixpkgs version: 17.03.git.09e4b78
+Only broken reverse dep is 'caffe', which seems to be broken anyway.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/19878
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19879
+base-commit: d333ec501d37077d326f8912ad6a3e1905a78a15
