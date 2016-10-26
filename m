@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add libcxxStdenv attribute to recent llvm package sets
-Date: Wed, 26 Oct 2016 15:49:10 +0000
-Message-ID: <19859.c256391255@nixpkgs.nixlore.dev>
-In-Reply-To: <19859@nixpkgs.nixlore.dev>
-References: <19859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 53 -> 54
+Date: Wed, 26 Oct 2016 15:49:20 +0000
+Message-ID: <19565.c256391305@nixpkgs.nixlore.dev>
+In-Reply-To: <19565@nixpkgs.nixlore.dev>
+References: <19565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19859#issuecomment-256391255
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19565#issuecomment-256391305
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because libiconv is not glibc on darwin, so glibc is not added to buildinputs, so we get no isystem flag for the libc (we have the idirafter flag hard-coded into the cc wrapper)
+@grahamc almost there, I could get a successful link with the `@rspfile` fix in `nix-shell --pure`, for some reason `nix-build` still doesn't set the rpath correctly. I'm investigating, but chromium builds are painfully slow
