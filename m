@@ -1,28 +1,33 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lighttpd: add Nextcloud sub-service
-Date: Wed, 26 Oct 2016 15:45:02 +0000
-Message-ID: <19703.rc85154490@nixpkgs.nixlore.dev>
-In-Reply-To: <19703.rc84184890@nixpkgs.nixlore.dev>
-References: <19703@nixpkgs.nixlore.dev> <19703.rc84184890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add libcxxStdenv attribute to recent llvm package sets
+Date: Wed, 26 Oct 2016 15:46:57 +0000
+Message-ID: <19859.c256390205@nixpkgs.nixlore.dev>
+In-Reply-To: <19859@nixpkgs.nixlore.dev>
+References: <19859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19703#discussion_r85154490
-X-GitHub-Login: schneefux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19859#issuecomment-256390205
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/lighttpd/nextcloud.nix b/nixos/modules/services/web-servers/lighttpd/nextcloud.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +  };
-> +
-> +  config = mkIf (config.services.lighttpd.enable && cfg.enable) {
-> +
-> +    systemd.services.lighttpd.preStart =
-> +      ''
-> +        echo "Setting up Nextcloud in ${cfg.installPrefix}/"
-> +        ${pkgs.rsync}/bin/rsync -a "${cfg.package}/" "${cfg.installPrefix}/"
+There's still the ongoing mystery of why it works on Darwin :) perhaps it's
+because we use extraBuildInputs to inject libcxx?
+On Wed, Oct 26, 2016 at 07:39 Bruno Bzeznik notifications@github.com
+wrote:
 
-Serve files from `${nextcloud}` and set the environment variable `$NEXTCLOUD_CONFIG` to a configuration directory, you don't need to copy or symlink anything.
-See #18761 for an example 😃
+> OK, then, so there's no bug into llvm... it's normal when we use
+> "-isystem".
+> This threads explains why:
+> http://stackoverflow.com/questions/37218953/isystem-on-a-system-include-directory-causes-errors
+> So, I tested replacing -isystem by -I into $NIX_CXXSTDLIB_COMPILE, and
+> guess what... boost compiles like a charm...
+> 
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/19859#issuecomment-256322508, or mute
+> the thread
+> https://github.com/notifications/unsubscribe-auth/AAAKP8z_ZU0Ke6LVLn8vq-v-vZjecNONks5q3zvhgaJpZM4KgDpl
+> .
