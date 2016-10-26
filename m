@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix shell fails on borgbackup checkout - impure compile target?
-Date: Wed, 26 Oct 2016 12:26:04 +0000
-Message-ID: <18970.c256331911@nixpkgs.nixlore.dev>
-In-Reply-To: <18970@nixpkgs.nixlore.dev>
-References: <18970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cogl: 1.22.0 -> 1.22.2, enable wayland support
+Date: Wed, 26 Oct 2016 14:58:56 +0000
+Message-ID: <18846.c256373945@nixpkgs.nixlore.dev>
+In-Reply-To: <18846@nixpkgs.nixlore.dev>
+References: <18846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18970#issuecomment-256331911
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18846#issuecomment-256373945
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no, you could diff `env` and spot the difference.
+Merged into master with gnome3.22 in https://github.com/NixOS/nixpkgs/commit/e56832d7301f2be7c18abf12d151db00be88f6fa
