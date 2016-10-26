@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python: add C++ compiler support for distutils
-Date: Wed, 26 Oct 2016 14:42:12 +0000
-Message-ID: <19585.rc85138282@nixpkgs.nixlore.dev>
+Date: Wed, 26 Oct 2016 14:45:34 +0000
+Message-ID: <19585.rc85139164@nixpkgs.nixlore.dev>
 In-Reply-To: <19585.rc83554302@nixpkgs.nixlore.dev>
 References: <19585@nixpkgs.nixlore.dev> <19585.rc83554302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19585#discussion_r85138282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19585#discussion_r85139164
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    # numpy.distutils is used by cython during it's check phase
 > +    ./numpy-distutils-C++.patch
 
-This patch, which has landed on master, breaks building scipy on Linux.
+it should probably be `lib.optionals (isPy27 && !(stdenv.cc.isGNU or false))`
