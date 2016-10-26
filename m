@@ -1,15 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Libiconv in build inputs leads to subtly broken cflags on Linux
-Date: Wed, 26 Oct 2016 17:07:04 +0000
-Message-ID: <19895.c256414291@nixpkgs.nixlore.dev>
-In-Reply-To: <19895@nixpkgs.nixlore.dev>
-References: <19895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update ocamlPackages.{gen,sequence,containers}
+Date: Wed, 26 Oct 2016 17:25:38 +0000
+Message-ID: <19901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19895#issuecomment-256414291
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19901
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or we could override `libiconv.dev` to only contain `include/iconv.h` and not other headers, or some similar hack.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19901
+base-commit: 6f1f1d86c1f6a82b44099d744cc52d150321e07e
