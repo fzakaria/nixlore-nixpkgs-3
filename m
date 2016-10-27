@@ -1,46 +1,46 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: X Server no longer starts up
-Date: Thu, 27 Oct 2016 17:09:27 +0000
-Message-ID: <19930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ipfs: i20160112 -> 0.4.4, fetchgx
+Date: Thu, 27 Oct 2016 17:11:18 +0000
+Message-ID: <19931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19930
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19931
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
 
-I just rebuilt my full system from the `master` branch.
-Upon reboot, X will not start anymore, it reports the following:
+_BUT_
+-> the build process fails with
 
 ```
-Oct 27 13:02:29 nixus systemd[1]: Starting X11 Server...
-Oct 27 13:02:29 nixus systemd[1]: Started X11 Server.
-Oct 27 13:02:29 nixus display-manager[918]: /nix/store/xvfm331xijr6xd1il3l48rz0qi9bfm72-xsession 'xterm + i3' - xterm + i3
-Oct 27 13:02:29 nixus display-manager[918]: /nix/store/xvfm331xijr6xd1il3l48rz0qi9bfm72-xsession 'xterm' - xterm
-Oct 27 13:02:29 nixus display-manager[918]: /nix/store/xvfm331xijr6xd1il3l48rz0qi9bfm72-xsession 'none + i3' - none + i3
-Oct 27 13:02:29 nixus display-manager[918]: /nix/store/xvfm331xijr6xd1il3l48rz0qi9bfm72-xsession 'xterm + i3' - xterm + i3
-Oct 27 13:02:29 nixus display-manager[918]: /nix/store/xvfm331xijr6xd1il3l48rz0qi9bfm72-xsession 'xterm' - xterm
-Oct 27 13:02:29 nixus display-manager[918]: /nix/store/xvfm331xijr6xd1il3l48rz0qi9bfm72-xsession 'none + i3' - none + i3
-Oct 27 13:02:29 nixus display-manager[918]: /nix/store/2wb8fqwpm2yw1ah1r0m9lxzyfnrv7sny-xauth-1.0.9/bin/xauth:  file /var/run/slim.auth does not exist
-Oct 27 13:02:29 nixus display-manager[918]: (EE)
-Oct 27 13:02:29 nixus display-manager[918]: Fatal server error:
-Oct 27 13:02:29 nixus display-manager[918]: (EE) Cannot open log file "/nix/store/3am4s2bcm1h44cf30ysqq3jniryy4rxl-xorg-server-1.18.4/var/log/Xorg.0.log"
-Oct 27 13:02:29 nixus display-manager[918]: (EE)
-Oct 27 13:02:29 nixus display-manager[918]: (EE)
-Oct 27 13:02:29 nixus display-manager[918]: Please consult the The X.Org Foundation support
-Oct 27 13:02:29 nixus display-manager[918]:          at http://wiki.x.org
-Oct 27 13:02:29 nixus display-manager[918]:  for help.
-Oct 27 13:02:29 nixus display-manager[918]: (EE)
+ERROR: [33 / 33 ] parallel fetch: failed to fetch package: [..] dial tcp: lookup ipfs.io on [::1]:53: read udp [::1]:33704->[::1]:53: read: connection refused
 ```
-### Steps to reproduce
-- `nixos-rebuild boot -I nixpkgs=/home/nequi/dev/nixpkgs`
-## Technical details
-- System:17.03pre94330.d333ec5 (Gorilla)
-- Nix version: nix-env (Nix) 1.11.4
-- Nixpkgs version: "17.03pre94330.d333ec5"
+
+So it seems that DNS requests by `gx` do not work inside the sandbox. Does somebody have an idea why and how to fix that?
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/19930
+
+- switched from rev to official release
+- added preBuild to install gx dependencies
+- removed broken flag
+
+Signed-off-by: Maximilian Güntner code@klandest.in
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19931
+base-commit: 334d8705d5481ad8e9cc70fbb2d3372bbc4b9de0
