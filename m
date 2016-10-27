@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Python: buildPyPIPackage and generated data
-Date: Thu, 27 Oct 2016 10:12:53 +0000
-Message-ID: <16005.rc85306777@nixpkgs.nixlore.dev>
+Date: Thu, 27 Oct 2016 10:16:32 +0000
+Message-ID: <16005.rc85307315@nixpkgs.nixlore.dev>
 In-Reply-To: <16005.patch.a45685ee60fa@nixpkgs.nixlore.dev>
 References: <16005@nixpkgs.nixlore.dev> <16005.patch.a45685ee60fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16005#discussion_r85306777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16005#discussion_r85307315
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,35 @@
 > [...]
 > +
+> +  data = import (pypi-src) {inherit name;};
 > +
-> +{ name
-> +, version ? ""
-> +, ... } @ attrs:
+> +  # Whether to actually use PyPI
+> +  pypi = !(builtins.hasAttr "src" attrs || builtins.hasAttr "srcs" attrs);
 > +
-> +let
-> +  pypi-src = fetchgit {
+> +  # Use Meta data from PyPI
+> +  pypimeta = if pypi then data.meta else {};
 
-Is fetchgit required here?
-The good thing about your github structure is, that it is pretty readable. 
-We could generate a compressed version of your directory structure for downloading automatically via travis-ci.
-Maybe putting all packages with the same prefix into the same file and compress the whole thing with `xz` to reduce the overall size.
+This is also pretty cool.
