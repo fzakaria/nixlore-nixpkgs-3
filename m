@@ -1,15 +1,33 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add binary snapshots of GHC versions newer than 7.4.x for quicker bootstrapping
-Date: Thu, 27 Oct 2016 16:25:05 +0000
-Message-ID: <19926.c256696191@nixpkgs.nixlore.dev>
-In-Reply-To: <19926@nixpkgs.nixlore.dev>
-References: <19926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker: 1.12.2 -> 1.12.3
+Date: Thu, 27 Oct 2016 16:46:39 +0000
+Message-ID: <19927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19926#issuecomment-256696191
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19927
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah okay thanks, just wasn't sure if there was a deeper reason than that. I might take a peek at making a new one (for Darwin at least) later if I'm sitting around bored waiting for several GHCs to build 😄
+###### Motivation for this change
+
+Update
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19927
+base-commit: 0425f7ab22c61dd4aede92b05297072b392cdd24
