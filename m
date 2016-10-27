@@ -1,15 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fasteners: 0.13.0 -> 0.14.1
-Date: Thu, 27 Oct 2016 16:56:50 +0000
-Message-ID: <19928.merged.1477587410@nixpkgs.nixlore.dev>
-In-Reply-To: <19928@nixpkgs.nixlore.dev>
-References: <19928@nixpkgs.nixlore.dev>
+Subject: GNOME 3.22
+Date: Thu, 27 Oct 2016 16:59:21 +0000
+Message-ID: <19929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19928
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19929
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 334d8705d5481ad8e9cc70fbb2d3372bbc4b9de0.
+[GNOME 3.22](https://www.gnome.org/news/2016/09/gnome-3-22-released-the-future-is-now/) has been released (GNOME 3.22.1 to be precise).
+
+Is it intended to update the NixOS version of GNOME?
+
+I already have given it a try to package GNOME 3.22 (mainly because I am interested in the HTTPSeverywhere support of epiphany) using `./maintainers/scripts/gnome.sh` but I ran into an annoying build problem which even might be an upstream issue.
+
+**TL;DR:** GNOME 3.22 is out, is it wanted to update GNOME 3.20 to GNOME 3.22 on NixOS?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/19929
