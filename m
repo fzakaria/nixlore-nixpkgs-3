@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Getting more developers to contribute to Nixpkgs documentation
-Date: Sat, 22 Oct 2016 21:57:02 +0000
-Message-ID: <1960.c255556412@nixpkgs.nixlore.dev>
-In-Reply-To: <1960@nixpkgs.nixlore.dev>
-References: <1960@nixpkgs.nixlore.dev>
+Subject: Re: Support for reloadable services
+Date: Thu, 27 Oct 2016 17:17:27 +0000
+Message-ID: <1988.c256710644@nixpkgs.nixlore.dev>
+In-Reply-To: <1988@nixpkgs.nixlore.dev>
+References: <1988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1960#issuecomment-255556412
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1988#issuecomment-256710644
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aneeshusa what I dislike about the current documentation is, that everything is one hard to navigate page. Does Asciidoctor support splitting documentation in multiple pages, while offering an offline search like Sphinx does? I also think we do not need global ordering of chapters. We have independent topics here.
+@spinus could you be kind enough to provide a gist, for example, how to do this for nixpkgs nginx without losing functionality? Or do you do this trick only for own services?
