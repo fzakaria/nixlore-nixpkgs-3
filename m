@@ -1,31 +1,37 @@
-From: "l2dy" <l2dy@users.noreply.github.com>
+From: "Zero King" <l2dy@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nmap: 7.12 -> 7.31
-Date: Thu, 27 Oct 2016 10:17:57 +0000
-Message-ID: <19923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nmap: 7.12 -> 7.31
+Date: Thu, 27 Oct 2016 10:17:58 +0000
+Message-ID: <19923.patch.244061fb88f6@nixpkgs.nixlore.dev>
+In-Reply-To: <19923@nixpkgs.nixlore.dev>
+References: <19923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19923/commits/244061fb88f61451dab098605a41183f0886cbcb
 X-GitHub-Login: l2dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/nmap/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19923
-base-commit: f9f23084d9b0069b9ae1e77d835abc457ba515b6
+diff --git a/pkgs/tools/security/nmap/default.nix b/pkgs/tools/security/nmap/default.nix
+index 847faa2479e2..9413f9920866 100644
+--- a/pkgs/tools/security/nmap/default.nix
++++ b/pkgs/tools/security/nmap/default.nix
+@@ -22,11 +22,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "nmap${optionalString graphicalSupport "-graphical"}-${version}";
+-  version = "7.12";
++  version = "7.31";
+ 
+   src = fetchurl {
+-    url = "http://nmap.org/dist/nmap-${version}.tar.bz2";
+-    sha256 = "014vagh9ak10hidwzp9s6g30y5h5fhsh8wykcnc1hnn9hwm0ipv3";
++    url = "https://nmap.org/dist/nmap-${version}.tar.bz2";
++    sha256 = "0hiqb28950kn4bjsmw0ksfyss7j2qdmgrj3xsjf7073pq01lx7yb";
+   };
+ 
+   patches = ./zenmap.patch;
