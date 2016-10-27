@@ -1,25 +1,17 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 5.1.6 -> 5.1.8 for many CVEs:
-Date: Thu, 27 Oct 2016 14:23:11 +0000
-Message-ID: <19887.c256655911@nixpkgs.nixlore.dev>
-In-Reply-To: <19887@nixpkgs.nixlore.dev>
-References: <19887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildbot: 0.9.0rc4 -> 0.9.0.post1
+Date: Thu, 27 Oct 2016 14:24:38 +0000
+Message-ID: <19759.c256656302@nixpkgs.nixlore.dev>
+In-Reply-To: <19759@nixpkgs.nixlore.dev>
+References: <19759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19887#issuecomment-256655911
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19759#issuecomment-256656302
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible this broke the tests?
-https://hydra.nixos.org/build/42818365
-
-```
-error: timed out waiting for the VM to connect
-timed out waiting for the VM to connect
-cleaning up
-killing machine (pid 519)
-vde_switch: EOF on stdin, cleaning up and exiting
-builder for ‘/nix/store/q24jbj95njqq5xh0624skggklpn4nkcx-vm-test-run-installer-simple.drv’ failed with exit code 4
-```
+I haven't looked deeply yet, but two things jump to mind:
+1. You need to include your module in the big list o' modules that NixOS includes (https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/module-list.nix)
+2. I'd probably call the module `buildbot-master` or something similar, since it seems likely that people will eventually want a `buildbot-worker` module to handle worker configuration.
