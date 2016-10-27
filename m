@@ -1,51 +1,61 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] buildGoPackage: introduce extraSrcPaths option
-Date: Thu, 27 Oct 2016 17:11:21 +0000
-Message-ID: <19931.patch.2d934fdffb66@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ipfs: use fetchgx
+Date: Thu, 27 Oct 2016 17:11:22 +0000
+Message-ID: <19931.patch.f9c65a97f869@nixpkgs.nixlore.dev>
 In-Reply-To: <19931@nixpkgs.nixlore.dev>
 References: <19931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19931/commits/2d934fdffb66ec60b9cd05d6e67a219e8db319e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19931/commits/f9c65a97f869dad464379213d147cb3fece9c91a
 X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This option adds support for including sources from existing gopaths into
-the gopath of the package to build.
 ---
- pkgs/development/go-modules/generic/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/ipfs/default.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-index d4d2790b2a3c..e076c6ca90ed 100644
---- a/pkgs/development/go-modules/generic/default.nix
-+++ b/pkgs/development/go-modules/generic/default.nix
+diff --git a/pkgs/applications/networking/ipfs/default.nix b/pkgs/applications/networking/ipfs/default.nix
+index 7f598378d75e..0d018c9588f6 100644
+--- a/pkgs/applications/networking/ipfs/default.nix
++++ b/pkgs/applications/networking/ipfs/default.nix
 @@ -1,4 +1,4 @@
--{ go, govers, parallel, lib, fetchgit, fetchhg }:
-+{ go, govers, parallel, lib, fetchgit, fetchhg, rsync }:
+-{ stdenv, buildGoPackage, fetchFromGitHub, gx, gx-go }:
++{ stdenv, buildGoPackage, fetchFromGitHub, fetchgx }:
  
- { name, buildInputs ? [], nativeBuildInputs ? [], passthru ? {}, preFixup ? ""
+ buildGoPackage rec {
+   name = "ipfs-${version}";
+@@ -7,6 +7,13 @@ buildGoPackage rec {
  
-@@ -17,6 +17,10 @@
- # Extra sources to include in the gopath
- , extraSrcs ? [ ]
+   goPackagePath = "github.com/ipfs/go-ipfs";
  
-+# Extra gopaths containing src subfolder
-+# with sources to include in the gopath
-+, extraSrcPaths ? [ ]
++  extraSrcPaths = [
++    (fetchgx {
++      inherit name src;
++      sha256 = "0mm1rs2mbs3rmxfcji5yal9ai3v1w75kk05bfyhgzmcjvi6lwpyb";
++    })
++  ];
 +
- # go2nix dependency file
- , goDeps ? null
+   src = fetchFromGitHub {
+     owner = "ipfs";
+     repo = "go-ipfs";
+@@ -14,15 +21,11 @@ buildGoPackage rec {
+     sha256 = "06iq7fmq7p0854aqrnmd0f0jvnxy9958wvw7ibn754fdfii9l84l";
+   };
  
-@@ -86,6 +90,9 @@ go.stdenv.mkDerivation (
-     mv goPath/* "go/src/${goPackagePath}"
-     rmdir goPath
- 
-+  '') + (lib.optionalString (extraSrcPaths != []) ''
-+    ${rsync}/bin/rsync -a ${lib.concatMapStrings (p: "${p}/src") extraSrcPaths} go
-+
-   '') + ''
-     export GOPATH=$NIX_BUILD_TOP/go:$GOPATH
- 
+-  buildInputs = [ gx gx-go ];
+-
+-  # Extra build step for gx dependecies
+-  preBuild = ''
+-    (cd "go/src/${goPackagePath}"; gx install)
+-  '';
+-
+   meta = with stdenv.lib; {
+     description = "A global, versioned, peer-to-peer filesystem";
++    homepage = https://ipfs.io/;
+     license = licenses.mit;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ fpletz ];
+   };
+ }
