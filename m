@@ -1,18 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add binary snapshots of GHC versions newer than 7.4.x for quicker bootstrapping
-Date: Thu, 27 Oct 2016 16:08:18 +0000
-Message-ID: <19926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Epiphany
+Date: Thu, 27 Oct 2016 16:09:48 +0000
+Message-ID: <19917.merged.1477584588@nixpkgs.nixlore.dev>
+In-Reply-To: <19917@nixpkgs.nixlore.dev>
+References: <19917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19926
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19917
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current bootstrap process goes from a binary 7.4 to 7.8 to 7.10 to 8.0 which as you might expect, takes _ages_. I'm getting conflicting reports on whether the bootstrap situation is better on Linux, but I think it'd be fairly straightforward to update the GHC bootstrap package to be 7.10 for Darwin. Is there a reason not to do that? The current situation makes things rather painful when you do a lot of stdenv work.
-
-cc @peti @pikajude
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/19926
+Merged into master as 0425f7ab22c61dd4aede92b05297072b392cdd24.
