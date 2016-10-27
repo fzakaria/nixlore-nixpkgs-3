@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrfs-progs: 4.6.1 -> 4.8.2
-Date: Thu, 27 Oct 2016 00:12:13 +0000
-Message-ID: <19911.c256512628@nixpkgs.nixlore.dev>
-In-Reply-To: <19911@nixpkgs.nixlore.dev>
-References: <19911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos: fix kernel override logic
+Date: Thu, 27 Oct 2016 00:29:54 +0000
+Message-ID: <19855.c256514953@nixpkgs.nixlore.dev>
+In-Reply-To: <19855@nixpkgs.nixlore.dev>
+References: <19855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19911#issuecomment-256512628
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19855#issuecomment-256514953
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus, thanks for your PR! By analyzing the history of the files in this pull request, we identified @nckx, @wkennington and @7c6f434c to be potential reviewers.
+So, I'm still poking around trying to find what could be broken (you haven't mentioned _why_ anything would break). I'm a bit confused though: if I'm not mistaken, that code is hit when running the tests on Hydra in order to build the test VMs, but it looks like tests are still operating just fine: https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents
