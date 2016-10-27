@@ -1,19 +1,15 @@
-From: "carlsverre" <carlsverre@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig: 0.10.0 -> 0.12.0
-Date: Thu, 27 Oct 2016 18:04:09 +0000
-Message-ID: <19903.c256723188@nixpkgs.nixlore.dev>
-In-Reply-To: <19903@nixpkgs.nixlore.dev>
-References: <19903@nixpkgs.nixlore.dev>
+Subject: Re: GNOME 3.22
+Date: Thu, 27 Oct 2016 18:06:05 +0000
+Message-ID: <19929.c256723669@nixpkgs.nixlore.dev>
+In-Reply-To: <19929@nixpkgs.nixlore.dev>
+References: <19929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19903#issuecomment-256723188
-X-GitHub-Login: carlsverre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19929#issuecomment-256723669
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, it works (at least against 16.09).  I can resubmit this pull request against 16.09 instead if it doesn't work against master for some reason.  Or we can try to fix it against master.
-
-In order to make it work you can't run sysdig-probe-loader yourself, instead you need to load the sysdig kernel module via the boot.extraKernelModules option.  Here is my config for an example:
-
-https://github.com/carlsverre/nixos-configuration/blob/master/stained.nix#L13
+Oh, I see. I briefly searched for gnome-related issues but only for issues unfortunately.
