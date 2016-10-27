@@ -1,35 +1,36 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flashplayer: 11.2.202.637 -> 11.2.202.643 [Critical security fix]
-Date: Thu, 27 Oct 2016 00:30:41 +0000
-Message-ID: <19912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flashplayer: 11.2.202.637 -> 11.2.202.643
+Date: Thu, 27 Oct 2016 00:30:42 +0000
+Message-ID: <19912.patch.d19b53f8516c@nixpkgs.nixlore.dev>
+In-Reply-To: <19912@nixpkgs.nixlore.dev>
+References: <19912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19912/commits/d19b53f8516ca6a52918f5db216bd59a3b69a1aa
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Critical security fix. Needs backporting.
-
-https://helpx.adobe.com/security/products/flash-player/apsb16-36.html
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../browsers/mozilla-plugins/flashplayer-11/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/19912
-base-commit: 524d362754872aeba9b6f6e717fddbd9c23fa3da
+diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
+index 81fca6614a59..4d598bbb3a9d 100644
+--- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
++++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
+@@ -70,11 +70,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "flashplayer-${version}";
+-  version = "11.2.202.637";
++  version = "11.2.202.643";
+ 
+   src = fetchurl {
+     url = "https://fpdownload.macromedia.com/pub/flashplayer/installers/archive/fp_${version}_archive.zip";
+-    sha256 = "0xp1pxhrnam4yi8wfwaifqx7m2im0zx2xv8xgbdm0llrzbkc57mh";
++    sha256 = "02imhdzhali42m8d1rw3bqscvi70707mssss7c43dm2kf67z6y8s";
+   };
+ 
+   nativeBuildInputs = [ unzip ];
