@@ -1,34 +1,33 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kafka: 0.10.0.1 -> 0.10.1.0
-Date: Thu, 27 Oct 2016 00:39:30 +0000
-Message-ID: <19914.patch.61db1aaf7020@nixpkgs.nixlore.dev>
-In-Reply-To: <19914@nixpkgs.nixlore.dev>
-References: <19914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] corosync: 2.3.4 -> 2.4.1
+Date: Thu, 27 Oct 2016 00:47:22 +0000
+Message-ID: <19915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19914/commits/61db1aaf70204dc271496db05f30f4d5b03976a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19915
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/apache-kafka/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/apache-kafka/default.nix b/pkgs/servers/apache-kafka/default.nix
-index 418286d81f64..b6f4fef0f050 100644
---- a/pkgs/servers/apache-kafka/default.nix
-+++ b/pkgs/servers/apache-kafka/default.nix
-@@ -11,9 +11,9 @@ let
-               scalaVersion = "2.11";
-               sha256 = "0ykcjv5dz9i5bws9my2d60pww1g9v2p2nqr67h0i2xrjm7az8a6v";
-             };
--    "0.10" = { kafkaVersion = "0.10.0.1";
-+    "0.10" = { kafkaVersion = "0.10.1.0";
-                scalaVersion = "2.11";
--               sha256 = "0bdhzbhmm87a47162hyazcjmfibqg9r3ryzfjag7r0nxxmd64wrd";
-+               sha256 = "144k6bqg8q8f3x3nk05hvaaad8xa32qjifg785i15j69cnp355bd";
-              };
-   };
- in
+Update
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19915
+base-commit: 524d362754872aeba9b6f6e717fddbd9c23fa3da
