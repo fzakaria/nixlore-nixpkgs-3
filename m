@@ -1,27 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "l2dy" <l2dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hplip: use mkPythonDerivation
-Date: Thu, 27 Oct 2016 10:07:56 +0000
-Message-ID: <19882.rc85305996@nixpkgs.nixlore.dev>
-In-Reply-To: <19882.patch.d9c7a14c6ac8@nixpkgs.nixlore.dev>
-References: <19882@nixpkgs.nixlore.dev> <19882.patch.d9c7a14c6ac8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nmap: 7.12 -> 7.31
+Date: Thu, 27 Oct 2016 10:17:57 +0000
+Message-ID: <19923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19882#discussion_r85305996
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19923
+X-GitHub-Login: l2dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
-> @@ -47,32 +47,27 @@ in
-> [...]
-> -    qt4
->    ];
->  
->    nativeBuildInputs = [
->      pkgconfig
->    ];
->  
-> -  pythonPath = with pythonPackages; [
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Is their still any use for`pythonPath` or is it safe to assume that any use of this is deprecated?
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19923
+base-commit: f9f23084d9b0069b9ae1e77d835abc457ba515b6
