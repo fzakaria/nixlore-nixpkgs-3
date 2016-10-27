@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X Server no longer starts up
-Date: Thu, 27 Oct 2016 20:05:45 +0000
-Message-ID: <19930.c256753936@nixpkgs.nixlore.dev>
-In-Reply-To: <19930@nixpkgs.nixlore.dev>
-References: <19930@nixpkgs.nixlore.dev>
+Subject: Re: Should xorg.libXrender depend on xorg.renderproto?
+Date: Thu, 27 Oct 2016 20:16:59 +0000
+Message-ID: <19909.c256756664@nixpkgs.nixlore.dev>
+In-Reply-To: <19909@nixpkgs.nixlore.dev>
+References: <19909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19930#issuecomment-256753936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19909#issuecomment-256756664
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems likely to be caused by c2922a915. On my machine X logs correctly, probably because `lightdm` also solves it in some way. Apparently `slim` doesn't, judging from your report.
+We do have quite some propagation added to xorg packages; see https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/x11/xorg/overrides.nix This missing dependency is relatively easy to fix; I staged 4fee7fc.
