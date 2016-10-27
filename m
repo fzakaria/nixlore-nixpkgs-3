@@ -1,15 +1,15 @@
-From: "sid-kap" <sid-kap@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should xorg.libXrender depend on xorg.renderproto?
-Date: Thu, 27 Oct 2016 22:14:04 +0000
-Message-ID: <19909.c256785237@nixpkgs.nixlore.dev>
-In-Reply-To: <19909@nixpkgs.nixlore.dev>
-References: <19909@nixpkgs.nixlore.dev>
+Subject: Re: Can't find Firefox in GNOME on Fedora
+Date: Thu, 27 Oct 2016 22:17:38 +0000
+Message-ID: <19934.c256785937@nixpkgs.nixlore.dev>
+In-Reply-To: <19934@nixpkgs.nixlore.dev>
+References: <19934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19909#issuecomment-256785237
-X-GitHub-Login: sid-kap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19934#issuecomment-256785937
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @vcunat !!
+They most likely rely on it [defaulting](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) to `/usr/local/share/:/usr/share/` if not defined; extending this default instead of overwriting will probably fix the problem, though this mixing probably also isn't completely without dangers.
