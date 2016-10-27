@@ -1,69 +1,51 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] fetchgx: fetch dependencies with gx and gx-go
-Date: Thu, 27 Oct 2016 17:11:20 +0000
-Message-ID: <19931.patch.ff04adf87118@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] buildGoPackage: introduce extraSrcPaths option
+Date: Thu, 27 Oct 2016 17:11:21 +0000
+Message-ID: <19931.patch.2d934fdffb66@nixpkgs.nixlore.dev>
 In-Reply-To: <19931@nixpkgs.nixlore.dev>
 References: <19931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19931/commits/ff04adf871189b47f13f574aa0f2a0ca0877aca6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19931/commits/2d934fdffb66ec60b9cd05d6e67a219e8db319e1
 X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This option adds support for including sources from existing gopaths into
+the gopath of the package to build.
 ---
- pkgs/build-support/fetchgx/default.nix | 30 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/build-support/fetchgx/default.nix
+ pkgs/development/go-modules/generic/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/fetchgx/default.nix b/pkgs/build-support/fetchgx/default.nix
-new file mode 100644
-index 000000000000..c72bbec66321
---- /dev/null
-+++ b/pkgs/build-support/fetchgx/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, gx, gx-go, go, cacert }:
-+
-+{ name, src, sha256 }:
-+
-+stdenv.mkDerivation {
-+  name = "${name}-gxdeps";
-+  inherit src;
-+
-+  buildInputs = [ go gx gx-go ];
-+
-+  outputHashAlgo = "sha256";
-+  outputHashMode = "recursive";
-+  outputHash = sha256;
-+
-+  phases = [ "unpackPhase" "buildPhase" "installPhase" ];
-+
-+  SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-+
-+  buildPhase = ''
-+    export GOPATH=$(pwd)/vendor
-+    mkdir vendor
-+    gx install
-+  '';
-+
-+  installPhase = ''
-+    mv vendor $out
-+  '';
-+
-+  preferLocalBuild = true;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1c65f9bbffdc..bcf6276146fe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -250,6 +250,8 @@ in
-   fetchNuGet = callPackage ../build-support/fetchnuget { };
-   buildDotnetPackage = callPackage ../build-support/build-dotnet-package { };
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index d4d2790b2a3c..e076c6ca90ed 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -1,4 +1,4 @@
+-{ go, govers, parallel, lib, fetchgit, fetchhg }:
++{ go, govers, parallel, lib, fetchgit, fetchhg, rsync }:
  
-+  fetchgx = callPackage ../build-support/fetchgx { };
+ { name, buildInputs ? [], nativeBuildInputs ? [], passthru ? {}, preFixup ? ""
+ 
+@@ -17,6 +17,10 @@
+ # Extra sources to include in the gopath
+ , extraSrcs ? [ ]
+ 
++# Extra gopaths containing src subfolder
++# with sources to include in the gopath
++, extraSrcPaths ? [ ]
 +
-   resolveMirrorURLs = {url}: fetchurl {
-     showURLs = true;
-     inherit url;
+ # go2nix dependency file
+ , goDeps ? null
+ 
+@@ -86,6 +90,9 @@ go.stdenv.mkDerivation (
+     mv goPath/* "go/src/${goPackagePath}"
+     rmdir goPath
+ 
++  '') + (lib.optionalString (extraSrcPaths != []) ''
++    ${rsync}/bin/rsync -a ${lib.concatMapStrings (p: "${p}/src") extraSrcPaths} go
++
+   '') + ''
+     export GOPATH=$NIX_BUILD_TOP/go:$GOPATH
+ 
