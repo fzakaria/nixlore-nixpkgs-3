@@ -1,19 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: Preserve config and other arguments when recurring, while preventing information leak
-Date: Fri, 28 Oct 2016 11:52:56 +0000
-Message-ID: <19940.r6228848@nixpkgs.nixlore.dev>
-In-Reply-To: <19940@nixpkgs.nixlore.dev>
-References: <19940@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_top-level:_Make_`stdenv/default.nix`_more_conci?= =?utf-8?q?se_with_`inherit_(expr=E2=80=A6?=
+Date: Fri, 28 Oct 2016 12:06:10 +0000
+Message-ID: <19941.merged.1477656370@nixpkgs.nixlore.dev>
+In-Reply-To: <19941@nixpkgs.nixlore.dev>
+References: <19941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19940#pullrequestreview-6228848
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19941
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-As long as it doesn't interfere with @nbp's work it looks good
-
-Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
+Merged into master as 46d0af7fec1e6b78eec44d48f409fbcb2662e657.
