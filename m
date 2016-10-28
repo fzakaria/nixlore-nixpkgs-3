@@ -1,15 +1,27 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build haskell package 'mysql' on 16.09 (16.09.741.354fd37)
-Date: Fri, 28 Oct 2016 14:48:36 +0000
-Message-ID: <19593.c256940515@nixpkgs.nixlore.dev>
-In-Reply-To: <19593@nixpkgs.nixlore.dev>
-References: <19593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zcash: init at 1.0.0
+Date: Fri, 28 Oct 2016 14:58:11 +0000
+Message-ID: <19944.rc85547336@nixpkgs.nixlore.dev>
+In-Reply-To: <19944.patch.e05082861a05@nixpkgs.nixlore.dev>
+References: <19944@nixpkgs.nixlore.dev> <19944.patch.e05082861a05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19593#issuecomment-256940515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19944#discussion_r85547336
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aaronlevin can you elaborate on what makes this a Nixpkgs issue as opposed to an upstream issue?
+> diff --git a/pkgs/applications/altcoins/zcash/default.nix b/pkgs/applications/altcoins/zcash/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +let snark = callPackage ./snark { };
+> +in
+> +with stdenv.lib;
+> +stdenv.mkDerivation rec{
+> +
+> +  name = "zcash" + (toString (optional (!withGui) "d")) + "-" + version;
+> +  version = "v1.0.0-rc4";
+
+Please remove the `v` from the version string.
