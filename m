@@ -1,27 +1,29 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zcash: init at 1.0.0
-Date: Fri, 28 Oct 2016 16:31:08 +0000
-Message-ID: <19944.rc85565206@nixpkgs.nixlore.dev>
-In-Reply-To: <19944.rc85547336@nixpkgs.nixlore.dev>
-References: <19944@nixpkgs.nixlore.dev> <19944.rc85547336@nixpkgs.nixlore.dev>
+Subject: Re: gringo fails to build in master
+Date: Fri, 28 Oct 2016 16:42:25 +0000
+Message-ID: <19950.c256969163@nixpkgs.nixlore.dev>
+In-Reply-To: <19950@nixpkgs.nixlore.dev>
+References: <19950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19944#discussion_r85565206
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19950#issuecomment-256969163
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/altcoins/zcash/default.nix b/pkgs/applications/altcoins/zcash/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +let snark = callPackage ./snark { };
-> +in
-> +with stdenv.lib;
-> +stdenv.mkDerivation rec{
-> +
-> +  name = "zcash" + (toString (optional (!withGui) "d")) + "-" + version;
-> +  version = "v1.0.0-rc4";
+Building against that specific commit is indeed unsuccessful:
 
-did you try compile it without the `v`?
+```
+nix-shell -p gringo -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/f42a7068da8956a86a4e71018022222d63cf2b7a.tar.gz
+```
+
+however, building against current `nixpkgs-unstable` (de3860229ae1dee77a2e04015e590801befafa25) , which is more recent, works
+
+```
+nix-shell -p gringo -I nixpkgs=https://github.com/NixOS/nixpkgs-channels/archive/nixpkgs-unstable.tar.gz
+```
+
+Yet building against master fails again.
+
+Building against the parent of the `scons` change succeeds. `scons` might have broken `gringo`, but why did it build successfully in between then?
