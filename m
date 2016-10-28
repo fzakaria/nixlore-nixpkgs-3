@@ -1,27 +1,33 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zcash: init at 1.0.0
-Date: Fri, 28 Oct 2016 14:58:11 +0000
-Message-ID: <19944.rc85547336@nixpkgs.nixlore.dev>
-In-Reply-To: <19944.patch.e05082861a05@nixpkgs.nixlore.dev>
-References: <19944@nixpkgs.nixlore.dev> <19944.patch.e05082861a05@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Awscli 1.11.10
+Date: Fri, 28 Oct 2016 15:01:18 +0000
+Message-ID: <19947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19944#discussion_r85547336
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19947
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/altcoins/zcash/default.nix b/pkgs/applications/altcoins/zcash/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +let snark = callPackage ./snark { };
-> +in
-> +with stdenv.lib;
-> +stdenv.mkDerivation rec{
-> +
-> +  name = "zcash" + (toString (optional (!withGui) "d")) + "-" + version;
-> +  version = "v1.0.0-rc4";
+###### Motivation for this change
 
-Please remove the `v` from the version string.
+Package update
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19947
+base-commit: 0cf03e02ae396a91a9eced858709d516b84f97e0
