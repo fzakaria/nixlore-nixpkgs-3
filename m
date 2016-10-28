@@ -1,52 +1,31 @@
-From: "Igor Sharonov" <igsha@users.noreply.github.com>
+From: "yotann" <yotann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.patch: init at 1.16
-Date: Fri, 28 Oct 2016 16:49:25 +0000
-Message-ID: <19952.patch.5d83aaee96ec@nixpkgs.nixlore.dev>
-In-Reply-To: <19952@nixpkgs.nixlore.dev>
-References: <19952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruby: disable PaX mprotect() hardening
+Date: Fri, 28 Oct 2016 17:09:10 +0000
+Message-ID: <19953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19952/commits/5d83aaee96ec48467f4156eabe233436de5c6f5e
-X-GitHub-Login: igsha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19953
+X-GitHub-Login: yotann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6fcd44dac0b6..52a9464b1f83 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17589,6 +17589,29 @@ in modules // {
-     };
-   };
- 
-+  patch = buildPythonPackage rec {
-+    name = "${pname}-${version}";
-+    version = "1.16";
-+    pname = "patch";
-+
-+    src = pkgs.fetchzip {
-+      url = "mirror://pypi/p/${pname}/${name}.zip";
-+      sha256 = "1nj55hvyvzax4lxq7vkyfbw91pianzr3hp7ka7j12pgjxccac50g";
-+      stripRoot = false;
-+    };
-+
-+    # No tests included in archive
-+    doCheck = false;
-+
-+    meta = {
-+      description = "A library to parse and apply unified diffs";
-+      homepage = https://github.com/techtonik/python-patch/;
-+      license = licenses.mit;
-+      platforms = platforms.all;
-+      maintainers = [ maintainers.igsha ];
-+    };
-+  };
-+
-   pathos = buildPythonPackage rec {
-     name = "pathos-${version}";
-     version = "0.2.0";
+This is needed to run Gitlab. Probably one of Gitlab's gems needs the exception.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19953
+base-commit: 0cf03e02ae396a91a9eced858709d516b84f97e0
