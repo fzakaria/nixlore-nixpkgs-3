@@ -1,31 +1,32 @@
-From: "yotann" <yotann@users.noreply.github.com>
+From: "Sean Bartell" <yotann@yotann.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ruby: disable PaX mprotect() hardening
-Date: Fri, 28 Oct 2016 17:09:10 +0000
-Message-ID: <19953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ruby: disable PaX mprotect() hardening
+Date: Fri, 28 Oct 2016 17:09:11 +0000
+Message-ID: <19953.patch.74d4923b9e10@nixpkgs.nixlore.dev>
+In-Reply-To: <19953@nixpkgs.nixlore.dev>
+References: <19953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19953/commits/74d4923b9e10738ac429cde75a6f8a27c913b609
 X-GitHub-Login: yotann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is needed to run Gitlab. Probably one of Gitlab's gems needs the exception.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is needed to run Gitlab.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/19953
-base-commit: 0cf03e02ae396a91a9eced858709d516b84f97e0
+ pkgs/development/interpreters/ruby/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 7126a5140c36..a487be7110d8 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -124,6 +124,8 @@ let
+         installFlags = stdenv.lib.optionalString docSupport "install-doc";
+         # Bundler tries to create this directory
+         postInstall = ''
++          paxmark m $out/bin/ruby
++
+           # Update rubygems
+           pushd rubygems
+           $out/bin/ruby setup.rb
