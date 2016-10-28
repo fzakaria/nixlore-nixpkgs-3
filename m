@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "2chilled" <2chilled@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: pythonPackages.pyjwt: 1.4.0 -> 1.4.2
-Date: Fri, 28 Oct 2016 10:50:08 +0000
-Message-ID: <19935.c256891802@nixpkgs.nixlore.dev>
-In-Reply-To: <19935@nixpkgs.nixlore.dev>
-References: <19935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyload: init at stable
+Date: Fri, 28 Oct 2016 10:56:59 +0000
+Message-ID: <19833.c256892910@nixpkgs.nixlore.dev>
+In-Reply-To: <19833@nixpkgs.nixlore.dev>
+References: <19833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19935#issuecomment-256891802
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19833#issuecomment-256892910
+X-GitHub-Login: 2chilled
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Old 1.4.0 package is preserved for oathlib package because it can be compiled only with 1.4.0.
-
-Maybe its possible to update oauthlib?
+Then I have to use a specific commit since the youngest tag points to the broken version. Also, the pavement.py of pyload is incomplete which is why we have the mentioned import error above.
