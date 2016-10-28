@@ -1,17 +1,17 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add autopairs and editorconfig vim plugins
-Date: Fri, 28 Oct 2016 09:14:43 +0000
-Message-ID: <19803.c256873932@nixpkgs.nixlore.dev>
-In-Reply-To: <19803@nixpkgs.nixlore.dev>
-References: <19803@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild boot fails when xorg-server build script tries to open directories under /var/tmp
+Date: Fri, 28 Oct 2016 09:18:58 +0000
+Message-ID: <19673.c256874766@nixpkgs.nixlore.dev>
+In-Reply-To: <19673@nixpkgs.nixlore.dev>
+References: <19673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19803#issuecomment-256873932
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19673#issuecomment-256874766
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga is there a doc how to add new plugin?
-If I understand it correctly I need to add new entry to `vim-plugin-names` and run some command to add it to `vim-plugins/default.nix`?
-I tried it a long time ago but couldn't get it work and I add new plugins manually since then.
+@joelmo, does it work with `nix.useSandbox = true;`?
+
+@groxxda, any thoughts on using `/var/lib/xkb` or similar?
