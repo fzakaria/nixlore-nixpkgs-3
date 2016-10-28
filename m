@@ -1,30 +1,27 @@
-From: "Sean Bartell" <yotann@yotann.org>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs: disable PaX mprotect() hardening
-Date: Fri, 28 Oct 2016 16:28:37 +0000
-Message-ID: <19951.patch.eec90f2c99dd@nixpkgs.nixlore.dev>
-In-Reply-To: <19951@nixpkgs.nixlore.dev>
-References: <19951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zcash: init at 1.0.0
+Date: Fri, 28 Oct 2016 16:31:08 +0000
+Message-ID: <19944.rc85565206@nixpkgs.nixlore.dev>
+In-Reply-To: <19944.rc85547336@nixpkgs.nixlore.dev>
+References: <19944@nixpkgs.nixlore.dev> <19944.rc85547336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19951/commits/eec90f2c99ddebe21a76ad25008d5e88654d9e56
-X-GitHub-Login: yotann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19944#discussion_r85565206
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/nodejs.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/altcoins/zcash/default.nix b/pkgs/applications/altcoins/zcash/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +let snark = callPackage ./snark { };
+> +in
+> +with stdenv.lib;
+> +stdenv.mkDerivation rec{
+> +
+> +  name = "zcash" + (toString (optional (!withGui) "d")) + "-" + version;
+> +  version = "v1.0.0-rc4";
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index 7c92df30311f..bdaf74e7a5b3 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -42,6 +42,7 @@ in stdenv.mkDerivation {
-   '';
- 
-   postInstall = ''
-+    paxmark m $out/bin/node
-     PATH=$out/bin:$PATH patchShebangs $out
-   '';
- 
+did you try compile it without the `v`?
