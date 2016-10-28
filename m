@@ -1,15 +1,20 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmdb: 0.9.16 -> 0.9.18
-Date: Fri, 28 Oct 2016 14:00:18 +0000
-Message-ID: <19879.merged.1477663218@nixpkgs.nixlore.dev>
-In-Reply-To: <19879@nixpkgs.nixlore.dev>
-References: <19879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.wai-app-file-cgi: fix build
+Date: Fri, 28 Oct 2016 14:15:57 +0000
+Message-ID: <19946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19879
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19946
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c0f926f8f697143d242408561f8e86d0307d8ff.
+Fixes https://github.com/NixOS/nixpkgs/issues/19611
+Fixes https://github.com/NixOS/nixpkgs/issues/19612
+
+cc @changlinli
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19946
+base-commit: a1ecc5648a5b083b9169e2f9e99dcdb5fa4b32e5
