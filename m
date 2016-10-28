@@ -1,31 +1,33 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zcash: init at 1.0.0
-Date: Fri, 28 Oct 2016 18:05:32 +0000
-Message-ID: <19944.c256988531@nixpkgs.nixlore.dev>
-In-Reply-To: <19944@nixpkgs.nixlore.dev>
-References: <19944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbt: 0.13.12 -> 0.13.13
+Date: Fri, 28 Oct 2016 18:08:49 +0000
+Message-ID: <19954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19944#issuecomment-256988531
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19954
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-perchance are you getting errors like this:
+###### Motivation for this change
 
-```
-...
-2016-10-28 17:47:42 ZcashMiner started
-2016-10-28 17:47:42 ZcashMiner started
-2016-10-28 17:47:42 ZcashMiner started
-2016-10-28 17:47:53 Loading addresses from DNS seeds (could take a while)
-2016-10-28 17:48:19 26 addresses found from DNS seeds
-2016-10-28 17:48:19 dnsseed thread exit
-2016-10-28 17:48:19 connect() to 82.76.162.247:8233 failed after select(): Connection refused (111)
-2016-10-28 17:48:42 connect() to 107.170.207.39:8233 failed after select(): Connection refused (111)
-2016-10-28 17:52:39 connect() to 82.76.162.247:8233 failed after select(): Connection refused (111)
-2016-10-28 17:59:14 socket recv error Connection reset by peer (104)
-2016-10-28 17:59:27 connect() to 107.170.207.39:8233 failed after select(): Connection refused (111)
-2016-10-28 18:04:03 connect() to 82.76.162.247:8233 failed after select(): Connection refused (111)
-```
+Update
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19954
+base-commit: beef906d2e0494ac5750e775504d98e34a2dfd4b
