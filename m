@@ -1,13 +1,13 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Enhance gnupg experience on OS X
-Date: Fri, 28 Oct 2016 21:31:56 +0000
-Message-ID: <16286.rc85613851@nixpkgs.nixlore.dev>
+Date: Fri, 28 Oct 2016 21:44:19 +0000
+Message-ID: <16286.rc85615468@nixpkgs.nixlore.dev>
 In-Reply-To: <16286.rc85613241@nixpkgs.nixlore.dev>
 References: <16286@nixpkgs.nixlore.dev> <16286.rc85613241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16286#discussion_r85613851
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16286#discussion_r85615468
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  passthru = {
 > +    binaryPath = "Applications/pinentry-mac.app/Contents/MacOS/pinentry-mac";
 
-Well, I just thought that altering the original `pinentry` and `pinentry_qt5`, and then whichever new pinentries we get just because of one single macOS weirdness is not justified.
-
-Do you really think we should do that?
+Did not appreciate existence of a separate qt5 expression. In that case it's 2 places to hardcode things either way. So it's fine to keep it as is, I guess.
