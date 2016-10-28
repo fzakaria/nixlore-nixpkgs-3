@@ -1,27 +1,35 @@
-From: "DavidEGrayson" <DavidEGrayson@users.noreply.github.com>
+From: "yotann" <yotann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: Preserve config and other arguments when recurring, while preventing information leak
-Date: Fri, 28 Oct 2016 16:22:55 +0000
-Message-ID: <19940.c256964732@nixpkgs.nixlore.dev>
-In-Reply-To: <19940@nixpkgs.nixlore.dev>
-References: <19940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: disable PaX mprotect() hardening
+Date: Fri, 28 Oct 2016 16:28:36 +0000
+Message-ID: <19951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19940#issuecomment-256964732
-X-GitHub-Login: DavidEGrayson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19951
+X-GitHub-Login: yotann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for CCing me, @Ericson2314!  I approve of this pull request for the reasons that @Ericson2314  listed and also because it gets rid of the mutually recursive imports between `top-level/default.nix` and `top-level/stdenv.nix`, and it gets rid of the misleading names `self` and `super` in `top-level/stdenv.nix`.
+###### Motivation for this change
 
-As far as I can tell, the pull request is good to merge right now, except for what I think is a minor regression.  It looks like you are forgetting to pass `noSysDirs` to `top-level/stdenv.nix` when you import it in `top-level/default.nix`.  Perhaps you should make the arguments to `stdenv.nix` like this so that nothing is forgotten in the future?
+Needed for nodejs to run with PaX.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-args // { inherit mkPackages lib; }
-```
+---
 
-I also have some comments that I think would improve the pull request but shouldn't prevent it from being merged:
+Note that nodejs still doesn't _build_ with PaX; it can be made to build by adding `"--without-snapshot"` to `configureFlags`.
 
-I think that `top-level/stdenv.nix` doesn't need both `pkgs` and `mkPackages` arguments.  The one place where it uses `pkgs` can be replaced by `mkPackages {}`, which should be totally equivalent.
-
-This is just my personal taste, but I think the 9-line comment in `top-level/default.nix` for a one-line function is excessive.  Since the comment is entirely about comparing the old design to the new design and justifying why the new design is OK, I would move all of it to a commit message.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19951
+base-commit: 0cf03e02ae396a91a9eced858709d516b84f97e0
