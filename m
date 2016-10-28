@@ -1,17 +1,17 @@
-From: "abuibrahim" <abuibrahim@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kibana still failing with Elasticsearch - cherry pick request
-Date: Fri, 28 Oct 2016 02:05:22 +0000
-Message-ID: <19739.c256818635@nixpkgs.nixlore.dev>
-In-Reply-To: <19739@nixpkgs.nixlore.dev>
-References: <19739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vulkan / amdgpu-pro update
+Date: Fri, 28 Oct 2016 02:59:59 +0000
+Message-ID: <19936.c256824814@nixpkgs.nixlore.dev>
+In-Reply-To: <19936@nixpkgs.nixlore.dev>
+References: <19936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19739#issuecomment-256818635
-X-GitHub-Login: abuibrahim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19936#issuecomment-256824814
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 for merging it to into release-16.09.
+Yeah, that's what I meant.  I always figured `/run/opengl-driver` was a bit of a hack that could be retired if something like glvnd was supported by all drivers.  I'm also a bit fuzzy on this, but a similar situation must exist with other ICDs like vdpau, opencl.
 
-I cherry-picked it from master locally and was able to bring up Kibana with ElasticSearch.
+Maybe @vcunat can comment?
