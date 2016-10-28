@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: disable python support on darwin
-Date: Fri, 28 Oct 2016 12:10:50 +0000
-Message-ID: <19474.closed.1477656650@nixpkgs.nixlore.dev>
-In-Reply-To: <19474@nixpkgs.nixlore.dev>
-References: <19474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow access to /dev/net/tun inside containers (port to 16.09)
+Date: Fri, 28 Oct 2016 12:48:24 +0000
+Message-ID: <19523.c256911770@nixpkgs.nixlore.dev>
+In-Reply-To: <19523@nixpkgs.nixlore.dev>
+References: <19523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19474
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19523#issuecomment-256911770
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+cc @domenkozar could I get your eyes on this?
