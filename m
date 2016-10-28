@@ -1,27 +1,19 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zcash: init at 1.0.0
-Date: Fri, 28 Oct 2016 17:32:28 +0000
-Message-ID: <19944.rc85575300@nixpkgs.nixlore.dev>
-In-Reply-To: <19944.rc85547336@nixpkgs.nixlore.dev>
-References: <19944@nixpkgs.nixlore.dev> <19944.rc85547336@nixpkgs.nixlore.dev>
+Subject: Re: gringo fails to build in master
+Date: Fri, 28 Oct 2016 17:38:07 +0000
+Message-ID: <19950.c256982013@nixpkgs.nixlore.dev>
+In-Reply-To: <19950@nixpkgs.nixlore.dev>
+References: <19950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19944#discussion_r85575300
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19950#issuecomment-256982013
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/altcoins/zcash/default.nix b/pkgs/applications/altcoins/zcash/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +let snark = callPackage ./snark { };
-> +in
-> +with stdenv.lib;
-> +stdenv.mkDerivation rec{
-> +
-> +  name = "zcash" + (toString (optional (!withGui) "d")) + "-" + version;
-> +  version = "v1.0.0-rc4";
+After undoing the commit the build of `gringo` is successful again, so it definitely seems `scons` related. None of the other packages that use `scons` fails building though. 
 
-Irrelevant, it's an invalid version string.
+The documented method to install was how it was before, although nowadays all Python packages are build as a wheel and then installed. Somehow something is different there. I did remove two options in that commit, one which was a compiler optimization. When I do pass those, the error still occurs. 
+
+If the patch makes it build again, I suggest using it and reporting it upstream.
