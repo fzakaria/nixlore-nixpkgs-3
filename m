@@ -1,28 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] molly-guard: init at 0.6.3
-Date: Fri, 28 Oct 2016 13:16:57 +0000
-Message-ID: <19942.rc85527716@nixpkgs.nixlore.dev>
-In-Reply-To: <19942.patch.4a7cf195a4d1@nixpkgs.nixlore.dev>
-References: <19942@nixpkgs.nixlore.dev> <19942.patch.4a7cf195a4d1@nixpkgs.nixlore.dev>
+Subject: Re: X Server no longer starts up
+Date: Fri, 28 Oct 2016 13:39:38 +0000
+Message-ID: <19930.c256922423@nixpkgs.nixlore.dev>
+In-Reply-To: <19930@nixpkgs.nixlore.dev>
+References: <19930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19942#discussion_r85527716
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19930#issuecomment-256922423
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/molly-guard/default.nix b/pkgs/os-specific/linux/molly-guard/default.nix
-> @@ -0,0 +1,41 @@
-> +{ stdenv, fetchurl, dpkg, busybox, systemd }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "molly-guard";
-
-Add version to name. Like:
-
-```
-name = "molly-guard-${version}";
-```
-
-`version` field has no meaning for `mkDerivation`.
+@vcunat @groxxda If I revert the commit c2922a9 on top of current `HEAD` of the master branch everything works again.
