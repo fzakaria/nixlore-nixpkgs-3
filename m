@@ -1,19 +1,25 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Enhance gnupg experience on OS X
-Date: Fri, 28 Oct 2016 21:31:38 +0000
-Message-ID: <16286.c257033902@nixpkgs.nixlore.dev>
-In-Reply-To: <16286@nixpkgs.nixlore.dev>
-References: <16286@nixpkgs.nixlore.dev>
+Date: Fri, 28 Oct 2016 21:31:56 +0000
+Message-ID: <16286.rc85613851@nixpkgs.nixlore.dev>
+In-Reply-To: <16286.rc85613241@nixpkgs.nixlore.dev>
+References: <16286@nixpkgs.nixlore.dev> <16286.rc85613241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16286#issuecomment-257033902
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16286#discussion_r85613851
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Beautiful! Works great for me on OSX. What a relief! @fpletz / @copumpkin could I get a review from y'all anyway? I'd love to merge this by Monday.
+> diff --git a/pkgs/tools/security/pinentry-mac/default.nix b/pkgs/tools/security/pinentry-mac/default.nix
+> @@ -17,6 +17,10 @@ stdenv.mkDerivation rec {
+>      mv build/Release/pinentry-mac.app $out/Applications
+>    '';
+>  
+> +  passthru = {
+> +    binaryPath = "Applications/pinentry-mac.app/Contents/MacOS/pinentry-mac";
 
-Also works for me on Linux.
+Well, I just thought that altering the original `pinentry` and `pinentry_qt5`, and then whichever new pinentries we get just because of one single macOS weirdness is not justified.
 
-PS: Thank you, @kirelagin, for being so quick to submit updates to this >4mo old patch :)
+Do you really think we should do that?
