@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Getting more developers to contribute to Nixpkgs documentation
-Date: Thu, 27 Oct 2016 22:17:47 +0000
-Message-ID: <1960.c256785962@nixpkgs.nixlore.dev>
+Date: Sat, 29 Oct 2016 23:04:19 +0000
+Message-ID: <1960.c257121197@nixpkgs.nixlore.dev>
 In-Reply-To: <1960@nixpkgs.nixlore.dev>
 References: <1960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1960#issuecomment-256785962
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1960#issuecomment-257121197
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aneeshusa https://modulemd.readthedocs.io/en/latest/ the search box in upper left, is a javascript based search-engine. If there are enough topics, I don't think there is a meaningful order.
+@Mic92 It seems this is [not yet implemented in Asciidoctor](https://github.com/asciidoctor/asciidoctor/issues/626) (scroll down to see comments about search capabilities). Personally, Ctrl-F fulfills my needs, but if javascript-based search is important to have then I'd support using Sphinx, as it's also a great toolset (and better than DocBook).
