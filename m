@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hplip broken on 16.09
-Date: Fri, 28 Oct 2016 18:00:09 +0000
-Message-ID: <19469.closed.1477677609@nixpkgs.nixlore.dev>
-In-Reply-To: <19469@nixpkgs.nixlore.dev>
-References: <19469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: enable module support
+Date: Sat, 29 Oct 2016 12:06:37 +0000
+Message-ID: <19288.merged.1477742797@nixpkgs.nixlore.dev>
+In-Reply-To: <19288@nixpkgs.nixlore.dev>
+References: <19288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19469
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19288
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 5596aa9ce46c61963f4d64a4e0c597bfa3acfee6.
