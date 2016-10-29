@@ -1,23 +1,15 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nodejs: refactor build
-Date: Sat, 29 Oct 2016 21:46:11 +0000
-Message-ID: <19973.rc85648994@nixpkgs.nixlore.dev>
-In-Reply-To: <19973.patch.a7c98d4544d6@nixpkgs.nixlore.dev>
-References: <19973@nixpkgs.nixlore.dev> <19973.patch.a7c98d4544d6@nixpkgs.nixlore.dev>
+Date: Sat, 29 Oct 2016 21:55:24 +0000
+Message-ID: <19973.c257118314@nixpkgs.nixlore.dev>
+In-Reply-To: <19973@nixpkgs.nixlore.dev>
+References: <19973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19973#discussion_r85648994
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19973#issuecomment-257118314
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-> @@ -34,7 +38,7 @@ in stdenv.mkDerivation {
->  
->    name = "nodejs-${version}";
->  
-> -  configureFlags = concatMap sharedConfigureFlags (builtins.attrNames deps) ++ [ "--without-dtrace" ] ++ extraConfigFlags;
-> +  configureFlags = concatMap sharedConfigureFlags (builtins.attrNames deps) ++ [ "--without-dtrace" ] ++ extraConfigFlags ++ npmFlag;
-
-You can use `lib.optional` here and inline the expression for `npmFlag`.
+@NeQuissimus @vcunat I ended up doing some refactoring of the nodejs derivations - I think they can use some cleaning up. I will put that up shortly and incorporate the changes there. Looking forward to your feedback ...
