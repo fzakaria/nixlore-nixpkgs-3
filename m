@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala: 2.11.8 -> 2.12.0
-Date: Sat, 29 Oct 2016 20:31:08 +0000
-Message-ID: <19972.merged.1477773068@nixpkgs.nixlore.dev>
-In-Reply-To: <19972@nixpkgs.nixlore.dev>
-References: <19972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] updating neovim related packages
+Date: Sat, 29 Oct 2016 20:35:51 +0000
+Message-ID: <19975.merged.1477773351@nixpkgs.nixlore.dev>
+In-Reply-To: <19975@nixpkgs.nixlore.dev>
+References: <19975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19972
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19975
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc1a6be6c3dfc510edee696a6ec1a31027a130ab.
+Merged into master as a432815fc4037ab79bbf45ed838c9a9bea8a06c9.
