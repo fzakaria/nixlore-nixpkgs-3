@@ -1,22 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reno: init at 1.8.0
-Date: Sat, 29 Oct 2016 12:06:50 +0000
-Message-ID: <19866.rc85639232@nixpkgs.nixlore.dev>
-In-Reply-To: <19866.rc85277370@nixpkgs.nixlore.dev>
-References: <19866@nixpkgs.nixlore.dev> <19866.rc85277370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchfile: remove unused file
+Date: Sat, 29 Oct 2016 12:07:18 +0000
+Message-ID: <19960.c257088066@nixpkgs.nixlore.dev>
+In-Reply-To: <19960@nixpkgs.nixlore.dev>
+References: <19960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19866#discussion_r85639232
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19960#issuecomment-257088066
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6312,6 +6312,8 @@ in
->  
->    redo = callPackage ../development/tools/build-managers/redo { };
->  
-> +  reno = pythonPackages.reno;
-
-yep, unfortunately apps still end up in there. But the docs state what should be where.
+BTW, if implementing this, it would be better to use a fixed-output derivation (instead of checking the hash manually).
