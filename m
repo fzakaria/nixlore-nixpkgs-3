@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala: 2.11.8 -> 2.12.0
-Date: Sat, 29 Oct 2016 16:21:21 +0000
-Message-ID: <19972.c257100758@nixpkgs.nixlore.dev>
-In-Reply-To: <19972@nixpkgs.nixlore.dev>
-References: <19972@nixpkgs.nixlore.dev>
+Subject: Re: Using Cabal packages from source
+Date: Sat, 29 Oct 2016 16:22:13 +0000
+Message-ID: <19958.c257100813@nixpkgs.nixlore.dev>
+In-Reply-To: <19958@nixpkgs.nixlore.dev>
+References: <19958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19972#issuecomment-257100758
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19958#issuecomment-257100813
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus, thanks for your PR! By analyzing the history of the files in this pull request, we identified @puffnfresh, @tobias-hammerschmidt and @MarcWeber to be potential reviewers.
+If you want this entirely within Nix, then the expression you posted is probably the way to do it.
