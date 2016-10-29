@@ -1,15 +1,16 @@
-From: "stapelberg" <stapelberg@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild boot fails when xorg-server build script tries to open directories under /var/tmp
-Date: Sat, 29 Oct 2016 14:16:36 +0000
-Message-ID: <19673.c257094039@nixpkgs.nixlore.dev>
-In-Reply-To: <19673@nixpkgs.nixlore.dev>
-References: <19673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] RFC: drop nodejs-4_x and packages
+Date: Sat, 29 Oct 2016 14:19:03 +0000
+Message-ID: <19966.c257094149@nixpkgs.nixlore.dev>
+In-Reply-To: <19966@nixpkgs.nixlore.dev>
+References: <19966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19673#issuecomment-257094039
-X-GitHub-Login: stapelberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19966#issuecomment-257094149
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into the same problem. Setting `nix.useSandbox = true` fixes the problem for me.
+0.10 was removed in #19665 
+Are there leftovers?
