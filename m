@@ -1,24 +1,37 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zcash: init at 1.0.0
-Date: Sat, 29 Oct 2016 19:11:49 +0000
-Message-ID: <19944.rc85646306@nixpkgs.nixlore.dev>
-In-Reply-To: <19944.rc85518256@nixpkgs.nixlore.dev>
-References: <19944@nixpkgs.nixlore.dev> <19944.rc85518256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elasticsearch2: 2.3.4 -> 2.4.0 (port to stable)
+Date: Sat, 29 Oct 2016 19:23:40 +0000
+Message-ID: <19974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19944#discussion_r85646306
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19974
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12068,8 +12070,17 @@ in
->  
->    altcoins = recurseIntoAttrs ( callPackage ../applications/altcoins {
->      callPackage = newScope { boost = boost155; };
-> -  } );
-> +  } ) // (
-> +    let callPackage = newScope { boost = boost162; openssl = openssl_1_1_0; };
+###### Motivation for this change
 
-let me know if [this looks good now](https://github.com/NixOS/nixpkgs/pull/19944/commits/e05082861a05700ef98eb2486d4714dea54d7211)
+Fixes https://github.com/NixOS/nixpkgs/issues/19739.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Haven't tested this.
+
+/cc @jpierre03 @abuibrahim @rickynils
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19974
+base-commit: faec2c8ff265d27dba6b1465116403c56837294b
