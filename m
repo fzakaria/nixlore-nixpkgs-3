@@ -1,21 +1,33 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "f--t" <f--t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: Use wrapGAppsHook always when on GTK
-Date: Sat, 29 Oct 2016 06:17:58 +0000
-Message-ID: <19731.c257074016@nixpkgs.nixlore.dev>
-In-Reply-To: <19731@nixpkgs.nixlore.dev>
-References: <19731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scikit-image: updated version and dependencies
+Date: Sat, 29 Oct 2016 08:35:14 +0000
+Message-ID: <19964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19731#issuecomment-257074016
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19964
+X-GitHub-Login: f--t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the impression that this patch triggers a lot of warning messages in the terminal:
+###### Motivation for this change
 
-```
-Warning: arch-dependent data dir '/nix/store/cr388ab8l3lxxdixxbiwg0cc4nixhw84-emacs-25.1/libexec/emacs/25.1/x86_64-unknown-linux-gnu/': Not a directory
-```
+Updated the package, the current version is broken anyways as it is missing the freeimage dependency.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` (it failed for unrealated reasons)
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-this seem harmless but are still annoying.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19964
+base-commit: fa4167c0a13cbe0d97b9c88d91b86845a8c4e740
