@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: enable intel vulkan driver
-Date: Sat, 29 Oct 2016 15:14:32 +0000
-Message-ID: <19918.merged.1477754072@nixpkgs.nixlore.dev>
-In-Reply-To: <19918@nixpkgs.nixlore.dev>
-References: <19918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchfile: remove unused file
+Date: Sat, 29 Oct 2016 15:57:31 +0000
+Message-ID: <19960.c257099455@nixpkgs.nixlore.dev>
+In-Reply-To: <19960@nixpkgs.nixlore.dev>
+References: <19960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19918
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19960#issuecomment-257099455
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e45a6ce8fa8ed56f2aca828e056ad5f40980ec3.
+@vcunat just for completeness: `if` is not valid after `//`.
+Thanks for merging :+1:
