@@ -1,15 +1,36 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Andrew Cann" <shum@canndrew.org>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openra: 20160508 -> 20161019
+Subject: [PATCH 1/2] OpenNAT: init at 2.1.0
 Date: Sat, 29 Oct 2016 05:36:41 +0000
-Message-ID: <19962.c257072653@nixpkgs.nixlore.dev>
+Message-ID: <19962.patch.40cab6182ced@nixpkgs.nixlore.dev>
 In-Reply-To: <19962@nixpkgs.nixlore.dev>
 References: <19962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19962#issuecomment-257072653
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19962/commits/40cab6182ced7170e43df63781f495ed52f7f467
+X-GitHub-Login: canndrew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@canndrew, thanks for your PR! By analyzing the history of the files in this pull request, we identified @rardiol, @domenkozar and @obadz to be potential reviewers.
+---
+ pkgs/top-level/dotnet-packages.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
+index 3508f1a1547c..c0a7adb1d7f8 100644
+--- a/pkgs/top-level/dotnet-packages.nix
++++ b/pkgs/top-level/dotnet-packages.nix
+@@ -181,6 +181,13 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+     outputFiles = [ "bin/*" ];
+   };
+ 
++  OpenNAT = fetchNuGet {
++    baseName = "Open.NAT";
++    version = "2.1.0";
++    sha256 = "1jyd30fwycdwx5ck96zhp2xf20yz0sp7g3pjbqhmay4kd322mfwk";
++    outputFiles = [ "lib/*" ];
++  };
++
+   MonoNat = fetchNuGet {
+     baseName = "Mono.Nat";
+     version = "1.2.24";
