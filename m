@@ -1,31 +1,30 @@
-From: "Christine Koppelt" <cko@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nodejs: set default to v6
-Date: Sat, 29 Oct 2016 21:29:44 +0000
-Message-ID: <19980.patch.caa10b72333a@nixpkgs.nixlore.dev>
-In-Reply-To: <19980@nixpkgs.nixlore.dev>
-References: <19980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asciidoctor: 1.5.4 -> 1.5.5
+Date: Sat, 29 Oct 2016 21:41:10 +0000
+Message-ID: <19981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19980/commits/caa10b72333a7cf182001aa1a5fe94ccdf81aaf1
-X-GitHub-Login: cko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19981
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fc0d7f1f6063..ac920dff74dc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2425,7 +2425,7 @@ in
-     libtool = darwin.cctools;
-   };
- 
--  nodejs = nodejs-4_x;
-+  nodejs = nodejs-6_x;
- 
-   nodePackages_6_x = callPackage ../development/node-packages/default-v6.nix {
-     nodejs = pkgs.nodejs-6_x;
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19981
+base-commit: d8e6f48eee54fefb1bc74e275a62eea40bd0ff21
