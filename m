@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: collision between groovy LICENSE openjdk LICENSE
-Date: Sat, 29 Oct 2016 17:10:41 +0000
-Message-ID: <19872.c257103432@nixpkgs.nixlore.dev>
-In-Reply-To: <19872@nixpkgs.nixlore.dev>
-References: <19872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyload: init at stable
+Date: Sat, 29 Oct 2016 17:10:56 +0000
+Message-ID: <19833.c257103446@nixpkgs.nixlore.dev>
+In-Reply-To: <19833@nixpkgs.nixlore.dev>
+References: <19833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19872#issuecomment-257103432
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19833#issuecomment-257103446
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I will fix that. (Can someone assign me?)
+Great. And is it working now?
