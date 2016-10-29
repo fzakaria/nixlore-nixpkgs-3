@@ -1,36 +1,33 @@
-From: "Andrew Cann" <shum@canndrew.org>
+From: "canndrew" <canndrew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] OpenNAT: init at 2.1.0
-Date: Sat, 29 Oct 2016 05:31:46 +0000
-Message-ID: <19961.patch.40cab6182ced@nixpkgs.nixlore.dev>
-In-Reply-To: <19961@nixpkgs.nixlore.dev>
-References: <19961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openra: 20160508 -> 20161019
+Date: Sat, 29 Oct 2016 05:36:40 +0000
+Message-ID: <19962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19961/commits/40cab6182ced7170e43df63781f495ed52f7f467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19962
 X-GitHub-Login: canndrew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/dotnet-packages.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
-index 3508f1a1547c..c0a7adb1d7f8 100644
---- a/pkgs/top-level/dotnet-packages.nix
-+++ b/pkgs/top-level/dotnet-packages.nix
-@@ -181,6 +181,13 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
-     outputFiles = [ "bin/*" ];
-   };
- 
-+  OpenNAT = fetchNuGet {
-+    baseName = "Open.NAT";
-+    version = "2.1.0";
-+    sha256 = "1jyd30fwycdwx5ck96zhp2xf20yz0sp7g3pjbqhmay4kd322mfwk";
-+    outputFiles = [ "lib/*" ];
-+  };
-+
-   MonoNat = fetchNuGet {
-     baseName = "Mono.Nat";
-     version = "1.2.24";
+Update to the latest and greatest version.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19962
+base-commit: fa4167c0a13cbe0d97b9c88d91b86845a8c4e740
