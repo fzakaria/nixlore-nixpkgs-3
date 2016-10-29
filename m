@@ -1,35 +1,17 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Using Cabal packages from source
-Date: Sat, 29 Oct 2016 03:16:19 +0000
-Message-ID: <19958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ipfs: i20160112 -> 0.4.4, fetchgx
+Date: Sat, 29 Oct 2016 03:28:07 +0000
+Message-ID: <19931.c257068093@nixpkgs.nixlore.dev>
+In-Reply-To: <19931@nixpkgs.nixlore.dev>
+References: <19931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19958
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19931#issuecomment-257068093
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's really handy to, at times, just pull down a cabal package from github or some other source and use it for a derivation. I wasn't able to find anything for this so I created a little helper for myself. Is this already available somewhere? If not, can we add this to a sensible spot?
+@kamilchm I added a new `fetchgx` derivation. It's a little bit hacky as it fetches all gx dependencies and puts them into one store path, but then again those are just the sources.
 
-``` nix
-{ runCommand, fetchzip, cabal2nix }:
-let
-  package-src = runCommand "package-src" {
-    src = fetchzip {
-      url = "....zip";
-      sha256 = "...";
-    };
-    buildInputs = [ cabal2nix ];
-  }
-  ''
-    mkdir -p $out
-    cp -r $src/* $out
-    cd $out
-    cabal2nix . > package.nix
-  '';
-in pkgs.haskellPackages.callPackage "${package-src}/package.nix" {}
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/19958
+What do you think?
