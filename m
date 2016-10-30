@@ -1,15 +1,23 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tweepy can't be built for python35
-Date: Sun, 30 Oct 2016 14:00:03 +0000
-Message-ID: <19987.c257152582@nixpkgs.nixlore.dev>
-In-Reply-To: <19987@nixpkgs.nixlore.dev>
-References: <19987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Make netcat-openbsd the default netcat
+Date: Sun, 30 Oct 2016 14:08:00 +0000
+Message-ID: <19982.rc85660500@nixpkgs.nixlore.dev>
+In-Reply-To: <19982.rc85656834@nixpkgs.nixlore.dev>
+References: <19982@nixpkgs.nixlore.dev> <19982.rc85656834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19987#issuecomment-257152582
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19982#discussion_r85660500
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: disabled the tests in commit mentioned above
+> diff --git a/nixos/tests/hibernate.nix b/nixos/tests/hibernate.nix
+> @@ -36,7 +36,7 @@ import ./make-test.nix (pkgs: {
+>        $machine->waitForShutdown;
+>        $machine->start;
+>        $probe->waitForUnit("network.target");
+> -      $probe->waitUntilSucceeds("echo test | nc -c machine 4444");
+> +      $probe->waitUntilSucceeds("echo test | nc -q 0 machine 4444");
+
+Done
