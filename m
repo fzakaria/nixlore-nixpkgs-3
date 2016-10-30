@@ -1,26 +1,25 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groovy: no easily conflicting files in top-level (#19872)
-Date: Sun, 30 Oct 2016 09:14:33 +0000
-Message-ID: <19984.rc85655814@nixpkgs.nixlore.dev>
-In-Reply-To: <19984.patch.ce90d094046e@nixpkgs.nixlore.dev>
-References: <19984@nixpkgs.nixlore.dev> <19984.patch.ce90d094046e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Make netcat-openbsd the default netcat
+Date: Sun, 30 Oct 2016 09:26:45 +0000
+Message-ID: <19982.rc85656010@nixpkgs.nixlore.dev>
+In-Reply-To: <19982.patch.e2372502d3d0@nixpkgs.nixlore.dev>
+References: <19982@nixpkgs.nixlore.dev> <19982.patch.e2372502d3d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19984#discussion_r85655814
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19982#discussion_r85656010
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/groovy/default.nix b/pkgs/development/interpreters/groovy/default.nix
-> @@ -15,8 +15,10 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2795,7 +2795,9 @@ in
 >  
->    installPhase = ''
->      mkdir -p $out
-> +    mkdir -p $out/share/groovy
->      rm bin/*.bat
-> -    mv * $out
-> +    mv {bin,conf,embeddable,grooid,indy,lib} $out
-> +    mv {licenses,LICENSE,NOTICE} $out/share/groovy
+>    netboot = callPackage ../tools/networking/netboot {};
+>  
+> -  netcat = callPackage ../tools/networking/netcat { };
+> +  netcat = netcat-openbsd;
+> +
+> +  netcat-gnu = callPackage ../tools/networking/gnu-netcat { };
 
-Should this not be `$out/share/doc/groovy`?
+Nitpick: the naming is rather inconsistent. I think it would be better to use `netcat-gnu` even for the directory name.
