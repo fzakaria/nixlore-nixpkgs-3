@@ -1,15 +1,35 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: expand response files
-Date: Sun, 30 Oct 2016 19:44:23 +0000
-Message-ID: <19998.c257173792@nixpkgs.nixlore.dev>
-In-Reply-To: <19998@nixpkgs.nixlore.dev>
-References: <19998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] services: Add Interplanetary File System service
+Date: Sun, 30 Oct 2016 19:47:49 +0000
+Message-ID: <20004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19998#issuecomment-257173792
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20004
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy Sorry, I didn't really explain that very well.  I've tested it locally on some subset of packages.  I'm just wondering if there's any thing I can do to make sure this doesn't break some obscure package, without building everything on my machine.  The Travis CI doesn't seem to be working properly.
+###### Motivation for this change
+
+Adds a systemd unit for IPFS. :rocket:
+~~Don't pull before #19931~~ *has been merged!*
+
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20004
+base-commit: 1573858d3720d2bb31dc0aaf0cbccacf722226bd
