@@ -1,15 +1,29 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: expand response files
-Date: Sun, 30 Oct 2016 21:00:08 +0000
-Message-ID: <19998.c257178830@nixpkgs.nixlore.dev>
-In-Reply-To: <19998@nixpkgs.nixlore.dev>
-References: <19998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] services: Add Interplanetary File System service
+Date: Sun, 30 Oct 2016 21:04:36 +0000
+Message-ID: <20004.rc85669274@nixpkgs.nixlore.dev>
+In-Reply-To: <20004.patch.fc5cc8515e39@nixpkgs.nixlore.dev>
+References: <20004@nixpkgs.nixlore.dev> <20004.patch.fc5cc8515e39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19998#issuecomment-257178830
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20004#discussion_r85669274
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, this PR should be opened against the `staging` branch, mass rebuilds are what it's for.
+> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +
+> +      wantedBy = [ "multi-user.target" ];
+> +      after = [ "network.target" "local-fs.target" ];
+> +      path  = [ pkgs.ipfs pkgs.runit ];
+> +
+> +      preStart =
+> +        ''
+> +          mkdir -m 0755 -p ${cfg.dataDir}
+
+```
+install -m 0755 -g ${cfg.group} -o ${cfg.user} -d ${cfg.dataDir}
+```
