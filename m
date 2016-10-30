@@ -1,25 +1,15 @@
-From: "fleimgruber" <fleimgruber@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: VirtualBox appliance does not boot to KDE login
-Date: Sun, 30 Oct 2016 22:53:10 +0000
-Message-ID: <20007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: Allow keys to be generated
+Date: Sun, 30 Oct 2016 22:56:35 +0000
+Message-ID: <19986.c257186298@nixpkgs.nixlore.dev>
+In-Reply-To: <19986@nixpkgs.nixlore.dev>
+References: <19986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20007
-X-GitHub-Login: fleimgruber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19986#issuecomment-257186298
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Using the official VirtualBox `.ova` from [here](https://d3g5gsiof5omrk.cloudfront.net/nixos/16.09/nixos-16.09.877.5b08a40/nixos-16.09.877.5b08a40-x86_64-linux.ova), no KDE login appears, contrary to the description following it ("... When the KDE login screen appears ...").
-### Steps to reproduce
-
-Download, install and start `.ova` as described on http://nixos.org/nixos/download.html.
-## Technical details
-- VirtualBox 5.0.28
-
-`journalctl` log http://pastebin.com/eG3EFVxX.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20007
+@rycee I'm not sure what you mean?  This change should be completely transparent for existing users of `services.matrix-synapse`.  It only makes a difference for new users who are not using an existing cert / key, because the `preStart` script now works as intended.
