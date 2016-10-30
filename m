@@ -1,15 +1,33 @@
-From: "ericbmerritt" <ericbmerritt@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update beamPackages.hex to 0.14.0
-Date: Sun, 30 Oct 2016 21:16:45 +0000
-Message-ID: <19994.c257179883@nixpkgs.nixlore.dev>
-In-Reply-To: <19994@nixpkgs.nixlore.dev>
-References: <19994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc-cross-wrapper: Fix include path
+Date: Sun, 30 Oct 2016 21:28:36 +0000
+Message-ID: <20005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19994#issuecomment-257179883
-X-GitHub-Login: ericbmerritt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20005
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not really expecting breakage, but the ecosystem is way more convoluted than it needs to be at the moment. I suggest that you run `nix-build -A beamPackages` in the root and see what happens. It takes a bit of time, but builds every package. If this doesn't break anything, you are golden if it does then try the same command on a bare master. If it passes there then this introduces some breakage that you should fix.
+###### Motivation for this change
+
+Include files are typically in the libc package's `dev` output but previously `-isystem` was looking in `out`, resulting in my cross-compilation environment not finding its include files.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20005
+base-commit: 4a1f73ab89882542469aa26039085d73c4ec788f
