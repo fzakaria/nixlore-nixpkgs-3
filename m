@@ -1,25 +1,26 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make netcat-openbsd the default netcat
-Date: Sun, 30 Oct 2016 09:37:56 +0000
-Message-ID: <19982.rc85656219@nixpkgs.nixlore.dev>
-In-Reply-To: <19982.rc85656010@nixpkgs.nixlore.dev>
-References: <19982@nixpkgs.nixlore.dev> <19982.rc85656010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] groovy: no easily conflicting files in top-level (#19872)
+Date: Sun, 30 Oct 2016 09:38:32 +0000
+Message-ID: <19984.rc85656226@nixpkgs.nixlore.dev>
+In-Reply-To: <19984.rc85655814@nixpkgs.nixlore.dev>
+References: <19984@nixpkgs.nixlore.dev> <19984.rc85655814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19982#discussion_r85656219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19984#discussion_r85656226
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2795,7 +2795,9 @@ in
+> diff --git a/pkgs/development/interpreters/groovy/default.nix b/pkgs/development/interpreters/groovy/default.nix
+> @@ -15,8 +15,10 @@ stdenv.mkDerivation rec {
 >  
->    netboot = callPackage ../tools/networking/netboot {};
->  
-> -  netcat = callPackage ../tools/networking/netcat { };
-> +  netcat = netcat-openbsd;
-> +
-> +  netcat-gnu = callPackage ../tools/networking/gnu-netcat { };
+>    installPhase = ''
+>      mkdir -p $out
+> +    mkdir -p $out/share/groovy
+>      rm bin/*.bat
+> -    mv * $out
+> +    mv {bin,conf,embeddable,grooid,indy,lib} $out
+> +    mv {licenses,LICENSE,NOTICE} $out/share/groovy
 
-Fixed
+Hm, not exactly sure. Is there any kind of policy?
