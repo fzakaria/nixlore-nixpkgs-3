@@ -1,15 +1,27 @@
-From: "gilligan" <gilligan@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nodejs: refactor build
-Date: Sun, 30 Oct 2016 19:14:24 +0000
-Message-ID: <19973.c257171967@nixpkgs.nixlore.dev>
-In-Reply-To: <19973@nixpkgs.nixlore.dev>
-References: <19973@nixpkgs.nixlore.dev>
+Date: Sun, 30 Oct 2016 19:25:25 +0000
+Message-ID: <19973.rc85666955@nixpkgs.nixlore.dev>
+In-Reply-To: <19973.rc85665985@nixpkgs.nixlore.dev>
+References: <19973@nixpkgs.nixlore.dev> <19973.rc85665985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19973#issuecomment-257171967
-X-GitHub-Login: gilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19973#discussion_r85666955
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aneeshusa thanks- all fixed.
+> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+> @@ -1,67 +1,64 @@
+> [...]
+> -, extraConfigFlags ? []
+> -, extraBuildInputs ? []
+> -, patches ? [],
+> - ...
+> +, pkgconfig, runCommand, which, libtool, fetchpatch
+> +, callPackage
+> +, darwin ? null
+> +, disableNpm ? false
+
+Yes, positive names tend to be better in general.
