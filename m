@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] Hydra: 2016-04-15 -> 2016-10-09
-Date: Sun, 30 Oct 2016 09:37:02 +0000
-Message-ID: <19396.c257141165@nixpkgs.nixlore.dev>
-In-Reply-To: <19396@nixpkgs.nixlore.dev>
-References: <19396@nixpkgs.nixlore.dev>
+Subject: Re: proposal: use netcat-openbsd as default netcat and remove netcat as a default package
+Date: Sun, 30 Oct 2016 10:27:23 +0000
+Message-ID: <19411.c257143151@nixpkgs.nixlore.dev>
+In-Reply-To: <19411@nixpkgs.nixlore.dev>
+References: <19411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19396#issuecomment-257141165
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19411#issuecomment-257143151
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This builds now, I have yet to try declarative jobsets now with https://github.com/domenkozar/nixbot
+GNU Netcat also doesn't support unix domain sockets.
