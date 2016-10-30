@@ -1,35 +1,61 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@klandest.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] services: Add Interplanetary File System service
-Date: Sun, 30 Oct 2016 19:47:49 +0000
-Message-ID: <20004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] ipfs: i20160112 -> 0.4.4
+Date: Sun, 30 Oct 2016 19:47:50 +0000
+Message-ID: <20004.patch.24e4d4d76ac1@nixpkgs.nixlore.dev>
+In-Reply-To: <20004@nixpkgs.nixlore.dev>
+References: <20004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20004/commits/24e4d4d76ac16002d02e8432b502d2e9a77f0d8e
 X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+- switched from rev to official release
+- added preBuild to install gx dependencies
+- removed broken flag
 
-Adds a systemd unit for IPFS. :rocket:
-~~Don't pull before #19931~~ *has been merged!*
-
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Maximilian Güntner <code@klandest.in>
 ---
+ pkgs/applications/networking/ipfs/default.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20004
-base-commit: 1573858d3720d2bb31dc0aaf0cbccacf722226bd
+diff --git a/pkgs/applications/networking/ipfs/default.nix b/pkgs/applications/networking/ipfs/default.nix
+index 79e2185f04e6..7f598378d75e 100644
+--- a/pkgs/applications/networking/ipfs/default.nix
++++ b/pkgs/applications/networking/ipfs/default.nix
+@@ -1,9 +1,9 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub }:
++{ stdenv, buildGoPackage, fetchFromGitHub, gx, gx-go }:
+ 
+ buildGoPackage rec {
+   name = "ipfs-${version}";
+-  version = "i20160112--${stdenv.lib.strings.substring 0 7 rev}";
+-  rev = "7070b4d878baad57dcc8da80080dd293aa46cabd";
++  version = "0.4.4";
++  rev = "d905d485192616abaea25f7e721062a9e1093ab9";
+ 
+   goPackagePath = "github.com/ipfs/go-ipfs";
+ 
+@@ -11,12 +11,18 @@ buildGoPackage rec {
+     owner = "ipfs";
+     repo = "go-ipfs";
+     inherit rev;
+-    sha256 = "1b7aimnbz287fy7p27v3qdxnz514r5142v3jihqxanbk9g384gcd";
++    sha256 = "06iq7fmq7p0854aqrnmd0f0jvnxy9958wvw7ibn754fdfii9l84l";
+   };
+ 
++  buildInputs = [ gx gx-go ];
++
++  # Extra build step for gx dependecies
++  preBuild = ''
++    (cd "go/src/${goPackagePath}"; gx install)
++  '';
++
+   meta = with stdenv.lib; {
+     description = "A global, versioned, peer-to-peer filesystem";
+     license = licenses.mit;
+-    broken = true;
+   };
+ }
