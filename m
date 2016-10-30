@@ -1,42 +1,23 @@
-From: "Matthias Herrmann" <matthias.mh.herrmann@googlemail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyload change: another patch for missing templates
-Date: Sun, 30 Oct 2016 12:15:52 +0000
-Message-ID: <19993.patch.e89c247d1b1c@nixpkgs.nixlore.dev>
-In-Reply-To: <19993@nixpkgs.nixlore.dev>
-References: <19993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Make netcat-openbsd the default netcat
+Date: Sun, 30 Oct 2016 12:38:33 +0000
+Message-ID: <19982.rc85659034@nixpkgs.nixlore.dev>
+In-Reply-To: <19982.rc85656834@nixpkgs.nixlore.dev>
+References: <19982@nixpkgs.nixlore.dev> <19982.rc85656834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19993/commits/e89c247d1b1cbd13c7036a17fdcc3a6f2355cb83
-X-GitHub-Login: 2chilled
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19982#discussion_r85659034
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/pyload/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/tests/hibernate.nix b/nixos/tests/hibernate.nix
+> @@ -36,7 +36,7 @@ import ./make-test.nix (pkgs: {
+>        $machine->waitForShutdown;
+>        $machine->start;
+>        $probe->waitForUnit("network.target");
+> -      $probe->waitUntilSucceeds("echo test | nc -c machine 4444");
+> +      $probe->waitUntilSucceeds("echo test | nc -q 0 machine 4444");
 
-diff --git a/pkgs/applications/networking/pyload/default.nix b/pkgs/applications/networking/pyload/default.nix
-index 04770cf7bef0..9be45e126a12 100644
---- a/pkgs/applications/networking/pyload/default.nix
-+++ b/pkgs/applications/networking/pyload/default.nix
-@@ -19,7 +19,7 @@ pythonPackages.buildPythonApplication rec {
-       };
-       setupPyPatch = fetchpatch {
-         url = "https://patch-diff.githubusercontent.com/raw/pyload/pyload/pull/2638.diff";
--        sha256 = "1gmvsmlcvb96g48kibv47cbmb5slivy3c5qflb5n0qc8k7axg3i9";
-+        sha256 = "006g4qbl582262ariflbyfrszcx8ck2ac1cpry1f82f76p4cgf6z";
-       };
-     in [ configParserPatch setupPyPatch ];
- 
-@@ -28,8 +28,8 @@ pythonPackages.buildPythonApplication rec {
-   ];
- 
-   propagatedBuildInputs = with pythonPackages; [
--    pycurl jinja2 beaker thrift simplejson pycrypto feedparser pyqt4 gdbm
--    tkinter beautifulsoup
-+    pycurl jinja2 beaker thrift simplejson pycrypto feedparser tkinter
-+    beautifulsoup
-   ];
- 
-   #remove this once the PR patches above are merged. Needed because githubs diff endpoint
+Oh, it is not needed indeed, let me fix that.
