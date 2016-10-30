@@ -1,33 +1,32 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc-cross-wrapper: Fix include path
-Date: Sun, 30 Oct 2016 21:28:36 +0000
-Message-ID: <20005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc-cross-wrapper: Fix include path
+Date: Sun, 30 Oct 2016 21:28:37 +0000
+Message-ID: <20005.patch.88484f4d0e0e@nixpkgs.nixlore.dev>
+In-Reply-To: <20005@nixpkgs.nixlore.dev>
+References: <20005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20005/commits/88484f4d0e0e305b92fc0f26e7239cea9f2cf0e5
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Include files are typically in the libc package's `dev` output but previously `-isystem` was looking in `out`, resulting in my cross-compilation environment not finding its include files.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/gcc-cross-wrapper/builder.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20005
-base-commit: 4a1f73ab89882542469aa26039085d73c4ec788f
+diff --git a/pkgs/build-support/gcc-cross-wrapper/builder.sh b/pkgs/build-support/gcc-cross-wrapper/builder.sh
+index 1bdda9696536..b729144b8601 100644
+--- a/pkgs/build-support/gcc-cross-wrapper/builder.sh
++++ b/pkgs/build-support/gcc-cross-wrapper/builder.sh
+@@ -8,7 +8,7 @@ mkdir $out/nix-support
+ cflagsCompile="-B$out/bin/"
+ 
+ if test -z "$nativeLibc" -a -n "$libc"; then
+-    cflagsCompile="$cflagsCompile -B$gccLibs/lib -B$libc/lib/ -isystem $libc/include"
++    cflagsCompile="$cflagsCompile -B$gccLibs/lib -B$libc/lib/ -isystem $libc_dev/include"
+     ldflags="$ldflags -L$libc/lib"
+     # Get the proper dynamic linker for glibc and uclibc. 
+     dlinker=`eval 'echo $libc/lib/ld*.so.?'`
