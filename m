@@ -1,15 +1,33 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: expand response files
-Date: Sun, 30 Oct 2016 15:32:11 +0000
-Message-ID: <19998.c257157940@nixpkgs.nixlore.dev>
-In-Reply-To: <19998@nixpkgs.nixlore.dev>
-References: <19998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cherrytree: 0.37.1 -> 0.37.6
+Date: Sun, 30 Oct 2016 15:33:16 +0000
+Message-ID: <19999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19998#issuecomment-257157940
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19999
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any advice on testing this properly without building _everything_ on my machine?
+###### Motivation for this change
+
+New version
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/19999
+base-commit: 4df3bb7e08f06bc1097ffa10e72a7e33345e0d71
