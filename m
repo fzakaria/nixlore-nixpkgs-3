@@ -1,15 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: Preserve config and other arguments when recurring, while preventing information leak
-Date: Mon, 31 Oct 2016 19:29:39 +0000
-Message-ID: <19940.c257395347@nixpkgs.nixlore.dev>
-In-Reply-To: <19940@nixpkgs.nixlore.dev>
-References: <19940@nixpkgs.nixlore.dev>
+Subject: Re: Ruby depends on gcc at runtime (through groff)
+Date: Mon, 31 Oct 2016 19:32:19 +0000
+Message-ID: <20027.c257396036@nixpkgs.nixlore.dev>
+In-Reply-To: <20027@nixpkgs.nixlore.dev>
+References: <20027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19940#issuecomment-257395347
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20027#issuecomment-257396036
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 That's not that I don't like them, but more that they are not related to this pull request.
+Oh, good point, perhaps it's best to sever the link there.
