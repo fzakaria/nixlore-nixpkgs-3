@@ -1,27 +1,27 @@
-From: "gkleen" <gkleen@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Postsrsd: additional configuration
-Date: Mon, 31 Oct 2016 15:48:37 +0000
-Message-ID: <19933.rc85767849@nixpkgs.nixlore.dev>
-In-Reply-To: <19933.rc85749227@nixpkgs.nixlore.dev>
-References: <19933@nixpkgs.nixlore.dev> <19933.rc85749227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] services: Add Interplanetary File System service
+Date: Mon, 31 Oct 2016 15:52:42 +0000
+Message-ID: <20004.rc85768796@nixpkgs.nixlore.dev>
+In-Reply-To: <20004.rc85669187@nixpkgs.nixlore.dev>
+References: <20004@nixpkgs.nixlore.dev> <20004.rc85669187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19933#discussion_r85767849
-X-GitHub-Login: gkleen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20004#discussion_r85768796
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/postsrsd.nix b/nixos/modules/services/mail/postsrsd.nix
-> @@ -20,17 +20,29 @@ in {
+> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+> @@ -0,0 +1,118 @@
 > [...]
-> -        description = "Secret keys used for signing and verification";
-> +      separator = mkOption {
-> +        type = types.enum ["-" "=" "+"];
-> +        default = "=";
-> +        description = "First separator character in generated addresses";
->        };
->  
-> +      # bindAddress = mkOption {
+> +
+> +      preStart =
+> +        ''
+> +          mkdir -m 0755 -p ${cfg.dataDir}
+> +          chown ${cfg.user}:${cfg.group} ${cfg.dataDir}
+> +          if [[ ! -d ${cfg.dataDir}/.ipfs ]]; then
+> +            cd ${cfg.dataDir}
+> +            ${pkgs.runit}/bin/chpst -u "${cfg.user}:${cfg.group}" ipfs init
 
-bindAddress is available in the current [git version of postsrsd](https://github.com/roehling/postsrsd/blob/master/postsrsd.c#L222) but not [the one available via nixpkgs](https://github.com/roehling/postsrsd/blob/1.4/postsrsd.c#L207). Since I assume the option will eventually be released I thought it useful to leave it in for later inclusion.
+Sure. Changed it accordingly. runit's `chpst` is just a nice alternative if the user does not have a login shell since you need to provide that with `su`.
