@@ -1,39 +1,39 @@
 From: "rnhmjoj" <micheleguerinirocco@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vapoursynth-mvtools: 16 -> 17
-Date: Mon, 31 Oct 2016 22:17:18 +0000
-Message-ID: <20031.patch.2d16ff4dc7ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zimg: 2.2.1 -> 2.3
+Date: Mon, 31 Oct 2016 22:17:19 +0000
+Message-ID: <20031.patch.16cc856c27c6@nixpkgs.nixlore.dev>
 In-Reply-To: <20031@nixpkgs.nixlore.dev>
 References: <20031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20031/commits/2d16ff4dc7ecc9950a4e1f2bdf4a6af0c963fdd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20031/commits/16cc856c27c669cacab6e7f6a2b2adacd760b98f
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/vapoursynth-mvtools/default.nix | 6 +++---
+ pkgs/development/libraries/zimg/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/vapoursynth-mvtools/default.nix b/pkgs/development/libraries/vapoursynth-mvtools/default.nix
-index 0fb34e5953e7..8ae95bc942e5 100644
---- a/pkgs/development/libraries/vapoursynth-mvtools/default.nix
-+++ b/pkgs/development/libraries/vapoursynth-mvtools/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/development/libraries/zimg/default.nix b/pkgs/development/libraries/zimg/default.nix
+index 9e8de5a5aace..d1d0735e46d2 100644
+--- a/pkgs/development/libraries/zimg/default.nix
++++ b/pkgs/development/libraries/zimg/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
-   name = "vapoursynth-mvtools-${version}";
--  version = "16";
-+  version = "17";
+ stdenv.mkDerivation rec{
+   name = "zimg-${version}";
+-  version = "2.2.1";
++  version = "2.3";
  
    src = fetchFromGitHub {
-     owner = "dubhater";
-     repo  = "vapoursynth-mvtools";
--    rev    = "48959b868c18fa8066502f957734cbd5fb9762a0";
--    sha256 = "15xpqvfzhv0kcf3gyghni4flazi1mmj2iy6zw5834phqr52yg07z";
-+    rev    = "a2f5607420af8b8e76c0a6a06a517649bfa2c187";
-+    sha256 = "06nq46jjyfpv74i27w2m6j64avs6shl99mk601m5h5mmdgm2mvcg";
+     owner = "sekrit-twc";
+     repo  = "zimg";
+-    rev    = "e88b156fdd6d5ae647bfc68a30e86d14f214764d";
+-    sha256 = "1hb35pm9ykdyhg71drd59yy29d154m2r1mr8ikyzpi3knanjn23a";
++    rev    = "9cbe9b0de66a690bdd142bae0e656e27c1f50ade";
++    sha256 = "1qj5fr8ghgnyfjzdvgkvplicqsgyp05g3pvsdrg9yivvx32291hp";
    };
  
-   buildInputs = [
+   buildInputs = [ autoreconfHook ];
