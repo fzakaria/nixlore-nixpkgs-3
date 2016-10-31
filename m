@@ -1,36 +1,68 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adb: init module
-Date: Mon, 31 Oct 2016 10:33:04 +0000
-Message-ID: <20015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adb: init module
+Date: Mon, 31 Oct 2016 10:33:05 +0000
+Message-ID: <20015.patch.08ebb422c52c@nixpkgs.nixlore.dev>
+In-Reply-To: <20015@nixpkgs.nixlore.dev>
+References: <20015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20015/commits/08ebb422c52c61190346f5289f7e918a8fd7f115
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] OS X
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/module-list.nix  |  1 +
+ nixos/modules/programs/adb.nix | 30 ++++++++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 nixos/modules/programs/adb.nix
 
-I tested functionality of this package. This is more a request for general nitpicks.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20015
-base-commit: c76f50fec6efb716ca4cb91bcbbefba5a9f3fb4b
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 61596265124a..08d739704080 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -61,6 +61,7 @@
+   ./misc/nixpkgs.nix
+   ./misc/passthru.nix
+   ./misc/version.nix
++  ./programs/adb.nix
+   ./programs/atop.nix
+   ./programs/bash/bash.nix
+   ./programs/blcr.nix
+diff --git a/nixos/modules/programs/adb.nix b/nixos/modules/programs/adb.nix
+new file mode 100644
+index 000000000000..9ba81899e588
+--- /dev/null
++++ b/nixos/modules/programs/adb.nix
+@@ -0,0 +1,30 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++{
++  meta.maintainers = [ maintainers.mic92 ];
++
++  ###### interface
++  options = {
++    programs.adb = {
++      enable = mkOption {
++        default = false;
++        example = true;
++        type = types.bool;
++        description = ''
++          Whether to configure system to use Android Debug Bridge (adb).
++          To grant access to a user, it must be part of adbusers group:
++          <code>users.extraUsers.alice.extraGroups = ["adbusers"];</code>
++        '';
++      };
++    };
++  };
++
++  ###### implementation
++  config = mkIf config.programs.adb.enable {
++    services.udev.packages = [ pkgs.android-udev-rules ];
++    environment.systemPackages = [ pkgs.androidenv.platformTools ];
++    users.extraGroups.adbusers = {};
++  };
++}
