@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adb: init module
-Date: Mon, 31 Oct 2016 23:01:14 +0000
-Message-ID: <20015.c257445407@nixpkgs.nixlore.dev>
-In-Reply-To: <20015@nixpkgs.nixlore.dev>
-References: <20015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.loeOf: treat <elem> as [<elem>]
+Date: Mon, 31 Oct 2016 23:15:41 +0000
+Message-ID: <19670.c257447731@nixpkgs.nixlore.dev>
+In-Reply-To: <19670@nixpkgs.nixlore.dev>
+References: <19670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20015#issuecomment-257445407
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19670#issuecomment-257447731
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will automatically run adb, when i plugin in android device?
+There are a [few projects](https://github.com/search?q=loeOf&type=Code) external to nixpkgs that seem to use it, might be nicer to them to have a deprecation phase.
