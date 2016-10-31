@@ -1,19 +1,38 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "dermetfan" <dermetfan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install mezzanine for python35
-Date: Mon, 31 Oct 2016 15:41:08 +0000
-Message-ID: <19989.c257329153@nixpkgs.nixlore.dev>
-In-Reply-To: <19989@nixpkgs.nixlore.dev>
-References: <19989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add `sound.volumeStep` config option
+Date: Mon, 31 Oct 2016 15:42:49 +0000
+Message-ID: <20020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19989#issuecomment-257329153
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20020
+X-GitHub-Login: dermetfan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a PR (#20019) related to this issue.
+###### Motivation for this change
 
-At this point, mezzanine WILL NOT WORK with python-3.5. The mezzanine version we have is using django-1.6 which does not support python-3.5 (see .https://docs.djangoproject.com/en/1.10/releases/1.6/).
+Issue #17068
 
-We will need to update mezzanine version in nixpkgs at some point to fix this properly.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+
+allows user to configure the amount by which volume is increased/decreased by `sound.enableMediaKeys`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20020
+base-commit: aa2b8d25d6cc1aa35d3657212a3110cf727e816f
