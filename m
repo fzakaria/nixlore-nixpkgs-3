@@ -1,15 +1,15 @@
-From: "ryanartecona" <ryanartecona@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us: crash on meeting start
-Date: Mon, 31 Oct 2016 21:17:09 +0000
-Message-ID: <20008.c257423241@nixpkgs.nixlore.dev>
-In-Reply-To: <20008@nixpkgs.nixlore.dev>
-References: <20008@nixpkgs.nixlore.dev>
+Subject: Re: Ruby depends on gcc at runtime (through groff)
+Date: Mon, 31 Oct 2016 21:29:32 +0000
+Message-ID: <20027.c257426150@nixpkgs.nixlore.dev>
+In-Reply-To: <20027@nixpkgs.nixlore.dev>
+References: <20027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20008#issuecomment-257423241
-X-GitHub-Login: ryanartecona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20027#issuecomment-257426150
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I think that's been identified elsewhere: #17524
+That's mostly ruby itself, helped by glibc and coreutils (which are almost always needed anyway).
