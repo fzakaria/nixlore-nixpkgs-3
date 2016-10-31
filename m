@@ -1,17 +1,22 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "pschuprikov" <pschuprikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: Preserve config and other arguments when recurring, while preventing information leak
-Date: Mon, 31 Oct 2016 19:32:47 +0000
-Message-ID: <19940.c257396169@nixpkgs.nixlore.dev>
-In-Reply-To: <19940@nixpkgs.nixlore.dev>
-References: <19940@nixpkgs.nixlore.dev>
+Subject: Re: ${pkg_install_dir}/share/pkgconfig does not in PKG_CONFIG_PATH
+Date: Mon, 31 Oct 2016 19:35:08 +0000
+Message-ID: <19886.c257396784@nixpkgs.nixlore.dev>
+In-Reply-To: <19886@nixpkgs.nixlore.dev>
+References: <19886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19940#issuecomment-257396169
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19886#issuecomment-257396784
+X-GitHub-Login: pschuprikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp ...Can I rename the pull request then?
+`PKG_CONFIG_PATH` is set by `pkgconfig`'s setup hook. When you simply add package to `systemPackages` this hook does not run, and this is intentional, AFAIU.
 
-Also more seriously travis correct found a real bug. The package in all-packages that now uses `mkPackages` is broken.
+ If you want `eigen` to be seen by `pkg-config`, you can run: 
+
+``` bash
+$ nix-shell -p pkgconfig -p eigen
+$ pkg-config --cflags eigen3
+```
