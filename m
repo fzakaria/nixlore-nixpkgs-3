@@ -1,15 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "DerTim1" <DerTim1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: proposal: use netcat-openbsd as default netcat and remove netcat as a default package
-Date: Sun, 30 Oct 2016 10:27:23 +0000
-Message-ID: <19411.c257143151@nixpkgs.nixlore.dev>
-In-Reply-To: <19411@nixpkgs.nixlore.dev>
-References: <19411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: enable module support
+Date: Mon, 31 Oct 2016 06:10:47 +0000
+Message-ID: <19288.c257220473@nixpkgs.nixlore.dev>
+In-Reply-To: <19288@nixpkgs.nixlore.dev>
+References: <19288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19411#issuecomment-257143151
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19288#issuecomment-257220473
+X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GNU Netcat also doesn't support unix domain sockets.
+Sorry I wasn't able to test the build on Darwin. I think we can merge this fix.
