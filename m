@@ -1,15 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types.loeOf: treat <elem> as [<elem>]
-Date: Mon, 31 Oct 2016 23:15:41 +0000
-Message-ID: <19670.c257447731@nixpkgs.nixlore.dev>
-In-Reply-To: <19670@nixpkgs.nixlore.dev>
-References: <19670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Vapoursynth updates
+Date: Mon, 31 Oct 2016 23:34:27 +0000
+Message-ID: <20031.merged.1477956867@nixpkgs.nixlore.dev>
+In-Reply-To: <20031@nixpkgs.nixlore.dev>
+References: <20031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19670#issuecomment-257447731
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20031
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are a [few projects](https://github.com/search?q=loeOf&type=Code) external to nixpkgs that seem to use it, might be nicer to them to have a deprecation phase.
+Merged into master as a2e77d19bc54e438c39dd6621ae6dab47bb0ab08.
