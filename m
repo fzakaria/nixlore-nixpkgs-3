@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hplip: "ImportError: No module named scanext"
-Date: Mon, 31 Oct 2016 11:50:24 +0000
-Message-ID: <19878.c257274498@nixpkgs.nixlore.dev>
-In-Reply-To: <19878@nixpkgs.nixlore.dev>
-References: <19878@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us: crash on meeting start
+Date: Mon, 31 Oct 2016 12:04:13 +0000
+Message-ID: <20008.c257277059@nixpkgs.nixlore.dev>
+In-Reply-To: <20008@nixpkgs.nixlore.dev>
+References: <20008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19878#issuecomment-257274498
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20008#issuecomment-257277059
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the issue should be solved if you're on the nixpkgs-unstable channel. Could you check it?
+hmm, so updating zoom is not as easy as I had thought. I know nothing about Qt, so I am not sure what to do about it. Hopefully, somebody else can jump in.
+
+One thing I found is that the URL needs to be changed to `https://d11yldzmag5yn.cloudfront.net/prod/2.0.70790.1031/zoom_x86_64.tar.xz`.
