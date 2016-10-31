@@ -1,15 +1,15 @@
-From: "igsha" <igsha@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser doesn't work
-Date: Mon, 31 Oct 2016 06:50:21 +0000
-Message-ID: <20000.c257224575@nixpkgs.nixlore.dev>
-In-Reply-To: <20000@nixpkgs.nixlore.dev>
-References: <20000@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox appliance does not boot to KDE login
+Date: Mon, 31 Oct 2016 07:32:32 +0000
+Message-ID: <20007.c257229606@nixpkgs.nixlore.dev>
+In-Reply-To: <20007@nixpkgs.nixlore.dev>
+References: <20007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20000#issuecomment-257224575
-X-GitHub-Login: igsha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20007#issuecomment-257229606
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @jagajaga
+I believe this is from #16641 being broken again.
