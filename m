@@ -1,34 +1,37 @@
-From: "cko" <cko@users.noreply.github.com>
+From: "Christine Koppelt" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redis: 3.2.3 -> 3.2.5
-Date: Mon, 31 Oct 2016 09:12:55 +0000
-Message-ID: <20014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redis: 3.2.3 -> 3.2.5
+Date: Mon, 31 Oct 2016 09:12:56 +0000
+Message-ID: <20014.patch.37160574b90f@nixpkgs.nixlore.dev>
+In-Reply-To: <20014@nixpkgs.nixlore.dev>
+References: <20014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20014/commits/37160574b90fdda04513974266c4ee871edb7090
 X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-security vulnerability fixes (for details see: https://raw.githubusercontent.com/antirez/redis/3.2/00-RELEASENOTES)
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] OS X
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/nosql/redis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20014
-base-commit: 7f241baaafb8a748b752436468b392b4a7f73c4c
+diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
+index 7dbdf5f04a2b..59f2b4ac5cf0 100644
+--- a/pkgs/servers/nosql/redis/default.nix
++++ b/pkgs/servers/nosql/redis/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, lua }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.2.3";
++  version = "3.2.5";
+   name = "redis-${version}";
+ 
+   src = fetchurl {
+     url = "http://download.redis.io/releases/${name}.tar.gz";
+-    sha256 = "05az2g3gna5lkhh6x1a5m6yardbiig1l4ysggldlk5if8ww9qkk7";
++    sha256 = "05ak12xfkcinky6wvhy77knzd95m4vlshwka6jrdcjfqxyqww2c5";
+   };
+ 
+   buildInputs = [ lua ];
