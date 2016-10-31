@@ -1,15 +1,15 @@
-From: "Jookia" <Jookia@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseaudio: Add support for package configuration files.
-Date: Fri, 28 Oct 2016 04:24:01 +0000
-Message-ID: <16834.c256833261@nixpkgs.nixlore.dev>
-In-Reply-To: <16834@nixpkgs.nixlore.dev>
-References: <16834@nixpkgs.nixlore.dev>
+Subject: Re: Override options of modules (documentation wanted)
+Date: Mon, 31 Oct 2016 19:02:33 +0000
+Message-ID: <16884.c257388326@nixpkgs.nixlore.dev>
+In-Reply-To: <16884@nixpkgs.nixlore.dev>
+References: <16884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16834#issuecomment-256833261
-X-GitHub-Login: Jookia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16884#issuecomment-257388326
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-27 days later I've pushed the newer cleaned up version, which works on my ARM machine. It's much simpler and does the job.
+@Myrl the trailing `config` was used at one point to disambiguate the sub-[module interpretation](https://github.com/NixOS/nixpkgs/blob/master/lib/modules.nix#L108-L130).  It does not seems to be necessary now.
