@@ -1,38 +1,37 @@
-From: "stesie" <stesie@users.noreply.github.com>
+From: "Stefan Siegl" <stesie@brokenpipe.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update IntelliJ Toolbox
-Date: Mon, 31 Oct 2016 17:07:18 +0000
-Message-ID: <20023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] idea.ruby-mine: 2016.2.4 -> 2016.2.5
+Date: Mon, 31 Oct 2016 17:07:19 +0000
+Message-ID: <20023.patch.bca319d58df6@nixpkgs.nixlore.dev>
+In-Reply-To: <20023@nixpkgs.nixlore.dev>
+References: <20023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20023/commits/bca319d58df630ea4edba2b94df27d308f615b38
 X-GitHub-Login: stesie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Make newer versions of IntelliJ Toolbox available
-
-* Ruby Mine 2016.2.5
-* PhpStorm 2016.2.2
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] OS X
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/idea/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20023
-base-commit: a01d7d131edb31513123eaa0def8fb8abca60430
+diff --git a/pkgs/applications/editors/idea/default.nix b/pkgs/applications/editors/idea/default.nix
+index 96ed8532eae2..75a7a78ef90d 100644
+--- a/pkgs/applications/editors/idea/default.nix
++++ b/pkgs/applications/editors/idea/default.nix
+@@ -204,12 +204,12 @@ in
+ 
+   ruby-mine = buildRubyMine rec {
+     name = "ruby-mine-${version}";
+-    version = "2016.2.4";
++    version = "2016.2.5";
+     description = "The Most Intelligent Ruby and Rails IDE";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/ruby/RubyMine-${version}.tar.gz";
+-      sha256 = "14c1afkmny78vj434y46nja3v9smzcqsfdkhr83bqic1a0h4g84w";
++      sha256 = "1rncnm5dvhpfb7l5p2k0hs4yqzp8n1c4rvz9vldlf5k7mvwggp7p";
+     };
+     wmClass = "jetbrains-rubymine";
+   };
