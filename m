@@ -1,47 +1,38 @@
-From: "Tom Hunger" <tehunger@gmail.com>
+From: "stesie" <stesie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] altair: init at 1.0.0
-Date: Mon, 31 Oct 2016 17:06:01 +0000
-Message-ID: <20022.patch.bca7914a44e4@nixpkgs.nixlore.dev>
-In-Reply-To: <20022@nixpkgs.nixlore.dev>
-References: <20022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update IntelliJ Toolbox
+Date: Mon, 31 Oct 2016 17:07:18 +0000
+Message-ID: <20023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20022/commits/bca7914a44e403a65992b29456e8132b1302ebb7
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20023
+X-GitHub-Login: stesie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c5eed1f8bde4..3b1d7618e64d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -364,6 +364,24 @@ in {
-     };
-   };
- 
-+  altair = buildPythonPackage rec {
-+    name = "altair-1.0.0";
-+
-+    src = pkgs.fetchurl {
-+      url = "mirror://pypi/a/altair/${name}.tar.gz";
-+      sha256 = "024drhmiw8w3dl7dbal0pvnlfd3sv4n1rqywv2jb488b3fzm704r";
-+    };
-+
-+    propagatedBuildInputs = with self; [ vega pandas ipython traitlets ];
-+
-+    meta = {
-+      description = "A declarative statistical visualization library for Python.";
-+      homepage = https://github.com/altair-viz/altair;
-+      license = licenses.bsd3;
-+      platforms = platforms.linux;
-+      maintainers = with maintainers; [ teh ];
-+    };
-+  };
-   vega = buildPythonPackage rec {
-     name = "vega-0.4.4";
- 
+Make newer versions of IntelliJ Toolbox available
+
+* Ruby Mine 2016.2.5
+* PhpStorm 2016.2.2
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20023
+base-commit: a01d7d131edb31513123eaa0def8fb8abca60430
