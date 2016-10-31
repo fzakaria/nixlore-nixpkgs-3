@@ -1,22 +1,37 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "adnelson" <adnelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot make Qt 5 applications look like GTK applications
-Date: Mon, 31 Oct 2016 15:13:01 +0000
-Message-ID: <20017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker.buildUtils: use baseNameOf to allow for slashes in name
+Date: Mon, 31 Oct 2016 15:13:55 +0000
+Message-ID: <20018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20017
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20018
+X-GitHub-Login: adnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I'm using Xfce in NixOS, and I see that KDE 5 applications (e.g. Kwrite) do not respect the theme selected in the Xfce appearance settings. I have found [this section in the manual](http://nixos.org/nixos/manual/#idm140737316398704) which does not help, because the package `qt5.qtbase.gtk` does not exist.
+Fixes #20016
 
-## Technical details
+###### Things done
 
-* System: Recent NixOS 16.09
+Use `baseNameOf` on layer names, to allow for things like `name = "foo/bar:baz"`.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20017
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20018
+base-commit: aa2b8d25d6cc1aa35d3657212a3110cf727e816f
