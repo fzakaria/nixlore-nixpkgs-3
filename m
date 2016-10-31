@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adb: init module
-Date: Mon, 31 Oct 2016 10:33:06 +0000
-Message-ID: <20015.c257261019@nixpkgs.nixlore.dev>
-In-Reply-To: <20015@nixpkgs.nixlore.dev>
-References: <20015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] faust 1 and 2 update, plus adapt affected pkgs
+Date: Mon, 31 Oct 2016 11:01:53 +0000
+Message-ID: <19992.c257266347@nixpkgs.nixlore.dev>
+In-Reply-To: <19992@nixpkgs.nixlore.dev>
+References: <19992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20015#issuecomment-257261019
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19992#issuecomment-257266347
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @bjornfor and @offlinehacker to be potential reviewers.
+@magnetophon in the earlier PR that I referred to you eventually choose not to group and include the items.
