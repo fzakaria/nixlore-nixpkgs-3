@@ -1,15 +1,15 @@
-From: "canndrew" <canndrew@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hplip: "ImportError: No module named scanext"
-Date: Mon, 31 Oct 2016 13:55:23 +0000
-Message-ID: <19878.closed.1477922123@nixpkgs.nixlore.dev>
-In-Reply-To: <19878@nixpkgs.nixlore.dev>
-References: <19878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: expand response files
+Date: Mon, 31 Oct 2016 14:08:39 +0000
+Message-ID: <19998.merged.1477922919@nixpkgs.nixlore.dev>
+In-Reply-To: <19998@nixpkgs.nixlore.dev>
+References: <19998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19878
-X-GitHub-Login: canndrew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19998
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as 1ad1edbb32ce01ba8b47d8e8dad357b0edd6a4dc.
