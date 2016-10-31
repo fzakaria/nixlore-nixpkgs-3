@@ -1,80 +1,84 @@
-From: "ryanartecona" <ryanartecona@users.noreply.github.com>
+From: "KibaFox" <KibaFox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zoom-us: crash on meeting start
-Date: Mon, 31 Oct 2016 00:19:26 +0000
-Message-ID: <20008@nixpkgs.nixlore.dev>
+Subject: Bumblebee gives an error on ThinkPad - DRM interface version 1.4: Permission denied
+Date: Mon, 31 Oct 2016 00:47:36 +0000
+Message-ID: <20009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20008
-X-GitHub-Login: ryanartecona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20009
+X-GitHub-Login: KibaFox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-Using the zoom-us package, the zoom client starts up and most screens seem to work. However, when I go to actually start a meeting, video from my webcam never shows in the window, and after a few seconds, the whole zoom client crashes. If started from a shell, I get this output (last few lines printed upon crash).
+With bumblebee enabled, and trying to run `optirun glxgears` or `optirun -vv nvidia-settings`, I get the following error:
 
-zoom-us crash output
 ```
-AppIconMgr::systemDesktopName log Desktop Name: none + i3 
-pmap: argument missing
-[CZPClientLogMgr::LogClientEnvironment] [MacAddr: D0:17:C2:D1:B2:5D][client: Linux][OS: NixOS 16.09.773.b8ede35 (Flounder)][Hardware: CPU Core:4 Frenquency:3.4 G Memory size:15993MB CPU Brand:Intel(R) Core(TM) i5-4460  CPU @ 3.20GHz][Req ID: ]
-Linux Client Version is 2.0.52458.0531
-Graphics Card Info:: 01:00.0 VGA compatible controller: NVIDIA Corporation GK104 [GeForce GTX 760](rev a1)
-QSG_RENDER_LOOP is 
-Fontconfig warning: line 146: blank doesn't take any effect anymore. please remove it from your fonts.conf
-pmap: argument missing
-pmap: argument missing
-pmap: argument missing
-ALSA lib pcm_dsnoop.c:654:(snd_pcm_dsnoop_open) unable to open slave
-pmap: argument missing
-error was 0
-pmap: argument missing
-pmap: argument missing
-pmap: argument missing
-pmap: argument missing
-pmap: argument missing
-QSocketNotifier: Can only be used with threads started with QThread
-QSocketNotifier: Can only be used with threads started with QThread
-CSBConfUI::OnConfStatusChanged  cmd:59, ret:0
-CSBConfUI::OnConfStatusChanged  cmd:23, ret:0
-CSBConfUI::OnConfStatusChanged  cmd:27, ret:1
-CSBConfUI::OnConfStatusChanged  cmd:28, ret:1
-CSBConfUI::OnConfStatusChanged  cmd:25, ret:0
-CSBConfUI::OnConfStatusChanged  cmd:71, ret:0
-CSBConfUI::OnConfStatusChanged  cmd:79, ret:0
-CSBConfUI::OnConfStatusChanged  cmd:9, ret:1
-CSBConfUI::OnConfStatusChanged  cmd:59, ret:0
-CSBConfUI::OnConfStatusChanged  cmd:23, ret:0
-CSBConfUI::OnConfStatusChanged  cmd:27, ret:1
-CSBConfUI::OnConfStatusChanged  cmd:28, ret:1
-CSBConfUI::OnConfStatusChanged  cmd:25, ret:0
-CSBConfUI::OnConfStatusChanged  cmd:71, ret:0
-CSBConfUI::OnConfStatusChanged  cmd:79, ret:0
-CSBConfUI::OnConfStatusChanged  cmd:9, ret:1
-CSBConfUI::OnConfStatusChanged  cmd:73, ret:0
-CSBConfUI::OnConfStatusChanged  cmd:6, ret:0
-CSBConfUI::OnConfStatusChanged  cmd:8, ret:0
-CSBConfUI::OnConfStatusChanged  cmd:7, ret:0
-zoom-us: pcm.c:2828: snd_pcm_area_copy: Assertion `src < dst || src >= dst + bytes' failed.
-fish: “zoom-us” terminated by signal SIGABRT (Abort)
+/dev/dri/card0: failed to set DRM interface version 1.4: Permission denied
 ```
-I can't tell if this is just a weird issue with my webcam, the zoom package, something else, or what. I'm a little at a loss for debugging on my own, so any ideas would be helpful.
 
-I'd love to get this fixed, though, since it's the last major obstacle keeping me from switching from macOS to NixOS for daily work.
+Here's the exact output I get from _glxgears_:
 
-cc @k0001
+```
+$ optirun glxgears
+[27399.443626] [ERROR]Cannot access secondary GPU - error: [XORG] (EE) /dev/dri/card0: failed to set DRM interface version 1.4: Permission denied
+
+[27399.443651] [ERROR]Aborting because fallback start is disabled.
+```
+
+And here's the exact output I get from _nvidia-settings_:
+
+```
+ $ optirun -vv nvidia-settings
+[27263.604447] [DEBUG]Reading file: /nix/store/4kzhdhbcs0cy0g9gvgjsmlswp86ydylb-bumblebee-3.2.1/etc/bumblebee/bumblebee.conf
+[27263.604617] [DEBUG]optirun version 3.2.1 starting...
+[27263.604622] [DEBUG]Active configuration:
+[27263.604624] [DEBUG] bumblebeed config file: /nix/store/4kzhdhbcs0cy0g9gvgjsmlswp86ydylb-bumblebee-3.2.1/etc/bumblebee/bumblebee.conf
+[27263.604625] [DEBUG] X display: :8
+[27263.604627] [DEBUG] LD_LIBRARY_PATH: /nix/store/l5rpp0k4l2npcxkd461s0i3dnfsvq8w5-nvidia-x11-367.35-4.4.24/lib:/nix/store/ywk3jz6j7yz404hcyc42nx4v8xl5cch3-nvidia-x11-367.35/lib
+[27263.604629] [DEBUG] Socket path: /var/run/bumblebee.socket
+[27263.604630] [DEBUG] Accel/display bridge: auto
+[27263.604640] [DEBUG] VGL Compression: proxy
+[27263.604642] [DEBUG] VGLrun extra options:
+[27263.604644] [DEBUG] Primus LD Path: /usr/lib/primus:/usr/lib32/primus
+[27263.604658] [DEBUG]Using auto-detected bridge virtualgl
+[27263.835471] [INFO]Response: No - error: [XORG] (EE) /dev/dri/card0: failed to set DRM interface version 1.4: Permission denied
+
+[27263.835487] [ERROR]Cannot access secondary GPU - error: [XORG] (EE) /dev/dri/card0: failed to set DRM interface version 1.4: Permission denied
+
+[27263.835492] [DEBUG]Socket closed.
+[27263.835502] [ERROR]Aborting because fallback start is disabled.
+[27263.835507] [DEBUG]Killing all remaining processes.
+```
 ### Steps to reproduce
-``` bash
-nix-env -iA nixpkgs.zoom-us
-zoom-us
-# log in
-# start a meeting
+
+I'm producing this on my ThinkPad T530.  It has an NVIDIA NVS 5400M with Optimus support.  I added the following to my configuration:
+
 ```
+hardware.bumblebee.enable = true;
+hardware.bumblebee.connectDisplay = true;
+```
+
+After finding an article on the Arch Wiki on troubleshooting Bumblebee I followed [the suggestion on resolving this issue](https://wiki.archlinux.org/index.php/bumblebee#.2Fdev.2Fdri.2Fcard0:_failed_to_set_DRM_interface_version_1.4:_Permission_denied), and I tried adding the following to my configuration:
+
+```
+  services.xserver.config = ''
+    Section "Screen"
+      Identifier "Default Screen"
+      Device "DiscreteNvidia"
+    EndSection
+  '';
+```
+
+However, this did not fix the issue.  It might be because this doesn't change `/etc/bumblebee/xorg.conf.nvidia` (or equivalent in NixOS).
+
+You can find my exact configuration here: [nixos/hardware/thinkpad_t530.nix](https://github.com/KibaFox/nixos/blob/7dbfecc0d1d26db3989fca9319120948f3cd56b5/hardware/thinkpad_t530.nix#L43-L55)
 ## Technical details
-- System: 16.09.773.b8ede35 (Flounder)
+- System: NixOS: 16.09.733.246c937 (Flounder)
 - Nix version: nix-env (Nix) 1.11.4
-- Nixpkgs version: 16.09.773.b8ede35
+- Nixpkgs version: 16.09.733.246c937
+- Hardware: ThinkPad T530 Type 2429AW8 w/ NVIDIA NVS 5400M
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20008
+GitHub: https://github.com/NixOS/nixpkgs/issues/20009
