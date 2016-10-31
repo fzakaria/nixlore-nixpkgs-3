@@ -1,23 +1,35 @@
-From: "ryanartecona" <ryanartecona@users.noreply.github.com>
+From: "zraexy" <zraexy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us: crash on meeting start
-Date: Mon, 31 Oct 2016 04:22:29 +0000
-Message-ID: <20008.c257211364@nixpkgs.nixlore.dev>
-In-Reply-To: <20008@nixpkgs.nixlore.dev>
-References: <20008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: fix alphabetical sorting
+Date: Mon, 31 Oct 2016 04:45:08 +0000
+Message-ID: <20011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20008#issuecomment-257211364
-X-GitHub-Login: ryanartecona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20011
+X-GitHub-Login: zraexy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus Ah, ok. I had goofed the formatting in the issue description. You should be able to see the log output there now.
+###### Motivation for this change
 
-The app seems to behave normally until this line.
-```
-zoom-us: pcm.c:2828: snd_pcm_area_copy: Assertion `src < dst || src >= dst + bytes' failed.
-```
-After some googling, this appears to be an issue with the alsa lib: there's an alsa-devel thread about this bug starting [here](http://mailman.alsa-project.org/pipermail/alsa-devel/2016-June/thread.html#108915).
+Not all handles are in alphabetical order.
 
-There's also a small mention of the same bug on the page for Arch's zoom [here](https://aur.archlinux.org/packages/zoom/?comments=all) (scroll down the comment "pmig commented on 2016-05-02 14:51"), in which the user says "installing pulseaudio" made the issue go away. I guess I'll try that next, but I'm not super hopeful.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20011
+base-commit: 822f480922fe2a0a38bc9de429cb2457b2eda96f
