@@ -1,15 +1,17 @@
-From: "dermetfan" <dermetfan@users.noreply.github.com>
+From: "3noch" <3noch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add `sound.volumeStep` config option
-Date: Mon, 31 Oct 2016 16:04:04 +0000
-Message-ID: <20020.c257336236@nixpkgs.nixlore.dev>
-In-Reply-To: <20020@nixpkgs.nixlore.dev>
-References: <20020@nixpkgs.nixlore.dev>
+Subject: Re: Nixops deployment builds "all-cabal-hashes" repository for callHackage on the remote machine
+Date: Mon, 31 Oct 2016 16:06:59 +0000
+Message-ID: <20012.c257337166@nixpkgs.nixlore.dev>
+In-Reply-To: <20012@nixpkgs.nixlore.dev>
+References: <20012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20020#issuecomment-257336236
-X-GitHub-Login: dermetfan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20012#issuecomment-257337166
+X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra Fair point. `sound.enableMediaKeys` does not work if PulseAudio is enabled, at least not without `hardware.pulseaudio.systemWide = true` or other extra work, because amixer is run as root and cannot connect to the user's PulseAudio daemon. That took me a while to figure out when I worked on this change, so even though it's disappointing, I understand your opinion.
+@peti: Ah I see your confusion. For Haskell, nix must build executable binaries but my host macOS machine _cannot_ be used to build anything Haskell-related if it needs to run on NixOS (because GHC is not able to cross-compile, at least not as it is in nixpkgs today). This is why things end up getting built on the remote server: it's the only server that nixops knows about that can properly build the binaries. I can get around this issue by first deploying to a NixOS VM locally. Then my host's (macOS) nix store will end up containing the closure for a NixOS build. I then deploy to the remote and the closure gets copied. But...when using `callHackage`, the closure is not 100% deterministic. So deploying to my NixOS VM first is _not_ enough to create the entire NixOS-compatible closure on my macOS host. So when I deploy to the remote server, nixops (sometimes) ends up needing to fulfill the all-cabal-hashes derivation (since it's not deterministic) and it decides, for some reason, that it cannot be done on my macOS host and must instead be done on the NixOS remote. But this is a domino effect that then requires my remote to re-evaluate all the cabal expressions, etc.
+
+My main, primary, point is: all-cabal-hashes really does need to be deterministic to support edge cases like mine.
