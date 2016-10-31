@@ -1,17 +1,17 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "3noch" <3noch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve memory consumption of overriding functions
-Date: Mon, 31 Oct 2016 19:38:14 +0000
-Message-ID: <19815.c257397578@nixpkgs.nixlore.dev>
-In-Reply-To: <19815@nixpkgs.nixlore.dev>
-References: <19815@nixpkgs.nixlore.dev>
+Subject: Re: Nixops deployment builds "all-cabal-hashes" repository for callHackage on the remote machine
+Date: Mon, 31 Oct 2016 19:47:21 +0000
+Message-ID: <20012.c257399764@nixpkgs.nixlore.dev>
+In-Reply-To: <20012@nixpkgs.nixlore.dev>
+References: <20012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19815#issuecomment-257397578
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20012#issuecomment-257399764
+X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aneeshusa indeed, this is only for `override` and not `overridDerivation`.  I have other plans for `overrideDerivation` but these would be as heavy changes to nixpkgs.
+@copumpkin Non-determinism is very hard to reproduce 😉 . The fact that all-cabal-hashes is non-deterministic is obvious from its source! I'm merely suggesting that we just do what nix normally encourages and actually be deterministic like we should.
 
-@cstrahan This should not change this feature.  The idea is that instead of keeping the result of the `import path`, we would keep `path` instead.
+@peti and I discussed this on #nixos IRC a couple days ago and people were expressing concern that all-cabal-hashes (and therefore `callHackage`) is not deterministic. We concluded that it was sort of "ok" since it would still end up resulting in the same artifacts even though it would actually do work in the process. This issue is meant to point out that we really need to change all-cabal-hashes to be deterministic after all.
