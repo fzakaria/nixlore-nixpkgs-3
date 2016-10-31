@@ -1,35 +1,36 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skrooge2: 2.4.0 -> 2.5.0
-Date: Mon, 31 Oct 2016 22:34:28 +0000
-Message-ID: <20032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skrooge2: 2.4.0 -> 2.5.0
+Date: Mon, 31 Oct 2016 22:34:29 +0000
+Message-ID: <20032.patch.b850914355e5@nixpkgs.nixlore.dev>
+In-Reply-To: <20032@nixpkgs.nixlore.dev>
+References: <20032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20032/commits/b850914355e574791d4790c1b8ca9f3aee34df29
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package upgrade
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] OS X
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/skrooge/2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20032
-base-commit: d0bb7f0c535132479dd66d975129db2a11d1afc4
+diff --git a/pkgs/applications/office/skrooge/2.nix b/pkgs/applications/office/skrooge/2.nix
+index f9be34efd953..6751e7d6d116 100644
+--- a/pkgs/applications/office/skrooge/2.nix
++++ b/pkgs/applications/office/skrooge/2.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "skrooge-${version}";
+-  version = "2.4.0";
++  version = "2.5.0";
+ 
+   src = fetchurl {
+     url = "http://download.kde.org/stable/skrooge/${name}.tar.xz";
+-    sha256 = "132d022337140f841f51420536c31dfe07c90fa3a38878279026825f5d2526fe";
++    sha256 = "03ayrrr7rrj1jl1qh3sgn56hbi44wn4ldgcj08b93mqw7wdvpglp";
+   };
+ 
+   nativeBuildInputs = [ cmake ecm makeQtWrapper ];
