@@ -1,22 +1,17 @@
-From: "pschuprikov" <pschuprikov@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ${pkg_install_dir}/share/pkgconfig does not in PKG_CONFIG_PATH
-Date: Mon, 31 Oct 2016 19:35:08 +0000
-Message-ID: <19886.c257396784@nixpkgs.nixlore.dev>
-In-Reply-To: <19886@nixpkgs.nixlore.dev>
-References: <19886@nixpkgs.nixlore.dev>
+Subject: Re: Improve memory consumption of overriding functions
+Date: Mon, 31 Oct 2016 19:38:14 +0000
+Message-ID: <19815.c257397578@nixpkgs.nixlore.dev>
+In-Reply-To: <19815@nixpkgs.nixlore.dev>
+References: <19815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19886#issuecomment-257396784
-X-GitHub-Login: pschuprikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19815#issuecomment-257397578
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`PKG_CONFIG_PATH` is set by `pkgconfig`'s setup hook. When you simply add package to `systemPackages` this hook does not run, and this is intentional, AFAIU.
+@aneeshusa indeed, this is only for `override` and not `overridDerivation`.  I have other plans for `overrideDerivation` but these would be as heavy changes to nixpkgs.
 
- If you want `eigen` to be seen by `pkg-config`, you can run: 
-
-``` bash
-$ nix-shell -p pkgconfig -p eigen
-$ pkg-config --cflags eigen3
-```
+@cstrahan This should not change this feature.  The idea is that instead of keeping the result of the `import path`, we would keep `path` instead.
