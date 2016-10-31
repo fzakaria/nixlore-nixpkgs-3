@@ -1,15 +1,17 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "canndrew" <canndrew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixops deployment builds "all-cabal-hashes" repository for callHackage on the remote machine
-Date: Mon, 31 Oct 2016 13:46:59 +0000
-Message-ID: <20012.c257297385@nixpkgs.nixlore.dev>
-In-Reply-To: <20012@nixpkgs.nixlore.dev>
-References: <20012@nixpkgs.nixlore.dev>
+Subject: Re: hplip: "ImportError: No module named scanext"
+Date: Mon, 31 Oct 2016 13:55:23 +0000
+Message-ID: <19878.c257299682@nixpkgs.nixlore.dev>
+In-Reply-To: <19878@nixpkgs.nixlore.dev>
+References: <19878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20012#issuecomment-257297385
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19878#issuecomment-257299682
+X-GitHub-Login: canndrew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti Well my point is that because `callHackage` _always_ pulls down a new version of all-cabal-hashes, the dependency closure for _any_ derivation that uses `callHackage` is non-deterministic. Although in practice it works out fine for builds (because it all ends up being the same anyway), to `nix` it appears non-deterministic which makes nixops do more work than necessary.
+I don't get the python import error anymore but it still doesn't detect the scanner. I tried it on my gentoo box and it worked fine.
+
+Closing because I have no idea whether this is a nixpkgs issue and because the import error is fixed.
