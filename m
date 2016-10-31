@@ -1,27 +1,28 @@
-From: "pschuprikov" <pschuprikov@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: installed terminfo does not load correctly when logging in to a zsh user over ssh
-Date: Mon, 31 Oct 2016 21:11:29 +0000
-Message-ID: <19785.c257421833@nixpkgs.nixlore.dev>
-In-Reply-To: <19785@nixpkgs.nixlore.dev>
-References: <19785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imv: 2.1.2 -> 2.1.3
+Date: Mon, 31 Oct 2016 21:13:50 +0000
+Message-ID: <20030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19785#issuecomment-257421833
-X-GitHub-Login: pschuprikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20030
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think, I got it. The problem is that `TERMINFO_DIRS` is set [here](https://github.com/NixOS/nixpkgs/blob/56904d7c423f2b13b37fbd29f39bbb4b52bc7824/nixos/modules/programs/environment.nix#L37) and the corresponding `export TERMINFO_DIRS=...` is executed inside login shell, thus, login shell process itself doesn't have `TERMINFO_DIRS` in its own environment.
+###### Things done
 
-I added this to `configuration.nix`:
+- [x] Tested using sandboxing
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-``` nix
-environment.sessionVariables = {
-  TERMINFO_DIRS = "/run/current-system/sw/share/terminfo";
-};
-```
+---
 
-And it works now.
-
- I'm not quite certain how to proceed with pull request since I don't understand the purpose of `profileRelativeEnvVars` and why `TERMINFO_DIRS` was put there and not in `variables`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20030
+base-commit: e675b2c0deb24aabbefbfe342945c20cab616bfb
