@@ -1,15 +1,28 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixops deployment builds "all-cabal-hashes" repository for callHackage on the remote machine
-Date: Mon, 31 Oct 2016 21:03:41 +0000
-Message-ID: <20012.c257419981@nixpkgs.nixlore.dev>
-In-Reply-To: <20012@nixpkgs.nixlore.dev>
-References: <20012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zimg: 2.1.2 -> 2.1.3
+Date: Mon, 31 Oct 2016 21:10:17 +0000
+Message-ID: <20029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20012#issuecomment-257419981
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20029
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I see. This looks really scary, I agree: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/haskell-modules/default.nix#L9-L15
+###### Things done
+
+- [x] Tested using sandboxing
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20029
+base-commit: e675b2c0deb24aabbefbfe342945c20cab616bfb
