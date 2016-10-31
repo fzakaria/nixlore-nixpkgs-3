@@ -1,15 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fail loudly when importing pkgs.lib inside the module system
-Date: Mon, 31 Oct 2016 17:12:18 +0000
-Message-ID: <19899.c257356036@nixpkgs.nixlore.dev>
-In-Reply-To: <19899@nixpkgs.nixlore.dev>
-References: <19899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: 2016-10-25 -> 2016-10-31
+Date: Mon, 31 Oct 2016 17:18:06 +0000
+Message-ID: <20021.merged.1477934286@nixpkgs.nixlore.dev>
+In-Reply-To: <20021@nixpkgs.nixlore.dev>
+References: <20021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19899#issuecomment-257356036
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20021
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good to me.
+Merged into master as ea92304a6af9ca5cb2990d1ec9775c3d96113d2e.
