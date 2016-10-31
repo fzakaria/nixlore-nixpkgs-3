@@ -1,15 +1,15 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkDerivation: add overrideAttrs function
-Date: Sun, 30 Oct 2016 16:48:58 +0000
-Message-ID: <18660.c257162486@nixpkgs.nixlore.dev>
-In-Reply-To: <18660@nixpkgs.nixlore.dev>
-References: <18660@nixpkgs.nixlore.dev>
+Subject: Re: ruby packages installed in system env step on each other
+Date: Mon, 31 Oct 2016 14:45:45 +0000
+Message-ID: <18778.c257312967@nixpkgs.nixlore.dev>
+In-Reply-To: <18778@nixpkgs.nixlore.dev>
+References: <18778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18660#issuecomment-257162486
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18778#issuecomment-257312967
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @domenkozar! Can I request that this be cherry-picked to `16.09`/stable?
+Weird, I can't reproduce the issue on the nixos-16.09 channel.
