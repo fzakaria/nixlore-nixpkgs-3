@@ -1,15 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Electron: Added support for OS X.
-Date: Mon, 31 Oct 2016 23:53:30 +0000
-Message-ID: <19696.merged.1477958010@nixpkgs.nixlore.dev>
-In-Reply-To: <19696@nixpkgs.nixlore.dev>
-References: <19696@nixpkgs.nixlore.dev>
+Subject: Re: openssl.bin depends on perl because of c_rehash
+Date: Tue, 01 Nov 2016 00:04:23 +0000
+Message-ID: <19965.c257456060@nixpkgs.nixlore.dev>
+In-Reply-To: <19965@nixpkgs.nixlore.dev>
+References: <19965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19696
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19965#issuecomment-257456060
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecbb932957a92212423eb4fa3ea29ae0ba272ef6.
+Maybe just stick `c_rehash` into an output by itself, and make `$bin/bin/c_rehash` into a script that tells you where to find the real one?
