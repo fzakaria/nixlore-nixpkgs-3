@@ -1,33 +1,44 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.servant_0_9: fix compilation issue #19819
-Date: Tue, 01 Nov 2016 23:37:51 +0000
-Message-ID: <20068.c257731411@nixpkgs.nixlore.dev>
-In-Reply-To: <20068@nixpkgs.nixlore.dev>
-References: <20068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vsftpd service: add extraConfig option, set anon_root
+Date: Tue, 01 Nov 2016 23:53:54 +0000
+Message-ID: <20069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20068#issuecomment-257731411
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20069
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't managed to compile `http-api-data_0.3` with QuickCheck > 2.9 so I simply `dontCheck` it to manage a successful compilation. I have tried the following:
+###### Motivation for this change
 
-```
-http-api-data_0_3_2 = super.http-api-data_0_3_2.override {QuickCheck = self.QuickCheck_2_9_2;};
-```
+Current derivation is missing necessary features for anonymous upload.
 
-or 
+###### Things done
 
-```
- http-api-data_0_3_2 = (dontCheck super.http-api-data_0_3_2).overrideScope (self: super: {
-    QuickCheck = self.QuickCheck_2_9_2;
- });
-```
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-without success.
+---
 
-For some reason it goes as far as rebuilding `vector` which is then failing its test suite.
 
-PS: I don't clearly understand the difference between `override` and `overrideScope`.
+This commit includes two changes:
+
+  1. A new `extraConfig` option to allow administrators to set any
+     vsftpd configuration option that isn't directly supported by this
+     derivation.
+
+  2. Correctly set the `anon_root` vsftpd option to `anonymousUserHome`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20069
+base-commit: aa39f651749812117191c9cf94d929aa94461d73
