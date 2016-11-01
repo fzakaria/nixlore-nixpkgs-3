@@ -1,35 +1,42 @@
 From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] eq10q: 2.0 -> 2.1
-Date: Tue, 01 Nov 2016 02:00:38 +0000
-Message-ID: <20045.patch.d4b6b1c10892@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] samplv1: 0.7.1 -> 0.7.6
+Date: Tue, 01 Nov 2016 02:00:39 +0000
+Message-ID: <20045.patch.2515a9e6b7af@nixpkgs.nixlore.dev>
 In-Reply-To: <20045@nixpkgs.nixlore.dev>
 References: <20045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20045/commits/d4b6b1c108923de1bf3910227462b93ed45af8eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20045/commits/2515a9e6b7af0382f0c4a8878082cf5962b9e223
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/eq10q/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/samplv1/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/audio/eq10q/default.nix b/pkgs/applications/audio/eq10q/default.nix
-index 3ef69606c774..a546441996ea 100644
---- a/pkgs/applications/audio/eq10q/default.nix
-+++ b/pkgs/applications/audio/eq10q/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, fetchurl, cmake, fftw, gtkmm2, libxcb, lv2, pkgconfig, xorg }:
+diff --git a/pkgs/applications/audio/samplv1/default.nix b/pkgs/applications/audio/samplv1/default.nix
+index fa9df2f603e1..aeb8396e0a6d 100644
+--- a/pkgs/applications/audio/samplv1/default.nix
++++ b/pkgs/applications/audio/samplv1/default.nix
+@@ -1,15 +1,15 @@
+-{ stdenv, fetchurl, libjack2, libsndfile, lv2, qt4 }:
++{ stdenv, fetchurl, libjack2, alsaLib, liblo, libsndfile, lv2, qt5 }:
+ 
  stdenv.mkDerivation rec {
-   name = "eq10q-${version}";
--  version = "2.0";
-+  version = "2.1";
+   name = "samplv1-${version}";
+-  version = "0.7.1";
++  version = "0.7.6";
+ 
    src = fetchurl {
-     url = "mirror://sourceforge/project/eq10q/${name}.tar.gz";
--    sha256 = "08vlfly0qqrfqiwpn5g5php680icpk97pwnwjadmj5syhgvi0i3h";
-+    sha256 = "0brrr6ydsppi4zzn3vcgl0zgq5r8jmlcap1hpr3k43yvlwggb880";
+     url = "mirror://sourceforge/samplv1/${name}.tar.gz";
+-    sha256 = "0494w1xhhadwzvdr0v4gg5pzr2w2ah2vk896znj59j1y9gn3gilq";
++    sha256 = "071j7mi2cwhx0ml5hq8izmjb0s4yhbkscqaxfdg56xfpfsqsa63l";
    };
  
-   buildInputs = [ cmake fftw gtkmm2 libxcb lv2 pkgconfig xorg.libpthreadstubs xorg.libXdmcp xorg.libxshmfence ];
+-  buildInputs = [ libjack2 libsndfile lv2 qt4 ];
++  buildInputs = [ libjack2 alsaLib liblo libsndfile lv2 qt5.qtbase qt5.qttools];
+ 
+   meta = with stdenv.lib; {
+     description = "An old-school all-digital polyphonic sampler synthesizer with stereo fx";
