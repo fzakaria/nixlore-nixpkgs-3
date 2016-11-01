@@ -1,42 +1,35 @@
 From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] drumkv1: 0.7.1 -> 0.7.6
-Date: Tue, 01 Nov 2016 02:00:37 +0000
-Message-ID: <20045.patch.db1a7523b400@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] eq10q: 2.0 -> 2.1
+Date: Tue, 01 Nov 2016 02:00:38 +0000
+Message-ID: <20045.patch.d4b6b1c10892@nixpkgs.nixlore.dev>
 In-Reply-To: <20045@nixpkgs.nixlore.dev>
 References: <20045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20045/commits/db1a7523b400c1b0170c9ba595568f8de292ed6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20045/commits/d4b6b1c108923de1bf3910227462b93ed45af8eb
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/drumkv1/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/audio/eq10q/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/drumkv1/default.nix b/pkgs/applications/audio/drumkv1/default.nix
-index 7fdf1c347719..a14d642cd830 100644
---- a/pkgs/applications/audio/drumkv1/default.nix
-+++ b/pkgs/applications/audio/drumkv1/default.nix
-@@ -1,15 +1,15 @@
--{ stdenv, fetchurl, libjack2, libsndfile, lv2, qt4 }:
-+{ stdenv, fetchurl, libjack2, alsaLib, libsndfile, liblo, lv2, qt5 }:
- 
+diff --git a/pkgs/applications/audio/eq10q/default.nix b/pkgs/applications/audio/eq10q/default.nix
+index 3ef69606c774..a546441996ea 100644
+--- a/pkgs/applications/audio/eq10q/default.nix
++++ b/pkgs/applications/audio/eq10q/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv, fetchurl, cmake, fftw, gtkmm2, libxcb, lv2, pkgconfig, xorg }:
  stdenv.mkDerivation rec {
-   name = "drumkv1-${version}";
--  version = "0.7.1";
-+  version = "0.7.6";
- 
+   name = "eq10q-${version}";
+-  version = "2.0";
++  version = "2.1";
    src = fetchurl {
-     url = "mirror://sourceforge/drumkv1/${name}.tar.gz";
--    sha256 = "0mpf8akqaakg7vbn8gba0ns64hzhn5xzh1qxqpchcv32swn21cq4";
-+    sha256 = "0cl1rbj26nsbvg9wzsh2j8xlx69xjxn29x46ypmy3939zbk81bi6";
+     url = "mirror://sourceforge/project/eq10q/${name}.tar.gz";
+-    sha256 = "08vlfly0qqrfqiwpn5g5php680icpk97pwnwjadmj5syhgvi0i3h";
++    sha256 = "0brrr6ydsppi4zzn3vcgl0zgq5r8jmlcap1hpr3k43yvlwggb880";
    };
  
--  buildInputs = [ libjack2 libsndfile lv2 qt4 ];
-+  buildInputs = [ libjack2 alsaLib libsndfile liblo lv2 qt5.qtbase qt5.qttools ];
- 
-   meta = with stdenv.lib; {
-     description = "An old-school drum-kit sampler synthesizer with stereo fx";
+   buildInputs = [ cmake fftw gtkmm2 libxcb lv2 pkgconfig xorg.libpthreadstubs xorg.libXdmcp xorg.libxshmfence ];
