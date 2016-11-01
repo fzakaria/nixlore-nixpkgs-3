@@ -1,15 +1,27 @@
 From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve memory consumption of overriding functions
-Date: Tue, 01 Nov 2016 15:43:03 +0000
-Message-ID: <19815.c257601535@nixpkgs.nixlore.dev>
-In-Reply-To: <19815@nixpkgs.nixlore.dev>
-References: <19815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: Preserve config and other arguments when recurring, while preventing information leak
+Date: Tue, 01 Nov 2016 15:46:46 +0000
+Message-ID: <19940.rc85956152@nixpkgs.nixlore.dev>
+In-Reply-To: <19940.rc85794539@nixpkgs.nixlore.dev>
+References: <19940@nixpkgs.nixlore.dev> <19940.rc85794539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19815#issuecomment-257601535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19940#discussion_r85956152
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aneeshusa my plan for `overrideDerivation` is to completely remove it.  The only reason we need it is because we execute the `mkDerivation` function.  The idea would be to replace the `mkDerivation` call by the definition of one attribute inside the attribute set which is currently given as argument to `mkDerivation`.  With this scheme, `overrideDerivation` can be replaced by the update (`//`) operator.  Doing so will remove all the hunks that have to be kept-alive for potentially evaluating `overrideDerivation` on most derivation.
+> diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
+> @@ -57,24 +56,36 @@ let
+> [...]
+>    trivialBuilders = self: super:
+> -    (import ../build-support/trivial-builders.nix {
+> +    import ../build-support/trivial-builders.nix {
+>        inherit lib; inherit (self) stdenv stdenvNoCC; inherit (self.xorg) lndir;
+> -    });
+> +    };
+>  
+> -  stdenvDefault = self: super: (import ./stdenv.nix topLevelArguments) {} pkgs;
+
+Using `pkgs` here, whatever it is named is a terrible choice, as `stdenvCross` which depends on it rely on the fix-point result and can cause much more trouble.  I would prefer if we could replace this `pkgs` by either `self` or `super`.
