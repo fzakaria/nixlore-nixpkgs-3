@@ -1,78 +1,43 @@
-From: "nycnewman" <nycnewman@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: clisp doesn't build on Darwin
-Date: Tue, 01 Nov 2016 18:47:55 +0000
-Message-ID: <20062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lumina: init at 1.1.0-p1
+Date: Tue, 01 Nov 2016 19:12:56 +0000
+Message-ID: <20063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20062
-X-GitHub-Login: nycnewman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20063
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Attempting to install texlive.combined.scheme-full on macOS Sierra fails during clisp compilation step with following message:
+###### Motivation for this change
 
-Welcome to GNU CLISP 2.49 (2010-07-07) <http://clisp.cons.org/>
+Add the [Lumina Desktop Environment](https://lumina-desktop.org/) to NixOS.
 
-.... lots of messages about loading file xxx.lisp
+> The Lumina® Desktop Environment is a lightweight system interface designed for use on any Unix-like operating system. Lumina® is based on using plugins, which allows the entire interface to be arranged by each individual user as desired. A system wide default layout is also included, and is configurable by the system administrator. This allows every system (or user session) to be designed to maximize the individual user's productivity. (View some examples)
+> 
+> The Lumina® desktop developers understand that the point of a computer system is to run applications, so Lumina® was designed to require as few system dependencies/requirements as possible. This allows it to be used to revitalize older systems or to allow the user to run applications that may need a higher percentage of the system resources than were previously available with other desktop environments.
+> 
+> All of this results in a very lightweight, customizable, and smooth desktop experience with minimal system overhead.
 
-;; Loading file /private/var/folders/t7/p76q77kx7m55wtpsswwmb8sw0000gn/T/nix-build-clisp-2.49.drv-0/clisp-2.49/builddir/config.lisp ...
-;; Loaded file /private/var/folders/t7/p76q77kx7m55wtpsswwmb8sw0000gn/T/nix-build-clisp-2.49.drv-0/clisp-2.49/builddir/config.lisp
-Bytes permanently allocated:            182,360
-Bytes currently in use:              10,030,400
-Bytes available until next GC:        2,507,600
-Bye.
-mv lispimag.mem interpreted.mem
-./lisp.run -B . -N locale -E UTF-8 -Epathname 1:1 -Emisc 1:1 -norc -m 2MW -M interpreted.mem -q -c ../src/compiler.lisp -o ./
-;; Compiling file /private/var/folders/t7/p76q77kx7m55wtpsswwmb8sw0000gn/T/nix-build-clisp-2.49.drv-0/clisp-2.49/src/compiler.lisp ...
-;; Wrote file /private/var/folders/t7/p76q77kx7m55wtpsswwmb8sw0000gn/T/nix-build-clisp-2.49.drv-0/clisp-2.49/builddir/compiler.fas
-0 errors, 0 warnings
-*** - handle_fault error2 ! address = 0x106c25ff8 not in [0x200000000,0x200296800) !
-SIGSEGV cannot be cured. Fault address = 0x106c25ff8.
-GC count: 62
-Space collected by GC: 154829416
-Run time: 84 163342
-Real time: 85 271810
-GC time: 0 396006
-Permanently allocated: 182360 bytes.
-Currently in use: 12672456 bytes.
-Free space: 504432 bytes.
+###### Things done
 
-*** - handle_fault error2 ! address = 0x10499bf75 not in [0x200000000,0x200296800) !
-SIGSEGV cannot be cured. Fault address = 0x10499bf75.
-GC count: 62
-Space collected by GC: 154829416
-Run time: 84 163422
-Real time: 85 271892
-GC time: 0 396006
-Permanently allocated: 182360 bytes.
-Currently in use: 12672456 bytes.
-Free space: 504432 bytes.
-make: *** [Makefile:1817: compiler.fas] Segmentation fault: 11
-make: *** Deleting file 'compiler.fas'
-builder for ‘/nix/store/qshf5fqyb0wird2bc80m5nivj32277cx-clisp-2.49.drv’ failed with exit code 2
-building path(s) ‘/nix/store/kkq647kjq0j4212ayrdglz442ivbv2q0-clrscode-1.7’
-cannot build derivation ‘/nix/store/my981psq7c22djikz1s6rl52pqbg7vx0-texlive-xindy.bin-2016.drv’: 1 dependencies couldn't be built
-killing process 90918
-cannot build derivation ‘/nix/store/9mg8hacnshqqd0hpfpnygac0paflnagm-texlive-combined-full-2016.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/9mg8hacnshqqd0hpfpnygac0paflnagm-texlive-combined-full-2016.drv’ failed
-### Steps to reproduce
-
-Try to install texlive full package on macOS Sierra, i.e.
-
-nix-env -f '<nixpkgs>' -iA texlive.combined.scheme-full
-
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-macOS Sierra 10.12.1 on macBook Pro 16Gb
-
-* Nix version: (run `nix-env --version`)
-nix-env (Nix) 1.11.4
-
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-"17.03pre94812.3c6e0f1"
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20062
+
+Tested on a virtual machine with a minimal configuration file.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20063
+base-commit: fac1168816a132694a3f21f2e00654f69ab44e5f
