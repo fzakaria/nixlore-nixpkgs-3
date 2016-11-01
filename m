@@ -1,15 +1,33 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.dataenc: jailbreak
-Date: Tue, 01 Nov 2016 13:43:54 +0000
-Message-ID: <20051.merged.1478007834@nixpkgs.nixlore.dev>
-In-Reply-To: <20051@nixpkgs.nixlore.dev>
-References: <20051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fmsynth: init at 2015-02-07
+Date: Tue, 01 Nov 2016 13:45:14 +0000
+Message-ID: <20054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20051
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20054
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b5a0c276e8a889a3fffaac170b06c94018e8add.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] OS X
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20054
+base-commit: ea2907ad7a5e8cedc70b983b3cee3ad21e33ba44
