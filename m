@@ -1,15 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Malformed symbol table linking libiconv-osx
-Date: Thu, 13 Oct 2016 01:32:50 +0000
-Message-ID: <15335.c253386203@nixpkgs.nixlore.dev>
-In-Reply-To: <15335@nixpkgs.nixlore.dev>
-References: <15335@nixpkgs.nixlore.dev>
+Subject: Re: Go static compilation is broken
+Date: Tue, 01 Nov 2016 10:04:24 +0000
+Message-ID: <15399.c257529490@nixpkgs.nixlore.dev>
+In-Reply-To: <15399@nixpkgs.nixlore.dev>
+References: <15399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15335#issuecomment-253386203
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15399#issuecomment-257529490
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A note for posterity: You can put a `with-gcc:` field in a `stack.yaml`. I've had success using the `clang` from the darwin `stdenv`.
+@colemickens I can't reproduce this - is this still an issue? If so, would you mind adding a bit more detail how you're running the command? E.g. in nix-shell? Installed via nix-env?
