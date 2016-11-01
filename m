@@ -1,17 +1,34 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "mstarzyk" <mstarzyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pulseaudio works incorrectly
-Date: Tue, 01 Nov 2016 11:43:00 +0000
-Message-ID: <19695.c257546751@nixpkgs.nixlore.dev>
-In-Reply-To: <19695@nixpkgs.nixlore.dev>
-References: <19695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obnam: 1.19.1 -> 1.20.2
+Date: Tue, 01 Nov 2016 12:04:40 +0000
+Message-ID: <20050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19695#issuecomment-257546751
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20050
+X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 
-https://gist.github.com/jagajaga/49a8c9376795dc993f60ce7c94657706
-I see this. So it is closing `9` and trying native.
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20050
+base-commit: 5b8b918771237949809da53ec03c1357fcb92ee3
