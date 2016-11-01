@@ -1,42 +1,41 @@
 From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] samplv1: 0.7.1 -> 0.7.6
-Date: Tue, 01 Nov 2016 02:00:39 +0000
-Message-ID: <20045.patch.2515a9e6b7af@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] swh_lvs: git 2013-05-17 -> 1.0.16
+Date: Tue, 01 Nov 2016 02:00:40 +0000
+Message-ID: <20045.patch.a1e0dea39646@nixpkgs.nixlore.dev>
 In-Reply-To: <20045@nixpkgs.nixlore.dev>
 References: <20045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20045/commits/2515a9e6b7af0382f0c4a8878082cf5962b9e223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20045/commits/a1e0dea39646d6ee110ffe198ac1e780e3df8b62
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/samplv1/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/audio/swh-lv2/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/audio/samplv1/default.nix b/pkgs/applications/audio/samplv1/default.nix
-index fa9df2f603e1..aeb8396e0a6d 100644
---- a/pkgs/applications/audio/samplv1/default.nix
-+++ b/pkgs/applications/audio/samplv1/default.nix
-@@ -1,15 +1,15 @@
--{ stdenv, fetchurl, libjack2, libsndfile, lv2, qt4 }:
-+{ stdenv, fetchurl, libjack2, alsaLib, liblo, libsndfile, lv2, qt5 }:
+diff --git a/pkgs/applications/audio/swh-lv2/default.nix b/pkgs/applications/audio/swh-lv2/default.nix
+index ab1ba242cfd4..faa895e2e309 100644
+--- a/pkgs/applications/audio/swh-lv2/default.nix
++++ b/pkgs/applications/audio/swh-lv2/default.nix
+@@ -1,12 +1,12 @@
+-{ stdenv, fetchgit, fftwSinglePrec, libxslt, lv2, pkgconfig }:
++{ stdenv, fetchurl, fftwSinglePrec, libxslt, lv2, pkgconfig }:
  
  stdenv.mkDerivation rec {
-   name = "samplv1-${version}";
--  version = "0.7.1";
-+  version = "0.7.6";
+-  name = "swh-lv2-git-2013-05-17";
++  name = "swh-lv2-v${version}";
++  version = "1.0.16";
  
-   src = fetchurl {
-     url = "mirror://sourceforge/samplv1/${name}.tar.gz";
--    sha256 = "0494w1xhhadwzvdr0v4gg5pzr2w2ah2vk896znj59j1y9gn3gilq";
-+    sha256 = "071j7mi2cwhx0ml5hq8izmjb0s4yhbkscqaxfdg56xfpfsqsa63l";
+-  src = fetchgit {
+-    url = "https://github.com/swh/lv2.git";
+-    rev = "978d5d8f549fd22048157a6d044af0faeaacbd7f";
+-    sha256 = "10jj8sp67caxvmzjxwyzapc34jpry5nrkkp49kyyvyk5dgkpbsjw";
++  src = fetchurl {
++    url = "https://github.com/swh/lv2/archive/v${version}.tar.gz";
++    sha256 = "0j1mih0lp4fds07knp5i32in515sh0df1qi6694pmyz2wqnm295w";
    };
  
--  buildInputs = [ libjack2 libsndfile lv2 qt4 ];
-+  buildInputs = [ libjack2 alsaLib liblo libsndfile lv2 qt5.qtbase qt5.qttools];
- 
-   meta = with stdenv.lib; {
-     description = "An old-school all-digital polyphonic sampler synthesizer with stereo fx";
+   patchPhase = ''
