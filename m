@@ -1,36 +1,47 @@
 From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] sratom: 0.4.6 -> 0.6.0
-Date: Tue, 01 Nov 2016 00:33:16 +0000
-Message-ID: <20037.patch.87ffcedd31c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] raul: svn 5675 -> git 2016-09-20
+Date: Tue, 01 Nov 2016 00:33:17 +0000
+Message-ID: <20037.patch.9e82d353e39d@nixpkgs.nixlore.dev>
 In-Reply-To: <20037@nixpkgs.nixlore.dev>
 References: <20037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20037/commits/87ffcedd31c98185f49ba041e205a2ce44dfc0ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20037/commits/9e82d353e39d53d9bd40a2ccde7b0701741c5f54
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/audio/sratom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/libraries/audio/raul/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/audio/sratom/default.nix b/pkgs/development/libraries/audio/sratom/default.nix
-index a4ba4c16c872..71d7de79fe5b 100644
---- a/pkgs/development/libraries/audio/sratom/default.nix
-+++ b/pkgs/development/libraries/audio/sratom/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/audio/raul/default.nix b/pkgs/development/libraries/audio/raul/default.nix
+index 97d7dd831551..444b3ea4e867 100644
+--- a/pkgs/development/libraries/audio/raul/default.nix
++++ b/pkgs/development/libraries/audio/raul/default.nix
+@@ -1,16 +1,16 @@
+-{ stdenv, fetchsvn, boost, gtk2, pkgconfig, python }:
++{ stdenv, fetchgit, boost, gtk, pkgconfig, python }:
  
  stdenv.mkDerivation rec {
-   name = "sratom-${version}";
--  version = "0.4.6";
-+  version = "0.6.0";
+-  name = "raul-svn-${rev}";
+-  rev = "5675";
++  name = "raul-git-${rev}";
++  rev = "2016-09-20";
  
-   src = fetchurl {
-     url = "http://download.drobilla.net/${name}.tar.bz2";
--    sha256 = "080jjiyxjnj7hf25844hd9rb01grvzz1rk8mxcdnakywmspbxfd4";
-+    sha256 = "0hrxd9i66s06bpn6i3s9ka95134g3sm8yscmif7qgdzhyjqw42j4";
+-  src = fetchsvn {
+-    url = "http://svn.drobilla.net/lad/trunk/raul";
+-    rev = rev;
+-    sha256 = "0yvm3j57lch89dixx7zsip7pxsws0xxy1y6ck7a3l0534qc5kny4";
++  src = fetchgit {
++    url = "http://git.drobilla.net/cgit.cgi/raul.git";
++    rev = "f8bf77d3c3b77830aedafb9ebb5cdadfea7ed07a";
++    sha256 = "1lby508fb0n8ks6iz959sh18fc37br39d6pbapwvbcw5nckdrxwj";
    };
  
-   buildInputs = [ lv2 pkgconfig python serd sord ];
+-  buildInputs = [ boost gtk2 pkgconfig python ];
++  buildInputs = [ boost gtk pkgconfig python ];
+ 
+   configurePhase = "python waf configure --prefix=$out";
+ 
