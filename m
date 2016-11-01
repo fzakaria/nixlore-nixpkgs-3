@@ -1,26 +1,35 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mercurial: drop support for hgk GUI extension
-Date: Tue, 01 Nov 2016 16:39:23 +0000
-Message-ID: <20059.c257617841@nixpkgs.nixlore.dev>
-In-Reply-To: <20059@nixpkgs.nixlore.dev>
-References: <20059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samsung-unified-linux-driver: add 4.01.17
+Date: Tue, 01 Nov 2016 17:22:09 +0000
+Message-ID: <20060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20059#issuecomment-257617841
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20060
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main benefit is expression will become simpler. 
+###### Motivation for this change
 
-> so by default hgk won't work
+According to http://www.bchemnet.com/suldr/supported.html, my printer is supported by the 4.01.17 version. Still only printing is supported.
 
-this is another benefit: we won't lie to users that we have working hgk
+###### Things done
 
-```
-$ hg view --config "extensions.hgk="
-/bin/sh: hgk: command not found
-```
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-EDIT: perhaps I'm not running hgk correctly... I'll try to launch it on another machine
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20060
+base-commit: 0607fa18740f1c41b522c43f4f2422888354a901
