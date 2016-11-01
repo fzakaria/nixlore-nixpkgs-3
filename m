@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: 4.8.5 -> 4.8.6
-Date: Tue, 01 Nov 2016 13:00:49 +0000
-Message-ID: <20053.c257560544@nixpkgs.nixlore.dev>
-In-Reply-To: <20053@nixpkgs.nixlore.dev>
-References: <20053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syncthing-inotify: 0.8.3 -> 0.8.4
+Date: Tue, 01 Nov 2016 13:03:17 +0000
+Message-ID: <20048.c257561049@nixpkgs.nixlore.dev>
+In-Reply-To: <20048@nixpkgs.nixlore.dev>
+References: <20048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20053#issuecomment-257560544
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20048#issuecomment-257561049
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed to `release-16.09` in 4e17529a354d8100b8ce797b5708dc005fa10bba
+@joachifm all set, nowadays the situation with Go apps in Darwin is a bit nasty.
