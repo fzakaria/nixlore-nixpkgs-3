@@ -1,36 +1,36 @@
 From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] sord: 0.12.2 -> 0.16.0
-Date: Tue, 01 Nov 2016 00:33:18 +0000
-Message-ID: <20037.patch.0b3795c64288@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] serd: 0.20.0 -> 0.24.0
+Date: Tue, 01 Nov 2016 00:33:19 +0000
+Message-ID: <20037.patch.1b8ad9685884@nixpkgs.nixlore.dev>
 In-Reply-To: <20037@nixpkgs.nixlore.dev>
 References: <20037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20037/commits/0b3795c64288353ac2af911c9d05490f2c3bb9b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20037/commits/1b8ad9685884e4f8a02b7f76a2d595dbaf7ece0c
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/sord/default.nix | 4 ++--
+ pkgs/development/libraries/serd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/sord/default.nix b/pkgs/development/libraries/sord/default.nix
-index 96a19bf37cc9..021a7fe17410 100644
---- a/pkgs/development/libraries/sord/default.nix
-+++ b/pkgs/development/libraries/sord/default.nix
+diff --git a/pkgs/development/libraries/serd/default.nix b/pkgs/development/libraries/serd/default.nix
+index c0935bd33fd0..3fcfb7afa861 100644
+--- a/pkgs/development/libraries/serd/default.nix
++++ b/pkgs/development/libraries/serd/default.nix
 @@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   name = "sord-${version}";
--  version = "0.12.2";
-+  version = "0.16.0";
+   name = "serd-${version}";
+-  version = "0.20.0";
++  version = "0.24.0";
  
    src = fetchurl {
      url = "http://download.drobilla.net/${name}.tar.bz2";
--    sha256 = "0rq7vafdv4vsxi6xk9zf5shr59w3kppdhqbj78185rz5gp9kh1dx";
-+    sha256 = "0nh3i867g9z4kdlnk82cg2kcw8r02qgifxvkycvzb4vfjv4v4g4x";
+-    sha256 = "1gxbzqsm212wmn8qkdd3lbl6wbv7fwmaf9qh2nxa4yxjbr7mylb4";
++    sha256 = "0v3a9xss5ailrnb3flfjyl6l9pmp51dc02p0lr6phvwsipg8mywc";
    };
  
-   buildInputs = [ pkgconfig python serd ];
+   buildInputs = [ pcre pkgconfig python ];
