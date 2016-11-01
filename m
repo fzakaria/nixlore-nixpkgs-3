@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "awjamison" <awjamison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ${pkg_install_dir}/share/pkgconfig does not in PKG_CONFIG_PATH
-Date: Tue, 01 Nov 2016 19:34:03 +0000
-Message-ID: <19886.closed.1478028843@nixpkgs.nixlore.dev>
-In-Reply-To: <19886@nixpkgs.nixlore.dev>
-References: <19886@nixpkgs.nixlore.dev>
+Subject: Re: vnstat fails to start on unstable
+Date: Tue, 01 Nov 2016 20:58:00 +0000
+Message-ID: <20042.c257694600@nixpkgs.nixlore.dev>
+In-Reply-To: <20042@nixpkgs.nixlore.dev>
+References: <20042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19886
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20042#issuecomment-257694600
+X-GitHub-Login: awjamison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The daemon wasn't running. Starting it fixed this. 
+`$ sudo vnstatd -d`
