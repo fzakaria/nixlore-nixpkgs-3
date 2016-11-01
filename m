@@ -1,31 +1,36 @@
-From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] syncthing-inotify: fix building on darwin
-Date: Tue, 01 Nov 2016 10:33:17 +0000
-Message-ID: <20048.patch.09465c9f7a97@nixpkgs.nixlore.dev>
-In-Reply-To: <20048@nixpkgs.nixlore.dev>
-References: <20048@nixpkgs.nixlore.dev>
+Subject: Trouble importing / exporting in Zotero
+Date: Tue, 01 Nov 2016 10:45:24 +0000
+Message-ID: <20049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20048/commits/09465c9f7a978752a7a1be7088059c60e6552bd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20049
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncthing/inotify.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Issue description
 
-diff --git a/pkgs/applications/networking/syncthing/inotify.nix b/pkgs/applications/networking/syncthing/inotify.nix
-index cf630d427569..8d9a813f961c 100644
---- a/pkgs/applications/networking/syncthing/inotify.nix
-+++ b/pkgs/applications/networking/syncthing/inotify.nix
-@@ -25,6 +25,8 @@ buildGoPackage rec {
-     substitute $src/etc/linux-systemd/user/syncthing-inotify.service \
-                $bin/etc/systemd/user/syncthing-inotify.service \
-                --replace /usr/bin/syncthing-inotify $bin/bin/syncthing-inotify
-+  '' + stdenv.lib.optionalString stdenv.isDarwin ''
-+    install_name_tool -delete_rpath $out/lib -add_rpath $bin $bin/bin/syncthing-inotify
-   '';
- 
-   meta = with stdenv.lib; {
+Zotero starts, but I cannot use it effectively.
+
+When I try to import stuff (either from file or the clipboard), an error dialog shows up: 
+
+> The selected file is not in a supported format.
+
+When I try to export a library, the dropdown menu of the format appears to be empty.
+
+CC @ttuegel 
+
+### Steps to reproduce
+
+* Include `pkgs.zotero` in `environment.systemPackages` 
+
+## Technical details
+
+* System: NixOS 17.03.git.a06e649 (Gorilla)
+* Nix version: 1.11.4
+* Nixpkgs version: 16.09pre90254.6b20d5b
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20049
