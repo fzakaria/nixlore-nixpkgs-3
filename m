@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helm: 0.6.1 -> 0.8.6
-Date: Tue, 01 Nov 2016 13:14:30 +0000
-Message-ID: <20044.c257563248@nixpkgs.nixlore.dev>
-In-Reply-To: <20044@nixpkgs.nixlore.dev>
-References: <20044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] node-packages: update & cleanup
+Date: Tue, 01 Nov 2016 13:20:26 +0000
+Message-ID: <19980.merged.1478006426@nixpkgs.nixlore.dev>
+In-Reply-To: <19980@nixpkgs.nixlore.dev>
+References: <19980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20044#issuecomment-257563248
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19980
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus thanks!
+Merged into master as dc04a8e49db1bfbcc51094ee778bc60ddaefd970.
