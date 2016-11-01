@@ -1,36 +1,23 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] yoshimi: 1.3.8.2 -> 1.4.1
-Date: Tue, 01 Nov 2016 02:00:42 +0000
-Message-ID: <20045.patch.067e3dcbf11c@nixpkgs.nixlore.dev>
-In-Reply-To: <20045@nixpkgs.nixlore.dev>
-References: <20045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Remove obsolete versions of db
+Date: Tue, 01 Nov 2016 03:30:59 +0000
+Message-ID: <20046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20045/commits/067e3dcbf11c8030321fed6f67c193165cedafc1
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20046
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/yoshimi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes #19897 
 
-diff --git a/pkgs/applications/audio/yoshimi/default.nix b/pkgs/applications/audio/yoshimi/default.nix
-index 0ec399407758..0f6bd45df276 100644
---- a/pkgs/applications/audio/yoshimi/default.nix
-+++ b/pkgs/applications/audio/yoshimi/default.nix
-@@ -6,11 +6,11 @@ assert stdenv ? glibc;
- 
- stdenv.mkDerivation  rec {
-   name = "yoshimi-${version}";
--  version = "1.3.8.2";
-+  version = "1.4.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/yoshimi/${name}.tar.bz2";
--    sha256 = "0wl4ln6v1nkkx56kfah23chyrhga2vi93i82g0s200c4s4184xr8";
-+    sha256 = "133sx42wb66g803pcrgdwph40wh94knvab3yfqkgm0001jv4v14y";
-   };
- 
-   buildInputs = [
+None of these seem essential, and we generally try to avoid accumulating old versions of things in nixpkgs unless one of our packages can't avoid using them.
+
+I care in particular because we need to patch db to be compatible with LLVM 3.8. The patches are different for each version, upstream is never going to bother patching these old versions, and I don't feel like figuring out the correct patch for each of them.
+
+cc @LnL7
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20046
+base-commit: ecbb932957a92212423eb4fa3ea29ae0ba272ef6
