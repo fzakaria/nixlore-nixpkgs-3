@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve memory consumption of overriding functions
-Date: Tue, 01 Nov 2016 16:52:53 +0000
-Message-ID: <19815.c257621729@nixpkgs.nixlore.dev>
-In-Reply-To: <19815@nixpkgs.nixlore.dev>
-References: <19815@nixpkgs.nixlore.dev>
+Subject: Re: Nixops deployment builds "all-cabal-hashes" repository for callHackage on the remote machine
+Date: Tue, 01 Nov 2016 17:40:47 +0000
+Message-ID: <20012.c257636062@nixpkgs.nixlore.dev>
+In-Reply-To: <20012@nixpkgs.nixlore.dev>
+References: <20012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19815#issuecomment-257621729
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20012#issuecomment-257636062
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp sort of like the technique at the end of this? http://r6.ca/blog/20140422T142911Z.html
+Fixed by dbdb27bd6337aa960534d18e1ca7edc30eced5a2 and fac1168816a132694a3f21f2e00654f69ab44e5f.
