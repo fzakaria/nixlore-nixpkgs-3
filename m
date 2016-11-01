@@ -1,32 +1,34 @@
-From: "awjamison" <awjamison@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vnstat fails to start on unstable
-Date: Tue, 01 Nov 2016 01:16:49 +0000
-Message-ID: <20042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] guitarix: 0.35.1 -> 0.35.2
+Date: Tue, 01 Nov 2016 01:21:44 +0000
+Message-ID: <20043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20042
-X-GitHub-Login: awjamison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20043
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-> Error: Unable to open database directory "/var/lib/vnstat": No such file or directory
-The vnStat daemon should have created this directory when started.
-Check that it is is configured and running. See also "man vnstatd".
-
-Looks like the database wasn't created.
-
-### Steps to reproduce
-Install vnstat
-`$ vnstat`
+###### Motivation for this change
 
 
-## Technical details
-* System: 17.03pre94121.210b3b3 (Gorilla)
-* Nix version: 1.11.4
-* Nixpkgs version: 17.03pre94694.fa4167c
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20042
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20043
+base-commit: ecbb932957a92212423eb4fa3ea29ae0ba272ef6
