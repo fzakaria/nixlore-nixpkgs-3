@@ -1,15 +1,34 @@
 From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala: Fix hash
-Date: Tue, 01 Nov 2016 12:55:40 +0000
-Message-ID: <20052.merged.1478004940@nixpkgs.nixlore.dev>
-In-Reply-To: <20052@nixpkgs.nixlore.dev>
-References: <20052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: 4.8.5 -> 4.8.6
+Date: Tue, 01 Nov 2016 12:59:22 +0000
+Message-ID: <20053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20053
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6483ec42539afefb1da6a2f7214714dd4a00ea1.
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20053
+base-commit: e6483ec42539afefb1da6a2f7214714dd4a00ea1
