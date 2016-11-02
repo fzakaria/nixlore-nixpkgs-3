@@ -1,15 +1,32 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samsung-unified-linux-driver: add 4.01.17
-Date: Wed, 02 Nov 2016 08:42:47 +0000
-Message-ID: <20060.merged.1478076167@nixpkgs.nixlore.dev>
-In-Reply-To: <20060@nixpkgs.nixlore.dev>
-References: <20060@nixpkgs.nixlore.dev>
+Subject: hledger-web cannot be installed
+Date: Wed, 02 Nov 2016 09:20:31 +0000
+Message-ID: <20076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20060
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20076
+X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ae2a59aaafbf1986cda21be06ab4f8c83f5449d.
+## Issue description
+
+running `nix-env -iA nixpkgs.haskellPackages.hledger-web` fails to build.
+
+The `cabal configure` step fails with:
+
+```
+Configuring hledger-web-1.0.1...
+Setup: Encountered missing dependencies:
+hledger >=1.0.1, hledger-lib >=1.0.1
+```
+
+## Technical details
+
+* System: 17.03pre94694.fa4167c (Gorilla)
+* Nix version:  nix-env (Nix) 1.11.4
+* Nixpkgs version: 17.03.git.c872b84M
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20076
