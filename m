@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "kierdavis" <kierdavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 7
-Date: Wed, 02 Nov 2016 15:09:16 +0000
-Message-ID: <20078.c257893650@nixpkgs.nixlore.dev>
-In-Reply-To: <20078@nixpkgs.nixlore.dev>
-References: <20078@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_samsung-unified-linux-driver=5F1=5F00=5F37:_fix?= =?utf-8?q?_build_failing_due_to_upstre=E2=80=A6?=
+Date: Wed, 02 Nov 2016 15:13:39 +0000
+Message-ID: <20092.c257895080@nixpkgs.nixlore.dev>
+In-Reply-To: <20092@nixpkgs.nixlore.dev>
+References: <20092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20078#issuecomment-257893650
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20092#issuecomment-257895080
+X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nginx` is up-to-date. I think the vulnerability is Debian-specific
+Huh, I thought I'd linked the source in the commit message; seems I didn't. I'll go fix that now.
