@@ -1,64 +1,65 @@
 From: "John Ericson" <jericson@galois.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] top-level: Inline topLevelArugments, and make pkg named arg for stdenv
-Date: Wed, 02 Nov 2016 21:44:57 +0000
-Message-ID: <20108.patch.68a04c1195ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] top-level: Remove redundant arguments from top-level/{all-package,stdenv}.nix
+Date: Wed, 02 Nov 2016 21:44:58 +0000
+Message-ID: <20108.patch.eed34bd214d6@nixpkgs.nixlore.dev>
 In-Reply-To: <20108@nixpkgs.nixlore.dev>
 References: <20108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20108/commits/68a04c1195ba8087f0f57c5b9017b38a02a8c6c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20108/commits/eed34bd214d6f513a859f3cfc52b266a9d19898b
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Trying my best to indent properly while avoiding excessive drift]
 ---
- pkgs/top-level/default.nix | 13 +++++++------
- pkgs/top-level/stdenv.nix  |  3 +--
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ pkgs/top-level/default.nix      | 4 ++--
+ pkgs/top-level/stdenv.nix       | 2 +-
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fc4660108d00..8d7a5d204ed7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5,9 +5,9 @@
+  * to merges. Please use the full-text search of your editor. ;)
+  * Hint: ### starts category names.
+  */
+-{ system, bootStdenv, noSysDirs, config, crossSystem, platform, lib
++{ system, noSysDirs, config, crossSystem, platform, lib
+ , nixpkgsFun
+-, ... }:
++}:
+ self: pkgs:
+ 
+ with pkgs;
 diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
-index 012db1e393b4..67577aabaa4d 100644
+index 67577aabaa4d..baf314edece7 100644
 --- a/pkgs/top-level/default.nix
 +++ b/pkgs/top-level/default.nix
-@@ -56,10 +56,6 @@ let
-   platform = if platform_ != null then platform_
-     else config.platform or platformAuto;
+@@ -79,12 +79,12 @@ let
  
--  topLevelArguments = {
--    inherit system bootStdenv noSysDirs config crossSystem platform lib nixpkgsFun;
--  };
--
-   # A few packages make a new package set to draw their dependencies from.
-   # (Currently to get a cross tool chain, or forced-i686 package.) Rather than
-   # give `all-packages.nix` all the arguments to this function, even ones that
-@@ -81,10 +77,15 @@ let
-       inherit lib; inherit (self) stdenv stdenvNoCC; inherit (self.xorg) lndir;
+   stdenvDefault = self: super:
+     import ./stdenv.nix {
+-      inherit system bootStdenv noSysDirs config crossSystem platform lib nixpkgsFun pkgs;
++      inherit system bootStdenv crossSystem config platform lib nixpkgsFun pkgs;
      };
  
--  stdenvDefault = self: super: (import ./stdenv.nix topLevelArguments) pkgs;
-+  stdenvDefault = self: super:
-+    import ./stdenv.nix {
-+      inherit system bootStdenv noSysDirs config crossSystem platform lib nixpkgsFun pkgs;
-+    };
- 
    allPackages = self: super:
--    let res = import ./all-packages.nix topLevelArguments res self;
-+    let res = import ./all-packages.nix
-+      { inherit system bootStdenv noSysDirs config crossSystem platform lib nixpkgsFun; }
-+      res self;
+     let res = import ./all-packages.nix
+-      { inherit system bootStdenv noSysDirs config crossSystem platform lib nixpkgsFun; }
++      { inherit system noSysDirs config crossSystem platform lib nixpkgsFun; }
+       res self;
      in res;
  
-   aliases = self: super: import ./aliases.nix super;
 diff --git a/pkgs/top-level/stdenv.nix b/pkgs/top-level/stdenv.nix
-index c36b0fed091a..7efbfc36b1fd 100644
+index 7efbfc36b1fd..f9ba5e7516ef 100644
 --- a/pkgs/top-level/stdenv.nix
 +++ b/pkgs/top-level/stdenv.nix
-@@ -1,5 +1,4 @@
--{ system, bootStdenv, crossSystem, config, platform, lib, nixpkgsFun, ... }:
--pkgs:
-+{ system, bootStdenv, crossSystem, config, platform, lib, nixpkgsFun, pkgs, ... }:
+@@ -1,4 +1,4 @@
+-{ system, bootStdenv, crossSystem, config, platform, lib, nixpkgsFun, pkgs, ... }:
++{ system, bootStdenv, crossSystem, config, platform, lib, nixpkgsFun, pkgs }:
  
  rec {
    allStdenvs = import ../stdenv {
