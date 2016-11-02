@@ -1,31 +1,96 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Shipping Security Updates
-Date: Mon, 31 Oct 2016 19:52:28 +0000
-Message-ID: <10851.c257401228@nixpkgs.nixlore.dev>
-In-Reply-To: <10851@nixpkgs.nixlore.dev>
-References: <10851@nixpkgs.nixlore.dev>
+Subject: Re: Jupyter Notebook service
+Date: Wed, 02 Nov 2016 20:17:22 +0000
+Message-ID: <10713.c257985752@nixpkgs.nixlore.dev>
+In-Reply-To: <10713@nixpkgs.nixlore.dev>
+References: <10713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10851#issuecomment-257401228
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10713#issuecomment-257985752
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teh:
+@rehno-lindeque notebook extensions are a pain and I'm not sure how to package them in nix. I heard rumors that they're moving to NPM which, as terrible as it sounds, might make it easier for us to package extensions.
 
-> Explain what the output of the static analysis means,
+@FRidh I'd like to revive this. For comparison I'll paste my `dask-worker` code that I use privately. The idea (which works fairly well for me) is to provide a python env for each notebook server. E.g. we'd use it like:
 
-[Done](https://github.com/NixOS/nixpkgs/pull/10851#issuecomment-257336499) (see above)
+``` nix
+services.jupyter.notebooks = {
+  sklearn = { pythonEnv = python.buildEnv.override { extraLibs = [ scikitlearn ]; }; port = 8888; };
+  flask = { pythonEnv = python.buildEnv.override { ... }; port = 8889; };
+}; 
+```
 
-> and how we can fix it
+and start one jupyter server per environment. The code could look roughly like this:
 
-Unfortunately highly depends on each of the Nix expression.  But as soon as you understand how the static analysis works, you can probably figure your-self how to fix it.  Otherwise fill free to ask questions here.
+``` nix
+{ config, pkgs, lib, ... }:
+with lib;
+{
+  options = {
+    services.dask = {
+      workers = mkOption {
+        default = {};
+        type = types.attrsOf (types.submodule ({config, options, name, ...}: {
+          options = {
+            aliases = mkOption {
+              type = types.listOf types.str;
+              default = [name];
+              example = literalExample ''[ "low-memory" "gpu" ]'';
+              description = "List of aliases for this worker.";
+            };
+            pythonEnv = mkOption {
+              type = types.package;
+              description = ''
+            python environment created with pkgs.python.buildEnv.
+            Must contain distributed package.
+          '';
+            };
+            scheduler = mkOption {
+              type = types.str;
+              default = "127.0.0.1:8786";
+              description = "scheduler address.";
+            };
+            nthreads = mkOption {
+              type = types.nullOr types.int;
+              default = null;
+              description = "number of cores to use";
+            };
+          };
+        }));
+      };
+    };
+  };
 
-> Add some docs how this can be used by end-users
+  config = {
+    users.extraUsers.dask-worker =  {
+      description = "dask worker";
+      createHome = true;
+      home = "/var/lib/dask-worker";
+    };
 
-This is made to be transparent, so technically the only documentation needed to to point people to the right channel / repository-branch, and that would be all.  But for that we need prototype to distribute the content of `security-updates` branch.
+    systemd.services = let
+      services = mapAttrsToList (name: cfg: nameValuePair "dask-worker@${name}" (
+        let
+          names = concatMapStrings (x: "  --name " + x) cfg.aliases;
+          maybeNThreads = if cfg.nthreads == null then "" else "--nthreads ${toString cfg.nthreads}";
+        in {
+          wantedBy = [ "multi-user.target" ];
+          requires = [ "network.target" ];
+          after = [ "network.target" ];
+          serviceConfig = {
+            ExecStart = "${cfg.pythonEnv}/bin/dask-worker ${maybeNThreads} ${names} ${cfg.scheduler}";
+            User = "dask-worker";
+            Restart = "always";
+            PrivateTmp = true;
+          };
+        }
+      )) config.services.dask.workers;
+    in listToAttrs services;
+  };
+}
+```
 
-> A working demo
-
-@domenkozar and I had a discussion about that almost a month ago.  On my side, I have to fix enough of these issues such that we can reduce the number of recompilation.
+What do you think?
