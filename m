@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] update alsa lib, plugins and utils
-Date: Wed, 02 Nov 2016 12:24:02 +0000
-Message-ID: <20081.c257849681@nixpkgs.nixlore.dev>
-In-Reply-To: <20081@nixpkgs.nixlore.dev>
-References: <20081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladspaPlugins: 0.4.15 -> 0.4.17
+Date: Wed, 02 Nov 2016 12:40:19 +0000
+Message-ID: <20058.c257852950@nixpkgs.nixlore.dev>
+In-Reply-To: <20058@nixpkgs.nixlore.dev>
+References: <20058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20081#issuecomment-257849681
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20058#issuecomment-257852950
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yep, it is good now.
+Does anyone know why travis failed?
