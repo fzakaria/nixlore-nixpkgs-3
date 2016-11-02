@@ -1,72 +1,74 @@
 From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] ocaml-uutf: 0.9.3 -> 0.9.4
-Date: Wed, 02 Nov 2016 13:42:49 +0000
-Message-ID: <20090.patch.21a191df74e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] ocaml-uuseg: 0.8.0 -> 0.9.0
+Date: Wed, 02 Nov 2016 13:42:50 +0000
+Message-ID: <20090.patch.18788cbac7fa@nixpkgs.nixlore.dev>
 In-Reply-To: <20090@nixpkgs.nixlore.dev>
 References: <20090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090/commits/21a191df74e9b9ca8c32050d343177635a6b8ccd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090/commits/18788cbac7fa912586510ecc2879ade0f20f7229
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit also refactors the expression
+This commit also refactors the expression.
 ---
- .../ocaml-modules/uutf/default.nix            | 26 ++++++++++++-------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ .../ocaml-modules/uuseg/default.nix           | 21 +++++++++----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/uutf/default.nix b/pkgs/development/ocaml-modules/uutf/default.nix
-index fda630114ed6..bdddf7d16b61 100644
---- a/pkgs/development/ocaml-modules/uutf/default.nix
-+++ b/pkgs/development/ocaml-modules/uutf/default.nix
-@@ -1,32 +1,38 @@
--{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, opam }:
-+{ stdenv, buildOcaml, fetchurl, ocaml, findlib, ocamlbuild, opam, cmdliner}:
+diff --git a/pkgs/development/ocaml-modules/uuseg/default.nix b/pkgs/development/ocaml-modules/uuseg/default.nix
+index 3c7a4ff5c58b..2ba3dd026833 100644
+--- a/pkgs/development/ocaml-modules/uuseg/default.nix
++++ b/pkgs/development/ocaml-modules/uuseg/default.nix
+@@ -1,40 +1,39 @@
+-{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, opam, uucp, uutf, cmdliner }:
++{ stdenv, buildOcaml, fetchurl, ocaml, findlib, ocamlbuild, opam, uucp, uutf, cmdliner }:
+ 
  let
-   pname = "uutf";
+-  inherit (stdenv.lib) getVersion versionAtLeast;
+-
+   pname = "uuseg";
+-  version = "0.8.0";
    webpage = "http://erratique.ch/software/${pname}";
  in
  
--assert stdenv.lib.versionAtLeast ocaml.version "3.12";
+-assert versionAtLeast (getVersion ocaml) "4.01";
 +buildOcaml rec {
-+  name = pname;
-+  version = "0.9.4";
  
--stdenv.mkDerivation rec {
+-stdenv.mkDerivation {
++  minimumSupportedOcamlVersion = "4.01";
+ 
 -  name = "ocaml-${pname}-${version}";
--  version = "0.9.3";
-+  minimumSupportedOcamlVersion = "3.12";
++  name = pname;
++  version = "0.9.0";
  
    src = fetchurl {
      url = "${webpage}/releases/${pname}-${version}.tbz";
--    sha256 = "0xvq20knmq25902ijpbk91ax92bkymsqkbfklj1537hpn64lydhz";
-+    sha256 = "1f71fyawxal42x6g82539bv0ava2smlar6rmxxz1cyq3l0i6fw0k";
+     sha256 = "00n4zi8dyw2yzi4nr2agcrr33b0q4dr9mgnkczipf4c0gm5cm50h";
    };
  
-   buildInputs = [ ocaml findlib ocamlbuild opam ];
-+  propagatedBuildInputs = [ cmdliner ];
+-  buildInputs = [ ocaml findlib ocamlbuild opam cmdliner ];
+-  propagatedBuildInputs = [ uucp uutf ];
++  buildInputs = [ ocaml findlib ocamlbuild opam ];
++  propagatedBuildInputs = [ uucp uutf cmdliner ];
  
    createFindlibDestdir = true;
  
    unpackCmd = "tar xjf $src";
  
--  buildPhase = "./pkg/build true";
-+  buildPhase = ''
+   buildPhase = ''
 +    ocaml pkg/git.ml
-+    ocaml pkg/build.ml \
-+      native=true \
-+      native-dynlink=true \
-+      cmdliner=true
-+  '';
+     ocaml pkg/build.ml \
+       native=true native-dynlink=true \
+       uutf=true cmdliner=true
+   '';
  
    installPhase = ''
--    opam-installer --script --prefix=$out ${pname}.install > install.sh
--    sh install.sh
--    ln -s $out/lib/${pname} $out/lib/ocaml/${ocaml.version}/site-lib/
-+    opam-installer --prefix=$out --script | sh
-+    ln -s $out/lib/uutf $out/lib/ocaml/${ocaml.version}/site-lib/
+-    opam-installer --script --prefix=$out ${pname}.install | sh
+-    ln -s $out/lib/${pname} $out/lib/ocaml/${getVersion ocaml}/site-lib/${pname}
++    opam-installer --prefix $out --script | sh
++    ln -s $out/lib/uuseg $out/lib/ocaml/${ocaml.version}/site-lib/
    '';
  
    meta = with stdenv.lib; {
