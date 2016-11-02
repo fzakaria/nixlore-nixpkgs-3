@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] update alsa lib, plugins and utils
-Date: Wed, 02 Nov 2016 11:37:03 +0000
-Message-ID: <20081.c257840768@nixpkgs.nixlore.dev>
-In-Reply-To: <20081@nixpkgs.nixlore.dev>
-References: <20081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjack2Unstable: 2015-09-03 -> 2016-08-18
+Date: Wed, 02 Nov 2016 11:46:00 +0000
+Message-ID: <20083.c257842352@nixpkgs.nixlore.dev>
+In-Reply-To: <20083@nixpkgs.nixlore.dev>
+References: <20083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20081#issuecomment-257840768
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20083#issuecomment-257842352
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> WARNING: mass rebuild!
-
-Could you rebase this on staging.
+@FRidh like this?
