@@ -1,35 +1,44 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "johbo" <johbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.ddclient not linking /etc/ddclient.conf
-Date: Wed, 02 Nov 2016 22:51:03 +0000
-Message-ID: <20101.c258023551@nixpkgs.nixlore.dev>
-In-Reply-To: <20101@nixpkgs.nixlore.dev>
-References: <20101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v8-3_16_14 tweaks for the build on darwin
+Date: Wed, 02 Nov 2016 22:52:18 +0000
+Message-ID: <20110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20101#issuecomment-258023551
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20110
+X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the `/etc/static/ddclient.conf` file created?
+###### Motivation for this change
 
-Perhaps related to 5bca9297ffb7806b3b350938ab652befb2cd1c24? Maybe the `enable` in the `environment.etc` is not actually set to true? Would you mind trying to build your environment with this patch applied?
+Wanted to install a ruby package called libv8 which depends on v8 on darwin, got stuck due to a failing build of v8. Tracked it down to these two bits based on building first in `nix-shell --pure` and at the end verified with a run of `nix-build` on darwin.
 
-``` patch
-diff --git a/nixos/modules/services/networking/ddclient.nix b/nixos/modules/services/networking/ddclient.nix
-index 5050ecb..7a46cd3 100644
---- a/nixos/modules/services/networking/ddclient.nix
-+++ b/nixos/modules/services/networking/ddclient.nix
-@@ -119,7 +119,7 @@ in
-       home = stateDir;
-     };
+###### Things done
 
--    environment.etc."ddclient.conf" = {
-+    environment.etc."ddclient.conf" = builtins.trace config.services.ddclient.configFile {
-       enable = config.services.ddclient.configFile == /etc/ddclient.conf;
-       uid = config.ids.uids.ddclient;
-       mode = "0600";
-```
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] OS X
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-It should print `trace: /etc/ddclient.conf`.
+---
+
+
+The build was originally failing due to a missing libtool. Trying to add
+the buildInput "libtool" did not work out, since a few command line
+arguments are not supported. I've applied the same workaround as for
+"xcodebuild".
+
+The second change is about the install step, where the path of
+"libv8.dylib" was just slightly different.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20110
+base-commit: 1fe1cdecb24de63be577a2df538da03bbe96cd1d
