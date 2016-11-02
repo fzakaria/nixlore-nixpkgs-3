@@ -1,91 +1,68 @@
 From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] ocaml-otr: init at 0.3.3
-Date: Wed, 02 Nov 2016 13:42:52 +0000
-Message-ID: <20090.patch.9554143a9c7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] ocaml-erm_xmpp_0_3: init at 0.3
+Date: Wed, 02 Nov 2016 13:42:53 +0000
+Message-ID: <20090.patch.096ec04b8221@nixpkgs.nixlore.dev>
 In-Reply-To: <20090@nixpkgs.nixlore.dev>
 References: <20090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090/commits/9554143a9c7eee341788780ff8da591dfe3ddc12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090/commits/096ec04b8221926609ad62dfb6cd6c7ade2fcd52
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/ocaml-modules/otr/default.nix | 43 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  4 +-
- 2 files changed, 46 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/ocaml-modules/otr/default.nix
+ .../ocaml-modules/erm_xmpp/0.3.nix            | 29 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/erm_xmpp/0.3.nix
 
-diff --git a/pkgs/development/ocaml-modules/otr/default.nix b/pkgs/development/ocaml-modules/otr/default.nix
+diff --git a/pkgs/development/ocaml-modules/erm_xmpp/0.3.nix b/pkgs/development/ocaml-modules/erm_xmpp/0.3.nix
 new file mode 100644
-index 000000000000..086207541284
+index 000000000000..9a57c3f7b270
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/otr/default.nix
-@@ -0,0 +1,43 @@
-+{stdenv, buildOcaml, fetchFromGitHub, ocamlbuild, findlib, topkg, ocaml, opam,
-+ ppx_tools, ppx_sexp_conv, cstruct, sexplib_p4, result, nocrypto, astring}:
-+
-+let ocamlFlags = "-I ${findlib}/lib/ocaml/${ocaml.version}/site-lib/"; in
++++ b/pkgs/development/ocaml-modules/erm_xmpp/0.3.nix
+@@ -0,0 +1,29 @@
++{ stdenv, buildOcaml, fetchFromGitHub, fetchurl, ocaml, findlib, erm_xml, nocrypto, camlp4 }:
 +
 +buildOcaml rec {
-+  name = "otr";
-+  version = "0.3.3";
-+
-+  minimumSupportedOcamlVersion = "4.02.2";
++  version = "0.3";
++  name = "erm_xmpp";
 +
 +  src = fetchFromGitHub {
 +    owner  = "hannesm";
-+    repo   = "ocaml-otr";
-+    rev    = "${version}";
-+    sha256 = "07zzix5mfsasqpqdx811m0x04gp8mq1ayf4b64998k98027v01rr";
++    repo   = "xmpp";
++    rev    = "eee18bd3dd343550169969c0b45548eafd51cfe1";
++    sha256 = "0hzs528lrx1ayalv6fh555pjn0b4l8xch1f72hd3b07g1xahdas5";
 +  };
 +
-+  buildInputs = [ ocamlbuild findlib topkg ppx_tools ppx_sexp_conv opam ];
-+  propagatedBuildInputs = [ cstruct sexplib_p4 result nocrypto astring ];
++  buildInputs = [ ocaml findlib camlp4 ];
++  propagatedBuildInputs = [ erm_xml nocrypto ];
 +
-+  buildPhase = ''
-+    ocaml ${ocamlFlags}  pkg/pkg.ml build \
-+      --tests true
-+  '';
-+
-+  installPhase = ''
-+    opam-installer --prefix=$out --script | sh
-+    ln -s $out/lib/otr $out/lib/ocaml/${ocaml.version}/site-lib
-+  '';
-+
-+  doCheck = true;
-+  checkPhase = "ocaml ${ocamlFlags} pkg/pkg.ml test";
++  configurePhase = "ocaml setup.ml -configure --prefix $out";
++  buildPhase = "ocaml setup.ml -build";
++  installPhase = "ocaml setup.ml -install";
 +
 +  createFindlibDestdir = true;
 +
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/hannesm/ocaml-otr;
-+    description = "Off-the-record (OTR) messaging protocol, purely in OCaml.";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ sternenseemann ];
++  meta = {
++    homepage = https://github.com/hannesm/xmpp;
++    description = "OCaml based XMPP implementation (fork).";
++    license = stdenv.lib.licenses.bsd3;
++    maintainers = with stdenv.lib.maintainers; [ sternenseemann ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 55a5cd7c8cf3..273e9d3d400d 100644
+index 273e9d3d400d..873ce337a09f 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -343,6 +343,8 @@ let
+@@ -158,6 +158,8 @@ let
  
-     otfm = callPackage ../development/ocaml-modules/otfm { };
+     erm_xmpp = callPackage ../development/ocaml-modules/erm_xmpp { };
  
-+    otr = callPackage ../development/ocaml-modules/otr { };
++    erm_xmpp_0_3 = callPackage ../development/ocaml-modules/erm_xmpp/0.3.nix { };
 +
-     ounit = callPackage ../development/ocaml-modules/ounit { };
+     estring = callPackage ../development/ocaml-modules/estring { };
  
-     piqi = callPackage ../development/ocaml-modules/piqi { };
-@@ -649,7 +651,7 @@ let
-       then { tools = pkgs.pkgsi686Linux.stdenv.cc; }
-       else {}
-     );
--    
-+
-     glsurf = callPackage ../applications/science/math/glsurf {
-       libpng = pkgs.libpng12;
-       giflib = pkgs.giflib_4_1;
+     ezjsonm = callPackage ../development/ocaml-modules/ezjsonm {
