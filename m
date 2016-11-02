@@ -1,15 +1,17 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 7
-Date: Wed, 02 Nov 2016 13:38:08 +0000
-Message-ID: <20078.c257866103@nixpkgs.nixlore.dev>
-In-Reply-To: <20078@nixpkgs.nixlore.dev>
-References: <20078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladspaPlugins: 0.4.15 -> 0.4.17
+Date: Wed, 02 Nov 2016 13:38:48 +0000
+Message-ID: <20058.c257866256@nixpkgs.nixlore.dev>
+In-Reply-To: <20058@nixpkgs.nixlore.dev>
+References: <20058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20078#issuecomment-257866103
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20058#issuecomment-257866256
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc Sorry, I missed that. I'll make sure to include the commit hashes in the future.
+@FRidh Thanks for your help!
+
+Weird: github reports the file as a new `.nix` file (but no mention of a rename), but travis doesn't find it.
