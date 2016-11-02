@@ -1,56 +1,25 @@
-From: "rbasso" <rbasso@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Was exercism dropped from nixpkgs?
-Date: Wed, 02 Nov 2016 07:59:54 +0000
-Message-ID: <19597.c257796440@nixpkgs.nixlore.dev>
-In-Reply-To: <19597@nixpkgs.nixlore.dev>
-References: <19597@nixpkgs.nixlore.dev>
+Subject: Re: gringo fails to build in master
+Date: Wed, 02 Nov 2016 08:14:57 +0000
+Message-ID: <19950.c257798962@nixpkgs.nixlore.dev>
+In-Reply-To: <19950@nixpkgs.nixlore.dev>
+References: <19950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19597#issuecomment-257796440
-X-GitHub-Login: rbasso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19950#issuecomment-257798962
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not a _Go_ programmer and I'm still trying to understand _Nix_ and _Nixpkgs_, but I would like to pack `exercism` because it is too boring to compile and install it manually.
+Personally, I'm not specifically interested in `gringo`. I would like to build OCaml packages which depend on `opam`. `opam`'s derivation depends on `aspcud` which in turns depends on `gringo`.
+Here is an explanation from the OPAM team of the dependency on `aspcud`: http://opam.ocaml.org/doc/Install.html#ExternalSolvers. It could apparently be dropped completely or replaced with another solver such as `packup`.
 
-I would love some directions here... 
+`aspcud` is from the same team as `gringo` and `clingo`. From this page http://www.cs.uni-potsdam.de/wv/aspcud/ it seems that `aspcud` depends on `gringo` but `gringo` itself is now part of `clingo`, as shown on https://github.com/potassco/clingo:
 
-##### What I have
+> Clingo combines both gringo and clasp into a monolithic system.
 
-###### pkgs/top-level/all-packages.nix
+Additionally, it looks like `aspcud` is the only package depending on `gringo` in nixpkgs: https://github.com/NixOS/nixpkgs/search?q=gringo
+and `opam` is the only package depending on `aspcud`: https://github.com/NixOS/nixpkgs/search?q=aspcud
 
-```
-  ...
-
-  exercism = callPackage ../applications/misc/exercism { };
-
-  ...
-```
-
-###### pkgs/applications/misc/exercism/default.nix
-
-```
-{ stdenv, buildGoPackage, fetchFromGitHub }:
-
-
-buildGoPackage rec {
-  name    = "exercism-${version}";
-  version = "2.3.0";
-
-  goPackagePath = "github.com/exercism/cli";
-
-  src = fetchFromGitHub {
-    owner  = "exercism";
-    repo   = "cli";
-    rev    = "v${version}";
-    sha256 = "1zhvvmsh5kw739kylk0bqj1wa6vjyahz43dlxdpv42h8gfiiksf5";
-  };
-
-}
-```
-
-##### Questions
-1. It seems to work, but I don't know if this is the proper way to do it. Is it right? Suggestions?
-2. The way it is, the package name comes out as `go1.7-exercism-2.3.0` instead of `exercism-2.3.0`. Is this name structure also used for executables or just for libraries?
-3. To install it, I have to type `nix-env -iA exercism`. Is it possible to make it work with `nix-env -i exercism` ?
+To me any solution would be fine (replacing `gringo` with `clingo` or replacing `aspcud` with something else or merely dropping this dependency). Maybe the OCaml team of nixpkgs should be consulted on this matter and `topic: ocaml` be added to this issue.
