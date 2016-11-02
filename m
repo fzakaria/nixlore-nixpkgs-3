@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] qutebrowser: fix wrapper
-Date: Wed, 02 Nov 2016 16:11:08 +0000
-Message-ID: <20095.c257913456@nixpkgs.nixlore.dev>
-In-Reply-To: <20095@nixpkgs.nixlore.dev>
-References: <20095@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_samsung-unified-linux-driver=5F1=5F00=5F37:_fix?= =?utf-8?q?_build_failing_due_to_upstre=E2=80=A6?=
+Date: Wed, 02 Nov 2016 16:20:59 +0000
+Message-ID: <20092.c257916516@nixpkgs.nixlore.dev>
+In-Reply-To: <20092@nixpkgs.nixlore.dev>
+References: <20092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20095#issuecomment-257913456
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20092#issuecomment-257916516
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, yes, it seems that something went wrong with Python wrappers. I think wrapper function is called twice (hence two lines) but I'm unsure what made it work this way.
+Seems to build fine on Linux; merging.
