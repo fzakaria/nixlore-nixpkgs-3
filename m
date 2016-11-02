@@ -1,15 +1,15 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Synaptics touchpad enabled even though I explicitly configured it not to be
-Date: Wed, 02 Nov 2016 12:40:54 +0000
-Message-ID: <19560.c257853073@nixpkgs.nixlore.dev>
-In-Reply-To: <19560@nixpkgs.nixlore.dev>
-References: <19560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour5: add dummy backend, so Ardour Session Utilities get built
+Date: Wed, 02 Nov 2016 12:41:17 +0000
+Message-ID: <20041.merged.1478090477@nixpkgs.nixlore.dev>
+In-Reply-To: <20041@nixpkgs.nixlore.dev>
+References: <20041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19560#issuecomment-257853073
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20041
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should this be encapsulated into an option / included in `synaptics.enable = false;`?
+Merged into master as ea2907ad7a5e8cedc70b983b3cee3ad21e33ba44.
