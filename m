@@ -1,17 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "pschuprikov" <pschuprikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] services: Add Interplanetary File System service - rebased
-Date: Wed, 02 Nov 2016 20:24:48 +0000
-Message-ID: <20087.c257987723@nixpkgs.nixlore.dev>
-In-Reply-To: <20087@nixpkgs.nixlore.dev>
-References: <20087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bear (build tool): ignore wrapper
+Date: Wed, 02 Nov 2016 20:57:15 +0000
+Message-ID: <20070.c257996567@nixpkgs.nixlore.dev>
+In-Reply-To: <20070@nixpkgs.nixlore.dev>
+References: <20070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20087#issuecomment-257987723
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20070#issuecomment-257996567
+X-GitHub-Login: pschuprikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be possible to make a small network of IPFS machines as part of the test suite, and disconnected from the main IPFS network, such that we can test IPFS in isolation?
-
-For example of test cases, you can have a look at https://github.com/NixOS/nixpkgs/blob/release-16.09/nixos/tests/samba.nix
+Now it works with an autotools-based project that I've been using for testing. @vcunat could you, please, check if it works on your setup.
