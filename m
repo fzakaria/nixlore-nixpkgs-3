@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: refactor build
-Date: Wed, 02 Nov 2016 16:47:07 +0000
-Message-ID: <19973.c257924690@nixpkgs.nixlore.dev>
-In-Reply-To: <19973@nixpkgs.nixlore.dev>
-References: <19973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update beamPackages.hex to 0.14.0
+Date: Wed, 02 Nov 2016 16:50:19 +0000
+Message-ID: <19994.c257925649@nixpkgs.nixlore.dev>
+In-Reply-To: <19994@nixpkgs.nixlore.dev>
+References: <19994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19973#issuecomment-257924690
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19994#issuecomment-257925649
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis isn't mandatory, and it often fails due to trying to do too much (or other problems sometimes). It does seem OK and well-tested.
+Just to be clear, I get the same result on master branch as well as this one.
