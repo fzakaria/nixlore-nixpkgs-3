@@ -1,68 +1,78 @@
 From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] ocaml-erm_xmpp_0_3: init at 0.3
-Date: Wed, 02 Nov 2016 13:42:53 +0000
-Message-ID: <20090.patch.096ec04b8221@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] jackline: init at 2016-10-30
+Date: Wed, 02 Nov 2016 13:42:54 +0000
+Message-ID: <20090.patch.b0d11b11776e@nixpkgs.nixlore.dev>
 In-Reply-To: <20090@nixpkgs.nixlore.dev>
 References: <20090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090/commits/096ec04b8221926609ad62dfb6cd6c7ade2fcd52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090/commits/b0d11b11776e4d8589dd1a08eb5fa6d8ca21f85b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/erm_xmpp/0.3.nix            | 29 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/erm_xmpp/0.3.nix
+ .../instant-messengers/jackline/default.nix   | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/jackline/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/erm_xmpp/0.3.nix b/pkgs/development/ocaml-modules/erm_xmpp/0.3.nix
+diff --git a/pkgs/applications/networking/instant-messengers/jackline/default.nix b/pkgs/applications/networking/instant-messengers/jackline/default.nix
 new file mode 100644
-index 000000000000..9a57c3f7b270
+index 000000000000..b6ac19fdc376
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/erm_xmpp/0.3.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, buildOcaml, fetchFromGitHub, fetchurl, ocaml, findlib, erm_xml, nocrypto, camlp4 }:
++++ b/pkgs/applications/networking/instant-messengers/jackline/default.nix
+@@ -0,0 +1,37 @@
++{stdenv, fetchFromGitHub, ocamlPackages}:
 +
-+buildOcaml rec {
-+  version = "0.3";
-+  name = "erm_xmpp";
++assert stdenv.lib.versionAtLeast ocamlPackages.ocaml.version "4.02.2";
++
++stdenv.mkDerivation rec {
++  version = "2016-10-30";
++  name = "jackline-${version}";
 +
 +  src = fetchFromGitHub {
 +    owner  = "hannesm";
-+    repo   = "xmpp";
-+    rev    = "eee18bd3dd343550169969c0b45548eafd51cfe1";
-+    sha256 = "0hzs528lrx1ayalv6fh555pjn0b4l8xch1f72hd3b07g1xahdas5";
++    repo   = "jackline";
++    rev    = "8d829b03f2cdad6b13260ad293aeaa44075bd894";
++    sha256 = "1xsngldyracfb15jxa9h5qnpaywv6bn8gkg0hzccycjz1nfskl17";
 +  };
 +
-+  buildInputs = [ ocaml findlib camlp4 ];
-+  propagatedBuildInputs = [ erm_xml nocrypto ];
++  buildInputs = with ocamlPackages; [
++                  ocaml ocamlbuild findlib topkg ppx_sexp_conv
++                  erm_xmpp_0_3 tls nocrypto x509 ocaml_lwt otr astring
++                  ptime notty sexplib_p4 hex uutf opam
++                ];
 +
-+  configurePhase = "ocaml setup.ml -configure --prefix $out";
-+  buildPhase = "ocaml setup.ml -build";
-+  installPhase = "ocaml setup.ml -install";
++  buildPhase = with ocamlPackages; ''
++    ocaml -I ${findlib}/lib/ocaml/${ocaml.version}/site-lib pkg/pkg.ml build \
++      --pinned true
++  '';
 +
-+  createFindlibDestdir = true;
++  installPhase = ''
++    opam-installer --prefix=$out --script | sh
++  '';
 +
-+  meta = {
-+    homepage = https://github.com/hannesm/xmpp;
-+    description = "OCaml based XMPP implementation (fork).";
-+    license = stdenv.lib.licenses.bsd3;
-+    maintainers = with stdenv.lib.maintainers; [ sternenseemann ];
++  meta = with stdenv.lib; {
++    homepage = https://github.com/hannesm/jackline;
++    description = "Terminal-based XMPP client in pure OCaml.";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ sternenseemann ];
 +  };
 +}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 273e9d3d400d..873ce337a09f 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -158,6 +158,8 @@ let
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 44e788af7c41..e6ed34d0f8e2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13251,6 +13251,10 @@ in
+   hyper = callPackage ../applications/misc/hyper { inherit (gnome2) GConf; };
+   hyperterm = self.hyper;
  
-     erm_xmpp = callPackage ../development/ocaml-modules/erm_xmpp { };
- 
-+    erm_xmpp_0_3 = callPackage ../development/ocaml-modules/erm_xmpp/0.3.nix { };
++  jackline = callPackage ../applications/networking/instant-messengers/jackline {
++    ocamlPackages = ocaml-ng.ocamlPackages_4_02;
++  };
 +
-     estring = callPackage ../development/ocaml-modules/estring { };
+   slack = callPackage ../applications/networking/instant-messengers/slack { };
  
-     ezjsonm = callPackage ../development/ocaml-modules/ezjsonm {
+   spectrwm = callPackage ../applications/window-managers/spectrwm { };
