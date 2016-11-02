@@ -1,39 +1,39 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] screenfetch: add bc dependency
-Date: Wed, 02 Nov 2016 15:43:29 +0000
-Message-ID: <20097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] screenfetch: add bc dependency
+Date: Wed, 02 Nov 2016 15:43:30 +0000
+Message-ID: <20097.patch.3dc76ef40199@nixpkgs.nixlore.dev>
+In-Reply-To: <20097@nixpkgs.nixlore.dev>
+References: <20097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20097/commits/3dc76ef401994cdc267cb3815611f3c807c1ca6a
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`screenfetch` needs `bc`:
-
-```
-[[ ! ]] /nix/store/j026vgnq3fb697c1g7mrfxssh9xgrxhi-screenFetch-2016-10-11/bin/.screenfetch-wrapped: line 1217: bc: command not found
-```
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] OS X
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/screenfetch/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20097
-base-commit: 62e0985ec8625285f7b7f95a2f84ea00b39cd998
+diff --git a/pkgs/tools/misc/screenfetch/default.nix b/pkgs/tools/misc/screenfetch/default.nix
+index a68918866641..c138261f9a33 100644
+--- a/pkgs/tools/misc/screenfetch/default.nix
++++ b/pkgs/tools/misc/screenfetch/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, makeWrapper, coreutils, gawk, procps, gnused
+-, findutils, xdpyinfo, xprop, gnugrep, ncurses
++, bc, findutils, xdpyinfo, xprop, gnugrep, ncurses
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -30,7 +30,8 @@ stdenv.mkDerivation {
+       --prefix PATH : "${xdpyinfo}/bin" \
+       --prefix PATH : "${xprop}/bin" \
+       --prefix PATH : "${gnugrep}/bin" \
+-      --prefix PATH : "${ncurses}/bin"
++      --prefix PATH : "${ncurses}/bin" \
++      --prefix PATH : "${bc}/bin"
+   '';
+ 
+   meta = {
