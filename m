@@ -1,88 +1,76 @@
 From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] ocaml-nocrypto: 0.5.1 -> 0.5.3
-Date: Wed, 02 Nov 2016 13:42:44 +0000
-Message-ID: <20090.patch.d8686b4949b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] ocaml-cstruct: 1.6.0 -> 2.3.0
+Date: Wed, 02 Nov 2016 13:42:45 +0000
+Message-ID: <20090.patch.361975cd93dd@nixpkgs.nixlore.dev>
 In-Reply-To: <20090@nixpkgs.nixlore.dev>
 References: <20090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090/commits/d8686b4949b4d67844f8f9047167fc85bfbeca08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090/commits/361975cd93dd9ca73153cb74b3af99348cb9313e
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This commit also refactors the expression.
 ---
- .../ocaml-modules/nocrypto/default.nix        | 33 ++++++++++++-------
- pkgs/top-level/ocaml-packages.nix             |  4 ++-
- 2 files changed, 24 insertions(+), 13 deletions(-)
+ .../ocaml-modules/cstruct/default.nix         | 44 ++++++++++++++-----
+ 1 file changed, 32 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/nocrypto/default.nix b/pkgs/development/ocaml-modules/nocrypto/default.nix
-index f8db935b6122..b56d04b062c0 100644
---- a/pkgs/development/ocaml-modules/nocrypto/default.nix
-+++ b/pkgs/development/ocaml-modules/nocrypto/default.nix
-@@ -1,20 +1,30 @@
--{ stdenv, fetchzip, ocaml, findlib, cstruct, type_conv, zarith, ounit }:
-+{ stdenv, buildOcaml, fetchFromGitHub, ocaml, findlib, cstruct, type_conv, zarith, ounit, ocaml_oasis, ppx_sexp_conv
-+, lwt     ? null
-+, withLwt ? true}:
+diff --git a/pkgs/development/ocaml-modules/cstruct/default.nix b/pkgs/development/ocaml-modules/cstruct/default.nix
+index c9f04918d172..0c011bab0fd7 100644
+--- a/pkgs/development/ocaml-modules/cstruct/default.nix
++++ b/pkgs/development/ocaml-modules/cstruct/default.nix
+@@ -1,20 +1,40 @@
+-{stdenv, writeText, fetchurl, ocaml, ocplib-endian, sexplib_p4, findlib,
+- async_p4 ? null, lwt ? null, camlp4}:
++{stdenv, buildOcaml, fetchFromGitHub, writeText,
++ ocaml, ocplib-endian, sexplib_p4, findlib, ounit, camlp4,
++ async_p4  ? null, lwt     ? null, ppx_tools ? null,
++ withAsync ? true, withLwt ? true, withPpx   ? true}:
  
--assert stdenv.lib.versionAtLeast ocaml.version "4.01";
+-assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "4.01";
 +with stdenv.lib;
++assert withAsync -> async_p4 != null;
 +assert withLwt -> lwt != null;
++assert withPpx -> ppx_tools != null;
  
--stdenv.mkDerivation rec {
--  name = "ocaml-nocrypto-${version}";
--  version = "0.5.1";
+-stdenv.mkDerivation {
+-  name = "ocaml-cstruct-1.6.0";
 +buildOcaml rec {
-+  name = "nocrypto";
-+  version = "0.5.3";
++  name = "cstruct";
++  version = "2.3.0";
  
--  src = fetchzip {
--    url = "https://github.com/mirleft/ocaml-nocrypto/archive/${version}.tar.gz";
--    sha256 = "15gffvixk12ghsfra9amfszd473c8h188zfj03ngvblbdm0d80m0";
+-  src = fetchurl {
+-    url = https://github.com/mirage/ocaml-cstruct/archive/v1.6.0.tar.gz;
+-    sha256 = "0f90a1b7a03091cf22a3ccb11a0cce03b6500f064ad3766b5ed81418ac008ece";
 +  minimumSupportedOcamlVersion = "4.02";
 +
 +  src = fetchFromGitHub {
-+    owner  = "mirleft";
-+    repo   = "ocaml-nocrypto";
-+    rev    = "v${version}";
-+    sha256 = "0m3yvqpgfffqp15mcl08b78cv8zw25rnp6z1pkj5aimz6xg3gqbl";
++    owner = "mirage";
++    repo = "ocaml-cstruct";
++    rev = "v${version}";
++    sha256 = "19spsgkry41dhsbm6ij71kws90bqp7wiggc6lsqdl43xxvbgdmys";
    };
  
--  buildInputs = [ ocaml findlib type_conv ounit ];
--  propagatedBuildInputs = [ cstruct zarith ];
-+  buildInputs = [ ocaml ocaml_oasis findlib type_conv ounit ppx_sexp_conv ];
-+  propagatedBuildInputs = [ cstruct zarith ] ++ optional withLwt lwt;
-+
-+  configureFlags = [ "--enable-tests" ] ++ optional withLwt ["--enable-lwt"];
-+
+-  configureFlags = stdenv.lib.strings.concatStringsSep " " ((if lwt != null then ["--enable-lwt"] else []) ++
+-                                          (if async_p4 != null then ["--enable-async"] else []));
+-  buildInputs = [ocaml findlib camlp4];
+-  propagatedBuildInputs = [ocplib-endian sexplib_p4 lwt async_p4];
++  configureFlags = [ "--enable-tests" ] ++
++                   optional withLwt [ "--enable-lwt" ] ++
++                   optional withAsync [ "--enable-async" ] ++
++                   optional withPpx ["--enable-ppx"];
 +  configurePhase = "./configure --prefix $out $configureFlags";
++
++  buildInputs = [ ocaml findlib camlp4 ounit ];
++  propagatedBuildInputs = [ocplib-endian sexplib_p4 ] ++
++                          optional withPpx ppx_tools ++
++                          optional withAsync async_p4 ++
++                          optional withLwt lwt;
++
++  doCheck = true;
++  checkTarget = "test";
  
--  configureFlags = "--enable-tests";
-   doCheck = true;
-   checkTarget = "test";
    createFindlibDestdir = true;
-@@ -22,7 +32,6 @@ stdenv.mkDerivation rec {
-   meta = {
-     homepage = https://github.com/mirleft/ocaml-nocrypto;
-     description = "Simplest possible crypto to support TLS";
--    platforms = ocaml.meta.platforms or [];
-     license = stdenv.lib.licenses.bsd2;
-     maintainers = with stdenv.lib.maintainers; [ vbgl ];
-   };
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index c4381ea484be..45c571686229 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -257,7 +257,9 @@ let
- 
-     mlgmp =  callPackage ../development/ocaml-modules/mlgmp { };
- 
--    nocrypto =  callPackage ../development/ocaml-modules/nocrypto { };
-+    nocrypto =  callPackage ../development/ocaml-modules/nocrypto {
-+      lwt = ocaml_lwt;
-+    };
- 
-     ocaml_batteries = callPackage ../development/ocaml-modules/batteries { };
- 
+   dontStrip = true;
