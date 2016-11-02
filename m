@@ -1,67 +1,82 @@
 From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] ocaml-x509: 0.5.0 -> 0.5.3
-Date: Wed, 02 Nov 2016 13:42:46 +0000
-Message-ID: <20090.patch.750342082b87@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] ocaml-tls: init at 0.7.1
+Date: Wed, 02 Nov 2016 13:42:47 +0000
+Message-ID: <20090.patch.d675e0d83279@nixpkgs.nixlore.dev>
 In-Reply-To: <20090@nixpkgs.nixlore.dev>
 References: <20090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090/commits/750342082b875d0b247b537428400532ca287373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090/commits/d675e0d832793394d3c7d85d1e54b8956fb8b816
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit also refactors the expression.
 ---
- .../ocaml-modules/x509/default.nix            | 28 ++++++++++---------
- 1 file changed, 15 insertions(+), 13 deletions(-)
+ .../development/ocaml-modules/tls/default.nix | 41 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  4 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/tls/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/x509/default.nix b/pkgs/development/ocaml-modules/x509/default.nix
-index c44ccb18982a..bca266d5fee1 100644
---- a/pkgs/development/ocaml-modules/x509/default.nix
-+++ b/pkgs/development/ocaml-modules/x509/default.nix
-@@ -1,28 +1,30 @@
--{ stdenv, fetchzip, ocaml, findlib, asn1-combinators, nocrypto, ounit }:
-+{stdenv, buildOcaml, fetchFromGitHub, ocaml, findlib, asn1-combinators, nocrypto, ounit, ocaml_oasis, ppx_sexp_conv}:
- 
--let version = "0.5.0"; in
+diff --git a/pkgs/development/ocaml-modules/tls/default.nix b/pkgs/development/ocaml-modules/tls/default.nix
+new file mode 100644
+index 000000000000..52a9aec90b2c
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/tls/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv, buildOcaml, fetchFromGitHub, findlib, ocamlbuild, ocaml_oasis
++, ppx_tools, ppx_sexp_conv, result, x509, nocrypto, cstruct
++, withLwt ? true
++, lwt     ? null}:
++
++with stdenv.lib;
++assert withLwt -> lwt != null;
++
 +buildOcaml rec {
-+  name = "x509";
-+  version = "0.5.3";
- 
--stdenv.mkDerivation {
--  name = "ocaml-x509-${version}";
--
--  src = fetchzip {
--    url = "https://github.com/mirleft/ocaml-x509/archive/${version}.tar.gz";
--    sha256 = "0i9618ph4i2yk5dvvhiqhm7wf3qmd6b795mxwff8jf856gb2gdyn";
++  version = "0.7.1";
++  name = "tls";
++
++  minimunSupportedOcamlVersion = "4.02";
++
 +  src = fetchFromGitHub {
 +    owner  = "mirleft";
-+    repo   = "ocaml-x509";
++    repo   = "ocaml-tls";
 +    rev    = "${version}";
-+    sha256 = "07cc3z6h87460z3f4vz8nlczw5jkc4vjhix413z9x6nral876rn7";
-   };
- 
--  buildInputs = [ ocaml findlib ounit ];
-+  buildInputs = [ ocaml ocaml_oasis findlib ounit ppx_sexp_conv ];
-   propagatedBuildInputs = [ asn1-combinators nocrypto ];
- 
-   configureFlags = "--enable-tests";
++    sha256 = "19q2hzxiasz9pzczgb63kikg0mc9mw98dfvch5falf2rincycj24";
++  };
++
++  buildInputs = [ ocamlbuild findlib ocaml_oasis ppx_sexp_conv ];
++  propagatedBuildInputs = [ cstruct nocrypto result x509 ] ++
++                          optional withLwt lwt;
++
++  configureFlags = [ "--disable-mirage" "--enable-tests" ] ++
++                   optional withLwt ["--enable-lwt"];
++
 +  configurePhase = "./configure --prefix $out $configureFlags";
 +
-   doCheck = true;
-   checkTarget = "test";
-   createFindlibDestdir = true;
- 
--  meta = {
++  doCheck = true;
++  checkTarget = "test";
++  createFindlibDestdir = true;
++
 +  meta = with stdenv.lib; {
-     homepage = https://github.com/mirleft/ocaml-x509;
-     description = "X509 (RFC5280) handling in OCaml";
--    platforms = ocaml.meta.platforms or [];
--    license = stdenv.lib.licenses.bsd2;
--    maintainers = with stdenv.lib.maintainers; [ vbgl ];
++    homepage = https://github.com/mirleft/ocaml-tls;
++    description = "TLS in pure OCaml.";
 +    license = licenses.bsd2;
-+    maintainers = with maintainers; [ vbgl ];
-   };
- }
++    maintainers = with maintainers; [ sternenseemann ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 45c571686229..e47b428cf454 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -364,6 +364,10 @@ let
+ 
+     textutils_p4 = callPackage ../development/ocaml-modules/textutils { };
+ 
++    tls = callPackage ../development/ocaml-modules/tls {
++      lwt = ocaml_lwt;
++    };
++
+     type_conv_108_08_00 = callPackage ../development/ocaml-modules/type_conv/108.08.00.nix { };
+     type_conv_109_60_01 = callPackage ../development/ocaml-modules/type_conv/109.60.01.nix { };
+     type_conv_112_01_01 = callPackage ../development/ocaml-modules/type_conv/112.01.01.nix { };
