@@ -1,15 +1,30 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "dbrock" <dbrock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screenfetch: add bc dependency
-Date: Wed, 02 Nov 2016 15:44:23 +0000
-Message-ID: <20097.c257904807@nixpkgs.nixlore.dev>
-In-Reply-To: <20097@nixpkgs.nixlore.dev>
-References: <20097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] solc: 0.4.2 -> 0.4.4
+Date: Wed, 02 Nov 2016 15:47:03 +0000
+Message-ID: <20098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20097#issuecomment-257904807
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20098
+X-GitHub-Login: dbrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ericsagnes, thanks for your PR! By analyzing the history of the files in this pull request, we identified @cedeel, @relrod and @wkennington to be potential reviewers.
+###### Motivation for this change
+
+https://github.com/ethereum/solidity/releases/tag/v0.4.4
+
+###### Things done
+
+- [x] Tested using sandboxing
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20098
+base-commit: 62e0985ec8625285f7b7f95a2f84ea00b39cd998
