@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Elm Package installation fail
-Date: Wed, 02 Nov 2016 17:43:07 +0000
-Message-ID: <19943.c257942415@nixpkgs.nixlore.dev>
-In-Reply-To: <19943@nixpkgs.nixlore.dev>
-References: <19943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Coq: 8.5pl2 -> 8.5pl3
+Date: Wed, 02 Nov 2016 19:57:03 +0000
+Message-ID: <20025.c257980548@nixpkgs.nixlore.dev>
+In-Reply-To: <20025@nixpkgs.nixlore.dev>
+References: <20025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19943#issuecomment-257942415
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20025#issuecomment-257980548
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use an older version for the time being like https://github.com/domenkozar/kamdanes.si/blob/master/frontend/default.nix#L1
+Hi John. Thanks for the suggestion. With the last commit, you can get old PL versions by overriding the derivation, e.g., `coq_8_5.override { pl = "2"; }`. Would this be enough or did you have something else in mind?
+
+Btw, `fiat_HEAD` seems to be compatible with 8.5pl3.
