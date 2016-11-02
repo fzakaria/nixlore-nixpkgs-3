@@ -1,15 +1,31 @@
-From: "cko" <cko@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: default to 4.x packages
-Date: Wed, 02 Nov 2016 23:27:31 +0000
-Message-ID: <20100.c258030239@nixpkgs.nixlore.dev>
-In-Reply-To: <20100@nixpkgs.nixlore.dev>
-References: <20100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bullet: darwin compatibility
+Date: Wed, 02 Nov 2016 23:37:31 +0000
+Message-ID: <20111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20100#issuecomment-258030239
-X-GitHub-Login: cko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20111
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry for the version mismatch - missed that one.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] OS X
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20111
+base-commit: f7e2675ed509bdd4da45c9d8bd19c5976111b16d
