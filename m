@@ -1,45 +1,49 @@
 From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] heapdict: init at 1.0.0
-Date: Wed, 02 Nov 2016 18:54:08 +0000
-Message-ID: <20104.patch.2e3b9a063a2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zict: init at 0.0.3
+Date: Wed, 02 Nov 2016 18:54:09 +0000
+Message-ID: <20104.patch.45d7aa6c32a1@nixpkgs.nixlore.dev>
 In-Reply-To: <20104@nixpkgs.nixlore.dev>
 References: <20104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20104/commits/2e3b9a063a2ee7d695288471c6af5603b70df404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20104/commits/45d7aa6c32a181883ec50248d89d773b6b1dd0fe
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 035939574817..f9247bdef6c4 100644
+index f9247bdef6c4..ec739f75cac7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5394,6 +5394,22 @@ in {
+@@ -5411,6 +5411,26 @@ in {
      };
    };
  
-+  heapdict = buildPythonPackage rec {
-+    name = "HeapDict-${version}";
-+    version = "1.0.0";
++  zict = buildPythonPackage rec {
++
++    name = "zict-${version}";
++    version = "0.0.3";
 +
 +    src = pkgs.fetchurl {
-+      url = "mirror://pypi/H/HeapDict/${name}.tar.gz";
-+      sha256 = "0nhvxyjq6fp6zd7jzmk5x4fg6xhakqx9lhkp5yadzkqn0rlf7ja0";
++      url = "mirror://pypi/z/zict/${name}.tar.gz";
++      sha256 = "1xsrlzrih0qmxvxqhk2c5vhzxirf509fppzdfyardl50jpsllni6";
 +    };
-+    doCheck = !isPy3k;
++
++    propagatedBuildInputs = with self; [ heapdict ];
++
 +    meta = {
-+      description = "a heap with decrease-key and increase-key operations.";
-+      homepage = http://stutzbachenterprises.com;
++      description = "Mutable mapping tools.";
++      homepage = https://github.com/dask/zict;
 +      license = licenses.bsd3;
 +      maintainers = with maintainers; [ teh ];
 +    };
 +  };
- 
++
    distributed = buildPythonPackage rec {
  
+     name = "distributed-${version}";
