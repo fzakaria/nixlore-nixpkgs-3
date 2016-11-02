@@ -1,12 +1,12 @@
 From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] ocaml-cstruct: 1.6.0 -> 2.3.0
-Date: Wed, 02 Nov 2016 13:42:45 +0000
-Message-ID: <20090.patch.361975cd93dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] ocaml-x509: 0.5.0 -> 0.5.3
+Date: Wed, 02 Nov 2016 13:42:46 +0000
+Message-ID: <20090.patch.750342082b87@nixpkgs.nixlore.dev>
 In-Reply-To: <20090@nixpkgs.nixlore.dev>
 References: <20090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090/commits/361975cd93dd9ca73153cb74b3af99348cb9313e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090/commits/750342082b875d0b247b537428400532ca287373
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,63 +14,54 @@ Content-Transfer-Encoding: 8bit
 
 This commit also refactors the expression.
 ---
- .../ocaml-modules/cstruct/default.nix         | 44 ++++++++++++++-----
- 1 file changed, 32 insertions(+), 12 deletions(-)
+ .../ocaml-modules/x509/default.nix            | 28 ++++++++++---------
+ 1 file changed, 15 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/cstruct/default.nix b/pkgs/development/ocaml-modules/cstruct/default.nix
-index c9f04918d172..0c011bab0fd7 100644
---- a/pkgs/development/ocaml-modules/cstruct/default.nix
-+++ b/pkgs/development/ocaml-modules/cstruct/default.nix
-@@ -1,20 +1,40 @@
--{stdenv, writeText, fetchurl, ocaml, ocplib-endian, sexplib_p4, findlib,
-- async_p4 ? null, lwt ? null, camlp4}:
-+{stdenv, buildOcaml, fetchFromGitHub, writeText,
-+ ocaml, ocplib-endian, sexplib_p4, findlib, ounit, camlp4,
-+ async_p4  ? null, lwt     ? null, ppx_tools ? null,
-+ withAsync ? true, withLwt ? true, withPpx   ? true}:
+diff --git a/pkgs/development/ocaml-modules/x509/default.nix b/pkgs/development/ocaml-modules/x509/default.nix
+index c44ccb18982a..bca266d5fee1 100644
+--- a/pkgs/development/ocaml-modules/x509/default.nix
++++ b/pkgs/development/ocaml-modules/x509/default.nix
+@@ -1,28 +1,30 @@
+-{ stdenv, fetchzip, ocaml, findlib, asn1-combinators, nocrypto, ounit }:
++{stdenv, buildOcaml, fetchFromGitHub, ocaml, findlib, asn1-combinators, nocrypto, ounit, ocaml_oasis, ppx_sexp_conv}:
  
--assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "4.01";
-+with stdenv.lib;
-+assert withAsync -> async_p4 != null;
-+assert withLwt -> lwt != null;
-+assert withPpx -> ppx_tools != null;
+-let version = "0.5.0"; in
++buildOcaml rec {
++  name = "x509";
++  version = "0.5.3";
  
 -stdenv.mkDerivation {
--  name = "ocaml-cstruct-1.6.0";
-+buildOcaml rec {
-+  name = "cstruct";
-+  version = "2.3.0";
- 
--  src = fetchurl {
--    url = https://github.com/mirage/ocaml-cstruct/archive/v1.6.0.tar.gz;
--    sha256 = "0f90a1b7a03091cf22a3ccb11a0cce03b6500f064ad3766b5ed81418ac008ece";
-+  minimumSupportedOcamlVersion = "4.02";
-+
+-  name = "ocaml-x509-${version}";
+-
+-  src = fetchzip {
+-    url = "https://github.com/mirleft/ocaml-x509/archive/${version}.tar.gz";
+-    sha256 = "0i9618ph4i2yk5dvvhiqhm7wf3qmd6b795mxwff8jf856gb2gdyn";
 +  src = fetchFromGitHub {
-+    owner = "mirage";
-+    repo = "ocaml-cstruct";
-+    rev = "v${version}";
-+    sha256 = "19spsgkry41dhsbm6ij71kws90bqp7wiggc6lsqdl43xxvbgdmys";
++    owner  = "mirleft";
++    repo   = "ocaml-x509";
++    rev    = "${version}";
++    sha256 = "07cc3z6h87460z3f4vz8nlczw5jkc4vjhix413z9x6nral876rn7";
    };
  
--  configureFlags = stdenv.lib.strings.concatStringsSep " " ((if lwt != null then ["--enable-lwt"] else []) ++
--                                          (if async_p4 != null then ["--enable-async"] else []));
--  buildInputs = [ocaml findlib camlp4];
--  propagatedBuildInputs = [ocplib-endian sexplib_p4 lwt async_p4];
-+  configureFlags = [ "--enable-tests" ] ++
-+                   optional withLwt [ "--enable-lwt" ] ++
-+                   optional withAsync [ "--enable-async" ] ++
-+                   optional withPpx ["--enable-ppx"];
+-  buildInputs = [ ocaml findlib ounit ];
++  buildInputs = [ ocaml ocaml_oasis findlib ounit ppx_sexp_conv ];
+   propagatedBuildInputs = [ asn1-combinators nocrypto ];
+ 
+   configureFlags = "--enable-tests";
 +  configurePhase = "./configure --prefix $out $configureFlags";
 +
-+  buildInputs = [ ocaml findlib camlp4 ounit ];
-+  propagatedBuildInputs = [ocplib-endian sexplib_p4 ] ++
-+                          optional withPpx ppx_tools ++
-+                          optional withAsync async_p4 ++
-+                          optional withLwt lwt;
-+
-+  doCheck = true;
-+  checkTarget = "test";
- 
+   doCheck = true;
+   checkTarget = "test";
    createFindlibDestdir = true;
-   dontStrip = true;
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = https://github.com/mirleft/ocaml-x509;
+     description = "X509 (RFC5280) handling in OCaml";
+-    platforms = ocaml.meta.platforms or [];
+-    license = stdenv.lib.licenses.bsd2;
+-    maintainers = with stdenv.lib.maintainers; [ vbgl ];
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ vbgl ];
+   };
+ }
