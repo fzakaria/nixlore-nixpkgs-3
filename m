@@ -1,43 +1,43 @@
-From: "Tom Hunger" <tehunger@gmail.com>
+From: "ibor" <ibor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] distributed: 1.10.0 -> 1.13.3
-Date: Wed, 02 Nov 2016 18:54:10 +0000
-Message-ID: <20104.patch.54976c5c1bb2@nixpkgs.nixlore.dev>
-In-Reply-To: <20104@nixpkgs.nixlore.dev>
-References: <20104@nixpkgs.nixlore.dev>
+Subject: rPackages.XML cannot find xml2-config
+Date: Wed, 02 Nov 2016 19:11:10 +0000
+Message-ID: <20105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20104/commits/54976c5c1bb23fba501b17f97a3f08e06452e181
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20105
+X-GitHub-Login: ibor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ec739f75cac7..b01b05e7cbf4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5434,17 +5434,17 @@ in {
-   distributed = buildPythonPackage rec {
- 
-     name = "distributed-${version}";
--    version = "1.10.0";
-+    version = "1.13.3";
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/d/distributed/${name}.tar.gz";
--      sha256 = "11bp2rs52fhcqlgyrlh3cf31ck07mys38mrkf98vjl380lyjj357";
-+      sha256 = "0nka6hqz986j1fhvfmxffgvmnxh66giq9a3ml58jsaf0riq9mjrc";
-     };
- 
-     buildInputs = with self; [ pytest docutils ];
-     propagatedBuildInputs = with self; [
-       dask six boto3 s3fs tblib locket msgpack click cloudpickle tornado
--      psutil botocore
-+      psutil botocore zict lz4
-     ] ++ (if !isPy3k then [ singledispatch ] else []);
- 
-     # py.test not picking up local config file, even when running
+ rPackages.XML cannot find xml2-config during compilation
+
+**Notes:** 
+- xml2-config is part of libxml2
+- packagesWithNativeBuildInputs contains "XML = [ pkgs.libtool pkgs.libxml2.dev pkgs.xmlsec pkgs.libxslt ]"
+- see https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/r-modules/default.nix
+
+### Steps to reproduce
+
+$ nix-shell -p rPackages.XML
+
+[...]
+checking for pkg-config... /nix/store/jklxb0jl7jchv79gkm49bhd9n6zh1a2i-pkg-config-0.29/bin/pkg-config
+checking for xml2-config... no
+Cannot find xml2-config
+ERROR: configuration failed for package 'XML'
+removing '/nix/store/gqff0m40s9466y4m4vdyypi2bilnf9p9-r-XML-3.98-1.4/library/XML'
+builder for ‘/nix/store/cdgrcrfv7445m4hspvvfwh7mnr0d0bxr-r-XML-3.98-1.4.drv’ failed with exit code 1
+error: build of ‘/nix/store/cdgrcrfv7445m4hspvvfwh7mnr0d0bxr-r-XML-3.98-1.4.drv’ failed
+/run/current-system/sw/bin/nix-shell: failed to build all dependencies
+
+## Technical details
+
+* System: 16.09.901.9902430 (Flounder)
+* Nix version: 1.11.4
+* Nixpkgs version: "16.09.901.9902430"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20105
