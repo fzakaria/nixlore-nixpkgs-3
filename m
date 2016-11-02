@@ -1,27 +1,21 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add jackline and (updated) ocaml-dependencies
-Date: Wed, 02 Nov 2016 13:49:38 +0000
-Message-ID: <20090.rc86144317@nixpkgs.nixlore.dev>
-In-Reply-To: <20090.patch.0c8859fd17eb@nixpkgs.nixlore.dev>
-References: <20090@nixpkgs.nixlore.dev> <20090.patch.0c8859fd17eb@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 7
+Date: Wed, 02 Nov 2016 13:53:03 +0000
+Message-ID: <20078.c257870271@nixpkgs.nixlore.dev>
+In-Reply-To: <20078@nixpkgs.nixlore.dev>
+References: <20078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090#discussion_r86144317
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20078#issuecomment-257870271
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ptime/default.nix b/pkgs/development/ocaml-modules/ptime/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [ result ];
-> +
-> +  buildPhase = ''
-> +    # this is a tiny hack to make #use "topfind" work.
-> +    # the hack used in ocamlPackage.containers didn't work here…
-> +    ln -s ${mkpath findlib}/topfind topfind
-> +    ocaml pkg/pkg.ml build --with-js_of_ocaml false
+Django (not yet on LWN): 6ad14d42569ffbf214ee301aaa9f47370bc5555d, 58ad105cd43356e3de024fbf7df2d34f10d696df, b806e14a3ced762ec2b0ce162c75d400f312e897
 
-Is there no way to give ocaml a library/executable path?
+https://www.djangoproject.com/weblog/2016/nov/01/security-releases/
+
+We should remove Django 1.5 and 1.6 as they're not maintained upstream anymore.  One of the users of Django 1.6 in nixpks, reviewboard, is maintaining a version with security patches, maybe switch to this: https://www.reviewboard.org/news/2016/11/01/new-django-1-6-11-5-security-releases/
+
+I'm currently investigating and will open a PR shortly if all goes well.
