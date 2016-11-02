@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tre: add patch for CVE-2016-8859
-Date: Wed, 02 Nov 2016 11:18:54 +0000
-Message-ID: <20080.c257837335@nixpkgs.nixlore.dev>
-In-Reply-To: <20080@nixpkgs.nixlore.dev>
-References: <20080@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 7
+Date: Wed, 02 Nov 2016 11:20:02 +0000
+Message-ID: <20078.c257837548@nixpkgs.nixlore.dev>
+In-Reply-To: <20078@nixpkgs.nixlore.dev>
+References: <20078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20080#issuecomment-257837335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20078#issuecomment-257837548
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stable: 31ba04e416e4b7e318a0b8c39614c5b4868b3f68
+@rycee Thank you for the patches and what-not! When you push a commit to a branch, can you add a comment on this issue with the package, and the sha that you fixed it in? that'll help me do the summary at the end.
