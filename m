@@ -1,60 +1,136 @@
-From: "kierdavis" <kierdavis@users.noreply.github.com>
+From: "Kier Davis" <kierdavis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_samsung-unified-linux-driver=5F1=5F00=5F37:_fix_bui?= =?utf-8?q?ld_failing_due_to_upstre=E2=80=A6?=
-Date: Wed, 02 Nov 2016 14:51:13 +0000
-Message-ID: <20092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samsung-unified-linux-driver_1_00_37: fix build failing due to upstream change in 'cups'
+Date: Wed, 02 Nov 2016 14:51:14 +0000
+Message-ID: <20092.patch.9f4114a7402c@nixpkgs.nixlore.dev>
+In-Reply-To: <20092@nixpkgs.nixlore.dev>
+References: <20092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20092/commits/9f4114a7402cd1a761b8b6a267c7cb1641668002
 X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This commit should fix the package building to build due to https://github.com/NixOS/nixpkgs/issues/16238
 
-This package currently fails to build (see discussion at https://github.com/NixOS/nixpkgs/issues/16238). For example, adding `pkgs.samsung-unified-linux-driver_1_00_37` to `services.printing.drivers` in a NixOS config produces the following log during `nixos-rebuild`:
+Printing tested on M2875FD and M2675FN models. Scanning not tested yet due to lack of access of Samsung scanning devices.
 
-```
-building path(s) ‘/nix/store/sgn1j45d294pki382hhb0y3wph9dkald-samsung-unified-linux-driver-1.00.37’
-unpacking sources
-unpacking source archive /nix/store/sbq3fbrr6ghafzyblmg1frsr07bqwbxb-UnifiedLinuxDriver-1.00.37.tar.gz
-source root is uld
-setting SOURCE_DATE_EPOCH to timestamp 1446798741 of file uld/i386/usbresetter
-installing
-Patching ELF file: x86_64/pstosecps
-Patching ELF file: x86_64/rastertospl
-Patching ELF file: x86_64/smfpnetdiscovery
-	libstdc++.so.6 => not found
-builder for ‘/nix/store/9hm3z7flhdgp2dysf7r9v65hi4bkijnr-samsung-unified-linux-driver-1.00.37.drv’ failed with exit code 1
-cannot build derivation ‘/nix/store/ilib2s66bx6wzj98l153q48nm87i15kr-cups-progs.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/b1z7zyc3h9zdmmmx7257cbnz2xskmnas-unit-script.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/cpp2bbsisma0fkp4949m7fyfvdn5f93f-unit-cups.service.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/j92a5ldwaf7wgl14pia95zksh2b5pm8y-system-units.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/i4110pav2l92h7xi5da60ffra9fn8dyq-etc.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/j9bsg14zylkrzz2dgwhhj98bq9nfvrhy-nixos-system-coloris-17.03pre94121.210b3b3.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/j9bsg14zylkrzz2dgwhhj98bq9nfvrhy-nixos-system-coloris-17.03pre94121.210b3b3.drv’ failed
-```
-
-This change makes the package less broken. All credit for this change goes to @jokogr (see also: https://github.com/jokogr/nixpkgs/commit/c41e771a388dca6cb5f15edab2fd36fd6f96c8a8).
-
-With this change, printing works on M2875FD and M2675FN models. Scanning not tested yet due to lack of access to Samsung scanning devices.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] OS X
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+All work in this commit is attributed to @jokogr. Content of this commit is basically copied+pasted from https://github.com/jokogr/nixpkgs/commit/c41e771a388dca6cb5f15edab2fd36fd6f96c8a8
 ---
+ pkgs/misc/cups/drivers/samsung/default.nix | 71 +++++++++++++---------
+ 1 file changed, 41 insertions(+), 30 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20092
-base-commit: 84174c0cb8b9fdc40ef5390ad07c4f1633db38ae
+diff --git a/pkgs/misc/cups/drivers/samsung/default.nix b/pkgs/misc/cups/drivers/samsung/default.nix
+index 5f870bf92174..8ef788df66fb 100644
+--- a/pkgs/misc/cups/drivers/samsung/default.nix
++++ b/pkgs/misc/cups/drivers/samsung/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, patchelf, cups, libusb, libxml2 }:
++{ stdenv, fetchurl, glibc, cups, libusb, ghostscript }:
+ 
+ let
+ 
+@@ -15,45 +15,33 @@ in stdenv.mkDerivation rec {
+     url = "http://www.bchemnet.com/suldr/driver/UnifiedLinuxDriver-${version}.tar.gz";
+   };
+ 
+-  nativeBuildInputs = [ patchelf ];
++  buildInputs = [
++    cups
++    libusb
++  ];
+ 
+-  phases = [ "unpackPhase" "installPhase" ];
++  phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
+ 
+   installPhase = ''
+-    my_patchelf() {
+-      opts=(); while [[ "$1" != - ]]; do opts+=( "$1" ); shift; done; shift
+-      for binary in "$@"; do
+-        echo "Patching ELF file: $binary"
+-	patchelf "''${opts[@]}" $binary
+-        ldd $binary | grep "not found" && exit 1
+-      done; true
+-    }
+-
+-    my_patchelf \
+-      --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
+-      --set-rpath ${cups.out}/lib:$(cat $NIX_CC/nix-support/orig-cc)/lib:${stdenv.glibc}/lib \
+-      - ${arch}/{pstosecps,rastertospl,smfpnetdiscovery}
++
++    mkdir -p $out/bin
++    cp -R ${arch}/{gettext,pstosecps,rastertospl,smfpnetdiscovery,usbresetter} $out/bin
+ 
+     mkdir -p $out/etc/sane.d/dll.d/
+     install -m644 noarch/etc/smfp.conf $out/etc/sane.d
+-    echo smfp >> $out/etc/sane.d/dll.d/smfp-scanner
++    echo smfp >> $out/etc/sane.d/dll.d/smfp-scanner.conf
+ 
+     mkdir -p $out/lib
+-    my_patchelf \
+-      --set-rpath $(cat $NIX_CC/nix-support/orig-cc)/lib:${stdenv.glibc}/lib \
+-      - ${arch}/libscmssc.so*
+     install -m755 ${arch}/libscmssc.so* $out/lib
+ 
+     mkdir -p $out/lib/cups/backend
+-    install -m755 ${arch}/smfpnetdiscovery $out/lib/cups/backend
++    ln -s $out/bin/smfpnetdiscovery $out/lib/cups/backend
+ 
+     mkdir -p $out/lib/cups/filter
+-    install -m755 ${arch}/{pstosecps,rastertospl} $out/lib/cups/filter
++    ln -s $out/bin/{pstosecps,rastertospl} $out/lib/cups/filter
++    ln -s $ghostscript/bin/gs $out/lib/cups/filter
+ 
+     mkdir -p $out/lib/sane
+-    my_patchelf \
+-      --set-rpath $(cat $NIX_CC/nix-support/orig-cc)/lib:${stdenv.lib.makeLibraryPath [ stdenv.glibc libusb libxml2 ] } \
+-      - ${arch}/libsane-smfp.so*
+     install -m755 ${arch}/libsane-smfp.so* $out/lib/sane
+     ln -s libsane-smfp.so.1.0.1 $out/lib/sane/libsane-smfp.so.1
+     ln -s libsane-smfp.so.1     $out/lib/sane/libsane-smfp.so
+@@ -66,16 +54,39 @@ in stdenv.mkDerivation rec {
+       . noarch/package_utils
+       . noarch/scanner-script.pkg
+       fill_full_template noarch/etc/smfp.rules.in $out/lib/udev/rules.d/60_smfp_samsung.rules
++      chmod -x $out/lib/udev/rules.d/60_smfp_samsung.rules
+     )
+ 
+-    mkdir -p $out/share/ppd
+-    gzip -9 noarch/share/ppd/*.ppd
+-    cp -R noarch/share/ppd $out/share/ppd/suld
+-
+-    cp -R noarch/share/locale $out/share
++    mkdir -p $out/share
++    cp -R noarch/share/* $out/share
++    gzip -9 $out/share/ppd/*.ppd
+     rm -r $out/share/locale/*/*/install.mo
++
++    mkdir -p $out/share/cups
++    cd $out/share/cups
++    ln -s ../ppd .
++    ln -s ppd model
+   '';
+ 
++  preFixup = ''
++
++  for bin in $out/bin/*; do
++    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$bin"
++    patchelf --set-rpath "$out/lib:${cups.out}/lib" "$bin"
++  done
++
++  patchelf --set-rpath "$out/lib:${cups.out}/lib" "$out/lib/libscmssc.so"
++
++  ln -s ${stdenv.cc.cc.lib}/lib/libstdc++.so.6 $out/lib/
++
++  '';
++
++  # all binaries are already stripped
++  dontStrip = true;
++
++  # we did this in prefixup already
++  dontPatchELF = true;
++
+   meta = with stdenv.lib; {
+     description = "Unified Linux Driver for Samsung printers and scanners";
+     homepage = http://www.bchemnet.com/suldr;
