@@ -1,15 +1,16 @@
-From: "tvestelind" <tvestelind@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Synaptics touchpad enabled even though I explicitly configured it not to be
-Date: Wed, 02 Nov 2016 14:12:44 +0000
-Message-ID: <19560.c257876003@nixpkgs.nixlore.dev>
-In-Reply-To: <19560@nixpkgs.nixlore.dev>
-References: <19560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adb: init module
+Date: Wed, 02 Nov 2016 15:03:24 +0000
+Message-ID: <20015.c257891780@nixpkgs.nixlore.dev>
+In-Reply-To: <20015@nixpkgs.nixlore.dev>
+References: <20015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19560#issuecomment-257876003
-X-GitHub-Login: tvestelind
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20015#issuecomment-257891780
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder why it wasn't needed before and what changed. Too me it seems like the root-cause is somewhere else.
+@offlinehacker it grant permission users of the "adbusers" group to access usb devices related to adb. Those devices are identifies by vendor ids.
+This way the command `adb` can be used without root permissions.
