@@ -1,15 +1,15 @@
-From: "gilligan" <gilligan@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add npm2nix to v6.x nodePackages
-Date: Wed, 02 Nov 2016 17:34:21 +0000
-Message-ID: <20102.c257939707@nixpkgs.nixlore.dev>
-In-Reply-To: <20102@nixpkgs.nixlore.dev>
-References: <20102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bear (build tool): ignore wrapper
+Date: Wed, 02 Nov 2016 17:35:17 +0000
+Message-ID: <20070.c257939999@nixpkgs.nixlore.dev>
+In-Reply-To: <20070@nixpkgs.nixlore.dev>
+References: <20070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20102#issuecomment-257939707
-X-GitHub-Login: gilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20070#issuecomment-257939999
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@svanderburg @vcunat is that OK for you?
+I picked the update at least.
