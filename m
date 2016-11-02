@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "murnieza" <murnieza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "cabal: enable multi-threaded builds with GHC 7.8.x or later"
-Date: Mon, 31 Oct 2016 13:06:47 +0000
-Message-ID: <4554.c257288773@nixpkgs.nixlore.dev>
-In-Reply-To: <4554@nixpkgs.nixlore.dev>
-References: <4554@nixpkgs.nixlore.dev>
+Subject: Re: ant: missing dependency on JRE, needed at runtime
+Date: Wed, 02 Nov 2016 09:10:18 +0000
+Message-ID: <4105.c257809628@nixpkgs.nixlore.dev>
+In-Reply-To: <4105@nixpkgs.nixlore.dev>
+References: <4105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4554#issuecomment-257288773
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4105#issuecomment-257809628
+X-GitHub-Login: murnieza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti, oh I see.
+I had to `export JAVA_HOME=$(/usr/libexec/java_home)` to make it work.
