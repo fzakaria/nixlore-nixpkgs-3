@@ -1,15 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Move stdenvCross and customStdenv to pkgs/stdenv
-Date: Wed, 02 Nov 2016 23:42:40 +0000
-Message-ID: <20108.c258032862@nixpkgs.nixlore.dev>
-In-Reply-To: <20108@nixpkgs.nixlore.dev>
-References: <20108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xdgmenumaker: 0.9 -> 1.1
+Date: Wed, 02 Nov 2016 23:43:35 +0000
+Message-ID: <20065.c258033024@nixpkgs.nixlore.dev>
+In-Reply-To: <20065@nixpkgs.nixlore.dev>
+References: <20065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20108#issuecomment-258032862
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20065#issuecomment-258033024
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I kind of like `topLevelArguments`, why would that be a mandatory change?
+According to Travis, there is an issue with Darwin
