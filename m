@@ -1,71 +1,38 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: passwordless (sshAgentAuth) sudo does not work
-Date: Wed, 02 Nov 2016 13:29:07 +0000
-Message-ID: <20088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix jackaudio reference
+Date: Wed, 02 Nov 2016 13:37:54 +0000
+Message-ID: <20089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20088
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20089
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-NixOS provides [`security.pam.enableSSHAgentAuth`](https://nixos.org/nixos/manual/options.html#opt-security.pam.enableSSHAgentAuth) and [`security.pam.services.<name?>.sshAgentAuth`](https://nixos.org/nixos/manual/options.html#opt-security.pam.services._name__.sshAgentAuth) for passwordless pam authentication, but there are quite few resources on how to properly configure that and I *think* I've used "The Correct Way" but it does not work.
+Fix broken master build: d315ca408065cd86d554648c75b323ead8f7c175 references a missing file.
 
-What I am trying to achieve is a system configuration that:
-- enables only SSHing into it
-- all user accounts without password (without password ≠ empty password)
-- login **and** sudo only via SSH pub-key
+###### Things done
 
-Yes, I could just set the `NOPASS` thing, but while looking for it I found the above options and wanted to try them.
-
-### Steps to reproduce
-
-The relevant parts of my configs:
-```nix
-{
-  services.openssh.enable = true;
-  services.openssh.permitRootLogin = "no";
-
-  security.sudo.enable = true;
-  security.pam.enableSSHAgentAuth = true;
-  security.pam.services.sudo.sshAgentAuth = true;
-
-  users.users.benaryorg =
-  {
-    isNormalUser = true;
-    uid = 1000;
-    extraGroups = ["wheel"];
-    shell = pkgs.zsh;
-    createHome = true;
-    openssh.authorizedKeys.keys =
-    [
-      "ssh-rsa somekey benaryorg@gnutoo"
-    ];
-}
-```
-SSH works, but as soon as I try to use `sudo` it desperately asks for a password (which the account does not have) and *journald* logs this:
-```journal
-Nov 02 14:22:30 nixos sudo[1324]: pam_ssh_agent_auth: Failed Authentication: `benaryorg' as `benaryorg' using ~/.ssh/authorized_keys:~/.ssh/authorized_keys2:/etc/ssh/authorized_keys.d/%u
-Nov 02 14:22:34 nixos sudo[1324]: pam_unix(sudo:auth): authentication failure; logname=benaryorg uid=1000 euid=0 tty=/dev/pts/0 ruser=benaryorg rhost=  user=benaryorg
-Nov 02 14:22:36 nixos sudo[1324]: pam_ssh_agent_auth: Failed Authentication: `benaryorg' as `benaryorg' using ~/.ssh/authorized_keys:~/.ssh/authorized_keys2:/etc/ssh/authorized_keys.d/%u
-Nov 02 14:22:39 nixos sudo[1324]: pam_ssh_agent_auth: Failed Authentication: `benaryorg' as `benaryorg' using ~/.ssh/authorized_keys:~/.ssh/authorized_keys2:/etc/ssh/authorized_keys.d/%u
-Nov 02 14:22:41 nixos sudo[1324]: benaryorg : 3 incorrect password attempts ; TTY=pts/0 ; PWD=/home/benaryorg ; USER=root ; COMMAND=/run/current-system/sw/bin/echo hi
-```
-This *is* the result when using `ssh -A`.
-
-## Resolution
-
-It would be enough if someone could tell me what I did wrong and this issue would be found via DuckDuckGo/Google/Bing so others would be able to find it.
-It would however be preferable to create some documentation related to this on some official-ish part of the NixOS project or even clarify usage within the links at the top of this post.
-
-## Technical details
-
-* System: NixOS: `16.09.901.9902430 (Flounder)`
-* Nix version: `nix-env: (Nix) 1.11.4`
-* Nixpkgs version: `"16.09.901.9902430"`
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20088
+
+
+Fixes broken file reference introduced by d315ca408065cd86d554648c75b323ead8f7c175
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20089
+base-commit: b806e14a3ced762ec2b0ce162c75d400f312e897
