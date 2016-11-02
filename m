@@ -1,19 +1,19 @@
-From: "gilligan" <gilligan@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: refactor build
-Date: Wed, 02 Nov 2016 13:25:49 +0000
-Message-ID: <19973.c257863053@nixpkgs.nixlore.dev>
-In-Reply-To: <19973@nixpkgs.nixlore.dev>
-References: <19973@nixpkgs.nixlore.dev>
+Subject: Re: Please include `vi` in minimal install image.
+Date: Wed, 02 Nov 2016 13:33:31 +0000
+Message-ID: <20013.c257864883@nixpkgs.nixlore.dev>
+In-Reply-To: <20013@nixpkgs.nixlore.dev>
+References: <20013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19973#issuecomment-257863053
-X-GitHub-Login: gilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20013#issuecomment-257864883
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could use some help testing this - I think the changes are fine and I tried the normal and the slim variation with our big nodejs project at work and everything worked fine. 
+@sternenseemann 
 
-That being said I don't seem to be getting anywhere with travis builds. I also tried nox-review locally but I kept on running in seemingly unrelated issues that broke the build.
+> I don't see why we would want to have `vi` or `vim` in `systemPackages`.
 
-Who can help me? @LnL7 ? @cko ? @vcunat ?
+I don't see why any editor should be part of the system. The ISO however should contain a range of minimal editors (neither vim nor emacs) to make it easier for people to install/configure/rescue their system.
