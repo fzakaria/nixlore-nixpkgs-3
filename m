@@ -1,15 +1,15 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "tvestelind" <tvestelind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Trouble importing / exporting in Zotero
-Date: Wed, 02 Nov 2016 13:52:18 +0000
-Message-ID: <20049.closed.1478094738@nixpkgs.nixlore.dev>
-In-Reply-To: <20049@nixpkgs.nixlore.dev>
-References: <20049@nixpkgs.nixlore.dev>
+Subject: Re: Synaptics touchpad enabled even though I explicitly configured it not to be
+Date: Wed, 02 Nov 2016 14:12:44 +0000
+Message-ID: <19560.c257876003@nixpkgs.nixlore.dev>
+In-Reply-To: <19560@nixpkgs.nixlore.dev>
+References: <19560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20049
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19560#issuecomment-257876003
+X-GitHub-Login: tvestelind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I wonder why it wasn't needed before and what changed. Too me it seems like the root-cause is somewhere else.
