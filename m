@@ -1,82 +1,82 @@
 From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] ocaml-tls: init at 0.7.1
-Date: Wed, 02 Nov 2016 13:42:47 +0000
-Message-ID: <20090.patch.d675e0d83279@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] ocaml-astring: init at 0.8.3
+Date: Wed, 02 Nov 2016 13:42:48 +0000
+Message-ID: <20090.patch.db760a5edc5b@nixpkgs.nixlore.dev>
 In-Reply-To: <20090@nixpkgs.nixlore.dev>
 References: <20090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090/commits/d675e0d832793394d3c7d85d1e54b8956fb8b816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090/commits/db760a5edc5b3ffbf76250e0549ffc27ad23d54d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/ocaml-modules/tls/default.nix | 41 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  4 ++
+ .../ocaml-modules/astring/default.nix         | 43 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
  2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/tls/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/astring/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/tls/default.nix b/pkgs/development/ocaml-modules/tls/default.nix
+diff --git a/pkgs/development/ocaml-modules/astring/default.nix b/pkgs/development/ocaml-modules/astring/default.nix
 new file mode 100644
-index 000000000000..52a9aec90b2c
+index 000000000000..3c603b659a20
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/tls/default.nix
-@@ -0,0 +1,41 @@
-+{ stdenv, buildOcaml, fetchFromGitHub, findlib, ocamlbuild, ocaml_oasis
-+, ppx_tools, ppx_sexp_conv, result, x509, nocrypto, cstruct
-+, withLwt ? true
-+, lwt     ? null}:
-+
-+with stdenv.lib;
-+assert withLwt -> lwt != null;
++++ b/pkgs/development/ocaml-modules/astring/default.nix
+@@ -0,0 +1,43 @@
++{stdenv, fetchurl, buildOcaml, ocaml, findlib, ocamlbuild, topkg, opam}:
 +
 +buildOcaml rec {
-+  version = "0.7.1";
-+  name = "tls";
++  version = "0.8.3";
++  name = "astring";
 +
-+  minimunSupportedOcamlVersion = "4.02";
-+
-+  src = fetchFromGitHub {
-+    owner  = "mirleft";
-+    repo   = "ocaml-tls";
-+    rev    = "${version}";
-+    sha256 = "19q2hzxiasz9pzczgb63kikg0mc9mw98dfvch5falf2rincycj24";
++  src = fetchurl {
++    url = "http://erratique.ch/software/astring/releases/astring-${version}.tbz";
++    sha256 = "0ixjwc3plrljvj24za3l9gy0w30lsbggp8yh02lwrzw61ls4cri0";
 +  };
 +
-+  buildInputs = [ ocamlbuild findlib ocaml_oasis ppx_sexp_conv ];
-+  propagatedBuildInputs = [ cstruct nocrypto result x509 ] ++
-+                          optional withLwt lwt;
++  unpackCmd = "tar -xf $curSrc";
 +
-+  configureFlags = [ "--disable-mirage" "--enable-tests" ] ++
-+                   optional withLwt ["--enable-lwt"];
++  buildInputs = [ ocaml findlib ocamlbuild topkg opam ];
 +
-+  configurePhase = "./configure --prefix $out $configureFlags";
++  buildPhase = ''
++    ocaml -I ${findlib}/lib/ocaml/${ocaml.version}/site-lib/ pkg/pkg.ml build
++  '';
 +
-+  doCheck = true;
-+  checkTarget = "test";
-+  createFindlibDestdir = true;
++  installPhase = ''
++    opam-installer --script --prefix=$out astring.install | sh
++    ln -s $out/lib/astring $out/lib/ocaml/${ocaml.version}/site-lib/
++  '';
 +
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/mirleft/ocaml-tls;
-+    description = "TLS in pure OCaml.";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ sternenseemann ];
++  meta = {
++    homepage = http://erratique.ch/software/ptime;
++    description = "Alternative String module for OCaml.";
++    longDescription = ''
++      Astring exposes an alternative String module for OCaml. This module tries
++      to balance minimality and expressiveness for basic, index-free, string
++      processing and provides types and functions for substrings, string sets
++      and string maps.
++
++      Remaining compatible with the OCaml String module is a non-goal.
++      The String module exposed by Astring has exception safe functions, removes
++      deprecated and rarely used functions, alters some signatures and names,
++      adds a few missing functions and fully exploits OCaml's newfound string
++      immutability.
++    '';
++    license = stdenv.lib.licenses.isc;
++    maintainers = with stdenv.lib.maintainers; [ sternenseemann ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 45c571686229..e47b428cf454 100644
+index e47b428cf454..d86bce068362 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -364,6 +364,10 @@ let
+@@ -22,6 +22,8 @@ let
  
-     textutils_p4 = callPackage ../development/ocaml-modules/textutils { };
+     asn1-combinators = callPackage ../development/ocaml-modules/asn1-combinators { };
  
-+    tls = callPackage ../development/ocaml-modules/tls {
-+      lwt = ocaml_lwt;
-+    };
++    astring = callPackage ../development/ocaml-modules/astring { };
 +
-     type_conv_108_08_00 = callPackage ../development/ocaml-modules/type_conv/108.08.00.nix { };
-     type_conv_109_60_01 = callPackage ../development/ocaml-modules/type_conv/109.60.01.nix { };
-     type_conv_112_01_01 = callPackage ../development/ocaml-modules/type_conv/112.01.01.nix { };
+     async_extra_p4 = callPackage ../development/ocaml-modules/async_extra { };
+ 
+     async_find = callPackage ../development/ocaml-modules/async_find { };
