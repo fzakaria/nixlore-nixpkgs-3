@@ -1,15 +1,15 @@
-From: "runeksvendsen" <runeksvendsen@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: double-conversion: Fails to build on OSX
-Date: Thu, 03 Nov 2016 06:53:23 +0000
-Message-ID: <19497.c258074349@nixpkgs.nixlore.dev>
-In-Reply-To: <19497@nixpkgs.nixlore.dev>
-References: <19497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tarsnap service: fix multiple simultaneous archives with a single key
+Date: Thu, 03 Nov 2016 14:22:10 +0000
+Message-ID: <19089.c258156009@nixpkgs.nixlore.dev>
+In-Reply-To: <19089@nixpkgs.nixlore.dev>
+References: <19089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19497#issuecomment-258074349
-X-GitHub-Login: runeksvendsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19089#issuecomment-258156009
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I notice this issue has a "needs: reporter feedback" label. I'm not sure what further information is required, but let me know and I will provide it.
+I've finally found time to add this assertion -- see 444246113a5e57f3ec489baa73bacbe95ee40e00
