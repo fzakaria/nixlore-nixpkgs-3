@@ -1,40 +1,38 @@
-From: "spiderbit" <spiderbit@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemd-nspawn does not work with debootstrap created systems
-Date: Thu, 03 Nov 2016 01:40:58 +0000
-Message-ID: <20116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qutebrowser: fix wrapper
+Date: Thu, 03 Nov 2016 01:46:44 +0000
+Message-ID: <20117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20116
-X-GitHub-Login: spiderbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20117
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-When you try to start with systemd-nspawn a system that you did create with debootstrap before it does not quit with the following error:
+Address #20000.
 
-> Cannot be run in a chroot() environment.
-> Freezing execution.
-
-I have to add that I tested it only with a modified build of debootstrap that uses the ubuntu version of debootstrap and a ubuntu image, but on the mailing list @garbas did say that it did not work with a debian image and I guess the normal bootstrap command, too:
-
-> if nothing i can confirm your
-> error that running debian/ubuntu via debootstrap and systemd-nspawn
-> fails with error you provided.
+cc @abbradar The reason was that mk-python-derivation.nix is also calling the derivation `postFixup` resulting in `wrapPythonPrograms` called 2 times. That change was added in 85a87f5155f66dbdfcdb9869f4bd4f2a10fe8e2c.
 
 
-### Steps to reproduce
+###### Things done
 
-1. debootstrap-ubuntu --no-check-gpg xenial ubuntu  (thats what I did normal debootstrap with debian should be the same)
-2. sudo systemd-nspawn -b -D ubuntu/
-
-* here is my debootstrap variant: https://github.com/spiderbit/nixpkgs/tree/debootstrap-ubuntu
-## Technical details
-
-* System: 16.09.877.5b08a40 (Flounder)
-* Nix version: nix-env (Nix) 1.11.4
-* Nixpkgs version: "16.09.877.5b08a40"
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20116
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20117
+base-commit: 64902aebb0dbc839a3bfd52f65a024b4e7a77e6c
