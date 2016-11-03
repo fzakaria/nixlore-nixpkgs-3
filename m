@@ -1,24 +1,21 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aspcud: fix by updating the dependencies
-Date: Thu, 03 Nov 2016 00:37:29 +0000
-Message-ID: <20086.rc86271820@nixpkgs.nixlore.dev>
-In-Reply-To: <20086.patch.db774f50fc1b@nixpkgs.nixlore.dev>
-References: <20086@nixpkgs.nixlore.dev> <20086.patch.db774f50fc1b@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 7
+Date: Thu, 03 Nov 2016 00:52:34 +0000
+Message-ID: <20078.c258042820@nixpkgs.nixlore.dev>
+In-Reply-To: <20078@nixpkgs.nixlore.dev>
+References: <20078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20086#discussion_r86271820
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20078#issuecomment-258042820
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/clingo/default.nix b/pkgs/tools/misc/clingo/default.nix
-> @@ -0,0 +1,37 @@
-> +{ stdenv, fetchFromGitHub,
-> +  bison, re2c, scons
-> +}:
-> +
-> +let
-> +  version = "5.1.0";
+@vcunat This is how far I got:
+https://gist.github.com/NeQuissimus/9a01a2215fffba1ce789ca598486fa46
 
-Wouldn't it be better if this was inside of `mkDerivation`?
+1) Changed the `fetchurl` to `fetchgit`
+2) `nix-build` complains about a chain of things, which lead me back to `fetchurl/boot.nix`
+3) Added a `, ...` argument to the function there "fixes" the issue
+4) C build does not work; and I have no idea about C builds :)
