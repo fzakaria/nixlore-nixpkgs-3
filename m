@@ -1,27 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Chromium updates with GN build
-Date: Thu, 03 Nov 2016 10:48:48 +0000
-Message-ID: <20120.rc86318590@nixpkgs.nixlore.dev>
-In-Reply-To: <20120.patch.090cd7091c93@nixpkgs.nixlore.dev>
-References: <20120@nixpkgs.nixlore.dev> <20120.patch.090cd7091c93@nixpkgs.nixlore.dev>
+Date: Thu, 03 Nov 2016 10:54:34 +0000
+Message-ID: <20120.c258112539@nixpkgs.nixlore.dev>
+In-Reply-To: <20120@nixpkgs.nixlore.dev>
+References: <20120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20120#discussion_r86318590
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20120#issuecomment-258112539
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-> @@ -195,22 +165,17 @@ let
-> [...]
-> -
->        # This is to ensure expansion of $out.
->        libExecPath="${libExecPath}"
-> -      python build/linux/unbundle/replace_gyp_files.py ${gypFlags}
-> -      python build/gyp_chromium -f ninja --depth . ${gypFlags}
-> +      python build/linux/unbundle/replace_gn_files.py \
-> +        --system-libraries ${toString gnSystemLibraries}
-> +      gn gen --args=${escapeShellArg gnFlags} out/Release
-
-I think the mentioned build failure is triggered here, but I am not quite sure.
+@sternenseemann good to see testing of chromium-dev, but this PR is mostly about chromium-stable, since we need to fix those CVEs. Your build failure should be easily fixable, by adding gtk3 to buildInputs, though.
