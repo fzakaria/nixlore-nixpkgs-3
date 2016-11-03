@@ -1,27 +1,34 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] services: Add Interplanetary File System service - rebased
-Date: Thu, 03 Nov 2016 11:00:39 +0000
-Message-ID: <20087.rc86320349@nixpkgs.nixlore.dev>
-In-Reply-To: <20087.rc86215668@nixpkgs.nixlore.dev>
-References: <20087@nixpkgs.nixlore.dev> <20087.rc86215668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] azure-vhd-utils: init at 20160614
+Date: Thu, 03 Nov 2016 11:02:46 +0000
+Message-ID: <20123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20087#discussion_r86320349
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20123
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +      autoMigrate = mkOption {
-> +        default = false;
-> +        description = ''
-> +          Whether IPFS should try to migrate the file system automatically.
-> +        '';
-> +      };
-> +
-> +      enableGC = mkOption {
+###### Motivation for this change
 
-done
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20123
+base-commit: b6bd555c66cfad421e61ae0cf82a0be50be67cc2
