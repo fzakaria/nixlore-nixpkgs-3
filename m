@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vsftpd service: add extraConfig option, set anon_root
-Date: Thu, 03 Nov 2016 04:08:19 +0000
-Message-ID: <20069.c258060885@nixpkgs.nixlore.dev>
-In-Reply-To: <20069@nixpkgs.nixlore.dev>
-References: <20069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Move stdenvCross and customStdenv to pkgs/stdenv
+Date: Thu, 03 Nov 2016 04:14:03 +0000
+Message-ID: <20108.c258061332@nixpkgs.nixlore.dev>
+In-Reply-To: <20108@nixpkgs.nixlore.dev>
+References: <20108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20069#issuecomment-258060885
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20108#issuecomment-258061332
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Also cherry-picked to 16.09 as it was broken there, too.
+~~@nbp this should be ready to go.~~
