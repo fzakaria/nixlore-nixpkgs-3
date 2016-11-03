@@ -1,41 +1,40 @@
-From: "dunn" <dunn@users.noreply.github.com>
+From: "spiderbit" <spiderbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild: adding a space to time.timeZone breaks NixOS
-Date: Thu, 03 Nov 2016 01:39:52 +0000
-Message-ID: <20115@nixpkgs.nixlore.dev>
+Subject: systemd-nspawn does not work with debootstrap created systems
+Date: Thu, 03 Nov 2016 01:40:58 +0000
+Message-ID: <20116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20115
-X-GitHub-Login: dunn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20116
+X-GitHub-Login: spiderbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-An invalid timezone value can cause NixOS to crash.
+When you try to start with systemd-nspawn a system that you did create with debootstrap before it does not quit with the following error:
+
+> Cannot be run in a chroot() environment.
+> Freezing execution.
+
+I have to add that I tested it only with a modified build of debootstrap that uses the ubuntu version of debootstrap and a ubuntu image, but on the mailing list @garbas did say that it did not work with a debian image and I guess the normal bootstrap command, too:
+
+> if nothing i can confirm your
+> error that running debian/ubuntu via debootstrap and systemd-nspawn
+> fails with error you provided.
+
 
 ### Steps to reproduce
 
-1. Add `time.timeZone = "America/Los Angeles"` to `/etc/nixos/configuration.nix`
-2. `nixos-rebuild switch`
+1. debootstrap-ubuntu --no-check-gpg xenial ubuntu  (thats what I did normal debootstrap with debian should be the same)
+2. sudo systemd-nspawn -b -D ubuntu/
 
-The window manager will crash if it is running, and in three out of four attempts to reproduce, the system will become unresponsive.  After doing a hard reboot, starting up with the default configuration will cause systemd to freeze:
-```
-[ 12.725406 ] systemd[1456]: Failed to execute /etc/systemd/system-generators/cpufreq.service: Permission denied
-.... # many more like the above
-[ 13.110838 ] systemd[1]: Failed to load default target: No such file or directory
-[ 13.110960 ] systemd[1]: Failed to load rescue target: No such file or directory
-[!!!!!!] Failed to load rescue target, freezing.
-[ 13.111562 ] systemd[1]: Freezing execution
-```
-
-Recovering the system requires booting into a previous configuration.
-
+* here is my debootstrap variant: https://github.com/spiderbit/nixpkgs/tree/debootstrap-ubuntu
 ## Technical details
 
-* System: `16.09.892.cc29d3d (Flounder)`
-* Nix version: `nix-env (Nix) 1.11.4`
-* Nixpkgs version: `"16.09.892.cc29d3d"`
+* System: 16.09.877.5b08a40 (Flounder)
+* Nix version: nix-env (Nix) 1.11.4
+* Nixpkgs version: "16.09.877.5b08a40"
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20115
+GitHub: https://github.com/NixOS/nixpkgs/issues/20116
