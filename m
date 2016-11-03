@@ -1,37 +1,19 @@
-From: "Marius Bergmann" <marius@yeai.de>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smokeping service: Use setuid-wrapped fping binary
-Date: Thu, 03 Nov 2016 08:43:47 +0000
-Message-ID: <20121.patch.51652ac3aaa4@nixpkgs.nixlore.dev>
-In-Reply-To: <20121@nixpkgs.nixlore.dev>
-References: <20121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchapt: fetching Debian-compatible packages
+Date: Thu, 03 Nov 2016 08:55:39 +0000
+Message-ID: <20072.c258089934@nixpkgs.nixlore.dev>
+In-Reply-To: <20072@nixpkgs.nixlore.dev>
+References: <20072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20121/commits/51652ac3aaa4c944023f9ad1dbc6a6858f9bacb4
-X-GitHub-Login: mbrgm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20072#issuecomment-258089934
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current default probe config uses the unwrapped fping binary, which
-leads to an error because fping must be executed with elevated
-permissions.
+it would be nice if this was able to pin versions and/or generate a nix/json file with the current version metadata instead
 
-I fixed this by changing the path to the default binary to the
-setuid-wrapped version.
----
- nixos/modules/services/networking/smokeping.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+my personal ideal case would be a regular build job that walks all apt packages regular, bumps versions if possible and _tests_ the result before making a pr
 
-diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
-index 6084dbdbf78f..005655f111a1 100644
---- a/nixos/modules/services/networking/smokeping.nix
-+++ b/nixos/modules/services/networking/smokeping.nix
-@@ -221,7 +221,7 @@ in
-         type = types.string;
-         default = ''
-           + FPing
--          binary = ${pkgs.fping}/bin/fping
-+          binary = ${config.security.wrapperDir}/fping
-         '';
-         description = "Probe configuration";
-       };
+im not a fan of pseudo-determinism that depends on the current time at at all, because in the grand scheme of things its not
