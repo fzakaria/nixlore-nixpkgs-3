@@ -1,38 +1,32 @@
-From: "edude03" <edude03@users.noreply.github.com>
+From: "Michael Francis" <edude03@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plex service: fix binaries in new RPM
-Date: Thu, 03 Nov 2016 21:14:17 +0000
-Message-ID: <20137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix interpreter on new binaries
+Date: Thu, 03 Nov 2016 21:14:18 +0000
+Message-ID: <20137.patch.863cb5e0c579@nixpkgs.nixlore.dev>
+In-Reply-To: <20137@nixpkgs.nixlore.dev>
+References: <20137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20137/commits/863cb5e0c5796f994baee6fb088a664f74f91a7a
 X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] OS X
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
 When running plex 1.1.4 (plex pass) on NixOS 16.09 there are additional binaries that need to be patched for Plex to run.
-
-This works for 1.1.4 but I'm wondering what a better solution would be for older bundle without the need for this patch? Maybe we need to loop over anything called 'Plex *' and attempt to patch it?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/20137
-base-commit: 6c2324311e109efbc538e48ff5148b4c1c250bc3
+ pkgs/servers/plex/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/plex/default.nix b/pkgs/servers/plex/default.nix
+index 28d6295938a2..4ed117eb32e2 100644
+--- a/pkgs/servers/plex/default.nix
++++ b/pkgs/servers/plex/default.nix
+@@ -36,7 +36,7 @@ in stdenv.mkDerivation rec {
+ 
+     # Now we need to patch up the executables and libraries to work on Nix.
+     # Side note: PLEASE don't put spaces in your binary names. This is stupid.
+-    for bin in "Plex Media Server" "Plex DLNA Server" "Plex Media Scanner"; do
++    for bin in "Plex Media Server" "Plex DLNA Server" "Plex Media Scanner" "Plex Script Host" "Plex Transcoder" "Plex Relay"; do
+       patchelf --set-interpreter "${glibc.out}/lib/ld-linux-x86-64.so.2" "$out/usr/lib/plexmediaserver/$bin"
+       patchelf --set-rpath "$out/usr/lib/plexmediaserver" "$out/usr/lib/plexmediaserver/$bin"
+     done
