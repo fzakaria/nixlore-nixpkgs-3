@@ -1,136 +1,50 @@
-From: "aszlig" <aszlig@redmoonstudios.org>
+From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] chromium: Remove plugin paths patch for version 50
-Date: Thu, 03 Nov 2016 02:45:17 +0000
-Message-ID: <20120.patch.cba3ab405def@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] chromium: 53 -> 54
+Date: Thu, 03 Nov 2016 02:45:18 +0000
+Message-ID: <20120.patch.548195539e9e@nixpkgs.nixlore.dev>
 In-Reply-To: <20120@nixpkgs.nixlore.dev>
 References: <20120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20120/commits/cba3ab405defacaab505fe10ecfd70fcbccd05a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20120/commits/548195539e9ef136ba9dbab4c6072ae7430d834c
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The oldest version we build is version 53, so we no longer need this
-patch.
-
-Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- .../browsers/chromium/common-gn.nix           |  4 +-
- .../networking/browsers/chromium/common.nix   |  4 +-
- .../patches/nix_plugin_paths_50.patch         | 75 -------------------
- 3 files changed, 2 insertions(+), 81 deletions(-)
- delete mode 100644 pkgs/applications/networking/browsers/chromium/patches/nix_plugin_paths_50.patch
+ .../browsers/chromium/upstream-info.nix        | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common-gn.nix b/pkgs/applications/networking/browsers/chromium/common-gn.nix
-index e795c2735b03..68798071ea1f 100644
---- a/pkgs/applications/networking/browsers/chromium/common-gn.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common-gn.nix
-@@ -106,9 +106,7 @@ let
-     patches = [
-       ./patches/widevine.patch
-       ./patches/glibc-2.24.patch
--      (if versionOlder version "52.0.0.0"
--       then ./patches/nix_plugin_paths_50.patch
--       else ./patches/nix_plugin_paths_52.patch)
-+      ./patches/nix_plugin_paths_52.patch
-     ];
- 
-     postPatch = ''
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 8a561e75f790..8f6e324765fa 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -131,9 +131,7 @@ let
-     patches = [
-       ./patches/widevine.patch
-       ./patches/glibc-2.24.patch
--      (if versionOlder version "52.0.0.0"
--       then ./patches/nix_plugin_paths_50.patch
--       else ./patches/nix_plugin_paths_52.patch)
-+      ./patches/nix_plugin_paths_52.patch
-     ];
- 
-     postPatch = ''
-diff --git a/pkgs/applications/networking/browsers/chromium/patches/nix_plugin_paths_50.patch b/pkgs/applications/networking/browsers/chromium/patches/nix_plugin_paths_50.patch
-deleted file mode 100644
-index 062098a85225..000000000000
---- a/pkgs/applications/networking/browsers/chromium/patches/nix_plugin_paths_50.patch
-+++ /dev/null
-@@ -1,75 +0,0 @@
--diff --git a/chrome/common/chrome_paths.cc b/chrome/common/chrome_paths.cc
--index 74bf041..5f34198 100644
----- a/chrome/common/chrome_paths.cc
--+++ b/chrome/common/chrome_paths.cc
--@@ -66,21 +66,14 @@ static base::LazyInstance<base::FilePath>
--     g_invalid_specified_user_data_dir = LAZY_INSTANCE_INITIALIZER;
-- 
-- // Gets the path for internal plugins.
---bool GetInternalPluginsDirectory(base::FilePath* result) {
---#if defined(OS_MACOSX)
---  // If called from Chrome, get internal plugins from a subdirectory of the
---  // framework.
---  if (base::mac::AmIBundled()) {
---    *result = chrome::GetFrameworkBundlePath();
---    DCHECK(!result->empty());
---    *result = result->Append("Internet Plug-Ins");
---    return true;
---  }
---  // In tests, just look in the module directory (below).
---#endif
---
---  // The rest of the world expects plugins in the module directory.
---  return PathService::Get(base::DIR_MODULE, result);
--+bool GetInternalPluginsDirectory(base::FilePath* result,
--+                                 const std::string& ident) {
--+  std::string full_env = std::string("NIX_CHROMIUM_PLUGIN_PATH_") + ident;
--+  const char* value = getenv(full_env.c_str());
--+  if (value == NULL)
--+      return PathService::Get(base::DIR_MODULE, result);
--+  else
--+      *result = base::FilePath(value);
-- }
-- 
-- #if defined(OS_WIN)
--@@ -253,11 +246,11 @@ bool PathProvider(int key, base::FilePath* result) {
--       create_dir = true;
--       break;
--     case chrome::DIR_INTERNAL_PLUGINS:
---      if (!GetInternalPluginsDirectory(&cur))
--+      if (!GetInternalPluginsDirectory(&cur, "ALL"))
--         return false;
--       break;
--     case chrome::DIR_PEPPER_FLASH_PLUGIN:
---      if (!GetInternalPluginsDirectory(&cur))
--+      if (!GetInternalPluginsDirectory(&cur, "PEPPERFLASH"))
--         return false;
--       cur = cur.Append(kPepperFlashBaseDirectory);
--       break;
--@@ -314,7 +307,7 @@ bool PathProvider(int key, base::FilePath* result) {
--     // We currently need a path here to look up whether the plugin is disabled
--     // and what its permissions are.
--     case chrome::FILE_NACL_PLUGIN:
---      if (!GetInternalPluginsDirectory(&cur))
--+      if (!GetInternalPluginsDirectory(&cur, "NACL"))
--         return false;
--       cur = cur.Append(kInternalNaClPluginFileName);
--       break;
--@@ -349,7 +342,7 @@ bool PathProvider(int key, base::FilePath* result) {
--         cur = cur.DirName();
--       }
-- #else
---      if (!GetInternalPluginsDirectory(&cur))
--+      if (!GetInternalPluginsDirectory(&cur, "PNACL"))
--         return false;
-- #endif
--       cur = cur.Append(FILE_PATH_LITERAL("pnacl"));
--@@ -366,7 +359,7 @@ bool PathProvider(int key, base::FilePath* result) {
--     // In the component case, this is the source adapter. Otherwise, it is the
--     // actual Pepper module that gets loaded.
--     case chrome::FILE_WIDEVINE_CDM_ADAPTER:
---      if (!GetInternalPluginsDirectory(&cur))
--+      if (!GetInternalPluginsDirectory(&cur, "WIDEVINE"))
--         return false;
--       cur = cur.AppendASCII(kWidevineCdmAdapterFileName);
--       break;
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index dfac55a18b6f..295651e7c24a 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -1,18 +1,18 @@
+ # This file is autogenerated from update.sh in the same directory.
+ {
+   beta = {
+-    sha256 = "0f6cqvhlg06lrf4bzaiwzm9yi3fi1dk5jrzvjcg7alw3mzrmh2wv";
+-    sha256bin64 = "02cv9vc1l2nlwa4a0lc7cj9c9czrwp1jd8d024bq16a5fvmhl01l";
+-    version = "54.0.2840.50";
++    sha256 = "1bdjnyc88lpvd0gf5xdmngniijv57phmnih4h896dn2y89dvzv9j";
++    sha256bin64 = "0kc16xzh1g0nsxq8gjnh6a2p0a69q2irplwkbgi9wx9ldxl4rg88";
++    version = "55.0.2883.21";
+   };
+   dev = {
+-    sha256 = "06kcymwi0wfir7w10g8viayk2h0b5a66dav76mlia4lm30p502kz";
+-    sha256bin64 = "0mgamiffnnkaw8c68b5kyna84x7hlhrzmqfc36kzf434fmm8v5d6";
+-    version = "55.0.2873.0";
++    sha256 = "02zlz4b9rpd57hfzw5jpnzdx746cckdmkfqj8wmij8kxfjrl67m9";
++    sha256bin64 = "00bg43k00shcabwv9wv1ipy9y0gwrr769rb18gpkj39xrmv3qzh7";
++    version = "56.0.2897.0";
+   };
+   stable = {
+-    sha256 = "1hyw0z7dsfaxyy8b4mvnfjy5yj0160hzz9m0wj3vn9zvkfvmhan5";
+-    sha256bin64 = "0n0px7yi94gdxq7p6pjqfdz04bnh3mcvbaccjaglj6h5p0jc8abq";
+-    version = "53.0.2785.143";
++    sha256 = "0zfxwygqjhq37agqpn34nvjwa8ijm7xc9l6hwv89m5rs1gmx60nj";
++    sha256bin64 = "1mlqxglbqdqnhsmy1p6jn1z9md0lsia6lrhw11q7d523masvbb1m";
++    version = "54.0.2840.71";
+   };
+ }
