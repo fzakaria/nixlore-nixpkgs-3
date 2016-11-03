@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHCJS with the ghc-8.0 branch
-Date: Thu, 03 Nov 2016 16:43:32 +0000
-Message-ID: <19905.closed.1478191412@nixpkgs.nixlore.dev>
-In-Reply-To: <19905@nixpkgs.nixlore.dev>
-References: <19905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Coq: 8.5pl2 -> 8.5pl3
+Date: Thu, 03 Nov 2016 17:38:30 +0000
+Message-ID: <20025.c258217543@nixpkgs.nixlore.dev>
+In-Reply-To: <20025@nixpkgs.nixlore.dev>
+References: <20025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19905
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20025#issuecomment-258217543
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@vbgl That's perfect!  Even better than what I had in mind.
