@@ -1,42 +1,45 @@
-From: "johbo" <johbo@users.noreply.github.com>
+From: "Johannes Bornhold" <johannes@bornhold.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Adjust ruby gem defaults for scrypt on darwin
-Date: Thu, 03 Nov 2016 00:36:21 +0000
-Message-ID: <20113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Adjust ruby gem defaults for scrypt on darwin
+Date: Thu, 03 Nov 2016 00:36:22 +0000
+Message-ID: <20113.patch.4f01beb53120@nixpkgs.nixlore.dev>
+In-Reply-To: <20113@nixpkgs.nixlore.dev>
+References: <20113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20113/commits/4f01beb5312096c2eab6f09b771513306ecb381c
 X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Ran into build trouble when trying to package a Gemset which included scrypt. I'll add the full error output into the comments.
-
-Was building against channels/nixpkgs-unstable
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] OS X
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
-
 Without the adjustment I was not able to build scrypt. It was failing
 because of missing symbols due to the parameter '-arch i386' being
 appended to the clang calls.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/20113
-base-commit: 08fb099b820cc6f1d5a4b09c8d32308b6240ee00
+ pkgs/development/ruby-modules/gem-config/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index 742c9e497575..42a3fac56226 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -152,6 +152,14 @@ in
+     buildInputs = [ cmake pkgconfig openssl libssh2 zlib ];
+   };
+ 
++  scrypt = attrs:
++    if stdenv.isDarwin then {
++      dontBuild = false;
++      postPatch = ''
++        sed -i -e "s/-arch i386//" Rakefile ext/scrypt/Rakefile
++      '';
++    } else {};
++
+   snappy = attrs: {
+     buildInputs = [ args.snappy ];
+   };
+@@ -212,4 +220,3 @@ in
+   };
+ 
+ }
+-
