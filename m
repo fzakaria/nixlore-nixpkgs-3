@@ -1,27 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add jackline and (updated) ocaml-dependencies
-Date: Thu, 03 Nov 2016 11:23:31 +0000
-Message-ID: <20090.rc86323358@nixpkgs.nixlore.dev>
-In-Reply-To: <20090.patch.db760a5edc5b@nixpkgs.nixlore.dev>
-References: <20090@nixpkgs.nixlore.dev> <20090.patch.db760a5edc5b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: fix wrapper
+Date: Thu, 03 Nov 2016 11:24:09 +0000
+Message-ID: <20117.merged.1478172249@nixpkgs.nixlore.dev>
+In-Reply-To: <20117@nixpkgs.nixlore.dev>
+References: <20117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090#discussion_r86323358
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20117
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/astring/default.nix b/pkgs/development/ocaml-modules/astring/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  installPhase = ''
-> +    opam-installer --script --prefix=$out astring.install | sh
-> +    ln -s $out/lib/astring $out/lib/ocaml/${ocaml.version}/site-lib/
-> +  '';
-> +
-> +  meta = {
-> +    homepage = http://erratique.ch/software/ptime;
-> +    description = "Alternative String module for OCaml";
-
-`.`
+Merged into master as 0914796d46debb90c3732242fc7efc604d8d2fdd.
