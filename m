@@ -1,19 +1,27 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] Add jackline and (updated) ocaml-dependencies
-Date: Thu, 03 Nov 2016 11:37:20 +0000
-Message-ID: <20090.rc86325027@nixpkgs.nixlore.dev>
-In-Reply-To: <20090.patch.02388e9ba559@nixpkgs.nixlore.dev>
-References: <20090@nixpkgs.nixlore.dev> <20090.patch.02388e9ba559@nixpkgs.nixlore.dev>
+Date: Thu, 03 Nov 2016 11:37:57 +0000
+Message-ID: <20090.rc86325086@nixpkgs.nixlore.dev>
+In-Reply-To: <20090.rc86322793@nixpkgs.nixlore.dev>
+References: <20090@nixpkgs.nixlore.dev> <20090.rc86322793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090#discussion_r86325027
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090#discussion_r86325086
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/notty/default.nix b/pkgs/development/ocaml-modules/notty/default.nix
-> @@ -0,0 +1,29 @@
-> +{stdenv, buildOcaml, fetchFromGitHub, findlib, result, uucp, uuseg, uutf, lwt ? null}:
+> diff --git a/pkgs/development/ocaml-modules/x509/default.nix b/pkgs/development/ocaml-modules/x509/default.nix
+> @@ -1,28 +1,30 @@
+> [...]
+>    createFindlibDestdir = true;
+>  
+>    meta = {
+>      homepage = https://github.com/mirleft/ocaml-x509;
+>      description = "X509 (RFC5280) handling in OCaml";
+> -    platforms = ocaml.meta.platforms or [];
+> -    license = stdenv.lib.licenses.bsd2;
+> +    license = stdenv.licenses.bsd2;
 
-`null`
+Fixed, thank you!
