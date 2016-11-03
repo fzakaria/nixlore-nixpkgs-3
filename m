@@ -1,15 +1,35 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "christianlask" <christianlask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Chromium updates with GN build
-Date: Thu, 03 Nov 2016 10:54:34 +0000
-Message-ID: <20120.c258112539@nixpkgs.nixlore.dev>
-In-Reply-To: <20120@nixpkgs.nixlore.dev>
-References: <20120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove myself as maintainer.
+Date: Thu, 03 Nov 2016 10:56:36 +0000
+Message-ID: <20122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20120#issuecomment-258112539
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20122
+X-GitHub-Login: christianlask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann good to see testing of chromium-dev, but this PR is mostly about chromium-stable, since we need to fix those CVEs. Your build failure should be easily fixable, by adding gtk3 to buildInputs, though.
+###### Motivation for this change
+
+I am not actively using NixOS for the time being and am thus unable to properly maintain the packages, alas.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20122
+base-commit: b6bd555c66cfad421e61ae0cf82a0be50be67cc2
