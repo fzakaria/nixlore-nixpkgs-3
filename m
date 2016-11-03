@@ -1,63 +1,99 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] chromium: Fix our ld wrapper to support @rspfiles
-Date: Thu, 03 Nov 2016 02:45:21 +0000
-Message-ID: <20120.patch.583cdeaf130c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] chromium: Remove flag for hiDPISupport
+Date: Thu, 03 Nov 2016 02:45:22 +0000
+Message-ID: <20120.patch.585c54019cc8@nixpkgs.nixlore.dev>
 In-Reply-To: <20120@nixpkgs.nixlore.dev>
 References: <20120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20120/commits/583cdeaf130cc5fbbf2ceedc1efb8b9761a73cf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20120/commits/585c54019cc84b9257442a53d6976cf29eb48f43
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see NixOS#19680
----
- .../chromium/cc-wrapper/ld-wrapper.sh         | 24 +++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+This should now be the upstream default and there also is no more flag
+for GN to set it, so we'll no longer need it on our side as well.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/cc-wrapper/ld-wrapper.sh b/pkgs/applications/networking/browsers/chromium/cc-wrapper/ld-wrapper.sh
-index 44d9a047936a..6ed6e87ba05c 100644
---- a/pkgs/applications/networking/browsers/chromium/cc-wrapper/ld-wrapper.sh
-+++ b/pkgs/applications/networking/browsers/chromium/cc-wrapper/ld-wrapper.sh
-@@ -14,9 +14,29 @@ fi
+Signed-off-by: aszlig <aszlig@redmoonstudios.org>
+---
+ pkgs/applications/networking/browsers/chromium/common-gn.nix | 2 --
+ pkgs/applications/networking/browsers/chromium/common.nix    | 2 --
+ pkgs/applications/networking/browsers/chromium/default.nix   | 4 +---
+ pkgs/top-level/all-packages.nix                              | 1 -
+ 4 files changed, 1 insertion(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common-gn.nix b/pkgs/applications/networking/browsers/chromium/common-gn.nix
+index 68798071ea1f..b574edef205e 100644
+--- a/pkgs/applications/networking/browsers/chromium/common-gn.nix
++++ b/pkgs/applications/networking/browsers/chromium/common-gn.nix
+@@ -28,7 +28,6 @@
+ , proprietaryCodecs ? true
+ , cupsSupport ? true
+ , pulseSupport ? false, libpulseaudio ? null
+-, hiDPISupport ? false
  
- source @out@/nix-support/utils.sh
+ , upstream-info
+ }:
+@@ -154,7 +153,6 @@ let
+     } // {
+       treat_warnings_as_errors = false;
+       is_clang = false;
+-      enable_hidpi = hiDPISupport;
  
-+# Expand @command-files on parameters
-+
-+readFile() {
-+    while IFS='' read -r line || [[ -n "$line" ]]; do
-+        echo "$line"
-+    done < "$1"
-+}
-+
-+expandRsps() {
-+    for param in $@; do
-+        if [[ "$param" =~ @.* ]]; then
-+            readParams=( $(readFile "${param:1}") )
-+            expandRsps "${readParams[@]}"
-+        else
-+            echo "$param"
-+        fi
-+    done
-+}
-+
-+rspflags=( $(expandRsps "$@") )
+       # Google API keys, see:
+       #   http://www.chromium.org/developers/how-tos/api-keys
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 8f6e324765fa..3ff90d28b9f8 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -28,7 +28,6 @@
+ , proprietaryCodecs ? true
+ , cupsSupport ? true
+ , pulseSupport ? false, libpulseaudio ? null
+-, hiDPISupport ? false
  
- # Optionally filter out paths not refering to the store.
--params=("$@")
-+params=( "$@" )
- if [ "$NIX_ENFORCE_PURITY" = 1 -a -n "$NIX_STORE" \
-         -a \( -z "$NIX_IGNORE_LD_THROUGH_GCC" -o -z "$NIX_LDFLAGS_SET" \) ]; then
-     rest=()
-@@ -101,7 +121,7 @@ if [ "$NIX_DONT_SET_RPATH" != 1 ]; then
-     rpath=""
+ , upstream-info
+ }:
+@@ -179,7 +178,6 @@ let
+     } // {
+       werror = "";
+       clang = false;
+-      enable_hidpi = hiDPISupport;
  
-     # First, find all -L... switches.
--    allParams=("${params[@]}" ${extra[@]})
-+    allParams=("${params[@]}" "${extra[@]}" "${rspflags[@]}")
-     n=0
-     while [ $n -lt ${#allParams[*]} ]; do
-         p=${allParams[n]}
+       # Google API keys, see:
+       #   http://www.chromium.org/developers/how-tos/api-keys
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index bbc71455e098..2597b55cffcb 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -12,7 +12,6 @@
+ , enableWideVine ? false
+ , cupsSupport ? true
+ , pulseSupport ? false
+-, hiDPISupport ? false
+ }:
+ 
+ let
+@@ -32,8 +31,7 @@ let
+ 
+     mkChromiumDerivation = callPackage common {
+       inherit enableSELinux enableNaCl enableHotwording gnomeSupport gnome
+-              gnomeKeyringSupport proprietaryCodecs cupsSupport pulseSupport
+-              hiDPISupport;
++              gnomeKeyringSupport proprietaryCodecs cupsSupport pulseSupport;
+     };
+ 
+     browser = callPackage ./browser.nix { inherit channel; };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f88bd4c05e8d..aa72f3c6943e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12250,7 +12250,6 @@ in
+     pulseSupport = config.pulseaudio or true;
+     enablePepperFlash = config.chromium.enablePepperFlash or false;
+     enableWideVine = config.chromium.enableWideVine or false;
+-    hiDPISupport = config.chromium.hiDPISupport or false;
+     gnome = gnome2;
+   };
+ 
