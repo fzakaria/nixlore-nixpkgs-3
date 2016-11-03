@@ -1,22 +1,27 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] Add jackline and (updated) ocaml-dependencies
-Date: Thu, 03 Nov 2016 11:39:03 +0000
-Message-ID: <20090.rc86325240@nixpkgs.nixlore.dev>
-In-Reply-To: <20090.patch.d8686b4949b4@nixpkgs.nixlore.dev>
-References: <20090@nixpkgs.nixlore.dev> <20090.patch.d8686b4949b4@nixpkgs.nixlore.dev>
+Date: Thu, 03 Nov 2016 11:40:57 +0000
+Message-ID: <20090.rc86325490@nixpkgs.nixlore.dev>
+In-Reply-To: <20090.patch.02388e9ba559@nixpkgs.nixlore.dev>
+References: <20090@nixpkgs.nixlore.dev> <20090.patch.02388e9ba559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090#discussion_r86325240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090#discussion_r86325490
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/nocrypto/default.nix b/pkgs/development/ocaml-modules/nocrypto/default.nix
-> @@ -1,28 +1,33 @@
-> -{ stdenv, fetchzip, ocaml, findlib, cstruct, type_conv, zarith, ounit }:
-> +{ stdenv, buildOcaml, fetchFromGitHub, ocaml, findlib, cstruct, type_conv, zarith, ounit, ocaml_oasis, ppx_sexp_conv, lwt ? null}:
->  
->  assert stdenv.lib.versionAtLeast ocaml.version "4.01";
+> diff --git a/pkgs/development/ocaml-modules/notty/default.nix b/pkgs/development/ocaml-modules/notty/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    owner  = "pqwy";
+> +    repo   = "notty";
+> +    rev    = "v${version}";
+> +    sha256 = "0bw3bq8z2y1rhc20zn13s78sazywyzpg8nmyjch33p7ypxfglf01";
+> +  };
+> +
+> +  buildInputs = [ findlib ];
+> +  propagatedBuildInputs = [ lwt result uucp uuseg uutf ];
 
-`minimumSupportedOcamlVersion`
+Aren’t those normal ocamlPackages?
