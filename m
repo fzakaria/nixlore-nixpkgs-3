@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.libvirtd: fix broken VMs due to emulator path changes
-Date: Thu, 03 Nov 2016 13:57:31 +0000
-Message-ID: <20125.closed.1478181451@nixpkgs.nixlore.dev>
-In-Reply-To: <20125@nixpkgs.nixlore.dev>
-References: <20125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bear (build tool): ignore wrapper
+Date: Thu, 03 Nov 2016 14:26:04 +0000
+Message-ID: <20070.c258157112@nixpkgs.nixlore.dev>
+In-Reply-To: <20070@nixpkgs.nixlore.dev>
+References: <20070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20125
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20070#issuecomment-258157112
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yes, thanks a lot! The mysteriously missing symbols in [YCM](https://github.com/Valloric/YouCompleteMe) are now gone.
