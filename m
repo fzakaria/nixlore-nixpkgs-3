@@ -1,22 +1,34 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.stack: enableSharedExecutables = false;
-Date: Thu, 03 Nov 2016 19:37:48 +0000
-Message-ID: <20133.rc86425991@nixpkgs.nixlore.dev>
-In-Reply-To: <20133.patch.9c2b446ca4ee@nixpkgs.nixlore.dev>
-References: <20133@nixpkgs.nixlore.dev> <20133.patch.9c2b446ca4ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.datrie: init at 0.7.1
+Date: Thu, 03 Nov 2016 19:39:08 +0000
+Message-ID: <20134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20133#discussion_r86425991
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20134
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -157140,6 +157140,7 @@ self: {
->           QuickCheck resourcet retry smallcheck store template-haskell
->           temporary text th-reify-many transformers vector
->         ];
-> +       enableSharedExecutables = false;
+###### Motivation for this change
 
-this is the only actual change, the rest is just automatic trailing whitespace removal (feel free to disregard it of course)
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20134
+base-commit: 6c2324311e109efbc538e48ff5148b4c1c250bc3
