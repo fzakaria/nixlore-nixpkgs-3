@@ -1,84 +1,87 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/29] Remove jing
-Date: Fri, 04 Nov 2016 02:11:54 +0000
-Message-ID: <20142.patch.7329435fabee@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/29] Remove trang
+Date: Fri, 04 Nov 2016 02:11:55 +0000
+Message-ID: <20142.patch.6dd1796b0e8d@nixpkgs.nixlore.dev>
 In-Reply-To: <20142@nixpkgs.nixlore.dev>
 References: <20142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20142/commits/7329435fabee51840edbf2435b250a8dd5107eb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20142/commits/6dd1796b0e8da311ffecca632bb19e085847f2cd
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No longer exists
+Source no longer exists
 ---
- pkgs/tools/text/xml/jing/default.nix      | 22 ----------------------
- pkgs/tools/text/xml/jing/unzip-builder.sh | 14 --------------
- pkgs/top-level/all-packages.nix           |  2 --
- 3 files changed, 38 deletions(-)
- delete mode 100644 pkgs/tools/text/xml/jing/default.nix
- delete mode 100755 pkgs/tools/text/xml/jing/unzip-builder.sh
+ pkgs/tools/text/xml/trang/builder.sh  | 15 ---------------
+ pkgs/tools/text/xml/trang/default.nix | 24 ------------------------
+ pkgs/top-level/all-packages.nix       |  2 --
+ 3 files changed, 41 deletions(-)
+ delete mode 100644 pkgs/tools/text/xml/trang/builder.sh
+ delete mode 100644 pkgs/tools/text/xml/trang/default.nix
 
-diff --git a/pkgs/tools/text/xml/jing/default.nix b/pkgs/tools/text/xml/jing/default.nix
+diff --git a/pkgs/tools/text/xml/trang/builder.sh b/pkgs/tools/text/xml/trang/builder.sh
 deleted file mode 100644
-index 5737fff14f5d..000000000000
---- a/pkgs/tools/text/xml/jing/default.nix
+index 9fe712360bab..000000000000
+--- a/pkgs/tools/text/xml/trang/builder.sh
 +++ /dev/null
-@@ -1,22 +0,0 @@
+@@ -1,15 +0,0 @@
+-source $stdenv/setup
+-
+-mkdir -p $out/jars
+-unzip -j $src '*/trang.jar'
+-cp -p *.jar $out/jars
+-
+-mkdir -p $out/bin
+-
+-cat >> $out/bin/trang <<EOF
+-#! $SHELL
+-export JAVA_HOME=$jre
+-exec $jre/bin/java -jar $out/jars/trang.jar "\$@"
+-EOF
+-
+-chmod a+x $out/bin/trang
+diff --git a/pkgs/tools/text/xml/trang/default.nix b/pkgs/tools/text/xml/trang/default.nix
+deleted file mode 100644
+index 952dcfedc0fd..000000000000
+--- a/pkgs/tools/text/xml/trang/default.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
 -{ stdenv, fetchurl, unzip, jre }:
 -
 -stdenv.mkDerivation {
--  name = "jing-20091111";
--  builder = ./unzip-builder.sh;
+-  name = "trang-20091111";
+-  builder = ./builder.sh;
 -
 -  src = fetchurl {
--    url = https://jing-trang.googlecode.com/files/jing-20091111.zip;
--    sha256 = "134h2r22r64v5yk4v8mhl6r893dlw5vzx9daf2sj2mbbma004sap";
+-    url = https://jing-trang.googlecode.com/files/trang-20091111.zip;
+-    sha256 = "16551j63n2y3w9lc7krjazddsab7xvdymbss4rdvx3liz4sg18yq";
 -  };
 -
--  inherit unzip jre;
+-  inherit jre;
+-
+-  buildInputs = [ unzip ];
 -
 -  meta = with stdenv.lib; {
--    description = "A RELAX NG validator in Java";
+-    description = "Multi-format schema converter based on RELAX NG";
 -    # The homepage is www.thaiopensource.com, but it links to googlecode.com
 -    # for downloads and call it the "project site".
--    homepage = http://www.thaiopensource.com/relaxng/jing.html;
+-    homepage = http://www.thaiopensource.com/relaxng/trang.html;
 -    platforms = platforms.linux;
 -    maintainers = [ maintainers.bjornfor ];
 -  };
 -}
-diff --git a/pkgs/tools/text/xml/jing/unzip-builder.sh b/pkgs/tools/text/xml/jing/unzip-builder.sh
-deleted file mode 100755
-index c02920e5a69b..000000000000
---- a/pkgs/tools/text/xml/jing/unzip-builder.sh
-+++ /dev/null
-@@ -1,14 +0,0 @@
--set -e
--source $stdenv/setup
--
--$unzip/bin/unzip $src
--mkdir -p $out
--mv $name/* $out
--
--cat > "$out/bin/jing" <<EOF
--#! $SHELL
--export JAVA_HOME="$jre"
--exec "$jre/bin/java" -jar "$out/bin/jing.jar" "\$@"
--EOF
--
--chmod a+x "$out/bin/jing"
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 62d605e2728b..a8b4295f013a 100644
+index a8b4295f013a..4f49dae92bfe 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2236,8 +2236,6 @@ in
+@@ -4103,8 +4103,6 @@ in
  
-   jhead = callPackage ../tools/graphics/jhead { };
+   tradcpp = callPackage ../development/tools/tradcpp { };
  
--  jing = callPackage ../tools/text/xml/jing { };
+-  trang = callPackage ../tools/text/xml/trang { };
 -
-   jmespath = callPackage ../development/tools/jmespath { };
+   tre = callPackage ../development/libraries/tre { };
  
-   jmtpfs = callPackage ../tools/filesystems/jmtpfs { };
+   ts = callPackage ../tools/system/ts { };
