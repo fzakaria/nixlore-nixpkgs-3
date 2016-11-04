@@ -1,63 +1,42 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/29] Remove cowsay
-Date: Fri, 04 Nov 2016 02:11:47 +0000
-Message-ID: <20142.patch.e6b054faabf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/29] qjson: Moved to GitHub
+Date: Fri, 04 Nov 2016 02:11:48 +0000
+Message-ID: <20142.patch.b054276eb484@nixpkgs.nixlore.dev>
 In-Reply-To: <20142@nixpkgs.nixlore.dev>
 References: <20142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20142/commits/e6b054faabf9fc9fe7c5e829ba6c6c16f99bbea7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20142/commits/b054276eb48414059302421e0c0cc5b2444cbfc8
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sources no longer exist
 ---
- pkgs/tools/misc/cowsay/default.nix | 23 -----------------------
- pkgs/top-level/all-packages.nix    |  2 --
- 2 files changed, 25 deletions(-)
- delete mode 100644 pkgs/tools/misc/cowsay/default.nix
+ pkgs/development/libraries/qjson/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/cowsay/default.nix b/pkgs/tools/misc/cowsay/default.nix
-deleted file mode 100644
-index a9bdf1b2b92f..000000000000
---- a/pkgs/tools/misc/cowsay/default.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{ stdenv, fetchurl, perl }:
--
--stdenv.mkDerivation {
--  name = "cowsay-3.03";
--
+diff --git a/pkgs/development/libraries/qjson/default.nix b/pkgs/development/libraries/qjson/default.nix
+index e69ae5f98f7b..1d4da00bf4cf 100644
+--- a/pkgs/development/libraries/qjson/default.nix
++++ b/pkgs/development/libraries/qjson/default.nix
+@@ -1,11 +1,14 @@
+-{ stdenv, fetchurl, cmake, qt4 }:
++{ stdenv, fetchFromGitHub, cmake, qt4 }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "qjson-0.8.1";
++  version = "0.8.1";
++  name = "qjson-${version}";
+ 
 -  src = fetchurl {
--    url = http://www.nog.net/~tony/warez/cowsay-3.03.tar.gz;
--    sha256 = "1s3c0g5vmsadicc4lrlkmkm8znm4y6wnxd8kyv9xgm676hban1il";
--  };
--
--  buildInputs = [ perl ];
--
--  installPhase = ''
--    bash ./install.sh $out
--  '';
--
--  meta = {
--    description = "A program which generates ASCII pictures of a cow with a message";
--    homepage = http://www.nog.net/~tony/warez/cowsay.shtml;
--    platforms = stdenv.lib.platforms.all;
--    maintainers = [ stdenv.lib.maintainers.rob ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 405c2e7a1554..affa35f137ec 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1132,8 +1132,6 @@ in
+-    url = "mirror://sourceforge/qjson/${name}.tar.bz2";
+-    sha256 = "1n8lr2ph08yhcgimf4q1pnkd4z15v895bsf3m68ljz14aswvakfd";
++  src = fetchFromGitHub {
++    owner = "flavio";
++    repo = "qjson";
++    rev = "${version}";
++    sha256 = "1rb3ydrhyd4bczqzfv0kqpi2mx4hlpq1k8jvnwpcmvyaypqpqg59";
+   };
  
-   colormake = callPackage ../development/tools/build-managers/colormake { };
- 
--  cowsay = callPackage ../tools/misc/cowsay { };
--
-   cpuminer = callPackage ../tools/misc/cpuminer { };
- 
-   cpuminer-multi = callPackage ../tools/misc/cpuminer-multi { };
+   buildInputs = [ cmake qt4 ];
