@@ -1,37 +1,38 @@
-From: "elasticdog" <elasticdog@users.noreply.github.com>
+From: "Aaron Bull Schaefer" <aaron@elasticdog.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.ansible2: 2.1.2.0 -> 2.2.0.0
-Date: Fri, 04 Nov 2016 17:09:26 +0000
-Message-ID: <20163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.ansible2: 2.1.2.0 -> 2.2.0.0
+Date: Fri, 04 Nov 2016 17:09:27 +0000
+Message-ID: <20163.patch.0ddba5a99ec0@nixpkgs.nixlore.dev>
+In-Reply-To: <20163@nixpkgs.nixlore.dev>
+References: <20163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20163/commits/0ddba5a99ec0b2abaf61a96c260a9ee045742661
 X-GitHub-Login: elasticdog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump version to latest upstream release.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-New reverse dependency package [kargo](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/misc/kargo/default.nix) compiled just fine with `nox-review` and the binary seemed to function with basic CLI flags, but I wasn't sure how to test beyond that. Ansible itself was fine.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20163
-base-commit: 20e81f7c0d56e0b179115ca72a85b81ff637d909
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c0830ece0794..ba644d634a86 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -927,13 +927,13 @@ in {
+   };
+ 
+   ansible2 = buildPythonPackage rec {
+-    version = "2.1.2.0";
++    version = "2.2.0.0";
+     name = "ansible-${version}";
+     disabled = isPy3k;
+ 
+     src = pkgs.fetchurl {
+       url = "http://releases.ansible.com/ansible/${name}.tar.gz";
+-      sha256 = "1sr12ryn2dc28009bkfl6f8rp94ychbr9i7wlf6an1bw76ysfdww";
++      sha256 = "11l5814inr44ammp0sh304rqx2382fr629c0pbwf0k1rjg99iwfr";
+     };
+ 
+     prePatch = ''
