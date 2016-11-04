@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ansible2: 2.1.2.0 -> 2.2.0.0
-Date: Fri, 04 Nov 2016 17:40:04 +0000
-Message-ID: <20163.c258499194@nixpkgs.nixlore.dev>
-In-Reply-To: <20163@nixpkgs.nixlore.dev>
-References: <20163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add jackline and (updated) ocaml-dependencies
+Date: Fri, 04 Nov 2016 17:47:21 +0000
+Message-ID: <20090.c258501102@nixpkgs.nixlore.dev>
+In-Reply-To: <20090@nixpkgs.nixlore.dev>
+References: <20090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20163#issuecomment-258499194
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090#issuecomment-258501102
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @copumpkin @jgeerds
+@vbgl sounds like a plan!
