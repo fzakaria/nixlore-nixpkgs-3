@@ -1,30 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocaml-uutf: 0.9.3 -> 0.9.4
-Date: Fri, 04 Nov 2016 19:08:33 +0000
-Message-ID: <20169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-uutf: 0.9.3 -> 0.9.4
+Date: Fri, 04 Nov 2016 19:08:34 +0000
+Message-ID: <20169.c258521755@nixpkgs.nixlore.dev>
+In-Reply-To: <20169@nixpkgs.nixlore.dev>
+References: <20169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20169
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20169#issuecomment-258521755
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @vbgl 
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nox-review -k wip --against HEAD~1`
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20169
-base-commit: a42d51289ab19c6bd1140d1e7c3753abcab5c747
+@sternenseemann, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Profpatsch, @vbgl and @nbp to be potential reviewers.
