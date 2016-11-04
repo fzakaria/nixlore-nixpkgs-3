@@ -1,19 +1,17 @@
-From: "liuw" <liuw@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xen fails to build on master
-Date: Mon, 31 Oct 2016 11:50:58 +0000
-Message-ID: <13590.c257274604@nixpkgs.nixlore.dev>
-In-Reply-To: <13590@nixpkgs.nixlore.dev>
-References: <13590@nixpkgs.nixlore.dev>
+Subject: Re: Use HTTPS for all URLs
+Date: Fri, 04 Nov 2016 16:31:10 +0000
+Message-ID: <13809.c258480489@nixpkgs.nixlore.dev>
+In-Reply-To: <13809@nixpkgs.nixlore.dev>
+References: <13809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13590#issuecomment-257274604
-X-GitHub-Login: liuw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13809#issuecomment-258480489
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI the fix to Xen build system is committed.
+Wouldn't it be better to try using https if we are given a http url, and fall back if it doesn't work?
 
-See
-
-https://xenbits.xen.org/gitweb/?p=xen.git;a=commit;h=668e4edf92fcf7cb929eed221059a3eeb02722c3
+cc @grahamc security, policy discussion
