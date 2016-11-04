@@ -1,18 +1,15 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Please update to systemd-232!
-Date: Fri, 04 Nov 2016 14:46:43 +0000
-Message-ID: <20156@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 7
+Date: Fri, 04 Nov 2016 14:48:40 +0000
+Message-ID: <20078.c258451393@nixpkgs.nixlore.dev>
+In-Reply-To: <20078@nixpkgs.nixlore.dev>
+References: <20078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20156
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20078#issuecomment-258451393
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://lists.freedesktop.org/archives/systemd-devel/2016-November/037698.html)
-
-Systemd-232 brings a whole heap of features which can fix many security-related issues, such as #14645 #11908
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20156
+@vcunat can you help me out with fixing the tar issue? I'd love to understand how that process works.
