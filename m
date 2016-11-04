@@ -1,39 +1,57 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/29] remake: 3.82 -> 4.1
-Date: Fri, 04 Nov 2016 02:11:51 +0000
-Message-ID: <20142.patch.1368ff89a0b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/29] siproxd: 0.8.1 -> 0.8.2
+Date: Fri, 04 Nov 2016 02:11:52 +0000
+Message-ID: <20142.patch.c431c392333f@nixpkgs.nixlore.dev>
 In-Reply-To: <20142@nixpkgs.nixlore.dev>
 References: <20142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20142/commits/1368ff89a0b5e832a1d7b2cda4f5a4ad1fda2587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20142/commits/c431c392333f949622cf1a12df9386cdf0fd84b1
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/remake/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/siproxd/cheaders.patch | 5 +++--
+ pkgs/applications/networking/siproxd/default.nix    | 6 +++---
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/remake/default.nix b/pkgs/development/tools/build-managers/remake/default.nix
-index 676354a6e8d3..7a199cc925a7 100644
---- a/pkgs/development/tools/build-managers/remake/default.nix
-+++ b/pkgs/development/tools/build-managers/remake/default.nix
-@@ -2,11 +2,13 @@
+diff --git a/pkgs/applications/networking/siproxd/cheaders.patch b/pkgs/applications/networking/siproxd/cheaders.patch
+index 53c4813cc335..69a3e3287371 100644
+--- a/pkgs/applications/networking/siproxd/cheaders.patch
++++ b/pkgs/applications/networking/siproxd/cheaders.patch
+@@ -3,11 +3,12 @@ index 1904ab3..cb3624d 100644
+ --- a/src/dejitter.c
+ +++ b/src/dejitter.c
+ @@ -22,6 +22,8 @@
+- 
++
+  #include <errno.h>
+- 
++
+ +#include <string.h>
+ +#include <sys/time.h>
++ #include <unistd.h>
+  #include <sys/types.h>
+  #include <sys/socket.h>
+  #include <netinet/in.h>
+diff --git a/pkgs/applications/networking/siproxd/default.nix b/pkgs/applications/networking/siproxd/default.nix
+index 69ebab78f947..14ed2587e636 100644
+--- a/pkgs/applications/networking/siproxd/default.nix
++++ b/pkgs/applications/networking/siproxd/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, libosip }:
  
  stdenv.mkDerivation rec {
-   name = "remake-${version}";
--  version = "3.82+dbg-0.6";
-+  remakeVersion = "4.1";
-+  dbgVersion = "1.1";
-+  version = "${remakeVersion}+dbg-${dbgVersion}";
- 
+-  name = "siproxd-0.8.1";
+-  
++  name = "siproxd-0.8.2";
++
    src = fetchurl {
--    url = "mirror://sourceforge/project/bashdb/remake/${version}/${name}.tar.bz2";
--    sha256 = "0i2g6vi9zya78d9zpigfnmzg2qcl93myjfibh3kfmjk7b9lajfyz";
-+    url = "mirror://sourceforge/project/bashdb/remake/${version}/remake-${remakeVersion}+dbg${dbgVersion}.tar.bz2";
-+    sha256 = "1zi16pl7sqn1aa8b7zqm9qnd9vjqyfywqm8s6iap4clf86l7kss2";
+     url = "mirror://sourceforge/siproxd/${name}.tar.gz";
+-    sha256 = "1bcxl0h5nc28m8lcdhpbl5yc93w98xm53mfzrf04knsvmx7z0bfz";
++    sha256 = "1l6cyxxhra825jiiw9npa7jrbfgbyfpk4966cqkrw66cn28y8v2j";
    };
  
-   buildInputs = [ readline ];
+   patches = [ ./cheaders.patch ];
