@@ -1,27 +1,30 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-astring: init at 0.8.3
-Date: Fri, 04 Nov 2016 19:03:38 +0000
-Message-ID: <20168.rc86612866@nixpkgs.nixlore.dev>
-In-Reply-To: <20168.rc86611550@nixpkgs.nixlore.dev>
-References: <20168@nixpkgs.nixlore.dev> <20168.rc86611550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml-uutf: 0.9.3 -> 0.9.4
+Date: Fri, 04 Nov 2016 19:08:33 +0000
+Message-ID: <20169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20168#discussion_r86612866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20169
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/astring/default.nix b/pkgs/development/ocaml-modules/astring/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    opam-installer --script --prefix=$out astring.install | sh
-> +    ln -s $out/lib/astring $out/lib/ocaml/${ocaml.version}/site-lib/
-> +  '';
-> +
-> +  meta = {
-> +    homepage = http://erratique.ch/software/ptime;
+cc @vbgl 
 
-oh wtf
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nox-review -k wip --against HEAD~1`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20169
+base-commit: a42d51289ab19c6bd1140d1e7c3753abcab5c747
