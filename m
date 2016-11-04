@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature request: nixos-assimilate: Turn currently running system into NixOS
-Date: Thu, 22 Sep 2016 14:24:24 +0000
-Message-ID: <2079.c248918657@nixpkgs.nixlore.dev>
-In-Reply-To: <2079@nixpkgs.nixlore.dev>
-References: <2079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] Preview: deterministic build
+Date: Fri, 04 Nov 2016 15:46:31 +0000
+Message-ID: <2281.c258468076@nixpkgs.nixlore.dev>
+In-Reply-To: <2281@nixpkgs.nixlore.dev>
+References: <2281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2079#issuecomment-248918657
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2281#issuecomment-258468076
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst: Not really, because I need to rewrite a lot of this stuff for latest blivet. But I could publish the unfinished packaging of blivet, because that's the biggest stopper last time I was at it and it would help to have it packaged (along with full NixOS tests).
+@grahamc tag as security
