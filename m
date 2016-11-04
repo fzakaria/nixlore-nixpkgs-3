@@ -1,31 +1,15 @@
-From: "Sophie Taylor" <sophie@traumapony.org>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update default.nix
-Date: Fri, 04 Nov 2016 05:37:50 +0000
-Message-ID: <20147.patch.a3d27dfd07c3@nixpkgs.nixlore.dev>
-In-Reply-To: <20147@nixpkgs.nixlore.dev>
-References: <20147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 12.0.1 -> 13.0.0
+Date: Fri, 04 Nov 2016 05:41:47 +0000
+Message-ID: <20139.c258349413@nixpkgs.nixlore.dev>
+In-Reply-To: <20139@nixpkgs.nixlore.dev>
+References: <20139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20147/commits/a3d27dfd07c349b5b51be59ecbd4687cdfc7c92f
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20139#issuecomment-258349413
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/cjdns/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/networking/cjdns/default.nix b/pkgs/tools/networking/cjdns/default.nix
-index 4f12c9f6d3d8..1c91235652ae 100644
---- a/pkgs/tools/networking/cjdns/default.nix
-+++ b/pkgs/tools/networking/cjdns/default.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://github.com/cjdelisle/cjdns/archive/cjdns-v${version}.tar.gz";
--    sha256 = "0drjnyyrxfd64m5fazljrsqjkxg3cby344n2nmqr8vgvz8gig83j";
-+    sha256 = "1as7n730ppn93cpal7s6r6iq1qx46m0c45iwy8baypbpp42zxrap";
-   };
- 
-   buildInputs = [ which python27 nodejs ] ++
+Yes, it is. I had to come up with some trick just to rebuild my system with it (because of limited disk space).
