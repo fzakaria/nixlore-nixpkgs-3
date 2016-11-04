@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc-wrapper doesn't handle arguments specified in response files
-Date: Sun, 30 Oct 2016 08:18:31 +0000
-Message-ID: <11762.c257138205@nixpkgs.nixlore.dev>
-In-Reply-To: <11762@nixpkgs.nixlore.dev>
-References: <11762@nixpkgs.nixlore.dev>
+Subject: Re: Many of our NixOS services run as root and shouldn't
+Date: Fri, 04 Nov 2016 13:28:13 +0000
+Message-ID: <11908.c258430621@nixpkgs.nixlore.dev>
+In-Reply-To: <11908@nixpkgs.nixlore.dev>
+References: <11908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11762#issuecomment-257138205
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11908#issuecomment-258430621
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not aware of any attempts to fix this yet.
+bump
