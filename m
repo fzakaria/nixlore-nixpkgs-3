@@ -1,27 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "igsha" <igsha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang_basho_R16B03: adding to main repository
-Date: Fri, 04 Nov 2016 08:23:46 +0000
-Message-ID: <20131.rc86502859@nixpkgs.nixlore.dev>
-In-Reply-To: <20131.patch.99f33be1fc1a@nixpkgs.nixlore.dev>
-References: <20131@nixpkgs.nixlore.dev> <20131.patch.99f33be1fc1a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.bitbucket_api: fixes #19988
+Date: Fri, 04 Nov 2016 08:59:25 +0000
+Message-ID: <20148.c258375629@nixpkgs.nixlore.dev>
+In-Reply-To: <20148@nixpkgs.nixlore.dev>
+References: <20148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20131#discussion_r86502859
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20148#issuecomment-258375629
+X-GitHub-Login: igsha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/erlang/R16B03-1-basho.nix b/pkgs/development/interpreters/erlang/R16B03-1-basho.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +      Erlang is a programming language used to build massively scalable
-> +      soft real-time systems with requirements on high availability.
-> +      Some of its uses are in telecoms, banking, e-commerce, computer
-> +      telephony and instant messaging. Erlang's runtime system has
-> +      built-in support for concurrency, distribution and fault
-> +      tolerance.
-> +    '';
-> +
-
-license?
+@FRidh, done
