@@ -1,17 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] module system: type merging for enum, nullOr and listOf
-Date: Fri, 04 Nov 2016 02:52:50 +0000
-Message-ID: <18380.c258332654@nixpkgs.nixlore.dev>
-In-Reply-To: <18380@nixpkgs.nixlore.dev>
-References: <18380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroku: 3.43.2 -> 3.43.12 and wrap the downloaded binary
+Date: Fri, 04 Nov 2016 07:56:21 +0000
+Message-ID: <18532.c258365275@nixpkgs.nixlore.dev>
+In-Reply-To: <18532@nixpkgs.nixlore.dev>
+References: <18532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18380#issuecomment-258332654
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18532#issuecomment-258365275
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks again for the review!
-
-Addressed all the points in the last commit and added a changelog.
+@Mic92, we now wrap the heroku binary using `buildFHSUserEnv` so things are actually working without workarounds.
