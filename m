@@ -1,16 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Chromium updates with GN build
-Date: Fri, 04 Nov 2016 07:24:23 +0000
-Message-ID: <20120.c258360967@nixpkgs.nixlore.dev>
-In-Reply-To: <20120@nixpkgs.nixlore.dev>
-References: <20120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add jackline and (updated) ocaml-dependencies
+Date: Fri, 04 Nov 2016 07:38:40 +0000
+Message-ID: <20090.c258362875@nixpkgs.nixlore.dev>
+In-Reply-To: <20090@nixpkgs.nixlore.dev>
+References: <20090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20120#issuecomment-258360967
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20090#issuecomment-258362875
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good news, after having installed this build to my system profile, flash actually works.
-I don't know how or why, when I ran chromium from `./result` after a `nix-build`, flash didn't work, but now it does ...
+Reverting commit  32e86a3 fixes the `core_kernel` build. However, this breaks `nocrypto-0.5.3`. Should we revert this whole PR, which apparently deserves more testing?
