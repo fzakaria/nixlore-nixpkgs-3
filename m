@@ -1,15 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update from 16.03 to 16.09, problems with /var/setuid-wrappers
-Date: Fri, 04 Nov 2016 10:22:33 +0000
-Message-ID: <19862.c258392225@nixpkgs.nixlore.dev>
-In-Reply-To: <19862@nixpkgs.nixlore.dev>
-References: <19862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Lv2libs
+Date: Fri, 04 Nov 2016 10:24:20 +0000
+Message-ID: <20037.rc86519195@nixpkgs.nixlore.dev>
+In-Reply-To: <20037.patch.5abcc7d22ad3@nixpkgs.nixlore.dev>
+References: <20037@nixpkgs.nixlore.dev> <20037.patch.5abcc7d22ad3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19862#issuecomment-258392225
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20037#discussion_r86519195
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you upgrade to 16.09 with `sudo`?
+> diff --git a/pkgs/development/libraries/audio/lv2/lv2-git.nix b/pkgs/development/libraries/audio/lv2/lv2-git.nix
+> @@ -0,0 +1,28 @@
+> +{ stdenv, fetchgit, gtk2, libsndfile, pkgconfig, python }:
+
+the filename should also be `lv2-unstable.nix`
