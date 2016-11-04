@@ -1,33 +1,35 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "cko" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Create a "high security" profile
-Date: Fri, 04 Nov 2016 16:48:22 +0000
-Message-ID: <20161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.maildev: init
+Date: Fri, 04 Nov 2016 16:48:24 +0000
+Message-ID: <20162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20161
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20162
+X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an easy way to reduce the barrier to creating a secure NixOS system.
+###### Things done
 
-It could include such things as:
-
-- haveged
-- containers
-- fail2ban
-- clamav
-- grsec
-- dnscrypt
-- tcpcryptd
-
-also, optionally networking layers in separate contains such as:
-- tor 
-- cjdns
-- i2p
-
-and then use iptables to route all traffic through those containers.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20161
+
+
+* maildev is a SMTP Server and Web Interface for reading and testing emails during development
+* the changes in node-packages-v{4|6}.nix come from the generate.sh script (see: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages/README.md)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20162
+base-commit: 20e81f7c0d56e0b179115ca72a85b81ff637d909
