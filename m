@@ -1,45 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] opam: move out of ocamlPackages
-Date: Sat, 05 Nov 2016 15:32:14 +0000
-Message-ID: <20188.patch.f9b4c1c04ae8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_We_don=E2=80=99t_need_so_many_opam_versions?=
+Date: Sat, 05 Nov 2016 15:32:21 +0000
+Message-ID: <20188.c258619052@nixpkgs.nixlore.dev>
 In-Reply-To: <20188@nixpkgs.nixlore.dev>
 References: <20188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20188/commits/f9b4c1c04ae88a3508301790987d6348a006d50a
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20188#issuecomment-258619052
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix   | 2 +-
- pkgs/top-level/ocaml-packages.nix | 2 --
- 2 files changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dc3552787c78..d5e13f3789b6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5111,7 +5111,7 @@ in
-     nodejs = nodejs-4_x;
-   };
- 
--  inherit (ocamlPackages) opam;
-+  opam = callPackage ../development/tools/ocaml/opam { };
- 
-   picat = callPackage ../development/compilers/picat {
-     stdenv = overrideCC stdenv gcc49;
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index c88b21355259..a2a1add4f6dc 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -625,8 +625,6 @@ let
- 
-     ocaml-top = callPackage ../development/tools/ocaml/ocaml-top { };
- 
--    opam = callPackage ../development/tools/ocaml/opam { };
--
-     ocamlnat = callPackage  ../development/ocaml-modules/ocamlnat { };
- 
-     trv = callPackage ../development/tools/misc/trv { };
+@vbgl, thanks for your PR! By analyzing the history of the files in this pull request, we identified @orbitz, @the-kenny and @shlevy to be potential reviewers.
