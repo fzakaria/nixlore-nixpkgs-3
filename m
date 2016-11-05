@@ -1,27 +1,35 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackage.ppx_import: init at 1.1
-Date: Sat, 05 Nov 2016 09:14:12 +0000
-Message-ID: <20164.rc86661215@nixpkgs.nixlore.dev>
-In-Reply-To: <20164.patch.707a3a734b8c@nixpkgs.nixlore.dev>
-References: <20164@nixpkgs.nixlore.dev> <20164.patch.707a3a734b8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python-lxml: fix build on darwin
+Date: Sat, 05 Nov 2016 09:14:25 +0000
+Message-ID: <20179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20164#discussion_r86661215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20179
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ppx_import/default.nix b/pkgs/development/ocaml-modules/ppx_import/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    sha256 = "1hfvbc81dg58q7kkpn808b3j0xazrqfrr4v71sd1yvmnk71wak6k";
-> +  };
-> +
-> +  hasSharedObjects = true;
-> +
-> +  buildInputs = [ cppo ounit ppx_deriving opam ];
-> +  propagatedBuildInputs = [ ppx_tools result ];
-> +
+###### Motivation for this change
 
-Why are those propagated?
+`pythonPackages.lxml` does not build on darwin, with following error message.
+
+> src/lxml/lxml.etree.c:165943:75: error: format string is not a string literal (potentially insecure) [-Werror,-Wformat-security]
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20179
+base-commit: 37a47c1970c94215bbeac2e24d60772e500b00b6
