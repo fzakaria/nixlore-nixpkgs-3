@@ -1,32 +1,33 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] opam: remove 1.0.0
-Date: Sat, 05 Nov 2016 15:32:12 +0000
-Message-ID: <20188.patch.22732fc65690@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] opam: remove 1.1
+Date: Sat, 05 Nov 2016 15:32:13 +0000
+Message-ID: <20188.patch.01597adf07af@nixpkgs.nixlore.dev>
 In-Reply-To: <20188@nixpkgs.nixlore.dev>
 References: <20188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20188/commits/22732fc656909e589001f171bb1cbb3edd2c6937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20188/commits/01597adf07afed6e48bc32e394546cfffd9e2cb4
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/opam/1.0.0.nix | 62 ---------------------
- pkgs/top-level/all-packages.nix             |  1 -
- pkgs/top-level/ocaml-packages.nix           |  1 -
- 3 files changed, 64 deletions(-)
- delete mode 100644 pkgs/development/tools/ocaml/opam/1.0.0.nix
+ pkgs/development/tools/ocaml/opam/1.1.nix | 64 -----------------------
+ pkgs/top-level/all-packages.nix           |  1 -
+ pkgs/top-level/ocaml-packages.nix         |  1 -
+ 3 files changed, 66 deletions(-)
+ delete mode 100644 pkgs/development/tools/ocaml/opam/1.1.nix
 
-diff --git a/pkgs/development/tools/ocaml/opam/1.0.0.nix b/pkgs/development/tools/ocaml/opam/1.0.0.nix
+diff --git a/pkgs/development/tools/ocaml/opam/1.1.nix b/pkgs/development/tools/ocaml/opam/1.1.nix
 deleted file mode 100644
-index d66b3880de21..000000000000
---- a/pkgs/development/tools/ocaml/opam/1.0.0.nix
+index a8a9463bb3d4..000000000000
+--- a/pkgs/development/tools/ocaml/opam/1.1.nix
 +++ /dev/null
-@@ -1,62 +0,0 @@
+@@ -1,64 +0,0 @@
 -{ stdenv, lib, fetchgit, fetchurl, ocaml, unzip, ncurses, curl }:
 -
+-# Opam 1.1 only works with ocaml >= 3.12.1 according to ./configure
 -assert lib.versionAtLeast ocaml.version "3.12.1";
 -
 -let
@@ -56,13 +57,13 @@ index d66b3880de21..000000000000
 -      sha256 = "5421559aa12b4debffef947f7e1039c22e9dffd87a4aa68445a687a20764ae81";
 -    };
 -    opam = fetchurl {
--      url = "https://github.com/OCamlPro/opam/archive/1.0.0.zip";
--      sha256 = "f8d94a91c2b8d110fa5e3b0a87c512a860acbae110654498a164c5c888c40bda";
+-      url = "https://github.com/ocaml/opam/archive/1.1.1.zip";
+-      sha256 = "9c69eeb448af5a38950b2664446401ce240b9f028e0b4d26b6ac1a96938a5f03";
 -    };
 -  };
 -in
 -stdenv.mkDerivation rec {
--  name = "opam-1.0.0";
+-  name = "opam-1.1.1";
 -
 -  buildInputs = [unzip curl ncurses ocaml];
 -
@@ -77,37 +78,38 @@ index d66b3880de21..000000000000
 -    ln -sv ${srcs.cmdliner} $sourceRoot/src_ext/${srcs.cmdliner.name}
 -  '';
 -
--  makeFlags = ["HOME=$(TMPDIR)"];
+-  # Dirty, but apparently ocp-build requires a TERM
+-  makeFlags = ["TERM=screen"];
 -
 -  doCheck = false;
 -
 -  meta = {
--    maintainers = [ stdenv.lib.maintainers.orbitz ];
+-    maintainers = [stdenv.lib.maintainers.orbitz];
 -    description = "A package manager for OCaml";
 -    platforms   = stdenv.lib.platforms.all;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 159c90c0273a..d5f694d759f5 100644
+index d5f694d759f5..dc3552787c78 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -5111,7 +5111,6 @@ in
      nodejs = nodejs-4_x;
    };
  
--  inherit (ocaml-ng.ocamlPackages_4_01_0) opam_1_0_0;
-   inherit (ocaml-ng.ocamlPackages_4_01_0) opam_1_1;
+-  inherit (ocaml-ng.ocamlPackages_4_01_0) opam_1_1;
    inherit (ocamlPackages) opam;
  
+   picat = callPackage ../development/compilers/picat {
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index c8f36e14dfb7..a63d88562991 100644
+index a63d88562991..c88b21355259 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
 @@ -625,7 +625,6 @@ let
  
      ocaml-top = callPackage ../development/tools/ocaml/ocaml-top { };
  
--    opam_1_0_0 = callPackage ../development/tools/ocaml/opam/1.0.0.nix { };
-     opam_1_1 = callPackage ../development/tools/ocaml/opam/1.1.nix { };
+-    opam_1_1 = callPackage ../development/tools/ocaml/opam/1.1.nix { };
      opam = callPackage ../development/tools/ocaml/opam { };
  
+     ocamlnat = callPackage  ../development/ocaml-modules/ocamlnat { };
