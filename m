@@ -1,15 +1,16 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2016-11-02 -> 2016-11-04
-Date: Sat, 05 Nov 2016 19:15:39 +0000
-Message-ID: <20196.c258634409@nixpkgs.nixlore.dev>
-In-Reply-To: <20196@nixpkgs.nixlore.dev>
-References: <20196@nixpkgs.nixlore.dev>
+Subject: Re: Locales: C.UTF-8 is not available
+Date: Sat, 05 Nov 2016 19:31:12 +0000
+Message-ID: <20192.c258635327@nixpkgs.nixlore.dev>
+In-Reply-To: <20192@nixpkgs.nixlore.dev>
+References: <20192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20196#issuecomment-258634409
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20192#issuecomment-258635327
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@goetzst, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Profpatsch, @peti and @AndersonTorres to be potential reviewers.
+Apparently there is a strong push for putting C.UTF-8 in the binary instead, so that it can be guaranteed that it is available on all systems.
+https://sourceware.org/bugzilla/show_bug.cgi?id=17318
