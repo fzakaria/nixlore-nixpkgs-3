@@ -1,41 +1,41 @@
-From: "Thomas Tuegel" <ttuegel@gmail.com>
+From: "Ambroz Bizjak" <ambrop7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/21] kmenuedit: depend on khotkeys
-Date: Sat, 05 Nov 2016 19:53:36 +0000
-Message-ID: <20197.patch.9750f01ac48b@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/21] ksysguard: Add required qtwebkit dependency.
+Date: Sat, 05 Nov 2016 19:53:37 +0000
+Message-ID: <20197.patch.8096c00c2f64@nixpkgs.nixlore.dev>
 In-Reply-To: <20197@nixpkgs.nixlore.dev>
 References: <20197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20197/commits/9750f01ac48be9b8f7520e84b3b76c3671cf697b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20197/commits/8096c00c2f64f07b333cbaf10bf1e458d920984b
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ea6434251702724904288965a574b7cf5d454400)
----
- pkgs/desktops/kde-5/plasma/kmenuedit.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Without this the only the daemon would be built without a GUI.
 
-diff --git a/pkgs/desktops/kde-5/plasma/kmenuedit.nix b/pkgs/desktops/kde-5/plasma/kmenuedit.nix
-index 3adb77a00517..f10bf6bb3cdd 100644
---- a/pkgs/desktops/kde-5/plasma/kmenuedit.nix
-+++ b/pkgs/desktops/kde-5/plasma/kmenuedit.nix
-@@ -1,11 +1,14 @@
--{ plasmaPackage, ecm, kdoctools, ki18n, kxmlgui
--, kdbusaddons, kiconthemes, kio, sonnet, kdelibs4support
-+{
-+  plasmaPackage,
-+  ecm, kdoctools,
-+  kdbusaddons, kdelibs4support, khotkeys, ki18n, kiconthemes, kio, kxmlgui,
-+  sonnet
+(cherry picked from commit 7940692801dff8f94bb2ec87e0d3b4cd3de4038a)
+---
+ pkgs/desktops/kde-5/plasma/ksysguard.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/kde-5/plasma/ksysguard.nix b/pkgs/desktops/kde-5/plasma/ksysguard.nix
+index b0e94c6a5958..dcde867dffaa 100644
+--- a/pkgs/desktops/kde-5/plasma/ksysguard.nix
++++ b/pkgs/desktops/kde-5/plasma/ksysguard.nix
+@@ -1,6 +1,6 @@
+ { plasmaPackage, ecm, kdoctools, kconfig
+ , kcoreaddons, kdelibs4support, ki18n, kitemviews, knewstuff
+-, kiconthemes, libksysguard
++, kiconthemes, libksysguard, qtwebkit
  }:
  
  plasmaPackage {
-   name = "kmenuedit";
+@@ -8,6 +8,6 @@ plasmaPackage {
    nativeBuildInputs = [ ecm kdoctools ];
    propagatedBuildInputs = [
--    kdelibs4support ki18n kio sonnet kxmlgui kdbusaddons kiconthemes
-+    kdbusaddons kdelibs4support khotkeys ki18n kiconthemes kio kxmlgui sonnet
+     kconfig kcoreaddons kitemviews knewstuff kiconthemes libksysguard
+-    kdelibs4support ki18n
++    kdelibs4support ki18n qtwebkit
    ];
  }
