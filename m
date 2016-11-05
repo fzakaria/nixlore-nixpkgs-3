@@ -1,17 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS: warn if new release is out
-Date: Sat, 05 Nov 2016 13:00:26 +0000
-Message-ID: <20182.c258610025@nixpkgs.nixlore.dev>
+Date: Sat, 05 Nov 2016 13:04:12 +0000
+Message-ID: <20182.c258610203@nixpkgs.nixlore.dev>
 In-Reply-To: <20182@nixpkgs.nixlore.dev>
 References: <20182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20182#issuecomment-258610025
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20182#issuecomment-258610203
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, perhaps, both for the big bumps once in several months and for regular channel updates. EDIT: in time it might make the warnings "bigger" in case of security updates.
+Ubuntu and Amazon Linux present a message when you SSH in.
+Oh-My-Zsh executes a check every time you open a shell.
 
-The main question is IMO **how** to present the warning to the user(s).
+The truly challenging part would be presenting a notification to UI-only users...
+
+A simple config option would be enough to turn this behaviour off.
