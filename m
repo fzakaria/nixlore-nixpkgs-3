@@ -1,27 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-uutf: 0.9.3 -> 0.9.4
-Date: Sat, 05 Nov 2016 11:15:09 +0000
-Message-ID: <20169.rc86662821@nixpkgs.nixlore.dev>
-In-Reply-To: <20169.rc86661340@nixpkgs.nixlore.dev>
-References: <20169@nixpkgs.nixlore.dev> <20169.rc86661340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] modules: use enum when relevant
+Date: Sat, 05 Nov 2016 11:18:04 +0000
+Message-ID: <20144.merged.1478344684@nixpkgs.nixlore.dev>
+In-Reply-To: <20144@nixpkgs.nixlore.dev>
+References: <20144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20169#discussion_r86662821
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20144
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/uutf/default.nix b/pkgs/development/ocaml-modules/uutf/default.nix
-> @@ -1,32 +1,38 @@
-> [...]
->  
->    createFindlibDestdir = true;
->  
->    unpackCmd = "tar xjf $src";
->  
-> -  buildPhase = "./pkg/build true";
-> +  buildPhase = ''
-> +    ocaml pkg/git.ml
-
-It's taken from [here](https://github.com/ocaml/opam-repository/blob/master/packages/uutf/uutf.0.9.4/opam#L18)
+Merged into master as 2c567dbd4d09eeb9c4cbda1ac3681cf74b9e4980.
