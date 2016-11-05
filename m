@@ -1,17 +1,43 @@
 From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: warn if new release is out
-Date: Sat, 05 Nov 2016 16:45:49 +0000
-Message-ID: <20182.c258623649@nixpkgs.nixlore.dev>
-In-Reply-To: <20182@nixpkgs.nixlore.dev>
-References: <20182@nixpkgs.nixlore.dev>
+Subject: Re: systemd syslog-ng service fails to activate
+Date: Sat, 05 Nov 2016 17:09:21 +0000
+Message-ID: <20153.c258625107@nixpkgs.nixlore.dev>
+In-Reply-To: <20153@nixpkgs.nixlore.dev>
+References: <20153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20182#issuecomment-258623649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20153#issuecomment-258625107
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMO this should be part of `nix-channel` or `nixos-rebuild --upgrade`, and not as login message. If you use `nix-channel --update` to maintain up-to-date system, then you would like to know whether your current nixpkgs is outdated.
+It has strange config:
 
-If you don't do that, there are lots of chances you don't care about up-to-dateness of yours OS (and don't care about new nixos)
+```
+      wantedBy = [ "multi-user.target" ];
+      after = [ "multi-user.target" ]; # makes sure hostname etc is set
+```
+
+how could this work ?
+
+@basvandijk could you test this? syslog-ng at least starts for me
+
+```
+diff --git a/nixos/modules/services/logging/syslog-ng.nix b/nixos/modules/services/logging/syslog-ng.nix
+index 21be286..fd6ab7d 100644
+--- a/nixos/modules/services/logging/syslog-ng.nix
++++ b/nixos/modules/services/logging/syslog-ng.nix
+@@ -82,9 +82,9 @@ in {
+       description = "syslog-ng daemon";
+       preStart = "mkdir -p /{var,run}/syslog-ng";
+       wantedBy = [ "multi-user.target" ];
+-      after = [ "multi-user.target" ]; # makes sure hostname etc is set
++      after = [ "network.target" ]; # makes sure hostname etc is set
+       serviceConfig = {
+-        Type = "notify";
++        Type = "simple";
+         StandardOutput = "null";
+         Restart = "on-failure";
+         ExecStart = "${cfg.package}/sbin/syslog-ng ${concatStringsSep " " syslogngOptions}";
+```
