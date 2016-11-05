@@ -1,17 +1,19 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeimage: darwin compatibility
-Date: Sat, 05 Nov 2016 09:51:04 +0000
-Message-ID: <20114.r7311517@nixpkgs.nixlore.dev>
-In-Reply-To: <20114@nixpkgs.nixlore.dev>
-References: <20114@nixpkgs.nixlore.dev>
+Subject: Package "fakeroute" as a systemd service
+Date: Sat, 05 Nov 2016 09:56:38 +0000
+Message-ID: <20181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20114#pullrequestreview-7311517
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20181
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a tool that helps hide your (network topological) location by emulating extra hops when you are traceroute'd.
 
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+See: https://moxie.org/software/fakeroute/
+and see https://code.google.com/p/paris-traceroute/wiki/Fakeroute for usage examples
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20181
