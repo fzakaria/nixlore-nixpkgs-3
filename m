@@ -1,32 +1,15 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages: libsystemd-journal unjailbreak
-Date: Sat, 05 Nov 2016 19:56:08 +0000
-Message-ID: <20198.patch.77f6453fe85b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: libsystemd-journal unjailbreak
+Date: Sat, 05 Nov 2016 19:56:10 +0000
+Message-ID: <20198.c258636713@nixpkgs.nixlore.dev>
 In-Reply-To: <20198@nixpkgs.nixlore.dev>
 References: <20198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20198/commits/77f6453fe85b38b25c24091fcd86bee74f97f62d
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20198#issuecomment-258636713
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upper bound got fixed
----
- pkgs/development/haskell-modules/configuration-common.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 69c0d073bc0c..82073ff09897 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1058,8 +1058,6 @@ self: super: {
-   dataenc = doJailbreak super.dataenc;
- 
-   libsystemd-journal = overrideCabal super.libsystemd-journal (old: {
--    # https://github.com/ocharles/libsystemd-journal/pull/17
--    jailbreak = true;
-     librarySystemDepends = old.librarySystemDepends or [] ++ [ pkgs.systemd ];
-   });
- 
+@Profpatsch, thanks for your PR! By analyzing the history of the files in this pull request, we identified @peti, @acowley and @bennofs to be potential reviewers.
