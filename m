@@ -1,34 +1,37 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich" <tristan.helmich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graylog: 2.1.1 -> 2.1.2
-Date: Sat, 05 Nov 2016 17:47:12 +0000
-Message-ID: <20194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graylog: 2.1.1 -> 2.1.2
+Date: Sat, 05 Nov 2016 17:47:13 +0000
+Message-ID: <20194.patch.ee63779005e8@nixpkgs.nixlore.dev>
+In-Reply-To: <20194@nixpkgs.nixlore.dev>
+References: <20194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20194/commits/ee63779005e806c4ce6ef2380c94292552a2e5ef
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New release available: https://www.graylog.org/blog/75-announcing-graylog-v2-1-2
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/graylog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20194
-base-commit: 32715b831439ded14332c98b54b509f2d531c6fc
+diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
+index 829c524113b9..ae26bad5bc81 100644
+--- a/pkgs/tools/misc/graylog/default.nix
++++ b/pkgs/tools/misc/graylog/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.1.1";
++  version = "2.1.2";
+   name = "graylog-${version}";
+ 
+   src = fetchurl {
+     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
+-    sha256 = "0p7vx6b4k6lzxi0v9x44wbrvplw93288lpixpwckc0xx0r7js07z";
++    sha256 = "0jwm1l3s00rh22gqvkg730h8xm4h1y1dr60m4s5xbz8qzdkk8rax";
+   };
+ 
+   dontBuild = true;
