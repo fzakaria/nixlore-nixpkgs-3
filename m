@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove travis builds.
-Date: Sat, 05 Nov 2016 14:26:44 +0000
-Message-ID: <18376.c258614984@nixpkgs.nixlore.dev>
-In-Reply-To: <18376@nixpkgs.nixlore.dev>
-References: <18376@nixpkgs.nixlore.dev>
+Subject: Re: Failing Darwin packages
+Date: Sat, 05 Nov 2016 16:24:18 +0000
+Message-ID: <18067.c258622300@nixpkgs.nixlore.dev>
+In-Reply-To: <18067@nixpkgs.nixlore.dev>
+References: <18067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18376#issuecomment-258614984
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18067#issuecomment-258622300
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hercules :-) I hope the PR load won't [kill Hydra](http://www.perseus.tufts.edu/Herakles/hydra.html).
+fyi, just PR'ed rtags #20191
