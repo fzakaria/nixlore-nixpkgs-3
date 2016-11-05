@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 7
-Date: Sat, 05 Nov 2016 13:07:37 +0000
-Message-ID: <20078.c258610368@nixpkgs.nixlore.dev>
-In-Reply-To: <20078@nixpkgs.nixlore.dev>
-References: <20078@nixpkgs.nixlore.dev>
+Subject: Re: Please update to systemd-232!
+Date: Sat, 05 Nov 2016 13:10:11 +0000
+Message-ID: <20156.c258610486@nixpkgs.nixlore.dev>
+In-Reply-To: <20156@nixpkgs.nixlore.dev>
+References: <20156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20078#issuecomment-258610368
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20156#issuecomment-258610486
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build-during-eval is due to the cjdns test...
+Sweet. I'll create a ticket to take advantage of the new features.
