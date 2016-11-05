@@ -1,15 +1,32 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: libsystemd-journal unjailbreak
-Date: Sat, 05 Nov 2016 19:56:10 +0000
-Message-ID: <20198.c258636713@nixpkgs.nixlore.dev>
-In-Reply-To: <20198@nixpkgs.nixlore.dev>
-References: <20198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocaml-cstruct & ocaml-nocrypto update
+Date: Sat, 05 Nov 2016 20:20:21 +0000
+Message-ID: <20199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20198#issuecomment-258636713
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20199
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch, thanks for your PR! By analyzing the history of the files in this pull request, we identified @peti, @acowley and @bennofs to be potential reviewers.
+The trick fixing the build issue was removing `async` support. I am not sure, if this breaks any other packages, but it fixes all the build errors we discovered previously.
+
+cc @vbgl @Zimmi48 
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20199
+base-commit: aa094fe084ea03146db30117a8a029269463bb86
