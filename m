@@ -1,43 +1,21 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd syslog-ng service fails to activate
-Date: Sat, 05 Nov 2016 17:09:21 +0000
-Message-ID: <20153.c258625107@nixpkgs.nixlore.dev>
-In-Reply-To: <20153@nixpkgs.nixlore.dev>
-References: <20153@nixpkgs.nixlore.dev>
+Subject: Locales: C.UTF-8 is not available
+Date: Sat, 05 Nov 2016 17:13:09 +0000
+Message-ID: <20192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20153#issuecomment-258625107
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20192
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has strange config:
+## Issue description
 
-```
-      wantedBy = [ "multi-user.target" ];
-      after = [ "multi-user.target" ]; # makes sure hostname etc is set
-```
+The C.UTF-8 locale is missing (`locale -a`). We do have lots of other UTF-8 locales, but those are all country specific.
 
-how could this work ?
+- https://sourceware.org/glibc/wiki/Proposals/C.UTF-8
+- https://lists.fedoraproject.org/pipermail/glibc/2015-September/000081.html
 
-@basvandijk could you test this? syslog-ng at least starts for me
-
-```
-diff --git a/nixos/modules/services/logging/syslog-ng.nix b/nixos/modules/services/logging/syslog-ng.nix
-index 21be286..fd6ab7d 100644
---- a/nixos/modules/services/logging/syslog-ng.nix
-+++ b/nixos/modules/services/logging/syslog-ng.nix
-@@ -82,9 +82,9 @@ in {
-       description = "syslog-ng daemon";
-       preStart = "mkdir -p /{var,run}/syslog-ng";
-       wantedBy = [ "multi-user.target" ];
--      after = [ "multi-user.target" ]; # makes sure hostname etc is set
-+      after = [ "network.target" ]; # makes sure hostname etc is set
-       serviceConfig = {
--        Type = "notify";
-+        Type = "simple";
-         StandardOutput = "null";
-         Restart = "on-failure";
-         ExecStart = "${cfg.package}/sbin/syslog-ng ${concatStringsSep " " syslogngOptions}";
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20192
