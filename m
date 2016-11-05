@@ -1,18 +1,15 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: There should be an easy method to add extra kernel config in your configuration.nix file.
-Date: Sat, 05 Nov 2016 14:46:14 +0000
-Message-ID: <20187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] volnoti: init at git-2019-09-26
+Date: Sat, 05 Nov 2016 15:08:06 +0000
+Message-ID: <20175.c258617532@nixpkgs.nixlore.dev>
+In-Reply-To: <20175@nixpkgs.nixlore.dev>
+References: <20175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20187
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20175#issuecomment-258617532
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Soooo... It seems that the kernels are built without taking into consideration system.requiredKernelConfig. If I have a package which requires a certain non-standard kernel feature to be enabled, or want to disable unnecessary features for size/performance/security in my configuration.nix, I should be able to do it in a nice way.
-
-Related to PR "[WIP] linux: translate kernel config to structured config" #12158
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20187
+@rycee I tried that but it didn't change anything ;/
