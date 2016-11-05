@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 12.0.1 -> 13.0.0
-Date: Sat, 05 Nov 2016 07:20:53 +0000
-Message-ID: <20139.c258596029@nixpkgs.nixlore.dev>
-In-Reply-To: <20139@nixpkgs.nixlore.dev>
-References: <20139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] cjdns: Improving systemd unit description
+Date: Sat, 05 Nov 2016 08:21:26 +0000
+Message-ID: <20177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20139#issuecomment-258596029
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20177
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did that now. Let's re-revert when 13.0.1 comes. That could be expected roughly in a week or two. (We'll want to merge staging soon because of security mass rebuild due to `tar`.)
+###### Motivation for this change
+Makes cjdns actually require networking.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20177
+base-commit: 12a057cbe07a0ee30b28b4edb39c0a453a4d0556
