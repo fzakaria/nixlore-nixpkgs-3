@@ -1,27 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "igsha" <igsha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] modules: use enum when relevant
-Date: Sat, 05 Nov 2016 04:26:34 +0000
-Message-ID: <20144.rc86657919@nixpkgs.nixlore.dev>
-In-Reply-To: <20144.rc86651711@nixpkgs.nixlore.dev>
-References: <20144@nixpkgs.nixlore.dev> <20144.rc86651711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mezzanine: fixes #19989
+Date: Sat, 05 Nov 2016 07:04:08 +0000
+Message-ID: <20152.c258595470@nixpkgs.nixlore.dev>
+In-Reply-To: <20152@nixpkgs.nixlore.dev>
+References: <20152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20144#discussion_r86657919
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20152#issuecomment-258595470
+X-GitHub-Login: igsha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/logging/logcheck.nix b/nixos/modules/services/logging/logcheck.nix
-> @@ -55,7 +55,7 @@ let
->  
->    levelOption = mkOption {
->      default = "server";
-> -    type = types.str;
-> +    type = types.enum [ "workstation" "server" "paranoid" ];
->      description = ''
->        Set the logcheck level. Either "workstation", "server", or "paranoid".
-
-Good catch, I updated the commit.
-
-Thank you!
+@FRidh, I've updated MR. Is it ready to be merged?
