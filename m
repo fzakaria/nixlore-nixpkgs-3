@@ -1,24 +1,34 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "simendsjo" <simendsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtags: fix darwin build
-Date: Sat, 05 Nov 2016 21:58:37 +0000
-Message-ID: <20191.rc86674041@nixpkgs.nixlore.dev>
-In-Reply-To: <20191.rc86669953@nixpkgs.nixlore.dev>
-References: <20191@nixpkgs.nixlore.dev> <20191.rc86669953@nixpkgs.nixlore.dev>
+Subject: Strange error when looking for ghcjs packages
+Date: Sat, 05 Nov 2016 22:03:13 +0000
+Message-ID: <20201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20191#discussion_r86674041
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20201
+X-GitHub-Login: simendsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5127,7 +5127,9 @@ in
->  
->    rgbds = callPackage ../development/compilers/rgbds { };
->  
-> -  rtags = callPackage ../development/tools/rtags/default.nix {};
-> +  rtags = callPackage ../development/tools/rtags/default.nix {
-> +    inherit (darwin) apple_sdk;
+## Issue description
 
-The attributes exist on every platform, the derivations don't evaluate but that's fine if they are not used.
+
+```
+error: anonymous function at /nix/store/4gy7vzsdny8xs5ksqhnnmk0pvji9pq1g-nixos-16.09.929.80cbb8a/nixos/pkgs/development/haskell-modules/hackage-packages.nix:51506:6
+  called without required argument ‘ghci’, at
+  /nix/store/4gy7vzsdny8xs5ksqhnnmk0pvji9pq1g-nixos-16.09.929.80cbb8a/nixos/lib/customisation.nix:56:12
+```
+
+### Steps to reproduce
+
+Run `nix-env -qaP -A nixos.haskell.packages.ghcjs`
+
+
+## Technical details
+
+* System: 16.09.929.80cbb8a (Flounder)
+* Nix version: nix-env (Nix) 1.11.4
+* Nixpkgs version: 16.09.929.80cbb8a
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20201
