@@ -1,29 +1,34 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "cko" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Move stdenvCross and customStdenv to pkgs/stdenv
-Date: Sat, 05 Nov 2016 17:52:32 +0000
-Message-ID: <20108.rc86670206@nixpkgs.nixlore.dev>
-In-Reply-To: <20108.rc86668025@nixpkgs.nixlore.dev>
-References: <20108@nixpkgs.nixlore.dev> <20108.rc86668025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] django_1_5: remove
+Date: Sat, 05 Nov 2016 18:33:47 +0000
+Message-ID: <20195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20108#discussion_r86670206
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20195
+X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    config = builtins.removeAttrs config [ "replaceStdenv" ];
-> +  };
-> +  vanillaStdenv = (import ../. (args // argClobber // {
-> +    allPackages = args: allPackages (argClobber // args);
-> +  })).stdenv;
-> +
-> +  # Yeah this isn't so cleanly just build-time packages yet. Notice the the
-> +  # buildPackages <-> stdenvCross cycle. Yup, it's very weird.
+###### Motivation for this change
+Django 1.5 is no longer developed and should therefor be removed (see: https://www.djangoproject.com/download/)
 
-Yeah I originally had a proper fix along those lines, but was getting missing identifier errors. Follow-up patch is the intent, but there is some broken code out there that will make it non-trivial.
+###### Things done
 
-By fixing comment, you mean add basically what you wrote explaining why this works at all? Or just the "the the"?
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20195
+base-commit: aa23309a39794cd769d473cc8616dc96b872e3f0
