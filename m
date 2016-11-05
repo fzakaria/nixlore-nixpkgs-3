@@ -1,21 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Locales: C.UTF-8 is not available
-Date: Sat, 05 Nov 2016 17:13:09 +0000
-Message-ID: <20192@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: warn if new release is out
+Date: Sat, 05 Nov 2016 17:14:53 +0000
+Message-ID: <20182.c258625923@nixpkgs.nixlore.dev>
+In-Reply-To: <20182@nixpkgs.nixlore.dev>
+References: <20182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20192
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20182#issuecomment-258625923
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-The C.UTF-8 locale is missing (`locale -a`). We do have lots of other UTF-8 locales, but those are all country specific.
-
-- https://sourceware.org/glibc/wiki/Proposals/C.UTF-8
-- https://lists.fedoraproject.org/pipermail/glibc/2015-September/000081.html
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20192
+Hmm, yes, general `nix-channel --check` might be nice, especially if avoiding download of the whole tarballs.
