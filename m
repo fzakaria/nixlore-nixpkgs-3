@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmidinet: 0.2.1 -> 0.4.1
-Date: Sun, 30 Oct 2016 17:58:10 +0000
-Message-ID: <15138.merged.1477850290@nixpkgs.nixlore.dev>
-In-Reply-To: <15138@nixpkgs.nixlore.dev>
-References: <15138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmd: 2.067.1 -> 2.070.2
+Date: Sat, 05 Nov 2016 21:24:41 +0000
+Message-ID: <15256.c258641668@nixpkgs.nixlore.dev>
+In-Reply-To: <15256@nixpkgs.nixlore.dev>
+References: <15256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15138
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15256#issuecomment-258641668
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efbec8c4de71fd793464de09cac79c63cb602ec2.
+Updated at 50a579f1921e580727127cb679c259639a421aab
