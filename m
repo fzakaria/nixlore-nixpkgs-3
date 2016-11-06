@@ -1,15 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "erikryb" <erikryb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] module system: type merging for enum, nullOr and listOf
-Date: Sun, 06 Nov 2016 00:57:20 +0000
-Message-ID: <18380.c258652968@nixpkgs.nixlore.dev>
-In-Reply-To: <18380@nixpkgs.nixlore.dev>
-References: <18380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add x11 service for unclutter-xfixes
+Date: Sun, 06 Nov 2016 13:35:57 +0000
+Message-ID: <18398.closed.1478439357@nixpkgs.nixlore.dev>
+In-Reply-To: <18398@nixpkgs.nixlore.dev>
+References: <18398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18380#issuecomment-258652968
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18398
+X-GitHub-Login: erikryb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging!
+Closed without merging.
