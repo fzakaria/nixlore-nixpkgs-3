@@ -1,13 +1,13 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rtags: fix darwin build
-Date: Sun, 06 Nov 2016 17:43:15 +0000
-Message-ID: <20191.rc86691660@nixpkgs.nixlore.dev>
+Date: Sun, 06 Nov 2016 17:52:13 +0000
+Message-ID: <20191.rc86691813@nixpkgs.nixlore.dev>
 In-Reply-To: <20191.rc86669943@nixpkgs.nixlore.dev>
 References: <20191@nixpkgs.nixlore.dev> <20191.rc86669943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20191#discussion_r86691660
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20191#discussion_r86691813
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    export LIBCLANG_CXXFLAGS="-isystem ${llvmPackages.clang.cc}/include $(llvm-config --cxxflags) " \
 > +
 
-@fpletz do we have a nice way to enable me to fix that on an nixos-vm or so like?
+Isn't the issue here just the empty line that was added?
