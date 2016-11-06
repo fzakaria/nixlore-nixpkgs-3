@@ -1,22 +1,28 @@
-From: "hannesm" <hannesm@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocaml-cstruct & ocaml-nocrypto update
-Date: Sun, 06 Nov 2016 15:26:09 +0000
-Message-ID: <20199.rc86688692@nixpkgs.nixlore.dev>
-In-Reply-To: <20199.patch.95a01b9fef66@nixpkgs.nixlore.dev>
-References: <20199@nixpkgs.nixlore.dev> <20199.patch.95a01b9fef66@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtags: fix darwin build
+Date: Sun, 06 Nov 2016 15:27:59 +0000
+Message-ID: <20191.rc86688725@nixpkgs.nixlore.dev>
+In-Reply-To: <20191.rc86669943@nixpkgs.nixlore.dev>
+References: <20191@nixpkgs.nixlore.dev> <20191.rc86669943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20199#discussion_r86688692
-X-GitHub-Login: hannesm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20191#discussion_r86688725
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/cstruct/default.nix b/pkgs/development/ocaml-modules/cstruct/default.nix
-> @@ -1,20 +1,40 @@
-> -{stdenv, writeText, fetchurl, ocaml, ocplib-endian, sexplib_p4, findlib,
-> - async_p4 ? null, lwt ? null, camlp4}:
-> +{stdenv, buildOcaml, fetchFromGitHub, writeText,
-> + ocaml, ocplib-endian, sexplib, findlib, ounit, camlp4,
+> diff --git a/pkgs/development/tools/rtags/default.nix b/pkgs/development/tools/rtags/default.nix
+> @@ -1,14 +1,20 @@
+> [...]
+> +  buildInputs = [ cmake llvmPackages.llvm openssl llvmPackages.clang emacs ]
+> +    ++ lib.optional stdenv.isDarwin apple_sdk.sdk;
+>  
+>    preConfigure = ''
+> -    export LIBCLANG_CXXFLAGS="-isystem ${llvmPackages.clang.cc}/include $(llvm-config --cxxflags)" \
+> -           LIBCLANG_LIBDIR="${llvmPackages.clang.cc}/lib"
+> +    export LIBCLANG_CXXFLAGS="-isystem ${llvmPackages.clang.cc}/include $(llvm-config --cxxflags) " \
+> +
 
-as indicated in the other PR, camlp4 can be dropped
+@Ralith : I think that came from the following advice, by the author of these lines:
+https://github.com/Andersbakken/rtags/#use-your-systems-version
