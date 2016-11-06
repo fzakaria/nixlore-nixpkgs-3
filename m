@@ -1,15 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.download-curl needs to use a new revision
-Date: Sun, 06 Nov 2016 17:31:20 +0000
-Message-ID: <20141.c258696190@nixpkgs.nixlore.dev>
-In-Reply-To: <20141@nixpkgs.nixlore.dev>
-References: <20141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtags: fix darwin build
+Date: Sun, 06 Nov 2016 17:43:15 +0000
+Message-ID: <20191.rc86691660@nixpkgs.nixlore.dev>
+In-Reply-To: <20191.rc86669943@nixpkgs.nixlore.dev>
+References: <20191@nixpkgs.nixlore.dev> <20191.rc86669943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20141#issuecomment-258696190
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20191#discussion_r86691660
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new version is available in `master` already. For `release-16.09`, a PR that modifies `hackage-packages.nix` is probably a good-enough solution. These manual changes will be overwritten when `release-16.09` is updated the next time, but that won't hurt anyone.
+> diff --git a/pkgs/development/tools/rtags/default.nix b/pkgs/development/tools/rtags/default.nix
+> @@ -1,14 +1,20 @@
+> [...]
+> +  buildInputs = [ cmake llvmPackages.llvm openssl llvmPackages.clang emacs ]
+> +    ++ lib.optional stdenv.isDarwin apple_sdk.sdk;
+>  
+>    preConfigure = ''
+> -    export LIBCLANG_CXXFLAGS="-isystem ${llvmPackages.clang.cc}/include $(llvm-config --cxxflags)" \
+> -           LIBCLANG_LIBDIR="${llvmPackages.clang.cc}/lib"
+> +    export LIBCLANG_CXXFLAGS="-isystem ${llvmPackages.clang.cc}/include $(llvm-config --cxxflags) " \
+> +
+
+@fpletz do we have a nice way to enable me to fix that on an nixos-vm or so like?
