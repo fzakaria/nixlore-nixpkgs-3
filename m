@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: cleanup files no longer needed
-Date: Sun, 06 Nov 2016 12:16:18 +0000
-Message-ID: <20212.c258677219@nixpkgs.nixlore.dev>
-In-Reply-To: <20212@nixpkgs.nixlore.dev>
-References: <20212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Unbreak finding gstreamer plugins in $NIX_PROFILES
+Date: Sun, 06 Nov 2016 12:16:31 +0000
+Message-ID: <20207.c258677229@nixpkgs.nixlore.dev>
+In-Reply-To: <20207@nixpkgs.nixlore.dev>
+References: <20207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20212#issuecomment-258677219
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20207#issuecomment-258677229
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cko, thanks for your PR! By analyzing the history of the files in this pull request, we identified @wkennington, @pikajude and @svanderburg to be potential reviewers.
+@dezgeg added the `outputBin = "dev"` change. Perhaps there was a good reason for using dev instead of bin? @dezgeg, do you expect any breakage if we remove `outputBin = "dev"` and change `--exec-prefix` from `$dev` to `$bin`?
