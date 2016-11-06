@@ -1,17 +1,35 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "erikryb" <erikryb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Unbreak finding gstreamer plugins in $NIX_PROFILES
-Date: Sun, 06 Nov 2016 14:46:02 +0000
-Message-ID: <20207.c258685479@nixpkgs.nixlore.dev>
-In-Reply-To: <20207@nixpkgs.nixlore.dev>
-References: <20207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neomutt: 20160910 -> 20161104
+Date: Sun, 06 Nov 2016 15:08:19 +0000
+Message-ID: <20221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20207#issuecomment-258685479
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20221
+X-GitHub-Login: erikryb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I put the binaries in `$dev` because their intended audience seems to be developers working on GStreamer-based applications. If they are useful to end-users, then we should move them into `$bin`.
+###### Motivation for this change
 
-As for finding plugins in `$NIX_PROFILES`: do we want the binaries to find plugins there when the library will not? That might make debugging other applications more difficult for users.
+New NeoMutt release: [https://www.neomutt.org/2016/11/04/release](https://www.neomutt.org/2016/11/04/release)
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20221
+base-commit: 858f088007629d44341e81437c30cd1ee34ec0d5
