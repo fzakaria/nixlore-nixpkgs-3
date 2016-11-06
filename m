@@ -1,26 +1,33 @@
 From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wallabag: internal server error on settings page
-Date: Sun, 06 Nov 2016 12:45:17 +0000
-Message-ID: <20214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wallabag: 2.1.2 -> 2.1.3
+Date: Sun, 06 Nov 2016 12:48:47 +0000
+Message-ID: <20215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20215
 X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replacing internal variables with `getenv('WALLABAG_DATA')` seems to break CraueConfig's settings page. A different approach is needed…
+###### Motivation for this change
+Updated wallabag to the latest release.
+During testing I discovered that the internal settings page is broken (#20214), I will fix that later. The issue does not impact the main functionility.
 
-Configuration: https://gist.github.com/schneefux/f1f945426fc37234067437eab61864c1
+###### Things done
 
-When trying to access "internal settings", this error pops up:
-Unexpected "stylesheets" tag (expecting closing tag for the "block" tag defined near line 6) in "CraueConfigBundle::layout.html.twig" at line 6.
-
-The log shows:
-```
-request.CRITICAL: Uncaught PHP Exception Twig_Error_Syntax: "Unexpected "stylesheets" tag (expecting closing tag for the "block" tag defined near line 6) in "CraueConfigBundle::layout.html.twig" at line 6." at /nix/store/gbp7riyzgw39sr11i3fxyrf98a2037lk-wallabag-2.1.2/vendor/twig/twig/lib/Twig/Parser.php line 172 {"exception":"[object] (Twig_Error_Syntax(code: 0): Unexpected \"stylesheets\" tag (expecting closing tag for the \"block\" tag defined near line 6) in \"CraueConfigBundle::layout.html.twig\" at line 6. at /nix/store/gbp7riyzgw39sr11i3fxyrf98a2037lk-wallabag-2.1.2/vendor/twig/twig/lib/Twig/Parser.php:172)"} []
-```
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20214
+GitHub: https://github.com/NixOS/nixpkgs/pull/20215
+base-commit: f49f90bfdd58e0f02d709c028a6e33a588dd56f4
