@@ -1,15 +1,31 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] either type: improve merge function
-Date: Sun, 06 Nov 2016 23:46:20 +0000
-Message-ID: <20228.c258720933@nixpkgs.nixlore.dev>
-In-Reply-To: <20228@nixpkgs.nixlore.dev>
-References: <20228@nixpkgs.nixlore.dev>
+Subject: Re: environment.sessionVariables conflict prevents nixos-rebuild
+Date: Sun, 06 Nov 2016 23:51:07 +0000
+Message-ID: <20225.c258721255@nixpkgs.nixlore.dev>
+In-Reply-To: <20225@nixpkgs.nixlore.dev>
+References: <20225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20228#issuecomment-258720933
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20225#issuecomment-258721255
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ericsagnes, thanks for your PR! By analyzing the history of the files in this pull request, we identified @aszlig, @edolstra and @nbp to be potential reviewers.
+I forgot that `either`s didn't merge well, sorry for the trouble.
+
+#20228 should improve the situation, but it will not work for cases where definitions are using different types.
+
+Example, this will merge:
+
+```
+environment.sessionVariables.LD_LIBRARY_PATH = [ "foo" ];
+environment.sessionVariables.LD_LIBRARY_PATH = [ "bar" ];
+```
+
+But this will not:
+
+```
+environment.sessionVariables.LD_LIBRARY_PATH = [ "foo" ];
+environment.sessionVariables.LD_LIBRARY_PATH = "bar";
+```
