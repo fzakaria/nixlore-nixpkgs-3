@@ -1,35 +1,34 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gstreamer-1.0: lower priority on plugins from $NIX_PROFILES
-Date: Sun, 06 Nov 2016 11:14:01 +0000
-Message-ID: <20207.patch.8b2962e50bf3@nixpkgs.nixlore.dev>
-In-Reply-To: <20207@nixpkgs.nixlore.dev>
-References: <20207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtiff: `fetchpatch` -> `fetchurl` (followup to #20206)
+Date: Sun, 06 Nov 2016 11:17:38 +0000
+Message-ID: <20208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20207/commits/8b2962e50bf32c4bebcb7b062475f4f53d48cf95
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20208
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suffix the plugin paths from $NIX_PROFILES instead of prefixing them to
-$GST_PLUGIN_SYSTEM_PATH. If a program has specifically set up its plugin
-path to some custom/specific version, we don't want plugins from
-$NIX_PROFILES to mess things up by having higher priority.
----
- pkgs/development/libraries/gstreamer/core/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+OCD
 
-diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
-index b76e41d9b05d..da6a8c7a74a4 100644
---- a/pkgs/development/libraries/gstreamer/core/default.nix
-+++ b/pkgs/development/libraries/gstreamer/core/default.nix
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
- 
-   postInstall = ''
-     for prog in "$dev/bin/"*; do
--        wrapProgram "$prog" --prefix GST_PLUGIN_SYSTEM_PATH : "\$(unset _tmp; for profile in \$NIX_PROFILES; do _tmp="\$profile/lib/gstreamer-1.0''$\{_tmp:+:\}\$_tmp"; done; printf "\$_tmp")"
-+        wrapProgram "$prog" --suffix GST_PLUGIN_SYSTEM_PATH : "\$(unset _tmp; for profile in \$NIX_PROFILES; do _tmp="\$profile/lib/gstreamer-1.0''$\{_tmp:+:\}\$_tmp"; done; printf "\$_tmp")"
-     done
-   '';
- 
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20208
+base-commit: b4c296ee0962c18c3bea80958476e3020147d077
