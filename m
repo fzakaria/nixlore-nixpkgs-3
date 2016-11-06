@@ -1,34 +1,35 @@
-From: "simendsjo" <simendsjo@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Strange error when looking for ghcjs packages
-Date: Sat, 05 Nov 2016 22:03:13 +0000
-Message-ID: <20201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snd: 15.9 -> 16.9
+Date: Sun, 06 Nov 2016 00:26:22 +0000
+Message-ID: <20202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20201
-X-GitHub-Login: simendsjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20202
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
+fixes build
 
-```
-error: anonymous function at /nix/store/4gy7vzsdny8xs5ksqhnnmk0pvji9pq1g-nixos-16.09.929.80cbb8a/nixos/pkgs/development/haskell-modules/hackage-packages.nix:51506:6
-  called without required argument ‘ghci’, at
-  /nix/store/4gy7vzsdny8xs5ksqhnnmk0pvji9pq1g-nixos-16.09.929.80cbb8a/nixos/lib/customisation.nix:56:12
-```
+###### Things done
 
-### Steps to reproduce
-
-Run `nix-env -qaP -A nixos.haskell.packages.ghcjs`
-
-
-## Technical details
-
-* System: 16.09.929.80cbb8a (Flounder)
-* Nix version: nix-env (Nix) 1.11.4
-* Nixpkgs version: 16.09.929.80cbb8a
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20201
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20202
+base-commit: a66f9b2a02872fe010455bd033807a937da1eb0c
