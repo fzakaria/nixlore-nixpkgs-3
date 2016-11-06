@@ -1,22 +1,26 @@
-From: "orbekk" <orbekk@users.noreply.github.com>
+From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tpacpi-bat: init at 3.0
-Date: Sun, 06 Nov 2016 12:32:42 +0000
-Message-ID: <20213.rc86685348@nixpkgs.nixlore.dev>
-In-Reply-To: <20213.rc86685163@nixpkgs.nixlore.dev>
-References: <20213@nixpkgs.nixlore.dev> <20213.rc86685163@nixpkgs.nixlore.dev>
+Subject: wallabag: internal server error on settings page
+Date: Sun, 06 Nov 2016 12:45:17 +0000
+Message-ID: <20214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20213#discussion_r86685348
-X-GitHub-Login: orbekk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20214
+X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-> @@ -317,6 +317,7 @@
->    olcai = "Erik Timan <dev@timan.info>";
->    olejorgenb = "Ole Jørgen Brønner <olejorgenb@yahoo.no>";
->    orbitz = "Malcolm Matalka <mmatalka@gmail.com>";
-> +  orbekk = "KJ Ørbekk <kjetil.orbekk@gmail.com>";
+Replacing internal variables with `getenv('WALLABAG_DATA')` seems to break CraueConfig's settings page. A different approach is needed…
 
-Done.
+Configuration: https://gist.github.com/schneefux/f1f945426fc37234067437eab61864c1
+
+When trying to access "internal settings", this error pops up:
+Unexpected "stylesheets" tag (expecting closing tag for the "block" tag defined near line 6) in "CraueConfigBundle::layout.html.twig" at line 6.
+
+The log shows:
+```
+request.CRITICAL: Uncaught PHP Exception Twig_Error_Syntax: "Unexpected "stylesheets" tag (expecting closing tag for the "block" tag defined near line 6) in "CraueConfigBundle::layout.html.twig" at line 6." at /nix/store/gbp7riyzgw39sr11i3fxyrf98a2037lk-wallabag-2.1.2/vendor/twig/twig/lib/Twig/Parser.php line 172 {"exception":"[object] (Twig_Error_Syntax(code: 0): Unexpected \"stylesheets\" tag (expecting closing tag for the \"block\" tag defined near line 6) in \"CraueConfigBundle::layout.html.twig\" at line 6. at /nix/store/gbp7riyzgw39sr11i3fxyrf98a2037lk-wallabag-2.1.2/vendor/twig/twig/lib/Twig/Parser.php:172)"} []
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20214
