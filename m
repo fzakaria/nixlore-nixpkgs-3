@@ -1,28 +1,20 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "hannesm" <hannesm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtags: fix darwin build
-Date: Sun, 06 Nov 2016 15:27:59 +0000
-Message-ID: <20191.rc86688725@nixpkgs.nixlore.dev>
-In-Reply-To: <20191.rc86669943@nixpkgs.nixlore.dev>
-References: <20191@nixpkgs.nixlore.dev> <20191.rc86669943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocaml-cstruct & ocaml-nocrypto update
+Date: Sun, 06 Nov 2016 15:28:12 +0000
+Message-ID: <20199.rc86688731@nixpkgs.nixlore.dev>
+In-Reply-To: <20199.patch.d34c91c6d565@nixpkgs.nixlore.dev>
+References: <20199@nixpkgs.nixlore.dev> <20199.patch.d34c91c6d565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20191#discussion_r86688725
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20199#discussion_r86688731
+X-GitHub-Login: hannesm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rtags/default.nix b/pkgs/development/tools/rtags/default.nix
-> @@ -1,14 +1,20 @@
-> [...]
-> +  buildInputs = [ cmake llvmPackages.llvm openssl llvmPackages.clang emacs ]
-> +    ++ lib.optional stdenv.isDarwin apple_sdk.sdk;
->  
->    preConfigure = ''
-> -    export LIBCLANG_CXXFLAGS="-isystem ${llvmPackages.clang.cc}/include $(llvm-config --cxxflags)" \
-> -           LIBCLANG_LIBDIR="${llvmPackages.clang.cc}/lib"
-> +    export LIBCLANG_CXXFLAGS="-isystem ${llvmPackages.clang.cc}/include $(llvm-config --cxxflags) " \
-> +
+> diff --git a/pkgs/development/ocaml-modules/nocrypto/default.nix b/pkgs/development/ocaml-modules/nocrypto/default.nix
+> @@ -1,28 +1,37 @@
+> -{ stdenv, fetchzip, ocaml, findlib, cstruct, type_conv, zarith, ounit }:
+> +{ stdenv, buildOcaml, fetchFromGitHub, ocaml, findlib, cstruct, type_conv, zarith, ounit, ocaml_oasis, ppx_sexp_conv
 
-@Ralith : I think that came from the following advice, by the author of these lines:
-https://github.com/Andersbakken/rtags/#use-your-systems-version
+type_conv can be dropped (it was there to get a sexplib with camlp4 support, which is no longer needed)... but sexplib is needed for nocrypto (which might be there due to transitive dependencies (i.e. cstruct depends on sexplib already))
