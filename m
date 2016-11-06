@@ -1,15 +1,35 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "orbekk" <orbekk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Unbreak finding gstreamer plugins in $NIX_PROFILES
-Date: Sun, 06 Nov 2016 12:16:31 +0000
-Message-ID: <20207.c258677229@nixpkgs.nixlore.dev>
-In-Reply-To: <20207@nixpkgs.nixlore.dev>
-References: <20207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tpacpi-bat: init at 3.0
+Date: Sun, 06 Nov 2016 12:18:02 +0000
+Message-ID: <20213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20207#issuecomment-258677229
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20213
+X-GitHub-Login: orbekk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg added the `outputBin = "dev"` change. Perhaps there was a good reason for using dev instead of bin? @dezgeg, do you expect any breakage if we remove `outputBin = "dev"` and change `--exec-prefix` from `$dev` to `$bin`?
+###### Motivation for this change
+
+Allow setting battery thresholds on newer Thinkpad models that don't support the tp_smapi kernel module.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20213
+base-commit: c30ff9effc1199e736a52f1b5175166530915211
