@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lumina: init at 1.1.0-p1
-Date: Sun, 06 Nov 2016 14:29:14 +0000
-Message-ID: <20063.merged.1478442554@nixpkgs.nixlore.dev>
-In-Reply-To: <20063@nixpkgs.nixlore.dev>
-References: <20063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Unbreak finding gstreamer plugins in $NIX_PROFILES
+Date: Sun, 06 Nov 2016 14:46:02 +0000
+Message-ID: <20207.c258685479@nixpkgs.nixlore.dev>
+In-Reply-To: <20207@nixpkgs.nixlore.dev>
+References: <20207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20063
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20207#issuecomment-258685479
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 858f088007629d44341e81437c30cd1ee34ec0d5.
+I put the binaries in `$dev` because their intended audience seems to be developers working on GStreamer-based applications. If they are useful to end-users, then we should move them into `$bin`.
+
+As for finding plugins in `$NIX_PROFILES`: do we want the binaries to find plugins there when the library will not? That might make debugging other applications more difficult for users.
