@@ -1,34 +1,27 @@
-From: "sorokin" <sorokin@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: update kernel in release-16.03
-Date: Sun, 06 Nov 2016 22:49:54 +0000
-Message-ID: <20226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtiff: `fetchpatch` -> `fetchurl` (followup to #20206)
+Date: Sun, 06 Nov 2016 23:25:52 +0000
+Message-ID: <20208.c258719659@nixpkgs.nixlore.dev>
+In-Reply-To: <20208@nixpkgs.nixlore.dev>
+References: <20208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20226
-X-GitHub-Login: sorokin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20208#issuecomment-258719659
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently the kernel in branch release-16.03 is not up to date. Could the following commits be cherry-picked from master into release-16.03?
+> I expect this "lower sensitivity" of the first character is because of nix just disregarding bits that overflow the hash length. (It's base32 and 256 = 51*5 **\+ 1**.) Maybe it would be nicer for nix to outlaw such extra bits, but I'm digressing...
 
-commit 4489454b83ccf519f516dcfcc073a450a4fa8ac7
-Author: Tim Steinbach <tim@nequissimus.com>
-Date:   Sat Oct 22 12:10:34 2016 -0400
+Ugh. =/ I assume one is not supposed to randomly change the hash to
+check that it will fetch cleanly (which was something what I did there),
+but I have no idea how else I could do that.
 
-    linux: 4.4.26 -> 4.4.27
+> Pushed a fixed up version: 83f28fdd73.
+> 
+> Let me fix nix: https://github.com/NixOS/nix/pull/1121
 
-commit 1af5b2a80c48d3536585a784baf8b7d73c70868d
-Author: Tim Steinbach <tim@nequissimus.com>
-Date:   Sun Oct 30 10:29:37 2016 -0400
+Yay!
 
-    linux: 4.4.27 -> 4.4.28
-
-commit ef1a188e079d6ae2a68d400eefc2104b159548e7
-Author: Eelco Dolstra <edolstra@gmail.com>
-Date:   Tue Nov 1 11:31:00 2016 +0100
-
-    linux: 4.4.28 -> 4.4.30
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20226
+Thanks for both!
