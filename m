@@ -1,47 +1,41 @@
-From: "Erik Rybakken" <erik.rybakken@math.ntnu.no>
+From: "hannesm" <hannesm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neomutt: 20160910 -> 20161104
-Date: Sun, 06 Nov 2016 15:08:20 +0000
-Message-ID: <20221.patch.361696c6e7e1@nixpkgs.nixlore.dev>
-In-Reply-To: <20221@nixpkgs.nixlore.dev>
-References: <20221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-cstruct: 1.6.0 -> 2.3.0
+Date: Sun, 06 Nov 2016 15:21:54 +0000
+Message-ID: <20172.rc86688600@nixpkgs.nixlore.dev>
+In-Reply-To: <20172.patch.488f17728d26@nixpkgs.nixlore.dev>
+References: <20172@nixpkgs.nixlore.dev> <20172.patch.488f17728d26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20221/commits/361696c6e7e1942981048f8c5e02c7104b9569bc
-X-GitHub-Login: erikryb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20172#discussion_r86688600
+X-GitHub-Login: hannesm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/mailreaders/neomutt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/cstruct/default.nix b/pkgs/development/ocaml-modules/cstruct/default.nix
+> @@ -1,20 +1,40 @@
+> -{stdenv, writeText, fetchurl, ocaml, ocplib-endian, sexplib_p4, findlib,
+> - async_p4 ? null, lwt ? null, camlp4}:
+> +{stdenv, buildOcaml, fetchFromGitHub, writeText,
+> + ocaml, ocplib-endian, sexplib_p4, findlib, ounit, camlp4,
 
-diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
-index e3cbd17e267c..2033dfc8e913 100644
---- a/pkgs/applications/networking/mailreaders/neomutt/default.nix
-+++ b/pkgs/applications/networking/mailreaders/neomutt/default.nix
-@@ -2,14 +2,14 @@
- , cyrus_sasl, gdbm, gpgme, kerberos, libidn, notmuch, openssl }:
- 
- stdenv.mkDerivation rec {
--  version = "20160910";
-+  version = "20161104";
-   name = "neomutt-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "neomutt";
-     repo = "neomutt";
-     rev = "neomutt-${version}";
--    sha256 = "1i1idqk9l3njqsiw8n8jgjawcz9n9h5180qvpxfwg7sg9zx2sjhj";
-+    sha256 = "070p18khvxsrcn30jhyrnagka5mgza9mi5vmrrr6xl8mpgkyrlaw";
-   };
- 
-   buildInputs =
-@@ -48,6 +48,6 @@ stdenv.mkDerivation rec {
-     homepage = http://www.neomutt.org;
-     license = stdenv.lib.licenses.gpl2Plus;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ cstrahan vrthra ];
-+    maintainers = with maintainers; [ cstrahan vrthra erikryb ];
-   };
- }
+to jump in here, cstruct 2.3.0 has dropped camlp4 support -- thus this is no longer a dependency.
+
+from the opam file (https://github.com/ocaml/opam-repository/blob/master/packages/cstruct/cstruct.2.3.0/opam):
+
+```
+depends: [
+  "ocamlfind" {build}
+  "ounit"     {test}
+  "ocplib-endian"
+  "sexplib"
+  "base-bytes"
+]
+depopts: [
+  "ppx_tools"
+  "async"
+  "lwt"
+]
+```
+
+not sure what your `sexplib_p4` is (I suspect a sexplib with camlp4 support), but cstruct does no longer need this, a sexplib without p4 support is fine!
