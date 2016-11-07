@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clisp doesn't build on Darwin
-Date: Mon, 07 Nov 2016 21:58:55 +0000
-Message-ID: <20062.c258976362@nixpkgs.nixlore.dev>
-In-Reply-To: <20062@nixpkgs.nixlore.dev>
-References: <20062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quiterss: init at 0.18.4
+Date: Mon, 07 Nov 2016 22:21:50 +0000
+Message-ID: <20245.c258982274@nixpkgs.nixlore.dev>
+In-Reply-To: <20245@nixpkgs.nixlore.dev>
+References: <20245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20062#issuecomment-258976362
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20245#issuecomment-258982274
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now I disabled the xindy binary on Darwin, so any texlive installations should avoid this problem.
+I'm wondering if I should use wrapQtProgram (https://nixos.org/nixpkgs/manual/#ssec-qt-programs), since  I'm new to building Qt applications. I currently ignored that since I can use QuiteRSS without any problems.
