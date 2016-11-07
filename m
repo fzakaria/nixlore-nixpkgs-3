@@ -1,15 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twitterBootstrap3: init at 3.3.7
-Date: Mon, 07 Nov 2016 11:55:10 +0000
-Message-ID: <19852.merged.1478519710@nixpkgs.nixlore.dev>
-In-Reply-To: <19852@nixpkgs.nixlore.dev>
-References: <19852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Lv2libs
+Date: Mon, 07 Nov 2016 12:17:58 +0000
+Message-ID: <20037.c258821572@nixpkgs.nixlore.dev>
+In-Reply-To: <20037@nixpkgs.nixlore.dev>
+References: <20037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19852
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20037#issuecomment-258821572
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65fe0e98d7587b8bc0e3229cab68afcfbcf45ff3.
+@FRidh travis says: `The log length has exceeded the limit of 4 Megabytes`, but looks fine otherwise.
+I don't understand why it's such a big compile. Why is ghc in there for example?
+Should this be in staging?
