@@ -1,19 +1,17 @@
-From: "orbekk" <orbekk@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tpacpi-bat: init at 3.0
-Date: Mon, 07 Nov 2016 13:07:51 +0000
-Message-ID: <20213.rc86771356@nixpkgs.nixlore.dev>
-In-Reply-To: <20213.rc86717077@nixpkgs.nixlore.dev>
-References: <20213@nixpkgs.nixlore.dev> <20213.rc86717077@nixpkgs.nixlore.dev>
+Date: Mon, 07 Nov 2016 13:33:24 +0000
+Message-ID: <20213.r7414464@nixpkgs.nixlore.dev>
+In-Reply-To: <20213@nixpkgs.nixlore.dev>
+References: <20213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20213#discussion_r86771356
-X-GitHub-Login: orbekk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20213#pullrequestreview-7414464
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/tpacpi-bat/default.nix b/pkgs/os-specific/linux/tpacpi-bat/default.nix
-> @@ -0,0 +1,29 @@
-> +{ stdenv, fetchgit, perl, kmod, acpi_call, coreutils }:
+Approved.
 
-Done. Thanks for the review!
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
