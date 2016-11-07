@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ingen: svn 5675 -> unstable 2016-10-29
-Date: Mon, 07 Nov 2016 13:28:16 +0000
-Message-ID: <20039.merged.1478525296@nixpkgs.nixlore.dev>
-In-Reply-To: <20039@nixpkgs.nixlore.dev>
-References: <20039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] faust 1 and 2 update, plus adapt affected pkgs
+Date: Mon, 07 Nov 2016 13:28:36 +0000
+Message-ID: <19992.merged.1478525316@nixpkgs.nixlore.dev>
+In-Reply-To: <19992@nixpkgs.nixlore.dev>
+References: <19992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19992
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4f50ba1c16b1d5f9679097a65ded255f6770adc.
+Merged into master as 811def0f18eb310dba86496373d4e03340e65a81.
