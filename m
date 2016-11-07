@@ -1,41 +1,32 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@speartail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] SMB2 support for CIFS
-Date: Mon, 07 Nov 2016 08:18:27 +0000
-Message-ID: <20232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] SMB2 support for CIFS
+Date: Mon, 07 Nov 2016 08:18:28 +0000
+Message-ID: <20232.patch.7225e957d9fa@nixpkgs.nixlore.dev>
+In-Reply-To: <20232@nixpkgs.nixlore.dev>
+References: <20232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20232/commits/7225e957d9fa0c6df7d8498b5bf5e53bda765b20
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Kernels 3.7 and above support SMB2 and SMB3 so we might as well enable the support.
-
-With this change, I can now mount SMB2 and 3 in addition to SMB1.
-
-Cc: @wkennington, @cstrahan
-
-The travis error is due to "out of space".
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/common-config.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20232
-base-commit: ab21519858dabc9a1b841ccdd4bc80a40250098a
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 4d5fac82d93c..78e45f7f68e5 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -258,6 +258,9 @@ with stdenv.lib;
+   CIFS_XATTR y
+   CIFS_POSIX y
+   CIFS_FSCACHE y
++  ${optionalString (versionAtLeast version "3.7") ''
++    CIFS_SMB2 y
++  ''}
+   ${optionalString (versionAtLeast version "3.12") ''
+     CEPH_FSCACHE y
+   ''}
