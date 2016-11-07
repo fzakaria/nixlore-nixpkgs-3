@@ -1,27 +1,19 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "orbekk" <orbekk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update Darktable, dependencies
-Date: Mon, 07 Nov 2016 13:05:33 +0000
-Message-ID: <20220.rc86770932@nixpkgs.nixlore.dev>
-In-Reply-To: <20220.rc86716674@nixpkgs.nixlore.dev>
-References: <20220@nixpkgs.nixlore.dev> <20220.rc86716674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tpacpi-bat: init at 3.0
+Date: Mon, 07 Nov 2016 13:07:51 +0000
+Message-ID: <20213.rc86771356@nixpkgs.nixlore.dev>
+In-Reply-To: <20213.rc86717077@nixpkgs.nixlore.dev>
+References: <20213@nixpkgs.nixlore.dev> <20213.rc86717077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20220#discussion_r86770932
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20213#discussion_r86771356
+X-GitHub-Login: orbekk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgphoto2/default.nix b/pkgs/development/libraries/libgphoto2/default.nix
-> @@ -1,21 +1,24 @@
-> [...]
->        + "/debian/patches/libjpeg_turbo_1.5.0_fix.patch?id=8ce79a2a02d";
-> -    sha256 = "114iyhk6idxz2jhnzpf1glqm6d0x0y8cqfpqxz9i96q9j7x3wwin";
-> +    sha256 = "1zclgg20nv4krj8gigq3ylirxqiv1v8p59cfji041m156hy80gy2";
->    })];
->  
->    nativeBuildInputs = [ pkgconfig gettext ];
-> -  buildInputs = [ libtool libjpeg libusb1 ];
-> +  buildInputs = [ libtool libjpeg libusb1 autoreconfHook ];
+> diff --git a/pkgs/os-specific/linux/tpacpi-bat/default.nix b/pkgs/os-specific/linux/tpacpi-bat/default.nix
+> @@ -0,0 +1,29 @@
+> +{ stdenv, fetchgit, perl, kmod, acpi_call, coreutils }:
 
-@fpletz Ah, yes...
+Done. Thanks for the review!
