@@ -1,15 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_mptcp: 0.91 -> 0.91.2
-Date: Mon, 07 Nov 2016 18:10:10 +0000
-Message-ID: <20236.c258914658@nixpkgs.nixlore.dev>
-In-Reply-To: <20236@nixpkgs.nixlore.dev>
-References: <20236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackage.ppx_import: init at 1.1
+Date: Mon, 07 Nov 2016 18:26:04 +0000
+Message-ID: <20164.c258919048@nixpkgs.nixlore.dev>
+In-Reply-To: <20164@nixpkgs.nixlore.dev>
+References: <20164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20236#issuecomment-258914658
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20164#issuecomment-258919048
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, and the travis build timeouts, as could be expected.
+The variable `result` is not used. The libraries `ppx_deriving` and `ounit` seem not needed: `ppx_tools` is enough.
