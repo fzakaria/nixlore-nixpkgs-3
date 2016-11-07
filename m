@@ -1,33 +1,30 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "Josef Kemetmueller" <josef.kemetmueller@aon.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gdal: Activate darwin build - Fixes #18194
-Date: Mon, 07 Nov 2016 21:03:07 +0000
-Message-ID: <20242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libgeotiff: enable darwin support
+Date: Mon, 07 Nov 2016 21:03:08 +0000
+Message-ID: <20242.patch.d0d5a6dbcc84@nixpkgs.nixlore.dev>
+In-Reply-To: <20242@nixpkgs.nixlore.dev>
+References: <20242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20242/commits/d0d5a6dbcc84fc051ba3b804c7d2a178dbf87c47
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Due to [veprbl's contribution](https://github.com/NixOS/nixpkgs/commit/468a5bc22458f7aeb3ee7b887f29a8e8799c6337) gdal should compile fine again on both linux and darwin.
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libgeotiff/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20242
-base-commit: dcb2179a1f8f3314c46ab2a21491d3d7153c4360
+diff --git a/pkgs/development/libraries/libgeotiff/default.nix b/pkgs/development/libraries/libgeotiff/default.nix
+index 496306c254d2..389f899e3ef7 100644
+--- a/pkgs/development/libraries/libgeotiff/default.nix
++++ b/pkgs/development/libraries/libgeotiff/default.nix
+@@ -22,6 +22,6 @@ stdenv.mkDerivation rec {
+     homepage = http://www.remotesensing.org/geotiff/geotiff.html;
+     license = stdenv.lib.licenses.mit;
+     maintainers = [stdenv.lib.maintainers.marcweber];
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = with stdenv.lib.platforms; linux ++ darwin;
+   };
+ }
