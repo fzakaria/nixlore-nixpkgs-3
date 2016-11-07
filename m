@@ -1,25 +1,34 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] either type: improve merge function
-Date: Mon, 07 Nov 2016 00:16:50 +0000
-Message-ID: <20228.rc86700974@nixpkgs.nixlore.dev>
-In-Reply-To: <20228.rc86700358@nixpkgs.nixlore.dev>
-References: <20228@nixpkgs.nixlore.dev> <20228.rc86700358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] motion: init at 4.0.1
+Date: Mon, 07 Nov 2016 00:40:04 +0000
+Message-ID: <20229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20228#discussion_r86700974
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20229
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -333,7 +333,15 @@ rec {
->        name = "either";
->        description = "${t1.description} or ${t2.description}";
->        check = x: t1.check x || t2.check x;
-> -      merge = mergeOneOption;
-> +      merge = loc: defs:
-> +        let
-> +          defList = fold (d: acc: acc ++ [ d.value ]) [] defs;
+###### Motivation for this change
 
-Updated, thanks!
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20229
+base-commit: 593b46fd1dcbbd0e963e9aee13d738ae6bdb3d08
