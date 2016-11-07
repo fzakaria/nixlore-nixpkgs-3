@@ -1,50 +1,48 @@
-From: "Josef Kemetmueller" <josef.kemetmueller@aon.at>
+From: "connected-mhuanghobbs" <connected-mhuanghobbs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gdal: enable darwin support
-Date: Mon, 07 Nov 2016 21:03:09 +0000
-Message-ID: <20242.patch.9141b8cad1b3@nixpkgs.nixlore.dev>
-In-Reply-To: <20242@nixpkgs.nixlore.dev>
-References: <20242@nixpkgs.nixlore.dev>
+Subject: Build for gnumach-headers fails on osx 14.5.0
+Date: Mon, 07 Nov 2016 21:10:51 +0000
+Message-ID: <20243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20242/commits/9141b8cad1b36511856732aaf00a5f788f1edbc0
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20243
+X-GitHub-Login: connected-mhuanghobbs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also some minor tweaks:
-There didn't seem any need to use -O0 optimization level anymore.
-Also the option "with-libpng" should have been "with-png" all along.
----
- pkgs/development/libraries/gdal/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+## Issue description
+Build for gnumach-headers fails on osx 14.5.0
 
-diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-index ce3e0f61972f..173e6411182d 100644
---- a/pkgs/development/libraries/gdal/default.nix
-+++ b/pkgs/development/libraries/gdal/default.nix
-@@ -20,14 +20,13 @@ composableDerivation.composableDerivation {} (fixed: rec {
- 
-   hardeningDisable = [ "format" ];
- 
--  # Don't use optimization for gcc >= 4.3. That's said to be causing segfaults.
-   # Unset CC and CXX as they confuse libtool.
--  preConfigure = "export CFLAGS=-O0 CXXFLAGS=-O0; unset CC CXX";
-+  preConfigure = "unset CC CXX";
- 
-   configureFlags = [
-     "--with-jpeg=${libjpeg.dev}"
-     "--with-libtiff=${libtiff.dev}" # optional (without largetiff support)
--    "--with-libpng=${libpng.dev}"   # optional
-+    "--with-png=${libpng.dev}"      # optional
-     "--with-libz=${zlib.dev}"       # optional
- 
-     "--with-pg=${postgresql}/bin/pg_config"
-@@ -53,6 +52,6 @@ composableDerivation.composableDerivation {} (fixed: rec {
-     homepage = http://www.gdal.org/;
-     license = stdenv.lib.licenses.mit;
-     maintainers = [ stdenv.lib.maintainers.marcweber ];
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = with stdenv.lib.platforms; linux ++ darwin;
-   };
- })
+### Steps to reproduce
+try to build any gnumach-headers or any package depending on it
+
+## Technical details
+
+* System: `Darwin 14.5.0 Darwin Kernel Version 14.5.0`
+* Nix version: `nix-env (Nix) 1.11.4`
+* Nixpkgs version: `17.03pre94828.ecbb932`
+
+Build log (middle omitted for brevity):
+
+```
+installing ‘mig-20100512’
+these derivations will be built:
+  /nix/store/0s93k5h5y9v4a8dx5zw9vzax37xq9jbi-gnumach-headers-20120303.drv
+  /nix/store/rn6xxmjcy60ckf3hnmdgrna598i7wbvd-mig-4fee6a5.drv
+  /nix/store/rjkdnk16njlhjlj3qpcqvdv9gdqh0s3a-mig-20100512.drv
+building path(s) ‘/nix/store/m109m9nljxna62k5jmr88spyq60nr7m1-gnumach-headers-20120303’
+unpacking sources
+unpacking source archive /nix/store/wpc4d1zdfxla3akx7a4m6q501xjf885s-gnumach-2a603e8
+...
+./doc/mach.texi:845: @itemx must follow @item
+./doc/mach.texi:873: @itemx must follow @item
+make[1]: *** [Makefile:6613: doc/mach.info] Error 1
+make[1]: Leaving directory '/private/var/folders/_f/09m12zw96d98ynr3x82jv2580000gn/T/nix-build-gnumach-headers-20120303.drv-0/gnumach-2a603e8'
+make: *** [Makefile:6883: install-data-recursive] Error 1
+builder for ‘/nix/store/0s93k5h5y9v4a8dx5zw9vzax37xq9jbi-gnumach-headers-20120303.drv’ failed with exit code 2
+cannot build derivation ‘/nix/store/rjkdnk16njlhjlj3qpcqvdv9gdqh0s3a-mig-20100512.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/rjkdnk16njlhjlj3qpcqvdv9gdqh0s3a-mig-20100512.drv’ failed
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20243
