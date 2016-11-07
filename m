@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fldigi: 3.23.07 -> 3.23.15
-Date: Mon, 07 Nov 2016 09:18:21 +0000
-Message-ID: <20233.c258783786@nixpkgs.nixlore.dev>
-In-Reply-To: <20233@nixpkgs.nixlore.dev>
-References: <20233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata service: init
+Date: Mon, 07 Nov 2016 09:23:38 +0000
+Message-ID: <20183.c258784950@nixpkgs.nixlore.dev>
+In-Reply-To: <20183@nixpkgs.nixlore.dev>
+References: <20183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20233#issuecomment-258783786
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20183#issuecomment-258784950
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@womfoo, thanks for your PR! By analyzing the history of the files in this pull request, we identified @ftrvxmtrx, @relrod and @wkennington to be potential reviewers.
+Rebased changes to address conflict in ids.nix
