@@ -1,42 +1,35 @@
 From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: tor-browser: startup failure when running under KDM
-Date: Tue, 08 Nov 2016 01:18:35 +0000
-Message-ID: <20157.c259016524@nixpkgs.nixlore.dev>
+Date: Tue, 08 Nov 2016 01:31:55 +0000
+Message-ID: <20157.c259018675@nixpkgs.nixlore.dev>
 In-Reply-To: <20157@nixpkgs.nixlore.dev>
 References: <20157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20157#issuecomment-259016524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20157#issuecomment-259018675
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is the tail of the systrace
+Problem is also present on KDE, as well as Gnome3. That would leave the X server, right?
 
 ```
-socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 4
-connect(4, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X0"}, 20) = 0
-getpeername(4, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X0"}, [124->20]) = 0
-uname({sysname="Linux", nodename="nitox", ...}) = 0
-access("/home/herwig/.torbrowser4/.Xauthority", R_OK) = -1 ENOENT (No such file or directory)
-fcntl(4, F_GETFL)                       = 0x2 (flags O_RDWR)
-fcntl(4, F_SETFL, O_RDWR|O_NONBLOCK)    = 0
-fcntl(4, F_SETFD, FD_CLOEXEC)           = 0
-poll([{fd=4, events=POLLIN|POLLOUT}], 1, -1) = 1 ([{fd=4, revents=POLLOUT}])
-writev(4, [{iov_base="l\0\v\0\0\0\0\0\0\0\0\0", iov_len=12}, {iov_base="", iov_len=0}], 2) = 12
-recvfrom(4, 0x7ffff6968380, 8, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
-poll([{fd=4, events=POLLIN}], 1, -1)    = 1 ([{fd=4, revents=POLLIN|POLLHUP}])
-recvfrom(4, "\0\26\v\0\0\0\6\0", 8, 0, NULL, NULL) = 8
-recvfrom(4, "No protocol specified\n\0\0", 24, 0, NULL, NULL) = 24
-write(2, "No protocol specified\n", 22No protocol specified
-) = 22
-shutdown(4, SHUT_RDWR)                  = 0
-close(4)                                = 0
-write(2, "Error: cannot open display: :0.0"..., 33Error: cannot open display: :0.0
-) = 33
-exit_group(1)                           = ?
-+++ exited with 1 +++
+$ X -version
+
+X.Org X Server 1.18.4
+Release Date: 2016-07-19
+X Protocol Version 11, Revision 0
+Build Operating System: Linux 3.14.58 x86_64
+Current Operating System: Linux nitox 4.8.6 #1-NixOS SMP Mon Oct 31 11:26:46 UTC 2016 x86_64
+Kernel command line: BOOT_IMAGE=(hd0,msdos1)//kernels/rjzmvkd8amck704qmgykfp8ipxjgr6cs-linux-4.8.6-bzImage systemConfig=/nix/store/hs5r9wcynrwfxivz9xv05pm512zg2y9s-nixos-system-nitox-17.03-pre-7f94dc15cc5f2ae7 init=/nix/store/hs5r9wcynrwfxivz9xv05pm512zg2y9s-nixos-system-nitox-17.03-pre-7f94dc15cc5f2ae7/init loglevel=4 nomodeset resume=UUID=b3254264-6843-4eed-b817-81f692d2ca07
+Build Date: 26 October 2016  10:08:19PM
+
+Current version of pixman: 0.34.0
+        Before reporting problems, check http://wiki.x.org
+        to make sure that you have the latest version.
 ```
 
-Looks like X server doesn't like what tor-browser is sending in the `writev(4 ..` and responds with that error message. Let me check on other desktops ...
+With a recent unstable update, I had gdm refuse to start (hence switched to kdm). I put that down to gdm 3.22 and incomplete wayland support, but maybe it's also related to this ...
+
+I'll give it a try with a VM straight from current `unstable-channel`
