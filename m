@@ -1,15 +1,26 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdal: Activate darwin build - Fixes #18194
-Date: Tue, 08 Nov 2016 08:31:53 +0000
-Message-ID: <20242.r7573977@nixpkgs.nixlore.dev>
-In-Reply-To: <20242@nixpkgs.nixlore.dev>
-References: <20242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages: add a bunch
+Date: Tue, 08 Nov 2016 08:46:03 +0000
+Message-ID: <20219.c259078587@nixpkgs.nixlore.dev>
+In-Reply-To: <20219@nixpkgs.nixlore.dev>
+References: <20219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20242#pullrequestreview-7573977
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20219#issuecomment-259078587
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Frederik Rietdijk notifications@github.com writes:
+
+> Did you check whether tests were run?If you get something like 0 tests found it is not yet good.
+
+Even if it has no tests in the source?
+
+Fixed python3 tests for plyvel, others (and python2 plyvel) seem to have
+no tests whatsoever.
+
+> Did you check with all interpreter versions?
+
+Only the default python2 and python3.
