@@ -1,36 +1,133 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xapianBindings: remove
-Date: Tue, 08 Nov 2016 16:02:19 +0000
-Message-ID: <20255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xapianBindings: remove
+Date: Tue, 08 Nov 2016 16:02:20 +0000
+Message-ID: <20255.patch.63ef0c7463d8@nixpkgs.nixlore.dev>
+In-Reply-To: <20255@nixpkgs.nixlore.dev>
+References: <20255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20255/commits/63ef0c7463d8d9d4e5c9eadc769f1ba5960b1552
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
-
 - no package uses it
 - uses composable derivation, and some changes are needed for python 3
 support
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/20255
-base-commit: a24728fe295f28648f1812b3565541f7ef6269f1
+ .../libraries/xapian/bindings/default.nix     | 88 -------------------
+ pkgs/top-level/all-packages.nix               |  5 --
+ 2 files changed, 93 deletions(-)
+ delete mode 100644 pkgs/development/libraries/xapian/bindings/default.nix
+
+diff --git a/pkgs/development/libraries/xapian/bindings/default.nix b/pkgs/development/libraries/xapian/bindings/default.nix
+deleted file mode 100644
+index 7187f9b575fd..000000000000
+--- a/pkgs/development/libraries/xapian/bindings/default.nix
++++ /dev/null
+@@ -1,88 +0,0 @@
+-{ stdenv, composableDerivation, fetchurl, xapian, pkgconfig, zlib
+-, python ? null, sphinx ? null, php ? null, ruby ? null }:
+-
+-assert (python != null) -> (sphinx != null);
+-
+-let inherit (composableDerivation) wwf; in
+-
+-composableDerivation.composableDerivation {} rec {
+-
+-  name = "xapian-bindings-${version}";
+-  version = (builtins.parseDrvName xapian.name).version;
+-
+-  src = fetchurl {
+-    url = "http://oligarchy.co.uk/xapian/${version}/${name}.tar.xz";
+-    sha256 = "0lv2zblayfax4v7z3sj067b0av0phf3gc2s2d1cvkw0bkl07mv1s";
+-  };
+-
+-  buildInputs = [ xapian pkgconfig zlib ];
+-
+-  # most interpreters aren't tested yet.. (see python for example how to do it)
+-  flags =
+-         wwf {
+-           name = "python";
+-           enable = {
+-            buildInputs = [ python sphinx ];
+-
+-            # Our `sphinx-build` binary is a shell wrapper around
+-            # `sphinx-build` python code. Makefile tries to execute it
+-            # using python2 and fails. Fixing that here.
+-            patchPhase = ''
+-              for a in python/Makefile* ; do
+-                substituteInPlace $a \
+-                  --replace '$(PYTHON2) $(SPHINX_BUILD)' '$(SPHINX_BUILD)'
+-              done
+-            '';
+-
+-            # export same env vars as in pythonNew
+-            preConfigure = ''
+-              export PYTHON_LIB=$out/lib/${python.libPrefix}/site-packages
+-              mkdir -p $out/nix-support
+-              echo "export NIX_PYTHON_SITES=\"$out:\$NIX_PYTHON_SITES\"" >> $out/nix-support/setup-hook
+-              echo "export PYTHONPATH=\"$PYTHON_LIB:\$PYTHONPATH\"" >> $out/nix-support/setup-hook
+-            '';
+-           };
+-         }
+-      // wwf {
+-           name = "php";
+-           enable = {
+-             buildInputs = [ php ];
+-             preConfigure = ''
+-               export PHP_EXTENSION_DIR=$out/lib/php # TODO use a sane directory. Its not used anywhere by now
+-             '';
+-           };
+-         }
+-      // wwf {
+-           name = "ruby";
+-           enable = {
+-             buildInputs = [ ruby ];
+-             preConfigure = ''
+-               export RUBY_LIB=$out/${ruby.libPath}
+-               export RUBY_LIB_ARCH=$RUBY_LIB
+-               mkdir -p $out/nix-support
+-               echo "export RUBYLIB=\"$RUBY_LIB:\$RUBYLIB\"" >> $out/nix-support/setup-hook
+-               echo "export GEM_PATH=\"$out:\$GEM_PATH\"" >> $out/nix-support/setup-hook
+-             '';
+-           };
+-         }
+-
+-      # note: see configure --help to get see which env vars can be used
+-      # // wwf { name = "tcl";     enable = { buildInputs = [ tcl ];};}
+-      # // wwf { name = "csharp"; }
+-      # // wwf { name = "java"; }
+-      ;
+-
+-  cfg = {
+-    pythonSupport = true;
+-    phpSupport = false;
+-    rubySupport = true;
+-  };
+-
+-  meta = {
+-    description = "Bindings for the Xapian library";
+-    homepage = xapian.meta.homepage;
+-    license = stdenv.lib.licenses.gpl2Plus;
+-    maintainers = [ stdenv.lib.maintainers.chaoflow ];
+-    platforms = stdenv.lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b47d7c72246d..67a9655dfa9a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9517,11 +9517,6 @@ in
+ 
+   xapian = callPackage ../development/libraries/xapian { };
+ 
+-  xapianBindings = callPackage ../development/libraries/xapian/bindings {  # TODO perl php Java, tcl, C#, python
+-    php = php56;
+-    sphinx = pythonPackages.sphinx;
+-  };
+-
+   xapian-omega = callPackage ../development/libraries/xapian/tools/omega {
+     libmagic = file;
+   };
