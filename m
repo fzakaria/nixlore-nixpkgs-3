@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackage.ppx_import: init at 1.1
-Date: Tue, 08 Nov 2016 14:38:46 +0000
-Message-ID: <20164.merged.1478615926@nixpkgs.nixlore.dev>
-In-Reply-To: <20164@nixpkgs.nixlore.dev>
-References: <20164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.download-curl: revision 1 -> revision 2
+Date: Tue, 08 Nov 2016 14:39:04 +0000
+Message-ID: <20247.c259153135@nixpkgs.nixlore.dev>
+In-Reply-To: <20247@nixpkgs.nixlore.dev>
+References: <20247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20164
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20247#issuecomment-259153135
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01910b18014f71a008089f4ebbfeb59af4daa7ba.
+@FRidh I'm acting on a special recommendation from @peti. See the issue for a full explanation, but the short version is that this change will take a while to arrive into `release-16.09` from `master`, and in the meantime `download-curl` is broken.
