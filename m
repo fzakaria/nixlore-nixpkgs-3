@@ -1,15 +1,15 @@
-From: "igsha" <igsha@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.mezzanine: fixes #19989
-Date: Tue, 08 Nov 2016 19:06:36 +0000
-Message-ID: <20152.c259228727@nixpkgs.nixlore.dev>
-In-Reply-To: <20152@nixpkgs.nixlore.dev>
-References: <20152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] either type: improve merge function
+Date: Tue, 08 Nov 2016 19:51:07 +0000
+Message-ID: <20228.c259240520@nixpkgs.nixlore.dev>
+In-Reply-To: <20228@nixpkgs.nixlore.dev>
+References: <20228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20152#issuecomment-259228727
-X-GitHub-Login: igsha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20228#issuecomment-259240520
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I personaly don't need the latest version of `mezzanine`. I just want the `mezzanine` to be compiled because I can't move forward with `pyjwt` and `oathlib` packages that are required for `conan`.
+Pushed to master (cf2654b2e0dedd31c6ec14458953c85530db8cec). Thanks.
