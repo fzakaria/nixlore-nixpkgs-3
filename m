@@ -1,15 +1,36 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox-demo: Add modesetting to drivers
-Date: Tue, 08 Nov 2016 15:40:10 +0000
-Message-ID: <20241.c259170764@nixpkgs.nixlore.dev>
-In-Reply-To: <20241@nixpkgs.nixlore.dev>
-References: <20241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xapianBindings: remove
+Date: Tue, 08 Nov 2016 16:02:19 +0000
+Message-ID: <20255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20241#issuecomment-259170764
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20255
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also related to https://github.com/NixOS/nixpkgs/issues/16641#issuecomment-248781769 if I've understood correctly.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+
+- no package uses it
+- uses composable derivation, and some changes are needed for python 3
+support
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20255
+base-commit: a24728fe295f28648f1812b3565541f7ef6269f1
