@@ -1,24 +1,34 @@
-From: "guillaumekoenig" <guillaumekoenig@users.noreply.github.com>
+From: "samuelrivas" <samuelrivas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] encryptr: init at 2.0.0
-Date: Tue, 08 Nov 2016 20:53:55 +0000
-Message-ID: <20250.c259256448@nixpkgs.nixlore.dev>
-In-Reply-To: <20250@nixpkgs.nixlore.dev>
-References: <20250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform: 0.7.8-> 0.7.9
+Date: Tue, 08 Nov 2016 20:55:52 +0000
+Message-ID: <20266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20250#issuecomment-259256448
-X-GitHub-Login: guillaumekoenig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20266
+X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! I am happy to report that the i386 version works too.
+###### Motivation for this change
 
-```
-[guillaume@nixos:~/Downloads/nixpkgs]$ nix-build ~/Downloads/nixpkgs -A pkgsi686Linux.encryptr
-...
-[guillaume@nixos:~/Downloads/nixpkgs]$ file ./result/bin/encryptr
-./result/bin/encryptr: ELF 32-bit LSB executable, Intel 80386, version 1 (SYSV), dynamically linked, interpreter /nix/store/3z36d0iifjz34bkp9g8a78abkgcjqmfk-glibc-2.24/lib/ld-linux.so.2, for GNU/Linux 2.6.24, BuildID[sha1]=510688230552b435be7e2032bd0fb2c184b63b34, stripped
-[guillaume@nixos:~/Downloads/nixpkgs]$ ./result/bin/encryptr
-...
-```
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20266
+base-commit: cf2654b2e0dedd31c6ec14458953c85530db8cec
