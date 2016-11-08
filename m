@@ -1,17 +1,35 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmonad: Allow alternative path
-Date: Tue, 08 Nov 2016 18:28:18 +0000
-Message-ID: <20260.c259218471@nixpkgs.nixlore.dev>
-In-Reply-To: <20260@nixpkgs.nixlore.dev>
-References: <20260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencc: init at 1.0.4
+Date: Tue, 08 Nov 2016 18:35:03 +0000
+Message-ID: <20261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20260#issuecomment-259218471
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20261
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar I did think about that. However, I don't see why they would want it. The reason I would put this into Nixpkgs is that we could use this option in the xmonad module from what I can tell. That way, `xmonad.configPath` could simply point to wherever we want.
+###### Motivation for this change
 
-I will send this upstream, just to see what they say.
+opencc is a tool for converting texts in different dialects of chinese.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20261
+base-commit: ce40aa4471d3545a29eb66a82257509bca925000
