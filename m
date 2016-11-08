@@ -1,15 +1,17 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cjdns: Improving systemd unit description
-Date: Tue, 08 Nov 2016 02:11:41 +0000
-Message-ID: <20177.c259025071@nixpkgs.nixlore.dev>
-In-Reply-To: <20177@nixpkgs.nixlore.dev>
-References: <20177@nixpkgs.nixlore.dev>
+Subject: Re: tor-browser: startup failure when running under KDM
+Date: Tue, 08 Nov 2016 02:40:31 +0000
+Message-ID: <20157.c259029326@nixpkgs.nixlore.dev>
+In-Reply-To: <20157@nixpkgs.nixlore.dev>
+References: <20157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20177#issuecomment-259025071
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20157#issuecomment-259029326
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it works now. \o/ I squashed the commits.
+Here is a diff of the `nix-store -qR ..` of both vms. http://hastebin.com/miwazehera.diff
+There isn't much to go on. Those etc dirs are equal, content-wise.
+Strange thing is: the official version works in an FHSUserEnv
