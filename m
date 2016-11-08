@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx service: Add missing port toString conversion
-Date: Tue, 08 Nov 2016 12:34:04 +0000
-Message-ID: <20252.merged.1478608444@nixpkgs.nixlore.dev>
-In-Reply-To: <20252@nixpkgs.nixlore.dev>
-References: <20252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackage.ppx_import: init at 1.1
+Date: Tue, 08 Nov 2016 13:17:25 +0000
+Message-ID: <20164.c259133587@nixpkgs.nixlore.dev>
+In-Reply-To: <20164@nixpkgs.nixlore.dev>
+References: <20164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20252
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20164#issuecomment-259133587
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 632282300a9ecbdd8506554aa04c516c64994c84.
+Rebased, removed unused `result`, removed `hasSharedObjects`, enabled tests (now all build inputs are needed).
