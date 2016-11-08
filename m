@@ -1,15 +1,21 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: php: include opcache module
-Date: Thu, 03 Nov 2016 04:18:50 +0000
-Message-ID: <13105.closed.1478146730@nixpkgs.nixlore.dev>
-In-Reply-To: <13105@nixpkgs.nixlore.dev>
-References: <13105@nixpkgs.nixlore.dev>
+Subject: Re: wiki: Steam
+Date: Tue, 08 Nov 2016 23:53:18 +0000
+Message-ID: <13237.c259297025@nixpkgs.nixlore.dev>
+In-Reply-To: <13237@nixpkgs.nixlore.dev>
+References: <13237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13105
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13237#issuecomment-259297025
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Anyone getting something like:
+
+```
+steam.sh: line 713: 7842 Segmentation fault (core dumped) 
+```
+
+with the radeon open source drivers, there's a potential fix in #20269.
