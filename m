@@ -1,17 +1,27 @@
-From: "AbigailBuccaneer" <AbigailBuccaneer@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: quvi: can't find binary module 'socket.core' from luasockets
-Date: Tue, 08 Nov 2016 22:03:35 +0000
-Message-ID: <20268.c259273870@nixpkgs.nixlore.dev>
-In-Reply-To: <20268@nixpkgs.nixlore.dev>
-References: <20268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata service: init
+Date: Tue, 08 Nov 2016 22:30:18 +0000
+Message-ID: <20183.rc87098876@nixpkgs.nixlore.dev>
+In-Reply-To: <20183.patch.2715222f0cca@nixpkgs.nixlore.dev>
+References: <20183@nixpkgs.nixlore.dev> <20183.patch.2715222f0cca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20268#issuecomment-259273870
-X-GitHub-Login: AbigailBuccaneer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20183#discussion_r87098876
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @mornfall (the maintainer for both `quvi` and `luasocket`).
+> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  config = mkIf cfg.enable {
+> +    systemd.services.netdata = {
+> +      description = "Real time performance monitoring";
+> +      after = [ "network.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      preStart = concatStringsSep "\n" (map (dir: ''
+> +        test -d ${dir} || {
+> +          echo "creating directory for netdata in ${dir}"
 
-Also, probably a separate bug for the Lua package, but I'm not sure if the package search path should include the `/usr/lib/...` entries.
+Alternatively, you could do `mkdir -vp` which will print a message iff the directory is created.
