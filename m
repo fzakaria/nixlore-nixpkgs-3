@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser: startup failure when running under KDM
-Date: Tue, 08 Nov 2016 00:47:42 +0000
-Message-ID: <20157.c259011385@nixpkgs.nixlore.dev>
-In-Reply-To: <20157@nixpkgs.nixlore.dev>
-References: <20157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Emacs package updates: 2016-11-07
+Date: Tue, 08 Nov 2016 00:48:22 +0000
+Message-ID: <20246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20157#issuecomment-259011385
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20246
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bendlas I don't know what to do about this, without more information. Can you elaborate?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20246
+base-commit: 54f057266d746d39fcd018b9699432c51a8ae8e3
