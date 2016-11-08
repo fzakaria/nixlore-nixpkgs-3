@@ -1,15 +1,19 @@
-From: "dunn" <dunn@users.noreply.github.com>
+From: "comonoid" <comonoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpw segfaults
-Date: Tue, 08 Nov 2016 04:40:35 +0000
-Message-ID: <19280.c259044219@nixpkgs.nixlore.dev>
-In-Reply-To: <19280@nixpkgs.nixlore.dev>
-References: <19280@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Vivaldi_=E2=80=94_some_videos_do_not_play?=
+Date: Tue, 08 Nov 2016 13:02:09 +0000
+Message-ID: <19300.c259130576@nixpkgs.nixlore.dev>
+In-Reply-To: <19300@nixpkgs.nixlore.dev>
+References: <19300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19280#issuecomment-259044219
-X-GitHub-Login: dunn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19300#issuecomment-259130576
+X-GitHub-Login: comonoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The same happens on 16.09.931.33c38c4 (Flounder), even when building from source.
+I switched to unstable...
+It doesn't work for me on 17.03pre95306.a24728f (Gorilla)
+and Vivaldi 1.4.589.38 (Stable channel) (64-bit)
+Also flash don't work (and i don't know how to enable it).
+As i can see, this issue come down to enabling flash.
