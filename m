@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser: startup failure when running under KDM
-Date: Tue, 08 Nov 2016 01:51:00 +0000
-Message-ID: <20157.c259021813@nixpkgs.nixlore.dev>
-In-Reply-To: <20157@nixpkgs.nixlore.dev>
-References: <20157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fldigi: 3.23.07 -> 3.23.15
+Date: Tue, 08 Nov 2016 01:52:21 +0000
+Message-ID: <20233.merged.1478569941@nixpkgs.nixlore.dev>
+In-Reply-To: <20233@nixpkgs.nixlore.dev>
+References: <20233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20157#issuecomment-259021813
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20233
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ooh, it happens with KDM
+Merged into master as 12a057cbe07a0ee30b28b4edb39c0a453a4d0556.
