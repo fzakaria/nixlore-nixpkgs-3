@@ -1,21 +1,32 @@
-From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cjdns: Improving systemd unit description
-Date: Tue, 08 Nov 2016 06:57:00 +0000
-Message-ID: <20177.r7564639@nixpkgs.nixlore.dev>
-In-Reply-To: <20177@nixpkgs.nixlore.dev>
-References: <20177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-up: 1.4.1 -> 1.4.2
+Date: Tue, 08 Nov 2016 07:22:30 +0000
+Message-ID: <20249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20177#pullrequestreview-7564639
-X-GitHub-Login: MostAwesomeDude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20249
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-LGTM
+###### Things done
 
-I haven't tested but the submitter says that it works for them, so that works for me.
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- X ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: MostAwesomeDude <MostAwesomeDude@users.noreply.github.com>
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20249
+base-commit: 53c746495c7a639403f6b99c72197e732f5bcaa7
