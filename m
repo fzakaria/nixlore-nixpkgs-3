@@ -1,17 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-uutf: 0.9.3 -> 0.9.4
-Date: Tue, 08 Nov 2016 08:57:24 +0000
-Message-ID: <20169.c259080809@nixpkgs.nixlore.dev>
-In-Reply-To: <20169@nixpkgs.nixlore.dev>
-References: <20169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdal: Activate darwin build - Fixes #18194
+Date: Tue, 08 Nov 2016 09:03:32 +0000
+Message-ID: <20242.rc86947256@nixpkgs.nixlore.dev>
+In-Reply-To: <20242.rc86942933@nixpkgs.nixlore.dev>
+References: <20242@nixpkgs.nixlore.dev> <20242.rc86942933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20169#issuecomment-259080809
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20242#discussion_r86947256
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl I removed it, seems to break nothing.
+> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+> @@ -20,14 +20,13 @@ composableDerivation.composableDerivation {} (fixed: rec {
+> [...]
+> -  preConfigure = "export CFLAGS=-O0 CXXFLAGS=-O0; unset CC CXX";
+> +  preConfigure = "unset CC CXX";
+>  
+>    configureFlags = [
+>      "--with-jpeg=${libjpeg.dev}"
+>      "--with-libtiff=${libtiff.dev}" # optional (without largetiff support)
+> -    "--with-libpng=${libpng.dev}"   # optional
+> +    "--with-png=${libpng.dev}"      # optional
 
-I seem to have had a misconception: I thought that `ocamlPackages` generally needed their runtime dependencies propagated for some reason. I even had an instance where I remove `sexplib` from the `propagatedBuildInputs` of `cstruct`. While `cstruct` was building fine, `nocrypto` failed, complaining, it was missing `sexplib` for **`cstruct`**.
+if I am correct you're using tab instead of spaces
