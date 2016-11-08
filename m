@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jhhuh" <jhhuh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Don't log network rejects to console on NixOS ISO
-Date: Mon, 07 Nov 2016 21:08:29 +0000
-Message-ID: <19764.c258963044@nixpkgs.nixlore.dev>
-In-Reply-To: <19764@nixpkgs.nixlore.dev>
-References: <19764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tensorflow: 0.9.0 -> 0.10.0, support for Darwin
+Date: Tue, 08 Nov 2016 00:58:11 +0000
+Message-ID: <19821.c259013180@nixpkgs.nixlore.dev>
+In-Reply-To: <19821@nixpkgs.nixlore.dev>
+References: <19821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19764#issuecomment-258963044
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19821#issuecomment-259013180
+X-GitHub-Login: jhhuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub seems to have fixed this fast!
+@FRidh Now they are squashed.
