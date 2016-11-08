@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "choochootrain" <choochootrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distrho: unstable 2015-07-19 -> 2016-06-26
-Date: Tue, 08 Nov 2016 18:01:04 +0000
-Message-ID: <20259.c259211183@nixpkgs.nixlore.dev>
-In-Reply-To: <20259@nixpkgs.nixlore.dev>
-References: <20259@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build Intellij IDEA
+Date: Tue, 08 Nov 2016 18:02:36 +0000
+Message-ID: <20248.c259211591@nixpkgs.nixlore.dev>
+In-Reply-To: <20248@nixpkgs.nixlore.dev>
+References: <20248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20259#issuecomment-259211183
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20248#issuecomment-259211591
+X-GitHub-Login: choochootrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon, thanks for your PR! By analyzing the history of the files in this pull request, we identified @joelmo, @dezgeg and @cillianderoiste to be potential reviewers.
+worked, thanks! would love to know how to parse that trace from `nix-shell` though
