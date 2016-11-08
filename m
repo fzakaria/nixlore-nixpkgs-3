@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloaty: init at 2016.11.16
-Date: Tue, 08 Nov 2016 20:32:21 +0000
-Message-ID: <20263.c259251011@nixpkgs.nixlore.dev>
-In-Reply-To: <20263@nixpkgs.nixlore.dev>
-References: <20263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mezzanine: fixes #19989
+Date: Tue, 08 Nov 2016 20:32:36 +0000
+Message-ID: <20152.c259251060@nixpkgs.nixlore.dev>
+In-Reply-To: <20152@nixpkgs.nixlore.dev>
+References: <20152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20263#issuecomment-259251011
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20152#issuecomment-259251060
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not tested this on non-Linux (NixOS) platforms, but quick inspection suggests upstream supports at least Darwin as well.  LMK if I should change `meta.platforms`.
+ohh, ok. Since the mezzanine version we have is so old and because it is not worked you can add `meta.broken = true;`. Leave it to a user of mezzanine to fix it.
