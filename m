@@ -1,16 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "mitchty" <mitchty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: installed terminfo does not load correctly when logging in to a zsh user over ssh
-Date: Tue, 08 Nov 2016 21:44:21 +0000
-Message-ID: <19785.c259269154@nixpkgs.nixlore.dev>
-In-Reply-To: <19785@nixpkgs.nixlore.dev>
-References: <19785@nixpkgs.nixlore.dev>
+Subject: Re: iperf: broken on darwin
+Date: Tue, 08 Nov 2016 21:53:55 +0000
+Message-ID: <19669.c259271537@nixpkgs.nixlore.dev>
+In-Reply-To: <19669@nixpkgs.nixlore.dev>
+References: <19669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19785#issuecomment-259269154
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19669#issuecomment-259271537
+X-GitHub-Login: mitchty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you bisect the change that triggered this ?
-It seems to me that it used to work correctly before.
+As a note, adding _mach_init_routine to the system_kernel_symbols gets iperf working again. No issues in anything else I use. I'll submit a PR tonight if I remember.
