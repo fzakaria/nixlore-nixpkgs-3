@@ -1,15 +1,15 @@
-From: "neilmayhew" <neilmayhew@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.download-curl: revision 1 -> revision 2
-Date: Tue, 08 Nov 2016 14:39:04 +0000
-Message-ID: <20247.c259153135@nixpkgs.nixlore.dev>
+Date: Tue, 08 Nov 2016 14:49:36 +0000
+Message-ID: <20247.merged.1478616576@nixpkgs.nixlore.dev>
 In-Reply-To: <20247@nixpkgs.nixlore.dev>
 References: <20247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20247#issuecomment-259153135
-X-GitHub-Login: neilmayhew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20247
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I'm acting on a special recommendation from @peti. See the issue for a full explanation, but the short version is that this change will take a while to arrive into `release-16.09` from `master`, and in the meantime `download-curl` is broken.
+Merged into release-16.09 as 655b33f5c85b68410c4edf07d66dc896241888a4.
