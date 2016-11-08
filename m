@@ -1,29 +1,34 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Folder in /etc: permissions
-Date: Tue, 08 Nov 2016 17:57:24 +0000
-Message-ID: <20258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] distrho: unstable 2015-07-19 -> 2016-06-26
+Date: Tue, 08 Nov 2016 18:01:02 +0000
+Message-ID: <20259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20258
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20259
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am using `environment.etc."xmonad/xmonad.hs".text = ''...'';` to place my xmonad config into `/etc`.
-Now, I would like to use `/etc/xmonad` as my target for this configuration (I have a patch for XMonad that will trigger it to load from there).
-The issue is that `/etc/xmonad` will be created with the permissions 755.
-However, XMonad requires write access to function properly (it will place other files into the folder).
-I can `sudo chmod 755 /etc/xmonad` by hand, but I want to do this declaratively.
-Is there any way? I looked through `env.nix` and it allows me to `chmod` the file you create but not the intermediary folders.
+###### Motivation for this change
 
-In case this was confusing:
-- `environment.etc."xmonad/xmonad.hs".text = ''...'';` creates `/etc/xmonad/xmonad.hs`
-- `/etc/xmonad` is chmod 755, needs to be 777
-- `environment.etc.*` only allow chmod on the file, not the folders
-- (Currently) no way to do this? What am I missing?
 
-Thank you :D
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20258
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20259
+base-commit: 229bac0d09077a0f2eb54e5257737fd237917411
