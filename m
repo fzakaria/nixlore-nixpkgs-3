@@ -1,27 +1,35 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdal: Activate darwin build - Fixes #18194
-Date: Tue, 08 Nov 2016 09:03:32 +0000
-Message-ID: <20242.rc86947256@nixpkgs.nixlore.dev>
-In-Reply-To: <20242.rc86942933@nixpkgs.nixlore.dev>
-References: <20242@nixpkgs.nixlore.dev> <20242.rc86942933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libxml2 and libxslt python bindings
+Date: Tue, 08 Nov 2016 09:56:32 +0000
+Message-ID: <20251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20242#discussion_r86947256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20251
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-> @@ -20,14 +20,13 @@ composableDerivation.composableDerivation {} (fixed: rec {
-> [...]
-> -  preConfigure = "export CFLAGS=-O0 CXXFLAGS=-O0; unset CC CXX";
-> +  preConfigure = "unset CC CXX";
->  
->    configureFlags = [
->      "--with-jpeg=${libjpeg.dev}"
->      "--with-libtiff=${libtiff.dev}" # optional (without largetiff support)
-> -    "--with-libpng=${libpng.dev}"   # optional
-> +    "--with-png=${libpng.dev}"      # optional
+###### Motivation for this change
 
-if I am correct you're using tab instead of spaces
+Build libxslt python bindings and have aliases for the bindings of libxslt and libxml2 in python-packages.nix.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20251
+base-commit: 459448727eb74c6db10f97692f57a2bb07381c1b
