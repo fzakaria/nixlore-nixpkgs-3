@@ -1,19 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lumina: init at 1.1.0-p1
-Date: Wed, 09 Nov 2016 11:20:19 +0000
-Message-ID: <20063.c259391573@nixpkgs.nixlore.dev>
-In-Reply-To: <20063@nixpkgs.nixlore.dev>
-References: <20063@nixpkgs.nixlore.dev>
+Subject: Re: Document what .cc means
+Date: Wed, 09 Nov 2016 11:49:23 +0000
+Message-ID: <20270.c259396922@nixpkgs.nixlore.dev>
+In-Reply-To: <20270@nixpkgs.nixlore.dev>
+References: <20270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20063#issuecomment-259391573
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20270#issuecomment-259396922
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz That is not intended. On my unstable NixOS system individual applications run without segfaulting. But the user interface was not using the system language. But that should be fixed now in PR https://github.com/NixOS/nixpkgs/pull/20273.
+`.cc` means a C/C++ compiler with a command-line syntax compatible with GCC, i.e. GCC or Clang. In fact it was called `.gcc` until recently.
 
-For instance the following is a screenshot of `lumina-calculator` running on XFCE:
-
-![lumina-calculator](https://cloud.githubusercontent.com/assets/1217934/20136702/5e20557c-a65d-11e6-9869-4f30d0da674b.png)
+In general it should not be necessary to specify `gcc` as a build input, but maybe `buildStackProject` interferes with this in some way. (@peti?) Also note that `libm` is part of Glibc, not GCC.
