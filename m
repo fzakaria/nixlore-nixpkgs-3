@@ -1,15 +1,36 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.4.0 -> 1.4.5
-Date: Wed, 09 Nov 2016 19:03:11 +0000
-Message-ID: <20286.c259496472@nixpkgs.nixlore.dev>
-In-Reply-To: <20286@nixpkgs.nixlore.dev>
-References: <20286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openshift: 1.3.0 -> 1.3.1
+Date: Wed, 09 Nov 2016 19:04:25 +0000
+Message-ID: <20287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20286#issuecomment-259496472
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20287
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bachp, thanks for your PR! By analyzing the history of the files in this pull request, we identified @offlinehacker and @rushmorem to be potential reviewers.
+###### Motivation for this change
+
+Update to latest patch version.
+Also declare that it works on all linux platforms not only x86_64.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20287
+base-commit: 52f1a3789839281ab0f7fad9506f34d6dd379225
