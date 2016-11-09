@@ -1,15 +1,15 @@
-From: "goetzst" <goetzst@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2016-11-04 -> 2016-11-08.1
-Date: Wed, 09 Nov 2016 22:14:50 +0000
-Message-ID: <20292.reopened.1478729690@nixpkgs.nixlore.dev>
-In-Reply-To: <20292@nixpkgs.nixlore.dev>
-References: <20292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: call paxctl on nodejs binary if grsec is enabled
+Date: Wed, 09 Nov 2016 22:16:30 +0000
+Message-ID: <20276.c259542578@nixpkgs.nixlore.dev>
+In-Reply-To: <20276@nixpkgs.nixlore.dev>
+References: <20276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20292
-X-GitHub-Login: goetzst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20276#issuecomment-259542578
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Use it unconditionally, like we do everywhere else.
