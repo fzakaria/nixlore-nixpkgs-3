@@ -1,15 +1,19 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] simplenote: init at 1.0.6
-Date: Wed, 09 Nov 2016 19:39:39 +0000
-Message-ID: <20265.c259505849@nixpkgs.nixlore.dev>
-In-Reply-To: <20265@nixpkgs.nixlore.dev>
-References: <20265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslog-ng: make sure the service activates
+Date: Wed, 09 Nov 2016 19:41:27 +0000
+Message-ID: <20211.c259506325@nixpkgs.nixlore.dev>
+In-Reply-To: <20211@nixpkgs.nixlore.dev>
+References: <20211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20265#issuecomment-259505849
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20211#issuecomment-259506325
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dyrnade why close?
+Our syslog-ng is fairly old: 3.6.2. Systemd changed to a monolithic libsystemd in 209 which is supported in syslog-ng since 3.7.1. The current syslog-ng is 3.8.1.
+
+I'm preparing an upgrade which we probably should also port to 16.09.
+
+cc maintainer @rickynils
