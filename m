@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: newgrp in nix-shell gives "setgid: Operation not permitted"
-Date: Wed, 09 Nov 2016 22:20:01 +0000
-Message-ID: <20262.c259543398@nixpkgs.nixlore.dev>
-In-Reply-To: <20262@nixpkgs.nixlore.dev>
-References: <20262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipster: init at unstable 2016-09-12
+Date: Wed, 09 Nov 2016 22:43:18 +0000
+Message-ID: <20290.merged.1478731398@nixpkgs.nixlore.dev>
+In-Reply-To: <20290@nixpkgs.nixlore.dev>
+References: <20290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20262#issuecomment-259543398
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20290
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that seems expected to not to work. `newgrp` seems to need setuid, and setuid binaries cannot exist in the store; the setuid wrapper indirection must be used.
+Merged into master as 12d1b5c38871772d84a773e767bf70d963a534c2.
