@@ -1,15 +1,34 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "goetzst" <goetzst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k3d: 0.8.0.5 -> 0.8.0.6
-Date: Wed, 09 Nov 2016 21:29:08 +0000
-Message-ID: <20205.c259531881@nixpkgs.nixlore.dev>
-In-Reply-To: <20205@nixpkgs.nixlore.dev>
-References: <20205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2016-11-04 -> 2016-11-08.1
+Date: Wed, 09 Nov 2016 21:47:48 +0000
+Message-ID: <20292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20205#issuecomment-259531881
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20292
+X-GitHub-Login: goetzst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure @bachp. Just updated the URL.
+###### Motivation for this change
+youtube-dl update
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20292
+base-commit: 3b5d5041ef037133f9b848e8ec4b76fde9f2bc88
