@@ -1,27 +1,34 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata service: init
-Date: Wed, 09 Nov 2016 20:27:24 +0000
-Message-ID: <20183.rc87270933@nixpkgs.nixlore.dev>
-In-Reply-To: <20183.rc87136406@nixpkgs.nixlore.dev>
-References: <20183@nixpkgs.nixlore.dev> <20183.rc87136406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clipster: init at unstable 2016-09-12
+Date: Wed, 09 Nov 2016 20:33:25 +0000
+Message-ID: <20290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20183#discussion_r87270933
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20290
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +    systemd.services.netdata = {
-> +      description = "Real time performance monitoring";
-> +      after = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      preStart = concatStringsSep "\n" (map (dir: ''
-> +        test -d ${dir} || {
-> +          echo "creating directory for netdata in ${dir}"
-> +          mkdir -vp ${dir}
+###### Motivation for this change
 
-Rebased. Thanks!
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20290
+base-commit: 811be5415628bb7563dc567aa26b596e894fc890
