@@ -1,15 +1,19 @@
-From: "dyrnade" <dyrnade@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] simplenote: init at 1.0.6
-Date: Wed, 09 Nov 2016 19:15:38 +0000
-Message-ID: <20265.closed.1478718938@nixpkgs.nixlore.dev>
-In-Reply-To: <20265@nixpkgs.nixlore.dev>
-References: <20265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslog-ng: make sure the service activates
+Date: Wed, 09 Nov 2016 19:27:40 +0000
+Message-ID: <20211.c259502923@nixpkgs.nixlore.dev>
+In-Reply-To: <20211@nixpkgs.nixlore.dev>
+References: <20211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20265
-X-GitHub-Login: dyrnade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20211#issuecomment-259502923
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The root cause of this is that syslog-ng doesn't find systemd anymore so it can notify systemd on startup. From the configure output:
+
+```
+checking for libsystemd_daemon... no
+```
