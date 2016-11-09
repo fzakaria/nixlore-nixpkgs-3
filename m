@@ -1,35 +1,38 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go: 1.7.1 -> 1.7.3
-Date: Wed, 09 Nov 2016 19:01:00 +0000
-Message-ID: <20285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go: 1.7.1 -> 1.7.3
+Date: Wed, 09 Nov 2016 19:01:01 +0000
+Message-ID: <20285.patch.47dff7304414@nixpkgs.nixlore.dev>
+In-Reply-To: <20285@nixpkgs.nixlore.dev>
+References: <20285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20285/commits/47dff7304414e1eb3760c67a0b7e6ddac0d1b245
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest patch version.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/go/1.7.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20285
-base-commit: 9f251e1cb138f4a299b1da4257ba119311373ff4
+diff --git a/pkgs/development/compilers/go/1.7.nix b/pkgs/development/compilers/go/1.7.nix
+index 3def735ec8d3..72665cd09354 100644
+--- a/pkgs/development/compilers/go/1.7.nix
++++ b/pkgs/development/compilers/go/1.7.nix
+@@ -24,13 +24,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "go-${version}";
+-  version = "1.7.1";
++  version = "1.7.3";
+ 
+   src = fetchFromGitHub {
+     owner = "golang";
+     repo = "go";
+     rev = "go${version}";
+-    sha256 = "121cvpjpbyl3lyd6j5lnnq6pr8vl7ar5zvap1132c522lxgxw356";
++    sha256 = "0dcappkx4ichl249swwdyk7l078ajng0gl6a885va85z8m1jnvbs";
+   };
+ 
+   # perl is used for testing go vet
