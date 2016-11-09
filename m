@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quiterss: init at 0.18.4
-Date: Wed, 09 Nov 2016 09:24:54 +0000
-Message-ID: <20245.merged.1478683494@nixpkgs.nixlore.dev>
-In-Reply-To: <20245@nixpkgs.nixlore.dev>
-References: <20245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] displayManager, windowManager, desktopManager: use extensible option types
+Date: Wed, 09 Nov 2016 10:08:26 +0000
+Message-ID: <20271.c259377674@nixpkgs.nixlore.dev>
+In-Reply-To: <20271@nixpkgs.nixlore.dev>
+References: <20271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20245
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20271#issuecomment-259377674
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a7ee6445107d3328de95518ceca54ffa18bd56f.
+maybe `services.xserver.displayManager.selected = "kdm";` ?
