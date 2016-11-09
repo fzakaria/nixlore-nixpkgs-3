@@ -1,15 +1,34 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document what .cc means
-Date: Wed, 09 Nov 2016 12:56:18 +0000
-Message-ID: <20270.c259408424@nixpkgs.nixlore.dev>
-In-Reply-To: <20270@nixpkgs.nixlore.dev>
-References: <20270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: call paxctl on nodejs binary if grsec is enabled
+Date: Wed, 09 Nov 2016 12:59:42 +0000
+Message-ID: <20276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20270#issuecomment-259408424
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20276
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libm` is provided by _glibc_, not gcc5. I see no reason why it should be necessary to add the compiler to the `buildInputs`. In fact, chances are that this addition interferes with the build rather than fix it. (I'm speculating, though; I haven't actually tested it. I don't use `buildStackProject` myself.)
+###### Motivation for this change
+grsec throws a fit otherwise.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20276
+base-commit: 4859376d688c379fc72152d6fcbc58cda98ba4e6
