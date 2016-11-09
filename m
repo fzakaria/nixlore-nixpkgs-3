@@ -1,23 +1,27 @@
 From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] displayManager, windowManager, desktopManager: use extensible option types
-Date: Wed, 09 Nov 2016 15:42:45 +0000
-Message-ID: <20271.rc87216600@nixpkgs.nixlore.dev>
-In-Reply-To: <20271.patch.21d1dc7c5d70@nixpkgs.nixlore.dev>
-References: <20271@nixpkgs.nixlore.dev> <20271.patch.21d1dc7c5d70@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] simplenote: init at 1.0.6
+Date: Wed, 09 Nov 2016 15:44:57 +0000
+Message-ID: <20265.rc87217082@nixpkgs.nixlore.dev>
+In-Reply-To: <20265.patch.45573369416d@nixpkgs.nixlore.dev>
+References: <20265@nixpkgs.nixlore.dev> <20265.patch.45573369416d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20271#discussion_r87216600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20265#discussion_r87217082
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/gnome3.nix b/nixos/tests/gnome3.nix
-> @@ -11,7 +11,7 @@ import ./make-test.nix ({ pkgs, ...} : {
->  
->        services.xserver.enable = true;
->  
-> -      services.xserver.displayManager.auto.enable = true;
-> +      services.xserver.displayManager.enable = "auto"
+> diff --git a/pkgs/applications/misc/simplenote/default.nix b/pkgs/applications/misc/simplenote/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> + stdenv.mkDerivation rec {
+> +
+> +  name = "simplenote-${pkgver}";
+> +  pkgver = "1.0.6";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/Automattic/simplenote-electron/releases/download/v${pkgver}/${name}.deb";
 
-Missed `;`
+Can't we build it from source?
