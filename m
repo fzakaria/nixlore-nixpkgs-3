@@ -1,34 +1,15 @@
-From: "makefu" <github@syntax-fehler.de>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mutt: fix smime_keys hard-coded openssl path
-Date: Wed, 09 Nov 2016 12:04:59 +0000
-Message-ID: <20275.patch.942e146a8247@nixpkgs.nixlore.dev>
-In-Reply-To: <20275@nixpkgs.nixlore.dev>
-References: <20275@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 8
+Date: Wed, 09 Nov 2016 12:05:00 +0000
+Message-ID: <20274.c259399625@nixpkgs.nixlore.dev>
+In-Reply-To: <20274@nixpkgs.nixlore.dev>
+References: <20274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20275/commits/942e146a8247053825b5429e7fa818712f122c7b
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20274#issuecomment-259399625
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-smime_keys uses hard-coded path to openssl, use path in /nix/store for openssl
----
- pkgs/applications/networking/mailreaders/mutt/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
-index d5bda113ba8c..feaaf09ebbd4 100644
---- a/pkgs/applications/networking/mailreaders/mutt/default.nix
-+++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
-@@ -27,6 +27,10 @@ stdenv.mkDerivation rec {
-     sha256 = "0idkamdiwj9fgqaz1vzkfg78cnmkzp74skv0ibw2xjfq6ds9hghx";
-   };
- 
-+  patchPhase = optionalString (openssl != null ) ''
-+    sed -i 's#/usr/bin/openssl#${openssl}/bin/openssl#' smime_keys.pl
-+  '';
-+
-   buildInputs =
-     [ ncurses which perl ]
-     ++ optional headerCache  gdbm
+Chromium was patched in master with this merge: https://github.com/NixOS/nixpkgs/commit/c67a7ee73156796187894c63386b1a78e5902ea5 (note: don't cherry-pick merges!) and is waiting a successful build before going to 16.09.
