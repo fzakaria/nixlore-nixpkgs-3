@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin: 1.0.4 -> 1.0.5
-Date: Wed, 09 Nov 2016 23:55:34 +0000
-Message-ID: <20295.merged.1478735734@nixpkgs.nixlore.dev>
-In-Reply-To: <20295@nixpkgs.nixlore.dev>
-References: <20295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godef: init at 20160620-ee532b9
+Date: Wed, 09 Nov 2016 23:58:23 +0000
+Message-ID: <20107.merged.1478735903@nixpkgs.nixlore.dev>
+In-Reply-To: <20107@nixpkgs.nixlore.dev>
+References: <20107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20295
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20107
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a383fa5bf8520a69e8f7e98539ca563610cea79.
+Merged into master as 45124443fa31d6f9f14232a33073bd1d8256640e.
