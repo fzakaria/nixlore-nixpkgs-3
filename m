@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: call paxctl on nodejs binary if grsec is enabled
-Date: Wed, 09 Nov 2016 22:16:30 +0000
-Message-ID: <20276.c259542578@nixpkgs.nixlore.dev>
-In-Reply-To: <20276@nixpkgs.nixlore.dev>
-References: <20276@nixpkgs.nixlore.dev>
+Subject: Re: newgrp in nix-shell gives "setgid: Operation not permitted"
+Date: Wed, 09 Nov 2016 22:20:01 +0000
+Message-ID: <20262.c259543398@nixpkgs.nixlore.dev>
+In-Reply-To: <20262@nixpkgs.nixlore.dev>
+References: <20262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20276#issuecomment-259542578
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20262#issuecomment-259543398
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use it unconditionally, like we do everywhere else.
+Yes, that seems expected to not to work. `newgrp` seems to need setuid, and setuid binaries cannot exist in the store; the setuid wrapper indirection must be used.
