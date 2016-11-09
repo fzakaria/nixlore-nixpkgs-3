@@ -1,23 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] displayManager, windowManager, desktopManager: use extensible option types
-Date: Wed, 09 Nov 2016 22:44:57 +0000
-Message-ID: <20271.rc87294186@nixpkgs.nixlore.dev>
-In-Reply-To: <20271.rc87216600@nixpkgs.nixlore.dev>
-References: <20271@nixpkgs.nixlore.dev> <20271.rc87216600@nixpkgs.nixlore.dev>
+Subject: Re: newgrp in nix-shell gives "setgid: Operation not permitted"
+Date: Wed, 09 Nov 2016 22:49:14 +0000
+Message-ID: <20262.c259549386@nixpkgs.nixlore.dev>
+In-Reply-To: <20262@nixpkgs.nixlore.dev>
+References: <20262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20271#discussion_r87294186
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20262#issuecomment-259549386
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/gnome3.nix b/nixos/tests/gnome3.nix
-> @@ -11,7 +11,7 @@ import ./make-test.nix ({ pkgs, ...} : {
->  
->        services.xserver.enable = true;
->  
-> -      services.xserver.displayManager.auto.enable = true;
-> +      services.xserver.displayManager.enable = "auto"
-
-Good catch, thank you!
+That's unfortunate, because `newgrp` seems like a good way to change a user's primary group temporarily, so the files and folders they create have the correct group.
