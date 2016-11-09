@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why can't Linux be built remotely?
-Date: Wed, 09 Nov 2016 17:52:03 +0000
-Message-ID: <16263.c259478741@nixpkgs.nixlore.dev>
-In-Reply-To: <16263@nixpkgs.nixlore.dev>
-References: <16263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Enhance gnupg experience on OS X
+Date: Wed, 09 Nov 2016 18:11:01 +0000
+Message-ID: <16286.c259483308@nixpkgs.nixlore.dev>
+In-Reply-To: <16286@nixpkgs.nixlore.dev>
+References: <16286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16263#issuecomment-259478741
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16286#issuecomment-259483308
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that it's being rewritten to C++ in https://github.com/NixOS/nix/pull/981
+@copumpkin Sadly pinentry needs to create some storyboards to work correctly. "ibtool" is unavailable without the command line tools.
