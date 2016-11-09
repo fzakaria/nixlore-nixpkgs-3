@@ -1,27 +1,22 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipster: init at unstable 2016-09-12
-Date: Wed, 09 Nov 2016 21:12:25 +0000
-Message-ID: <20290.rc87277966@nixpkgs.nixlore.dev>
-In-Reply-To: <20290.rc87275162@nixpkgs.nixlore.dev>
-References: <20290@nixpkgs.nixlore.dev> <20290.rc87275162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add protobuf 3.1.0
+Date: Wed, 09 Nov 2016 21:21:06 +0000
+Message-ID: <20291.rc87279398@nixpkgs.nixlore.dev>
+In-Reply-To: <20291.patch.96042412d16f@nixpkgs.nixlore.dev>
+References: <20291@nixpkgs.nixlore.dev> <20291.patch.96042412d16f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20290#discussion_r87277966
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20291#discussion_r87279398
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/clipster/default.nix b/pkgs/tools/misc/clipster/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +  buildInputs =  [ pythonEnv gtk3 libwnck3 makeWrapper ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin/
-> +    cp clipster $out/bin/
-> +    wrapProgram "$out/bin/clipster" \
-> +      --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH"
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8817,6 +8817,7 @@ in
+>    protobuf3_0 = lowPrio (callPackage ../development/libraries/protobuf/3.0.nix { });
+>    # 3.0.0-beta-2 is only introduced for tensorflow. remove this version when tensorflow is moved to 3.0.
+>    protobuf3_0_0b2 = lowPrio (callPackage ../development/libraries/protobuf/3.0.0-beta-2.nix { });
+> +  protobuf3_1 = lowPrio (callPackage ../development/libraries/protobuf/3.1.nix { });
 
-of course, why do you ask?
+Why is this marked as low prio?
