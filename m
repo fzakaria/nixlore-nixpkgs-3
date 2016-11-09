@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "dyrnade" <dyrnade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sqlmap: 1.0.9.post5 -> 1.0.11
-Date: Wed, 09 Nov 2016 19:10:21 +0000
-Message-ID: <20279.merged.1478718621@nixpkgs.nixlore.dev>
-In-Reply-To: <20279@nixpkgs.nixlore.dev>
-References: <20279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] simplenote: init at 1.0.6
+Date: Wed, 09 Nov 2016 19:15:38 +0000
+Message-ID: <20265.closed.1478718938@nixpkgs.nixlore.dev>
+In-Reply-To: <20265@nixpkgs.nixlore.dev>
+References: <20265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20279
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20265
+X-GitHub-Login: dyrnade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 811be5415628bb7563dc567aa26b596e894fc890.
+Closed without merging.
