@@ -1,24 +1,37 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steam: fix crash at startup with open source radeon drivers
-Date: Thu, 10 Nov 2016 01:24:18 +0000
-Message-ID: <20269.rc87313804@nixpkgs.nixlore.dev>
-In-Reply-To: <20269.rc87214960@nixpkgs.nixlore.dev>
-References: <20269@nixpkgs.nixlore.dev> <20269.rc87214960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3: 4.12 -> 4.13
+Date: Thu, 10 Nov 2016 01:40:39 +0000
+Message-ID: <20300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20269#discussion_r87313804
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20300
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8702,7 +8702,8 @@ in
->      })
->      openssl_1_0_1
->      openssl_1_0_2
-> -    openssl_1_1_0;
-> +    openssl_1_1_0
-> +    openssl_1_0_2-steam;
+###### Motivation for this change
 
-Yeah, good call.  Updated.
+#20296
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @NeQuissimus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20300
+base-commit: 58bda5e9a3432a777f9fa8e535cad814d996aeed
