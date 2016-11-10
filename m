@@ -1,27 +1,27 @@
 From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] xcbuild: add wrapper
-Date: Thu, 10 Nov 2016 13:55:26 +0000
-Message-ID: <16540.rc87397347@nixpkgs.nixlore.dev>
-In-Reply-To: <16540.patch.fc1f6f55ea6c@nixpkgs.nixlore.dev>
-References: <16540@nixpkgs.nixlore.dev> <16540.patch.fc1f6f55ea6c@nixpkgs.nixlore.dev>
+Date: Thu, 10 Nov 2016 13:56:40 +0000
+Message-ID: <16540.rc87397575@nixpkgs.nixlore.dev>
+In-Reply-To: <16540.patch.4685bd7853c4@nixpkgs.nixlore.dev>
+References: <16540@nixpkgs.nixlore.dev> <16540.patch.4685bd7853c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16540#discussion_r87397347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16540#discussion_r87397575
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/tools/misc/contacts/default.nix b/pkgs/tools/misc/contacts/default.nix
+> @@ -9,15 +9,15 @@ stdenv.mkDerivation rec {
 > [...]
-> +
-> +appleDerivation rec {
-> +  buildInputs = [ xcbuild openssl xnu Librpcsvc libpcap developer_cmds ];
-> +
-> +  NIX_CFLAGS_COMPILE = " -I./unbound -I${xnu}/Library/Frameworks/System.framework/Headers/ -D__APPLE_USE_RFC_2292 -DIPV6_DONTFRAG=14 -DINET6";
-> +
-> +  patchPhase = ''
-> +    # disable spray, rtadvd
+>  
+>    installPhase = ''
+>      mkdir -p $out/bin
+> -    cp ./build/Deployment/contacts $out/bin
+> +    cp ./contacts-*/Build/Products/Default-*/contacts $out/bin
+>    '';
+>  
+> +  NIX_LDFLAGS = " -F${Foundation}/Library/Frameworks/ -F${AddressBook}/Library/Frameworks/";
 
-Ideally just like pkill I'd put a little note explaining why these need to be disabled, so someone can know whether to try to enable them in future.
+Surprised this is needed, since frameworks get a setup hook that does almost exactly this. It might pay to look into why that isn't happening, or maybe leave a comment saying "FIXME: wtf why isn't the framework setup hook working" 😄
