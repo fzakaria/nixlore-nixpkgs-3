@@ -1,22 +1,15 @@
-From: "grp" <grp@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] xcbuild: add wrapper
-Date: Thu, 10 Nov 2016 21:29:07 +0000
-Message-ID: <16540.rc87489355@nixpkgs.nixlore.dev>
-In-Reply-To: <16540.rc87395447@nixpkgs.nixlore.dev>
-References: <16540@nixpkgs.nixlore.dev> <16540.rc87395447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qlcplus: init at 4.10.4
+Date: Thu, 10 Nov 2016 21:32:41 +0000
+Message-ID: <16141.c259813635@nixpkgs.nixlore.dev>
+In-Reply-To: <16141@nixpkgs.nixlore.dev>
+References: <16141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16540#discussion_r87489355
-X-GitHub-Login: grp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16141#issuecomment-259813635
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/xcbuild/developer.nix b/pkgs/development/tools/xcbuild/developer.nix
-> @@ -0,0 +1,18 @@
-> +{ stdenv, platform, toolchain, xcbuild, writeText }:
-> +
-> +stdenv.mkDerivation {
-> +  name = "Xcode.app";
-
-I'd call it a "developer root" of some kind. "Xcode.app" includes a developer root but also the IDE and such, so might be less clear.
+I'm closing as abandoned. If @sleexyz or anyone wants to pick it back up it can always be reopened.
