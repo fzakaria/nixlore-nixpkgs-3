@@ -1,17 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 8
-Date: Thu, 10 Nov 2016 01:58:50 +0000
-Message-ID: <20274.c259581751@nixpkgs.nixlore.dev>
-In-Reply-To: <20274@nixpkgs.nixlore.dev>
-References: <20274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3: 4.12 -> 4.13
+Date: Thu, 10 Nov 2016 02:06:25 +0000
+Message-ID: <20300.c259582841@nixpkgs.nixlore.dev>
+In-Reply-To: <20300@nixpkgs.nixlore.dev>
+References: <20300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20274#issuecomment-259581751
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20300#issuecomment-259582841
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#705566 libreswan: denial of service
+LGTM
 
-CVE-2016-5361 was misissued because this is a protocol flaw. See http://www.openwall.com/lists/oss-security/2016/06/13/1.
+Thank you!
