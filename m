@@ -1,27 +1,22 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clamav: Fixed typo preventing clamd service from starting
-Date: Thu, 10 Nov 2016 05:39:53 +0000
-Message-ID: <20304.c259606036@nixpkgs.nixlore.dev>
-In-Reply-To: <20304@nixpkgs.nixlore.dev>
-References: <20304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add protobuf 3.1.0
+Date: Thu, 10 Nov 2016 07:06:26 +0000
+Message-ID: <20291.rc87338359@nixpkgs.nixlore.dev>
+In-Reply-To: <20291.rc87279398@nixpkgs.nixlore.dev>
+References: <20291@nixpkgs.nixlore.dev> <20291.rc87279398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20304#issuecomment-259606036
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20291#discussion_r87338359
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It gives "command not found".
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8817,6 +8817,7 @@ in
+>    protobuf3_0 = lowPrio (callPackage ../development/libraries/protobuf/3.0.nix { });
+>    # 3.0.0-beta-2 is only introduced for tensorflow. remove this version when tensorflow is moved to 3.0.
+>    protobuf3_0_0b2 = lowPrio (callPackage ../development/libraries/protobuf/3.0.0-beta-2.nix { });
+> +  protobuf3_1 = lowPrio (callPackage ../development/libraries/protobuf/3.1.nix { });
 
-On Thu, 10 Nov 2016 at 15:38 Franz Pletz notifications@github.com wrote:
-
-> sbin should be a symlink to bin. What error are you observing?
-> 
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/20304#issuecomment-259605825, or mute
-> the thread
-> https://github.com/notifications/unsubscribe-auth/AB2crAVCbKV-l7UeFR2FLAUvZCGJYvlZks5q8q2_gaJpZM4KuRO0
-> .
+It was marked as low prio because 3.0.0 was marked as low prio... I finally unmark the latest version (3.1.0).
