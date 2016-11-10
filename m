@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: disable PaX mprotect() hardening
-Date: Thu, 10 Nov 2016 02:20:19 +0000
-Message-ID: <19951.closed.1478744419@nixpkgs.nixlore.dev>
-In-Reply-To: <19951@nixpkgs.nixlore.dev>
-References: <19951@nixpkgs.nixlore.dev>
+Subject: Re: installed terminfo does not load correctly when logging in to a zsh user over ssh
+Date: Thu, 10 Nov 2016 09:16:07 +0000
+Message-ID: <19785.c259639330@nixpkgs.nixlore.dev>
+In-Reply-To: <19785@nixpkgs.nixlore.dev>
+References: <19785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19951
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19785#issuecomment-259639330
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@pschuprikov, @Ralith: Could you try to `ln -s ~/.nix-profile/share/terminfo/ ~/.terminfo` ? I think it should solve your problem. If it indeed does, then maybe there is no need to patch all the shells to support  updates to TERMINFO_DIRS :-).
