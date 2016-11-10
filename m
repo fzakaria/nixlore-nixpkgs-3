@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: 11.2.202.643 -> 11.2.202.644
-Date: Thu, 10 Nov 2016 01:00:49 +0000
-Message-ID: <20277.merged.1478739649@nixpkgs.nixlore.dev>
-In-Reply-To: <20277@nixpkgs.nixlore.dev>
-References: <20277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dunst: add svg-support patch
+Date: Thu, 10 Nov 2016 01:01:48 +0000
+Message-ID: <20210.merged.1478739708@nixpkgs.nixlore.dev>
+In-Reply-To: <20210@nixpkgs.nixlore.dev>
+References: <20210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20277
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20210
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 331eb51705743c61e4685917fd5b88db427838ec.
+Merged into master as 05d74cb857319dfbbf2561ebf6748586c958c2d4.
