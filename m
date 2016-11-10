@@ -1,23 +1,36 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "jnsaff" <jnsaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dnscrypt: Auto-restart
-Date: Thu, 10 Nov 2016 10:20:34 +0000
-Message-ID: <20303.rc87365299@nixpkgs.nixlore.dev>
-In-Reply-To: <20303.patch.5b465e31dae2@nixpkgs.nixlore.dev>
-References: <20303@nixpkgs.nixlore.dev> <20303.patch.5b465e31dae2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fixed unavailable Spotify version
+Date: Thu, 10 Nov 2016 10:23:44 +0000
+Message-ID: <20310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20303#discussion_r87365299
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20310
+X-GitHub-Login: jnsaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dnscrypt-proxy.nix b/nixos/modules/services/networking/dnscrypt-proxy.nix
-> @@ -263,7 +263,7 @@ in
->      systemd.services.dnscrypt-proxy = {
->        description = "dnscrypt-proxy daemon";
->  
-> -      after = [ "network.target" ]
-> +      after = [ "network-online.target" ]
+###### Motivation for this change
+Spotify has removed the previous version from their repo and it breaks updates/installs.
 
-I believe the daemon can do useful work before network-online comes up (generate keys and whatnot) and it will retry the handshake forever, in my experience, so it doesn't matter that it can't do it immediately upon startup. Thus I think plain network.target is more appropriate (it is what upstream uses).
+This change updates the version to the one available from Spotify repo.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20310
+base-commit: 840f2987d181fb8e501ac7138b9d9e8fac605820
