@@ -1,37 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] i3: 4.12 -> 4.13
-Date: Thu, 10 Nov 2016 01:40:39 +0000
-Message-ID: <20300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3: 4.12 -> 4.13
+Date: Thu, 10 Nov 2016 01:40:40 +0000
+Message-ID: <20300.c259579062@nixpkgs.nixlore.dev>
+In-Reply-To: <20300@nixpkgs.nixlore.dev>
+References: <20300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20300
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20300#issuecomment-259579062
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#20296
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
-cc @NeQuissimus
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20300
-base-commit: 58bda5e9a3432a777f9fa8e535cad814d996aeed
+@fpletz, thanks for your PR! By analyzing the history of the files in this pull request, we identified @sheenobu, @malyn and @offlinehacker to be potential reviewers.
