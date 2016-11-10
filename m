@@ -1,15 +1,21 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.10 -> 0.0.11
-Date: Thu, 10 Nov 2016 00:34:30 +0000
-Message-ID: <20294.merged.1478738070@nixpkgs.nixlore.dev>
-In-Reply-To: <20294@nixpkgs.nixlore.dev>
-References: <20294@nixpkgs.nixlore.dev>
+Subject: i3 4.13 update
+Date: Thu, 10 Nov 2016 00:38:51 +0000
+Message-ID: <20296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20294
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20296
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1034339acee5218846235f0a6676204993a40b7e.
+i3 has been updated to 4.13.
+I attempted to update our derivation but they switched to `autoconf` and I don't know how that works :)
+
+If somebody could update i3, I would really appreciate that.
+
+/cc maintainers @garbas @modulistic
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20296
