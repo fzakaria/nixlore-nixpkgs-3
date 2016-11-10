@@ -1,15 +1,15 @@
-From: "goetzst" <goetzst@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2016-11-04 -> 2016-11-08.1
-Date: Thu, 10 Nov 2016 14:14:08 +0000
-Message-ID: <20292.c259699860@nixpkgs.nixlore.dev>
-In-Reply-To: <20292@nixpkgs.nixlore.dev>
-References: <20292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cjdns: Improving systemd unit description
+Date: Thu, 10 Nov 2016 14:46:11 +0000
+Message-ID: <20177.c259708049@nixpkgs.nixlore.dev>
+In-Reply-To: <20177@nixpkgs.nixlore.dev>
+References: <20177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20292#issuecomment-259699860
-X-GitHub-Login: goetzst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20177#issuecomment-259708049
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess that's fine then? I'll probably notice that it doesn't work outside of `--version` rather soon anyway.
+Note my comment about systemd unit descriptions.
