@@ -1,17 +1,27 @@
-From: "cko" <cko@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: cleanup files no longer needed
-Date: Thu, 10 Nov 2016 21:06:28 +0000
-Message-ID: <20212.c259807510@nixpkgs.nixlore.dev>
-In-Reply-To: <20212@nixpkgs.nixlore.dev>
-References: <20212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] MAR1D: init at 0.2.0
+Date: Thu, 10 Nov 2016 21:09:13 +0000
+Message-ID: <20317.rc87485878@nixpkgs.nixlore.dev>
+In-Reply-To: <20317.r8097428@nixpkgs.nixlore.dev>
+References: <20317@nixpkgs.nixlore.dev> <20317.r8097428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20212#issuecomment-259807510
-X-GitHub-Login: cko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20317#discussion_r87485878
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is because node 0.10 (which had reached end of LTS) has been removed from master [1] but is still on the 16.09 branch [2].
-[1] https://github.com/NixOS/nixpkgs/commit/162c65fc87d8e0fc450d2f95dda3f7b3b91987a2
-[2] https://github.com/NixOS/nixpkgs-channels/tree/nixos-16.09/pkgs/development/web/nodejs
+> diff --git a/pkgs/games/MAR1D/default.nix b/pkgs/games/MAR1D/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    cd build
+> +    cmake ../src
+> +  '';
+> +
+> +  buildPhase = ''
+> +    make
+> +    cd ..
+> +  '';
+
+Are the configure and build phases required? I think the cmake setup hook should work fine for this case? If not I'd ping the nixpkgs cmake maintainer and see why it isn't working for you.
