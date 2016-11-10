@@ -1,17 +1,24 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghcHEAD: fix patchPhase #10752
-Date: Thu, 10 Nov 2016 10:25:07 +0000
-Message-ID: <20288.r7980310@nixpkgs.nixlore.dev>
-In-Reply-To: <20288@nixpkgs.nixlore.dev>
-References: <20288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdal: Activate darwin build - Fixes #18194
+Date: Thu, 10 Nov 2016 10:40:44 +0000
+Message-ID: <20242.rc87368675@nixpkgs.nixlore.dev>
+In-Reply-To: <20242.rc86942961@nixpkgs.nixlore.dev>
+References: <20242@nixpkgs.nixlore.dev> <20242.rc86942961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20288#pullrequestreview-7980310
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20242#discussion_r87368675
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+> @@ -20,14 +20,13 @@ composableDerivation.composableDerivation {} (fixed: rec {
+>  
+>    hardeningDisable = [ "format" ];
+>  
+> -  # Don't use optimization for gcc >= 4.3. That's said to be causing segfaults.
+>    # Unset CC and CXX as they confuse libtool.
+> -  preConfigure = "export CFLAGS=-O0 CXXFLAGS=-O0; unset CC CXX";
 
-Reviewed-by: ocharles <ocharles@users.noreply.github.com>
+Oh indeed, I'll see if I can do some testing. I'm just a little concerned because of the comment.
