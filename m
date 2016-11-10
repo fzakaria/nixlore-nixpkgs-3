@@ -1,21 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: i3 4.13 update
-Date: Thu, 10 Nov 2016 00:38:51 +0000
-Message-ID: <20296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mutt: fix smime_keys hard-coded openssl path
+Date: Thu, 10 Nov 2016 00:42:18 +0000
+Message-ID: <20275.merged.1478738538@nixpkgs.nixlore.dev>
+In-Reply-To: <20275@nixpkgs.nixlore.dev>
+References: <20275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20296
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20275
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i3 has been updated to 4.13.
-I attempted to update our derivation but they switched to `autoconf` and I don't know how that works :)
-
-If somebody could update i3, I would really appreciate that.
-
-/cc maintainers @garbas @modulistic
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20296
+Merged into master as f1ebae152d01eaa4920a48a998d2bf7dfb6c23fa.
