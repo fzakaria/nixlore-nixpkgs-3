@@ -1,32 +1,20 @@
-From: "mikael-andersson" <mikael-andersson@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Required NixOS packages to build wine from source
-Date: Thu, 10 Nov 2016 23:32:00 +0000
-Message-ID: <20283.c259839241@nixpkgs.nixlore.dev>
-In-Reply-To: <20283@nixpkgs.nixlore.dev>
-References: <20283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NixOS Manual: Container Networking with NM
+Date: Thu, 10 Nov 2016 23:48:04 +0000
+Message-ID: <20319.c259842034@nixpkgs.nixlore.dev>
+In-Reply-To: <20319@nixpkgs.nixlore.dev>
+References: <20319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20283#issuecomment-259839241
-X-GitHub-Login: mikael-andersson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20319#issuecomment-259842034
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just added them to configuration.nix
+Connman blacklist [containers and other special interfaces](https://github.com/NixOS/nixpkgs/blob/98a9d815e05dd56aba0f9040d96092335cd90444/nixos/modules/services/networking/connman.nix#L49) by default.
+It might be worth to do the same for other connection managers to be more user friendly and have better consistency.
 
-OK, I did not know that. :) Is there a wiki page where I can read more
-about how to go about setting this up?
+> If there's a way to set a wildcard which sets all ve-\* interfaces to not be managed by Network Manager, that would be even better.
 
-Thanks,
-
-Mikael
-
-Jörg Thalheim notifications@github.com writes:
-
-> How did you add xorg.libX11 and libx86? Usually it is required to use
-> a nix-shell to get the development version including headers of a
-> package.
-> 
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub, or mute the thread.
+Network manager documentation mentions [support of wildcards](https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html#device-spec) so that should be possible.
