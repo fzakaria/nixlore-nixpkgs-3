@@ -1,13 +1,13 @@
-From: "grp" <grp@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] xcbuild: add wrapper
-Date: Thu, 10 Nov 2016 19:20:52 +0000
-Message-ID: <16540.rc87466396@nixpkgs.nixlore.dev>
+Date: Thu, 10 Nov 2016 19:22:14 +0000
+Message-ID: <16540.rc87466667@nixpkgs.nixlore.dev>
 In-Reply-To: <16540.rc87395816@nixpkgs.nixlore.dev>
 References: <16540@nixpkgs.nixlore.dev> <16540.rc87395816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16540#discussion_r87466396
-X-GitHub-Login: grp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16540#discussion_r87466667
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  PackageTypes = [
 
-These specifications are part of the platform, so aren't likely to ever show up in xcbuild. Some of the others might, though; will need to read through again.
+Oh, I see. That makes sense then.
