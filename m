@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: STMonadTrans fails to build
-Date: Thu, 10 Nov 2016 12:14:10 +0000
-Message-ID: <20309.c259675364@nixpkgs.nixlore.dev>
-In-Reply-To: <20309@nixpkgs.nixlore.dev>
-References: <20309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tensorflow: update sha256
+Date: Thu, 10 Nov 2016 12:15:57 +0000
+Message-ID: <20307.c259675653@nixpkgs.nixlore.dev>
+In-Reply-To: <20307@nixpkgs.nixlore.dev>
+References: <20307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20309#issuecomment-259675364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20307#issuecomment-259675653
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you reported the problem upstream? Is there something about the way the software is packaged that causes the test to fail? Otherwise, I don't know that there's much to be done here, beyond perhaps disabling the test (possibly a bad idea if the test failure reflects an actual bug).
+Have you looked into why? The checksums are supposed to protect against tampering, but that is negated if we blindly update the checksum whenever it changes.
