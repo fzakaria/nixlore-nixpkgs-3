@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Provide correct instructions how to upgrade Nix without nixpkgs.
-Date: Thu, 10 Nov 2016 08:52:19 +0000
-Message-ID: <17631.c259634441@nixpkgs.nixlore.dev>
-In-Reply-To: <17631@nixpkgs.nixlore.dev>
-References: <17631@nixpkgs.nixlore.dev>
+Subject: Re: Update to chromium causes yellow boxes in the UI
+Date: Thu, 10 Nov 2016 16:23:30 +0000
+Message-ID: <17958.c259735369@nixpkgs.nixlore.dev>
+In-Reply-To: <17958@nixpkgs.nixlore.dev>
+References: <17958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17631#issuecomment-259634441
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17958#issuecomment-259735369
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the long-term solution see https://github.com/NixOS/nix/issues/1113, I'd still merge something like this for short-term.
+Please review my pull request https://github.com/NixOS/nixpkgs/pull/20293 which is a fix for this issue. Note, it is against release-16.09. And I only tested with one version of Chromium, is might need adaptations to work with other versions.
