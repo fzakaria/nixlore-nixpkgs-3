@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.4.0 -> 1.4.5
-Date: Thu, 10 Nov 2016 00:45:45 +0000
-Message-ID: <20286.merged.1478738745@nixpkgs.nixlore.dev>
-In-Reply-To: <20286@nixpkgs.nixlore.dev>
-References: <20286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 1.7.0 -> 1.7.1
+Date: Thu, 10 Nov 2016 00:46:26 +0000
+Message-ID: <20284.merged.1478738786@nixpkgs.nixlore.dev>
+In-Reply-To: <20284@nixpkgs.nixlore.dev>
+References: <20284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20284
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc48622398664bd8f3782a7983b8b752ddeb8d9c.
+Merged into master as 4831e116e2961f488fda60049612f68c57eb674d.
