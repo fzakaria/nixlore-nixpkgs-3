@@ -1,34 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dtrx: add archivers to dependencies
-Date: Thu, 10 Nov 2016 14:52:02 +0000
-Message-ID: <20312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtrx: add archivers to dependencies
+Date: Thu, 10 Nov 2016 14:52:03 +0000
+Message-ID: <20312.c259709582@nixpkgs.nixlore.dev>
+In-Reply-To: <20312@nixpkgs.nixlore.dev>
+References: <20312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20312
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20312#issuecomment-259709582
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20312
-base-commit: 1b773f5e423963bf289752e58b6a87ce75320818
+@gnidorah, thanks for your PR! By analyzing the history of the files in this pull request, we identified @spwhitt, @FRidh and @pSub to be potential reviewers.
