@@ -1,23 +1,24 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dnscrypt: Auto-restart
-Date: Thu, 10 Nov 2016 10:00:02 +0000
-Message-ID: <20303.rc87361625@nixpkgs.nixlore.dev>
-In-Reply-To: <20303.patch.5b465e31dae2@nixpkgs.nixlore.dev>
-References: <20303@nixpkgs.nixlore.dev> <20303.patch.5b465e31dae2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdal: Activate darwin build - Fixes #18194
+Date: Thu, 10 Nov 2016 10:04:05 +0000
+Message-ID: <20242.rc87362320@nixpkgs.nixlore.dev>
+In-Reply-To: <20242.rc86942961@nixpkgs.nixlore.dev>
+References: <20242@nixpkgs.nixlore.dev> <20242.rc86942961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20303#discussion_r87361625
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20242#discussion_r87362320
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dnscrypt-proxy.nix b/nixos/modules/services/networking/dnscrypt-proxy.nix
-> @@ -277,7 +277,8 @@ in
->          ExecStart = "${dnscrypt-proxy}/bin/dnscrypt-proxy ${toString daemonArgs}";
->          Restart = "always";
->          User = "dnscrypt-proxy";
-> -
-> +        CapabilityBoundingSet = "CAP_NET_BIND_SERVICE";
+> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+> @@ -20,14 +20,13 @@ composableDerivation.composableDerivation {} (fixed: rec {
+>  
+>    hardeningDisable = [ "format" ];
+>  
+> -  # Don't use optimization for gcc >= 4.3. That's said to be causing segfaults.
+>    # Unset CC and CXX as they confuse libtool.
+> -  preConfigure = "export CFLAGS=-O0 CXXFLAGS=-O0; unset CC CXX";
 
-This seems redundant, given that we're already running as an unprivileged user. Adding to the ambient would suffice. However, the socket is setup by systemd and passed along to the daemon so it doesn't actually need it anyway. Please remove this or add a comment as to what it accomplishes.
+@LnL7: The comment in the explanation is about unsetting $CC and $CXX, which I did leave as is. I just removed the -O0 flags.
