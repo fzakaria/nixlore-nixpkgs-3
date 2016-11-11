@@ -1,31 +1,27 @@
-From: "dyrnade" <gurescicem@gmail.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] fixed typo
-Date: Fri, 11 Nov 2016 15:07:16 +0000
-Message-ID: <20346.patch.3bf3b281d240@nixpkgs.nixlore.dev>
-In-Reply-To: <20346@nixpkgs.nixlore.dev>
-References: <20346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang_basho_R16B03: adding to main repository
+Date: Fri, 11 Nov 2016 15:19:53 +0000
+Message-ID: <20131.rc87604061@nixpkgs.nixlore.dev>
+In-Reply-To: <20131.patch.99f33be1fc1a@nixpkgs.nixlore.dev>
+References: <20131@nixpkgs.nixlore.dev> <20131.patch.99f33be1fc1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20346/commits/3bf3b281d2403b4082f2cabf56c54bba879d6f9c
-X-GitHub-Login: dyrnade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20131#discussion_r87604061
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/interpreters/erlang/R16B03-1-basho.nix b/pkgs/development/interpreters/erlang/R16B03-1-basho.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  patchPhase = '' sed -i "s@/bin/rm@rm@" lib/odbc/configure.in erts/configure.in '';
+> +
+> +  preConfigure = ''
+> +    export HOME=$PWD/../
+> +    sed -e s@/bin/pwd@pwd@g -i otp_build
+> +  '';
+> +
+> +  configureFlags= "--with-ssl=${openssl.dev} --enable-smp-support --enable-threads --enable-kernel-poll --disable-hipe ${optionalString odbcSupport "--with-odbc=${unixODBC}"} ${optionalString stdenv.isDarwin "--enable-darwin-64bit"} ${optionalString stdenv.isLinux "--enable-m64-build"}";
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 12470114797e..86e9534fb496 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -129,7 +129,7 @@
-   doublec = "Chris Double <chris.double@double.co.nz>";
-   drets = "Dmytro Rets <dmitryrets@gmail.com>";
-   drewkett = "Andrew Burkett <burkett.andrew@gmail.com>";
--  dyrnade - "Cem Guresci <gurescicem@gmail.com>";
-+  dyrnade = "Cem Guresci <gurescicem@gmail.com>";
-   ebzzry = "Rommel Martinez <ebzzry@gmail.com>";
-   ederoyd46 = "Matthew Brown <matt@ederoyd.co.uk>";
-   eduarrrd = "Eduard Bachmakov <e.bachmakov@gmail.com>";
+Can you rewrite this to use an array of strings instead of a single string?
