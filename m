@@ -1,37 +1,15 @@
-From: "Tim Digel" <tim.digel@active-group.de>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim: 8.0.0005 -> 8.0.0075
-Date: Fri, 11 Nov 2016 09:08:27 +0000
-Message-ID: <20339.patch.babbe0e14dfc@nixpkgs.nixlore.dev>
-In-Reply-To: <20339@nixpkgs.nixlore.dev>
-References: <20339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: Added an option to set default systemd.exec config
+Date: Fri, 11 Nov 2016 09:29:37 +0000
+Message-ID: <20335.c259917352@nixpkgs.nixlore.dev>
+In-Reply-To: <20335@nixpkgs.nixlore.dev>
+References: <20335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20339/commits/babbe0e14dfcfde06a57aa8f1e951fedcc0e9612
-X-GitHub-Login: DerTim1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20335#issuecomment-259917352
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index c91df72f18c7..39975c3dc69d 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,12 +1,12 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "8.0.0005";
-+  version = "8.0.0075";
- 
-   src = fetchFromGitHub {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    sha256 = "0ys3l3dr43vjad1f096ch1sl3x2ajsqkd03rdn6n812m7j4wipx0";
-+    sha256 = "1imhvrd90f797jlbzvx8sc08h53s55ns6jxy1kl5kh8lz1qq455w";
-   };
- 
-   enableParallelBuilding = true;
+What's the use case for this? The example of setting `NoNewPrivileges` globally seems like it would break at least some services. In general, it seems hard to reason about the correctness of setting an option for all units.
