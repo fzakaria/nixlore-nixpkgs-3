@@ -1,15 +1,23 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsd: fix typo
-Date: Fri, 11 Nov 2016 13:12:28 +0000
-Message-ID: <20343.c259954371@nixpkgs.nixlore.dev>
-In-Reply-To: <20343@nixpkgs.nixlore.dev>
-References: <20343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium: update
+Date: Fri, 11 Nov 2016 13:20:11 +0000
+Message-ID: <20320.rc87586606@nixpkgs.nixlore.dev>
+In-Reply-To: <20320.rc87523807@nixpkgs.nixlore.dev>
+References: <20320@nixpkgs.nixlore.dev> <20320.rc87523807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20343#issuecomment-259954371
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20320#discussion_r87586606
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fix :+1:
+> diff --git a/pkgs/applications/networking/browsers/chromium/update.nix b/pkgs/applications/networking/browsers/chromium/update.nix
+> @@ -64,7 +64,7 @@ in rec {
+>      csv2nix = name: src: import (runCommand "${name}.nix" {
+>        src = builtins.fetchurl src;
+>      } ''
+> -      esc() { echo "\"$(echo "$1" | sed -e 's/"\\$/\\&/')\""; }
+> +      esc() { echo "\"$(echo "$1" | sed -e 's/"\\$/\\&/')\""; } # ohai emacs "
+
+Nah, it’s the emacs syntax recognition that is buggy here. To be fair, it’s not trivial to parse nix’s arbitrarily nested splices. And in Emacs syntax hilighting is mostly done with regexes afaik.
