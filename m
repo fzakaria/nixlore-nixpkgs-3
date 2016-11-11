@@ -1,24 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cjdns: Improving systemd unit description
-Date: Fri, 11 Nov 2016 20:48:54 +0000
-Message-ID: <20177.rc87656256@nixpkgs.nixlore.dev>
-In-Reply-To: <20177.rc87500033@nixpkgs.nixlore.dev>
-References: <20177@nixpkgs.nixlore.dev> <20177.rc87500033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Simplenote: init at 1.0.6
+Date: Fri, 11 Nov 2016 20:49:07 +0000
+Message-ID: <20289.c260052198@nixpkgs.nixlore.dev>
+In-Reply-To: <20289@nixpkgs.nixlore.dev>
+References: <20289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20177#discussion_r87656256
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20289#issuecomment-260052198
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/cjdns.nix b/nixos/modules/services/networking/cjdns.nix
-> @@ -241,10 +258,13 @@ in
->                  | ${pkg}/bin/cjdroute
->           ''
->        );
-> -
-> +      
-> +      onFailure = ["cjdns-restart.service"];
-
-From understanding this is the job of `Restart = "always";`, which does the same, right?
+It appears you are still using a (different) built version. You probably want to start by using `fetchFromGithub` to clone the repository but I'm not an electron expert so hopefully @TikhonJelvis or @ejlo can give you some hints about how to package electron apps. Election is already in nixpkgs however it that we have [one other package using it](https://github.com/NixOS/nixpkgs/blob/56904d7c423f2b13b37fbd29f39bbb4b52bc7824/pkgs/applications/misc/nix-tour/default.nix) so hopefully that can help as a guide..
