@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: 4.9-rc3 -> 4.9-rc4
-Date: Fri, 11 Nov 2016 23:11:03 +0000
-Message-ID: <20327.merged.1478905863@nixpkgs.nixlore.dev>
-In-Reply-To: <20327@nixpkgs.nixlore.dev>
-References: <20327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: adding (python*Full) aliases for all versions of cpython
+Date: Fri, 11 Nov 2016 23:16:19 +0000
+Message-ID: <20350.c260077735@nixpkgs.nixlore.dev>
+In-Reply-To: <20350@nixpkgs.nixlore.dev>
+References: <20350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20327
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20350#issuecomment-260077735
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2b4a0d2668fda88430e7067245fc63d977ea28c.
+@bjornfor ups, i should not just blindly do stuff :) fixed it
