@@ -1,15 +1,23 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pangoxsl: Use sha256
-Date: Fri, 11 Nov 2016 02:38:09 +0000
-Message-ID: <20328.c259866589@nixpkgs.nixlore.dev>
-In-Reply-To: <20328@nixpkgs.nixlore.dev>
-References: <20328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dnscrypt: Auto-restart
+Date: Fri, 11 Nov 2016 02:39:15 +0000
+Message-ID: <20303.rc87528719@nixpkgs.nixlore.dev>
+In-Reply-To: <20303.rc87361625@nixpkgs.nixlore.dev>
+References: <20303@nixpkgs.nixlore.dev> <20303.rc87361625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20328#issuecomment-259866589
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20303#discussion_r87528719
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra and @dezgeg to be potential reviewers.
+> diff --git a/nixos/modules/services/networking/dnscrypt-proxy.nix b/nixos/modules/services/networking/dnscrypt-proxy.nix
+> @@ -277,7 +277,8 @@ in
+>          ExecStart = "${dnscrypt-proxy}/bin/dnscrypt-proxy ${toString daemonArgs}";
+>          Restart = "always";
+>          User = "dnscrypt-proxy";
+> -
+> +        CapabilityBoundingSet = "CAP_NET_BIND_SERVICE";
+
+Thinking about it more, you're right; I misunderstood how systemd sockets work.
