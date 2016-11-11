@@ -1,17 +1,31 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "gkleen" <gkleen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv3: Move IPP to use sha256
-Date: Fri, 11 Nov 2016 12:40:51 +0000
-Message-ID: <20329.r8190531@nixpkgs.nixlore.dev>
-In-Reply-To: <20329@nixpkgs.nixlore.dev>
-References: <20329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nsd: fix typo
+Date: Fri, 11 Nov 2016 12:41:38 +0000
+Message-ID: <20343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20329#pullrequestreview-8190531
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20343
+X-GitHub-Login: gkleen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Things done
 
-Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20343
+base-commit: bb2a67d226d2fc8b268655132fee33a720046613
