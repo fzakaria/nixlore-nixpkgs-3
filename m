@@ -1,36 +1,31 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pangoxsl: Use sha256
-Date: Fri, 11 Nov 2016 02:38:06 +0000
-Message-ID: <20328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pangoxsl: Use sha256
+Date: Fri, 11 Nov 2016 02:38:07 +0000
+Message-ID: <20328.patch.b43a43d7a1fc@nixpkgs.nixlore.dev>
+In-Reply-To: <20328@nixpkgs.nixlore.dev>
+References: <20328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20328/commits/b43a43d7a1fcb046e4ac39f521712e6afd84c745
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#4491
-
-Replace md5 hash
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/pangoxsl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20328
-base-commit: 3a6f99765c965775f37b0ef97056994327fed4c9
+diff --git a/pkgs/development/libraries/pangoxsl/default.nix b/pkgs/development/libraries/pangoxsl/default.nix
+index 4a98704559b7..38f1496062e6 100644
+--- a/pkgs/development/libraries/pangoxsl/default.nix
++++ b/pkgs/development/libraries/pangoxsl/default.nix
+@@ -4,7 +4,7 @@ stdenv.mkDerivation {
+   name = "pangoxsl-1.6.0.3";
+   src = fetchurl {
+     url = mirror://sourceforge/pangopdf/pangoxsl-1.6.0.3.tar.gz;
+-    md5 = "c98bad47ffa7de2e946a8e35d45e071c";
++    sha256 = "1wcd553nf4nwkrfrh765cyzwj9bsg7zpkndg2hjs8mhwgx04lm8n";
+   };
+ 
+   buildInputs = [
