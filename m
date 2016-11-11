@@ -1,15 +1,16 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Removing generated Emacs packages
-Date: Fri, 11 Nov 2016 09:50:30 +0000
-Message-ID: <18934.c259921267@nixpkgs.nixlore.dev>
-In-Reply-To: <18934@nixpkgs.nixlore.dev>
-References: <18934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: kubernetes update package and module
+Date: Fri, 11 Nov 2016 22:51:14 +0000
+Message-ID: <19023.c260074005@nixpkgs.nixlore.dev>
+In-Reply-To: <19023@nixpkgs.nixlore.dev>
+References: <19023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18934#issuecomment-259921267
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19023#issuecomment-260074005
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any news on this?
+@offlinehacker I rebased your changes on top of master because I'm trying to get kubernetes 1.4.5 running.
+https://github.com/bachp/nixpkgs/tree/kube-update
