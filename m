@@ -1,23 +1,24 @@
 From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] subsurface init at 4.5.6 and dependencies (libdivecomputer, libmarble-ssrf, libgit2 @ 0.23.2)
-Date: Fri, 11 Nov 2016 14:21:26 +0000
-Message-ID: <20311.rc87594472@nixpkgs.nixlore.dev>
-In-Reply-To: <20311.rc87488134@nixpkgs.nixlore.dev>
-References: <20311@nixpkgs.nixlore.dev> <20311.rc87488134@nixpkgs.nixlore.dev>
+Date: Fri, 11 Nov 2016 14:25:38 +0000
+Message-ID: <20311.rc87595031@nixpkgs.nixlore.dev>
+In-Reply-To: <20311.rc87488259@nixpkgs.nixlore.dev>
+References: <20311@nixpkgs.nixlore.dev> <20311.rc87488259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20311#discussion_r87594472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20311#discussion_r87595031
 X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3716,6 +3720,12 @@ in
+> @@ -7029,6 +7039,7 @@ in
+>    );
 >  
->    sstp = callPackage ../tools/networking/sstp {};
->  
-> +  subsurface =
-> +    let callpkg = qt55.callPackage;
+>    libgit2_0_21 = callPackage ../development/libraries/git2/0.21.nix { };
 
-`qt55.callPackage` is needed to resolve `qtbase`, `qttools`, etc. in `pkgs/applications/misc/subsurface/default.nix` - without that, `qt` packages are not defined properly. Please correct me if I am wrong.
+I did not touch this since I only wanted subsurface related commits in this PR.
+But in general, `libgit` had a lot of breaking API changes in the past. I had to use 0.23.x for that reason. 
+
+Example (search 'git_merge_tree_flag_t'): https://github.com/libgit2/libgit2/releases/tag/v0.24.0
