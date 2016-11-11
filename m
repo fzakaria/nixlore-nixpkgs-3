@@ -1,15 +1,26 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update to chromium causes yellow boxes in the UI
-Date: Thu, 10 Nov 2016 16:23:30 +0000
-Message-ID: <17958.c259735369@nixpkgs.nixlore.dev>
-In-Reply-To: <17958@nixpkgs.nixlore.dev>
-References: <17958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Provide correct instructions how to upgrade Nix without nixpkgs.
+Date: Fri, 11 Nov 2016 00:08:12 +0000
+Message-ID: <17631.c259845400@nixpkgs.nixlore.dev>
+In-Reply-To: <17631@nixpkgs.nixlore.dev>
+References: <17631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17958#issuecomment-259735369
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17631#issuecomment-259845400
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please review my pull request https://github.com/NixOS/nixpkgs/pull/20293 which is a fix for this issue. Note, it is against release-16.09. And I only tested with one version of Chromium, is might need adaptations to work with other versions.
+I don't think the current proposal will work on NixOS, because you can get into problems where the nix-daemon is running a too old version and just using a newer nix evaluator doesn't help. How about something more along these lines:
+
+```
+This version of Nixpkgs requires Nix >= ${requiredVersion}, please upgrade:
+
+   - If you are running NixOS, use `nixos-rebuild' to upgrade your system.
+
+   - If you installed Nix using the install script (https://nixos.org/nix/install),
+     it is safe to upgrade by running it again:
+
+        curl https://nixos.org/nix/install | sh
+```
