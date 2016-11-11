@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: adding (python*Full) aliases for all versions of cpython
-Date: Fri, 11 Nov 2016 21:06:43 +0000
-Message-ID: <20350.c260055586@nixpkgs.nixlore.dev>
-In-Reply-To: <20350@nixpkgs.nixlore.dev>
-References: <20350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-cstruct: 1.6.0 -> 2.3.0
+Date: Fri, 11 Nov 2016 21:42:15 +0000
+Message-ID: <20172.c260062234@nixpkgs.nixlore.dev>
+In-Reply-To: <20172@nixpkgs.nixlore.dev>
+References: <20172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20350#issuecomment-260055586
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20172#issuecomment-260062234
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as promised in the comment here https://github.com/NixOS/nixpkgs/commit/18375a7331dbaeb9a7a8aa0b505454bafd31f57b#commitcomment-19682655
+@vbgl Do you think, I'd be better to put the new version into a separate package? I guess this is necessary, I wouldn't mind it.
