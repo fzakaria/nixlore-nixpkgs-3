@@ -1,30 +1,27 @@
-From: "romildo" <malaquias@gmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxqt: it is capable of setting a background
-Date: Fri, 11 Nov 2016 10:11:57 +0000
-Message-ID: <20340.patch.53c3cf3fb903@nixpkgs.nixlore.dev>
-In-Reply-To: <20340@nixpkgs.nixlore.dev>
-References: <20340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stanchion: add to nixpkgs
+Date: Fri, 11 Nov 2016 10:21:34 +0000
+Message-ID: <20128.rc87566186@nixpkgs.nixlore.dev>
+In-Reply-To: <20128.patch.f7c097556ba9@nixpkgs.nixlore.dev>
+References: <20128@nixpkgs.nixlore.dev> <20128.patch.f7c097556ba9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20340/commits/53c3cf3fb9038fe564d6544b73a5719e009d46b1
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20128#discussion_r87566186
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/desktop-managers/lxqt.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/services/databases/stanchion.nix b/nixos/modules/services/databases/stanchion.nix
+> @@ -0,0 +1,151 @@
+> [...]
+> +        '';
+> +      };
+> +
+> +      adminKey = mkOption {
+> +        type = types.string;
+> +        default = "";
+> +        description = ''
+> +        Name of admin user.
 
-diff --git a/nixos/modules/services/x11/desktop-managers/lxqt.nix b/nixos/modules/services/x11/desktop-managers/lxqt.nix
-index d13b7352c95e..c385e74dbb2f 100644
---- a/nixos/modules/services/x11/desktop-managers/lxqt.nix
-+++ b/nixos/modules/services/x11/desktop-managers/lxqt.nix
-@@ -25,6 +25,7 @@ in
- 
-     services.xserver.desktopManager.session = singleton {
-       name = "lxqt";
-+      bgSupport = true;
-       start = ''
-         exec ${pkgs.lxqt.lxqt-common}/bin/startlxqt
-       '';
+indentation
