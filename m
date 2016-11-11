@@ -1,15 +1,27 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "mdaiter" <mdaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i3 4.13 update
-Date: Fri, 11 Nov 2016 14:38:43 +0000
-Message-ID: <20296.c259970395@nixpkgs.nixlore.dev>
-In-Reply-To: <20296@nixpkgs.nixlore.dev>
-References: <20296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stanchion: add to nixpkgs
+Date: Fri, 11 Nov 2016 14:44:25 +0000
+Message-ID: <20128.rc87598014@nixpkgs.nixlore.dev>
+In-Reply-To: <20128.rc87567908@nixpkgs.nixlore.dev>
+References: <20128@nixpkgs.nixlore.dev> <20128.rc87567908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20296#issuecomment-259970395
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20128#discussion_r87598014
+X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks :) I think with the main i3 the issue was that the `configureFlags` needed to change and I did not know what to set them to.
+> diff --git a/nixos/modules/services/databases/stanchion.nix b/nixos/modules/services/databases/stanchion.nix
+> @@ -0,0 +1,151 @@
+> [...]
+> +    '';
+> +    environment.etc."stanchion/stanchion.conf".text = ''
+> +      listener = ${cfg.listener}
+> +
+> +      riak_host = ${cfg.riakHost}
+> +
+> +      ${ if cfg.adminKey != "" then "" else "#" } admin.key=${ if cfg.adminKey != "" then cfg.adminKey else "" }
+> +      ${ if cfg.adminSecret != "" then "" else "#" } admin.secret=${if cfg.          adminSecret != "" then cfg.adminSecret else "" }
+
+Done!
