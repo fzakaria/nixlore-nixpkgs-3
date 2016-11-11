@@ -1,40 +1,34 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rkt: 1.18.0 -> 1.19.0
-Date: Fri, 11 Nov 2016 02:13:18 +0000
-Message-ID: <20323.patch.ecd1a53df649@nixpkgs.nixlore.dev>
-In-Reply-To: <20323@nixpkgs.nixlore.dev>
-References: <20323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atom: 1.12.0 -> 1.12.1
+Date: Fri, 11 Nov 2016 02:13:57 +0000
+Message-ID: <20324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20323/commits/ecd1a53df649709e4a528c8539d9f0f925fe83ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20324
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/rkt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/applications/virtualization/rkt/default.nix b/pkgs/applications/virtualization/rkt/default.nix
-index e22e8468e9f4..a1c6927043ed 100644
---- a/pkgs/applications/virtualization/rkt/default.nix
-+++ b/pkgs/applications/virtualization/rkt/default.nix
-@@ -12,7 +12,7 @@ let
-   stage1Dir = "lib/rkt/stage1-images";
- 
- in stdenv.mkDerivation rec {
--  version = "1.18.0";
-+  version = "1.19.0";
-   name = "rkt-${version}";
-   BUILDDIR="build-${name}";
- 
-@@ -20,7 +20,7 @@ in stdenv.mkDerivation rec {
-       owner = "coreos";
-       repo = "rkt";
-       rev = "v${version}";
--      sha256 = "0vvkwdpl9y0g5m00m1h7q8f95hj5qxigpxrb5zwfqrcv3clzn5a6";
-+      sha256 = "0s3x27m16jl7nw63zg8g522km1zkwwgafrs8l8sc7pfryhnpmvag";
-   };
- 
-   stage1BaseImage = fetchurl {
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20324
+base-commit: 933dfca167d7c1bbcb57a11d45fc7c2ea63c897e
