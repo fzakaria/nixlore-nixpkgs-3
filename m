@@ -1,17 +1,36 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] subsurface init at 4.5.6 and dependencies (libdivecomputer, libmarble-ssrf, libgit2 @ 0.23.2)
-Date: Fri, 11 Nov 2016 20:53:04 +0000
-Message-ID: <20311.r8264270@nixpkgs.nixlore.dev>
-In-Reply-To: <20311@nixpkgs.nixlore.dev>
-References: <20311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python: adding (python*Full) aliases for all versions of cpython
+Date: Fri, 11 Nov 2016 21:06:10 +0000
+Message-ID: <20350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20311#pullrequestreview-8264270
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20350
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-All looks good except for the nitpick of the unnecessary `let in`. Thanks for contributing this.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+/cc @FRidh @bjornfor
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20350
+base-commit: 8600e38bcaadef0d4b13e710d9c41b30abf0a9d7
