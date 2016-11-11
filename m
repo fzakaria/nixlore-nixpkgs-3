@@ -1,15 +1,34 @@
 From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saxonb: Use sha256
-Date: Fri, 11 Nov 2016 20:09:28 +0000
-Message-ID: <20333.c260044612@nixpkgs.nixlore.dev>
-In-Reply-To: <20333@nixpkgs.nixlore.dev>
-References: <20333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jdom: use sha256
+Date: Fri, 11 Nov 2016 20:37:26 +0000
+Message-ID: <20348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20333#issuecomment-260044612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20348
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't disagree at all, I appreciate the feedback :) I just mentioned why I used sha256... I am changing my PRs to use sha256 now.
+###### Motivation for this change
+#4491
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20348
+base-commit: 3a6f99765c965775f37b0ef97056994327fed4c9
