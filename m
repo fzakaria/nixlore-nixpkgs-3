@@ -1,84 +1,35 @@
-From: "FPtje" <FPtje@users.noreply.github.com>
+From: "fmthoma" <fmthoma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wvdial segmentation fault
-Date: Fri, 11 Nov 2016 13:37:49 +0000
-Message-ID: <20344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3-gaps: 4.12 -> 4.13
+Date: Fri, 11 Nov 2016 13:44:10 +0000
+Message-ID: <20345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20344
-X-GitHub-Login: FPtje
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20345
+X-GitHub-Login: fmthoma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Wvdial crashes and burns with a segmentation fault when run. The cause is probably in wvstreams somewhere.
+###### Motivation for this change
+Update the i3-gaps fork of the i3 window manager from 4.12 to 4.13 (i3 4.12 -> 4.13 is already merged to master, see #20296 and #20300).
 
-### Steps to reproduce
-- Connect some USB modem
-- Make sure it's switched to the right mode with `usb_modeswitch`
-- import `<nixpkgs/nixos/modules/programs/wvdial.nix>` in configuration
-- Set the following option (or use your own config):
-```nix
-environment.wvdial.dialerDefaults = ''
-    Init1 = ATZ0
-    Init2 = ATQ0 V1 E1 S0=0
-    Init3 = AT+CGDCONT=1,"IP","internet"
-    Modem Type = Analog Modem
-    ISDN = 0
-    Phone = *99#
-    Modem = /dev/ttyUSB1
-    Username = <retracted>
-    Password = <retracted>
-    Baud = 9600
-  '';
-```
-- run `sudo wvdial`
-- Observe the following output:
-```
-$ sudo wvdial
---> WvDial: Internet dialer version 1.61
---> Initializing modem.
---> Sending: ATZ0
-ATZ0
-OK
---> Sending: ATQ0 V1 E1 S0=0
-ATQ0 V1 E1 S0=0
-OK
---> Sending: AT+CGDCONT=1,"IP","internet"
-AT+CGDCONT=1,"IP","internet"
-OK
---> Modem initialized.
---> Sending: ATDT*99#
---> Waiting for carrier.
-ATDT*99#
-CONNECT
---> Carrier detected.  Waiting for prompt.
-[1]    17578 segmentation fault  sudo wvdial
-```
-## Notes
-- It might be related to #16113
-- I've tried rebuilding wvstreams with `-O0` as described [here](https://bystricky.de/?p=4), but had no effect. I'm currently trying other things. I'll update the issue when progress is made.
-- The problem is reproducible on both a Raspberry Pi device and my x86_64 laptop.
-- This is what I was able to get on the raspberry Pi from gdb. Note that the Raspberry Pi has the segmentation fault after `Modem initialized` as opposed to my laptop, which has it thrown after `Carrier detected.  Waiting for prompt.`.
-```
---> Modem initialized.
+###### Things done
 
-Program received signal SIGSEGV, Segmentation fault.
-0xb6d39564 in WvTaskMan::_stackmaster() () from /nix/store/nrx3wjg7vyji31s3dnbqvgazaldd750f-wvstreams-4.6.1/lib/libwvbase.so.4.6
-(gdb) list
-1	../../../gcc-5.4.0/libgcc/config/arm/lib1funcs.S: No such file or directory.
-```
-- When building `wvstreams` and `wvdial` with debugging symbols I get the following error instead of a segfault:
-```
-wvdial: utils/wvtask.cc:500: static void WvTaskMan::do_task(): Assertion `task' failed.
-```
-- I downloaded a whole bunch of patches from the [Debian package](https://packages.debian.org/source/testing/wvstreams), but it doesn't fix the issue. The Debian version of `wvdial` *does* work, which is odd.
-- The very hopeful "magic number fix" patch from [this discussion](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=674006) does not resolve the issue.
-
-## Technical details
-NixOS version: `16.09pre-git (Flounder)`
-Nix: 1.11.4
-nixpkgs: 16.09pre-git (1e1112e)
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20344
+Tested execution of `i3` and `i3bar` on NixOS.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20345
+base-commit: 54199414e38081e016e7a525c90bcdbcd392621a
