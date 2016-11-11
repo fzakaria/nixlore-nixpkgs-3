@@ -1,19 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Simplenote: init at 1.0.6
-Date: Fri, 11 Nov 2016 22:42:56 +0000
-Message-ID: <20289.c260072743@nixpkgs.nixlore.dev>
-In-Reply-To: <20289@nixpkgs.nixlore.dev>
-References: <20289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: adding (python*Full) aliases for all versions of cpython
+Date: Fri, 11 Nov 2016 22:59:53 +0000
+Message-ID: <20350.c260075391@nixpkgs.nixlore.dev>
+In-Reply-To: <20350@nixpkgs.nixlore.dev>
+References: <20350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20289#issuecomment-260072743
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20350#issuecomment-260075391
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You might be right but I would like to have the electron maintainers opinion first. Not only because this bundles it's own copy of electron which is probably uncessary but also because source builds are preferred. 
-
-Slack is unfortunately closed source so binary is the only option. 
-
-I get the simplenote recommends the binary to end users but most distributions will repackage. I think it would be best to do that if possible.
+@garbas: infinite recursion due to `python27Full = python27Full`. When it evaluates, +1 from me :-)
