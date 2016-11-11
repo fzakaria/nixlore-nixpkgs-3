@@ -1,27 +1,15 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stanchion: add to nixpkgs
-Date: Fri, 11 Nov 2016 14:32:21 +0000
-Message-ID: <20128.rc87596061@nixpkgs.nixlore.dev>
-In-Reply-To: <20128.rc87568324@nixpkgs.nixlore.dev>
-References: <20128@nixpkgs.nixlore.dev> <20128.rc87568324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: Make cross compiling slightly saner
+Date: Fri, 11 Nov 2016 14:35:35 +0000
+Message-ID: <20336.c259969759@nixpkgs.nixlore.dev>
+In-Reply-To: <20336@nixpkgs.nixlore.dev>
+References: <20336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20128#discussion_r87596061
-X-GitHub-Login: mdaiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20336#issuecomment-259969759
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/riak-cs/stanchion.nix b/pkgs/servers/nosql/riak-cs/stanchion.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    maintainers = with maintainers; [ mdaiter ];
-> +    description = "Manager for Riak CS";
-> +    platforms   = [ "x86_64-linux" ];
-
-For now, with this configuration, yes. However, in the future we can write code for MacOS as well.
+@nbp Ah, ran into this long ago. This should fix it. OK to merge if it does? (I have push access now.)
