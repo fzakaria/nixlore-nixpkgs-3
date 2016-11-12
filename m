@@ -1,15 +1,17 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 0.8.2 -> 0.8.4
-Date: Sat, 12 Nov 2016 18:48:24 +0000
-Message-ID: <20367.merged.1478976504@nixpkgs.nixlore.dev>
-In-Reply-To: <20367@nixpkgs.nixlore.dev>
-References: <20367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: Make cross compiling slightly saner
+Date: Sat, 12 Nov 2016 19:20:17 +0000
+Message-ID: <20336.r8303000@nixpkgs.nixlore.dev>
+In-Reply-To: <20336@nixpkgs.nixlore.dev>
+References: <20336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20367
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20336#pullrequestreview-8303000
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 645e2b55e5605fba878675c7ce12231bbd8fb156.
+Approved.
+
+Reviewed-by: nbp <nbp@users.noreply.github.com>
