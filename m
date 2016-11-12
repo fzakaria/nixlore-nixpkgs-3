@@ -1,31 +1,47 @@
 From: "Alex Ivanov" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] yandex-disk service: correct permissions
-Date: Sat, 12 Nov 2016 09:21:21 +0000
-Message-ID: <20356.patch.5f8aa15e846e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] yandex-disk service: add exclude-dirs option
+Date: Sat, 12 Nov 2016 09:21:22 +0000
+Message-ID: <20356.patch.ccf8566bdd57@nixpkgs.nixlore.dev>
 In-Reply-To: <20356@nixpkgs.nixlore.dev>
 References: <20356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20356/commits/5f8aa15e846e14bdf034caaee908c321277aad22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20356/commits/ccf8566bdd5784d771ebf46b0a4be514b0204ae5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/network-filesystems/yandex-disk.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../services/network-filesystems/yandex-disk.nix      | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/network-filesystems/yandex-disk.nix b/nixos/modules/services/network-filesystems/yandex-disk.nix
-index 982b6ca5ea7b..d9e35e3953f2 100644
+index d9e35e3953f2..4de206641331 100644
 --- a/nixos/modules/services/network-filesystems/yandex-disk.nix
 +++ b/nixos/modules/services/network-filesystems/yandex-disk.nix
-@@ -86,7 +86,7 @@ in
-         chown ${u} ${dir}
+@@ -55,6 +55,15 @@ in
+         description = "The directory to use for Yandex.Disk storage";
+       };
  
-         if ! test -d "${cfg.directory}" ; then
--          mkdir -p -m 755 ${cfg.directory} ||
-+          (mkdir -p -m 755 ${cfg.directory} && chown ${u} ${cfg.directory}) ||
-             exit 1
-         fi
++      excludes = mkOption {
++        default = "";
++        type = types.string;
++        example = "data,backup";
++        description = ''
++          Comma-separated list of directories which are excluded from synchronization.
++        '';
++      };
++
+     };
  
+   };
+@@ -94,7 +103,7 @@ in
+           -c '${pkgs.yandex-disk}/bin/yandex-disk token -p ${cfg.password} ${cfg.username} ${dir}/token'
+ 
+         ${pkgs.su}/bin/su -s ${pkgs.stdenv.shell} ${u} \
+-          -c '${pkgs.yandex-disk}/bin/yandex-disk start --no-daemon -a ${dir}/token -d ${cfg.directory}'
++          -c '${pkgs.yandex-disk}/bin/yandex-disk start --no-daemon -a ${dir}/token -d ${cfg.directory} --exclude-dirs=${cfg.excludes}'
+       '';
+ 
+     };
