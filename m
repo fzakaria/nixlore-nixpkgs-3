@@ -1,37 +1,19 @@
-From: "ft" <ft@zeus>
+From: "sorokin" <sorokin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] powerline: 2.1.4 -> 2.4
-Date: Sat, 12 Nov 2016 09:55:30 +0000
-Message-ID: <20358.patch.22e129060dff@nixpkgs.nixlore.dev>
-In-Reply-To: <20358@nixpkgs.nixlore.dev>
-References: <20358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] kernel and openssh update for release-16.03
+Date: Sat, 12 Nov 2016 10:00:07 +0000
+Message-ID: <20359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20358/commits/22e129060dffd143c4342c3bc104bdc7c3233479
-X-GitHub-Login: f--t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20359
+X-GitHub-Login: sorokin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As it was discussed in #20226 I'm sending a set of patches for release-16.03. This set contains updates of
+* openssh (7.2p2 -> 7.3p1 including CVE-2016-8858 and https://bugzilla.redhat.com/show_bug.cgi?id=1380296).
+* kernel (4.4.30 -> 4.4.31)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 59dfde790ae0..1bac52117431 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18839,12 +18839,12 @@ in {
-   };
- 
-   powerline = buildPythonPackage rec {
--    rev  = "2.1.4";
-+    rev  = "2.4";
-     name = "powerline-${rev}";
-     src = pkgs.fetchurl {
-       url    = "https://github.com/powerline/powerline/archive/${rev}.tar.gz";
-       name   = "${name}.tar.gz";
--      sha256 = "0gnh5yyackmqcphiympan48dm5lc834yzspss1lp4g1wq3vpyraf";
-+      sha256 = "12fp3cpwgpkxcj4mfjdpsmf1h0b8pqy1icb07jdivz9kw18h0184";
-     };
- 
-     propagatedBuildInputs = with self; [ pkgs.git pkgs.mercurial pkgs.bazaar self.psutil self.pygit2 ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20359
+base-commit: 5a090dd515d750c04cab3daf6f963b7600fdb465
