@@ -1,15 +1,37 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yandex-disk: 0.1.5.948 -> 0.1.5.978, yandex-disk service: add exclude-dirs option
-Date: Sat, 12 Nov 2016 09:38:34 +0000
-Message-ID: <20356.merged.1478943514@nixpkgs.nixlore.dev>
-In-Reply-To: <20356@nixpkgs.nixlore.dev>
-References: <20356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jemalloc: 4.1.1 -> 4.3.1
+Date: Sat, 12 Nov 2016 09:55:19 +0000
+Message-ID: <20357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20356
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20357
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c3b496f0d095790b678471aeb3a67708c6cc0a7.
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+
+Fixes #18466.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20357
+base-commit: 1c3b496f0d095790b678471aeb3a67708c6cc0a7
