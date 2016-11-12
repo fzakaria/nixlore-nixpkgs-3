@@ -1,21 +1,33 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex service: fix binaries in new RPM
-Date: Sat, 12 Nov 2016 13:26:49 +0000
-Message-ID: <20137.c260122116@nixpkgs.nixlore.dev>
-In-Reply-To: <20137@nixpkgs.nixlore.dev>
-References: <20137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cjdns: Improving systemd unit description
+Date: Sat, 12 Nov 2016 13:32:43 +0000
+Message-ID: <20177.rc87692831@nixpkgs.nixlore.dev>
+In-Reply-To: <20177.patch.6766efbc2098@nixpkgs.nixlore.dev>
+References: <20177@nixpkgs.nixlore.dev> <20177.patch.6766efbc2098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20137#issuecomment-260122116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20177#discussion_r87692831
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building, I get the following output:
+> diff --git a/nixos/modules/services/networking/cjdns.nix b/nixos/modules/services/networking/cjdns.nix
+> @@ -204,11 +204,28 @@ in
+> [...]
+> +    systemd.services.cjdns-restart = {
+> +      description = "cjdns: restart after resuming from sleep, hibernation, hybrid-sleep and hybrid-suspend; and other failures";
+> +      wantedBy = ["sleep.target"];
+> +      bindsTo = ["network-online.target"];
+> +      after = ["sleep.target" "network-online.target"];
+> +
+> +      script = 
+> +        "
 
-./usr/share/doc/plexmediaserver/README.Redhat
-./usr/share/doc/plexmediaserver/copyright
-406415 blocks
-installing
-stat: No such file or directory
+Looks like this should either be a single-line string, or use
+
+```
+script = ''
+  double single quotes
+'';
+```
