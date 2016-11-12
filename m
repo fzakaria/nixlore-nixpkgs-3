@@ -1,27 +1,34 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "hakuch" <hakuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cjdns: Improving systemd unit description
-Date: Sat, 12 Nov 2016 13:42:18 +0000
-Message-ID: <20177.rc87692955@nixpkgs.nixlore.dev>
-In-Reply-To: <20177.rc87692831@nixpkgs.nixlore.dev>
-References: <20177@nixpkgs.nixlore.dev> <20177.rc87692831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clingo, gringo: Revert opam solver dependency changes
+Date: Sat, 12 Nov 2016 13:47:05 +0000
+Message-ID: <20365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20177#discussion_r87692955
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20365
+X-GitHub-Login: hakuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/cjdns.nix b/nixos/modules/services/networking/cjdns.nix
-> @@ -204,11 +204,28 @@ in
-> [...]
-> +    systemd.services.cjdns-restart = {
-> +      description = "cjdns: restart after resuming from sleep, hibernation, hybrid-sleep and hybrid-suspend; and other failures";
-> +      wantedBy = ["sleep.target"];
-> +      bindsTo = ["network-online.target"];
-> +      after = ["sleep.target" "network-online.target"];
-> +
-> +      script = 
-> +        "
+###### Motivation for this change
 
-After rethinking I just deleted the -restart service altogether.
+This change fixes https://github.com/NixOS/nixpkgs/issues/20364.
+
+- Reverts the change to the monolithic `clingo` package in favor of the
+  previous split between `clasp` and `gringo` since `opam` works with
+  the latter but not (for some reason) with the former.
+
+- Adds explicit non-support for Python in `gringo`. This is not necessary
+  for opam.
+
+- Forces usage of the `std::to_string` functions in the C++ standard
+  library instead of the incomplete alternative implementations inside
+  of the `gringo` sources.
+
+The latter two changes resolve the original compilation errors of `gringo` that prompted the change in the first place.
+
+@sternenseemann @Zimmi48 @vbgl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20365
+base-commit: aa0238ece0b54d870902fa7fb72b9de3d1cf4607
