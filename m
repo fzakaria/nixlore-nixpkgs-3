@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kernel and openssh update for release-16.03
-Date: Sat, 12 Nov 2016 11:21:21 +0000
-Message-ID: <20359.c260116354@nixpkgs.nixlore.dev>
-In-Reply-To: <20359@nixpkgs.nixlore.dev>
-References: <20359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix proxychains ld flags
+Date: Sat, 12 Nov 2016 11:25:56 +0000
+Message-ID: <20355.c260116521@nixpkgs.nixlore.dev>
+In-Reply-To: <20355@nixpkgs.nixlore.dev>
+References: <20355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20359#issuecomment-260116354
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20355#issuecomment-260116521
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think `openssh_with_kerberos` is important here; the default version builds fine for me.
+You can fetch an individual commit as a patch. Whether it'll apply is another matter :)
