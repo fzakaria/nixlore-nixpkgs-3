@@ -1,37 +1,65 @@
-From: "vikstrous" <vikstrous@users.noreply.github.com>
+From: "Viktor Stanchev" <me@viktorstanchev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.buildnotify: init at 0.3.5
-Date: Sat, 12 Nov 2016 23:19:17 +0000
-Message-ID: <20374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.buildnotify: init at 0.3.5
+Date: Sat, 12 Nov 2016 23:19:18 +0000
+Message-ID: <20374.patch.be886059f5de@nixpkgs.nixlore.dev>
+In-Reply-To: <20374@nixpkgs.nixlore.dev>
+References: <20374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20374/commits/be886059f5de91b704aa0290ebc2fc34ccdc534c
 X-GitHub-Login: vikstrous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I wanted to try out buildnotify.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix                |  1 +
+ pkgs/top-level/python-packages.nix | 23 +++++++++++++++++++++++
+ 2 files changed, 24 insertions(+)
 
-
-The executable is called `buildnotifyapplet.py` and I think that's fine. If you guys want me to change it, I might need help. This is my first nix package.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20374
-base-commit: e2ac66f118a6e1a522b0df71ee6bb397bf8380d3
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 735fc427c3c7..025e1e5d89a3 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -454,6 +454,7 @@
+   vbmithr = "Vincent Bernardoff <vb@luminar.eu.org>";
+   vcunat = "Vladimír Čunát <vcunat@gmail.com>";
+   veprbl = "Dmitry Kalinkin <veprbl@gmail.com>";
++  vikstrous = "Viktor Stanchev <me@viktorstanchev.com>";
+   viric = "Lluís Batlle i Rossell <viric@viric.name>";
+   vizanto = "Danny Wilson <danny@prime.vc>";
+   vklquevs = "vklquevs <vklquevs@gmail.com>";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 37243a3e7efb..41286f6ff6e6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2158,6 +2158,29 @@ in {
+     };
+   };
+ 
++  buildnotify = buildPythonPackage rec {
++    name = "BuildNotify-${version}";
++    version = "0.3.5";
++
++    disabled = !isPy27;
++    doCheck = false;
++
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/b/buildnotify/${name}.tar.gz";
++      sha256 = "0659i9k579b456f3mnnfq6mxp0zg90jwmsimks2wd4n0mknq1fny";
++    };
++
++    propagatedBuildInputs = with self; [ dateutil setuptools pytz pyqt4 ];
++
++    meta = {
++      description = "Cruise Control build monitor";
++      homepage = https://bitbucket.org/Anay/buildnotify/wiki/Home;
++      license = licenses.gpl3;
++      maintainers = with maintainers; [ vikstrous ];
++      platforms = platforms.unix;
++    };
++  };
++
+   buttersink = buildPythonPackage rec {
+     name = "buttersink-0.6.8";
+ 
