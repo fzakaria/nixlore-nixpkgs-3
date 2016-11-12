@@ -1,15 +1,15 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Required NixOS packages to build wine from source
-Date: Sat, 12 Nov 2016 10:12:40 +0000
-Message-ID: <20283.c260113534@nixpkgs.nixlore.dev>
-In-Reply-To: <20283@nixpkgs.nixlore.dev>
-References: <20283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grsecurity_testing: 4.7.10 -> 4.8.7
+Date: Sat, 12 Nov 2016 10:37:00 +0000
+Message-ID: <20302.c260114508@nixpkgs.nixlore.dev>
+In-Reply-To: <20302@nixpkgs.nixlore.dev>
+References: <20302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20283#issuecomment-260113534
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20302#issuecomment-260114508
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mikael-andersson why just not use packaged wine? It should works for both just-add-patch case, as well as full override src attribute with snapshot. I try to keep wine in master up to date with unstable+staging releases
+Note that this breaks all grsec packages ...
