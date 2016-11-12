@@ -1,19 +1,35 @@
-From: "mikael-andersson" <mikael-andersson@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Required NixOS packages to build wine from source
-Date: Sat, 12 Nov 2016 16:58:47 +0000
-Message-ID: <20283.c260133817@nixpkgs.nixlore.dev>
-In-Reply-To: <20283@nixpkgs.nixlore.dev>
-References: <20283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluez: 5.40 -> 5.43
+Date: Sat, 12 Nov 2016 17:17:54 +0000
+Message-ID: <20369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20283#issuecomment-260133817
-X-GitHub-Login: mikael-andersson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20369
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 I have not yet tried what you proposed, I am thinking about trying out @avnik's solution first.
+###### Motivation for this change
 
- @avnik it certainly sounds interesting, although I do not have a clue how to do it. :) Can you please point me to a page with some examples or can you add some examples here?
+Update Bluez to latest version
 
-Many thanks in advance!
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20369
+base-commit: 38c6a88274572d161368b840a7a4b957bca9efa8
