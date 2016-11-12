@@ -1,37 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jemalloc: 4.1.1 -> 4.3.1
-Date: Sat, 12 Nov 2016 09:55:19 +0000
-Message-ID: <20357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc: 4.1.1 -> 4.3.1
+Date: Sat, 12 Nov 2016 09:55:20 +0000
+Message-ID: <20357.c260112821@nixpkgs.nixlore.dev>
+In-Reply-To: <20357@nixpkgs.nixlore.dev>
+References: <20357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20357
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20357#issuecomment-260112821
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
-
-Fixes #18466.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20357
-base-commit: 1c3b496f0d095790b678471aeb3a67708c6cc0a7
+@kirelagin, thanks for your PR! By analyzing the history of the files in this pull request, we identified @fpletz, @wkennington and @copumpkin to be potential reviewers.
