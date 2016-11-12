@@ -1,43 +1,37 @@
-From: "Adam Beckmeyer" <adam_git@thebeckmeyers.xyz>
+From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages: pint: init at 0.7.2
-Date: Sat, 12 Nov 2016 19:53:58 +0000
-Message-ID: <20370.patch.3d42d8bb8ad7@nixpkgs.nixlore.dev>
-In-Reply-To: <20370@nixpkgs.nixlore.dev>
-References: <20370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.stripe: init at 1.41.1
+Date: Sat, 12 Nov 2016 20:07:48 +0000
+Message-ID: <20371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20370/commits/3d42d8bb8ad7ceb59b7206ecaa37be17dfc5610d
-X-GitHub-Login: non-Jedi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20371
+X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 59dfde790ae0..d3e9e0af0d6d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14909,6 +14909,20 @@ in {
-     };
-   };
- 
-+  pint = buildPythonPackage rec {
-+    name = "pint-${version}";
-+    version = "0.7.2";
-+
-+    meta = {
-+      description = "Physical quantities module";
-+      license = licenses.bsd3;
-+    };
-+
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/c5/e5/1c317a30e51810d6ac1d744a6c232569c5a06d4478bdd20c2f0614d117e7/Pint-0.7.2.tar.gz";
-+      sha256 = "1bbp5s34gcb9il2wyz4spznshahwbjvwi5bhjm7bnxk358spvf9q";
-+    };
-+  };
- 
-   plover = buildPythonPackage rec {
-     name = "plover-${version}";
+I wanted this library for things.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I've tested that this is importable, but I haven't actually confirmed that the library works as intended.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20371
+base-commit: f68e16f0235989f11ad7394edf656649c652bef4
