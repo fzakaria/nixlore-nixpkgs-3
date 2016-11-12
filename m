@@ -1,15 +1,15 @@
-From: "sorokin" <sorokin@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kernel and openssh update for release-16.03
-Date: Sat, 12 Nov 2016 10:58:26 +0000
-Message-ID: <20359.c260115359@nixpkgs.nixlore.dev>
-In-Reply-To: <20359@nixpkgs.nixlore.dev>
-References: <20359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grsecurity_testing: 4.7.10 -> 4.8.7
+Date: Sat, 12 Nov 2016 11:03:54 +0000
+Message-ID: <20302.c260115608@nixpkgs.nixlore.dev>
+In-Reply-To: <20302@nixpkgs.nixlore.dev>
+References: <20302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20359#issuecomment-260115359
-X-GitHub-Login: sorokin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20302#issuecomment-260115608
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failure is in post install script of autobuild. /bin/ab{put,build}-sourceforge both are absent.
+@joachifm can you elaborate?
