@@ -1,27 +1,37 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Matrix Synapse fixes on NixOS 16.09
-Date: Sun, 13 Nov 2016 15:56:55 +0000
-Message-ID: <20381.rc87715077@nixpkgs.nixlore.dev>
-In-Reply-To: <20381.rc87714460@nixpkgs.nixlore.dev>
-References: <20381@nixpkgs.nixlore.dev> <20381.rc87714460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3 module: refactor
+Date: Sun, 13 Nov 2016 16:03:16 +0000
+Message-ID: <20385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20381#discussion_r87715077
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20385
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
-> @@ -522,20 +528,18 @@ in {
-> [...]
-> -          mkdir -p /var/lib/matrix-synapse
-> -          chmod 700 /var/lib/matrix-synapse
-> -          chown -R matrix-synapse:matrix-synapse /var/lib/matrix-synapse
-> -          ${cfg.package}/bin/homeserver --config-path ${configFile} --keys-directory /var/lib/matrix-synapse/ --generate-keys
-> -        fi
-> +        ${cfg.package}/bin/homeserver \
-> +          --config-path ${configFile} \
-> +          --keys-directory /var/lib/matrix-synapse \
+###### Motivation for this change
 
-Yeah, the [uid](https://github.com/NixOS/nixpkgs/blob/release-16.09/nixos/modules/misc/ids.nix#L245) and [gid](https://github.com/NixOS/nixpkgs/blob/release-16.09/nixos/modules/misc/ids.nix#L496) are both defined for this service. The change should not cause any issue for people already running Synapse as per discussion in #19986.
+Make i3 module simpler.
+
+cc @fmthoma 
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20385
+base-commit: f9611cefc0a045d4e9a1b2d489e3c703fa70edad
