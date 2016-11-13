@@ -1,17 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkDerivation: add overrideAttrs function
-Date: Sat, 12 Nov 2016 12:15:11 +0000
-Message-ID: <18660.c260118759@nixpkgs.nixlore.dev>
-In-Reply-To: <18660@nixpkgs.nixlore.dev>
-References: <18660@nixpkgs.nixlore.dev>
+Subject: Re: Removing generated Emacs packages
+Date: Sun, 13 Nov 2016 13:37:35 +0000
+Message-ID: <18934.c260186662@nixpkgs.nixlore.dev>
+In-Reply-To: <18934@nixpkgs.nixlore.dev>
+References: <18934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18660#issuecomment-260118759
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18934#issuecomment-260186662
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, `self` is supposed to refer to the final version, i.e. even after some other overrides were (potentially) applied.
+I have changes that move a number of emacsPackages.\* to be references to emacsPackageNg.*.  Generally of the form:
+-    haskellMode = callPackage ../applications/editors/emacs-modes/haskell { };
+-    haskellMode = emacsPackagesNg.haskell-mode;
 
-It's not terribly useful, but it can come handy in some complex cases... out of the top of my head, say the package/override (conditionally) applies a patch that should be gone by version x and after that you want to additionally apply override of the version to a newer one &ndash; in that case it's better to use `optional self.version` than just `optional version`.
+(and remove the corresponding file) hand-maintained expression.
+
+I have been reluctant to push them upstream because I am uncertain how to be sure they don't break anything.  I'm interested in suggestions, even if they're somewhat manual (instantiate a shell with just that emacs package installed, verify it is available, turn on the major mode or evaluate a likely function, for instance).
+
+I'm happy to do the legwork of implementation, but I don't feel qualified to lead figuring out what the right process should be, so I would appreciate any suggestions.
