@@ -1,15 +1,32 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc: 4.1.1 -> 4.3.1
-Date: Sun, 13 Nov 2016 10:29:14 +0000
-Message-ID: <20357.c260177804@nixpkgs.nixlore.dev>
-In-Reply-To: <20357@nixpkgs.nixlore.dev>
-References: <20357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml-asn1-combinators: 0.1.2 -> 0.1.3
+Date: Sun, 13 Nov 2016 10:43:56 +0000
+Message-ID: <20378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20357#issuecomment-260177804
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20378
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also did not expect it, but nox seemed to rebuild a lot of stuff. The staging build just started http://hydra.nixos.org/eval/1303944.
+###### Motivation for this change
+
+Fix the tests on 32-bit, making the package non-broken on 32-bit platforms.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux (32- and 64-bit)
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20378
+base-commit: ed9b1c673b0a19fbddc5f8e757e94846ea174ec3
