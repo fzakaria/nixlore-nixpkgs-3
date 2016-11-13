@@ -1,23 +1,33 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] rPackages: regenerate cran-packages.nix
-Date: Sun, 13 Nov 2016 11:33:50 +0000
-Message-ID: <20379.patch.a2f193b87ea8@nixpkgs.nixlore.dev>
-In-Reply-To: <20379@nixpkgs.nixlore.dev>
-References: <20379@nixpkgs.nixlore.dev>
+Subject: Re: Include the force_bind package
+Date: Sun, 13 Nov 2016 11:52:31 +0000
+Message-ID: <20306.c260181513@nixpkgs.nixlore.dev>
+In-Reply-To: <20306@nixpkgs.nixlore.dev>
+References: <20306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20379/commits/a2f193b87ea8deff4c71b7c8bd92d3ab4f7c9225
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20306#issuecomment-260181513
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/cran-packages.nix | 8203 ++++++++++--------
- 1 file changed, 4736 insertions(+), 3467 deletions(-)
+hm? didn't test though
+```
+let
+  pkgs = import <nixpkgs> {};
+in pkgs.stdenv.mkDerivation {
+  name = "force_bind";
+  src = pkgs.fetchgit {
+    url = "git://github.com/meebey/force_bind.git";
+    rev = "2500b54fd8537bc063739a59344b76957dba1c6f";
+    sha256 = "06ps39w2ni8c6byf2g5adh9s08dx9c4pvdzmzrglsr2ywf1anc35";
+  };
 
-[nixlore: this patch is 1968918 bytes, so its hunks are left out. The file headers below are complete.]
+  postPatch = ''
+    patchShebangs .
+  '';
 
-diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/a2f193b87ea8deff4c71b7c8bd92d3ab4f7c9225.patch
+  makeFlags = "DESTDIR=$(out)";
+}
+```
