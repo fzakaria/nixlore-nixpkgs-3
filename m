@@ -1,40 +1,63 @@
-From: "Frank Lanitz" <frank@frank.uvena.de>
+From: "obadz" <obadz-git@obadz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] Geany: 1.28 -> 1.29
-Date: Sun, 13 Nov 2016 11:33:44 +0000
-Message-ID: <20379.patch.da655c506e98@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] getxbook: init at 1.2
+Date: Sun, 13 Nov 2016 11:33:45 +0000
+Message-ID: <20379.patch.fc13bb469ccf@nixpkgs.nixlore.dev>
 In-Reply-To: <20379@nixpkgs.nixlore.dev>
 References: <20379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20379/commits/da655c506e98c24f3b2da69c8c951db45d139186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20379/commits/fc13bb469ccf32c94b8d5db545a1a25b0836af29
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/geany/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/getxbook/default.nix | 24 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/misc/getxbook/default.nix
 
-diff --git a/pkgs/applications/editors/geany/default.nix b/pkgs/applications/editors/geany/default.nix
-index 961c7ba04619..c0370229580b 100644
---- a/pkgs/applications/editors/geany/default.nix
-+++ b/pkgs/applications/editors/geany/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, gtk2, which, pkgconfig, intltool, file }:
+diff --git a/pkgs/applications/misc/getxbook/default.nix b/pkgs/applications/misc/getxbook/default.nix
+new file mode 100644
+index 000000000000..a77f87f6f1f1
+--- /dev/null
++++ b/pkgs/applications/misc/getxbook/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchurl, openssl }:
++
++stdenv.mkDerivation rec {
++  name    = "getxbook-${version}";
++  version = "1.2";
++
++  src = fetchurl {
++    url    = "https://njw.me.uk/getxbook/${name}.tar.xz";
++    sha256 = "0ihwrx4gspj8l7fc8vxch6dpjrw1lvv9z3c19f0wxnmnxhv1cjvs";
++  };
++
++  buildInputs = [ openssl ];
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  meta = with stdenv.lib; {
++    description = "A collection of tools to download books from Google Books";
++    homepage    = https://njw.me.uk/getxbook/;
++    license     = licenses.isc;
++    maintainers = with maintainers; [ obadz ];
++    platforms   = platforms.all;
++    inherit version;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1cee25320760..b3a881fc9ad2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12994,6 +12994,8 @@ in
  
- let
--  version = "1.28";
-+  version = "1.29";
- in
+   get_iplayer = callPackage ../applications/misc/get_iplayer {};
  
- stdenv.mkDerivation rec {
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://download.geany.org/${name}.tar.bz2";
--    sha256 = "0nha21rbdhl10vdpaq8d5v5fszvggl1xar555pvrnvm2y443ffpp";
-+    sha256 = "394307596bc908419617e4c33e93eae8b5b733dfc8d01161677b8cbd3a4fb20f";
-   };
- 
-   NIX_LDFLAGS = if stdenv.isDarwin then "-lintl" else null;
++  getxbook = callPackage ../applications/misc/getxbook {};
++
+   gimp_2_8 = callPackage ../applications/graphics/gimp/2.8.nix {
+     inherit (gnome2) libart_lgpl;
+     webkit = null;
