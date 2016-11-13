@@ -1,31 +1,46 @@
-From: "Joe Hermaszewski" <git@monoid.al>
+From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] vim-utils: fix typo
-Date: Sun, 13 Nov 2016 11:33:36 +0000
-Message-ID: <20379.patch.173c2d546cfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] vulkan-loader: fix evaluation without source
+Date: Sun, 13 Nov 2016 11:33:37 +0000
+Message-ID: <20379.patch.ca3b467911fe@nixpkgs.nixlore.dev>
 In-Reply-To: <20379@nixpkgs.nixlore.dev>
 References: <20379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20379/commits/173c2d546cfeb0ca24a4274ed8f417380a17aa45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20379/commits/ca3b467911fe6c911317d1fb13016c7b1b0eb97f
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/vim-utils.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/vulkan-loader/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
-index acb5b4fcbe1e..5110897e32aa 100644
---- a/pkgs/misc/vim-plugins/vim-utils.nix
-+++ b/pkgs/misc/vim-plugins/vim-utils.nix
-@@ -30,7 +30,7 @@ vim-with-plugins in PATH:
-       # provide plugin which can be loaded manually:
-       { name = "phpCompletion"; tag = "lazy"; }
+diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
+index 4c00bb861425..8b986798517d 100644
+--- a/pkgs/development/libraries/vulkan-loader/default.nix
++++ b/pkgs/development/libraries/vulkan-loader/default.nix
+@@ -11,7 +11,6 @@ let
+     rev = "sdk-${version}";
+     sha256 = "157m746hc76xrxd3qq0f44f5dy7pjbz8cx74ykqrlbc7rmpjpk58";
+   };
+-  getRev = name: builtins.substring 0 40 (builtins.readFile "${src}/${name}_revision");
+ in
  
--      # full ducomentation at github.com/MarcWeber/vim-addon-manager
-+      # full documentation at github.com/MarcWeber/vim-addon-manager
-     ];
+ stdenv.mkDerivation rec {
+@@ -37,6 +36,15 @@ stdenv.mkDerivation rec {
+     "-DBUILD_WSI_WAYLAND_SUPPORT=ON" # XLIB/XCB supported by default
+   ];
  
-     # there is a pathogen implementation as well, but its startup is slower and [VAM] has more feature
++  preConfigure = ''
++    checkRev() {
++      [ "$2" = $(cat "$1_revision") ] || (echo "ERROR: dependency $1 is revision $2 but should be revision" $(cat "$1_revision") && exit 1)
++    }
++    checkRev spirv-tools "${spirv-tools.src.rev}"
++    checkRev spirv-headers "${spirv-tools.headers.rev}"
++    checkRev glslang "${glslang.src.rev}"
++  '';
++
+   installPhase = ''
+     mkdir -p $out/lib
+     mkdir -p $out/bin
