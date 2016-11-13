@@ -1,63 +1,35 @@
-From: "obadz" <obadz-git@obadz.com>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/18] getxbook: init at 1.2
-Date: Sun, 13 Nov 2016 11:33:45 +0000
-Message-ID: <20379.patch.fc13bb469ccf@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/18] coq: Improve emacs buffer handling
+Date: Sun, 13 Nov 2016 11:33:46 +0000
+Message-ID: <20379.patch.0f24ff055263@nixpkgs.nixlore.dev>
 In-Reply-To: <20379@nixpkgs.nixlore.dev>
 References: <20379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20379/commits/fc13bb469ccf32c94b8d5db545a1a25b0836af29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20379/commits/0f24ff055263d911c072b483a9cd6d8c63a88eb5
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/getxbook/default.nix | 24 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/misc/getxbook/default.nix
+ pkgs/applications/science/logic/coq/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/getxbook/default.nix b/pkgs/applications/misc/getxbook/default.nix
-new file mode 100644
-index 000000000000..a77f87f6f1f1
---- /dev/null
-+++ b/pkgs/applications/misc/getxbook/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchurl, openssl }:
-+
-+stdenv.mkDerivation rec {
-+  name    = "getxbook-${version}";
-+  version = "1.2";
-+
-+  src = fetchurl {
-+    url    = "https://njw.me.uk/getxbook/${name}.tar.xz";
-+    sha256 = "0ihwrx4gspj8l7fc8vxch6dpjrw1lvv9z3c19f0wxnmnxhv1cjvs";
-+  };
-+
-+  buildInputs = [ openssl ];
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A collection of tools to download books from Google Books";
-+    homepage    = https://njw.me.uk/getxbook/;
-+    license     = licenses.isc;
-+    maintainers = with maintainers; [ obadz ];
-+    platforms   = platforms.all;
-+    inherit version;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1cee25320760..b3a881fc9ad2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12994,6 +12994,8 @@ in
+diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+index 6c4211178077..f162fe4a86ea 100644
+--- a/pkgs/applications/science/logic/coq/default.nix
++++ b/pkgs/applications/science/logic/coq/default.nix
+@@ -72,9 +72,9 @@ stdenv.mkDerivation {
+       (when (fboundp 'get-coq-library-directory)
+         (inherit-local-permanent coq-library-directory (get-coq-library-directory))
+         (coq-prog-args))
+-      ; Pass proof-general's coq flags to flycheck command (pretty ugly, should probably be part of PG)
+-      (inherit-local-permanent flycheck-command-wrapper-function (lambda (cmd)
+-        (append (funcall (default-value 'flycheck-command-wrapper-function) cmd) (coq-coqtop-prog-args coq-load-path))))
++      (mapc (lambda (arg)
++        (when (file-directory-p (concat arg "/lib/coq/${coq-version}/user-contrib"))
++          (setenv "COQPATH" (concat (getenv "COQPATH") ":" arg "/lib/coq/${coq-version}/user-contrib")))) '(${stdenv.lib.concatStringsSep " " (map (pkg: "\"${pkg}\"") pkgs)}))
+     '';
+   };
  
-   get_iplayer = callPackage ../applications/misc/get_iplayer {};
- 
-+  getxbook = callPackage ../applications/misc/getxbook {};
-+
-   gimp_2_8 = callPackage ../applications/graphics/gimp/2.8.nix {
-     inherit (gnome2) libart_lgpl;
-     webkit = null;
