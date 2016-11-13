@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling persistent user instance systemd
-Date: Tue, 20 Sep 2016 17:02:26 +0000
-Message-ID: <3702.reopened.1474390946@nixpkgs.nixlore.dev>
-In-Reply-To: <3702@nixpkgs.nixlore.dev>
-References: <3702@nixpkgs.nixlore.dev>
+Subject: Re: A per-user configuration.nix
+Date: Sun, 13 Nov 2016 11:51:57 +0000
+Message-ID: <3990.c260181471@nixpkgs.nixlore.dev>
+In-Reply-To: <3990@nixpkgs.nixlore.dev>
+References: <3990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3702
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3990#issuecomment-260181471
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Is it possible to set the value of an attribute like `programs.bash.promptInit` per user?
