@@ -1,15 +1,17 @@
-From: "vikstrous" <vikstrous@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.buildnotify: init at 0.3.5
-Date: Sun, 13 Nov 2016 21:29:10 +0000
-Message-ID: <20374.c260214241@nixpkgs.nixlore.dev>
-In-Reply-To: <20374@nixpkgs.nixlore.dev>
-References: <20374@nixpkgs.nixlore.dev>
+Subject: Re: amdgpu-pro fails to build
+Date: Sun, 13 Nov 2016 21:45:36 +0000
+Message-ID: <20390.c260215208@nixpkgs.nixlore.dev>
+In-Reply-To: <20390@nixpkgs.nixlore.dev>
+References: <20390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20374#issuecomment-260214241
-X-GitHub-Login: vikstrous
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20390#issuecomment-260215208
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, sorry. Where should I put it?
+Amdgpu-pro 16.40 was merged in https://github.com/NixOS/nixpkgs/pull/19936.
+
+I tested it today with 4.8.6.
