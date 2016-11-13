@@ -1,15 +1,17 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 1.12.2 -> 1.12.3
-Date: Sun, 13 Nov 2016 21:43:51 +0000
-Message-ID: <19927.c260215118@nixpkgs.nixlore.dev>
-In-Reply-To: <19927@nixpkgs.nixlore.dev>
-References: <19927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vulkan / amdgpu-pro update
+Date: Sun, 13 Nov 2016 21:52:28 +0000
+Message-ID: <19936.c260215639@nixpkgs.nixlore.dev>
+In-Reply-To: <19936@nixpkgs.nixlore.dev>
+References: <19936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19927#issuecomment-260215118
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19936#issuecomment-260215639
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus shouldn't this be also backported to 16.09 (as it's a fix release ? — and 16.09 has docker 1.12.1)
+@Ralith I'd like to move the layers to vulkan-loader.layers, I just need to deal with some rpath drama.  Also the headers should probably be in $dev.
+
+Either way I think it would be best to disable searching the loader install path.
