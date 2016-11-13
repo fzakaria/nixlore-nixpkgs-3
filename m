@@ -1,35 +1,45 @@
-From: "non-Jedi" <non-Jedi@users.noreply.github.com>
+From: "Adam Beckmeyer" <adam_git@thebeckmeyers.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Python: pint: init at 0.7.2
-Date: Sun, 13 Nov 2016 23:05:19 +0000
-Message-ID: <20396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Python: pint: init at 0.7.2
+Date: Sun, 13 Nov 2016 23:05:20 +0000
+Message-ID: <20396.patch.e2c4c64668e5@nixpkgs.nixlore.dev>
+In-Reply-To: <20396@nixpkgs.nixlore.dev>
+References: <20396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20396/commits/e2c4c64668e56446c0769c75a3ea1c656917d9a0
 X-GitHub-Login: non-Jedi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add physical quantities python package pint.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20396
-base-commit: ad7d59c59faa359093ec7741688e7c57574d0608
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1e84a6a9a392..96c412551d26 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14878,6 +14878,22 @@ in {
+     };
+   };
+ 
++  pint = buildPythonPackage rec {
++    name = "pint-${version}";
++    version = "0.7.2";
++
++    meta = {
++      description = "Physical quantities module";
++      license = licenses.bsd3;
++      homepage = "https://github.com/hgrecco/pint/";
++    };
++
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/p/pint/Pint-${version}.tar.gz";
++      sha256 = "1bbp5s34gcb9il2wyz4spznshahwbjvwi5bhjm7bnxk358spvf9q";
++    };
++  };
++
+   pygal = buildPythonPackage rec {
+     version = "2.0.10";
+     name = "pygal-${version}";
