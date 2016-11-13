@@ -1,16 +1,17 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "roxma" <roxma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-channel should be able to accept git URLs for channel paths
-Date: Sun, 13 Nov 2016 08:06:52 +0000
-Message-ID: <20376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix proxychains ld flags
+Date: Sun, 13 Nov 2016 08:25:43 +0000
+Message-ID: <20355.c260173068@nixpkgs.nixlore.dev>
+In-Reply-To: <20355@nixpkgs.nixlore.dev>
+References: <20355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20376
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20355#issuecomment-260173068
+X-GitHub-Login: roxma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For example, instead of wasting bandwidth re-downloading master.zip every time with -I (not to mention manually specifying it), nix should just be able to pull from a git repo.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20376
+@joachifm 
+You mean I shoud fetch the individual commit instead of creating a patch myself?
+I'm wondering, since there's no newer release is provided by [proxychains's git repo](https://github.com/NixOS/nixpkgs) by now,  how to give an appropriate version number of that commit?
