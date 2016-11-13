@@ -1,33 +1,22 @@
-From: "yuchangyuan" <yuchangyuan@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: broadcom_sta fail to build due `linux-4.8.patch' checksum mismatch
-Date: Sun, 13 Nov 2016 14:12:31 +0000
-Message-ID: <20382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: adding (python*Full) aliases for all versions of cpython
+Date: Sun, 13 Nov 2016 14:14:58 +0000
+Message-ID: <20350.rc87713245@nixpkgs.nixlore.dev>
+In-Reply-To: <20350.rc87712751@nixpkgs.nixlore.dev>
+References: <20350@nixpkgs.nixlore.dev> <20350.rc87712751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20382
-X-GitHub-Login: yuchangyuan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20350#discussion_r87713245
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5549,7 +5549,13 @@ in
+>    # These are for compatibility and should not be used inside Nixpkgs.
+>    pythonFull = python.override{x11Support=true;};
+>    python2Full = python2.override{x11Support=true;};
+> +  python26Full = python26.override{x11Support=true;};
 
-broadcom_sta fail to build due a patch file checksum mismatch
-
-### Steps to reproduce
-
-With `config.boot.kernelPackages.broadcom_sta` included in `boot.extraModulePackages`, then update channel, and then rebuild system.
-    
-## Technical details
-
-When build broadcom_sta, file `linux-4.8.patch` need to download from [https://aur.archlinux.org/cgit/aur.git/plain/004-linux48.patch?h=broadcom-wl-dkms](url) ,
-however the download file has a different sha256sum than the on specified in broadcom_sta package.
-
-It seems that the file in AUR is just updated( [https://aur.archlinux.org/packages/broadcom-wl-dkms/](url) ), but our package has not update yet. Maybe we should specify the commit in URL or just mirror the file to avoid this kind of problem in the future.
-
-* System: NixOS 16.09.773.b8ede35 (Flounder)
-* Nix version: nix-env (Nix) 1.11.4
-* Nixpkgs version: 16.09.773.b8ede35 (Flounder)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20382
+fixed
