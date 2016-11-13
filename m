@@ -1,51 +1,31 @@
-From: "Corbin" <cds@corbinsimpson.com>
+From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] pythonPackages.stripe: init at 1.41.1
-Date: Sun, 13 Nov 2016 11:33:35 +0000
-Message-ID: <20379.patch.77d08119cc71@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] vim-utils: fix typo
+Date: Sun, 13 Nov 2016 11:33:36 +0000
+Message-ID: <20379.patch.173c2d546cfe@nixpkgs.nixlore.dev>
 In-Reply-To: <20379@nixpkgs.nixlore.dev>
 References: <20379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20379/commits/77d08119cc71925ac1f06e65f349321c6d33c4bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20379/commits/173c2d546cfeb0ca24a4274ed8f417380a17aa45
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ pkgs/misc/vim-plugins/vim-utils.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 59dfde790ae0..23934589cccb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -31258,4 +31258,28 @@ in {
-       maintainers = with maintainers; [ mikefaille ];
-     };
-   };
-+
-+  stripe = buildPythonPackage rec {
-+    name = "${pname}-${version}";
-+    pname = "stripe";
-+    version = "1.41.1";
-+
-+    # Tests require network connectivity and there's no easy way to disable
-+    # them. ~ C.
-+    doCheck = false;
-+
-+    src = pkgs.fetchurl {
-+      url = "mirror://pypi/s/${pname}/${name}.tar.gz";
-+      sha256 = "0zvffvq933ia5w5ll6xhx2zgvppgc6zc2mxhc6f0kypw5g2fxvz5";
-+    };
-+
-+    buildInputs = with self; [ unittest2 mock ];
-+    propagatedBuildInputs = with self; [ requests ];
-+
-+    meta = {
-+      homepage = "https://github.com/stripe/stripe-python";
-+      description = "Stripe Python bindings";
-+      license = licenses.mit;
-+    };
-+  };
- }
+diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
+index acb5b4fcbe1e..5110897e32aa 100644
+--- a/pkgs/misc/vim-plugins/vim-utils.nix
++++ b/pkgs/misc/vim-plugins/vim-utils.nix
+@@ -30,7 +30,7 @@ vim-with-plugins in PATH:
+       # provide plugin which can be loaded manually:
+       { name = "phpCompletion"; tag = "lazy"; }
+ 
+-      # full ducomentation at github.com/MarcWeber/vim-addon-manager
++      # full documentation at github.com/MarcWeber/vim-addon-manager
+     ];
+ 
+     # there is a pathogen implementation as well, but its startup is slower and [VAM] has more feature
