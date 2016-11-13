@@ -1,37 +1,29 @@
-From: "nhooyr" <nhooyr@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: building go 1.8 fails
-Date: Sun, 13 Nov 2016 19:42:29 +0000
-Message-ID: <20082.c260207312@nixpkgs.nixlore.dev>
-In-Reply-To: <20082@nixpkgs.nixlore.dev>
-References: <20082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] crashplan: 4.7.0r2 -> 4.8.0r1
+Date: Sun, 13 Nov 2016 19:45:41 +0000
+Message-ID: <20392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20082#issuecomment-260207312
-X-GitHub-Login: nhooyr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20392
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got it to build by skipping tests:
+###### Things done
 
-```
-  nixpkgs.config.packageOverrides = pkgs: with pkgs; {
-    go = lib.overrideDerivation go (attrs: rec {
-      name = "go-${version}-dev";
-      version = "1.8";
-      src = fetchgit {
-        url = "https://github.com/golang/go";
-        rev = "5b147122d6094b792a027b892884b994fe77a4d6";
-        sha256 = "10559jqy6cmq8dpyws2zg8q6df0hm93r9r46x469nd3mqf3mmdxn";
-        leaveDotGit = true;
-      };
-      buildInputs = go.buildInputs ++ [git];
-      installPhase =
-      ''
-      cp -r . $GOROOT
-      ( cd $GOROOT/src && ./make.bash )
-      '';
-    });
-    buildGoPackage = callPackage /etc/nixos/nixpkgs/pkgs/development/go-modules/generic {};
-  };
-```
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20392
+base-commit: 1ac5869907a9bbe9bb361e9d1a248bbb848c8544
