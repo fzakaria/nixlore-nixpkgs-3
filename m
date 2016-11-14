@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 12.0.3 -> 13.0.1
-Date: Mon, 14 Nov 2016 20:52:09 +0000
-Message-ID: <20418.c260458885@nixpkgs.nixlore.dev>
-In-Reply-To: <20418@nixpkgs.nixlore.dev>
-References: <20418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-wormhole: init at 0.8.1
+Date: Mon, 14 Nov 2016 20:57:34 +0000
+Message-ID: <20386.c260460260@nixpkgs.nixlore.dev>
+In-Reply-To: <20386@nixpkgs.nixlore.dev>
+References: <20386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20418#issuecomment-260458885
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20386#issuecomment-260460260
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj, thanks for your PR! By analyzing the history of the files in this pull request, we identified @vcunat, @wkennington and @edolstra to be potential reviewers.
+How do I run tests?
