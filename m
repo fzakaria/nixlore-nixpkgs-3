@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix shell into python package with c extensions fails building
-Date: Mon, 14 Nov 2016 20:10:26 +0000
-Message-ID: <20415.c260447886@nixpkgs.nixlore.dev>
-In-Reply-To: <20415@nixpkgs.nixlore.dev>
-References: <20415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: adding (python*Full) aliases for all versions of cpython
+Date: Mon, 14 Nov 2016 20:11:04 +0000
+Message-ID: <20350.merged.1479154264@nixpkgs.nixlore.dev>
+In-Reply-To: <20350@nixpkgs.nixlore.dev>
+References: <20350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20415#issuecomment-260447886
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20350
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/18970
-
-This is a duplicate, is it not?
+Merged into master as 870fc844126d7fec49bfff4f82fcc852248ffd92.
