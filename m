@@ -1,29 +1,38 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.batteries: 2.5.2 -> 2.5.3
-Date: Mon, 14 Nov 2016 08:04:17 +0000
-Message-ID: <20403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.batteries: 2.5.2 -> 2.5.3
+Date: Mon, 14 Nov 2016 08:04:18 +0000
+Message-ID: <20403.patch.86f63755f5cc@nixpkgs.nixlore.dev>
+In-Reply-To: <20403@nixpkgs.nixlore.dev>
+References: <20403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20403/commits/86f63755f5cc2635a428c21a2f633a0f0bb32292
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/20403
-base-commit: 8ef3eaeb4e531929ec29a880cb4c67f790e5eb70
+ pkgs/development/ocaml-modules/batteries/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/batteries/default.nix b/pkgs/development/ocaml-modules/batteries/default.nix
+index 904a214c34f5..d24c61745104 100644
+--- a/pkgs/development/ocaml-modules/batteries/default.nix
++++ b/pkgs/development/ocaml-modules/batteries/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchzip, ocaml, findlib, ocamlbuild, qtest }:
+ 
+-let version = "2.5.2"; in
++let version = "2.5.3"; in
+ 
+ stdenv.mkDerivation {
+   name = "ocaml-batteries-${version}";
+ 
+   src = fetchzip {
+     url = "https://github.com/ocaml-batteries-team/batteries-included/archive/v${version}.tar.gz";
+-    sha256 = "01v7sp8vsqlfrmpji5pkrsjl43r3q8hk1a4z4lmyy9y2i0fqwl07";
++    sha256 = "047v05qy0526ad52hzhfa0giczhyzbmw9fwsn6l319icq77ms6jh";
+   };
+ 
+   buildInputs = [ ocaml findlib ocamlbuild qtest ];
