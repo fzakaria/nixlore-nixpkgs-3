@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "dyrnade" <dyrnade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build fails; works when retried repeatedly
-Date: Mon, 14 Nov 2016 17:14:45 +0000
-Message-ID: <20394.c260398200@nixpkgs.nixlore.dev>
-In-Reply-To: <20394@nixpkgs.nixlore.dev>
-References: <20394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Simplenote: init at 1.0.6
+Date: Mon, 14 Nov 2016 17:40:31 +0000
+Message-ID: <20289.c260405198@nixpkgs.nixlore.dev>
+In-Reply-To: <20289@nixpkgs.nixlore.dev>
+References: <20289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20394#issuecomment-260398200
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20289#issuecomment-260405198
+X-GitHub-Login: dyrnade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Useful logs would be to see how it fails and how it succeeds? Are all the failures producing the same or similar log output? I'd just paste all examples of the thing so we can diff to see what's causing the breakage.
+@FRidh squashed commits.
