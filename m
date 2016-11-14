@@ -1,22 +1,18 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity: init 2.2
-Date: Mon, 14 Nov 2016 16:10:47 +0000
-Message-ID: <20408.rc87832558@nixpkgs.nixlore.dev>
-In-Reply-To: <20408.patch.04121437bea4@nixpkgs.nixlore.dev>
-References: <20408@nixpkgs.nixlore.dev> <20408.patch.04121437bea4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] w_scan: init at 20161022
+Date: Mon, 14 Nov 2016 16:17:26 +0000
+Message-ID: <20414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20408#discussion_r87832558
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20414
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-> @@ -60,6 +60,7 @@
->    bcarrell = "Brandon Carrell <brandoncarrell@gmail.com>";
->    bcdarwin = "Ben Darwin <bcdarwin@gmail.com>";
->    bdimcheff = "Brandon Dimcheff <brandon@dimcheff.com>";
-> +  bedoj = "Justin Bedő <cu@cua0.org>";
+###### Motivation for this change
+Sometimes scan (dvb-apps) does not work [(example)](https://angrytechnician.wordpress.com/2013/05/08/another-way-to-scan-dvb-channels-w_scan/) while w_scan does the job.
 
-@jbedo, could you rename to `jbedo`, so it matches your GitHub nick?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20414
+base-commit: 52d4599b5291bec64ed3927aa29e06bb3376e5d9
