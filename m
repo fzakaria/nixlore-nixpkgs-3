@@ -1,17 +1,35 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity: init 2.2
-Date: Mon, 14 Nov 2016 10:37:14 +0000
-Message-ID: <20408.r8369159@nixpkgs.nixlore.dev>
-In-Reply-To: <20408@nixpkgs.nixlore.dev>
-References: <20408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Xfce4 panel plugins
+Date: Mon, 14 Nov 2016 10:44:25 +0000
+Message-ID: <20410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20408#pullrequestreview-8369159
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20410
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minor nitpicks, otherwise looks good.
+###### Motivation for this change
 
-I'm not familiar with virtualization, so I haven't reviewed build-support/singularity well.
+Update some XFCE plugins
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20410
+base-commit: ce4cf12a3b507662b39cf0acbe438e069b6639fa
