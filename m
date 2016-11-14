@@ -1,15 +1,35 @@
 From: "mikefaille" <mikefaille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: 1.8.6 -> 1.8.7
-Date: Mon, 14 Nov 2016 05:23:21 +0000
-Message-ID: <20401.c260250988@nixpkgs.nixlore.dev>
-In-Reply-To: <20401@nixpkgs.nixlore.dev>
-References: <20401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-machine-kvm: init at master/37bb4cc67
+Date: Mon, 14 Nov 2016 07:13:18 +0000
+Message-ID: <20402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20401#issuecomment-260250988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20402
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please, push this bug fix to Nixos 16.09 stable. ty.
+###### Motivation for this change
+
+I need kvm/libvirt plugin for docker machine.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20402
+base-commit: 8ef3eaeb4e531929ec29a880cb4c67f790e5eb70
