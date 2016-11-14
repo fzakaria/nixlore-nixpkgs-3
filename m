@@ -1,21 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "non-Jedi" <non-Jedi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mention Bot
-Date: Mon, 14 Nov 2016 19:00:13 +0000
-Message-ID: <20375.c260427874@nixpkgs.nixlore.dev>
-In-Reply-To: <20375@nixpkgs.nixlore.dev>
-References: <20375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python: pint: init at 0.7.2
+Date: Mon, 14 Nov 2016 19:03:32 +0000
+Message-ID: <20396.rc87869036@nixpkgs.nixlore.dev>
+In-Reply-To: <20396.rc87758842@nixpkgs.nixlore.dev>
+References: <20396@nixpkgs.nixlore.dev> <20396.rc87758842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20375#issuecomment-260427874
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20396#discussion_r87869036
+X-GitHub-Login: non-Jedi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are we really reliant on the bot that trying out own instance would disrupt anything in a major way?
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -14909,6 +14909,20 @@ in {
+> [...]
+> +
+> +    meta = {
+> +      description = "Physical quantities module";
+> +      license = licenses.bsd3;
+> +    };
+> +
+> +    src = pkgs.fetchurl {
+> +      url = "https://pypi.python.org/packages/c5/e5/1c317a30e51810d6ac1d744a6c232569c5a06d4478bdd20c2f0614d117e7/Pint-0.7.2.tar.gz";
 
-Currently its not functioning as it is supposed to, so I am in favor of trying out our own instance.
-
-> @FRidh What are these "other" issues? 
-
-That which you also mention, not pinging those that explicitly opted in for certain files.
+Huh. I've never encountered a case-sensitive url before. Thanks.
