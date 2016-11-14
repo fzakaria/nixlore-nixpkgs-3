@@ -1,22 +1,17 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: adding (python*Full) aliases for all versions of cpython
-Date: Mon, 14 Nov 2016 20:22:27 +0000
-Message-ID: <20350.rc87884541@nixpkgs.nixlore.dev>
-In-Reply-To: <20350.patch.ac7804cfbd2e@nixpkgs.nixlore.dev>
-References: <20350@nixpkgs.nixlore.dev> <20350.patch.ac7804cfbd2e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python: pint: init at 0.7.2
+Date: Mon, 14 Nov 2016 20:26:19 +0000
+Message-ID: <20396.c260452176@nixpkgs.nixlore.dev>
+In-Reply-To: <20396@nixpkgs.nixlore.dev>
+References: <20396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20350#discussion_r87884541
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20396#issuecomment-260452176
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5549,7 +5549,13 @@ in
->    # These are for compatibility and should not be used inside Nixpkgs.
->    pythonFull = python.override{x11Support=true;};
->    python2Full = python2.override{x11Support=true;};
-> +  python26Full = python26.override{includeModules=true;self=python26Full;};
+Could you squash the two commits?
 
-this set will be most helpful for re-packaging tox as actual application
+When this is done, I think we will be good to go.
