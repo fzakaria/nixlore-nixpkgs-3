@@ -1,15 +1,15 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-plover: 3.0.0 -> 3.1.0
-Date: Mon, 14 Nov 2016 20:18:46 +0000
-Message-ID: <20337.c260450042@nixpkgs.nixlore.dev>
-In-Reply-To: <20337@nixpkgs.nixlore.dev>
-References: <20337@nixpkgs.nixlore.dev>
+Subject: Re: nix shell into python package with c extensions fails building
+Date: Mon, 14 Nov 2016 20:19:57 +0000
+Message-ID: <20415.c260450388@nixpkgs.nixlore.dev>
+In-Reply-To: <20415@nixpkgs.nixlore.dev>
+References: <20415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20337#issuecomment-260450042
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20415#issuecomment-260450388
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 postPatch is still needed (still fails without it), and @FRidh should I make a different PR for moving it out of python-packages.nix (because this upgrades as well)?
+yikes, i messed up and forgot about that one, i'm sorry
