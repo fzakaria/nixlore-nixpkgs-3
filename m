@@ -1,22 +1,30 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-wormhole: init at 0.8.1
-Date: Mon, 14 Nov 2016 08:11:42 +0000
-Message-ID: <20386.rc87753079@nixpkgs.nixlore.dev>
-In-Reply-To: <20386.rc87719820@nixpkgs.nixlore.dev>
-References: <20386@nixpkgs.nixlore.dev> <20386.rc87719820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-machine-kvm: init at master/37bb4cc67
+Date: Mon, 14 Nov 2016 08:19:52 +0000
+Message-ID: <20402.rc87753913@nixpkgs.nixlore.dev>
+In-Reply-To: <20402.patch.22e1ed49860e@nixpkgs.nixlore.dev>
+References: <20402@nixpkgs.nixlore.dev> <20402.patch.22e1ed49860e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20386#discussion_r87753079
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20402#discussion_r87753913
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -13837,6 +13853,7 @@ in {
->      };
->    };
->  
-> +  magic-wormhole = callPackage ../tools/misc/magic-wormhole {};
+> diff --git a/pkgs/applications/networking/cluster/docker-machine-kvm/default.nix b/pkgs/applications/networking/cluster/docker-machine-kvm/default.nix
+> @@ -0,0 +1,30 @@
+> +{ stdenv, buildGoPackage, fetchFromGitHub, libvirt, libvirt-glib, kvm, docker-machine }:
+> +
+> +buildGoPackage rec {
+> +    name = "docker-machine-kvm-${version}";
+> +    version = "20160801-${stdenv.lib.strings.substring 0 7 rev}";
 
-None. `youtube-dl` shouldn't be there either, just as ansible and awscli and some others shouldn't be there.
+we usually prefer released versions instead of nightly builds.
+To achieve it with golang just go to project directory and say:
+
+```
+git checkout v0.7.0
+```
+
+before building.
