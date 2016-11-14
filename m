@@ -1,30 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-machine-kvm: init at master/37bb4cc67
-Date: Mon, 14 Nov 2016 08:19:52 +0000
-Message-ID: <20402.rc87753913@nixpkgs.nixlore.dev>
-In-Reply-To: <20402.patch.22e1ed49860e@nixpkgs.nixlore.dev>
-References: <20402@nixpkgs.nixlore.dev> <20402.patch.22e1ed49860e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ocamlPackages.alcotest: 0.4.5 -> 0.7.2
+Date: Mon, 14 Nov 2016 08:20:59 +0000
+Message-ID: <20404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20402#discussion_r87753913
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20404
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/docker-machine-kvm/default.nix b/pkgs/applications/networking/cluster/docker-machine-kvm/default.nix
-> @@ -0,0 +1,30 @@
-> +{ stdenv, buildGoPackage, fetchFromGitHub, libvirt, libvirt-glib, kvm, docker-machine }:
-> +
-> +buildGoPackage rec {
-> +    name = "docker-machine-kvm-${version}";
-> +    version = "20160801-${stdenv.lib.strings.substring 0 7 rev}";
+###### Things done
 
-we usually prefer released versions instead of nightly builds.
-To achieve it with golang just go to project directory and say:
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-git checkout v0.7.0
-```
-
-before building.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20404
+base-commit: 97a496a472ded2ca22a5a1bdf91752cd3e1b8df0
