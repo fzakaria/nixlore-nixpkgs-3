@@ -1,15 +1,29 @@
-From: "awjamison" <awjamison@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build fails; works when retried repeatedly
-Date: Mon, 14 Nov 2016 07:41:52 +0000
-Message-ID: <20394.c260267993@nixpkgs.nixlore.dev>
-In-Reply-To: <20394@nixpkgs.nixlore.dev>
-References: <20394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.batteries: 2.5.2 -> 2.5.3
+Date: Mon, 14 Nov 2016 08:04:17 +0000
+Message-ID: <20403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20394#issuecomment-260267993
-X-GitHub-Login: awjamison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20403
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly related, I have observed transient build failures for dbus after updating the unstable channel. It succeeded on the third attempt.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20403
+base-commit: 8ef3eaeb4e531929ec29a880cb4c67f790e5eb70
