@@ -1,23 +1,15 @@
-From: "mikefaille" <mikefaille@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-machine-kvm: init at master/37bb4cc67
-Date: Mon, 14 Nov 2016 15:11:23 +0000
-Message-ID: <20402.rc87818769@nixpkgs.nixlore.dev>
-In-Reply-To: <20402.rc87753913@nixpkgs.nixlore.dev>
-References: <20402@nixpkgs.nixlore.dev> <20402.rc87753913@nixpkgs.nixlore.dev>
+Subject: Re: broadcom_sta fail to build due `linux-4.8.patch' checksum mismatch
+Date: Mon, 14 Nov 2016 15:11:25 +0000
+Message-ID: <20382.c260360876@nixpkgs.nixlore.dev>
+In-Reply-To: <20382@nixpkgs.nixlore.dev>
+References: <20382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20402#discussion_r87818769
-X-GitHub-Login: mikefaille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20382#issuecomment-260360876
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/docker-machine-kvm/default.nix b/pkgs/applications/networking/cluster/docker-machine-kvm/default.nix
-> @@ -0,0 +1,30 @@
-> +{ stdenv, buildGoPackage, fetchFromGitHub, libvirt, libvirt-glib, kvm, docker-machine }:
-> +
-> +buildGoPackage rec {
-> +    name = "docker-machine-kvm-${version}";
-> +    version = "20160801-${stdenv.lib.strings.substring 0 7 rev}";
-
-I'll try. I had some troubles with v0.7.0. Last updates (few) fix it (I think). After tests, if I have same issues with v0.7, I'll ask maintainer to tag master.
+I fixed this in #20412
