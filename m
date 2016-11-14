@@ -1,23 +1,17 @@
 From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] singularity: init 2.2
-Date: Mon, 14 Nov 2016 10:35:31 +0000
-Message-ID: <20408.rc87774215@nixpkgs.nixlore.dev>
-In-Reply-To: <20408.rc87771731@nixpkgs.nixlore.dev>
-References: <20408@nixpkgs.nixlore.dev> <20408.rc87771731@nixpkgs.nixlore.dev>
+Date: Mon, 14 Nov 2016 10:37:14 +0000
+Message-ID: <20408.r8369159@nixpkgs.nixlore.dev>
+In-Reply-To: <20408@nixpkgs.nixlore.dev>
+References: <20408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20408#discussion_r87774215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20408#pullrequestreview-8369159
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -281,6 +281,8 @@ in
->    nixBufferBuilders = import ../build-support/emacs/buffer.nix { inherit (pkgs) lib writeText; inherit (emacsPackagesNg) inherit-local; };
->  
->    pathsFromGraph = ../build-support/kernel/paths-from-graph.pl;
-> +  
-> +  singularityTools = callPackage ../build-support/singularity { };
+Minor nitpicks, otherwise looks good.
 
-Might be good to rename to `build-support/singularity-tools`, so attribute path matches the file name.
+I'm not familiar with virtualization, so I haven't reviewed build-support/singularity well.
