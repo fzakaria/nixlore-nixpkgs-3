@@ -1,15 +1,22 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "musteresel" <musteresel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.batteries: 2.5.2 -> 2.5.3
-Date: Mon, 14 Nov 2016 22:13:24 +0000
-Message-ID: <20403.merged.1479161604@nixpkgs.nixlore.dev>
-In-Reply-To: <20403@nixpkgs.nixlore.dev>
-References: <20403@nixpkgs.nixlore.dev>
+Subject: Re: user not removed + home directory not created + NixOS confused
+Date: Mon, 14 Nov 2016 22:13:37 +0000
+Message-ID: <20406.c260480469@nixpkgs.nixlore.dev>
+In-Reply-To: <20406@nixpkgs.nixlore.dev>
+References: <20406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20403
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20406#issuecomment-260480469
+X-GitHub-Login: musteresel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcd37fdef34c63ef32ec33a0482c2d6b2d297441.
+I was investigating why `/etc/passwd` (and `/etc/group`) weren't usable (or to be precisely, writable). Running `mount` gives me (apart from a too huge list ... 2 pages is far too much for this setup):
+
+```
+/dev/mmcblk0p1 on /etc/passwd type ext4 (ro,relatime,data=ordered)
+/dev/mmcblk0p1 on /etc/group type ext4 (ro,relatime,data=ordered)
+```
+
+`/dev/mmcblk0p1` is the SD card from which I'm running the backup (NixOS) system. This looks **very** wrong to me.
