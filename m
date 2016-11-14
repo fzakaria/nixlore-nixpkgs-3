@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "moretea" <moretea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: easier detection of mass rebuilds
-Date: Sun, 13 Nov 2016 21:03:25 +0000
-Message-ID: <19045.c260212675@nixpkgs.nixlore.dev>
-In-Reply-To: <19045@nixpkgs.nixlore.dev>
-References: <19045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: kubernetes update package and module
+Date: Mon, 14 Nov 2016 10:54:33 +0000
+Message-ID: <19023.c260305771@nixpkgs.nixlore.dev>
+In-Reply-To: <19023@nixpkgs.nixlore.dev>
+References: <19023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19045#issuecomment-260212675
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19023#issuecomment-260305771
+X-GitHub-Login: moretea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Comming from https://github.com/NixOS/nixpkgs/issues/20393, let me give this a +1, and try @vcunat's tool.
+@offlinehacker Can I ask why you have opted to run all these k8s components in docker containers, instead of running the binaries directly?
