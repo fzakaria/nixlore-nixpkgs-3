@@ -1,31 +1,34 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] broadcom_sta: Fix hash
-Date: Mon, 14 Nov 2016 14:37:09 +0000
-Message-ID: <20412.patch.91ae568ec75d@nixpkgs.nixlore.dev>
-In-Reply-To: <20412@nixpkgs.nixlore.dev>
-References: <20412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: 4.9-rc4 -> 4.9-rc5
+Date: Mon, 14 Nov 2016 14:42:08 +0000
+Message-ID: <20413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20412/commits/91ae568ec75d4ac2f483554c0259736aea96230e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20413
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/broadcom-sta/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
-index c3842959883a..5814c184e660 100644
---- a/pkgs/os-specific/linux/broadcom-sta/default.nix
-+++ b/pkgs/os-specific/linux/broadcom-sta/default.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation {
-     (fetchpatch {
-       name = "linux-4.8.patch";
-       url = "https://aur.archlinux.org/cgit/aur.git/plain/004-linux48.patch?h=broadcom-wl-dkms";
--      sha256 = "0s8apf6l3qm9kln451g4z0pr13f4jdgyval1vfl2abg0dqc5xfhs";
-+      sha256 = "1g1gazxx67kxyw242cli6bf62il7ikzmf0w6v14k44j6b4bihcax";
-     })
-   ];
- 
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20413
+base-commit: 7981d3437de6a3fecd36f722bc882ceb2cf0eb64
