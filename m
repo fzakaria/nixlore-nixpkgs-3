@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-wormhole: init at 0.8.1
-Date: Mon, 14 Nov 2016 21:02:12 +0000
-Message-ID: <20386.c260461475@nixpkgs.nixlore.dev>
-In-Reply-To: <20386@nixpkgs.nixlore.dev>
-References: <20386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 12.0.3 -> 13.0.1
+Date: Mon, 14 Nov 2016 21:05:19 +0000
+Message-ID: <20418.c260462251@nixpkgs.nixlore.dev>
+In-Reply-To: <20418@nixpkgs.nixlore.dev>
+References: <20418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20386#issuecomment-260461475
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20418#issuecomment-260462251
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default it runs [`pythons setup.py test`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/build-python-package.nix#L71).
-
-Sometimes, another test runner is needed. See `python-packages.nix` for examples where the `checkPhase` is passed to `buildPythonPackage`.
+You did try running 13.0.0 and/or 13.0.1, right? What driver was it?
