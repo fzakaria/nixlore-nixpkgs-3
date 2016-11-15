@@ -1,31 +1,31 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pygobject3: multiple outputs
-Date: Tue, 15 Nov 2016 13:18:06 +0000
-Message-ID: <20428.patch.cec12416773c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] atkmm: multiple outputs
+Date: Tue, 15 Nov 2016 13:18:07 +0000
+Message-ID: <20428.patch.6f36042eeaf9@nixpkgs.nixlore.dev>
 In-Reply-To: <20428@nixpkgs.nixlore.dev>
 References: <20428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20428/commits/cec12416773c0bde99bcb80f8e2fe9482a6a5352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20428/commits/6f36042eeaf9a9d7627c8b854bfde593888716ef
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygobject/3.nix | 2 ++
+ pkgs/development/libraries/atkmm/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
-index dfddd7dddbdb..33bb1d5a4cab 100644
---- a/pkgs/development/python-modules/pygobject/3.nix
-+++ b/pkgs/development/python-modules/pygobject/3.nix
-@@ -10,6 +10,8 @@ mkPythonDerivation rec {
-     sha256 = "08b29cfb08efc80f7a8630a2734dec65a99c1b59f1e5771c671d2e4ed8a5cbe7";
+diff --git a/pkgs/development/libraries/atkmm/default.nix b/pkgs/development/libraries/atkmm/default.nix
+index a10d730d06e4..e1cfb488be88 100644
+--- a/pkgs/development/libraries/atkmm/default.nix
++++ b/pkgs/development/libraries/atkmm/default.nix
+@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
+     sha256 = "ff95385759e2af23828d4056356f25376cfabc41e690ac1df055371537e458bd";
    };
  
 +  outputs = [ "out" "dev" ];
 +
-   buildInputs = [ pkgconfig glib gobjectIntrospection ]
-                  ++ stdenv.lib.optionals stdenv.isDarwin [ which ncurses ];
-   propagatedBuildInputs = [ pycairo cairo ];
+   propagatedBuildInputs = [ atk glibmm ];
+ 
+   nativeBuildInputs = [ pkgconfig ];
