@@ -1,46 +1,57 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] installation-cd-graphical-kde: put manual link directly on desktop
-Date: Tue, 15 Nov 2016 13:28:19 +0000
-Message-ID: <20433.patch.66d9772f0b79@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] startkde: install default GTK config if needed
+Date: Tue, 15 Nov 2016 13:28:20 +0000
+Message-ID: <20433.patch.7397dabc981e@nixpkgs.nixlore.dev>
 In-Reply-To: <20433@nixpkgs.nixlore.dev>
 References: <20433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20433/commits/66d9772f0b79d4999b9f032f720d87ea7682377f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20433/commits/7397dabc981eacb6069c447a8c56739846c84ee7
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cd-dvd/installation-cd-graphical-kde.nix          | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ .../kde-5/plasma/startkde/startkde.sh         | 28 +++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix
-index bf233e24797f..c44dff3bb60d 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix
-@@ -53,21 +53,14 @@ with lib;
-   # Don't start the X server by default.
-   services.xserver.autorun = mkForce false;
+diff --git a/pkgs/desktops/kde-5/plasma/startkde/startkde.sh b/pkgs/desktops/kde-5/plasma/startkde/startkde.sh
+index 256f9949e834..d3b460f966b6 100755
+--- a/pkgs/desktops/kde-5/plasma/startkde/startkde.sh
++++ b/pkgs/desktops/kde-5/plasma/startkde/startkde.sh
+@@ -6,6 +6,34 @@ export QT_PLUGIN_PATH="$QT_PLUGIN_PATH${QT_PLUGIN_PATH:+:}@QT_PLUGIN_PATH@"
+ export QML_IMPORT_PATH="$QML_IMPORT_PATH${QML_IMPORT_PATH:+:}@QML_IMPORT_PATH@"
+ export QML2_IMPORT_PATH="$QML2_IMPORT_PATH${QML2_IMPORT_PATH:+:}@QML2_IMPORT_PATH@"
  
--  # Custom kde-workspace adding some icons on the desktop
-   system.activationScripts.installerDesktop = let
--    openManual = pkgs.writeScript "nixos-manual.sh" ''
--      #!${pkgs.stdenv.shell}
--      cd ${config.system.build.manual.manual}/share/doc/nixos/
--      firefox ./index.html
--    '';
--
-     desktopFile = pkgs.writeText "nixos-manual.desktop" ''
-       [Desktop Entry]
-       Version=1.0
-       Type=Application
-       Name=NixOS Manual
--      Exec=${openManual}
--      Icon=firefox
-+      Exec=firefox ${config.system.build.manual.manual}/share/doc/nixos/index.html
-+      Icon=text-html
-     '';
- 
-   in ''
++# Set the default GTK 2 theme
++if [ ! -e $HOME/.gtkrc-2.0 -a -e /run/current-system/sw/share/themes/Breeze/gtk-2.0/gtkrc ]; then
++    cat >$HOME/.gtkrc-2.0 <<EOF
++# Default GTK+ 2 config for NixOS KDE 5
++include "/run/current-system/sw/share/themes/Breeze/gtk-2.0/gtkrc"
++gtk-theme-name="Breeze"
++gtk-icon-theme-name="breeze"
++gtk-fallback-icon-theme="hicolor"
++gtk-cursor-theme-name="breeze_cursors"
++gtk-toolbar-style=GTK_TOOLBAR_ICONS
++gtk-menu-images=1
++gtk-button-images=1
++EOF
++fi
++
++if [ ! -e $HOME/.config/gtk-3.0/settings.ini -a -e /run/current-system/sw/share/themes/Breeze/gtk-3.0 ]; then
++    cat >$HOME/.config/gtk-3.0/settings.ini <<EOF
++[Settings]
++gtk-theme-name=Breeze
++gtk-icon-theme-name=breeze
++gtk-fallback-icon-theme=hicolor
++gtk-cursor-theme-name=breeze_cursors
++gtk-toolbar-style=GTK_TOOLBAR_ICONS
++gtk-menu-images=1
++gtk-button-images=1
++EOF
++fi
++
+ # The KDE icon cache is supposed to update itself
+ # automatically, but it uses the timestamp on the icon
+ # theme directory as a trigger.  Since in Nix the
