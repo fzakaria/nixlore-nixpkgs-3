@@ -1,21 +1,34 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Use KDE 5 for the graphical installation DVD
-Date: Tue, 15 Nov 2016 21:10:31 +0000
-Message-ID: <20433.c260769126@nixpkgs.nixlore.dev>
-In-Reply-To: <20433@nixpkgs.nixlore.dev>
-References: <20433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gradle: 3.1 -> 3.2
+Date: Tue, 15 Nov 2016 21:12:09 +0000
+Message-ID: <20447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20433#issuecomment-260769126
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20447
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like it's pulled in by Okular
+###### Motivation for this change
+Update
 
-Yeah, unfortunately, KDE plans to continue releasing Qt 4-based applications until December 2017.
+###### Things done
 
-> and breeze-qt4 and phonon-backend-gstreamer-qt4. Can the latter 2 be disabled somehow?
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Commit 8c3aa5a in this PR adds an option to disable them.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20447
+base-commit: 2ca507a2b8408228cacb56f59dfbf0039bcff6c2
