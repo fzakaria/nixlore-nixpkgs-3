@@ -1,81 +1,111 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] Java packages
-Date: Tue, 15 Nov 2016 20:11:46 +0000
-Message-ID: <20444@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] Build support
+Date: Tue, 15 Nov 2016 20:11:47 +0000
+Message-ID: <20444.patch.d849c0e2e123@nixpkgs.nixlore.dev>
+In-Reply-To: <20444@nixpkgs.nixlore.dev>
+References: <20444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20444/commits/d849c0e2e1236b22e298254e75f8d30a665af66f
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: I am replacing #12770 with this.
-
-I have taken most of the concepts from the mentioned PR and cleaned them up.
-I have also added a full build of JUnit 4.12 and a sample project, which uses said JUnit version.
-
-Most artifacts are binaries because an extremely simplistic project like the one I created requires hundreds of artifacts. Building all of those from source is (surprisingly) impossible. - The Java world for you :D
-
-I am terrible at rebasing in git, so I suggest we squash upon PR merge. (I did things out of order and in weird chunks, so it would not be a straight rebase with squashing; unless we remove context)
-
-Here is what I have done:
-
-**Build support**
-
-Essentially what was already in #12770 except much less copying because as it turns out, Maven does like symbolic links if you do it right :)
-I have a way to fetch Maven Central binaries (`fetchMaven`) and a build helper (`mavenbuild`).
-I have also added optional `skipTests` and `quiet` parameters (both of which default to `true`).
-
-Why default `skipTests` to `true`?
-Turns out, JUnit expects `hamcrest-core` on the classpath without defining it as an explicit runtime dependency. If somebody knows how to convince a `pom.xml` that depends on JUnit but not `hamcrest-core` to run tests in offline mode, please do provide feedback.
-
-**Plugins**
-
-I have added a large number of default Maven plugins.
-Theses are needed to get Maven to do anything at all...
-I have created `mavenMinimal` for this purpose, a list of plugins and their dependencies that are required no matter what you are building. This list of automatically included when using `mavenbuild`.
-
-**Libraries**
-
-So far, I have all the libraries that are needed to
-- Run Maven (3.3.9)
-- Build JUnit 4.12
-- Run tests using JUnit 4.12
-
-**Mirror**
-
-I have added a `maven` alias to the `fetchurl` mirrors. This is not strictly required but may help in the future if URLs change or another mirror can be added.
-
-**Useful stuff**
-
-- JUnit 4.12
-- Maven-Hello v1.0 and v1.1 (sample project to prove things work, code on GitHub)
-
-**Collections**
-
-Generally, if you have one of the Maven libraries that you depend on, they eventually pull in all their brothers and sisters with the same versions numbers as well. So I created `mavenLibs` collections to make things easier.
-
-**SHA512**
-
-Sorry @copumpkin, I know we just talked about it but the number of SHA512 in my branch had already been in the triple digits, so I kept it this way. (Forgive me :D)
-
-**Maven**
-
-The Maven/Java environment is dirty, crazy and unorganized for the most part.
-Try building a "Hello World" application and you need to pull in hundreds of dependencies.
-Don't even think about building all of those from source (see #12770) for examples of circular dependencies and seemingly endless chains of dependencies that will feel like time travel into the beginnings of Java.
-This is why the code in this PR looks the way it does and lists more than 3,500 new LoC.
-Compared to the old PR I have already abstracted and massively simplified...
-
-**Future**
-
-I would ask for any feedback I can get here.
-This has been a lot of work but if most people are against this, I won't be mad.
-If we decide to include `javaPackages` into nixpkgs, we should definitely write some documentation, which is why I added the appropriate label.
-
-Note sure what else to say...
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/20444
-base-commit: 08779a71e996a8d2a8a1f185d04e7d833b8c7884
+ pkgs/build-support/fetchurl/mirrors.nix       |  5 ++++
+ .../java-modules/build-maven-package.nix      | 26 +++++++++++++++++++
+ pkgs/development/java-modules/m2install.nix   | 21 +++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 4 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/java-modules/build-maven-package.nix
+ create mode 100644 pkgs/development/java-modules/m2install.nix
+
+diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
+index 5ae5eb105e79..0304165828f0 100644
+--- a/pkgs/build-support/fetchurl/mirrors.nix
++++ b/pkgs/build-support/fetchurl/mirrors.nix
+@@ -396,4 +396,9 @@ rec {
+     https://archive.mozilla.org/pub/
+   ];
+ 
++  # Maven Central
++  maven = [
++    http://repo1.maven.org/maven2
++    http://central.maven.org/maven2
++  ];
+ }
+diff --git a/pkgs/development/java-modules/build-maven-package.nix b/pkgs/development/java-modules/build-maven-package.nix
+new file mode 100644
+index 000000000000..182740c552d8
+--- /dev/null
++++ b/pkgs/development/java-modules/build-maven-package.nix
+@@ -0,0 +1,26 @@
++{ stdenv, maven, lib }:
++{ mavenDeps, src, name, meta, m2Path, ... }:
++
++with builtins;
++with lib;
++
++stdenv.mkDerivation rec {
++  inherit mavenDeps src name meta m2Path;
++
++  flatDeps = flatten mavenDeps;
++
++  propagatedBuildInput = [ maven ] ++ flatDeps;
++
++  find = ''find ${foldl' (x: y: x + " " + y) "" (map (x: x + "/m2/") flatDeps)} -type d -printf '%P\n' | xargs -I {} mkdir -p $out/m2/{}'';
++  copy = ''cp -rs ${foldl' (x: y: x + " " + y) "" (map (x: x + "/m2/*") flatDeps)} $out/m2'';
++
++  buildPhase = ''
++    mkdir -p $out/m2/${m2Path}
++    ${optionalString (length flatDeps > 0) find}
++    ${optionalString (length flatDeps > 0) copy}
++    echo "<settings><mirrors>\
++        <mirror><id>tmpm2</id><url>file://$out/m2</url><mirrorOf>*</mirrorOf></mirror></mirrors>\
++        <localRepository>$out/m2</localRepository></settings>" >> $out/m2/settings.xml
++    ${maven}/bin/mvn clean install -Dmaven.test.skip=true -gs $out/m2/settings.xml
++  '';
++}
+diff --git a/pkgs/development/java-modules/m2install.nix b/pkgs/development/java-modules/m2install.nix
+new file mode 100644
+index 000000000000..56ae8132c61c
+--- /dev/null
++++ b/pkgs/development/java-modules/m2install.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchurl }:
++{ version, baseName, package, sha512, type ? "jar" }:
++
++let
++  name = "${baseName}-${version}";
++  m2Path = "${package}/${baseName}/${version}";
++  m2File = "${name}.${type}";
++  src = fetchurl rec {
++      inherit sha512;
++      url = "mirror://maven/${m2Path}/${m2File}";
++  };
++in stdenv.mkDerivation rec {
++  inherit name m2Path m2File src;
++
++  installPhase = ''
++    mkdir -p $out/m2/$m2Path
++    cp $src $out/m2/$m2Path/$m2File
++  '';
++
++  phases = "installPhase";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6cb32f3ce4df..bd0bdc0b5109 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9761,6 +9761,10 @@ in
+ 
+   leaps = callPackage ../development/tools/leaps { };
+ 
++  ### DEVELOPMENT / JAVA MODULES
++
++  javaPackages = recurseIntoAttrs (callPackage ./java-packages.nix { });
++
+   ### DEVELOPMENT / LISP MODULES
+ 
+   asdf = callPackage ../development/lisp-modules/asdf {
