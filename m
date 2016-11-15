@@ -1,25 +1,44 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-wormhole: init at 0.8.1
-Date: Tue, 15 Nov 2016 14:18:26 +0000
-Message-ID: <20386.c260652602@nixpkgs.nixlore.dev>
-In-Reply-To: <20386@nixpkgs.nixlore.dev>
-References: <20386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-bin: 49.0.2 -> 50.0
+Date: Tue, 15 Nov 2016 14:19:12 +0000
+Message-ID: <20434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20386#issuecomment-260652602
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20434
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tox is typically used to test against multiple Python versions. We're already doing that with Nix, so we shouldn't invoke `tox`.
+###### Motivation for this change
 
-> Why aren't the tests running when nix executes this?
+- Various security fixes
+- Updates to keyboard shortcuts
+     - Set a preference to have Ctrl+Tab cycle through tabs in recently used order
+     - View a page in Reader Mode by using Ctrl+Alt+R (command+alt+r on Mac)
+- Added option to Find in page that allows users to limit search to whole words only
+- Added Guarani (gn) locale
+- Added download protection for a large number of executable file types on Windows, Mac and Linux
+- Improved performance for SDK extensions or extensions using the SDK module loader
 
-As I wrote before:
+https://www.mozilla.org/en-US/firefox/50.0/releasenotes/
 
-> By default it runs pythons setup.py test.
-> 
-> Sometimes, another test runner is needed. See python-packages.nix for examples where the checkPhase is passed to buildPythonPackage.
+###### Things done
 
-See also the commits in https://github.com/FRidh/nixpkgs/tree/worm.
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20434
+base-commit: 39297fa36bb12d100421bc3831ea999fbfd37536
