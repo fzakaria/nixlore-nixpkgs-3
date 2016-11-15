@@ -1,15 +1,34 @@
 From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle: 3.1 -> 3.2
-Date: Tue, 15 Nov 2016 23:07:44 +0000
-Message-ID: <20447.c260799663@nixpkgs.nixlore.dev>
-In-Reply-To: <20447@nixpkgs.nixlore.dev>
-References: <20447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: 2.10.1 -> 2.10.2
+Date: Tue, 15 Nov 2016 23:08:31 +0000
+Message-ID: <20451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20447#issuecomment-260799663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20451
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm Yes, I do... It has to do with the fact that the native library version in the old versions is different (may not even exist in 2.5). I can take care of those later today or tomorrow, I did not realize they failed. (Navigating Hydra is still a mystery to me :D)
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20451
+base-commit: 3378638e4b47beb2ac92a5817113522bc47539ea
