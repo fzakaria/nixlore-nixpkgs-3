@@ -1,15 +1,34 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2016-11-08.1 -> 2016-11-14.1
-Date: Tue, 15 Nov 2016 17:32:24 +0000
-Message-ID: <20440.c260709560@nixpkgs.nixlore.dev>
-In-Reply-To: <20440@nixpkgs.nixlore.dev>
-References: <20440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: 4.4.31 -> 4.4.32
+Date: Tue, 15 Nov 2016 17:32:38 +0000
+Message-ID: <20441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20440#issuecomment-260709560
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20441
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@goetzst, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Profpatsch, @peti and @AndersonTorres to be potential reviewers.
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20441
+base-commit: 80eafb39e140b64f1366b26f5aa210ae2d80e68a
