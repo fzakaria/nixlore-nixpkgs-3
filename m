@@ -1,15 +1,15 @@
-From: "jazmit" <jazmit@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.purescript_0_10_1 build breaks at the test stage
-Date: Tue, 15 Nov 2016 23:31:49 +0000
-Message-ID: <20240.c260804739@nixpkgs.nixlore.dev>
-In-Reply-To: <20240@nixpkgs.nixlore.dev>
-References: <20240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle: 3.1 -> 3.2
+Date: Tue, 15 Nov 2016 23:39:22 +0000
+Message-ID: <20447.c260806196@nixpkgs.nixlore.dev>
+In-Reply-To: <20447@nixpkgs.nixlore.dev>
+References: <20447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20240#issuecomment-260804739
-X-GitHub-Login: jazmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20447#issuecomment-260806196
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can get purescript 0.10.1 up and running by cloning the repo with the fix in, then `sudo nixos-rebuild switch -I nixpkgs=/path/to/repo`
+I added the fix for 2.5 and 2.14.1 to the PR. All three versions build for me now.
