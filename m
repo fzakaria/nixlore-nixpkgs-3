@@ -1,20 +1,23 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hardware.sane.enable conflicts with opengl
-Date: Tue, 15 Nov 2016 02:18:22 +0000
-Message-ID: <20420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clamav service: refactor
+Date: Tue, 15 Nov 2016 03:49:44 +0000
+Message-ID: <20421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20420
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20421
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just updated to the latest nixos-unstable. nixos-rebuild gives
+* Sync systemd units with upstream. Upstream uses SIGUSR2 instead of SIGHUP to reload the clamd service.
 
-error: The unique option `environment.sessionVariables.LD_LIBRARY_PATH' is defined multiple times, in `/etc/nixos/nixpkgs/nixos/modules/services/hardware/sane.nix' and `/etc/nixos/nixpkgs/nixos/modules/hardware/opengl.nix'.
+* Convert freshclam service to a oneshot service activated by a systemd timer. This way we can make clamd wait for freshclam to finish fetching the virus database before failing to start if the database doesn't exist yet.
 
-setting `hardware.sane.enable = false` gets rid of the error, but that's obviously not ideal
+* Fixes console tools to work as expected as they require hardcoded config file locations.
+
+cc @spacekitteh @qknight @Phreedom
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20420
+GitHub: https://github.com/NixOS/nixpkgs/pull/20421
+base-commit: 02e9c88d778b06909d4ef5a2e7e417aaeecb89a7
