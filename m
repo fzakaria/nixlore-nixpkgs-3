@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "nixos-rebuild dry-build" just built something.
-Date: Tue, 15 Nov 2016 08:47:14 +0000
-Message-ID: <20422.c260581866@nixpkgs.nixlore.dev>
-In-Reply-To: <20422@nixpkgs.nixlore.dev>
-References: <20422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add protobuf 3.1.0
+Date: Tue, 15 Nov 2016 08:52:29 +0000
+Message-ID: <20291.c260582965@nixpkgs.nixlore.dev>
+In-Reply-To: <20291@nixpkgs.nixlore.dev>
+References: <20291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20422#issuecomment-260581866
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20291#issuecomment-260582965
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My guess is it is because of import from derivation (https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/cjdns.nix#L32). Eelco already mentioned this in in another thread
+@fpletz I applied your requested changes.
