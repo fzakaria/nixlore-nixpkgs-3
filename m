@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] subsurface init at 4.5.6 and dependencies (libdivecomputer, libmarble-ssrf, libgit2 @ 0.23.2)
-Date: Tue, 15 Nov 2016 03:56:35 +0000
-Message-ID: <20311.merged.1479182195@nixpkgs.nixlore.dev>
-In-Reply-To: <20311@nixpkgs.nixlore.dev>
-References: <20311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clamav service: refactor
+Date: Tue, 15 Nov 2016 04:00:20 +0000
+Message-ID: <20421.r8533960@nixpkgs.nixlore.dev>
+In-Reply-To: <20421@nixpkgs.nixlore.dev>
+References: <20421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20311
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20421#pullrequestreview-8533960
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bed505d7e4db8f398651c31c00fae7657bc823a.
+Approved.
+
+Reviewed-by: spacekitteh <spacekitteh@users.noreply.github.com>
