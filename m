@@ -1,31 +1,31 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] gtkmm2: multiple outputs
-Date: Tue, 15 Nov 2016 13:18:09 +0000
-Message-ID: <20428.patch.c871bb489b47@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] gtkmm3: multiple outputs
+Date: Tue, 15 Nov 2016 13:18:10 +0000
+Message-ID: <20428.patch.a6c2b2ef0efb@nixpkgs.nixlore.dev>
 In-Reply-To: <20428@nixpkgs.nixlore.dev>
 References: <20428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20428/commits/c871bb489b472aeb87323161d666639cfc09d959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20428/commits/a6c2b2ef0efb15fc2e60ae8a99c28b1daa003309
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gtkmm/2.x.nix | 2 ++
+ pkgs/development/libraries/gtkmm/3.x.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/gtkmm/2.x.nix b/pkgs/development/libraries/gtkmm/2.x.nix
-index 119e3f77f670..1ec2a7cd6f0d 100644
---- a/pkgs/development/libraries/gtkmm/2.x.nix
-+++ b/pkgs/development/libraries/gtkmm/2.x.nix
-@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0680a53b7bf90b4e4bf444d1d89e6df41c777e0bacc96e9c09fc4dd2f5fe6b72";
+diff --git a/pkgs/development/libraries/gtkmm/3.x.nix b/pkgs/development/libraries/gtkmm/3.x.nix
+index 8b2383f33cce..49055f6b4a95 100644
+--- a/pkgs/development/libraries/gtkmm/3.x.nix
++++ b/pkgs/development/libraries/gtkmm/3.x.nix
+@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
+     sha256 = "05da4d4b628fb20c8384630ddf478a3b5562952b2d6181fe28d58f6cbc0514f5";
    };
  
 +  outputs = [ "out" "dev" ];
 +
-   nativeBuildInputs = [pkgconfig];
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ epoxy ];
  
-   propagatedBuildInputs = [ glibmm gtk2 atkmm cairomm pangomm ];
