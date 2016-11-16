@@ -1,15 +1,34 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde5.applications: 16.08.2 -> 16.08.3
-Date: Wed, 16 Nov 2016 13:27:48 +0000
-Message-ID: <20432.merged.1479302868@nixpkgs.nixlore.dev>
-In-Reply-To: <20432@nixpkgs.nixlore.dev>
-References: <20432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jsduck: init version
+Date: Wed, 16 Nov 2016 13:28:58 +0000
+Message-ID: <20465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20432
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20465
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 137075ea3a390595374f8b646f87c3fc88023e1f.
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20465
+base-commit: 77847756f33b69c46fcdad272085cd8f91f59712
