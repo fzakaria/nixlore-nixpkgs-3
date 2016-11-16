@@ -1,17 +1,24 @@
-From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcjs: Add ghc-8.0 stage2 packages, update shims.
-Date: Wed, 16 Nov 2016 17:01:45 +0000
-Message-ID: <20442.c261005351@nixpkgs.nixlore.dev>
-In-Reply-To: <20442@nixpkgs.nixlore.dev>
-References: <20442@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 9
+Date: Wed, 16 Nov 2016 17:05:15 +0000
+Message-ID: <20462.c261006324@nixpkgs.nixlore.dev>
+In-Reply-To: <20462@nixpkgs.nixlore.dev>
+References: <20462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20442#issuecomment-261005351
-X-GitHub-Login: TravisWhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20462#issuecomment-261006324
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 ghcjs-boot provides its own Cabal (and booting "normally" with ghcjs-boot will provide it).
+mariadb needs updates for
 
-Any thoughts on having `haskell.compiler.ghcjs` provide the stage 2 packages? I'm not sure of the most idiomatic way of achieving this.
+```
+Fixes for the following security vulnerabilities:
+
+    CVE-2016-7440
+    CVE-2016-5584
+```
+
+https://mariadb.com/kb/en/mariadb/mariadb-10119-release-notes/
