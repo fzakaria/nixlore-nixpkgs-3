@@ -1,15 +1,28 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Rust updates
-Date: Wed, 16 Nov 2016 16:30:01 +0000
-Message-ID: <20460.merged.1479313801@nixpkgs.nixlore.dev>
-In-Reply-To: <20460@nixpkgs.nixlore.dev>
-References: <20460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doctl: 1.3.1 -> 1.5.0
+Date: Wed, 16 Nov 2016 16:30:32 +0000
+Message-ID: <20459.rc88273221@nixpkgs.nixlore.dev>
+In-Reply-To: <20459.rc88241263@nixpkgs.nixlore.dev>
+References: <20459@nixpkgs.nixlore.dev> <20459.rc88241263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20460
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20459#discussion_r88273221
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 244c18c70d8aef069ac32bb534ebad54ee430009.
+> diff --git a/pkgs/development/tools/doctl/default.nix b/pkgs/development/tools/doctl/default.nix
+> @@ -2,15 +2,24 @@
+> [...]
+> +  version = "1.5.0";
+> +  rev = "66f10023539b5e0e27485a34048366ca1133872f";
+>    goPackagePath = "github.com/digitalocean/doctl";
+>  
+> +  excludedPackages = "cmd/doctl-gen-doc cmd/install-doctl cmd/release-doctl";
+> +  buildFlagsArray = let t = "${goPackagePath}"; in ''
+> +     -ldflags=
+> +        -X ${t}.Major=1
+
+yeah that's what i was thinking :angel: 
+I'll update later today :wink:
