@@ -1,17 +1,17 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ghcjs-dom: Add overrides
-Date: Wed, 16 Nov 2016 19:24:24 +0000
-Message-ID: <20474.c261045235@nixpkgs.nixlore.dev>
-In-Reply-To: <20474@nixpkgs.nixlore.dev>
-References: <20474@nixpkgs.nixlore.dev>
+Subject: Re: haskell/mysql: test tries to connect to local mysql
+Date: Wed, 16 Nov 2016 19:30:56 +0000
+Message-ID: <20478.c261046959@nixpkgs.nixlore.dev>
+In-Reply-To: <20478@nixpkgs.nixlore.dev>
+References: <20478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20474#issuecomment-261045235
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20478#issuecomment-261046959
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TravisWhitaker OK cool. Probably the `libraryHaskellDepends` of `ghcjs-dom` will still need to be overridden.
+Wouldn't it be lovely if we could hook the NixOS services infrastructure into tests to create temporary services for tests? 😄  and of course it would work on non-NixOS platforms...
 
-Do you know why `isLibrary = true` is required? If it's not there, `ghcjs` can't find the dependency. I found that I also needed to add it to `old-locale`.
+Until that time though, we'll probably just have to disable the test.
