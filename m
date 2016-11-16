@@ -1,47 +1,31 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Use attrsOf in place of loaOf when relevant
-Date: Wed, 16 Nov 2016 07:45:42 +0000
-Message-ID: <20456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] acme module: certs option loaOf -> attrsOf
+Date: Wed, 16 Nov 2016 07:45:43 +0000
+Message-ID: <20456.patch.e5b7975fe3af@nixpkgs.nixlore.dev>
+In-Reply-To: <20456@nixpkgs.nixlore.dev>
+References: <20456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20456/commits/e5b7975fe3af0b62c6ac976895de510ce1673a53
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`loaOf` types are problematic. #1800 
-This is a first pass to fix the options that was wrongly using `loaOf` in places where `attrsOf` was expected.
-
-This PR content is fairly conservative, fixing `loaOf` options for which the attribute name was explicitly used in the implementation section (so that should have not worked fine when a list was used).
-
-Tested by building the manual.
-
-- acme @fpletz
-- logcheck @bluescreen303
-- tahoe @MostAwesomeDude
-- tinc @wkennington
-- znc @schneefux
-- zope2 @garbas
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/security/acme.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20456
-base-commit: d9e63424b7a81966b9fd768c37b928617f3be62f
+diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+index 12736e57b4a6..3e9239406922 100644
+--- a/nixos/modules/security/acme.nix
++++ b/nixos/modules/security/acme.nix
+@@ -129,7 +129,7 @@ in
+ 
+       certs = mkOption {
+         default = { };
+-        type = with types; loaOf (submodule certOpts);
++        type = with types; attrsOf (submodule certOpts);
+         description = ''
+           Attribute set of certificates to get signed and renewed.
+         '';
