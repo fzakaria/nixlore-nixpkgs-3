@@ -1,27 +1,34 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctl: 1.3.1 -> 1.5.0
-Date: Wed, 16 Nov 2016 14:02:47 +0000
-Message-ID: <20459.rc88241263@nixpkgs.nixlore.dev>
-In-Reply-To: <20459.patch.561518e9ff43@nixpkgs.nixlore.dev>
-References: <20459@nixpkgs.nixlore.dev> <20459.patch.561518e9ff43@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] poezio: 0.9 -> 0.10
+Date: Wed, 16 Nov 2016 14:05:27 +0000
+Message-ID: <20468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20459#discussion_r88241263
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20468
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/doctl/default.nix b/pkgs/development/tools/doctl/default.nix
-> @@ -2,15 +2,24 @@
-> [...]
-> +  version = "1.5.0";
-> +  rev = "66f10023539b5e0e27485a34048366ca1133872f";
->    goPackagePath = "github.com/digitalocean/doctl";
->  
-> +  excludedPackages = "cmd/doctl-gen-doc cmd/install-doctl cmd/release-doctl";
-> +  buildFlagsArray = let t = "${goPackagePath}"; in ''
-> +     -ldflags=
-> +        -X ${t}.Major=1
+###### Motivation for this change
 
-I probably should not put hardcoded but use it from the `rev` :angel:
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20468
+base-commit: ecbb4db055a267b688e9e94e0a9e9c4d1f33ec4a
