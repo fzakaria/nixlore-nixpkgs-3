@@ -1,81 +1,61 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] networkd: allow to supply own unit files
-Date: Wed, 16 Nov 2016 22:05:44 +0000
-Message-ID: <20482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] networkd: allow to supply own unit files
+Date: Wed, 16 Nov 2016 22:05:45 +0000
+Message-ID: <20482.patch.d46e348d809d@nixpkgs.nixlore.dev>
+In-Reply-To: <20482@nixpkgs.nixlore.dev>
+References: <20482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20482/commits/d46e348d809df6756b939610995e775b82eff288
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Networkd units can contain secrets. In future also wireguard vpn will be supported by
+networkd. To avoid leakage of private keys, those could be then also put outside
+of the /nix/store
 
-A lot of effort was put into this module, but it only support half the options
-supported by latest systemd-networkd. 
-The patch allows to generate/write own files to this directory. Instead of providing /etc/systemd/network only single files are symlinked to this directory.
-
-The following example:
-
-```
-systemd.network= {
-  enable = true;
-  networks.eth0 = {
-    enable = true;
-    name = "eth0";
-    address = [ "2a03:4000:13:31e::/64" ];
-    gateway = [ "fe80::1" ];
-    DHCP = "v4";
-    networkConfig.IPv6AcceptRA = "no";
-  };
-};
-```
-
-can be then also written as:
-
-```
-systemd.network.enable = true;
-environment.etc."systemd/network/eth0.network".text = ''
-  [Match]
-  Name = eth0
-
-  [Network]
-  DHCP = v4
-  Address = 2a03:4000:13:31e::/64
-  Gateway = fe80::1
-  IPv6AcceptRA = no
-'';
-```
-
-The latter one is much easier to interfere by looking at the manpage or
-copy'n'paste from other examples. Also systemd-networkd provides better
-error messages compared to the module. 
-
-In future wireguard vpn will be supported by networkd.
-To avoid leakage of private keys, those could be then also put
-outside of the /nix/store
-
-Currently files changed outside of this module will not trigger update
-of networkd. My suggestion therefor is to refactor the module to
-just take strings instead of attributes.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Having a writeable /etc/systemd/network also allows to quick fix network issues,
+when upgrading `nixos-rebuild switch` would require network on its own (due
+updates).
 ---
+ nixos/modules/system/boot/networkd.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20482
-base-commit: 45c1c50dddc76ed8f205c7d23ea7e1418fc67055
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 8c139a94c0c8..2a576d383ed5 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -606,6 +606,10 @@ let
+         '';
+     };
+ 
++  unitFiles = map (name: {
++    target = "systemd/network/${name}";
++    source = "${cfg.units.${name}.unit}/${name}";
++  }) (attrNames cfg.units);
+ in
+ 
+ {
+@@ -657,17 +661,15 @@ in
+     systemd.additionalUpstreamSystemUnits =
+       [ "systemd-networkd.service" "systemd-networkd-wait-online.service" ];
+ 
+-    systemd.network.units =
+-      mapAttrs' (n: v: nameValuePair "${n}.link" (linkToUnit n v)) cfg.links
++    systemd.network.units = mapAttrs' (n: v: nameValuePair "${n}.link" (linkToUnit n v)) cfg.links
+       // mapAttrs' (n: v: nameValuePair "${n}.netdev" (netdevToUnit n v)) cfg.netdevs
+       // mapAttrs' (n: v: nameValuePair "${n}.network" (networkToUnit n v)) cfg.networks;
+ 
+-    environment.etc."systemd/network".source =
+-      generateUnits "network" cfg.units [] [];
++    environment.etc = unitFiles;
+ 
+     systemd.services.systemd-networkd = {
+       wantedBy = [ "multi-user.target" ];
+-      restartTriggers = [ config.environment.etc."systemd/network".source ];
++      restartTriggers = map (f: f.source) (unitFiles);
+     };
+ 
+     systemd.services.systemd-networkd-wait-online = {
