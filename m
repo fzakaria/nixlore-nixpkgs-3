@@ -1,38 +1,55 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] modules: use enum when relevant
-Date: Wed, 16 Nov 2016 13:42:12 +0000
-Message-ID: <20467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] fontconfig module: use enum
+Date: Wed, 16 Nov 2016 13:42:13 +0000
+Message-ID: <20467.patch.61efe92e689d@nixpkgs.nixlore.dev>
+In-Reply-To: <20467@nixpkgs.nixlore.dev>
+References: <20467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20467/commits/61efe92e689d0feb1033ef049de5516711cfc881
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Use enum options when they are relevant.
-tested by building the manual.
-
-continuation of #20144.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/fonts/fontconfig.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20467
-base-commit: ecbb4db055a267b688e9e94e0a9e9c4d1f33ec4a
+diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
+index 770c3a03f9d8..52ad1e714fb9 100644
+--- a/nixos/modules/config/fonts/fontconfig.nix
++++ b/nixos/modules/config/fonts/fontconfig.nix
+@@ -301,9 +301,7 @@ in
+           };
+ 
+           style = mkOption {
+-            type = types.str // {
+-              check = flip elem ["none" "slight" "medium" "full"];
+-            };
++            type = types.enum ["none" "slight" "medium" "full"];
+             default = "full";
+             description = ''
+               TrueType hinting style, one of <literal>none</literal>,
+@@ -329,9 +327,7 @@ in
+             default = "rgb";
+             type = types.enum ["rgb" "bgr" "vrgb" "vbgr" "none"];
+             description = ''
+-              Subpixel order, one of <literal>none</literal>,
+-              <literal>rgb</literal>, <literal>bgr</literal>,
+-              <literal>vrgb</literal>, or <literal>vbgr</literal>.
++              Subpixel order.
+             '';
+           };
+ 
+@@ -339,9 +335,7 @@ in
+             default = "default";
+             type = types.enum ["none" "default" "light" "legacy"];
+             description = ''
+-              FreeType LCD filter, one of <literal>none</literal>,
+-              <literal>default</literal>, <literal>light</literal>, or
+-              <literal>legacy</literal>.
++              FreeType LCD filter.
+             '';
+           };
+ 
