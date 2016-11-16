@@ -1,39 +1,36 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "Alexey Shmalko" <rasen.dubi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages: change default to 3.9
-Date: Wed, 16 Nov 2016 11:50:30 +0000
-Message-ID: <20461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages: change default to 3.9
+Date: Wed, 16 Nov 2016 11:50:31 +0000
+Message-ID: <20461.patch.61819e00c30a@nixpkgs.nixlore.dev>
+In-Reply-To: <20461@nixpkgs.nixlore.dev>
+References: <20461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20461/commits/61819e00c30a3f1cb49ef958b923848b6bfb3fab
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See https://github.com/NixOS/nixpkgs/issues/19195.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-
-Note that `llvmPackages` and `llvmPackagesSelf` were out of sync—I'm not sure if that was intended. (If that was, we should add a comment explaining this.)
-
-That's probably a mass rebuild (at least for darwin), so opening against staging.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20461
-base-commit: 380bb207b66d559f66b34909a75bd1b588a52d9f
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a7d7f9a5d024..5af6598434e5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5036,9 +5036,11 @@ in
+   llvm_35 = llvmPackages_35.llvm;
+   llvm_34 = llvmPackages_34.llvm;
+ 
+-  llvmPackages = recurseIntoAttrs llvmPackages_37;
++  _llvmPackages = if stdenv.isDarwin then llvmPackages_37 else llvmPackages_39;
+ 
+-  llvmPackagesSelf = llvmPackages_34.override {
++  llvmPackages = recurseIntoAttrs _llvmPackages;
++
++  llvmPackagesSelf = _llvmPackages.override {
+     stdenv = libcxxStdenv;
+   };
+ 
