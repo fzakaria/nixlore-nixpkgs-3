@@ -1,15 +1,15 @@
-From: "kierdavis" <kierdavis@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: user not removed + home directory not created + NixOS confused
-Date: Wed, 16 Nov 2016 20:19:52 +0000
-Message-ID: <20406.c261059873@nixpkgs.nixlore.dev>
-In-Reply-To: <20406@nixpkgs.nixlore.dev>
-References: <20406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doctl: 1.3.1 -> 1.5.0
+Date: Wed, 16 Nov 2016 20:20:06 +0000
+Message-ID: <20459.c261059918@nixpkgs.nixlore.dev>
+In-Reply-To: <20459@nixpkgs.nixlore.dev>
+References: <20459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20406#issuecomment-261059873
-X-GitHub-Login: kierdavis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20459#issuecomment-261059918
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you using [`users.mutableUsers`](https://github.com/NixOS/nixpkgs/blob/release-16.09/nixos/modules/config/users-groups.nix#L396)?
+Updated :angel:
