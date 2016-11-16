@@ -1,15 +1,24 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "cryptix" <cryptix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LightDM shows the nixbld users
-Date: Sun, 13 Nov 2016 16:31:43 +0000
-Message-ID: <19291.c260196418@nixpkgs.nixlore.dev>
-In-Reply-To: <19291@nixpkgs.nixlore.dev>
-References: <19291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sayonara player: init at 0.9.3
+Date: Wed, 16 Nov 2016 10:13:54 +0000
+Message-ID: <19509.c260907048@nixpkgs.nixlore.dev>
+In-Reply-To: <19509@nixpkgs.nixlore.dev>
+References: <19509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19291#issuecomment-260196418
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19509#issuecomment-260907048
+X-GitHub-Login: cryptix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's broken in 16.09, but I think fixing it requires merging too much.
+Hmm.. also tried this and didn't get any playback working, devices selection empty as well.
+
+I also noticed lots of sqlite errors like this:
+
+```
+Error: SQL ERROR: Store setting: Cannot insert setting remote_control_port
+Error: attempt to write a readonly database Unable to fetch row
+Error: INSERT INTO settings VALUES(:key, :val);
+
+```
