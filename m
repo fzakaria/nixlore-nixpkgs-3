@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc-wrapper doesn't handle arguments specified in response files
-Date: Wed, 09 Nov 2016 10:54:12 +0000
-Message-ID: <11762.reopened.1478688852@nixpkgs.nixlore.dev>
-In-Reply-To: <11762@nixpkgs.nixlore.dev>
-References: <11762@nixpkgs.nixlore.dev>
+Subject: Re: ROS packaging
+Date: Wed, 16 Nov 2016 08:01:55 +0000
+Message-ID: <11713.c260879393@nixpkgs.nixlore.dev>
+In-Reply-To: <11713@nixpkgs.nixlore.dev>
+References: <11713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11762
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11713#issuecomment-260879393
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@acowley : was there any progress? Would you consider sharing your work in its present state so I could build upon it?
