@@ -1,24 +1,35 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 9
-Date: Wed, 16 Nov 2016 17:05:15 +0000
-Message-ID: <20462.c261006324@nixpkgs.nixlore.dev>
-In-Reply-To: <20462@nixpkgs.nixlore.dev>
-References: <20462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb: 10.1.18 -> 10.1.19
+Date: Wed, 16 Nov 2016 17:05:18 +0000
+Message-ID: <20475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20462#issuecomment-261006324
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20475
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mariadb needs updates for
+###### Motivation for this change
+#20462 
+Update
 
-```
-Fixes for the following security vulnerabilities:
+###### Things done
 
-    CVE-2016-7440
-    CVE-2016-5584
-```
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-https://mariadb.com/kb/en/mariadb/mariadb-10119-release-notes/
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20475
+base-commit: c4d2d56f22ea4ada899cd26141b774112b6bfdf7
