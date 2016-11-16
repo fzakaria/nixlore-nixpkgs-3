@@ -1,15 +1,17 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "comonoid" <comonoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hp-setup is broken
-Date: Wed, 16 Nov 2016 07:56:50 +0000
-Message-ID: <20438.c260878515@nixpkgs.nixlore.dev>
-In-Reply-To: <20438@nixpkgs.nixlore.dev>
-References: <20438@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.purescript_0_10_1 build breaks at the test stage
+Date: Wed, 16 Nov 2016 08:16:33 +0000
+Message-ID: <20240.c260881859@nixpkgs.nixlore.dev>
+In-Reply-To: <20240@nixpkgs.nixlore.dev>
+References: <20240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20438#issuecomment-260878515
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20240#issuecomment-260881859
+X-GitHub-Login: comonoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also #19469 and #19882.
+Thank you for testing!
+May be we should wait for nixos-unstable builds to close this ticket?...
+(Certainly i can use master branch. But most people do not want it?)
