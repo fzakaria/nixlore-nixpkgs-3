@@ -1,17 +1,41 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix proxychains ld flags
-Date: Wed, 16 Nov 2016 00:26:39 +0000
-Message-ID: <20355.c260814944@nixpkgs.nixlore.dev>
-In-Reply-To: <20355@nixpkgs.nixlore.dev>
-References: <20355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5.6: darwin compatibility
+Date: Wed, 16 Nov 2016 02:23:48 +0000
+Message-ID: <20455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20355#issuecomment-260814944
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20455
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roxma I'd leave the version number as-is since this fix just adds a linker flag. 
+###### Motivation for this change
 
-I also agree with @joachifm to keep patches out of nixpkgs if they can be pulled online. You can do this with `fetchpatch` - see 4e59b1a for an example.
+Qt5 support on darwin!
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This depends upon #20352 
+
+- qtbase builds on darwin
+- Downstream qmake and cmake build configurations supported
+
+I have not propagated these changes to other Qt versions as I'd rather get some feedback before proceeding.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20455
+base-commit: 1c50bdd928cec055d2ca842e2cf567aba2584efc
