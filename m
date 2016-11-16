@@ -1,49 +1,32 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.pymaging_png: init at 2016-11-16
-Date: Wed, 16 Nov 2016 16:04:08 +0000
-Message-ID: <20472.patch.ac8b3165b6bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.qrcode: fix dependencies
+Date: Wed, 16 Nov 2016 16:04:09 +0000
+Message-ID: <20472.patch.2b31fecfd8b8@nixpkgs.nixlore.dev>
 In-Reply-To: <20472@nixpkgs.nixlore.dev>
 References: <20472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20472/commits/ac8b3165b6bfe10bf246efe2d1a4bb24e3f863b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20472/commits/2b31fecfd8b8f5ac0747915acd2c6ff308f22750
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+this also fix tests for python3
 ---
- pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 454d9448c480..0728ed47b1ea 100644
+index 0728ed47b1ea..9837eecd737e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20971,6 +20971,26 @@ in {
+@@ -25171,7 +25171,7 @@ in {
+       sha256 = "0kljfrfq0c2rmxf8am57333ia41kd0snbm2rnqbdy816hgpcq5a1";
      };
-   };
  
-+  pymaging_png = buildPythonPackage rec {
-+    name = "pymaging-png-unstable-2016-11-16";
-+
-+    src = pkgs.fetchFromGitHub {
-+      owner = "ojii";
-+      repo = "pymaging-png";
-+      rev = "83d85c44e4b2342818e6c068065e031a9f81bb9f";
-+      sha256 = "1mknxvsq0lr1ffm8amzm3w2prn043c6ghqgpxlkw83r988p5fn57";
-+    };
-+
-+    propagatedBuildInputs = with self; [ pymaging ];
-+
-+    meta = {
-+      description = "Pure Python imaging library with Python 2.6, 2.7, 3.1+ support";
-+      homepage    = https://github.com/ojii/pymaging-png/;
-+      license     = licenses.mit;
-+      maintainers = with maintainers; [ mic92 ];
-+    };
-+  };
-+
-   pyPdf = buildPythonPackage rec {
-     name = "pyPdf-1.13";
+-    propagatedBuildInputs = with self; [ six pillow ];
++    propagatedBuildInputs = with self; [ six pillow pymaging_png ];
  
+     meta = {
+       description = "Quick Response code generation for Python";
