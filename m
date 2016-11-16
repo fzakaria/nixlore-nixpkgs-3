@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "kierdavis" <kierdavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.pullImage does not handle "/"
-Date: Wed, 16 Nov 2016 20:12:58 +0000
-Message-ID: <20435.c261058175@nixpkgs.nixlore.dev>
-In-Reply-To: <20435@nixpkgs.nixlore.dev>
-References: <20435@nixpkgs.nixlore.dev>
+Subject: Re: user not removed + home directory not created + NixOS confused
+Date: Wed, 16 Nov 2016 20:19:52 +0000
+Message-ID: <20406.c261059873@nixpkgs.nixlore.dev>
+In-Reply-To: <20406@nixpkgs.nixlore.dev>
+References: <20406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20435#issuecomment-261058175
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20406#issuecomment-261059873
+X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uhm didn't think that docker images could have a slash. Yes we should replace / with something like a dash for the nix store path. I believe a bunch of other things would break as well.
+Are you using [`users.mutableUsers`](https://github.com/NixOS/nixpkgs/blob/release-16.09/nixos/modules/config/users-groups.nix#L396)?
