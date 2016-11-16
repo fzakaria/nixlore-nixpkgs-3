@@ -1,27 +1,25 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctl: 1.3.1 -> 1.5.0
-Date: Wed, 16 Nov 2016 22:43:16 +0000
-Message-ID: <20459.rc88348789@nixpkgs.nixlore.dev>
-In-Reply-To: <20459.patch.561518e9ff43@nixpkgs.nixlore.dev>
-References: <20459@nixpkgs.nixlore.dev> <20459.patch.561518e9ff43@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim-plugins/deoplete-go: init at 2016-11-12
+Date: Wed, 16 Nov 2016 22:51:08 +0000
+Message-ID: <20483.rc88349967@nixpkgs.nixlore.dev>
+In-Reply-To: <20483.patch.da239706605c@nixpkgs.nixlore.dev>
+References: <20483@nixpkgs.nixlore.dev> <20483.patch.da239706605c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20459#discussion_r88348789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20483#discussion_r88349967
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/doctl/default.nix b/pkgs/development/tools/doctl/default.nix
-> @@ -2,15 +2,27 @@
-> [...]
-> +        -X ${t}.Patch=${patch}
-> +        -X ${t}.Label=release
-> +   '';
-> +
->    src = fetchFromGitHub {
->      owner = "digitalocean";
->      repo = "doctl";
->      rev = "${rev}";
+> diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
+> @@ -1493,6 +1494,24 @@ rec {
+>  
+>    };
+>  
+> +  deoplete-go = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+> +    name = "deoplete-go-2016-11-12";
+> +    src = fetchgit {
+> +      url = "git://github.com/zchee/deoplete-go";
 
-you can use `rev = "v${version}"` here instead:
+Please use `https` here because of transport encryption and stupid corporate proxies.
