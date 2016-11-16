@@ -1,24 +1,19 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdeWrapper: reduce closure size
-Date: Wed, 16 Nov 2016 20:45:10 +0000
-Message-ID: <20464.rc88326890@nixpkgs.nixlore.dev>
-In-Reply-To: <20464.patch.58811df2725b@nixpkgs.nixlore.dev>
-References: <20464@nixpkgs.nixlore.dev> <20464.patch.58811df2725b@nixpkgs.nixlore.dev>
+Subject: Re: nixos/lib/make-disk-image: performance regression since 16.03
+Date: Wed, 16 Nov 2016 20:52:19 +0000
+Message-ID: <20471.c261067994@nixpkgs.nixlore.dev>
+In-Reply-To: <20471@nixpkgs.nixlore.dev>
+References: <20471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20464#discussion_r88326890
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20471#issuecomment-261067994
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/kde-frameworks/kde-wrapper.nix b/pkgs/development/libraries/kde-frameworks/kde-wrapper.nix
-> @@ -21,16 +18,36 @@ stdenv.mkDerivation {
->    buildPhase = "true";
->  
->    installPhase = ''
-> +    propagated=
-> +    for p in $drv $paths; do
-> +        findInputs $i propagated propagated-user-env-packages
+What do you mean by 'downloads files from the internet' ? Shouldn't that be impossible from a chrooted build?
 
-You use `$i` here when the loop variable is `p`.
+Should `-j 1` matter given that everything should be in the cache provided from inside the qemu VM so nothing should be built?
+
+I just ran the exact command you provided and it took 3m22s (I'm on c859ea0).
