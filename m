@@ -1,62 +1,37 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] networkd: add extraConfig to all units
-Date: Wed, 16 Nov 2016 22:05:46 +0000
-Message-ID: <20482.patch.f52839a1d299@nixpkgs.nixlore.dev>
-In-Reply-To: <20482@nixpkgs.nixlore.dev>
-References: <20482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-plugins/deoplete-go: init at 2016-11-12
+Date: Wed, 16 Nov 2016 22:23:27 +0000
+Message-ID: <20483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20482/commits/f52839a1d29907bd7940a59c8c9b25217cb6babd
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20483
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-networkd options are always correct or up to date. This option allows to by
-pass type checking. It is also easier to write because examples can be just copy
-and paste from manpages.
----
- nixos/modules/system/boot/networkd.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Motivation for this change
+deoplete is recommended over neocomplete, and deoplete-go will give Go completion
 
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 2a576d383ed5..bb29c97cdbce 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -165,6 +165,11 @@ let
-       '';
-     };
- 
-+    extraConfig = mkOption {
-+      default = "";
-+      type = types.lines;
-+      description = "Extra configuration append to unit";
-+    };
-   };
- 
-   linkOptions = commonNetworkOptions // {
-@@ -515,6 +520,8 @@ let
-         ''
-           [Link]
-           ${attrsToSection def.linkConfig}
-+
-+          ${def.extraConfig}
-         '';
-     };
- 
-@@ -565,6 +572,7 @@ let
-             ${attrsToSection def.bondConfig}
- 
-           ''}
-+          ${def.extraConfig}
-         '';
-     };
- 
-@@ -603,6 +611,7 @@ let
-             ${attrsToSection x.routeConfig}
- 
-           '')}
-+          ${def.extraConfig}
-         '';
-     };
- 
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+###### Status
+- [x] get autocompletion working with neovim
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20483
+base-commit: 6a5ae21c47757b2e17892b2209ed1e4c2bff4ef1
