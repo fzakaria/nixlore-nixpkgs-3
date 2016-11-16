@@ -1,40 +1,31 @@
 From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] tinc module: networks, hosts option loaOf -> attrsOf
-Date: Wed, 16 Nov 2016 07:45:46 +0000
-Message-ID: <20456.patch.b4d1d37b22c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] znc module: networks option loaOf -> attrsOf
+Date: Wed, 16 Nov 2016 07:45:47 +0000
+Message-ID: <20456.patch.57c4d6f380ad@nixpkgs.nixlore.dev>
 In-Reply-To: <20456@nixpkgs.nixlore.dev>
 References: <20456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20456/commits/b4d1d37b22c056d89456ff8ef3697b3bd6aa9225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20456/commits/57c4d6f380ad3cc4f07b598dd838a09a4f38c4d2
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/tinc.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/networking/znc.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/tinc.nix b/nixos/modules/services/networking/tinc.nix
-index f8e68fda7fc2..6cb40185274d 100644
---- a/nixos/modules/services/networking/tinc.nix
-+++ b/nixos/modules/services/networking/tinc.nix
-@@ -18,7 +18,7 @@ in
+diff --git a/nixos/modules/services/networking/znc.nix b/nixos/modules/services/networking/znc.nix
+index 76ba78ff366f..0d41e3ea92ce 100644
+--- a/nixos/modules/services/networking/znc.nix
++++ b/nixos/modules/services/networking/znc.nix
+@@ -208,7 +208,7 @@ in
  
-       networks = mkOption {
-         default = { };
--        type = with types; loaOf (submodule {
-+        type = with types; attrsOf (submodule {
-           options = {
- 
-             extraConfig = mkOption {
-@@ -59,7 +59,7 @@ in
- 
-             hosts = mkOption {
-               default = { };
--              type = types.loaOf types.lines;
-+              type = types.attrsOf types.lines;
-               description = ''
-                 The name of the host in the network as well as the configuration for that host.
-                 This name should only contain alphanumerics and underscores.
+         networks = mkOption {
+           default = { };
+-          type = with types; loaOf (submodule networkOpts);
++          type = with types; attrsOf (submodule networkOpts);
+           description = ''
+             IRC networks to connect the user to.
+           '';
