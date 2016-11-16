@@ -1,34 +1,45 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] poezio: 0.9 -> 0.10
-Date: Wed, 16 Nov 2016 14:05:27 +0000
-Message-ID: <20468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.slixmpp: 1.1 -> 1.2.1
+Date: Wed, 16 Nov 2016 14:05:28 +0000
+Message-ID: <20468.patch.a45315500e7a@nixpkgs.nixlore.dev>
+In-Reply-To: <20468@nixpkgs.nixlore.dev>
+References: <20468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20468/commits/a45315500e7a1897d24767581184d448d54d1f83
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20468
-base-commit: ecbb4db055a267b688e9e94e0a9e9c4d1f33ec4a
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9f28194d95ed..c86e554b3597 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15197,15 +15197,20 @@ in {
+ 
+   slixmpp = buildPythonPackage rec {
+     name = "slixmpp-${version}";
+-    version = "1.1";
++    version = "1.2.1";
+ 
+     disabled = pythonOlder "3.4";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/s/slixmpp/${name}.tar.gz";
+-      sha256 = "030ca7e71cbb7e17fb48f83db97779fdbac0b4424cef01245f3276a110b30a6c";
++      sha256 = "0fwngxf2pnmpk8vhv4pfxvl1ya3nxr4kc2z6jrh2imynbry3xfj9";
+     };
+ 
++    patchPhase = ''
++      substituteInPlace slixmpp/thirdparty/gnupg.py \
++        --replace "gpgbinary='gpg'" "gpgbinary='${pkgs.gnupg1}/bin/gpg'"
++    '';
++
+     propagatedBuildInputs = with self ; [ aiodns pyasn1 pkgs.gnupg1 pyasn1-modules];
+ 
+     meta = {
