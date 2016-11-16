@@ -1,28 +1,39 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctl: 1.3.1 -> 1.5.0
-Date: Wed, 16 Nov 2016 16:30:32 +0000
-Message-ID: <20459.rc88273221@nixpkgs.nixlore.dev>
-In-Reply-To: <20459.rc88241263@nixpkgs.nixlore.dev>
-References: <20459@nixpkgs.nixlore.dev> <20459.rc88241263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.ghcjs-dom: Add overrides
+Date: Wed, 16 Nov 2016 16:35:57 +0000
+Message-ID: <20474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20459#discussion_r88273221
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20474
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/doctl/default.nix b/pkgs/development/tools/doctl/default.nix
-> @@ -2,15 +2,24 @@
-> [...]
-> +  version = "1.5.0";
-> +  rev = "66f10023539b5e0e27485a34048366ca1133872f";
->    goPackagePath = "github.com/digitalocean/doctl";
->  
-> +  excludedPackages = "cmd/doctl-gen-doc cmd/install-doctl cmd/release-doctl";
-> +  buildFlagsArray = let t = "${goPackagePath}"; in ''
-> +     -ldflags=
-> +        -X ${t}.Major=1
+###### Motivation for this change
 
-yeah that's what i was thinking :angel: 
-I'll update later today :wink:
+These overrides allow `haskell.packages.ghcjsHEAD.ghcjs-dom` to build.
+
+It will not work with `haskell.compiler.ghcjs`, only `ghcjsHEAD`, because the latest version of `ghcjs-dom` requires Cabal 1.24.
+
+Thanks @TravisWhitaker for setting up `ghcjsHEAD`.
+
+/cc @Profpatsch @ryantrinkle 
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20474
+base-commit: dcb37919f798eda9b3e038abd32c482b917611bf
