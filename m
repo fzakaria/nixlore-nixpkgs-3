@@ -1,15 +1,15 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: broken package: salt
-Date: Wed, 16 Nov 2016 20:56:45 +0000
-Message-ID: <20458.c261069172@nixpkgs.nixlore.dev>
-In-Reply-To: <20458@nixpkgs.nixlore.dev>
-References: <20458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.qrcode: fix dependencies and tests
+Date: Wed, 16 Nov 2016 20:59:41 +0000
+Message-ID: <20472.merged.1479329981@nixpkgs.nixlore.dev>
+In-Reply-To: <20472@nixpkgs.nixlore.dev>
+References: <20472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20458#issuecomment-261069172
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20472
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you provide a stack trace and any other output? I'm unable to reproduce locally.
+Merged into master as 9524aedfc8dfa0b9e51d4d827e3e199a154aefbb.
