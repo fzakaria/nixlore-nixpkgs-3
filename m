@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] WIP: mesa bleeding edge
-Date: Wed, 16 Nov 2016 00:11:56 +0000
-Message-ID: <20454.c260812361@nixpkgs.nixlore.dev>
-In-Reply-To: <20454@nixpkgs.nixlore.dev>
-References: <20454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix proxychains ld flags
+Date: Wed, 16 Nov 2016 00:26:39 +0000
+Message-ID: <20355.c260814944@nixpkgs.nixlore.dev>
+In-Reply-To: <20355@nixpkgs.nixlore.dev>
+References: <20355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20454#issuecomment-260812361
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20355#issuecomment-260814944
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@corngood, thanks for your PR! By analyzing the history of the files in this pull request, we identified @vcunat, @shlevy and @wkennington to be potential reviewers.
+@roxma I'd leave the version number as-is since this fix just adds a linker flag. 
+
+I also agree with @joachifm to keep patches out of nixpkgs if they can be pulled online. You can do this with `fetchpatch` - see 4e59b1a for an example.
