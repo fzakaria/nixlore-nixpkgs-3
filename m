@@ -1,19 +1,15 @@
-From: "fmthoma" <fmthoma@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3 module: refactor
-Date: Wed, 16 Nov 2016 20:00:40 +0000
-Message-ID: <20385.c261055011@nixpkgs.nixlore.dev>
-In-Reply-To: <20385@nixpkgs.nixlore.dev>
-References: <20385@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools.pullImage does not handle "/"
+Date: Wed, 16 Nov 2016 20:12:58 +0000
+Message-ID: <20435.c261058175@nixpkgs.nixlore.dev>
+In-Reply-To: <20435@nixpkgs.nixlore.dev>
+References: <20435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20385#issuecomment-261055011
-X-GitHub-Login: fmthoma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20435#issuecomment-261058175
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just had a look at #20384 where you do a similar thing for `bspwm-unstable`. With the `windowManager.foo.package` option being (or becoming) a »standard« option, this change makes sense to me.
-
-I would wish for some documentation along the lines of »some window managers allow you to use a custom version of the package, like `package = bspwm-unstable` for `bspwm` or `package = i3-gaps` for `i3`«, e.g. here: https://nixos.org/nixos/manual/index.html#sec-x11.
-
-By the way: The Wiki page (https://nixos.org/wiki/I3_Window_Manager) seems to be outdated; is there a place where this content is going to be (or already has been) migrated?
+Uhm didn't think that docker images could have a slash. Yes we should replace / with something like a dash for the nix store path. I believe a bunch of other things would break as well.
