@@ -1,29 +1,15 @@
-From: "phanimahesh" <phanimahesh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: broken package: salt
-Date: Wed, 16 Nov 2016 08:59:39 +0000
-Message-ID: <20458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Use attrsOf in place of loaOf when relevant
+Date: Wed, 16 Nov 2016 09:09:07 +0000
+Message-ID: <20456.c260892228@nixpkgs.nixlore.dev>
+In-Reply-To: <20456@nixpkgs.nixlore.dev>
+References: <20456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20458
-X-GitHub-Login: phanimahesh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20456#issuecomment-260892228
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-salt and related commands segfault on start
-
-### Steps to reproduce
-```
-nix-env -iA nixpkgs.salt
-salt
-```
-## Technical details
-
-* System: Ubuntu xenial
-* Nix version: nix 1.11.4
-* Nixpkgs version: 17.03pre95473.843cfd6
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20458
+cc @shlevy as the author of the issue
