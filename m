@@ -1,15 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghcjs: fix entropy
-Date: Thu, 17 Nov 2016 22:14:37 +0000
-Message-ID: <20446.c261386933@nixpkgs.nixlore.dev>
-In-Reply-To: <20446@nixpkgs.nixlore.dev>
-References: <20446@nixpkgs.nixlore.dev>
+Subject: Re: nixos/lib/make-disk-image: performance regression since 16.03
+Date: Thu, 17 Nov 2016 22:18:35 +0000
+Message-ID: <20471.c261387834@nixpkgs.nixlore.dev>
+In-Reply-To: <20471@nixpkgs.nixlore.dev>
+References: <20471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20446#issuecomment-261386933
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20471#issuecomment-261387834
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How does entropy work on ghcjs? Wouldn't it need to `foreign import javascript` something?
+We'd need an unprivileged mechanism to write an ext2 filesystem (and a few more things). Can we get fuse-ext2 to work inside the nix sandbox? Without it I think it will be hard.
