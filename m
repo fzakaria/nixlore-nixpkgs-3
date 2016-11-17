@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc.withPackages: amend the derviation name
-Date: Thu, 17 Nov 2016 16:09:28 +0000
-Message-ID: <20463.merged.1479398968@nixpkgs.nixlore.dev>
-In-Reply-To: <20463@nixpkgs.nixlore.dev>
-References: <20463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-7_x: 7.0.0 -> 7.1.0
+Date: Thu, 17 Nov 2016 16:10:46 +0000
+Message-ID: <20416.c261289822@nixpkgs.nixlore.dev>
+In-Reply-To: <20416@nixpkgs.nixlore.dev>
+References: <20416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20463
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20416#issuecomment-261289822
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 081686078535912a07a35f7853511da2c04f61e7.
+Straight forward, LGTM
