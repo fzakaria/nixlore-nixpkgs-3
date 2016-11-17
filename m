@@ -1,19 +1,35 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monit: 5.19.0 -> 5.20.0 for CVE-2016-7067
-Date: Thu, 17 Nov 2016 21:06:40 +0000
-Message-ID: <20497.r9117611@nixpkgs.nixlore.dev>
-In-Reply-To: <20497@nixpkgs.nixlore.dev>
-References: <20497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireshark: add darwin support
+Date: Thu, 17 Nov 2016 21:11:14 +0000
+Message-ID: <20506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20497#pullrequestreview-9117611
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20506
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-The release notes don't mention backward-incompatible changes.
+This should enable both wireshark-cli and wireshark-gtk to build on macOS.
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20506
+base-commit: f4a318b528cacdd5c960bf66662131ecbdb2536f
