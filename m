@@ -1,23 +1,51 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SANE and OpenGL modules conflictingly set LD_LIBRARY_PATH
-Date: Thu, 17 Nov 2016 01:35:06 +0000
-Message-ID: <20489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkd: allow to supply own unit files
+Date: Thu, 17 Nov 2016 02:18:15 +0000
+Message-ID: <20482.c261135470@nixpkgs.nixlore.dev>
+In-Reply-To: <20482@nixpkgs.nixlore.dev>
+References: <20482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20489
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20482#issuecomment-261135470
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've recently started getting this error message from `nixos-rebuild`
-on my laptop:
+What about an in-between solution, making `systemd.network` also accepting strings with a `either` so the following can be done:
 
-> error: The unique option \`environment.sessionVariables.LD_LIBRARY_PATH' is defined multiple times, in \`/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/services/hardware/sane.nix' and \`/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/hardware/opengl.nix'.
+```
+systemd.network = {
+  enable = true;
+  networks.eth0 = ''
+    [Match]
+    Name = eth0
 
-The laptop runs NixOS version `17.03pre94694.fa4167c (Gorilla)`, according to `nixos-version`. My
-desktop computer, which runs the same version of NixOS, does not
-appear to be affected.
+    [Network]
+    DHCP = v4
+    Address = 2a03:4000:13:31e::/64
+    Gateway = fe80::1
+    IPv6AcceptRA = no
+  '';
+};
+```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20489
+or with a dedicated `configFile` option like sometime seen in other modules:
+
+```
+systemd.network = {
+  enable = true;
+  networks.eth0.configFile = ''
+    [Match]
+    Name = eth0
+
+    [Network]
+    DHCP = v4
+    Address = 2a03:4000:13:31e::/64
+    Gateway = fe80::1
+    IPv6AcceptRA = no
+  '';
+};
+```
+
+So the user can chose to use either the attrs way or the copy-paste way, and the config files can still be managed by the networkd module?
