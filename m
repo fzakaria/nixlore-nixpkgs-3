@@ -1,15 +1,23 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: 10.1.18 -> 10.1.19
-Date: Thu, 17 Nov 2016 01:24:19 +0000
-Message-ID: <20475.merged.1479345859@nixpkgs.nixlore.dev>
-In-Reply-To: <20475@nixpkgs.nixlore.dev>
-References: <20475@nixpkgs.nixlore.dev>
+Subject: SANE and OpenGL modules conflictingly set LD_LIBRARY_PATH
+Date: Thu, 17 Nov 2016 01:35:06 +0000
+Message-ID: <20489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20475
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20489
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f590c6e464d50ddb116e6debc5aab02747324b3b.
+I've recently started getting this error message from `nixos-rebuild`
+on my laptop:
+
+> error: The unique option \`environment.sessionVariables.LD_LIBRARY_PATH' is defined multiple times, in \`/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/services/hardware/sane.nix' and \`/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/hardware/opengl.nix'.
+
+The laptop runs NixOS version `17.03pre94694.fa4167c (Gorilla)`, according to `nixos-version`. My
+desktop computer, which runs the same version of NixOS, does not
+appear to be affected.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20489
