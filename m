@@ -1,338 +1,263 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Python: buildPyPIPackage and buildPyPIApplication
-Date: Thu, 17 Nov 2016 14:00:48 +0000
-Message-ID: <20498.patch.146eb1361906@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages: use buildPyPIPackage
+Date: Thu, 17 Nov 2016 14:00:49 +0000
+Message-ID: <20498.patch.5bb51cf6fe86@nixpkgs.nixlore.dev>
 In-Reply-To: <20498@nixpkgs.nixlore.dev>
 References: <20498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20498/commits/146eb1361906ef24fbeb599628ba6ec00dc647ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20498/commits/5bb51cf6fe86094a7495c4d12f569150d6fd7767
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python/build-pypi-package.nix             |  41 ++++
- .../python/pypi-hashes/hashes.json            |   1 +
- .../python/pypi-hashes/packages.txt           |   0
- .../python/pypi-hashes/update_hashes          | 230 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   7 +
- 5 files changed, 279 insertions(+)
- create mode 100644 pkgs/development/interpreters/python/build-pypi-package.nix
- create mode 100644 pkgs/development/interpreters/python/pypi-hashes/hashes.json
- create mode 100644 pkgs/development/interpreters/python/pypi-hashes/packages.txt
- create mode 100755 pkgs/development/interpreters/python/pypi-hashes/update_hashes
+ .../python/pypi-hashes/hashes.json            | 101 +++++++++++++++++-
+ .../python/pypi-hashes/packages.txt           |   7 ++
+ pkgs/top-level/python-packages.nix            |  70 +++---------
+ 3 files changed, 121 insertions(+), 57 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/build-pypi-package.nix b/pkgs/development/interpreters/python/build-pypi-package.nix
-new file mode 100644
-index 000000000000..8e5329dc0769
---- /dev/null
-+++ b/pkgs/development/interpreters/python/build-pypi-package.nix
-@@ -0,0 +1,41 @@
-+/* This function wraps buildPythonPackage and uses pre-fetched data from PyPI to build a package.
-+*/
-+{ buildPythonPackage
-+, fetchurl
-+, lib
-+, filename
-+# , timestamp ? false
-+}:
-+
-+let
-+  json = builtins.fromJSON (builtins.readFile filename);
-+  fetcher = pypi: version: fetchurl { inherit (pypi.versions.${version}) url sha256;};
-+
-+#   latest_version: pypi: timestamp:    filter
-+
-+in
-+{ pname
-+, version ? ""
-+, ... } @ attrs:
-+
-+let
-+  pypi = json.${pname};
-+
-+  # Whether to actually use PyPI
-+  use_pypi = !(builtins.hasAttr "src" attrs || builtins.hasAttr "srcs" attrs);
-+
-+  # Use Meta data from PyPI
-+  meta = (if use_pypi then (pypi.meta or {}) else {}) // (attrs.meta or {});
-+
-+  # Version of the package. When it's given, use it.
-+  # Otherwise, if src is not specified, we use the latest version available via PyPI.
-+  version = attrs.version or (if use_pypi then pypi.latest_version else "");
-+
-+#   valid_versions = if timestamp != false
-+
-+  # Use src if given. Otherwise, pick the right version via PyPI.
-+  src = attrs.src or attrs.srcs or (fetcher pypi version);
-+
-+  name = pname + "-" + version;
-+
-+in buildPythonPackage ( attrs // {inherit name src meta;} )
 diff --git a/pkgs/development/interpreters/python/pypi-hashes/hashes.json b/pkgs/development/interpreters/python/pypi-hashes/hashes.json
-new file mode 100644
-index 000000000000..9e26dfeeb6e6
---- /dev/null
+index 9e26dfeeb6e6..152637528db8 100644
+--- a/pkgs/development/interpreters/python/pypi-hashes/hashes.json
 +++ b/pkgs/development/interpreters/python/pypi-hashes/hashes.json
-@@ -0,0 +1 @@
-+{}
+@@ -1 +1,100 @@
+-{}
+\ No newline at end of file
++{
++  "Cycler": {
++    "latest_version": "0.10.0",
++    "meta": {
++      "description": "Composable style cycles",
++      "homepage": "http://github.com/matplotlib/cycler",
++      "license": "BSD"
++    },
++    "versions": {
++      "0.10.0": {
++        "sha256": "cd7b2d1018258d7247a71425e9f26463dfb444d411c39569972f4ce586b0c9d8",
++        "url": "https://files.pythonhosted.org/packages/c2/4b/137dea450d6e1e3d474e1d873cd1d4f7d3beed7e0dc973b06e8e10d32488/cycler-0.10.0.tar.gz"
++      }
++    }
++  },
++  "Cython": {
++    "latest_version": "0.25.1",
++    "meta": {
++      "description": "The Cython compiler for writing C extensions for the Python language",
++      "homepage": "http://cython.org/",
++      "license": "Apache"
++    },
++    "versions": {
++      "0.25.1": {
++        "sha256": "e0941455769335ec5afb17dee36dc3833b7edc2ae20a8ed5806c58215e4b6669",
++        "url": "https://files.pythonhosted.org/packages/2f/ae/0bb6ca970b949d97ca622641532d4a26395322172adaf645149ebef664eb/Cython-0.25.1.tar.gz"
++      }
++    }
++  },
++  "DataShape": {
++    "latest_version": "0.5.2",
++    "meta": {
++      "description": "A data description language",
++      "homepage": "http://datashape.readthedocs.org/en/latest/",
++      "license": "BSD"
++    },
++    "versions": {
++      "0.5.2": {
++        "sha256": "2356ea690c3cf003c1468a243a9063144235de45b080b3652de4f3d44e57d783",
++        "url": "https://files.pythonhosted.org/packages/a6/5b/95b2ed56b61e649b69c9a5b1ecb32ff0a5cd68b9f69f5aa7774540e6b444/datashape-0.5.2.tar.gz"
++      }
++    }
++  },
++  "blaze": {
++    "latest_version": "0.10.1",
++    "meta": {
++      "description": "Blaze",
++      "homepage": "UNKNOWN",
++      "license": "BSD"
++    },
++    "versions": {
++      "0.10.1": {
++        "sha256": "50a60c8d52c679a6a21d6c689841f032b5dbd6eb5a2ecfaf308aff57f4b7a19a",
++        "url": "https://files.pythonhosted.org/packages/a1/99/ec4fc29409d68d83a2138b190722f74d15ca1ca303b5c055171b22baa4c0/blaze-0.10.1.tar.gz"
++      }
++    }
++  },
++  "cytoolz": {
++    "latest_version": "0.8.0",
++    "meta": {
++      "description": "Cython implementation of Toolz: High performance functional utilities",
++      "homepage": "https://github.com/pytoolz/cytoolz",
++      "license": "BSD"
++    },
++    "versions": {
++      "0.8.0": {
++        "sha256": "2239890c8fe2da3eba82947c6a68cfa406e5a5045911c9ab3de8113462372629",
++        "url": "https://files.pythonhosted.org/packages/a3/68/c7f07c9087ec7c0c18fc1a7c6e253f2d4fc7acdd01aac4138f3e68b1e132/cytoolz-0.8.0.tar.gz"
++      }
++    }
++  },
++  "dask": {
++    "latest_version": "0.12.0",
++    "meta": {
++      "description": "Minimal task scheduling abstraction",
++      "homepage": "http://github.com/dask/dask/",
++      "license": "BSD"
++    },
++    "versions": {
++      "0.12.0": {
++        "sha256": "24e9c50181370761f8a0c82e233fa823a7eb9ae01de50ee73378fd46724f669e",
++        "url": "https://files.pythonhosted.org/packages/46/3e/d55cfe683faebe1464f182d4bacd36a496e5a53aa857794778d2c7a012dd/dask-0.12.0.tar.gz"
++      }
++    }
++  },
++  "toolz": {
++    "latest_version": "0.8.0",
++    "meta": {
++      "description": "List processing tools and functional utilities",
++      "homepage": "http://github.com/pytoolz/toolz/",
++      "license": "BSD"
++    },
++    "versions": {
++      "0.8.0": {
++        "sha256": "e8451af61face57b7c5d09e71c0d27b8005f001ead56e9fdf470417e5cc6d479",
++        "url": "https://files.pythonhosted.org/packages/9e/b0/47e994b3b370087d388d2bb9dfc97c7e901b801265ccd1e8e9fd16eda1b8/toolz-0.8.0.tar.gz"
++      }
++    }
++  }
++}
 \ No newline at end of file
 diff --git a/pkgs/development/interpreters/python/pypi-hashes/packages.txt b/pkgs/development/interpreters/python/pypi-hashes/packages.txt
-new file mode 100644
-index 000000000000..e69de29bb2d1
-diff --git a/pkgs/development/interpreters/python/pypi-hashes/update_hashes b/pkgs/development/interpreters/python/pypi-hashes/update_hashes
-new file mode 100755
-index 000000000000..cb6a3805caf4
---- /dev/null
-+++ b/pkgs/development/interpreters/python/pypi-hashes/update_hashes
-@@ -0,0 +1,230 @@
-+#! /usr/bin/env nix-shell
-+#! nix-shell -i python -p 'python3.withPackages(ps: with ps; [ aiohttp unidecode toolz iso8601 fuzzywuzzy ])'
-+import asyncio
-+import aiohttp
-+import json
-+import toolz
-+from unidecode import unidecode
-+from iso8601 import parse_date
-+from pkg_resources import parse_version
-+import subprocess
-+import fuzzywuzzy.fuzz as fz
-+
-+INDEX = "https://pypi.io/pypi"
-+"""url of PyPI"""
-+
-+FILENAME_PACKAGES = "packages.txt"
-+FILENAME_HASHES = "hashes.json"
-+
-+NSEMAPHORE = 200
-+"""Maximum amount of concurrent requests"""
-+
-+NTIMEOUT = 2
-+"""Timeout in seconds"""
-+
-+EXTENSIONS = ['tar.gz', 'tar.bz2', 'tar', 'zip', 'whl']
-+"""Permitted file extensions. These are evaluated from left to right and the first occurance is returned."""
-+
-+NVERSIONS = 1
-+"""Keep at most this amount of versions. Keep all versions when 0."""
-+
-+INCLUDE_TIMESTAMP = False
-+"""Include timestamp of release."""
-+
-+INCLUDE_ENUMERATE = False
-+"""Enumerate releases."""
-+
-+MATCH_LICENSE = False
-+"""Match the licenses."""
-+
-+LICENSE_FIELDS = ['fullName', 'shortName']
-+
-+def load_package_names(filename):
-+    """Load names of packages we like to retrieve hashes for."""
-+    with open(filename, 'r') as f:
-+        names = f.read().splitlines()
-+    return names
-+
-+def write_hashes(filename, data):
-+    """Write hashes to json file."""
-+
-+    with open(filename, 'w') as f:
-+        json.dump(data, f, indent=2, sort_keys=True)
-+
-+
-+async def _fetch(session, url, sem):
-+    async with sem:
-+        with aiohttp.Timeout(NTIMEOUT):
-+            async with session.get(url) as response:
-+                return await response.json()
-+
-+
-+async def _fetch_all(session, urls, loop, sem):
-+    tasks = [loop.create_task(_fetch(session, url, sem)) for url in urls]
-+    results = await asyncio.gather(*tasks, return_exceptions=False)
-+    return results
-+
-+def _get_json_from_api(names, index=INDEX):
-+#def _get_and_write_data(folder, packages, index=INDEX):
-+    """Yield JSON information obtained from PyPI index given an iterable of package names.
-+
-+    :param packages: Iterable of package names.
-+    :param index: url with packages index. By default `INDEX` is used.
-+    """
-+    loop = asyncio.get_event_loop()
-+    urls = ("{}/{}/json".format(index, package) for package in names)
-+    connector = aiohttp.TCPConnector(share_cookies=True, loop=loop)
-+    with aiohttp.ClientSession(loop=loop, connector=connector) as session:
-+        sem = asyncio.Semaphore(NSEMAPHORE)
-+        data = loop.run_until_complete(_fetch_all(session, urls, loop, sem))
-+        #logger.info("Finished retrieved JSON from PyPI")
-+    loop.close()
-+    return data
-+
-+def _clean_string(s):
-+    """Clean string. Remove unicode characters.
-+    """
-+    return unidecode(s)
-+
-+def _extract_relevant_nix_data(json, licenses):
-+    """Extract relevant Nix data from the JSON of a package obtained from PyPI.
-+
-+    :param json: JSON obtained from PyPI
-+    :param version: Specific version of package or one of the following strings: ['release',]
-+    """
-+    def _extract_license(json):
-+        """Extract license from JSON."""
-+        return json['info']['license']
-+
-+    def _available_versions(json):
-+        versions = json['releases'].keys()
-+        # Remove pre and post releases
-+        versions = filter(lambda x: (not x.is_prerelease) and (not x.is_postrelease), map(parse_version, versions))
-+        return versions
-+
-+    def _extract_latest_version(json):
-+        return json['info']['version']
-+
-+    def _get_release(json, version, extensions):
-+        """Get a release for each version. Return None if no releases are available.
-+
-+        :param json: JSON
-+        :param version: Version as string.
-+        :param extensions: List of extensions.
-+        :returns: JSON of a release, or None.
-+        """
-+        if not json['releases']:
-+            msg = "Package {}: No releases available.".format(json['info']['name'])
-+            #raise ValueError(msg)
-+            return None
-+        else:
-+            # We use ['releases'] and not ['urls'] because we want to have the possibility for different version.
-+            for extension in extensions:
-+                for possible_file in json['releases'][version]:
-+                    if possible_file['filename'].endswith(extension):
-+                        return possible_file
-+            else:
-+                msg = "Package {}: No release for version {} with valid file extension available.".format(json['info']['name'], version)
-+                #logger.info(msg)
-+                return None
-+                #raise ValueError(msg)
-+
-+    def _get_release_data(release_json):
-+        """Given the JSON of a release, get the items we need.
-+
-+        :param release_json: JSON of a release.
-+        """
-+        data = {'url': str(release_json['url']),
-+                'sha256': str(release_json['digests']['sha256']),
-+                }
-+        if INCLUDE_TIMESTAMP:
-+            data['timestamp'] = int(parse_date(str(release_json['upload_time'])).timestamp())
-+        return data
-+
-+    def _get_versions(json, extensions):
-+        # Get available versions
-+        versions = _available_versions(json)
-+
-+        # Keep only the last `NVERSIONS`.
-+        if NVERSIONS > 0:
-+            versions = toolz.take(NVERSIONS, sorted(versions, reverse=True))
-+
-+        # Get a release for each version that has a release.
-+        releases = toolz.valfilter(lambda x: x is not None,  {version: _get_release(json, str(version), extensions) for version in versions})
-+
-+        # Get the data we need for each release, and add an integer indicating the order of the versions.
-+        releases = {version: _get_release_data(releases[version]) for version in releases.keys() }
-+
-+        if INCLUDE_ENUMERATE:
-+            releases = {version: toolz.assoc(releases[version], 'n', order) for order, version in enumerate(sorted(releases.keys())) }
-+
-+        return releases # releases has versions represented as objects, not strings
-+
-+    def _latest_versions(versions):
-+        return max(map(parse_version, versions))
-+        pass
-+
-+    name = _clean_string(str(json['info']['name']))
-+
-+    # Get version info.
-+    versions = _get_versions(json, EXTENSIONS)
-+    latest_version = str(_extract_latest_version(json))
-+    versions = toolz.keymap(str, versions)
-+
-+    # Collect meta data
-+    license = _clean_string(str(_extract_license(json)))
-+    summary = _clean_string(str(json['info'].get('summary')).strip('.'))
-+    homepage = _clean_string(str(json['info'].get('home_page')))
-+
-+    meta = dict()
-+    if license != "UNKNOWN":
-+        if MATCH_LICENSE:
-+            meta['license'] = match_license(license, licenses)
-+        elif len(license) < 20:
-+            meta['license'] = license # We don't want to have a full license text
-+
-+    if summary != "UNKNOWN":
-+        meta['description'] = summary
-+
-+    if homepage is not None and homepage != "UNKNOWN":
-+        meta['homepage'] = homepage
-+
-+    data = dict()
-+    data['latest_version'] = latest_version
-+    data['versions'] = versions
-+    data['meta'] = meta
-+
-+    return name, data
-+
-+def get_data(names, licenses):
-+    """Retrieve hashes of packages."""
-+    raw_data = _get_json_from_api(names)
-+    extract = lambda x: _extract_relevant_nix_data(x, licenses)
-+    return {name : x for name, x in map(extract, raw_data)}
-+
-+
-+def match_license(x, licenses):
-+    """Match the license with available licenses.
-+    """
-+    def _rate_match(x, license):
-+        return max(map(lambda y: fz.partial_ratio(x, license[y]), LICENSE_FIELDS))
-+
-+    ratings = {name: _rate_match(x, license) for name, license in licenses.items()}
-+    return max(ratings, key=ratings.get)
-+
-+
-+def load_available_licenses():
-+    cmd = "nix-instantiate --eval --strict --json ../../../../../lib/licenses.nix"
-+    data = subprocess.check_output(cmd, shell=True)
-+    return json.loads(data.decode())
-+
-+
-+if __name__ == '__main__':
-+
-+    names = load_package_names(FILENAME_PACKAGES)
-+    if MATCH_LICENSE:
-+        available_licenses = load_available_licenses()
-+    else:
-+        available_licenses = {}
-+    data = get_data(names, available_licenses)
-+    write_hashes(FILENAME_HASHES, data)
+index e69de29bb2d1..2963654f2474 100644
+--- a/pkgs/development/interpreters/python/pypi-hashes/packages.txt
++++ b/pkgs/development/interpreters/python/pypi-hashes/packages.txt
+@@ -0,0 +1,7 @@
++Cycler
++blaze
++Cython
++cytoolz
++dask
++DataShape
++toolz
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b4537e1222a8..9f4b97c7eade 100644
+index 9f4b97c7eade..bfc29a20cb68 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -27,6 +27,13 @@ let
+@@ -2458,14 +2458,8 @@ in {
+     };
+   };
  
-   buildPythonApplication = args: buildPythonPackage ({namePrefix="";} // args );
+-  cycler = buildPythonPackage rec {
+-    name = "cycler-${version}";
+-    version = "0.10.0";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/C/Cycler/${name}.tar.gz";
+-      sha256 = "cd7b2d1018258d7247a71425e9f26463dfb444d411c39569972f4ce586b0c9d8";
+-    };
++  cycler = buildPyPIPackage rec {
++    pname = "Cycler";
  
-+  buildPyPIPackage = makeOverridable (callPackage ../development/interpreters/python/build-pypi-package.nix {
-+    buildPythonPackage = buildPythonPackage;
-+    filename = ../development/interpreters/python/pypi-hashes/hashes.json;
-+  });
-+
-+  buildPyPIApplication = buildPyPIPackage.override { buildPythonPackage = buildPythonApplication; };
-+
- in {
+     buildInputs = with self; [ coverage nose ];
+     propagatedBuildInputs = with self; [ six ];
+@@ -2735,14 +2729,8 @@ in {
+     };
+   };
  
-   inherit python bootstrapped-pip isPy26 isPy27 isPy33 isPy34 isPy35 isPy36 isPyPy isPy3k mkPythonDerivation buildPythonPackage buildPythonApplication;
+-  blaze = buildPythonPackage rec {
+-    name = "blaze-${version}";
+-    version = "0.11.0";
+-
+-    src = pkgs.fetchurl {
+-      url = "https://github.com/blaze/blaze/archive/${version}.tar.gz";
+-      sha256 = "07zrrxkmdqk84xvdmp29859zcfzlpx5pz6g62l28nqp6n6a7yq9a";
+-    };
++  blaze = buildPyPIPackage rec {
++    pname = "blaze";
+ 
+     buildInputs = with self; [ pytest ];
+     propagatedBuildInputs = with self; [
+@@ -4227,14 +4215,8 @@ in {
+     propagatedBuildInputs = with self; [ pycrypto boto3 docutils ];
+   };
+ 
+-  cython = buildPythonPackage rec {
+-    name = "Cython-${version}";
+-    version = "0.24.1";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/C/Cython/${name}.tar.gz";
+-      sha256 = "84808fda00508757928e1feadcf41c9f78e9a9b7167b6649ab0933b76f75e7b9";
+-    };
++  cython = buildPyPIPackage rec {
++    pname = "Cython";
+ 
+     buildInputs = with self; [ pkgs.pkgconfig pkgs.gdb ];
+     # For testing
+@@ -4261,14 +4243,8 @@ in {
+     };
+   };
+ 
+-  cytoolz = buildPythonPackage rec {
+-    name = "cytoolz-${version}";
+-    version = "0.8.0";
+-
+-    src = pkgs.fetchurl{
+-      url = "mirror://pypi/c/cytoolz/cytoolz-${version}.tar.gz";
+-      sha256 = "2239890c8fe2da3eba82947c6a68cfa406e5a5045911c9ab3de8113462372629";
+-    };
++  cytoolz = buildPyPIPackage rec {
++    pname = "cytoolz";
+ 
+     # Extension types
+     disabled = isPyPy;
+@@ -5360,14 +5336,8 @@ in {
+     };
+   });
+ 
+-  dask = buildPythonPackage rec {
+-    name = "dask-${version}";
+-    version = "0.11.0";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/d/dask/${name}.tar.gz";
+-      sha256 = "ef32490c0b156584a71576dccec4dfe550a0cd81a9c131a4ee2e43c241b601c3";
+-    };
++  dask = buildPyPIPackage rec {
++    pname = "dask";
+ 
+     buildInputs = with self; [ pytest ];
+     propagatedBuildInputs = with self; [ cloudpickle  numpy toolz dill pandas partd ];
+@@ -5556,14 +5526,8 @@ in {
+     };
+   };
+ 
+-  datashape = buildPythonPackage rec {
+-    name = "datashape-${version}";
+-    version = "0.5.2";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/D/DataShape/${name}.tar.gz";
+-      sha256 = "2356ea690c3cf003c1468a243a9063144235de45b080b3652de4f3d44e57d783";
+-    };
++  datashape = buildPyPIPackage rec {
++    pname = "DataShape";
+ 
+     buildInputs = with self; [ pytest mock ];
+     propagatedBuildInputs = with self; [ numpy multipledispatch dateutil ];
+@@ -25169,14 +25133,8 @@ in {
+     };
+   };
+ 
+-  toolz = buildPythonPackage rec{
+-    name = "toolz-${version}";
+-    version = "0.8.0";
+-
+-    src = pkgs.fetchurl{
+-      url = "mirror://pypi/t/toolz/toolz-${version}.tar.gz";
+-      sha256 = "e8451af61face57b7c5d09e71c0d27b8005f001ead56e9fdf470417e5cc6d479";
+-    };
++  toolz = buildPyPIPackage rec{
++    pname = "toolz";
+ 
+     buildInputs = with self; [ nose ];
+ 
