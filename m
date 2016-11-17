@@ -1,22 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: scdaemon built with gnupg21 crashes on startup
-Date: Thu, 17 Nov 2016 21:47:22 +0000
-Message-ID: <20484.c261380055@nixpkgs.nixlore.dev>
-In-Reply-To: <20484@nixpkgs.nixlore.dev>
-References: <20484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] modules: use enum when relevant
+Date: Thu, 17 Nov 2016 21:48:26 +0000
+Message-ID: <20467.merged.1479419306@nixpkgs.nixlore.dev>
+In-Reply-To: <20467@nixpkgs.nixlore.dev>
+References: <20467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20484#issuecomment-261380055
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20467
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the output from scdaemon 2.0 (from GPGTools):
-
-```
-13:47:16 Vulcan:~ $ /usr/local/MacGPG2/libexec/scdaemon --server --verbose --no-detach
-scdaemon[75260]: handler for fd -1 started
-scdaemon[75260]: PC/SC OPEN failed: sharing violation (0x8010000b)
-OK GNU Privacy Guard's Smartcard server ready
-```
+Merged into master as 2bb30e5d665a75e2adadd88dc214bcad3403799b.
