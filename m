@@ -1,17 +1,29 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stanchion: add to nixpkgs
-Date: Thu, 17 Nov 2016 20:05:27 +0000
-Message-ID: <20128.r9106620@nixpkgs.nixlore.dev>
-In-Reply-To: <20128@nixpkgs.nixlore.dev>
-References: <20128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.alcotest: 0.4.5 -> 0.7.2
+Date: Thu, 17 Nov 2016 20:05:59 +0000
+Message-ID: <20404.rc88535493@nixpkgs.nixlore.dev>
+In-Reply-To: <20404.rc87835925@nixpkgs.nixlore.dev>
+References: <20404@nixpkgs.nixlore.dev> <20404.rc87835925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20128#pullrequestreview-9106620
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20404#discussion_r88535493
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ocaml-modules/fmt/default.nix b/pkgs/development/ocaml-modules/fmt/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  buildInputs = [ ocaml findlib ocamlbuild opam topkg cmdliner ];
+> +
+> +  inherit (topkg) buildPhase;
+> +
+> +  createFindlibDestdir = true;
+> +
+> +  installPhase = ''
 
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+That is a good point, `opam-installer` does not necessarily need it, and `buildOcaml` should know the library name as the `name` attribute is the name without version and ocaml-prefix.
+
+So I guess it could work?
