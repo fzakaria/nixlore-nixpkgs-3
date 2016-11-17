@@ -2,14 +2,14 @@ From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cloud-utils: 0.27 -> 0.29
 Date: Thu, 17 Nov 2016 14:17:55 +0000
-Message-ID: <17015.c261257436@nixpkgs.nixlore.dev>
+Message-ID: <17015.closed.1479392275@nixpkgs.nixlore.dev>
 In-Reply-To: <17015@nixpkgs.nixlore.dev>
 References: <17015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17015#issuecomment-261257436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17015
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just open a new issue if it's still broken.
+Closed without merging.
