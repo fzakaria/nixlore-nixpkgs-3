@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Python: buildPyPIPackage and buildPyPIApplication
-Date: Thu, 17 Nov 2016 14:00:56 +0000
-Message-ID: <20498.c261253384@nixpkgs.nixlore.dev>
-In-Reply-To: <20498@nixpkgs.nixlore.dev>
-References: <20498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages: change default to 3.9
+Date: Thu, 17 Nov 2016 14:12:37 +0000
+Message-ID: <20461.c261256187@nixpkgs.nixlore.dev>
+In-Reply-To: <20461@nixpkgs.nixlore.dev>
+References: <20461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20498#issuecomment-261253384
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20461#issuecomment-261256187
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 prefer this instead?
+Could someone help me find `clang-wrapper-wrapper`? I've build all of `llvmPackages` fine.
