@@ -1,15 +1,16 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/lib/make-disk-image: performance regression since 16.03
-Date: Thu, 17 Nov 2016 22:19:51 +0000
-Message-ID: <20471.c261388115@nixpkgs.nixlore.dev>
-In-Reply-To: <20471@nixpkgs.nixlore.dev>
-References: <20471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghcjs: fix entropy
+Date: Thu, 17 Nov 2016 22:21:31 +0000
+Message-ID: <20446.c261388534@nixpkgs.nixlore.dev>
+In-Reply-To: <20446@nixpkgs.nixlore.dev>
+References: <20446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20471#issuecomment-261388115
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20446#issuecomment-261388534
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's already code that does that with debugfs in nixpkgs today. Not sure how fast it is. There's also https://github.com/rumpkernel/fs-utils and a similar project for Linux that I can't remember right now. I don't think fuse will really work for us.
+No idea, really. It was broken and that made it compile, I haven’t used it for anything.
+I may have a few server packages in the ghcjs closure as well.
