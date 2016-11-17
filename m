@@ -1,15 +1,27 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/lib/make-disk-image: performance regression since 16.03
-Date: Thu, 17 Nov 2016 21:24:34 +0000
-Message-ID: <20471.c261374012@nixpkgs.nixlore.dev>
-In-Reply-To: <20471@nixpkgs.nixlore.dev>
-References: <20471@nixpkgs.nixlore.dev>
+Subject: Re: darwin: scdaemon built with gnupg21 crashes on startup
+Date: Thu, 17 Nov 2016 21:42:19 +0000
+Message-ID: <20484.c261378684@nixpkgs.nixlore.dev>
+In-Reply-To: <20484@nixpkgs.nixlore.dev>
+References: <20484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20471#issuecomment-261374012
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20484#issuecomment-261378684
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar could it be that this is now doing a lot more work in qemu on EC2? Keep in mind that EC2 doesn't support nested virtualization, so everything that happens inside the VM is fully emulated and obscenely slow. That's why I keep pushing for ways to build images that don't involve any VM, because everything I do is in EC2 😄
+@copumpkin That works! So what does this mean?
+
+```
+Last login: Thu Nov 17 13:34:40 on ttys012
+13:41:51 Vulcan:~ $ ~/.nix-profile/libexec/scdaemon --server --verbose --no-detach
+scdaemon[73507]: handler for fd -1 started
+Segmentation fault: 11
+13:42:00 Vulcan:~ $ DYLD_FRAMEWORK_PATH=/System/Library/Frameworks ~/.nix-profile/libexec/scdaemon --server --verbose --no-detach
+scdaemon[73533]: handler for fd -1 started
+scdaemon[73533]: detected reader 'Yubico Yubikey 4 OTP+U2F+CCID'
+scdaemon[73533]: reader slot 0: not connected
+OK GNU Privacy Guard's Smartcard server readyscdaemon[73533]: updating reader 0 (0) status: 0x0000->0x0007 (0->1)
+```
