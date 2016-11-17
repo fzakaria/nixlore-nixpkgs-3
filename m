@@ -1,15 +1,29 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supertux: 0.5.0 -> 0.5.1
-Date: Thu, 17 Nov 2016 18:59:00 +0000
-Message-ID: <20503.c261336133@nixpkgs.nixlore.dev>
-In-Reply-To: <20503@nixpkgs.nixlore.dev>
-References: <20503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] menu-cache: 1.0.1 -> 1.0.2
+Date: Thu, 17 Nov 2016 19:06:40 +0000
+Message-ID: <20504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20503#issuecomment-261336133
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20504
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo, thanks for your PR! By analyzing the history of the files in this pull request, we identified @pSub, @peti and @svanderburg to be potential reviewers.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20504
+base-commit: 6a5ae21c47757b2e17892b2209ed1e4c2bff4ef1
