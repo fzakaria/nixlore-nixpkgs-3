@@ -1,15 +1,22 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc.withPackages: amend the derviation name
-Date: Thu, 17 Nov 2016 15:11:41 +0000
-Message-ID: <20463.c261272220@nixpkgs.nixlore.dev>
-In-Reply-To: <20463@nixpkgs.nixlore.dev>
-References: <20463@nixpkgs.nixlore.dev>
+Subject: nodejs/iojs fails to build with libreSSL
+Date: Thu, 17 Nov 2016 15:30:48 +0000
+Message-ID: <20499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20463#issuecomment-261272220
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20499
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is most likely to happen when people create a `ghcWithPackages` derivation and try to use it like a normal compiler, i.e. passing it to the generic builder as `ghc`.
+Upstream issue: https://github.com/nodejs/node/issues/1622
+
+Here is how Gentoo fixed it for an old version: https://github.com/gentoo/libressl/pull/117/files
+
+Upstream thread about migrating to libreSSL: https://github.com/nodejs/node/issues/428#issuecomment-228494226
+
+Upstream WIP PR about migrating: https://github.com/nodejs/node/pull/9376
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20499
