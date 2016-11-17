@@ -1,31 +1,338 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Python: buildPyPIPackage and buildPyPIApplication
-Date: Thu, 17 Nov 2016 14:00:47 +0000
-Message-ID: <20498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Python: buildPyPIPackage and buildPyPIApplication
+Date: Thu, 17 Nov 2016 14:00:48 +0000
+Message-ID: <20498.patch.146eb1361906@nixpkgs.nixlore.dev>
+In-Reply-To: <20498@nixpkgs.nixlore.dev>
+References: <20498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20498/commits/146eb1361906ef24fbeb599628ba6ec00dc647ac
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python/build-pypi-package.nix             |  41 ++++
+ .../python/pypi-hashes/hashes.json            |   1 +
+ .../python/pypi-hashes/packages.txt           |   0
+ .../python/pypi-hashes/update_hashes          | 230 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   7 +
+ 5 files changed, 279 insertions(+)
+ create mode 100644 pkgs/development/interpreters/python/build-pypi-package.nix
+ create mode 100644 pkgs/development/interpreters/python/pypi-hashes/hashes.json
+ create mode 100644 pkgs/development/interpreters/python/pypi-hashes/packages.txt
+ create mode 100755 pkgs/development/interpreters/python/pypi-hashes/update_hashes
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20498
-base-commit: 1f0a12ee8d59e6de3309f36b669997757e8dd54d
+diff --git a/pkgs/development/interpreters/python/build-pypi-package.nix b/pkgs/development/interpreters/python/build-pypi-package.nix
+new file mode 100644
+index 000000000000..8e5329dc0769
+--- /dev/null
++++ b/pkgs/development/interpreters/python/build-pypi-package.nix
+@@ -0,0 +1,41 @@
++/* This function wraps buildPythonPackage and uses pre-fetched data from PyPI to build a package.
++*/
++{ buildPythonPackage
++, fetchurl
++, lib
++, filename
++# , timestamp ? false
++}:
++
++let
++  json = builtins.fromJSON (builtins.readFile filename);
++  fetcher = pypi: version: fetchurl { inherit (pypi.versions.${version}) url sha256;};
++
++#   latest_version: pypi: timestamp:    filter
++
++in
++{ pname
++, version ? ""
++, ... } @ attrs:
++
++let
++  pypi = json.${pname};
++
++  # Whether to actually use PyPI
++  use_pypi = !(builtins.hasAttr "src" attrs || builtins.hasAttr "srcs" attrs);
++
++  # Use Meta data from PyPI
++  meta = (if use_pypi then (pypi.meta or {}) else {}) // (attrs.meta or {});
++
++  # Version of the package. When it's given, use it.
++  # Otherwise, if src is not specified, we use the latest version available via PyPI.
++  version = attrs.version or (if use_pypi then pypi.latest_version else "");
++
++#   valid_versions = if timestamp != false
++
++  # Use src if given. Otherwise, pick the right version via PyPI.
++  src = attrs.src or attrs.srcs or (fetcher pypi version);
++
++  name = pname + "-" + version;
++
++in buildPythonPackage ( attrs // {inherit name src meta;} )
+diff --git a/pkgs/development/interpreters/python/pypi-hashes/hashes.json b/pkgs/development/interpreters/python/pypi-hashes/hashes.json
+new file mode 100644
+index 000000000000..9e26dfeeb6e6
+--- /dev/null
++++ b/pkgs/development/interpreters/python/pypi-hashes/hashes.json
+@@ -0,0 +1 @@
++{}
+\ No newline at end of file
+diff --git a/pkgs/development/interpreters/python/pypi-hashes/packages.txt b/pkgs/development/interpreters/python/pypi-hashes/packages.txt
+new file mode 100644
+index 000000000000..e69de29bb2d1
+diff --git a/pkgs/development/interpreters/python/pypi-hashes/update_hashes b/pkgs/development/interpreters/python/pypi-hashes/update_hashes
+new file mode 100755
+index 000000000000..cb6a3805caf4
+--- /dev/null
++++ b/pkgs/development/interpreters/python/pypi-hashes/update_hashes
+@@ -0,0 +1,230 @@
++#! /usr/bin/env nix-shell
++#! nix-shell -i python -p 'python3.withPackages(ps: with ps; [ aiohttp unidecode toolz iso8601 fuzzywuzzy ])'
++import asyncio
++import aiohttp
++import json
++import toolz
++from unidecode import unidecode
++from iso8601 import parse_date
++from pkg_resources import parse_version
++import subprocess
++import fuzzywuzzy.fuzz as fz
++
++INDEX = "https://pypi.io/pypi"
++"""url of PyPI"""
++
++FILENAME_PACKAGES = "packages.txt"
++FILENAME_HASHES = "hashes.json"
++
++NSEMAPHORE = 200
++"""Maximum amount of concurrent requests"""
++
++NTIMEOUT = 2
++"""Timeout in seconds"""
++
++EXTENSIONS = ['tar.gz', 'tar.bz2', 'tar', 'zip', 'whl']
++"""Permitted file extensions. These are evaluated from left to right and the first occurance is returned."""
++
++NVERSIONS = 1
++"""Keep at most this amount of versions. Keep all versions when 0."""
++
++INCLUDE_TIMESTAMP = False
++"""Include timestamp of release."""
++
++INCLUDE_ENUMERATE = False
++"""Enumerate releases."""
++
++MATCH_LICENSE = False
++"""Match the licenses."""
++
++LICENSE_FIELDS = ['fullName', 'shortName']
++
++def load_package_names(filename):
++    """Load names of packages we like to retrieve hashes for."""
++    with open(filename, 'r') as f:
++        names = f.read().splitlines()
++    return names
++
++def write_hashes(filename, data):
++    """Write hashes to json file."""
++
++    with open(filename, 'w') as f:
++        json.dump(data, f, indent=2, sort_keys=True)
++
++
++async def _fetch(session, url, sem):
++    async with sem:
++        with aiohttp.Timeout(NTIMEOUT):
++            async with session.get(url) as response:
++                return await response.json()
++
++
++async def _fetch_all(session, urls, loop, sem):
++    tasks = [loop.create_task(_fetch(session, url, sem)) for url in urls]
++    results = await asyncio.gather(*tasks, return_exceptions=False)
++    return results
++
++def _get_json_from_api(names, index=INDEX):
++#def _get_and_write_data(folder, packages, index=INDEX):
++    """Yield JSON information obtained from PyPI index given an iterable of package names.
++
++    :param packages: Iterable of package names.
++    :param index: url with packages index. By default `INDEX` is used.
++    """
++    loop = asyncio.get_event_loop()
++    urls = ("{}/{}/json".format(index, package) for package in names)
++    connector = aiohttp.TCPConnector(share_cookies=True, loop=loop)
++    with aiohttp.ClientSession(loop=loop, connector=connector) as session:
++        sem = asyncio.Semaphore(NSEMAPHORE)
++        data = loop.run_until_complete(_fetch_all(session, urls, loop, sem))
++        #logger.info("Finished retrieved JSON from PyPI")
++    loop.close()
++    return data
++
++def _clean_string(s):
++    """Clean string. Remove unicode characters.
++    """
++    return unidecode(s)
++
++def _extract_relevant_nix_data(json, licenses):
++    """Extract relevant Nix data from the JSON of a package obtained from PyPI.
++
++    :param json: JSON obtained from PyPI
++    :param version: Specific version of package or one of the following strings: ['release',]
++    """
++    def _extract_license(json):
++        """Extract license from JSON."""
++        return json['info']['license']
++
++    def _available_versions(json):
++        versions = json['releases'].keys()
++        # Remove pre and post releases
++        versions = filter(lambda x: (not x.is_prerelease) and (not x.is_postrelease), map(parse_version, versions))
++        return versions
++
++    def _extract_latest_version(json):
++        return json['info']['version']
++
++    def _get_release(json, version, extensions):
++        """Get a release for each version. Return None if no releases are available.
++
++        :param json: JSON
++        :param version: Version as string.
++        :param extensions: List of extensions.
++        :returns: JSON of a release, or None.
++        """
++        if not json['releases']:
++            msg = "Package {}: No releases available.".format(json['info']['name'])
++            #raise ValueError(msg)
++            return None
++        else:
++            # We use ['releases'] and not ['urls'] because we want to have the possibility for different version.
++            for extension in extensions:
++                for possible_file in json['releases'][version]:
++                    if possible_file['filename'].endswith(extension):
++                        return possible_file
++            else:
++                msg = "Package {}: No release for version {} with valid file extension available.".format(json['info']['name'], version)
++                #logger.info(msg)
++                return None
++                #raise ValueError(msg)
++
++    def _get_release_data(release_json):
++        """Given the JSON of a release, get the items we need.
++
++        :param release_json: JSON of a release.
++        """
++        data = {'url': str(release_json['url']),
++                'sha256': str(release_json['digests']['sha256']),
++                }
++        if INCLUDE_TIMESTAMP:
++            data['timestamp'] = int(parse_date(str(release_json['upload_time'])).timestamp())
++        return data
++
++    def _get_versions(json, extensions):
++        # Get available versions
++        versions = _available_versions(json)
++
++        # Keep only the last `NVERSIONS`.
++        if NVERSIONS > 0:
++            versions = toolz.take(NVERSIONS, sorted(versions, reverse=True))
++
++        # Get a release for each version that has a release.
++        releases = toolz.valfilter(lambda x: x is not None,  {version: _get_release(json, str(version), extensions) for version in versions})
++
++        # Get the data we need for each release, and add an integer indicating the order of the versions.
++        releases = {version: _get_release_data(releases[version]) for version in releases.keys() }
++
++        if INCLUDE_ENUMERATE:
++            releases = {version: toolz.assoc(releases[version], 'n', order) for order, version in enumerate(sorted(releases.keys())) }
++
++        return releases # releases has versions represented as objects, not strings
++
++    def _latest_versions(versions):
++        return max(map(parse_version, versions))
++        pass
++
++    name = _clean_string(str(json['info']['name']))
++
++    # Get version info.
++    versions = _get_versions(json, EXTENSIONS)
++    latest_version = str(_extract_latest_version(json))
++    versions = toolz.keymap(str, versions)
++
++    # Collect meta data
++    license = _clean_string(str(_extract_license(json)))
++    summary = _clean_string(str(json['info'].get('summary')).strip('.'))
++    homepage = _clean_string(str(json['info'].get('home_page')))
++
++    meta = dict()
++    if license != "UNKNOWN":
++        if MATCH_LICENSE:
++            meta['license'] = match_license(license, licenses)
++        elif len(license) < 20:
++            meta['license'] = license # We don't want to have a full license text
++
++    if summary != "UNKNOWN":
++        meta['description'] = summary
++
++    if homepage is not None and homepage != "UNKNOWN":
++        meta['homepage'] = homepage
++
++    data = dict()
++    data['latest_version'] = latest_version
++    data['versions'] = versions
++    data['meta'] = meta
++
++    return name, data
++
++def get_data(names, licenses):
++    """Retrieve hashes of packages."""
++    raw_data = _get_json_from_api(names)
++    extract = lambda x: _extract_relevant_nix_data(x, licenses)
++    return {name : x for name, x in map(extract, raw_data)}
++
++
++def match_license(x, licenses):
++    """Match the license with available licenses.
++    """
++    def _rate_match(x, license):
++        return max(map(lambda y: fz.partial_ratio(x, license[y]), LICENSE_FIELDS))
++
++    ratings = {name: _rate_match(x, license) for name, license in licenses.items()}
++    return max(ratings, key=ratings.get)
++
++
++def load_available_licenses():
++    cmd = "nix-instantiate --eval --strict --json ../../../../../lib/licenses.nix"
++    data = subprocess.check_output(cmd, shell=True)
++    return json.loads(data.decode())
++
++
++if __name__ == '__main__':
++
++    names = load_package_names(FILENAME_PACKAGES)
++    if MATCH_LICENSE:
++        available_licenses = load_available_licenses()
++    else:
++        available_licenses = {}
++    data = get_data(names, available_licenses)
++    write_hashes(FILENAME_HASHES, data)
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b4537e1222a8..9f4b97c7eade 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -27,6 +27,13 @@ let
+ 
+   buildPythonApplication = args: buildPythonPackage ({namePrefix="";} // args );
+ 
++  buildPyPIPackage = makeOverridable (callPackage ../development/interpreters/python/build-pypi-package.nix {
++    buildPythonPackage = buildPythonPackage;
++    filename = ../development/interpreters/python/pypi-hashes/hashes.json;
++  });
++
++  buildPyPIApplication = buildPyPIPackage.override { buildPythonPackage = buildPythonApplication; };
++
+ in {
+ 
+   inherit python bootstrapped-pip isPy26 isPy27 isPy33 isPy34 isPy35 isPy36 isPyPy isPy3k mkPythonDerivation buildPythonPackage buildPythonApplication;
