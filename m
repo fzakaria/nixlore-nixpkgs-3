@@ -1,15 +1,15 @@
-From: "ehegnes" <ehegnes@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Rust updates
-Date: Thu, 17 Nov 2016 14:43:36 +0000
-Message-ID: <20460.c261264324@nixpkgs.nixlore.dev>
-In-Reply-To: <20460@nixpkgs.nixlore.dev>
-References: <20460@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ghcjsHEAD:_don=E2=80=99t_just_copy_&_replace,_r?= =?utf-8?q?euse_same_code?=
+Date: Thu, 17 Nov 2016 15:07:56 +0000
+Message-ID: <20493.c261271186@nixpkgs.nixlore.dev>
+In-Reply-To: <20493@nixpkgs.nixlore.dev>
+References: <20493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20460#issuecomment-261264324
-X-GitHub-Login: ehegnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20493#issuecomment-261271186
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gebner I will try my hand at fixing the `exa` package today. This might require working with its developer. I'll update here with a progress report later.
+Update: The stage1Packages had to be changed as well, added a commit for that.
