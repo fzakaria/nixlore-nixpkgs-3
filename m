@@ -1,19 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hp-setup is broken
-Date: Thu, 17 Nov 2016 10:02:04 +0000
-Message-ID: <20438.c261204927@nixpkgs.nixlore.dev>
-In-Reply-To: <20438@nixpkgs.nixlore.dev>
-References: <20438@nixpkgs.nixlore.dev>
+Subject: Re: nixos/lib/make-disk-image: performance regression since 16.03
+Date: Thu, 17 Nov 2016 10:04:23 +0000
+Message-ID: <20471.c261205477@nixpkgs.nixlore.dev>
+In-Reply-To: <20471@nixpkgs.nixlore.dev>
+References: <20471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20438#issuecomment-261204927
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20471#issuecomment-261205477
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct, https://github.com/NixOS/nixpkgs/commit/787d61d5c712ef3f63d779d1d88b6b805e827c82 is needed as well.
+The performance regression is real. This is on EC2:
+
+16.03:
 
 ```
-$ nix-env  -f https://github.com/NixOS/nixpkgs/archive/787d61d5c712ef3f63d779d1d88b6b805e827c82.tar.gz -iA hplip && hp-setup
+1.33user 0.75system 8:14.34elapsed 0%CPU (0avgtext+0avgdata 252760maxresident)k
+0inputs+0outputs (0major+67380minor)pagefaults 0swaps
 ```
+
+16.09:
+
+```
+1.69user 1.11system 31:05.59elapsed 0%CPU (0avgtext+0avgdata 291044maxresident)k
+0inputs+0outputs (0major+77253minor)pagefaults 0swaps
+```
+
+I suspect that `nixos-install` just takes way longer than `cp`.
