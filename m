@@ -1,40 +1,44 @@
-From: "jirkadanek" <jirkadanek@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qtcreator: symbol lookup error: /nix/store/[...]-qtbase-5.5.1/lib/libQt5XcbQpa.so.5: undefined symbol: _ZN22QWindowSystemInterface19registerTouchDeviceEP12QTouchDevice
-Date: Thu, 17 Nov 2016 18:55:57 +0000
-Message-ID: <20502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] supertux: 0.5.0 -> 0.5.1
+Date: Thu, 17 Nov 2016 18:58:56 +0000
+Message-ID: <20503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20502
-X-GitHub-Login: jirkadanek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20503
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-qtcreator fails to start due to a linking error
+[Release notes](https://github.com/SuperTux/supertux/releases/tag/v0.5.1):
 
-### Steps to reproduce
+> This is a bugfix release fixing some smaller problems that were reported after the release of 0.5.0. It mostly features changes to the behavior of the level editor, and adds some options that were missing but should have been included in the stable release 0.5.0.
+> 
+> If you'd like to help with SuperTux development, you can find more resources in our wiki at https://github.com/SuperTux/supertux/wiki. Please get in touch with us. The fastest way is usually IRC, but please wait if you don't get an answer immediately. We urgently need more graphic designers and developers for future releases, help in these areas would be really appreciated.
+> 
+> Changes:
+> 
+> - Editor: Tilemap: Add an option to change the draw target
+> - Editor: Add an option to snap objects to the grid (this will make it easier to add objects to a nice location in levels)
+> - Editor: Camera: Remove autoscroll option, as it is deprecated and should not be used anymore
+> - Editor: Fix an issue where some areas in the editor would be excessively large relative to the window/screen size
 
-    $ nix-channel --update
-    downloading Nix expressions from ‘https://d3g5gsiof5omrk.cloudfront.net/nixos/unstable/nixos-17.03pre95306.a24728f/nixexprs.tar.xz’...
-    downloading ‘https://d3g5gsiof5omrk.cloudfront.net/nixos/unstable/nixos-17.03pre95306.a24728f/nixexprs.tar.xz’... [0/0 KiB, 0.0 KiB/ [7727/7835 KiB, 183.6 KiB/s]
-    unpacking channels...
+###### Things done
 
-    $ nix-env -iA nixos.qtcreator && qtcreator
-    warning: name collision in input Nix expressions, skipping ‘~/.nix-defexpr/channels_root/nixos’
-    replacing old ‘qtcreator-4.1.0’
-    installing ‘qtcreator-4.1.0’
-    ~/.nix-profile/bin/qtcreator: symbol lookup error: /nix/store/3jblx6kq8j113sn9r7lql6k5gabk0dy9-qtbase-5.5.1/lib/libQt5XcbQpa.so.5: undefined symbol: _ZN22QWindowSystemInterface19registerTouchDeviceEP12QTouchDevice
-
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
- -- `16.03.1299.a8e0739 (Emu)`
-* Nix version: (run `nix-env --version`)
- -- `nix-env (Nix) 1.11.2`
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
--- `"16.09.773.b8ede35"`
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20502
+GitHub: https://github.com/NixOS/nixpkgs/pull/20503
+base-commit: 6a5ae21c47757b2e17892b2209ed1e4c2bff4ef1
