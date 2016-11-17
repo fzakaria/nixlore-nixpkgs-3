@@ -1,15 +1,31 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages: change default to 3.9
-Date: Thu, 17 Nov 2016 13:15:56 +0000
-Message-ID: <20461.c261243658@nixpkgs.nixlore.dev>
-In-Reply-To: <20461@nixpkgs.nixlore.dev>
-References: <20461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gocryptfs: init at 1.1.1
+Date: Thu, 17 Nov 2016 13:16:34 +0000
+Message-ID: <20496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20461#issuecomment-261243658
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20496
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy http://hydra.nixos.org/eval/1304050?compare=staging is somewhat informative for figuring that out, although I wish we could only look for red crosses
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20496
+base-commit: 3d5a033c9629dd1a460a82c5f6448ede283c328c
