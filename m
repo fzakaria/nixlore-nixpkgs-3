@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doctl: 1.3.1 -> 1.5.0
-Date: Thu, 17 Nov 2016 22:24:28 +0000
-Message-ID: <20459.rc88561001@nixpkgs.nixlore.dev>
+Date: Thu, 17 Nov 2016 22:25:28 +0000
+Message-ID: <20459.rc88561173@nixpkgs.nixlore.dev>
 In-Reply-To: <20459.rc88557015@nixpkgs.nixlore.dev>
 References: <20459@nixpkgs.nixlore.dev> <20459.rc88557015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20459#discussion_r88561001
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20459#discussion_r88561173
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    + stdenv.lib.concatStringsSep "\\|" ([ "doctl-gen-doc" "install-doctl" "release-doctl" ])
 > +    + "\\)";
 
-ok, weird usually at least `goPackagePath = "github.com/digitalocean/doctl/cmd/doctl";` should have worked.
+Yeah, I think I tried that, don't remember why it failed ? (… or did it fail… I'll have to check that real quick)
