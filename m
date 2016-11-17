@@ -1,27 +1,23 @@
-From: "tindzk" <tindzk@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxqt: better organize system packages
-Date: Thu, 17 Nov 2016 12:25:30 +0000
-Message-ID: <20492.rc88441791@nixpkgs.nixlore.dev>
-In-Reply-To: <20492.patch.caec57eafc14@nixpkgs.nixlore.dev>
-References: <20492@nixpkgs.nixlore.dev> <20492.patch.caec57eafc14@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "Merge pull request #17145 from kalhauge/haskell_darwin_dyld"
+Date: Thu, 17 Nov 2016 12:29:02 +0000
+Message-ID: <20494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20492#discussion_r88441791
-X-GitHub-Login: tindzk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20494
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/lxqt.nix b/nixos/modules/services/x11/desktop-managers/lxqt.nix
-> @@ -18,8 +27,14 @@ in
-> [...]
->      };
->  
-> -  };
-> +    environment.lxqt.excludePackages = mkOption {
-> +      default = [];
-> +      example = literalExample "[ pkgs.lxqt.qterminal ]";
-> +      type = types.listOf types.package;
-> +      description = "Which packages LXQt should exclude from the default environment";
+This fix doesn't actually fix the cabal bug (see #16357), but it does
+cause other bugs (see #20476)
 
-Which packages LXQt should exclude -> Which LXQt packages to exclude
+Fixes #20476
+
+This reverts commit b89fa5fd5cc3e7d27fb87bc792fe0d6553aec28d, reversing
+changes made to e4b146b0417762c461c7f90f587dc82e8524f796.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20494
+base-commit: 380bb207b66d559f66b34909a75bd1b588a52d9f
