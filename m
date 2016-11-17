@@ -1,17 +1,17 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages: change default to 3.9
-Date: Thu, 17 Nov 2016 14:20:57 +0000
-Message-ID: <20461.c261258191@nixpkgs.nixlore.dev>
-In-Reply-To: <20461@nixpkgs.nixlore.dev>
-References: <20461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Merge pull request #17145 from kalhauge/haskell_darwin_dyld"
+Date: Thu, 17 Nov 2016 14:30:49 +0000
+Message-ID: <20494.c261260782@nixpkgs.nixlore.dev>
+In-Reply-To: <20494@nixpkgs.nixlore.dev>
+References: <20494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20461#issuecomment-261258191
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20494#issuecomment-261260782
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> mesa doesn't seem to depend on llvm—Nix took one from the cache.
+OK, tests pass, please review. Will merge in a few days if no objections.
 
-Mesa certainly depends on LLVM, but we have already been using 3.9 in mesa for a long time: https://github.com/NixOS/nixpkgs/blob/2326c8de4dd53a2829d40a7dbdf16f4dc0ebf6b6/pkgs/top-level/all-packages.nix#L8499
+@ryantrinkle In the mean time if you don't want to build off of staging you can just apply this on master with `git revert --no-commit b89fa5fd5cc3e7d27fb87bc792fe0d6553aec28d -m 1`
