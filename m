@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "cko" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust2ladspa: init (at 2.0.a51 like other faust2... plugins)
-Date: Thu, 17 Nov 2016 16:07:51 +0000
-Message-ID: <20495.merged.1479398871@nixpkgs.nixlore.dev>
-In-Reply-To: <20495@nixpkgs.nixlore.dev>
-References: <20495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-7_x: 7.0.0 -> 7.1.0
+Date: Thu, 17 Nov 2016 16:08:15 +0000
+Message-ID: <20416.c261289129@nixpkgs.nixlore.dev>
+In-Reply-To: <20416@nixpkgs.nixlore.dev>
+References: <20416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20495
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20416#issuecomment-261289129
+X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad481e67d026c95f3b339514b7f9e34df9301f0a.
+@gilligan @NeQuissimus @svanderburg could some of you have a look at this PR?
