@@ -1,20 +1,17 @@
-From: "phanimahesh" <phanimahesh@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: broken package: salt
-Date: Thu, 17 Nov 2016 06:09:16 +0000
-Message-ID: <20458.c261164034@nixpkgs.nixlore.dev>
-In-Reply-To: <20458@nixpkgs.nixlore.dev>
-References: <20458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.fetchpypi: fetch tarballs from pypi
+Date: Thu, 17 Nov 2016 08:21:42 +0000
+Message-ID: <20481.c261183712@nixpkgs.nixlore.dev>
+In-Reply-To: <20481@nixpkgs.nixlore.dev>
+References: <20481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20458#issuecomment-261164034
-X-GitHub-Login: phanimahesh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20481#issuecomment-261183712
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no output. Can you share your nix path for salt so that I can try out the exact same version?
+@Mic92 thanks for the review. 
 
-```
-$ /nix/store/6qpf35hsvaz7mwb0ybhzyfg955kv5x7l-salt-2016.3.3/bin/salt
-zsh: segmentation fault (core dumped)  /nix/store/6qpf35hsvaz7mwb0ybhzyfg955kv5x7l-salt-2016.3.3/bin/salt
-```
+As I wrote in #16005 we cannot use an external repo yet, because nix stable doesn't yet have fetchTarball with hash support. Even so, we could use the method with `buildPyPIPackage` and instead keep the json in this repo, like I do in this PR. I'm going to work on that approach, because that's in the direction we will go eventually anyway. The method I use here is also not so convenient for NixOS stable.
