@@ -1,15 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monit: 5.19.0 -> 5.20.0 for CVE-2016-7067
-Date: Thu, 17 Nov 2016 13:49:36 +0000
-Message-ID: <20497.c261250894@nixpkgs.nixlore.dev>
-In-Reply-To: <20497@nixpkgs.nixlore.dev>
-References: <20497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Python: buildPyPIPackage and buildPyPIApplication
+Date: Thu, 17 Nov 2016 14:00:47 +0000
+Message-ID: <20498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20497#issuecomment-261250894
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20498
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried applying the patch from upstream, but it didn't apply cleanly and am not so fussed about that. I figure we'll just port this upgrade.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20498
+base-commit: 1f0a12ee8d59e6de3309f36b669997757e8dd54d
