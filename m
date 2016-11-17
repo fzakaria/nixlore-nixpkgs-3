@@ -1,15 +1,15 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "taktoa" <taktoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Configure NixOS from EC2 user-data
-Date: Tue, 15 Nov 2016 10:59:15 +0000
-Message-ID: <7370.c260611594@nixpkgs.nixlore.dev>
-In-Reply-To: <7370@nixpkgs.nixlore.dev>
-References: <7370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added K Framework
+Date: Thu, 17 Nov 2016 05:25:24 +0000
+Message-ID: <7419.c261158666@nixpkgs.nixlore.dev>
+In-Reply-To: <7419@nixpkgs.nixlore.dev>
+References: <7419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7370#issuecomment-260611594
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7419#issuecomment-261158666
+X-GitHub-Login: taktoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible that [the script](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/amazon-init.nix) needs something which gets set in `$HOME/.nix-profile/etc/profile.d/nix.sh`, but not in [stage-2-init.sh](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/stage-2-init.sh)?  I've found year-old discussions saying that can cause a similar error.
+@dtzWill I see that you're in Urbana; would you be interested in meeting up IRL to talk about this? (though I am fairly busy over the next few weeks).
