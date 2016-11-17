@@ -1,15 +1,27 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/lib/make-disk-image: performance regression since 16.03
-Date: Thu, 17 Nov 2016 22:21:32 +0000
-Message-ID: <20471.c261388540@nixpkgs.nixlore.dev>
-In-Reply-To: <20471@nixpkgs.nixlore.dev>
-References: <20471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doctl: 1.3.1 -> 1.5.0
+Date: Thu, 17 Nov 2016 22:22:28 +0000
+Message-ID: <20459.rc88560674@nixpkgs.nixlore.dev>
+In-Reply-To: <20459.rc88557112@nixpkgs.nixlore.dev>
+References: <20459@nixpkgs.nixlore.dev> <20459.rc88557112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20471#issuecomment-261388540
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20459#discussion_r88560674
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might also be btw that the hashing required to validate the nix-store (which we ought to be able to get rid off) is much much slower than the IO required to do the copying, in which case qemu will become much less of a burden once we fix NixOS/nix#1134
+> diff --git a/pkgs/development/tools/doctl/default.nix b/pkgs/development/tools/doctl/default.nix
+> @@ -2,15 +2,29 @@
+> [...]
+>    name = "doctl-${version}";
+> -  version = "1.3.1";
+> -  rev = "a57555c195d06bc7aa5037af77fde0665ad1231f";
+> +  version = "${major}.${minor}.${patch}";
+> +  major = "1";
+> +  minor = "5";
+> +  patch = "0";
+> +  rev = "66f10023539b5e0e27485a34048366ca1133872f";
+
+True :angel:
