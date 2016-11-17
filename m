@@ -1,15 +1,15 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "fubarbaz" <fubarbaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang_basho_R16B03: adding to main repository
-Date: Thu, 17 Nov 2016 11:25:04 +0000
-Message-ID: <20131.merged.1479381904@nixpkgs.nixlore.dev>
-In-Reply-To: <20131@nixpkgs.nixlore.dev>
-References: <20131@nixpkgs.nixlore.dev>
+Subject: Re: hp-setup is broken
+Date: Thu, 17 Nov 2016 11:27:24 +0000
+Message-ID: <20438.c261223473@nixpkgs.nixlore.dev>
+In-Reply-To: <20438@nixpkgs.nixlore.dev>
+References: <20438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20131
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20438#issuecomment-261223473
+X-GitHub-Login: fubarbaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f765490e4e22d29165e0538f7081827ffa18345.
+@FRidh While auto-discovery didn't work, all I had to do is provide an IP of the printer. Great. Yes, it is fixed.
