@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opera: 40.0.2308.90 -> 41.0.2353.56
-Date: Thu, 17 Nov 2016 01:16:13 +0000
-Message-ID: <20477.merged.1479345373@nixpkgs.nixlore.dev>
-In-Reply-To: <20477@nixpkgs.nixlore.dev>
-References: <20477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghcjs: Add ghc-8.0 stage2 packages, update shims.
+Date: Thu, 17 Nov 2016 01:24:02 +0000
+Message-ID: <20442.c261126777@nixpkgs.nixlore.dev>
+In-Reply-To: <20442@nixpkgs.nixlore.dev>
+References: <20442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20477
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20442#issuecomment-261126777
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0e2c5d96d43556b09b3a90d22878e08a05c4338.
+Wait what? The whole point of nixifying stage two is to avoid using ghcjs-compiled stage 2—at least that was the point when @cstrahan and I did this.
