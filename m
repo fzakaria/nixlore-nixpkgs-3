@@ -1,15 +1,29 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: Use a patched QEMU for testing
-Date: Thu, 17 Nov 2016 17:01:31 +0000
-Message-ID: <20500.c261304500@nixpkgs.nixlore.dev>
-In-Reply-To: <20500@nixpkgs.nixlore.dev>
-References: <20500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.menhir: 20160526 -> 20161115
+Date: Thu, 17 Nov 2016 17:13:03 +0000
+Message-ID: <20501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20500#issuecomment-261304500
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20501
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra: Also, there is another option to fix this in a generic way, which I forgot above: Use seccomp to force st_uid/st_gid to be 0 on `*stat()` in NixOS/nix#1131. The problem however is that this is more complicated, because we need to do this only for `stat()` calls on store paths, so implementing this for `fstat()` will be challenging.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20501
+base-commit: 6f1308ba95bc627aa77893995570764c352ea22a
