@@ -1,15 +1,15 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] Kdepim 16.08
-Date: Fri, 18 Nov 2016 15:47:35 +0000
-Message-ID: <20531.c261564252@nixpkgs.nixlore.dev>
-In-Reply-To: <20531@nixpkgs.nixlore.dev>
-References: <20531@nixpkgs.nixlore.dev>
+Subject: Re: Boot failing since update to linux-4.8 with grsecurity
+Date: Fri, 18 Nov 2016 15:47:39 +0000
+Message-ID: <20490.c261564261@nixpkgs.nixlore.dev>
+In-Reply-To: <20490@nixpkgs.nixlore.dev>
+References: <20490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20531#issuecomment-261564252
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20490#issuecomment-261564261
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to strace, kmail looks in `/nix/store/<HASH>-qtbase-5.6.1-1/libexec` and `/nix/store/<HASH>-kdepim-16.08.2/bin` for `QtWebEngineProcess`. Extending `PATH` or `LIBEXEC_PATH` does not help.
+I fail to see how that could be. This bug was acknowledged as a botched merge by upstream. How are you using it exactly?
