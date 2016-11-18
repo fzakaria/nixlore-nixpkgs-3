@@ -1,31 +1,16 @@
-From: "lverns" <lverns@users.noreply.github.com>
+From: "3noch" <3noch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Xournal missing .desktop file
-Date: Fri, 18 Nov 2016 02:16:13 +0000
-Message-ID: <20510@nixpkgs.nixlore.dev>
+Subject: Expose guts for common source filters
+Date: Fri, 18 Nov 2016 02:46:12 +0000
+Message-ID: <20511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20510
-X-GitHub-Login: lverns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20511
+X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-[Xournal](http://xournal.sourceforge.net/) is missing a `.desktop file` which means that it won't show up in application lists such as system menus or options for opening files in a file browser.
-
-### Steps to reproduce
-```bash
-$ nix-env -iA nixos.xournal
-<snipped>
-$ realpath $(which xournal)
-/nix/store/3dycpbajjmpl4wvwjh2hi5f566vhhli3-xournal-0.4.8/bin/xournal
-$ find /nix/store/3dycpbajjmpl4wvwjh2hi5f566vhhli3-xournal-0.4.8 | grep desktop
-```
-## Technical details
-
-* System: `16.09.877.5b08a40 (Flounder)`
-* Nix version: `nix-env (Nix) 1.11.4`
-* Nixpkgs version: `"16.09.877.5b08a40"`
+Try `builtins.filterSource (name: type: true) (lib.cleanSource ./.)` and you will get an error complaining `"cannot refer to other paths"`. This means that `builtins.filterSource` is not composable. In lieu of a composable `filterSource` function, the common source filters (like `cleanSource` above) need to expose their predicate logic so that we can build more complex filters on top of them by composing predicates instead of filtered source paths.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20510
+GitHub: https://github.com/NixOS/nixpkgs/issues/20511
