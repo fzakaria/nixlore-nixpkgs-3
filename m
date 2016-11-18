@@ -1,30 +1,17 @@
-From: "henrytill" <henrytill@users.noreply.github.com>
+From: "TikhonJelvis" <TikhonJelvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix purescript_0_10_1 package, fixes #20240
-Date: Fri, 18 Nov 2016 18:53:44 +0000
-Message-ID: <20452.rc88716356@nixpkgs.nixlore.dev>
-In-Reply-To: <20452.patch.6c05e2d7128b@nixpkgs.nixlore.dev>
-References: <20452@nixpkgs.nixlore.dev> <20452.patch.6c05e2d7128b@nixpkgs.nixlore.dev>
+Subject: Re: emacs24Macport (emacs-24.5-mac-5.15) is missing autoconf and automake on OS X
+Date: Fri, 18 Nov 2016 18:55:35 +0000
+Message-ID: <20488.c261611696@nixpkgs.nixlore.dev>
+In-Reply-To: <20488@nixpkgs.nixlore.dev>
+References: <20488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20452#discussion_r88716356
-X-GitHub-Login: henrytill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20488#issuecomment-261611696
+X-GitHub-Login: TikhonJelvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -589,6 +589,7 @@ self: super: {
->    # Tests attempt to use NPM to install from the network into
->    # /homeless-shelter. Disabled.
->    purescript = dontCheck super.purescript;
-> +  purescript_0_10_1 = dontCheck super.purescript_0_10_1;
+I tried the fixed version of the package (with autoconf and automake added) on my machine and it worked correctly. I'll send a pull request for the change.
 
-Looks like `purescript_0_10_1` has already been replaced with `purescript_0_10_2` in `master`:
-
-```
-$ nix-env -qaP -A pkgs.haskellPackages '.*purescript.*' -f src/nixpkgs
-...
-pkgs.haskellPackages.purescript_0_10_2           purescript-0.10.2
-pkgs.haskellPackages.purescript                  purescript-0.9.3
-...
-```
+I think it would be fine to retire this package, given that emacs25Macport exists, but I don't know how other people are using it or depending on it.
