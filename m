@@ -1,27 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-notty: init at 0.1.1
-Date: Fri, 18 Nov 2016 16:04:06 +0000
-Message-ID: <20527.rc88684354@nixpkgs.nixlore.dev>
-In-Reply-To: <20527.patch.15004268d7af@nixpkgs.nixlore.dev>
-References: <20527@nixpkgs.nixlore.dev> <20527.patch.15004268d7af@nixpkgs.nixlore.dev>
+Subject: Re: Boot failing since update to linux-4.8 with grsecurity
+Date: Fri, 18 Nov 2016 16:09:54 +0000
+Message-ID: <20490.c261570138@nixpkgs.nixlore.dev>
+In-Reply-To: <20490@nixpkgs.nixlore.dev>
+References: <20490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20527#discussion_r88684354
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20490#issuecomment-261570138
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/notty/default.nix b/pkgs/development/ocaml-modules/notty/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  propagatedBuildInputs = [ result uucp uuseg uutf ] ++
-> +                          optional withLwt [ lwt ];
-> +
-> +  configureFlags = [ "--enable-unix" ] ++
-> +                   optional withLwt ["--enable-lwt"];
-> +  configurePhase = "./configure --prefix $out $configureFlags";
-> +
-> +  meta = with stdenv.lib; {
+`` [spacekitteh@spaceserv:/nix/var/nix/profiles/system-139-link/kernel-modules/lib/modules/4.8.7/kernel/kernel]$ ls
 
-This `with stdenv.lib;` is not needed (see line 5).
+locking  rcu  sched  time  torture.ko.xz``
+
+Should `power` be included in there?
