@@ -1,15 +1,35 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Boot failing since update to linux-4.8 with grsecurity
-Date: Fri, 18 Nov 2016 14:33:07 +0000
-Message-ID: <20490.c261545423@nixpkgs.nixlore.dev>
-In-Reply-To: <20490@nixpkgs.nixlore.dev>
-References: <20490@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/26] Kdepim 16.08
+Date: Fri, 18 Nov 2016 14:37:10 +0000
+Message-ID: <20531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20490#issuecomment-261545423
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20531
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4.8.7 was initially botched by upstream, it didn't build at all. I don't think the fixed 4.8.7 ever had a chance to build on Hydra, due to 4.8.8 coming out almost immediately.
+###### Motivation for this change
+
+add kdepim for kde5
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20531
+base-commit: daed85048fa714e237b2cc1032b68bc1b648d416
