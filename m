@@ -1,23 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bugseverywhere: Fix to contain libbe
-Date: Fri, 18 Nov 2016 09:47:57 +0000
-Message-ID: <20517.r9193940@nixpkgs.nixlore.dev>
-In-Reply-To: <20517@nixpkgs.nixlore.dev>
-References: <20517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloaty: init at 2016.11.16
+Date: Fri, 18 Nov 2016 10:39:39 +0000
+Message-ID: <20263.merged.1479465579@nixpkgs.nixlore.dev>
+In-Reply-To: <20263@nixpkgs.nixlore.dev>
+References: <20263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20517#pullrequestreview-9193940
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20263
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Furthermore, can you remove 
-
-```
-bugseverywhere = callPackage ../applications/version-management/bugseverywhere {};
-```
-
-from `python-packages.nix` since it doesn't belong there. Only libraries should be called via `python-packages.nix`.
+Merged into master as 77847756f33b69c46fcdad272085cd8f91f59712.
