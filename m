@@ -1,17 +1,41 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bugseverywhere: Fix to contain libbe
-Date: Fri, 18 Nov 2016 10:49:39 +0000
-Message-ID: <20517.c261503444@nixpkgs.nixlore.dev>
-In-Reply-To: <20517@nixpkgs.nixlore.dev>
-References: <20517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchFromGitHub: add fetchSubmodules option
+Date: Fri, 18 Nov 2016 11:04:02 +0000
+Message-ID: <20518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20517#issuecomment-261503444
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20518
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, some issues have been fixed.
+###### Motivation for this change
 
-Though, the `setup.py` seems not to be executed in the build/install phase, though is required to generate the `_version.py` file, which is a runtime dependency of the project, as it seems (see https://github.com/aaiyer/bugseverywhere/issues/1#issuecomment-261502644).
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+
+This commit extends fetchFromGitHub with ability to fetch GitHub
+repositories with submodules, so we can use the function consistently
+with all GitHub repositories.
+
+Note it doesn't change the previous behavior.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20518
+base-commit: 77847756f33b69c46fcdad272085cd8f91f59712
