@@ -1,40 +1,70 @@
 From: "Jos van den Oever" <jos@vandenoever.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/26] grantlee: 5.0.0 -> 5.1.0
-Date: Fri, 18 Nov 2016 14:37:17 +0000
-Message-ID: <20531.patch.ad985e1d6902@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/26] kde5.kpimtextedit: init at 5.3.3
+Date: Fri, 18 Nov 2016 14:37:18 +0000
+Message-ID: <20531.patch.f7f0af0711d0@nixpkgs.nixlore.dev>
 In-Reply-To: <20531@nixpkgs.nixlore.dev>
 References: <20531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20531/commits/ad985e1d6902de46f291e8cf881c03d88f1db6b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20531/commits/f7f0af0711d09032c1d9b1a2a271501fe4cd411a
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/grantlee/5.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/kde-5/applications/default.nix  |  1 +
+ .../kde-5/applications/kpimtextedit.nix       | 32 +++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/desktops/kde-5/applications/kpimtextedit.nix
 
-diff --git a/pkgs/development/libraries/grantlee/5.x.nix b/pkgs/development/libraries/grantlee/5.x.nix
-index 9e697a572b94..b5c60b090758 100644
---- a/pkgs/development/libraries/grantlee/5.x.nix
-+++ b/pkgs/development/libraries/grantlee/5.x.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, qtbase, qtscript, cmake }:
- 
- stdenv.mkDerivation rec {
--  name = "grantlee-5.0.0";
-+  name = "grantlee-5.1.0";
- 
- # Upstream download server has country code firewall, so I made a mirror.
-   src = fetchurl {
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-       "http://downloads.grantlee.org/${name}.tar.gz"
-       "http://www.loegria.net/grantlee/${name}.tar.gz"
-     ];
--    sha256 = "0qdifp1sg87j3869xva5ai2d6d5ph7z4b85wv1fypf2k5sljpwpa";
-+    sha256 = "0y0l7aqhwjjvcb6zwdnjln9wsqgc14i2biz2xqrvajy7cqj40bpa";
-   };
- 
-   buildInputs = [ qtbase qtscript ];
+diff --git a/pkgs/desktops/kde-5/applications/default.nix b/pkgs/desktops/kde-5/applications/default.nix
+index b3276561a6e2..71eb56fe6228 100644
+--- a/pkgs/desktops/kde-5/applications/default.nix
++++ b/pkgs/desktops/kde-5/applications/default.nix
+@@ -55,6 +55,7 @@ let
+     kgpg = callPackage ./kgpg.nix { inherit (pkgs.kde4) kdepimlibs; };
+     khelpcenter = callPackage ./khelpcenter.nix {};
+     kholidays = callPackage ./kholidays.nix {};
++    kpimtextedit = callPackage ./kpimtextedit.nix {};
+     kio-extras = callPackage ./kio-extras.nix {};
+     kompare = callPackage ./kompare.nix {};
+     konsole = callPackage ./konsole.nix {};
+diff --git a/pkgs/desktops/kde-5/applications/kpimtextedit.nix b/pkgs/desktops/kde-5/applications/kpimtextedit.nix
+new file mode 100644
+index 000000000000..3164adbddb67
+--- /dev/null
++++ b/pkgs/desktops/kde-5/applications/kpimtextedit.nix
+@@ -0,0 +1,32 @@
++{ extra-cmake-modules
++, grantlee
++, kcoreaddons
++, kdeApp
++, kdesignerplugin
++, kemoticons
++, kio
++, ktextwidgets
++, lib
++, sonnet
++}:
++
++kdeApp {
++  name = "kpimtextedit";
++  meta = {
++    description = "Advanced text editor which provide advanced html feature.";
++    license = with lib.licenses; [ lgpl21Plus ];
++    maintainers = with lib.maintainers; [ vandenoever ];
++  };
++  nativeBuildInputs = [
++    extra-cmake-modules
++  ];
++  buildInputs = [
++    grantlee
++    kcoreaddons
++    kdesignerplugin
++    kemoticons
++    kio
++    ktextwidgets
++    sonnet
++  ];
++}
