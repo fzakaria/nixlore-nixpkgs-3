@@ -1,17 +1,38 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell/ghcjs: patch Safe out of fast-logger
-Date: Fri, 18 Nov 2016 15:29:39 +0000
-Message-ID: <20533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell/ghcjs: patch Safe out of fast-logger
+Date: Fri, 18 Nov 2016 15:29:40 +0000
+Message-ID: <20533.patch.a7043808dd63@nixpkgs.nixlore.dev>
+In-Reply-To: <20533@nixpkgs.nixlore.dev>
+References: <20533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20533/commits/a7043808dd63d3cbda42a273e60bc4a5244bd32f
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Parts of `fast-logger` want to be a `Safe` module, but on GHCJS `directory` is not `Trustworthy` at the moment.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/20533
-base-commit: 247d7c88d228e26a3bfda4f157618ba858114821
+ .../haskell-modules/configuration-ghcjs.nix           | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghcjs.nix b/pkgs/development/haskell-modules/configuration-ghcjs.nix
+index b97cbd52fce5..e232152d6dd1 100644
+--- a/pkgs/development/haskell-modules/configuration-ghcjs.nix
++++ b/pkgs/development/haskell-modules/configuration-ghcjs.nix
+@@ -139,4 +139,15 @@ self: super:
+     '';
+   });
+ 
++
++  # https://github.com/kazu-yamamoto/logger/issues/97
++  fast-logger = overrideCabal super.fast-logger (old: {
++    postPatch = old.postPatch or "" + ''
++      # remove the Safe extensions, since ghcjs-boot directory
++      # doesn’t provide Trustworthy
++      sed -ie '/LANGUAGE Safe/d' System/Log/FastLogger/*.hs
++      cat System/Log/FastLogger/Date.hs
++    '';
++  });
++
+ }
