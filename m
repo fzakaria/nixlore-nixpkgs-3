@@ -1,34 +1,36 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnupg21: 2.1.15 -> 2.1.16
-Date: Fri, 18 Nov 2016 23:13:53 +0000
-Message-ID: <20538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnupg21: 2.1.15 -> 2.1.16
+Date: Fri, 18 Nov 2016 23:13:54 +0000
+Message-ID: <20538.patch.98092df84163@nixpkgs.nixlore.dev>
+In-Reply-To: <20538@nixpkgs.nixlore.dev>
+References: <20538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20538/commits/98092df84163faf5ff8c089f3e2a27f4cbcd7bce
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/gnupg/21.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20538
-base-commit: c54d2860dc78c18d45c99aff135134cf5e0250ba
+diff --git a/pkgs/tools/security/gnupg/21.nix b/pkgs/tools/security/gnupg/21.nix
+index b7a71332e772..51f45f8469d5 100644
+--- a/pkgs/tools/security/gnupg/21.nix
++++ b/pkgs/tools/security/gnupg/21.nix
+@@ -15,11 +15,11 @@ assert guiSupport -> pinentry != null;
+ stdenv.mkDerivation rec {
+   name = "gnupg-${version}";
+ 
+-  version = "2.1.15";
++  version = "2.1.16";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/gnupg/${name}.tar.bz2";
+-    sha256 = "1pgz02gd84ab94w4xdg67p9z8kvkyr9d523bvcxxd2hviwh1m362";
++    sha256 = "0i483m9q032a0s50f1izb213g4h5i7pcgn395m6hvl3sg2kadfa9";
+   };
+ 
+   buildInputs = [
