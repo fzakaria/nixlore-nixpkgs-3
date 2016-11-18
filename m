@@ -1,15 +1,15 @@
-From: "joamaki" <joamaki@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmware-guest: fix vmmouse driver
-Date: Fri, 18 Nov 2016 06:50:03 +0000
-Message-ID: <20485.c261461604@nixpkgs.nixlore.dev>
-In-Reply-To: <20485@nixpkgs.nixlore.dev>
-References: <20485@nixpkgs.nixlore.dev>
+Subject: Re: Haskell ReadArgs is broken (encountered when installing ihaskell)
+Date: Fri, 18 Nov 2016 06:59:26 +0000
+Message-ID: <20515.c261462790@nixpkgs.nixlore.dev>
+In-Reply-To: <20515@nixpkgs.nixlore.dev>
+References: <20515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20485#issuecomment-261461604
-X-GitHub-Login: joamaki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20515#issuecomment-261462790
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes look good to me, but I don't have vmware currently available to test this out. Anyone else?
+I think somebody else got around this by jailbreaking the package, that can be done by adding an override to `pkgs/development/haskell-modules/configuration-common.nix`
