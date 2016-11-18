@@ -1,12 +1,12 @@
 From: "Jos van den Oever" <jos@vandenoever.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/26] kde5.kalarmcal: init at 5.3.3
-Date: Fri, 18 Nov 2016 14:37:20 +0000
-Message-ID: <20531.patch.5a8ef25d8ee9@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/26] kde5.kcalutils: init at 5.3.3
+Date: Fri, 18 Nov 2016 14:37:21 +0000
+Message-ID: <20531.patch.6057d2f3879b@nixpkgs.nixlore.dev>
 In-Reply-To: <20531@nixpkgs.nixlore.dev>
 References: <20531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20531/commits/5a8ef25d8ee9ef57ea2bc3aaff2362a6a55ae88d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20531/commits/6057d2f3879b5833190fb3eeee1f86d735145c79
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/desktops/kde-5/applications/default.nix  |  1 +
- .../desktops/kde-5/applications/kalarmcal.nix | 36 +++++++++++++++++++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/desktops/kde-5/applications/kalarmcal.nix
+ .../desktops/kde-5/applications/kcalutils.nix | 38 +++++++++++++++++++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/desktops/kde-5/applications/kcalutils.nix
 
 diff --git a/pkgs/desktops/kde-5/applications/default.nix b/pkgs/desktops/kde-5/applications/default.nix
-index 65c082ef7966..37e2f24bb3b8 100644
+index 37e2f24bb3b8..6c925ae0c3d0 100644
 --- a/pkgs/desktops/kde-5/applications/default.nix
 +++ b/pkgs/desktops/kde-5/applications/default.nix
-@@ -43,6 +43,7 @@ let
-     gpgmepp = callPackage ./gpgmepp.nix {};
-     grantleetheme = callPackage ./grantleetheme.nix {};
-     gwenview = callPackage ./gwenview.nix {};
-+    kalarmcal = callPackage ./kalarmcal.nix {};
-     kate = callPackage ./kate.nix {};
-     kblog = callPackage ./kblog.nix {};
+@@ -49,6 +49,7 @@ let
      kdenlive = callPackage ./kdenlive.nix {};
-diff --git a/pkgs/desktops/kde-5/applications/kalarmcal.nix b/pkgs/desktops/kde-5/applications/kalarmcal.nix
+     kcalc = callPackage ./kcalc.nix {};
+     kcalcore = callPackage ./kcalcore.nix {};
++    kcalutils = callPackage ./kcalutils.nix {};
+     kcolorchooser = callPackage ./kcolorchooser.nix {};
+     kdegraphics-thumbnailers = callPackage ./kdegraphics-thumbnailers.nix {};
+     kdenetwork-filesharing = callPackage ./kdenetwork-filesharing.nix {};
+diff --git a/pkgs/desktops/kde-5/applications/kcalutils.nix b/pkgs/desktops/kde-5/applications/kcalutils.nix
 new file mode 100644
-index 000000000000..dc261007ef79
+index 000000000000..21c6d1a9833e
 --- /dev/null
-+++ b/pkgs/desktops/kde-5/applications/kalarmcal.nix
-@@ -0,0 +1,36 @@
-+{ akonadi
-+, boost
-+, extra-cmake-modules
++++ b/pkgs/desktops/kde-5/applications/kcalutils.nix
+@@ -0,0 +1,38 @@
++{ extra-cmake-modules
++, grantlee
 +, kcalcore
++, kconfig
++, kcoreaddons
 +, kdeApp
 +, kdelibs4support
 +, kdoctools
-+, kholidays
++, ki18n
 +, kidentitymanagement
 +, kpimtextedit
 +, lib
@@ -51,22 +52,23 @@ index 000000000000..dc261007ef79
 +}:
 +
 +kdeApp {
-+  name = "kalarmcal";
++  name = "kcalutils";
 +  meta = {
-+    description = "The KAlarm client library";
-+    license = with lib.licenses; [ lgpl21Plus ];
++    description = "The KDE calendar utility library ";
++    license = with lib.licenses; [ lgpl2Plus ];
 +    maintainers = with lib.maintainers; [ vandenoever ];
 +  };
 +  nativeBuildInputs = [
 +    extra-cmake-modules
 +  ];
 +  buildInputs = [
-+    akonadi
-+    boost
++    grantlee
 +    kcalcore
++    kconfig
++    kcoreaddons
 +    kdelibs4support
 +    kdoctools
-+    kholidays
++    ki18n
 +    kidentitymanagement
 +    kpimtextedit
 +    libical
