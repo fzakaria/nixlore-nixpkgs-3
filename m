@@ -1,54 +1,57 @@
 From: "Jos van den Oever" <jos@vandenoever.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/26] kde5.kontactinterface: init at 5.3.3
-Date: Fri, 18 Nov 2016 14:37:29 +0000
-Message-ID: <20531.patch.dae868563205@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/26] kde5.klibcleo: init at 5.3.3
+Date: Fri, 18 Nov 2016 14:37:30 +0000
+Message-ID: <20531.patch.f74ddbdb45d2@nixpkgs.nixlore.dev>
 In-Reply-To: <20531@nixpkgs.nixlore.dev>
 References: <20531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20531/commits/dae868563205e1a91eb1925b582e8c1fbbcd66c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20531/commits/f74ddbdb45d2bf47078490163c4b5ed25d99a33d
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/kde-5/applications/default.nix  |  1 +
- .../kde-5/applications/kontactinterface.nix   | 29 +++++++++++++++++++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/desktops/kde-5/applications/kontactinterface.nix
+ pkgs/desktops/kde-5/applications/default.nix |  1 +
+ pkgs/desktops/kde-5/applications/libkleo.nix | 35 ++++++++++++++++++++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/desktops/kde-5/applications/libkleo.nix
 
 diff --git a/pkgs/desktops/kde-5/applications/default.nix b/pkgs/desktops/kde-5/applications/default.nix
-index ab6630e6c943..26d00dbfdb07 100644
+index 26d00dbfdb07..29142715c848 100644
 --- a/pkgs/desktops/kde-5/applications/default.nix
 +++ b/pkgs/desktops/kde-5/applications/default.nix
-@@ -67,6 +67,7 @@ let
-     kmime = callPackage ./kmime.nix {};
-     kompare = callPackage ./kompare.nix {};
-     konsole = callPackage ./konsole.nix {};
-+    kontactinterface = callPackage ./kontactinterface.nix {};
-     kpimtextedit = callPackage ./kpimtextedit.nix {};
-     ktnef = callPackage ./ktnef.nix {};
+@@ -73,6 +73,7 @@ let
      libkdcraw = callPackage ./libkdcraw.nix {};
-diff --git a/pkgs/desktops/kde-5/applications/kontactinterface.nix b/pkgs/desktops/kde-5/applications/kontactinterface.nix
+     libkexiv2 = callPackage ./libkexiv2.nix {};
+     libkipi = callPackage ./libkipi.nix {};
++    libkleo = callPackage ./libkleo.nix {};
+     libkomparediff2 = callPackage ./libkomparediff2.nix {};
+     okular = callPackage ./okular.nix {};
+     print-manager = callPackage ./print-manager.nix {};
+diff --git a/pkgs/desktops/kde-5/applications/libkleo.nix b/pkgs/desktops/kde-5/applications/libkleo.nix
 new file mode 100644
-index 000000000000..ecc016a6b872
+index 000000000000..f2e9214237a3
 --- /dev/null
-+++ b/pkgs/desktops/kde-5/applications/kontactinterface.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/desktops/kde-5/applications/libkleo.nix
+@@ -0,0 +1,35 @@
 +{ ecm
++, gpgmepp
++, kcompletion
++, kconfig
 +, kcoreaddons
 +, kdeApp
 +, ki18n
-+, kiconthemes
-+, kparts
++, kpimtextedit
++, ktextwidgets
++, kwidgetsaddons
 +, kwindowsystem
-+, kxmlgui
 +, lib
 +}:
 +
 +kdeApp {
-+  name = "kontactinterface";
++  name = "libkleo";
 +  meta = {
 +    license = with lib.licenses; [ lgpl2 ];
 +    maintainers = with lib.maintainers; [ vandenoever ];
@@ -57,11 +60,14 @@ index 000000000000..ecc016a6b872
 +    ecm
 +  ];
 +  buildInputs = [
++    gpgmepp
++    kcompletion
++    kconfig
 +    kcoreaddons
 +    ki18n
-+    kiconthemes
-+    kparts
++    kpimtextedit
++    ktextwidgets
++    kwidgetsaddons
 +    kwindowsystem
-+    kxmlgui
 +  ];
 +}
