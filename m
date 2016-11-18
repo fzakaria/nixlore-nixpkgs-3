@@ -1,31 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocaml-tls: init at 0.7.1
-Date: Fri, 18 Nov 2016 13:24:16 +0000
-Message-ID: <20528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-tls: init at 0.7.1
+Date: Fri, 18 Nov 2016 13:24:17 +0000
+Message-ID: <20528.c261530569@nixpkgs.nixlore.dev>
+In-Reply-To: <20528@nixpkgs.nixlore.dev>
+References: <20528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20528
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20528#issuecomment-261530569
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-re-introduce tls.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20528
-base-commit: d1b4358453cf76900cc5b51c0221abdee0eb356e
+@sternenseemann, thanks for your PR! By analyzing the history of the files in this pull request, we identified @aske, @vbgl and @Zimmi48 to be potential reviewers.
