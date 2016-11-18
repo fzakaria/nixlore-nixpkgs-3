@@ -1,31 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocaml-otr: init at 0.3.3
-Date: Fri, 18 Nov 2016 13:40:43 +0000
-Message-ID: <20530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-otr: init at 0.3.3
+Date: Fri, 18 Nov 2016 13:40:44 +0000
+Message-ID: <20530.c261533910@nixpkgs.nixlore.dev>
+In-Reply-To: <20530@nixpkgs.nixlore.dev>
+References: <20530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20530
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20530#issuecomment-261533910
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-re-introduce ocaml-otr
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20530
-base-commit: d1b4358453cf76900cc5b51c0221abdee0eb356e
+@sternenseemann, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Profpatsch, @aske and @vbgl to be potential reviewers.
