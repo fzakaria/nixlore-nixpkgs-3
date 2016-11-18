@@ -1,15 +1,32 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-erm_xmpp_0_3: init at 0.3
+Subject: [PATCH 0/1] ocaml-erm_xmpp_0_3: init at 0.3
 Date: Fri, 18 Nov 2016 13:35:49 +0000
-Message-ID: <20529.c261532888@nixpkgs.nixlore.dev>
-In-Reply-To: <20529@nixpkgs.nixlore.dev>
-References: <20529@nixpkgs.nixlore.dev>
+Message-ID: <20529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20529#issuecomment-261532888
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20529
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann, thanks for your PR! By analyzing the history of the files in this pull request, we identified @aske, @vbgl and @Zimmi48 to be potential reviewers.
+###### Motivation for this change
+
+re-introduce erm_xmpp_0_3, an updated version of erm_xmpp.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20529
+base-commit: d1b4358453cf76900cc5b51c0221abdee0eb356e
