@@ -1,17 +1,29 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs24Macport (emacs-24.5-mac-5.15) is missing autoconf and automake on OS X
-Date: Fri, 18 Nov 2016 11:56:18 +0000
-Message-ID: <20488.c261515371@nixpkgs.nixlore.dev>
-In-Reply-To: <20488@nixpkgs.nixlore.dev>
-References: <20488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib: File generators from Nix Expressions
+Date: Fri, 18 Nov 2016 12:03:41 +0000
+Message-ID: <20507.rc88645656@nixpkgs.nixlore.dev>
+In-Reply-To: <20507.patch.53fc7b8272cf@nixpkgs.nixlore.dev>
+References: <20507@nixpkgs.nixlore.dev> <20507.patch.53fc7b8272cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20488#issuecomment-261515371
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20507#discussion_r88645656
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TikhonJelvis good catch, since i put the emacs25macport, i dismissed to check for its predecessor. It's an easy fix, add autoconf and automake to parameter list and in buildInputs. I am currently out of office. If not fixed till Monday, i'll push a PR then.
+> diff --git a/lib/generators.nix b/lib/generators.nix
+> @@ -50,4 +50,18 @@ in
+> [...]
+> +
+> +
+> +  /* YAML has been a strict superset of JSON since 1.2, so we
+> +    * use toJSON. Before it only had a few differences referring
+> +    * to implicit typing rules, so it should work with older
+> +    * parsers as well.
+> +    */
+> +  toYAML = {}@args: toJSON args;
 
-Off-Topic: @copumpkin & @jwiegley Should we retire this package? What's your opinion?
+So this covers the whole range of yam? Interesting.
+
+I used the following snippet in the past: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/monitoring/telegraf.nix#L11
