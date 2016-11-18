@@ -1,15 +1,27 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Merge pull request #17145 from kalhauge/haskell_darwin_dyld"
-Date: Fri, 18 Nov 2016 19:59:27 +0000
-Message-ID: <20494.c261627470@nixpkgs.nixlore.dev>
-In-Reply-To: <20494@nixpkgs.nixlore.dev>
-References: <20494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Kdepim 16.08
+Date: Fri, 18 Nov 2016 20:02:26 +0000
+Message-ID: <20531.rc88729300@nixpkgs.nixlore.dev>
+In-Reply-To: <20531.rc88706151@nixpkgs.nixlore.dev>
+References: <20531@nixpkgs.nixlore.dev> <20531.rc88706151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20494#issuecomment-261627470
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20531#discussion_r88729300
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It causes a problem because cairo depends on the ImageIO framework on darwin, which is impure and has its own copy of libpng, but libpng is also made an indirect build input of the pango haskell package. So at link time ImageIO resolves libpng to the nixpkgs libpng instead of its impure copy, which has different symbol names.
+> diff --git a/pkgs/desktops/kde-5/applications/akonadi.nix b/pkgs/desktops/kde-5/applications/akonadi.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  ];
+> +  propagatedBuildInputs = [
+> +    mariadb
+> +    postgresql
+> +  ];
+> +
+> +  postInstall = ''
+> +    wrapQtProgram "$out/bin/akonadi_agent_launcher"
+
+got it. making it so
