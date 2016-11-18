@@ -1,18 +1,38 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "nixos-rebuild dry-build" just built something.
-Date: Fri, 18 Nov 2016 11:44:20 +0000
-Message-ID: <20422.c261513376@nixpkgs.nixlore.dev>
-In-Reply-To: <20422@nixpkgs.nixlore.dev>
-References: <20422@nixpkgs.nixlore.dev>
+Subject: cmake/bro: Unable to find python (FindPythonInterp)
+Date: Fri, 18 Nov 2016 11:46:24 +0000
+Message-ID: <20522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20422#issuecomment-261513376
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20522
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is expected behavior. It needs a build of cjdns at eval time to add stuff to `extraHosts`.
-The only obvious way around the need for import-from-derivation is to implement the `pubkey -> ipv6 addr` in pure Nix. Alternatively, a self-contained `pubkey -> ipv6 addr` utility could be created/extracted and used instead of pulling in all of cjdns for that purpose, but then you'd still have to contend with a stdenv build at eval time.
+## Issue description
+While trying out Bro 2.5:
 
-Might make sense to guard that logic with a conditional, so that only users who need that feature pay for the overhead. If it turns out nobody actually needs it, it could be outright removed.
+```bash -- Found ZLIB: /nix/store/22jwswcrscg0h0fd8pij0l6sc83hkg2p-zlib-1.2.8/lib/libz.so (found version "1.2.8")
+CMake Error at aux/binpac/CMakeLists.txt:17 (message):
+   Could not find prerequisite package 'PythonInterp'
+```
+
+I'm not sure if this is a CMake problem or a faulty Bro build script.
+
+This happened in between Bro releases: https://github.com/bro/cmake/commit/d58a72d1a1a81e83779f1e1d1e539c216e98135e
+
+
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+* System: master
+* Nix version: nix-env (Nix) 1.11.4
+* Nixpkgs version: master
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20522
