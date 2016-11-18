@@ -1,20 +1,29 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Boot failing since update to linux-4.8 with grsecurity
-Date: Fri, 18 Nov 2016 14:50:35 +0000
-Message-ID: <20490.c261549648@nixpkgs.nixlore.dev>
-In-Reply-To: <20490@nixpkgs.nixlore.dev>
-References: <20490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Kdepim 16.08
+Date: Fri, 18 Nov 2016 14:54:05 +0000
+Message-ID: <20531.c261550523@nixpkgs.nixlore.dev>
+In-Reply-To: <20531@nixpkgs.nixlore.dev>
+References: <20531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20490#issuecomment-261549648
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20531#issuecomment-261550523
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're running grsecurity-3.1-4.8.7-201611102210.patch? Then you must be using a custom config that somehow circumvents the bogus module.
-
-The error in question is
-
-> /tmp/nix-build-linux-4.8.7.drv-0/linux-4.8.7/kernel/power/snapshot.c:1157:6: error: redefinition of 'clear_free_pages'
->  void clear_free_pages(void)
+It's building but not running yet. This is the error:
+``` bash
+$ kmail
+kmail2(24875)/log_messagelist unknown: Saved theme loading failed
+kmail2(24875)/log_messagelist unknown: Saved theme loading failed
+kmail2(24875)/log_messagelist unknown: Saved theme loading failed
+kmail2(24875)/default unknown: Could not find QtWebEngineProcess
+*** KMail got signal 6 (Exiting)
+*** Dead letters dumped.
+kmail2(24875)/default unknown: QSocketNotifier: Invalid socket 9 and type 'Read', disabling...
+KCrash: Application 'kmail' crashing...
+KCrash: Attempting to start /run/current-system/sw/lib/libexec/drkonqi from kdeinit
+sock_file=/run/user/1000/kdeinit5__0
+```
+That is after adding `/nix/store/<HASH>-qtwebengine-5.6.1-1/libexec` to `PATH`.
