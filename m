@@ -1,22 +1,26 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stanchion: add to nixpkgs
-Date: Fri, 18 Nov 2016 08:49:06 +0000
-Message-ID: <20128.rc88618201@nixpkgs.nixlore.dev>
-In-Reply-To: <20128.rc88534999@nixpkgs.nixlore.dev>
-References: <20128@nixpkgs.nixlore.dev> <20128.rc88534999@nixpkgs.nixlore.dev>
+Subject: Python bindings should be in a separate output
+Date: Fri, 18 Nov 2016 09:15:36 +0000
+Message-ID: <20516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20128#discussion_r88618201
-X-GitHub-Login: mdaiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20516
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10223,6 +10223,8 @@ in
->  
->    riak = callPackage ../servers/nosql/riak/2.1.1.nix { };
->  
-> +  stanchion = callPackage ../servers/nosql/riak-cs/stanchion.nix { };
+## Issue description
 
-Is it, though? Now that `erlang_basho_R16B03` is in the main repo, it doesn't make much sense to use anything but that. Also, this package doesn't work with any interpreter but R16|R17. What if a user passes in a faulty interpreter?
+Many libraries come with Python bindings. These are typically built with the default Python interpreter. As we're [switching to Python 3](https://github.com/NixOS/nixpkgs/issues/18185), this is causing some issues, since many cannot be built with Python 3.
+
+What we need to do is:
+- put Python bindings in a separate output, `py`.
+- refer to these bindings from `python-packages.nix`.
+
+Then, when a package requires those Python bindings, you would include `pythonXXPackages.thebindings`, and preferably with `python.withPackages`.
+
+See for example #20251.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20516
