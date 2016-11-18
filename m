@@ -1,15 +1,34 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uncrustify: 0.63 -> 0.64
-Date: Fri, 18 Nov 2016 22:46:37 +0000
-Message-ID: <20537.c261662193@nixpkgs.nixlore.dev>
-In-Reply-To: <20537@nixpkgs.nixlore.dev>
-References: <20537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnupg21: 2.1.15 -> 2.1.16
+Date: Fri, 18 Nov 2016 23:13:53 +0000
+Message-ID: <20538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20537#issuecomment-261662193
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20538
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo, thanks for your PR! By analyzing the history of the files in this pull request, we identified @bjornfor, @pSub and @spwhitt to be potential reviewers.
+###### Motivation for this change
+
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20538
+base-commit: c54d2860dc78c18d45c99aff135134cf5e0250ba
