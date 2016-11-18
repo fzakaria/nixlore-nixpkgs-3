@@ -1,43 +1,22 @@
-From: "Sophie Taylor" <sophie@traumapony.org>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bro: 2.4.1 -> 2.5
-Date: Fri, 18 Nov 2016 11:24:00 +0000
-Message-ID: <20520.patch.ffa225336c54@nixpkgs.nixlore.dev>
-In-Reply-To: <20520@nixpkgs.nixlore.dev>
-References: <20520@nixpkgs.nixlore.dev>
+Subject: nix-prefetch-git --leave-dotGit not deterministic?
+Date: Fri, 18 Nov 2016 11:26:40 +0000
+Message-ID: <20521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20520/commits/ffa225336c5428d7ddc12ac5e31fc4ec9c45355d
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20521
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/ids/bro/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Occasionally I notice that the resulting sha256 hash of:
 
-diff --git a/pkgs/applications/networking/ids/bro/default.nix b/pkgs/applications/networking/ids/bro/default.nix
-index 10cf9874ff1e..946d0dedba0c 100644
---- a/pkgs/applications/networking/ids/bro/default.nix
-+++ b/pkgs/applications/networking/ids/bro/default.nix
-@@ -1,15 +1,15 @@
- {stdenv, fetchurl, cmake, flex, bison, openssl, libpcap, perl, zlib, file, curl
--, geoip, gperftools }:
-+, geoip, gperftools, python }:
- 
- stdenv.mkDerivation rec {
--  name = "bro-2.4.1";
-+  name = "bro-2.5";
- 
-   src = fetchurl {
--    url = "http://www.bro.org/downloads/release/${name}.tar.gz";
--    sha256 = "1xn8qwgnxihlr4lmg7kz2vqjk46aqgwc8878pbv30ih2lmrrdffq";
-+    url = "http://www.bro.org/downloads/${name}.tar.gz";
-+    sha256 = "10603lwhwsmh08m5rgknbspbhd4lis71qv7z8ixacgv6sf8a40hm";
-   };
- 
--  buildInputs = [ cmake flex bison openssl libpcap perl zlib file curl geoip gperftools ];
-+  buildInputs = [ cmake flex bison openssl libpcap perl zlib file curl geoip gperftools python ];
- 
-   enableParallelBuilding = true;
- 
+```
+nix-prefetch-git --leave-dotGit https://github.com/NixOS/nixpkgs.git c859ea0821644f4edc64ec4abe6bc2c36fa5b1eb
+```
+
+is different across invocations. Could this be explained by `nix-prefetch-git` not properly making the `.git` directory deterministic which happens [here](  https://github.com/NixOS/nixpkgs/blob/release-16.09/pkgs/build-support/fetchgit/nix-prefetch-git#L237)?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20521
