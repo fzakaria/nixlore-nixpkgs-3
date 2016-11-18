@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "guillaumekoenig" <guillaumekoenig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Use KDE 5 for the graphical installation DVD
-Date: Fri, 18 Nov 2016 17:29:47 +0000
-Message-ID: <20433.merged.1479490187@nixpkgs.nixlore.dev>
-In-Reply-To: <20433@nixpkgs.nixlore.dev>
-References: <20433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: fix geolocation feature
+Date: Fri, 18 Nov 2016 17:38:37 +0000
+Message-ID: <20425.c261593086@nixpkgs.nixlore.dev>
+In-Reply-To: <20425@nixpkgs.nixlore.dev>
+References: <20425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20433
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20425#issuecomment-261593086
+X-GitHub-Login: guillaumekoenig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cd867dd4c72c27a02c8873494594259bc154943.
+Geolocation on Firefox does work with the key from the Chromium expression. I updated the branch but I cannot update the merge request. Can we reopen it ?
