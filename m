@@ -1,19 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchFromGitHub: add fetchSubmodules option
-Date: Fri, 18 Nov 2016 17:27:38 +0000
-Message-ID: <20518.c261590376@nixpkgs.nixlore.dev>
-In-Reply-To: <20518@nixpkgs.nixlore.dev>
-References: <20518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Use KDE 5 for the graphical installation DVD
+Date: Fri, 18 Nov 2016 17:28:50 +0000
+Message-ID: <20433.c261590636@nixpkgs.nixlore.dev>
+In-Reply-To: <20433@nixpkgs.nixlore.dev>
+References: <20433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20518#issuecomment-261590376
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20433#issuecomment-261590636
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have no idea how can I do that in general fashion now
-
-I go into that a bit in the other ticket, fwiw.
-
-Either way this improves things, thanks.
+Finally, the image increases in size from 1918894080 bytes (after reducing the size with multiple outputs) to 2031091712 bytes, an increase of 112 MB or about 6%.
