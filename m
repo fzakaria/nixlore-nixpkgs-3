@@ -1,17 +1,15 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bro: 2.4.1 -> 2.5
-Date: Fri, 18 Nov 2016 13:07:12 +0000
-Message-ID: <20520.c261527541@nixpkgs.nixlore.dev>
-In-Reply-To: <20520@nixpkgs.nixlore.dev>
-References: <20520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nocrypto: 0.5.1 -> 0.5.3
+Date: Fri, 18 Nov 2016 13:10:56 +0000
+Message-ID: <20505.c261528219@nixpkgs.nixlore.dev>
+In-Reply-To: <20505@nixpkgs.nixlore.dev>
+References: <20505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20520#issuecomment-261527541
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20505#issuecomment-261528219
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Held up by #20522 .
-
-I'm not sure if that's 'cus of broken cmake, or if https://github.com/bro/cmake/commit/d58a72d1a1a81e83779f1e1d1e539c216e98135e needs to be accounted for.
+@vbgl this is fine though, because the only package which depends on `nocrypto` currently is `x509` which also only evaluates for ocaml-version 4.02 or higher.
