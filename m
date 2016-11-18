@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mrobbetts" <mrobbetts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atom: 1.12.2 -> 1.12.4
-Date: Fri, 18 Nov 2016 00:44:30 +0000
-Message-ID: <20508.c261416113@nixpkgs.nixlore.dev>
-In-Reply-To: <20508@nixpkgs.nixlore.dev>
-References: <20508@nixpkgs.nixlore.dev>
+Subject: Re: Boot failing since update to linux-4.8 with grsecurity
+Date: Fri, 18 Nov 2016 00:46:41 +0000
+Message-ID: <20490.c261416471@nixpkgs.nixlore.dev>
+In-Reply-To: <20490@nixpkgs.nixlore.dev>
+References: <20490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20508#issuecomment-261416113
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20490#issuecomment-261416471
+X-GitHub-Login: mrobbetts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus, thanks for your PR! By analyzing the history of the files in this pull request, we identified @offlinehacker, @abbradar and @jhasse to be potential reviewers.
+@spacekitteh, does it?? Eek. I thought it would merge. If it does clobber it, what is the correct way to merge these things?
+
+If it matters, as configured, grsec has always appeared to work (at least in terms of behaving itself properly in `paxtest` and such).
+
+In any case, I think this part of the configuration isn't pertinent to this report -- I didn't change any configuration between the working system and the broken one, I just updated my nixpkgs repo and rebuilt.
