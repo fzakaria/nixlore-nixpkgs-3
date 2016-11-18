@@ -1,64 +1,67 @@
 From: "Jos van den Oever" <jos@vandenoever.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/26] kde5.kcontacts: init at 5.3.3
-Date: Fri, 18 Nov 2016 14:37:22 +0000
-Message-ID: <20531.patch.5ca51124c217@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/26] kde5.kdgantt2: init at 5.3.3
+Date: Fri, 18 Nov 2016 14:37:23 +0000
+Message-ID: <20531.patch.871df2c51a4d@nixpkgs.nixlore.dev>
 In-Reply-To: <20531@nixpkgs.nixlore.dev>
 References: <20531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20531/commits/5ca51124c21715678be2ae6d5864562a83f32180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20531/commits/871df2c51a4d003c60aff362b1ffcf6bea2aa428
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/kde-5/applications/default.nix  |  1 +
- .../desktops/kde-5/applications/kcontacts.nix | 26 +++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/desktops/kde-5/applications/kcontacts.nix
+ pkgs/desktops/kde-5/applications/default.nix  |  3 ++-
+ pkgs/desktops/kde-5/applications/kdgantt2.nix | 19 +++++++++++++++++++
+ 2 files changed, 21 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/desktops/kde-5/applications/kdgantt2.nix
 
 diff --git a/pkgs/desktops/kde-5/applications/default.nix b/pkgs/desktops/kde-5/applications/default.nix
-index 6c925ae0c3d0..25cd72a565c5 100644
+index 25cd72a565c5..1a37b5dca61e 100644
 --- a/pkgs/desktops/kde-5/applications/default.nix
 +++ b/pkgs/desktops/kde-5/applications/default.nix
-@@ -51,6 +51,7 @@ let
+@@ -46,7 +46,6 @@ let
+     kalarmcal = callPackage ./kalarmcal.nix {};
+     kate = callPackage ./kate.nix {};
+     kblog = callPackage ./kblog.nix {};
+-    kdenlive = callPackage ./kdenlive.nix {};
+     kcalc = callPackage ./kcalc.nix {};
      kcalcore = callPackage ./kcalcore.nix {};
      kcalutils = callPackage ./kcalutils.nix {};
-     kcolorchooser = callPackage ./kcolorchooser.nix {};
-+    kcontacts = callPackage ./kcontacts.nix {};
+@@ -54,7 +53,9 @@ let
+     kcontacts = callPackage ./kcontacts.nix {};
      kdegraphics-thumbnailers = callPackage ./kdegraphics-thumbnailers.nix {};
      kdenetwork-filesharing = callPackage ./kdenetwork-filesharing.nix {};
++    kdenlive = callPackage ./kdenlive.nix {};
      kdf = callPackage ./kdf.nix {};
-diff --git a/pkgs/desktops/kde-5/applications/kcontacts.nix b/pkgs/desktops/kde-5/applications/kcontacts.nix
++    kdgantt2 = callPackage ./kdgantt2.nix {};
+     kgpg = callPackage ./kgpg.nix { inherit (pkgs.kde4) kdepimlibs; };
+     khelpcenter = callPackage ./khelpcenter.nix {};
+     kholidays = callPackage ./kholidays.nix {};
+diff --git a/pkgs/desktops/kde-5/applications/kdgantt2.nix b/pkgs/desktops/kde-5/applications/kdgantt2.nix
 new file mode 100644
-index 000000000000..48b935f51387
+index 000000000000..321a8b6fcf55
 --- /dev/null
-+++ b/pkgs/desktops/kde-5/applications/kcontacts.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/desktops/kde-5/applications/kdgantt2.nix
+@@ -0,0 +1,19 @@
 +{ ecm
-+, kcodecs
-+, kconfig
-+, kcoreaddons
 +, kdeApp
 +, ki18n
 +, lib
 +}:
 +
 +kdeApp {
-+  name = "kcontacts";
++  name = "kdgantt2";
 +  meta = {
-+    description = "Address book API for KDE";
-+    license = with lib.licenses; [ lgpl2Plus ];
++    license = with lib.licenses; [ lgpl2 ];
 +    maintainers = with lib.maintainers; [ vandenoever ];
 +  };
 +  nativeBuildInputs = [
 +    ecm
 +  ];
 +  buildInputs = [
-+    kcodecs
-+    kconfig
-+    kcoreaddons
 +    ki18n
 +  ];
 +}
