@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Merge pull request #17145 from kalhauge/haskell_darwin_dyld"
-Date: Fri, 18 Nov 2016 07:44:11 +0000
-Message-ID: <20494.c261468670@nixpkgs.nixlore.dev>
-In-Reply-To: <20494@nixpkgs.nixlore.dev>
-References: <20494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Python: buildPyPIPackage and buildPyPIApplication
+Date: Fri, 18 Nov 2016 07:51:53 +0000
+Message-ID: <20498.c261469715@nixpkgs.nixlore.dev>
+In-Reply-To: <20498@nixpkgs.nixlore.dev>
+References: <20498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20494#issuecomment-261468670
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20498#issuecomment-261469715
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, feel free to revert if this caused those issues.
+Indeed. Also, because we could now start using `pname` and `version` that also makes it easier to eventually require that as input to `buildPythonPackage` itself.
