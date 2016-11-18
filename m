@@ -1,35 +1,53 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "Jos van den Oever" <jos@vandenoever.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/26] Kdepim 16.08
-Date: Fri, 18 Nov 2016 14:37:10 +0000
-Message-ID: <20531@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/26] kde5.kholidays: init at 5.3.3
+Date: Fri, 18 Nov 2016 14:37:11 +0000
+Message-ID: <20531.patch.ec63016fdd72@nixpkgs.nixlore.dev>
+In-Reply-To: <20531@nixpkgs.nixlore.dev>
+References: <20531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20531/commits/ec63016fdd723fd16f31b3602d48044777b53b7e
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-add kdepim for kde5
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/kde-5/applications/default.nix   |  1 +
+ pkgs/desktops/kde-5/applications/kholidays.nix | 15 +++++++++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/desktops/kde-5/applications/kholidays.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20531
-base-commit: daed85048fa714e237b2cc1032b68bc1b648d416
+diff --git a/pkgs/desktops/kde-5/applications/default.nix b/pkgs/desktops/kde-5/applications/default.nix
+index c3136b054bc9..c05e94fb67ff 100644
+--- a/pkgs/desktops/kde-5/applications/default.nix
++++ b/pkgs/desktops/kde-5/applications/default.nix
+@@ -50,6 +50,7 @@ let
+     kdf = callPackage ./kdf.nix {};
+     kgpg = callPackage ./kgpg.nix { inherit (pkgs.kde4) kdepimlibs; };
+     khelpcenter = callPackage ./khelpcenter.nix {};
++    kholidays = callPackage ./kholidays.nix {};
+     kio-extras = callPackage ./kio-extras.nix {};
+     kompare = callPackage ./kompare.nix {};
+     konsole = callPackage ./konsole.nix {};
+diff --git a/pkgs/desktops/kde-5/applications/kholidays.nix b/pkgs/desktops/kde-5/applications/kholidays.nix
+new file mode 100644
+index 000000000000..7156f570f432
+--- /dev/null
++++ b/pkgs/desktops/kde-5/applications/kholidays.nix
+@@ -0,0 +1,15 @@
++{ ecm
++, kdeApp
++, lib
++, qtdeclarative
++}:
++
++kdeApp {
++  name = "kholidays";
++  meta = {
++    description = "Holiday calculation library";
++    license = with lib.licenses; [ lgpl21Plus ];
++    maintainers = with lib.maintainers; [ vandenoever ];
++  };
++  nativeBuildInputs = [ ecm qtdeclarative ];
++}
