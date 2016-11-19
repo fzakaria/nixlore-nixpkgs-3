@@ -1,41 +1,40 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Ghc response fix
-Date: Sat, 19 Nov 2016 22:04:13 +0000
-Message-ID: <20561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cc-wrapper: don't expand $ in response files
+Date: Sat, 19 Nov 2016 22:04:14 +0000
+Message-ID: <20561.patch.175461e09b46@nixpkgs.nixlore.dev>
+In-Reply-To: <20561@nixpkgs.nixlore.dev>
+References: <20561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20561/commits/175461e09b4631d87716308431b5f83fb2db396e
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This makes the response file handling more consistent with GCC.
 
-Fixes #11762
+For example, a reponse file may contain:
 
-Also includes change from @peti to re-enable response files in ghc.
+    "-Wl,$ORIGIN"
 
-###### Things done
-
-GCC just does primitive unquoting when reading response files, so something like `"-Wl,$ORIGIN"` will be interpreted differently than if it were passed on the command line.
-
-This change just escapes all $ characters in the response file, so they don't get expanded.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+GCC will treat this as a double quoted string and not expand the
+variable reference.  Previously, cc-wrapper would expand the variable
+in the same was as if the string was provided on the command line.
 ---
+ pkgs/build-support/cc-wrapper/utils.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20561
-base-commit: 3995655d2c2cc7d9804172cd393cf673a21c5832
+diff --git a/pkgs/build-support/cc-wrapper/utils.sh b/pkgs/build-support/cc-wrapper/utils.sh
+index 481d642f9674..aba5f3295a98 100644
+--- a/pkgs/build-support/cc-wrapper/utils.sh
++++ b/pkgs/build-support/cc-wrapper/utils.sh
+@@ -34,7 +34,7 @@ expandResponseParams() {
+             @*)
+                 if [ -e "${p:1}" ]; then
+                     args=$(<"${p:1}")
+-                    eval 'for arg in '$args'; do params+=("$arg"); done'
++                    eval 'for arg in '${args//$/\\$}'; do params+=("$arg"); done'
+                 else
+                     params+=("$p")
+                 fi
