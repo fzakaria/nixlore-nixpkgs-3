@@ -1,17 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesos: 0.28.2 -> 1.0.1
-Date: Thu, 17 Nov 2016 22:03:08 +0000
-Message-ID: <19064.c261384122@nixpkgs.nixlore.dev>
-In-Reply-To: <19064@nixpkgs.nixlore.dev>
-References: <19064@nixpkgs.nixlore.dev>
+Subject: Re: clang is slow on NixOS
+Date: Sat, 19 Nov 2016 18:11:45 +0000
+Message-ID: <19195.c261729894@nixpkgs.nixlore.dev>
+In-Reply-To: <19195@nixpkgs.nixlore.dev>
+References: <19195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19064#issuecomment-261384122
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19195#issuecomment-261729894
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin we need someone with merge permissions to move it forward.
-
-I can rewrite python test with new 1.0 HTTP API client https://github.com/douban/pymesos and drop native python bindings in mesos package later.
+Switched the default on master, except on Darwin for now.
