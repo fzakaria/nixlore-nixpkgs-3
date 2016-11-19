@@ -1,42 +1,65 @@
-From: "lverns" <lverns@users.noreply.github.com>
+From: "Laverne Schrock" <laverne@schrock.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xournal: add desktop file and mime info
-Date: Sat, 19 Nov 2016 16:51:56 +0000
-Message-ID: <20558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xournal: add desktop file and mime info
+Date: Sat, 19 Nov 2016 16:51:57 +0000
+Message-ID: <20558.patch.cbc4ee7e10c7@nixpkgs.nixlore.dev>
+In-Reply-To: <20558@nixpkgs.nixlore.dev>
+References: <20558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20558/commits/cbc4ee7e10c7bbf5e93773967fab84e253905d45
 X-GitHub-Login: lverns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It was a pain launching Xournal in a graphical environment.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-(Pinging listed maintainers: @dguibert) This is a squashed history. A full version of the history is [here](https://github.com/lverns/nixpkgs/tree/xournal-desktop-fix).
-
----
-
 Fixes #20510.
 
 The application now appears in system menus, and Konqueror now suggests
 opening .xoj files with Xournal. Other file browsers should as well.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/20558
-base-commit: eaf42722981f51bcb33b442290fbb4ab24f3039e
+ .../applications/graphics/xournal/default.nix | 28 ++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/xournal/default.nix b/pkgs/applications/graphics/xournal/default.nix
+index b81efb08d8ac..669fc5a28a73 100644
+--- a/pkgs/applications/graphics/xournal/default.nix
++++ b/pkgs/applications/graphics/xournal/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl
++{ stdenv, fetchurl, makeDesktopItem
+ , ghostscript, atk, gtk2, glib, fontconfig, freetype
+ , libgnomecanvas, libgnomeprint, libgnomeprintui
+ , pango, libX11, xproto, zlib, poppler
+@@ -21,6 +21,32 @@ stdenv.mkDerivation rec {
+ 
+   NIX_LDFLAGS = [ "-lX11" "-lz" ];
+ 
++  desktopItem = makeDesktopItem {
++    name = name;
++    exec = "xournal";
++    icon = "xournal";
++    desktopName = "Xournal";
++    comment = meta.description;
++    categories = "Office;Graphics;";
++    mimeType = "application/pdf;application/x-xoj";
++    genericName = "PDF Editor";
++  };
++
++  postInstall=''
++      mkdir --parents $out/share/mime/packages
++      cat << EOF > $out/share/mime/packages/xournal.xml
++      <mime-info xmlns='http://www.freedesktop.org/standards/shared-mime-info'>
++         <mime-type type="application/x-xoj">
++          <comment>Xournal Document</comment>
++          <glob pattern="*.xoj"/>
++         </mime-type>
++      </mime-info>
++      EOF
++      cp --recursive ${desktopItem}/share/applications $out/share
++      mkdir --parents $out/share/icons
++      cp $out/share/xournal/pixmaps/xournal.png $out/share/icons
++  '';
++
+   meta = {
+     homepage = http://xournal.sourceforge.net/;
+     description = "Note-taking application (supposes stylus)";
