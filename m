@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium does not start with grsec
-Date: Sat, 19 Nov 2016 12:23:07 +0000
-Message-ID: <20540.c261710896@nixpkgs.nixlore.dev>
-In-Reply-To: <20540@nixpkgs.nixlore.dev>
-References: <20540@nixpkgs.nixlore.dev>
+Subject: Re: Franz will not start with grsec
+Date: Sat, 19 Nov 2016 12:24:13 +0000
+Message-ID: <20539.c261710949@nixpkgs.nixlore.dev>
+In-Reply-To: <20539@nixpkgs.nixlore.dev>
+References: <20539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20540#issuecomment-261710896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20539#issuecomment-261710949
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The suid helper in the store doesn't work. See https://nixos.org/nixos/manual/index.html#sec-grsec-issues
+It most likely needs `paxmark m` on the relevant binary. Ideally, you'd patch or change the build to prevent it from triggering the PaX exception but that is often difficult.
