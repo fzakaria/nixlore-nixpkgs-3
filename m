@@ -1,21 +1,36 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [wip] nodejs: Flag to disable building with openSSL
-Date: Sat, 19 Nov 2016 02:43:23 +0000
-Message-ID: <20513.c261687982@nixpkgs.nixlore.dev>
-In-Reply-To: <20513@nixpkgs.nixlore.dev>
-References: <20513@nixpkgs.nixlore.dev>
+Subject: Franz will not start with grsec
+Date: Sat, 19 Nov 2016 03:26:51 +0000
+Message-ID: <20539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20513#issuecomment-261687982
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20539
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also not really sold on the idea.
+## Issue description
+When trying to start `Franz`, it prints the following into the system log:
+```
+Nov 18 22:10:09 nixus kernel: grsec: denied RWX mmap of <anonymous mapping> by /nix/store/4lqxlyz6r9xj9az0iapm3zwvzai4g1la-franz-4.0.4/share/franz/Franz[Franz:3991] uid/euid:1000/1000 gid/egid:100/100, parent /nix/store/jq0zgpz3cwjk14n5k60zcmxdl4rq8w6b-zsh-5.2/bin/zsh[zsh:3988] uid/euid:1000/1000 gid/egid:100/100
+```
+There is no output whatsoever on the command line and the application does not return to the prompt either.
 
-Re: attack surface, when the attack surface embeds a sizable part of a browser, I'm not sure disabling openssl is really a helpful move. Can you provide specifics on why this is a big improvement?
+### Steps to reproduce
+- Activate grsecurity NixOS module
+- Use grsec_nixos kernel
+- Install Franz
+- Open Terminal
+- Issue `Franz`
 
-FWIW OpenSSL is useful for much more than just networking. For example, nodejs's [random number generator](https://github.com/nodejs/node/issues/5798) ([while not perfect](https://paragonie.com/blog/2016/05/how-generate-secure-random-numbers-in-various-programming-languages#nodejs-csprng)) depends upon OpenSSL. Removing this functionality will certainly be surprising.
+## Technical details
 
-Re: libressl, using LibreSSL doesn't change you from pretending to be secure vs. being actually secure. Secure isn't a binary thing, it is a spectrum and usually you need a threat matrix to really understand what is worth protecting against.
+* System: 17.03.git.775a729 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.4
+* Nixpkgs version: "17.03pre95730.ba73dbb"
+
+/cc @joachifm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20539
