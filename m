@@ -1,15 +1,17 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [wip] nodejs: Flag to disable building with openSSL
-Date: Sat, 19 Nov 2016 07:48:33 +0000
-Message-ID: <20513.c261699728@nixpkgs.nixlore.dev>
-In-Reply-To: <20513@nixpkgs.nixlore.dev>
-References: <20513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Kdepim 16.08
+Date: Sat, 19 Nov 2016 08:58:42 +0000
+Message-ID: <20531.c261702281@nixpkgs.nixlore.dev>
+In-Reply-To: <20531@nixpkgs.nixlore.dev>
+References: <20531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20513#issuecomment-261699728
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20531#issuecomment-261702281
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If a configuration option isn't helpful for you, then leave it at the default. However, there are cases where it option IS useful. I don't understand the objection.
+When `akonadi` and `kdepim` are both installed, KMail starts and shows relevant resources and agents.
+
+Remaining problem: kmail does not display any list of mails or contents of mails.
