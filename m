@@ -1,33 +1,41 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.elasticsearch.listenAddress does not work with special values like '_eth0_'
-Date: Sat, 19 Nov 2016 19:32:54 +0000
-Message-ID: <20560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Ghc response fix
+Date: Sat, 19 Nov 2016 22:04:13 +0000
+Message-ID: <20561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20560
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20561
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The postStart script of elasticsearch fails when a special values like `_local_` or `_eth0:ipv4_` ( https://www.elastic.co/guide/en/elasticsearch/reference/2.4/modules-network.html#network-interface-values ) is used for services.elasticsearch.listenAddress as the script expects an IP or a hostname.
+###### Motivation for this change
 
-Using an ip as listenAddress ist not always a viable option especially when generating NixOS images upfront for a dynamic deployment (e.g. on Azure or EC2)
+Fixes #11762
 
-I am not sure how to address this issue. Perhaps one shall check netstat output to find out which ip was bound to?
+Also includes change from @peti to re-enable response files in ghc.
 
-### Steps to reproduce
-```
-services = {
-  elasticsearch = {
-    enable = true;
-    listenAddress = "_local_";
-  };
-};
-```
+###### Things done
 
-/cc @offlinehacker
+GCC just does primitive unquoting when reading response files, so something like `"-Wl,$ORIGIN"` will be interpreted differently than if it were passed on the command line.
+
+This change just escapes all $ characters in the response file, so they don't get expanded.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20560
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20561
+base-commit: 3995655d2c2cc7d9804172cd393cf673a21c5832
