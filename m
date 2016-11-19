@@ -1,25 +1,15 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irods: init at 4.2.0
-Date: Sat, 19 Nov 2016 10:36:11 +0000
-Message-ID: <19898.rc88777212@nixpkgs.nixlore.dev>
-In-Reply-To: <19898.rc88611823@nixpkgs.nixlore.dev>
-References: <19898@nixpkgs.nixlore.dev> <19898.rc88611823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Build all derivations on Linux, unless specified otherwise
+Date: Sat, 19 Nov 2016 13:17:15 +0000
+Message-ID: <19990.c261713344@nixpkgs.nixlore.dev>
+In-Reply-To: <19990@nixpkgs.nixlore.dev>
+References: <19990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19898#discussion_r88777212
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19990#issuecomment-261713344
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/irods/common.nix b/pkgs/tools/filesystems/irods/common.nix
-> @@ -0,0 +1,74 @@
-> +{ stdenv, bzip2, zlib, autoconf, automake, cmake, gnumake, help2man , texinfo, libtool , cppzmq , libarchive, avro-cpp, boost, jansson, zeromq, openssl, pam, libiodbc, kerberos, gcc, libcxx, cross, which }:
-> +
-> +# Common attributes of irods packages
-> +
-> +with stdenv;
-> +
-> +# Boost and avro-c++ have to be built with the same stdenv
-
-I might be doing something wrong, but if I remove this part, I get boost and avro c++ from the gcc build in my dependencies, instead of an llvm build.
+@domenkozar: why do you think a separate jobset is needed? This can only add new builds, not break anything, right?
