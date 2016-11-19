@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "proger" <proger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Boot failing since update to linux-4.8 with grsecurity
-Date: Sat, 19 Nov 2016 12:38:47 +0000
-Message-ID: <20490.c261711606@nixpkgs.nixlore.dev>
-In-Reply-To: <20490@nixpkgs.nixlore.dev>
-References: <20490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ceres-solver: glog builds on darwin just fine now
+Date: Sat, 19 Nov 2016 12:50:44 +0000
+Message-ID: <20549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20490#issuecomment-261711606
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20549
+X-GitHub-Login: proger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The module uses `boot.kernelPackages  = mkDefault ...` which means that setting `kernelPackages` anywhere else overrides it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20549
+base-commit: df21b76a21b3af51743501407e9b40df795996e9
