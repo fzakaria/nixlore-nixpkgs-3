@@ -1,22 +1,25 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python: change default to `python3`
-Date: Sat, 19 Nov 2016 10:09:20 +0000
-Message-ID: <19626.rc88776921@nixpkgs.nixlore.dev>
-In-Reply-To: <19626@nixpkgs.nixlore.dev>
-References: <19626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irods: init at 4.2.0
+Date: Sat, 19 Nov 2016 10:36:11 +0000
+Message-ID: <19898.rc88777212@nixpkgs.nixlore.dev>
+In-Reply-To: <19898.rc88611823@nixpkgs.nixlore.dev>
+References: <19898@nixpkgs.nixlore.dev> <19898.rc88611823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19626#discussion_r88776921
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19898#discussion_r88777212
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyside/apiextractor.nix b/pkgs/development/python-modules/pyside/apiextractor.nix
-> @@ -1,7 +1,7 @@
->  { stdenv, fetchurl, cmake, libxml2, libxslt, python, sphinx, qt4 }:
->  
->  stdenv.mkDerivation {
-> -  name = "${python.libPrefix}-pyside-apiextractor-0.10.10";
+> diff --git a/pkgs/tools/filesystems/irods/common.nix b/pkgs/tools/filesystems/irods/common.nix
+> @@ -0,0 +1,74 @@
+> +{ stdenv, bzip2, zlib, autoconf, automake, cmake, gnumake, help2man , texinfo, libtool , cppzmq , libarchive, avro-cpp, boost, jansson, zeromq, openssl, pam, libiodbc, kerberos, gcc, libcxx, cross, which }:
+> +
+> +# Common attributes of irods packages
+> +
+> +with stdenv;
+> +
+> +# Boost and avro-c++ have to be built with the same stdenv
 
-reminder to self: this isn't correct yet.
+I might be doing something wrong, but if I remove this part, I get boost and avro c++ from the gcc build in my dependencies, instead of an llvm build.
