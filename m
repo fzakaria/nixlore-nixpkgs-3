@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No such file or directory for dependency
-Date: Sat, 19 Nov 2016 18:09:55 +0000
-Message-ID: <20555.c261729768@nixpkgs.nixlore.dev>
-In-Reply-To: <20555@nixpkgs.nixlore.dev>
-References: <20555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Kdepim 16.08
+Date: Sat, 19 Nov 2016 18:14:29 +0000
+Message-ID: <20531.c261730065@nixpkgs.nixlore.dev>
+In-Reply-To: <20531@nixpkgs.nixlore.dev>
+References: <20531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20555#issuecomment-261729768
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20531#issuecomment-261730065
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe running garbage collection will fix it.
+@vandenoever Could you please rebase this against master for further testing? There are some changes in master to `kdeWrapper` which I think might help. Also, the wrapper is not set up correctly because all the KDE-related dependencies need to be in `propagatedBuildInputs`. Actually, that's true not only for the wrappers but also if you want to avoid CMake hell.
