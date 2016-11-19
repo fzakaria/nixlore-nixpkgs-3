@@ -1,29 +1,21 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boinc service: init
-Date: Sat, 19 Nov 2016 02:20:13 +0000
-Message-ID: <20429.rc88769850@nixpkgs.nixlore.dev>
-In-Reply-To: <20429.patch.db50ae78d0f2@nixpkgs.nixlore.dev>
-References: <20429@nixpkgs.nixlore.dev> <20429.patch.db50ae78d0f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [wip] nodejs: Flag to disable building with openSSL
+Date: Sat, 19 Nov 2016 02:43:23 +0000
+Message-ID: <20513.c261687982@nixpkgs.nixlore.dev>
+In-Reply-To: <20513@nixpkgs.nixlore.dev>
+References: <20513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20429#discussion_r88769850
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20513#issuecomment-261687982
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/computing/boinc/client.nix b/nixos/modules/services/computing/boinc/client.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +      };
-> +
-> +      systemd.services.boinc = {
-> +        description = "BOINC Client";
-> +        requires = ["network.target"];
-> +        wantedBy = ["multi-user.target"];
-> +        script = ''
-> +          test -d ${cfg.dataDir} || mkdir -p ${cfg.dataDir}
+I'm also not really sold on the idea.
 
-`test -d || mkdir -p` is a little redundant, imo.
+Re: attack surface, when the attack surface embeds a sizable part of a browser, I'm not sure disabling openssl is really a helpful move. Can you provide specifics on why this is a big improvement?
 
-Also, relying on `user.home = dataDir` to create the state directory is a little fragile (also doesn't make too much sense to both rely on `user.home` and trying to create the dir manually). Initializing the directory as root in `preStart` is more robust.
+FWIW OpenSSL is useful for much more than just networking. For example, nodejs's [random number generator](https://github.com/nodejs/node/issues/5798) ([while not perfect](https://paragonie.com/blog/2016/05/how-generate-secure-random-numbers-in-various-programming-languages#nodejs-csprng)) depends upon OpenSSL. Removing this functionality will certainly be surprising.
+
+Re: libressl, using LibreSSL doesn't change you from pretending to be secure vs. being actually secure. Secure isn't a binary thing, it is a spectrum and usually you need a threat matrix to really understand what is worth protecting against.
