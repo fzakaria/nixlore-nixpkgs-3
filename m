@@ -1,35 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Phil Scott" <me@philscotted.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.pipes-binary: dontCheck
-Date: Sat, 19 Nov 2016 11:38:47 +0000
-Message-ID: <20545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.pipes-binary: dontCheck
+Date: Sat, 19 Nov 2016 11:38:48 +0000
+Message-ID: <20545.patch.3adc6516f862@nixpkgs.nixlore.dev>
+In-Reply-To: <20545@nixpkgs.nixlore.dev>
+References: <20545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20545/commits/3adc6516f862d6fed3d47688dcc5aaf7c19fc1f1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
 Tests depend on binary <0.8
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/20545
-base-commit: 18b8e4508ca9913ab5535bcc981d3671059de428
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 661af0dd261b..f9f57698a4a6 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -436,6 +436,7 @@ self: super: {
+   optional = dontCheck super.optional;
+   os-release = dontCheck super.os-release;
+   persistent-redis = dontCheck super.persistent-redis;
++  pipes-binary = dontCheck super.pipes-binary;
+   pipes-extra = dontCheck super.pipes-extra;
+   pipes-websockets = dontCheck super.pipes-websockets;
+   postgresql-binary = dontCheck super.postgresql-binary; # needs a running postgresql server
