@@ -1,30 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Haskell packages pipes binary won't build
-Date: Sat, 19 Nov 2016 14:37:30 +0000
-Message-ID: <20553@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tahoe service: use ExecStart instead of script
+Date: Sat, 19 Nov 2016 14:55:11 +0000
+Message-ID: <20554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20553
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20554
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-The tests for the pipes-binary haskell library depend on an old version of binary (<0.8). Potential fix is to disable the tests:
+To avoid having an unnecessary Bash instance running for each Tahoe node. An alternative way to solve this would be to change the `script` variable to read `exec tahoe start …` but since it is only a single command I figured `ExecStart` is more straightforward.
 
-[#20545](https://github.com/NixOS/nixpkgs/pull/20545/commits/3adc6516f862d6fed3d47688dcc5aaf7c19fc1f1)
+###### Things done
 
-### Steps to reproduce
-
-nix-shell -p haskellPackages.pipes-binary
-
-## Technical details
-
-* System: NixOS 17.03pre95306.a24728f (Gorilla)
-* Nix version: 1.11.4
-* Nixpkgs version: 17.03pre95406.a24728f
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20553
+GitHub: https://github.com/NixOS/nixpkgs/pull/20554
+base-commit: 13491f9f485827568433b0f2a30dc1760e82ea31
