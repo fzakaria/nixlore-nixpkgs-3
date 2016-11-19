@@ -1,27 +1,37 @@
-From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
+From: "JanBessai" <JanBessai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containers module: Add tmpfs options
-Date: Sat, 19 Nov 2016 17:05:57 +0000
-Message-ID: <20557.rc88783126@nixpkgs.nixlore.dev>
-In-Reply-To: <20557.patch.b8a0ce848163@nixpkgs.nixlore.dev>
-References: <20557@nixpkgs.nixlore.dev> <20557.patch.b8a0ce848163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pidgin-skypeweb: 1.2.1 -> 1.2.2
+Date: Sat, 19 Nov 2016 17:23:31 +0000
+Message-ID: <20559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20557#discussion_r88783126
-X-GitHub-Login: kampfschlaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20559
+X-GitHub-Login: JanBessai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/containers-tmpfs.nix b/nixos/tests/containers-tmpfs.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +      $machine->waitForUnit("default.target");
-> +      $machine->succeed("nixos-container list") =~ /webserver/ or die;
-> +
-> +      # Start the webserver container.
-> +      $machine->succeed("nixos-container status webserver") =~ /up/ or die;
-> +
-> +      # Verify that /var is mounted as a tmpfs
-> +      $machine->succeed("nixos-container run webserver -- systemctl status var.mount --no-pager 2>/dev/null") =~ /What: tmpfs/ or die;
+###### Motivation for this change
+Version 1.2.1 is defunct.
 
-Here you could extend the test to check that files placed in var in the container are not visible outside the container and the other way round (visible on the host but not in the container).
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+
+Update defunct version 1.2.1 to 1.2.2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20559
+base-commit: eaf42722981f51bcb33b442290fbb4ab24f3039e
