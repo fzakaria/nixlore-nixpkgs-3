@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "lancelet" <lancelet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg21: 2.1.15 -> 2.1.16
-Date: Fri, 18 Nov 2016 23:13:55 +0000
-Message-ID: <20538.c261666700@nixpkgs.nixlore.dev>
-In-Reply-To: <20538@nixpkgs.nixlore.dev>
-References: <20538@nixpkgs.nixlore.dev>
+Subject: Re: emacs25Macport does not register as an OS X app on OS X
+Date: Sat, 19 Nov 2016 01:05:27 +0000
+Message-ID: <20514.c261680933@nixpkgs.nixlore.dev>
+In-Reply-To: <20514@nixpkgs.nixlore.dev>
+References: <20514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20538#issuecomment-261666700
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20514#issuecomment-261680933
+X-GitHub-Login: lancelet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lsix, thanks for your PR! By analyzing the history of the files in this pull request, we identified @fpletz, @wkennington and @oxij to be potential reviewers.
+I'm not sure if I'm doing something "obviously" wrong (I'm a complete Nix newbie), but on my system, the build doesn't seem to produce anything in `~/.nix-profile/Application` at all.
+
+### Steps to reproduce
+
+```
+$ nix-env -i emacs-25.1-mac-6.0
+replacing old ‘emacs-25.1-mac-6.0’
+installing ‘emacs-25.1-mac-6.0’
+$ ls ~/.nix-profile
+Library      etc          lib          manifest.nix var
+bin          include      libexec      share
+```
+
+I'm mainly wondering: is this the same for @TikhonJelvis, or is there something I'm missing like a basic configuration flag to enable building Mac app bundles?
+
+### System details
+- macOS 10.12.1
+- Nix version: nix-env 1.11.4
+- Nixpkgs version: 17.03pre95548.8ef3eae
