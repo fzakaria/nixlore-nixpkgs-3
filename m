@@ -1,21 +1,22 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "mrobbetts" <mrobbetts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] Kdepim 16.08
-Date: Sat, 19 Nov 2016 21:57:24 +0000
-Message-ID: <20531.c261742378@nixpkgs.nixlore.dev>
-In-Reply-To: <20531@nixpkgs.nixlore.dev>
-References: <20531@nixpkgs.nixlore.dev>
+Subject: Re: Boot failing since update to linux-4.8 with grsecurity
+Date: Sat, 19 Nov 2016 22:01:18 +0000
+Message-ID: <20490.c261742583@nixpkgs.nixlore.dev>
+In-Reply-To: <20490@nixpkgs.nixlore.dev>
+References: <20490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20531#issuecomment-261742378
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20490#issuecomment-261742583
+X-GitHub-Login: mrobbetts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why do the KDE-related dependencies have to go in propagatedBuildInputs?
+Thanks @joachifm! This works for me now.
 
-So the wrapper can find the runtime dependencies. Also resolves dependencies between CMake modules. ATM the `kdeWrapper` invocations are doing almost nothing.
+@spacekitteh, can you not do what I'm doing? It seems to work...
 
-> The problem with developing against master is this often leads to enormous rebuilds. Building kdepim already takes about an hour in total.
-
-Can you at least cherry-pick the changes to `pkgs/development/libraries/kde-frameworks`?
+```
+# zgrep CONFIG_GRKERNSEC= /proc/config.gz
+CONFIG_GRKERNSEC=y
+```
