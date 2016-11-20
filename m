@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mc: Fix darwin build
-Date: Sun, 20 Nov 2016 19:35:51 +0000
-Message-ID: <20583.c261799711@nixpkgs.nixlore.dev>
-In-Reply-To: <20583@nixpkgs.nixlore.dev>
-References: <20583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xterm: 325 -> 327
+Date: Sun, 20 Nov 2016 19:43:16 +0000
+Message-ID: <20566.c261800146@nixpkgs.nixlore.dev>
+In-Reply-To: <20566@nixpkgs.nixlore.dev>
+References: <20566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20583#issuecomment-261799711
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20566#issuecomment-261800146
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@knedlsepp, thanks for your PR! By analyzing the history of the files in this pull request, we identified @tavyc, @dezgeg and @Fuuzetsu to be potential reviewers.
+The failure is in `xquartz-system-fonts` which doesn't depend on xterm; if not expected it seems to be unrelated. Unfortunately I don't have an OS X machine available to test with.
