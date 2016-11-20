@@ -1,27 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riak-cs: add to nixpkgs
-Date: Sun, 20 Nov 2016 13:44:51 +0000
-Message-ID: <20129.rc88801721@nixpkgs.nixlore.dev>
-In-Reply-To: <20129.patch.bfc1ba475ab4@nixpkgs.nixlore.dev>
-References: <20129@nixpkgs.nixlore.dev> <20129.patch.bfc1ba475ab4@nixpkgs.nixlore.dev>
+Subject: Re: Emacs and X server crashes after upgrade to 16.09
+Date: Sun, 20 Nov 2016 13:47:56 +0000
+Message-ID: <20535.c261779367@nixpkgs.nixlore.dev>
+In-Reply-To: <20535@nixpkgs.nixlore.dev>
+References: <20535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20129#discussion_r88801721
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20535#issuecomment-261779367
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/riak-cs.nix b/nixos/modules/services/databases/riak-cs.nix
-> @@ -0,0 +1,200 @@
-> [...]
-> +  options = {
-> +
-> +    services.riak-cs = {
-> +
-> +      enable = mkEnableOption "riak-cs";
-> +
-> +      package = mkOption {
-> +        type = types.package;
-
-can you add a default here
+It is also occurring in my local install (NixOS 17.03pre95306.a24728f)
