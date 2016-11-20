@@ -1,45 +1,36 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] tor-browser-bundle-bin: communicate with tor over named pipes
-Date: Sun, 20 Nov 2016 16:09:17 +0000
-Message-ID: <20576.patch.f617f30b4cf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] afl: 2.43b -> 2.44b
+Date: Sun, 20 Nov 2016 16:09:18 +0000
+Message-ID: <20576.patch.d453e8baad61@nixpkgs.nixlore.dev>
 In-Reply-To: <20576@nixpkgs.nixlore.dev>
 References: <20576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576/commits/f617f30b4cf400b0636193b51e08e6ba5e2a2895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576/commits/d453e8baad61cff9a9b49d83b6333d3d5f82a28b
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../browsers/tor-browser-bundle-bin/default.nix          | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/tools/security/afl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 54f3e15d4dc0..419f24cfb0ce 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -190,6 +190,12 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/security/afl/default.nix b/pkgs/tools/security/afl/default.nix
+index 1d6307f807c5..92fd6cd1be03 100644
+--- a/pkgs/tools/security/afl/default.nix
++++ b/pkgs/tools/security/afl/default.nix
+@@ -9,11 +9,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name    = "afl-${version}";
+-  version = "2.43b";
++  version = "2.44b";
  
-     // Stop obnoxious first-run redirection.
-     lockPref("noscript.firstRunRedirection", false);
-+
-+    // Insist on using IPC for communicating with Tor
-+    //
-+    // Defaults to creating $TBB_HOME/TorBrowser/Data/Tor/{socks,control}.socket
-+    lockPref("extensions.torlauncher.control_port_use_ipc", true);
-+    lockPref("extensions.torlauncher.socks_port_use_ipc", true);
-     EOF
+   src = fetchurl {
+     url    = "http://lcamtuf.coredump.cx/afl/releases/${name}.tgz";
+-    sha256 = "1jv2y9b53k3p8hngm78ikakhcf4vv3yyz6ip17jhg5gsis29gdwx";
++    sha256 = "0wvx4ibr5hhav9mld1gncdvfzb4iky85gam3x8a43ispjddyya6m";
+   };
  
-     # Hard-code path to TBB fonts; see also FONTCONFIG_FILE in
-@@ -233,6 +239,9 @@ stdenv.mkDerivation rec {
-     # Initialize the Tor data directory.
-     mkdir -p "\$HOME/TorBrowser/Data/Tor"
- 
-+    # TBB will fail if ownership is too permissive
-+    chmod 0700 "\$HOME/TorBrowser/Data/Tor"
-+
-     # Initialize the browser profile state.  Note that the only data
-     # copied from the Store payload is the initial bookmark file, which is
-     # never updated once created.  All other files under user's profile
+   # Note: libcgroup isn't needed for building, just for the afl-cgroup
