@@ -1,36 +1,36 @@
 From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] iw: 4.3 -> 4.9
-Date: Sun, 20 Nov 2016 16:09:20 +0000
-Message-ID: <20576.patch.06c61f8cc2ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] libbsd: 0.8.4 -> 0.8.5
+Date: Sun, 20 Nov 2016 16:09:21 +0000
+Message-ID: <20576.patch.01260e9f7f06@nixpkgs.nixlore.dev>
 In-Reply-To: <20576@nixpkgs.nixlore.dev>
 References: <20576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576/commits/06c61f8cc2ea614275afa9e2040480813aaa1872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576/commits/01260e9f7f06e3c8697a546020f7ff3299ff01d7
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/iw/default.nix | 4 ++--
+ pkgs/development/libraries/libbsd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/iw/default.nix b/pkgs/os-specific/linux/iw/default.nix
-index 53aa15ec62e6..2a6294e3b5b9 100644
---- a/pkgs/os-specific/linux/iw/default.nix
-+++ b/pkgs/os-specific/linux/iw/default.nix
-@@ -1,11 +1,11 @@
- {stdenv, fetchurl, libnl, pkgconfig}:
+diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
+index a1a61e336684..792a29eb1fb2 100644
+--- a/pkgs/development/libraries/libbsd/default.nix
++++ b/pkgs/development/libraries/libbsd/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
--  name = "iw-4.3";
-+  name = "iw-4.9";
+   name = "libbsd-${version}";
+-  version = "0.8.4";
++  version = "0.8.5";
  
    src = fetchurl {
-     url = "https://www.kernel.org/pub/software/network/iw/${name}.tar.xz";
--    sha256 = "085jyvrxzarvn5jl0fk618jjxy50nqx7ifngszc4jxk6a4ddibd6";
-+    sha256 = "1klpvv98bnx1zm6aqalnri2vd7w80scmdaxr2qnblb6mz82whk1j";
+     url = "http://libbsd.freedesktop.org/releases/${name}.tar.xz";
+-    sha256 = "1cya8bv976ijv5yy1ix3pzbnmp9k2qqpgw3dx98k2w0m55jg2yi1";
++    sha256 = "0a2vq0xdhs3yyj91b0612f19fakg7a9xlqy2f993128kyhjd0ivn";
    };
  
-   buildInputs = [ libnl pkgconfig ];
+   # darwin changes configure.ac which means we need to regenerate
