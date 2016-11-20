@@ -1,21 +1,34 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ghc response fix
-Date: Sun, 20 Nov 2016 02:14:28 +0000
-Message-ID: <20561.c261753527@nixpkgs.nixlore.dev>
-In-Reply-To: <20561@nixpkgs.nixlore.dev>
-References: <20561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghcjs: Add ghc-8.0 stage2 packages, update shims.
+Date: Sun, 20 Nov 2016 04:14:11 +0000
+Message-ID: <20564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20561#issuecomment-261753527
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20564
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can't just append because the wrapper actually drops/modifies arguments.  It also needs to be able to parse the response file properly either way.
+###### Motivation for this change
+Adds the stage 2 packages required by ghcjsHEAD.
 
-Honestly with how complex and fragile the wrapper is, we'll probably be back here every few months regardless. :)
+###### Things done
 
-My suggestion is to take this change as-is for now.  Response files were broken in general until recently, so regressions are unlikely outside of ghc.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-@peti Do you want to keep your ghc change as part of this, or leave it until later?  I confirmed that ghc (7103 and 801) builds, but I haven't tested it extensively because of the dependency hell unleashed by changing cc-wrapper.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20564
+base-commit: 1fec301ac57553f44ca3afff9798f49cec6a7793
