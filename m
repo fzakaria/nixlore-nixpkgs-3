@@ -1,68 +1,32 @@
-From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@univ-paris-diderot.fr>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] pythonPackages.codecov: init at 2.0.9 (#27018)
-Date: Sun, 20 Nov 2016 16:08:27 +0000
-Message-ID: <20576.patch.753aab14947c@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] Python: fix update script in case no PyPI releases are available for a given version
+Date: Sun, 20 Nov 2016 16:08:28 +0000
+Message-ID: <20576.patch.54eeab4da0a6@nixpkgs.nixlore.dev>
 In-Reply-To: <20576@nixpkgs.nixlore.dev>
 References: <20576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576/commits/753aab14947c987fc8be1538d828e74a4665bdd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576/commits/54eeab4da0a6421ebeffb5d2d6dc047a24774a08
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* pythonPackages.codecov: init at 2.0.9
-
-* Update default.nix
 ---
- .../python-modules/codecov/default.nix        | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/codecov/default.nix
+ maintainers/scripts/update-python-libraries | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/codecov/default.nix b/pkgs/development/python-modules/codecov/default.nix
-new file mode 100644
-index 000000000000..93620098446a
---- /dev/null
-+++ b/pkgs/development/python-modules/codecov/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, buildPythonPackage, fetchPypi, requests, coverage, unittest2 }:
-+
-+buildPythonPackage rec {
-+  pname = "codecov";
-+  version = "2.0.9";
-+  name = "${pname}-${version}";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "037h4dcl8xshlq3rj8409p11rpgnyqrhlhfq8j34s94nm0n1h76v";
-+  };
-+
-+  buildInputs = [ unittest2 ]; # Tests only
-+
-+  propagatedBuildInputs = [ requests coverage ];
-+
-+  postPatch = ''
-+    sed -i 's/, "argparse"//' setup.py
-+  '';
-+
-+  meta = {
-+    description = "Python report uploader for Codecov";
-+    homepage = https://codecov.io/;
-+    license = stdenv.lib.licenses.asl20;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9bee6eba40ce..9ba65b8a41bc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3809,6 +3809,8 @@ in {
-     };
-   };
+diff --git a/maintainers/scripts/update-python-libraries b/maintainers/scripts/update-python-libraries
+index 278c467b0542..d06dee150994 100755
+--- a/maintainers/scripts/update-python-libraries
++++ b/maintainers/scripts/update-python-libraries
+@@ -91,7 +91,8 @@ def _get_latest_version_pypi(package, extension):
+         if release['filename'].endswith(extension):
+             # TODO: In case of wheel we need to do further checks!
+             sha256 = release['digests']['sha256']
+-
++    else:
++        sha256 = None
+     return version, sha256
  
-+  codecov = callPackage ../development/python-modules/codecov {};
-+
-   cogapp = buildPythonPackage rec {
-     version = "2.3";
-     name    = "cogapp-${version}";
+ 
