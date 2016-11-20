@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NixOS Manual: Container Networking with NM
-Date: Sun, 20 Nov 2016 17:15:03 +0000
-Message-ID: <20319.merged.1479662103@nixpkgs.nixlore.dev>
-In-Reply-To: <20319@nixpkgs.nixlore.dev>
-References: <20319@nixpkgs.nixlore.dev>
+Subject: Re: Haskell ReadArgs is broken (encountered when installing ihaskell)
+Date: Sun, 20 Nov 2016 20:43:23 +0000
+Message-ID: <20515.closed.1479674603@nixpkgs.nixlore.dev>
+In-Reply-To: <20515@nixpkgs.nixlore.dev>
+References: <20515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20319
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20515
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 322f5e51320086c7b99adde3e1a2c382bddb127b.
+Closed.
