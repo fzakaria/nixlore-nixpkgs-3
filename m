@@ -1,37 +1,30 @@
 From: "Alexey Shmalko" <rasen.dubi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] flask: 0.10.1 -> 0.11.1
-Date: Sun, 20 Nov 2016 22:18:49 +0000
-Message-ID: <20590.patch.4058735122db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] octoprint: allow any flask version
+Date: Sun, 20 Nov 2016 22:18:50 +0000
+Message-ID: <20590.patch.07950a24b6c3@nixpkgs.nixlore.dev>
 In-Reply-To: <20590@nixpkgs.nixlore.dev>
 References: <20590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20590/commits/4058735122db43991db1c3cea4ce9795cff52bee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20590/commits/07950a24b6c3e44976cb901b1e4493439d356462
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/octoprint/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 341f5192dc61..b8e9cd8cb7b9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10984,11 +10984,11 @@ in {
-   };
+diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+index fa0097272ffb..0488bb7e4b3e 100644
+--- a/pkgs/applications/misc/octoprint/default.nix
++++ b/pkgs/applications/misc/octoprint/default.nix
+@@ -69,6 +69,7 @@ in pythonPackages.buildPythonApplication rec {
+       -e 's,Flask-Assets>=[^"]*,Flask-Assets,g' \
+       -e 's,rsa>=[^"]*,rsa,g' \
+       -e 's,PyYAML>=[^"]*,PyYAML,g' \
++      -e 's,flask>=[^"]*,flask,g' \
+       setup.py
+   '';
  
-   flask = buildPythonPackage {
--    name = "flask-0.10.1";
-+    name = "flask-0.11.1";
- 
-     src = pkgs.fetchurl {
--      url = "mirror://pypi/F/Flask/Flask-0.10.1.tar.gz";
--      sha256 = "4c83829ff83d408b5e1d4995472265411d2c414112298f2eb4b359d9e4563373";
-+      url = "mirror://pypi/F/Flask/Flask-0.11.1.tar.gz";
-+      sha256 = "03kbfll4sj3v5z7r31c7bhfpi11r1np076d4p1k2kg4yzcmkywdl";
-     };
- 
-     propagatedBuildInputs = with self; [ itsdangerous click werkzeug jinja2 ];
