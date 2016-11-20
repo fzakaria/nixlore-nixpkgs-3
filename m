@@ -1,42 +1,30 @@
-From: "dunn" <dunn@users.noreply.github.com>
+From: "Alex Dunn" <dunn.alex@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git: link git-credential-netrc into $out/bin
-Date: Sun, 20 Nov 2016 15:45:34 +0000
-Message-ID: <20573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git: link git-credential-netrc into $out/bin
+Date: Sun, 20 Nov 2016 15:45:35 +0000
+Message-ID: <20573.patch.80bff0b45945@nixpkgs.nixlore.dev>
+In-Reply-To: <20573@nixpkgs.nixlore.dev>
+References: <20573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20573/commits/80bff0b45945f027a3b72daf898301c68bd1e678
 X-GitHub-Login: dunn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`git-credential-netrc` is a simple cross-platform credential helper that doesn't need to be compiled.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-     git-annex failed with an error that looks unrelated:
-    ```
-    {standard input}: Assembler messages:
-    {standard input}: Warning: end of file not at end of a line; newline inserted
-    {standard input}:354: Error: unknown pseudo-op: `.lcold'
-    g++: internal compiler error: Killed (program cc1plus)
-    ```
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-and-tools/git/default.nix             | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20573
-base-commit: 56c20d3014a41c50b3f02ffc72986fa243297e56
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index 9c44d420c136..cd737cdf4e6b 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -93,6 +93,7 @@ stdenv.mkDerivation {
+       # Install contrib stuff.
+       mkdir -p $out/share/git
+       mv contrib $out/share/git/
++      ln -s "$out/share/git/contrib/credential/netrc/git-credential-netrc" $out/bin/
+       mkdir -p $out/share/emacs/site-lisp
+       ln -s "$out/share/git/contrib/emacs/"*.el $out/share/emacs/site-lisp/
+       mkdir -p $out/etc/bash_completion.d
