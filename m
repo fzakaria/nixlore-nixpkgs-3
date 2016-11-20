@@ -1,16 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remounting ZFS read-only returns exit status 128
-Date: Mon, 14 Nov 2016 08:45:30 +0000
-Message-ID: <14783.c260278609@nixpkgs.nixlore.dev>
-In-Reply-To: <14783@nixpkgs.nixlore.dev>
-References: <14783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] top-level: simplify stdenv calling of top-level: fewer inferred and re-inferring arguments
+Date: Sun, 20 Nov 2016 16:38:03 +0000
+Message-ID: <15043.c261788742@nixpkgs.nixlore.dev>
+In-Reply-To: <15043@nixpkgs.nixlore.dev>
+References: <15043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14783#issuecomment-260278609
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15043#issuecomment-261788742
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot reproduce this issue with zfs. On my system `/nix/store` is a bind mount on top of zfs though.
-Is this still a problem for you?
+@nbp ping
