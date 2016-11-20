@@ -1,17 +1,29 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Option to disable binary cache
-Date: Sun, 20 Nov 2016 10:57:24 +0000
-Message-ID: <20542.c261771320@nixpkgs.nixlore.dev>
-In-Reply-To: <20542@nixpkgs.nixlore.dev>
-References: <20542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Kdepim 16.08
+Date: Sun, 20 Nov 2016 11:30:59 +0000
+Message-ID: <20531.c261772644@nixpkgs.nixlore.dev>
+In-Reply-To: <20531@nixpkgs.nixlore.dev>
+References: <20531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20542#issuecomment-261771320
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20531#issuecomment-261772644
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It contains exactly that line you provided. It also contains, among other things:
+Conceptual patch for `src/core/web_engine_library_info.cpp`:
 
-`nix  nix.buildCores = 0;`
+```
+static QString potentialResourcesPath = QLibraryInfo::location(QLibraryInfo::DataPath) % QLatin1String("/resources");
+->
+static QString potentialResourcesPath = QLatin1String("$out/resources");
+
+static QString processPath;
+->
+static QString processPath = QLatin1String("$out/libexec/QtWebEngineProcess");
+
+static QString potentialLocalesPath = QLibraryInfo::location(QLibraryInfo::TranslationsPath) % QDir::separator() % QLatin1String("qtwebengine_locales");
+->
+static QString potentialLocalesPath = QLatin1String("$out/translations/qtwebengine_locales");
+```
