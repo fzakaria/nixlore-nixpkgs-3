@@ -1,15 +1,17 @@
-From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcjs: Add ghc-8.0 stage2 packages, update shims.
-Date: Sat, 19 Nov 2016 22:59:15 +0000
-Message-ID: <20442.c261745510@nixpkgs.nixlore.dev>
-In-Reply-To: <20442@nixpkgs.nixlore.dev>
-References: <20442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Kdepim 16.08
+Date: Sun, 20 Nov 2016 01:32:05 +0000
+Message-ID: <20531.c261751983@nixpkgs.nixlore.dev>
+In-Reply-To: <20531@nixpkgs.nixlore.dev>
+References: <20531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20442#issuecomment-261745510
-X-GitHub-Login: TravisWhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20531#issuecomment-261751983
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch refactored this(thanks for that!). I'll send a new PR.
+A branch that uses `propagatedBuildInputs` is here: https://github.com/vandenoever/nixpkgs/commits/kdepim It is based on master.
+
+It does not behave better than this branch.
