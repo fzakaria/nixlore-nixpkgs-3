@@ -1,19 +1,33 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] kmail: init at 17.04.0
-Date: Sun, 20 Nov 2016 20:51:13 +0000
-Message-ID: <20576.c261804708@nixpkgs.nixlore.dev>
-In-Reply-To: <20576@nixpkgs.nixlore.dev>
-References: <20576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] autojump: 22.2.4 -> 22.5.0
+Date: Sun, 20 Nov 2016 20:59:30 +0000
+Message-ID: <20587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576#issuecomment-261804708
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20587
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've done my testing with `nix-env -f. -iA kde5.kdepim` which if I understand correctly should be fine.
+###### Motivation for this change
 
-I'm also seeing that mariadb error (#20585) when first starting akonadi (via kmail). Some akonadi functionality like storing calendar items (korganizer), addresses (kaddressbook) and notes (knotes) works fine.
+I was affected by https://github.com/wting/autojump/issues/411 and a version upgrade fixes the issue. Works fine for me now.
 
-On my normal install kmail starts but shows no messages. On a clean desktop, kmail crashes on startup (but the initial config dialog does show).
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20587
+base-commit: 6343616e3bfe8a2cea4e27198f39e46ffb01d7a2
