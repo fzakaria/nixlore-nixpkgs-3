@@ -1,38 +1,37 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "Jos van den Oever" <jos@vandenoever.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qtwebengine: hardcode paths
-Date: Sun, 20 Nov 2016 13:41:33 +0000
-Message-ID: <20569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qtwebengine: hardcode paths
+Date: Sun, 20 Nov 2016 13:41:34 +0000
+Message-ID: <20569.patch.790662442587@nixpkgs.nixlore.dev>
+In-Reply-To: <20569@nixpkgs.nixlore.dev>
+References: <20569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20569/commits/7906624425874069f1976a710eadb43147630cda
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-qtwebengine library starts a process with the executable QtWebEngineProcess. This executable cannot be found on nix, so the path is hardcoded. The paths for the resources required by the process are also hardcoded.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
-
 Hardcode the paths for which the default path resolution does not work in nix.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/20569
-base-commit: f00f4b59b0cd743db10bf0a9c89aba404841c14e
+ .../development/libraries/qt-5/5.6/qtwebengine/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtwebengine/default.nix b/pkgs/development/libraries/qt-5/5.6/qtwebengine/default.nix
+index dba3611683e3..e5d7d0d4372c 100644
+--- a/pkgs/development/libraries/qt-5/5.6/qtwebengine/default.nix
++++ b/pkgs/development/libraries/qt-5/5.6/qtwebengine/default.nix
+@@ -30,7 +30,12 @@ qtSubmodule {
+       --replace /bin/echo ${coreutils}/bin/echo
+     substituteInPlace ./src/3rdparty/chromium/v8/build/standalone.gypi \
+       --replace /bin/echo ${coreutils}/bin/echo
+-      
++
++    # hardcode paths for which default path resolution does not work in nix
++    sed -i -e 's,\(static QString potentialResourcesPath =\).*,\1 QLatin1String("'$out'/resources");,' src/core/web_engine_library_info.cpp
++    sed -i -e 's,\(static QString processPath\),\1 = QLatin1String("'$out'/libexec/QtWebEngineProcess"),' src/core/web_engine_library_info.cpp
++    sed -i -e 's,\(static QString potentialLocalesPath =\).*,\1 QLatin1String("'$out'/translations/qtwebengine_locales");,' src/core/web_engine_library_info.cpp
++
+     configureFlags+="\
+         -plugindir $out/lib/qt5/plugins \
+         -importdir $out/lib/qt5/imports \
