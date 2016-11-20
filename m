@@ -1,34 +1,36 @@
-From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
+From: "Travis Whitaker" <pi.boy.travis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] portaudio: 19-20140130 -> 19-20161030
-Date: Sun, 20 Nov 2016 23:17:21 +0000
-Message-ID: <20592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] portaudio: 19-20140130 -> 19-20161030
+Date: Sun, 20 Nov 2016 23:17:22 +0000
+Message-ID: <20592.patch.6dae6b874016@nixpkgs.nixlore.dev>
+In-Reply-To: <20592@nixpkgs.nixlore.dev>
+References: <20592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20592/commits/6dae6b87401637fd6ab9c242a95848bba1c773b2
 X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/portaudio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20592
-base-commit: 2eb6de96757863eff7a485026e5a31920010c146
+diff --git a/pkgs/development/libraries/portaudio/default.nix b/pkgs/development/libraries/portaudio/default.nix
+index 5d8c2430ab9f..98a5513c7e7a 100644
+--- a/pkgs/development/libraries/portaudio/default.nix
++++ b/pkgs/development/libraries/portaudio/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv, fetchurl, alsaLib, pkgconfig }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "portaudio-19-20140130";
+-  
++  name = "portaudio-19-20161030";
++
+   src = fetchurl {
+-    url = http://www.portaudio.com/archives/pa_stable_v19_20140130.tgz;
++    url = http://www.portaudio.com/archives/pa_stable_v190600_20161030.tgz;
+     sha256 = "0mwddk4qzybaf85wqfhxqlf0c5im9il8z03rd4n127k8y2jj9q4g";
+   };
+ 
