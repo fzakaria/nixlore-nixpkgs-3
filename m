@@ -1,35 +1,34 @@
-From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: "octaveFull" fails to build
-Date: Sun, 20 Nov 2016 22:00:23 +0000
-Message-ID: <20589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] flask: 0.10.1 -> 0.11.1
+Date: Sun, 20 Nov 2016 22:18:48 +0000
+Message-ID: <20590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20589
-X-GitHub-Login: TravisWhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20590
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The `octaveFull` package fails to build with:
-```
-/nix/store/9kxhc2f3j5lcyh00zcrifvfly33n5m4r-binutils-2.27/bin/ld: cannot find -ltiff
-/nix/store/9kxhc2f3j5lcyh00zcrifvfly33n5m4r-binutils-2.27/bin/ld: cannot find -llzma
-/nix/store/9kxhc2f3j5lcyh00zcrifvfly33n5m4r-binutils-2.27/bin/ld: cannot find -ljpeg
-```
-Seems like some libraries are simply missing. Found while building portaudio's reverse dependencies.
+###### Motivation for this change
 
-### Steps to reproduce
-```
-nix-build '<nixpkgs>' -A octaveFull
-```
-## Technical details
 
-Fails on NixOS and Gentoo hosting Nix.
-```
-nix-env (Nix) 1.11.4
-nixpkgs "17.03pre95922.13491f9"
-```
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20589
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20590
+base-commit: 6d428242a948a4241851b6770de5fc566313c2ef
