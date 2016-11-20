@@ -1,70 +1,38 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dywedir" <dywedir@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] jd-gui: Fix interpreter, add many missing deps, un-upx.
-Date: Sun, 20 Nov 2016 16:09:34 +0000
-Message-ID: <20576.patch.ad294794570b@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] tlp: 0.9 -> 1.0
+Date: Sun, 20 Nov 2016 16:09:35 +0000
+Message-ID: <20576.patch.da7f680bca54@nixpkgs.nixlore.dev>
 In-Reply-To: <20576@nixpkgs.nixlore.dev>
 References: <20576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576/commits/ad294794570bf8ea84284a8e0c06b5642eb2d8e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576/commits/da7f680bca543fdd30b2d28d85ef05d2e8354766
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/jd-gui/default.nix | 30 ++++++++++++++++++++------
- 1 file changed, 24 insertions(+), 6 deletions(-)
+ pkgs/tools/misc/tlp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/jd-gui/default.nix b/pkgs/tools/security/jd-gui/default.nix
-index 106fbf0a150a..32bc1a4d7119 100644
---- a/pkgs/tools/security/jd-gui/default.nix
-+++ b/pkgs/tools/security/jd-gui/default.nix
-@@ -1,8 +1,22 @@
--{ stdenv, fetchurl, gtk2, atk, gdk_pixbuf, pango, makeWrapper }:
-+{ stdenv, fetchurl, gtk2, atk, gdk_pixbuf, glib, pango, fontconfig, zlib, xorg, upx, patchelf }:
+diff --git a/pkgs/tools/misc/tlp/default.nix b/pkgs/tools/misc/tlp/default.nix
+index 9a2f9b65e8c2..ff69fb01cea7 100644
+--- a/pkgs/tools/misc/tlp/default.nix
++++ b/pkgs/tools/misc/tlp/default.nix
+@@ -14,13 +14,13 @@ let
  
- let
-   dynlibPath = stdenv.lib.makeLibraryPath
--    [ gtk2 atk gdk_pixbuf pango ];
-+    ([ gtk2 atk gdk_pixbuf glib pango fontconfig zlib stdenv.cc.cc.lib ]
-+    ++ (with xorg; [
-+      libX11
-+      libXext
-+      libXrender
-+      libXrandr
-+      libSM
-+      libXfixes
-+      libXdamage
-+      libXcursor
-+      libXinerama
-+      libXi
-+      libXcomposite
-+      libXxf86vm
-+    ]));
- in
- stdenv.mkDerivation rec {
-   name    = "jd-gui-${version}";
-@@ -13,14 +27,18 @@ stdenv.mkDerivation rec {
-     sha256 = "0jrvzs2s836yvqi41c7fq0gfiwf187qg765b9r1il2bjc0mb3dqv";
-   };
+ in stdenv.mkDerivation rec {
+   name = "tlp-${version}";
+-  version = "0.9";
++  version = "1.0";
  
--  buildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ upx patchelf ];
+   src = fetchFromGitHub {
+         owner = "linrunner";
+         repo = "TLP";
+         rev = "${version}";
+-        sha256 = "1gwi0h9klhdvqfqvmn297l1vyhj4g9dqvf50lcbswry02mvnd2vn";
++        sha256 = "0gq1y1qnzwyv7cw32g4ymlfssi2ayrbnd04y4l242k6n41d05bij";
+       };
  
-   phases = "unpackPhase installPhase";
-   unpackPhase = "tar xf ${src}";
-   installPhase = ''
--    mkdir -p $out/bin && mv jd-gui $out/bin
--    wrapProgram $out/bin/jd-gui \
--      --prefix LD_LIBRARY_PATH ":" "${dynlibPath}"
-+    mkdir -p $out/bin
-+    upx -d jd-gui -o $out/bin/jd-gui
-+
-+    patchelf \
-+      --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) \
-+      --set-rpath ${dynlibPath} \
-+      $out/bin/jd-gui
-   '';
- 
-   meta = {
+   makeFlags = [ "DESTDIR=$(out)"
