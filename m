@@ -1,44 +1,45 @@
 From: "Rok Garbas" <rok@garbas.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] notmuch-addrlookup: added myself (garbas) as maintainer
-Date: Sun, 20 Nov 2016 17:02:29 +0000
-Message-ID: <20578.patch.7a4bb6bb2eaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] notmuch-addrlookup: moved package from elmPackages root of nixpkgs
+Date: Sun, 20 Nov 2016 17:02:30 +0000
+Message-ID: <20578.patch.4b2d9328fece@nixpkgs.nixlore.dev>
 In-Reply-To: <20578@nixpkgs.nixlore.dev>
 References: <20578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20578/commits/7a4bb6bb2eafffb3512ec4e40aeb33e9e56c5a9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20578/commits/4b2d9328feced7f12ae0a8d345e214c7a55a6bf8
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/mailreaders/notmuch-addrlookup/default.nix    | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/notmuch-addrlookup/default.nix b/pkgs/applications/networking/mailreaders/notmuch-addrlookup/default.nix
-index 3b90bc9f0ac1..2cc4905e4351 100644
---- a/pkgs/applications/networking/mailreaders/notmuch-addrlookup/default.nix
-+++ b/pkgs/applications/networking/mailreaders/notmuch-addrlookup/default.nix
-@@ -11,7 +11,6 @@ stdenv.mkDerivation rec {
-     sha256 = "0mz0llf1ggl1k46brgrqj3i8qlg1ycmkc5a3a0kg8fg4s1c1m6xk";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 726f5eb53363..2217fe2d7337 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12694,8 +12694,6 @@ in
+ 
+     notmuch = lowPrio (pkgs.notmuch.override { inherit emacs; });
+ 
+-    notmuch-addrlookup = callPackage ../applications/networking/mailreaders/notmuch-addrlookup { };
+-
+     ocamlMode = callPackage ../applications/editors/emacs-modes/ocaml { };
+ 
+     offlineimap = callPackage ../applications/editors/emacs-modes/offlineimap {};
+@@ -14027,11 +14025,12 @@ in
+     # byte-compilation. Use emacsPackages.notmuch if you want to
+     # byte-compiled files
+     emacs = null;
+-    sphinx = pythonPackages.sphinx;
    };
  
--
-   buildInputs = [ pkgconfig glib notmuch ];
+   notmuch-mutt = callPackage ../applications/networking/mailreaders/notmuch/mutt.nix { };
  
-   installPhase = ''
-@@ -19,12 +18,10 @@ stdenv.mkDerivation rec {
-     cp notmuch-addrlookup "$out/bin"
-   '';
- 
--
--
-   meta = with stdenv.lib; {
-     description = "Address lookup tool for Notmuch in C";
-     homepage = https://github.com/aperezdc/notmuch-addrlookup-c;
--    maintainers = with maintainers; [ mog ];
-+    maintainers = with maintainers; [ mog garbas ];
-     platforms = platforms.linux;
-     license = licenses.mit;
-   };
++  notmuch-addrlookup = callPackage ../applications/networking/mailreaders/notmuch-addrlookup { };
++
+   # Open Stack
+   nova = callPackage ../applications/virtualization/openstack/nova.nix { };
+   keystone = callPackage ../applications/virtualization/openstack/keystone.nix { };
