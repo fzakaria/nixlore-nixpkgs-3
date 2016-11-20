@@ -1,15 +1,40 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ReadArgs: jailbreak to fix build
-Date: Sun, 20 Nov 2016 16:02:32 +0000
-Message-ID: <20575.c261786682@nixpkgs.nixlore.dev>
-In-Reply-To: <20575@nixpkgs.nixlore.dev>
-References: <20575@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] kmail: init at 17.04.0
+Date: Sun, 20 Nov 2016 16:08:26 +0000
+Message-ID: <20576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20575#issuecomment-261786682
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pSub, thanks for your PR! By analyzing the history of the files in this pull request, we identified @peti, @acowley and @bennofs to be potential reviewers.
+###### Motivation for this change
+
+Package kdepim for kde-5.
+
+This PR replaces https://github.com/NixOS/nixpkgs/pull/20531
+
+Most executables work except kmail, kontact. blogilo and akregator.
+These problems seem all due to QtWebEngine.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20576
+base-commit: 0213a1865c45f93bf6dd7d13d59d5a58528a2153
