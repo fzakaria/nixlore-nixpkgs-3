@@ -1,15 +1,16 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asn1c: init at 0.9.27
-Date: Sun, 20 Nov 2016 16:24:02 +0000
-Message-ID: <20577.c261787921@nixpkgs.nixlore.dev>
-In-Reply-To: <20577@nixpkgs.nixlore.dev>
-References: <20577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] kmail: init at 17.04.0
+Date: Sun, 20 Nov 2016 16:58:36 +0000
+Message-ID: <20576.c261790045@nixpkgs.nixlore.dev>
+In-Reply-To: <20576@nixpkgs.nixlore.dev>
+References: <20576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20577#issuecomment-261787921
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576#issuecomment-261790045
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@montag451, thanks for your PR! By analyzing the history of the files in this pull request, we identified @zimbatm, @zraexy and @edolstra to be potential reviewers.
+@viric, @ttuegel and @zraexy: please try this patch and see if it works for you.
+It does not work well for me and I've exhausted my time on this PR for now.
