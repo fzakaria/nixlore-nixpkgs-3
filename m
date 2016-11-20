@@ -1,45 +1,34 @@
-From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
+From: "montag451" <montag451@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Kwallet: Fixes bug that dbus could not find the kwallet service
-Date: Sun, 20 Nov 2016 16:10:06 +0000
-Message-ID: <20576.patch.a63732f9b22f@nixpkgs.nixlore.dev>
-In-Reply-To: <20576@nixpkgs.nixlore.dev>
-References: <20576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asn1c: init at 0.9.27
+Date: Sun, 20 Nov 2016 16:23:52 +0000
+Message-ID: <20577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576/commits/a63732f9b22f4687c647b2837afd0742640efb8b
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20577
+X-GitHub-Login: montag451
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/kde-frameworks/kwallet-dbus.patch          | 9 +++++++++
- pkgs/development/libraries/kde-frameworks/kwallet.nix    | 1 +
- 2 files changed, 10 insertions(+)
- create mode 100644 pkgs/development/libraries/kde-frameworks/kwallet-dbus.patch
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kwallet-dbus.patch b/pkgs/development/libraries/kde-frameworks/kwallet-dbus.patch
-new file mode 100644
-index 000000000000..00f3d8baedf9
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks/kwallet-dbus.patch
-@@ -0,0 +1,9 @@
-+diff --git a/src/runtime/kwalletd/org.kde.kwalletd5.service.in b/src/runtime/kwalletd/org.kde.kwalletd5.service.in
-+index 76eb90e..7a78e83 100644
-+--- a/src/runtime/kwalletd/org.kde.kwalletd5.service.in
-++++ b/src/runtime/kwalletd/org.kde.kwalletd5.service.in
-+@@ -1,3 +1,3 @@
-+ [D-BUS Service]
-+ Name=org.kde.kwalletd5
-+-Exec=@CMAKE_INSTALL_PREFIX@/bin/kwalletd5
-++Exec=@CMAKE_INSTALL_BINDIR@/kwalletd5
-diff --git a/pkgs/development/libraries/kde-frameworks/kwallet.nix b/pkgs/development/libraries/kde-frameworks/kwallet.nix
-index fca0dedd083e..ece915071ad0 100644
---- a/pkgs/development/libraries/kde-frameworks/kwallet.nix
-+++ b/pkgs/development/libraries/kde-frameworks/kwallet.nix
-@@ -15,4 +15,5 @@ mkDerivation {
-     knotifications kservice kwidgetsaddons kwindowsystem libgcrypt qgpgme
-   ];
-   propagatedBuildInputs = [ qtbase ];
-+  patches = [ ./kwallet-dbus.patch ];
- }
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20577
+base-commit: 6bb292d42b60ec78e92836c33d6f0b270d760e84
