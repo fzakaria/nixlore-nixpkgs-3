@@ -1,33 +1,37 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_018/100]_ocamlPackages.lwt:_requires_OCaml_=E2=89=A5_4.0?= =?utf-8?q?0?=
-Date: Sun, 20 Nov 2016 16:08:44 +0000
-Message-ID: <20576.patch.9f9ca26f2836@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] ocamlPackages.csv: 1.4.2 -> 1.5
+Date: Sun, 20 Nov 2016 16:08:45 +0000
+Message-ID: <20576.patch.91e8a6a9ff72@nixpkgs.nixlore.dev>
 In-Reply-To: <20576@nixpkgs.nixlore.dev>
 References: <20576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576/commits/9f9ca26f2836c61508beadb7f11486419483307e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576/commits/91e8a6a9ff7254636616fd1ed5004939fc99db3d
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/lwt/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/ocaml-modules/csv/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/lwt/default.nix b/pkgs/development/ocaml-modules/lwt/default.nix
-index 531378c19a4f..fc721dc4c9a3 100644
---- a/pkgs/development/ocaml-modules/lwt/default.nix
-+++ b/pkgs/development/ocaml-modules/lwt/default.nix
-@@ -5,6 +5,10 @@
- , version ? if stdenv.lib.versionAtLeast ocaml.version "4.02" then "2.7.1" else "2.6.0"
- }:
+diff --git a/pkgs/development/ocaml-modules/csv/default.nix b/pkgs/development/ocaml-modules/csv/default.nix
+index 95199f16dcc2..4bb8f8ace9c0 100644
+--- a/pkgs/development/ocaml-modules/csv/default.nix
++++ b/pkgs/development/ocaml-modules/csv/default.nix
+@@ -2,11 +2,11 @@
  
-+if !stdenv.lib.versionAtLeast ocaml.version "4"
-+then throw "lwt is not available for OCaml ${ocaml.version}"
-+else
-+
- let sha256 = {
-   "3.0.0" = "0wwhnl9hppixcsdisinj1wmffx0nv6hkpm01z9qvkngkrazi3i88";
-   "2.7.1" = "0w7f59havrl2fsnvs84lm7wlqpsrldg80gy5afpnpr21zkw22g8w";
+ stdenv.mkDerivation {
+ 
+-  name = "ocaml-csv-1.4.2";
++  name = "ocaml-csv-1.5";
+ 
+   src = fetchzip {
+-    url = https://github.com/Chris00/ocaml-csv/releases/download/1.4.2/csv-1.4.2.tar.gz;
+-    sha256 = "05s8py2qr3889c72g1q07r15pzch3j66xdphxi2sd93h5lvnpi4j";
++    url = https://github.com/Chris00/ocaml-csv/releases/download/1.5/csv-1.5.tar.gz;
++    sha256 = "1ca7jgg58j24pccs5fshis726s06fdcjshnwza5kwxpjgdbvc63g";
+   };
+ 
+   buildInputs = [ ocaml findlib ocamlbuild ];
