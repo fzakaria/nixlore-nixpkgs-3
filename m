@@ -1,17 +1,34 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtwebengine: hardcode paths
-Date: Sun, 20 Nov 2016 18:13:58 +0000
-Message-ID: <20569.c261794483@nixpkgs.nixlore.dev>
-In-Reply-To: <20569@nixpkgs.nixlore.dev>
-References: <20569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minecraft-server: 1.10.2 -> 1.11
+Date: Sun, 20 Nov 2016 18:34:16 +0000
+Message-ID: <20582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20569#issuecomment-261794483
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20582
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm I've tested a few programs that use QtWebEngine. Before this patch, they did not find QtWebEngineProcess nor the resources that it needs. With this patch they do find these files.
+###### Motivation for this change
+Update to 1.11
 
-However, there are more issues remaining, since even when the files are found these applications do not work.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20582
+base-commit: 1ff6680efe4c01db25e7b30e43bcd7348d3b8640
