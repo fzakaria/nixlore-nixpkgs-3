@@ -1,15 +1,35 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Backport Firefox 50 and NSS 3.27.1 to release-16.09
-Date: Sun, 20 Nov 2016 21:58:45 +0000
-Message-ID: <20588.c261809142@nixpkgs.nixlore.dev>
-In-Reply-To: <20588@nixpkgs.nixlore.dev>
-References: <20588@nixpkgs.nixlore.dev>
+Subject: "octaveFull" fails to build
+Date: Sun, 20 Nov 2016 22:00:23 +0000
+Message-ID: <20589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20588#issuecomment-261809142
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20589
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested the firefox (wrapped) expression briefly. I'm using it to file this pull request.
+## Issue description
+The `octaveFull` package fails to build with:
+```
+/nix/store/9kxhc2f3j5lcyh00zcrifvfly33n5m4r-binutils-2.27/bin/ld: cannot find -ltiff
+/nix/store/9kxhc2f3j5lcyh00zcrifvfly33n5m4r-binutils-2.27/bin/ld: cannot find -llzma
+/nix/store/9kxhc2f3j5lcyh00zcrifvfly33n5m4r-binutils-2.27/bin/ld: cannot find -ljpeg
+```
+Seems like some libraries are simply missing. Found while building portaudio's reverse dependencies.
+
+### Steps to reproduce
+```
+nix-build '<nixpkgs>' -A octaveFull
+```
+## Technical details
+
+Fails on NixOS and Gentoo hosting Nix.
+```
+nix-env (Nix) 1.11.4
+nixpkgs "17.03pre95922.13491f9"
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20589
