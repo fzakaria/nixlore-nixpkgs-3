@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tigervnc: 1.6.0 -> 1.7.0
-Date: Sun, 20 Nov 2016 07:38:54 +0000
-Message-ID: <20567.c261763881@nixpkgs.nixlore.dev>
-In-Reply-To: <20567@nixpkgs.nixlore.dev>
-References: <20567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ghc response fix
+Date: Sun, 20 Nov 2016 08:32:35 +0000
+Message-ID: <20561.c261765763@nixpkgs.nixlore.dev>
+In-Reply-To: <20561@nixpkgs.nixlore.dev>
+References: <20561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20567#issuecomment-261763881
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20561#issuecomment-261765763
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TravisWhitaker, thanks for your PR! By analyzing the history of the files in this pull request, we identified @hrdinka, @heydojo and @edolstra to be potential reviewers.
+> This changes the cc wrapper.
+
+Ah. I see.
