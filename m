@@ -1,39 +1,37 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthin: 0.14.8 -> 0.14.11
-Date: Sun, 20 Nov 2016 15:48:34 +0000
-Message-ID: <20574.patch.8431345175a3@nixpkgs.nixlore.dev>
-In-Reply-To: <20574@nixpkgs.nixlore.dev>
-References: <20574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.ReadArgs: jailbreak to fix build
+Date: Sun, 20 Nov 2016 16:02:29 +0000
+Message-ID: <20575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20574/commits/8431345175a343ab137b595ec13d7d344930d507
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20575
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncthing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Fix build of ReadArgs by jailbreaking it. There is a PR for fixing this upstream at https://github.com/rampion/ReadArgs/pull/9.
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index d7918b3b9120..2601078df224 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, lib, fetchFromGitHub, go, pkgs }:
- 
- stdenv.mkDerivation rec {
--  version = "0.14.8";
-+  version = "0.14.11";
-   name = "syncthing-${version}";
- 
-   src = fetchFromGitHub {
-     owner  = "syncthing";
-     repo   = "syncthing";
-     rev    = "v${version}";
--    sha256 = "0zhxgl6pgf60x99cappdfzk7h23g37hlanh72bwypx7pwbvhc91l";
-+    sha256 = "12b8284mya5z1q7ighbzk8rqxj0kcv5n0l39dygikfcbl1krr6sg";
-   };
- 
-   buildInputs = [ go ];
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+
+fixes #20515
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20575
+base-commit: ba9e16a7ccc3c79177a44b88d6238ad4f50b2cef
