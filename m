@@ -1,60 +1,72 @@
-From: "Daniel Brockman" <daniel@brockman.se>
+From: "Philipp Hausmann" <ph_git@314.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] go-ethereum: 1.4.7 -> 1.6.6
-Date: Sun, 20 Nov 2016 16:09:50 +0000
-Message-ID: <20576.patch.69a8564521f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] hdf4: Make szip dependency optional.
+Date: Sun, 20 Nov 2016 16:09:51 +0000
+Message-ID: <20576.patch.a1ec03a22333@nixpkgs.nixlore.dev>
 In-Reply-To: <20576@nixpkgs.nixlore.dev>
 References: <20576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576/commits/69a8564521f17b7c2f4faca1f92aac856b57f733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576/commits/a1ec03a22333019ea20ff84a54980419816f0732
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/altcoins/go-ethereum.nix | 23 ++++++----------------
- 1 file changed, 6 insertions(+), 17 deletions(-)
+ pkgs/tools/misc/hdf4/default.nix | 9 +++++----
+ pkgs/top-level/all-packages.nix  | 4 +++-
+ 2 files changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/altcoins/go-ethereum.nix b/pkgs/applications/altcoins/go-ethereum.nix
-index 3beb38e0d2dd..7f7c3f304c22 100644
---- a/pkgs/applications/altcoins/go-ethereum.nix
-+++ b/pkgs/applications/altcoins/go-ethereum.nix
-@@ -1,31 +1,20 @@
--{ stdenv, lib, go, fetchgit }:
-+{ stdenv, lib, clang, buildGoPackage, fetchgit }:
+diff --git a/pkgs/tools/misc/hdf4/default.nix b/pkgs/tools/misc/hdf4/default.nix
+index a227030f0bc4..bc8ea769e8be 100644
+--- a/pkgs/tools/misc/hdf4/default.nix
++++ b/pkgs/tools/misc/hdf4/default.nix
+@@ -2,8 +2,8 @@
+ , fetchurl
+ , cmake
+ , libjpeg
+-, szip
+ , zlib
++, szip ? null
+ }:
  
--stdenv.mkDerivation rec {
-+buildGoPackage rec {
-   name = "go-ethereum-${version}";
--  version = "1.4.7";
-+  version = "1.6.6";
-   rev = "refs/tags/v${version}";
-   goPackagePath = "github.com/ethereum/go-ethereum";
+ stdenv.mkDerivation rec {
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     zlib
+   ];
  
--  buildInputs = [ go ];
-+  buildInputs = [ clang ];
-+  preBuild = "export CC=clang";
+-  preConfigure = "export SZIP_INSTALL=${szip}";
++  preConfigure = stdenv.lib.optionalString (szip != null) "export SZIP_INSTALL=${szip}";
  
-   src = fetchgit {
-     inherit rev;
-     url = "https://${goPackagePath}";
--    sha256 = "19q518kxkvrr44cvsph4wv3lr6ivqsckz1f22r62932s3sq6gyd8";
-+    sha256 = "066s7fp9pbyq670xwnib4p7zaxs941r9kpvj2hm6bkr28yrpvp1a";
-   };
+   cmakeFlags = [
+     "-DBUILD_SHARED_LIBS=ON"
+@@ -31,11 +31,12 @@ stdenv.mkDerivation rec {
+     "-DHDF4_BUILD_WITH_INSTALL_NAME=OFF"
+     "-DHDF4_ENABLE_JPEG_LIB_SUPPORT=ON"
+     "-DHDF4_ENABLE_NETCDF=OFF"
+-    "-DHDF4_ENABLE_SZIP_ENCODING=ON"
+-    "-DHDF4_ENABLE_SZIP_SUPPORT=ON"
+     "-DHDF4_ENABLE_Z_LIB_SUPPORT=ON"
+     "-DHDF4_BUILD_FORTRAN=OFF"
+     "-DJPEG_DIR=${libjpeg}"
++  ] ++ stdenv.lib.optionals (szip != null) [
++    "-DHDF4_ENABLE_SZIP_ENCODING=ON"
++    "-DHDF4_ENABLE_SZIP_SUPPORT=ON"
+   ];
  
--  buildPhase = ''
--    export GOROOT=$(mktemp -d --suffix=-goroot)
--    ln -sv ${go}/share/go/* $GOROOT
--    ln -svf ${go}/bin $GOROOT
--    make all
--  '';
--
--  installPhase = ''
--    mkdir -p $out/bin
--    cp -v build/bin/* $out/bin
--  '';
--
-   meta = {
-     homepage = "https://ethereum.github.io/go-ethereum/";
-     description = "Official golang implementation of the Ethereum protocol";
+   doCheck = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 56bd308b6bd7..ee9cd76605fd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2363,7 +2363,9 @@ with pkgs;
+ 
+   hddtemp = callPackage ../tools/misc/hddtemp { };
+ 
+-  hdf4 = callPackage ../tools/misc/hdf4 { };
++  hdf4 = callPackage ../tools/misc/hdf4 {
++    szip = null;
++  };
+ 
+   hdf5 = callPackage ../tools/misc/hdf5 {
+     gfortran = null;
