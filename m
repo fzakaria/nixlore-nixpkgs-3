@@ -1,27 +1,15 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "kierdavis" <kierdavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riak-cs: add to nixpkgs
-Date: Sun, 20 Nov 2016 22:56:01 +0000
-Message-ID: <20129.rc88814273@nixpkgs.nixlore.dev>
-In-Reply-To: <20129.rc88814145@nixpkgs.nixlore.dev>
-References: <20129@nixpkgs.nixlore.dev> <20129.rc88814145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boinc service: init
+Date: Sun, 20 Nov 2016 23:01:09 +0000
+Message-ID: <20429.c261813130@nixpkgs.nixlore.dev>
+In-Reply-To: <20429@nixpkgs.nixlore.dev>
+References: <20429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20129#discussion_r88814273
-X-GitHub-Login: mdaiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20429#issuecomment-261813130
+X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/riak-cs.nix b/nixos/modules/services/databases/riak-cs.nix
-> @@ -0,0 +1,201 @@
-> [...]
-> +
-> +    services.riak-cs = {
-> +
-> +      enable = mkEnableOption "riak-cs";
-> +
-> +      package = mkOption {
-> +        type = types.package;
-> +        default = "pkgs.riak-cs";
-
-done
+Thanks for the pointers, I'll have a look into this.
