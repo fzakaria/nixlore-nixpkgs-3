@@ -1,15 +1,34 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] offlineimap: 7.0.6 -> 7.0.9
-Date: Sun, 20 Nov 2016 13:53:27 +0000
-Message-ID: <20570.c261779648@nixpkgs.nixlore.dev>
-In-Reply-To: <20570@nixpkgs.nixlore.dev>
-References: <20570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gogui: init at 1.4.9
+Date: Sun, 20 Nov 2016 14:08:49 +0000
+Message-ID: <20571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20570#issuecomment-261779648
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20571
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/me testing if it builds on osx
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20571
+base-commit: d3a7404fffda2e6c4ed43796f7321559e7d360f3
