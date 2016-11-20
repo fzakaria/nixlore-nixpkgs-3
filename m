@@ -1,20 +1,31 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qtwebengine can crash with nouveau graphics card
-Date: Sun, 20 Nov 2016 18:10:55 +0000
-Message-ID: <20580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-font: init at 2016-11-17
+Date: Sun, 20 Nov 2016 18:13:15 +0000
+Message-ID: <20581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20580
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20581
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-QtWebEngine has an issue with Nouveau graphics cards. This patch disables OpenGL for such cards.
+Add the recently released Go font.
 
-https://build.opensuse.org/package/view_file/KDE:Qt5/libqt5-qtwebengine/disable-gpu-when-using-nouveau-boo-1005323.diff?expand=1
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20580
+GitHub: https://github.com/NixOS/nixpkgs/pull/20581
+base-commit: 18316620735c9d5f5fc00f340b5e964dd513dd6c
