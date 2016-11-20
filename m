@@ -1,36 +1,39 @@
-From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
+From: "Fatih Altinok" <fatih@picussecurity.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] psmisc: 23.0 -> 23.1
-Date: Sun, 20 Nov 2016 16:09:22 +0000
-Message-ID: <20576.patch.a4cf83c9b755@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] flow: 0.48.0 -> 0.49.1
+Date: Sun, 20 Nov 2016 16:09:23 +0000
+Message-ID: <20576.patch.a0f3ce28eb74@nixpkgs.nixlore.dev>
 In-Reply-To: <20576@nixpkgs.nixlore.dev>
 References: <20576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576/commits/a4cf83c9b755da547aa61af8afea507ef1636336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576/commits/a0f3ce28eb749e4b404051f3c6cb7c64045b6bbc
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/psmisc/default.nix | 4 ++--
+ pkgs/development/tools/analysis/flow/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/psmisc/default.nix b/pkgs/os-specific/linux/psmisc/default.nix
-index 7209c44ff3c1..edc7220d6586 100644
---- a/pkgs/os-specific/linux/psmisc/default.nix
-+++ b/pkgs/os-specific/linux/psmisc/default.nix
-@@ -3,11 +3,11 @@
- assert stdenv.isLinux;
+diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
+index 9987996c95de..e5f9fa26938c 100644
+--- a/pkgs/development/tools/analysis/flow/default.nix
++++ b/pkgs/development/tools/analysis/flow/default.nix
+@@ -3,14 +3,14 @@
+ with lib;
  
  stdenv.mkDerivation rec {
--  name = "psmisc-23.0";
-+  name = "psmisc-23.1";
+-  version = "0.48.0";
++  version = "0.49.1";
+   name = "flow-${version}";
  
-   src = fetchurl {
-     url = "mirror://sourceforge/psmisc/${name}.tar.xz";
--    sha256 = "0k7hafh9388s3hh9j943jy1qk9g1c43j02nyk0xis0ngbs632lvm";
-+    sha256 = "0c5s94hqpwfmyswx2f96gifa6wdbpxxpkyxcrlzbxpvmrxsd911f";
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "flow";
+     rev = "v${version}";
+-    sha256 = "13f9z4jg1v34jpaswa8kvbxkfp7flabv616vyqfvy9hafgfyisff";
++    sha256 = "1fjqdyl72srla7ysjg0694ym5d3f2rdl5gfq8r9ay4v15jcb5dg6";
    };
  
-   buildInputs = [ncurses];
+   installPhase = ''
