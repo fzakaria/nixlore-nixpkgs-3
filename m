@@ -1,15 +1,15 @@
-From: "kierdavis" <kierdavis@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boinc service: init
-Date: Sun, 20 Nov 2016 23:01:09 +0000
-Message-ID: <20429.c261813130@nixpkgs.nixlore.dev>
-In-Reply-To: <20429@nixpkgs.nixlore.dev>
-References: <20429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riak-cs: add to nixpkgs
+Date: Sun, 20 Nov 2016 23:16:05 +0000
+Message-ID: <20129.merged.1479683765@nixpkgs.nixlore.dev>
+In-Reply-To: <20129@nixpkgs.nixlore.dev>
+References: <20129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20429#issuecomment-261813130
-X-GitHub-Login: kierdavis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20129
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the pointers, I'll have a look into this.
+Merged into master as 2eb6de96757863eff7a485026e5a31920010c146.
