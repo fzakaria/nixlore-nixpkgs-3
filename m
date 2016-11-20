@@ -1,38 +1,21 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-zsh: 2016-11-03 -> 2016-11-16
-Date: Sun, 20 Nov 2016 01:58:37 +0000
-Message-ID: <20563.patch.91677169ab1c@nixpkgs.nixlore.dev>
-In-Reply-To: <20563@nixpkgs.nixlore.dev>
-References: <20563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ghc response fix
+Date: Sun, 20 Nov 2016 02:14:28 +0000
+Message-ID: <20561.c261753527@nixpkgs.nixlore.dev>
+In-Reply-To: <20561@nixpkgs.nixlore.dev>
+References: <20561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20563/commits/91677169ab1c655d9a2c33be3cacfe5844c93610
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20561#issuecomment-261753527
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/oh-my-zsh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+You can't just append because the wrapper actually drops/modifies arguments.  It also needs to be able to parse the response file properly either way.
 
-diff --git a/pkgs/shells/oh-my-zsh/default.nix b/pkgs/shells/oh-my-zsh/default.nix
-index b7a122b06834..4e76c7aef335 100644
---- a/pkgs/shells/oh-my-zsh/default.nix
-+++ b/pkgs/shells/oh-my-zsh/default.nix
-@@ -7,12 +7,12 @@
- 
- stdenv.mkDerivation rec {
-   name = "oh-my-zsh-${version}";
--  version = "2016-11-03";
-+  version = "2016-11-16";
- 
-   src = fetchgit {
-     url = "https://github.com/robbyrussell/oh-my-zsh";
--    rev = "0b340bc3a5c58609a07987b296f773eaea17b274";
--    sha256 = "1ifflqpbsk2gadbl0aqdmnm18bp21i9zcvjzlpldwma6crnfag68";
-+    rev = "3477ff25274fa75bd9e6110f391f6ad98ca2af72";
-+    sha256 = "07fvxg5jbw41j4nrs31hm0dfrwdh01gf5ik21gb4b4ddig2mjhc9";
-   };
- 
-   phases = "installPhase";
+Honestly with how complex and fragile the wrapper is, we'll probably be back here every few months regardless. :)
+
+My suggestion is to take this change as-is for now.  Response files were broken in general until recently, so regressions are unlikely outside of ghc.
+
+@peti Do you want to keep your ghc change as part of this, or leave it until later?  I confirmed that ghc (7103 and 801) builds, but I haven't tested it extensively because of the dependency hell unleashed by changing cc-wrapper.
