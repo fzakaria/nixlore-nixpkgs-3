@@ -1,22 +1,17 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containers module: Add tmpfs options
-Date: Mon, 21 Nov 2016 19:17:26 +0000
-Message-ID: <20557.rc88966946@nixpkgs.nixlore.dev>
-In-Reply-To: <20557.rc88794150@nixpkgs.nixlore.dev>
-References: <20557@nixpkgs.nixlore.dev> <20557.rc88794150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pugixml: fix darwin build
+Date: Mon, 21 Nov 2016 19:18:17 +0000
+Message-ID: <20616.c262038249@nixpkgs.nixlore.dev>
+In-Reply-To: <20616@nixpkgs.nixlore.dev>
+References: <20616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20557#discussion_r88966946
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20616#issuecomment-262038249
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-> @@ -490,4 +490,5 @@
->    zimbatm = "zimbatm <zimbatm@zimbatm.com>";
->    zohl = "Al Zohali <zohl@fmap.me>";
->    zoomulator = "Kim Simmons <zoomulator@gmail.com>";
-> +  ckampka = "Christian Kampka <christian@kampka.net>";
+Quick question: how do we not have `long long` on Darwin? That really surprises me...
 
-Fixed :)
+Also, if we really don't (doesn't the configure script try to figure out if it works automatically?), shouldn't this disable the `PUGIXML_HAS_LONG_LONG` variable rather than patching the CMakeLists file?
