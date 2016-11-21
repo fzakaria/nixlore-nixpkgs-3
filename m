@@ -1,17 +1,27 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riak: add defaultText to service
-Date: Mon, 21 Nov 2016 11:25:42 +0000
-Message-ID: <20598.c261912007@nixpkgs.nixlore.dev>
-In-Reply-To: <20598@nixpkgs.nixlore.dev>
-References: <20598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riak-cs: init at 2.1.1
+Date: Mon, 21 Nov 2016 11:26:04 +0000
+Message-ID: <20599.rc88875555@nixpkgs.nixlore.dev>
+In-Reply-To: <20599.patch.68827cd79af0@nixpkgs.nixlore.dev>
+References: <20599@nixpkgs.nixlore.dev> <20599.patch.68827cd79af0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20598#issuecomment-261912007
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20599#discussion_r88875555
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can do it here, same for stanchion
+> diff --git a/nixos/modules/services/databases/riak-cs.nix b/nixos/modules/services/databases/riak-cs.nix
+> @@ -0,0 +1,201 @@
+> [...]
+> +
+> +    services.riak-cs = {
+> +
+> +      enable = mkEnableOption "riak-cs";
+> +
+> +      package = mkOption {
+> +        type = types.package;
+> +        defaultText = "pkgs.riak-cs";
 
-example: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/databases/redis.nix#L48-L49
+Why no default?
