@@ -1,17 +1,17 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] kmail: init at 17.04.0
-Date: Mon, 21 Nov 2016 19:27:19 +0000
-Message-ID: <20576.c262040795@nixpkgs.nixlore.dev>
-In-Reply-To: <20576@nixpkgs.nixlore.dev>
-References: <20576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flask: 0.10.1 -> 0.11.1
+Date: Mon, 21 Nov 2016 19:30:52 +0000
+Message-ID: <20590.c262041755@nixpkgs.nixlore.dev>
+In-Reply-To: <20590@nixpkgs.nixlore.dev>
+References: <20590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576#issuecomment-262040795
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20590#issuecomment-262041755
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If i install kde5.kdepim and kde5.kdepim-runtime, I can create a maildir agent in akonadiconsole. Mail that are copied in that directory are picked up. So that part seems to work.
+I've checked the broken package before asking—it does not have an update.
 
-Starting the gui for kmai, akregator or kontact still does not work.
+I'll update the PR during the week.
