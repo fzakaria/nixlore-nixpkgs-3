@@ -1,36 +1,35 @@
-From: "Sophie Taylor" <sophie@traumapony.org>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openntpd: 5.7p4 -> 6.0p1
-Date: Mon, 21 Nov 2016 12:19:36 +0000
-Message-ID: <20602.patch.3a7bab91c50c@nixpkgs.nixlore.dev>
-In-Reply-To: <20602@nixpkgs.nixlore.dev>
-References: <20602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gem-config: add uuid4r
+Date: Mon, 21 Nov 2016 12:31:07 +0000
+Message-ID: <20603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20602/commits/3a7bab91c50c8412d8de9ad52649e32a0b72492f
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20603
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/openntpd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/openntpd/default.nix b/pkgs/tools/networking/openntpd/default.nix
-index 202cb4c6ba61..47d1dbbcbe69 100644
---- a/pkgs/tools/networking/openntpd/default.nix
-+++ b/pkgs/tools/networking/openntpd/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "openntpd-${version}";
--  version = "5.7p4";
-+  version = "6.0p1";
- 
-   src = fetchurl {
-     url = "mirror://openbsd/OpenNTPD/${name}.tar.gz";
--    sha256 = "08ybpi351284wj53qqrmg13j8l7md397yrqsmg0aqxg3frcxk4x9";
-+    sha256 = "1s3plmxmybwpfrimq6sc54wxnn6ca7rb2g5k2bdjm4c88w4q1axi";
-   };
- 
-   configureFlags = [
+Allow simple installation of the uuid4r gem.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20603
+base-commit: 5d7c2d9a4a28c89091509dfdb36bcd4511b7fd0a
