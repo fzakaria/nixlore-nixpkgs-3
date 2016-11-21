@@ -1,15 +1,39 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: elm2nix
-Date: Mon, 21 Nov 2016 21:43:44 +0000
-Message-ID: <20601.c262076557@nixpkgs.nixlore.dev>
-In-Reply-To: <20601@nixpkgs.nixlore.dev>
-References: <20601@nixpkgs.nixlore.dev>
+Subject: "callPackage /dir/with-trailing-slash/ {}" throws misleading error
+Date: Mon, 21 Nov 2016 22:43:59 +0000
+Message-ID: <20621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20601#issuecomment-262076557
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20621
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd be interested to try out the architecture I proposed in https://github.com/haskell/cabal/issues/3882. (It sounds like your plan is somewhere in between that and the cabal2nix approach.)
+## Issue description
+```
+$ nix-repl '<nixpkgs>'
+nix-repl> pkgs.callPackage /tmp/mytest/ {}
+error: value is a set while an integer was expected, at (string):1:1
+```
+By removing the trailing slash, everything is fine:
+```
+nix-repl> pkgs.callPackage /tmp/mytest {}
+«derivation /nix/store/6wyvf5wwx2cxic6ydxgaky6mq22m2c14-bash-4.3-p48.drv»
+```
+Contents of /tmp/mytest:
+```
+$ cat /tmp/mytest/default.nix 
+{ pkgs }:
+
+pkgs.bash
+```
+It took a while to figure out that I simply had to remove the slash :-/
+
+## Technical details
+
+* System: 16.09.1066.417e04f (Flounder)
+* Nix version: 1.11.4
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20621
