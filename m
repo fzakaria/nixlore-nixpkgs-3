@@ -1,34 +1,38 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "Matthew Daiter" <matthew@nomoko.camera>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] erlang17: enable dirty schedulers
-Date: Mon, 21 Nov 2016 17:19:31 +0000
-Message-ID: <20611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] erlang17: enable dirty schedulers
+Date: Mon, 21 Nov 2016 17:19:32 +0000
+Message-ID: <20611.patch.fd0f247658c1@nixpkgs.nixlore.dev>
+In-Reply-To: <20611@nixpkgs.nixlore.dev>
+References: <20611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20611/commits/fd0f247658c123faa9fd90b882420ab17e703019
 X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Erlang 17 should be able to be compiled with dirty scheduling enabled, to prevent stalling from the Erlang scheduler when executing NIFs.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/erlang/R17.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20611
-base-commit: baa73cd6e03b5586dbe39a66c613a714011e88c0
+diff --git a/pkgs/development/interpreters/erlang/R17.nix b/pkgs/development/interpreters/erlang/R17.nix
+index 56b4626a2127..57323a587f81 100644
+--- a/pkgs/development/interpreters/erlang/R17.nix
++++ b/pkgs/development/interpreters/erlang/R17.nix
+@@ -6,6 +6,7 @@
+ , javacSupport ? false, openjdk ? null
+ , enableHipe ? true
+ , enableDebugInfo ? false
++, enableDirtySchedulers ? false
+ }:
+ 
+ assert wxSupport -> (if stdenv.isDarwin
+@@ -46,6 +47,7 @@ stdenv.mkDerivation rec {
+   configureFlags= [
+     "--with-ssl=${openssl.dev}"
+   ] ++ optional enableHipe "--enable-hipe"
++    ++ optional enableDirtySchedulers "--enable-dirty-schedulers"
+     ++ optional wxSupport "--enable-wx"
+     ++ optional odbcSupport "--with-odbc=${unixODBC}"
+     ++ optional javacSupport "--with-javac"
