@@ -1,15 +1,34 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "mdaiter" <mdaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riak-cs: init at 2.1.1
-Date: Mon, 21 Nov 2016 11:34:45 +0000
-Message-ID: <20599.c261913781@nixpkgs.nixlore.dev>
-In-Reply-To: <20599@nixpkgs.nixlore.dev>
-References: <20599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stanchion: added default to service
+Date: Mon, 21 Nov 2016 11:36:02 +0000
+Message-ID: <20600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20599#issuecomment-261913781
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20600
+X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The use of deprecated types was in the previously merged version as well, I think they should have been addressed.
+###### Motivation for this change
+In the `stanchion` package, we need to add a default.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20600
+base-commit: 29ada540a868641a298e32a18e353bfa8ec9913c
