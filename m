@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nand0p" <nand0p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild boot fails when xorg-server build script tries to open directories under /var/tmp
-Date: Mon, 21 Nov 2016 16:59:50 +0000
-Message-ID: <19673.c261998905@nixpkgs.nixlore.dev>
-In-Reply-To: <19673@nixpkgs.nixlore.dev>
-References: <19673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildbot: 0.9.0rc4 -> 0.9.0.post1
+Date: Mon, 21 Nov 2016 23:16:40 +0000
+Message-ID: <19759.c262098319@nixpkgs.nixlore.dev>
+In-Reply-To: <19759@nixpkgs.nixlore.dev>
+References: <19759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19673#issuecomment-261998905
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19759#issuecomment-262098319
+X-GitHub-Login: nand0p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@luispedro: I believe no fix has been pushed to the official repo yet.
+ready_for_review
