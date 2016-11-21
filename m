@@ -1,15 +1,27 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "riak-cs: add to nixpkgs"
-Date: Mon, 21 Nov 2016 03:48:55 +0000
-Message-ID: <20595.merged.1479700135@nixpkgs.nixlore.dev>
-In-Reply-To: <20595@nixpkgs.nixlore.dev>
-References: <20595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogui: init at 1.4.9
+Date: Mon, 21 Nov 2016 04:48:35 +0000
+Message-ID: <20571.rc88829180@nixpkgs.nixlore.dev>
+In-Reply-To: <20571.rc88802799@nixpkgs.nixlore.dev>
+References: <20571@nixpkgs.nixlore.dev> <20571.rc88802799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20595
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20571#discussion_r88829180
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3a7404fffda2e6c4ed43796f7321559e7d360f3.
+> diff --git a/pkgs/games/gogui/default.nix b/pkgs/games/gogui/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    mkdir -p $out/share/doc
+> +    mv -vi {bin,lib} $out/
+> +    mv -vi doc $out/share/doc/gogui
+> +    for x in $out/bin/*; do
+> +      wrapProgram $x --prefix PATH ":" ${openjdk}/bin
+> +    done
+> +  '';
+> +  meta = {
+
+done
