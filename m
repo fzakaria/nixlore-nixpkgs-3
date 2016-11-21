@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: added dirty scheduler support
-Date: Mon, 21 Nov 2016 19:36:16 +0000
-Message-ID: <20610.merged.1479756976@nixpkgs.nixlore.dev>
-In-Reply-To: <20610@nixpkgs.nixlore.dev>
-References: <20610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] kmail: init at 17.04.0
+Date: Mon, 21 Nov 2016 19:48:54 +0000
+Message-ID: <20576.c262046851@nixpkgs.nixlore.dev>
+In-Reply-To: <20576@nixpkgs.nixlore.dev>
+References: <20576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20610
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576#issuecomment-262046851
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcb37919f798eda9b3e038abd32c482b917611bf.
+It seems QtWebEngine is not properly installed. It is not in `/nix/store/<HASH>-qt-5.6.1-1/lib/`.
