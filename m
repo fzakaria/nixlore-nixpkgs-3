@@ -1,31 +1,27 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] aptly: makeWrapper should be in nativeBuildInputs
-Date: Mon, 21 Nov 2016 22:59:26 +0000
-Message-ID: <20622.patch.3797327ce75d@nixpkgs.nixlore.dev>
-In-Reply-To: <20622@nixpkgs.nixlore.dev>
-References: <20622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fakeroute: init at 0.3
+Date: Mon, 21 Nov 2016 23:00:15 +0000
+Message-ID: <20620.rc89009095@nixpkgs.nixlore.dev>
+In-Reply-To: <20620.patch.d753527bd4bc@nixpkgs.nixlore.dev>
+References: <20620@nixpkgs.nixlore.dev> <20620.patch.d753527bd4bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20622/commits/3797327ce75d3b434b5df3098ef341a70df24b30
-X-GitHub-Login: montag451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20620#discussion_r89009095
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/aptly/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/networking/fakeroute/default.nix b/pkgs/tools/networking/fakeroute/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +
+> +  meta = with stdenv.lib; {
+> +    description = ''
+> +      Makes your machine appear to be anywhere on the internet
+> +      to any host running a (UDP) unix traceroute
+> +    '';
+> +    homepage = https://moxie.org/software/fakeroute/;
+> +    #license = licenses.???;
 
-diff --git a/pkgs/tools/misc/aptly/default.nix b/pkgs/tools/misc/aptly/default.nix
-index 149b9aebffc9..a39b4247109b 100644
---- a/pkgs/tools/misc/aptly/default.nix
-+++ b/pkgs/tools/misc/aptly/default.nix
-@@ -15,7 +15,7 @@ buildGoPackage rec {
-   goPackagePath = "github.com/smira/aptly";
-   goDeps = ./deps.nix;
- 
--  buildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeWrapper ];
- 
-   postInstall = ''
-     rm $bin/bin/man
+It's `licenses.bsd3`. In the source files you can see a license text on the top which is the [BSD 3-Clause License](https://opensource.org/licenses/BSD-3-Clause). Though the third clause is oddly numbered as fourth. :goat:
