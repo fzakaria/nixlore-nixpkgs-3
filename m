@@ -1,17 +1,15 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "timoha" <timoha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bash: cannot create directory '/nix/store/...-bash-4.3-p42': File exist
-Date: Tue, 08 Nov 2016 02:24:18 +0000
-Message-ID: <10098.c259026850@nixpkgs.nixlore.dev>
-In-Reply-To: <10098@nixpkgs.nixlore.dev>
-References: <10098@nixpkgs.nixlore.dev>
+Subject: Re: Can't start display-manager.service on LiveCD
+Date: Mon, 21 Nov 2016 01:18:07 +0000
+Message-ID: <10381.c261821750@nixpkgs.nixlore.dev>
+In-Reply-To: <10381@nixpkgs.nixlore.dev>
+References: <10381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10098#issuecomment-259026850
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10381#issuecomment-261821750
+X-GitHub-Login: timoha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still affects me on both NixOS and OSX.
-
-I don't see how this could be solved other than changing the `mkdir` to `mkdir -p`, or temporarily moving the output that already exists.
+I'm trying NixOS graphical 16.09.1066 Live CD (booting from a USB) on Macbook Pro 8.2 and still experiencing an issue when running `systemctl start display-manager` which results in just one `_` in top left corner and nothing happening.
