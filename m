@@ -1,17 +1,34 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "mdaiter" <mdaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bazel is not supported on darwin
-Date: Mon, 21 Nov 2016 13:38:01 +0000
-Message-ID: <20579.c261940522@nixpkgs.nixlore.dev>
-In-Reply-To: <20579@nixpkgs.nixlore.dev>
-References: <20579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudnn51_cudatoolkit80: Init at 5.1-8.0
+Date: Mon, 21 Nov 2016 13:52:50 +0000
+Message-ID: <20605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20579#issuecomment-261940522
-X-GitHub-Login: jyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20605
+X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note:
+###### Motivation for this change
+Add CuDNN 5.1 with CUDA toolkit 8.0 support into the main repository.
 
-bazel depends on `getconf`, which is apparently provided only by `buildFHSUserEnv`; which in turn is not available on darwin.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20605
+base-commit: c686a8fc7b194c5dc139762fb12605a3d4eaee0d
