@@ -1,39 +1,34 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "montag451" <montag451@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: "callPackage /dir/with-trailing-slash/ {}" throws misleading error
-Date: Mon, 21 Nov 2016 22:43:59 +0000
-Message-ID: <20621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] aptly: use wrapProgram instead of propagatedUserEnvPkgs
+Date: Mon, 21 Nov 2016 22:59:23 +0000
+Message-ID: <20622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20621
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20622
+X-GitHub-Login: montag451
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-$ nix-repl '<nixpkgs>'
-nix-repl> pkgs.callPackage /tmp/mytest/ {}
-error: value is a set while an integer was expected, at (string):1:1
-```
-By removing the trailing slash, everything is fine:
-```
-nix-repl> pkgs.callPackage /tmp/mytest {}
-«derivation /nix/store/6wyvf5wwx2cxic6ydxgaky6mq22m2c14-bash-4.3-p48.drv»
-```
-Contents of /tmp/mytest:
-```
-$ cat /tmp/mytest/default.nix 
-{ pkgs }:
+###### Motivation for this change
 
-pkgs.bash
-```
-It took a while to figure out that I simply had to remove the slash :-/
 
-## Technical details
+###### Things done
 
-* System: 16.09.1066.417e04f (Flounder)
-* Nix version: 1.11.4
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20621
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20622
+base-commit: 009e37d277328b8d28d85db149f996100486c72b
