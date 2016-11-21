@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/lib/make-disk-image: performance regression since 16.03
-Date: Mon, 21 Nov 2016 20:11:22 +0000
-Message-ID: <20471.c262052935@nixpkgs.nixlore.dev>
-In-Reply-To: <20471@nixpkgs.nixlore.dev>
-References: <20471@nixpkgs.nixlore.dev>
+Subject: Re: KDE 5 packages missing from binary cache
+Date: Mon, 21 Nov 2016 20:48:05 +0000
+Message-ID: <20445.c262062393@nixpkgs.nixlore.dev>
+In-Reply-To: <20445@nixpkgs.nixlore.dev>
+References: <20445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20471#issuecomment-262052935
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20445#issuecomment-262062393
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@obadz out of 60min in total, 13min is spend rewriting hashes while 40min is spent in nixos-install.
+Thanks!
