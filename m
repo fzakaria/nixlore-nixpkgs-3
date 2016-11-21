@@ -1,34 +1,38 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "Matthew Daiter" <matthew@nomoko.camera>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] erlang19: enable dirty schedulers
-Date: Mon, 21 Nov 2016 17:28:04 +0000
-Message-ID: <20612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] erlang19: enable dirty schedulers
+Date: Mon, 21 Nov 2016 17:28:05 +0000
+Message-ID: <20612.patch.89ca3425b071@nixpkgs.nixlore.dev>
+In-Reply-To: <20612@nixpkgs.nixlore.dev>
+References: <20612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20612/commits/89ca3425b071ce7ae1404e91a6175d7eafbfb795
 X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Erlang 19 should have the ability to enable dirty schedulers, in order to allow for asynchronous executing of natively implemented functions.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/erlang/R19.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20612
-base-commit: c531cc2303ba6190e311a330cedea6465cfab4d7
+diff --git a/pkgs/development/interpreters/erlang/R19.nix b/pkgs/development/interpreters/erlang/R19.nix
+index 02a84580850d..824c68688803 100644
+--- a/pkgs/development/interpreters/erlang/R19.nix
++++ b/pkgs/development/interpreters/erlang/R19.nix
+@@ -6,6 +6,7 @@
+ , javacSupport ? false, openjdk ? null
+ , enableHipe ? true
+ , enableDebugInfo ? false
++, enableDirtySchedulers ? false
+ }:
+ 
+ assert wxSupport -> (if stdenv.isDarwin
+@@ -49,6 +50,7 @@ stdenv.mkDerivation rec {
+   configureFlags= [
+     "--with-ssl=${openssl.dev}"
+   ] ++ optional enableHipe "--enable-hipe"
++    ++ optional enableDirtySchedulers "--enable-dirty-schedulers"
+     ++ optional wxSupport "--enable-wx"
+     ++ optional odbcSupport "--with-odbc=${unixODBC}"
+     ++ optional javacSupport "--with-javac"
