@@ -1,17 +1,27 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pugixml: fix darwin build
-Date: Mon, 21 Nov 2016 19:18:17 +0000
-Message-ID: <20616.c262038249@nixpkgs.nixlore.dev>
-In-Reply-To: <20616@nixpkgs.nixlore.dev>
-References: <20616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containers module: Add tmpfs options
+Date: Mon, 21 Nov 2016 19:18:44 +0000
+Message-ID: <20557.rc88967237@nixpkgs.nixlore.dev>
+In-Reply-To: <20557.rc88783025@nixpkgs.nixlore.dev>
+References: <20557@nixpkgs.nixlore.dev> <20557.rc88783025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20616#issuecomment-262038249
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20557#discussion_r88967237
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick question: how do we not have `long long` on Darwin? That really surprises me...
+> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+> @@ -510,6 +514,15 @@ in
+> [...]
+>              };
+>  
+> +            tmpfs = mkOption {
+> +              type = types.listOf types.str;
+> +              default = [];
+> +              example = [ "/var" ];
+> +              description = ''
+> +                Mount a tmpfs file system into the container.
 
-Also, if we really don't (doesn't the configure script try to figure out if it works automatically?), shouldn't this disable the `PUGIXML_HAS_LONG_LONG` variable rather than patching the CMakeLists file?
+I updated the documentation to reflect the list better.
