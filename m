@@ -1,15 +1,15 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: added dirty scheduler support
-Date: Mon, 21 Nov 2016 17:30:04 +0000
-Message-ID: <20610.c262007863@nixpkgs.nixlore.dev>
-In-Reply-To: <20610@nixpkgs.nixlore.dev>
-References: <20610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang19: enable dirty schedulers
+Date: Mon, 21 Nov 2016 17:30:47 +0000
+Message-ID: <20612.c262008078@nixpkgs.nixlore.dev>
+In-Reply-To: <20612@nixpkgs.nixlore.dev>
+References: <20612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20610#issuecomment-262007863
-X-GitHub-Login: mdaiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20612#issuecomment-262008078
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 , this shouldn't cause any rebuilds. @binarin , they are not. For this, I've opened up two other pull requests: one for [R17](https://github.com/NixOS/nixpkgs/pull/20611), and one for [R19](https://github.com/NixOS/nixpkgs/pull/20612). The dirty schedulers were introduced in R17
+@mdaiter, thanks for your PR! By analyzing the history of the files in this pull request, we identified @yurrriq, @DerTim1 and @dezgeg to be potential reviewers.
