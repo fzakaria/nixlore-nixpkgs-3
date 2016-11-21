@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riak: add defaultText to service
-Date: Mon, 21 Nov 2016 11:38:18 +0000
-Message-ID: <20598.merged.1479728298@nixpkgs.nixlore.dev>
-In-Reply-To: <20598@nixpkgs.nixlore.dev>
-References: <20598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aptly: init at 0.9.7
+Date: Mon, 21 Nov 2016 11:51:09 +0000
+Message-ID: <20593.merged.1479729069@nixpkgs.nixlore.dev>
+In-Reply-To: <20593@nixpkgs.nixlore.dev>
+References: <20593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20598
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20593
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86310553cab800ecbcb777ed957b758caff8ae04.
+Merged into master as d66b8145d0349825ac869ec383ead99fce8f79d6.
