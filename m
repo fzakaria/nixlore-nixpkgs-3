@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manual: reviewing contributions nixos -> nixpkgs
-Date: Tue, 22 Nov 2016 07:23:55 +0000
-Message-ID: <20626.c262166472@nixpkgs.nixlore.dev>
-In-Reply-To: <20626@nixpkgs.nixlore.dev>
-References: <20626@nixpkgs.nixlore.dev>
+Subject: Re: 404 when clicking "how to Review contributions" in contributing.md
+Date: Tue, 22 Nov 2016 07:25:10 +0000
+Message-ID: <20594.c262166656@nixpkgs.nixlore.dev>
+In-Reply-To: <20594@nixpkgs.nixlore.dev>
+References: <20594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20626#issuecomment-262166472
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20594#issuecomment-262166656
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ericsagnes, thanks for your PR! By analyzing the history of the files in this pull request, we identified @groxxda, @thatdocslady and @edolstra to be potential reviewers.
+> but I don't understand why it's always mentioning nixpkgs but got added to nixos manual (even the link is wrong).
+
+@vcunat This was indeed a mistake, thanks for noticing!
