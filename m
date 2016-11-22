@@ -1,17 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 404 when clicking "how to Review contributions" in contributing.md
-Date: Tue, 22 Nov 2016 07:25:10 +0000
-Message-ID: <20594.c262166656@nixpkgs.nixlore.dev>
-In-Reply-To: <20594@nixpkgs.nixlore.dev>
-References: <20594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] SpiderMonkey cleanup
+Date: Tue, 22 Nov 2016 08:46:14 +0000
+Message-ID: <20586.merged.1479804374@nixpkgs.nixlore.dev>
+In-Reply-To: <20586@nixpkgs.nixlore.dev>
+References: <20586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20594#issuecomment-262166656
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20586
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but I don't understand why it's always mentioning nixpkgs but got added to nixos manual (even the link is wrong).
-
-@vcunat This was indeed a mistake, thanks for noticing!
+Merged into master as 69e649503f7d8fefff1d86bcab468faa37917473.
