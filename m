@@ -1,24 +1,21 @@
-From: "moretea" <moretea@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: yarn2nix
-Date: Tue, 22 Nov 2016 23:04:34 +0000
-Message-ID: <20637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresql: bug fix updates for all versions
+Date: Tue, 22 Nov 2016 23:19:09 +0000
+Message-ID: <20638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20637
-X-GitHub-Login: moretea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20638
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Facebook recently published [yarn](http://yarnpkg.com/), a package manager that behaves like Bundler and Cargo by having a lock file that describes the exact versions of all transitive dependencies.
+These postgresql minor updates fix issues that can cause data corruption, which are described in the release notes. It also patches a number of other bugs reported over the last few months.
 
-I investigated the `yarn.lock` format, and was pleasantly surprised that it actually contains both direct download links to (and SHA1 hashes of) the `.tgz` files that make up packages.
+See: https://www.postgresql.org/about/news/1712/
 
-I'm very much open to merge this with @svanderburg's `node2nix`, but I'm not sure that that's appropriate.
-
-### Progress
-- [x] Get yarn into nixpkgs (https://github.com/NixOS/nixpkgs/pull/20635)
-- [ ] Finish implementing [yarn2nix](https://github.com/moretea/yarn2nix)
+It would be great if this can be cherry picked on `release-16.09` as well.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20637
+GitHub: https://github.com/NixOS/nixpkgs/pull/20638
+base-commit: 38d77bc86b83f01ef6cd91fa4b6090f5373bc692
