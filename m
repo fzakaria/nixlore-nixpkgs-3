@@ -1,15 +1,34 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "montag451" <montag451@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "callPackage /dir/with-trailing-slash/ {}" throws misleading error
-Date: Tue, 22 Nov 2016 00:12:12 +0000
-Message-ID: <20621.c262108604@nixpkgs.nixlore.dev>
-In-Reply-To: <20621@nixpkgs.nixlore.dev>
-References: <20621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-remote-gcrypt: 20140715 -> 1.0.0
+Date: Tue, 22 Nov 2016 00:15:32 +0000
+Message-ID: <20623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20621#issuecomment-262108604
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20623
+X-GitHub-Login: montag451
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird! Is it interpreting it as a division symbol somehow? Or what explains the error message? This feels like it might belong in the Nix repo.
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20623
+base-commit: 42a180352fb3c9e069fd6e41a6387cb548a054c2
