@@ -1,15 +1,31 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: S3 backed AMIs only have 2GB for root partition
-Date: Tue, 22 Nov 2016 13:38:25 +0000
-Message-ID: <20596.c262242394@nixpkgs.nixlore.dev>
-In-Reply-To: <20596@nixpkgs.nixlore.dev>
-References: <20596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jenkins: 2.13 -> 2.33
+Date: Tue, 22 Nov 2016 13:47:36 +0000
+Message-ID: <20630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20596#issuecomment-262242394
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20630
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ideas was that on instance-store instances, we can use the ephemeral disks as a unionfs on top of /nix and /var, so we don't need a lot of space for the root filesystem. However, many recent instance types don't have (much) ephemeral storage. So indeed you're better of using EBS.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20630
+base-commit: 5d7f2a40a89d9f43bcbc8eca1f2d5808b93e0ddb
