@@ -1,64 +1,188 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] mongodb: remove sslv3 patch applied upstream
-Date: Wed, 23 Nov 2016 17:16:53 +0000
-Message-ID: <20659.patch.feac553ff2b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] errbot module: multi-instance support
+Date: Wed, 23 Nov 2016 17:16:54 +0000
+Message-ID: <20659.patch.2faef22cf307@nixpkgs.nixlore.dev>
 In-Reply-To: <20659@nixpkgs.nixlore.dev>
 References: <20659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20659/commits/feac553ff2b9228401624deb00db64421a466eca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20659/commits/2faef22cf3072be2b031dd7003067935611d58ae
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nosql/mongodb/asio-sslv3.patch | 25 ---------------------
- pkgs/servers/nosql/mongodb/default.nix      |  2 --
- 2 files changed, 27 deletions(-)
- delete mode 100644 pkgs/servers/nosql/mongodb/asio-sslv3.patch
+ nixos/modules/services/misc/errbot.nix | 130 +++++++++++++------------
+ 1 file changed, 68 insertions(+), 62 deletions(-)
 
-diff --git a/pkgs/servers/nosql/mongodb/asio-sslv3.patch b/pkgs/servers/nosql/mongodb/asio-sslv3.patch
-deleted file mode 100644
-index dd5078861f0e..000000000000
---- a/pkgs/servers/nosql/mongodb/asio-sslv3.patch
-+++ /dev/null
-@@ -1,25 +0,0 @@
----- mongodb-src-r3.2.1/src/third_party/asio-asio-1-11-0/asio/include/asio/ssl/impl/context.ipp	2016-02-07 13:47:01.793930102 +0000
--+++ mongodb-src-r3.2.1/src/third_party/asio-asio-1-11-0/asio/include/asio/ssl/impl/context.ipp	2016-02-07 13:51:36.228890368 +0000
--@@ -88,6 +88,14 @@
--     handle_ = ::SSL_CTX_new(::SSLv2_server_method());
--     break;
-- #endif // defined(OPENSSL_NO_SSL2)
--+#if defined(OPENSSL_NO_SSL3)
--+  case context::sslv3:
--+  case context::sslv3_client:
--+  case context::sslv3_server:
--+    asio::detail::throw_error(
--+        asio::error::invalid_argument, "context");
--+    break;
--+#else
--   case context::sslv3:
--     handle_ = ::SSL_CTX_new(::SSLv3_method());
--     break;
--@@ -97,6 +105,7 @@
--   case context::sslv3_server:
--     handle_ = ::SSL_CTX_new(::SSLv3_server_method());
--     break;
--+#endif
--   case context::tlsv1:
--     handle_ = ::SSL_CTX_new(::TLSv1_method());
--     break;
-diff --git a/pkgs/servers/nosql/mongodb/default.nix b/pkgs/servers/nosql/mongodb/default.nix
-index 2d8c38164f95..91ae7c2cb123 100644
---- a/pkgs/servers/nosql/mongodb/default.nix
-+++ b/pkgs/servers/nosql/mongodb/default.nix
-@@ -63,8 +63,6 @@ in stdenv.mkDerivation rec {
-       # We remove the build flags from buildInfo data.
-       ./forget-build-dependencies.patch
+diff --git a/nixos/modules/services/misc/errbot.nix b/nixos/modules/services/misc/errbot.nix
+index 8dc3c259ba4a..d2197015057c 100644
+--- a/nixos/modules/services/misc/errbot.nix
++++ b/nixos/modules/services/misc/errbot.nix
+@@ -2,97 +2,103 @@
  
--      ./asio-sslv3.patch  # remove when using system asio
+ with lib;
+ 
+-# FIXME multiple instances
 -
-       (fetchpatch {
-         url = https://projects.archlinux.org/svntogit/community.git/plain/trunk/boost160.patch?h=packages/mongodb;
-         name = "boost160.patch";
+ let
+   cfg = config.services.errbot;
+-  pluginEnv = pkgs.buildEnv {
++  pluginEnv = plugins: pkgs.buildEnv {
+     name = "errbot-plugins";
+-    paths = cfg.plugins;
++    paths = plugins;
+   };
+-  configFile = pkgs.writeText "errbot-config.py" ''
++  mkConfigFile = instanceCfg: dataDir: pkgs.writeText "errbot-config.py" ''
+     import logging
+-    BACKEND = '${cfg.backend}'
+-    BOT_DATA_DIR = '${cfg.dataDir}'
+-    BOT_EXTRA_PLUGIN_DIR = '${pluginEnv}'
++    BACKEND = '${instanceCfg.backend}'
++    BOT_DATA_DIR = '${dataDir}'
++    BOT_EXTRA_PLUGIN_DIR = '${pluginEnv instanceCfg.plugins}'
+ 
+-    BOT_LOG_LEVEL = logging.${cfg.logLevel}
++    BOT_LOG_LEVEL = logging.${instanceCfg.logLevel}
+     BOT_LOG_FILE = False
+ 
+-    BOT_ADMINS = (${concatStringsSep "," (map (name: "'${name}'") cfg.admins)})
++    BOT_ADMINS = (${concatMapStringsSep "," (name: "'${name}'") instanceCfg.admins})
+ 
+-    BOT_IDENTITY = ${cfg.identity}
++    BOT_IDENTITY = ${instanceCfg.identity}
+ 
+-    ${cfg.extraConfig}
++    ${instanceCfg.extraConfig}
+   '';
+ in {
+   options = {
+-    services.errbot = {
+-      enable = mkEnableOption "errbot";
+-
+-      dataDir = mkOption {
+-        type = types.str;
+-        default = "/var/lib/errbot/data";
+-        description = "Gitlab state directory, logs are stored here.";
+-      };
+-
+-      plugins = mkOption {
+-        type = types.nullOr types.path;
+-        default = null;
+-        description = "Gitlab path for backups.";
+-      };
+-
+-      logLevel = mkOption {
+-        type = types.str;
+-        default = "DEBUG";
+-        description = "Gitlab database hostname.";
+-      };
+-
+-      admins = mkOption {
+-        type = types.listOf types.str;
+-        default = [];
+-        description = "Gitlab database user password.";
+-      };
+-
+-      backend = mkOption {
+-        type = types.str;
+-        default = "XMPP";
+-        description = "Gitlab database name.";
+-      };
+-
+-      identity = mkOption {
+-        type = types.str;
+-        default = "{}";
+-        description = "Gitlab database user.";
+-      };
+-
+-      extraConfig = mkOption {
+-        type = types.lines;
+-        default = "";
+-        description = "extraConfig";
+-      };
++    services.errbot.instances = mkOption {
++      default = {};
++      description = "Errbot instance configs";
++      type = types.attrsOf (types.submodule {
++        options = {
++          dataDir = mkOption {
++            type = types.nullOr types.str;
++            default = null;
++            description = "Gitlab state directory, logs are stored here.";
++          };
++
++          plugins = mkOption {
++            type = types.listOf types.path;
++            default = [];
++            description = "Gitlab path for backups.";
++          };
++
++          logLevel = mkOption {
++            type = types.str;
++            default = "DEBUG";
++            description = "Gitlab database hostname.";
++          };
++
++          admins = mkOption {
++            type = types.listOf types.str;
++            default = [];
++            description = "Gitlab database user password.";
++          };
++
++          backend = mkOption {
++            type = types.str;
++            default = "XMPP";
++            description = "Gitlab database name.";
++          };
++
++          identity = mkOption {
++            type = types.str;
++            default = "{}";
++            description = "Gitlab database user.";
++          };
++
++          extraConfig = mkOption {
++            type = types.lines;
++            default = "";
++            description = "extraConfig";
++          };
++        };
++      });
+     };
+   };
+ 
+-  config = mkIf cfg.enable {
++  config = mkIf (cfg.instances != {}) {
+     users.extraUsers.errbot.group = "errbot";
+     users.extraGroups.errbot = {};
+ 
+-    systemd.services.errbot = {
++    systemd.services = mapAttrs' (name: instanceCfg: nameValuePair "errbot-${name}" (
++    let
++      dataDir = if !isNull instanceCfg.dataDir then instanceCfg.dataDir else
++        "/var/lib/errbot/${name}";
++    in {
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+       preStart = ''
+-        mkdir -p ${cfg.dataDir}
+-        chown -R errbot:errbot ${cfg.dataDir}
++        mkdir -p ${dataDir}
++        chown -R errbot:errbot ${dataDir}
+       '';
+       serviceConfig = {
+         Type = "simple";
+         User = "errbot";
+         Group = "errbot";
+         Restart = "on-failure";
+-        ExecStart="${pkgs.errbot}/bin/errbot -c ${configFile}";
++        ExecStart="${pkgs.errbot}/bin/errbot -c ${mkConfigFile instanceCfg dataDir}";
+         PermissionsStartOnly = true;
+       };
+-    };
++    })) cfg.instances;
+   };
+ }
