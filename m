@@ -1,41 +1,63 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] GIMP on Darwin (use Quartz)
-Date: Wed, 23 Nov 2016 16:49:16 +0000
-Message-ID: <20658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gimp: add darwin support
+Date: Wed, 23 Nov 2016 16:49:17 +0000
+Message-ID: <20658.patch.8497ef1ed270@nixpkgs.nixlore.dev>
+In-Reply-To: <20658@nixpkgs.nixlore.dev>
+References: <20658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20658/commits/8497ef1ed270674d6126039ffdc834aa61b82083
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds some tricks to get GIMP to build on my Darwin machine.
-
-GTK2 has a quartz backend that we haven't been using. I'm not sure why it's not being used but it should probably be enabled by default. While GIMP may work without GTK +quartz, I XQuartz is really annoying to use and not my preference.
-
-For some reason PyGTK and GTK2 +quartz don't seem to work well. It's really confusing because it looks like at some point the MacPorts project had everything working well but the compiler seems to treat objc headers like they are c header. See https://trac.macports.org/ticket/37713.
-
-Note: This does not produce an "Application" yet on Darwin. It should be possible but our GIMP release does not seem to produce the correct "gtk-mac-bundler" .bundle file (see the gimp/build/osx/gimp-2.8.bundle file).
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/gimp/2.8.nix | 8 +++++---
+ pkgs/top-level/all-packages.nix         | 1 +
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20658
-base-commit: aa2ce20c593970397e8586289ab320fa9ed32a3f
+diff --git a/pkgs/applications/graphics/gimp/2.8.nix b/pkgs/applications/graphics/gimp/2.8.nix
+index b123dcade1d7..4cb67cde7518 100644
+--- a/pkgs/applications/graphics/gimp/2.8.nix
++++ b/pkgs/applications/graphics/gimp/2.8.nix
+@@ -1,7 +1,8 @@
+ { stdenv, fetchurl, pkgconfig, intltool, babl, gegl, gtk2, glib, gdk_pixbuf
+ , pango, cairo, freetype, fontconfig, lcms, libpng, libjpeg, poppler, libtiff
+ , webkit, libmng, librsvg, libwmf, zlib, libzip, ghostscript, aalib, jasper
+-, python2Packages, libart_lgpl, libexif, gettext, xorg }:
++, python2Packages, libart_lgpl, libexif, gettext, xorg
++, AppKit, Cocoa, gtk-mac-integration }:
+ 
+ let
+   inherit (python2Packages) pygtk wrapPython python;
+@@ -26,7 +27,8 @@ in stdenv.mkDerivation rec {
+       libmng librsvg libwmf zlib libzip ghostscript aalib jasper
+       python pygtk libart_lgpl libexif gettext xorg.libXpm
+       wrapPython
+-    ];
++    ]
++    ++ stdenv.lib.optionals stdenv.isDarwin [ AppKit Cocoa gtk-mac-integration ];
+ 
+   pythonPath = [ pygtk ];
+ 
+@@ -51,6 +53,6 @@ in stdenv.mkDerivation rec {
+     description = "The GNU Image Manipulation Program";
+     homepage = http://www.gimp.org/;
+     license = stdenv.lib.licenses.gpl3Plus;
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = stdenv.lib.platforms.unix;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 69192cd6d3a9..3610b965d180 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13352,6 +13352,7 @@ in
+     inherit (gnome2) libart_lgpl;
+     webkit = null;
+     lcms = lcms2;
++    inherit (darwin.apple_sdk.frameworks) AppKit Cocoa;
+   };
+ 
+   gimp = gimp_2_8;
