@@ -1,37 +1,33 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] atlassian-jira: 6.4.14 -> 7.2.1
-Date: Wed, 23 Nov 2016 17:17:06 +0000
-Message-ID: <20659.patch.1c60c0beccca@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] php70: 7.0.10 -> 7.0.11 (security)
+Date: Wed, 23 Nov 2016 17:17:07 +0000
+Message-ID: <20659.patch.a831aa5c2ea0@nixpkgs.nixlore.dev>
 In-Reply-To: <20659@nixpkgs.nixlore.dev>
 References: <20659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20659/commits/1c60c0beccca1c28bb17da5bd69ba7ea5f964b91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20659/commits/a831aa5c2ea08e59db7ab3055ebb610c2b635046
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See https://secure.php.net/ChangeLog-7.php#7.0.11.
 ---
- pkgs/servers/atlassian/jira.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/atlassian/jira.nix b/pkgs/servers/atlassian/jira.nix
-index 172033908a65..54db34731712 100644
---- a/pkgs/servers/atlassian/jira.nix
-+++ b/pkgs/servers/atlassian/jira.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "atlassian-jira-${version}";
--  version = "6.4.14";
-+  version = "7.2.1";
- 
-   src = fetchurl {
--    url = "https://downloads.atlassian.com/software/jira/downloads/${name}.tar.gz";
--    sha256 = "09a425hs5fn9riilhnp9bljdviky2hnc3fizvhj3ym2yi9niga3p";
-+    url = "https://downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-${version}.tar.gz";
-+    sha256 = "1cwc5crsfm99kv8kch0nsir6nx37hjn8zlblvwdzpdvc7qfrs9qn";
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 9ae5865b0d7f..811b1a3817c3 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -305,7 +305,7 @@ in {
    };
  
-   phases = [ "unpackPhase" "buildPhase" "installPhase" "fixupPhase" ];
+   php70 = generic {
+-    version = "7.0.10";
+-    sha256 = "1ppn17n5klhs1b2mcbbxxiqq4xvdbmv8p866q0qnk61nlzjvnmc0";
++    version = "7.0.11";
++    sha256 = "1wgpkfzpiap29nxjzqjjvpgirpg61n61xbqq9f25i60lq6fp56zr";
+   };
+ }
