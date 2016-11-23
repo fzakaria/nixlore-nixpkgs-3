@@ -1,17 +1,42 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: disable HTTP/2 support
-Date: Wed, 23 Nov 2016 12:19:57 +0000
-Message-ID: <20639.c262499090@nixpkgs.nixlore.dev>
-In-Reply-To: <20639@nixpkgs.nixlore.dev>
-References: <20639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: add curl to buildInputs
+Date: Wed, 23 Nov 2016 12:24:39 +0000
+Message-ID: <20648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20639#issuecomment-262499090
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20648
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Nix 1.11 `download-from-binary-cache.pl` script just calls curl and this is the tool that is broken. So it's IMHO independant of Nix yet Nix suffers from it.
+###### Motivation for this change
 
-I believe the commit you mentioned is for the 1.12 branch where this script has been rewritten in C++. The commit message just indicates that narinfos are downloaded faster, probably due to request multiplexing, but doesn't say anything about bigger NARs.
+Enables support for accessing files over HTTP:
+
+```
+qemu-system-x86_64 -drive media=cdrom,file=http://host/path.iso,readonly
+```
+
+Increases the closures size from 445 to 447 MiB.
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20648
+base-commit: ecf30981dd723576f5c143b3728ba5bf72b31550
