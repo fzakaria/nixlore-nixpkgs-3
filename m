@@ -1,30 +1,31 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] nixos: compress squashfs with xz
-Date: Wed, 23 Nov 2016 03:27:51 +0000
-Message-ID: <20641.patch.6de991bd9595@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] linux: compress kernel image with xz
+Date: Wed, 23 Nov 2016 03:27:52 +0000
+Message-ID: <20641.patch.7974d7493a62@nixpkgs.nixlore.dev>
 In-Reply-To: <20641@nixpkgs.nixlore.dev>
 References: <20641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20641/commits/6de991bd95953493447e03cb87f181e4c4a547e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20641/commits/7974d7493a6275aacf4e6d8717db168ccd6930e7
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/make-squashfs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/lib/make-squashfs.nix b/nixos/lib/make-squashfs.nix
-index 3b640334e17a..2baa4f667607 100644
---- a/nixos/lib/make-squashfs.nix
-+++ b/nixos/lib/make-squashfs.nix
-@@ -25,6 +25,6 @@ stdenv.mkDerivation {
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index e650b7abc1c7..ab5af38d8b67 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -27,6 +27,8 @@ with stdenv.lib;
+     MODULE_COMPRESS_XZ y
+   ''}
  
-       # Generate the squashfs image.
-       mksquashfs nix-path-registration $storePaths $out \
--        -keep-as-directory -all-root
-+        -keep-as-directory -all-root -comp xz
-     '';
- }
++  KERNEL_XZ y
++
+   # Debugging.
+   DEBUG_KERNEL y
+   TIMER_STATS y
