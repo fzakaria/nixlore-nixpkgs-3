@@ -1,95 +1,37 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] hidepid module: detailed description to external doc
-Date: Wed, 23 Nov 2016 17:17:17 +0000
-Message-ID: <20659.patch.359cb54ba541@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] squashfsTools: use fetchFromGitHub
+Date: Wed, 23 Nov 2016 17:17:18 +0000
+Message-ID: <20659.patch.9ce242b61b91@nixpkgs.nixlore.dev>
 In-Reply-To: <20659@nixpkgs.nixlore.dev>
 References: <20659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20659/commits/359cb54ba541834e8d796e43fa7afdba185b0826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20659/commits/9ce242b61b91f1ee331758b2d00186b778ff2417
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/hidepid.nix | 24 +++++++++++-----------
- nixos/modules/security/hidepid.xml | 33 ++++++++++++++++++++++++++++++
- 2 files changed, 45 insertions(+), 12 deletions(-)
- create mode 100644 nixos/modules/security/hidepid.xml
+ pkgs/tools/filesystems/squashfs/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/security/hidepid.nix b/nixos/modules/security/hidepid.nix
-index 8f2df380cfe8..ee351eb84473 100644
---- a/nixos/modules/security/hidepid.nix
-+++ b/nixos/modules/security/hidepid.nix
-@@ -2,19 +2,19 @@
- with lib;
+diff --git a/pkgs/tools/filesystems/squashfs/default.nix b/pkgs/tools/filesystems/squashfs/default.nix
+index 5e1700af0178..c43eb0599761 100644
+--- a/pkgs/tools/filesystems/squashfs/default.nix
++++ b/pkgs/tools/filesystems/squashfs/default.nix
+@@ -1,10 +1,11 @@
+-{ stdenv, fetchgit, zlib, xz }:
++{ stdenv, fetchFromGitHub, zlib, xz }:
  
- {
--  options = {
--    security.hideProcessInformation = mkEnableOption "" // { description = ''
--      Restrict access to process information to the owning user.  Enabling
--      this option implies, among other things, that command-line arguments
--      remain private.  This option is recommended for most systems, unless
--      there's a legitimate reason for allowing unprivileged users to inspect
--      the process information of other users.
-+  meta = {
-+    maintainers = [ maintainers.joachifm ];
-+    doc = ./hidepid.xml;
-+  };
+ stdenv.mkDerivation rec {
+   name = "squashfs-4.4dev";
  
--      Members of the group "proc" are exempt from process information hiding.
--      To allow a service to run without process information hiding, add "proc"
--      to its supplementary groups via
--      <option>systemd.services.&lt;name?&gt;.serviceConfig.SupplementaryGroups</option>.
--    ''; };
-+  options = {
-+    security.hideProcessInformation = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Restrict process information to the owning user.
-+      '';
-+    };
+-  src = fetchgit {
+-    url = https://github.com/plougher/squashfs-tools.git;
++  src = fetchFromGitHub {
++    owner = "plougher";
++    repo = "squashfs-tools";
+     sha256 = "059pa2shdysr3zfmwrhq28s12zbi5nyzbpzyaf5lmspgfh1493ks";
+     rev = "9c1db6d13a51a2e009f0027ef336ce03624eac0d";
    };
- 
-   config = mkIf config.security.hideProcessInformation {
-diff --git a/nixos/modules/security/hidepid.xml b/nixos/modules/security/hidepid.xml
-new file mode 100644
-index 000000000000..5715ee7ac165
---- /dev/null
-+++ b/nixos/modules/security/hidepid.xml
-@@ -0,0 +1,33 @@
-+<chapter xmlns="http://docbook.org/ns/docbook"
-+         xmlns:xlink="http://www.w3.org/1999/xlink"
-+         xmlns:xi="http://www.w3.org/2001/XInclude"
-+         version="5.0"
-+         xml:id="sec-hidepid">
-+
-+  <title>Hiding process information</title>
-+
-+  <para>
-+    Setting
-+    <programlisting>
-+      security.hideProcessInformation = true;
-+    </programlisting>
-+    ensures that access to process information is restricted to the
-+    owning user.  This implies, among other things, that command-line
-+    arguments remain private.  Unless your deployment relies on unprivileged
-+    users being able to inspect the process information of other users, this
-+    option should be safe to enable.
-+  </para>
-+
-+  <para>
-+    Members of the <literal>proc</literal> group are exempt from process
-+    information hiding.
-+  </para>
-+
-+  <para>
-+    To allow a service <replaceable>foo</replaceable> to run without process information hiding, set
-+    <programlisting>
-+      systemd.services.<replaceable>foo</replaceable>.serviceConfig.SupplementaryGroups = [ "proc" ];
-+    </programlisting>
-+  </para>
-+
-+</chapter>
