@@ -1,64 +1,37 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] errbot-plugin-xmppbridge: init at 0.1.0
-Date: Wed, 23 Nov 2016 17:17:40 +0000
-Message-ID: <20659.patch.55e957fc2f28@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] byobu: 5.98 -> 5.112
+Date: Wed, 23 Nov 2016 17:17:41 +0000
+Message-ID: <20659.patch.8edb524a164b@nixpkgs.nixlore.dev>
 In-Reply-To: <20659@nixpkgs.nixlore.dev>
 References: <20659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20659/commits/55e957fc2f28673e219517e1dbad92e8defac2b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20659/commits/8edb524a164b47efa2bb9f0c7d07ee1cb2239239
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/errbot/plugins/xmppbridge.nix  | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/networking/errbot/plugins/xmppbridge.nix
+ pkgs/tools/misc/byobu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/errbot/plugins/xmppbridge.nix b/pkgs/applications/networking/errbot/plugins/xmppbridge.nix
-new file mode 100644
-index 000000000000..68277267ae0a
---- /dev/null
-+++ b/pkgs/applications/networking/errbot/plugins/xmppbridge.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  name = "errbot-plugin-xmppbridge-${version}";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "mayflower";
-+    repo = "errbot-xmppbridge";
-+    rev = version;
-+    sha256 = "0lilkg9nfavw7blfj4qp5sngm459b8ngzy4zqlh41wmkm89czz0v";
-+  };
-+
-+  dontBuild = true;
-+  installPhase = ''
-+    mkdir -p $out/share/errbot/plugins/xmppbridge
-+    cp xmppbridge.{plug,py} $out/share/errbot/plugins/xmppbridge
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "An errbot plugin to bridge chatrooms to an XMPP server";
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.globin ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5bff60457031..22ce64a19f5d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13116,6 +13116,7 @@ in
-   errbot = callPackage ../applications/networking/errbot {
-     pythonPackages = python3Packages;
+diff --git a/pkgs/tools/misc/byobu/default.nix b/pkgs/tools/misc/byobu/default.nix
+index a536321fc74e..d00e1abc7a5d 100644
+--- a/pkgs/tools/misc/byobu/default.nix
++++ b/pkgs/tools/misc/byobu/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, ncurses, python, perl, textual-window-manager }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "5.98";
++  version = "5.112";
+   name = "byobu-" + version;
+ 
+   src = fetchurl {
+     url = "https://launchpad.net/byobu/trunk/${version}/+download/byobu_${version}.orig.tar.gz";
+-    sha256 = "1s8nh4wbds1nh52i0d1hy1b308jjf4siwpq92lna1zh9ll4x71j5";
++    sha256 = "0avv1s8dh3z6rzkf1mn1375v3im1qc9c63w09yvwxdlcq5xznrsd";
    };
-+  errbot-plugin-xmppbridge = callPackage ../applications/networking/errbot/plugins/xmppbridge.nix { };
  
-   espeak-classic = callPackage ../applications/audio/espeak { };
- 
+   doCheck = true;
