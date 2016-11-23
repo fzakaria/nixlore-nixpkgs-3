@@ -1,49 +1,95 @@
-From: "Eric Sagnes" <eric.sagnes@gmail.com>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] cadvisor: fix test
-Date: Wed, 23 Nov 2016 17:17:16 +0000
-Message-ID: <20659.patch.b4c6b1d2950b@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] hidepid module: detailed description to external doc
+Date: Wed, 23 Nov 2016 17:17:17 +0000
+Message-ID: <20659.patch.359cb54ba541@nixpkgs.nixlore.dev>
 In-Reply-To: <20659@nixpkgs.nixlore.dev>
 References: <20659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20659/commits/b4c6b1d2950ba034745c9e3424fdaa248d3e0eb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20659/commits/359cb54ba541834e8d796e43fa7afdba185b0826
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/cadvisor.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ nixos/modules/security/hidepid.nix | 24 +++++++++++-----------
+ nixos/modules/security/hidepid.xml | 33 ++++++++++++++++++++++++++++++
+ 2 files changed, 45 insertions(+), 12 deletions(-)
+ create mode 100644 nixos/modules/security/hidepid.xml
 
-diff --git a/nixos/tests/cadvisor.nix b/nixos/tests/cadvisor.nix
-index c55b08c0e924..3a887514773a 100644
---- a/nixos/tests/cadvisor.nix
-+++ b/nixos/tests/cadvisor.nix
-@@ -13,10 +13,6 @@ import ./make-test.nix ({ pkgs, ... } : {
-       services.cadvisor.enable = true;
-       services.cadvisor.storageDriver = "influxdb";
-       services.influxdb.enable = true;
--      systemd.services.influxdb.postStart = mkAfter ''
--        ${pkgs.curl.bin}/bin/curl -X POST 'http://localhost:8086/db?u=root&p=root' \
--          -d '{"name": "root"}'
--      '';
-     };
+diff --git a/nixos/modules/security/hidepid.nix b/nixos/modules/security/hidepid.nix
+index 8f2df380cfe8..ee351eb84473 100644
+--- a/nixos/modules/security/hidepid.nix
++++ b/nixos/modules/security/hidepid.nix
+@@ -2,19 +2,19 @@
+ with lib;
+ 
+ {
+-  options = {
+-    security.hideProcessInformation = mkEnableOption "" // { description = ''
+-      Restrict access to process information to the owning user.  Enabling
+-      this option implies, among other things, that command-line arguments
+-      remain private.  This option is recommended for most systems, unless
+-      there's a legitimate reason for allowing unprivileged users to inspect
+-      the process information of other users.
++  meta = {
++    maintainers = [ maintainers.joachifm ];
++    doc = ./hidepid.xml;
++  };
+ 
+-      Members of the group "proc" are exempt from process information hiding.
+-      To allow a service to run without process information hiding, add "proc"
+-      to its supplementary groups via
+-      <option>systemd.services.&lt;name?&gt;.serviceConfig.SupplementaryGroups</option>.
+-    ''; };
++  options = {
++    security.hideProcessInformation = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Restrict process information to the owning user.
++      '';
++    };
    };
  
-@@ -27,6 +23,15 @@ import ./make-test.nix ({ pkgs, ... } : {
-       $machine->succeed("curl http://localhost:8080/containers/");
- 
-       $influxdb->waitForUnit("influxdb.service");
+   config = mkIf config.security.hideProcessInformation {
+diff --git a/nixos/modules/security/hidepid.xml b/nixos/modules/security/hidepid.xml
+new file mode 100644
+index 000000000000..5715ee7ac165
+--- /dev/null
++++ b/nixos/modules/security/hidepid.xml
+@@ -0,0 +1,33 @@
++<chapter xmlns="http://docbook.org/ns/docbook"
++         xmlns:xlink="http://www.w3.org/1999/xlink"
++         xmlns:xi="http://www.w3.org/2001/XInclude"
++         version="5.0"
++         xml:id="sec-hidepid">
 +
-+      # Wait until influxdb admin interface is available
-+      $influxdb->waitUntilSucceeds("curl -f 127.0.0.1:8083");
++  <title>Hiding process information</title>
 +
-+      # create influxdb database
-+      $influxdb->succeed(q~
-+        curl -XPOST http://localhost:8086/query --data-urlencode "q=CREATE DATABASE root"
-+      ~);
++  <para>
++    Setting
++    <programlisting>
++      security.hideProcessInformation = true;
++    </programlisting>
++    ensures that access to process information is restricted to the
++    owning user.  This implies, among other things, that command-line
++    arguments remain private.  Unless your deployment relies on unprivileged
++    users being able to inspect the process information of other users, this
++    option should be safe to enable.
++  </para>
 +
-       $influxdb->waitForUnit("cadvisor.service");
-       $influxdb->succeed("curl http://localhost:8080/containers/");
-     '';
++  <para>
++    Members of the <literal>proc</literal> group are exempt from process
++    information hiding.
++  </para>
++
++  <para>
++    To allow a service <replaceable>foo</replaceable> to run without process information hiding, set
++    <programlisting>
++      systemd.services.<replaceable>foo</replaceable>.serviceConfig.SupplementaryGroups = [ "proc" ];
++    </programlisting>
++  </para>
++
++</chapter>
