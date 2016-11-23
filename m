@@ -1,25 +1,18 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-utils: 0.27 -> 0.29
-Date: Fri, 18 Nov 2016 00:10:24 +0000
-Message-ID: <17015.c261410474@nixpkgs.nixlore.dev>
-In-Reply-To: <17015@nixpkgs.nixlore.dev>
-References: <17015@nixpkgs.nixlore.dev>
+Subject: Re: Bidirectional container access
+Date: Wed, 23 Nov 2016 18:45:54 +0000
+Message-ID: <16754.c262599404@nixpkgs.nixlore.dev>
+In-Reply-To: <16754@nixpkgs.nixlore.dev>
+References: <16754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17015#issuecomment-261410474
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16754#issuecomment-262599404
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Domen Kožar notifications@github.com writes:
+I think nss-mymachines simply doesn't work on NixOS (and I don't know why). The above workaround with `services.resolved.enable` is related to nss-resolve.
 
-> Closed #17015.
-> 
-> ## 
-> 
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/17015#event-862855299
-
-:thumbsup: thank you, domen, for getting this fixed up!
+And actual answer to my question is in https://github.com/systemd/systemd/issues/3308#issuecomment-220606075 + proper `resolved` enabled on both sides.
+It still needs to be implemented. Unfortunately, this requires bypassing most of container creation logic...
