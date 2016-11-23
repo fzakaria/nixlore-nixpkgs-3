@@ -1,19 +1,20 @@
-From: "pingberlin" <pingberlin@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Unable to get latest grsecurity kernel on nixos-stable
-Date: Wed, 23 Nov 2016 04:55:11 +0000
-Message-ID: <20640.c262434628@nixpkgs.nixlore.dev>
+Date: Wed, 23 Nov 2016 05:19:13 +0000
+Message-ID: <20640.c262436540@nixpkgs.nixlore.dev>
 In-Reply-To: <20640@nixpkgs.nixlore.dev>
 References: <20640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20640#issuecomment-262434628
-X-GitHub-Login: pingberlin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20640#issuecomment-262436540
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the heads up. I should "nix-channel --update" more often... my fault.
+1) The language that suggests that it's possible to use a custom kernel with the module has been removed from the manual. I'm still undecided on how to deal with the issue more comprehensively. The problem is basically how to support some amount of customization while ruling out invalid configurations.
 
-1. So there should be another ticket about the grsec-module accepting non-grsecurity kernel packages? And this one should get closed?
+2) If you really want this, I suggest working from the definition of `linux_grsec_nixos` in `top-level/all-packages.nix`. You can copy-paste and tweak as necessary.
+I don't recommend doing this, because you risk having to deal with boot failures &c that would otherwise be caught by our automated testing. Instead, consider waiting for the channel. If it lags, you can always cherry-pick version bumps from `nixos-unstable`.
 
-2. Is there a current best practice snippet floating around on overriding the kernel to a newer version with grsecurity-patches and my own kernel config file? Or is this the wrong place to ask and I should rather dig through the Nix internals and update the wiki myself?
+EDIT: some minor corrections
