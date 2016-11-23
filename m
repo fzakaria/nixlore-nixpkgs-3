@@ -1,15 +1,17 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: disable HTTP/2 support
-Date: Wed, 23 Nov 2016 13:13:21 +0000
-Message-ID: <20639.c262509261@nixpkgs.nixlore.dev>
-In-Reply-To: <20639@nixpkgs.nixlore.dev>
-References: <20639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add curl to buildInputs
+Date: Wed, 23 Nov 2016 13:14:10 +0000
+Message-ID: <20648.r9858304@nixpkgs.nixlore.dev>
+In-Reply-To: <20648@nixpkgs.nixlore.dev>
+References: <20648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20639#issuecomment-262509261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20648#pullrequestreview-9858304
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar Thanks for your help. :beers:
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
