@@ -1,37 +1,31 @@
-From: "afrepues" <afrepues@users.noreply.github.com>
+From: "Servilio Afre Puentes" <afrepues@sharcnet.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab service: fix syntax highlighting
-Date: Wed, 23 Nov 2016 15:27:40 +0000
-Message-ID: <20653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab service: fix syntax highlighting
+Date: Wed, 23 Nov 2016 15:27:41 +0000
+Message-ID: <20653.patch.8c3e39f6eba7@nixpkgs.nixlore.dev>
+In-Reply-To: <20653@nixpkgs.nixlore.dev>
+References: <20653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20653/commits/8c3e39f6eba76009a4a950757c22dd725e82f306
 X-GitHub-Login: afrepues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The syntax highlighting of the Gitlab service file has the usual issue with `/*` in the shell code. My solution is to escape the slash.
-
-This commit merges cleanly with both `master` and `release-16.09`, the merge request for the later is #20651.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/gitlab.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20653
-base-commit: 7a038b931158ae6d1605d6456709b9a9fa90a3a6
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index b3f09999adba..75385b4cdaf9 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -499,7 +499,7 @@ in {
+         chown -R ${cfg.user}:${cfg.group} ${gitlabEnv.HOME}/
+         chmod -R u+rwX,go-rwx+X ${gitlabEnv.HOME}/
+ 
+-        cp -rf ${cfg.packages.gitlab}/share/gitlab/config.dist/* ${cfg.statePath}/config
++        cp -rf ${cfg.packages.gitlab}/share/gitlab/config.dist\/* ${cfg.statePath}/config
+         ${optionalString cfg.smtp.enable ''
+           ln -sf ${smtpSettings} ${cfg.statePath}/config/initializers/smtp_settings.rb
+         ''}
