@@ -1,30 +1,73 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] readd prometheus.nodeExporter module
-Date: Wed, 23 Nov 2016 17:16:51 +0000
-Message-ID: <20659.patch.e072498e316b@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] darkice: fix and simplify dependencies
+Date: Wed, 23 Nov 2016 17:16:52 +0000
+Message-ID: <20659.patch.2063d5ba4c8a@nixpkgs.nixlore.dev>
 In-Reply-To: <20659@nixpkgs.nixlore.dev>
 References: <20659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20659/commits/e072498e316b57e74933e2e3f5b3a5e3ef130cfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20659/commits/2063d5ba4c8a17b40da70f6b7f8ec8dda0e872ec
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/audio/darkice/default.nix | 34 +++++++---------------------
+ 1 file changed, 8 insertions(+), 26 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index a9e875503232..e40e246a36c8 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -291,6 +291,7 @@
-   ./services/monitoring/nagios.nix
-   ./services/monitoring/prometheus/default.nix
-   ./services/monitoring/prometheus/nginx-exporter.nix
-+  ./services/monitoring/prometheus/node-exporter.nix
-   ./services/monitoring/riemann.nix
-   ./services/monitoring/riemann-dash.nix
-   ./services/monitoring/riemann-tools.nix
+diff --git a/pkgs/tools/audio/darkice/default.nix b/pkgs/tools/audio/darkice/default.nix
+index d9e1d196915f..7beca27ff9e8 100644
+--- a/pkgs/tools/audio/darkice/default.nix
++++ b/pkgs/tools/audio/darkice/default.nix
+@@ -1,24 +1,9 @@
+-{ stdenv, buildEnv, fetchurl
++{ stdenv, buildEnv, fetchurl, pkgconfig
+ , libjack2, alsaLib, libpulseaudio
+ , faac, lame, libogg, libopus, libvorbis, libsamplerate
+ }:
+ 
+-let
+-  oggEnv = buildEnv {
+-    name = "env-darkice-ogg";
+-    paths = [
+-      libopus.dev libopus libvorbis.dev libvorbis libogg.dev libogg
+-    ];
+-  };
+-
+-  darkiceEnv = buildEnv {
+-    name = "env-darkice";
+-    paths = [
+-      lame.out lame.lib libpulseaudio libpulseaudio.dev alsaLib alsaLib.dev libsamplerate.out libsamplerate.dev
+-    ];
+-  };
+-
+-in stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
+   name = "darkice-${version}";
+   version = "1.3";
+ 
+@@ -27,17 +12,14 @@ in stdenv.mkDerivation rec {
+     sha256 = "1rlxds7ssq7nk2in4s46xws7xy9ylxsqgcz85hxjgh17lsm0y39c";
+   };
+ 
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [
++    libopus libvorbis libogg libpulseaudio alsaLib libsamplerate libjack2 lame
++  ];
++
+   configureFlags = [
+-    "--with-alsa-prefix=${darkiceEnv}"
+     "--with-faac-prefix=${faac}"
+-    "--with-jack-prefix=${libjack2}"
+-    "--with-lame-prefix=${darkiceEnv}"
+-    "--with-opus-prefix=${oggEnv}"
+-    "--with-pulseaudio-prefix=${darkiceEnv}"
+-    "--with-samplerate-prefix=${darkiceEnv}"
+-    "--with-vorbis-prefix=${oggEnv}"
+-#    "--with-aacplus-prefix=${aacplus}" ### missing: aacplus
+-#    "--with-twolame-prefix=${twolame}" ### missing: twolame
++    "--with-lame-prefix=${lame.lib}"
+   ];
+ 
+   patches = [ ./fix-undeclared-memmove.patch ];
