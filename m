@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update to docker 1.13.x
-Date: Wed, 23 Nov 2016 16:41:17 +0000
-Message-ID: <20656.c262567339@nixpkgs.nixlore.dev>
-In-Reply-To: <20656@nixpkgs.nixlore.dev>
-References: <20656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add curl to buildInputs
+Date: Wed, 23 Nov 2016 16:42:51 +0000
+Message-ID: <20648.c262567785@nixpkgs.nixlore.dev>
+In-Reply-To: <20648@nixpkgs.nixlore.dev>
+References: <20648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20656#issuecomment-262567339
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20648#issuecomment-262567785
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vdemeester, thanks for your PR! By analyzing the history of the files in this pull request, we identified @offlinehacker, @NeQuissimus and @benley to be potential reviewers.
+@copumpkin: Yeah, I know, big stuff! ;-) I'll merge it...
