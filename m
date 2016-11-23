@@ -1,63 +1,35 @@
-From: "pingberlin" <pingberlin@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unable to get latest grsecurity kernel on nixos-stable
-Date: Wed, 23 Nov 2016 03:21:07 +0000
-Message-ID: <20640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Reduce closure size of installer images
+Date: Wed, 23 Nov 2016 03:27:45 +0000
+Message-ID: <20641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20640
-X-GitHub-Login: pingberlin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20641
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-It doesn't seem to be possible to get the latest grsecurity kernel on the nixos-stable channel.
-For running NixOS on servers, having the latest still maintained kernel with grsecurity-patches enabled is necessary.
-(On desktops as well in my opinion.)
-(By latest I mean the last mainline or last longterm kernel.)
+In a minimal NixOS ISO installer environment I noticed some packages like X11 libraries which I felt were not needed and digged deeper.
 
-I even tried configs from https://nixos.org/wiki/How_to_tweak_Linux_kernel_config_options
-but did not find any working configuration to achieve this.
+The base installer profile includes `dar` in the system path which depends on gnupg which depends on `pinentry`, `gtk2`, `openldap`… I don't think this is a generally used tool and therefore propose to remove it.
 
-Is there any easy way to get the latest maintained kernel with grsecurity-patches on nixos-stable or is using a package override the most user friendly thing to do here?
+But these were not all X11 dependencies. `w3m` was included twice, with X11 (from the base installer profile) and without (from `services.nixosManual`). But `w3m-nox` depended on `imlib2` which again depended on X11 libraries. Therefore a new `imlib2-nox` was introduced. The minimal installer is now free of X11 libs!
 
----
+Both the sizes of the kernel and the squashfs for the ISO and netboot images were reduced by about 20-25% by using XZ instead of gzip for compression. Disabling sound support also saved a few megabytes.
 
-With the following
-```
-security.grsecurity.enable = true;
-```
-I get this kernel:
-```
-Linux nixos 4.7.10-grsec #1-NixOS SMP Sat Oct 22 10:07:05 UTC 2016 x86_64 GNU/Linux
-```
-As far as I see this kernel is EOL.
+###### Stats for `iso_minimal.x86_64-linux`
+
+ * master: 390MB
+ * this PR: 309MB
+
+###### Discussion & future work
+
+ * Split linux-firmware-nonfree into categories and only include essential ones (~ 157M total)
+ * Maybe put some non-essential kernel modules into own store paths or outputs? (~ 69M total)
 
 ---
-
-With the following config:
-```
-boot.kernelPackages = pkgs.linuxPackages_latest;
-security.grsecurity.enable = true; 
-```
-I get the following kernel without grsec:
-`
-Linux nixos 4.8.7 #1-NixOS SMP Thu Nov 10 15:39:23 UTC 2016 x86_64 GNU/Linux
-`
-
-### Steps to reproduce
-
-set the following in *configuration.nix*:
-```
-boot.kernelPackages = pkgs.linuxPackages_latest;
-security.grsecurity.enable = true; 
-```
-## Technical details
-
-* System: (NixOS: `16.09.1032.6270733 (Flounder)`)
-* Nix version: (nix-env (Nix) 1.11.4)
-* Nixpkgs version: ("16.09.1032.6270733")
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20640
+GitHub: https://github.com/NixOS/nixpkgs/pull/20641
+base-commit: 38d77bc86b83f01ef6cd91fa4b6090f5373bc692
