@@ -1,63 +1,44 @@
-From: "Vincent Demeester" <vincent@sbr.pm>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] delve: init at 0.11.0-alpha
-Date: Wed, 23 Nov 2016 22:32:20 +0000
-Message-ID: <20665.patch.b808dabea049@nixpkgs.nixlore.dev>
-In-Reply-To: <20665@nixpkgs.nixlore.dev>
-References: <20665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lfe: 1.1.1 -> 1.2.1
+Date: Wed, 23 Nov 2016 22:35:58 +0000
+Message-ID: <20666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20665/commits/b808dabea049ee1559fef4b37b182ee58d85cc6d
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20666
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Vincent Demeester <vincent@sbr.pm>
----
- pkgs/development/tools/delve/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/tools/delve/default.nix
+*Depends on #20664.*
 
-diff --git a/pkgs/development/tools/delve/default.nix b/pkgs/development/tools/delve/default.nix
-new file mode 100644
-index 000000000000..0276b3f96013
---- /dev/null
-+++ b/pkgs/development/tools/delve/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, lib, buildGoPackage, fetchFromGitHub }:
-+
-+buildGoPackage rec {
-+  name = "delve-${version}";
-+  version = "0.11.0-alpha";
-+
-+  goPackagePath = "github.com/derekparker/delve";
-+  excludedPackages = "_fixtures";
-+
-+  src = fetchFromGitHub {
-+    owner = "derekparker";
-+    repo = "delve";
-+    rev = "v${version}";
-+    sha256 = "10axxlvqpa6gx6pz2djp8bb08b83rdj1pavay0nqdd2crsb6rvgd";
-+  };
-+
-+  meta = {
-+    description = "debugger for the Go programming language";
-+    homepage = "https://github.com/derekparker/delve";
-+    maintainers = with stdenv.lib.maintainers; [ vdemeester ];
-+    license = stdenv.lib.licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 551b8eaba85c..bf2621c66e40 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11304,6 +11304,8 @@ in
-     inherit (gnome2) gtk gtkmm;
-   };
- 
-+  delve = callPackage ../development/tools/delve { };
-+
-   go-bindata = callPackage ../development/tools/go-bindata { };
- 
-   go-bindata-assetfs = callPackage ../development/tools/go-bindata-assetfs { };
+###### Motivation for this change
+
+~~Update to 1.2.0, not 1.2.1, since it has issues wrt `clj-tests`. I'll need to chat with @rvirding and get that sorted.~~
+
+Use `buildRebar3` instead of `mkDerivation`, obviating the need for `setup-hook.sh`.
+
+Manually build [`proper`](https://hex.pm/packages/proper/1.1.1-beta) and patch `rebar.config` s.t. it doesn't try to fetch it manually.
+N.B. I can't seem to figure out how to get the hermetic `rebar3` to play nice with `proper`, so this is a hack, but it suits our needs for running LFE tests.
+
+Set `checkTarget = "travis"` so we can actually run the tests.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20666
+base-commit: ab9688a63adffc78ef38d45d7891a5be2459fbd5
