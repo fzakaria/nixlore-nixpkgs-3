@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] curl: disable HTTP/2 support
-Date: Wed, 23 Nov 2016 13:12:25 +0000
-Message-ID: <20639.closed.1479906745@nixpkgs.nixlore.dev>
+Date: Wed, 23 Nov 2016 13:13:21 +0000
+Message-ID: <20639.c262509261@nixpkgs.nixlore.dev>
 In-Reply-To: <20639@nixpkgs.nixlore.dev>
 References: <20639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20639
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20639#issuecomment-262509261
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@domenkozar Thanks for your help. :beers:
