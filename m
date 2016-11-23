@@ -1,39 +1,35 @@
-From: "Eric Bailey" <eric@ericb.me>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hexRegistrySnapshot: d58a937 -> e88db1f
-Date: Wed, 23 Nov 2016 22:24:48 +0000
-Message-ID: <20663.patch.a613dd05a238@nixpkgs.nixlore.dev>
-In-Reply-To: <20663@nixpkgs.nixlore.dev>
-References: <20663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rebar3: 3.1.0 -> 3.3.2
+Date: Wed, 23 Nov 2016 22:28:21 +0000
+Message-ID: <20664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20663/commits/a613dd05a238ab36b1765d2cddd6ba85af20d0bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20664
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/hex-registry-snapshot.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/beam-modules/hex-registry-snapshot.nix b/pkgs/development/beam-modules/hex-registry-snapshot.nix
-index 9f5cc3a63e6e..9f5f186e3da4 100644
---- a/pkgs/development/beam-modules/hex-registry-snapshot.nix
-+++ b/pkgs/development/beam-modules/hex-registry-snapshot.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-     name = "hex-registry";
--    rev = "d58a937";
-+    rev = "e88db1f";
-     version = "0.0.0+build.${rev}";
- 
-     src = fetchFromGitHub {
-         owner = "erlang-nix";
-         repo = "hex-pm-registry-snapshots";
-         inherit rev;
--        sha256 = "11ymmn75qjlhzf7aaza708gq0hqg55dzd3q13npgq43wg90rgpxy";
-+        sha256 = "0877dragfxs22a05d8mv42z5535kfx9rs4y7fwwbd1ybphczf8za";
-     };
- 
-     installPhase = ''
+Update to the latest release.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20664
+base-commit: 69bee1b361afdd4e5348c210c9253995c8cb171a
