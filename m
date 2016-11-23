@@ -1,21 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapraid: 10.0 -> 11.0
-Date: Wed, 23 Nov 2016 10:22:46 +0000
-Message-ID: <20643.c262477480@nixpkgs.nixlore.dev>
-In-Reply-To: <20643@nixpkgs.nixlore.dev>
-References: <20643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: bug fix updates for all versions
+Date: Wed, 23 Nov 2016 10:34:53 +0000
+Message-ID: <20638.merged.1479897293@nixpkgs.nixlore.dev>
+In-Reply-To: <20638@nixpkgs.nixlore.dev>
+References: <20638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20643#issuecomment-262477480
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20638
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i have no idea what exploded in the tests:
-```
-Auto-merging pkgs/tools/misc/youtube-dl/default.nix
-CONFLICT (content): Merge conflict in pkgs/tools/misc/youtube-dl/default.nix
-...
-subprocess.CalledProcessError: Command '['git', 'merge', '247a77ad002e233d16f63bfe68234ecaf275b120', '-qm', 'Nox automatic merge']' returned non-zero exit status 1
-```
+Merged into master as d074a5a07ee5fa96d5f4994b489c50dea1e4745a.
