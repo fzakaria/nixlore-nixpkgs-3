@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: disable HTTP/2 support
-Date: Wed, 23 Nov 2016 13:20:37 +0000
-Message-ID: <20639.c262510714@nixpkgs.nixlore.dev>
-In-Reply-To: <20639@nixpkgs.nixlore.dev>
-References: <20639@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 10
+Date: Wed, 23 Nov 2016 13:58:11 +0000
+Message-ID: <20647.c262519040@nixpkgs.nixlore.dev>
+In-Reply-To: <20647@nixpkgs.nixlore.dev>
+References: <20647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20639#issuecomment-262510714
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20647#issuecomment-262519040
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The window patch does fix the problem on non-EC2.
+PHP and wireshark were updated recently to fix the mentioned issues.
+
+Patch for [#706735](https://lwn.net/Vulnerabilities/706735/) is in Linux kernel 4.8.10 (which we already have) but looks like the other issue isn't patched already.
