@@ -1,34 +1,39 @@
-From: "oida" <oida@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Jitsi meet
-Date: Wed, 23 Nov 2016 17:16:22 +0000
-Message-ID: <20659@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] gstreamer-plugins-bad: add deps for HLS & H.265
+Date: Wed, 23 Nov 2016 17:16:23 +0000
+Message-ID: <20659.patch.5669bb6b8d9b@nixpkgs.nixlore.dev>
+In-Reply-To: <20659@nixpkgs.nixlore.dev>
+References: <20659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20659/commits/5669bb6b8d9b96dcbd750c0739519cf794cd9b2c
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Added pkgs and modules for jitsi-meet, Jitsi Videobridge and Jitsi Conference Focus.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gstreamer/bad/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20659
-base-commit: 8df969734a5a3df616a334a20175fcbd020439e3
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index a91acdbb0086..513532655f8a 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -6,6 +6,7 @@
+ , wildmidi, fluidsynth, libvdpau, wayland
+ , libwebp, xvidcore, gnutls, mjpegtools
+ , mesa, libintlOrEmpty
++, openssl, x265, libxml2
+ }:
+ 
+ assert faacSupport -> faac != null;
+@@ -45,7 +46,7 @@ stdenv.mkDerivation rec {
+     openjpeg libopus librsvg
+     fluidsynth libvdpau
+     libwebp xvidcore gnutls mesa
+-    mjpegtools
++    mjpegtools openssl x265 libxml2
+   ]
+     ++ libintlOrEmpty
+     ++ optional faacSupport faac
