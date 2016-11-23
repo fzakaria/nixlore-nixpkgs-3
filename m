@@ -1,32 +1,54 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] nixos/azure-image: use rsync instead of cp
-Date: Wed, 23 Nov 2016 17:18:01 +0000
-Message-ID: <20659.patch.097ef6e435d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] mailpile: 0.4.1 -> 0.5.2
+Date: Wed, 23 Nov 2016 17:18:02 +0000
+Message-ID: <20659.patch.f5011399cc06@nixpkgs.nixlore.dev>
 In-Reply-To: <20659@nixpkgs.nixlore.dev>
 References: <20659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20659/commits/097ef6e435d5b3fcde92e67abbaaaaaf05c0723d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20659/commits/f5011399cc0699c5bcdce5647d5d6896e923e869
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Avoids issues with hard linked store contents.
 ---
- nixos/modules/virtualisation/azure-image.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/mailreaders/mailpile/default.nix           | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/azure-image.nix b/nixos/modules/virtualisation/azure-image.nix
-index 9fac543b03d5..4a27af6c48e3 100644
---- a/nixos/modules/virtualisation/azure-image.nix
-+++ b/nixos/modules/virtualisation/azure-image.nix
-@@ -58,7 +58,7 @@ in
+diff --git a/pkgs/applications/networking/mailreaders/mailpile/default.nix b/pkgs/applications/networking/mailreaders/mailpile/default.nix
+index be74e0796918..2158c5591ebe 100644
+--- a/pkgs/applications/networking/mailreaders/mailpile/default.nix
++++ b/pkgs/applications/networking/mailreaders/mailpile/default.nix
+@@ -2,18 +2,20 @@
  
-           mkdir -p /mnt/nix/store
-           echo "copying everything (will take a while)..."
--          cp -prd $storePaths /mnt/nix/store/
-+          ${pkgs.rsync}/bin/rsync -a $storePaths /mnt/nix/store/
+ pythonPackages.buildPythonApplication rec {
+   name = "mailpile-${version}";
+-  version = "0.4.1";
++  version = "0.5.2";
  
-           echo Register the paths in the Nix database.
-           printRegistration=1 perl ${pkgs.pathsFromGraph} /tmp/xchg/closure | \
+   src = fetchgit {
+     url = "git://github.com/pagekite/Mailpile";
+     rev = "refs/tags/${version}";
+-    sha256 = "118b5zwfwmzj38p0mkj3r1s09jxg8x38y0a42b21imzpmli5vpb5";
++    sha256 = "1d2b776x9134sv67pylfkvf1dd4vs5pvgrngpmshrsjgsib13dx5";
+   };
+ 
+   patchPhase = ''
++    patchShebangs scripts
+     substituteInPlace setup.py --replace "data_files.append((dir" "data_files.append(('lib/${pythonPackages.python.libPrefix}/site-packages/' + dir"
+   '';
+ 
++  buildInputs = with pythonPackages; [ nose mock ];
+   propagatedBuildInputs = with pythonPackages; [
+     makeWrapper pillow jinja2 spambayes pythonPackages.lxml
+     python.modules.readline pgpdump gnupg1orig
+@@ -24,6 +26,8 @@ pythonPackages.buildPythonApplication rec {
+       --prefix PATH ":" "${stdenv.lib.makeBinPath [ gnupg1orig openssl ]}"
+   '';
+ 
++  doCheck = false;
++
+   meta = with stdenv.lib; {
+     description = "A modern, fast web-mail client with user-friendly encryption and privacy features";
+     homepage = https://www.mailpile.is/;
