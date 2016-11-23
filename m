@@ -1,40 +1,31 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] nspr: adapt to upstream
-Date: Wed, 23 Nov 2016 17:17:47 +0000
-Message-ID: <20659.patch.f27f053d54f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] suitesparse: adapt to upstream
+Date: Wed, 23 Nov 2016 17:17:48 +0000
+Message-ID: <20659.patch.11eb133753c1@nixpkgs.nixlore.dev>
 In-Reply-To: <20659@nixpkgs.nixlore.dev>
 References: <20659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20659/commits/f27f053d54f5ae3fc868026187849ed91005d4ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20659/commits/11eb133753c1c5a76162eeaa53b4fbf199a33985
 X-GitHub-Login: oida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/nspr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/science/math/suitesparse/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
-index d95b61512193..30339cfdae9b 100644
---- a/pkgs/development/libraries/nspr/default.nix
-+++ b/pkgs/development/libraries/nspr/default.nix
-@@ -11,8 +11,6 @@ stdenv.mkDerivation {
-     sha256 = "1pk98bmc5xzbl62q5wf2d6mryf0v95z6rsmxz27nclwiaqg0mcg0";
-   };
+diff --git a/pkgs/development/libraries/science/math/suitesparse/default.nix b/pkgs/development/libraries/science/math/suitesparse/default.nix
+index dd7f299bbb39..99f54cebddd1 100644
+--- a/pkgs/development/libraries/science/math/suitesparse/default.nix
++++ b/pkgs/development/libraries/science/math/suitesparse/default.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation {
+     "LAPACK="
+   ];
  
--  buildInputs = stdenv.lib.optional stdenv.isDarwin CoreServices;
--
-   outputs = [ "out" "dev" ];
-   outputBin = "dev";
+-  NIX_CFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-DNTIMER";
++  NIX_CFLAGS = stdenv.lib.optionalString stdenv.isDarwin " -DNTIMER";
  
-@@ -30,6 +28,8 @@ stdenv.mkDerivation {
-     moveToOutput share "$dev" # just aclocal
-   '';
- 
-+  buildInputs = [] ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
-+
-   enableParallelBuilding = true;
- 
-   meta = {
+   postInstall = ''
+     # Build and install shared library
