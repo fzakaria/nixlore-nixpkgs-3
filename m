@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-wormhole: init at 0.8.1
-Date: Tue, 22 Nov 2016 19:27:00 +0000
-Message-ID: <20386.c262339881@nixpkgs.nixlore.dev>
-In-Reply-To: <20386@nixpkgs.nixlore.dev>
-References: <20386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3 module: refactor
+Date: Wed, 23 Nov 2016 04:11:15 +0000
+Message-ID: <20385.merged.1479874275@nixpkgs.nixlore.dev>
+In-Reply-To: <20385@nixpkgs.nixlore.dev>
+References: <20385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20386#issuecomment-262339881
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20385
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-merged ... it all build on my box. tnx @asymmetric .
+Merged into master as a6f392abd6c40cc3894dfa3d9a34b88577912ddf.
