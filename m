@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [package request] Pale Moon
-Date: Thu, 24 Nov 2016 20:08:24 +0000
-Message-ID: <20693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lfe: 1.1.1 -> 1.2.1
+Date: Thu, 24 Nov 2016 20:34:15 +0000
+Message-ID: <20666.c262841709@nixpkgs.nixlore.dev>
+In-Reply-To: <20666@nixpkgs.nixlore.dev>
+References: <20666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20693
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20666#issuecomment-262841709
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a popular fork of Firefox: https://www.palemoon.org
-It would be nice to have it packaged. A [build environment](https://github.com/Axiomatic-/Pale-Moon-Nix) for it already exists.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20693
+Looks like the build failures for this and the other two PRs have to do with DNS issues or similar.
