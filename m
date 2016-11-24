@@ -1,21 +1,17 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustUnstable builds rustc twice
-Date: Thu, 24 Nov 2016 16:18:02 +0000
-Message-ID: <20692.c262810704@nixpkgs.nixlore.dev>
-In-Reply-To: <20692@nixpkgs.nixlore.dev>
-References: <20692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: fix build on darwin
+Date: Thu, 24 Nov 2016 18:26:38 +0000
+Message-ID: <20684.c262829093@nixpkgs.nixlore.dev>
+In-Reply-To: <20684@nixpkgs.nixlore.dev>
+References: <20684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20692#issuecomment-262810704
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20684#issuecomment-262829093
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`rustc-unstable` is bootstrapped by `rustc-beta` which is bootstrapped by `rustc-stable`. See https://github.com/rust-lang/rust/blob/master/src/stage0.txt#L5-L8
+I'm not sure if changes like this are usually backported to nixos release branches.
 
-That said, I don't recommend to use `rustc-unstable` form `nixpkgs`. We currently don't have the manpower to update it every day (and don't really want to as nightlies don't belong in `nixpkgs`). It currently is stuck at `2016-07-25` which is older than our current `stable` compiler.
-
-For playing with unstable I currently use the following file in a `nix-shell` environment. http://p.tarn-vedra.de/nightly.nix.html
-
-It downloads the *current* nightly build. This is inherently impure, but fine for development (or even basic non-public deployments). It's a modified version of a gist someone in the irc channel gave me, but I can't find it anymore (else I'd like to give credit).
+/cc @copumpkin
