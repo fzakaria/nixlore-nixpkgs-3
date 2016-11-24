@@ -1,67 +1,172 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] electrum-server: init at 2016-10-10
-Date: Thu, 24 Nov 2016 12:38:45 +0000
-Message-ID: <20688.patch.fb71d5629d9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] bitcoind service: init
+Date: Thu, 24 Nov 2016 12:38:46 +0000
+Message-ID: <20688.patch.6f16ee77ad6e@nixpkgs.nixlore.dev>
 In-Reply-To: <20688@nixpkgs.nixlore.dev>
 References: <20688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20688/commits/fb71d5629d9e255117d32760e9d90b274ce99c58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20688/commits/6f16ee77ad6e1bf1055dc91820bbc2fde2e8912d
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/electrum/server.nix | 28 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/applications/misc/electrum/server.nix
+ nixos/modules/misc/ids.nix               |   2 +
+ nixos/modules/module-list.nix            |   1 +
+ nixos/modules/services/misc/bitcoind.nix | 113 +++++++++++++++++++++++
+ 3 files changed, 116 insertions(+)
+ create mode 100644 nixos/modules/services/misc/bitcoind.nix
 
-diff --git a/pkgs/applications/misc/electrum/server.nix b/pkgs/applications/misc/electrum/server.nix
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index b61c1f4799ec..f5276f93d41b 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -281,6 +281,7 @@
+       ipfs  = 261;
+       stanchion = 262;
+       riak-cs = 263;
++      bitcoind = 264;
+ 
+       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
+ 
+@@ -532,6 +533,7 @@
+       ipfs = 261;
+       stanchion = 262;
+       riak-cs = 263;
++      #bitcoind = 264; # unused
+ 
+       # When adding a gid, make sure it doesn't match an existing
+       # uid. Users and groups with the same name should have equal
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index d82f1fbc54fd..cbe041c70d6f 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -231,6 +231,7 @@
+   ./services/misc/apache-kafka.nix
+   ./services/misc/autofs.nix
+   ./services/misc/bepasty.nix
++  ./services/misc/bitcoind.nix
+   ./services/misc/canto-daemon.nix
+   ./services/misc/calibre-server.nix
+   ./services/misc/cfdyndns.nix
+diff --git a/nixos/modules/services/misc/bitcoind.nix b/nixos/modules/services/misc/bitcoind.nix
 new file mode 100644
-index 000000000000..e5dfa8648109
+index 000000000000..8ceccd9cd176
 --- /dev/null
-+++ b/pkgs/applications/misc/electrum/server.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchFromGitHub, pythonPackages }:
++++ b/nixos/modules/services/misc/bitcoind.nix
+@@ -0,0 +1,113 @@
++{ config, lib, pkgs, ... }:
 +
-+pythonPackages.buildPythonApplication rec {
-+  name = "electrum-server-${version}";
-+  version = "2016-10-10";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "spesmilo";
-+    repo = "electrum-server";
-+    rev = "c46e6daae4f257b2b28a362933c091d0b3ef9f43";
-+    sha256 = "0n89m6brzpx0ys2cc5w0igpw1d6548f27qzgn70paijvcc37gfg7";
++let
++
++  cfg = config.services.bitcoind;
++
++  args = [
++    "-disablewallet"
++    "-server"
++    "-txindex"
++    "-datadir=${cfg.dataDir}"
++    "-port=${toString cfg.port}"
++    "-rpcbind=${cfg.rpcAddress}"
++    "-rpcport=${toString cfg.rpcPort}"
++    "-rpcuser=${cfg.rpcUser}"
++    "-rpcpassword=${cfg.rpcPassword}"
++  ] ++ map (x: "-rpcallowip=${x}") cfg.rpcAllowIp
++    ++ cfg.extraOptions;
++
++in {
++  options = {
++    services.bitcoind = {
++
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Whether to enable Bitcoin daemon";
++      };
++
++      dataDir = mkOption {
++        type = types.path;
++        default = "/var/lib/bitcoind";
++        description = "Directory to contain blockchain";
++      };
++
++      port = mkOption {
++        type = types.int;
++        default = 8333;
++        description = "Port for incoming connections";
++      };
++
++      rpcAddress = mkOption {
++        type = types.str;
++        default = "127.0.0.1";
++        example = "0.0.0.0";
++        description = "Address to which Bitcoin RPC listener is bound";
++      };
++
++      rpcPort = mkOption {
++        type = types.int;
++        default = 8332;
++        description = "Port to which Bitcoin RPC listener is bound";
++      };
++
++      rpcAllowIp = mkOption {
++        type = types.listOf types.str;
++        default = [ "127.0.0.1" ];
++        description = "Allowed source IP addresses to connect to the daemon";
++      };
++
++      rpcUser = mkOption {
++        type = types.str;
++        default = "guest";
++        description = "RPC user for logging in into bitcoind";
++      };
++
++      rpcPassword = mkOption {
++        type = types.str;
++        default = "guest";
++        description = "RPC password for logging in into bitcoind. WARNING: It will be globally accessible in the Nix store!";
++      };
++
++      extraOptions = mkOption {
++        type = types.listOf types.str;
++        default = [];
++        description = "Extra command line options for the Bitcoin daemon";
++      };
++
++    };
 +  };
 +
-+  propagatedBuildInputs = with pythonPackages; [
-+    irc jsonrpclib plyvel
-+  ];
++  config = mkIf cfg.enable {
 +
-+  postPatch = ''
-+    sed -i 's/, *<=14.0//g' setup.py
-+  '';
++    users.extraUsers.bitcoind = {
++      uid = config.ids.uids.bitcoind;
++      group = "nogroup";
++      home = cfg.dataDir;
++      createHome = true;
++    };
 +
-+  meta = with stdenv.lib; {
-+    description = "Electrum server";
-+    homepage = https://electrum.org/;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ abbradar ];
++    systemd.services.bitcoind = {
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++
++      serviceConfig = {
++        User = "bitcoind";
++        Group = "nogroup";
++        ExecStart = "${pkgs.altcoins.bitcoind}/bin/bitcoind ${escapeShellArgs args}";
++        PermissionsStartOnly = true;
++      };
++
++      preStart = ''
++        if [ ! -d "${cfg.dataDir}" ]; then
++          mkdir -p "${cfg.dataDir}"
++          chown bitcoind:nogroup "${cfg.dataDir}"
++        fi
++      '';
++    };
++
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 65ad74c6ee0b..7506295fdbc2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12572,6 +12572,8 @@ in
- 
-   electrum = callPackage ../applications/misc/electrum { };
- 
-+  electrum-server = callPackage ../applications/misc/electrum/server.nix { };
-+
-   electrum-dash = callPackage ../applications/misc/electrum-dash { };
- 
-   elinks = callPackage ../applications/networking/browsers/elinks { };
