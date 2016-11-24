@@ -1,16 +1,15 @@
-From: "evfool" <evfool@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Incorrect license information for gnome3 gnome-calculator
-Date: Thu, 24 Nov 2016 07:56:35 +0000
-Message-ID: <20679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphviz: Make derivations pure on non-NixOS systems.
+Date: Thu, 24 Nov 2016 07:56:36 +0000
+Message-ID: <20677.c262712178@nixpkgs.nixlore.dev>
+In-Reply-To: <20677@nixpkgs.nixlore.dev>
+References: <20677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20679
-X-GitHub-Login: evfool
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20677#issuecomment-262712178
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently the gnome-calculator metadata states gnome-calculator uses GPLv2, but it is using GPLv3 since version 3.16.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20679
+Mention bot didn't kick in. @bjornfor and @raskin are listed as maintainers.
