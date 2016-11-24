@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "outergod" <outergod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] top-level: simplify stdenv calling of top-level: fewer inferred and re-inferring arguments
-Date: Sun, 20 Nov 2016 16:38:03 +0000
-Message-ID: <15043.c261788742@nixpkgs.nixlore.dev>
-In-Reply-To: <15043@nixpkgs.nixlore.dev>
-References: <15043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sssd: init at 1.13.3
+Date: Thu, 24 Nov 2016 16:11:02 +0000
+Message-ID: <14697.c262809439@nixpkgs.nixlore.dev>
+In-Reply-To: <14697@nixpkgs.nixlore.dev>
+References: <14697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15043#issuecomment-261788742
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14697#issuecomment-262809439
+X-GitHub-Login: outergod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp ping
+I would really like to get sssd into NixOS, I need it for FreeIPA support. What needs to be done to to finish this? Can I help somehow?
