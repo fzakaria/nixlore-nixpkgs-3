@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blivet: Remove unneccesary patching
-Date: Thu, 24 Nov 2016 11:16:19 +0000
-Message-ID: <20686.c262752531@nixpkgs.nixlore.dev>
-In-Reply-To: <20686@nixpkgs.nixlore.dev>
-References: <20686@nixpkgs.nixlore.dev>
+Subject: Re: Incorrect license information for gnome3 gnome-calculator
+Date: Thu, 24 Nov 2016 11:26:41 +0000
+Message-ID: <20679.closed.1479986801@nixpkgs.nixlore.dev>
+In-Reply-To: <20679@nixpkgs.nixlore.dev>
+References: <20679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20686#issuecomment-262752531
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20679
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@binarin, thanks for your PR! By analyzing the history of the files in this pull request, we identified @aszlig, @edolstra and @nckx to be potential reviewers.
+Closed.
