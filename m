@@ -1,32 +1,32 @@
 From: "lbodor" <lbodor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dockerTools.buildImage fails to rsync contents
-Date: Thu, 24 Nov 2016 02:33:03 +0000
-Message-ID: <20673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerTools: rsync contents with -keep-dirlinks
+Date: Thu, 24 Nov 2016 02:38:57 +0000
+Message-ID: <20674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20674
 X-GitHub-Login: lbodor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-dockerTools.buildImage fails with:
-```
-cannot delete non-empty directory: share/man
-could not make way for new symlink: share/man
-```
-### Steps to reproduce
-```
-curl https://gist.githubusercontent.com/lbodor/378b048a2702513251ec4243385ba4d5/raw/77138c9135ee1cf7b01f12501981255b2b1a41f1/docker-tools-rsync > test.nix
-nix-build test.nix
-```
-## Technical details
-
-* System: 17.03pre95306.a24728f (Gorilla)
-* Nix version: nix-env (Nix) 1.11.4
-* Nixpkgs version: "17.03pre95306.a24728f"
+###### Motivation for this change
+Fix #20673 (dockerTools.buildImage fails to rsync contents)
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20673
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20674
+base-commit: 8f63cc6d2523558cb670704057c5756603bab7a7
