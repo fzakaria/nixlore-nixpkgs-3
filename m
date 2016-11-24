@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Nixos Vulnerability Patch Rollup: #10
-Date: Thu, 24 Nov 2016 04:25:09 +0000
-Message-ID: <20668.merged.1479961509@nixpkgs.nixlore.dev>
-In-Reply-To: <20668@nixpkgs.nixlore.dev>
-References: <20668@nixpkgs.nixlore.dev>
+Subject: Re: GWorkspace does not run: undefined symbol
+Date: Thu, 24 Nov 2016 05:43:10 +0000
+Message-ID: <20671.c262694876@nixpkgs.nixlore.dev>
+In-Reply-To: <20671@nixpkgs.nixlore.dev>
+References: <20671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20668
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20671#issuecomment-262694876
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c823eaec0a210348b03fd3e8a51d53592fc3d4be.
+Do any of the other gnustep executables work? If I recall correctly, GWorkspace worked at some point. We may just need to update GWorkspace to 0.9.4.
