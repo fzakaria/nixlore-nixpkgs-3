@@ -1,27 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Darwin closed-source apps: init Steam, Spotify
-Date: Thu, 24 Nov 2016 13:29:19 +0000
-Message-ID: <20670.rc89497557@nixpkgs.nixlore.dev>
-In-Reply-To: <20670.rc89447395@nixpkgs.nixlore.dev>
-References: <20670@nixpkgs.nixlore.dev> <20670.rc89447395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphviz: Make derivations pure on non-NixOS systems.
+Date: Thu, 24 Nov 2016 13:46:50 +0000
+Message-ID: <20677.c262779740@nixpkgs.nixlore.dev>
+In-Reply-To: <20677@nixpkgs.nixlore.dev>
+References: <20677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20670#discussion_r89497557
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20677#issuecomment-262779740
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/spotify/darwin.nix b/pkgs/applications/audio/spotify/darwin.nix
-> @@ -0,0 +1,28 @@
-> +{ fetchurl, stdenv, lib, undmg }:
-> +
-> +stdenv.mkDerivation rec {
-> +  version = "1.0.42.151.g19de0aa6";
-> +  name = "spotify-mac";
-> +
-> +  src = fetchurl {
-> +    url = "http://download.spotify.com/Spotify.dmg";
-
-I have pulled older versions from here: http://filehippo.com/mac/download_spotify_for_mac/
-But I am not sure whether we want to trust a third-party site...
+Pushed to master (528d353b654e66f310f7544cf7a1bff913cf3c0d). Thanks!
