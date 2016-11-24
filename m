@@ -1,26 +1,21 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "evfool" <evfool@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Darwin closed-source apps: init Steam, Spotify
-Date: Thu, 24 Nov 2016 08:02:23 +0000
-Message-ID: <20670.rc89448939@nixpkgs.nixlore.dev>
-In-Reply-To: <20670.rc89447395@nixpkgs.nixlore.dev>
-References: <20670@nixpkgs.nixlore.dev> <20670.rc89447395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-calculator: update license to gpl3
+Date: Thu, 24 Nov 2016 08:07:25 +0000
+Message-ID: <20680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20670#discussion_r89448939
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20680
+X-GitHub-Login: evfool
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/spotify/darwin.nix b/pkgs/applications/audio/spotify/darwin.nix
-> @@ -0,0 +1,28 @@
-> +{ fetchurl, stdenv, lib, undmg }:
-> +
-> +stdenv.mkDerivation rec {
-> +  version = "1.0.42.151.g19de0aa6";
-> +  name = "spotify-mac";
-> +
-> +  src = fetchurl {
-> +    url = "http://download.spotify.com/Spotify.dmg";
+###### Motivation for this change
+Updated the license based on the upstream license information. Fixes #20679.
 
-I haven't found a versioned release yet.
+###### Things done
+Updated both 3.22 and 3.20 calculator license information from default.nix to GPLv3 as gnome-calculator uses GPLv3 since 3.16.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20680
+base-commit: c823eaec0a210348b03fd3e8a51d53592fc3d4be
