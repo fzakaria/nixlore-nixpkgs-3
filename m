@@ -1,38 +1,38 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] spotify: init darwin derivation
-Date: Thu, 24 Nov 2016 00:46:17 +0000
-Message-ID: <20670.patch.e8ce3fc510f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] steam: init darwin derivation
+Date: Thu, 24 Nov 2016 00:46:18 +0000
+Message-ID: <20670.patch.ab028dfadec7@nixpkgs.nixlore.dev>
 In-Reply-To: <20670@nixpkgs.nixlore.dev>
 References: <20670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20670/commits/e8ce3fc510f2d20b65e5e465f5989959c74dc90d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20670/commits/ab028dfadec7798a9d084bed09169ecf1d1d1f5a
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/spotify/darwin.nix | 28 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            | 11 +++++----
- 2 files changed, 34 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/applications/audio/spotify/darwin.nix
+ pkgs/games/steam/darwin.nix     | 28 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  5 +++--
+ 2 files changed, 31 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/games/steam/darwin.nix
 
-diff --git a/pkgs/applications/audio/spotify/darwin.nix b/pkgs/applications/audio/spotify/darwin.nix
+diff --git a/pkgs/games/steam/darwin.nix b/pkgs/games/steam/darwin.nix
 new file mode 100644
-index 000000000000..9ee871fc34a1
+index 000000000000..b9970e261be0
 --- /dev/null
-+++ b/pkgs/applications/audio/spotify/darwin.nix
++++ b/pkgs/games/steam/darwin.nix
 @@ -0,0 +1,28 @@
-+{ fetchurl, stdenv, lib, undmg }:
++{ stdenv, fetchurl, lib, undmg }:
 +
 +stdenv.mkDerivation rec {
-+  version = "1.0.42.151.g19de0aa6";
-+  name = "spotify-mac";
++  version = "1476379980";
++  name = "steam-${version}";
 +
 +  src = fetchurl {
-+    url = "http://download.spotify.com/Spotify.dmg";
-+    sha256 = "0fxfibw465mm7p90da53n1ss7hxjk9vp2dfg56wamzyag77xxpqx";
++    url = "https://steamcdn-a.akamaihd.net/client/installer/steam.dmg";
++    sha256 = "1xmc4qiqgdm8vslm8p890mh1b0dbdkc8cbjwf6bl9i0bcf3g8v6a";
 +  };
 +
 +  nativeBuildInputs = [ undmg ];
@@ -41,36 +41,33 @@ index 000000000000..9ee871fc34a1
 +
 +  installPhase = ''
 +    mkdir -p $out/Applications
-+    cp -r . $out/Applications/Spotify.app
++    cp -r . $out/Applications/Steam.app
 +  '';
 +
 +  meta = with lib; {
-+    homepage = https://www.spotify.com/;
-+    description = "Play music from the Spotify music service";
-+    license = stdenv.lib.licenses.unfree;
-+    maintainers = with stdenv.lib.maintainers; [ matthewbauer ];
++    description = "A digital distribution platform";
++    homepage = http://store.steampowered.com/;
++    license = licenses.unfreeRedistributable;
 +    platforms = platforms.darwin;
++    maintainers = with maintainers; [ jagajaga ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6c48c05895f7..f36d8bcd4136 100644
+index f36d8bcd4136..a02e4d539498 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14627,11 +14627,12 @@ in
-     ffmpeg = ffmpeg_2;
-   };
+@@ -15860,11 +15860,12 @@ in
  
--  spotify = callPackage ../applications/audio/spotify {
--    inherit (gnome2) GConf;
--    libgcrypt = libgcrypt_1_5;
--    libpng = libpng12;
+   steamPackages = callPackage ../games/steam { };
+ 
+-  steam = steamPackages.steam-chrootenv.override {
++  steam = if stdenv.isDarwin then callPackage ../games/steam/darwin.nix {}
++  else if stdenv.isLinux then steamPackages.steam-chrootenv.override {
+     # DEPRECATED
+     withJava = config.steam.java or false;
+     withPrimus = config.steam.primus or false;
 -  };
-+  spotify = if stdenv.isDarwin then callPackage ../applications/audio/spotify/darwin.nix {}
-+    else callPackage ../applications/audio/spotify {
-+      inherit (gnome2) GConf;
-+      libgcrypt = libgcrypt_1_5;
-+      libpng = libpng12;
-+    };
++  } else null;
  
-   libspotify = callPackage ../development/libraries/libspotify {
-     apiKey = config.libspotify.apiKey or null;
+   steam-run = steam.run;
+ 
