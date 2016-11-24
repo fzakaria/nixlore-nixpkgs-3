@@ -1,49 +1,35 @@
-From: "TikhonJelvis" <TikhonJelvis@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Haskell packages that depend on JVM fail to build: "missing C library: jvm"
-Date: Thu, 24 Nov 2016 00:41:34 +0000
-Message-ID: <20669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Darwin closed-source apps: init Steam, Spotify
+Date: Thu, 24 Nov 2016 00:46:15 +0000
+Message-ID: <20670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20669
-X-GitHub-Login: TikhonJelvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20670
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Haskell packages that depend on `jvm` (just `jni` and `HJVM` as far as I can tell) fail to build on both NixOS and OS X with the following error message:
-```
-Setup: Missing dependency on a foreign library:
-* Missing C library: jvm
-This problem can usually be solved by installing the system package that
-provides this library (you may need the "-dev" version). If the library is
-already installed but in a non-standard location then you can use the flags
---extra-include-dirs= and --extra-lib-dirs= to specify where it is.
-```
-Both look like this in `hackage-packages.nix`:
-```
-"HJVM" = callPackage ({ ... }:
-  mkDerivation {
-    ...
-    librarySystemDepends = [ jvm ];
-    ...
-  }) {jvm = null;};
-```
-They don't build by themselves. I also tried building them with `{ jvm = openjdk7 }` and `{ jvm = gcj }` (via `haskellPackages.callPackage haskellPackages.jni { jvm = gcj; }`), but that didn't work either.
+This inits derivations for spotify and steam on Darwin. undmg needs to be updated to set the executable bits correctly.
 
-### Steps to reproduce
+###### Things done
 
-Build `haskellPackages.HJVM` or `haskellPackages.jni`:
-
-    nix-repl> :l <nixpkgs>
-    nix-repl> :b haskellPackages.HJVM
-
-## Technical details
-
-* System: NixOS and OS X
-* Nix version: nix-env (Nix) 1.11.2
-* Nixpkgs version: 17.03pre96005.caa81f7
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20669
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20670
+base-commit: 27f1def068cff885c1f2570ec9e5fc1a9796d796
