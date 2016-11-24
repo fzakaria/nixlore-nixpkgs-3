@@ -1,21 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: Steam
-Date: Tue, 08 Nov 2016 23:53:18 +0000
-Message-ID: <13237.c259297025@nixpkgs.nixlore.dev>
-In-Reply-To: <13237@nixpkgs.nixlore.dev>
-References: <13237@nixpkgs.nixlore.dev>
+Subject: Re: wiki: Rust
+Date: Thu, 24 Nov 2016 16:24:15 +0000
+Message-ID: <13242.c262811889@nixpkgs.nixlore.dev>
+In-Reply-To: <13242@nixpkgs.nixlore.dev>
+References: <13242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13237#issuecomment-259297025
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13242#issuecomment-262811889
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyone getting something like:
+Pulling this up: We should get on this. Our `rustUnstable` is very outdated and I'd like to remove it from nixpkgs. Instead users should use the `nightly-nix` stuff by @Ericson2314 above (which I have a few additions in the queue for too).
 
-```
-steam.sh: line 713: 7842 Segmentation fault (core dumped) 
-```
-
-with the radeon open source drivers, there's a potential fix in #20269.
+I try to get on this soon, but I can't say when yet :/
