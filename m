@@ -1,15 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 10
-Date: Thu, 24 Nov 2016 02:42:30 +0000
-Message-ID: <20647.c262677664@nixpkgs.nixlore.dev>
-In-Reply-To: <20647@nixpkgs.nixlore.dev>
-References: <20647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: rsync contents with -keep-dirlinks
+Date: Thu, 24 Nov 2016 02:50:06 +0000
+Message-ID: <20674.r9974204@nixpkgs.nixlore.dev>
+In-Reply-To: <20674@nixpkgs.nixlore.dev>
+References: <20674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20647#issuecomment-262677664
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20674#pullrequestreview-9974204
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-graphicsmagick seems to be fine.
+Approved.
+
+Reviewed-by: puffnfresh <puffnfresh@users.noreply.github.com>
