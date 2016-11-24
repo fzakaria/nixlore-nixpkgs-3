@@ -1,73 +1,72 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] steam: init darwin derivation
-Date: Thu, 24 Nov 2016 00:46:18 +0000
-Message-ID: <20670.patch.ab028dfadec7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] chrome: init darwin derviation
+Date: Thu, 24 Nov 2016 00:46:19 +0000
+Message-ID: <20670.patch.374ed92a9d10@nixpkgs.nixlore.dev>
 In-Reply-To: <20670@nixpkgs.nixlore.dev>
 References: <20670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20670/commits/ab028dfadec7798a9d084bed09169ecf1d1d1f5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20670/commits/374ed92a9d1053a5663478b7e9d5d0c46e153a69
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/steam/darwin.nix     | 28 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  5 +++--
- 2 files changed, 31 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/games/steam/darwin.nix
+ .../browsers/google-chrome/darwin.nix         | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++-
+ 2 files changed, 34 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/networking/browsers/google-chrome/darwin.nix
 
-diff --git a/pkgs/games/steam/darwin.nix b/pkgs/games/steam/darwin.nix
+diff --git a/pkgs/applications/networking/browsers/google-chrome/darwin.nix b/pkgs/applications/networking/browsers/google-chrome/darwin.nix
 new file mode 100644
-index 000000000000..b9970e261be0
+index 000000000000..4bdba65173c8
 --- /dev/null
-+++ b/pkgs/games/steam/darwin.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchurl, lib, undmg }:
++++ b/pkgs/applications/networking/browsers/google-chrome/darwin.nix
+@@ -0,0 +1,31 @@
++{ stdenv, lib, fetchurl, undmg, chromium }:
++
++with lib;
++
++with chromium.upstream-info;
 +
 +stdenv.mkDerivation rec {
-+  version = "1476379980";
-+  name = "steam-${version}";
++  inherit version;
++
++  name = "google-chrome-${version}";
 +
 +  src = fetchurl {
-+    url = "https://steamcdn-a.akamaihd.net/client/installer/steam.dmg";
-+    sha256 = "1xmc4qiqgdm8vslm8p890mh1b0dbdkc8cbjwf6bl9i0bcf3g8v6a";
++    url = "https://dl.google.com/chrome/mac/stable/GGRO/googlechrome.dmg";
++    sha256 = "15yzac36av54hs8jfp1wbqgv8c7sxwf1cj0vbk8sdx8xf8mpax4x";
 +  };
 +
-+  nativeBuildInputs = [ undmg ];
-+
-+  phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
++  buildInputs = [ undmg ];
 +
 +  installPhase = ''
 +    mkdir -p $out/Applications
-+    cp -r . $out/Applications/Steam.app
++    cp -r . $out/Applications/"Google Chrome.app"
 +  '';
 +
-+  meta = with lib; {
-+    description = "A digital distribution platform";
-+    homepage = http://store.steampowered.com/;
-+    license = licenses.unfreeRedistributable;
++  meta = {
++    description = "A freeware web browser developed by Google";
++    homepage = https://www.google.com/chrome/browser/;
++    license = licenses.unfree;
++    maintainers = [ maintainers.matthewbauer ];
 +    platforms = platforms.darwin;
-+    maintainers = with maintainers; [ jagajaga ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f36d8bcd4136..a02e4d539498 100644
+index a02e4d539498..d6c9bdd76126 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15860,11 +15860,12 @@ in
+@@ -13195,7 +13195,9 @@ in
  
-   steamPackages = callPackage ../games/steam { };
+   gollum = callPackage ../applications/misc/gollum { };
  
--  steam = steamPackages.steam-chrootenv.override {
-+  steam = if stdenv.isDarwin then callPackage ../games/steam/darwin.nix {}
-+  else if stdenv.isLinux then steamPackages.steam-chrootenv.override {
-     # DEPRECATED
-     withJava = config.steam.java or false;
-     withPrimus = config.steam.primus or false;
--  };
-+  } else null;
+-  google-chrome = callPackage ../applications/networking/browsers/google-chrome { gconf = gnome2.GConf; };
++  google-chrome = if stdenv.isDarwin
++  then callPackage ../applications/networking/browsers/google-chrome/darwin.nix {}
++  else callPackage ../applications/networking/browsers/google-chrome { gconf = gnome2.GConf; };
  
-   steam-run = steam.run;
+   google-chrome-beta = google-chrome.override { chromium = chromiumBeta; channel = "beta"; };
  
