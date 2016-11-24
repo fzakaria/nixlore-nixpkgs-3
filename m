@@ -1,48 +1,35 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] w3m: 0.5.3-2015-12-20 -> 0.5.3+git20161120 for many CVEs
-Date: Thu, 24 Nov 2016 00:22:11 +0000
-Message-ID: <20668.patch.a3b746851f9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] qemu: add patch to fix CVE-2016-7907
+Date: Thu, 24 Nov 2016 00:22:12 +0000
+Message-ID: <20668.patch.336bacfa1d66@nixpkgs.nixlore.dev>
 In-Reply-To: <20668@nixpkgs.nixlore.dev>
 References: <20668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20668/commits/a3b746851f9ac55bbbd28b031259c84bda1ca864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20668/commits/336bacfa1d66eb1635ec72ba81faeb1c81938c80
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tats/w3m/blob/c94a28011f0cb8bcef4229f3f787ae04ee3fcf3e/NEWS\#L1-L52
+cc #20647
 ---
- .../networking/browsers/w3m/default.nix             | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/applications/virtualization/qemu/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/w3m/default.nix b/pkgs/applications/networking/browsers/w3m/default.nix
-index e4486943e628..f07668756adf 100644
---- a/pkgs/applications/networking/browsers/w3m/default.nix
-+++ b/pkgs/applications/networking/browsers/w3m/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchgit, fetchpatch
-+{ stdenv, fetchFromGitHub, fetchpatch
- , ncurses, boehmgc, gettext, zlib
- , sslSupport ? true, openssl ? null
- , graphicsSupport ? true, imlib2 ? null
-@@ -15,12 +15,13 @@ assert mouseSupport -> gpm-ncurses != null;
- with stdenv.lib;
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index ec1f8cf1c966..b37a52f6313b 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -123,6 +123,11 @@ stdenv.mkDerivation rec {
+       url = "http://git.qemu.org/?p=qemu.git;a=patch;h=8caed3d564672e8bc6d2e4c6a35228afd01f4723";
+       sha256 = "19sq6fh7nh8wrk52skky4vwm80029lhm093g11f539krmzjgipik";
+     })
++    (fetchpatch {
++      name = "qemu-CVE-2016-7907.patch";
++      url = "http://git.qemu.org/?p=qemu.git;a=patch;h=070c4b92b8cd5390889716677a0b92444d6e087a";
++      sha256 = "0in89697r6kwkf302v3cg16390q7qs33n2b4kba26m4x65632dxm";
++    })
  
- stdenv.mkDerivation rec {
--  name = "w3m-0.5.3-2015-12-20";
-+  name = "w3m-v0.5.3+git20161120";
+     # FIXME: Fix for CVE-2016-9101 not yet ready: https://lists.gnu.org/archive/html/qemu-devel/2016-10/msg03024.html
  
--  src = fetchgit {
--    url = "git://anonscm.debian.org/collab-maint/w3m.git";
--    rev = "e0b6e022810271bd0efcd655006389ee3879e94d";
--    sha256 = "1vahm3719hb0m20nc8k88165z35f8b15qasa0whhk78r12bls1q6";
-+  src = fetchFromGitHub {
-+    owner = "tats";
-+    repo = "w3m";
-+    rev = "v0.5.3+git20161120";
-+    sha256 = "06n5a9jdyihkd4xdjmyci32dpqp1k2l5awia5g9ng0bn256bacdc";
-   };
- 
-   NIX_LDFLAGS = optionalString stdenv.isSunOS "-lsocket -lnsl";
