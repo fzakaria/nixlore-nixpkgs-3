@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cron does not execute /etc/crontab
-Date: Sun, 13 Nov 2016 10:40:21 +0000
-Message-ID: <15373.c260178258@nixpkgs.nixlore.dev>
-In-Reply-To: <15373@nixpkgs.nixlore.dev>
-References: <15373@nixpkgs.nixlore.dev>
+Subject: Re: cannot get backtrace from rustfmt (and presumably other rust programs)
+Date: Thu, 24 Nov 2016 16:24:30 +0000
+Message-ID: <15524.c262811937@nixpkgs.nixlore.dev>
+In-Reply-To: <15524@nixpkgs.nixlore.dev>
+References: <15524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15373#issuecomment-260178258
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15524#issuecomment-262811937
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy @rbvermaa are the last to touch the cron service so maybe they can help.
+Any updates on this?
