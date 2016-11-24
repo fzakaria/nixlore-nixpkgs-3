@@ -1,15 +1,34 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update to docker 1.13.x
-Date: Thu, 24 Nov 2016 07:13:21 +0000
-Message-ID: <20656.c262705914@nixpkgs.nixlore.dev>
-In-Reply-To: <20656@nixpkgs.nixlore.dev>
-References: <20656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graphviz: Make derivations pure on non-NixOS systems.
+Date: Thu, 24 Nov 2016 07:30:55 +0000
+Message-ID: <20677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20656#issuecomment-262705914
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20677
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But we have separated packages for `runc` and `containerd`, why did you put them all into docker nix expression? You can update `runc` and `containerd`, and use closest stable release, the same as docker team should do. Even if exact "versions" are needed, the runc and containerd packages can be overrided and overrides can be put in `all-package.nix`, or if that looks kinda ugly, they can be also put into docker expression, but i would really like to reuse packages as much as possible. Also spearate package should be made for `libnetwork` and for `tiny`
+###### Motivation for this change
+Without these flags the graphviz configure script will look for `libltdl` in `/usr/lib` (and will likely find it on non-NixOS systems). Making these paths explicit makes the graphviz derivations pure on non-NixOS systems.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20677
+base-commit: c823eaec0a210348b03fd3e8a51d53592fc3d4be
