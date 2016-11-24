@@ -1,20 +1,19 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell packages that depend on JVM fail to build: "missing C library: jvm"
-Date: Thu, 24 Nov 2016 20:51:38 +0000
-Message-ID: <20669.c262843253@nixpkgs.nixlore.dev>
-In-Reply-To: <20669@nixpkgs.nixlore.dev>
-References: <20669@nixpkgs.nixlore.dev>
+Subject: Re: R has a large number of superfluous dependencies.
+Date: Thu, 24 Nov 2016 20:56:47 +0000
+Message-ID: <20695.c262843745@nixpkgs.nixlore.dev>
+In-Reply-To: <20695@nixpkgs.nixlore.dev>
+References: <20695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20669#issuecomment-262843253
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20695#issuecomment-262843745
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something like this in configuration-common.nix might be useful. I'm not sure exactly how it should be packaged, though.
+> Ideally the R derivation would make these features optional, and I would expect them to be switched off by  default.
 
-    jni =  overrideCabal super.jni (drv: {
-      extraLibraries = [pkgs.openjdk];
-      configureFlags = ["--extra-lib-dirs=${pkgs.openjdk}/lib/openjdk/jre/lib/amd64/server"];
-    });
+That would be up to the maintainer. If it is generally expected, that all those packages are needed for producing a proper R, then they would be enabled by default.
+
+Even so, we might want to use multiple outputs, putting those files that are needed for, say, X11, in a separate output.
