@@ -1,106 +1,41 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] libtiff: 4.0.6 -> 4.0.7 for many CVEs
-Date: Thu, 24 Nov 2016 00:22:13 +0000
-Message-ID: <20668.patch.9de6029cc67d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] graphicsmagick: Update URLs for patches
+Date: Thu, 24 Nov 2016 00:22:14 +0000
+Message-ID: <20668.patch.c823eaec0a21@nixpkgs.nixlore.dev>
 In-Reply-To: <20668@nixpkgs.nixlore.dev>
 References: <20668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20668/commits/9de6029cc67dd19e2e99eb188a7c81d744df8a3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20668/commits/c823eaec0a210348b03fd3e8a51d53592fc3d4be
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release includes all our previous CVE patches, and suggets new ones:
-
- - CVE-2016-3945
- - CVE-2016-3990
- - CVE-2016-3991
- - CVE-2016-3622
- - CVE-2016-9453
- - CVE-2016-8127 (duplicate of CVE-2016-3658)
- - CVE-2016-9297
- - CVE-2016-9448
 ---
- .../development/libraries/libtiff/default.nix | 50 ++-----------------
- 1 file changed, 3 insertions(+), 47 deletions(-)
+ pkgs/applications/graphics/graphicsmagick/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
-index 394e6c2c170f..49fddd06c171 100644
---- a/pkgs/development/libraries/libtiff/default.nix
-+++ b/pkgs/development/libraries/libtiff/default.nix
-@@ -1,15 +1,14 @@
- { stdenv, fetchurl, fetchpatch, pkgconfig, zlib, libjpeg, xz }:
- 
- let
--  version = "4.0.6";
--  debversion = "3";
-+  version = "4.0.7";
- in
- stdenv.mkDerivation rec {
-   name = "libtiff-${version}";
- 
-   src = fetchurl {
-     url = "http://download.osgeo.org/libtiff/tiff-${version}.tar.gz";
--    sha256 = "136nf1rj9dp5jgv1p7z4dk0xy3wki1w0vfjbk82f645m0w4samsd";
-+    sha256 = "06ghqhr4db1ssq0acyyz49gr8k41gzw6pqb6mbn5r7jqp77s4hwz";
-   };
- 
-   outputs = [ "bin" "dev" "out" "doc" ];
-@@ -20,54 +19,11 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  patches = let p = "https://sources.debian.net/data/main/t/tiff/${version}-${debversion}/debian/patches"; in [
--    (fetchurl {
--      url = "${p}/01-CVE-2015-8665_and_CVE-2015-8683.patch";
--      sha256 = "0qiiqpbbsf01b59x01z38cg14pmg1ggcsqm9n1gsld6rr5wm3ryz";
--    })
--    (fetchurl {
--      url = "${p}/02-fix_potential_out-of-bound_writes_in_decode_functions.patch";
--      sha256 = "1ph057w302i2s94rhdw6ksyvpsmg1nlanvc0251x01s23gkdbakv";
--    })
--    (fetchurl {
--      url = "${p}/03-fix_potential_out-of-bound_write_in_NeXTDecode.patch";
--      sha256 = "1nhjg2gdvyzi4wa2g7nwmzm7nssz9dpdfkwms1rp8i1034qdlgc6";
--    })
--    (fetchurl {
--      url = "${p}/04-CVE-2016-5314_CVE-2016-5316_CVE-2016-5320_CVE-2016-5875.patch";
--      sha256 = "0n47yk9wcvc9j72yvm5bhpaqq0yfz8jnq9zxbnzx5id9gdxmrkn3";
--    })
--    (fetchurl {
--      url = "${p}/05-CVE-2016-6223.patch";
--      sha256 = "0r80hil9k6scdjppgyljhm0s2z6c8cm259f0ic0xvxidfaim6g2r";
--    })
--    (fetchurl {
--      url = "${p}/06-CVE-2016-5321.patch";
--      sha256 = "1aacymlqv6cam8i4nbma9v05r3v3xjpagns7q0ii268h0mhzq6qg";
--    })
--    (fetchurl {
--      url = "${p}/07-CVE-2016-5323.patch";
--      sha256 = "1xr5hy2fxa71j3fcc1l998pxyblv207ygzyhibwb1lia5zjgblch";
--    })
--    (fetchurl {
--      url = "${p}/08-CVE-2016-3623_CVE-2016-3624.patch";
--      sha256 = "1xnvwjvgyxi387h1sdiyp4360a3176jmipb7ghm8vwiz7cisdn9z";
--    })
--    (fetchurl {
--      url = "${p}/09-CVE-2016-5652.patch";
--      sha256 = "1yqfq32gzh21ab2jfqkq13gaz0nin0492l06adzsyhr5brvdhnx8";
--    })
--    (fetchurl {
--      url = "${p}/10-CVE-2016-3658.patch";
--      sha256 = "01kb8rfk30fgjf1hy0m088yhjfld1yyh4bk3gkg8jx3dl9bd076d";
--    })
--  ];
--
-   doCheck = true;
- 
-   meta = with stdenv.lib; {
-     description = "Library and utilities for working with the TIFF image file format";
--    homepage = http://www.remotesensing.org/libtiff/;
-+    homepage = http://download.osgeo.org/libtiff;
-     license = licenses.libtiff;
-     platforms = platforms.unix;
-   };
+diff --git a/pkgs/applications/graphics/graphicsmagick/default.nix b/pkgs/applications/graphics/graphicsmagick/default.nix
+index 91f8e677adba..651bfafcead9 100644
+--- a/pkgs/applications/graphics/graphicsmagick/default.nix
++++ b/pkgs/applications/graphics/graphicsmagick/default.nix
+@@ -15,15 +15,15 @@ stdenv.mkDerivation {
+   patches = [
+     ./disable-popen.patch
+     (fetchpatch {
+-      url = "https://sources.debian.net/data/main/g/graphicsmagick/1.3.25-4/debian/patches/CVE-2016-7996_CVE-2016-7997.patch";
++      url = "https://sources.debian.net/data/main/g/graphicsmagick/1.3.25-5/debian/patches/CVE-2016-7996_CVE-2016-7997.patch";
+       sha256 = "0xsby2z8n7cnnln7szjznq7iaabq323wymvdjra59yb41aix74r2";
+     })
+     (fetchpatch {
+-      url = "https://sources.debian.net/data/main/g/graphicsmagick/1.3.25-4/debian/patches/CVE-2016-7800_part1.patch";
++      url = "https://sources.debian.net/data/main/g/graphicsmagick/1.3.25-5/debian/patches/CVE-2016-7800_part1.patch";
+       sha256 = "02s0x9bkbnm5wrd0d2x9ld4d9z5xqpfk310lyylyr5zlnhqxmwgn";
+     })
+     (fetchpatch {
+-      url = "https://sources.debian.net/data/main/g/graphicsmagick/1.3.25-4/debian/patches/CVE-2016-7800_part2.patch";
++      url = "https://sources.debian.net/data/main/g/graphicsmagick/1.3.25-5/debian/patches/CVE-2016-7800_part2.patch";
+       sha256 = "1h4xv3i1aq5avsd584rwa5sa7ca8f7w9ggmh7j2llqq5kymwsv5f";
+     })
+     (fetchpatch {
