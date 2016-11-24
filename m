@@ -1,46 +1,53 @@
 From: "Carl Sverre" <accounts@carlsverre.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] gpsoauth: 0.0.4 -> 0.2.0
-Date: Thu, 24 Nov 2016 03:29:18 +0000
-Message-ID: <20675.patch.8602f8216952@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] gmusicapi: 7.0.0 -> 10.1.0
+Date: Thu, 24 Nov 2016 03:29:19 +0000
+Message-ID: <20675.patch.5d62f80bb797@nixpkgs.nixlore.dev>
 In-Reply-To: <20675@nixpkgs.nixlore.dev>
 References: <20675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20675/commits/8602f821695238612c34d2a6864b38c2d8c6f4d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20675/commits/5d62f80bb7971a15398a9c18cc5786c127c77d7a
 X-GitHub-Login: carlsverre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d9c6c0237801..16785dee336c 100644
+index 16785dee336c..1facf70c0071 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7271,12 +7271,12 @@ in {
+@@ -7078,18 +7078,18 @@ in {
    };
  
-   gpsoauth = buildPythonPackage rec {
--    version = "0.0.4";
-+    version = "0.2.0";
-     name = "gpsoauth-${version}";
+   gmusicapi = with pkgs; buildPythonPackage rec {
+-    name = "gmusicapi-7.0.0";
++    name = "gmusicapi-10.1.0";
  
      src = pkgs.fetchurl {
-       url = "mirror://pypi/g/gpsoauth/${name}.tar.gz";
--      sha256 = "1mhd2lkl1f4fmia1cwxwik8gvqr5q16scjip7kfwzadh9a11n9kw";
-+      sha256 = "01zxw8rhml8xfwda7ba8983890bzwkfa55ijd6qf8qrdy6ja1ncn";
+-      url = "mirror://pypi/g/gmusicapi/gmusicapi-7.0.0.tar.gz";
+-      sha256 = "1zji4cgylyzz97cz69lywkbsn5nvvzrhk7iaqnpqpfvj9gwdchwn";
++      url = "mirror://pypi/g/gmusicapi/gmusicapi-10.1.0.tar.gz";
++      sha256 = "0smlrafh1bjzrcjzl7im8pf8f04gcnx92lf3g5qr7yzgq8k20xa2";
      };
  
      propagatedBuildInputs = with self; [
-@@ -7289,7 +7289,7 @@ in {
-       pyopenssl
-       pyasn1
-       pycparser
--      pycrypto
-+      pycryptodome
+       validictory
+       decorator
+       mutagen
+-      protobuf
++      protobuf3_0
+       setuptools
        requests2
-       six
+       dateutil
+@@ -7100,6 +7100,7 @@ in {
+       pyopenssl
+       gpsoauth
+       MechanicalSoup
++      future
      ];
+ 
+     meta = {
