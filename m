@@ -1,25 +1,37 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: there seems to be no official/documented way to enable gnome fast user switching
-Date: Thu, 24 Nov 2016 12:30:07 +0000
-Message-ID: <20687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] BItcoin and Electrum servers
+Date: Thu, 24 Nov 2016 12:38:44 +0000
+Message-ID: <20688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20687
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20688
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-my home desktop is a system that multiple users do in fact use,
-however with current nix, there seems to be a need, to always log out first,
+Add services to keep your own Electrum server node.
 
-i haven't found any documentation on re-enabling the feature on nix (and the details i find for other distros are imperative)
+###### Things done
 
-## Technical details
-
-* Nix version: 16.09
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20687
+
+Notice that while that seems to work, I haven't been able to use it because Electrum server is _very_ inefficient, to the point that my server is not fast enough to be synced with the network.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20688
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
