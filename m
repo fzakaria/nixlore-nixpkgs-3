@@ -1,15 +1,35 @@
-From: "rvirding" <rvirding@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lfe: 1.1.1 -> 1.2.1
-Date: Thu, 24 Nov 2016 00:02:28 +0000
-Message-ID: <20666.c262659319@nixpkgs.nixlore.dev>
-In-Reply-To: <20666@nixpkgs.nixlore.dev>
-References: <20666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Nixos Vulnerability Patch Rollup: #10
+Date: Thu, 24 Nov 2016 00:22:08 +0000
+Message-ID: <20668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20666#issuecomment-262659319
-X-GitHub-Login: rvirding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20668
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, 1.2.1 now works. There were illegal patterns in the test files which I had not checked. They have been fixed, at least the ones that occurred in the tests. I have updated the tags 1.2.1 and v1.2.1 to point to the new commit in master. The old commit is still there, but now untagged.
+###### Motivation for this change
+
+Roll-up all changes in to one merge to prevent multiple mass rebuilds.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+re: https://github.com/NixOS/nixpkgs/issues/20647
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20668
+base-commit: 2e74e24c855ee3e33998c4567d93089c31550bea
