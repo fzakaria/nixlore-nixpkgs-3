@@ -1,172 +1,231 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bitcoind service: init
-Date: Thu, 24 Nov 2016 12:38:46 +0000
-Message-ID: <20688.patch.6f16ee77ad6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] electrum-server service: init
+Date: Thu, 24 Nov 2016 12:38:47 +0000
+Message-ID: <20688.patch.91e65408007c@nixpkgs.nixlore.dev>
 In-Reply-To: <20688@nixpkgs.nixlore.dev>
 References: <20688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20688/commits/6f16ee77ad6e1bf1055dc91820bbc2fde2e8912d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20688/commits/91e65408007cfab826c3e191d33e4f7a1ea4f746
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/ids.nix               |   2 +
- nixos/modules/module-list.nix            |   1 +
- nixos/modules/services/misc/bitcoind.nix | 113 +++++++++++++++++++++++
- 3 files changed, 116 insertions(+)
- create mode 100644 nixos/modules/services/misc/bitcoind.nix
+ nixos/modules/misc/ids.nix                    |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ .../modules/services/misc/electrum-server.nix | 172 ++++++++++++++++++
+ 3 files changed, 175 insertions(+)
+ create mode 100644 nixos/modules/services/misc/electrum-server.nix
 
 diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index b61c1f4799ec..f5276f93d41b 100644
+index f5276f93d41b..ec03009ad694 100644
 --- a/nixos/modules/misc/ids.nix
 +++ b/nixos/modules/misc/ids.nix
-@@ -281,6 +281,7 @@
-       ipfs  = 261;
+@@ -282,6 +282,7 @@
        stanchion = 262;
        riak-cs = 263;
-+      bitcoind = 264;
+       bitcoind = 264;
++      electrum-server = 265;
  
        # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
  
-@@ -532,6 +533,7 @@
-       ipfs = 261;
+@@ -534,6 +535,7 @@
        stanchion = 262;
        riak-cs = 263;
-+      #bitcoind = 264; # unused
+       #bitcoind = 264; # unused
++      #electrum-server = 265; # unused
  
        # When adding a gid, make sure it doesn't match an existing
        # uid. Users and groups with the same name should have equal
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index d82f1fbc54fd..cbe041c70d6f 100644
+index cbe041c70d6f..b08bcc494576 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -231,6 +231,7 @@
-   ./services/misc/apache-kafka.nix
-   ./services/misc/autofs.nix
-   ./services/misc/bepasty.nix
-+  ./services/misc/bitcoind.nix
-   ./services/misc/canto-daemon.nix
-   ./services/misc/calibre-server.nix
-   ./services/misc/cfdyndns.nix
-diff --git a/nixos/modules/services/misc/bitcoind.nix b/nixos/modules/services/misc/bitcoind.nix
+@@ -246,6 +246,7 @@
+   ./services/misc/emby.nix
+   ./services/misc/errbot.nix
+   ./services/misc/etcd.nix
++  ./services/misc/electrum-server.nix
+   ./services/misc/felix.nix
+   ./services/misc/folding-at-home.nix
+   ./services/misc/gammu-smsd.nix
+diff --git a/nixos/modules/services/misc/electrum-server.nix b/nixos/modules/services/misc/electrum-server.nix
 new file mode 100644
-index 000000000000..8ceccd9cd176
+index 000000000000..b6803ba96520
 --- /dev/null
-+++ b/nixos/modules/services/misc/bitcoind.nix
-@@ -0,0 +1,113 @@
++++ b/nixos/modules/services/misc/electrum-server.nix
+@@ -0,0 +1,172 @@
 +{ config, lib, pkgs, ... }:
 +
 +with lib;
 +
 +let
 +
-+  cfg = config.services.bitcoind;
++  cfg = config.services.electrum-server;
 +
-+  args = [
-+    "-disablewallet"
-+    "-server"
-+    "-txindex"
-+    "-datadir=${cfg.dataDir}"
-+    "-port=${toString cfg.port}"
-+    "-rpcbind=${cfg.rpcAddress}"
-+    "-rpcport=${toString cfg.rpcPort}"
-+    "-rpcuser=${cfg.rpcUser}"
-+    "-rpcpassword=${cfg.rpcPassword}"
-+  ] ++ map (x: "-rpcallowip=${x}") cfg.rpcAllowIp
-+    ++ cfg.extraOptions;
++  configFile = pkgs.writeText "electrum.conf" ''
++    [server]
++    # hostname. set it to a FQDN in order to be reached from outside
++    host = ${cfg.hostname}
++    # paths
++    # logfile = /var/log/electrum.log
++    # ports
++    electrum_rpc_port = ${toString cfg.rpcPort}
++    stratum_tcp_port = ${toString cfg.stratumPort}
++    # SSL
++    ${optionalString (cfg.sslCert != null) "ssl_certfile = ${cfg.sslCert}"}
++    ${optionalString (cfg.sslKey != null) "ssl_keyfile = ${cfg.sslKey}"}
++    ${optionalString (cfg.stratumSSLPort != null) "stratum_tcp_ssl_port = ${toString cfg.stratumSSLPort}"}
++
++    [leveldb]
++    # path to your database
++    path = ${cfg.dataDir}
++    pruning_limit = ${toString cfg.pruningLimit}
++
++    [bitcoind]
++    bitcoind_host = ${cfg.bitcoindHost}
++    bitcoind_port = ${toString cfg.bitcoindPort}
++    bitcoind_user = ${cfg.bitcoindUser}
++    bitcoind_password = ${cfg.bitcoindPassword}
++  '';
 +
 +in {
 +  options = {
-+    services.bitcoind = {
++    services.electrum-server = {
 +
 +      enable = mkOption {
 +        type = types.bool;
 +        default = false;
-+        description = "Whether to enable Bitcoin daemon";
++        description = "Whether to enable Electrum server daemon";
 +      };
 +
 +      dataDir = mkOption {
 +        type = types.path;
-+        default = "/var/lib/bitcoind";
-+        description = "Directory to contain blockchain";
++        default = "/var/lib/electrum-server";
++        description = "Data directory for Electrum server database";
 +      };
 +
-+      port = mkOption {
-+        type = types.int;
-+        default = 8333;
-+        description = "Port for incoming connections";
-+      };
-+
-+      rpcAddress = mkOption {
++      hostname = mkOption {
 +        type = types.str;
-+        default = "127.0.0.1";
-+        example = "0.0.0.0";
-+        description = "Address to which Bitcoin RPC listener is bound";
++        default = "localhost";
++        description = "Hostname to bind Electrum server to";
 +      };
 +
 +      rpcPort = mkOption {
 +        type = types.int;
++        default = 8000;
++        description = "RPC port for Electrum server";
++      };
++
++      stratumPort = mkOption {
++        type = types.int;
++        default = 50001;
++        description = "Stratum port for Electrum server";
++      };
++
++      stratumSSLPort = mkOption {
++        type = types.nullOr types.int;
++        default = null;
++        example = 50002;
++        description = "SSL Stratum port for Electrum server";
++      };
++
++      sslCert = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = "SSL certificate to use.";
++      };
++
++      sslKey = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = "SSL key to use.";
++      };
++
++      bitcoindHost = mkOption {
++        type = types.str;
++        default = "localhost";
++        description = "Bitcoin server host to use with Electrum";
++      };
++
++      bitcoindPort = mkOption {
++        type = types.int;
 +        default = 8332;
-+        description = "Port to which Bitcoin RPC listener is bound";
++        description = "Bitcoin server port to use with Electrum";
 +      };
 +
-+      rpcAllowIp = mkOption {
-+        type = types.listOf types.str;
-+        default = [ "127.0.0.1" ];
-+        description = "Allowed source IP addresses to connect to the daemon";
++      user = mkOption {
++        type = types.str;
++        default = "electrum-server";
++        description = "User to run Electrum server";
 +      };
 +
-+      rpcUser = mkOption {
++      group = mkOption {
++        type = types.str;
++        default = "nogroup";
++        description = "Group to run Electrum server";
++      };
++
++      bitcoindUser = mkOption {
 +        type = types.str;
 +        default = "guest";
-+        description = "RPC user for logging in into bitcoind";
++        description = "Bitcoin server user";
 +      };
 +
-+      rpcPassword = mkOption {
++      bitcoindPassword = mkOption {
 +        type = types.str;
 +        default = "guest";
-+        description = "RPC password for logging in into bitcoind. WARNING: It will be globally accessible in the Nix store!";
++        description = "Bitcoin server password. WARNING: it will be globally accessible in the Nix store!";
 +      };
 +
-+      extraOptions = mkOption {
-+        type = types.listOf types.str;
-+        default = [];
-+        description = "Extra command line options for the Bitcoin daemon";
++      pruningLimit = mkOption {
++        type = types.int;
++        default = 100;
++        description = "For each address, history will be pruned if it is longer than this limit";
 +      };
 +
 +    };
 +  };
 +
-+  config = mkIf cfg.enable {
++  config = mkIf cfg.enable (mkMerge [
++    (mkIf (cfg.sslCert != null || cfg.sslKey != null) {
++      services.electrum-server.stratumSSLPort = mkDefault 50002;
++    })
 +
-+    users.extraUsers.bitcoind = {
-+      uid = config.ids.uids.bitcoind;
-+      group = "nogroup";
-+      home = cfg.dataDir;
-+      createHome = true;
-+    };
-+
-+    systemd.services.bitcoind = {
-+      after = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      serviceConfig = {
-+        User = "bitcoind";
-+        Group = "nogroup";
-+        ExecStart = "${pkgs.altcoins.bitcoind}/bin/bitcoind ${escapeShellArgs args}";
-+        PermissionsStartOnly = true;
++    { assertions = singleton {
++        assertion = all (x: x == (cfg.stratumSSLPort != null)) [(cfg.sslCert != null) (cfg.sslKey != null)];
++        message = "You should specify both SSL certificate and key for Electrum server";
 +      };
 +
-+      preStart = ''
-+        if [ ! -d "${cfg.dataDir}" ]; then
-+          mkdir -p "${cfg.dataDir}"
-+          chown bitcoind:nogroup "${cfg.dataDir}"
-+        fi
-+      '';
-+    };
++      users.extraUsers = mkIf (cfg.user == "electrum-server") {
++        electrum-server = {
++          uid = config.ids.uids.electrum-server;
++          group = cfg.group;
++          home = cfg.dataDir;
++          createHome = true;
++        };
++      };
 +
-+  };
++      systemd.services.electrum-server = {
++        after = [ "network.target" ];
++        wantedBy = [ "multi-user.target" ];
++
++        serviceConfig = {
++          User = cfg.user;
++          Group = cfg.group;
++          ExecStart = "${pkgs.electrum-server}/bin/run_electrum_server.py --conf ${configFile}";
++          PermissionsStartOnly = true;
++        };
++
++        preStart = ''
++          if [ ! -d "${cfg.dataDir}" ]; then
++            mkdir -p "${cfg.dataDir}"
++            chown "${cfg.user}:${cfg.group}" "${cfg.dataDir}"
++          fi
++        '';
++      };
++    }
++  ]);
 +}
