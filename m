@@ -1,15 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portaudio: 19-20140130 -> 19-20161030
-Date: Fri, 25 Nov 2016 06:51:53 +0000
-Message-ID: <20592.c262891603@nixpkgs.nixlore.dev>
-In-Reply-To: <20592@nixpkgs.nixlore.dev>
-References: <20592@nixpkgs.nixlore.dev>
+Subject: Re: Haskell packages that depend on JVM fail to build: "missing C library: jvm"
+Date: Fri, 25 Nov 2016 06:55:23 +0000
+Message-ID: <20669.c262891963@nixpkgs.nixlore.dev>
+In-Reply-To: <20669@nixpkgs.nixlore.dev>
+References: <20669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20592#issuecomment-262891603
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20669#issuecomment-262891963
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meaning you most likely haven't tested building from the new source at all.
+Adding my snippet to configuration-common.nix made it build and it was loadable in ghci, so that was meant as inspiration to a more permanent patch for nixpkgs. :)
+
+This should work in your configuration.nix:
+
+    pkgs :
+    {
+      packageOverrides = super: let self = super.pkgs; in
+      {
+        haskellPackageOverrides = with self.haskell.lib; super.haskellPackages.override {
+          overrides = hself: hsuper: {
+            jni3 = overrideCabal hself.jni (drv: {
+              extraLibraries = (drv.extraLibraries or []) ++ [ self.openjdk ];
+              configureFlags = (drv.configureFlags or []) ++ [
+                "--extra-lib-dirs=${self.openjdk}/lib/openjdk/jre/lib/amd64/server"
+              ];
+            });
+          };
+        };
+      };
+    };
