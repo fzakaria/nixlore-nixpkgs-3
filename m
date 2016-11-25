@@ -1,20 +1,21 @@
-From: "fubarbaz" <fubarbaz@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Wrong quoting
-Date: Fri, 25 Nov 2016 13:56:39 +0000
-Message-ID: <20713@nixpkgs.nixlore.dev>
+Subject: [pkg-request] julia: upgrade stable from 0.4.6 to 0.5.0
+Date: Fri, 25 Nov 2016 14:04:03 +0000
+Message-ID: <20714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20713
-X-GitHub-Login: fubarbaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20714
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In many files $HOME is referenced, instead of "$HOME". Here is an example:
+## Issue description
+It has been a while since julia 0.5.0 is stable (2 months now). Julia git cannot be used because of the "-dev" added to the version number that leads to bug like this in Compat: https://github.com/JuliaLang/Compat.jl/issues/241
 
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/display-managers/default.nix#L85-L86
+I've checked out julia-git to 3c9d75391c72d7c32eea75ff187ce77b2d5effc8 and it does work (except for #19472 that needs LD_LIBRARY_PATH to be fixed)
 
-It is perfectly possible to have a home dir like '/;rm -r -f /'
+Thanks
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20713
+GitHub: https://github.com/NixOS/nixpkgs/issues/20714
