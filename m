@@ -1,17 +1,17 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jre8: minimize minimal build and add more GUI dependencies to the regular one
-Date: Fri, 25 Nov 2016 11:01:45 +0000
-Message-ID: <19167.c262932934@nixpkgs.nixlore.dev>
-In-Reply-To: <19167@nixpkgs.nixlore.dev>
-References: <19167@nixpkgs.nixlore.dev>
+Subject: Re: julia-git miss libLLVM.so
+Date: Fri, 25 Nov 2016 12:20:24 +0000
+Message-ID: <19472.c262945847@nixpkgs.nixlore.dev>
+In-Reply-To: <19472@nixpkgs.nixlore.dev>
+References: <19472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19167#issuecomment-262932934
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19472#issuecomment-262945847
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar, I'm on nixpkgs master, and I still can't use -Dswing.defaultlaf=com.sun.java.swing.plaf.gtk.GTKLookAndFeel  with neither openjdk nor oraclejre, as it doesn't find  GTKLookAndFeel.
+It's not "user experience". It's broken even with nix-env -iA nixos.julia-git
 
-How do I diagnose this?
+The library is under $out/lib/julia
