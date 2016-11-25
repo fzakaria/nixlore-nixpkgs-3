@@ -1,84 +1,34 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sks: init at 1.1.6
-Date: Fri, 25 Nov 2016 16:15:03 +0000
-Message-ID: <20717.patch.6c4557424252@nixpkgs.nixlore.dev>
-In-Reply-To: <20717@nixpkgs.nixlore.dev>
-References: <20717@nixpkgs.nixlore.dev>
+Subject: Allow root login with password into installation image
+Date: Fri, 25 Nov 2016 16:22:38 +0000
+Message-ID: <20718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20717/commits/6c4557424252a9b330b1253d4bbac555a7ba4d01
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20718
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sks/default.nix    | 45 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/servers/sks/default.nix
+## Issue description
 
-diff --git a/pkgs/servers/sks/default.nix b/pkgs/servers/sks/default.nix
-new file mode 100644
-index 000000000000..9149f050655c
---- /dev/null
-+++ b/pkgs/servers/sks/default.nix
-@@ -0,0 +1,45 @@
-+{ stdenv, fetchFromBitbucket, ocaml, zlib, db48, perl }:
-+
-+stdenv.mkDerivation rec {
-+  name = "sks-${version}";
-+  version = "1.1.6";
-+
-+  src = fetchFromBitbucket {
-+    owner = "skskeyserver";
-+    repo = "sks-keyserver";
-+    rev = "${version}";
-+    sha256 = "00q5ma5rvl10rkc6cdw8d69bddgrmvy0ckqj3hbisy65l4idj2zm";
-+  };
-+
-+  buildInputs = [ ocaml zlib db48 perl ];
-+
-+  makeFlags = [ "PREFIX=$(out)" "MANDIR=$(out)/share/man" ];
-+  preConfigure = ''
-+    cp Makefile.local.unused Makefile.local
-+    sed -i \
-+      -e "s:^LIBDB=.*$:LIBDB=-ldb-4.8:g" \
-+      Makefile.local
-+  '';
-+
-+  preBuild = "make dep";
-+
-+  doCheck = true;
-+  checkPhase = "./sks unit_test";
-+
-+  meta = with stdenv.lib; {
-+    description = "An OpenPGP keyserver whose goal is to provide easy to
-+      deploy, decentralized, and highly reliable synchronization";
-+    longDescription = ''
-+      SKS is an OpenPGP keyserver whose goal is to provide easy to deploy,
-+      decentralized, and highly reliable synchronization. That means that a key
-+      submitted to one SKS server will quickly be distributed to all key
-+      servers, and even wildly out-of-date servers, or servers that experience
-+      spotty connectivity, can fully synchronize with rest of the system.
-+    '';
-+    inherit (src.meta) homepage;
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ primeos ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 51a7dea2e684..d0264bb7ae1d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3678,6 +3678,8 @@ in
- 
-   skippy-xd = callPackage ../tools/X11/skippy-xd {};
- 
-+  sks = callPackage ../servers/sks { };
-+
-   skydns = callPackage ../servers/skydns { };
- 
-   sipcalc = callPackage ../tools/networking/sipcalc { };
+I was trying to get access to a nixos installer image via ssh. However I'm not able to login even after enabling sshd and setting a password.
+
+I assume by setting `permitRootLogin = "yes";` for the generated installer ISO would allow to enable SSH via the steps described below would be an improvement.
+
+### Steps to reproduce
+
+1. boot the nixos installation iso for 17.03-pre
+2. enable sshd with `systemctl start sshd`
+3. set a password for root with `passwd`
+4. try to login from another machine via `ssh root@your-machine.local`
+5. login is not possible with the password set.
+
+## Technical details
+
+* System: NixOS 17.03pre95306.a24728f (Gorilla)nix
+* Nix version: 1.11.4
+* Nixpkgs version: -
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20718
