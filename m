@@ -1,17 +1,29 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustUnstable builds rustc twice
-Date: Fri, 25 Nov 2016 09:05:15 +0000
-Message-ID: <20692.c262910667@nixpkgs.nixlore.dev>
-In-Reply-To: <20692@nixpkgs.nixlore.dev>
-References: <20692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Greybird: 2016-09-13 -> 2016-11-15
+Date: Fri, 25 Nov 2016 09:09:41 +0000
+Message-ID: <20709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20692#issuecomment-262910667
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20709
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's a modified version of a gist someone in the irc channel gave me, but I can't find it anymore (else I'd like to give credit).
+###### Things done
 
-@the-kenny: that looks to me like @Ericson2314's rustc-nightly expression, which, as I understand it, is currently maintained as: <https://github.com/solson/rust-nightly-nix>
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20709
+base-commit: 841b19500a51a98e36948b426943a206b8b392f2
