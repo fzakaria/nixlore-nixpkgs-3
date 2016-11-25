@@ -1,15 +1,19 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] help2man: fix source file hash
-Date: Fri, 25 Nov 2016 02:07:17 +0000
-Message-ID: <20700.c262866916@nixpkgs.nixlore.dev>
-In-Reply-To: <20700@nixpkgs.nixlore.dev>
-References: <20700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] less: Adjust version after disappearance of source package
+Date: Fri, 25 Nov 2016 02:14:56 +0000
+Message-ID: <20702.c262867551@nixpkgs.nixlore.dev>
+In-Reply-To: <20702@nixpkgs.nixlore.dev>
+References: <20702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20700#issuecomment-262866916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20702#issuecomment-262867551
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please use `git cherry-pick -x` so that a reference to the original is retained in the history
+Alternatively, upgrade to 487, but I agree it makes sense to go with what upstream recommends.
+
+This effectively reverts 473e5a425198123eacb013840f2c8e011b4de1d5
+
+Also, please note that the contribution guidelines mandate that commits that change packages have subjects of the form `pkg-name: brief description`.
