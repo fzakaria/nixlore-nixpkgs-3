@@ -1,51 +1,37 @@
 From: "Stefan Siegl" <stesie@brokenpipe.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] idea.pycharm-{community,professional}: 2016.2.3 -> 2016.3
-Date: Fri, 25 Nov 2016 13:31:37 +0000
-Message-ID: <20712.patch.cb8f804b1d92@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] idea.phpstorm: 2016.2.2 -> 2016.3
+Date: Fri, 25 Nov 2016 13:31:38 +0000
+Message-ID: <20712.patch.e87f28fbb115@nixpkgs.nixlore.dev>
 In-Reply-To: <20712@nixpkgs.nixlore.dev>
 References: <20712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20712/commits/cb8f804b1d9269846abf288343c43ae89f6bafda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20712/commits/e87f28fbb115ac09b01574d70e8f145d1005aae1
 X-GitHub-Login: stesie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/idea/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/editors/idea/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/idea/default.nix b/pkgs/applications/editors/idea/default.nix
-index 5d7ad644d1eb..54e6c0ca3e0a 100644
+index 54e6c0ca3e0a..8730dd834450 100644
 --- a/pkgs/applications/editors/idea/default.nix
 +++ b/pkgs/applications/editors/idea/default.nix
-@@ -240,24 +240,24 @@ in
+@@ -264,12 +264,12 @@ in
  
-   pycharm-community = buildPycharm rec {
-     name = "pycharm-community-${version}";
--    version = "2016.2.3";
+   phpstorm = buildPhpStorm rec {
+     name = "phpstorm-${version}";
+-    version = "2016.2.2";
 +    version = "2016.3";
-     description = "PyCharm Community Edition";
-     license = stdenv.lib.licenses.asl20;
-     src = fetchurl {
-       url = "https://download.jetbrains.com/python/${name}.tar.gz";
--      sha256 = "0nph0dp0a2y6vrbc1a2d5iy1fzhm4wbkp6kpdk6mcfpnz5ppz84f";
-+      sha256 = "1pi822ihzy58jszdy7y2pyni6pki9ih8s9xdbwlbwg9vck1iqprs";
-     };
-     wmClass = "jetbrains-pycharm-ce";
-   };
- 
-   pycharm-professional = buildPycharm rec {
-     name = "pycharm-professional-${version}";
--    version = "2016.2.3";
-+    version = "2016.3";
-     description = "PyCharm Professional Edition";
+     description = "Professional IDE for Web and PHP developers";
      license = stdenv.lib.licenses.unfree;
      src = fetchurl {
-       url = "https://download.jetbrains.com/python/${name}.tar.gz";
--      sha256 = "0pjgdwpkbf6fgrhml97inmsjavz1n9l4ns1pnhv3mssnribg3vm1";
-+      sha256 = "1b4ib77wzg0y12si8zqrfwbhv4kvmy9nm5dsrdr3k7f89dqg3279";
+       url = "https://download.jetbrains.com/webide/PhpStorm-${version}.tar.gz";
+-      sha256 = "0np0ypqga1xx9zq0qwpxiw9xdkr7k0jcdv1w790aafjar7a5qbyz";
++      sha256 = "0hzjhwij2x3b5fqwyd69h24ld13bpc2bf9wdcd1jy758waf0d91y";
      };
-     wmClass = "jetbrains-pycharm";
+     wmClass = "jetbrains-phpstorm";
    };
