@@ -1,17 +1,49 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse service: Make url_preview_enabled optional
-Date: Fri, 25 Nov 2016 04:47:49 +0000
-Message-ID: <20609.c262880223@nixpkgs.nixlore.dev>
-In-Reply-To: <20609@nixpkgs.nixlore.dev>
-References: <20609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Emacs macport version fix
+Date: Fri, 25 Nov 2016 06:31:29 +0000
+Message-ID: <20706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20609#issuecomment-262880223
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20706
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eqyiel The defaults are defined [in the source](https://github.com/matrix-org/synapse/blob/master/synapse/config/repository.py#L165).
+###### Motivation for this change
 
-edit: Er, nevermind, I see that's what you linked to already. I'd think defaulting to the suggested options would be safest, since we can update that default in the face of errors while an individual admin might not, but I don't feel strongly about it.
+This sets MAC_OS_X_VERSION_MIN_REQUIRED=1090 to get the emacs25macport working again. This should also be needed for emacs24macport.
+
+Also: update to emacs-mac 6.1.
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+
+Previously emacs-macport was giving the error:
+
+- AppKit/AppKit.h: present but cannot be compiled
+- Carbon/Carbon.h: present but cannot be compiled
+
+This adds "MAC_OS_X_VERSION_MIN_REQUIRED=1090" to CFLAGS to allow them
+to compile with the new 10.10 headers.
+
+Fixes #20682.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20706
+base-commit: 44122e2c0ffb264e56e09d8b40595b5b30177bb1
