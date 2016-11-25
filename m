@@ -1,33 +1,16 @@
-From: "sh01" <sh01@users.noreply.github.com>
+From: "Sebastian Hagen" <sh_c_git@memespace.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] less: 483 -> 481: Use recommended upstream version since less-483.tar.gz has disappeared
-Date: Fri, 25 Nov 2016 12:22:06 +0000
-Message-ID: <20711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] less: 483 -> 481: Use recommended upstream version since less-483.tar.gz has disappeared
+Date: Fri, 25 Nov 2016 12:22:07 +0000
+Message-ID: <20711.patch.b958203bedc8@nixpkgs.nixlore.dev>
+In-Reply-To: <20711@nixpkgs.nixlore.dev>
+References: <20711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20711/commits/b958203bedc8f0370513fbec30e8408599771313
 X-GitHub-Login: sh01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-Cherrypick version downgrade of package "less" into release-16.09 to make it buildable once more in that version.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
 
 This is a fix for the current package source file
   http://www.greenwoodsoftware.com/less/less-483.tar.gz
@@ -40,7 +23,25 @@ upgrade since
   b) Upstream is unreliable about keeping experimental versions around.
 
 (cherry picked from commit 0f9f74f1d5c33172b5d46659f3bba0a711ff665d)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/20711
-base-commit: 64ef4e78ae573447fb06532615333108a9ae40c9
+ pkgs/tools/misc/less/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/less/default.nix b/pkgs/tools/misc/less/default.nix
+index 910b4963f012..9693556862bd 100644
+--- a/pkgs/tools/misc/less/default.nix
++++ b/pkgs/tools/misc/less/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, ncurses, lessSecure ? false }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "less-483";
++  name = "less-481";
+ 
+   src = fetchurl {
+     url = "http://www.greenwoodsoftware.com/less/${name}.tar.gz";
+-    sha256 = "07z43kwbmba2wh3q1gps09l72p8izfagygmqq1izi50s2h51mfvy";
++    sha256 = "19fxj0h10y5bhr3a1xa7kqvnwl44db3sdypz8jxl1q79yln8z8rz";
+   };
+ 
+   configureFlags = [ "--sysconfdir=/etc" ] # Look for ‘sysless’ in /etc.
