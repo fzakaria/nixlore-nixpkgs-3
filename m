@@ -1,30 +1,15 @@
-From: "mikael-andersson" <mikael-andersson@users.noreply.github.com>
+From: "TikhonJelvis" <TikhonJelvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spam Assassin Server: IPv6 related error in Perl when invoking sa-update
-Date: Fri, 25 Nov 2016 00:30:03 +0000
-Message-ID: <20450.c262859486@nixpkgs.nixlore.dev>
-In-Reply-To: <20450@nixpkgs.nixlore.dev>
-References: <20450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-24.5-mac-5.15: fixed package by adding build tools
+Date: Fri, 25 Nov 2016 00:47:01 +0000
+Message-ID: <20536.c262860519@nixpkgs.nixlore.dev>
+In-Reply-To: <20536@nixpkgs.nixlore.dev>
+References: <20536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20450#issuecomment-262859486
-X-GitHub-Login: mikael-andersson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20536#issuecomment-262860519
+X-GitHub-Login: TikhonJelvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After having seen that one can run sa-update with only IPv4 support, I got an idea, since I got a 'Bad arg length Socket::pack_sockaddr_in6', I invoked `sa-update -4`. This made sa-update to complain about:
-
-config: no configuration text or files found! do you need to run 'sa-update'?
-Timeout::_run: check: no loaded plugin implements 'check_main': cannot scan!
-Check that the necessary '.pre' files are in the config directory.
-At a minimum, v320.pre loads the Check plugin which is required.
-
-This looked much more promising. In spamassassin.nix, I found `CONFDIR=/etc/spamassassin`. I verified that this directory did not contain any configuration and copied v320.pre from $(dirname $(readlink /run/current-system/sw/bin/spamd))/../share/spamassassin/
-
-Now sa-update -4 seems to update successfully.
-
-To me it seems to be a bug when running sa-update with IPv6 support.
-
-I have not debugged the Perl more so I really do not know why `Socket::pack_sockaddr_in6` is 0 length.
-
-I do not have much knowledge about IPv6 but it seems I have been assigned an IPv6 address on my active network interface, so the problem is probably not that an IPv6 address is missing. Although an IPv6 address would be missing, I do not think one should get such a Perl error.
+Okay, if I'm understanding correctly, I'm running into the same bug as #20682? Is there anything I should do, or should I just wait for that problem to be resolved? I don't think I'm familiar enough with the package to try fixing that problem myself.
