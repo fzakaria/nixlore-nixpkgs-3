@@ -1,16 +1,35 @@
-From: "sh01" <sh01@users.noreply.github.com>
+From: "svend" <svend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] help2man: fix source file hash
-Date: Fri, 25 Nov 2016 20:32:06 +0000
-Message-ID: <20700.c263019572@nixpkgs.nixlore.dev>
-In-Reply-To: <20700@nixpkgs.nixlore.dev>
-References: <20700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librecad: 2.0.10 -> 2.1.3
+Date: Fri, 25 Nov 2016 20:33:37 +0000
+Message-ID: <20720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20700#issuecomment-263019572
-X-GitHub-Login: sh01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20720
+X-GitHub-Login: svend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay; I've switched it to the staging branch.
-What's the precise process, here? Will it get merged into release-16.09 automatically after a while, or will I eventually need to follow up with another pull request for that?
+###### Motivation for this change
+
+Upgrade librecad to 2.1.3
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20720
+base-commit: baea6a8d824c3ac4b1a32f43fa1987090a7bf08d
