@@ -1,19 +1,34 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: openssl: add ubuntu version symbols to openssl-steam
-Date: Fri, 25 Nov 2016 23:34:55 +0000
-Message-ID: <20721.c263032461@nixpkgs.nixlore.dev>
-In-Reply-To: <20721@nixpkgs.nixlore.dev>
-References: <20721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.magic-wormhole: enable tests
+Date: Fri, 25 Nov 2016 23:37:20 +0000
+Message-ID: <20722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20721#issuecomment-263032461
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20722
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* This is a huge patch. Could it be fetched using fetchurl instead of keeping it in tree?
+###### Motivation for this change
 
-* How is this patch going to be maintained? We frequently need to do urgent OpenSSL upgrades so we don't want to have figure out how to update this patch first.
 
-* Maybe this patch can be applied to the OpenSSL used by Steam only? It does not seem relevant anywhere else.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20722
+base-commit: c6caa45d4fff7dc20d1dc1a2eb67e8370d92cab9
