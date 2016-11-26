@@ -1,15 +1,33 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "gkleen" <gkleen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcWithPackages: fix env NIX_GHC_LIBDIR value
-Date: Sat, 26 Nov 2016 19:34:47 +0000
-Message-ID: <20731.c263081457@nixpkgs.nixlore.dev>
-In-Reply-To: <20731@nixpkgs.nixlore.dev>
-References: <20731@nixpkgs.nixlore.dev>
+Subject: google-chrome fails due to missing libxcb
+Date: Sat, 26 Nov 2016 19:48:09 +0000
+Message-ID: <20741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20731#issuecomment-263081457
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20741
+X-GitHub-Login: gkleen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently the variable was broken by @Profpatsch's change 499e4e6393020443f7b3c485a67f0ba8e0205ea3. Hmm. Let me think about this for a moment.
+## Issue description
+
+Google Chrome fails to start saying it can't find `libxcb`:
+~~~
+/nix/store/azrxzx4qwbsrmbh2j82brbls8k1lcsvx-google-chrome-55.0.2873.0/share/google/chrome-unstable/google-chrome-unstable: error while loading shared libraries: libxcb.so.1: cannot open shared object file: No such file or directory
+~~~
+
+### Steps to reproduce
+
+~~~ {.bash}
+nix-shell -p google-chrome-dev -I nixpkgs=https://d3g5gsiof5omrk.cloudfront.net/nixos/unstable/nixos-17.03pre95306.a24728f/nixexprs.tar.xz --run google-chrome-unstable
+~~~
+
+## Technical details
+
+* System: `17.03pre95306.a24728f (Gorilla)`
+* Nix version: `nix-env (Nix) 1.11.4`
+* Nixpkgs version: `17.03pre95306.a24728f`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20741
