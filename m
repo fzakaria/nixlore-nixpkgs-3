@@ -1,15 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] help2man: fix source file hash
-Date: Sat, 26 Nov 2016 16:10:38 +0000
-Message-ID: <20700.c263071407@nixpkgs.nixlore.dev>
-In-Reply-To: <20700@nixpkgs.nixlore.dev>
-References: <20700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] su-exec: init at 0.2
+Date: Sat, 26 Nov 2016 16:28:21 +0000
+Message-ID: <20736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20700#issuecomment-263071407
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20736
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm confident that channels have always waited for all builds to finish (in addition to updating only if a `tested` job succeeds). EDIT: in my mind it's related to the fact that it was the point where binaries used to be uploaded to the binary cache, though that's fortunately done immediately after each build nowadays.
+###### Motivation for this change
+
+Package is missing
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20736
+base-commit: 57d3827d49a6b6c2531e16af2c7f5a25983e6da2
