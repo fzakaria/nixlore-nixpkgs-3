@@ -1,15 +1,18 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] f3: newer git rev, build extra binaries
-Date: Sat, 26 Nov 2016 16:03:09 +0000
-Message-ID: <20724.c263071019@nixpkgs.nixlore.dev>
-In-Reply-To: <20724@nixpkgs.nixlore.dev>
-References: <20724@nixpkgs.nixlore.dev>
+Subject: nixos-unstable doesn't update anymore
+Date: Sat, 26 Nov 2016 16:05:35 +0000
+Message-ID: <20735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20724#issuecomment-263071019
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20735
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested binaries and worked for me.Thanks! :+1:
+There have been no updates for over two weeks now, despite the fact there have been several [tested](http://hydra.nixos.org/job/nixos/trunk-combined/tested/all?page=1) builds succeeding since then.
+
+Any ideas? I fear it might be some problem requiring a Hydra admin &ndash; /cc @edolstra &ndash; but I can't see anything suspicious.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20735
