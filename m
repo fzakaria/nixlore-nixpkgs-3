@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: openssl: add ubuntu version symbols to openssl-steam
-Date: Sat, 26 Nov 2016 07:32:45 +0000
-Message-ID: <20721.c263049337@nixpkgs.nixlore.dev>
-In-Reply-To: <20721@nixpkgs.nixlore.dev>
-References: <20721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] rambox: build from sources
+Date: Sat, 26 Nov 2016 08:04:49 +0000
+Message-ID: <20657.c263050451@nixpkgs.nixlore.dev>
+In-Reply-To: <20657@nixpkgs.nixlore.dev>
+References: <20657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20721#issuecomment-263049337
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20657#issuecomment-263050451
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@corngood this does not fix the issue.
+I do not know how this can be fixed. That's why I accepted the precompiled application in the first place.
