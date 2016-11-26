@@ -1,18 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-unstable doesn't update anymore
-Date: Sat, 26 Nov 2016 16:05:35 +0000
-Message-ID: <20735@nixpkgs.nixlore.dev>
+Subject: Re: Allow root login with password into installation image
+Date: Sat, 26 Nov 2016 16:05:49 +0000
+Message-ID: <20718.c263071161@nixpkgs.nixlore.dev>
+In-Reply-To: <20718@nixpkgs.nixlore.dev>
+References: <20718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20735
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20718#issuecomment-263071161
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There have been no updates for over two weeks now, despite the fact there have been several [tested](http://hydra.nixos.org/job/nixos/trunk-combined/tested/all?page=1) builds succeeding since then.
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/profiles/installation-device.nix#L48
 
-Any ideas? I fear it might be some problem requiring a Hydra admin &ndash; /cc @edolstra &ndash; but I can't see anything suspicious.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20735
+line 49 enables the service, and 50 disables automatic startup
