@@ -1,17 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Emacs macport version fix
-Date: Sat, 26 Nov 2016 01:30:16 +0000
-Message-ID: <20706.c263037574@nixpkgs.nixlore.dev>
-In-Reply-To: <20706@nixpkgs.nixlore.dev>
-References: <20706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] less: 483 -> 481: Use recommended upstream version since less-483.tar.gz has disappeared
+Date: Sat, 26 Nov 2016 01:41:02 +0000
+Message-ID: <20711.merged.1480124462@nixpkgs.nixlore.dev>
+In-Reply-To: <20711@nixpkgs.nixlore.dev>
+References: <20711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20706#issuecomment-263037574
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20711
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be clear, the change here seems to work for me, but I want to make sure it is the entire intended change since the diagnosed problem is that we have 10.10 headers, but the expression still includes the `-DMAC_OS_X_VERSION_MAX_ALLOWED=1090` flag.
-
-It looks like that flag isn't hurting anything at the moment, so I'm fine with merging, but maybe we should bump it just on principle?
+Merged into release-16.09 as ef7cc9a9dc1ba2ce9e464a35b7d88ca6aae7997f.
