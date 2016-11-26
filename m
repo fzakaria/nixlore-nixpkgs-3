@@ -1,38 +1,35 @@
-From: "schneefux" <schneefux+commit@schneefux.xyz>
+From: "gsmnv" <gsmnv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wallabag: 2.1.3 -> 2.1.4
-Date: Sat, 26 Nov 2016 20:11:24 +0000
-Message-ID: <20742.patch.6b42bf43d6d4@nixpkgs.nixlore.dev>
-In-Reply-To: <20742@nixpkgs.nixlore.dev>
-References: <20742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terminus-font-ttf: init at 4.40.1
+Date: Sat, 26 Nov 2016 20:30:30 +0000
+Message-ID: <20743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20742/commits/6b42bf43d6d4982479ed4678f08b830ad0f967b6
-X-GitHub-Login: schneefux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20743
+X-GitHub-Login: gsmnv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/wallabag/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Would be good to have TTF version of terminus font which is already included in nixpkgs,
+because non TTF version isn't usable within Java/Browser/etc applications.
 
-diff --git a/pkgs/servers/web-apps/wallabag/default.nix b/pkgs/servers/web-apps/wallabag/default.nix
-index 9db45d6a8e14..4eed952f8042 100644
---- a/pkgs/servers/web-apps/wallabag/default.nix
-+++ b/pkgs/servers/web-apps/wallabag/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "wallabag-${version}";
--  version = "2.1.3";
-+  version = "2.1.4";
- 
-   # remember to rm -r var/cache/* after a rebuild or unexpected errors will occur
- 
-   src = fetchurl {
-     url = "https://framabag.org/wallabag-release-${version}.tar.gz";
--    sha256 = "0pl1sqigrp08r657jmfpf8m3wnw65g2k3mg50zsc8xbrzn6nwbgp";
-+    sha256 = "0s4p9jls7jqq9jbcac21ibz9k5yxx0ifv2yhxlkia5kw9md20r7b";
-   };
- 
-   outputs = [ "out" "doc" ];
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20743
+base-commit: d1055c0ed763286ec991a0caf286769f0bb3466e
