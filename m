@@ -1,32 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvm package has broken symbolic link libLLVM.so
-Date: Sat, 26 Nov 2016 09:09:48 +0000
-Message-ID: <20723.c263052872@nixpkgs.nixlore.dev>
-In-Reply-To: <20723@nixpkgs.nixlore.dev>
-References: <20723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [wip] nodejs: building and paxmarking mksnapshot in preBuild
+Date: Sat, 26 Nov 2016 09:39:28 +0000
+Message-ID: <20727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20723#issuecomment-263052872
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20727
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you need a quick fixup, you can apply the patch below. I want to eradicate such surprises globally, which will require a stdenv rebuild.
+###### Motivation for this change
+Can't build on grsec kernels 'cus MPROTECT violation for mksnapshot.
 
-```diff
-diff --git a/pkgs/development/compilers/llvm/3.9/llvm.nix b/pkgs/development/compilers/llvm/3.9/llvm.nix
-index 8086f98..378aa2e 100644
---- a/pkgs/development/compilers/llvm/3.9/llvm.nix
-+++ b/pkgs/development/compilers/llvm/3.9/llvm.nix
-@@ -88,8 +88,8 @@ in stdenv.mkDerivation rec {
- 
-   postInstall = ""
-   + stdenv.lib.optionalString (enableSharedLibraries) ''
--    moveToOutput "lib/libLLVM-*" "$lib"
-     moveToOutput "lib/libLLVM.${shlib}" "$lib"
-+    moveToOutput "lib/libLLVM-*" "$lib"
-     substituteInPlace "$out/lib/cmake/llvm/LLVMExports-release.cmake" \
-       --replace "\''${_IMPORT_PREFIX}/lib/libLLVM-" "$lib/lib/libLLVM-"
-   ''
-```
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20727
+base-commit: ca77ba39bf7b5d16e69cb0d69e63aee9fe20176b
