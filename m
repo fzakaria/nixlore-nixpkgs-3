@@ -1,15 +1,18 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.magic-wormhole: enable tests
-Date: Sat, 26 Nov 2016 03:55:28 +0000
-Message-ID: <20722.merged.1480132528@nixpkgs.nixlore.dev>
-In-Reply-To: <20722@nixpkgs.nixlore.dev>
-References: <20722@nixpkgs.nixlore.dev>
+Subject: nodejs build needs to paxmark 'mksnapshot' in order to build from source on grsec.
+Date: Sat, 26 Nov 2016 05:16:40 +0000
+Message-ID: <20725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20722
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20725
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b09435ea51caaae1865e667aaa32f7cba4cc4ff2.
+Otherwise mksnapshot gets shutdown from MPROTECT.
+
+See how Gentoo does it: https://github.com/jbergstroem/gentoo/blob/master/net-libs/nodejs/nodejs-5.3.0.ebuild#L122
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20725
