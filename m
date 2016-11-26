@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-wormhole: init at 0.8.1
-Date: Fri, 25 Nov 2016 23:37:57 +0000
-Message-ID: <20386.c263032580@nixpkgs.nixlore.dev>
-In-Reply-To: <20386@nixpkgs.nixlore.dev>
-References: <20386@nixpkgs.nixlore.dev>
+Subject: Re: How to override a package for all of nixpkgs *except for* a small number of packages?
+Date: Sat, 26 Nov 2016 05:15:10 +0000
+Message-ID: <20543.closed.1480137310@nixpkgs.nixlore.dev>
+In-Reply-To: <20543@nixpkgs.nixlore.dev>
+References: <20543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20386#issuecomment-263032580
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20543
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor weird i must have been testing this wrong. anyway i fix the tests in this PR #20722
+Closed.
