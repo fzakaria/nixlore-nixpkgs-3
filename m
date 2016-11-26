@@ -1,39 +1,15 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "sh01" <sh01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `haskellPackages.gi-webkit2` doesn't build due to wrong javascriptcore dependency
-Date: Sat, 26 Nov 2016 18:56:48 +0000
-Message-ID: <20739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] help2man: fix source file hash
+Date: Sat, 26 Nov 2016 19:00:25 +0000
+Message-ID: <20700.c263079873@nixpkgs.nixlore.dev>
+In-Reply-To: <20700@nixpkgs.nixlore.dev>
+References: <20700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20739
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20700#issuecomment-263079873
+X-GitHub-Login: sh01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-`haskellPackages.gi-webkit2` doesn't build.
-
-### Steps to reproduce
-
-`nix-shell haskellPackages.gi-webkit2`
-
-## Technical details
-
-Current gi-webkit2 is looking for  `gi-javascriptcore` v4, so the correct dependencies would be: 
-
-```
-    gi-webkit2-fixed = haskell.lib.overrideCabal gi-webkit2 (drv:
-      {
-        libraryHaskellDepends = [
-          base bytestring containers gi-atk gi-cairo gi-gdk gi-gio gi-glib
-          gi-gobject gi-gtk gi-javascriptcore_4_0_6 gi-soup haskell-gi-base text
-          transformers
-       ];
-      });
-```
-
-I'm filing an issue instead of a PR because I'm not super sure where these fixes go now. Will prepare branch if you're OK with putting this in configuration-common.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20739
+The long-term fate of staging-16.09 aside, should I modify this particular pull request back to go directly into release-16.09?
