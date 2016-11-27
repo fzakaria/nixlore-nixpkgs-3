@@ -1,27 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autorandr: 59f6aec0b -> 53d29f9
-Date: Sun, 27 Nov 2016 00:33:16 +0000
-Message-ID: <20744.rc89680706@nixpkgs.nixlore.dev>
-In-Reply-To: <20744.patch.dcc2bfddfe3d@nixpkgs.nixlore.dev>
-References: <20744@nixpkgs.nixlore.dev> <20744.patch.dcc2bfddfe3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pamix: 1.4.1 -> 1.5
+Date: Sun, 27 Nov 2016 02:30:13 +0000
+Message-ID: <20746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20744#discussion_r89680706
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20746
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/autorandr/default.nix b/pkgs/tools/misc/autorandr/default.nix
-> @@ -1,48 +1,36 @@
-> [...]
-> -      mkdir -p "$out/etc/bash_completion.d"
-> -      cp -v bash_completion/autorandr "$out/etc/bash_completion.d"
-> -      mkdir -p "$out/bin"
-> -      cp -v autorandr auto-disper $out/bin
-> +      mkdir -p $out/bin $out/libexec
-> +      cp autorandr.py $out/libexec
-> +      makeWrapper "${python.interpreter} $out/libexec/autorandr.py" $out/bin/autorandr \
-> +        --prefix PYTHONPATH : "$PYTHONPATH"
+###### Motivation for this change
 
-Looks like a job for `wrapPythonProgramsIn`.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20746
+base-commit: b8019981a6608020db71b34b174c96bcfa369e3d
