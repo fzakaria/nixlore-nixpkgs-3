@@ -1,23 +1,15 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [wip] nodejs: building and paxmarking mksnapshot in preBuild
-Date: Sun, 27 Nov 2016 10:50:10 +0000
-Message-ID: <20727.rc89687292@nixpkgs.nixlore.dev>
-In-Reply-To: <20727.rc89669066@nixpkgs.nixlore.dev>
-References: <20727@nixpkgs.nixlore.dev> <20727.rc89669066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autorandr: 59f6aec0b -> 53d29f9
+Date: Sun, 27 Nov 2016 12:07:49 +0000
+Message-ID: <20744.c263118576@nixpkgs.nixlore.dev>
+In-Reply-To: <20744@nixpkgs.nixlore.dev>
+References: <20744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20727#discussion_r89687292
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20744#issuecomment-263118576
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-> @@ -48,6 +48,9 @@ in
->      preBuild = optionalString stdenv.isDarwin ''
->        sed -i -e "s|tr1/type_traits|type_traits|g" \
->        -e "s|std::tr1|std|" src/util.h
-> +    '' + ''
-> +      make -j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES} -C $out mksnapshot
-
-Yeah, that's what I was doing. Dangit.
+@kampka you have not uploaded any updates so far.
