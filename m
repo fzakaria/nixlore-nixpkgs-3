@@ -1,23 +1,35 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "jascase901" <jascase901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [wip] nodejs: building and paxmarking mksnapshot in preBuild
-Date: Sun, 27 Nov 2016 06:06:39 +0000
-Message-ID: <20727.rc89683803@nixpkgs.nixlore.dev>
-In-Reply-To: <20727.rc89669066@nixpkgs.nixlore.dev>
-References: <20727@nixpkgs.nixlore.dev> <20727.rc89669066@nixpkgs.nixlore.dev>
+Subject: google chrome mirror possibly down
+Date: Sun, 27 Nov 2016 06:16:18 +0000
+Message-ID: <20748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20727#discussion_r89683803
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20748
+X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-> @@ -48,6 +48,9 @@ in
->      preBuild = optionalString stdenv.isDarwin ''
->        sed -i -e "s|tr1/type_traits|type_traits|g" \
->        -e "s|std::tr1|std|" src/util.h
-> +    '' + ''
-> +      make -j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES} -C $out mksnapshot
+## Issue description
+Google chrome fails to download. Complains for 404 error
 
-Apparently I need to include makeFlags.
+### Steps to reproduce
+## Add google-chrome to pkgs in configuration.nix
+environment.systemPackages = with pkgs; [
+  google-chrome
+  ...
+];
+
+## rebuild nix
+nixos-rebuild switch 
+
+## Technical details
+
+[build.txt](https://github.com/NixOS/nixpkgs/files/614583/build.txt)
+
+* System: 16.09.1119.ece0cea (Flounder)
+* Nix version: nix-env (Nix) 1.11.4
+* Nixpkgs version:"16.09.1119.ece0cea"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20748
