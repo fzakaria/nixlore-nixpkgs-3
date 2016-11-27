@@ -1,35 +1,15 @@
-From: "jascase901" <jascase901@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: google chrome mirror possibly down
-Date: Sun, 27 Nov 2016 06:16:18 +0000
-Message-ID: <20748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pamix: 1.4.1 -> 1.5
+Date: Sun, 27 Nov 2016 08:06:56 +0000
+Message-ID: <20746.merged.1480234016@nixpkgs.nixlore.dev>
+In-Reply-To: <20746@nixpkgs.nixlore.dev>
+References: <20746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20748
-X-GitHub-Login: jascase901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20746
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Google chrome fails to download. Complains for 404 error
-
-### Steps to reproduce
-## Add google-chrome to pkgs in configuration.nix
-environment.systemPackages = with pkgs; [
-  google-chrome
-  ...
-];
-
-## rebuild nix
-nixos-rebuild switch 
-
-## Technical details
-
-[build.txt](https://github.com/NixOS/nixpkgs/files/614583/build.txt)
-
-* System: 16.09.1119.ece0cea (Flounder)
-* Nix version: nix-env (Nix) 1.11.4
-* Nixpkgs version:"16.09.1119.ece0cea"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20748
+Merged into master as 44e748a52a9b2282b9b3bc1c50a1f087ef94e12e.
