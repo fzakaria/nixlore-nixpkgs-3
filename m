@@ -1,15 +1,15 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] f3: newer git rev, build extra binaries
-Date: Sun, 27 Nov 2016 14:55:05 +0000
-Message-ID: <20724.c263126609@nixpkgs.nixlore.dev>
-In-Reply-To: <20724@nixpkgs.nixlore.dev>
-References: <20724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Infinoted service: create service
+Date: Sun, 27 Nov 2016 15:29:40 +0000
+Message-ID: <20690.c263128297@nixpkgs.nixlore.dev>
+In-Reply-To: <20690@nixpkgs.nixlore.dev>
+References: <20690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20724#issuecomment-263126609
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20690#issuecomment-263128297
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I needed to make a new PR: #20751
+@pngwjpgh is this ready?
