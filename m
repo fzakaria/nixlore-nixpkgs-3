@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wallabag: 2.1.3 -> 2.1.4
-Date: Sun, 27 Nov 2016 08:19:52 +0000
-Message-ID: <20742.c263108282@nixpkgs.nixlore.dev>
-In-Reply-To: <20742@nixpkgs.nixlore.dev>
-References: <20742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autorandr: 59f6aec0b -> 53d29f9
+Date: Sun, 27 Nov 2016 08:21:25 +0000
+Message-ID: <20744.rc89685202@nixpkgs.nixlore.dev>
+In-Reply-To: <20744.rc89680666@nixpkgs.nixlore.dev>
+References: <20744@nixpkgs.nixlore.dev> <20744.rc89680666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20742#issuecomment-263108282
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20744#discussion_r89685202
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/tools/misc/autorandr/default.nix b/pkgs/tools/misc/autorandr/default.nix
+> @@ -1,48 +1,36 @@
+> [...]
+> -      cp -v autorandr auto-disper $out/bin
+> +      mkdir -p $out/bin $out/libexec
+> +      cp autorandr.py $out/libexec
+> +      makeWrapper "${python.interpreter} $out/libexec/autorandr.py" $out/bin/autorandr \
+> +        --prefix PYTHONPATH : "$PYTHONPATH"
+>      '';
+>  
+> +    src = fetchgit {
+
+Done.
