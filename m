@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc-wrapper doesn't handle arguments specified in response files
-Date: Sat, 26 Nov 2016 11:34:49 +0000
-Message-ID: <11762.c263058628@nixpkgs.nixlore.dev>
-In-Reply-To: <11762@nixpkgs.nixlore.dev>
-References: <11762@nixpkgs.nixlore.dev>
+Subject: Re: Empathy only has IRC
+Date: Sun, 27 Nov 2016 02:04:38 +0000
+Message-ID: <11819.closed.1480212278@nixpkgs.nixlore.dev>
+In-Reply-To: <11819@nixpkgs.nixlore.dev>
+References: <11819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11762#issuecomment-263058628
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11819
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, merging master to staging turned out to be a huge rebuild in itself :-/ so I squeezed in a stdenv rebuild.
+Closed.
