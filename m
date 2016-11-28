@@ -1,15 +1,22 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv3: added CUDA 8.0 specific patches
-Date: Mon, 28 Nov 2016 13:06:33 +0000
-Message-ID: <20631.merged.1480338393@nixpkgs.nixlore.dev>
-In-Reply-To: <20631@nixpkgs.nixlore.dev>
-References: <20631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxc: 2.0.4 -> 2.0.6 (security)
+Date: Mon, 28 Nov 2016 13:07:26 +0000
+Message-ID: <20766.rc89776948@nixpkgs.nixlore.dev>
+In-Reply-To: <20766.patch.a8eeef62e62b@nixpkgs.nixlore.dev>
+References: <20766@nixpkgs.nixlore.dev> <20766.patch.a8eeef62e62b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20631
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20766#discussion_r89776948
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75d9dc85161e87777188a14da7443a7e4a62c952.
+> diff --git a/pkgs/os-specific/linux/lxc/default.nix b/pkgs/os-specific/linux/lxc/default.nix
+> @@ -58,6 +58,7 @@ stdenv.mkDerivation rec {
+>      "localstatedir=\${TMPDIR}"
+>      "sysconfdir=\${out}/etc"
+>      "sysconfigdir=\${out}/etc/default"
+> +    "bashcompdir=\${out}/etc/bash_completion.d"
+
+Please put bash completion files into `$out/share/bash-completion/completions`, *not* into `$out/etc/bash_completion.d`.
