@@ -1,15 +1,23 @@
-From: "gsmnv" <gsmnv@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminus-font-ttf: init at 4.40.1
-Date: Mon, 28 Nov 2016 07:56:15 +0000
-Message-ID: <20743.c263205274@nixpkgs.nixlore.dev>
-In-Reply-To: <20743@nixpkgs.nixlore.dev>
-References: <20743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] genymotion: 2.7.2 -> 2.8.0 and add menu item
+Date: Mon, 28 Nov 2016 08:18:00 +0000
+Message-ID: <20749.rc89732947@nixpkgs.nixlore.dev>
+In-Reply-To: <20749.rc89707682@nixpkgs.nixlore.dev>
+References: <20749@nixpkgs.nixlore.dev> <20749.rc89707682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20743#issuecomment-263205274
-X-GitHub-Login: gsmnv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20749#discussion_r89732947
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Fixed, thanks!
+> diff --git a/pkgs/development/mobile/genymotion/default.nix b/pkgs/development/mobile/genymotion/default.nix
+> @@ -67,7 +75,7 @@ stdenv.mkDerivation rec {
+>       '';
+>      homepage = https://www.genymotion.com/;
+>      license = stdenv.lib.licenses.unfree;
+> -    platforms = stdenv.lib.platforms.linux;
+> +    platforms = ["x86_64-linux"];
+
+And 32-bit version is not available :-(
