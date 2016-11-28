@@ -1,42 +1,18 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] file_cmds: init at 264.1.1
-Date: Mon, 28 Nov 2016 04:03:26 +0000
-Message-ID: <20676.c263179042@nixpkgs.nixlore.dev>
-In-Reply-To: <20676@nixpkgs.nixlore.dev>
-References: <20676@nixpkgs.nixlore.dev>
+Subject: Make wrapper?
+Date: Mon, 28 Nov 2016 04:36:21 +0000
+Message-ID: <20760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20676#issuecomment-263179042
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20760
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-file_cmds provides a lot of the same commands provided by GNU coreutils. Currently the commands are:
+Is there a standard method of calling make in a build derivation? Something that automatically takes into account things like NIX_BUILD_CORES. 
 
-- **chflags** (not in coreutils)
-- chmod
-- chown
-- cksum
-- compress
-- cp
-- dd
-- df
-- du
-- gzip
-- install
-- **ipcrm** (not in coreutils)
-- ln
-- ls
-- mkdir
-- mkfifo
-- mknod
-- mv
-- pathchk
-- **pax** (not in coreutils)
-- rm
-- rmdir
-- stat
-- touch
+Basically, something like Gentoo's `emake`.
 
-Some of the ones that are in coreutils have differences in options from their coreutils equivalent so they may still be useful. I'm mainly interested in ```chflags``` which isn't available anywhere else.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20760
