@@ -1,15 +1,34 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "aycanirican" <aycanirican@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra-module: add cfg.package to hydra-evaluator path
+Subject: [PATCH 0/1] hydra-module: add cfg.package to hydra-evaluator path
 Date: Mon, 28 Nov 2016 13:54:51 +0000
-Message-ID: <20769.c263276616@nixpkgs.nixlore.dev>
-In-Reply-To: <20769@nixpkgs.nixlore.dev>
-References: <20769@nixpkgs.nixlore.dev>
+Message-ID: <20769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20769#issuecomment-263276616
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20769
+X-GitHub-Login: aycanirican
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aycanirican, thanks for your PR! By analyzing the history of the files in this pull request, we identified @domenkozar and @ericsagnes to be potential reviewers.
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20769
+base-commit: ef138dc260df49350054918f048baf472550bec0
