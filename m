@@ -1,15 +1,42 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: 7.1.0 -> 7.2.0
-Date: Mon, 28 Nov 2016 03:36:40 +0000
-Message-ID: <20650.c263176514@nixpkgs.nixlore.dev>
-In-Reply-To: <20650@nixpkgs.nixlore.dev>
-References: <20650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] file_cmds: init at 264.1.1
+Date: Mon, 28 Nov 2016 04:03:26 +0000
+Message-ID: <20676.c263179042@nixpkgs.nixlore.dev>
+In-Reply-To: <20676@nixpkgs.nixlore.dev>
+References: <20676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20650#issuecomment-263176514
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20676#issuecomment-263179042
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't seem to be compiling for me (can't find relevant logs.) Can you check in to it?
+file_cmds provides a lot of the same commands provided by GNU coreutils. Currently the commands are:
+
+- **chflags** (not in coreutils)
+- chmod
+- chown
+- cksum
+- compress
+- cp
+- dd
+- df
+- du
+- gzip
+- install
+- **ipcrm** (not in coreutils)
+- ln
+- ls
+- mkdir
+- mkfifo
+- mknod
+- mv
+- pathchk
+- **pax** (not in coreutils)
+- rm
+- rmdir
+- stat
+- touch
+
+Some of the ones that are in coreutils have differences in options from their coreutils equivalent so they may still be useful. I'm mainly interested in ```chflags``` which isn't available anywhere else.
