@@ -1,28 +1,17 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: google-crome no longer installs on stable
-Date: Mon, 28 Nov 2016 08:31:51 +0000
-Message-ID: <20762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flask: 0.10.1 -> 0.11.1
+Date: Mon, 28 Nov 2016 08:51:39 +0000
+Message-ID: <20590.c263214784@nixpkgs.nixlore.dev>
+In-Reply-To: <20590@nixpkgs.nixlore.dev>
+References: <20590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20762
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20590#issuecomment-263214784
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Apparently octoprint devs choose to always pin a flask version. They've introduced 0.10 in https://github.com/foosel/OctoPrint/commit/261f6709a319b8464148a52fb233e7171988ee70, which is well before 0.11 was released. 
 
-it seems the debian archive for `google-chrome-stable/google-chrome-stable_54.0.2840.90-1_amd64.deb`
-is gone
-
-`/nix/store/fd8b4p1x55ydzc45hy3bclbvaj00cnnc-google-chrome-stable_54.0.2840.90-1_amd64.deb.drv` cant be made
-```
-$ nixos-version
-16.09.1026.5ddaca1 (Flounder)
-$ nix-env --version
-nix-env (Nix) 1.11.4
-$ nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
-"16.09.1119.ece0cea"
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20762
+A quick scan of the 0.11 release notes doesn't show any breaking changes, just new features. Therefore, I think patching the setup.py to allow any flask version will result in a working octoprint.
