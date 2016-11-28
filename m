@@ -1,15 +1,17 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Succeeding pythonPackages opencv & netcdf4 not in binary cache
-Date: Mon, 28 Nov 2016 09:46:49 +0000
-Message-ID: <20764.c263226899@nixpkgs.nixlore.dev>
-In-Reply-To: <20764@nixpkgs.nixlore.dev>
-References: <20764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv3: added CUDA 8.0 specific patches
+Date: Mon, 28 Nov 2016 09:50:33 +0000
+Message-ID: <20631.c263227717@nixpkgs.nixlore.dev>
+In-Reply-To: <20631@nixpkgs.nixlore.dev>
+References: <20631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20764#issuecomment-263226899
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20631#issuecomment-263227717
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. Currently I'm quite happy with only the `nix-shell` variant as most of the important compiled packages worked out of the box (numpy, pandas, ...). However it's unfortunate that the python bindings for the compiled packages opencv, netcdf, gdal, (and as you say probably most others) are not on hydra.
+The current changes. 
+
+It's unfortunate that upstream doesn't make a release. The changes in this PR don't seem to be breaking and as long as it indeed doesn't break `opencv` it should be, in my opinion, okay to merge.
