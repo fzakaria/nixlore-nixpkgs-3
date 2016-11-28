@@ -1,25 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] genymotion: 2.7.2 -> 2.8.0 and add menu item
-Date: Mon, 28 Nov 2016 02:27:17 +0000
-Message-ID: <20749.rc89709668@nixpkgs.nixlore.dev>
-In-Reply-To: <20749.rc89707682@nixpkgs.nixlore.dev>
-References: <20749@nixpkgs.nixlore.dev> <20749.rc89707682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sks: init at 1.1.6
+Date: Mon, 28 Nov 2016 02:28:40 +0000
+Message-ID: <20717.merged.1480300120@nixpkgs.nixlore.dev>
+In-Reply-To: <20717@nixpkgs.nixlore.dev>
+References: <20717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20749#discussion_r89709668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20717
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/genymotion/default.nix b/pkgs/development/mobile/genymotion/default.nix
-> @@ -67,7 +75,7 @@ stdenv.mkDerivation rec {
->       '';
->      homepage = https://www.genymotion.com/;
->      license = stdenv.lib.licenses.unfree;
-> -    platforms = stdenv.lib.platforms.linux;
-> +    platforms = ["x86_64-linux"];
-
-The 64-bit version is downloaded above:
-
-    name = "genymotion-${version}-linux_x64.bin";
+Merged into master as 9538176042c8f3cabdbb4aa5ffcc86b7dad3d425.
