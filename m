@@ -1,17 +1,45 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flask: 0.10.1 -> 0.11.1
-Date: Mon, 28 Nov 2016 08:51:39 +0000
-Message-ID: <20590.c263214784@nixpkgs.nixlore.dev>
-In-Reply-To: <20590@nixpkgs.nixlore.dev>
-References: <20590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nagios: 4.0.8 -> 4.2.3 (for CVE)
+Date: Mon, 28 Nov 2016 09:04:56 +0000
+Message-ID: <20763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20590#issuecomment-263214784
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20763
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently octoprint devs choose to always pin a flask version. They've introduced 0.10 in https://github.com/foosel/OctoPrint/commit/261f6709a319b8464148a52fb233e7171988ee70, which is well before 0.11 was released. 
+###### Motivation for this change
 
-A quick scan of the 0.11 release notes doesn't show any breaking changes, just new features. Therefore, I think patching the setup.py to allow any flask version will result in a working octoprint.
+Nagios update contains many security related fixes (see https://www.nagios.org/projects/nagios-core/history/4x/) . 5b6d52b should probably be backported to stable.
+
+Nagios version 4.2.0 fixes:
+- CVE-2008-4796
+- CVE-2013-4214
+
+Nagios version 4.2.2 fixes:
+- CVE-2016-9565
+
+Nagios version 4.2.3 fixes:
+- CVE-2016-8641
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20763
+base-commit: 83410d9954ff9ce27023b66c86c05ace38a0c6e5
