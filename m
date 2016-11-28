@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failing Darwin packages
-Date: Mon, 28 Nov 2016 00:02:08 +0000
-Message-ID: <18067.c263157833@nixpkgs.nixlore.dev>
-In-Reply-To: <18067@nixpkgs.nixlore.dev>
-References: <18067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dell 2155cn/cdn driver: init at 1.0-1
+Date: Mon, 28 Nov 2016 01:51:07 +0000
+Message-ID: <18553.c263166045@nixpkgs.nixlore.dev>
+In-Reply-To: <18553@nixpkgs.nixlore.dev>
+References: <18553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18067#issuecomment-263157833
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18553#issuecomment-263166045
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Restarted the build
+@peterhoeg what's the status here?
