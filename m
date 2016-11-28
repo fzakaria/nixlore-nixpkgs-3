@@ -1,40 +1,37 @@
-From: "MasseGuillaume" <MasseGuillaume@users.noreply.github.com>
+From: "aherrmann" <aherrmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lldb output unicode codes
-Date: Mon, 28 Nov 2016 16:19:51 +0000
-Message-ID: <20773@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_matplotlib:_Fix_"attribute_=E2=80=98tkinter?= =?utf-8?q?=E2=80=99_missing"?=
+Date: Mon, 28 Nov 2016 17:06:17 +0000
+Message-ID: <20774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20773
-X-GitHub-Login: MasseGuillaume
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20774
+X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-run `lldb` and enter any key
-```
-$ lldb
-(lldb) \U+0780A\U+0780A\U+0780A\U+0780A\U+0780A
-```
-### Steps to reproduce
-$ nix-env -i lldb
-$ lldb
-<press any key>
+Matplotlib with TkAgg was broken due to a reference to the nonexistent attribute `python.tkinter`.
 
-## Technical details
-lldb version 3.7.1
+###### Things done
 
-nixos-version
-17.03pre95306.a24728f (Gorilla)
-
-nix-env --version
-nix-env (Nix) 1.11.4
-
-nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion                /etc/nixos
-"17.03pre95306.a24728f"
-
-same issue here: http://superuser.com/questions/1098503/characters-turn-into-unicode-in-gnome-terminal-with-lldb
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20773
+
+CC: @FRidh @lovek323
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20774
+base-commit: b60873ed99ccdcd4c0fadc452ba025a75176dc16
