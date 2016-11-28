@@ -1,17 +1,35 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE 5 applications do not have menu icons
-Date: Mon, 28 Nov 2016 14:21:32 +0000
-Message-ID: <20696.c263282720@nixpkgs.nixlore.dev>
-In-Reply-To: <20696@nixpkgs.nixlore.dev>
-References: <20696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] services: IPFS: add test and more config parameters
+Date: Mon, 28 Nov 2016 14:37:07 +0000
+Message-ID: <20770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20696#issuecomment-263282720
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20770
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess there is one package missing somewhere (system profile, the kde5 wrapper, ...) but I don't know which one. Any idea?
+###### Motivation for this change
 
-`kdeWrapper` is designed so that it is not necessary to install any packages into the profile. I checked the wrapper for `kcalc`, and the wrapper does set `XDG_DATA_DIRS` correctly, so the Breeze icons should be found. However, I cannot reproduce this issue yet; I will try again from a clean VM later.
+testing is useful
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20770
+base-commit: 21a5532c573a6e364cf03dff182ce73150c9e504
