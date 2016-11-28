@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Release-16.09 had "most" i686 builds fail
-Date: Mon, 28 Nov 2016 01:35:56 +0000
-Message-ID: <20758.c263164597@nixpkgs.nixlore.dev>
-In-Reply-To: <20758@nixpkgs.nixlore.dev>
-References: <20758@nixpkgs.nixlore.dev>
+Subject: Re: google chrome mirror possibly down
+Date: Mon, 28 Nov 2016 01:41:01 +0000
+Message-ID: <20748.c263165072@nixpkgs.nixlore.dev>
+In-Reply-To: <20748@nixpkgs.nixlore.dev>
+References: <20748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20758#issuecomment-263164597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20748#issuecomment-263165072
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc: @rbvermaa, @edolstra
+In https://github.com/NixOS/nixpkgs/commit/f74f42b1b10b9e1e0517d1483a46fe11f0abefaf I updated Google Chrome in 16.09, which should have fixed this issue. Closing for now, please comment if it isn't fixed in a day -- the update will take a bit of time to get through Hydra.
