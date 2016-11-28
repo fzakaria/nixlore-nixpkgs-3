@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-prefetch-git: fix json output.
-Date: Mon, 28 Nov 2016 04:56:18 +0000
-Message-ID: <19369.c263183573@nixpkgs.nixlore.dev>
-In-Reply-To: <19369@nixpkgs.nixlore.dev>
-References: <19369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Emacs all the icons fonts
+Date: Mon, 28 Nov 2016 11:52:41 +0000
+Message-ID: <19152.c263252430@nixpkgs.nixlore.dev>
+In-Reply-To: <19152@nixpkgs.nixlore.dev>
+References: <19152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19369#issuecomment-263183573
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19152#issuecomment-263252430
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are the zfstools and rancher-compose changes related to this PR?
+@DamienCassou are you interested in pursuing this feature?
