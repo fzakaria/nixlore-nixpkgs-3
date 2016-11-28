@@ -1,17 +1,15 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ld-wrapper.sh complaints about impure path when /nix is a symlink
-Date: Mon, 28 Nov 2016 09:24:42 +0000
-Message-ID: <16298.c263221798@nixpkgs.nixlore.dev>
+Date: Mon, 28 Nov 2016 09:34:04 +0000
+Message-ID: <16298.c263223977@nixpkgs.nixlore.dev>
 In-Reply-To: <16298@nixpkgs.nixlore.dev>
 References: <16298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16298#issuecomment-263221798
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16298#issuecomment-263223977
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that exporting 
-`export NIX_STORE=$(realpath /nix/store)`
-could help here. It however starts a local build instead of fetching from the binary cache...
+@knedlsepp not surprising, the store path is part of the cache hash keys, changing it makes everything "uncached"
