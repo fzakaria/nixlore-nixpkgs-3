@@ -1,15 +1,15 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv3: adding myself as co-maintainer
-Date: Mon, 28 Nov 2016 13:20:56 +0000
-Message-ID: <20768.merged.1480339256@nixpkgs.nixlore.dev>
-In-Reply-To: <20768@nixpkgs.nixlore.dev>
-References: <20768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxc: 2.0.4 -> 2.0.6 (security)
+Date: Mon, 28 Nov 2016 13:30:21 +0000
+Message-ID: <20766.c263271426@nixpkgs.nixlore.dev>
+In-Reply-To: <20766@nixpkgs.nixlore.dev>
+References: <20766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20768
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20766#issuecomment-263271426
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f7a23c5a141084ac695b415fde6e80a0b477d36.
+@peti `$out/share/bash-completion/completions/lxc would be the proper place.` was your suggestion ;) But anyway I fixed as you requested in last comment.
