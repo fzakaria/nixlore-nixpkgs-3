@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix lnav-0.8.0 compilation.
-Date: Mon, 28 Nov 2016 11:45:57 +0000
-Message-ID: <20685.closed.1480333557@nixpkgs.nixlore.dev>
-In-Reply-To: <20685@nixpkgs.nixlore.dev>
-References: <20685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] file_cmds: init at 264.1.1
+Date: Mon, 28 Nov 2016 11:48:18 +0000
+Message-ID: <20676.merged.1480333698@nixpkgs.nixlore.dev>
+In-Reply-To: <20676@nixpkgs.nixlore.dev>
+References: <20676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20676
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 04edf297cc55e40e1d1f039ff792bdf71ec794f2.
