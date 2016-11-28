@@ -1,15 +1,18 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idea-ultimate: 2016.2.2 -> 2016.2.5
-Date: Mon, 28 Nov 2016 15:08:32 +0000
-Message-ID: <20771.c263294936@nixpkgs.nixlore.dev>
-In-Reply-To: <20771@nixpkgs.nixlore.dev>
-References: <20771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yarp: 2.3.66.1 -> 2.3.68
+Date: Mon, 28 Nov 2016 16:04:55 +0000
+Message-ID: <20772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20771#issuecomment-263294936
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20772
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc hum but master is using `2016.3`, not sure we want to update to it or not ? :angel:
+###### Motivation for this change
+https://github.com/robotology/yarp/releases/tag/v2.3.68
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20772
+base-commit: b60873ed99ccdcd4c0fadc452ba025a75176dc16
