@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Emacs all the icons fonts
-Date: Mon, 28 Nov 2016 11:52:41 +0000
-Message-ID: <19152.c263252430@nixpkgs.nixlore.dev>
+Date: Mon, 28 Nov 2016 12:34:23 +0000
+Message-ID: <19152.c263260352@nixpkgs.nixlore.dev>
 In-Reply-To: <19152@nixpkgs.nixlore.dev>
 References: <19152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19152#issuecomment-263252430
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19152#issuecomment-263260352
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DamienCassou are you interested in pursuing this feature?
+No.
