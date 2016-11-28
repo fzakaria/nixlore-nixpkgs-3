@@ -1,15 +1,16 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_matplotlib:_Fix_"attribute_=E2=80=98tkinter?= =?utf-8?q?=E2=80=99_missing"?=
-Date: Mon, 28 Nov 2016 17:09:01 +0000
-Message-ID: <20774.c263330371@nixpkgs.nixlore.dev>
-In-Reply-To: <20774@nixpkgs.nixlore.dev>
-References: <20774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] kmail: init at 17.04.0
+Date: Mon, 28 Nov 2016 17:28:02 +0000
+Message-ID: <20576.c263335896@nixpkgs.nixlore.dev>
+In-Reply-To: <20576@nixpkgs.nixlore.dev>
+References: <20576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20774#issuecomment-263330371
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576#issuecomment-263335896
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks
+It builds for me with master. Yet on my machine kmail does not run. I believe the situation might be better for @ttuegel .
+It seems I'll have to make debug build to figure out the problem for my situation. Due to the large number of packages, that does not seem an easy endeavor.
