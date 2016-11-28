@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: 0.1.6 -> 0.1.7
-Date: Mon, 28 Nov 2016 03:06:19 +0000
-Message-ID: <20759.merged.1480302379@nixpkgs.nixlore.dev>
-In-Reply-To: <20759@nixpkgs.nixlore.dev>
-References: <20759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: add 2.3.3
+Date: Mon, 28 Nov 2016 03:12:56 +0000
+Message-ID: <20755.c263174289@nixpkgs.nixlore.dev>
+In-Reply-To: <20755@nixpkgs.nixlore.dev>
+References: <20755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20759
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20755#issuecomment-263174289
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 880d616ec007df10454b87593062711c39da9f7d.
+Merged in bff2b98290b7167db60af97b0d6ac8fa280699d2
