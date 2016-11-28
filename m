@@ -1,15 +1,15 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lxc: 2.0.4 -> 2.0.6 (security)
-Date: Mon, 28 Nov 2016 12:55:28 +0000
-Message-ID: <20766.c263264360@nixpkgs.nixlore.dev>
+Date: Mon, 28 Nov 2016 13:04:53 +0000
+Message-ID: <20766.c263266283@nixpkgs.nixlore.dev>
 In-Reply-To: <20766@nixpkgs.nixlore.dev>
 References: <20766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20766#issuecomment-263264360
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20766#issuecomment-263266283
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I am finally  swapped them
+@avnik, well, I am on IRC, but apparently I did not see your question.
