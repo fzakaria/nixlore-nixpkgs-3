@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Run NixOS inside LXC container on Ubuntu 14.04 as host
-Date: Tue, 22 Nov 2016 01:08:10 +0000
-Message-ID: <9735.c262117707@nixpkgs.nixlore.dev>
-In-Reply-To: <9735@nixpkgs.nixlore.dev>
-References: <9735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use mirroring in NixOS not only for fetchurl.
+Date: Tue, 29 Nov 2016 13:34:31 +0000
+Message-ID: <9750.closed.1480426471@nixpkgs.nixlore.dev>
+In-Reply-To: <9750@nixpkgs.nixlore.dev>
+References: <9750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9735#issuecomment-262117707
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9750
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should provide a LXC template script to be able to create NixOS LXC containers more easily. Moreover, the settings needed for LXC should be documented in the NixOS manual.
+Closed without merging.
