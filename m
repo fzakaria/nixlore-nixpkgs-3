@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable doesn't update anymore
-Date: Tue, 29 Nov 2016 13:51:59 +0000
-Message-ID: <20735.closed.1480427519@nixpkgs.nixlore.dev>
-In-Reply-To: <20735@nixpkgs.nixlore.dev>
-References: <20735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Backport firefox 50.0.1
+Date: Tue, 29 Nov 2016 13:56:58 +0000
+Message-ID: <20792.c263576217@nixpkgs.nixlore.dev>
+In-Reply-To: <20792@nixpkgs.nixlore.dev>
+References: <20792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20735
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20792#issuecomment-263576217
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+(If all is quiet on this, I'll go ahead and merge it at in 7 hours)
