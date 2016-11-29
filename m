@@ -1,23 +1,35 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "abuibrahim" <abuibrahim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustUnstable builds rustc twice
-Date: Tue, 29 Nov 2016 01:13:17 +0000
-Message-ID: <20692.c263446712@nixpkgs.nixlore.dev>
-In-Reply-To: <20692@nixpkgs.nixlore.dev>
-References: <20692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.barrier: jailbreak
+Date: Tue, 29 Nov 2016 01:20:00 +0000
+Message-ID: <20781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20692#issuecomment-263446712
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20781
+X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i've created this PR: https://github.com/NixOS/nixpkgs/pull/20780
+###### Motivation for this change
 
-@the-kenny please review and merge
+Need to relax the upper bound of `base` for GHC 8.0.1
 
-# rm notation
-i like `rm -fvr src/test/run-pass/issue-36023.rs` over `rm -vr src/test/run-pass/issue-36023.rs || true` as it is more explicit. but in the end i just commited it because i didn't see your changes at first. either will do i suppose ;-)
+###### Things done
 
-# precompiled rustc nightly binary
-also, when this PR is included i will commit this: https://github.com/nixcloud/nixpkgs/commit/d695f11c10162133b363741e3d117862a3280c38 afterwards since this is actually the nightly build we are interested in since it is fast, bypasses hydra and works for us.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20781
+base-commit: 59695de3b17aecaea076b20030ee686929a737df
