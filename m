@@ -1,15 +1,29 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keras: 1.0.3 -> 1.1.1
-Date: Tue, 29 Nov 2016 18:11:35 +0000
-Message-ID: <20798.c263650783@nixpkgs.nixlore.dev>
-In-Reply-To: <20798@nixpkgs.nixlore.dev>
-References: <20798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] camlp5: 6.16 -> 6.17
+Date: Tue, 29 Nov 2016 18:38:59 +0000
+Message-ID: <20799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20798#issuecomment-263650783
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20799
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tindzk, thanks for your PR! By analyzing the history of the files in this pull request, we identified @artuuge, @FRidh and @dezgeg to be potential reviewers.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20799
+base-commit: 56366b5e668d4d5086cbadbb04c5dbc01a798581
