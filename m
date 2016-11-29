@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Backport firefox 50.0.1
-Date: Tue, 29 Nov 2016 15:17:10 +0000
-Message-ID: <20792.c263597906@nixpkgs.nixlore.dev>
-In-Reply-To: <20792@nixpkgs.nixlore.dev>
-References: <20792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idea-ultimate: 2016.2.2 -> 2016.2.5
+Date: Tue, 29 Nov 2016 15:17:11 +0000
+Message-ID: <20771.c263597926@nixpkgs.nixlore.dev>
+In-Reply-To: <20771@nixpkgs.nixlore.dev>
+References: <20771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20792#issuecomment-263597906
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20771#issuecomment-263597926
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I amended the revert, @FRidh, to include a note about why.
+@grahamc should be up-to-date :angel:
