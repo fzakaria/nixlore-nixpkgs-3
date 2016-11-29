@@ -1,19 +1,40 @@
 From: "TikhonJelvis" <TikhonJelvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell packages that depend on JVM fail to build: "missing C library: jvm"
-Date: Tue, 29 Nov 2016 19:06:19 +0000
-Message-ID: <20669.c263666167@nixpkgs.nixlore.dev>
-In-Reply-To: <20669@nixpkgs.nixlore.dev>
-References: <20669@nixpkgs.nixlore.dev>
+Subject: Haskell jni package needs cpphs on MacOS
+Date: Tue, 29 Nov 2016 19:50:55 +0000
+Message-ID: <20800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20669#issuecomment-263666167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20800
 X-GitHub-Login: TikhonJelvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, after poking around a bit, it looks like `${pkgs.openjdk}` on MacOS is the same as `${pkgs.openjdk}/lib/openjdk/` on NixOS, so `--extra-lib-dirs=${pkgs.openjdk7}/jre/lib/server` worked.
+## Issue description
 
-I ran into a different error, but I think it's specific to the `jni` package.
+Apart from the issue with accessing the JVM (see https://github.com/NixOS/nixpkgs/issues/20669), the Haskell `jni` package also needs cpphs to build on MacOS. 
 
-Still, this leaves the question of how Haskell packages like this should be handled in general.
+Based on https://github.com/tweag/inline-java/issues/1, I figured out the flags that need changing:
+
+```
+configureFlags = [..., "--with-cpphs=${self.cpphs}/bin/cpphs" "--ghc-option=-cpp" "--ghc-option=-pgmPcpphs" "--ghc-option=-optP--cpp"]
+libraryToolDepends = [ self.cpphs ];
+doHaddock = false;
+```
+
+I had to turn Haddock off because it also tries to use the C preprocessor, and I didn't know how to tell it to use cpphs.
+
+I'd submit a pull request, but I don't understand how to make these changes in the current Haskell package architecture.
+
+### Steps to reproduce
+
+Compile `haskellPackages.jni` on MacOS (with a fix for the JVM issue from #20669).
+
+## Technical details
+
+* System: OS X 10.11.6
+* Nix version: nix-env (Nix) 1.11.2
+* Nixpkgs version: 17.03pre96372.ff1c76e
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20800
