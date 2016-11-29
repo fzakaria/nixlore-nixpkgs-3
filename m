@@ -1,40 +1,56 @@
 From: "Tim Digel" <tim.digel@active-group.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] fix/asterisk-module: correction of skel copy
-Date: Tue, 29 Nov 2016 10:28:24 +0000
-Message-ID: <20788.patch.077db59ad057@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] fix/asterisk-module: use /etc/asterisk as configDir
+Date: Tue, 29 Nov 2016 10:28:25 +0000
+Message-ID: <20788.patch.f53628f27c10@nixpkgs.nixlore.dev>
 In-Reply-To: <20788@nixpkgs.nixlore.dev>
 References: <20788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20788/commits/077db59ad05769437428ddb34bb8fe3654a86c6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20788/commits/f53628f27c102961a0457ee4d8df1952cfbce0c4
 X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/asterisk.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/modules/services/networking/asterisk.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/networking/asterisk.nix b/nixos/modules/services/networking/asterisk.nix
-index 071b8f3c3eb3..0da195980339 100644
+index 0da195980339..96eb39eb84b7 100644
 --- a/nixos/modules/services/networking/asterisk.nix
 +++ b/nixos/modules/services/networking/asterisk.nix
-@@ -201,6 +201,8 @@ in
-   };
+@@ -31,13 +31,13 @@ let
+       attrNames allConfFiles
+     );
  
+-    name = "asterisk.etc";
++    name = "asterisk-etc";
+ 
+     # Default asterisk.conf file
+     # (Notice that astetcdir will be set to the path of this derivation)
+     asteriskConf = ''
+       [directories]
+-      astetcdir => @out@
++      astetcdir => /etc/asterisk
+       astmoddir => ${pkgs.asterisk}/lib/asterisk/modules
+       astvarlibdir => /var/lib/asterisk
+       astdbdir => /var/lib/asterisk
+@@ -203,6 +203,8 @@ in
    config = mkIf cfg.enable {
-+    environment.systemPackages = [ pkgs.asterisk ];
+     environment.systemPackages = [ pkgs.asterisk ];
+ 
++    environment.etc.asterisk.source = asteriskEtc;
 +
      users.extraUsers.asterisk =
        { name = asteriskUser;
          group = asteriskGroup;
-@@ -227,7 +229,7 @@ in
-           # TODO: Make exceptions for /var directories that likely should be updated
-           if [ ! -e "$d" ]; then
-             mkdir -p "$d"
--            cp --recursive ${pkgs.asterisk}/"$d" "$d"
-+            cp --recursive ${pkgs.asterisk}/"$d"/* "$d"/
-             chown --recursive ${asteriskUser}:${asteriskGroup} "$d"
-             find "$d" -type d | xargs chmod 0755
-           fi
+@@ -242,7 +244,7 @@ in
+             # FIXME: This doesn't account for arguments with spaces
+             argString = concatStringsSep " " cfg.extraArguments;
+           in
+-          "${pkgs.asterisk}/bin/asterisk -U ${asteriskUser} -C ${asteriskEtc}/asterisk.conf ${argString} -F";
++          "${pkgs.asterisk}/bin/asterisk -U ${asteriskUser} -C /etc/asterisk/asterisk.conf ${argString} -F";
+         Type = "forking";
+         PIDFile = "/var/run/asterisk/asterisk.pid";
+       };
