@@ -1,82 +1,78 @@
-From: "DerTim1" <DerTim1@users.noreply.github.com>
+From: "Tim Digel" <tim.digel@active-group.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Fix asterisk & asterisk: 13.6.0 -> 14.1.2
-Date: Tue, 29 Nov 2016 10:28:21 +0000
-Message-ID: <20788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] fix/asterisk-module: use unix-group for asterisk-files
+Date: Tue, 29 Nov 2016 10:28:22 +0000
+Message-ID: <20788.patch.f1b3641417fc@nixpkgs.nixlore.dev>
+In-Reply-To: <20788@nixpkgs.nixlore.dev>
+References: <20788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20788/commits/f1b3641417fc3088ba2b9e712370682b28df5736
 X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bring back Asterisk Telephony Server to NixOS. #18856 
-
-- Fix bug in skel creation
-- Update to newest version
-- Compile with modules lua, pjsip and format_mp3 (e.g. for musiconhold)
-- Use /etc/asterisk instead of direct linkt to etc in nixstore (otherwise you have to restart asterisk to reload config changes)
-- Add NixOS-Option to use some of the default config files.
-
-Example Configuration to use Asterisk on NixOS could be something like this:
-```
-{ config, pkgs, lib, ... }:
-
-{
-  services.asterisk = {
-    enable = true;
-    # asterisk.conf here:
-    extraConfig = ''
-      [options]
-      documentation_language = en_US
-
-      [compat]
-      pbx_realtime=1.6
-      res_agi=1.6
-      app_set=1.6
-
-    '';
-    confFiles = { # Put not asterisk.conf here
-      "agents.conf" = builtins.readFile asterisk/conf/agents.conf;
-      "dundi.conf" = builtins.readFile asterisk/conf/dundi.conf;
-      "extensions.lua" = builtins.readFile asterisk/conf/extensions.lua;
-      "manager.conf" = builtins.readFile asterisk/conf/manager.conf;
-      "musiconhold.conf" = builtins.readFile asterisk/conf/musiconhold.conf;
-      "sip.conf" = builtins.readFile asterisk/conf/sip.conf + builtins.readFile asterisk/conf/my-sip.conf;
-      "voicemail.conf" = builtins.readFile asterisk/conf/voicemail.conf;
-      "myconfig.conf" = ''
-          ;;Some Asterisk options
-      '';
-    };
-    # useTheseDefaultConfFiles = [
-    #   "phone.conf"
-    #   "unistim.conf"
-    # ];
-  };
-
-  networking.firewall.allowedTCPPorts = [ 5060 5600 ];
-  networking.firewall.allowedUDPPorts = [ 5060 5600 2048 2051 2727 4569 5036 53357 ];
-  networking.firewall.allowedUDPPortRanges = [ { from = 10000; to = 20000; } ];
-}
-```
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/misc/ids.nix                    |  2 +-
+ .../modules/services/networking/asterisk.nix  | 21 ++++++++++++-------
+ 2 files changed, 15 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20788
-base-commit: 9890563ae2f70ded5f7c268b535f7f17e92567af
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index 41ee63a96035..764ec96cabd9 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -469,7 +469,7 @@
+       ihaskell = 189;
+       i2p = 190;
+       lambdabot = 191;
+-      #asterisk = 192; # unused
++      asterisk = 192;
+       plex = 193;
+       sabnzbd = 194;
+       bird = 195;
+diff --git a/nixos/modules/services/networking/asterisk.nix b/nixos/modules/services/networking/asterisk.nix
+index 13617a1b6c58..5da7d7edafbc 100644
+--- a/nixos/modules/services/networking/asterisk.nix
++++ b/nixos/modules/services/networking/asterisk.nix
+@@ -6,6 +6,7 @@ let
+   cfg = config.services.asterisk;
+ 
+   asteriskUser = "asterisk";
++  asteriskGroup = "asterisk";
+ 
+   varlibdir = "/var/lib/asterisk";
+   spooldir = "/var/spool/asterisk";
+@@ -182,12 +183,18 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
+-    users.extraUsers = singleton
+-    { name = asteriskUser;
+-      uid = config.ids.uids.asterisk;
+-      description = "Asterisk daemon user";
+-      home = varlibdir;
+-    };
++    users.extraUsers.asterisk =
++      { name = asteriskUser;
++        group = asteriskGroup;
++        uid = config.ids.uids.asterisk;
++        description = "Asterisk daemon user";
++        home = varlibdir;
++      };
++
++    users.extraGroups.asterisk =
++      { name = asteriskGroup;
++        gid = config.ids.gids.asterisk;
++      };
+ 
+     systemd.services.asterisk = {
+       description = ''
+@@ -203,7 +210,7 @@ in
+           if [ ! -e "$d" ]; then
+             mkdir -p "$d"
+             cp --recursive ${pkgs.asterisk}/"$d" "$d"
+-            chown --recursive ${asteriskUser} "$d"
++            chown --recursive ${asteriskUser}:${asteriskGroup} "$d"
+             find "$d" -type d | xargs chmod 0755
+           fi
+         done
