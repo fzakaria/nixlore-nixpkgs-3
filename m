@@ -1,15 +1,23 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.DescTools does not require X
-Date: Tue, 29 Nov 2016 09:07:50 +0000
-Message-ID: <20787.c263515070@nixpkgs.nixlore.dev>
-In-Reply-To: <20787@nixpkgs.nixlore.dev>
-References: <20787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] updated rustBeta & rustNightly; renamed rustUnstable to rustNightly
+Date: Tue, 29 Nov 2016 09:24:28 +0000
+Message-ID: <20780.rc89968708@nixpkgs.nixlore.dev>
+In-Reply-To: <20780.rc89957723@nixpkgs.nixlore.dev>
+References: <20780@nixpkgs.nixlore.dev> <20780.rc89957723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20787#issuecomment-263515070
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20780#discussion_r89968708
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mikesperber, thanks for your PR! By analyzing the history of the files in this pull request, we identified @peti, @jefdaj and @taku0 to be potential reviewers.
+> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+> @@ -97,11 +97,11 @@ stdenv.mkDerivation {
+>      rm -vr src/test/run-make/linker-output-non-utf8 || true
+>  
+>      # Remove test targeted at LLVM 3.9 - https://github.com/rust-lang/rust/issues/36835
+> -    rm -vr src/test/run-pass/issue-36023.rs || true
+> +    rm -fvr src/test/run-pass/issue-36023.rs
+
+IIRC: i think the two changes (the places we added the `rm` are only required for `stable`) and made `beta` and `nightly` fail.
