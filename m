@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluetooth Plasmoid needs bluez-qt to be installed
-Date: Tue, 29 Nov 2016 13:05:24 +0000
-Message-ID: <17344.closed.1480424724@nixpkgs.nixlore.dev>
-In-Reply-To: <17344@nixpkgs.nixlore.dev>
-References: <17344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [unison] use ocaml 4.02
+Date: Tue, 29 Nov 2016 13:16:13 +0000
+Message-ID: <17352.c263567138@nixpkgs.nixlore.dev>
+In-Reply-To: <17352@nixpkgs.nixlore.dev>
+References: <17352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17344
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17352#issuecomment-263567138
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I agree with @regnat that this isn't the best way to approach the problem, I think we can close this for now.
