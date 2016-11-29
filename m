@@ -1,15 +1,15 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idea-ultimate: 2016.2.2 -> 2016.2.5
-Date: Tue, 29 Nov 2016 15:17:11 +0000
-Message-ID: <20771.c263597926@nixpkgs.nixlore.dev>
-In-Reply-To: <20771@nixpkgs.nixlore.dev>
-References: <20771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] updated rustBeta & rustNightly; renamed rustUnstable to rustNightly
+Date: Tue, 29 Nov 2016 16:09:46 +0000
+Message-ID: <20780.c263614623@nixpkgs.nixlore.dev>
+In-Reply-To: <20780@nixpkgs.nixlore.dev>
+References: <20780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20771#issuecomment-263597926
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20780#issuecomment-263614623
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc should be up-to-date :angel:
+Merged with minor changes as 8806344 :beers:
