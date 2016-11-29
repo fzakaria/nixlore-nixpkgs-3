@@ -1,25 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autorandr: 59f6aec0b -> 53d29f9
-Date: Tue, 29 Nov 2016 07:06:00 +0000
-Message-ID: <20744.c263493180@nixpkgs.nixlore.dev>
-In-Reply-To: <20744@nixpkgs.nixlore.dev>
-References: <20744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mumudvb: init at 2.0.0
+Date: Tue, 29 Nov 2016 08:09:55 +0000
+Message-ID: <20786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20744#issuecomment-263493180
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20786
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Motivation for this change
+[MuMuDVB](https://github.com/braice/MuMuDVB) streams digital tv via IPTV/http 
 
-> @kampka if you mean the unstable prefix. you can change it without breaking anything.
+###### Things done
 
-Upgrading of imperatively installed programs (`nix-env -i`) uses the name of derivations to find the upgrade. So if I am correct add `unstable` might break that. We should document this behavior.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
 
-
-> Anyways, I noticed there is still an issue with the python version that I am having trouble fixing.
-When using the batch mode, autorandr tryies to figure out its own binary [1], which fails if called from udev or systemd.
-If someone has a good idea on how to patch / fix that, I'd be glad to hear it.
-
-Use `substituteInplace` ?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20786
+base-commit: a344b552adbae5e54753178d5713bb60adefdc86
