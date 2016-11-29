@@ -1,27 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add config.services.xserver.windowManager.sway
-Date: Tue, 29 Nov 2016 07:06:09 +0000
-Message-ID: <19663.rc89951023@nixpkgs.nixlore.dev>
-In-Reply-To: <19663.patch.59260c684def@nixpkgs.nixlore.dev>
-References: <19663@nixpkgs.nixlore.dev> <19663.patch.59260c684def@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Build all derivations on Linux, unless specified otherwise
+Date: Tue, 29 Nov 2016 12:17:07 +0000
+Message-ID: <19990.c263555586@nixpkgs.nixlore.dev>
+In-Reply-To: <19990@nixpkgs.nixlore.dev>
+References: <19990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19663#discussion_r89951023
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19990#issuecomment-263555586
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/window-managers/sway.nix b/nixos/modules/services/x11/window-managers/sway.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +
-> +{
-> +  options.services.xserver.windowManager = {
-> +    sway = swayOption "sway";
-> +  };
-> +
-> +  config = mkMerge [
-> +    (mkIf wmCfg.sway.enable (swayConfig "sway" pkgs.sway wmCfg.sway))
-
-Why using a `mkMerge` and a function to generate the config?
+@vcunat the parent commit is from yesterday. The queue was long since it just needs to be processed. I'm merging this, there are 95 build failures but I see no reason to block this change.
