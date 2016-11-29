@@ -1,35 +1,29 @@
-From: "abuibrahim" <abuibrahim@users.noreply.github.com>
+From: "Ruslan Babayev" <ruslan@babayev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.barrier: jailbreak
-Date: Tue, 29 Nov 2016 01:20:00 +0000
-Message-ID: <20781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.barrier: jailbreak
+Date: Tue, 29 Nov 2016 01:20:01 +0000
+Message-ID: <20781.patch.f44023c48528@nixpkgs.nixlore.dev>
+In-Reply-To: <20781@nixpkgs.nixlore.dev>
+References: <20781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20781/commits/f44023c4852893612b3c332ac6fff0a5ea9bfef5
 X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Need to relax the upper bound of `base` for GHC 8.0.1
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20781
-base-commit: 59695de3b17aecaea076b20030ee686929a737df
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 8a8d0e84e761..0498bcb27772 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1128,4 +1128,6 @@ self: super: {
+   # https://github.com/rampion/ReadArgs/issues/8
+   ReadArgs = doJailbreak super.ReadArgs;
+ 
++  # https://github.com/philopon/barrier/issues/3
++  barrier = doJailbreak super.barrier;
+ }
