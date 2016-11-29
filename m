@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idea-ultimate: 2016.2.2 -> 2016.2.5
-Date: Tue, 29 Nov 2016 13:47:16 +0000
-Message-ID: <20771.c263573925@nixpkgs.nixlore.dev>
-In-Reply-To: <20771@nixpkgs.nixlore.dev>
-References: <20771@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable doesn't update anymore
+Date: Tue, 29 Nov 2016 13:51:59 +0000
+Message-ID: <20735.c263575001@nixpkgs.nixlore.dev>
+In-Reply-To: <20735@nixpkgs.nixlore.dev>
+References: <20735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20771#issuecomment-263573925
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20735#issuecomment-263575001
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good. Please comment when you do :)
+Fixed
