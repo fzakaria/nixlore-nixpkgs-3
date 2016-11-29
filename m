@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Application launcher menu is not updated
-Date: Tue, 29 Nov 2016 13:27:23 +0000
-Message-ID: <20776.c263569551@nixpkgs.nixlore.dev>
-In-Reply-To: <20776@nixpkgs.nixlore.dev>
-References: <20776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Fix asterisk & asterisk: 13.6.0 -> 14.1.2
+Date: Tue, 29 Nov 2016 13:32:35 +0000
+Message-ID: <20788.c263570631@nixpkgs.nixlore.dev>
+In-Reply-To: <20788@nixpkgs.nixlore.dev>
+References: <20788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20776#issuecomment-263569551
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20788#issuecomment-263570631
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce half of this issue, specifically, restarting does not update the menu. However, running `kbuildsycoca5` manually *does* update the menu for me. `startkde` is supposed to run `kbuildsycoca5` during startup, so I think something is wrong there.
+Woohoo! Thank you for bringing Asterisk back to life! I'll check this PR out, thank you :)
