@@ -1,15 +1,38 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "mikesperber" <mikesperber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] updated rustBeta & rustNightly; renamed rustUnstable to rustNightly
-Date: Tue, 29 Nov 2016 08:58:48 +0000
-Message-ID: <20780.c263513132@nixpkgs.nixlore.dev>
-In-Reply-To: <20780@nixpkgs.nixlore.dev>
-References: <20780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.DescTools does not require X
+Date: Tue, 29 Nov 2016 09:07:48 +0000
+Message-ID: <20787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20780#issuecomment-263513132
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20787
+X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the patch doesn't apply cleanly to master (`all-packaes:5217` fails). This is caused by f67061c.
+###### Motivation for this change
+
+I needed rPackages.DescTools on Mac, but it's listed in the packages that require X during build.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+
+DescTools does not require X during build, so remove it from that list.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20787
+base-commit: 9890563ae2f70ded5f7c268b535f7f17e92567af
