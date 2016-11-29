@@ -1,25 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Application launcher menu is not updated
-Date: Tue, 29 Nov 2016 20:52:26 +0000
-Message-ID: <20776.c263695094@nixpkgs.nixlore.dev>
-In-Reply-To: <20776@nixpkgs.nixlore.dev>
-References: <20776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] updated rustBeta & rustNightly; renamed rustUnstable to rustNightly
+Date: Tue, 29 Nov 2016 21:09:05 +0000
+Message-ID: <20780.c263699439@nixpkgs.nixlore.dev>
+In-Reply-To: <20780@nixpkgs.nixlore.dev>
+References: <20780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20776#issuecomment-263695094
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20780#issuecomment-263699439
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I've seen this parse error before
-```
-$ kbuildsycoca5
-kbuildsycoca5 running...
-Reusing existing ksycoca
-Recreating ksycoca file ("/home/freddy/.cache/ksycoca5_en_sUSppqk9Rzy0lXtK_M1wog_1CoY=", version 303)
-Still in the time dict (i.e. deleted files) ("apps")
-kf5.kservice.sycoca: Parse error in  "/home/freddy/.config/menus/applications-merged/xdg-desktop-menu-dummy.menu" , line  1 , col  1 :  "unexpected end of file"
-Menu "applications-kmenuedit.menu" not found.
-Saving
-```
+@the-kenny That's true. Though I believe using pre-built binaries except for bootstrapping is also discouraged.
+
+My original idea was to share code between just the patchelf part of rust-nightly-nix and nixpkgs. In my WIP branch https://github.com/solson/rust-nightly-nix/tree/stable, you can see that [`patchBin`](https://github.com/solson/rust-nightly-nix/blob/stable/default.nix#L53-L77), bootstrap.nix, and now nightlyBin.nix are all basically the same. I'd want to replace `patchBin` with something like `import <nixpkgs/pkgs/development/compilers/rust/patchBin.nix>`
