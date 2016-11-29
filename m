@@ -1,15 +1,22 @@
 From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable additional flags for secp256k1
-Date: Tue, 29 Nov 2016 02:58:36 +0000
-Message-ID: <18637.c263462742@nixpkgs.nixlore.dev>
-In-Reply-To: <18637@nixpkgs.nixlore.dev>
-References: <18637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] secp256k1: configure with more feature flags
+Date: Tue, 29 Nov 2016 03:06:40 +0000
+Message-ID: <18737.c263463884@nixpkgs.nixlore.dev>
+In-Reply-To: <18737@nixpkgs.nixlore.dev>
+References: <18737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18637#issuecomment-263462742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18737#issuecomment-263463884
 X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The schnorr flag appears to be gone in the latest version.
+Okay, updated!
+
+* Bumped to latest version
+* All flags are optional
+* No experimental flags are enabled by default
+* Added JNI flag
+* Removed schorr flag (which apparently no longer exists)
+* Using `autoreconfHook` as suggested
