@@ -1,38 +1,31 @@
-From: "mikesperber" <mikesperber@users.noreply.github.com>
+From: "Mike Sperber" <sperber@deinprogramm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.DescTools does not require X
-Date: Tue, 29 Nov 2016 09:07:48 +0000
-Message-ID: <20787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.DescTools: unbreak build outside of Linux.
+Date: Tue, 29 Nov 2016 09:07:49 +0000
+Message-ID: <20787.patch.4704e941c1c8@nixpkgs.nixlore.dev>
+In-Reply-To: <20787@nixpkgs.nixlore.dev>
+References: <20787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20787/commits/4704e941c1c8c2cac993be185194259a2cbbfc58
 X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I needed rPackages.DescTools on Mac, but it's listed in the packages that require X during build.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
-
 DescTools does not require X during build, so remove it from that list.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/20787
-base-commit: 9890563ae2f70ded5f7c268b535f7f17e92567af
+ pkgs/development/r-modules/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 5c05973095fd..1b038352b570 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -472,7 +472,6 @@ let
+     "DeducerSurvival"
+     "DeducerText"
+     "Demerelate"
+-    "DescTools"
+     "detrendeR"
+     "dgmb"
+     "DivMelt"
