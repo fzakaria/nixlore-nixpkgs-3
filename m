@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: 50.0 -> 50.0.1 [Critical security fix]
-Date: Tue, 29 Nov 2016 13:19:52 +0000
-Message-ID: <20790.merged.1480425592@nixpkgs.nixlore.dev>
-In-Reply-To: <20790@nixpkgs.nixlore.dev>
-References: <20790@nixpkgs.nixlore.dev>
+Subject: Re: KDE 5 applications do not have menu icons
+Date: Tue, 29 Nov 2016 13:24:59 +0000
+Message-ID: <20696.c263568973@nixpkgs.nixlore.dev>
+In-Reply-To: <20696@nixpkgs.nixlore.dev>
+References: <20696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20790
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20696#issuecomment-263568973
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28fa4cfe56b8b4c99cb197b5318104673f99938e.
+I can't reproduce this in a VM. Could you provide a configuration to reproduce this?
