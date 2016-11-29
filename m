@@ -1,23 +1,15 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] updated rustBeta & rustNightly; renamed rustUnstable to rustNightly
-Date: Tue, 29 Nov 2016 09:24:28 +0000
-Message-ID: <20780.rc89968708@nixpkgs.nixlore.dev>
-In-Reply-To: <20780.rc89957723@nixpkgs.nixlore.dev>
-References: <20780@nixpkgs.nixlore.dev> <20780.rc89957723@nixpkgs.nixlore.dev>
+Subject: Re: Haskell packages that depend on JVM fail to build: "missing C library: jvm"
+Date: Tue, 29 Nov 2016 09:34:05 +0000
+Message-ID: <20669.c263520981@nixpkgs.nixlore.dev>
+In-Reply-To: <20669@nixpkgs.nixlore.dev>
+References: <20669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20780#discussion_r89968708
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20669#issuecomment-263520981
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -97,11 +97,11 @@ stdenv.mkDerivation {
->      rm -vr src/test/run-make/linker-output-non-utf8 || true
->  
->      # Remove test targeted at LLVM 3.9 - https://github.com/rust-lang/rust/issues/36835
-> -    rm -vr src/test/run-pass/issue-36023.rs || true
-> +    rm -fvr src/test/run-pass/issue-36023.rs
-
-IIRC: i think the two changes (the places we added the `rm` are only required for `stable`) and made `beta` and `nightly` fail.
+I don't have a MacOS system, so I can't really investigate, but I suspect it's related to the library version. Can you try  `${pkgs.openjdk}/lib/openjdk/jre/lib/server` instead of `${pkgs.openjdk}/lib/openjdk/jre/lib/amd64/server` ?
