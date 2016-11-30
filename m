@@ -1,16 +1,22 @@
-From: "NikolaMandic" <NikolaMandic@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keras: 1.0.3 -> 1.1.1
-Date: Tue, 29 Nov 2016 23:54:43 +0000
-Message-ID: <20798.c263738952@nixpkgs.nixlore.dev>
-In-Reply-To: <20798@nixpkgs.nixlore.dev>
-References: <20798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shadow: fix collision with coreutils (man groups.1.gz)
+Date: Wed, 30 Nov 2016 00:02:59 +0000
+Message-ID: <20804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20798#issuecomment-263738952
-X-GitHub-Login: NikolaMandic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20804
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-well it seems @tindzk version bumped keras and it floats his boat
-I would not remove theano seds before figuring out what writer had in mind as a side note
+The `groups.1.gz` collides with one from coreutils. The code to fix this
+was already present in expression, but wrongly assumes that share/man/man1
+directory will be copied to `man` output *after* `installPhase`.
+
+It turned out, that man directory is set to `man` output at configure step, so we should
+remove file from `man` output.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20804
+base-commit: 18a3225dace3cde74d60dc0b8840c07a2ded511a
