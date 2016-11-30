@@ -1,35 +1,36 @@
-From: "lbonn" <lbonn@users.noreply.github.com>
+From: "lbonn" <bonnans.l@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireguard: remove dependency on ip-up.target
-Date: Wed, 30 Nov 2016 23:26:02 +0000
-Message-ID: <20825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireguard: remove dependency on ip-up.target
+Date: Wed, 30 Nov 2016 23:26:03 +0000
+Message-ID: <20825.patch.288e75c5f9c4@nixpkgs.nixlore.dev>
+In-Reply-To: <20825@nixpkgs.nixlore.dev>
+References: <20825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20825/commits/288e75c5f9c45062f7401f40d11b0c04199eca4c
 X-GitHub-Login: lbonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right now, the wireguard service is not launched on startup.
-
-The `ip-up.target` was deprecated and removed from all modules in the tree by #18319.
+It was deprecated and removed from all modules in the tree by #18319.
 
 The wireguard module PR (#17933) was still in the review at the time and
 the deprecated usage managed to slip inside.
-
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/20825
-base-commit: fa4212e76340ca2d8b855a00d33aa90c15df7b94
+ nixos/modules/services/networking/wireguard.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+index 35918e42b402..52dd5502147e 100644
+--- a/nixos/modules/services/networking/wireguard.nix
++++ b/nixos/modules/services/networking/wireguard.nix
+@@ -151,7 +151,8 @@ let
+     nameValuePair "wireguard-${name}"
+       {
+         description = "WireGuard Tunnel - ${name}";
+-        wantedBy = [ "ip-up.target" ];
++        after = [ "network.target" ];
++        wantedBy = [ "multi-user.target" ];
+         serviceConfig = {
+           Type = "oneshot";
+           RemainAfterExit = true;
