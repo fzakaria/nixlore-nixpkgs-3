@@ -1,15 +1,17 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-synapse service: add missing `$`
-Date: Wed, 30 Nov 2016 06:51:08 +0000
-Message-ID: <20801.c263797465@nixpkgs.nixlore.dev>
+Date: Wed, 30 Nov 2016 06:51:25 +0000
+Message-ID: <20801.r10699152@nixpkgs.nixlore.dev>
 In-Reply-To: <20801@nixpkgs.nixlore.dev>
 References: <20801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20801#issuecomment-263797465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20801#pullrequestreview-10699152
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, sorry, I was looking at the history but didn't check the dates. Go ahead. :+1:
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
