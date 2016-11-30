@@ -1,27 +1,24 @@
 From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] teensyduino: init at 1.31
-Date: Wed, 30 Nov 2016 07:04:00 +0000
-Message-ID: <20807.rc90178481@nixpkgs.nixlore.dev>
+Date: Wed, 30 Nov 2016 07:04:51 +0000
+Message-ID: <20807.rc90178556@nixpkgs.nixlore.dev>
 In-Reply-To: <20807.patch.ee21d35fd0e7@nixpkgs.nixlore.dev>
 References: <20807@nixpkgs.nixlore.dev> <20807.patch.ee21d35fd0e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20807#discussion_r90178481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20807#discussion_r90178556
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/arduino/arduino-core/default.nix b/pkgs/development/arduino/arduino-core/default.nix
-> @@ -26,7 +49,13 @@ stdenv.mkDerivation rec {
-> [...]
-> -  buildInputs = [ jdk ant libusb libusb1 unzip zlib ncurses5 readline ];
-> +  teensyduino_src = fetchurl {
-> +    url = "http://www.pjrc.com/teensy/td_131/TeensyduinoInstall.linux64";
-> +    sha256 = "1q4wv6s0900hyv9z1mjq33fr2isscps4q3bsy0h12wi3l7ir94g9";
-> +  };
+> @@ -75,6 +105,49 @@ stdenv.mkDerivation rec {
+>          --replace '<BINARY_LOCATION>' "$out/bin/arduino" \
+>          --replace '<ICON_NAME>' "$out/share/arduino/icons/128x128/apps/arduino.png"
+>      ''}
 > +
-> +  buildInputs = [ jdk ant libusb libusb1 unzip zlib ncurses5 readline
-> +  ] ++ stdenv.lib.optionals (withTeensyduino == true) [ upx xvfb_run xdotool ];
+> +
+> +    ${stdenv.lib.optionalString (withTeensyduino == true) "
 
-No need to compare `== true`
+This would look much nicer if it were a separate `'''...'''` block after the initial `installPhase` text block instead of inline.
