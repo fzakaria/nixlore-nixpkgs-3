@@ -1,17 +1,23 @@
-From: "auntieNeo" <auntieNeo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teensyduino: init at 1.31
-Date: Wed, 30 Nov 2016 07:47:02 +0000
-Message-ID: <20807.c263805510@nixpkgs.nixlore.dev>
-In-Reply-To: <20807@nixpkgs.nixlore.dev>
-References: <20807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keras: 1.0.3 -> 1.1.1
+Date: Wed, 30 Nov 2016 08:33:49 +0000
+Message-ID: <20798.rc90187601@nixpkgs.nixlore.dev>
+In-Reply-To: <20798.rc90123257@nixpkgs.nixlore.dev>
+References: <20798@nixpkgs.nixlore.dev> <20798.rc90123257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20807#issuecomment-263805510
-X-GitHub-Login: auntieNeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20798#discussion_r90187601
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I changed the code to address all of your suggestions.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -23341,7 +23341,7 @@ in {
+>      };
+>    };
+>  
+> -  Theano = buildPythonPackage rec {
+> +  theano = buildPythonPackage rec {
 
-I tried appending the install scripts with ++ like you suggested, but after some tweaking I decided that the inline multi-line string `''` rather than `"` was the most aesthetically pleasing option. This matches what was already there, and solves the escaping problems I had. With ++ I would have been tempted to make a train of concatenations so I decided against it.
+Within `python-packages.nix` we also aim to stick to the exact name upstream uses - which is Theano with a capital T.
