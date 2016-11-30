@@ -1,27 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dmayle" <dmayle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-app-engine-python-sdk: init at 1.9.35
-Date: Tue, 29 Nov 2016 06:42:11 +0000
-Message-ID: <14237.rc89949081@nixpkgs.nixlore.dev>
-In-Reply-To: <14237.patch.02eca485f26f@nixpkgs.nixlore.dev>
-References: <14237@nixpkgs.nixlore.dev> <14237.patch.02eca485f26f@nixpkgs.nixlore.dev>
+Subject: Re: Xpra failing to start on 16.03
+Date: Wed, 30 Nov 2016 05:04:56 +0000
+Message-ID: <14540.c263784133@nixpkgs.nixlore.dev>
+In-Reply-To: <14540@nixpkgs.nixlore.dev>
+References: <14540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14237#discussion_r89949081
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14540#issuecomment-263784133
+X-GitHub-Login: dmayle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -5865,6 +5865,48 @@ in modules // {
-> [...]
-> +      buildInputs = [ pkgs.unzip pkgs.makeWrapper ];
-> +
-> +      src = pkgs.fetchurl {
-> +        url = "https://storage.googleapis.com/appengine-sdks/featured/google_appengine_${version}.zip";
-> +        sha256 = "19qxkxvb7nxs64mdjlxdhzbg16n5qwp8v229lvkpw9w0i8hghpj0";
-> +      };
-> +
-> +      unpackPhase = "unzip $src";
-
-pkgs.fetchzip ?
+It looks like this was fixed by: https://github.com/NixOS/nixpkgs/commit/34363d77b0cbb9bc8046691b12d21fa4463f8233
