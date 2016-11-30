@@ -1,35 +1,45 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] Vulnerability rollup 11 (WIP)
-Date: Wed, 30 Nov 2016 13:31:21 +0000
-Message-ID: <20816@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] mcabber: 1.0.3 -> 1.0.4 for 'roster push attack'
+Date: Wed, 30 Nov 2016 13:31:22 +0000
+Message-ID: <20816.patch.a9611a52f3f0@nixpkgs.nixlore.dev>
+In-Reply-To: <20816@nixpkgs.nixlore.dev>
+References: <20816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20816/commits/a9611a52f3f01f0366cb7c08fab45c09a64e19b7
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/issues/20814
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/mcabber/default.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20816
-base-commit: fa4212e76340ca2d8b855a00d33aa90c15df7b94
+diff --git a/pkgs/applications/networking/instant-messengers/mcabber/default.nix b/pkgs/applications/networking/instant-messengers/mcabber/default.nix
+index 3ae3f7bb3dd1..ca752ccf8269 100644
+--- a/pkgs/applications/networking/instant-messengers/mcabber/default.nix
++++ b/pkgs/applications/networking/instant-messengers/mcabber/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mcabber-${version}";
+-  version = "1.0.3";
++  version = "1.0.4";
+ 
+   src = fetchurl {
+     url = "http://mcabber.com/files/mcabber-${version}.tar.bz2";
+-    sha256 = "16hkb7v1sqp1gqj94darwwrv23alqaiqdhqjq8gjd6f3l05bprj4";
++    sha256 = "02nfn5r7cjpnacym95l6bvczii232v3x2gi79gfa9syc7w0brdk3";
+   };
+ 
+   buildInputs = [ openssl ncurses pkgconfig glib loudmouth libotr gpgme ];
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   configureFlags = "--with-openssl=${openssl.dev} --enable-modules --enable-otr";
+ 
+   doCheck = true;
+-  
++
+   meta = with stdenv.lib; {
+     homepage = http://mcabber.com/;
+     description = "Small Jabber console client";
