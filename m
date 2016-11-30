@@ -1,46 +1,37 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] rpcbind: patch for CVE-2015-7236
-Date: Wed, 30 Nov 2016 13:31:35 +0000
-Message-ID: <20816.patch.7e40e89273df@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] boehmgc: 7.2f -> 7.2g
+Date: Wed, 30 Nov 2016 13:31:36 +0000
+Message-ID: <20816.patch.16995fc57bbf@nixpkgs.nixlore.dev>
 In-Reply-To: <20816@nixpkgs.nixlore.dev>
 References: <20816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20816/commits/7e40e89273df9ed15dc563401cd7c1343bcd0188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20816/commits/16995fc57bbf0147b4b43d467f03dfeb4cb877a7
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/rpcbind/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/boehm-gc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/rpcbind/default.nix b/pkgs/servers/rpcbind/default.nix
-index ba2e1447ffe5..744763c43f11 100644
---- a/pkgs/servers/rpcbind/default.nix
-+++ b/pkgs/servers/rpcbind/default.nix
-@@ -1,10 +1,10 @@
--{ fetchurl, stdenv, pkgconfig, libtirpc
-+{ fetchurl, fetchpatch, stdenv, pkgconfig, libtirpc
- , useSystemd ? true, systemd }:
+diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
+index b0eec4e130b6..fb1f177d9695 100644
+--- a/pkgs/development/libraries/boehm-gc/default.nix
++++ b/pkgs/development/libraries/boehm-gc/default.nix
+@@ -1,11 +1,11 @@
+ { lib, stdenv, fetchurl, enableLargeConfig ? false }:
  
- let version = "0.2.3";
- in stdenv.mkDerivation rec {
-   name = "rpcbind-${version}";
--  
-+
+ stdenv.mkDerivation rec {
+-  name = "boehm-gc-7.2f";
++  name = "boehm-gc-7.2g";
+ 
    src = fetchurl {
-     url = "mirror://sourceforge/rpcbind/${version}/${name}.tar.bz2";
-     sha256 = "0yyjzv4161rqxrgjcijkrawnk55rb96ha0pav48s03l2klx855wq";
-@@ -13,6 +13,10 @@ in stdenv.mkDerivation rec {
-   patches = [
-     ./sunrpc.patch
-     ./0001-handle_reply-Don-t-use-the-xp_auth-pointer-directly.patch
-+    (fetchpatch {
-+      url = "https://sources.debian.net/data/main/r/rpcbind/0.2.3-0.5/debian/patches/CVE-2015-7236.patch";
-+      sha256 = "1wsv5j8f5djzxr11n4027x107cam1avmx9w34g6l5d9s61j763wq";
-+    })
-   ];
+-    url = http://www.hboehm.info/gc/gc_source/gc-7.2f.tar.gz;
+-    sha256 = "119x7p1cqw40mpwj80xfq879l9m1dkc7vbc1f3bz3kvkf8bf6p16";
++    url = http://www.hboehm.info/gc/gc_source/gc-7.2g.tar.gz;
++    sha256 = "0bvw6cc555qg5b7dgcqy3ryiw0wir79dqy0glff3hjmyy7i2jkjq";
+   };
+   patches = if stdenv.isCygwin then [ ./cygwin.patch ] else null;
  
-   buildInputs = [ libtirpc ]
