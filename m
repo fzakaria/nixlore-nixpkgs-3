@@ -1,65 +1,92 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] bzip2: patch for CVE-2016-3189
-Date: Wed, 30 Nov 2016 13:31:31 +0000
-Message-ID: <20816.patch.9c71508c9548@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] icu: patch for multiple CVEs
+Date: Wed, 30 Nov 2016 13:31:32 +0000
+Message-ID: <20816.patch.892a9b1f0faf@nixpkgs.nixlore.dev>
 In-Reply-To: <20816@nixpkgs.nixlore.dev>
 References: <20816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20816/commits/9c71508c95482139f3fb1fef2cc5f3cb20600ad5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20816/commits/892a9b1f0faf9553234784f5569a883c6f4f34ce
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ - CVE-2014-6585
+ - CVE-2015-4760
+ - CVE-2016-0494
+ - CVE-2016-6293
+ - CVE-2016-7415
 ---
- pkgs/tools/compression/bzip2/CVE-2016-3189.patch | 12 ++++++++++++
- pkgs/tools/compression/bzip2/default.nix         |  8 +++++++-
- 2 files changed, 19 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/compression/bzip2/CVE-2016-3189.patch
+ pkgs/development/libraries/icu/54.1.nix    |  5 ++--
+ pkgs/development/libraries/icu/default.nix | 34 +++++++++++++++++++++-
+ 2 files changed, 35 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/compression/bzip2/CVE-2016-3189.patch b/pkgs/tools/compression/bzip2/CVE-2016-3189.patch
-new file mode 100644
-index 000000000000..eff324b32503
---- /dev/null
-+++ b/pkgs/tools/compression/bzip2/CVE-2016-3189.patch
-@@ -0,0 +1,12 @@
-+diff --git a/bzip2recover.c b/bzip2recover.c
-+index f9de049..252c1b7 100644
-+--- a/bzip2recover.c
-++++ b/bzip2recover.c
-+@@ -457,6 +457,7 @@ Int32 main ( Int32 argc, Char** argv )
-+             bsPutUChar ( bsWr, 0x50 ); bsPutUChar ( bsWr, 0x90 );
-+             bsPutUInt32 ( bsWr, blockCRC );
-+             bsClose ( bsWr );
-++            outFile = NULL;
-+          }
-+          if (wrBlock >= rbCtr) break;
-+          wrBlock++;
-diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
-index cabd412fe65d..51f478110659 100644
---- a/pkgs/tools/compression/bzip2/default.nix
-+++ b/pkgs/tools/compression/bzip2/default.nix
+diff --git a/pkgs/development/libraries/icu/54.1.nix b/pkgs/development/libraries/icu/54.1.nix
+index cd4398b3cc03..a2465ce930ff 100644
+--- a/pkgs/development/libraries/icu/54.1.nix
++++ b/pkgs/development/libraries/icu/54.1.nix
+@@ -1,7 +1,7 @@
+-{ stdenv, fetchurl, fixDarwinDylibNames }:
++{ stdenv, fetchurl, fetchpatch, fixDarwinDylibNames }:
+ 
+ let
+-  icu = import ./default.nix { inherit stdenv fetchurl fixDarwinDylibNames; };
++  icu = import ./default.nix { inherit stdenv fetchurl fetchpatch fixDarwinDylibNames; };
+ in
+   stdenv.lib.overrideDerivation icu (attrs: {
+     src = fetchurl {
+@@ -9,4 +9,3 @@ in
+       sha256 = "1cwapgjmvrcv1n2wjspj3vahidg596gjfp4jn1gcb4baralcjayl";
+     };
+   })
+-
+diff --git a/pkgs/development/libraries/icu/default.nix b/pkgs/development/libraries/icu/default.nix
+index ba8fe038ffac..d4a4c2a500c1 100644
+--- a/pkgs/development/libraries/icu/default.nix
++++ b/pkgs/development/libraries/icu/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl
-+{ stdenv, fetchurl, fetchpatch
- , linkStatic ? (stdenv.system == "i686-cygwin")
- }:
+-{ stdenv, fetchurl, fixDarwinDylibNames }:
++{ stdenv, fetchurl, fetchpatch, fixDarwinDylibNames }:
  
-@@ -20,10 +20,16 @@ stdenv.mkDerivation rec {
-     sha256 = "0b5b5p8c7bslc6fslcr1nj9136412v3qcvbg6yxi9argq9g72v8c";
-   };
- 
-+  patches = [
-+    ./CVE-2016-3189.patch
-+  ];
-+
-+
-   postPatch = ''
-     sed -i -e '/<sys\\stat\.h>/s|\\|/|' bzip2.c
+ let
+   pname = "icu4c";
+@@ -25,6 +25,38 @@ stdenv.mkDerivation ({
+     echo Source root reset to ''${sourceRoot}
    '';
  
++  # This pre/postPatch shenanigans is to handle that the patches expect
++  # to be outside of `source`.
++  prePatch = ''
++    pushd ..
++  '';
++  postPatch = ''
++    popd
++  '';
 +
-   outputs = [ "bin" "dev" "out" "man" ];
- 
-   configureFlags =
++  patches = [
++    (fetchpatch {
++      url = "https://sources.debian.net/data/main/i/icu/57.1-5/debian/patches/CVE-2014-6585.patch";
++      sha256 = "1s8kqax444pqf5chwxvgsx1n1dx7v74h34fqh08fyq57mcjnpj4d";
++    })
++    (fetchpatch {
++      url = "https://sources.debian.net/data/main/i/icu/57.1-5/debian/patches/CVE-2015-4760.patch";
++      sha256 = "08gawyqbylk28i9pxv9vsw2drdpd6i97q0aml4nmv2xyb1ala0wp";
++    })
++    (fetchpatch {
++      url = "https://sources.debian.net/data/main/i/icu/57.1-5/debian/patches/CVE-2016-0494.patch";
++      sha256 = "1741s8lpmnizjprzk3xb7zkm5fznzgk8hhlrs8a338c18nalvxay";
++    })
++    (fetchpatch {
++      url = "https://sources.debian.net/data/main/i/icu/57.1-5/debian/patches/CVE-2016-6293.patch";
++      sha256 = "01h4xcss1vmsr60ijkv4lxsgvspwimyss61zp9nq4xd5i3kk1f4b";
++    })
++    (fetchpatch {
++      url = "https://sources.debian.net/data/main/i/icu/57.1-5/debian/patches/CVE-2016-7415.patch";
++      sha256 = "01d070h8d7rkj55ac8isr64m999bv5znc8vnxa7aajglsfidzs2r";
++    })
++  ];
++
+   preConfigure = ''
+     sed -i -e "s|/bin/sh|${stdenv.shell}|" configure
+   '';
