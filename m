@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 11
-Date: Wed, 30 Nov 2016 13:17:44 +0000
-Message-ID: <20814.c263870929@nixpkgs.nixlore.dev>
-In-Reply-To: <20814@nixpkgs.nixlore.dev>
-References: <20814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.10.2 -> 2.11.0
+Date: Wed, 30 Nov 2016 13:17:57 +0000
+Message-ID: <20803.merged.1480511877@nixpkgs.nixlore.dev>
+In-Reply-To: <20803@nixpkgs.nixlore.dev>
+References: <20803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20814#issuecomment-263870929
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20803
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libgc is this: https://github.com/NixOS/nixpkgs/blob/release-16.09/pkgs/development/libraries/boehm-gc/default.nix
+Merged into master as c0ec503dce525c8a3546300a908958a842ee4e28.
