@@ -1,27 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "binarin" <binarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tensorflow: 0.10.0 -> 0.12.0rc0
-Date: Wed, 30 Nov 2016 09:07:41 +0000
-Message-ID: <20794.rc90192316@nixpkgs.nixlore.dev>
-In-Reply-To: <20794.rc90189692@nixpkgs.nixlore.dev>
-References: <20794@nixpkgs.nixlore.dev> <20794.rc90189692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teensyduino: init at 1.31
+Date: Wed, 30 Nov 2016 09:12:46 +0000
+Message-ID: <20807.c263821472@nixpkgs.nixlore.dev>
+In-Reply-To: <20807@nixpkgs.nixlore.dev>
+References: <20807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20794#discussion_r90192316
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20807#issuecomment-263821472
+X-GitHub-Login: binarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -30460,28 +30463,46 @@ in {
-> [...]
-> +  # project's build system is an arcane beast based on bazel. Untangling
-> +  # it and building the wheel from source is an open problem.
->  
-> -  tensorflow = self.tensorflowNoGpuSupport;
-> +  tensorflow = self.tensorflowWithoutGpu;
->  
-> -  tensorflowNoGpuSupport = buildPythonPackage rec {
-> +  tensorflowWithoutGpu = buildPythonPackage rec {
-
-https://github.com/NixOS/nixpkgs/commit/07dcc4f43aeb3703cf55002dc00af89cc3585a69
+It fails to build on i686. xdotool trick probably wouldn't work on MacOS, but at least you should try to support other linux variants- i686 and arm. And maybe throw error early on non-supported platforms.
