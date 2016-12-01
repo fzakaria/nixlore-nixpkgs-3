@@ -1,17 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GIMP on Darwin (use Quartz)
-Date: Thu, 01 Dec 2016 17:07:54 +0000
-Message-ID: <20658.c264232006@nixpkgs.nixlore.dev>
-In-Reply-To: <20658@nixpkgs.nixlore.dev>
-References: <20658@nixpkgs.nixlore.dev>
+Subject: Request: lua package - Lmod
+Date: Thu, 01 Dec 2016 17:22:37 +0000
+Message-ID: <20842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20658#issuecomment-264232006
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20842
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@johbo Okay, this should be fixable. When you run gimp, are you getting something like ```Fontconfig error: Cannot load default config file```?
+[Lmod](http://lmod.readthedocs.io/) is a package used in cluster setups to manage environments with different sets of dependencies. It supersedes the original [modules](http://modules.sourceforge.net/) system.
+Neither of these packages is available via nix.
 
-We may need to have to fix the OS X version of fontconfig for this to work correctly.
+With that said, I'd like to request Lmod to be included in the set of lua packages available via nix.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20842
