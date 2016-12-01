@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildEnv: allow custom environment variables to be set
-Date: Thu, 01 Dec 2016 04:24:30 +0000
-Message-ID: <20822.c264075564@nixpkgs.nixlore.dev>
-In-Reply-To: <20822@nixpkgs.nixlore.dev>
-References: <20822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 0.14.12 -> 0.14.13
+Date: Thu, 01 Dec 2016 05:01:48 +0000
+Message-ID: <20812.c264079565@nixpkgs.nixlore.dev>
+In-Reply-To: <20812@nixpkgs.nixlore.dev>
+References: <20812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20822#issuecomment-264075564
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20812#issuecomment-264079565
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit is authored by 'Test'. Is that intentional? :)
+I would argue that if 0.14.7 is in stable, we should backport all 0.14.x versions as upstream recommends running the latest in the series. 0.15.x would be a different story.
