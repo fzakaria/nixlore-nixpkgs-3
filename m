@@ -1,18 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Darwin closed-source apps: init Steam, Spotify
-Date: Thu, 01 Dec 2016 19:22:14 +0000
-Message-ID: <20670.c264267410@nixpkgs.nixlore.dev>
-In-Reply-To: <20670@nixpkgs.nixlore.dev>
-References: <20670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] common update script (do not merge, PR opened for comments)
+Date: Thu, 01 Dec 2016 19:47:15 +0000
+Message-ID: <20844.c264274385@nixpkgs.nixlore.dev>
+In-Reply-To: <20844@nixpkgs.nixlore.dev>
+References: <20844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20670#issuecomment-264267410
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20844#issuecomment-264274385
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's actually more of a discussion of free vs unfree derivations.
-
-Most unfree linux packages are statically linked or have vendored dependencies,
-and we have a derivation for MacVim.app that uses nix dependencies for example.
+Do you want to call this `passthru.updateScript` or `meta.updateScript`? It *is* package metadata, after all.
