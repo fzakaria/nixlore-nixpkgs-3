@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: no support for fast user switching or multiple active gui logins
-Date: Thu, 01 Dec 2016 14:17:01 +0000
-Message-ID: <20833.c264183627@nixpkgs.nixlore.dev>
-In-Reply-To: <20833@nixpkgs.nixlore.dev>
-References: <20833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nettle: 3.2 -> 3.3
+Date: Thu, 01 Dec 2016 14:24:12 +0000
+Message-ID: <20793.c264185358@nixpkgs.nixlore.dev>
+In-Reply-To: <20793@nixpkgs.nixlore.dev>
+References: <20793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20833#issuecomment-264183627
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20793#issuecomment-264185358
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GDM is blocked by #19896 now.
+I messed up by not merging and backporting this patch yesterday. Unfortunately, we now have mass rebuilds building and this mass-rebuild to merge. Due to how critical the Firefox / torbrowser/ etc. patches are, I'm inclined to hold off on merging this until the next channel update in order to prioritize getting those out.
