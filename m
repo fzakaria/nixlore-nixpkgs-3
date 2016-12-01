@@ -1,33 +1,35 @@
-From: "savorocks" <savorocks@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pavucontrol: no controls (no desktop-xmonad)
-Date: Thu, 01 Dec 2016 02:46:49 +0000
-Message-ID: <20829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] guile: apply patch fixing 00-repl-server.test stability (WIP)
+Date: Thu, 01 Dec 2016 03:17:52 +0000
+Message-ID: <20830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20829
-X-GitHub-Login: savorocks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20830
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I discovered today that when i open pavucontrol I am unable to raise or lower the volume, as the sliders are no longer present. I think it started to behave like that after I updated the system to 17.03, but I'm not 100% sure on that, as I noticed this problem today, because I don't open pavucontol that often.
-It's not much of a problem for the master volume, as I have keyboard shortcuts for that, but for individual apps, such as chromium or firefox (if I accidentaly lower the volume I am not able to raise it again).
-I use xmonad with no desktop environment.
+###### Motivation for this change
 
-Here is a screenshot, hope it clarifies what I described above.
-![pavucontrol-with-no-controls](http://i.imgur.com/WLT8vjp.png)
+This should fix the stability issues with the guile test. Testing!
 
-### Steps to reproduce
-I dunno, I think it was because of the update, so:
-`sudo nixos-rebuild switch`
+###### Things done
 
-
-## Technical details
-
-* System: 17.03pre96298.b09435e (Gorilla)
-* Nix version: nix-env (Nix) 1.11.4
-* Nixpkgs version: 17.03pre96298.b09435e
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20829
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20830
+base-commit: e945c7032dd24c5f7bac48af073019fa421a048e
