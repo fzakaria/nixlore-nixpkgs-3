@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: no support for fast user switching or multiple active gui logins
-Date: Thu, 01 Dec 2016 13:16:58 +0000
-Message-ID: <20833.c264170809@nixpkgs.nixlore.dev>
+Date: Thu, 01 Dec 2016 13:23:18 +0000
+Message-ID: <20833.c264171985@nixpkgs.nixlore.dev>
 In-Reply-To: <20833@nixpkgs.nixlore.dev>
 References: <20833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20833#issuecomment-264170809
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20833#issuecomment-264171985
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked 69bea26 to release-16.09.
+@edolstra whats needed to make something similar work for gdm?
