@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.oauthlib: 0.7.2 -> 2.0.0
-Date: Thu, 01 Dec 2016 08:38:10 +0000
-Message-ID: <20223.closed.1480581490@nixpkgs.nixlore.dev>
-In-Reply-To: <20223@nixpkgs.nixlore.dev>
-References: <20223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.4.0 -> 1.4.5
+Date: Thu, 01 Dec 2016 17:12:50 +0000
+Message-ID: <20286.c264233402@nixpkgs.nixlore.dev>
+In-Reply-To: <20286@nixpkgs.nixlore.dev>
+References: <20286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20223
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20286#issuecomment-264233402
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+upon next update please also test with nixos module
