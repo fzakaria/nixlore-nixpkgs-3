@@ -1,32 +1,23 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tensorflow: 0.10.0 -> 0.12.0rc0
-Date: Thu, 01 Dec 2016 21:19:44 +0000
-Message-ID: <20794.c264298400@nixpkgs.nixlore.dev>
-In-Reply-To: <20794@nixpkgs.nixlore.dev>
-References: <20794@nixpkgs.nixlore.dev>
+Subject: Re: Review security of nixpkgs commit process
+Date: Thu, 01 Dec 2016 21:31:02 +0000
+Message-ID: <20836.c264301361@nixpkgs.nixlore.dev>
+In-Reply-To: <20836@nixpkgs.nixlore.dev>
+References: <20836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20794#issuecomment-264298400
-X-GitHub-Login: jyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20836#issuecomment-264301361
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested the PR on darwin, and it works great with python 3.5 👍
-However I got the following strange error with 2.7:
-```
-    import tensorflow as tf
-  File "/nix/store/qprvcgvh7l0rw99ywnzcr5f9fkqrwsm9-python-2.7.12-env/lib/python2.7/site-packages/tensorflow/__init__.py", line 24, in <module>
-    from tensorflow.python import *
-  File "/nix/store/qprvcgvh7l0rw99ywnzcr5f9fkqrwsm9-python-2.7.12-env/lib/python2.7/site-packages/tensorflow/python/__init__.py", line 60, in <module>
-    raise ImportError(msg)
-ImportError: Traceback (most recent call last):
-  File "/nix/store/qprvcgvh7l0rw99ywnzcr5f9fkqrwsm9-python-2.7.12-env/lib/python2.7/site-packages/tensorflow/python/__init__.py", line 49, in <module>
-    from tensorflow.python import pywrap_tensorflow
-  File "/nix/store/qprvcgvh7l0rw99ywnzcr5f9fkqrwsm9-python-2.7.12-env/lib/python2.7/site-packages/tensorflow/python/pywrap_tensorflow.py", line 28, in <module>
-    _pywrap_tensorflow = swig_import_helper()
-  File "/nix/store/qprvcgvh7l0rw99ywnzcr5f9fkqrwsm9-python-2.7.12-env/lib/python2.7/site-packages/tensorflow/python/pywrap_tensorflow.py", line 24, in swig_import_helper
-    _mod = imp.load_module('_pywrap_tensorflow', fp, pathname, description)
-ImportError: dlopen(/nix/store/qprvcgvh7l0rw99ywnzcr5f9fkqrwsm9-python-2.7.12-env/lib/python2.7/site-packages/tensorflow/python/_pywrap_tensorflow.so, 10): no suitable image found.  Did find:
-	/nix/store/qprvcgvh7l0rw99ywnzcr5f9fkqrwsm9-python-2.7.12-env/lib/python2.7/site-packages/tensorflow/python/_pywrap_tensorflow.so: file too short
-```
+A few thoughts
+
+Is there a good writeup/analysis (preferably formalized) on this topic? I find it  difficult to evaluate solutions without a clear set of objectives.
+
+It is self evident that all we can hope to achieve is to raise the dollar cost of injecting bad code into nixpkgs. I share the concern of over engineering ourselves into a situation where we inconvenience honest people more than its worth in terms of dollar cost of attack. To my mind it makes the most sense to optimize for detection and recovery. Distrust is inefficient.
+
+The "classic" solution is the web of trust. I and a few others sign our commits, but absent a WOT, that doesn't really do anything for security, as all it does is "prove" that the creator of the commit also controls the private key used to sign that particular commit. Regardless of the outcome of this discussion, I think it'd be worthwhile to coordinate to bootstrap a web of trust for nixpkgs.
+
+Also cc @grahamc @fpletz
