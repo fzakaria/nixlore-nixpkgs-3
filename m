@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] sbcl and picolisp updates and improvements
-Date: Thu, 01 Dec 2016 08:30:03 +0000
-Message-ID: <20809.rc90401493@nixpkgs.nixlore.dev>
-In-Reply-To: <20809.patch.97b9c5407968@nixpkgs.nixlore.dev>
-References: <20809@nixpkgs.nixlore.dev> <20809.patch.97b9c5407968@nixpkgs.nixlore.dev>
+Date: Thu, 01 Dec 2016 08:49:38 +0000
+Message-ID: <20809.rc90403816@nixpkgs.nixlore.dev>
+In-Reply-To: <20809.rc90401493@nixpkgs.nixlore.dev>
+References: <20809@nixpkgs.nixlore.dev> <20809.rc90401493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20809#discussion_r90401493
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20809#discussion_r90403816
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,8 @@ Content-Transfer-Encoding: 8bit
 >      armv6l-linux = armv7l-linux;
 > -    x86_64-solaris = x86_64-linux;
 
-I think Illumos has some basic Linux ABI compatibility. So I think `solaris` bootstrap can be either switched to a native Solaris-targeted binary or left as-is.
+My impression was that this line was added only because nixpkgs evaluation on that target was broken due to missing option attribute.  E.g. see https://github.com/NixOS/nixpkgs/issues/20254 which is similar case.
+
+Instead of adding wrong attributes for every possible target, it is now fixed by the assert.
+
+Are you saying that sbcl is intended to work on x86_64-solaris?
