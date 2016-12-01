@@ -1,16 +1,15 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update boehm-gc to 7.6
-Date: Thu, 01 Dec 2016 18:50:15 +0000
-Message-ID: <20753.c264258711@nixpkgs.nixlore.dev>
-In-Reply-To: <20753@nixpkgs.nixlore.dev>
-References: <20753@nixpkgs.nixlore.dev>
+Subject: Re: Haskell packages that depend on JVM fail to build: "missing C library: jvm"
+Date: Thu, 01 Dec 2016 18:53:55 +0000
+Message-ID: <20669.closed.1480618435@nixpkgs.nixlore.dev>
+In-Reply-To: <20669@nixpkgs.nixlore.dev>
+References: <20669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20753#issuecomment-264258711
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20669
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, the current way I build the new version of boehm-gc is a172266a83fda28dea376c83d24a5aaa873cf2ca. (a workaround for me)
-It seems that the new version of boehm-gc requires libatomic_ops to be installed or have its source avaliable before building. The strange thing is `buildInputs = [ libatomic_ops ];` have no effect (libatomic_ops still cannot be found when configuring), so I use the latter approach.
+Closed.
