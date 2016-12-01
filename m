@@ -1,15 +1,23 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Riemann-tools: Riemann health daemon needs `ps`
-Date: Wed, 30 Nov 2016 18:51:21 +0000
-Message-ID: <19237.c263959977@nixpkgs.nixlore.dev>
-In-Reply-To: <19237@nixpkgs.nixlore.dev>
-References: <19237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Openstack modules
+Date: Thu, 01 Dec 2016 01:39:10 +0000
+Message-ID: <19529.rc90368258@nixpkgs.nixlore.dev>
+In-Reply-To: <19529.patch.ac110a1b6a34@nixpkgs.nixlore.dev>
+References: <19529@nixpkgs.nixlore.dev> <19529.patch.ac110a1b6a34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19237#issuecomment-263959977
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19529#discussion_r90368258
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The service was fixed by #19262 in master and #19735 in 16.09, though as [this comment](https://github.com/NixOS/nixpkgs/pull/19262#commitcomment-19303723) notes, the riemann-tools package itself ought to be fixed.
+> diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+> @@ -42,6 +42,8 @@ pkgs.vmTools.runInLinuxVM (
+>            mv closure xchg/
+>          '';
+>        buildInputs = [ pkgs.utillinux pkgs.perl pkgs.e2fsprogs pkgs.parted ];
+> +      allowSubstitutes = false;
+
+Are you sure you want to change system level parameters in package pull request?
+If you need those in package tests maybe worth to override those variables in package specific tests rather than globally?
