@@ -1,32 +1,38 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "outergod" <outergod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5: more reproducible builds
-Date: Fri, 02 Dec 2016 21:23:40 +0000
-Message-ID: <20856.c264566165@nixpkgs.nixlore.dev>
-In-Reply-To: <20856@nixpkgs.nixlore.dev>
-References: <20856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] sisco.lv2: init at 0.7.0
+Date: Fri, 02 Dec 2016 21:26:43 +0000
+Message-ID: <20868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20856#issuecomment-264566165
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20868
+X-GitHub-Login: outergod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel  not sure if it related to my modification
-```
-nix-shell -A -A qt55.qtsvg
+###### Motivation for this change
 
-shrinking RPATHs of ELF executables and libraries in /nix/store/ibf6sc12hfkmi7ivv367x2zyk8jf72vy-qtbase-5.5.1-gtk
-shrinking /nix/store/ibf6sc12hfkmi7ivv367x2zyk8jf72vy-qtbase-5.5.1-gtk/lib/qt5/plugins/platformthemes/libqgtk2.so
-stripping (with flags -S) in /nix/store/ibf6sc12hfkmi7ivv367x2zyk8jf72vy-qtbase-5.5.1-gtk/lib 
-patching script interpreter paths in /nix/store/ibf6sc12hfkmi7ivv367x2zyk8jf72vy-qtbase-5.5.1-gtk
-WARNING: substitution variables should be valid bash names,
-  "configureFlags+" isn't and therefore was skipped; it might be caused
-  by multi-line phases in variables - see #14907 for details.
-/nix/store/pdfjjz61cwc5zll0vl37fmm6gzffbpk0-qtbase-5.5.1 /tmp/nix-build-qtbase-5.5.1.drv-0/qt-everywhere-opensource-src-5.5.1
-/tmp/nix-build-qtbase-5.5.1.drv-0/qt-everywhere-opensource-src-5.5.1
-building path(s) ‘/nix/store/zsm24vf7mdbc1dzpdashx766447p5xqy-hook’
-mkdir: cannot create directory ‘/nix/store/bx4nc6dsxp3rlwwz915fqyn1w3p5fkj0-qtsvg-5.5.1’: Read-only file system
-```
+I needed sisco.lv2 myself for analyzing waveforms.
 
-Any idea, what it can mean?
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+
+Also added maintainer `e-user`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20868
+base-commit: 96e1220813888f8870de6c3f323db4435f38e849
