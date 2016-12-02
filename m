@@ -1,27 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "outergod" <outergod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] top-level: simplify stdenv calling of top-level: fewer inferred and re-inferring arguments
-Date: Fri, 02 Dec 2016 01:06:11 +0000
-Message-ID: <15043.rc90570631@nixpkgs.nixlore.dev>
-In-Reply-To: <15043.rc89673787@nixpkgs.nixlore.dev>
-References: <15043@nixpkgs.nixlore.dev> <15043.rc89673787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sssd: init at 1.13.3
+Date: Fri, 02 Dec 2016 13:37:00 +0000
+Message-ID: <14697.c264455288@nixpkgs.nixlore.dev>
+In-Reply-To: <14697@nixpkgs.nixlore.dev>
+References: <14697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15043#discussion_r90570631
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14697#issuecomment-264455288
+X-GitHub-Login: outergod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
-> @@ -1,14 +1,14 @@
-> [...]
-> +  vanillaStdenv = (import ../. {
-> +    inherit lib allPackages system platform;
->      crossSystem = null;
->      # Ignore custom stdenvs when cross compiling for compatability
->      config = builtins.removeAttrs config [ "replaceStdenv" ];
-> -  };
-> -  vanillaStdenv = (import ../. (args // argClobber // {
-> -    allPackages = args: allPackages (argClobber // args);
+I rebased the original changes onto `channels/nixos-16.09`, fixed all conflicts and a minor issue with libxml2's header files. Should I be creating a new pull request so we can proceed with this? The branch is located at https://github.com/e-user/nixpkgs/commits/sssd-1.13.3.
 
-Added to commit message
+So next would be patching glibc to look for NSS modules in `/run/nss-modules/<own-unique-id>/`..?
