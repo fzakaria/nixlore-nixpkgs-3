@@ -1,15 +1,19 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.4.0 -> 1.4.5
-Date: Fri, 02 Dec 2016 07:45:37 +0000
-Message-ID: <20286.c264393690@nixpkgs.nixlore.dev>
-In-Reply-To: <20286@nixpkgs.nixlore.dev>
-References: <20286@nixpkgs.nixlore.dev>
+Subject: Re: ALPS TouchPad in absolute mode
+Date: Fri, 02 Dec 2016 18:29:43 +0000
+Message-ID: <20189.c264526472@nixpkgs.nixlore.dev>
+In-Reply-To: <20189@nixpkgs.nixlore.dev>
+References: <20189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20286#issuecomment-264393690
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20189#issuecomment-264526472
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker Will do. The new module you merged works well witch 1.4.
+I think you mean
+
+    services.xserver.synaptics.enable = true;
+
+It fixed the problem for me too. If this option is needed for touchpads, I don't get why it isn't proposed in the default `configuration.nix` file.
