@@ -1,43 +1,39 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?No_sane_way_to_change_user=E2=80=99s_profile_picture_in_GNOME?=
-Date: Fri, 02 Dec 2016 22:52:40 +0000
-Message-ID: <20872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkvtoolnix: 9.5.0 -> 9.6.0
+Date: Fri, 02 Dec 2016 23:01:49 +0000
+Message-ID: <20873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20872
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20873
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-In GNOME, each regular user can have a picture associated with their account. This picture will be shown e.g. in the GDM menu.
+Update to the latest release of the package.
 
-Currently, the only way to change the picture is to edit `/var/lib/AccountsService/users/${user.name}` and add a line similar to:
+[**Release notes**](https://www.bunkus.org/blog/2016/11/mkvtoolnix-v9-6-0-released/)
 
-```
-Icon=/run/current-system/sw/share/pixmaps/faces/soccerball.png
-```
+> This release fixes one major bug in mkvmerge (an endless loop) when appending files. It mostly occurred when muxing MPLS playlists. Several other minor bug fixes and usability enhancements were implemented.
+> 
+> Nothing’s been changed regarding the packaging since v9.5.0.
 
-### Steps to reproduce
+###### Things done
 
-Install GNOME → open System Settings → Users → click on the default user picture → try to change it to something else. Nothing happens.
-
-Corresponding `journalctl` entry:
-
-```
-Dec 02 23:35:19 nixos org.gnome.Shell.desktop[2689]: (gnome-control-center:3078):
-   AccountsService-WARNING **: SetIconFile call failed:
-   GDBus.Error:org.freedesktop.Accounts.Error.PermissionDenied:
-   Authentication is required
-```
-
-## Technical details
-
-* System: 16.09.1135.b833b10 (Flounder)
-* Nix version: nix-env (Nix) 1.11.4
-* Nixpkgs version: "16.09.1135.b833b10"
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20872
+GitHub: https://github.com/NixOS/nixpkgs/pull/20873
+base-commit: 96e1220813888f8870de6c3f323db4435f38e849
