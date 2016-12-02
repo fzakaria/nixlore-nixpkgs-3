@@ -1,23 +1,35 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "montag451" <montag451@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] common update script (do not merge, PR opened for comments)
-Date: Fri, 02 Dec 2016 08:53:39 +0000
-Message-ID: <20844.c264404420@nixpkgs.nixlore.dev>
-In-Reply-To: <20844@nixpkgs.nixlore.dev>
-References: <20844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nautilus: 3.20.2 -> 3.20.3
+Date: Fri, 02 Dec 2016 09:21:39 +0000
+Message-ID: <20851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20844#issuecomment-264404420
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20851
+X-GitHub-Login: montag451
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-how about turning the update scripts into own derivations with own files, they could be a separate nix file, be called as a package and have the executable outputting the current data as version
+###### Motivation for this change
 
-i wonder if there is way to evaluate actual nix paths without putting them into store (so the target/source file can be given as a file
+The 3.20.2 release of nautilus made the gnome-shell search provider being recursive. This behaviour is really annoying when you have a home directory with a lot of files because the search eats 100% CPU and there is no way to stop it. The new release of nautilus reverts to the old behaviour of not being recursive. See [this email](https://mail.gnome.org/archives/commits-list/2016-August/msg08078.html) for further informations.
 
-in addition it makes sense to be able to have update scripts as general packages
-think of the dozens of packages coming from a apt repository for example (steam + deps, enpass).
+###### Things done
 
-also for example python/lua/ruby packages and others do share a very common way to obtain update metadata
-it would be really nice to be able to just drop in a generic helpers to most of those and be done with it
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20851
+base-commit: acddb5d36745d06b608e71b098ad90d625e9cd5a
