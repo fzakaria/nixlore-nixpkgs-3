@@ -1,35 +1,40 @@
-From: "sheenobu" <sheenobu@users.noreply.github.com>
+From: "Sheena Artrip" <sheena.artrip@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotify: 1.0.42.151 -> 1.0.43.125
-Date: Fri, 02 Dec 2016 07:53:40 +0000
-Message-ID: <20849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotify: 1.0.42.151 -> 1.0.43.125
+Date: Fri, 02 Dec 2016 07:53:41 +0000
+Message-ID: <20849.patch.fe514b3053ac@nixpkgs.nixlore.dev>
+In-Reply-To: <20849@nixpkgs.nixlore.dev>
+References: <20849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20849/commits/fe514b3053acf72e91eea725ffd74de2502ec7ed
 X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Spotify upgrade, Fixes missing URL.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/spotify/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20849
-base-commit: acddb5d36745d06b608e71b098ad90d625e9cd5a
+diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
+index c9139a8c2276..0ff4e2c1cbc3 100644
+--- a/pkgs/applications/audio/spotify/default.nix
++++ b/pkgs/applications/audio/spotify/default.nix
+@@ -6,7 +6,7 @@ assert stdenv.system == "x86_64-linux";
+ 
+ let
+   # Please update the stable branch!
+-  version = "1.0.42.151.g19de0aa6-74";
++  version = "1.0.43.125.g376063c5-91";
+ 
+   deps = [
+     alsaLib
+@@ -51,7 +51,7 @@ stdenv.mkDerivation {
+   src =
+     fetchurl {
+       url = "http://repository-origin.spotify.com/pool/non-free/s/spotify-client/spotify-client_${version}_amd64.deb";
+-      sha256 = "905c0c87091855c9d5d354ebeca9fb3951ff60c08f0dfc1c1898bf66cc8acd15";
++      sha256 = "1qkyfqi6dy8sggq8kakl6y03l6w2fcxb22ya3kxb4d468bifss3v";
+     };
+ 
+   buildInputs = [ dpkg makeWrapper ];
