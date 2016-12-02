@@ -1,64 +1,86 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cgmanager: add module
-Date: Fri, 02 Dec 2016 12:57:30 +0000
-Message-ID: <20858.patch.aa854f192e34@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lxcfs: add module
+Date: Fri, 02 Dec 2016 12:57:31 +0000
+Message-ID: <20858.patch.7c7dc15cbfc8@nixpkgs.nixlore.dev>
 In-Reply-To: <20858@nixpkgs.nixlore.dev>
 References: <20858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20858/commits/aa854f192e34f3bce5f0d9bac42daecbaec16372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20858/commits/7c7dc15cbfc8c513173ec461e901bf5271e4b47c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix               |  1 +
- nixos/modules/services/system/cgmanager.nix | 27 +++++++++++++++++++++
- 2 files changed, 28 insertions(+)
- create mode 100644 nixos/modules/services/system/cgmanager.nix
+ nixos/modules/module-list.nix          |  1 +
+ nixos/modules/virtualisation/lxcfs.nix | 49 ++++++++++++++++++++++++++
+ 2 files changed, 50 insertions(+)
+ create mode 100644 nixos/modules/virtualisation/lxcfs.nix
 
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 5ae69ffd2230..bf7a68c6cea9 100644
+index bf7a68c6cea9..155d7a5ef923 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -483,6 +483,7 @@
-   ./services/security/torify.nix
-   ./services/security/tor.nix
-   ./services/security/torsocks.nix
-+  ./services/system/cgmanager.nix
-   ./services/system/cloud-init.nix
-   ./services/system/dbus.nix
-   ./services/system/kerberos.nix
-diff --git a/nixos/modules/services/system/cgmanager.nix b/nixos/modules/services/system/cgmanager.nix
+@@ -618,6 +618,7 @@
+   ./virtualisation/docker.nix
+   ./virtualisation/libvirtd.nix
+   ./virtualisation/lxc.nix
++  ./virtualisation/lxcfs.nix
+   ./virtualisation/lxd.nix
+   ./virtualisation/amazon-options.nix
+   ./virtualisation/openvswitch.nix
+diff --git a/nixos/modules/virtualisation/lxcfs.nix b/nixos/modules/virtualisation/lxcfs.nix
 new file mode 100644
-index 000000000000..59d3deced867
+index 000000000000..48462dc66da8
 --- /dev/null
-+++ b/nixos/modules/services/system/cgmanager.nix
-@@ -0,0 +1,27 @@
++++ b/nixos/modules/virtualisation/lxcfs.nix
+@@ -0,0 +1,49 @@
++# LXC Configuration
++
 +{ config, lib, pkgs, ... }:
 +
 +with lib;
 +
 +let
-+  cfg = config.services.cgmanager;
++  cfg = config.virtualisation.lxc.lxcfs;
 +in {
 +  meta.maintainers = [ maintainers.mic92 ];
 +
 +  ###### interface
-+  options.services.cgmanager.enable = mkEnableOption "cgmanager";
++  options.virtualisation.lxc.lxcfs = {
++    enable =
++      mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          This enables LXCFS, a FUSE filesystem for LXC.
++          To use lxcfs in include the following configuration in your
++          container configuration:
++          <code>
++            virtualisation.lxc.defaultConfig = "lxc.include = ''${pkgs.lxcfs}/share/lxc/config/common.conf.d/00-lxcfs.conf";
++          </code>
++        '';
++      };
++  };
 +
 +  ###### implementation
 +  config = mkIf cfg.enable {
-+    systemd.services.cgmanager = {
++    services.cgmanager.enable = true;
++
++    systemd.services.lxcfs = {
++      description = "FUSE filesystem for LXC";
 +      wantedBy = [ "multi-user.target" ];
-+      after = [ "local-fs.target" ];
-+      description = "Cgroup management daemon";
++      requires = [ "cgmanager.service" ];
++      after = [ "cgmanager.service" ];
++      before = [ "lxc.service" ];
 +      restartIfChanged = false;
 +      serviceConfig = {
-+        ExecStart = "${pkgs.cgmanager}/bin/cgmanager -m name=systemd";
-+        KillMode = "process";
-+        Restart = "on-failure";
++        ExecStartPre="${pkgs.coreutils}/bin/mkdir -p /var/lib/lxcfs";
++        ExecStart="${pkgs.lxcfs}/bin/lxcfs /var/lib/lxcfs";
++        ExecStopPost="-${pkgs.fuse}/bin/fusermount -u /var/lib/lxcfs";
++        KillMode="process";
++        Restart="on-failure";
 +      };
 +    };
 +  };
