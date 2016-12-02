@@ -1,36 +1,55 @@
-From: "wavewave" <wavewave@users.noreply.github.com>
+From: "Ian-Woo Kim" <ianwookim@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos-container: support bridge and port forwarding for imperative nixos-container
-Date: Fri, 02 Dec 2016 21:28:38 +0000
-Message-ID: <20869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixos-container: support bridge.
+Date: Fri, 02 Dec 2016 21:28:39 +0000
+Message-ID: <20869.patch.21d14f468055@nixpkgs.nixlore.dev>
+In-Reply-To: <20869@nixpkgs.nixlore.dev>
+References: <20869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20869/commits/21d14f4680557d2cd960f67fedfbe785ed16e26b
 X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-systemd-nspawn supports network bridge and port forwarding via `--network-bridge` and `--port` option. Declarative container already supports network bridge but does not support port yet. Imperative container does not support both. 
-
-This PR introduces two options `--bridge` and `--port` to nixos-container commands and implements corresponding `--port` option in nixos/modules/virtualisation/containers.nix.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/virtualization/nixos-container/nixos-container.pl | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20869
-base-commit: 96e1220813888f8870de6c3f323db4435f38e849
+diff --git a/pkgs/tools/virtualization/nixos-container/nixos-container.pl b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
+index 5cb7e3b560b8..18ee2f111b41 100755
+--- a/pkgs/tools/virtualization/nixos-container/nixos-container.pl
++++ b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
+@@ -16,7 +16,7 @@ umask 0022;
+ sub showHelp {
+     print <<EOF;
+ Usage: nixos-container list
+-       nixos-container create <container-name> [--nixos-path <path>] [--system-path <path>] [--config-file <path>] [--config <string>] [--ensure-unique-name] [--auto-start]
++       nixos-container create <container-name> [--nixos-path <path>] [--system-path <path>] [--config-file <path>] [--config <string>] [--ensure-unique-name] [--auto-start] [--bridge <iface>]
+        nixos-container destroy <container-name>
+        nixos-container start <container-name>
+        nixos-container stop <container-name>
+@@ -36,6 +36,7 @@ my $systemPath;
+ my $nixosPath;
+ my $ensureUniqueName = 0;
+ my $autoStart = 0;
++my $bridge;
+ my $extraConfig;
+ my $signal;
+ my $configFile;
+@@ -44,6 +45,7 @@ GetOptions(
+     "help" => sub { showHelp() },
+     "ensure-unique-name" => \$ensureUniqueName,
+     "auto-start" => \$autoStart,
++    "bridge=s" => \$bridge,
+     "system-path=s" => \$systemPath,
+     "signal=s" => \$signal,
+     "nixos-path=s" => \$nixosPath,
+@@ -153,6 +155,7 @@ if ($action eq "create") {
+     push @conf, "PRIVATE_NETWORK=1\n";
+     push @conf, "HOST_ADDRESS=$hostAddress\n";
+     push @conf, "LOCAL_ADDRESS=$localAddress\n";
++    push @conf, "HOST_BRIDGE=$bridge\n";
+     push @conf, "AUTO_START=$autoStart\n";
+     write_file($confFile, \@conf);
+ 
