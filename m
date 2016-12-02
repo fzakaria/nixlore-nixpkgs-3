@@ -1,33 +1,35 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "mdaiter" <mdaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5: more reproducible builds
-Date: Fri, 02 Dec 2016 15:08:10 +0000
-Message-ID: <20856.rc90657259@nixpkgs.nixlore.dev>
-In-Reply-To: <20856.rc90639091@nixpkgs.nixlore.dev>
-References: <20856@nixpkgs.nixlore.dev> <20856.rc90639091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erlang_basho_R16: B03-1 -> B02-8
+Date: Fri, 02 Dec 2016 15:16:11 +0000
+Message-ID: <20860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20856#discussion_r90657259
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20860
+X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.5/qtbase/setup-hook.sh b/pkgs/development/libraries/qt-5/5.5/qtbase/setup-hook.sh
-> @@ -91,7 +91,7 @@ _qtSetQmakePath() {
->  
->  if [ -z "$NIX_QT5_TMP" ]; then
->      if [ -z "$NIX_QT_SUBMODULE" ]; then
-> -        NIX_QT5_TMP=$(mktemp -d)
-> +        NIX_QT5_TMP=$(pwd)/__nix_qt5__
+###### Motivation for this change
+Changing the version of Basho's Erlang interpreter from R16B03-1 to R16B02-8. This is the recommended change as listed on the [Riak/Riak-CS/Stanchion pages](http://docs.basho.com/riak/kv/2.2.0/setup/installing/source/erlang/#installing-with-kerl).
+On top of this, I have removed the git dependency, as `fetchgit` was changed to `fetchFromGitHub`.
 
-> It will make, because /tmp path was derandomized year ago. I have dedicated /var/buildroot filesystem, and paths inside sandbox still looks like /tmp/${pkg}-drv-0/
+###### Things done
 
-OK, sounds good.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> btw can we make single setup-hook.sh for all qt5.x?
+---
 
-We can try. The Qt project makes slight changes to the build system between versions, which has made this impossible in the past. But at the moment, I think all the setup hooks are the same.
-
-> and may be reduce amount of qtx.x building by default
-
-I'm not sure what you mean; could you elaborate?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20860
+base-commit: 96e1220813888f8870de6c3f323db4435f38e849
