@@ -1,28 +1,41 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] common update script (do not merge, PR opened for comments)
-Date: Fri, 02 Dec 2016 12:45:02 +0000
-Message-ID: <20844.c264446468@nixpkgs.nixlore.dev>
-In-Reply-To: <20844@nixpkgs.nixlore.dev>
-References: <20844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5: more reproducible builds
+Date: Fri, 02 Dec 2016 12:45:35 +0000
+Message-ID: <20856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20844#issuecomment-264446468
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20856
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Regarding the snippets, we could attach the `updateFromGitHub` to `fetchFromGitHub.update` and so have something like `passthru.updateScript = src.update;`. This we could do with most fetchers I suppose. By default they would write to `src.json` or `src.nix`.
->```
->mkDerivation {
->  src = fetchFromGitHub { }; # The arguments are in `src.nix`. `fetchFromGitHub` has `src ? src.nix`. Or do we still have issues with finding the path?
->  passthru.updateScript = src.update; 
->};
->```
+###### Motivation for this change
 
-It is easy to update sha256 in-place (it is unique and it has no
-interesting structure inside, after all), and I think source URLs should
-refer to `version`, together with the name. Most of the packages contain
-just one `version = ` line. I remember that having `src.nix` got people
-annoyed last when I tried it, and updating the version in-place seems to
-work just fine in my current experience with auto-updaters.
+Eliminate ``$(mktemp -d)`` in source directory of each qt5 dependant package, which affect include paths, and at least debug information in resulting binaries.
+Instead of ``tmpXXXXXX`` custom fixed directory used -- ``__nix_qt5__``.
+
+I tested at least on virtualbox, qastools, and couple more applications depends on qt5.5 and 5.6. Change similiar for all qt5.x
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+
+Avoid mktemp -d in sources, where pathnames can affect result.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20856
+base-commit: 19fd547a7fee2665ba562933cc385a5fbe0f63a9
