@@ -1,34 +1,88 @@
 From: "Ian-Woo Kim" <ianwookim@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos-container: break lines in description of forwardPorts.
-Date: Fri, 02 Dec 2016 21:28:44 +0000
-Message-ID: <20869.patch.ae00ed30a876@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos-container: added test for port forwarding ( nixos/tests/containers-portforward.nix )
+Date: Fri, 02 Dec 2016 21:28:45 +0000
+Message-ID: <20869.patch.a14afc5d72e2@nixpkgs.nixlore.dev>
 In-Reply-To: <20869@nixpkgs.nixlore.dev>
 References: <20869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20869/commits/ae00ed30a8762032d1e50c311d14d2a0470e0195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20869/commits/a14afc5d72e270b2d14f287ebcbe353710a0b502
 X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/containers.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ nixos/tests/containers-portforward.nix | 63 ++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 nixos/tests/containers-portforward.nix
 
-diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-index 8918f178c480..91b72b5dcfaa 100644
---- a/nixos/modules/virtualisation/containers.nix
-+++ b/nixos/modules/virtualisation/containers.nix
-@@ -347,7 +347,10 @@ let
-       default = [];
-       example = [ { protocol = "tcp"; hostPort = 8080; containerPort = 80; } ];
-       description = ''
--        List of forwarded ports from host to container. Each forwarded port is specified by protocol, hostPort and containerPort. By default, protocol is tcp and hostPort and containerPort are assumed to be the same if containerPort is not explicitly given. 
-+        List of forwarded ports from host to container. Each forwarded port
-+        is specified by protocol, hostPort and containerPort. By default,
-+        protocol is tcp and hostPort and containerPort are assumed to be
-+        the same if containerPort is not explicitly given. 
-       '';
-     };
- 
+diff --git a/nixos/tests/containers-portforward.nix b/nixos/tests/containers-portforward.nix
+new file mode 100644
+index 000000000000..78cc445c2dd0
+--- /dev/null
++++ b/nixos/tests/containers-portforward.nix
+@@ -0,0 +1,63 @@
++# Test for NixOS' container support.
++
++let
++  hostIp = "192.168.0.1";
++  hostPort = 10080;
++  containerIp = "192.168.0.100";
++  containerPort = 80;
++in 
++
++import ./make-test.nix ({ pkgs, ...} : {
++  name = "containers-portforward";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ aristid aszlig eelco chaoflow kampfschlaefer ianwookim ];
++  };
++
++  machine =
++    { config, pkgs, ... }:
++    { imports = [ ../modules/installer/cd-dvd/channel.nix ];
++      virtualisation.writableStore = true;
++      virtualisation.memorySize = 768;
++
++      containers.webserver =
++        { privateNetwork = true;
++          hostAddress = hostIp;
++          localAddress = containerIp;
++          forwardPorts = [ { protocol = "tcp"; hostPort = hostPort; containerPort = containerPort; } ];
++          config =
++            { services.httpd.enable = true;
++              services.httpd.adminAddr = "foo@example.org";
++              networking.firewall.allowedTCPPorts = [ 80 ];
++              networking.firewall.allowPing = true;
++            };
++        };
++
++      virtualisation.pathsInNixDB = [ pkgs.stdenv ];
++    };
++
++  testScript =
++    ''
++      $machine->succeed("nixos-container list") =~ /webserver/ or die;
++
++      # Start the webserver container.
++      $machine->succeed("nixos-container start webserver");
++
++      # wait two seconds for the container to start and the network to be up
++      sleep 2;
++
++      # Since "start" returns after the container has reached
++      # multi-user.target, we should now be able to access it.
++      #my $ip = $machine->succeed("nixos-container show-ip webserver");
++      #chomp $ip;
++      $machine->succeed("ping -n -c1 ${hostIp}");
++      $machine->succeed("curl --fail http://${hostIp}:${toString hostPort}/ > /dev/null");
++
++      # Stop the container.
++      $machine->succeed("nixos-container stop webserver");
++      $machine->fail("curl --fail --connect-timeout 2 http://${hostIp}:${toString hostPort}/ > /dev/null");
++
++      # Destroying a declarative container should fail.
++      $machine->fail("nixos-container destroy webserver");
++    '';
++
++})
