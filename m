@@ -1,18 +1,35 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "proteansec" <proteansec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] common update script (do not merge, PR opened for comments)
-Date: Fri, 02 Dec 2016 14:03:08 +0000
-Message-ID: <20844.c264460447@nixpkgs.nixlore.dev>
-In-Reply-To: <20844@nixpkgs.nixlore.dev>
-References: <20844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gopenvpn: init at 0.8
+Date: Fri, 02 Dec 2016 14:11:09 +0000
+Message-ID: <20859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20844#issuecomment-264460447
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20859
+X-GitHub-Login: proteansec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-how about having something like `fetchFrom*` support passing a nix/json file instead of a attributeset
-then the default update script for those could use that nix file as metadata source
+###### Motivation for this change
 
-an alternativ would a surrounding tool that can edit fetchFromGithub expressions that are "simple?
+Adding gopenvpn package.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20859
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
