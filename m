@@ -1,27 +1,27 @@
-From: "ip1981" <ip1981@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] Openstack modules
-Date: Fri, 02 Dec 2016 17:36:26 +0000
-Message-ID: <19529.rc90685196@nixpkgs.nixlore.dev>
-In-Reply-To: <19529.rc90369237@nixpkgs.nixlore.dev>
-References: <19529@nixpkgs.nixlore.dev> <19529.rc90369237@nixpkgs.nixlore.dev>
+Date: Fri, 02 Dec 2016 20:55:36 +0000
+Message-ID: <19529.rc90717986@nixpkgs.nixlore.dev>
+In-Reply-To: <19529.rc90368307@nixpkgs.nixlore.dev>
+References: <19529@nixpkgs.nixlore.dev> <19529.rc90368307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19529#discussion_r90685196
-X-GitHub-Login: ip1981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19529#discussion_r90717986
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/keystone.nix b/nixos/modules/virtualisation/keystone.nix
-> @@ -0,0 +1,187 @@
+> diff --git a/nixos/modules/virtualisation/glance.nix b/nixos/modules/virtualisation/glance.nix
+> @@ -0,0 +1,199 @@
 > [...]
-> +    }];
-> +    users.extraGroups = [{
-> +      name = "keystone";
-> +    }];
 > +
-> +    systemd.services.keystone-all = {
-> +        description = "OpenStack Keystone Daemon";
-> +        after = [ "mysql.service" "network.target"];
+> +with lib;
+> +
+> +let
+> +  cfg = config.virtualisation.glance;
+> +  commonConf = ''
+> +    [database]
+> +    connection = mysql://glance:${cfg.dbPassword}@${cfg.dbHost}/glance
 
-This suggests that you use local mysql only. If so, you don't need any passwords: use UNIX-socket authentication. But I think local mysql is not a strategy, and then the service better not to depends on mysql, or poll it.
+@ip1981 Sorry, I don't understand your point. Could you point me a doc or an example related to the pattern you are suggesting?
