@@ -1,15 +1,16 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clisp: fails to build on Darwin
-Date: Thu, 01 Dec 2016 23:19:22 +0000
-Message-ID: <19088.closed.1480634362@nixpkgs.nixlore.dev>
-In-Reply-To: <19088@nixpkgs.nixlore.dev>
-References: <19088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetch*: print a trace warning about md5 deprecation
+Date: Fri, 02 Dec 2016 12:23:28 +0000
+Message-ID: <19334.c264442978@nixpkgs.nixlore.dev>
+In-Reply-To: <19334@nixpkgs.nixlore.dev>
+References: <19334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19088
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19334#issuecomment-264442978
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Notif.: reverted in e3a873479.
+*I believe we should communicate such stuff clearly to lessen the amount of "working against each other".*
