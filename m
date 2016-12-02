@@ -1,29 +1,35 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Setup of Rmilter and Rspamd for spam filtering?
-Date: Fri, 02 Dec 2016 12:55:57 +0000
-Message-ID: <20715.c264448285@nixpkgs.nixlore.dev>
-In-Reply-To: <20715@nixpkgs.nixlore.dev>
-References: <20715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lxcfs: init at 2.0.4
+Date: Fri, 02 Dec 2016 12:57:28 +0000
+Message-ID: <20858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20715#issuecomment-264448285
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20858
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-    rspamd.enable = true;
-    rmilter.postfix.enable = true;
-```
-Snippet with milter socket will be add to postfix automatically.
+###### Motivation for this change
 
-@fpletz ``socketActivation=true;`` need for proper permissions, if you use domain socket.
+Tested on a production machine with 30+ containers.
 
-Also on local usage:
-```
-    rmilter.rspamd.extraConfig = ''
-      spamd_never_reject = true;
-    ''
-```
-if you want to just mark spam, and not reject it (important if you forward mail from external MX to local host, otherwise spam will be bounced, not rejected)
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20858
+base-commit: 1b158bd1c816f3dafec27ade3961c2dc1b3425f0
