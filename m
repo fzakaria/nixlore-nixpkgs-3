@@ -1,32 +1,15 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "mdaiter" <mdaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: X11: Different deviceSection for different GPU devices
-Date: Fri, 02 Dec 2016 17:34:12 +0000
-Message-ID: <20861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang_basho_R16: B03-1 -> B02-8
+Date: Fri, 02 Dec 2016 18:10:52 +0000
+Message-ID: <20860.c264521823@nixpkgs.nixlore.dev>
+In-Reply-To: <20860@nixpkgs.nixlore.dev>
+References: <20860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20861
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20860#issuecomment-264521823
+X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-I recently got a secondary graphics card and I set in configuration.nix the following:
-
-```
-services.xserver.deviceSection = ''
-   BusID       "PCI:1:0:0"
- '';
-```
-
-This configuration propagates to all my GPU devices, which is an issue. Any thoughts on how to tackle with this?
-
-## Technical details
-
-* System: NixOS 17.03.git.5f25ae3
-* Nix version: 1.11.4
-* Nixpkgs version: 16.09pre90254.6b20d5b
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20861
+cc @LnL7 @the-kenny
