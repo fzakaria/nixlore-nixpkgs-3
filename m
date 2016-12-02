@@ -1,40 +1,36 @@
-From: "Alexander Kahl" <ak@sodosopa.io>
+From: "wavewave" <wavewave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Use `version` instead of `src.rev` in name
-Date: Fri, 02 Dec 2016 21:26:46 +0000
-Message-ID: <20868.patch.98f910d7cb87@nixpkgs.nixlore.dev>
-In-Reply-To: <20868@nixpkgs.nixlore.dev>
-References: <20868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] nixos-container: support bridge and port forwarding for imperative nixos-container
+Date: Fri, 02 Dec 2016 21:28:38 +0000
+Message-ID: <20869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20868/commits/98f910d7cb87bcdfbcfee435b8d2b953ec316081
-X-GitHub-Login: outergod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20869
+X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/sisco.lv2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+systemd-nspawn supports network bridge and port forwarding via `--network-bridge` and `--port` option. Declarative container already supports network bridge but does not support port yet. Imperative container does not support both. 
 
-diff --git a/pkgs/applications/audio/sisco.lv2/default.nix b/pkgs/applications/audio/sisco.lv2/default.nix
-index e5e5ac1afd25..d429d5452345 100644
---- a/pkgs/applications/audio/sisco.lv2/default.nix
-+++ b/pkgs/applications/audio/sisco.lv2/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub, lv2, pkgconfig, mesa, cairo, pango, libjack2 }:
- 
- let
--  name = "sisco.lv2-${src.rev}";
-+  name = "sisco.lv2-${version}";
-   version = "0.7.0";
- 
-   robtkVersion = "80a2585253a861c81f0bfb7e4579c75f5c73af89";
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-   inherit name;
- 
-   srcs = [ src robtkSrc ];
--  sourceRoot = "${name}-src";
-+  sourceRoot = "sisco.lv2-${src.rev}-src";
- 
-   buildInputs = [ pkgconfig lv2 pango cairo libjack2 mesa ];
- 
+This PR introduces two options `--bridge` and `--port` to nixos-container commands and implements corresponding `--port` option in nixos/modules/virtualisation/containers.nix.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20869
+base-commit: 96e1220813888f8870de6c3f323db4435f38e849
