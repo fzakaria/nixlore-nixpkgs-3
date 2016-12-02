@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rox-filer: init at 2.11
-Date: Fri, 02 Dec 2016 10:26:09 +0000
-Message-ID: <20854.c264422433@nixpkgs.nixlore.dev>
+Date: Fri, 02 Dec 2016 10:28:41 +0000
+Message-ID: <20854.c264422942@nixpkgs.nixlore.dev>
 In-Reply-To: <20854@nixpkgs.nixlore.dev>
 References: <20854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20854#issuecomment-264422433
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20854#issuecomment-264422942
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@proteansec, thanks for your PR! By analyzing the history of the files in this pull request, we identified @zimbatm, @zraexy and @edolstra to be potential reviewers.
+See also https://github.com/NixOS/nixpkgs/pull/17650
