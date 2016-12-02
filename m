@@ -1,39 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkvtoolnix: 9.5.0 -> 9.6.0
-Date: Fri, 02 Dec 2016 23:01:49 +0000
-Message-ID: <20873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkvtoolnix: 9.5.0 -> 9.6.0
+Date: Fri, 02 Dec 2016 23:01:50 +0000
+Message-ID: <20873.patch.ae1fa72a4856@nixpkgs.nixlore.dev>
+In-Reply-To: <20873@nixpkgs.nixlore.dev>
+References: <20873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20873/commits/ae1fa72a48566e086efc6e9c7e565ea4ae647bc1
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to the latest release of the package.
-
-[**Release notes**](https://www.bunkus.org/blog/2016/11/mkvtoolnix-v9-6-0-released/)
-
-> This release fixes one major bug in mkvmerge (an endless loop) when appending files. It mostly occurred when muxing MPLS playlists. Several other minor bug fixes and usability enhancements were implemented.
-> 
-> Nothing’s been changed regarding the packaging since v9.5.0.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/20873
-base-commit: 96e1220813888f8870de6c3f323db4435f38e849
+ pkgs/applications/video/mkvtoolnix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
+index 0af19aeca950..9c987534065e 100644
+--- a/pkgs/applications/video/mkvtoolnix/default.nix
++++ b/pkgs/applications/video/mkvtoolnix/default.nix
+@@ -10,13 +10,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "mkvtoolnix-${version}";
+-  version = "9.5.0";
++  version = "9.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mbunkus";
+     repo = "mkvtoolnix";
+     rev = "release-${version}";
+-    sha256 = "1v6rqlb5srhwzad45b50pvfbi1c9n719ihi54hzbkzklj7h4s70h";
++    sha256 = "14v6iclzkqxibzcdxr65bb5frmnsjyyly0d3lwv1gg7g1mkcw3jd";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig autoconf automake gettext ruby ];
