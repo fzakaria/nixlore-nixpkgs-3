@@ -1,17 +1,39 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ntp-4.2.8p9 fails to build against libressl
-Date: Fri, 02 Dec 2016 03:14:43 +0000
-Message-ID: <20843.c264362958@nixpkgs.nixlore.dev>
-In-Reply-To: <20843@nixpkgs.nixlore.dev>
-References: <20843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] urlwatch: 2.2 -> 2.5
+Date: Fri, 02 Dec 2016 04:18:43 +0000
+Message-ID: <20848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20843#issuecomment-264362958
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20848
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately not. Somehow the version bump from `ntp-4.2.8p8` to `ntp-4.2.8p9` broke libressl support. We had to bump ntp to fix [quite a few security issues](http://support.ntp.org/bin/view/Main/SecurityNotice#November_2016_ntp_4_2_8p9_NTP_Se).
+###### Motivation for this change
 
-But at least ntp succeeds to build with `openssl-1.1.0`. That's what we're currently doing. We aren't using ntpd on production machines though.
+- Update urlwatch to latest version
+- Fix #20846
+- cleanup
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @4z3 @Lassulus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20848
+base-commit: 4e2e2039c2f111924a3c733babdc988771c62ccf
