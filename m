@@ -1,15 +1,15 @@
 From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: 4.4.35 -> 4.4.36
-Date: Fri, 02 Dec 2016 23:28:28 +0000
-Message-ID: <20865.merged.1480721308@nixpkgs.nixlore.dev>
-In-Reply-To: <20865@nixpkgs.nixlore.dev>
-References: <20865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: 4.8.11 -> 4.8.12
+Date: Fri, 02 Dec 2016 23:28:46 +0000
+Message-ID: <20866.merged.1480721326@nixpkgs.nixlore.dev>
+In-Reply-To: <20866@nixpkgs.nixlore.dev>
+References: <20866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20866
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4190a9a03dfd1861fdaa2436907158f20753bf44.
+Merged into master as 4f8b74b4015db7ec788807eec1c5e260379d429b.
