@@ -1,95 +1,57 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] teyjus: 2.0b2 -> 2.1
-Date: Fri, 02 Dec 2016 20:02:57 +0000
-Message-ID: <20867.patch.7f501d7f02ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] camlimages: use omake rather than omake_rc1
+Date: Fri, 02 Dec 2016 20:02:58 +0000
+Message-ID: <20867.patch.3d804da98322@nixpkgs.nixlore.dev>
 In-Reply-To: <20867@nixpkgs.nixlore.dev>
 References: <20867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20867/commits/7f501d7f02ed614f2159ae8b0855f33d796d6819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20867/commits/3d804da98322c4f7daf77bdab78b8a972ee8258f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/teyjus/default.nix | 10 ++++-----
- .../compilers/teyjus/fix-lex-to-flex.patch    | 22 +++++++++----------
- pkgs/top-level/all-packages.nix               |  4 +---
- 3 files changed, 17 insertions(+), 19 deletions(-)
+ pkgs/development/ocaml-modules/camlimages/4.0.nix | 4 ++--
+ pkgs/development/ocaml-modules/camlimages/4.1.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/teyjus/default.nix b/pkgs/development/compilers/teyjus/default.nix
-index 301915b7a26b..fafc58371ef9 100644
---- a/pkgs/development/compilers/teyjus/default.nix
-+++ b/pkgs/development/compilers/teyjus/default.nix
-@@ -1,11 +1,11 @@
--{ stdenv, fetchurl, omake, ocaml, flex, bison }:
-+{ stdenv, fetchzip, omake, ocaml, flex, bison }:
+diff --git a/pkgs/development/ocaml-modules/camlimages/4.0.nix b/pkgs/development/ocaml-modules/camlimages/4.0.nix
+index 4f47680dcec9..0ec3a26d0511 100644
+--- a/pkgs/development/ocaml-modules/camlimages/4.0.nix
++++ b/pkgs/development/ocaml-modules/camlimages/4.0.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, omake, ocaml, omake_rc1, libtiff, libjpeg, libpng, giflib, findlib, libXpm, freetype, graphicsmagick, ghostscript }:
++{ stdenv, fetchurl, omake, ocaml, libtiff, libjpeg, libpng, giflib, findlib, libXpm, freetype, graphicsmagick, ghostscript }:
  
- stdenv.mkDerivation {
--  name = "teyjus-2.0b2";
-+  name = "teyjus-2.1";
- 
--  src = fetchurl {
--    url = "https://teyjus.googlecode.com/files/teyjus-source-2.0-b2.tar.gz";
--    sha256 = "f589fb460d7095a6e674b7a6413772c41b98654c38602c3e8c477a976da99052";
-+  src = fetchzip {
-+    url = https://github.com/teyjus/teyjus/archive/v2.1.tar.gz;
-+    sha256 = "064jqf68zpmvndgyhilmxfhnvx1bzm8avhgw82csj5wxw5ky6glz";
+ let
+   pname = "camlimages";
+@@ -13,7 +13,7 @@ stdenv.mkDerivation {
+     sha256 = "b40237c1505487049799a7af296eb3996b3fa08eab94415546f46d61355747c4";
    };
  
-   patches = [ ./fix-lex-to-flex.patch ];
-diff --git a/pkgs/development/compilers/teyjus/fix-lex-to-flex.patch b/pkgs/development/compilers/teyjus/fix-lex-to-flex.patch
-index d2da1d3facca..52d259bb64de 100644
---- a/pkgs/development/compilers/teyjus/fix-lex-to-flex.patch
-+++ b/pkgs/development/compilers/teyjus/fix-lex-to-flex.patch
-@@ -1,23 +1,23 @@
--diff --git a/source/OMakefile b/source/OMakefile
--index 6b19d84..095b8b6 100644
----- a/source/OMakefile
--+++ b/source/OMakefile
--@@ -164,12 +164,17 @@ LNK_MAIN = $(FNT)/linkerfront
-+--- a/source/OMakefile	1970-01-01 00:00:01.000000000 +0000
-++++ b/source/OMakefile	2016-12-02 08:48:42.000000000 +0000
-+@@ -183,18 +183,18 @@
-  DEP_MAIN = $(FNT)/dependfront
-+ PAR_MAIN = $(FNT)/parsefront
-  
-- ############################################################
--+# Nixpkgs specific changes
--+#
--+
- +LEX = flex
- +
--+############################################################
-+ ############################################################
-  # Platform specific changes
-  #
-  
-+ if $(mem $(SYSNAME), Linux)
-+     YACC = bison -by
-+-    LEX = flex
-+     export
-+ 
-  if $(mem $(OSTYPE), Cygwin Win32)
-      YACC = bison -by
- -    LEX = flex
--     CFLAGS += -mno-cygwin
-+     CC = i686-pc-mingw32-gcc
-      INC_C[] += $(INC)/byteswap $(INC)/search
-      export
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5eb3006d9352..a554f353d1eb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5295,9 +5295,7 @@ in
-     lua = lua5_1;
+-  buildInputs = [ocaml omake_rc1 findlib graphicsmagick ghostscript ];
++  buildInputs = [ ocaml omake findlib graphicsmagick ghostscript ];
+ 
+   propagatedBuildInputs = [libtiff libjpeg libpng giflib freetype libXpm ];
+ 
+diff --git a/pkgs/development/ocaml-modules/camlimages/4.1.nix b/pkgs/development/ocaml-modules/camlimages/4.1.nix
+index f98d149c4829..77a252de52fd 100644
+--- a/pkgs/development/ocaml-modules/camlimages/4.1.nix
++++ b/pkgs/development/ocaml-modules/camlimages/4.1.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, omake, ocaml, omake_rc1, libtiff, libjpeg, libpng, giflib, findlib, libXpm, freetype, graphicsmagick, ghostscript }:
++{stdenv, fetchurl, omake, ocaml, libtiff, libjpeg, libpng, giflib, findlib, libXpm, freetype, graphicsmagick, ghostscript }:
+ 
+ assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "4.00";
+ 
+@@ -15,7 +15,7 @@ stdenv.mkDerivation {
+     sha256 = "1ppddhfknpirj1vilm5dxgyp82kf7ahpvjmh7z75a1fnaqv3kpki";
    };
  
--  teyjus = callPackage ../development/compilers/teyjus {
--    omake = omake_rc1;
--  };
-+  teyjus = callPackage ../development/compilers/teyjus { };
+-  buildInputs = [ocaml omake_rc1 findlib graphicsmagick ghostscript ];
++  buildInputs = [ ocaml omake findlib graphicsmagick ghostscript ];
  
-   thrust = callPackage ../development/tools/thrust {
-     gconf = pkgs.gnome2.GConf;
+   propagatedBuildInputs = [libtiff libjpeg libpng giflib freetype libXpm ];
+ 
