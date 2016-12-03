@@ -1,13 +1,13 @@
-From: "wavewave" <wavewave@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos-container: support bridge and port forwarding for imperative nixos-container
-Date: Sat, 03 Dec 2016 06:12:34 +0000
-Message-ID: <20869.rc90751862@nixpkgs.nixlore.dev>
+Date: Sat, 03 Dec 2016 06:29:11 +0000
+Message-ID: <20869.rc90752037@nixpkgs.nixlore.dev>
 In-Reply-To: <20869.rc90751100@nixpkgs.nixlore.dev>
 References: <20869@nixpkgs.nixlore.dev> <20869.rc90751100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20869#discussion_r90751862
-X-GitHub-Login: wavewave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20869#discussion_r90752037
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,23 @@ Content-Transfer-Encoding: 8bit
 > +    hostPort = mkOption {
 > +      type = types.nullOr types.string;
 
-First, now I found that `types.str` is the correct way, thanks for pointing this out.
-The description is misleading. I will change it. 
-I have to check whether `systemd-nspawn` can take multiple `--port` parameters. If so, it's much desirable to be a list. It would be better to be a list of key/values where key = protocol,hostPort,containerPort. Thanks for suggestion.
+I'd make it a submodule, like this (with missing `example`/`description` attrs):
+```nix
+{
+  type = types.listOf (types.submodule {
+    options = {
+      protocol = mkOption {
+        type = types.str;
+        default = "tcp";
+      };
+      hostPort = mkOption {
+        type = types.int;
+      };
+      containerPort = mkOption {
+        type = types.nullOr types.int;
+        default = null;
+      };
+    };
+  });
+}
+```
