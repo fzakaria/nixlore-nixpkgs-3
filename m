@@ -1,17 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] common update script (do not merge, PR opened for comments)
-Date: Sat, 03 Dec 2016 17:17:38 +0000
-Message-ID: <20844.c264652259@nixpkgs.nixlore.dev>
-In-Reply-To: <20844@nixpkgs.nixlore.dev>
-References: <20844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sisco.lv2: init at 0.7.0
+Date: Sat, 03 Dec 2016 17:31:36 +0000
+Message-ID: <20868.rc90761277@nixpkgs.nixlore.dev>
+In-Reply-To: <20868.patch.98f910d7cb87@nixpkgs.nixlore.dev>
+References: <20868@nixpkgs.nixlore.dev> <20868.patch.98f910d7cb87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20844#issuecomment-264652259
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20868#discussion_r90761277
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the script should be attached to the passthru of `src` instead of the passthru of the derivation we're eventually building, and not meta. What do you think @garbas ? Is this a trivial change to make?
+> diff --git a/pkgs/applications/audio/sisco.lv2/default.nix b/pkgs/applications/audio/sisco.lv2/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +let
+> +  name = "sisco.lv2-${version}";
+> +  version = "0.7.0";
+> +
+> +  robtkVersion = "80a2585253a861c81f0bfb7e4579c75f5c73af89";
+> +  robtkName = "robtk-${robtkVersion}";
+> +
+> +  src = fetchurl {
 
-Edit: anyway, it's not that important
+for github archives it's better to use fetchFromGitHub
