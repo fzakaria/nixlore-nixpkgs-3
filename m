@@ -1,27 +1,17 @@
-From: "ip1981" <ip1981@users.noreply.github.com>
+From: "aborsu" <aborsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] Openstack modules
-Date: Fri, 02 Dec 2016 22:02:09 +0000
-Message-ID: <19529.rc90727837@nixpkgs.nixlore.dev>
-In-Reply-To: <19529.rc90368307@nixpkgs.nixlore.dev>
-References: <19529@nixpkgs.nixlore.dev> <19529.rc90368307@nixpkgs.nixlore.dev>
+Subject: Re: docker deamon not restarted after upgrade
+Date: Sat, 03 Dec 2016 12:46:36 +0000
+Message-ID: <19478.c264637304@nixpkgs.nixlore.dev>
+In-Reply-To: <19478@nixpkgs.nixlore.dev>
+References: <19478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19529#discussion_r90727837
-X-GitHub-Login: ip1981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19478#issuecomment-264637304
+X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/glance.nix b/nixos/modules/virtualisation/glance.nix
-> @@ -0,0 +1,199 @@
-> [...]
-> +
-> +with lib;
-> +
-> +let
-> +  cfg = config.virtualisation.glance;
-> +  commonConf = ''
-> +    [database]
-> +    connection = mysql://glance:${cfg.dbPassword}@${cfg.dbHost}/glance
+@Mic92  I'm testing making restarting or not an option [here](https://github.com/acelpb/acelpb/commit/f5cb6fb01c03cdd58f225d6befbfc268ab458b23)
 
-Like this https://github.com/ip1981/mywatch#configuration
+If it solves the problem for me and I don't notice any other problem I'll open a pull-request
