@@ -1,36 +1,25 @@
-From: "Kamil Chmielewski" <kamil.chm@gmail.com>
+From: "wavewave" <wavewave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marathon: 1.1.2 -> 1.3.6
-Date: Sat, 03 Dec 2016 06:05:41 +0000
-Message-ID: <20880.patch.88fa365cf2c5@nixpkgs.nixlore.dev>
-In-Reply-To: <20880@nixpkgs.nixlore.dev>
-References: <20880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos-container: support bridge and port forwarding for imperative nixos-container
+Date: Sat, 03 Dec 2016 06:12:34 +0000
+Message-ID: <20869.rc90751862@nixpkgs.nixlore.dev>
+In-Reply-To: <20869.rc90751100@nixpkgs.nixlore.dev>
+References: <20869@nixpkgs.nixlore.dev> <20869.rc90751100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20880/commits/88fa365cf2c52a3fa15ec12b75952c2d5a368cc0
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20869#discussion_r90751862
+X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/marathon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+> @@ -318,6 +319,16 @@ let
+>        '';
+>      };
+>  
+> +    hostPort = mkOption {
+> +      type = types.nullOr types.string;
 
-diff --git a/pkgs/applications/networking/cluster/marathon/default.nix b/pkgs/applications/networking/cluster/marathon/default.nix
-index f339657b7fe2..fa19c562e8cc 100644
---- a/pkgs/applications/networking/cluster/marathon/default.nix
-+++ b/pkgs/applications/networking/cluster/marathon/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "marathon-${version}";
--  version = "1.1.2";
-+  version = "1.3.6";
- 
-   src = fetchurl {
-     url = "https://downloads.mesosphere.com/marathon/v${version}/marathon-${version}.tgz";
--    sha256 = "1c1ml3blhhc10mky5pqxhpndbz6nk7qgcfbzwdqj9kqfzmwlsfbb";
-+    sha256 = "12a6ah6qsx1ap6y7sps4vwkq8lyc08k1qnak2mnsa04ifrx9z0dy";
-   };
- 
-   buildInputs = [ makeWrapper jdk mesos ];
+First, now I found that `types.str` is the correct way, thanks for pointing this out.
+The description is misleading. I will change it. 
+I have to check whether `systemd-nspawn` can take multiple `--port` parameters. If so, it's much desirable to be a list. It would be better to be a list of key/values where key = protocol,hostPort,containerPort. Thanks for suggestion.
