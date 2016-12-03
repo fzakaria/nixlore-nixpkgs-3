@@ -1,25 +1,36 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos-container: support bridge and port forwarding for imperative nixos-container
-Date: Sat, 03 Dec 2016 05:44:29 +0000
-Message-ID: <20869.rc90751530@nixpkgs.nixlore.dev>
-In-Reply-To: <20869.rc90751100@nixpkgs.nixlore.dev>
-References: <20869@nixpkgs.nixlore.dev> <20869.rc90751100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpp-ipfs-api: init at 2016-11-09
+Date: Sat, 03 Dec 2016 05:44:34 +0000
+Message-ID: <20879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20869#discussion_r90751530
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20879
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-> @@ -318,6 +319,16 @@ let
->        '';
->      };
->  
-> +    hostPort = mkOption {
-> +      type = types.nullOr types.string;
+###### Motivation for this change
 
-Okay, then I think the `example` and description attributes are clearly misleading, because `Allow port forwarding...` sounds like if it is a boolean option. I'd flesh this out as a submodule to avoid future need of deprecation once we want to remove the stringly typed one.
+preparation for something bigger...
 
-Also, doesn't this make more sense to be a list? What if you want to forward several ports (which I think is not uncommon)?
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @fpletz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20879
+base-commit: 1f9cbcd21de891540139bbb86faa4b14ce23bd15
