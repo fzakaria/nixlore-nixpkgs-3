@@ -1,23 +1,34 @@
-From: "proteansec" <proteansec@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mail-notification: init at 5.4
-Date: Sat, 03 Dec 2016 11:28:02 +0000
-Message-ID: <20855.rc90755624@nixpkgs.nixlore.dev>
-In-Reply-To: <20855.rc90755481@nixpkgs.nixlore.dev>
-References: <20855@nixpkgs.nixlore.dev> <20855.rc90755481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gopenvpn: init at 0.8
+Date: Sat, 03 Dec 2016 11:43:11 +0000
+Message-ID: <20859.rc90755786@nixpkgs.nixlore.dev>
+In-Reply-To: <20859.patch.74016fad53b4@nixpkgs.nixlore.dev>
+References: <20859@nixpkgs.nixlore.dev> <20859.patch.74016fad53b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20855#discussion_r90755624
-X-GitHub-Login: proteansec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20859#discussion_r90755786
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-2/desktop/mail-notification/default.nix b/pkgs/desktops/gnome-2/desktop/mail-notification/default.nix
-> @@ -15,17 +15,16 @@ stdenv.mkDerivation rec {
->     buildInputs = [ pkgconfig glib dbus_glib gmime libnotify libgnome_keyring openssl cyrus_sasl gnonlin sylpheed gob2 gettext intltool gnome2.GConf gnome2.libgnomeui dbus_glib gmime libnotify gnome2.gnome_keyring gnome2.scrollkeeper libxml2 gnome2.gnome_icon_theme hicolor_icon_theme tango-icon-theme ];
+> diff --git a/pkgs/desktops/gnome-2/desktop/gopenvpn/default.nix b/pkgs/desktops/gnome-2/desktop/gopenvpn/default.nix
+> @@ -20,12 +18,23 @@ in stdenv.mkDerivation rec {
+> [...]
+>    patchPhase = ''
+>      # configure and remote extra "po/Makefile.in" in AC_CONFIG_FILES
+>      sed -i -e 's:AC_CONFIG_FILES(\[pixmaps/Makefile po/Makefile.in:AC_CONFIG_FILES(\[pixmaps/Makefile:g' configure.ac
+>      cat configure.ac | grep CONFIG_FILES
+>    '';
 >  
->    prePatch = ''
-> -    sed -i  -e '/jb_rule_set_install_message/d' -e '/jb_rule_add_install_command/d' jbsrc/jb.c || die
-> +    set -e
+> +  # configure with pkexec to be able to run openvpn as privileged user
+> +  configureFlags = ["--with-pkexec=${pkexecPath}/bin/pkexec"];
 
-Fixed.
+I mixed `pkexecPath` up with a package variable. 
+It should be:
+
+```
+configureFlags = ["--with-pkexec=${pkexecPath}/bin/pkexec"];
+```
+
+instead.
