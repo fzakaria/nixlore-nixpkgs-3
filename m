@@ -1,24 +1,21 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Testing `nixos-rebuild switch`
-Date: Sat, 03 Dec 2016 21:48:36 +0000
-Message-ID: <20886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] common update script (do not merge, PR opened for comments)
+Date: Sat, 03 Dec 2016 22:17:39 +0000
+Message-ID: <20844.c264669308@nixpkgs.nixlore.dev>
+In-Reply-To: <20844@nixpkgs.nixlore.dev>
+References: <20844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20886
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20844#issuecomment-264669308
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are many tests in nixos to test some functionality but only a few of them test activating or deactivating that functionality. Because of that, NixOS tends to be "don't forget to reboot machine after `nixos-rebuild switch`"
+@7c6f434c (meta) no idea what is happening to ``meta``, but for the purpose of this PR i'm going with ``passthru``. we can easily change it afterwards.
 
-Specifically, avahi service works, but enabling it doesn't https://github.com/NixOS/nixpkgs/issues/19034 . Fix is proposed (https://github.com/NixOS/nixpkgs/pull/20871), but I think there should be an automated way to test enabling/disabling/upgrade of a service.
+@7c6f434c (pushd) i don't see this as a blocker for this PR. while i would wish this could be done differently. It looks like instrumenting callPackage or even nix itself would be the way to go, but that would delay this PR unnecessary. 
 
-I tried some time ago to write such test (for https://github.com/NixOS/nixpkgs/pull/15815), but was hit with immutable `/nix/store` in test machine, so I have no idea how to do that properly.
+@FRidh I would like it at the expression level, because sometimes you would want to update whole attribute set of packages (eg: using pypi2nix, elm2nix, ...). I already do this in few places outside nixpkgs and would like to bring this to nixpkgs.
 
-cast @kampfschlaefer for suggestions
-
-(of course, not everything can be enabled/disabled on `switch`. Perhaps this can be documented as test too)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20886
+@Profpatsch sry, not sure I understand what you mean. this PR uses ``updateScript``. I think it clearly states the intent, and this word does not appear in ``nixpkgs`` at all, that means it would be trivial to change it.
