@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "proteansec" <proteansec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mail-notification: init at 5.4
-Date: Sat, 03 Dec 2016 11:18:41 +0000
-Message-ID: <20855.rc90755481@nixpkgs.nixlore.dev>
-In-Reply-To: <20855.patch.6295d387d09b@nixpkgs.nixlore.dev>
-References: <20855@nixpkgs.nixlore.dev> <20855.patch.6295d387d09b@nixpkgs.nixlore.dev>
+Date: Sat, 03 Dec 2016 11:28:02 +0000
+Message-ID: <20855.rc90755624@nixpkgs.nixlore.dev>
+In-Reply-To: <20855.rc90755481@nixpkgs.nixlore.dev>
+References: <20855@nixpkgs.nixlore.dev> <20855.rc90755481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20855#discussion_r90755481
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20855#discussion_r90755624
+X-GitHub-Login: proteansec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    sed -i  -e '/jb_rule_set_install_message/d' -e '/jb_rule_add_install_command/d' jbsrc/jb.c || die
 > +    set -e
 
-`set -e` is already enabled by default
+Fixed.
