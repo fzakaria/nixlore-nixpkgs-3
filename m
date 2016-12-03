@@ -1,15 +1,16 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "sid-kap" <sid-kap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] module system: better option pretty-printing (add quotes when necessary)
-Date: Sat, 03 Dec 2016 22:44:13 +0000
-Message-ID: <20839.c264670699@nixpkgs.nixlore.dev>
-In-Reply-To: <20839@nixpkgs.nixlore.dev>
-References: <20839@nixpkgs.nixlore.dev>
+Subject: Pandoc + LaTeX? Compose/sequence derivations?
+Date: Sat, 03 Dec 2016 23:19:32 +0000
+Message-ID: <20887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20839#issuecomment-264670699
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20887
+X-GitHub-Login: sid-kap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg much thanks! created https://github.com/NixOS/nix/issues/1145
+I'd like to build a derivation that runs Pandoc to convert my markdown file into a .tex file, and then uses the outputted .tex file as the input to `pkgs.texFunctions.runLaTeX`. Is this possible?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20887
