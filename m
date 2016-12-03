@@ -1,16 +1,22 @@
-From: "sid-kap" <sid-kap@users.noreply.github.com>
+From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pandoc + LaTeX? Compose/sequence derivations?
-Date: Sat, 03 Dec 2016 23:19:32 +0000
-Message-ID: <20887@nixpkgs.nixlore.dev>
+Subject: Re: Testing `nixos-rebuild switch`
+Date: Sat, 03 Dec 2016 23:27:01 +0000
+Message-ID: <20886.c264672698@nixpkgs.nixlore.dev>
+In-Reply-To: <20886@nixpkgs.nixlore.dev>
+References: <20886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20887
-X-GitHub-Login: sid-kap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20886#issuecomment-264672698
+X-GitHub-Login: kampfschlaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to build a derivation that runs Pandoc to convert my markdown file into a .tex file, and then uses the outputted .tex file as the input to `pkgs.texFunctions.runLaTeX`. Is this possible?
+Hey @danbst, what about https://nixos.org/nixos/manual/index.html#sec-writing-nixos-tests where it says:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20887
+> virtualisation.writableStore
+>    By default, the Nix store in the VM is not writable. If you enable this option, a writable union file system is mounted on top of the Nix store to make it appear writable. This is necessary for tests that run Nix operations that modify the store.
+
+Isn't that what you are looking for in terms of a writable store?
+
+Do you have your trials for this kind of test available somewhere?
