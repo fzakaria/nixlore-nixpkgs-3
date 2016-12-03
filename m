@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libunistring: 0.9.6 -> 0.9.7
-Date: Sat, 03 Dec 2016 10:49:55 +0000
-Message-ID: <20882.c264631902@nixpkgs.nixlore.dev>
-In-Reply-To: <20882@nixpkgs.nixlore.dev>
-References: <20882@nixpkgs.nixlore.dev>
+Subject: Re: pavucontrol: no controls (no desktop-xmonad)
+Date: Sat, 03 Dec 2016 11:10:08 +0000
+Message-ID: <20829.c264632795@nixpkgs.nixlore.dev>
+In-Reply-To: <20829@nixpkgs.nixlore.dev>
+References: <20829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20882#issuecomment-264631902
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20829#issuecomment-264632795
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lsix, thanks for your PR! By analyzing the history of the files in this pull request, we identified @wkennington, @pikajude and @edolstra to be potential reviewers.
+Could you post a bit more info, such as what is the GTK theme you are using?
+
+A way to possibly solve this, albeit crude, would be to reset the respective settings, e.g. deleting your `~/.config/gtk-3.0` directory.
