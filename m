@@ -1,27 +1,44 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add xpra display-manager
-Date: Sun, 04 Dec 2016 21:50:20 +0000
-Message-ID: <20904.rc90787031@nixpkgs.nixlore.dev>
-In-Reply-To: <20904.patch.b72f8ccc5cb8@nixpkgs.nixlore.dev>
-References: <20904@nixpkgs.nixlore.dev> <20904.patch.b72f8ccc5cb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/keystone: init at liberty version
+Date: Sun, 04 Dec 2016 21:56:49 +0000
+Message-ID: <20905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20904#discussion_r90787031
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20905
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/xpra.nix b/nixos/modules/services/x11/display-managers/xpra.nix
-> @@ -0,0 +1,249 @@
-> [...]
-> +    '';
-> +
-> +    services.xserver.displayManager.job = {
-> +      logsXsession = true;
-> +
-> +      execCmd = ''
-> +        ${optionalString (cfg.pulseaudio)
-> +          "export PULSE_COOKIE=/var/run/pulse/.config/pulse/cookie"}
+###### Motivation for this change
 
-Is this intended to be in sync with `environment.variables.PULSE_COOKIE` set above?
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+
+This commit introduces a nixos module for the Openstack Keystone
+service. It also provides a optional bootstrap step that creates some
+basic initial resources (tenants, endpoints,...).
+
+The provided test starts Keystone by enabling bootstrapping and checks
+if user creation works well.
+
+This commit is based on initial works made by domenkozar.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20905
+base-commit: 4714ca8b565b62856b8d34312c511178d2cf78d4
