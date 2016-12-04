@@ -1,20 +1,21 @@
-From: "proteansec" <proteansec@users.noreply.github.com>
+From: "mikael-andersson" <mikael-andersson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: kubernetes update package and module
-Date: Sat, 03 Dec 2016 10:27:57 +0000
-Message-ID: <19023.c264630939@nixpkgs.nixlore.dev>
-In-Reply-To: <19023@nixpkgs.nixlore.dev>
-References: <19023@nixpkgs.nixlore.dev>
+Subject: Re: Trackpoint stops working sporadically on Lenovo X1 Carbon
+Date: Sun, 04 Dec 2016 20:21:21 +0000
+Message-ID: <19022.c264728210@nixpkgs.nixlore.dev>
+In-Reply-To: <19022@nixpkgs.nixlore.dev>
+References: <19022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19023#issuecomment-264630939
-X-GitHub-Login: proteansec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19022#issuecomment-264728210
+X-GitHub-Login: mikael-andersson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, solved with the following commands; note that the second command is necessary, otherwise the rm will still throw an error about not being able to remove a file, since non exists. Thanks
+@Mic92 I actually got the problem again same day as I closed this issue... :(
 
-```
-# mkdir -p /opt/cni/bin
-# touch /opt/cni/bin/temp
-```
+Does it really need to calibrate every now and then? I have not experienced this with e.g. Windows or Ubuntu. If I want it to recalibrate, I would prefer deciding when to do it myself. Would that not be most sensible?
+
+I do not think that the problem have appeared right after a suspend.
+
+I have not been able to trigger a calibration by applying constant pressure as you describe.
