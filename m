@@ -1,65 +1,19 @@
-From: "sternenseemann" <git@lukasepple.de>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pulseaudio: make daemon.conf configurable
-Date: Sun, 04 Dec 2016 01:00:43 +0000
-Message-ID: <20888.patch.459afcd0dee8@nixpkgs.nixlore.dev>
-In-Reply-To: <20888@nixpkgs.nixlore.dev>
-References: <20888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Do not merge*] Restore stdenv debugging at the cost of more complexity
+Date: Sun, 04 Dec 2016 01:20:00 +0000
+Message-ID: <20889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20888/commits/459afcd0dee828534ae57fc2d167c3cd3a515185
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20889
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds pulseaudio.daemon.config, which is a set of keys to values
-which are directly translated to keys and values of pulseaudio's
-daemon.conf, e. g.
+https://github.com/NixOS/nixpkgs/pull/15043 simplifies and cleans up the way stdenvs are bootstrapped, at the cost of removing potentially useful debugging aids. This adds back debugging aids at least as useful as the old ones, but at the cost of some complexity (though the extra stuff should all be dead code when not debugging.)
 
-    hardware.pulseaudio.daemon.config = { flat-volumes = "no"; }
+I'm, not sure whether this is a good idea or not--my hope is that by opening this anyone who's workflows are gummed up by #15043 has somewhere to turn. If that's you, feel free to merge.
 
-becomes
-
-    flat-volumes=no
-
-in pulse/daemon.conf.
 ---
- nixos/modules/config/pulseaudio.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/modules/config/pulseaudio.nix b/nixos/modules/config/pulseaudio.nix
-index 06ce52004202..d3e23cef5690 100644
---- a/nixos/modules/config/pulseaudio.nix
-+++ b/nixos/modules/config/pulseaudio.nix
-@@ -160,6 +160,13 @@ in {
-             if activated.
-           '';
-         };
-+
-+        config = mkOption {
-+          type = types.attrsOf types.unspecified;
-+          default = {};
-+          description = ''Config of the pulse daemon. See <literal>man pulse-daemon.conf</literal>.'';
-+          example = literalExample ''{ flat-volumes = "no"; }'';
-+        };
-       };
- 
-       zeroconf = {
-@@ -204,10 +211,13 @@ in {
-     (mkIf cfg.enable {
-       environment.systemPackages = [ overriddenPackage ];
- 
--      environment.etc = singleton {
--        target = "asound.conf";
--        source = alsaConf;
--      };
-+      environment.etc = [
-+        { target = "asound.conf";
-+          source = alsaConf; }
-+
-+        { target = "pulse/daemon.conf";
-+          source = writeText "daemon.conf" (lib.generators.toKeyValue {} cfg.daemon.config); }
-+      ];
- 
-       # Allow PulseAudio to get realtime priority using rtkit.
-       security.rtkit.enable = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/20889
+base-commit: c5eaf231bcfeff384d3914378a3338d88b236435
