@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gopenvpn: init at 0.8
-Date: Sun, 04 Dec 2016 10:37:01 +0000
-Message-ID: <20859.c264696118@nixpkgs.nixlore.dev>
-In-Reply-To: <20859@nixpkgs.nixlore.dev>
-References: <20859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] perlPackages.Swim: init at 0.1.44
+Date: Sun, 04 Dec 2016 10:50:47 +0000
+Message-ID: <20891.merged.1480848647@nixpkgs.nixlore.dev>
+In-Reply-To: <20891@nixpkgs.nixlore.dev>
+References: <20891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20859#issuecomment-264696118
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20891
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding the wrong pkexec path see my `configureFlags` above. Like I said, I first mixed up ${pkgexecPath} with a package. Does comes gopenvpn with a polkit policy to actually allow `gopenvpn` to run openvpn as a user? If it does, this have to be added the polkit module probably.
+Merged into master as 7f5af41140ff9443779fcf3ce78e59304af7d6d3.
