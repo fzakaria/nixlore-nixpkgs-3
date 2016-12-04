@@ -1,17 +1,37 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Python: use fixed-point combinator, add pkgs to interpreter
-Date: Sun, 04 Dec 2016 11:03:37 +0000
-Message-ID: <20893.c264697248@nixpkgs.nixlore.dev>
-In-Reply-To: <20893@nixpkgs.nixlore.dev>
-References: <20893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Python: rewrite buildPythonPackage, support `flit` format
+Date: Sun, 04 Dec 2016 11:07:06 +0000
+Message-ID: <20894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20893#issuecomment-264697248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20894
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a smaller change than I proposed in https://github.com/NixOS/nixpkgs/pull/16784.
+###### Motivation for this change
 
-All packages work just fine with this change. With this change I don't think it will be possible anymore to have overrides of `self` inside the package set. This was done in the past to make chains of packages use a different version. While that sounds useful it is also very fragile since Python can handle only one version of a package at a time.
+I needed support for `flit` packages. The `buildPythonPackage` expression was getting messy so I split it up in separate functions.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+There will be quite a rebuild because I moved `DETERMINISTIC_BUILD=1`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20894
+base-commit: 5ba37dfc7a67fdceadb48dbfc8efaaa002ecc0c7
