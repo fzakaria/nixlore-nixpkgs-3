@@ -1,50 +1,52 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.request_download: init at 0.1.1
-Date: Sun, 04 Dec 2016 11:07:08 +0000
-Message-ID: <20894.patch.03aacfaddd92@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pythonPackages.flit: init at 0.10
+Date: Sun, 04 Dec 2016 11:07:09 +0000
+Message-ID: <20894.patch.c6a7d8e10f1e@nixpkgs.nixlore.dev>
 In-Reply-To: <20894@nixpkgs.nixlore.dev>
 References: <20894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20894/commits/03aacfaddd92985c82d6c0638a9a6304aba54a11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20894/commits/c6a7d8e10f1e04ccef93d51459697c4b0a3a8f66
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ pkgs/top-level/python-packages.nix | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 24bdb9b8f12e..85feb55ffa0f 100644
+index 85feb55ffa0f..3575018870f3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21731,6 +21731,27 @@ in {
-     };
-   };
+@@ -6866,6 +6866,29 @@ in {
+     propagatedBuildInputs = with self; [ rpkg offtrac urlgrabber fedora_cert ];
+   });
  
-+  requests_download = buildPythonPackage rec {
-+    pname = "requests_download";
-+    version = "0.1.1";
++  flit = buildPythonPackage rec {
++    pname = "flit";
++    version = "0.10";
 +    name = "${pname}-${version}";
 +
 +    format = "wheel";
 +
 +    src = pkgs.fetchurl {
-+      url = https://files.pythonhosted.org/packages/60/af/10f899f0574a81cbc511124c08d7c7dc46c20d4f956a6a3c793ad4330bb4/requests_download-0.1.1-py2.py3-none-any.whl;
-+      sha256 = "07832a93314bcd619aaeb08611ae245728e66672efb930bc2a300a115a47dab7";
++      url = https://files.pythonhosted.org/packages/24/98/50a090112a04d9e29155c31a222637668b0a4dd778fefcd3132adc50e877/flit-0.10-py3-none-any.whl;
++      sha256 = "4566b2e1807abeb1fd7bfaa9b444447556f1720518edfb134b56a6a1272b0428";
 +    };
 +
-+    propagatedBuildInputs = with self; [ requests2 ];
++    disabled = !isPy3k;
++    propagatedBuildInputs = with self; [ docutils requests2 requests_download zipfile36];
 +
 +    meta = {
-+      description = "Download files using requests and save them to a target path";
-+      homepage = https://www.github.com/takluyver/requests_download;
-+      license = licenses.mit;
++      description = "A simple packaging tool for simple packages";
++      homepage = https://github.com/takluyver/flit;
++      license = licenses.bsd3;
 +      maintainer = maintainers.fridh;
 +    };
 +  };
++
+   Flootty = buildPythonPackage rec {
+     name = "Flootty-3.2.0";
  
-   requests_oauthlib = buildPythonPackage rec {
-     version = "0.4.1";
