@@ -1,29 +1,17 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvm-3.9: Include Polly optimiser
-Date: Sun, 04 Dec 2016 11:43:00 +0000
-Message-ID: <20890.c264698976@nixpkgs.nixlore.dev>
-In-Reply-To: <20890@nixpkgs.nixlore.dev>
-References: <20890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Darwin closed-source apps: init Steam, Spotify
+Date: Sun, 04 Dec 2016 12:18:13 +0000
+Message-ID: <20670.c264700585@nixpkgs.nixlore.dev>
+In-Reply-To: <20670@nixpkgs.nixlore.dev>
+References: <20670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20890#issuecomment-264698976
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20670#issuecomment-264700585
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it does, actually!
+I had no idea that https://archive.org also has software, I think that's a great solution if there are no licence issues with that.
 
-On Sun, 4 Dec 2016 at 21:01 Vladimír Čunát <notifications@github.com> wrote:
-
-> If it doesn't significantly increase the size of libllvm output, I think
-> it might be included unconditionally (to simplify things).
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/20890#issuecomment-264697149>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AB2crO5lg6QVElKnuUraPiwuHSzT48qEks5rEp2CgaJpZM4LDg5N>
-> .
->
+Using a different source is not really a problem if we compare it with the latest official version at the point that it's merged in or if we automate the uploads with an update.
