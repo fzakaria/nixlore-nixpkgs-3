@@ -1,19 +1,28 @@
-From: "DavidEGrayson" <DavidEGrayson@users.noreply.github.com>
+From: "DakotaNelson" <DakotaNelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Make cross-compiling with the crossSystem argument work
-Date: Thu, 01 Dec 2016 18:39:49 +0000
-Message-ID: <18386.c264255921@nixpkgs.nixlore.dev>
-In-Reply-To: <18386@nixpkgs.nixlore.dev>
-References: <18386@nixpkgs.nixlore.dev>
+Subject: Re: RescueTime doesn't work due to SSL CA certificates
+Date: Sun, 04 Dec 2016 03:44:32 +0000
+Message-ID: <18314.c264682486@nixpkgs.nixlore.dev>
+In-Reply-To: <18314@nixpkgs.nixlore.dev>
+References: <18314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18386#issuecomment-264255921
-X-GitHub-Login: DavidEGrayson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18314#issuecomment-264682486
+X-GitHub-Login: DakotaNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The status of this pull request is still the same as last time: I am (slowly) working on this [drvdiff utility](https://github.com/DavidEGrayson/drvdiff) so I can efficient debug why my cross toolchain would compile for the wrong ARM architecture when I try to compile "hello" for the Raspberry Pi.  Pull request #19940 has been merged recently, so this pull request will need some work to avoid conflicts when we finally get it working.
+I ran into this same issue, and the above didn't fix it. The below did:
 
-I think the right order to do things is to get drvdiff working, figure out why this pull request did not work, fix it, and then work on rebasing the whole thing onto the latest nixpkgs master and resolving conflicts.
+Found this in the strace:
+```
+[dnelson@sulaco ~]$ strace /usr/bin/rescuetime |& grep crt
+open("/etc/ssl/certs/ca-certificates.crt", O_RDONLY) = -1 ENOENT (No such file or directory)
+```
 
-I did some more work for this pull request back in September but I had not pushed those commits to the pull request branch because I was intending to clean them up.  Well, to make it easier for other people who want to help out, I have now pushed those commits to the pull request branch (updating that branch from 873da5a to 9cedf1b).
+And then ran:
+```
+[dnelson@sulaco ~]$ sudo ln -s /usr/share/rescuetime/curl-ca-bundle.crt /etc/ssl/certs/ca-certificates.crt
+```
+
+Which solved the problem in Fedora 25.
