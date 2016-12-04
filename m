@@ -1,37 +1,50 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Python: rewrite buildPythonPackage, support `flit` format
-Date: Sun, 04 Dec 2016 11:07:06 +0000
-Message-ID: <20894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythonPackages.zipfile36: init at 0.1.3
+Date: Sun, 04 Dec 2016 11:07:07 +0000
+Message-ID: <20894.patch.44cc1d71931d@nixpkgs.nixlore.dev>
+In-Reply-To: <20894@nixpkgs.nixlore.dev>
+References: <20894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20894/commits/44cc1d71931dcd67b48d133991a3d0b54fff36f8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I needed support for `flit` packages. The `buildPythonPackage` expression was getting messy so I split it up in separate functions.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-There will be quite a rebuild because I moved `DETERMINISTIC_BUILD=1`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20894
-base-commit: 5ba37dfc7a67fdceadb48dbfc8efaaa002ecc0c7
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ca2e88da94e4..24bdb9b8f12e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -31330,6 +31330,27 @@ in {
+   zeitgeist = if isPy3k then throw "zeitgeist not supported for interpreter ${python.executable}" else
+     (pkgs.zeitgeist.override{python2Packages=self;}).py;
+ 
++  zipfile36 = buildPythonPackage rec {
++    pname = "zipfile36";
++    version = "0.1.3";
++    name = "${pname}-${version}";
++
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/${builtins.substring 0 1 pname}/${pname}/${name}.tar.gz";
++      sha256 = "a78a8dddf4fa114f7fe73df76ffcce7538e23433b7a6a96c1c904023f122aead";
++    };
++
++    checkPhase = ''
++      ${python.interpreter} -m unittest test_zipfile.py
++    '';
++
++    meta = {
++      description = "Read and write ZIP files - backport of the zipfile module from Python 3.6";
++      homepage = https://gitlab.com/takluyver/zipfile36;
++      license = licenses.psfl;
++      maintainer = maintainers.fridh;
++    };
++  };
+ 
+ });
+ 
