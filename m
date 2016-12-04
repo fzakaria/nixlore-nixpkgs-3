@@ -1,15 +1,18 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Emacs macport version fix
-Date: Sun, 04 Dec 2016 06:02:38 +0000
-Message-ID: <20706.c264686452@nixpkgs.nixlore.dev>
-In-Reply-To: <20706@nixpkgs.nixlore.dev>
-References: <20706@nixpkgs.nixlore.dev>
+Subject: llvm-3.9: Include Polly optimiser
+Date: Sun, 04 Dec 2016 06:30:30 +0000
+Message-ID: <20890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20706#issuecomment-264686452
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20890
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, the path in the store definitely said mac, and it was during an update from 24 that I hit this, and the result definitely did not have an .app.
+Starting with Polly/LLVM 3.9, all that is needed to use Polly is download and extract the Polly source to `llvm_tools/polly` before building. After that, it's [just a matter](http://polly.llvm.org/docs/ReleaseNotes.html#polly-directly-available-in-clang-opt-bugpoint) of passing "-mllvm -polly" to clang to use it.
+
+Thus, there should be a flag to download and build Polly in the llvm derivation (and preferably enabled by default).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20890
