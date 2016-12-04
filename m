@@ -1,40 +1,44 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] torsocks: expression cleanups
-Date: Sun, 04 Dec 2016 18:06:39 +0000
-Message-ID: <20902.patch.8aebb6b18107@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] torsocks: redo patching, ensure getcap is available
+Date: Sun, 04 Dec 2016 18:06:40 +0000
+Message-ID: <20902.patch.95608c3e8d22@nixpkgs.nixlore.dev>
 In-Reply-To: <20902@nixpkgs.nixlore.dev>
 References: <20902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20902/commits/8aebb6b18107a31798f13eb793b7ca4129062580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20902/commits/95608c3e8d222e19f57b1ec7924476529ff0ee2c
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Remove redundant preConfigure
-  torsocks installs into $libdir/torsocks, so setting libdir=$out/lib
-  doesn't really help.  To put the shared objects into $out/lib we'd have
-  to manually move them into $out and patch various files (the script
-  itself expects $libdir/torsocks).
-- Use nativeBuildInputs
 ---
- pkgs/tools/security/tor/torsocks.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/tools/security/tor/torsocks.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/tools/security/tor/torsocks.nix b/pkgs/tools/security/tor/torsocks.nix
-index 9577bc4144f0..01d426b2702a 100644
+index 01d426b2702a..a28d477d3f87 100644
 --- a/pkgs/tools/security/tor/torsocks.nix
 +++ b/pkgs/tools/security/tor/torsocks.nix
-@@ -10,10 +10,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1xwkmfaxhhnbmvp37agnby1n53hznwhvx0dg1hj35467qfx985zc";
-   };
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchgit, autoreconfHook, which }:
++{ stdenv, fetchgit, autoreconfHook, libcap }:
  
--  buildInputs = [ autoreconfHook ];
--  preConfigure = ''
--      export configureFlags="$configureFlags --libdir=$out/lib"
--  '';
-+  nativeBuildInputs = [ autoreconfHook ];
+ stdenv.mkDerivation rec {
+   name = "torsocks-${version}";
+@@ -12,9 +12,12 @@ stdenv.mkDerivation rec {
  
-   patchPhase = ''
-     substituteInPlace src/bin/torsocks.in \
+   nativeBuildInputs = [ autoreconfHook ];
+ 
+-  patchPhase = ''
+-    substituteInPlace src/bin/torsocks.in \
+-      --replace which ${which}/bin/which
++  postPatch = ''
++    # Patch torify_app()
++    sed -i \
++      -e 's,\(local app_path\)=`which $1`,\1=`type -P $1`,' \
++      -e 's,\(local getcap\)=.*,\1=${libcap}/bin/getcap,' \
++      src/bin/torsocks.in
+   '';
+ 
+   meta = {
