@@ -1,15 +1,24 @@
-From: "lverns" <lverns@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix.useSandbox needs documentation
-Date: Sun, 04 Dec 2016 17:21:47 +0000
-Message-ID: <20900.closed.1480872107@nixpkgs.nixlore.dev>
-In-Reply-To: <20900@nixpkgs.nixlore.dev>
-References: <20900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] torsocks update & improvements
+Date: Sun, 04 Dec 2016 18:06:37 +0000
+Message-ID: <20902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20900
-X-GitHub-Login: lverns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20902
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Will squash before merge, but this changes a few things so perhaps somebody cares/wants to comment, so I thought it prudent to PR first.
+
+Tested with
+```
+. torsocks on
+surf check.torproject.org
+```
+(with tor running)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20902
+base-commit: 54cea02d907571e322a21a21f1e6ce0433520e10
