@@ -1,29 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pandoc + LaTeX? Compose/sequence derivations?
-Date: Sun, 04 Dec 2016 08:18:09 +0000
-Message-ID: <20887.c264690685@nixpkgs.nixlore.dev>
-In-Reply-To: <20887@nixpkgs.nixlore.dev>
-References: <20887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang_basho_R16: B03-1 -> B02-8
+Date: Sun, 04 Dec 2016 08:57:29 +0000
+Message-ID: <20860.merged.1480841849@nixpkgs.nixlore.dev>
+In-Reply-To: <20860@nixpkgs.nixlore.dev>
+References: <20860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20887#issuecomment-264690685
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20860
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure. Any particular reason you don't want to use pandoc to go to pdf via latex?
-
-Here's an example of how to use runCommand to convert from markdown to latex with pandoc.
-```nix
-with import <nixpkgs> {};
-let
-  markdown_to_latex = filename: let
-    name = lib.nameFromURL (builtins.toString filename) ".";
-  in pkgs.runCommand  "${name}.tex" {
-    buildInputs = [ pkgs.pandoc ];
-  } ''
-    pandoc ${filename} -o $out
-  '';
-in markdown_to_latex ./example.md
-```
+Merged into master as ef080c9df4b94a2cfcd2e1cfd4fa9e5b12f80d2e.
