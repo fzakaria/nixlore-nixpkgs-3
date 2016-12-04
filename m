@@ -1,51 +1,34 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hid_apple kernel module parameters not working
-Date: Sun, 04 Dec 2016 23:12:38 +0000
-Message-ID: <20906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbcl: 1.3.11 -> 1.3.12
+Date: Sun, 04 Dec 2016 23:20:30 +0000
+Message-ID: <20907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20906
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20907
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I have nixos 16.09 installed on my macbook pro retina, and I would like to fix a few keyboard mapping issues by setting the `fnmode` and `iso_layout` parameters for the `hid_apple` kernel module (as described [here](https://wiki.archlinux.org/index.php/Apple_Keyboard)).
 
-When I set the parameters in my configuration.nix and rebuild and reboot, the mappings have not changed, and the value of the parameters does not appear to have changed either. 
+###### Things done
 
-The values are written to `/etc/modprobe.d/nixos.conf` but are not propagated to `/sys/module/hid_apple/parameters`.
-
-Full output of all the tools that I could think to run in [this gist](https://gist.github.com/xwvvvvwx/e2761e2d9408d19dd80ee26973fcbd04)
-
-### Steps to reproduce
-
-1. Add the following lines to `/etc/nixos/configuration.nix`:
-
-```
-  boot.extraModprobeConfig = ''
-    options hid_apple fnmode=2
-    options hid_apple iso_layout=0
-  '';
-```
-
-2. `sudo nixos-rebuild switch && reboot`
-
-### Expected
-
-2. module parameters at `/sys/module/hid_apple/parameters/` have been updated to the values set in `configuration.nix`
-
-### Actual
-
-2. module parameters are not the same as those set in `configuration.nix`. `fnmode` and `iso_layout` are set to 1.
-
-## Technical details
-
-* System: NixOS: `16.09`
-* Nix version: nix-env (Nix) 1.11.4
-* Nixpkgs version: 16.09.1198.6a9f087
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20906
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20907
+base-commit: e10198e7f48dcedc4184ecd6f134b191db37f25b
