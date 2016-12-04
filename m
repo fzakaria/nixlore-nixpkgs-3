@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pandoc + LaTeX? Compose/sequence derivations?
-Date: Sun, 04 Dec 2016 19:09:30 +0000
-Message-ID: <20887.c264723673@nixpkgs.nixlore.dev>
-In-Reply-To: <20887@nixpkgs.nixlore.dev>
-References: <20887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/generators: add toKeyValue & mkKeyValueLine
+Date: Sun, 04 Dec 2016 19:56:01 +0000
+Message-ID: <20903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20887#issuecomment-264723673
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20903
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, `pandoc` can directly produce a `*.pdf` if you ask it, but you would probably need to pass extra build inputs.
+generators for the common use case of simple config files which hold keys and
+values. Used in the implementation for toINI.
+
+- [x] three new unit tests that pass, old tests pass as well
+
+Can be used in https://github.com/NixOS/nixpkgs/pull/20888 directly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20903
+base-commit: ae0bfae8102196fed738a0140ae14f3a41f836f3
