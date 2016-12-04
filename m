@@ -1,53 +1,38 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] xpra: add pam support
-Date: Sun, 04 Dec 2016 21:33:47 +0000
-Message-ID: <20904.patch.adabb646bdc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] xpra: do not preset FONTCONFIG_FILE and XPRA_LOG_DIR env variables
+Date: Sun, 04 Dec 2016 21:33:48 +0000
+Message-ID: <20904.patch.7fd8dfc6216f@nixpkgs.nixlore.dev>
 In-Reply-To: <20904@nixpkgs.nixlore.dev>
 References: <20904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20904/commits/adabb646bdc87733c2ddb2ca4950fa67bbaf91ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20904/commits/7fd8dfc6216f6dc2ff21163f55144dbda77d7fb8
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/xpra/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/tools/X11/xpra/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
-index 4ae367abf612..8206a0113311 100644
+index 8206a0113311..edfc46ea8987 100644
 --- a/pkgs/tools/X11/xpra/default.nix
 +++ b/pkgs/tools/X11/xpra/default.nix
-@@ -3,7 +3,8 @@
- , makeWrapper, xkbcomp, xorgserver, getopt, xauth, utillinux, which, fontsConf, xkeyboard_config
- , ffmpeg, x264, libvpx, libwebp
- , libfakeXinerama
--, gst_all_1, pulseaudioLight, gobjectIntrospection }:
-+, gst_all_1, pulseaudioLight, gobjectIntrospection
-+, pam }:
+@@ -61,13 +61,11 @@ in buildPythonApplication rec {
  
- with lib;
- 
-@@ -36,16 +37,19 @@ in buildPythonApplication rec {
-     gst_all_1.gst-plugins-bad
-     gst_all_1.gst-libav
- 
-+    pam
-+
-     makeWrapper
-   ];
- 
-   propagatedBuildInputs = with python2Packages; [
-     pillow pygtk pygobject2 rencode pycrypto cryptography pycups lz4 dbus-python
--    netifaces numpy websockify pygobject3 gst-python
-+    netifaces numpy websockify pygobject3 gst-python pam
-   ];
- 
-   preBuild = ''
-     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE $(pkg-config --cflags gtk+-2.0) $(pkg-config --cflags pygtk-2.0) $(pkg-config --cflags xtst)"
-+    substituteInPlace xpra/server/auth/pam.py --replace "/lib/libpam.so.1" "${pam}/lib/libpam.so"
+   postInstall = ''
+     wrapProgram $out/bin/xpra \
+-      --set FONTCONFIG_FILE "${fontsConf}" \
+-      --set XPRA_LOG_DIR "\$HOME/.xpra" \
+       --set XPRA_INSTALL_PREFIX "$out" \
+       --set GI_TYPELIB_PATH "$GI_TYPELIB_PATH" \
+       --set GST_PLUGIN_SYSTEM_PATH_1_0 "$GST_PLUGIN_SYSTEM_PATH_1_0" \
+-      --prefix LD_LIBRARY_PATH : ${libfakeXinerama}/lib \
+-      --prefix PATH : ${stdenv.lib.makeBinPath [ getopt xorgserver xauth which utillinux pulseaudioLight ]} \
++      --prefix LD_LIBRARY_PATH : ${libfakeXinerama}/lib  \
++      --prefix PATH : ${stdenv.lib.makeBinPath [ getopt xorgserver xauth which utillinux pulseaudioLight ]}
    '';
-   setupPyBuildFlags = ["--with-Xdummy" "--without-strict"];
  
+   preCheck = "exit 0";
