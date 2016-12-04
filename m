@@ -1,27 +1,21 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.6: darwin compatibility
-Date: Sun, 04 Dec 2016 06:42:28 +0000
-Message-ID: <20455.rc90771724@nixpkgs.nixlore.dev>
-In-Reply-To: <20455.rc90771658@nixpkgs.nixlore.dev>
-References: <20455@nixpkgs.nixlore.dev> <20455.rc90771658@nixpkgs.nixlore.dev>
+Subject: Re: hp-setup is broken
+Date: Sun, 04 Dec 2016 07:38:53 +0000
+Message-ID: <20438.c264689383@nixpkgs.nixlore.dev>
+In-Reply-To: <20438@nixpkgs.nixlore.dev>
+References: <20438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20455#discussion_r90771724
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20438#issuecomment-264689383
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.6/qtbase/default.nix b/pkgs/development/libraries/qt-5/5.6/qtbase/default.nix
-> @@ -54,28 +57,41 @@ stdenv.mkDerivation {
-> [...]
->          --replace "@mesa_lib@" "${mesa.out}"
->        substituteInPlace mkspecs/common/linux.conf \
->          --replace "@mesa_lib@" "${mesa.out}" \
->          --replace "@mesa_inc@" "${mesa.dev or mesa}"
-> +    '' + lib.optionalString stdenv.isDarwin ''
-> +      sed -i \
-> +          -e 's|! /usr/bin/xcode-select --print-path >/dev/null 2>&1;|false;|' \
-> +          -e 's|! /usr/bin/xcrun -find xcrun >/dev/null 2>&1;|false;|' \
+>  it then needs to download a plugin binary and the recommended option fails with error: GPG command not found.
 
-That seems to fix it though!
+Guess we need to add gpg to PATH then.
+
+>  I tried to download the plugin manually from https://www.openprinting.org/download/printdriver/auxfiles/HP/plugins/ but that doesn't work either when I run hp-plugin (pasted below is the error I get when I try to make it use the downloaded file directly):
+
+Nope, installers typically won't work on Nix.
