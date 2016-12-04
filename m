@@ -1,15 +1,15 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang_basho_R16: B03-1 -> B02-8
-Date: Sun, 04 Dec 2016 01:46:55 +0000
-Message-ID: <20860.c264678558@nixpkgs.nixlore.dev>
-In-Reply-To: <20860@nixpkgs.nixlore.dev>
-References: <20860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Emacs macport version fix
+Date: Sun, 04 Dec 2016 01:52:21 +0000
+Message-ID: <20706.c264678754@nixpkgs.nixlore.dev>
+In-Reply-To: <20706@nixpkgs.nixlore.dev>
+References: <20706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20860#issuecomment-264678558
-X-GitHub-Login: mdaiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20706#issuecomment-264678754
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @FRidh
+I hope this can be merged soon. I had a frustrating time bringing a computer up to date today because the `emacs25Macport` hydra serves up doesn't have a working `.app`. Things seem to build fine, but what you end up with is broken. These commits are crucial to un-frustrating things!
