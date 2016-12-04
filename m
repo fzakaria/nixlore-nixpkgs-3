@@ -1,12 +1,12 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt5.6: darwin compatibility
-Date: Sun, 04 Dec 2016 06:36:32 +0000
-Message-ID: <20455.rc90771658@nixpkgs.nixlore.dev>
-In-Reply-To: <20455.patch.15e6741ab44b@nixpkgs.nixlore.dev>
-References: <20455@nixpkgs.nixlore.dev> <20455.patch.15e6741ab44b@nixpkgs.nixlore.dev>
+Date: Sun, 04 Dec 2016 06:42:28 +0000
+Message-ID: <20455.rc90771724@nixpkgs.nixlore.dev>
+In-Reply-To: <20455.rc90771658@nixpkgs.nixlore.dev>
+References: <20455@nixpkgs.nixlore.dev> <20455.rc90771658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20455#discussion_r90771658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20455#discussion_r90771724
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          -e 's|! /usr/bin/xcode-select --print-path >/dev/null 2>&1;|false;|' \
 > +          -e 's|! /usr/bin/xcrun -find xcrun >/dev/null 2>&1;|false;|' \
 
-This should be "/usr/bin/xcrun -find xcodebuild"
+That seems to fix it though!
