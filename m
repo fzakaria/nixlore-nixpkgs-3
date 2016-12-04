@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pradeepcheers" <pradeepcheers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild boot fails when xorg-server build script tries to open directories under /var/tmp
-Date: Sun, 04 Dec 2016 15:26:17 +0000
-Message-ID: <19673.c264710117@nixpkgs.nixlore.dev>
-In-Reply-To: <19673@nixpkgs.nixlore.dev>
-References: <19673@nixpkgs.nixlore.dev>
+Subject: Re: Oracle JDK no longer installable due to missing downloads
+Date: Sun, 04 Dec 2016 18:38:36 +0000
+Message-ID: <19690.c264721704@nixpkgs.nixlore.dev>
+In-Reply-To: <19690@nixpkgs.nixlore.dev>
+References: <19690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19673#issuecomment-264710117
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19690#issuecomment-264721704
+X-GitHub-Login: pradeepcheers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gnidorah, I planned to wait a few days so it gets more testing.
+@NeQuissimus I'm facing the same issue when I try to install Oracle JDK. So how can I fix the issue?
