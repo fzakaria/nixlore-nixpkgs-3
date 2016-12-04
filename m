@@ -1,17 +1,28 @@
-From: "aborsu" <aborsu@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker deamon not restarted after upgrade
-Date: Sat, 03 Dec 2016 12:46:36 +0000
-Message-ID: <19478.c264637304@nixpkgs.nixlore.dev>
-In-Reply-To: <19478@nixpkgs.nixlore.dev>
-References: <19478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Make `overridePackages` extend rather than replace existing overrides
+Date: Sun, 04 Dec 2016 10:25:32 +0000
+Message-ID: <19496.c264695646@nixpkgs.nixlore.dev>
+In-Reply-To: <19496@nixpkgs.nixlore.dev>
+References: <19496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19478#issuecomment-264637304
-X-GitHub-Login: aborsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19496#issuecomment-264695646
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92  I'm testing making restarting or not an option [here](https://github.com/acelpb/acelpb/commit/f5cb6fb01c03cdd58f225d6befbfc268ab458b23)
+Since this commit I get
+```
+error: attribute ‘overridePackages’ missing, at /tmp/example_inkscape.nix:4:13
+```
+when using the following expression
+```
+with import <nixpkgs> { };
 
-If it solves the problem for me and I don't notice any other problem I'll open a pull-request
+let
+  newpkgs = pkgs.overridePackages ( self: super: {
+  } );
+in newpkgs.inkscape
+```
+and a `.nixpkgs/config.nix` that doesn't contain any `packageOverrides`.
