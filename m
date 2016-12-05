@@ -1,16 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <jericson@galois.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_In_`lib/trivial/makeExtensible*`_allow_extenders_to?= =?utf-8?q?_refer_to_refixer_=E2=80=A6?=
-Date: Mon, 05 Dec 2016 17:04:57 +0000
-Message-ID: <20927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] In `lib/trivial/makeExtensible*` allow extenders to refer to refixer function
+Date: Mon, 05 Dec 2016 17:04:58 +0000
+Message-ID: <20927.patch.f4a3beff1588@nixpkgs.nixlore.dev>
+In-Reply-To: <20927@nixpkgs.nixlore.dev>
+References: <20927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20927/commits/f4a3beff1588c4ab69a91149c6b71db2cc9391cf
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 As [reported][1] by @FRidh, `pkgs.overridePackages` no longer works because
 that function is added to the attribute set *after* fixing. Precisely, that
@@ -22,14 +22,23 @@ This changes changes `makeExtensibleWithCustomName`, and by extension plain
 before fixing.
 
 [1]: https://github.com/NixOS/nixpkgs/pull/19496#issuecomment-264695646
-
-###### Things done
-
-Tested manually using `nix-repl`. Should we create an automatic test for this?
-
-
-CC @nbp for posterity---I don't expect you to have any time for this.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/20927
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+ lib/trivial.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/trivial.nix b/lib/trivial.nix
+index 7860b9499390..8dc3e1f10dde 100644
+--- a/lib/trivial.nix
++++ b/lib/trivial.nix
+@@ -74,9 +74,9 @@ rec {
+   # Same as `makeExtensible` but the name of the extending attribute is
+   # customized.
+   makeExtensibleWithCustomName = extenderName: rattrs:
+-    fix' rattrs // {
++    fix' (extends (_: _: {
+       ${extenderName} = f: makeExtensibleWithCustomName extenderName (extends f rattrs);
+-   };
++    }) rattrs);
+ 
+   # Flip the order of the arguments of a binary function.
+   flip = f: a: b: f b a;
