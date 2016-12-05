@@ -1,21 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tensorflow: 0.10.0 -> 0.12.0rc0
-Date: Mon, 05 Dec 2016 08:16:39 +0000
-Message-ID: <20794.c264791970@nixpkgs.nixlore.dev>
-In-Reply-To: <20794@nixpkgs.nixlore.dev>
-References: <20794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/keystone: init at liberty version
+Date: Mon, 05 Dec 2016 08:20:08 +0000
+Message-ID: <20905.rc90818125@nixpkgs.nixlore.dev>
+In-Reply-To: <20905.rc90788234@nixpkgs.nixlore.dev>
+References: <20905@nixpkgs.nixlore.dev> <20905.rc90788234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20794#issuecomment-264791970
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20905#discussion_r90818125
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tindzk you update two separate functions, so we need two commits. The version increments are also different for each. We typically also include only releases, not RC's.
+> diff --git a/nixos/modules/virtualisation/keystone.nix b/nixos/modules/virtualisation/keystone.nix
+> @@ -0,0 +1,211 @@
+> [...]
+> +  cfg = config.virtualisation.keystone;
+> +  keystoneConf = pkgs.writeText "keystone.conf" ''
+> +    [DEFAULT]
+> +    admin_token = ${cfg.adminToken}
+> +    policy_file=${cfg.package}/etc/policy.json
+> +
+> +    [database]
+> +    connection = mysql://${cfg.database.user}:${cfg.database.password}@${cfg.database.host}/${cfg.database.name}
 
-@jyp it was originally added for 2.7 so we won't break that.
-
-@teh @anderspapitto you've updated tensorflow is in the past. Comments?
-
-Finally, these two packages need a maintainer.
+Done
