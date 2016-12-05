@@ -1,15 +1,17 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo: set CURL_CA_BUNDLE
-Date: Mon, 05 Dec 2016 13:50:46 +0000
-Message-ID: <20924.c264858623@nixpkgs.nixlore.dev>
-In-Reply-To: <20924@nixpkgs.nixlore.dev>
-References: <20924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add xpra display-manager
+Date: Mon, 05 Dec 2016 14:03:41 +0000
+Message-ID: <20904.c264861549@nixpkgs.nixlore.dev>
+In-Reply-To: <20904@nixpkgs.nixlore.dev>
+References: <20904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20924#issuecomment-264858623
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20904#issuecomment-264861549
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dbrock Can you show the `Cargo.toml` for which you need to set this environment variable? I have a strong feeling that setting this environment variable isn't the right solution for your problem.
+@offlinehacker: Have you tested that this does not break simple ```xpra shadow ssh:myserver```? I have to ask, because you are removing XPRA_LOG_DIR which I explicitly added in 6d48539fdb25b0bf2772352614707a9f23628e7e to make xpra run.
+
+Btw, what does the xpra module give beyond ```xpra shadow ...```?
