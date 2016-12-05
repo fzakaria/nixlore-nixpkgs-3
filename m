@@ -1,41 +1,27 @@
-From: "Daniel Brockman" <daniel@brockman.se>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] urbit: 2016-11-01 -> 0.4
-Date: Mon, 05 Dec 2016 12:46:47 +0000
-Message-ID: <20922.patch.b947529620b5@nixpkgs.nixlore.dev>
-In-Reply-To: <20922@nixpkgs.nixlore.dev>
-References: <20922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add awslogs
+Date: Mon, 05 Dec 2016 12:52:34 +0000
+Message-ID: <20921.rc90858159@nixpkgs.nixlore.dev>
+In-Reply-To: <20921.patch.f1ead25d0d16@nixpkgs.nixlore.dev>
+References: <20921@nixpkgs.nixlore.dev> <20921.patch.f1ead25d0d16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20922/commits/b947529620b5695583993fb7487a05f424e7cf61
-X-GitHub-Login: dbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20921#discussion_r90858159
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/urbit/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -1542,6 +1542,27 @@ in {
+> [...]
+> +
+> +    propagatedBuildInputs = with self; [
+> +      boto3 termcolor dateutil docutils
+> +    ];
+> +
+> +    meta = {
+> +      homepage = https://github.com/jorgebastida/awslogs;
+> +      description = "AWS CloudWatch logs for Humans";
 
-diff --git a/pkgs/misc/urbit/default.nix b/pkgs/misc/urbit/default.nix
-index 0c5a8a1e46cc..e3d6d40bdac7 100644
---- a/pkgs/misc/urbit/default.nix
-+++ b/pkgs/misc/urbit/default.nix
-@@ -2,15 +2,14 @@
-   cmake, re2c, libtool, ncurses, perl, zlib, python2, curl }:
- 
- stdenv.mkDerivation rec {
--
-   name = "urbit-${version}";
--  version = "2016-11-01";
-+  version = "0.4";
- 
-   src = fetchFromGitHub {
-     owner = "urbit";
-     repo = "urbit";
--    rev = "83a74d475772b623c81f06fa46af675d121b6263";
--    sha256 = "0hs87ilmdjwi0jjl38nga1kvc2kzfyvf999hcwx5qan8ds1qlp2a";
-+    rev = "v${version}";
-+    sha256 = "1ndy58ypilabf9pfkqzzl7wf6x1vr4gpvsbn30sygp2ip908q0xz";
-   };
- 
-   buildInputs = with stdenv.lib; [
+Do you want to maintain this package?
