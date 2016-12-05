@@ -1,15 +1,34 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "montag451" <montag451@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: graphiteWeb broke on NixOS-16.09
-Date: Mon, 05 Dec 2016 23:13:10 +0000
-Message-ID: <20885.closed.1480979590@nixpkgs.nixlore.dev>
-In-Reply-To: <20885@nixpkgs.nixlore.dev>
-References: <20885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add macvlan support for declarative containers
+Date: Mon, 05 Dec 2016 23:17:23 +0000
+Message-ID: <20935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20885
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20935
+X-GitHub-Login: montag451
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20935
+base-commit: cf1ec8ed3348d0fd7777c450d67c288baa242559
