@@ -1,36 +1,34 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "loskutov" <loskutov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: perlPackages.Tk is broken
-Date: Mon, 05 Dec 2016 20:46:04 +0000
-Message-ID: <20932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idea.datagrip: init at 2016.3
+Date: Mon, 05 Dec 2016 21:32:55 +0000
+Message-ID: <20933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20932
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20933
+X-GitHub-Login: loskutov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS 16.09:
+###### Motivation for this change
+init of DataGrip in nixpkgs
 
-```
-> nix-shell -p perlPackages.Tk
-these derivations will be built:
-  /nix/store/gn573fz1n286b4gmhb2y6w223i4xcnnr-Tk-804.032_501.tar.gz.drv
-  /nix/store/6gkhjdhg31yqghdnwrmg25xd7a80lcxk-perl-Tk-804.032_501.drv
-building path(s) ‘/nix/store/dwsfjxvqnz7qshdf53jxmig62l1nrk2i-Tk-804.032_501.tar.gz’
+###### Things done
 
-trying http://search.cpan.org/CPAN/authors/id/S/SR/SREZIC/Tk-804.032_501.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404 Not Found
-error: cannot download Tk-804.032_501.tar.gz from any mirror
-builder for ‘/nix/store/gn573fz1n286b4gmhb2y6w223i4xcnnr-Tk-804.032_501.tar.gz.drv’ failed with exit code 1
-cannot build derivation ‘/nix/store/6gkhjdhg31yqghdnwrmg25xd7a80lcxk-perl-Tk-804.032_501.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/6gkhjdhg31yqghdnwrmg25xd7a80lcxk-perl-Tk-804.032_501.drv’ failed
-/run/current-system/sw/bin/nix-shell: failed to build all dependencies
-```
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/20932
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20933
+base-commit: c5eaf231bcfeff384d3914378a3338d88b236435
