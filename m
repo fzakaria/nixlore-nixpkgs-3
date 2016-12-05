@@ -1,17 +1,22 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hid_apple kernel module parameters not working
-Date: Mon, 05 Dec 2016 08:25:45 +0000
-Message-ID: <20906.c264793408@nixpkgs.nixlore.dev>
-In-Reply-To: <20906@nixpkgs.nixlore.dev>
-References: <20906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/keystone: init at liberty version
+Date: Mon, 05 Dec 2016 08:30:06 +0000
+Message-ID: <20905.rc90819240@nixpkgs.nixlore.dev>
+In-Reply-To: <20905.rc90788308@nixpkgs.nixlore.dev>
+References: <20905@nixpkgs.nixlore.dev> <20905.rc90788308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20906#issuecomment-264793408
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20905#discussion_r90819240
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi :relaxed: 
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -629,4 +629,5 @@
+>    ./virtualisation/vmware-guest.nix
+>    ./virtualisation/xen-dom0.nix
+>    ./virtualisation/xe-guest-utilities.nix
+> +  ./virtualisation/keystone.nix
 
-I have rebooted multiple times, and the issue still persists. If I manually unload the module (`modprobe -r hid_apple`) the keyboard stops working so I can't load it again without a reboot.
+My preference is your point 2. Moreover, this is already the openstack nix packages layout.
