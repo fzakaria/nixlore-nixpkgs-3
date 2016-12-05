@@ -1,22 +1,35 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tensorflow: 0.10.0 -> 0.12.0rc0
-Date: Mon, 05 Dec 2016 14:47:34 +0000
-Message-ID: <20794.c264872270@nixpkgs.nixlore.dev>
-In-Reply-To: <20794@nixpkgs.nixlore.dev>
-References: <20794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add xpra display-manager
+Date: Mon, 05 Dec 2016 15:08:12 +0000
+Message-ID: <20904.c264877914@nixpkgs.nixlore.dev>
+In-Reply-To: <20904@nixpkgs.nixlore.dev>
+References: <20904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20794#issuecomment-264872270
-X-GitHub-Login: jyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20904#issuecomment-264877914
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tindzk For some reason it the .so file contains a script:
+I think this variable should be added in user environment variables, as
+this is runtime environment speciffic? or at least somehow make it optional.
 
-```
-cat /nix/store/qprvcgvh7l0rw99ywnzcr5f9fkqrwsm9-python-2.7.12-env/lib/python2.7/site-packages/tensorflow/python/_pywrap_tensorflow.so
-#! /nix/store/8r21d159vxacg598hy2v2cyn4dargp6f-bash-4.3-p46/bin/bash -e
-export PATH=/nix/store/sajcffrl9jlqp9ywpf2bs6qvq4niy0w4-python-2.7.12/bin:/nix/store/bd2wijgnwxan0dq3ix32wj73sjm0m4zp-python2.7-tensorflow/bin:/nix/store/651fsmql7jjqgaxzldd500qzbj1b3a1v-python2.7-numpy-1.11.2/bin:/nix/store/wa63dlrhqx8kpkv8mazhgwx1mfhwgfxw-openblas-0.2.19/bin:/nix/store/f0l6g80v5nyc06iv975va4ps4mhlwwvs-python2.7-setuptools-28.8.0/bin:/nix/store/45fcvk3bdlby9yv709cd3gbdbnppvav9-protobuf-3.1.0/bin:/nix/store/3f5kc88shqgnh6i91kabm2wzgglfib4s-swig-3.0.10/bin:/nix/store/ma9rlqcr9az6znph5r0q68wf9ypwvdjw-python2.7-pbr-1.8.1/bin${PATH:+:}$PATH
-exec -a "$0" /nix/store/bd2wijgnwxan0dq3ix32wj73sjm0m4zp-python2.7-tensorflow/lib/python2.7/site-packages/tensorflow/python/._pywrap_tensorflow.so-wrapped "${extraFlagsArray[@]}" "$@"
-```
+On Mon, Dec 5, 2016, 3:03 PM Bjørn Forsman <notifications@github.com> wrote:
+
+> @offlinehacker <https://github.com/offlinehacker>: Have you tested that
+> this does not break simple xpra shadow ssh:myserver? I have to ask,
+> because you are removing XPRA_LOG_DIR which I explicitly added in 6d48539
+> <https://github.com/NixOS/nixpkgs/commit/6d48539fdb25b0bf2772352614707a9f23628e7e>
+> to make xpra run.
+>
+> Btw, what does the xpra module give beyond xpra shadow ...?
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/20904#issuecomment-264861549>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AAjvS_I_IcjwtulSXNRhEb6Y0G_PyKzDks5rFBnAgaJpZM4LDtKh>
+> .
+>
