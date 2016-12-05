@@ -1,46 +1,40 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wp-cli: 0.24.1 -> 1.0.0
-Date: Mon, 05 Dec 2016 06:27:52 +0000
-Message-ID: <20910.patch.9471411a3cde@nixpkgs.nixlore.dev>
-In-Reply-To: <20910@nixpkgs.nixlore.dev>
-References: <20910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wp-cli: 0.23.1 -> 1.0.0
+Date: Mon, 05 Dec 2016 06:38:56 +0000
+Message-ID: <20911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20910/commits/9471411a3cde9d15adc55c69b0c75bbcb44bd2fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20911
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/wp-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/wp-cli/default.nix b/pkgs/development/tools/wp-cli/default.nix
-index a116e8b73e22..30d509a5e5eb 100644
---- a/pkgs/development/tools/wp-cli/default.nix
-+++ b/pkgs/development/tools/wp-cli/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, writeText, writeScript, fetchurl, php }:
- 
- let
--  version = "0.24.1";
-+  version = "1.0.0";
-   name = "wp-cli-${version}";
- 
-   phpIni = writeText "wp-cli-php.ini" ''
-@@ -18,12 +18,12 @@ let
- 
-   src = fetchurl {
-     url = "https://github.com/wp-cli/wp-cli/releases/download/v${version}/${name}.phar";
--    sha256 = "027nclp8qbfr624ja6aixzcwnvb55d7dskk9l1i042bc86hmphfd";
-+    sha256 = "06a80fz9na9arjdpmnislwr0121kkg11kxfqmac0axa9vkv9fjcp";
-   };
- 
- in stdenv.mkDerivation rec {
- 
--  inherit name;
-+  inherit name src;
- 
-   buildCommand = ''
-     mkdir -p $out/bin
+Newer version of WP require a later version to work, so upgrade to the latest.
+
+I've only tested this on ```nixos-unstable``` where it works.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+
+0.23.1 doesn't work with newer WP versions, so we need to upgrade anyway.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20911
+base-commit: df38db38482d363cf9ff25cf523d9dc8f505d287
