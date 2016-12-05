@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boehm-gc: 7.2g -> 7.6.0
-Date: Mon, 05 Dec 2016 19:09:52 +0000
-Message-ID: <20929.c264946155@nixpkgs.nixlore.dev>
-In-Reply-To: <20929@nixpkgs.nixlore.dev>
-References: <20929@nixpkgs.nixlore.dev>
+Subject: Re: Riemann should produce an executable `riemann` command
+Date: Mon, 05 Dec 2016 19:10:04 +0000
+Message-ID: <20821.c264946220@nixpkgs.nixlore.dev>
+In-Reply-To: <20821@nixpkgs.nixlore.dev>
+References: <20821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20929#issuecomment-264946155
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20821#issuecomment-264946220
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nathan7, thanks for your PR! By analyzing the history of the files in this pull request, we identified @grahamc, @edolstra and @vbgl to be potential reviewers.
+On further inspection, the Riemann distribution actually comes with a Bash script to launch it, we're just not including it in the derivation output.
