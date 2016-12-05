@@ -1,27 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "dbrock" <dbrock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pulseaudio: make daemon.conf configurable
-Date: Mon, 05 Dec 2016 19:14:53 +0000
-Message-ID: <20888.rc90934608@nixpkgs.nixlore.dev>
-In-Reply-To: <20888.rc90784918@nixpkgs.nixlore.dev>
-References: <20888@nixpkgs.nixlore.dev> <20888.rc90784918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo: set CURL_CA_BUNDLE
+Date: Mon, 05 Dec 2016 19:28:13 +0000
+Message-ID: <20924.c264951197@nixpkgs.nixlore.dev>
+In-Reply-To: <20924@nixpkgs.nixlore.dev>
+References: <20924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20888#discussion_r90934608
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20924#issuecomment-264951197
+X-GitHub-Login: dbrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/pulseaudio.nix b/nixos/modules/config/pulseaudio.nix
-> @@ -204,10 +236,17 @@ in {
-> [...]
-> -        target = "asound.conf";
-> -        source = alsaConf;
-> -      };
-> +      environment.etc = [
-> +        {
-> +          target = "asound.conf";
-> +          source = alsaConf;
-> +        }
-
-It’s not C#. :)
+Haha, ok. I can't remember why I needed it right now, so I'm just going to trust you that I didn't.
