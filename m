@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gocryptfs: init at 1.1.1
-Date: Sun, 04 Dec 2016 21:23:09 +0000
-Message-ID: <20496.merged.1480886589@nixpkgs.nixlore.dev>
-In-Reply-To: <20496@nixpkgs.nixlore.dev>
-References: <20496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.6: darwin compatibility
+Date: Mon, 05 Dec 2016 00:03:35 +0000
+Message-ID: <20455.c264742623@nixpkgs.nixlore.dev>
+In-Reply-To: <20455@nixpkgs.nixlore.dev>
+References: <20455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20496
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20455#issuecomment-264742623
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e10198e7f48dcedc4184ecd6f134b191db37f25b.
+qt5.6 extras seem to be broken.
