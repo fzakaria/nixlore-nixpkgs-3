@@ -1,27 +1,27 @@
 From: "montag451" <montag451@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] corosync: 2.4.1 -> 2.4.2
-Date: Mon, 05 Dec 2016 15:24:05 +0000
-Message-ID: <20916.rc90885759@nixpkgs.nixlore.dev>
-In-Reply-To: <20916.rc90845968@nixpkgs.nixlore.dev>
-References: <20916@nixpkgs.nixlore.dev> <20916.rc90845968@nixpkgs.nixlore.dev>
+Date: Mon, 05 Dec 2016 15:26:47 +0000
+Message-ID: <20916.rc90886389@nixpkgs.nixlore.dev>
+In-Reply-To: <20916.rc90846303@nixpkgs.nixlore.dev>
+References: <20916@nixpkgs.nixlore.dev> <20916.rc90846303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20916#discussion_r90885759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20916#discussion_r90886389
 X-GitHub-Login: montag451
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/corosync/default.nix b/pkgs/servers/corosync/default.nix
-> @@ -1,50 +1,61 @@
+> diff --git a/pkgs/development/libraries/librdmacm/default.nix b/pkgs/development/libraries/librdmacm/default.nix
+> @@ -10,6 +11,22 @@ stdenv.mkDerivation rec {
 > [...]
-> -, librdmacm ? null, libibverbs ? null
-> -, libstatgrab ? null
-> -, net_snmp ? null
-> +, dbus, librdmacm, libibverbs, libstatgrab, net_snmp
-> +, enableDbus ? false
-> +, enableInfiniBandRdma ? false
-> +, enableMonitoring ? false
-> +, enableSnmp ? false
+> +    includedir=\''${prefix}/include
+> +
+> +    Name: RDMA library
+> +    Version: ${version}
+> +    Description: Library for managing RDMA connections
+> +    Libs: -L\''${libdir} -lrdmacm
+> +    Cflags: -I\''${includedir}
+> +    EOF
 
-To be honest I don't really know which features should be enabled by default. The only thing I know is that I don't use these features myself :)
+No, i didn't try but you are right it would be better to have this in upstream sources. I will try to submit pull requests to the related projects when I will have time.
