@@ -1,27 +1,20 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update to docker 1.13.x
-Date: Tue, 06 Dec 2016 16:02:57 +0000
-Message-ID: <20656.rc91108934@nixpkgs.nixlore.dev>
-In-Reply-To: <20656.patch.74d4d3e4f9be@nixpkgs.nixlore.dev>
-References: <20656@nixpkgs.nixlore.dev> <20656.patch.74d4d3e4f9be@nixpkgs.nixlore.dev>
+Subject: nginx needs to me manually restarted on cert changes
+Date: Tue, 06 Dec 2016 16:02:58 +0000
+Message-ID: <20947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20656#discussion_r91108934
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20947
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-> @@ -11,15 +11,50 @@ with lib;
-> [...]
-> +    src = fetchFromGitHub {
-> +      owner = "krallin";
-> +      repo = "tini";
-> +      rev = "949e6facb77383876aeff8a6944dde66b3089574";
-> +      sha256 = "0zj4kdis1vvc6dwn4gplqna0bs7v6d1y2zc8v80s3zi018inhznw";
-> +    };
-> +
-> +    patchPhase = ''
+When something with the certificates changes (e.g. they go from non-valid to valid) at a system switch, `nginx.service` is restarted at that system switch, but one has to manually restart it again afterwards to make it service the new certificates.
 
-Why is this needed?
+There seems to be a dependency on an other service that is restarted afterwards.
+
+cc @fpletz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20947
