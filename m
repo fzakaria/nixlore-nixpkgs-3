@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala: 2.12.0 -> 2.12.1
-Date: Tue, 06 Dec 2016 17:14:45 +0000
-Message-ID: <20936.merged.1481044485@nixpkgs.nixlore.dev>
-In-Reply-To: <20936@nixpkgs.nixlore.dev>
-References: <20936@nixpkgs.nixlore.dev>
+Subject: Re: libpciaccess: support macOS
+Date: Tue, 06 Dec 2016 17:15:21 +0000
+Message-ID: <20939.c265210924@nixpkgs.nixlore.dev>
+In-Reply-To: <20939@nixpkgs.nixlore.dev>
+References: <20939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20936
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20939#issuecomment-265210924
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e00f3fef04286bdb7a582dfad8a8aa1866d9570.
+~Are you sure redshift is compatible with macOS?~ It looks like redshift can use Quartz instead of libdrm for OS X systems.
