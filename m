@@ -1,15 +1,15 @@
-From: "dbrock" <dbrock@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solc: 0.4.4 -> 0.4.6
-Date: Tue, 06 Dec 2016 12:55:54 +0000
-Message-ID: <20915.c265143155@nixpkgs.nixlore.dev>
-In-Reply-To: <20915@nixpkgs.nixlore.dev>
-References: <20915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wp-cli: 0.23.1 -> 1.0.0
+Date: Tue, 06 Dec 2016 13:15:33 +0000
+Message-ID: <20911.merged.1481030133@nixpkgs.nixlore.dev>
+In-Reply-To: <20911@nixpkgs.nixlore.dev>
+References: <20911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20915#issuecomment-265143155
-X-GitHub-Login: dbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20911
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good idea, thanks
+Merged into release-16.09 as 88a17dc350010b4ed802115c46f16b0d574f6e02.
