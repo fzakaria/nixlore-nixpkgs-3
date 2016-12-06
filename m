@@ -1,22 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icu4c: fix #20954: icu_54_1 package does not compile
-Date: Tue, 06 Dec 2016 23:36:51 +0000
-Message-ID: <20955.c265308467@nixpkgs.nixlore.dev>
-In-Reply-To: <20955@nixpkgs.nixlore.dev>
-References: <20955@nixpkgs.nixlore.dev>
+Subject: Re: security.hideProcessInformation prevents systemctl reboot issued by a regular user from working
+Date: Tue, 06 Dec 2016 23:47:14 +0000
+Message-ID: <20948.c265310559@nixpkgs.nixlore.dev>
+In-Reply-To: <20948@nixpkgs.nixlore.dev>
+References: <20948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20955#issuecomment-265308467
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20948#issuecomment-265310559
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-savannidgerinel <notifications@github.com> writes:
-
-> Should I create a different bug for dumping icu_54_1, or keep it in
-> this branch under this particular bug? (Solution for icu_54_1 doesn't
-> build: dump icu_54_1)
-
-You can reuse this branch / PR I think, just make sure to squash your
-commits in to a single commit.
+I looked at the implementation of hidepid in the kernel. The logic does not take superuser into account; the task must be in the designated proc gid or have the `sys_ptrace` capability to access process information owned by other users. systemd-logind lacks that capability. (It would have worked out if we didn't use a designated proc group, it'd default to 0). The other problem you noted has to do with polkit arbitration, which is also broken.
