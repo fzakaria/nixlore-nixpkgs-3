@@ -1,64 +1,37 @@
-From: "Chris Martin" <ch.martin@gmail.com>
+From: "nhooyr" <nhooyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pssh: init at 2.3.1
-Date: Tue, 06 Dec 2016 05:49:07 +0000
-Message-ID: <20938.patch.02ecd0f0f762@nixpkgs.nixlore.dev>
-In-Reply-To: <20938@nixpkgs.nixlore.dev>
-References: <20938@nixpkgs.nixlore.dev>
+Subject: libpciaccess: support macOS
+Date: Tue, 06 Dec 2016 05:49:20 +0000
+Message-ID: <20939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20938/commits/02ecd0f0f76248e6a40ee62686ea94165b464fb1
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20939
+X-GitHub-Login: nhooyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/pssh/default.nix | 25 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/networking/pssh/default.nix
+## Issue description
+I was trying to build redshift on macOS and it requires libdrm. When installing libdrm, nix-env errored:
+```
+installing ‘libdrm-2.4.74’
+error: Package ‘libpciaccess-0.13.4’ in ‘/nix/store/cjca2yf2wbrv7k38v9p4p5jkbahlbg0v-nixpkgs-17.03pre96799.571cf4f2/nixpkgs/pkgs/servers/x11/xorg/default.nix:1024’ is not supported on ‘x86_64-darwin’, refusing to evaluate.
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-diff --git a/pkgs/tools/networking/pssh/default.nix b/pkgs/tools/networking/pssh/default.nix
-new file mode 100644
-index 000000000000..7ae41a3e1766
---- /dev/null
-+++ b/pkgs/tools/networking/pssh/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchFromGitHub, pythonPackages }:
-+
-+pythonPackages.buildPythonApplication rec {
-+  name = "pssh-${version}";
-+  version = "2.3.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "lilydjwg";
-+    repo = "pssh";
-+    rev = "v${version}";
-+    sha256 = "0nawarxczfwajclnlsimhqkpzyqb1byvz9nsl54mi1bp80z5i4jq";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "Parallel SSH Tools";
-+    longDescription = ''
-+      PSSH provides parallel versions of OpenSSH and related tools,
-+      including pssh, pscp, prsync, pnuke and pslurp.
-+    '';
-+    inherit (src.meta) homepage;
-+    license = licenses.bsd3;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ chris-martin ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f1927b7d6e17..602622c7a328 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3382,6 +3382,8 @@ in
- 
-   psmisc = callPackage ../os-specific/linux/psmisc { };
- 
-+  pssh = callPackage ../tools/networking/pssh { };
-+
-   pstoedit = callPackage ../tools/graphics/pstoedit { };
- 
-   psutils = callPackage ../tools/typesetting/psutils { };
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.nixpkgs/config.nix.
+
+(use ‘--show-trace’ to show detailed location information)
+```### Steps to reproduce
+1. `nix-env -i libdrm`
+
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...) macOS Sierra 10.12.1
+* Nix version: (run `nix-env --version`) nix-env (Nix) 1.11.4
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`) "17.03pre96799.571cf4f2"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20939
