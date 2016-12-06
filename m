@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: security.hideProcessInformation prevents systemctl reboot issued by a regular user from working
-Date: Tue, 06 Dec 2016 21:28:15 +0000
-Message-ID: <20948.c265277921@nixpkgs.nixlore.dev>
-In-Reply-To: <20948@nixpkgs.nixlore.dev>
-References: <20948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] portaudio: remove old version portaudioSVN
+Date: Tue, 06 Dec 2016 21:38:14 +0000
+Message-ID: <20953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20948#issuecomment-265277921
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20953
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a pending patch for some issues I had. I'll do some testing and push it if it turns out to resolve this problem as well.
+Was also last touched 5 years ago.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20953
+base-commit: 80f2e535b35c5d099ade15aa5c74bf0736e54919
