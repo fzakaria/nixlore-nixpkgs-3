@@ -1,15 +1,35 @@
-From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
+From: "montag451" <montag451@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icu4c: fix #20954: icu_54_1 package does not compile
-Date: Tue, 06 Dec 2016 22:39:14 +0000
-Message-ID: <20955.c265296126@nixpkgs.nixlore.dev>
-In-Reply-To: <20955@nixpkgs.nixlore.dev>
-References: <20955@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_containers:_fix_broken_/etc/hosts_entries_when_loca?= =?utf-8?q?lAddress_contains_=E2=80=A6?=
+Date: Tue, 06 Dec 2016 22:39:36 +0000
+Message-ID: <20956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20955#issuecomment-265296126
-X-GitHub-Login: savannidgerinel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20956
+X-GitHub-Login: montag451
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should I create a different bug for dumping icu_54_1, or keep it in this branch under this particular bug? (Solution for icu_54_1 doesn't build: dump icu_54_1)
+###### Motivation for this change
+
+When localAddress contains a netmask (e.g when using hostBridge option), the entries added to /etc/hosts contains the netmask which is not correct and prevent the entries to be used for DNS resolution.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20956
+base-commit: d5ec2a2c9dc7410d02c138e0f618717fe326be3e
