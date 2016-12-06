@@ -1,28 +1,15 @@
-From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: icu_54_1 package does not compile
-Date: Tue, 06 Dec 2016 21:52:44 +0000
-Message-ID: <20954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icu4c: fix #20954: icu_54_1 package does not compile
+Date: Tue, 06 Dec 2016 22:02:57 +0000
+Message-ID: <20955.c265287109@nixpkgs.nixlore.dev>
+In-Reply-To: <20955@nixpkgs.nixlore.dev>
+References: <20955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20954
-X-GitHub-Login: savannidgerinel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20955#issuecomment-265287109
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-The icu_54_1 package fails to compile at the patching step. Some of the patches issue warnings, others fail completely.
-
-### Steps to reproduce
-
-Install icu_54_1: `nix-env -iA nixos.icu_54_1`. The build process will fail.
-
-## Technical details
-
-* System: NixOS: 16.09
-* Nix version: 1.11.4
-* Nixpkgs version: 16.09.1202.2a97055
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20954
+@savannidgerinel, thanks for your PR! By analyzing the history of the files in this pull request, we identified @k0001, @grahamc and @chris-martin to be potential reviewers.
