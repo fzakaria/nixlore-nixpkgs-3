@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "nhooyr" <nhooyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portaudio: remove old version portaudioSVN
-Date: Tue, 06 Dec 2016 21:38:17 +0000
-Message-ID: <20953.c265280586@nixpkgs.nixlore.dev>
-In-Reply-To: <20953@nixpkgs.nixlore.dev>
-References: <20953@nixpkgs.nixlore.dev>
+Subject: Re: libpciaccess: support macOS
+Date: Tue, 06 Dec 2016 21:41:30 +0000
+Message-ID: <20939.c265281403@nixpkgs.nixlore.dev>
+In-Reply-To: <20939@nixpkgs.nixlore.dev>
+References: <20939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20953#issuecomment-265280586
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20939#issuecomment-265281403
+X-GitHub-Login: nhooyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joelmo, thanks for your PR! By analyzing the history of the files in this pull request, we identified @7c6f434c and @bluescreen303 to be potential reviewers.
+Ah yes, my fault. Building with `./configure --disable-dependency-tracking --enable-quartz --with-systemduserunitdir=no --disable-gui` works great!
+
+Also, you need to set `$ACLOCAL_PATH` to `/Users/name/.nix-profile/share/aclocal`
