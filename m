@@ -1,35 +1,50 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] digital-ocean: Init at 1.10.1
-Date: Tue, 06 Dec 2016 11:19:57 +0000
-Message-ID: <20942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] digital-ocean: Init at 1.10.1
+Date: Tue, 06 Dec 2016 11:19:58 +0000
+Message-ID: <20942.patch.6bfffa9932e6@nixpkgs.nixlore.dev>
+In-Reply-To: <20942@nixpkgs.nixlore.dev>
+References: <20942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20942/commits/6bfffa9932e6f5aca58ecc72f5814ee49a901cb2
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See https://github.com/NixOS/nixops/pull/562#discussion_r91040246
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/20942
-base-commit: d2fc461f6badbfd6cc2b32c42b8e6661c9675afc
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f6dc4685dc79..7b0825d09661 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5498,6 +5498,27 @@ in {
+     };
+   };
+ 
++  digital-ocean = buildPythonPackage rec {
++    name = "python-digitalocean-1.10.1";
++
++    propagatedBuildInputs = with self; [ requests2 ];
++
++    # Package doesn't distribute tests.
++    doCheck = false;
++
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/p/python-digitalocean/${name}.tar.gz";
++      sha256 = "12qybflfnl08acspz7rpaprmlabgrzimacbd7gm9qs5537hl3qnp";
++    };
++
++    meta = {
++      description = "digitalocean.com API to manage Droplets and Images";
++      homepage = https://pypi.python.org/pypi/python-digitalocean;
++      license = licenses.lgpl3;
++      maintainers = with maintainers; [ teh ];
++    };
++  };
++
+   libtmux = buildPythonPackage rec {
+     name = "libtmux-${version}";
+     version = "0.6.0";
