@@ -1,42 +1,34 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] physlock: git-20150126 -> 0.5
-Date: Tue, 06 Dec 2016 21:00:00 +0000
-Message-ID: <20951.patch.999f2fe3f138@nixpkgs.nixlore.dev>
-In-Reply-To: <20951@nixpkgs.nixlore.dev>
-References: <20951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remove mutt-kz: deprecated in favor of neomutt
+Date: Tue, 06 Dec 2016 21:00:40 +0000
+Message-ID: <20952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20951/commits/999f2fe3f138eff135bc1c9d022cf60c0d441c91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20952
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/screensavers/physlock/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/screensavers/physlock/default.nix b/pkgs/misc/screensavers/physlock/default.nix
-index 683b70120580..c4703b057798 100644
---- a/pkgs/misc/screensavers/physlock/default.nix
-+++ b/pkgs/misc/screensavers/physlock/default.nix
-@@ -1,13 +1,11 @@
--{ stdenv, fetchFromGitHub }:
-+{ stdenv, fetchurl  }:
- 
- stdenv.mkDerivation rec {
--  version = "git-20150126";
--  name = "physlock-${version}";
--  src = fetchFromGitHub {
--    owner  = "muennich";
--    repo   = "physlock";
--    rev    = "b64dccc8c22710f8bf01eb5419590cdb0e65cabb";
--    sha256 = "1dapkwj3y6bb4j8q4glms7zsqm7drr37nrnr30sbahwq67rnvzcc";
-+  version = "0.5";
-+  name = "physlock-v${version}";
-+  src = fetchurl {
-+    url = "http://github.com/muennich/physlock/archive/v${version}.tar.gz";
-+    sha256 = "10l7amxn8lrjzlyfidn5075c8970gf2rvgcnyyfqgcxzx6mp6n1r";
-   };
- 
-   preConfigure = ''
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20952
+base-commit: 80f2e535b35c5d099ade15aa5c74bf0736e54919
