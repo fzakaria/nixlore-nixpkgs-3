@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: beets: ImportError: "six"
-Date: Tue, 06 Dec 2016 15:41:46 +0000
-Message-ID: <20946.c265183088@nixpkgs.nixlore.dev>
-In-Reply-To: <20946@nixpkgs.nixlore.dev>
-References: <20946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pamela: init at 0.3.0
+Date: Tue, 06 Dec 2016 15:42:37 +0000
+Message-ID: <20945.c265183346@nixpkgs.nixlore.dev>
+In-Reply-To: <20945@nixpkgs.nixlore.dev>
+References: <20945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20946#issuecomment-265183088
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20945#issuecomment-265183346
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe related to the regression I caused (https://github.com/NixOS/nixpkgs/issues/20943). Testing now.
+So, I guess we can close this PR?
