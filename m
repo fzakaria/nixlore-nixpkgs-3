@@ -1,16 +1,35 @@
-From: "wavewave" <wavewave@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos-container: support bridge and port forwarding for imperative nixos-container
-Date: Tue, 06 Dec 2016 04:41:27 +0000
-Message-ID: <20869.c265059170@nixpkgs.nixlore.dev>
-In-Reply-To: <20869@nixpkgs.nixlore.dev>
-References: <20869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pssh: init at 2.3.1
+Date: Tue, 06 Dec 2016 05:49:06 +0000
+Message-ID: <20938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20869#issuecomment-265059170
-X-GitHub-Login: wavewave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20938
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aszlig I've checked that all containers-*.nix test passed!
-@kampfschlaefer I will make a test for this new feature,
+###### Motivation for this change
+
+Adds [pssh](https://github.com/lilydjwg/pssh), which provides commands like pssh and pscp for executing commands and copying files over ssh to multiple machines at once.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20938
+base-commit: c9d1d430ec34d667ce9d0b86f843801d1cf3b753
