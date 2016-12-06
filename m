@@ -1,17 +1,15 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] llvm 3.9: Download and build Polly
-Date: Tue, 06 Dec 2016 13:29:57 +0000
-Message-ID: <20941.c265149704@nixpkgs.nixlore.dev>
-In-Reply-To: <20941@nixpkgs.nixlore.dev>
-References: <20941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.escapism: init at 0.0.1
+Date: Tue, 06 Dec 2016 13:42:41 +0000
+Message-ID: <20944.c265152255@nixpkgs.nixlore.dev>
+In-Reply-To: <20944@nixpkgs.nixlore.dev>
+References: <20944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20941#issuecomment-265149704
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20944#issuecomment-265152255
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I can't figure out how to appropriately patch the CMakeLists.txt, I don't think I can get around building polly twice: once in llvm.nix, and again in clang.nix.
-
-I think this might be an example of the perfect use-case of multiple build outputs. Polly has to be in the llvm/tools/polly dir upon building clang in order to statically link it, unless the cmake file is patched.
+pushed in https://github.com/NixOS/nixpkgs/commit/fc9e65c5589d5aa2443a1be75794ec0a5bcb2ea1
