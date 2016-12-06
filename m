@@ -1,15 +1,25 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: there seems to be no official/documented way to enable gnome fast user switching
-Date: Tue, 06 Dec 2016 18:02:08 +0000
-Message-ID: <20687.closed.1481047328@nixpkgs.nixlore.dev>
-In-Reply-To: <20687@nixpkgs.nixlore.dev>
-References: <20687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] llvm 3.9: Download and build Polly
+Date: Tue, 06 Dec 2016 18:21:10 +0000
+Message-ID: <20941.rc91138787@nixpkgs.nixlore.dev>
+In-Reply-To: <20941.rc91129972@nixpkgs.nixlore.dev>
+References: <20941@nixpkgs.nixlore.dev> <20941.rc91129972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20687
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20941#discussion_r91138787
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/compilers/llvm/3.9/clang/default.nix b/pkgs/development/compilers/llvm/3.9/clang/default.nix
+> @@ -17,7 +17,10 @@ let
+>  
+>      cmakeFlags = [
+>        "-DCMAKE_CXX_FLAGS=-std=c++11"
+> +      "-DWITH_POLLY:Bool=true"
+> +      "-DLINK_POLLY_INTO_TOOLS:Bool=true"            "-DLLVM_LINK_LLVM_DYLIB:Bool=true"
+>      ] ++
+> +#    (stdenv.lib.optional llvm.enableSharedLibraries "-DLLVM_LINK_LLVM_DYLIB:Bool=true") ++
+
+eh, doesn't matter anyway. it doesn't fix the problem.
