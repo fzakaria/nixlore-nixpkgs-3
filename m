@@ -1,29 +1,17 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: neovim does not work on macOS 10.12 Sierra
-Date: Wed, 07 Dec 2016 19:15:01 +0000
-Message-ID: <18466.c265543363@nixpkgs.nixlore.dev>
+Date: Wed, 07 Dec 2016 19:19:28 +0000
+Message-ID: <18466.c265544728@nixpkgs.nixlore.dev>
 In-Reply-To: <18466@nixpkgs.nixlore.dev>
 References: <18466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18466#issuecomment-265543363
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18466#issuecomment-265544728
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is closed because it was resolved by the commit referenced above.
-What is exactly not working for you?
+Nevermind; noobie mistakes on my end. The first time I tried it, I hadn't updated my nix-channel to pull the latest.  Then I added the overrides above and updated my nix-channel, at which point I think I was mistakenly pinning to an old version (probably due to a misunderstanding of how to write Nix expressions).
 
-On Wed, Dec 7, 2016, 22:09 Daiderd Jordan <notifications@github.com> wrote:
-
-> It should work, we don't have any Sierra specific issues anymore AFAIK
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/18466#issuecomment-265541927>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AAbk-3iAKBsyRaTXx1ehRgkSfVSy8zHXks5rFwSEgaJpZM4J5GfE>
-> .
->
+Now I've updated the channel, removed all of my override code, done a fresh neovim install, and everything just works.  Thanks for fixing this a few weeks ago 👍
