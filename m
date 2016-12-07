@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix win-dll-link.sh setup hook
-Date: Wed, 07 Dec 2016 17:32:05 +0000
-Message-ID: <20925.c265514429@nixpkgs.nixlore.dev>
-In-Reply-To: <20925@nixpkgs.nixlore.dev>
-References: <20925@nixpkgs.nixlore.dev>
+Subject: Missing libunwind.h on darwin
+Date: Wed, 07 Dec 2016 18:10:52 +0000
+Message-ID: <20977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20925#issuecomment-265514429
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20977
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:-)
+## Issue description
+
+On darwin, package `libunwind` does not provide the file `include/libunwind.h`.
+
+git bissection lead me to commits e6ea302c47c58c2ad525263305853b03739df34d and 28a0da5edc23b8af5396f1725a05965a81ab3513
+
+cc @copumpkin 
+
+## Technical details
+
+* System: macosx 10.11.6
+* Nix version: 1.11.4
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20977
