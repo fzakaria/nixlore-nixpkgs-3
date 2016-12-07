@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icu4c: fix #20954: icu_54_1 package does not compile
-Date: Wed, 07 Dec 2016 00:25:13 +0000
-Message-ID: <20955.c265317423@nixpkgs.nixlore.dev>
-In-Reply-To: <20955@nixpkgs.nixlore.dev>
-References: <20955@nixpkgs.nixlore.dev>
+Subject: Re: icu_54_1 package does not compile
+Date: Wed, 07 Dec 2016 00:25:40 +0000
+Message-ID: <20954.closed.1481070340@nixpkgs.nixlore.dev>
+In-Reply-To: <20954@nixpkgs.nixlore.dev>
+References: <20954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20955#issuecomment-265317423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20954
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+Closed.
