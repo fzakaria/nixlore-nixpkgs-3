@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 12
-Date: Wed, 07 Dec 2016 22:32:30 +0000
-Message-ID: <20972.c265594815@nixpkgs.nixlore.dev>
-In-Reply-To: <20972@nixpkgs.nixlore.dev>
-References: <20972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lfe: 1.1.1 -> 1.2.1
+Date: Wed, 07 Dec 2016 22:36:39 +0000
+Message-ID: <20666.merged.1481150199@nixpkgs.nixlore.dev>
+In-Reply-To: <20666@nixpkgs.nixlore.dev>
+References: <20666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20972#issuecomment-265594815
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20666
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, great work, @vcunat. Thank you!
+Merged into master as 6a86b603f9be415b09ee592ea0c29b76cd167da4.
