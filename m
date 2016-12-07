@@ -1,34 +1,29 @@
-From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@klandest.in>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gem-config: add postgresql buildInput for sequel_pg
-Date: Wed, 07 Dec 2016 19:08:15 +0000
-Message-ID: <20981.patch.37db22947427@nixpkgs.nixlore.dev>
-In-Reply-To: <20981@nixpkgs.nixlore.dev>
-References: <20981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arc-icon-theme: 2016-07-07 -> 2016-11-22
+Date: Wed, 07 Dec 2016 19:12:36 +0000
+Message-ID: <20982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20981/commits/37db229474270cb1d17e063c17d4ae622e15ed19
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20982
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Maximilian Güntner <code@klandest.in>
----
- pkgs/development/ruby-modules/gem-config/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Things done
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index 26925de8db42..b889ae60d639 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -164,6 +164,10 @@ in
-       '';
-     } else {};
- 
-+  sequel_pg = attrs: {
-+    buildInputs = [ postgresql ];
-+  };
-+
-   snappy = attrs: {
-     buildInputs = [ args.snappy ];
-   };
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20982
+base-commit: 49187304d8fcd8272f0e85e4f78a603ed1055cc5
