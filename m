@@ -1,15 +1,23 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkdocs: init at 0.16.0.
-Date: Wed, 07 Dec 2016 10:05:35 +0000
-Message-ID: <20970.c265406564@nixpkgs.nixlore.dev>
-In-Reply-To: <20970@nixpkgs.nixlore.dev>
-References: <20970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update to docker 1.13.x
+Date: Wed, 07 Dec 2016 10:30:22 +0000
+Message-ID: <20656.rc91265127@nixpkgs.nixlore.dev>
+In-Reply-To: <20656.rc91109288@nixpkgs.nixlore.dev>
+References: <20656@nixpkgs.nixlore.dev> <20656.rc91109288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20970#issuecomment-265406564
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20656#discussion_r91265127
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aloiscochard, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
+> diff --git a/pkgs/applications/virtualization/docker/proxy.nix b/pkgs/applications/virtualization/docker/proxy.nix
+> @@ -0,0 +1,36 @@
+> +{ stdenv, lib, fetchFromGitHub, go, docker }:
+> +
+> +with lib;
+> +
+> +stdenv.mkDerivation rec {
+
+Oh right, I'll do that 👼
