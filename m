@@ -1,15 +1,22 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: 3.2.4 -> 3.3.2
-Date: Wed, 07 Dec 2016 14:38:02 +0000
-Message-ID: <20704.c265463107@nixpkgs.nixlore.dev>
-In-Reply-To: <20704@nixpkgs.nixlore.dev>
-References: <20704@nixpkgs.nixlore.dev>
+Subject: Re: Request: lua package - Lmod
+Date: Wed, 07 Dec 2016 14:43:02 +0000
+Message-ID: <20842.c265464437@nixpkgs.nixlore.dev>
+In-Reply-To: <20842@nixpkgs.nixlore.dev>
+References: <20842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20704#issuecomment-265463107
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20842#issuecomment-265464437
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I had to guess, I'd speculate that the tests are failing because we compile with `--without-recommended-packages`.
+@knedlsepp True, I also see `nix-shell` as a possible solution but one with a bigger overhead for the user at least as it is and without some extra simplification layer on top.
+
+The two main obstacles I see have to do with usability and setup:
+* Need to learn how to write nix expressions to obtain the combination of software/libraries required.
+* Need to have a way to contact the nix-daemon on each computing node (in cluster environments). Nix is not setup in each machine individually but on a remote (shared) disk - this was not setup by cluster admins and lives in a custom /path/to/share/nix location.
+
+On the other hand, you can already find collections of Lmod recipes that integrate with most systems and work well in cluster environments.
+My plan is to use lmod to easily activate and deactivate specific softwares, not all provided by nix (at least at the moment).
