@@ -1,15 +1,24 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "dermetfan" <dermetfan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texstudio: 2.11.0 -> 2.11.2
-Date: Wed, 07 Dec 2016 12:12:20 +0000
-Message-ID: <20026.c265432129@nixpkgs.nixlore.dev>
-In-Reply-To: <20026@nixpkgs.nixlore.dev>
-References: <20026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add `sound.volumeStep` config option
+Date: Wed, 07 Dec 2016 14:31:41 +0000
+Message-ID: <20020.c265461518@nixpkgs.nixlore.dev>
+In-Reply-To: <20020@nixpkgs.nixlore.dev>
+References: <20020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20026#issuecomment-265432129
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20020#issuecomment-265461518
+X-GitHub-Login: dermetfan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I'll try that!
+How about this example `configuration.nix` then? For backwards compatibility, let's make `sound.enableMediaKeys` an alias to `sound.alsa.mediaKeys.enable`.
+
+```nix
+sound.alsa.mediaKeys = {
+  enable = true;
+  volumeStep = "1";
+};
+```
+
+Also, I would note the incompatibility between PulseAudio and `sound.alsa.mediaKeys.enable` in the documentation of `hardware.pulseaudio.enable` so other's don't run into the problem I described in https://github.com/NixOS/nixpkgs/pull/20020#issuecomment-257336236.
