@@ -1,28 +1,23 @@
-From: "DakotaNelson" <DakotaNelson@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RescueTime doesn't work due to SSL CA certificates
-Date: Sun, 04 Dec 2016 03:44:32 +0000
-Message-ID: <18314.c264682486@nixpkgs.nixlore.dev>
-In-Reply-To: <18314@nixpkgs.nixlore.dev>
-References: <18314@nixpkgs.nixlore.dev>
+Subject: Re: neovim does not work on macOS 10.12 Sierra
+Date: Wed, 07 Dec 2016 18:52:32 +0000
+Message-ID: <18466.c265536820@nixpkgs.nixlore.dev>
+In-Reply-To: <18466@nixpkgs.nixlore.dev>
+References: <18466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18314#issuecomment-264682486
-X-GitHub-Login: DakotaNelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18466#issuecomment-265536820
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into this same issue, and the above didn't fix it. The below did:
+Is anyone else still having this issue?  I'm a relative nix beginner, but I've tried various combinations of the `config.nix` suggestion posted by nhooyr without luck (with or without Jemalloc 4.3.1).
 
-Found this in the strace:
+What I've done so far:
 ```
-[dnelson@sulaco ~]$ strace /usr/bin/rescuetime |& grep crt
-open("/etc/ssl/certs/ca-certificates.crt", O_RDONLY) = -1 ENOENT (No such file or directory)
+$ nix-channel --update
+$ nix-env -u
+$ nix-env -i neovim
 ```
-
-And then ran:
-```
-[dnelson@sulaco ~]$ sudo ln -s /usr/share/rescuetime/curl-ca-bundle.crt /etc/ssl/certs/ca-certificates.crt
-```
-
-Which solved the problem in Fedora 25.
+with a package override building neovim-0.1.7 with and without jeMalloc (same results).  What am I doing wrong?
