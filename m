@@ -1,15 +1,15 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "pingberlin" <pingberlin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gti: 2015-05-21 -> 2016-12-07
-Date: Wed, 07 Dec 2016 15:06:12 +0000
-Message-ID: <20974.c265470801@nixpkgs.nixlore.dev>
-In-Reply-To: <20974@nixpkgs.nixlore.dev>
-References: <20974@nixpkgs.nixlore.dev>
+Subject: Re: service.gitlab doesn't install with grsecurity enabled
+Date: Wed, 07 Dec 2016 15:07:54 +0000
+Message-ID: <20959.c265471274@nixpkgs.nixlore.dev>
+In-Reply-To: <20959@nixpkgs.nixlore.dev>
+References: <20959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20974#issuecomment-265470801
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20959#issuecomment-265471274
+X-GitHub-Login: pingberlin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will test this on Darwin and nixos sometime later today
+Everything seems to be working now. Thank for you blazingly fast help.
