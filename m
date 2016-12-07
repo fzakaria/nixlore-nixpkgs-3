@@ -1,15 +1,15 @@
-From: "lo1tuma" <lo1tuma@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: 7.1.0 -> 7.2.0
-Date: Wed, 07 Dec 2016 15:27:31 +0000
-Message-ID: <20650.closed.1481124451@nixpkgs.nixlore.dev>
-In-Reply-To: <20650@nixpkgs.nixlore.dev>
-References: <20650@nixpkgs.nixlore.dev>
+Subject: Re: service.gitlab doesn't install with grsecurity enabled
+Date: Wed, 07 Dec 2016 15:34:58 +0000
+Message-ID: <20959.c265479079@nixpkgs.nixlore.dev>
+In-Reply-To: <20959@nixpkgs.nixlore.dev>
+References: <20959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20650
-X-GitHub-Login: lo1tuma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20959#issuecomment-265479079
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Great. I'll put the snippet in the documentation for future reference. Thanks for testing.
