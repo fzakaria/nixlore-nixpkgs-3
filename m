@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 12
-Date: Wed, 07 Dec 2016 17:13:42 +0000
-Message-ID: <20972.c265509243@nixpkgs.nixlore.dev>
-In-Reply-To: <20972@nixpkgs.nixlore.dev>
-References: <20972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix win-dll-link.sh setup hook
+Date: Wed, 07 Dec 2016 17:14:07 +0000
+Message-ID: <20925.c265509347@nixpkgs.nixlore.dev>
+In-Reply-To: <20925@nixpkgs.nixlore.dev>
+References: <20925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20972#issuecomment-265509243
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20925#issuecomment-265509347
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our `unarj` was already `meta.broken` with notes about vulnerabilities, so I'm ticking that as well. (No changes there between master and 16.09.)
+@vcunat great, thanks a lot!
