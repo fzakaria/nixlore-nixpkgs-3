@@ -1,13 +1,13 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt5.6: darwin compatibility
-Date: Tue, 06 Dec 2016 22:40:52 +0000
-Message-ID: <20455.rc91189215@nixpkgs.nixlore.dev>
+Date: Wed, 07 Dec 2016 00:23:27 +0000
+Message-ID: <20455.rc91203450@nixpkgs.nixlore.dev>
 In-Reply-To: <20455.rc90771658@nixpkgs.nixlore.dev>
 References: <20455@nixpkgs.nixlore.dev> <20455.rc90771658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20455#discussion_r91189215
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20455#discussion_r91203450
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          -e 's|! /usr/bin/xcode-select --print-path >/dev/null 2>&1;|false;|' \
 > +          -e 's|! /usr/bin/xcrun -find xcrun >/dev/null 2>&1;|false;|' \
 
-You're looking at a different version of the source than what this commit [downloads](https://github.com/acowley/nixpkgs/blob/c81864fab1d2a0f3896a09ed2a6acd6541ed053c/pkgs/development/libraries/qt-5/5.6/srcs.nix#L38). The line in question is [here](https://github.com/qt/qtbase/blob/v5.6.1/configure#L546). I think this PR has been in review long enough that you're applying it to a newer version than it was written against, so we're not seeing the same things.
+Ok, sorry for the confusion!! I had rebased onto master and that seems to be the problem. It looks like this is coming from ca26c4e when it's update to qt5.6.2.
