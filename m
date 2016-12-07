@@ -1,33 +1,30 @@
 From: "Sophie Taylor" <sophie@traumapony.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] Update default.nix
-Date: Wed, 07 Dec 2016 05:21:02 +0000
-Message-ID: <20964.patch.0265f06d07cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] Update default.nix
+Date: Wed, 07 Dec 2016 05:21:03 +0000
+Message-ID: <20964.patch.71c96333822c@nixpkgs.nixlore.dev>
 In-Reply-To: <20964@nixpkgs.nixlore.dev>
 References: <20964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20964/commits/0265f06d07cf0a5f10e367220dea659a49475754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20964/commits/71c96333822cfb0db61e12f079423c0bdb2bcaf3
 X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/pcre/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/pcre/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/pcre/default.nix b/pkgs/development/libraries/pcre/default.nix
-index b4ba7509cb00..9e5fadfea933 100644
+index 9e5fadfea933..4f7723a616c1 100644
 --- a/pkgs/development/libraries/pcre/default.nix
 +++ b/pkgs/development/libraries/pcre/default.nix
-@@ -33,7 +33,9 @@ in stdenv.mkDerivation rec {
-     # XXX: test failure on Cygwin
-     # we are running out of stack on both freeBSDs on Hydra
+@@ -35,7 +35,6 @@ in stdenv.mkDerivation rec {
    preCheck = ''
--    paxmark m pcre_jit_test
-+    paxmark m ./.libs/lt-pcre_jit_test
-+    paxmark m ./.libs/lt-pcretest
-+    paxmark m ./.libs/
+     paxmark m ./.libs/lt-pcre_jit_test
+     paxmark m ./.libs/lt-pcretest
+-    paxmark m ./.libs/
      '';
    postFixup = ''
      moveToOutput bin/pcre-config "$dev"
