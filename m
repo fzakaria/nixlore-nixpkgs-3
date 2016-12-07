@@ -1,15 +1,29 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gti: 2015-05-21 -> 2016-12-07
-Date: Wed, 07 Dec 2016 18:35:40 +0000
-Message-ID: <20974.c265532110@nixpkgs.nixlore.dev>
-In-Reply-To: <20974@nixpkgs.nixlore.dev>
-References: <20974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arc-theme: 2016-10-13 -> 2016-11-25
+Date: Wed, 07 Dec 2016 18:54:01 +0000
+Message-ID: <20980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20974#issuecomment-265532110
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20980
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested, working fine on NixOS and Darwin
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20980
+base-commit: 49187304d8fcd8272f0e85e4f78a603ed1055cc5
