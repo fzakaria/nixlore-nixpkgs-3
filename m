@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vte and vte-ng collision
-Date: Wed, 07 Dec 2016 20:38:45 +0000
-Message-ID: <20979.c265566421@nixpkgs.nixlore.dev>
-In-Reply-To: <20979@nixpkgs.nixlore.dev>
-References: <20979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-icon-theme: 2016-10-05 -> 2016-11-13
+Date: Wed, 07 Dec 2016 20:39:23 +0000
+Message-ID: <20989.merged.1481143163@nixpkgs.nixlore.dev>
+In-Reply-To: <20989@nixpkgs.nixlore.dev>
+References: <20989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20979#issuecomment-265566421
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20989
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot to say: doing that will allow you to select gnome3 in when logging in and start that desktop, including all its default apps.
+Merged into master as f5bd003b27ac9332457397d0924cd8caaa0e4292.
