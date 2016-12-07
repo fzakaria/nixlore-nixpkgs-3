@@ -1,15 +1,17 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] AgdaStdlib: 0.12 -> 2.5.1.1
-Date: Wed, 07 Dec 2016 03:13:31 +0000
-Message-ID: <20962.c265343781@nixpkgs.nixlore.dev>
-In-Reply-To: <20962@nixpkgs.nixlore.dev>
-References: <20962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] llvm 3.9: Download and build Polly
+Date: Wed, 07 Dec 2016 03:33:18 +0000
+Message-ID: <20941.c265346336@nixpkgs.nixlore.dev>
+In-Reply-To: <20941@nixpkgs.nixlore.dev>
+References: <20941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20962#issuecomment-265343781
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20941#issuecomment-265346336
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was able to compile and execute some code which did IO.
+I think it's a problem in [this bit of code](https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/setup.sh#L419).
+
+It thinks that in cc-wrapper `ccCFlags+=` is a variable being assigned called `ccCFlags+`, as opposed to the variable`ccCFlags` being updated.
