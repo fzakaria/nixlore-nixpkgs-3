@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xpra failing to start on 16.03
-Date: Wed, 30 Nov 2016 17:42:09 +0000
-Message-ID: <14540.closed.1480527729@nixpkgs.nixlore.dev>
-In-Reply-To: <14540@nixpkgs.nixlore.dev>
-References: <14540@nixpkgs.nixlore.dev>
+Subject: Re: torbrowser: support pluggable transports
+Date: Wed, 07 Dec 2016 08:14:52 +0000
+Message-ID: <14165.c265383766@nixpkgs.nixlore.dev>
+In-Reply-To: <14165@nixpkgs.nixlore.dev>
+References: <14165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14540
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14165#issuecomment-265383766
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Did you ever fix this?
+
+I think we should definitely add pluggable transports to the standard Tor package as well.
