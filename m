@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remove mutt-kz: deprecated in favor of neomutt
-Date: Wed, 07 Dec 2016 08:24:20 +0000
-Message-ID: <20952.c265385535@nixpkgs.nixlore.dev>
-In-Reply-To: <20952@nixpkgs.nixlore.dev>
-References: <20952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] llvm 3.9: Download and build Polly
+Date: Wed, 07 Dec 2016 08:31:06 +0000
+Message-ID: <20941.c265386825@nixpkgs.nixlore.dev>
+In-Reply-To: <20941@nixpkgs.nixlore.dev>
+References: <20941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20952#issuecomment-265385535
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20941#issuecomment-265386825
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg ah ok, the link highlighted neomutt for me - and I did not even noticed mutt-kz one line above.
+Damn, ddb13213531a539e616deb71afb915fe97f9ba22 didn't fix it. Anyone have any ideas? It probably helped with something, though, as I no longer got those #14907 messages.
