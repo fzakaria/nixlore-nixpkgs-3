@@ -1,37 +1,53 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] teeworlds: 0.6.3 -> 0.6.4 for CVE-2016-9400
-Date: Wed, 07 Dec 2016 12:26:13 +0000
-Message-ID: <20973.patch.4c5a1980198e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] xen: Patch for CVE-2016-9385, CVE-2016-9377, and CVE-2016-9378
+Date: Wed, 07 Dec 2016 12:26:14 +0000
+Message-ID: <20973.patch.86da9839b171@nixpkgs.nixlore.dev>
 In-Reply-To: <20973@nixpkgs.nixlore.dev>
 References: <20973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20973/commits/4c5a1980198eb482e2e73c30beb8c0d13e07d246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20973/commits/86da9839b17127c0ca474dc56a58717160bbcc6c
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/teeworlds/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/virtualization/xen/4.5.nix | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/teeworlds/default.nix b/pkgs/games/teeworlds/default.nix
-index ea337c208dff..504353afebef 100644
---- a/pkgs/games/teeworlds/default.nix
-+++ b/pkgs/games/teeworlds/default.nix
-@@ -3,11 +3,11 @@
- }:
+diff --git a/pkgs/applications/virtualization/xen/4.5.nix b/pkgs/applications/virtualization/xen/4.5.nix
+index 271ab7e7fe96..e7a46a24965d 100644
+--- a/pkgs/applications/virtualization/xen/4.5.nix
++++ b/pkgs/applications/virtualization/xen/4.5.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, fetchurl, fetchgit, ... } @ args:
++{ callPackage, fetchurl, fetchpatch, fetchgit, ... } @ args:
  
- stdenv.mkDerivation rec {
--  name = "teeworlds-0.6.3";
-+  name = "teeworlds-0.6.4";
+ let
+   # Xen 4.5.5
+@@ -54,7 +54,23 @@ let
  
-   src = fetchurl {
--    url = "https://downloads.teeworlds.com/teeworlds-0.6.3-src.tar.gz";
--    sha256 = "0yq7f3yan07sxrhz7mzwqv344nfmdc67p3dg173631w9fb1yf3j9";
-+    url = "https://downloads.teeworlds.com/teeworlds-0.6.4-src.tar.gz";
-+    sha256 = "1qlqzp4wqh1vnip081lbsjnx5jj5m5y4msrcm8glbd80pfgd2qf2";
+     xenPatches = [ ./0001-libxl-Spice-image-compression-setting-support-for-up.patch
+                    ./0002-libxl-Spice-streaming-video-setting-support-for-upst.patch
+-                   ./0003-Add-qxl-vga-interface-support-for-upstream-qem.patch ];
++                   ./0003-Add-qxl-vga-interface-support-for-upstream-qem.patch
++                   (fetchpatch {
++                     url = "https://bugzilla.redhat.com/attachment.cgi?id=1218547";
++                     name = "CVE-2016-9385.patch";
++                     sha256 = "0l5drg862708ngy49jl65vmv6iwxlm7h8b4vabnffc2496f2gbwk";
++                   })
++                   (fetchpatch {
++                     url = "https://bugzilla.redhat.com/attachment.cgi?id=1218536";
++                     name = "CVE-2016-9377-CVE-2016-9378-part1.patch";
++                     sha256 = "1dy8xvnkdvc44ywzzlswmkljjva44c0ndw7538iicr3qyf0244n4";
++                   })
++                   (fetchpatch {
++                     url = "https://bugzilla.redhat.com/attachment.cgi?id=1218537";
++                     name = "CVE-2016-9377-CVE-2016-9378-part2.patch";
++                     sha256 = "0iz36s2w6bh5h9i1a9gj1c748fq1dj90kcg2yzld1m26qx21qrr5";
++                   })
++                 ];
    };
  
-   # we always want to use system libs instead of these
+ in callPackage ./generic.nix (args // { xenConfig=xenConfig; })
