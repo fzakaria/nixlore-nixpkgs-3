@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bind: binary collision / multiple outputs
-Date: Wed, 07 Dec 2016 17:37:49 +0000
-Message-ID: <19761.c265515947@nixpkgs.nixlore.dev>
-In-Reply-To: <19761@nixpkgs.nixlore.dev>
-References: <19761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zcash: init at 1.0.0
+Date: Wed, 07 Dec 2016 21:37:41 +0000
+Message-ID: <19944.c265581168@nixpkgs.nixlore.dev>
+In-Reply-To: <19944@nixpkgs.nixlore.dev>
+References: <19944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19761#issuecomment-265515947
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19944#issuecomment-265581168
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra: ping again about nix-1.11.5 (my comment above).
+I'm not planning on maintaining this, so closing for now.
