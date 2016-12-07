@@ -1,15 +1,15 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lfe: 1.1.1 -> 1.2.1
-Date: Wed, 07 Dec 2016 22:30:46 +0000
-Message-ID: <20666.c265594394@nixpkgs.nixlore.dev>
-In-Reply-To: <20666@nixpkgs.nixlore.dev>
-References: <20666@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 12
+Date: Wed, 07 Dec 2016 22:32:30 +0000
+Message-ID: <20972.c265594815@nixpkgs.nixlore.dev>
+In-Reply-To: <20972@nixpkgs.nixlore.dev>
+References: <20972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20666#issuecomment-265594394
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20972#issuecomment-265594815
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lfe compiles and runs after rebase. @dezgeg, can you please merge this one too?
+Wow, great work, @vcunat. Thank you!
