@@ -1,13 +1,13 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt5.6: darwin compatibility
-Date: Wed, 07 Dec 2016 00:23:27 +0000
-Message-ID: <20455.rc91203450@nixpkgs.nixlore.dev>
+Date: Wed, 07 Dec 2016 00:46:30 +0000
+Message-ID: <20455.rc91205990@nixpkgs.nixlore.dev>
 In-Reply-To: <20455.rc90771658@nixpkgs.nixlore.dev>
 References: <20455@nixpkgs.nixlore.dev> <20455.rc90771658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20455#discussion_r91203450
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20455#discussion_r91205990
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          -e 's|! /usr/bin/xcode-select --print-path >/dev/null 2>&1;|false;|' \
 > +          -e 's|! /usr/bin/xcrun -find xcrun >/dev/null 2>&1;|false;|' \
 
-Ok, sorry for the confusion!! I had rebased onto master and that seems to be the problem. It looks like this is coming from ca26c4e when it's update to qt5.6.2.
+We really should have figured that out quicker given that it made no sense! Do you want to cherry-pick this commit, fix it for 5.6.2, and open a new PR, or do you want me to update?
