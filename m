@@ -1,27 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.6: darwin compatibility
-Date: Wed, 07 Dec 2016 00:46:30 +0000
-Message-ID: <20455.rc91205990@nixpkgs.nixlore.dev>
-In-Reply-To: <20455.rc90771658@nixpkgs.nixlore.dev>
-References: <20455@nixpkgs.nixlore.dev> <20455.rc90771658@nixpkgs.nixlore.dev>
+Subject: Re: There needs to be an automated tool to harvest the NVD vulnerability database and match it with the current nixpkgs tree.
+Date: Wed, 07 Dec 2016 17:39:45 +0000
+Message-ID: <20176.c265516462@nixpkgs.nixlore.dev>
+In-Reply-To: <20176@nixpkgs.nixlore.dev>
+References: <20176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20455#discussion_r91205990
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20176#issuecomment-265516462
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.6/qtbase/default.nix b/pkgs/development/libraries/qt-5/5.6/qtbase/default.nix
-> @@ -54,28 +57,41 @@ stdenv.mkDerivation {
-> [...]
->          --replace "@mesa_lib@" "${mesa.out}"
->        substituteInPlace mkspecs/common/linux.conf \
->          --replace "@mesa_lib@" "${mesa.out}" \
->          --replace "@mesa_inc@" "${mesa.dev or mesa}"
-> +    '' + lib.optionalString stdenv.isDarwin ''
-> +      sed -i \
-> +          -e 's|! /usr/bin/xcode-select --print-path >/dev/null 2>&1;|false;|' \
-> +          -e 's|! /usr/bin/xcrun -find xcrun >/dev/null 2>&1;|false;|' \
-
-We really should have figured that out quicker given that it made no sense! Do you want to cherry-pick this commit, fix it for 5.6.2, and open a new PR, or do you want me to update?
+Close, now that we have https://github.com/NixOS/security ?
