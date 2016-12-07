@@ -1,15 +1,15 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zcash: init at 1.0.0
-Date: Wed, 07 Dec 2016 21:37:41 +0000
-Message-ID: <19944.closed.1481146661@nixpkgs.nixlore.dev>
-In-Reply-To: <19944@nixpkgs.nixlore.dev>
-References: <19944@nixpkgs.nixlore.dev>
+Subject: Re: Add the mach_init_routine symbol to our libSystem
+Date: Wed, 07 Dec 2016 22:29:10 +0000
+Message-ID: <19758.c265594018@nixpkgs.nixlore.dev>
+In-Reply-To: <19758@nixpkgs.nixlore.dev>
+References: <19758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19944
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19758#issuecomment-265594018
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This was fixed, right?
