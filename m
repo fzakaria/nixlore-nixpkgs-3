@@ -1,15 +1,15 @@
-From: "nand0p" <nand0p@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildbot: 0.9.0rc4 -> 0.9.0.post1
-Date: Wed, 07 Dec 2016 16:24:43 +0000
-Message-ID: <19759.c265494362@nixpkgs.nixlore.dev>
-In-Reply-To: <19759@nixpkgs.nixlore.dev>
-References: <19759@nixpkgs.nixlore.dev>
+Subject: Re: bind: binary collision / multiple outputs
+Date: Wed, 07 Dec 2016 17:37:49 +0000
+Message-ID: <19761.c265515947@nixpkgs.nixlore.dev>
+In-Reply-To: <19761@nixpkgs.nixlore.dev>
+References: <19761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19759#issuecomment-265494362
-X-GitHub-Login: nand0p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19761#issuecomment-265515947
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin added both functionality of passing entire raw config and/or just override a few default variables. should be ready for merge?
+@edolstra: ping again about nix-1.11.5 (my comment above).
