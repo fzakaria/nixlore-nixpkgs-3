@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lfe: 1.1.1 -> 1.2.1
-Date: Wed, 07 Dec 2016 22:36:39 +0000
-Message-ID: <20666.merged.1481150199@nixpkgs.nixlore.dev>
-In-Reply-To: <20666@nixpkgs.nixlore.dev>
-References: <20666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Emacs macport version fix
+Date: Wed, 07 Dec 2016 23:21:43 +0000
+Message-ID: <20706.c265605558@nixpkgs.nixlore.dev>
+In-Reply-To: <20706@nixpkgs.nixlore.dev>
+References: <20706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20666
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20706#issuecomment-265605558
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a86b603f9be415b09ee592ea0c29b76cd167da4.
+looks like like emacs24 is still broken,  also does not build on sierra https://gist.github.com/LnL7/dda8973b7deac7cbe0ee9d30505d54d6
