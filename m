@@ -1,42 +1,37 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] p7zip: patch for CVE-2016-9296
-Date: Wed, 07 Dec 2016 12:26:12 +0000
-Message-ID: <20973.patch.0683c1a35ca9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] teeworlds: 0.6.3 -> 0.6.4 for CVE-2016-9400
+Date: Wed, 07 Dec 2016 12:26:13 +0000
+Message-ID: <20973.patch.4c5a1980198e@nixpkgs.nixlore.dev>
 In-Reply-To: <20973@nixpkgs.nixlore.dev>
 References: <20973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20973/commits/0683c1a35ca9513d53a7df94cabdd91f9f1cd2a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20973/commits/4c5a1980198eb482e2e73c30beb8c0d13e07d246
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/archivers/p7zip/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/games/teeworlds/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/archivers/p7zip/default.nix b/pkgs/tools/archivers/p7zip/default.nix
-index 7c952a8f7294..c11c437fa37a 100644
---- a/pkgs/tools/archivers/p7zip/default.nix
-+++ b/pkgs/tools/archivers/p7zip/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, fetchpatch }:
+diff --git a/pkgs/games/teeworlds/default.nix b/pkgs/games/teeworlds/default.nix
+index ea337c208dff..504353afebef 100644
+--- a/pkgs/games/teeworlds/default.nix
++++ b/pkgs/games/teeworlds/default.nix
+@@ -3,11 +3,11 @@
+ }:
  
  stdenv.mkDerivation rec {
-   name = "p7zip-${version}";
-@@ -9,6 +9,13 @@ stdenv.mkDerivation rec {
-     sha256 = "5eb20ac0e2944f6cb9c2d51dd6c4518941c185347d4089ea89087ffdd6e2341f";
+-  name = "teeworlds-0.6.3";
++  name = "teeworlds-0.6.4";
+ 
+   src = fetchurl {
+-    url = "https://downloads.teeworlds.com/teeworlds-0.6.3-src.tar.gz";
+-    sha256 = "0yq7f3yan07sxrhz7mzwqv344nfmdc67p3dg173631w9fb1yf3j9";
++    url = "https://downloads.teeworlds.com/teeworlds-0.6.4-src.tar.gz";
++    sha256 = "1qlqzp4wqh1vnip081lbsjnx5jj5m5y4msrcm8glbd80pfgd2qf2";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      url = "https://sources.debian.net/data/main/p/p7zip/16.02+dfsg-2/debian/patches/12-CVE-2016-9296.patch";
-+      sha256 = "0inblicg24gcbaq84n0mr6w4yc5ak65mh9wxml96wlhdf7ph2i3m";
-+    })
-+  ];
-+
-   preConfigure = ''
-     makeFlagsArray=(DEST_HOME=$out)
-     buildFlags=all3
+   # we always want to use system libs instead of these
