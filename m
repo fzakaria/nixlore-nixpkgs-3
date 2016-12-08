@@ -1,22 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: There needs to be an automated tool to harvest the NVD vulnerability database and match it with the current nixpkgs tree.
-Date: Thu, 08 Dec 2016 02:20:52 +0000
-Message-ID: <20176.c265634746@nixpkgs.nixlore.dev>
+Date: Thu, 08 Dec 2016 02:24:59 +0000
+Message-ID: <20176.c265635331@nixpkgs.nixlore.dev>
 In-Reply-To: <20176@nixpkgs.nixlore.dev>
 References: <20176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20176#issuecomment-265634746
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20176#issuecomment-265635331
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hard to know, and without either:
+That's kinda half the reason why I opened the ticket - the point of the NVD after all is for the process to be automated! It is tedious and boring and repetitive and perfectly suited for an automated tool. 
 
-one, seriously bulking up the group of people involved in regular patching
-or two, being paid to do this...
-
-it isn't a metric I'm particularly interested in tracking. I'm thrilled enough that we're patching on a weekly basis. See also: https://github.com/NixOS/nixpkgs/issues/13515#issuecomment-261642222
-
-**update**: I meant to say the first time around: I _would_ be thrilled to see someone else who was interested in tracking that figure, and put forth the time/effort/code to do so :)
+That way, the security team can focus on the more complex, interesting, non-trivial issues, instead of just "download and apply this patch and bob's your uncle"
