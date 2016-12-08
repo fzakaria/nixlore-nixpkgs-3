@@ -1,15 +1,33 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "tari" <tari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 12
-Date: Thu, 08 Dec 2016 00:19:44 +0000
-Message-ID: <20972.c265615891@nixpkgs.nixlore.dev>
-In-Reply-To: <20972@nixpkgs.nixlore.dev>
-References: <20972@nixpkgs.nixlore.dev>
+Subject: hhvm: missing libdwarf.so.1
+Date: Thu, 08 Dec 2016 00:26:37 +0000
+Message-ID: <20994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20972#issuecomment-265615891
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20994
+X-GitHub-Login: tari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported jenkins from 9575eeae108ca23f7af49f0a1566706feef83cb4 in 3573b6c.
+## Issue description
+
+HHVM is broken because it looks for libdwarf.so.1, while it looks like libdwarf only provides an unversioned libdwarf.so. It broke somewhere between 16.03 and 16.09, since it didn't start failing until I upgraded to 16.09.
+
+Might be the same problem as #5072 since libdwarf has since been updated in 16.09 but not in 16.03.
+
+### Steps to reproduce
+
+Install HHVM.
+
+```
+$ hhvm
+hhvm: error while loading shared libraries: libdwarf.so.1: cannot open shared object file: No such file or directory
+```
+
+## Technical details
+
+nixos 16.09 - I don't have a precise version since I had to roll back. Verified issue exists in master as well.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20994
