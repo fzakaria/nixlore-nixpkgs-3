@@ -1,23 +1,15 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Missing pager in pure env: git fails
-Date: Thu, 08 Dec 2016 09:53:34 +0000
-Message-ID: <20997@nixpkgs.nixlore.dev>
+Subject: Re: Missing pager in pure env: git fails
+Date: Thu, 08 Dec 2016 09:59:40 +0000
+Message-ID: <20997.c265700720@nixpkgs.nixlore.dev>
+In-Reply-To: <20997@nixpkgs.nixlore.dev>
+References: <20997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20997
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20997#issuecomment-265700720
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ git diff
-less -R: less: command not found
-
-$ nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
-"16.09.1219.c1068dc"
-
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/20997
+Could be added to gitFull probably? Did you set $PAGER in this environment?
