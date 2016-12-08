@@ -1,17 +1,38 @@
-From: "kierdavis" <kierdavis@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boinc service: add to module list
-Date: Thu, 08 Dec 2016 15:52:36 +0000
-Message-ID: <20971.c265774468@nixpkgs.nixlore.dev>
-In-Reply-To: <20971@nixpkgs.nixlore.dev>
-References: <20971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnugrep: 2.25 -> 2.27
+Date: Thu, 08 Dec 2016 16:31:51 +0000
+Message-ID: <21001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20971#issuecomment-265774468
-X-GitHub-Login: kierdavis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21001
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. I hadn't used Docbook before, so I just googled "docbook hyperlink".
+###### Motivation for this change
 
-I've made the change and tested it by building the manual locally.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+
+See http://lists.gnu.org/archive/html/info-gnu/2016-12/msg00004.html
+for release announcement.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21001
+base-commit: 1712366bac9fabd51543545615b1ba3bccdc8776
