@@ -1,34 +1,42 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pipelight lacks mozilla plugin
-Date: Thu, 08 Dec 2016 21:04:09 +0000
-Message-ID: <21004@nixpkgs.nixlore.dev>
+Subject: services.atd.enable -> "batch" reports "Permission denied"
+Date: Thu, 08 Dec 2016 21:28:35 +0000
+Message-ID: <21005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21005
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
+The 'batch' program from the 'atd' service doesn't work. (The 'at' command works though.)
+
+### Steps to reproduce
+1. services.atd.enable = true.
+2. Add yourself to 'atd' group.
+3. Logout/login.
+4. echo date | batch -> "[...] Cannot open lockfile /var/spool/atjobs/.SEQ: Permission denied"
+
 ```
-$ ls -l $(nix-build -A pipelight)/lib/mozilla/plugins
-total 0
+$ ls -la /var/spool/atjobs/.SEQ
+-rw------- 1 atd atd 6 des.   8 22:21 /var/spool/atjobs/.SEQ
 ```
 
-Even though the expression has this bit:
+### More
+I wondered whether it could be that 'batch' wasn't setuid, but that's not the case:
 
-```nix
-postInstall = ''
-  $out/bin/pipelight-plugin --create-mozilla-plugins
-'':
+```
+$ ls -l /var/setuid-wrappers/at
+-r-s--s--x 1 atd atd 12856 des.   8 22:11 /var/setuid-wrappers/at
+$ ls -l /var/setuid-wrappers/batch
+-r-s--s--x 1 atd atd 12856 des.   8 22:11 /var/setuid-wrappers/batch
 ```
 
-That build step doesn't create any output in the build log. There is no sign of error, but still the plugin isn't built.
 
-Tested both on NixOS 16.09 and latest master.
-
-The reason for wanting pipelight for firefox is to watch HBO Nordic :-)
+## Technical details
+* System: NixOS 16.09
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/21004
+GitHub: https://github.com/NixOS/nixpkgs/issues/21005
