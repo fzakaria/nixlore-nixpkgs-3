@@ -1,15 +1,15 @@
-From: "kierdavis" <kierdavis@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boinc service: add to module list
-Date: Thu, 08 Dec 2016 01:49:40 +0000
-Message-ID: <20971.c265630241@nixpkgs.nixlore.dev>
-In-Reply-To: <20971@nixpkgs.nixlore.dev>
-References: <20971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 2.052458.0531 -> 2.0.707090.1031, paxmark
+Date: Thu, 08 Dec 2016 02:07:27 +0000
+Message-ID: <20992.c265632767@nixpkgs.nixlore.dev>
+In-Reply-To: <20992@nixpkgs.nixlore.dev>
+References: <20992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20971#issuecomment-265630241
-X-GitHub-Login: kierdavis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20992#issuecomment-265632767
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can anyone help me see why the CI failed? I guessing there's a Docbook syntax error in this [module](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/computing/boinc/client.nix) somewhere, but I can't spot it.
+(rebased to re-trigger travis)
