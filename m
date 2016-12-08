@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.6/5.7: PaX compat qtwebengine
-Date: Thu, 08 Dec 2016 18:37:18 +0000
-Message-ID: <20991.c265818043@nixpkgs.nixlore.dev>
-In-Reply-To: <20991@nixpkgs.nixlore.dev>
-References: <20991@nixpkgs.nixlore.dev>
+Subject: Re: hhvm: missing libdwarf.so.1
+Date: Thu, 08 Dec 2016 18:48:49 +0000
+Message-ID: <20994.c265821037@nixpkgs.nixlore.dev>
+In-Reply-To: <20994@nixpkgs.nixlore.dev>
+References: <20994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20991#issuecomment-265818043
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20994#issuecomment-265821037
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know anything about PaX, but with my Qt maintainer hat on, this LGTM.
+Hmm, I understand now &ndash; it was broken by our previous update fcb41707f1 and not the last one.
