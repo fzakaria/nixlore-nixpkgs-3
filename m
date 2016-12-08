@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.6/5.7: PaX compat qtwebengine
-Date: Thu, 08 Dec 2016 23:31:13 +0000
-Message-ID: <20991.merged.1481239873@nixpkgs.nixlore.dev>
-In-Reply-To: <20991@nixpkgs.nixlore.dev>
-References: <20991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 2.052458.0531 -> 2.0.707090.1031, paxmark
+Date: Thu, 08 Dec 2016 23:31:29 +0000
+Message-ID: <20992.merged.1481239889@nixpkgs.nixlore.dev>
+In-Reply-To: <20992@nixpkgs.nixlore.dev>
+References: <20992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20992
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8760a7efd87c27ca8e778016fe821212d706ae73.
+Merged into master as eee070e49cdafc037b57ca5c6396ba152794fe53.
