@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.6: darwin compatibility
-Date: Thu, 08 Dec 2016 23:23:10 +0000
-Message-ID: <21009.c265886166@nixpkgs.nixlore.dev>
-In-Reply-To: <21009@nixpkgs.nixlore.dev>
-References: <21009@nixpkgs.nixlore.dev>
+Subject: Re: ClamAV/clamscan doesn't work
+Date: Thu, 08 Dec 2016 23:26:07 +0000
+Message-ID: <21006.c265886742@nixpkgs.nixlore.dev>
+In-Reply-To: <21006@nixpkgs.nixlore.dev>
+References: <21006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21009#issuecomment-265886166
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21006#issuecomment-265886742
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@acowley, thanks for your PR! By analyzing the history of the files in this pull request, we identified @ttuegel, @abbradar and @FRidh to be potential reviewers.
+@jcbrand @fpletz or @robberer might be using clamv
