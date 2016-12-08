@@ -1,15 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ignition: init messages, tools, and transport2
-Date: Thu, 08 Dec 2016 02:48:46 +0000
-Message-ID: <20847.c265638736@nixpkgs.nixlore.dev>
-In-Reply-To: <20847@nixpkgs.nixlore.dev>
-References: <20847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.6/5.7: PaX compat qtwebengine
+Date: Thu, 08 Dec 2016 03:24:17 +0000
+Message-ID: <20991.c265643208@nixpkgs.nixlore.dev>
+In-Reply-To: <20991@nixpkgs.nixlore.dev>
+References: <20991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20847#issuecomment-265638736
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20991#issuecomment-265643208
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, @therealpxc do these definitions look okay to you? Any interest in being listed as a maintainer?
+(failure seems to be after a successful build it runs out of disk space during the installPhase)
