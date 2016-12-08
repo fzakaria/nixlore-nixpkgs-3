@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] numix-icon-theme-square: init at 2016-11-23
-Date: Thu, 08 Dec 2016 12:26:46 +0000
-Message-ID: <20988.c265728544@nixpkgs.nixlore.dev>
-In-Reply-To: <20988@nixpkgs.nixlore.dev>
-References: <20988@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 12
+Date: Thu, 08 Dec 2016 12:41:24 +0000
+Message-ID: <20972.c265731140@nixpkgs.nixlore.dev>
+In-Reply-To: <20972@nixpkgs.nixlore.dev>
+References: <20972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20988#issuecomment-265728544
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20972#issuecomment-265731140
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+Re: the final kernel issue, grsec users are unaffected :)
