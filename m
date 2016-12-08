@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnugrep: 2.25 -> 2.27
-Date: Thu, 08 Dec 2016 17:19:51 +0000
-Message-ID: <21001.merged.1481217591@nixpkgs.nixlore.dev>
-In-Reply-To: <21001@nixpkgs.nixlore.dev>
-References: <21001@nixpkgs.nixlore.dev>
+Subject: Re: Missing libunwind.h on darwin
+Date: Thu, 08 Dec 2016 17:44:29 +0000
+Message-ID: <20977.c265804956@nixpkgs.nixlore.dev>
+In-Reply-To: <20977@nixpkgs.nixlore.dev>
+References: <20977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21001
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20977#issuecomment-265804956
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 31d672f4e5b94ae9a3b512602a44d8070dddb5c9.
+Looks like there are `include/*.h.in` files in the output, it currently just copies the files. https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/darwin/apple-source-releases/libunwind/default.nix
