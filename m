@@ -1,15 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "drets" <drets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing pager in pure env: git fails
-Date: Thu, 08 Dec 2016 09:59:40 +0000
-Message-ID: <20997.c265700720@nixpkgs.nixlore.dev>
-In-Reply-To: <20997@nixpkgs.nixlore.dev>
-References: <20997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update URL for broadcom-sta driver.
+Date: Thu, 08 Dec 2016 10:02:16 +0000
+Message-ID: <20998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20997#issuecomment-265700720
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20998
+X-GitHub-Login: drets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could be added to gitFull probably? Did you set $PAGER in this environment?
+###### Motivation for this change
+Fix after “broadcom” driver movement.
+
+###### Things done
+
+- [x] Tested using `nix-build nixpkgs --check -A linuxPackages_4_8.broadcom_sta.src`
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20998
+base-commit: 1c50bdd928cec055d2ca842e2cf567aba2584efc
