@@ -1,15 +1,34 @@
 From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [wip] nodejs: building and paxmarking mksnapshot in preBuild
-Date: Thu, 08 Dec 2016 03:27:12 +0000
-Message-ID: <20727.closed.1481167632@nixpkgs.nixlore.dev>
-In-Reply-To: <20727@nixpkgs.nixlore.dev>
-References: <20727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] v8 and nodejs: paxmark mksnapshot
+Date: Thu, 08 Dec 2016 03:34:44 +0000
+Message-ID: <20995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20995
 X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+paxmarking
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/20995
+base-commit: 1c50bdd928cec055d2ca842e2cf567aba2584efc
