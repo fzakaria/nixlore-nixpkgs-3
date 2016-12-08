@@ -1,15 +1,16 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "fubarbaz" <fubarbaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashcat3: init at 3.10
-Date: Thu, 08 Dec 2016 15:14:05 +0000
-Message-ID: <20826.c265764198@nixpkgs.nixlore.dev>
-In-Reply-To: <20826@nixpkgs.nixlore.dev>
-References: <20826@nixpkgs.nixlore.dev>
+Subject: dockerTools doesn't work with e.g. Ubuntu as a fromImage
+Date: Thu, 08 Dec 2016 15:35:15 +0000
+Message-ID: <20999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20826#issuecomment-265764198
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20999
+X-GitHub-Login: fubarbaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+Please add a test that Ubuntu can be used as a fromImage, because I believe it currently cannot.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/20999
