@@ -1,27 +1,21 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] endless sky: init at 0.9.4
-Date: Fri, 09 Dec 2016 07:28:46 +0000
-Message-ID: <21010.rc91669711@nixpkgs.nixlore.dev>
-In-Reply-To: <21010.patch.bdfc6fd337e1@nixpkgs.nixlore.dev>
-References: <21010@nixpkgs.nixlore.dev> <21010.patch.bdfc6fd337e1@nixpkgs.nixlore.dev>
+Subject: Re: Testing `nixos-rebuild switch`
+Date: Fri, 09 Dec 2016 07:37:35 +0000
+Message-ID: <20886.c265952327@nixpkgs.nixlore.dev>
+In-Reply-To: <20886@nixpkgs.nixlore.dev>
+References: <20886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21010#discussion_r91669711
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20886#issuecomment-265952327
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1550,6 +1550,7 @@ in
->  
->    emscriptenStdenv = stdenv // { mkDerivation = buildEmscriptenPackage; };
->  
-> +  endlessSky = callPackage ../games/endless-sky { };
+related, when i was trying to fix xen, a ``nixos-rebuild switch`` would restart all xen related services, but messed something up
 
-Should be `endless-sky`, also please move the field to the `### GAMES` part of the file. I believe it should end up between these two lines:
-```
-  egoboo = callPackage ../games/egoboo { };
+about 2 minutes after that, a watchdog within the hypervisor would trip, and the machine would hard-reset
 
-  eternity = callPackage ../games/eternity-engine { };
-```
+it made it rather difficult to debug stuff until i had figured that out, and switched to ``nixos-rebuild boot && shutdown -r now``
+
+but automatically testing that with nixos's qemu framework would be even more difficult
