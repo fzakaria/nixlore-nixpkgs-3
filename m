@@ -1,15 +1,17 @@
-From: "FPtje" <FPtje@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: Fix build issue when inside VM and CPU is undetected
-Date: Fri, 09 Dec 2016 12:44:22 +0000
-Message-ID: <21016.c266005220@nixpkgs.nixlore.dev>
-In-Reply-To: <21016@nixpkgs.nixlore.dev>
-References: <21016@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 12
+Date: Fri, 09 Dec 2016 12:44:57 +0000
+Message-ID: <20972.c266005335@nixpkgs.nixlore.dev>
+In-Reply-To: <20972@nixpkgs.nixlore.dev>
+References: <20972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21016#issuecomment-266005220
-X-GitHub-Login: FPtje
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20972#issuecomment-266005335
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wouldn't just set an arbitrary target in the global flags. Note how the target is already set in the local flags below your change.
+:D Done! Thank you! 
+
+Also -- @phanimahesh that "done" also applies to your request ;)
