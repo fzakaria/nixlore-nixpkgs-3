@@ -1,24 +1,29 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nghttp2: 1.16.1 -> 1.17.0
-Date: Fri, 09 Dec 2016 23:47:50 +0000
-Message-ID: <21029.c266154692@nixpkgs.nixlore.dev>
-In-Reply-To: <21029@nixpkgs.nixlore.dev>
-References: <21029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] efl: 1.18.3 -> 1.18.4
+Date: Fri, 09 Dec 2016 23:54:01 +0000
+Message-ID: <21030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21029#issuecomment-266154692
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21030
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`$ nix-build --expr 'with import <nixpkgs> {}; callPackage ./localnixpkgs/pkgs/development/libraries/nghttp2/default.nix {}'`
-was successful and created the derivation /nix/store/1r7qclqb7rbl16hdlmbw0ijpa1vznl61-nghttp2-1.17.0
+###### Things done
 
-`$ nix-build --expr 'with import <nixpkgs> {}; callPackage ../localnixpkgs/pkgs/development/libraries/nghttp2/default.nix { openssl=pkgs.openssl_1_1_0; libxml2=pkgs.limxml2; jansson=pkgs.jansson; jemalloc=pkgs.jemalloc; }'`
-was successful and created the derivation /nix/store/ybnfgsa5f27l6clmbfccj4a5a2s70ks0-nghttp2-1.17.0
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Building on 16.09-small
-
-> $ nixos-version
-> 16.09.1240.c43a79e (Flounder)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21030
+base-commit: 20773854211f2b45af53e4a8cca7339cd47781d3
