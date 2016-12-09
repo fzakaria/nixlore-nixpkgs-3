@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.6: darwin compatibility
-Date: Fri, 09 Dec 2016 17:40:43 +0000
-Message-ID: <21009.c266074530@nixpkgs.nixlore.dev>
-In-Reply-To: <21009@nixpkgs.nixlore.dev>
-References: <21009@nixpkgs.nixlore.dev>
+Subject: Re: gtk3 has a runtime dependency on glib.dev
+Date: Fri, 09 Dec 2016 17:50:12 +0000
+Message-ID: <21022.c266076790@nixpkgs.nixlore.dev>
+In-Reply-To: <21022@nixpkgs.nixlore.dev>
+References: <21022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21009#issuecomment-266074530
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21022#issuecomment-266076790
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nice!
+Confirmed! I'll prepare a fix for staging.
