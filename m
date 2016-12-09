@@ -1,29 +1,19 @@
-From: "thearchitect" <thearchitect@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Error enabling libvirtd
-Date: Fri, 09 Dec 2016 00:40:36 +0000
-Message-ID: <21011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] common update script (do not merge, PR opened for comments)
+Date: Fri, 09 Dec 2016 02:18:58 +0000
+Message-ID: <20844.c265915395@nixpkgs.nixlore.dev>
+In-Reply-To: <20844@nixpkgs.nixlore.dev>
+References: <20844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21011
-X-GitHub-Login: thearchitect
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20844#issuecomment-265915395
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Error while rebuilding after enabling libvirtd.
-Details in gist below.
-Need to solve ASAP, looking forward for your help, guys!
+finally got around to merge this.
 
-### Steps to reproduce
+since we are still figuring out how to do update i wont add anything to the manual (at this point) but only write to the mailing list explaining the functionality and show few examples.
 
-[gist](https://gist.github.com/thearchitect/a948697bcff76b280dbc035448e5b3f5)
-
-## Technical details
-
-* System: 16.09.1227.a73723f (Flounder)
-* Nix version: nix-env (Nix) 1.11.4
-* Nixpkgs version: "16.09.1227.a73723f"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21011
+i assume before next release we might have something that we could document.
