@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.6: darwin compatibility
-Date: Fri, 09 Dec 2016 15:12:44 +0000
-Message-ID: <21009.merged.1481296364@nixpkgs.nixlore.dev>
-In-Reply-To: <21009@nixpkgs.nixlore.dev>
-References: <21009@nixpkgs.nixlore.dev>
+Subject: Re: pipelight lacks mozilla plugin
+Date: Fri, 09 Dec 2016 15:20:18 +0000
+Message-ID: <21004.c266038923@nixpkgs.nixlore.dev>
+In-Reply-To: <21004@nixpkgs.nixlore.dev>
+References: <21004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21009
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21004#issuecomment-266038923
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a02544b34a15470cdf04b1e1139edaeedd398a9.
+I'll add it to my TODO :-)
