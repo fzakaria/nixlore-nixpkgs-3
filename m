@@ -1,21 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Testing `nixos-rebuild switch`
-Date: Fri, 09 Dec 2016 07:37:35 +0000
-Message-ID: <20886.c265952327@nixpkgs.nixlore.dev>
-In-Reply-To: <20886@nixpkgs.nixlore.dev>
-References: <20886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-bz: add pycrypto dependency
+Date: Fri, 09 Dec 2016 08:03:59 +0000
+Message-ID: <21014.merged.1481270639@nixpkgs.nixlore.dev>
+In-Reply-To: <21014@nixpkgs.nixlore.dev>
+References: <21014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20886#issuecomment-265952327
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21014
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related, when i was trying to fix xen, a ``nixos-rebuild switch`` would restart all xen related services, but messed something up
-
-about 2 minutes after that, a watchdog within the hypervisor would trip, and the machine would hard-reset
-
-it made it rather difficult to debug stuff until i had figured that out, and switched to ``nixos-rebuild boot && shutdown -r now``
-
-but automatically testing that with nixos's qemu framework would be even more difficult
+Merged into master as ff8ec02497412484a54b57ada43e843aec570ba5.
