@@ -1,15 +1,35 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.crashDump.enable = true; broken
-Date: Fri, 09 Dec 2016 03:51:07 +0000
-Message-ID: <20796.c265927016@nixpkgs.nixlore.dev>
-In-Reply-To: <20796@nixpkgs.nixlore.dev>
-References: <20796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-bz: add pycrypto dependency
+Date: Fri, 09 Dec 2016 04:01:08 +0000
+Message-ID: <21014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20796#issuecomment-265927016
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21014
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like all kexectools needs is ``hardeningDisable = [ "all" ];`` and its fixed, anybody think it should be more fine-grained, or should i just PR with all hardening off
+###### Motivation for this change
+
+Fixes git-bz (#21013)
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21014
+base-commit: d295d6860965622d7e565d3edc2f29a234aa527c
