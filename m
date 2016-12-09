@@ -1,37 +1,36 @@
-From: "Josef Kemetmueller" <josef.kemetmueller@zamg.ac.at>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openblas: Fix build issue when inside VM and CPU is undetected
-Date: Fri, 09 Dec 2016 09:46:19 +0000
-Message-ID: <21016.patch.e7611224c237@nixpkgs.nixlore.dev>
-In-Reply-To: <21016@nixpkgs.nixlore.dev>
-References: <21016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rst2html5: init at 1.9.3
+Date: Fri, 09 Dec 2016 10:13:40 +0000
+Message-ID: <21017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21016/commits/e7611224c2371d5c187a9070a4df3ee6f61634a7
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21017
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The local build of openblas fails when the CPU is not detected. This
-happens even though the DYNAMIC_ARCH flag is set. We circumvent this the
-same way it is done in the OpenBLAS .travis.yml
-https://github.com/xianyi/OpenBLAS/blob/master/.travis.yml
-and set both the DYNAMIC_ARCH and the TARGET flag.
-I opened an issue upstream:
-https://github.com/xianyi/OpenBLAS/issues/1027
----
- pkgs/development/libraries/science/math/openblas/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-index e0e8c2686296..608625196e3c 100644
---- a/pkgs/development/libraries/science/math/openblas/default.nix
-+++ b/pkgs/development/libraries/science/math/openblas/default.nix
-@@ -18,6 +18,7 @@ let local = config.openblas.preferLocalBuild or false;
-     genericFlags =
-       [ "DYNAMIC_ARCH=${if stdenv.system == "armv7l-linux" then "0" else "1"}"
-         "NUM_THREADS=64"
-+        "TARGET=NEHALEM" # To fix undetected CPU problem when compiling inside VM
-       ];
-     localFlags = config.openblas.flags or
-       optionals (hasAttr "target" config.openblas) [ "TARGET=${config.openblas.target}" ];
+Adds rst2html5
+Converts ReSTructuredtext to (X)HTML5
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21017
+base-commit: 57174178c914e729224c28a0fba2498e68075f8d
