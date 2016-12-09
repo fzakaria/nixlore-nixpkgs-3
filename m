@@ -1,17 +1,15 @@
-From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_containers:_fix_broken_/etc/hosts_entries_when_?= =?utf-8?q?localAddress_contains_=E2=80=A6?=
-Date: Fri, 09 Dec 2016 16:25:16 +0000
-Message-ID: <20956.r12258961@nixpkgs.nixlore.dev>
-In-Reply-To: <20956@nixpkgs.nixlore.dev>
-References: <20956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromedriver: 2.21 -> 2.25
+Date: Fri, 09 Dec 2016 16:25:47 +0000
+Message-ID: <21018.merged.1481300747@nixpkgs.nixlore.dev>
+In-Reply-To: <21018@nixpkgs.nixlore.dev>
+References: <21018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20956#pullrequestreview-12258961
-X-GitHub-Login: kampfschlaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21018
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can you extend the tests to check for this?
-
-Otherwise a good catch, thanks! :cake:
+Merged into master as 28c6e1af582d7bdcef6b200192a4b2fb344e1eb0.
