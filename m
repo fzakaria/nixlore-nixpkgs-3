@@ -1,26 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musl: 1.1.11 -> 1.1.15, add security patch.
-Date: Fri, 09 Dec 2016 18:59:28 +0000
-Message-ID: <21023.c266093228@nixpkgs.nixlore.dev>
-In-Reply-To: <21023@nixpkgs.nixlore.dev>
-References: <21023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CIFS improvements
+Date: Fri, 09 Dec 2016 19:32:02 +0000
+Message-ID: <20691.c266101314@nixpkgs.nixlore.dev>
+In-Reply-To: <20691@nixpkgs.nixlore.dev>
+References: <20691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21023#issuecomment-266093228
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20691#issuecomment-266101314
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well I tried checking the bootstrap tools on Linux, but with or without this change I'm unable to evaluate 'test' attribute:
-
-```
-$ nix-build pkgs/top-level/release.nix -A stdenvBootstrapTools.x86_64-linux.test -Q --show-trace
-error: while evaluating the attribute ‘buildCommand’ of the derivation ‘test-bootstrap-tools’ at /home/will/misc/2016/dec/nixpkgs-musl/pkgs/stdenv/linux/make-bootstrap-tools.nix:188:5:
-while evaluating anonymous function at /home/will/misc/2016/dec/nixpkgs-musl/pkgs/stdenv/linux/default.nix:6:1, called from /home/will/misc/2016/dec/nixpkgs-musl/pkgs/stdenv/linux/make-bootstrap-tools.nix:176:21:
-assertion failed at /home/will/misc/2016/dec/nixpkgs-musl/pkgs/stdenv/linux/make-bootstrap-tools.nix:183:19
-```
-
-Quick investigation suggests this is due to 5c6234a7d3f0b430d7dc941dc1ab059c42729611, although maybe I'm invoking things wrong under the new system.
-
-Anyway, looks like 'dist' seems to work for both x86_64-linux and i686-linux, with the contained 'busybox' binary seemingly working fine.
+I've been busy with other things. I don't mind if you merge if you don't want to wait for me.
