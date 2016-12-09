@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GIMP on Darwin (use Quartz)
-Date: Fri, 09 Dec 2016 18:25:15 +0000
-Message-ID: <20658.c266085066@nixpkgs.nixlore.dev>
-In-Reply-To: <20658@nixpkgs.nixlore.dev>
-References: <20658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mbedtls: fix build for Darwin
+Date: Fri, 09 Dec 2016 18:30:02 +0000
+Message-ID: <20940.r12281066@nixpkgs.nixlore.dev>
+In-Reply-To: <20940@nixpkgs.nixlore.dev>
+References: <20940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20658#issuecomment-266085066
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20940#pullrequestreview-12281066
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this WIP then?
+Approved.
+
+great 👍
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
