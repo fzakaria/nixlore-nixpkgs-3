@@ -1,35 +1,30 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "Chris Martin" <ch.martin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-bz: add pycrypto dependency
-Date: Fri, 09 Dec 2016 04:01:08 +0000
-Message-ID: <21014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-bz: add pycrypto dependency (#21013)
+Date: Fri, 09 Dec 2016 04:01:09 +0000
+Message-ID: <21014.patch.18ee6b9a6d46@nixpkgs.nixlore.dev>
+In-Reply-To: <21014@nixpkgs.nixlore.dev>
+References: <21014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21014/commits/18ee6b9a6d460c646334389498ddb4d3f9913e8e
 X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes git-bz (#21013)
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-and-tools/git-bz/default.nix          | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21014
-base-commit: d295d6860965622d7e565d3edc2f29a234aa527c
+diff --git a/pkgs/applications/version-management/git-and-tools/git-bz/default.nix b/pkgs/applications/version-management/git-and-tools/git-bz/default.nix
+index d924437c2e13..4ed9c5c0509c 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-bz/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-bz/default.nix
+@@ -27,6 +27,7 @@ stdenv.mkDerivation rec {
+ 
+   postInstall = ''
+     wrapProgram $out/bin/git-bz \
++      --prefix PYTHONPATH : "$(toPythonPath "${pythonPackages.pycrypto}")" \
+       --prefix PYTHONPATH : "$(toPythonPath "${pythonPackages.pysqlite}")"
+   '';
+ 
