@@ -1,41 +1,27 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "knupfer" <knupfer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Make cross-compiling with the crossSystem argument work
-Date: Thu, 08 Dec 2016 11:52:59 +0000
-Message-ID: <18386.c265722915@nixpkgs.nixlore.dev>
-In-Reply-To: <18386@nixpkgs.nixlore.dev>
-References: <18386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchipfs: draft
+Date: Fri, 09 Dec 2016 11:19:50 +0000
+Message-ID: <18296.rc91699984@nixpkgs.nixlore.dev>
+In-Reply-To: <18296.rc82503110@nixpkgs.nixlore.dev>
+References: <18296@nixpkgs.nixlore.dev> <18296.rc82503110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18386#issuecomment-265722915
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18296#discussion_r91699984
+X-GitHub-Login: knupfer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In `pkgs/development/compilers/gcc/5/default.nix`:
+> diff --git a/pkgs/applications/misc/hello/default.nix b/pkgs/applications/misc/hello/default.nix
+> @@ -1,11 +1,12 @@
+> [...]
+>  stdenv.mkDerivation rec {
+>    name = "hello-2.10";
+>  
+> -  src = fetchurl {
+> -    url = "mirror://gnu/hello/${name}.tar.gz";
+> -    sha256 = "0ssi1wpaf7plaswqqjwigppsg5fyh99vdlb9kzl7c9lng89ndq1i";
+> +  src = fetchipfs {
+> +    url    = "https://ftp.gnu.org/gnu/hello/hello-2.10.tar.gz";
 
-````
-130     crossConfigureFlags = let
-131         gccArch = stdenv.cross.gcc.arch or null;
-132         gccCpu = stdenv.cross.gcc.cpu or null;
-133         gccAbi = stdenv.cross.gcc.abi or null;
-134         gccFpu = stdenv.cross.gcc.fpu or null;
-135         gccFloat = stdenv.cross.gcc.float or null;
-136         gccMode = stdenv.cross.gcc.mode or null;
-137         withArch = if gccArch != null then " --with-arch=${gccArch}" else "";
-138         withCpu = if gccCpu != null then " --with-cpu=${gccCpu}" else "";
-139         withAbi = if gccAbi != null then " --with-abi=${gccAbi}" else "";
-140         withFpu = if gccFpu != null then " --with-fpu=${gccFpu}" else "";
-141         withFloat = if gccFloat != null then " --with-float=${gccFloat}" else "";
-142         withMode = if gccMode != null then " --with-mode=${gccMode}" else "";
-143       in
-144         "--target=${cross.config}" +
-145         withArch +
-146         withCpu +
-147         withAbi +
-148         withFpu +
-149         withFloat +
-150         withMode +
-````
-
-After your changes `stdenv.cross` is `null` here (in the case of `gcc-5.4.0-armv6l-unknown-linux-gnueabi-stage-final.drv`) so all the `withFoo` flags are empty. The `cross` variable seems to contain the correct things though. So that needs either `s/stdenv.cross/cross/` or figuring out why `stdenv.cross` is not set if the difference was unintentional.
+I don't think that that would be possible. The hash must be a recursive hash of the unpacked source, so this part has to be hard coded and wouldn't be possible with other fetchers.
