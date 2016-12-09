@@ -1,28 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtk3 has a runtime dependency on glib.dev
-Date: Fri, 09 Dec 2016 16:16:06 +0000
-Message-ID: <21022.c266053568@nixpkgs.nixlore.dev>
-In-Reply-To: <21022@nixpkgs.nixlore.dev>
-References: <21022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add macvlan support for declarative containers
+Date: Fri, 09 Dec 2016 16:23:38 +0000
+Message-ID: <20935.r12258619@nixpkgs.nixlore.dev>
+In-Reply-To: <20935@nixpkgs.nixlore.dev>
+References: <20935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21022#issuecomment-266053568
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20935#pullrequestreview-12258619
+X-GitHub-Login: kampfschlaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just found in the changelog
-```
-commit 2819dd60b7b2feaa0609c1017e20105852ca92e4
-Author: Benjamin Otte <otte@redhat.com>
-Date:   Fri Jul 23 10:49:26 2010 +0200
+Changes requested.
 
-    notify: Readd g_object_notify_queue_from_object()
-
-    gobjectnotifyqueue.c is a public header, so we cannot remove
-    files from
-    it. (Yes you read that right, this .c file is a public header. See
-    your
-    installation directory.)
-```
+Any chance you could add a test to prove that this works as intended and doesn't break anytime soon?
