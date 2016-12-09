@@ -1,17 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error enabling libvirtd
-Date: Fri, 09 Dec 2016 16:53:48 +0000
-Message-ID: <21011.c266063406@nixpkgs.nixlore.dev>
-In-Reply-To: <21011@nixpkgs.nixlore.dev>
-References: <21011@nixpkgs.nixlore.dev>
+Subject: Re: gtk3 has a runtime dependency on glib.dev
+Date: Fri, 09 Dec 2016 17:35:59 +0000
+Message-ID: <21022.c266073416@nixpkgs.nixlore.dev>
+In-Reply-To: <21022@nixpkgs.nixlore.dev>
+References: <21022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21011#issuecomment-266063406
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21022#issuecomment-266073416
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably you don't have latest version of nixpkgs?
-
-You can compare your log to actual xen build log at https://hydra.nixos.org/build/44683057/log
+ATM it's not clear to me how/why that string gets in. It might be `__FILE__` again, like in #15931.
