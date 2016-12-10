@@ -1,27 +1,17 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] endless sky: init at 0.9.4
-Date: Sat, 10 Dec 2016 20:06:53 +0000
-Message-ID: <21010.rc91841318@nixpkgs.nixlore.dev>
-In-Reply-To: <21010.rc91837014@nixpkgs.nixlore.dev>
-References: <21010@nixpkgs.nixlore.dev> <21010.rc91837014@nixpkgs.nixlore.dev>
+Date: Sat, 10 Dec 2016 20:08:30 +0000
+Message-ID: <21010.c266234440@nixpkgs.nixlore.dev>
+In-Reply-To: <21010@nixpkgs.nixlore.dev>
+References: <21010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21010#discussion_r91841318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21010#issuecomment-266234440
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/endless-sky/default.nix b/pkgs/games/endless-sky/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A sandbox-style space exploration game similar to Elite, Escape Velocity, or Star Control";
-> +    homepage = "https://endless-sky.github.io/";
-> +    license = with licenses; [
-> +      gpl3Plus cc-by-sa-30 cc-by-sa-40 publicDomain
-> +    ];
-> +    maintainers = with lib.maintainers; [ lheckemann ];
+Made all the changes, thanks for the feedback!
 
-Fixed. Thanks!
+EDIT: what about testing on non-nixos linux?
