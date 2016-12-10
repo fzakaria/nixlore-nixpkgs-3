@@ -1,15 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] android-studio: 2.1.3 -> 2.2.3
-Date: Sat, 10 Dec 2016 13:57:48 +0000
-Message-ID: <21040.c266210368@nixpkgs.nixlore.dev>
-In-Reply-To: <21040@nixpkgs.nixlore.dev>
-References: <21040@nixpkgs.nixlore.dev>
+Subject: Re: Plugin specification for postgres service
+Date: Sat, 10 Dec 2016 13:59:55 +0000
+Message-ID: <21042.c266210519@nixpkgs.nixlore.dev>
+In-Reply-To: <21042@nixpkgs.nixlore.dev>
+References: <21042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21040#issuecomment-266210368
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21042#issuecomment-266210519
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package could use some meta info.
+You see, the actual intent is like this:
+```
+      services.postgresql = {
+        enable = true;
+        package = pkgs.postgresql95;
+        extraPlugins = [ (pkgs.pg_repack.override { postgresql = config.services.postgresql.package; }) ];
+      };
+```
+so the actual override depends on NixOS option. I don't know if it makes sense to bind plugin with incompatible postgresql version, but my guess is it may be fatal.
