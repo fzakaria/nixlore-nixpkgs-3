@@ -1,17 +1,35 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] endless sky: init at 0.9.4
-Date: Sat, 10 Dec 2016 12:10:05 +0000
-Message-ID: <21010.c266203564@nixpkgs.nixlore.dev>
-In-Reply-To: <21010@nixpkgs.nixlore.dev>
-References: <21010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] strace: 4.13 -> 4.14
+Date: Sat, 10 Dec 2016 12:11:08 +0000
+Message-ID: <21043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21010#issuecomment-266203564
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21043
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the package builds under OSX then I think it is good practice to include it. You'll need a `platforms` field inside `meta`, though. Something like `platforms = platforms.mesaPlatforms` should be fine if OSX should be included (I assume Endless Sky uses Mesa).
+###### Motivation for this change
 
-Edit: Actually I'm uncertain how mesaPlatforms should be used. Only when mesa is an explicit dependency or when the package uses OpenGL? Maybe platforms.all would be fine here?
+Update strace to the last version
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21043
+base-commit: edaac2c3ff41a12383e85557746b6097bfbefccc
