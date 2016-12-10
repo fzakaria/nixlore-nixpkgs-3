@@ -1,17 +1,19 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error enabling libvirtd
-Date: Sat, 10 Dec 2016 15:06:55 +0000
-Message-ID: <21011.c266214729@nixpkgs.nixlore.dev>
-In-Reply-To: <21011@nixpkgs.nixlore.dev>
-References: <21011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] endless sky: init at 0.9.4
+Date: Sat, 10 Dec 2016 15:35:21 +0000
+Message-ID: <21010.c266216400@nixpkgs.nixlore.dev>
+In-Reply-To: <21010@nixpkgs.nixlore.dev>
+References: <21010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21011#issuecomment-266214729
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21010#issuecomment-266216400
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You see, I'm using nixos-16.09 channel and have libvirtd working. So we have to find out the difference.
-
-Can you install xen only? (`nix-env -iA nixos.xen_4_5` or `nix-env -f '<nixpkgs>' -iA xen_4_5`) and post your log? My system builds `/nix/store/h901aghgs2apzg63bj1yzpff1y9dapc6-xen-4.5.5` which corresponds to https://hydra.nixos.org/build/44604698
+Sorry, I didn't actually pay attention to travis. But yeah if it doesn't build under OSX then put something like
+```
+    platforms = with platforms; allBut darwin;
+```
+in the `meta` section.
