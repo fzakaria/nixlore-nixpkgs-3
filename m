@@ -1,31 +1,31 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dstat: python2.72: bad interpreter: No such file
-Date: Sat, 10 Dec 2016 11:35:49 +0000
-Message-ID: <21041.patch.d71863bd6f89@nixpkgs.nixlore.dev>
-In-Reply-To: <21041@nixpkgs.nixlore.dev>
-References: <21041@nixpkgs.nixlore.dev>
+Subject: Plugin specification for postgres service
+Date: Sat, 10 Dec 2016 12:03:27 +0000
+Message-ID: <21042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21041/commits/d71863bd6f89822ada7c3f420efe5c9d653829a8
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21042
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/dstat/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
 
-diff --git a/pkgs/os-specific/linux/dstat/default.nix b/pkgs/os-specific/linux/dstat/default.nix
-index c8e40a4c7ac8..9979e2741cc4 100644
---- a/pkgs/os-specific/linux/dstat/default.nix
-+++ b/pkgs/os-specific/linux/dstat/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   pythonPath = with python2Packages; [ python-wifi ];
- 
-   patchPhase = ''
--    sed -i -e 's|/usr/bin/env python|${python2Packages.python.interpreter}|' \
-+    sed -i -e 's|/usr/bin/env python2|${python2Packages.python.interpreter}|' \
-            -e "s|/usr/share/dstat|$out/share/dstat|" dstat
-   '';
- 
+Currently, to add additional plugins to postgres you have to do this:
+```
+      services.postgresql = {
+        enable = true;
+        package = pkgs.postgresql95;
+        extraPlugins = [ (pkgs.pg_repack.override { postgresql = pkgs.postgresql95; }) ];
+      };
+```
+
+More user-friendly would be to make overriding implicit or reference to plugins as `with pkgs.postgresql95.plugins; [ pg_repack ]`.
+
+## Technical details
+
+* System: nixos-16.09
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21042
