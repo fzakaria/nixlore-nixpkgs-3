@@ -1,31 +1,17 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Plugin specification for postgres service
-Date: Sat, 10 Dec 2016 12:03:27 +0000
-Message-ID: <21042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] endless sky: init at 0.9.4
+Date: Sat, 10 Dec 2016 12:10:05 +0000
+Message-ID: <21010.c266203564@nixpkgs.nixlore.dev>
+In-Reply-To: <21010@nixpkgs.nixlore.dev>
+References: <21010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21042
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21010#issuecomment-266203564
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+If the package builds under OSX then I think it is good practice to include it. You'll need a `platforms` field inside `meta`, though. Something like `platforms = platforms.mesaPlatforms` should be fine if OSX should be included (I assume Endless Sky uses Mesa).
 
-Currently, to add additional plugins to postgres you have to do this:
-```
-      services.postgresql = {
-        enable = true;
-        package = pkgs.postgresql95;
-        extraPlugins = [ (pkgs.pg_repack.override { postgresql = pkgs.postgresql95; }) ];
-      };
-```
-
-More user-friendly would be to make overriding implicit or reference to plugins as `with pkgs.postgresql95.plugins; [ pg_repack ]`.
-
-## Technical details
-
-* System: nixos-16.09
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21042
+Edit: Actually I'm uncertain how mesaPlatforms should be used. Only when mesa is an explicit dependency or when the package uses OpenGL? Maybe platforms.all would be fine here?
