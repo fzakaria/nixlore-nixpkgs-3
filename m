@@ -1,30 +1,35 @@
-From: "David Terry" <david.terry@native-instruments.de>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vscode: formating
-Date: Sat, 10 Dec 2016 01:12:04 +0000
-Message-ID: <21033.patch.35fd4dfe2884@nixpkgs.nixlore.dev>
-In-Reply-To: <21033@nixpkgs.nixlore.dev>
-References: <21033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ignition-math: 2.3.0 -> 2.6.0
+Date: Sat, 10 Dec 2016 02:41:53 +0000
+Message-ID: <21034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21033/commits/35fd4dfe288455c12ddd10309c869c266c719d9e
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21034
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
-index 1e8429874501..f125e8d4d5d9 100644
---- a/pkgs/applications/editors/vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/default.nix
-@@ -16,7 +16,6 @@ let
-         urlBase + "code-stable-code_${version}-1479767514_i386.tar.gz"
-       else if stdenv.system == "x86_64-linux" then
-         urlBase + "code-stable-code_${version}-1479766213_amd64.tar.gz"
--
-       else if stdenv.system == "x86_64-darwin" then
-         urlBase + "VSCode-darwin-stable.zip"
-       else throw "Unsupported system: ${stdenv.system}";
+Needed for working with Gazebo7
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21034
+base-commit: 20773854211f2b45af53e4a8cca7339cd47781d3
