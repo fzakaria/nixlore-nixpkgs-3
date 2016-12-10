@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boost headers: not recognized as "system"
-Date: Fri, 09 Dec 2016 17:25:02 +0000
-Message-ID: <15931.c266070978@nixpkgs.nixlore.dev>
-In-Reply-To: <15931@nixpkgs.nixlore.dev>
-References: <15931@nixpkgs.nixlore.dev>
+Subject: Re: systemctl --user is broken
+Date: Sat, 10 Dec 2016 03:25:29 +0000
+Message-ID: <15653.c266175727@nixpkgs.nixlore.dev>
+In-Reply-To: <15653@nixpkgs.nixlore.dev>
+References: <15653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15931#issuecomment-266070978
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15653#issuecomment-266175727
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pschuprikov: status/plans?
-
-I wonder if we should e.g. use that working solution of mine in the meantime, even if slightly worse in some respects.
+The latest nixos-unstable update fixed it for me.
