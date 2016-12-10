@@ -1,15 +1,27 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No output defined for shell (bash/zsh/fish) completion files
-Date: Sat, 10 Dec 2016 22:16:57 +0000
-Message-ID: <21053.c266243847@nixpkgs.nixlore.dev>
-In-Reply-To: <21053@nixpkgs.nixlore.dev>
-References: <21053@nixpkgs.nixlore.dev>
+Subject: nautilus lacks (runtime) dependency on sgdisk
+Date: Sat, 10 Dec 2016 22:19:54 +0000
+Message-ID: <21054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21053#issuecomment-266243847
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21054
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would introduce `completions` output that would have autocompletions. We also have man output, so this does seem similar to the way how we currently do things.
+## Issue description
+If you right click on a device in nautilus and select "Format", fill inn the following form and press "go" (or whatever it's called), you'll be presented with an error message indicating that sgdisk is missing and the operation fails.
+
+![image](https://cloud.githubusercontent.com/assets/133602/21076583/80e465d6-bf2f-11e6-84d3-b003441559dd.png)
+
+As this the format operation clearly is a built-in functionality of nautilus, we should ensure that it works out of the box.
+
+EDIT: added screenshot.
+
+## Technical details
+
+* System: NixOS 16.09
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21054
