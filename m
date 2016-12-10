@@ -1,33 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cjdns can't create keys in /etc
-Date: Sat, 10 Dec 2016 09:31:04 +0000
-Message-ID: <21038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode: 1.6.1 -> 1.7.2
+Date: Sat, 10 Dec 2016 09:31:40 +0000
+Message-ID: <21033.c266192290@nixpkgs.nixlore.dev>
+In-Reply-To: <21033@nixpkgs.nixlore.dev>
+References: <21033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21038
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21033#issuecomment-266192290
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+ow :disappointed:
 
-With cjdns enabled, the service complains that it can't create the necessary
-keys in /etc
+I'm sorry for that I don't have an osx system here to test with.
 
-```/nix/store/9ms47qxfd0qrxn4s689m9pbdrds57d59-unit-script/bin/cjdns-pre-start: line 9: /etc/cjdns.keys: Read-only file system```
+How come the CI passed if it fails for you?
+I used `nix-hash --base32 --sha256 <tar_file>` to generate the hashes for 32bit linux and osx, was that wrong?
 
-
-
-### Steps to reproduce
-
-```services.cjdns.enable = true;```
-
-## Technical details
-
-* System: 17.03pre96925.1c50bdd (Gorilla)
-* Nix version: 1.11.4
-* Nixpkgs version: 17.03pre96925.1c50bdd
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21038
+Should I just update the commit with the expected hash you got on osx?
