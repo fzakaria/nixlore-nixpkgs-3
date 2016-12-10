@@ -1,17 +1,17 @@
-From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_containers:_fix_broken_/etc/hosts_entries_when_?= =?utf-8?q?localAddress_contains_=E2=80=A6?=
-Date: Sat, 10 Dec 2016 14:58:56 +0000
-Message-ID: <20956.r12349165@nixpkgs.nixlore.dev>
-In-Reply-To: <20956@nixpkgs.nixlore.dev>
-References: <20956@nixpkgs.nixlore.dev>
+Subject: Re: Error enabling libvirtd
+Date: Sat, 10 Dec 2016 15:06:55 +0000
+Message-ID: <21011.c266214729@nixpkgs.nixlore.dev>
+In-Reply-To: <21011@nixpkgs.nixlore.dev>
+References: <21011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20956#pullrequestreview-12349165
-X-GitHub-Login: kampfschlaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21011#issuecomment-266214729
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+You see, I'm using nixos-16.09 channel and have libvirtd working. So we have to find out the difference.
 
-Reviewed-by: kampfschlaefer <kampfschlaefer@users.noreply.github.com>
+Can you install xen only? (`nix-env -iA nixos.xen_4_5` or `nix-env -f '<nixpkgs>' -iA xen_4_5`) and post your log? My system builds `/nix/store/h901aghgs2apzg63bj1yzpff1y9dapc6-xen-4.5.5` which corresponds to https://hydra.nixos.org/build/44604698
