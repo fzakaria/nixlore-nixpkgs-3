@@ -1,15 +1,34 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] endless sky: init at 0.9.4
-Date: Sat, 10 Dec 2016 09:35:34 +0000
-Message-ID: <21010.c266192480@nixpkgs.nixlore.dev>
-In-Reply-To: <21010@nixpkgs.nixlore.dev>
-References: <21010@nixpkgs.nixlore.dev>
+Subject: Re: Cjdns can't create keys in /etc
+Date: Sat, 10 Dec 2016 09:44:32 +0000
+Message-ID: <21038.c266193297@nixpkgs.nixlore.dev>
+In-Reply-To: <21038@nixpkgs.nixlore.dev>
+References: <21038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21010#issuecomment-266192480
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21038#issuecomment-266193297
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess I'll need to disable OSX as a platform? Or should it be included even though upstream provides it neatly prepackaged?
+This seems to be the relevant part in nixpkgs/nixos/modules/services/networking/cjdns.nix
+```nix
+      preStart = if cfg.confFile != null then "" else ''
+        [ -e /etc/cjdns.keys ] && source /etc/cjdns.keys
+        if [ -z "$CJDNS_PRIVATE_KEY" ]; then
+            shopt -s lastpipe
+            ${pkg}/bin/makekeys | { read private ipv6 public; }
+            umask 0077
+            echo "CJDNS_PRIVATE_KEY=$private" >> /etc/cjdns.keys
+            echo -e "CJDNS_IPV6=$ipv6\nCJDNS_PUBLIC_KEY=$public" > /etc/cjdns.public
+            chmod 600 /etc/cjdns.keys
+            chmod 444 /etc/cjdns.public
+        fi
+        if [ -z "$CJDNS_ADMIN_PASSWORD" ]; then
+            echo "CJDNS_ADMIN_PASSWORD=$(tr -dc A-Za-z0-9 </dev/urandom | head -c 96)" \
+                >> /etc/cjdns.keys
+        fi
+      '';
+```
+What would be the Nixos way here?
