@@ -1,33 +1,29 @@
-From: "montag451" <montag451@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aptly: add bash completion
-Date: Sun, 11 Dec 2016 00:00:02 +0000
-Message-ID: <21046.rc91844863@nixpkgs.nixlore.dev>
-In-Reply-To: <21046.rc91843806@nixpkgs.nixlore.dev>
-References: <21046@nixpkgs.nixlore.dev> <21046.rc91843806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/keystone: init at liberty version
+Date: Sun, 11 Dec 2016 01:42:11 +0000
+Message-ID: <20905.rc91845958@nixpkgs.nixlore.dev>
+In-Reply-To: <20905.patch.54c0bf6d7b7d@nixpkgs.nixlore.dev>
+References: <20905@nixpkgs.nixlore.dev> <20905.patch.54c0bf6d7b7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21046#discussion_r91844863
-X-GitHub-Login: montag451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20905#discussion_r91845958
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/aptly/default.nix b/pkgs/tools/misc/aptly/default.nix
-> @@ -1,24 +1,40 @@
+> diff --git a/nixos/modules/virtualisation/openstack/common.nix b/nixos/modules/virtualisation/openstack/common.nix
+> @@ -0,0 +1,49 @@
 > [...]
->    goDeps = ./deps.nix;
->  
->    nativeBuildInputs = [ makeWrapper ];
->  
->    postInstall = ''
->      rm $bin/bin/man
-> +    mkdir -p $out/etc/bash_completion.d
-> +    ln -s ${aptlyCompletionSrc}/aptly $out/etc/bash_completion.d
+> +    sed -i "s/${secretOption.pattern}/${getSecret secretOption}/g" ${filename}
+> +    '';
+> +
+> +  # This generates an option that can be used to declare secrets which
+> +  # can be stored in the nix store, or not. A pattern is written in
+> +  # the nix store to represent the secret. The pattern can
+> +  # then be overwritten with the value of the secret at runtime.
+> +  mkSecretOption = {name, description ? ""}:
 
-> Can you change to $out/share/bash-completion/completions/ please as it's more common
+oh boy, you really like those nix store passwords, don't you :-)
 
-Sure, I will update my pull request
-
-> currently installing this package on nixos would not include bash completions
-
-Are you sure about that? When I install the package on NixOS the completion is working.
+Anyway, if files are working I'm ok with it.
