@@ -1,15 +1,16 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: add runPhase function
-Date: Sun, 11 Dec 2016 11:11:34 +0000
-Message-ID: <21060.c266275989@nixpkgs.nixlore.dev>
-In-Reply-To: <21060@nixpkgs.nixlore.dev>
-References: <21060@nixpkgs.nixlore.dev>
+Subject: google_apputils disabled for py3k -- why?
+Date: Sun, 11 Dec 2016 11:22:41 +0000
+Message-ID: <21061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21060#issuecomment-266275989
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21061
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @vcunat and @urkud to be potential reviewers.
+a959cc91c disables google apputils for python 3. I can't tell why, and based on a cursory check it seems to work fine on python 3 as well. @wkennington ?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21061
