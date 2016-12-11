@@ -1,21 +1,31 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steam: added java and steam-run to documentation, removed patchelf info
-Date: Sun, 11 Dec 2016 13:46:19 +0000
-Message-ID: <21059.rc91856141@nixpkgs.nixlore.dev>
-In-Reply-To: <21059.patch.b8984954ff0e@nixpkgs.nixlore.dev>
-References: <21059@nixpkgs.nixlore.dev> <21059.patch.b8984954ff0e@nixpkgs.nixlore.dev>
+Subject: cjdns doesn't put hostname into /etc/hosts anymore
+Date: Sun, 11 Dec 2016 13:58:19 +0000
+Message-ID: <21067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21059#discussion_r91856141
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21067
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/package-notes.xml b/doc/package-notes.xml
-> @@ -464,7 +464,6 @@ it. Place the resulting <filename>package.nix</filename> file into
->      or because they cannot be patched.The steps to launch a game
->      directly are:
->      <orderedlist>
+## Issue description
 
-Maybe we want to just drop this whole section on running the game directly? I can't think of a scenario when it would work better than when it is started from Steam itself; also, advertising manual `patchelf`ing (which would be required to run the game like this, but is a very hacky and non-trivial process) seems a bad idea.
+on 16.09, i get the cjdns hostnames in /etc/hosts
+
+on unstable, this is no longer the case
+
+### Steps to reproduce
+
+1) install cjdns on 16.09 and unstable
+
+2) compare /etc/hosts
+
+## Technical details
+
+* System: NixOS: 17.03pre96925.1c50bdd (Gorilla)
+* Nix version: nix-env (Nix) 1.11.4
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21067
