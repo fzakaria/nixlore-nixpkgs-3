@@ -1,17 +1,27 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boehm-gc: 7.2g -> 7.6.0
-Date: Sun, 11 Dec 2016 06:57:03 +0000
-Message-ID: <20929.c266266905@nixpkgs.nixlore.dev>
-In-Reply-To: <20929@nixpkgs.nixlore.dev>
-References: <20929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/keystone: init at liberty version
+Date: Sun, 11 Dec 2016 07:37:22 +0000
+Message-ID: <20905.rc91850016@nixpkgs.nixlore.dev>
+In-Reply-To: <20905.rc91845958@nixpkgs.nixlore.dev>
+References: <20905@nixpkgs.nixlore.dev> <20905.rc91845958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20929#issuecomment-266266905
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20905#discussion_r91850016
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, here is a issue about updating boehm-gc to 7.6.0. #20753
-It would be good if you can take a look at @dezgeg 's comment.
-Correct me if I'm wrong, you may want to move pkgconfig to nativeBuildInputs and remove the cygwin patch.
+> diff --git a/nixos/modules/virtualisation/openstack/common.nix b/nixos/modules/virtualisation/openstack/common.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    sed -i "s/${secretOption.pattern}/${getSecret secretOption}/g" ${filename}
+> +    '';
+> +
+> +  # This generates an option that can be used to declare secrets which
+> +  # can be stored in the nix store, or not. A pattern is written in
+> +  # the nix store to represent the secret. The pattern can
+> +  # then be overwritten with the value of the secret at runtime.
+> +  mkSecretOption = {name, description ? ""}:
+
+We could test if the password contains '/', then use '|' as separator, and so on...
