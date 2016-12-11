@@ -1,21 +1,15 @@
-From: "rlupton20" <rlupton20@users.noreply.github.com>
+From: "boronine" <boronine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] helm (kubernetes): init at v2.0.2
-Date: Sun, 11 Dec 2016 17:37:45 +0000
-Message-ID: <21075.rc91860654@nixpkgs.nixlore.dev>
-In-Reply-To: <21075.rc91860153@nixpkgs.nixlore.dev>
-References: <21075@nixpkgs.nixlore.dev> <21075.rc91860153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neko: 2.0.0 -> 2.1.0
+Date: Sun, 11 Dec 2016 17:43:51 +0000
+Message-ID: <21072.c266295801@nixpkgs.nixlore.dev>
+In-Reply-To: <21072@nixpkgs.nixlore.dev>
+References: <21072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21075#discussion_r91860654
-X-GitHub-Login: rlupton20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21072#issuecomment-266295801
+X-GitHub-Login: boronine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-> @@ -0,0 +1,45 @@
-> +{ stdenv, fetchurl, kubernetes }:
-> +let
-> +  arch = if stdenv.isLinux
-
-I think it a build from source would be possible. I could have a go at doing that.
+Patched version passes tests! I'm guessing the error was a result of an interaction of the kernel with Neko's low-level ELF concatenation hackery. The patches swap in a more robust technique, and should become part of the next release.
