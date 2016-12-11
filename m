@@ -1,30 +1,17 @@
-From: "montag451" <montag451@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aptly: add bash completion
-Date: Sun, 11 Dec 2016 17:59:05 +0000
-Message-ID: <21046.rc91861049@nixpkgs.nixlore.dev>
-In-Reply-To: <21046.rc91860340@nixpkgs.nixlore.dev>
-References: <21046@nixpkgs.nixlore.dev> <21046.rc91860340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nghttp2: 1.16.1 -> 1.17.0
+Date: Sun, 11 Dec 2016 18:02:48 +0000
+Message-ID: <21029.c266296859@nixpkgs.nixlore.dev>
+In-Reply-To: <21029@nixpkgs.nixlore.dev>
+References: <21029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21046#discussion_r91861049
-X-GitHub-Login: montag451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21029#issuecomment-266296859
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/aptly/default.nix b/pkgs/tools/misc/aptly/default.nix
-> @@ -33,8 +33,8 @@ buildGoPackage {
->  
->    postInstall = ''
->      rm $bin/bin/man
-> -    mkdir -p $out/etc/bash_completion.d
-> -    ln -s ${aptlyCompletionSrc}/aptly $out/etc/bash_completion.d
-> +    mkdir -p $out/share/bash-completion/completions
-> +    ln -s ${aptlyCompletionSrc}/aptly $out/share/bash-completion/completions
+We would need a different approach, as by default all parameters are passed as non-null (`callPackage` passes all available matching names).
 
-> I'm sorry for confusion
-
-No problem :grinning:
-> please change to $bin/share/bash-completion/completions/
-
-I made the change you requested and I squashed all the commits into one.
+EDIT: maybe allow two standard variants, for simplicity &ndash; one light as it's now to use in curl, and another using all the features. Still, it seems to make little sense to me until some packages actually uses the full version.
