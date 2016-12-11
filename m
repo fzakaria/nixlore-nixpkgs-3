@@ -1,66 +1,66 @@
 From: "Alex Ivanov" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qtstyleplugins: init at 2016-12-01
-Date: Sun, 11 Dec 2016 08:46:28 +0000
-Message-ID: <21057.patch.0c9e7151ac4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kdecoration-viewer: init at 2015-08-20
+Date: Sun, 11 Dec 2016 08:46:29 +0000
+Message-ID: <21057.patch.bb63d4af9c60@nixpkgs.nixlore.dev>
 In-Reply-To: <21057@nixpkgs.nixlore.dev>
 References: <21057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21057/commits/0c9e7151ac4bcf2fe1c8d2a505e16dc2dd7a3bc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21057/commits/bb63d4af9c6082c261c20e0d4c0c2510d1082a6a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/qtstyleplugins/default.nix      | 27 +++++++++++++++++++
+ .../tools/misc/kdecoration-viewer/default.nix | 27 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
  2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/libraries/qtstyleplugins/default.nix
+ create mode 100644 pkgs/tools/misc/kdecoration-viewer/default.nix
 
-diff --git a/pkgs/development/libraries/qtstyleplugins/default.nix b/pkgs/development/libraries/qtstyleplugins/default.nix
+diff --git a/pkgs/tools/misc/kdecoration-viewer/default.nix b/pkgs/tools/misc/kdecoration-viewer/default.nix
 new file mode 100644
-index 000000000000..addc13a8c968
+index 000000000000..c32a814f2328
 --- /dev/null
-+++ b/pkgs/development/libraries/qtstyleplugins/default.nix
++++ b/pkgs/tools/misc/kdecoration-viewer/default.nix
 @@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitHub, qmakeHook, pkgconfig, gtk2 }:
++{ stdenv, fetchFromGitHub
++, cmake, ecm, qtquickcontrols, kconfigwidgets, kdeclarative, kdecoration }:
 +
 +stdenv.mkDerivation rec {
-+  name = "qtstyleplugins-2016-12-01";
++  name = "kdecoration-viewer-2015-08-20";
 +
 +  src = fetchFromGitHub {
-+    owner = "qt";
-+    repo = "qtstyleplugins";
-+    rev = "7aa47640c202cc4a9c16aa7df98191236743c8ba";
-+    sha256 = "0pysgn5yhbh85rv7syvf2w9g1gj1z1nwspjri39dc95vj108lin5";
++    owner = "KDE";
++    repo = "kdecoration-viewer";
++    rev = "d7174acee01475fbdb71cfd48ca49d487a141701";
++    sha256 = "1cc4xxv72a82p1w9r76090xba7g069r41bi4zx32k4gz3vyl1am6";
 +  };
 +
-+  buildInputs = [ qmakeHook pkgconfig gtk2 ];
-+
-+  installPhase = ''
-+    make INSTALL_ROOT=$NIX_QT5_TMP install
-+    mv $NIX_QT5_TMP/$NIX_QT5_TMP $out
-+  '';
++  buildInputs = [ cmake ecm qtquickcontrols kconfigwidgets kdeclarative kdecoration ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Additional style plugins for Qt5, including BB10, GTK+, Cleanlooks, Motif, Plastique";
-+    homepage = http://blog.qt.io/blog/2012/10/30/cleaning-up-styles-in-qt5-and-adding-fusion/;
-+    license = licenses.lgpl21;
++    description = "Allows to preview a KDecoration plugin";
++    longDescription = ''
++      kdecoration-viewer allows to preview a KDecoration plugin. Put your plugins under
++      $QT_PLUGIN_PATH/org.kde.kdecoration2 to preview.
++    '';
++    homepage = https://blog.martin-graesslin.com/blog/2014/07/kdecoration2-the-road-ahead/;
++    license = licenses.gpl2;
 +    maintainers = [ maintainers.gnidorah ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4667c90de096..a505e4eef2cb 100644
+index a505e4eef2cb..44e375547df7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9062,6 +9062,8 @@ in
-       withQt5 = true;
-     };
+@@ -13552,6 +13552,8 @@ in
  
-+    qtstyleplugins = callPackage ../development/libraries/qtstyleplugins { };
+   kdeconnect = qt5.callPackage ../applications/misc/kdeconnect { };
+ 
++  kdecoration-viewer = kde5.callPackage ../tools/misc/kdecoration-viewer {};
 +
-     quazip = callPackage ../development/libraries/quazip {
-       qt = qtbase;
-     };
+   kdevelop-pg-qt = kde5.callPackage ../applications/editors/kdevelop5/kdevelop-pg-qt.nix {};
+ 
+   kdevelop = kde5.callPackage ../applications/editors/kdevelop5/kdevelop.nix {
