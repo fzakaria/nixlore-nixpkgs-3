@@ -1,30 +1,29 @@
-From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
+From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vault: add offline as maintainer
-Date: Sun, 11 Dec 2016 14:11:01 +0000
-Message-ID: <21070.patch.fe89c5490395@nixpkgs.nixlore.dev>
-In-Reply-To: <21070@nixpkgs.nixlore.dev>
-References: <21070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] httpie: 0.9.6 -> 0.9.8
+Date: Sun, 11 Dec 2016 14:12:10 +0000
+Message-ID: <21071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21070/commits/fe89c5490395797700ebc4af599340c00b06e0d0
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21071
+X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/vault/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Things done
 
-diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-index acd71017a4ee..85c3625ad468 100644
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
-@@ -22,6 +22,6 @@ buildGoPackage rec {
-     homepage = https://www.vaultproject.io;
-     description = "A tool for managing secrets";
-     license = licenses.mpl20;
--    maintainers = [ maintainers.rushmorem ];
-+    maintainers = with maintainers; [ rushmorem offline ];
-   };
- }
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21071
+base-commit: c4a85eafa4fd58ff2594317df0ebbca788d95418
