@@ -1,15 +1,16 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "thearchitect" <thearchitect@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boinc service: add to module list
-Date: Sun, 11 Dec 2016 12:06:14 +0000
-Message-ID: <20971.c266278272@nixpkgs.nixlore.dev>
-In-Reply-To: <20971@nixpkgs.nixlore.dev>
-References: <20971@nixpkgs.nixlore.dev>
+Subject: Re: Error enabling libvirtd
+Date: Sun, 11 Dec 2016 12:45:28 +0000
+Message-ID: <21011.c266280068@nixpkgs.nixlore.dev>
+In-Reply-To: <21011@nixpkgs.nixlore.dev>
+References: <21011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20971#issuecomment-266278272
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21011#issuecomment-266280068
+X-GitHub-Login: thearchitect
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+danbst, your assumption about `noXlibs = true;` was correct, now everything builds fine.
+Thank you very much!
