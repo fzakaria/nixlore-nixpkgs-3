@@ -1,15 +1,17 @@
-From: "montag451" <montag451@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_containers:_fix_broken_/etc/hosts_entries_when_?= =?utf-8?q?localAddress_contains_=E2=80=A6?=
-Date: Sun, 11 Dec 2016 20:58:40 +0000
-Message-ID: <20956.c266307401@nixpkgs.nixlore.dev>
-In-Reply-To: <20956@nixpkgs.nixlore.dev>
-References: <20956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode: 1.6.1 -> 1.7.2
+Date: Sun, 11 Dec 2016 21:10:26 +0000
+Message-ID: <21033.c266308133@nixpkgs.nixlore.dev>
+In-Reply-To: <21033@nixpkgs.nixlore.dev>
+References: <21033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20956#issuecomment-266307401
-X-GitHub-Login: montag451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21033#issuecomment-266308133
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed commits
+@uralbash thanks!
+
+So I can avoid the same mistake in the future, how should I generate these hashes?
