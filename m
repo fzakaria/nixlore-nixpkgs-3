@@ -1,17 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mikefaille" <mikefaille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nghttp2: 1.16.1 -> 1.17.0
-Date: Sun, 11 Dec 2016 18:02:48 +0000
-Message-ID: <21029.c266296859@nixpkgs.nixlore.dev>
-In-Reply-To: <21029@nixpkgs.nixlore.dev>
-References: <21029@nixpkgs.nixlore.dev>
+Subject: Re: google-chrome fails due to missing libxcb
+Date: Sun, 11 Dec 2016 18:04:22 +0000
+Message-ID: <20741.c266296948@nixpkgs.nixlore.dev>
+In-Reply-To: <20741@nixpkgs.nixlore.dev>
+References: <20741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21029#issuecomment-266296859
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20741#issuecomment-266296948
+X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We would need a different approach, as by default all parameters are passed as non-null (`callPackage` passes all available matching names).
-
-EDIT: maybe allow two standard variants, for simplicity &ndash; one light as it's now to use in curl, and another using all the features. Still, it seems to make little sense to me until some packages actually uses the full version.
+Hi @msteen, could you port libxcb to branch named release 16.09 ? Thank you ! 
+https://github.com/NixOS/nixpkgs/commit/374f833dab7655b670697b3764319bf0a053d31a
