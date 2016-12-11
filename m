@@ -1,27 +1,37 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "gdeest" <gdeest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: add runPhase function
-Date: Sun, 11 Dec 2016 13:10:24 +0000
-Message-ID: <21060.rc91855499@nixpkgs.nixlore.dev>
-In-Reply-To: <21060.rc91855370@nixpkgs.nixlore.dev>
-References: <21060@nixpkgs.nixlore.dev> <21060.rc91855370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] isl: add 0.17.1
+Date: Sun, 11 Dec 2016 13:11:41 +0000
+Message-ID: <21066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21060#discussion_r91855499
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21066
+X-GitHub-Login: gdeest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -832,6 +832,34 @@ showPhaseHeader() {
-> [...]
-> +    showPhaseHeader "$phase"
-> +    dumpVars
-> +
-> +    # Evaluate the variable named $phase if it exists, otherwise the
-> +    # function named $phase.
-> +    eval "${!phase:-$phase}"
-> +
-> +    if [ "$curPhase" = unpackPhase ]; then
+###### Motivation for this change
 
-oh I missed that one, pretty strange that I didn't notice any build issues.
+Upgrade isl to the latest version.
+
+@wkennington @globin @fpletz (Not sure whom to ping, here...)
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21066
+base-commit: c4a85eafa4fd58ff2594317df0ebbca788d95418
