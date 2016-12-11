@@ -1,17 +1,27 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode: 1.6.1 -> 1.7.2
-Date: Sun, 11 Dec 2016 21:10:26 +0000
-Message-ID: <21033.c266308133@nixpkgs.nixlore.dev>
-In-Reply-To: <21033@nixpkgs.nixlore.dev>
-References: <21033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/keystone: init at liberty version
+Date: Sun, 11 Dec 2016 21:14:01 +0000
+Message-ID: <20905.rc91865528@nixpkgs.nixlore.dev>
+In-Reply-To: <20905.rc91845958@nixpkgs.nixlore.dev>
+References: <20905@nixpkgs.nixlore.dev> <20905.rc91845958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21033#issuecomment-266308133
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20905#discussion_r91865528
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@uralbash thanks!
+> diff --git a/nixos/modules/virtualisation/openstack/common.nix b/nixos/modules/virtualisation/openstack/common.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    sed -i "s/${secretOption.pattern}/${getSecret secretOption}/g" ${filename}
+> +    '';
+> +
+> +  # This generates an option that can be used to declare secrets which
+> +  # can be stored in the nix store, or not. A pattern is written in
+> +  # the nix store to represent the secret. The pattern can
+> +  # then be overwritten with the value of the secret at runtime.
+> +  mkSecretOption = {name, description ? ""}:
 
-So I can avoid the same mistake in the future, how should I generate these hashes?
+Ah yes, exactly...
