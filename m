@@ -1,35 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxslt: add option to enable crypto support
-Date: Sun, 11 Dec 2016 18:24:35 +0000
-Message-ID: <21081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxslt: add option to enable crypto support
+Date: Sun, 11 Dec 2016 18:24:36 +0000
+Message-ID: <21081.c266298071@nixpkgs.nixlore.dev>
+In-Reply-To: <21081@nixpkgs.nixlore.dev>
+References: <21081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21081
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21081#issuecomment-266298071
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-does not affecting usages of libxslt
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21081
-base-commit: 601058e0e23322995e0ca05813247dfd8514f060
+@Mic92, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh, @peti and @elitak to be potential reviewers.
