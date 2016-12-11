@@ -1,27 +1,27 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: add runPhase function
-Date: Sun, 11 Dec 2016 13:06:32 +0000
-Message-ID: <21060.rc91855423@nixpkgs.nixlore.dev>
-In-Reply-To: <21060.patch.5f5d18199903@nixpkgs.nixlore.dev>
-References: <21060@nixpkgs.nixlore.dev> <21060.patch.5f5d18199903@nixpkgs.nixlore.dev>
+Date: Sun, 11 Dec 2016 13:10:24 +0000
+Message-ID: <21060.rc91855499@nixpkgs.nixlore.dev>
+In-Reply-To: <21060.rc91855370@nixpkgs.nixlore.dev>
+References: <21060@nixpkgs.nixlore.dev> <21060.rc91855370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21060#discussion_r91855423
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21060#discussion_r91855499
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -857,28 +885,7 @@ genericBuild() {
+> @@ -832,6 +832,34 @@ showPhaseHeader() {
 > [...]
-> -
-> -        if [ -n "$tracePhases" ]; then
-> -            echo
-> -            echo "@ phase-succeeded $out $curPhase"
-> -        fi
-> -
-> -        stopNest
-> +        runPhase $curPhase
+> +    showPhaseHeader "$phase"
+> +    dumpVars
+> +
+> +    # Evaluate the variable named $phase if it exists, otherwise the
+> +    # function named $phase.
+> +    eval "${!phase:-$phase}"
+> +
+> +    if [ "$curPhase" = unpackPhase ]; then
 
-Maybe add quotes here.
+oh I missed that one, pretty strange that I didn't notice any build issues.
