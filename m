@@ -1,15 +1,15 @@
-From: "mikefaille" <mikefaille@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: google-chrome fails due to missing libxcb
-Date: Sun, 11 Dec 2016 16:26:22 +0000
-Message-ID: <20741.c266291406@nixpkgs.nixlore.dev>
-In-Reply-To: <20741@nixpkgs.nixlore.dev>
-References: <20741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nghttp2: 1.16.1 -> 1.17.0
+Date: Sun, 11 Dec 2016 16:53:21 +0000
+Message-ID: <21029.c266292864@nixpkgs.nixlore.dev>
+In-Reply-To: <21029@nixpkgs.nixlore.dev>
+References: <21029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20741#issuecomment-266291406
-X-GitHub-Login: mikefaille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21029#issuecomment-266292864
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got this error too, I'm on release-16.09 branch up to date
+Thanks to some canonicalization during evaluation, it's only mass-rebuild on Darwin and Hydra's currently idling on that platform.
