@@ -1,25 +1,27 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aptly: add bash completion
-Date: Sun, 11 Dec 2016 17:20:14 +0000
-Message-ID: <21046.rc91860340@nixpkgs.nixlore.dev>
-In-Reply-To: <21046.patch.b871a208e57c@nixpkgs.nixlore.dev>
-References: <21046@nixpkgs.nixlore.dev> <21046.patch.b871a208e57c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nghttp2: 1.16.1 -> 1.17.0
+Date: Sun, 11 Dec 2016 17:55:30 +0000
+Message-ID: <21029.c266296436@nixpkgs.nixlore.dev>
+In-Reply-To: <21029@nixpkgs.nixlore.dev>
+References: <21029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21046#discussion_r91860340
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21029#issuecomment-266296436
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/aptly/default.nix b/pkgs/tools/misc/aptly/default.nix
-> @@ -33,8 +33,8 @@ buildGoPackage {
->  
->    postInstall = ''
->      rm $bin/bin/man
-> -    mkdir -p $out/etc/bash_completion.d
-> -    ln -s ${aptlyCompletionSrc}/aptly $out/etc/bash_completion.d
-> +    mkdir -p $out/share/bash-completion/completions
-> +    ln -s ${aptlyCompletionSrc}/aptly $out/share/bash-completion/completions
+@vcunat 
+I'd rather keep the possibility of building with those inputs.
+It would allow users to build the libnghttp2_asio C++ library (needs boost). Or reduce heap fragmentation with long-running processes when using nghttpd or nghttpx on a webserver (my own case -- needs jemalloc).
 
-Based on discussion here: https://github.com/NixOS/nixpkgs/issues/21053 completions should go to `bin` output, so please change to ` $bin/share/bash-completion/completions/`. I'm sorry for confusion.
+Replacing `buildInputs = [ openssl libev zlib ];` with the following should do the trick :
+
+```nix
+  buildInputs = [ openssl libev zlib ]
+    ++ optional (!isNull jansson) jansson
+    ++ optional (!isNull boost) boost
+    ++ optional (!isNull libxml2) libxml2
+    ++ optional (!isNull jemalloc) jemalloc;
+```
