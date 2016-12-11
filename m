@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: added documentation to nixpkgs manual
-Date: Sun, 11 Dec 2016 14:21:49 +0000
-Message-ID: <21047.c266284952@nixpkgs.nixlore.dev>
-In-Reply-To: <21047@nixpkgs.nixlore.dev>
-References: <21047@nixpkgs.nixlore.dev>
+Subject: Re: yarn2nix
+Date: Sun, 11 Dec 2016 14:22:48 +0000
+Message-ID: <20637.c266285010@nixpkgs.nixlore.dev>
+In-Reply-To: <20637@nixpkgs.nixlore.dev>
+References: <20637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21047#issuecomment-266284952
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20637#issuecomment-266285010
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> PoE runs nicely with it ^_^.
-
-I used to have problems with direct usage of steam* stuff, due to my unusual mounting setup of `$HOME`, but now I see it does work again with the current code :-)
+Nice :)
