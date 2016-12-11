@@ -1,52 +1,53 @@
-From: "montag451" <montag451@laposte.net>
+From: "Richard Lupton" <richard.lupton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] pytun: init at 2.2.1
-Date: Sun, 11 Dec 2016 15:51:23 +0000
-Message-ID: <21075.patch.6107b8932117@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] helm (kubernetes): init at v2.0.2
+Date: Sun, 11 Dec 2016 15:51:24 +0000
+Message-ID: <21075.patch.0783a7d262a9@nixpkgs.nixlore.dev>
 In-Reply-To: <21075@nixpkgs.nixlore.dev>
 References: <21075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21075/commits/6107b8932117b722eeb52c6c715f27d7132f388f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21075/commits/0783a7d262a929cc1e00ae9049095a17cb1dc662
 X-GitHub-Login: rlupton20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Added self as package maintainer. Set preferLocalBuild.
 ---
- pkgs/top-level/python-packages.nix | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ lib/maintainers.nix                                   | 1 +
+ pkgs/applications/networking/cluster/helm/default.nix | 3 +++
+ 2 files changed, 4 insertions(+)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 31745e5380ac..7a8a9cc1cfde 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9114,6 +9114,29 @@ in {
- 
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 8a3584b0b8d0..282588569170 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -384,6 +384,7 @@
+   retrry = "Tadas Barzdžius <retrry@gmail.com>";
+   rick68 = "Wei-Ming Yang <rick68@gmail.com>";
+   rickynils = "Rickard Nilsson <rickynils@gmail.com>";
++  rlupton20 = "Richard Lupton <richard.lupton@gmail.com>";
+   rnhmjoj = "Michele Guerini Rocco <micheleguerinirocco@me.com>";
+   rob = "Rob Vermaas <rob.vermaas@gmail.com>";
+   robberer = "Longrin Wischnewski <robberer@freakmail.de>";
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index 6cd751f970d8..58ac31ce49f5 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
+     sha256 = "${checksum}";
    };
  
-+  pytun = buildPythonPackage rec {
-+    name = "pytun-${version}";
-+    version = "2.2.1";
-+    rev = "v${version}";
++  preferLocalBuild = true;
 +
-+    src = pkgs.fetchFromGitHub {
-+      inherit rev;
-+      owner = "montag451";
-+      repo = "pytun";
-+      sha256 = "1bxk0z0v8m0b01xg94f039j3bsclkshb7girvjqfzk5whbd2nryh";
-+    };
-+
-+    doCheck = false;
-+
-+    meta = {
-+      homepage = https://github.com/montag451/pytun;
-+      description = "Linux TUN/TAP wrapper for Python";
-+      license = licenses.mit;
-+      maintainers = with maintainers; [ montag451 ];
-+      platforms = platforms.linux;
-+    };
-+  };
-+
-   raven = buildPythonPackage rec {
-     name = "raven-3.4.1";
+   buildInputs = [ ];
  
+   propagatedBuildInputs = [ kubernetes ];
+@@ -37,6 +39,7 @@ stdenv.mkDerivation rec {
+     homepage = https://github.com/kubernetes/helm;
+     description = "A package manager for kubernetes";
+     license = licenses.asl20;
++    maintainers = [ maintainers.rlupton20 ];
+     platforms = platforms.linux ++ platforms.darwin;
+   };
+ }
