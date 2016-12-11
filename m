@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: Fix build issue when inside VM and CPU is undetected
-Date: Sun, 11 Dec 2016 23:18:33 +0000
-Message-ID: <21016.closed.1481498313@nixpkgs.nixlore.dev>
-In-Reply-To: <21016@nixpkgs.nixlore.dev>
-References: <21016@nixpkgs.nixlore.dev>
+Subject: Re: Error enabling libvirtd
+Date: Sun, 11 Dec 2016 23:31:13 +0000
+Message-ID: <21011.c266316904@nixpkgs.nixlore.dev>
+In-Reply-To: <21011@nixpkgs.nixlore.dev>
+References: <21011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21016
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21011#issuecomment-266316904
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Still, you should understand, that `noXlibs` wasn't a culprit. I was able to build your configuration (with small fixes) in NixOps. The actual problem was during build phase, probably not all sources unpacked from source archive. You have tmp on tmpfs enabled, and Nix builds are done in `/tmp`, so I think you some tmpfs bug caused broken Nix builds.
