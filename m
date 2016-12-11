@@ -1,15 +1,18 @@
-From: "xvapx" <xvapx@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steam: added java and steam-run to documentation, removed patchelf info
-Date: Sun, 11 Dec 2016 15:02:28 +0000
-Message-ID: <21059.c266287055@nixpkgs.nixlore.dev>
-In-Reply-To: <21059@nixpkgs.nixlore.dev>
-References: <21059@nixpkgs.nixlore.dev>
+Subject: Package request: Watir
+Date: Sun, 11 Dec 2016 15:34:36 +0000
+Message-ID: <21073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21059#issuecomment-266287055
-X-GitHub-Login: xvapx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21073
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for giving me the opportunity and for all your work, it's already time for me to do something!
+http://watir.github.io/
+
+An open source Ruby library for automating tests. Watir interacts with a browser the same way people do: clicking links, filling out forms and validating text.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21073
