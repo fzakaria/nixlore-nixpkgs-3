@@ -1,18 +1,15 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "boronine" <boronine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Watir
-Date: Sun, 11 Dec 2016 15:34:36 +0000
-Message-ID: <21073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neko: 2.0.0 -> 2.1.0
+Date: Sun, 11 Dec 2016 15:35:22 +0000
+Message-ID: <21072.c266288658@nixpkgs.nixlore.dev>
+In-Reply-To: <21072@nixpkgs.nixlore.dev>
+References: <21072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21073
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21072#issuecomment-266288658
+X-GitHub-Login: boronine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://watir.github.io/
-
-An open source Ruby library for automating tests. Watir interacts with a browser the same way people do: clicking links, filling out forms and validating text.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21073
+Looking into breakage.
