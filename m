@@ -1,39 +1,83 @@
-From: "rlupton20" <rlupton20@users.noreply.github.com>
+From: "Richard Lupton" <richard.lupton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] helm (kubernetes): init at v2.0.2
-Date: Sun, 11 Dec 2016 15:51:19 +0000
-Message-ID: <21075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] helm (kubernetes): init at v2.0.2
+Date: Sun, 11 Dec 2016 15:51:20 +0000
+Message-ID: <21075.patch.b2278ae3c8a7@nixpkgs.nixlore.dev>
+In-Reply-To: <21075@nixpkgs.nixlore.dev>
+References: <21075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21075/commits/b2278ae3c8a7b8ef6dd976df9c0c0600b1baa038
 X-GitHub-Login: rlupton20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-helm is a neat tool for installing packages in kubernetes. It would be useful to have it in nix.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
-
 Added a nix expression to download and install helm; added it to top
 level packages as kubernetes_helm.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/21075
-base-commit: 4b245c530d27483d9d721e4c62176fd1b6e119d5
+ .../networking/cluster/helm/default.nix       | 42 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/helm/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+new file mode 100644
+index 000000000000..6cd751f970d8
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -0,0 +1,42 @@
++{ stdenv, fetchurl, kubernetes }:
++let
++  arch = if stdenv.isLinux
++         then "linux-amd64"
++         else "darwin-amd64";
++  checksum = if stdenv.isLinux
++             then "dad3791fb07e6cf34f4cf611728cb8ae109a75234498a888529a68ac6923f200"
++             else "d27bd7e40e12c0a5f08782a8a883166008565b28e0b82126d2089300ff3f8465";
++in
++stdenv.mkDerivation rec {
++  pname = "helm";
++  version = "2.0.2";
++  name = "${pname}-${version}";
++
++  src = fetchurl {
++    url = "https://kubernetes-helm.storage.googleapis.com/helm-v${version}-${arch}.tar.gz";
++    sha256 = "${checksum}";
++  };
++
++  buildInputs = [ ];
++
++  propagatedBuildInputs = [ kubernetes ];
++
++  phases = [ "buildPhase" "installPhase" ];
++
++  buildPhase = ''
++    mkdir -p $out/bin
++  '';
++
++  installPhase = ''
++    tar -xvzf $src
++    cp ${arch}/helm $out/bin/${pname}
++    chmod +x $out/bin/${pname}
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/kubernetes/helm;
++    description = "A package manager for kubernetes";
++    license = licenses.asl20;
++    platforms = platforms.linux ++ platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1aab12d22887..ea0457d9cb0f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13341,6 +13341,8 @@ in
+ 
+   hello = callPackage ../applications/misc/hello { };
+ 
++  kubernetes_helm = callPackage ../applications/networking/cluster/helm { };
++
+   helmholtz = callPackage ../applications/audio/pd-plugins/helmholtz { };
+ 
+   heme = callPackage ../applications/editors/heme { };
