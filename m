@@ -1,27 +1,22 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] helm (kubernetes): init at v2.0.2
-Date: Sun, 11 Dec 2016 16:04:04 +0000
-Message-ID: <21075.rc91858775@nixpkgs.nixlore.dev>
-In-Reply-To: <21075.rc91858484@nixpkgs.nixlore.dev>
-References: <21075@nixpkgs.nixlore.dev> <21075.rc91858484@nixpkgs.nixlore.dev>
+Date: Sun, 11 Dec 2016 16:07:51 +0000
+Message-ID: <21075.rc91858856@nixpkgs.nixlore.dev>
+In-Reply-To: <21075.patch.0a8409855558@nixpkgs.nixlore.dev>
+References: <21075@nixpkgs.nixlore.dev> <21075.patch.0a8409855558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21075#discussion_r91858775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21075#discussion_r91858856
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    chmod +x $out/bin/${pname}
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/kubernetes/helm;
-> +    description = "A package manager for kubernetes";
-> +    license = licenses.asl20;
-> +    platforms = platforms.linux ++ platforms.darwin;
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13341,6 +13341,8 @@ in
+>  
+>    hello = callPackage ../applications/misc/hello { };
+>  
+> +  kubernetes_helm = callPackage ../applications/networking/cluster/helm { };
 
-yes, just keep the alphabetically order.
+I would name it `kubernetest-helm` instead.
