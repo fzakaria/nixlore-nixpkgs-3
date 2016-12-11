@@ -1,19 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: added documentation to nixpkgs manual
-Date: Sun, 11 Dec 2016 11:14:11 +0000
-Message-ID: <21047.c266276093@nixpkgs.nixlore.dev>
-In-Reply-To: <21047@nixpkgs.nixlore.dev>
-References: <21047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/keystone: init at liberty version
+Date: Sun, 11 Dec 2016 11:15:32 +0000
+Message-ID: <20905.c266276156@nixpkgs.nixlore.dev>
+In-Reply-To: <20905@nixpkgs.nixlore.dev>
+References: <20905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21047#issuecomment-266276093
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20905#issuecomment-266276156
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think expecting people to find your PRs drown long ago in history is a good documentation practice ~_^
+@nlewo It's not strange, the discussion is still going I think (check one of the first issues on github about private nix store entries), on the other front, recently, the security team is forming, all this stuff is slowly happening.
 
-I'll look at your PR shortly, thanks! 
--- 
-Sent from my Android device with K-9 Mail. Please excuse my brevity.
+Good stuff anyway, I think this module is very nice start. Probably you need to grab someone now who has merge permissions to review and merge.
