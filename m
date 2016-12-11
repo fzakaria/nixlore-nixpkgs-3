@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httpie: 0.9.6 -> 0.9.8
-Date: Sun, 11 Dec 2016 14:12:12 +0000
-Message-ID: <21071.c266284404@nixpkgs.nixlore.dev>
-In-Reply-To: <21071@nixpkgs.nixlore.dev>
-References: <21071@nixpkgs.nixlore.dev>
+Subject: Re: cjdns doesn't put hostname into /etc/hosts anymore
+Date: Sun, 11 Dec 2016 14:12:27 +0000
+Message-ID: <21067.c266284417@nixpkgs.nixlore.dev>
+In-Reply-To: <21067@nixpkgs.nixlore.dev>
+References: <21067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21071#issuecomment-266284404
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21067#issuecomment-266284417
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schneefux, thanks for your PR! By analyzing the history of the files in this pull request, we identified @relrod, @antono and @vcunat to be potential reviewers.
+@joachifm ok, thanks! although it is a shame i have to do it manually now
