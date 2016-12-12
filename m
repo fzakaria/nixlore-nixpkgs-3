@@ -1,17 +1,32 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv 3.1.0: add patch fixing python use of FlannBasedMatcher.add
-Date: Mon, 12 Dec 2016 10:42:04 +0000
-Message-ID: <21086.c266396302@nixpkgs.nixlore.dev>
-In-Reply-To: <21086@nixpkgs.nixlore.dev>
-References: <21086@nixpkgs.nixlore.dev>
+Subject: devhelp fails to start
+Date: Mon, 12 Dec 2016 10:46:54 +0000
+Message-ID: <21094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21086#issuecomment-266396302
-X-GitHub-Login: mdaiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21094
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle , shouldn't be a problem. Happened to me as well when I was updating OpenCV 3 with my CUDA-related patches (https://github.com/NixOS/nixpkgs/pull/20631) .
+## Issue description
+```
+% devhelp
 
-cc @viric for approval and merge.
+(devhelp:24237): GLib-GIO-ERROR **: Settings schema 'org.gnome.desktop.interface' is not installed
+
+zsh: trace trap  devhelp
+```
+
+### Steps to reproduce
+Install (in this case, using nix-env) and try running devhelp. I suspect that it will work correctly in a GNOME environment, but it doesn't in my i3.
+
+## Technical details
+
+* System: 16.09.1229.f52eaf4
+* Nix version: nix-env (Nix) 1.11.4
+* Nixpkgs version: "16.09.1229.f52eaf4"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21094
