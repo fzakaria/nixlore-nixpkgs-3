@@ -1,86 +1,53 @@
-From: "moretea" <moretea@users.noreply.github.com>
+From: "Maarten Hoogendoorn" <maarten@moretea.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add 'extraQemuOpts' to makeTest
-Date: Mon, 12 Dec 2016 14:08:58 +0000
-Message-ID: <21098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] makeTest: Add 'extraQemuOpts'
+Date: Mon, 12 Dec 2016 14:08:59 +0000
+Message-ID: <21098.patch.ddc2419cae97@nixpkgs.nixlore.dev>
+In-Reply-To: <21098@nixpkgs.nixlore.dev>
+References: <21098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21098/commits/ddc2419cae977c566bf10aea2d05572511d7a423
 X-GitHub-Login: moretea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-I'm trying to test a piece of software that uses KVM with NixOS' vm test tools. Luckily, KVM supports nested virtualisation [1]. This PR enables me to pass the extra options to QEMU that enable nested VM's.
-
-###### How to test nested KVM support in `makeTest`
-1. Ensure that your kernel is configured to supported nested KVM: `boot.extraKernelParams = [ "kvm-intel.nested=1" ];` in `/etc/nixos/configuration.nix`
-2. Run the following expression with this git revision of nixpkgs in the `NIX_PATH`
-```
-{ system ? builtins.currentSystem }:
-
-with import (<nixpkgs> + "/nixos/lib/testing.nix") { inherit system; };
-with import (<nixpkgs> + "/nixos/lib/qemu-flags.nix");
-with pkgs.lib;
-
-{
-  nested_kvm_ok = makeTest {
-    name = "nested-kvm-ok";
-
-    extraQemuOpts = "-cpu qemu64,+vmx";
-
-    machine = { config, pkgs, lib, nodes, ... }:
-    {
-      boot.kernelModules = [ "kvm-intel" ];
-      virtualisation.memorySize = 768;
-      virtualisation.diskSize = 2048;
-    };
-
-    testScript = ''
-      startAll;
-      $machine->succeed("grep vmx /proc/cpuinfo")
-    '';
-  };
-
-  nested_kvm_fail = makeTest {
-    name = "nested-kvm-fail";
-
-    # Not enabled!
-    #extraQemuOpts = "-cpu qemu64,+vmx";
-
-    machine = { config, pkgs, lib, nodes, ... }:
-    {
-      boot.kernelModules = [ "kvm-intel" ];
-      virtualisation.memorySize = 768;
-      virtualisation.diskSize = 2048;
-    };
-
-    testScript = ''
-      startAll;
-      $machine->fail("grep vmx /proc/cpuinfo")
-    '';
-  };
-}
-```
-[1] https://www.kernel.org/doc/Documentation/virtual/kvm/nested-vmx.txt
-
-##### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This allows one for example to override the CPU settings to enable
+nested KVM.
 ---
+ nixos/lib/testing.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21098
-base-commit: a1892edcee7da13fb4dda1a2e6fc22b9d904671b
+diff --git a/nixos/lib/testing.nix b/nixos/lib/testing.nix
+index 7fad5cbc3cd9..95a81dbd4f62 100644
+--- a/nixos/lib/testing.nix
++++ b/nixos/lib/testing.nix
+@@ -74,6 +74,7 @@ rec {
+     , makeCoverageReport ? false
+     , enableOCR ? false
+     , name ? "unnamed"
++    , extraQemuOpts ? null # Extra options for QEMU passed to all VM's. String expected
+     , ...
+     } @ t:
+ 
+@@ -114,15 +115,17 @@ rec {
+             ${lib.optionalString enableOCR "--prefix PATH : '${ocrProg}/bin'"} \
+             --run "testScript=\"\$(cat $out/test-script)\"" \
+             --set testScript '$testScript' \
+-            --set VLANS '${toString vlans}'
++            --set VLANS '${toString vlans}' \
++            ${lib.optionalString (extraQemuOpts != null) ''--set QEMU_OPTS ${lib.escapeShellArg extraQemuOpts}''}
+           ln -s ${testDriver}/bin/nixos-test-driver $out/bin/nixos-run-vms
+           wrapProgram $out/bin/nixos-run-vms \
+             --add-flags "$vms" \
+             ${lib.optionalString enableOCR "--prefix PATH : '${ocrProg}/bin'"} \
+             --set tests 'startAll; joinAll;' \
+             --set VLANS '${toString vlans}' \
+-            ${lib.optionalString (builtins.length vms == 1) "--set USE_SERIAL 1"}
+-        ''; # "
++            ${lib.optionalString (builtins.length vms == 1) "--set USE_SERIAL 1"} \
++            ${lib.optionalString (extraQemuOpts != null) ''--set QEMU_OPTS ${lib.escapeShellArg extraQemuOpts}''}
++        '';
+ 
+       passMeta = drv: drv // lib.optionalAttrs (t ? meta) {
+         meta = (drv.meta or {}) // t.meta;
