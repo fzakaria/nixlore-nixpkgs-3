@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "uralbash" <uralbash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add macvlan support for declarative containers
-Date: Mon, 12 Dec 2016 06:34:38 +0000
-Message-ID: <20935.c266353538@nixpkgs.nixlore.dev>
-In-Reply-To: <20935@nixpkgs.nixlore.dev>
-References: <20935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode: 1.6.1 -> 1.7.2
+Date: Mon, 12 Dec 2016 07:30:48 +0000
+Message-ID: <21033.r12343688@nixpkgs.nixlore.dev>
+In-Reply-To: <21033@nixpkgs.nixlore.dev>
+References: <21033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20935#issuecomment-266353538
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21033#pullrequestreview-12343688
+X-GitHub-Login: uralbash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: uralbash <uralbash@users.noreply.github.com>
