@@ -1,41 +1,88 @@
-From: "spy-tech" <spy-tech@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: realpath called with unchecked arguments nullifies Docker image building support on NixOS
-Date: Mon, 12 Dec 2016 15:06:11 +0000
-Message-ID: <21100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] darwin.stdenv: remove openssl
+Date: Mon, 12 Dec 2016 15:08:03 +0000
+Message-ID: <21101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21100
-X-GitHub-Login: spy-tech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21101
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following applies to both 16.09 and master:
+###### Motivation for this change
 
-realpath can be called with a missing argument like can be observed in the following output: 
+Together with #21078 this will get rid of `openssl` and `lzo` in the darwin stdenv.
 
-```
-Unpacking base image...
-realpath: missing operand
-Try 'realpath --help' for more information.
-realpath: missing operand
-Try 'realpath --help' for more information.
-realpath: missing operand
-Try 'realpath --help' for more information.
-realpath: missing operand
-Try 'realpath --help' for more information.
-```
+I'm testing a branch [WIP](https://github.com/LnL7/nixpkgs/commits/lnl7-wip) with #21078, #21099 and #21101.
 
-The location of the call is here. 
+###### Things done
 
-```
-# build-support/docker/default.nix
-421:          for f in $(tar -tf $1 | xargs realpath -ms --relative-to=.); do
-```
-
-I'd say the basic problem is that the above code is written in an *extremely* fragile way. The reference to $1 is incorrect, looping in this particular way is also wrong in general, assuming the set of files that is being generated is probably also wrong in general. There is just so much wrong with it, that it's hard to list all of it. 
-
-This breaks docker support on NixOS completely and as such is a blocker.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/21100
+
+```diff
++bootstrap-python-2.7.12.drv
++bzip2-1.0.6.0.1.drv
+-bzip2-1.0.6.0.1.drv
+-clang-5.3.patch
++cmake-3.6.2.drv
+-cmake-3.6.2.drv
+-curl-7.51.0.drv
+-curl-7.51.0.tar.bz2.drv
+-db-5.3.28.drv
+-db-5.3.28.tar.gz.drv
+-e0ec3471cb09.drv
+-gdbm-1.12.drv
+-gdbm-1.12.drv
+-gdbm-1.12.tar.gz.drv
+-hook.drv
++libarchive-3.2.2.drv
+-libarchive-3.2.2.drv
+-libssh2-1.7.0.drv
+-libssh2-1.7.0.tar.gz.drv
+-libxml2-2.9.4.drv
+-link-against-ncurses.patch
++lzo-2.09.drv
+-lzo-2.09.drv
+-no-arch_only-6.3.patch
+-openssl-1.0.2j.drv
+-openssl-1.0.2j.drv
+-openssl-1.0.2j.tar.gz.drv
++pkg-config-0.29.drv
+-pkg-config-0.29.drv
+-properly-detect-curses.patch
+-python-2.7-distutils-C++.patch
+-python-2.7.12.drv
+-python-2.7.12.drv
+-readline-6.3.tar.gz.drv
+-readline-6.3p08.drv
+-readline-6.3p08.drv
+-readline63-001.drv
+-readline63-002.drv
+-readline63-003.drv
+-readline63-004.drv
+-readline63-005.drv
+-readline63-006.drv
+-readline63-007.drv
+-readline63-008.drv
+-setup-hook.sh
+-sqlite-3.15.0.drv
+-sqlite-autoconf-3150000.tar.gz.drv
+-use-etc-ssl-certs.patch
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21101
+base-commit: 09fecd18b2ebf7d309478b90965110b1f02f4650
