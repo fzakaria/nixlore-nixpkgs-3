@@ -1,15 +1,25 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error enabling libvirtd
-Date: Sun, 11 Dec 2016 23:31:13 +0000
-Message-ID: <21011.c266316904@nixpkgs.nixlore.dev>
-In-Reply-To: <21011@nixpkgs.nixlore.dev>
-References: <21011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aptly: add bash completion
+Date: Mon, 12 Dec 2016 00:36:20 +0000
+Message-ID: <21046.rc91870822@nixpkgs.nixlore.dev>
+In-Reply-To: <21046.rc91860340@nixpkgs.nixlore.dev>
+References: <21046@nixpkgs.nixlore.dev> <21046.rc91860340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21011#issuecomment-266316904
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21046#discussion_r91870822
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still, you should understand, that `noXlibs` wasn't a culprit. I was able to build your configuration (with small fixes) in NixOps. The actual problem was during build phase, probably not all sources unpacked from source archive. You have tmp on tmpfs enabled, and Nix builds are done in `/tmp`, so I think you some tmpfs bug caused broken Nix builds.
+> diff --git a/pkgs/tools/misc/aptly/default.nix b/pkgs/tools/misc/aptly/default.nix
+> @@ -33,8 +33,8 @@ buildGoPackage {
+>  
+>    postInstall = ''
+>      rm $bin/bin/man
+> -    mkdir -p $out/etc/bash_completion.d
+> -    ln -s ${aptlyCompletionSrc}/aptly $out/etc/bash_completion.d
+> +    mkdir -p $out/share/bash-completion/completions
+> +    ln -s ${aptlyCompletionSrc}/aptly $out/share/bash-completion/completions
+
+Tnx!
