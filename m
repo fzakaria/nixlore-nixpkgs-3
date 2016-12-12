@@ -1,15 +1,23 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containers: add tests for hosts and macvlans
-Date: Mon, 12 Dec 2016 13:26:53 +0000
-Message-ID: <21096.c266430478@nixpkgs.nixlore.dev>
-In-Reply-To: <21096@nixpkgs.nixlore.dev>
-References: <21096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell: export `haskellBuildInputs`
+Date: Mon, 12 Dec 2016 13:49:32 +0000
+Message-ID: <21097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21096#issuecomment-266430478
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21097
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@montag451, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @aszlig and @peti to be potential reviewers.
+In certain cases one needs the buildInputs of a package to be available, e.g.
+for constructing a hoogle database (of which the provided ghc.withHoogle is a
+special case).
+
+Example:
+
+`hoogleLocal { packages = haskellPackage.somePkg.haskellBuildInputs; }`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21097
+base-commit: 09fecd18b2ebf7d309478b90965110b1f02f4650
