@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] common update script (do not merge, PR opened for comments)
-Date: Mon, 12 Dec 2016 14:21:43 +0000
-Message-ID: <20844.c266442549@nixpkgs.nixlore.dev>
-In-Reply-To: <20844@nixpkgs.nixlore.dev>
-References: <20844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tensorflow: 0.10.0 -> 0.12.0rc0
+Date: Mon, 12 Dec 2016 14:29:40 +0000
+Message-ID: <20794.c266444513@nixpkgs.nixlore.dev>
+In-Reply-To: <20794@nixpkgs.nixlore.dev>
+References: <20794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20844#issuecomment-266442549
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20794#issuecomment-266444513
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm propagating `updateScript` results in double update when `nix-shell update.nix --argstr maintainer garbas` is executed, i.e., both `firefox-bin` and `firefox-bin-unwrapped` will be updated.
+So do we need to wait for NixOS/patchelf#108 to be fixed? Or should we attempt a workaround?
