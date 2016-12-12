@@ -1,15 +1,15 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "peter-holm" <peter-holm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rebuild causes sudo to be required to adjust screen brightness
-Date: Sun, 11 Dec 2016 03:12:36 +0000
-Message-ID: <14168.c266257815@nixpkgs.nixlore.dev>
-In-Reply-To: <14168@nixpkgs.nixlore.dev>
-References: <14168@nixpkgs.nixlore.dev>
+Subject: Re: update-locatedb.service cannot create /var/cache
+Date: Mon, 12 Dec 2016 20:09:44 +0000
+Message-ID: <14132.c266538560@nixpkgs.nixlore.dev>
+In-Reply-To: <14132@nixpkgs.nixlore.dev>
+References: <14132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14168#issuecomment-266257815
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14132#issuecomment-266538560
+X-GitHub-Login: peter-holm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm seeing this on release-16.09.
+Just installed nixos. I to  get this errror. Is there any fix for this.?
