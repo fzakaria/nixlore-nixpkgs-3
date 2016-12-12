@@ -1,15 +1,15 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode: 1.6.1 -> 1.7.2
-Date: Mon, 12 Dec 2016 16:39:06 +0000
-Message-ID: <21033.c266480406@nixpkgs.nixlore.dev>
-In-Reply-To: <21033@nixpkgs.nixlore.dev>
-References: <21033@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_containers:_fix_broken_/etc/hosts_entries_when_?= =?utf-8?q?localAddress_contains_=E2=80=A6?=
+Date: Mon, 12 Dec 2016 17:28:52 +0000
+Message-ID: <20956.c266494829@nixpkgs.nixlore.dev>
+In-Reply-To: <20956@nixpkgs.nixlore.dev>
+References: <20956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21033#issuecomment-266480406
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20956#issuecomment-266494829
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@uralbash thanks for all the help! ☺️
+I don't understand why netmask is included into `localAddress` attribute. Shouldn't it be separate attribute? For example, I refer via `config.containers.ccc.localAddress` to my container IP, and I'm bitten by the fact that `localAddress` has different syntax for bridge and veth. @kampfschlaefer ?
