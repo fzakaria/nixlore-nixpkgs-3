@@ -1,15 +1,17 @@
 From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Builder helm from source
-Date: Mon, 12 Dec 2016 23:34:05 +0000
-Message-ID: <21106.c266588211@nixpkgs.nixlore.dev>
-In-Reply-To: <21106@nixpkgs.nixlore.dev>
-References: <21106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "helm (kubernetes): init at v2.0.2"
+Date: Mon, 12 Dec 2016 23:36:00 +0000
+Message-ID: <21107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21106#issuecomment-266588211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21107
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rlupton20 can't assign you, but here's the issue :)
+Reverts NixOS/nixpkgs#21075
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21107
+base-commit: b1db8295405cfd3fba167e13ea5831d969bcd9b1
