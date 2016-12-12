@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mendeley: 1.16.3 -> 1.17.7 - WIP
-Date: Mon, 12 Dec 2016 19:58:04 +0000
-Message-ID: <21093.r12536044@nixpkgs.nixlore.dev>
-In-Reply-To: <21093@nixpkgs.nixlore.dev>
-References: <21093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin.stdenv: remove openssl
+Date: Mon, 12 Dec 2016 19:58:08 +0000
+Message-ID: <21101.c266535504@nixpkgs.nixlore.dev>
+In-Reply-To: <21101@nixpkgs.nixlore.dev>
+References: <21101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21093#pullrequestreview-12536044
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21101#issuecomment-266535504
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I would recommend sticking with the vendor's Qt libraries unless you know they won't work. It is generally a lot of trouble to keep Qt versions in sync because there is no binary compatibility between versions. Also, Qt has a commercial license which allows vendors to make incompatible downstream patches.
+I think the main thing that brings in a lot of stuff is cmake, I'm not sure why it uses `--system-libs`.
