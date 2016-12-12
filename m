@@ -1,15 +1,34 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Ptival" <Ptival@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv 3.1.0: add patch fixing python use of FlannBasedMatcher.add
-Date: Mon, 12 Dec 2016 21:20:43 +0000
-Message-ID: <21086.c266556237@nixpkgs.nixlore.dev>
-In-Reply-To: <21086@nixpkgs.nixlore.dev>
-References: <21086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: 1.6.1 -> 1.7.2
+Date: Mon, 12 Dec 2016 21:31:45 +0000
+Message-ID: <21104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21086#issuecomment-266556237
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21104
+X-GitHub-Login: Ptival
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it's a bug that stops `FlannBasedMatcher` working from the python bindings and upstream hasn't made a release for quite a while, so this is the only way of having a working python `FlannBasedMatcher` in nix. And as for applications, well, there aren't any applications in nix depending on opencv, so I guess that would make opencv the application itself, no?
+###### Motivation for this change
+Updated version of vscode
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21104
+base-commit: f01769f4e2e2e0f35b4e6f364bf9a0b064711862
