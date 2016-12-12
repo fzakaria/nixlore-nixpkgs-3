@@ -1,17 +1,15 @@
-From: "uralbash" <uralbash@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode: 1.6.1 -> 1.7.2
-Date: Mon, 12 Dec 2016 07:30:48 +0000
-Message-ID: <21033.r12343688@nixpkgs.nixlore.dev>
-In-Reply-To: <21033@nixpkgs.nixlore.dev>
-References: <21033@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_containers:_fix_broken_/etc/hosts_entries_when_?= =?utf-8?q?localAddress_contains_=E2=80=A6?=
+Date: Mon, 12 Dec 2016 08:20:28 +0000
+Message-ID: <20956.merged.1481530828@nixpkgs.nixlore.dev>
+In-Reply-To: <20956@nixpkgs.nixlore.dev>
+References: <20956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21033#pullrequestreview-12343688
-X-GitHub-Login: uralbash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20956
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: uralbash <uralbash@users.noreply.github.com>
+Merged into master as ea5551b551d0d7f462b7f8e00e2bf86b2412a365.
