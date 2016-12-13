@@ -1,15 +1,31 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs manual: Remove obsolete warning
+Subject: [PATCH 1/1] nixpkgs manual: Remove obsolete warning
 Date: Tue, 13 Dec 2016 12:21:06 +0000
-Message-ID: <21117.c266724952@nixpkgs.nixlore.dev>
+Message-ID: <21117.patch.88c5899eb3f3@nixpkgs.nixlore.dev>
 In-Reply-To: <21117@nixpkgs.nixlore.dev>
 References: <21117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21117#issuecomment-266724952
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21117/commits/88c5899eb3f31599e7aabd13f15c1aa208255763
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lheckemann, thanks for your PR! By analyzing the history of the files in this pull request, we identified @vcunat, @edolstra and @dezgeg to be potential reviewers.
+PR #815 has already been merged
+---
+ doc/multiple-output.xml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/doc/multiple-output.xml b/doc/multiple-output.xml
+index b7a363c750e6..a81ad6ca9eb4 100644
+--- a/doc/multiple-output.xml
++++ b/doc/multiple-output.xml
+@@ -16,7 +16,6 @@
+ 
+ <section><title>Installing a split package</title>
+   <para>When installing a package via <varname>systemPackages</varname> or <command>nix-env</command> you have several options:</para>
+-  <warning><para>Currently <command>nix-env</command> almost always installs all outputs until https://github.com/NixOS/nix/pull/815 gets merged.</para></warning>
+   <itemizedlist>
+     <listitem><para>You can install particular outputs explicitly, as each is available in the Nix language as an attribute of the package.  The <varname>outputs</varname> attribute contains a list of output names.</para></listitem>
+     <listitem><para>You can let it use the default outputs.  These are handled by <varname>meta.outputsToInstall</varname> attribute that contains a list of output names.</para>
