@@ -1,36 +1,42 @@
-From: "bnikolic" <bnikolic@users.noreply.github.com>
+From: "Bojan Nikolic" <b.nikolic@mrao.cam.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bazaar: enable sftp transport
-Date: Tue, 13 Dec 2016 22:16:00 +0000
-Message-ID: <21132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bazaar: enable sftp transport
+Date: Tue, 13 Dec 2016 22:16:01 +0000
+Message-ID: <21132.patch.a98c803f57fe@nixpkgs.nixlore.dev>
+In-Reply-To: <21132@nixpkgs.nixlore.dev>
+References: <21132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21132/commits/a98c803f57fee39d1c9dd58073fc6af513f4809a
 X-GitHub-Login: bnikolic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 SFTP transport needs python paramiko package, which is now an optional
 input
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/version-management/bazaar/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21132
-base-commit: 586dd2a3bb8d825fa2479a2f3b816cc6d38e7686
+diff --git a/pkgs/applications/version-management/bazaar/default.nix b/pkgs/applications/version-management/bazaar/default.nix
+index a397acddbcfa..47d667a0c067 100644
+--- a/pkgs/applications/version-management/bazaar/default.nix
++++ b/pkgs/applications/version-management/bazaar/default.nix
+@@ -1,4 +1,6 @@
+-{ stdenv, fetchurl, python2Packages }:
++{ stdenv, fetchurl, python2Packages
++, withSFTP ? true
++ }:
+ 
+ python2Packages.buildPythonApplication rec {
+   version = "2.7";
+@@ -12,6 +14,9 @@ python2Packages.buildPythonApplication rec {
+ 
+   doCheck = false;
+ 
++  propagatedBuildInputs = []
++  ++ stdenv.lib.optionals withSFTP [ python2Packages.paramiko ];
++
+   # Bazaar can't find the certificates alone
+   patches = [ ./add_certificates.patch ];
+   postPatch = ''
