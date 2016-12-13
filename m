@@ -1,39 +1,34 @@
 From: "Tomas Hlavaty" <tom@logand.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ecl: add threadSupport option
-Date: Tue, 13 Dec 2016 21:39:36 +0000
-Message-ID: <21130.patch.b23b7a81748f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] toxic: fix arm build
+Date: Tue, 13 Dec 2016 21:39:37 +0000
+Message-ID: <21130.patch.e4db40ad2374@nixpkgs.nixlore.dev>
 In-Reply-To: <21130@nixpkgs.nixlore.dev>
 References: <21130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21130/commits/b23b7a81748f8d1ae9c746de41090f2bd0448e0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21130/commits/e4db40ad2374aa28b59cd15027f5d7248e84bd1e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ecl/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../networking/instant-messengers/toxic/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/ecl/default.nix b/pkgs/development/compilers/ecl/default.nix
-index cfaf8184c690..60293fa2ec18 100644
---- a/pkgs/development/compilers/ecl/default.nix
-+++ b/pkgs/development/compilers/ecl/default.nix
-@@ -3,6 +3,7 @@
- , gmp, mpfr, libffi, makeWrapper
- , noUnicode ? false
- , gcc
-+, threadSupport ? true
- }:
- let
-   s = # Generated upstream information
-@@ -30,7 +31,7 @@ stdenv.mkDerivation {
-   };
+diff --git a/pkgs/applications/networking/instant-messengers/toxic/default.nix b/pkgs/applications/networking/instant-messengers/toxic/default.nix
+index 414b36b05e39..be72895b430a 100644
+--- a/pkgs/applications/networking/instant-messengers/toxic/default.nix
++++ b/pkgs/applications/networking/instant-messengers/toxic/default.nix
+@@ -17,9 +17,9 @@ stdenv.mkDerivation rec {
  
-   configureFlags = [
--    "--enable-threads"
-+    (if threadSupport then "--enable-threads" else "--disable-threads")
-     "--with-gmp-prefix=${gmp.dev}"
-     "--with-libffi-prefix=${libffi.dev}"
-     ]
+   nativeBuildInputs = [ pkgconfig libconfig ];
+   buildInputs = [
+-    libtoxcore-dev libsodium ncurses libqrencode curl
++    libtoxcore-dev libsodium ncurses curl
+   ] ++ stdenv.lib.optionals (!stdenv.isArm) [
+-    openal libvpx freealut
++    openal libvpx freealut libqrencode
+   ];
+ 
+   meta = with stdenv.lib; {
