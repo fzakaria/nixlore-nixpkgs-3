@@ -1,15 +1,38 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "goetzst" <goetzst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_{4_8,grsec_nixos}: patch to fix build failure
-Date: Tue, 13 Dec 2016 13:40:56 +0000
-Message-ID: <21118.c266740910@nixpkgs.nixlore.dev>
-In-Reply-To: <21118@nixpkgs.nixlore.dev>
-References: <21118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2016.12.01 -> 2016.12.12
+Date: Tue, 13 Dec 2016 13:41:21 +0000
+Message-ID: <21122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21118#issuecomment-266740910
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21122
+X-GitHub-Login: goetzst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2 thumbs up and a LGTM is enough for me. I'll give @joachifm / @fpletz an hour or so more time to respond, then merge.
+###### Motivation for this change
+youtube-dl update
+most notable changes:
++ [utils] Add common user agents map
++ [common] Recognize HLS manifests that contain video only formats
++ [socks] Fix error reporting
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21122
+base-commit: b1c20ad384ddc1cd720fb9619a748506815167b0
