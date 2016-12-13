@@ -1,33 +1,36 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "bnikolic" <bnikolic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fail2ban service : improve ssh jail
-Date: Tue, 13 Dec 2016 22:04:13 +0000
-Message-ID: <21131.patch.9f0a5f3e30a0@nixpkgs.nixlore.dev>
-In-Reply-To: <21131@nixpkgs.nixlore.dev>
-References: <21131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazaar: enable sftp transport
+Date: Tue, 13 Dec 2016 22:16:00 +0000
+Message-ID: <21132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21131/commits/9f0a5f3e30a016f0952f4e7638566a54a1621fb8
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21132
+X-GitHub-Login: bnikolic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Improvement to the ssh-iptables to block the port(s) actually defined
-for sshd in config.services.openssh.ports
----
- nixos/modules/services/security/fail2ban.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-index 22e3bb0066cc..716ae7a2d2f4 100644
---- a/nixos/modules/services/security/fail2ban.nix
-+++ b/nixos/modules/services/security/fail2ban.nix
-@@ -143,7 +143,7 @@ in
-     services.fail2ban.jails.ssh-iptables =
-       ''
-         filter   = sshd
--        action   = iptables[name=SSH, port=ssh, protocol=tcp]
-+        action   = iptables-multiport[name=SSH, port="${concatMapStringsSep "," (p: toString p) config.services.openssh.ports}", protocol=tcp]
-         maxretry = 5
-       '';
- 
+SFTP transport needs python paramiko package, which is now an optional
+input
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21132
+base-commit: 586dd2a3bb8d825fa2479a2f3b816cc6d38e7686
