@@ -1,37 +1,30 @@
-From: "boronine" <boronine@users.noreply.github.com>
+From: "Alexei Boronine" <alexei.boronine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haxe: enable darwin platform
-Date: Tue, 13 Dec 2016 17:26:50 +0000
-Message-ID: <21127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haxe: enable darwin platform
+Date: Tue, 13 Dec 2016 17:26:51 +0000
+Message-ID: <21127.patch.d3877307e502@nixpkgs.nixlore.dev>
+In-Reply-To: <21127@nixpkgs.nixlore.dev>
+References: <21127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21127/commits/d3877307e5026b409de380ec2a7929db12dbcb37
 X-GitHub-Login: boronine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Darwin support for Neko is merged: https://github.com/NixOS/nixpkgs/pull/21072
-
-This dependency was the only thing prohibiting Haxe from building on Darwin!
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/haxe/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21127
-base-commit: c5ed16406ba556cf09e1c3035b23803d25d4ecbf
+diff --git a/pkgs/development/compilers/haxe/default.nix b/pkgs/development/compilers/haxe/default.nix
+index f70fbcf583c2..a2afcc773802 100644
+--- a/pkgs/development/compilers/haxe/default.nix
++++ b/pkgs/development/compilers/haxe/default.nix
+@@ -37,6 +37,6 @@ stdenv.mkDerivation {
+     homepage = http://haxe.org;
+     license = with licenses; [ gpl2 bsd2 /*?*/ ];  # -> docs/license.txt
+     maintainers = [ maintainers.marcweber ];
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+   };
+ }
