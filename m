@@ -1,32 +1,35 @@
-From: "Maarten Hoogendoorn" <maarten@moretea.nl>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] kubernetes vm test: make dig and netcat available
-Date: Tue, 13 Dec 2016 14:27:55 +0000
-Message-ID: <21125.patch.9f892de069b5@nixpkgs.nixlore.dev>
-In-Reply-To: <21125@nixpkgs.nixlore.dev>
-References: <21125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ponyc: 0.9.0 -> 0.10.0
+Date: Tue, 13 Dec 2016 14:42:01 +0000
+Message-ID: <21126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21125/commits/9f892de069b5dbe4edc94e6f1142eccda34be991
-X-GitHub-Login: moretea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21126
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dig could not be found in the test cases. Adding it as a global package
-fixes this.
----
- nixos/tests/kubernetes.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/nixos/tests/kubernetes.nix b/nixos/tests/kubernetes.nix
-index 273bd3c80c19..dcd25e211971 100644
---- a/nixos/tests/kubernetes.nix
-+++ b/nixos/tests/kubernetes.nix
-@@ -59,6 +59,7 @@ in {
-             virtualisation.diskSize = 2048;
- 
-             programs.bash.enableCompletion = true;
-+            environment.systemPackages = with pkgs; [ netcat bind ];
- 
-             services.kubernetes.roles = ["master" "node"];
-             virtualisation.docker.extraOptions = "--iptables=false --ip-masq=false -b cbr0";
+New Pony release https://github.com/ponylang/ponyc/releases/tag/0.10.0
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21126
+base-commit: df07922e3e26ead710bbcabec53f290feb12dd04
