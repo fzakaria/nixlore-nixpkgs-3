@@ -1,24 +1,39 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SHENZHEN I/O on Steam
-Date: Tue, 13 Dec 2016 00:08:25 +0000
-Message-ID: <21109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tigervnc: fix missing Xvnc (xauth)
+Date: Tue, 13 Dec 2016 00:12:25 +0000
+Message-ID: <21110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21109
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21110
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The SHENZHEN I/O game on Steam launches after overriding `LD_LIBRARY_PATH`. Sadly this means it can't then load libGL on NixOS. I had to modify the launcher script under `~/.steam/steam/steamapps/common/SHENZHEN IO/Shenzhen` so that it would prepend, instead of override:
+###### Motivation for this change
 
-```bash
-export LD_LIBRARY_PATH=$STEAM_LD_LIBRARY_PATH${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH
-```
 
-I emailed this to the creator of the game but they indicated that NixOS is not supported and so may not be able to do any work for it.
+###### Things done
 
-Do we have any mechanism for patching a Steam game ourselves?
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/21109
+
+
+the xorg patch was not applied.
+Also a different root for `make install` is needed.
+In addition more unnessary option are disabled.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21110
+base-commit: 6a7486a9cef9f98d10667ff12d70ed5857ebe836
