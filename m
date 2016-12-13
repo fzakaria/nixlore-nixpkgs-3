@@ -1,15 +1,17 @@
-From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
+From: "mikael-andersson" <mikael-andersson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cannot get backtrace from rustfmt (and presumably other rust programs)
-Date: Mon, 28 Nov 2016 08:35:08 +0000
-Message-ID: <15524.c263211727@nixpkgs.nixlore.dev>
-In-Reply-To: <15524@nixpkgs.nixlore.dev>
-References: <15524@nixpkgs.nixlore.dev>
+Subject: Re: keepass: no way to install plugins
+Date: Tue, 13 Dec 2016 21:08:24 +0000
+Message-ID: <15514.c266862459@nixpkgs.nixlore.dev>
+In-Reply-To: <15514@nixpkgs.nixlore.dev>
+References: <15514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15524#issuecomment-263211727
-X-GitHub-Login: FlorentBecker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15514#issuecomment-266862459
+X-GitHub-Login: mikael-andersson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, haven't checked since then.
+@steveeJ Is it still not working for you? I can try to help but I do not remember all steps to get it to work. I think I installed it from here: https://addons.mozilla.org/en-US/firefox/addon/keefox/
+
+As for Keepass, I think I installed it by unpacking the portable version in a folder rather than installing it from the NixOS repo. The reason was because I did not really know how to install the Keepass plugins with NixOS.
