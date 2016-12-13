@@ -1,43 +1,35 @@
-From: "luispedro" <luispedro@users.noreply.github.com>
+From: "Luis Pedro Coelho" <luis@luispedro.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.natbib: fix for Python 3.5
-Date: Tue, 13 Dec 2016 10:46:35 +0000
-Message-ID: <21114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.natbib: fix for Python 3.5
+Date: Tue, 13 Dec 2016 10:46:36 +0000
+Message-ID: <21114.patch.ce25b0c39577@nixpkgs.nixlore.dev>
+In-Reply-To: <21114@nixpkgs.nixlore.dev>
+References: <21114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21114/commits/ce25b0c3957740bca9243270f7a98cece7823438
 X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-natsort was not working in Python 3.5 even though it is a supported version.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-No binaries
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Bugfix
-
-
----
-
-
 pathlib is part of the standard library starting in version 3.5.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/21114
-base-commit: 50466c2d4feca9eee52815eebb30ab6c62dc4deb
+ pkgs/top-level/python-packages.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 87cd2970fabe..f3ca8aa29e44 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8250,8 +8250,9 @@ in {
+         pytestflakes
+         pytestpep8
+         mock
+-        pathlib
+-      ];
++      ]
++      # pathlib was made part of standard library in 3.5:
++      ++ (optionals (pythonOlder "3.4") [ pathlib ]);
+ 
+     meta = {
+       description = "Natural sorting for python";
