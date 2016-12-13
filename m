@@ -1,13 +1,13 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Emacs macport version fix
-Date: Tue, 13 Dec 2016 18:29:13 +0000
-Message-ID: <20706.rc92234044@nixpkgs.nixlore.dev>
-In-Reply-To: <20706.patch.558551399df9@nixpkgs.nixlore.dev>
-References: <20706@nixpkgs.nixlore.dev> <20706.patch.558551399df9@nixpkgs.nixlore.dev>
+Date: Tue, 13 Dec 2016 22:08:05 +0000
+Message-ID: <20706.rc92278059@nixpkgs.nixlore.dev>
+In-Reply-To: <20706.rc92234044@nixpkgs.nixlore.dev>
+References: <20706@nixpkgs.nixlore.dev> <20706.rc92234044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20706#discussion_r92234044
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20706#discussion_r92278059
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  CFLAGS = "-O3 -DMAC_OS_X_VERSION_MAX_ALLOWED=1090";
 > +  CFLAGS = "-O3 -DMAC_OS_X_VERSION_MAX_ALLOWED=1090 -DMAC_OS_X_VERSION_MIN_REQUIRED=1090";
 
-This looks a little strange, do we need both?
+Well we can't have MAC_OS_X_VERSION_MAX_ALLOWED without MAC_OS_X_VERSION_MIN_REQUIRED because max allowed can't be less than min required (which it is with the latest apple-sdk). Why MAC_OS_X_VERSION_MAX_ALLOWED is necessary is unclear but it seems to fail without it.
