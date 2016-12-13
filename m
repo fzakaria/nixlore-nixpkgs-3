@@ -1,31 +1,34 @@
-From: "Tomas Hlavaty" <tom@logand.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ffmpeg: respect sdlSupport option
-Date: Tue, 13 Dec 2016 21:39:38 +0000
-Message-ID: <21130.patch.20f138c3d7fb@nixpkgs.nixlore.dev>
-In-Reply-To: <21130@nixpkgs.nixlore.dev>
-References: <21130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fail2ban service: improve ssh jail
+Date: Tue, 13 Dec 2016 22:04:10 +0000
+Message-ID: <21131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21130/commits/20f138c3d7fb30340092e0569796b2b68840d9ac
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21131
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+The default jail defined for sshd was blocking the port tcp/22 regardless of what is actually configured for the openssh daemon through config.services.openssh.ports
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index f6c40fa5dd00..0ac82f98a24b 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -148,7 +148,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     bzip2 fontconfig freetype gnutls libiconv lame libass libogg libtheora
--    libvdpau libvorbis lzma SDL soxr x264 x265 xvidcore zlib libopus
-+    libvdpau libvorbis lzma soxr x264 x265 xvidcore zlib libopus
-   ] ++ optional openglSupport mesa
-     ++ optionals (!isDarwin && !isArm) [ libvpx libpulseaudio ] # Need to be fixed on Darwin and ARM
-     ++ optional ((isLinux || isFreeBSD) && !isArm) libva
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21131
+base-commit: 1bb96c202dada87398cc88ec64f15fbee0d1477a
