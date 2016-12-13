@@ -1,22 +1,19 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: powerline commands fail due to a missing module
-Date: Tue, 13 Dec 2016 20:56:21 +0000
-Message-ID: <20167.c266859378@nixpkgs.nixlore.dev>
-In-Reply-To: <20167@nixpkgs.nixlore.dev>
-References: <20167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-24.5-mac-5.15: fixed package by adding build tools
+Date: Tue, 13 Dec 2016 22:25:52 +0000
+Message-ID: <20536.r12794095@nixpkgs.nixlore.dev>
+In-Reply-To: <20536@nixpkgs.nixlore.dev>
+References: <20536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20167#issuecomment-266859378
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20536#pullrequestreview-12794095
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot reproduce the issue. I build it using the nixpkgs revision you provided, but the execution of the above command leads to:
+Approved.
 
-```
-usage: powerline-config [-h] [-p PATH] {tmux,shell} ...
-powerline-config: error: invalid choice: 'bash' (choose from 'tmux', 'shell')
-```
+This probably explains the issues I was seeing with #20706
 
-cc maintainer @lovek323  Maybe you have an idea?
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
