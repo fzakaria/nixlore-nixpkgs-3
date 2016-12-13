@@ -1,15 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ponyc: 0.9.0 -> 0.10.0
-Date: Tue, 13 Dec 2016 15:42:53 +0000
-Message-ID: <21126.c266772561@nixpkgs.nixlore.dev>
-In-Reply-To: <21126@nixpkgs.nixlore.dev>
-References: <21126@nixpkgs.nixlore.dev>
+Subject: Re: Build cache is somehow invalidated when using a GitHub channel link
+Date: Tue, 13 Dec 2016 16:25:05 +0000
+Message-ID: <21124.c266785537@nixpkgs.nixlore.dev>
+In-Reply-To: <21124@nixpkgs.nixlore.dev>
+References: <21124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21126#issuecomment-266772561
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21124#issuecomment-266785537
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged. Thanks!
+Have you tried with a `.tar.gz` url?
