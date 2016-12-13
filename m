@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv3: pull patches only if necessary
-Date: Tue, 13 Dec 2016 11:05:52 +0000
-Message-ID: <21116.c266710477@nixpkgs.nixlore.dev>
-In-Reply-To: <21116@nixpkgs.nixlore.dev>
-References: <21116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoPackage: remove go version from name
+Date: Tue, 13 Dec 2016 11:35:11 +0000
+Message-ID: <21111.c266716222@nixpkgs.nixlore.dev>
+In-Reply-To: <21111@nixpkgs.nixlore.dev>
+References: <21111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21116#issuecomment-266710477
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21111#issuecomment-266716222
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdaiter, thanks for your PR! By analyzing the history of the files in this pull request, we identified @abbradar, @cpages and @bjornfor to be potential reviewers.
+Yeah maybe. I'm not convinced the naming for `build<lang>Application` is really good, the "application" term is way overloaded. But consistency is good.
+
+I'll merge this PR for now and we can consider the naming bit later on.
