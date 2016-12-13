@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build cache is somehow invalidated when using a GitHub channel link
-Date: Tue, 13 Dec 2016 16:25:05 +0000
-Message-ID: <21124.c266785537@nixpkgs.nixlore.dev>
-In-Reply-To: <21124@nixpkgs.nixlore.dev>
-References: <21124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigervnc: fix missing Xvnc (xauth)
+Date: Tue, 13 Dec 2016 16:27:23 +0000
+Message-ID: <21110.merged.1481646443@nixpkgs.nixlore.dev>
+In-Reply-To: <21110@nixpkgs.nixlore.dev>
+References: <21110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21124#issuecomment-266785537
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21110
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tried with a `.tar.gz` url?
+Merged into master as 8aecafcf5e53c1511a567b4d6e3a11b573d6b9aa.
