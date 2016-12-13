@@ -1,43 +1,40 @@
 From: "moretea" <moretea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Watir
-Date: Tue, 13 Dec 2016 14:18:47 +0000
-Message-ID: <21073.c266749641@nixpkgs.nixlore.dev>
-In-Reply-To: <21073@nixpkgs.nixlore.dev>
-References: <21073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] kubernetes: 1.4.6 -> 1.5.1
+Date: Tue, 13 Dec 2016 14:27:50 +0000
+Message-ID: <21125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21073#issuecomment-266749641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21125
 X-GitHub-Login: moretea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears that Watir is also published as a ruby gem and is supposed to be used as a DSL. Are you familiar with the ruby ecosystem?
+###### Motivation for this change
 
-You could package it yourself locally with the following few steps.
-1. Create a `Gemfile` containing
+Updating k8s to <s>1.5.0</s> 1.5.1, which supports the Container Runtime Interface.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+The tests fail at the moment, because the kube-apiserver has some ACL problem:
 ```
-source "https://rubygems.org"
-gem "watir"
+kubernetes# [   88.484428] kube-apiserver[785]: [192.482µs] [167.339µs] Conversion doneError from server (Forbidden): error when creating "/nix/store/yi7231sbjw2b15ywp9anfac7i2innlm6-redis-master-pod.json": pods "redis" is forbidden: service account default/default was not found, retry after the service account is created
 ```
-2. Resolve all ruby dependencies with bundler. This generates a `Gemfile.lock` file
-```
-`nix-build '<nixpkgs>' -A bundler`/bin/bundler lock
-```
-3. Run bundix to create a `gemset.nix` file from `Gemfile.lock`
-```
-`nix-build '<nixpkgs>' -A bundix`/bin/bundix
-```
-4. Use it in a nix expression (skeleton provided below)
-```
-with import <nixpkgs> {};
-{
-  env = bundlerEnv {
-    name = "watir-env";
-    gemfile = ./Gemfile;
-    lockfile = ./Gemfile.lock;
-    gemset = ./gemset.nix;
-  };
-}
-```
-For a walkthrough see e.g. http://blog.arkency.com/2016/04/packaging-ruby-programs-in-nixos/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21125
+base-commit: d6517b6e5e111e85ce46c97b366d5f2493533188
