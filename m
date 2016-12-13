@@ -1,28 +1,43 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "moretea" <moretea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build cache is somehow invalidated when using a GitHub channel link
-Date: Tue, 13 Dec 2016 14:16:10 +0000
-Message-ID: <21124@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Watir
+Date: Tue, 13 Dec 2016 14:18:47 +0000
+Message-ID: <21073.c266749641@nixpkgs.nixlore.dev>
+In-Reply-To: <21073@nixpkgs.nixlore.dev>
+References: <21073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21124
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21073#issuecomment-266749641
+X-GitHub-Login: moretea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm on macOS. If I try to run the following command, most of the packages I need are downloaded from the cache:
+It appears that Watir is also published as a ruby gem and is supposed to be used as a DSL. Are you familiar with the ruby ecosystem?
 
-```shell
-NIX_PATH=nixpkgs=https://d3g5gsiof5omrk.cloudfront.net/nixpkgs/nixpkgs-17.03pre96825.497e6d2/nixexprs.tar.xz nix-shell -p nixops
+You could package it yourself locally with the following few steps.
+1. Create a `Gemfile` containing
 ```
-
-However, if I run *this* command, it tries to build almost everything from source!
-
-```shell
-NIX_PATH=nixpkgs=https://github.com/NixOS/nixpkgs-channels/archive/497e6d2f1d149f5fbe004e15fe8c384eed993943.zip nix-shell -p nixops
+source "https://rubygems.org"
+gem "watir"
 ```
-
-These are both theoretically pointing to the same hashes. I downloaded both URLs, unpacked them, and did a diff, which can be seen here: http://lpaste.net/3692518688725925888
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21124
+2. Resolve all ruby dependencies with bundler. This generates a `Gemfile.lock` file
+```
+`nix-build '<nixpkgs>' -A bundler`/bin/bundler lock
+```
+3. Run bundix to create a `gemset.nix` file from `Gemfile.lock`
+```
+`nix-build '<nixpkgs>' -A bundix`/bin/bundix
+```
+4. Use it in a nix expression (skeleton provided below)
+```
+with import <nixpkgs> {};
+{
+  env = bundlerEnv {
+    name = "watir-env";
+    gemfile = ./Gemfile;
+    lockfile = ./Gemfile.lock;
+    gemset = ./gemset.nix;
+  };
+}
+```
+For a walkthrough see e.g. http://blog.arkency.com/2016/04/packaging-ruby-programs-in-nixos/
