@@ -1,15 +1,27 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sssd: init at 1.14.2
-Date: Wed, 14 Dec 2016 16:47:41 +0000
-Message-ID: <21150.c267086696@nixpkgs.nixlore.dev>
-In-Reply-To: <21150@nixpkgs.nixlore.dev>
-References: <21150@nixpkgs.nixlore.dev>
+Date: Wed, 14 Dec 2016 16:50:12 +0000
+Message-ID: <21150.rc92436912@nixpkgs.nixlore.dev>
+In-Reply-To: <21150.patch.c438b8187f33@nixpkgs.nixlore.dev>
+References: <21150@nixpkgs.nixlore.dev> <21150.patch.c438b8187f33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21150#issuecomment-267086696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21150#discussion_r92436912
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any guarantees which glibc gives on ABI stability of NSS modules? If yes, we may want weaken path requirements (ideally it would be just `/run/nss-modules/` if ABI hasn't changed and is guaranteed to be forward-compatible, but we can do e.g. `/run/nss-modules/${glibc.version}/`). This is to ease pain when having packages compiled against different glibc versions in the system (e.g. right after the switch, or from `nix-env`).
+> diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://fedorahosted.org/released/${name}/${name}-${version}.tar.gz";
+> +    sha256 = "3fd8fe8e6ee9f50b33eecd1bcccfaa44791f30d4e5f3113ba91457ba5f411f85";
+> +  };
+> +
+> +  preConfigure = ''
+> +    cd "$NIX_BUILD_TOP/$name-$version"
+
+This and further those should be unnecesary -- you don't change directory anywhere else.
