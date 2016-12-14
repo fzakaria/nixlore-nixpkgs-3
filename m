@@ -1,35 +1,17 @@
-From: "guyonvarch" <guyonvarch@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffcast: init at 2.5.0
-Date: Wed, 14 Dec 2016 11:45:33 +0000
-Message-ID: <21141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kubernetes: 1.4.6 -> 1.5.1
+Date: Wed, 14 Dec 2016 11:45:34 +0000
+Message-ID: <21125.r12889861@nixpkgs.nixlore.dev>
+In-Reply-To: <21125@nixpkgs.nixlore.dev>
+References: <21125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21141
-X-GitHub-Login: guyonvarch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21125#pullrequestreview-12889861
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Approved.
 
-Add ffcast package
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21141
-base-commit: 17d0a570abc021213053c9971342fdf72293693d
+Reviewed-by: kamilchm <kamilchm@users.noreply.github.com>
