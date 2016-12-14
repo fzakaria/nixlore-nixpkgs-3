@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bird: refactor module
-Date: Wed, 14 Dec 2016 16:20:24 +0000
-Message-ID: <21149.c267078657@nixpkgs.nixlore.dev>
-In-Reply-To: <21149@nixpkgs.nixlore.dev>
-References: <21149@nixpkgs.nixlore.dev>
+Subject: Re: Upgrade Terraform package
+Date: Wed, 14 Dec 2016 16:36:24 +0000
+Message-ID: <21140.c267083366@nixpkgs.nixlore.dev>
+In-Reply-To: <21140@nixpkgs.nixlore.dev>
+References: <21140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21149#issuecomment-267078657
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21140#issuecomment-267083366
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Lassulus, @nathan7 and @wkennington to be potential reviewers.
+Updated in https://github.com/NixOS/nixpkgs/pull/21139
