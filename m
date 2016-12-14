@@ -1,16 +1,16 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.discordpy: init at 0.15.1
-Date: Wed, 14 Dec 2016 18:36:04 +0000
-Message-ID: <21076.c267116990@nixpkgs.nixlore.dev>
-In-Reply-To: <21076@nixpkgs.nixlore.dev>
-References: <21076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fail2ban service: improve ssh jail
+Date: Wed, 14 Dec 2016 18:50:50 +0000
+Message-ID: <21131.c267121020@nixpkgs.nixlore.dev>
+In-Reply-To: <21131@nixpkgs.nixlore.dev>
+References: <21131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21076#issuecomment-267116990
-X-GitHub-Login: schneefux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21131#issuecomment-267121020
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh it seems to work with the recent aiohttp as well :)
-I split the PR and refactored it to adapt your packaging style.
+Thanks @globin 
+Yes sorry about the remote-tracking commits... will avoid playing with Github Desktop on something intended to become a PR on Nixos from now on. :)
