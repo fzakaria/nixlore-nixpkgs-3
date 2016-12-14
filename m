@@ -1,17 +1,16 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "fubarbaz" <fubarbaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shell_cmds: init at 198
-Date: Wed, 14 Dec 2016 10:15:17 +0000
-Message-ID: <21133.r12873226@nixpkgs.nixlore.dev>
-In-Reply-To: <21133@nixpkgs.nixlore.dev>
-References: <21133@nixpkgs.nixlore.dev>
+Subject: Upgrade Terraform package
+Date: Wed, 14 Dec 2016 10:32:55 +0000
+Message-ID: <21140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21133#pullrequestreview-12873226
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21140
+X-GitHub-Login: fubarbaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Current version is 0.7.13.
 
-looks good, apart from the osx version
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21140
