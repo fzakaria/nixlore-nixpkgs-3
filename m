@@ -1,15 +1,35 @@
-From: "kierdavis" <kierdavis@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ntpd.service does not shut down cleanly
-Date: Wed, 14 Dec 2016 00:40:55 +0000
-Message-ID: <21136.c266907780@nixpkgs.nixlore.dev>
-In-Reply-To: <21136@nixpkgs.nixlore.dev>
-References: <21136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] use symlink to ensure cupsd.conf PATH always points to a valid store path
+Date: Wed, 14 Dec 2016 02:39:08 +0000
+Message-ID: <21137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21136#issuecomment-266907780
-X-GitHub-Login: kierdavis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21137
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-P.S. my `configuration.nix` is split into about 12 files to make it easier for me to find options, but much harder to attach it to a Github issue. At some point in the near future I'll merge as much of it as I can into one file and attach it, in case it helps diagnose this problem. It seems like the problem must be fairly system- or configuration-specific, since if this issue affected other people the extra 90 seconds added to the time it takes to shut down would surely be noticeable.
+###### Motivation for this change
+
+even if cups rewrites its config file due to config changes made through
+its web-based management UI, we need to keep the PATH pointing to
+currently-live nix store directories.  fixes #20806.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21137
+base-commit: 22211307104f10ab788c4c3afee7aa81a82239de
