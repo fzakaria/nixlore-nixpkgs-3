@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plymouth not useable as a systempkg
-Date: Mon, 05 Dec 2016 15:08:28 +0000
-Message-ID: <7400.closed.1480950508@nixpkgs.nixlore.dev>
-In-Reply-To: <7400@nixpkgs.nixlore.dev>
-References: <7400@nixpkgs.nixlore.dev>
+Subject: Re: Travis-CI generates false-positives for Haskell packages
+Date: Wed, 14 Dec 2016 01:46:17 +0000
+Message-ID: <7304.c266918522@nixpkgs.nixlore.dev>
+In-Reply-To: <7304@nixpkgs.nixlore.dev>
+References: <7304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7400
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7304#issuecomment-266918522
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@peti Would it be possible to use recurseIntoAttrs for haskellPackages or is the package set too large?
