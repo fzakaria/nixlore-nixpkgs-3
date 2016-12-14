@@ -1,15 +1,22 @@
-From: "kierdavis" <kierdavis@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ntpd.service does not shut down cleanly
-Date: Wed, 14 Dec 2016 22:17:16 +0000
-Message-ID: <21136.c267174477@nixpkgs.nixlore.dev>
-In-Reply-To: <21136@nixpkgs.nixlore.dev>
-References: <21136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add 'extraQemuOpts' to makeTest
+Date: Wed, 14 Dec 2016 22:19:34 +0000
+Message-ID: <21098.rc92502933@nixpkgs.nixlore.dev>
+In-Reply-To: <21098.patch.9c64719b6227@nixpkgs.nixlore.dev>
+References: <21098@nixpkgs.nixlore.dev> <21098.patch.9c64719b6227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21136#issuecomment-267174477
-X-GitHub-Login: kierdavis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21098#discussion_r92502933
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 sadly adding those options doesn't seem to have affected it at all - ntpd is still defunct at startup, and the same strace output is produced when trying to stop the service.
+> diff --git a/nixos/lib/testing.nix b/nixos/lib/testing.nix
+> @@ -74,6 +74,7 @@ rec {
+>      , makeCoverageReport ? false
+>      , enableOCR ? false
+>      , name ? "unnamed"
+> +    , extraQemuOpts ? null # Extra options for QEMU passed to all VM's. String expected
+
+Would a list works here/make sense? There would be also escapeShellArgs (with an trailing `s`).
