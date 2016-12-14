@@ -1,27 +1,34 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add 'extraQemuOpts' to makeTest
-Date: Wed, 14 Dec 2016 14:56:57 +0000
-Message-ID: <21098.rc92409251@nixpkgs.nixlore.dev>
-In-Reply-To: <21098.patch.9c64719b6227@nixpkgs.nixlore.dev>
-References: <21098@nixpkgs.nixlore.dev> <21098.patch.9c64719b6227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] man-pages: fix conflict with shadow-utils
+Date: Wed, 14 Dec 2016 15:13:04 +0000
+Message-ID: <21147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21098#discussion_r92409251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21147
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing.nix b/nixos/lib/testing.nix
-> @@ -114,14 +115,16 @@ rec {
-> [...]
->            wrapProgram $out/bin/nixos-run-vms \
->              --add-flags "$vms" \
->              ${lib.optionalString enableOCR "--prefix PATH : '${ocrProg}/bin'"} \
->              --set tests 'startAll; joinAll;' \
->              --set VLANS '${toString vlans}' \
-> -            ${lib.optionalString (builtins.length vms == 1) "--set USE_SERIAL 1"}
-> +            ${lib.optionalString (builtins.length vms == 1) "--set USE_SERIAL 1"} \
-> +            ${lib.optionalString (extraQemuOpts != null) ''--set QEMU_OPTS "${extraQemuOpts}"''}
+###### Motivation for this change
 
-Can extraQemuOpts contain `"`? In this case we should escape them at least.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21147
+base-commit: ebd85b632af4992307111b400143820802b494c6
