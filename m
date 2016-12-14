@@ -1,16 +1,35 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fail2ban service: improve ssh jail
-Date: Wed, 14 Dec 2016 18:50:50 +0000
-Message-ID: <21131.c267121020@nixpkgs.nixlore.dev>
-In-Reply-To: <21131@nixpkgs.nixlore.dev>
-References: <21131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] packagekit: add 'enableNixBackend' as an option
+Date: Wed, 14 Dec 2016 18:55:56 +0000
+Message-ID: <21157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21131#issuecomment-267121020
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21157
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @globin 
-Yes sorry about the remote-tracking commits... will avoid playing with Github Desktop on something intended to become a PR on Nixos from now on. :)
+###### Motivation for this change packagekit: add 'enableNixBackend' as an option 
+packagekit doesn't compile on my computers because of a broken nix-backend.
+i am not good at fixing cpp, so i cant really analyse the source. 
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21157
+base-commit: a1892edcee7da13fb4dda1a2e6fc22b9d904671b
