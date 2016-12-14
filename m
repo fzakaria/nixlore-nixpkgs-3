@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazaar: enable sftp transport
-Date: Wed, 14 Dec 2016 14:03:54 +0000
-Message-ID: <21132.merged.1481724234@nixpkgs.nixlore.dev>
-In-Reply-To: <21132@nixpkgs.nixlore.dev>
-References: <21132@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Unstable and 16.09 Release Channel Not Updating
+Date: Wed, 14 Dec 2016 14:05:55 +0000
+Message-ID: <21145.c267041681@nixpkgs.nixlore.dev>
+In-Reply-To: <21145@nixpkgs.nixlore.dev>
+References: <21145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21132
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21145#issuecomment-267041681
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88f53c989e8aa92f2b5bebb4af7e37470445d838.
+Yeah, I've never been able to reproduce Hydra failures where the log is correct and complete to the end, followed by a timeout.  I've got no idea why exactly these hangs happen, but it's certainly nothing new; maybe it was worse now due to increased machine load or something...
