@@ -1,81 +1,33 @@
 From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ACME stopped working in 16.09
-Date: Wed, 14 Dec 2016 12:49:44 +0000
-Message-ID: <21144@nixpkgs.nixlore.dev>
+Subject: Re: ACME stopped working in 16.09
+Date: Wed, 14 Dec 2016 13:01:37 +0000
+Message-ID: <21144.c267028031@nixpkgs.nixlore.dev>
+In-Reply-To: <21144@nixpkgs.nixlore.dev>
+References: <21144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21144#issuecomment-267028031
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+https://github.com/NixOS/nixpkgs/blob/632282300a9ecbdd8506554aa04c516c64994c84/nixos/modules/services/web-servers/nginx/vhost-options.nix#L35
 
-If I set up an nginx vhost that uses ACME for certificates, the acme client crashes.
+the following directory does not exist ^
+and is not created.
+Which is then used as an option for: https://nixos.org/nixos/manual/options.html#opt-security.acme.certs._name__.webroot it seems
 
-### Steps to reproduce
+So I manually tried:
+`mkdir /var/lib/acme/acme-challenge`
 
-In `configuration.nix` import:
-```nix
-{ config, pkgs, ...}:
-{
-  services.openssh = {
-    enable = true;
-    passwordAuthentication = false;
-  };
+and retried.
 
-  services.nginx = {
-    enable = true;
-    recommendedGzipSettings = true;
-    recommendedOptimisation = true;
-    recommendedProxySettings = true;
-    recommendedTlsSettings = true;
-    virtualHosts = {
-      "arianvp.me" = {
-        enableACME = true;
-        forceSSL = true;
-        locations."/" = {
-          root = "/var/www/arianvp.me";
-          index = "index.html";
-        };
-      };
-    };
-  };
-}
+it still fails with the same error.   
 
-```
-Now:
+https://nixos.org/nixos/manual/options.html#opt-security.acme.certs._name__.webroot says that a subdirectory `.well-known/acme-challenge` is automatically created  however, when I open
+`/var/lib/acme/acme-challenge` it is empty.
 
-```bash
-# nixos-rebuild switch
-● acme-arianvp.me.service - Renew ACME Certificate for arianvp.me
-   Loaded: loaded (/nix/store/j3z4asccx41hz4hlrp65qwbpfjp82882-unit-acme-arianvp.me.service/acme-arianvp.me.service; bad; vendor preset: enabled)
-   Active: failed (Result: exit-code) since Wed 2016-12-14 12:46:38 UTC; 30ms ago
-  Process: 17881 ExecStart=/nix/store/7idrrg571y9c8bj84b36wnp0axqd5ppk-unit-script/bin/acme-arianvp.me-start (code=exited, status=2)
-  Process: 17872 ExecStartPre=/nix/store/bxmkggxfi0iqs3jk3fzj804r06i9ivp6-unit-script/bin/acme-arianvp.me-pre-start (code=exited, status=0/SUCCESS)
- Main PID: 17881 (code=exited, status=2)
+So there seems to be a bug where the directory is not created
 
-Dec 14 12:46:38 nixos acme-arianvp.me-start[17881]:     self.net.get(directory).json())
-Dec 14 12:46:38 nixos acme-arianvp.me-start[17881]:   File "/nix/store/fwr3rv5z3s5x6pgwrcna7jf6cpc8pd82-python2.7-acme-0.5.0/lib/python2.7/site-packages/acme/messages.py", line 169, in from_json
-Dec 14 12:46:38 nixos acme-arianvp.me-start[17881]:     raise jose.DeserializationError(str(error))
-Dec 14 12:46:38 nixos acme-arianvp.me-start[17881]: DeserializationError: Deserialization error: Wrong directory fields
-Dec 14 12:46:38 nixos acme-arianvp.me-start[17881]: Unhandled error has happened, traceback is above
-Dec 14 12:46:38 nixos acme-arianvp.me-start[17881]: Debugging tips: -v improves output verbosity. Help is available under --help.
-Dec 14 12:46:38 nixos systemd[1]: acme-arianvp.me.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
-Dec 14 12:46:38 nixos systemd[1]: Failed to start Renew ACME Certificate for arianvp.me.
-Dec 14 12:46:38 nixos systemd[1]: acme-arianvp.me.service: Unit entered failed state.
-Dec 14 12:46:38 nixos systemd[1]: acme-arianvp.me.service: Failed with result 'exit-code'.
-warning: error(s) occurred while switching to the new configuration
-
-```
-
-## Technical details
-
-* System: 16.09.1229.f52eaf4 (Flounder)
-
-* Nix version: nix-env (Nix) 1.11.4
-* Nixpkgs version: 16.09.1229.f52eaf4
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21144
+  Also http://arianvp.me/.well-known/acme-challenge gives a **404 not found**
