@@ -1,21 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: module "cupsex" is missing - HPLIP printing doesn't work.
-Date: Wed, 14 Dec 2016 08:08:14 +0000
-Message-ID: <21084.c266969471@nixpkgs.nixlore.dev>
-In-Reply-To: <21084@nixpkgs.nixlore.dev>
-References: <21084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fail2ban service: improve ssh jail
+Date: Wed, 14 Dec 2016 08:27:33 +0000
+Message-ID: <21131.c266973043@nixpkgs.nixlore.dev>
+In-Reply-To: <21131@nixpkgs.nixlore.dev>
+References: <21131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21084#issuecomment-266969471
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21131#issuecomment-266973043
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@toogley the package at that revision is working properly. Can you share store path (the big hash)?
+@c0bw3b could you please rebase your commits (remove merges) ?
+Otherwise, LGMT.
+I tested with nixos-build-vms 
 ```
-$ nix-build '<nixos>' -A hplip
-```
-you might have to replace `nixos` with `nixpkgs`.
-
-I get `/nix/store/rf43wgjnj77q17wqlvcjb5zbabfxhi92-python2.7-hplip-3.16.5`. Note the name of the package, that's a mistake on my side when I converted the expression to `mkPythonDerivation`. Therefore, if you've installed the package with `nix-env` it won't upgrade it because the package name has changed.
+{
+  fail2ban = {pkgs, config, ...}:
+    {
+      services.openssh.enable = true;
+      nixpkgs.system = "i686-linux";
+      services.openssh.ports = [ 22  2222 ];
+      services.fail2ban.enable = true;
+    };
+}
+``` 
+and it works fine.
