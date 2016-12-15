@@ -1,15 +1,18 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Investigate using OverlayFS for nixos containers
-Date: Thu, 15 Dec 2016 21:56:54 +0000
-Message-ID: <21183.c267456094@nixpkgs.nixlore.dev>
-In-Reply-To: <21183@nixpkgs.nixlore.dev>
-References: <21183@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build subversion-1.9.4
+Date: Thu, 15 Dec 2016 22:08:32 +0000
+Message-ID: <21091.c267458730@nixpkgs.nixlore.dev>
+In-Reply-To: <21091@nixpkgs.nixlore.dev>
+References: <21091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21183#issuecomment-267456094
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21091#issuecomment-267458730
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS containers are systemd-nspawn+bind mounts. My impression is that overlayfs is commonly used to run container instances from a (shared) pristine OS runtime (to maximize sharing & having a sane way to do upgrades), but that's not too relevant for us, I think.
+Since we're not using a specific mirror it might be hard to change the order:
+`url = "mirror://apache/subversion/${name}.tar.bz2";`
+
+Would your issue be solved if we backport `1.9.5` to 16.09?
