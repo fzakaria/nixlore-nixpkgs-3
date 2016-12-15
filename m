@@ -1,32 +1,59 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] 7.4.2-binary: paxmark ghc binary
-Date: Thu, 15 Dec 2016 00:31:27 +0000
-Message-ID: <21163.patch.2a80ea8909c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ghc-8.x: paxmark ghc and haddock
+Date: Thu, 15 Dec 2016 00:31:28 +0000
+Message-ID: <21163.patch.0deb5563b8b9@nixpkgs.nixlore.dev>
 In-Reply-To: <21163@nixpkgs.nixlore.dev>
 References: <21163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21163/commits/2a80ea8909c176547c4bfe13b31a3f7d4bda6201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21163/commits/0deb5563b8b944ed5e45abae4f1d2d5572e1ebaa
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/7.4.2-binary.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/compilers/ghc/8.0.1.nix | 2 ++
+ pkgs/development/compilers/ghc/8.0.2.nix | 2 ++
+ pkgs/development/compilers/ghc/head.nix  | 2 ++
+ 3 files changed, 6 insertions(+)
 
-diff --git a/pkgs/development/compilers/ghc/7.4.2-binary.nix b/pkgs/development/compilers/ghc/7.4.2-binary.nix
-index 25eabc769aa5..100bb87768b5 100644
---- a/pkgs/development/compilers/ghc/7.4.2-binary.nix
-+++ b/pkgs/development/compilers/ghc/7.4.2-binary.nix
-@@ -65,6 +65,9 @@ stdenv.mkDerivation rec {
-       find . -type f -perm -0100 \
-           -exec patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-           --set-rpath "${stdenv.lib.makeLibraryPath [ "$out" gmp ]}" {} \;
+diff --git a/pkgs/development/compilers/ghc/8.0.1.nix b/pkgs/development/compilers/ghc/8.0.1.nix
+index 98a81b8e59e2..db9e0682096e 100644
+--- a/pkgs/development/compilers/ghc/8.0.1.nix
++++ b/pkgs/development/compilers/ghc/8.0.1.nix
+@@ -57,6 +57,8 @@ stdenv.mkDerivation rec {
+   stripDebugFlags = [ "-S" ] ++ stdenv.lib.optional (!stdenv.isDarwin) "--keep-file-symbols";
+ 
+   postInstall = ''
++    paxmark m $out/lib/${name}/bin/{ghc,haddock}
 +
-+      paxmark m ./ghc-${version}/ghc/stage2/build/tmp/ghc-stage2
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/ghc
+ 
+diff --git a/pkgs/development/compilers/ghc/8.0.2.nix b/pkgs/development/compilers/ghc/8.0.2.nix
+index 5a4355084357..9b8645fc1dbd 100644
+--- a/pkgs/development/compilers/ghc/8.0.2.nix
++++ b/pkgs/development/compilers/ghc/8.0.2.nix
+@@ -57,6 +57,8 @@ stdenv.mkDerivation rec {
+   stripDebugFlags = [ "-S" ] ++ stdenv.lib.optional (!stdenv.isDarwin) "--keep-file-symbols";
+ 
+   postInstall = ''
++    paxmark m $out/lib/${name}/bin/{ghc,haddock}
 +
-       sed -i "s|/usr/bin/perl|perl\x00        |" ghc-${version}/ghc/stage2/build/tmp/ghc-stage2
-       sed -i "s|/usr/bin/gcc|gcc\x00        |" ghc-${version}/ghc/stage2/build/tmp/ghc-stage2
-       for prog in ld ar gcc strip ranlib; do
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/ghc
+ 
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 23a1b2821492..7573451695c3 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -53,6 +53,8 @@ in stdenv.mkDerivation (rec {
+   stripDebugFlags = [ "-S" ] ++ stdenv.lib.optional (!stdenv.isDarwin) "--keep-file-symbols";
+ 
+   postInstall = ''
++    paxmark m $out/lib/${name}/bin/{ghc,haddock}
++
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/ghc
+ 
