@@ -1,34 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vagrant: 1.8.7 -> 1.9.1
-Date: Thu, 15 Dec 2016 11:39:12 +0000
-Message-ID: <21173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vagrant: 1.8.7 -> 1.9.1
+Date: Thu, 15 Dec 2016 11:39:13 +0000
+Message-ID: <21173.c267307575@nixpkgs.nixlore.dev>
+In-Reply-To: <21173@nixpkgs.nixlore.dev>
+References: <21173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21173
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21173#issuecomment-267307575
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/mitchellh/vagrant/issues/7969 1.8.7 fails to download or update boxes
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21173
-base-commit: 705829b29ad5c4ac453015b8af265f0956517216
+@kamilchm, thanks for your PR! By analyzing the history of the files in this pull request, we identified @mikefaille, @aneeshusa and @lovek323 to be potential reviewers.
