@@ -1,15 +1,15 @@
-From: "timoha" <timoha@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't start display-manager.service on LiveCD
-Date: Mon, 21 Nov 2016 01:18:07 +0000
-Message-ID: <10381.c261821750@nixpkgs.nixlore.dev>
-In-Reply-To: <10381@nixpkgs.nixlore.dev>
-References: <10381@nixpkgs.nixlore.dev>
+Subject: Re: Optional services in Gnome 3
+Date: Thu, 15 Dec 2016 21:39:09 +0000
+Message-ID: <10241.c267451934@nixpkgs.nixlore.dev>
+In-Reply-To: <10241@nixpkgs.nixlore.dev>
+References: <10241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10381#issuecomment-261821750
-X-GitHub-Login: timoha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10241#issuecomment-267451934
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying NixOS graphical 16.09.1066 Live CD (booting from a USB) on Macbook Pro 8.2 and still experiencing an issue when running `systemctl start display-manager` which results in just one `_` in top left corner and nothing happening.
+(triage) any updates?
