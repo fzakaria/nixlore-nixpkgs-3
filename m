@@ -1,339 +1,241 @@
 From: "John Ericson" <jericson@galois.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] linux stdenv: Rename the `bootstrap` directory to `bootstrap-files`
-Date: Thu, 15 Dec 2016 22:13:18 +0000
-Message-ID: <21189.patch.670256dc399a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] linux stdenv: Avoid `assert false`
+Date: Thu, 15 Dec 2016 22:13:19 +0000
+Message-ID: <21189.patch.7960a1b1b8fa@nixpkgs.nixlore.dev>
 In-Reply-To: <21189@nixpkgs.nixlore.dev>
 References: <21189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21189/commits/670256dc399ab637fa94df9a90fb13f275c39f8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21189/commits/7960a1b1b8fa1ca097bee2971fbbc18bda3dcadd
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../stdenv/linux/bootstrap-files/armv5tel.nix | 12 +++++
- pkgs/stdenv/linux/bootstrap-files/armv6l.nix  | 12 +++++
- pkgs/stdenv/linux/bootstrap-files/armv7l.nix  | 12 +++++
- pkgs/stdenv/linux/bootstrap-files/i686.nix    | 12 +++++
- .../linux/bootstrap-files/loongson2f.nix      | 44 +++++++++++++++++++
- pkgs/stdenv/linux/bootstrap-files/x86_64.nix  |  9 ++++
- pkgs/stdenv/linux/bootstrap/armv5tel.nix      | 12 -----
- pkgs/stdenv/linux/bootstrap/armv6l.nix        | 12 -----
- pkgs/stdenv/linux/bootstrap/armv7l.nix        | 12 -----
- pkgs/stdenv/linux/bootstrap/i686.nix          | 12 -----
- pkgs/stdenv/linux/bootstrap/loongson2f.nix    | 44 -------------------
- pkgs/stdenv/linux/bootstrap/x86_64.nix        |  9 ----
- pkgs/stdenv/linux/default.nix                 | 12 ++---
- 13 files changed, 107 insertions(+), 107 deletions(-)
- create mode 100644 pkgs/stdenv/linux/bootstrap-files/armv5tel.nix
- create mode 100644 pkgs/stdenv/linux/bootstrap-files/armv6l.nix
- create mode 100644 pkgs/stdenv/linux/bootstrap-files/armv7l.nix
- create mode 100644 pkgs/stdenv/linux/bootstrap-files/i686.nix
- create mode 100644 pkgs/stdenv/linux/bootstrap-files/loongson2f.nix
- create mode 100644 pkgs/stdenv/linux/bootstrap-files/x86_64.nix
- delete mode 100644 pkgs/stdenv/linux/bootstrap/armv5tel.nix
- delete mode 100644 pkgs/stdenv/linux/bootstrap/armv6l.nix
- delete mode 100644 pkgs/stdenv/linux/bootstrap/armv7l.nix
- delete mode 100644 pkgs/stdenv/linux/bootstrap/i686.nix
- delete mode 100644 pkgs/stdenv/linux/bootstrap/loongson2f.nix
- delete mode 100644 pkgs/stdenv/linux/bootstrap/x86_64.nix
+On one hand, don't want to pass garbage that affects hash, on the other
+hand footguns are bad.
 
-diff --git a/pkgs/stdenv/linux/bootstrap-files/armv5tel.nix b/pkgs/stdenv/linux/bootstrap-files/armv5tel.nix
+Now, factored out the derivation so only need to pass in what is used.
+---
+ pkgs/stdenv/linux/bootstrap-tools/default.nix | 18 ++++++
+ .../scripts/unpack-bootstrap-tools.sh         | 63 +++++++++++++++++++
+ pkgs/stdenv/linux/default.nix                 | 17 +----
+ pkgs/stdenv/linux/make-bootstrap-tools.nix    | 11 +---
+ .../linux/scripts/unpack-bootstrap-tools.sh   | 63 -------------------
+ 5 files changed, 83 insertions(+), 89 deletions(-)
+ create mode 100644 pkgs/stdenv/linux/bootstrap-tools/default.nix
+ create mode 100644 pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh
+ delete mode 100644 pkgs/stdenv/linux/scripts/unpack-bootstrap-tools.sh
+
+diff --git a/pkgs/stdenv/linux/bootstrap-tools/default.nix b/pkgs/stdenv/linux/bootstrap-tools/default.nix
 new file mode 100644
-index 000000000000..9781414895b8
+index 000000000000..6118585d545f
 --- /dev/null
-+++ b/pkgs/stdenv/linux/bootstrap-files/armv5tel.nix
-@@ -0,0 +1,12 @@
-+{
-+  busybox = import <nix/fetchurl.nix> {
-+    url = http://nixos-arm.dezgeg.me/bootstrap-2016-07-20-33a1d8/armv5tel/busybox;
-+    sha256 = "03i90dwkly1j2a7i12qixkybjz2b24ixjrl7zsr17s1sv6m27zba";
-+    executable = true;
-+  };
++++ b/pkgs/stdenv/linux/bootstrap-tools/default.nix
+@@ -0,0 +1,18 @@
++{ system, bootstrapFiles }:
 +
-+  bootstrapTools = import <nix/fetchurl.nix> {
-+    url = http://nixos-arm.dezgeg.me/bootstrap-2016-07-20-33a1d8/armv5tel/bootstrap-tools.tar.xz;
-+    sha256 = "1sikiydjlbv8v35fgjvr5swgvj6bc83gmrbjrhpi0hyzyfcinxbn";
-+  };
++derivation {
++  name = "bootstrap-tools";
++
++  builder = bootstrapFiles.busybox;
++
++  args = [ "ash" "-e" ./scripts/unpack-bootstrap-tools.sh ];
++
++  tarball = bootstrapFiles.bootstrapTools;
++
++  inherit system;
++
++  # Needed by the GCC wrapper.
++  langC = true;
++  langCC = true;
++  isGNU = true;
 +}
-diff --git a/pkgs/stdenv/linux/bootstrap-files/armv6l.nix b/pkgs/stdenv/linux/bootstrap-files/armv6l.nix
+diff --git a/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh b/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh
 new file mode 100644
-index 000000000000..76fe900b9ae9
+index 000000000000..85e74aea89ef
 --- /dev/null
-+++ b/pkgs/stdenv/linux/bootstrap-files/armv6l.nix
-@@ -0,0 +1,12 @@
-+{
-+  busybox = import <nix/fetchurl.nix> {
-+    url = http://nixos-arm.dezgeg.me/bootstrap-2016-07-20-33a1d8/armv6l/busybox;
-+    sha256 = "1vl1nx7ccalp2w8d5ymj6i2vs0s9w80xvxpsxl2l24k5ibbspcy0";
-+    executable = true;
-+  };
++++ b/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh
+@@ -0,0 +1,63 @@
++# Unpack the bootstrap tools tarball.
++echo Unpacking the bootstrap tools...
++$builder mkdir $out
++< $tarball $builder unxz | $builder tar x -C $out
 +
-+  bootstrapTools = import <nix/fetchurl.nix> {
-+    url = http://nixos-arm.dezgeg.me/bootstrap-2016-07-20-33a1d8/armv6l/bootstrap-tools.tar.xz;
-+    sha256 = "106f3r1ndl9h1cbxn44vwn3kkhgi8a937xx1v9n40zfx6dzzfv25";
-+  };
-+}
-diff --git a/pkgs/stdenv/linux/bootstrap-files/armv7l.nix b/pkgs/stdenv/linux/bootstrap-files/armv7l.nix
-new file mode 100644
-index 000000000000..91452d639c47
---- /dev/null
-+++ b/pkgs/stdenv/linux/bootstrap-files/armv7l.nix
-@@ -0,0 +1,12 @@
-+{
-+  busybox = import <nix/fetchurl.nix> {
-+    url = http://nixos-arm.dezgeg.me/bootstrap-2016-07-20-33a1d8/armv7l/busybox;
-+    sha256 = "0kb439p37rzlascp6ldm4kwf5kwd6p3lv17c41zwj20wbv8sdilq";
-+    executable = true;
-+  };
++# Set the ELF interpreter / RPATH in the bootstrap binaries.
++echo Patching the bootstrap tools...
 +
-+  bootstrapTools = import <nix/fetchurl.nix> {
-+    url = http://nixos-arm.dezgeg.me/bootstrap-2016-07-20-33a1d8/armv7l/bootstrap-tools.tar.xz;
-+    sha256 = "0h75xbpkyzhvmjzhj9i598p0cq60py7v0b8lryrvcqw7qjlbgrsd";
-+  };
-+}
-diff --git a/pkgs/stdenv/linux/bootstrap-files/i686.nix b/pkgs/stdenv/linux/bootstrap-files/i686.nix
-new file mode 100644
-index 000000000000..cf484fd92533
---- /dev/null
-+++ b/pkgs/stdenv/linux/bootstrap-files/i686.nix
-@@ -0,0 +1,12 @@
-+{
-+  busybox = import <nix/fetchurl.nix> {
-+    url = http://tarballs.nixos.org/stdenv-linux/i686/4907fc9e8d0d82b28b3c56e3a478a2882f1d700f/busybox;
-+    sha256 = "ef4c1be6c7ae57e4f654efd90ae2d2e204d6769364c46469fa9ff3761195cba1";
-+    executable = true;
-+  };
++if test -f $out/lib/ld.so.?; then
++   # MIPS case
++   LD_BINARY=$out/lib/ld.so.?
++else
++   # i686, x86_64 and armv5tel
++   LD_BINARY=$out/lib/ld-*so.?
++fi
 +
-+  bootstrapTools = import <nix/fetchurl.nix> {
-+    url = http://tarballs.nixos.org/stdenv-linux/i686/4907fc9e8d0d82b28b3c56e3a478a2882f1d700f/bootstrap-tools.tar.xz;
-+    sha256 = "cf920d26d94335f5cb46e247455d0e5389765d16a2b8fc233b792a655b5b58aa";
-+  };
-+}
-diff --git a/pkgs/stdenv/linux/bootstrap-files/loongson2f.nix b/pkgs/stdenv/linux/bootstrap-files/loongson2f.nix
-new file mode 100644
-index 000000000000..8e22a274974a
---- /dev/null
-+++ b/pkgs/stdenv/linux/bootstrap-files/loongson2f.nix
-@@ -0,0 +1,44 @@
-+let
++# On x86_64, ld-linux-x86-64.so.2 barfs on patchelf'ed programs.  So
++# use a copy of patchelf.
++LD_LIBRARY_PATH=$out/lib $LD_BINARY $out/bin/cp $out/bin/patchelf .
 +
-+  fetch = { file, sha256 }: import <nix/fetchurl.nix> {
-+    url = "http://tarballs.nixos.org/stdenv-linux/loongson2f/r22849/${file}";
-+    inherit sha256;
-+    executable = true;
-+  };
++for i in $out/bin/* $out/libexec/gcc/*/*/*; do
++    if [ -L "$i" ]; then continue; fi
++    if [ -z "${i##*/liblto*}" ]; then continue; fi
++    echo patching "$i"
++    LD_LIBRARY_PATH=$out/lib $LD_BINARY \
++        ./patchelf --set-interpreter $LD_BINARY --set-rpath $out/lib --force-rpath "$i"
++done
 +
-+in {
-+  sh = fetch {
-+    file = "sh";
-+    sha256 = "02jjl49wdq85pgh61aqf78yaknn9mi3rcspbpk7hs9c4mida2rhf";
-+  };
++for i in $out/lib/librt-*.so $out/lib/libpcre*; do
++    if [ -L "$i" ]; then continue; fi
++    echo patching "$i"
++    $out/bin/patchelf --set-rpath $out/lib --force-rpath "$i"
++done
 +
-+  bzip2 = fetch {
-+    file = "bzip2";
-+    sha256 = "1qn27y3amj9c6mnjk2kyb59y0d2w4yv16z9apaxx91hyq19gf29z";
-+  };
++# Fix the libc linker script.
++export PATH=$out/bin
++cat $out/lib/libc.so | sed "s|/nix/store/e*-[^/]*/|$out/|g" > $out/lib/libc.so.tmp
++mv $out/lib/libc.so.tmp $out/lib/libc.so
++cat $out/lib/libpthread.so | sed "s|/nix/store/e*-[^/]*/|$out/|g" > $out/lib/libpthread.so.tmp
++mv $out/lib/libpthread.so.tmp $out/lib/libpthread.so
 +
-+  mkdir = fetch {
-+    file = "mkdir";
-+    sha256 = "1vbp2bv9hkyb2fwl8hjrffpywn1wrl1kc4yrwi2lirawlnc6kymh";
-+  };
++# Provide some additional symlinks.
++ln -s bash $out/bin/sh
++ln -s bzip2 $out/bin/bunzip2
 +
-+  cpio = fetch {
-+    file = "cpio";
-+    sha256 = "0mqxwdx0sl7skxx6049mk35l7d0fnibqsv174284kdp4p7iixwa0";
-+  };
++# Provide a gunzip script.
++cat > $out/bin/gunzip <<EOF
++#!$out/bin/sh
++exec $out/bin/gzip -d "\$@"
++EOF
++chmod +x $out/bin/gunzip
 +
-+  ln = fetch {
-+    file = "ln";
-+    sha256 = "05lwx8qvga3yv8xhs8bjgsfygsfrcxsfck0lxw6gsdckx25fgi7s";
-+  };
++# Provide fgrep/egrep.
++echo "#! $out/bin/sh" > $out/bin/egrep
++echo "exec $out/bin/grep -E \"\$@\"" >> $out/bin/egrep
++echo "#! $out/bin/sh" > $out/bin/fgrep
++echo "exec $out/bin/grep -F \"\$@\"" >> $out/bin/fgrep
 +
-+  curl = fetch {
-+    file = "curl.bz2";
-+    sha256 = "0iblnz4my54gryac04i64fn3ksi9g3dx96yjq93fj39z6kx6151c";
-+  };
++# Provide xz (actually only xz -d will work).
++echo "#! $out/bin/sh" > $out/bin/xz
++echo "exec $builder unxz \"\$@\"" >> $out/bin/xz
 +
-+  bootstrapTools = {
-+    url = "http://tarballs.nixos.org/stdenv-linux/loongson2f/r22849/cross-bootstrap-tools.cpio.bz2";
-+    sha256 = "00aavbk76qjj2gdlmpaaj66r8nzl4d7pyl8cv1gigyzgpbr5vv3j";
-+  };
-+}
-diff --git a/pkgs/stdenv/linux/bootstrap-files/x86_64.nix b/pkgs/stdenv/linux/bootstrap-files/x86_64.nix
-new file mode 100644
-index 000000000000..69d08c5e981a
---- /dev/null
-+++ b/pkgs/stdenv/linux/bootstrap-files/x86_64.nix
-@@ -0,0 +1,9 @@
-+# Use busybox for i686-linux since it works on x86_64-linux as well.
-+(import ./i686.nix) //
-+
-+{
-+  bootstrapTools = import <nix/fetchurl.nix> {
-+    url = http://tarballs.nixos.org/stdenv-linux/x86_64/4907fc9e8d0d82b28b3c56e3a478a2882f1d700f/bootstrap-tools.tar.xz;
-+    sha256 = "abe3f0727dd771a60b7922892d308da1bc7b082afc13440880862f0c8823c09f";
-+  };
-+}
-diff --git a/pkgs/stdenv/linux/bootstrap/armv5tel.nix b/pkgs/stdenv/linux/bootstrap/armv5tel.nix
-deleted file mode 100644
-index 9781414895b8..000000000000
---- a/pkgs/stdenv/linux/bootstrap/armv5tel.nix
-+++ /dev/null
-@@ -1,12 +0,0 @@
--{
--  busybox = import <nix/fetchurl.nix> {
--    url = http://nixos-arm.dezgeg.me/bootstrap-2016-07-20-33a1d8/armv5tel/busybox;
--    sha256 = "03i90dwkly1j2a7i12qixkybjz2b24ixjrl7zsr17s1sv6m27zba";
--    executable = true;
--  };
--
--  bootstrapTools = import <nix/fetchurl.nix> {
--    url = http://nixos-arm.dezgeg.me/bootstrap-2016-07-20-33a1d8/armv5tel/bootstrap-tools.tar.xz;
--    sha256 = "1sikiydjlbv8v35fgjvr5swgvj6bc83gmrbjrhpi0hyzyfcinxbn";
--  };
--}
-diff --git a/pkgs/stdenv/linux/bootstrap/armv6l.nix b/pkgs/stdenv/linux/bootstrap/armv6l.nix
-deleted file mode 100644
-index 76fe900b9ae9..000000000000
---- a/pkgs/stdenv/linux/bootstrap/armv6l.nix
-+++ /dev/null
-@@ -1,12 +0,0 @@
--{
--  busybox = import <nix/fetchurl.nix> {
--    url = http://nixos-arm.dezgeg.me/bootstrap-2016-07-20-33a1d8/armv6l/busybox;
--    sha256 = "1vl1nx7ccalp2w8d5ymj6i2vs0s9w80xvxpsxl2l24k5ibbspcy0";
--    executable = true;
--  };
--
--  bootstrapTools = import <nix/fetchurl.nix> {
--    url = http://nixos-arm.dezgeg.me/bootstrap-2016-07-20-33a1d8/armv6l/bootstrap-tools.tar.xz;
--    sha256 = "106f3r1ndl9h1cbxn44vwn3kkhgi8a937xx1v9n40zfx6dzzfv25";
--  };
--}
-diff --git a/pkgs/stdenv/linux/bootstrap/armv7l.nix b/pkgs/stdenv/linux/bootstrap/armv7l.nix
-deleted file mode 100644
-index 91452d639c47..000000000000
---- a/pkgs/stdenv/linux/bootstrap/armv7l.nix
-+++ /dev/null
-@@ -1,12 +0,0 @@
--{
--  busybox = import <nix/fetchurl.nix> {
--    url = http://nixos-arm.dezgeg.me/bootstrap-2016-07-20-33a1d8/armv7l/busybox;
--    sha256 = "0kb439p37rzlascp6ldm4kwf5kwd6p3lv17c41zwj20wbv8sdilq";
--    executable = true;
--  };
--
--  bootstrapTools = import <nix/fetchurl.nix> {
--    url = http://nixos-arm.dezgeg.me/bootstrap-2016-07-20-33a1d8/armv7l/bootstrap-tools.tar.xz;
--    sha256 = "0h75xbpkyzhvmjzhj9i598p0cq60py7v0b8lryrvcqw7qjlbgrsd";
--  };
--}
-diff --git a/pkgs/stdenv/linux/bootstrap/i686.nix b/pkgs/stdenv/linux/bootstrap/i686.nix
-deleted file mode 100644
-index cf484fd92533..000000000000
---- a/pkgs/stdenv/linux/bootstrap/i686.nix
-+++ /dev/null
-@@ -1,12 +0,0 @@
--{
--  busybox = import <nix/fetchurl.nix> {
--    url = http://tarballs.nixos.org/stdenv-linux/i686/4907fc9e8d0d82b28b3c56e3a478a2882f1d700f/busybox;
--    sha256 = "ef4c1be6c7ae57e4f654efd90ae2d2e204d6769364c46469fa9ff3761195cba1";
--    executable = true;
--  };
--
--  bootstrapTools = import <nix/fetchurl.nix> {
--    url = http://tarballs.nixos.org/stdenv-linux/i686/4907fc9e8d0d82b28b3c56e3a478a2882f1d700f/bootstrap-tools.tar.xz;
--    sha256 = "cf920d26d94335f5cb46e247455d0e5389765d16a2b8fc233b792a655b5b58aa";
--  };
--}
-diff --git a/pkgs/stdenv/linux/bootstrap/loongson2f.nix b/pkgs/stdenv/linux/bootstrap/loongson2f.nix
-deleted file mode 100644
-index 8e22a274974a..000000000000
---- a/pkgs/stdenv/linux/bootstrap/loongson2f.nix
-+++ /dev/null
-@@ -1,44 +0,0 @@
--let
--
--  fetch = { file, sha256 }: import <nix/fetchurl.nix> {
--    url = "http://tarballs.nixos.org/stdenv-linux/loongson2f/r22849/${file}";
--    inherit sha256;
--    executable = true;
--  };
--
--in {
--  sh = fetch {
--    file = "sh";
--    sha256 = "02jjl49wdq85pgh61aqf78yaknn9mi3rcspbpk7hs9c4mida2rhf";
--  };
--
--  bzip2 = fetch {
--    file = "bzip2";
--    sha256 = "1qn27y3amj9c6mnjk2kyb59y0d2w4yv16z9apaxx91hyq19gf29z";
--  };
--
--  mkdir = fetch {
--    file = "mkdir";
--    sha256 = "1vbp2bv9hkyb2fwl8hjrffpywn1wrl1kc4yrwi2lirawlnc6kymh";
--  };
--
--  cpio = fetch {
--    file = "cpio";
--    sha256 = "0mqxwdx0sl7skxx6049mk35l7d0fnibqsv174284kdp4p7iixwa0";
--  };
--
--  ln = fetch {
--    file = "ln";
--    sha256 = "05lwx8qvga3yv8xhs8bjgsfygsfrcxsfck0lxw6gsdckx25fgi7s";
--  };
--
--  curl = fetch {
--    file = "curl.bz2";
--    sha256 = "0iblnz4my54gryac04i64fn3ksi9g3dx96yjq93fj39z6kx6151c";
--  };
--
--  bootstrapTools = {
--    url = "http://tarballs.nixos.org/stdenv-linux/loongson2f/r22849/cross-bootstrap-tools.cpio.bz2";
--    sha256 = "00aavbk76qjj2gdlmpaaj66r8nzl4d7pyl8cv1gigyzgpbr5vv3j";
--  };
--}
-diff --git a/pkgs/stdenv/linux/bootstrap/x86_64.nix b/pkgs/stdenv/linux/bootstrap/x86_64.nix
-deleted file mode 100644
-index 69d08c5e981a..000000000000
---- a/pkgs/stdenv/linux/bootstrap/x86_64.nix
-+++ /dev/null
-@@ -1,9 +0,0 @@
--# Use busybox for i686-linux since it works on x86_64-linux as well.
--(import ./i686.nix) //
--
--{
--  bootstrapTools = import <nix/fetchurl.nix> {
--    url = http://tarballs.nixos.org/stdenv-linux/x86_64/4907fc9e8d0d82b28b3c56e3a478a2882f1d700f/bootstrap-tools.tar.xz;
--    sha256 = "abe3f0727dd771a60b7922892d308da1bc7b082afc13440880862f0c8823c09f";
--  };
--}
++chmod +x $out/bin/egrep $out/bin/fgrep $out/bin/xz
 diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index 34196359f525..a39ff61a8b54 100644
+index a39ff61a8b54..9900fc6dd3d5 100644
 --- a/pkgs/stdenv/linux/default.nix
 +++ b/pkgs/stdenv/linux/default.nix
-@@ -7,12 +7,12 @@
- , system, platform, crossSystem, config
+@@ -37,22 +37,7 @@ rec {
  
- , bootstrapFiles ?
--    if system == "i686-linux" then import ./bootstrap/i686.nix
--    else if system == "x86_64-linux" then import ./bootstrap/x86_64.nix
--    else if system == "armv5tel-linux" then import ./bootstrap/armv5tel.nix
--    else if system == "armv6l-linux" then import ./bootstrap/armv6l.nix
--    else if system == "armv7l-linux" then import ./bootstrap/armv7l.nix
--    else if system == "mips64el-linux" then import ./bootstrap/loongson2f.nix
-+    if system == "i686-linux" then import ./bootstrap-files/i686.nix
-+    else if system == "x86_64-linux" then import ./bootstrap-files/x86_64.nix
-+    else if system == "armv5tel-linux" then import ./bootstrap-files/armv5tel.nix
-+    else if system == "armv6l-linux" then import ./bootstrap-files/armv6l.nix
-+    else if system == "armv7l-linux" then import ./bootstrap-files/armv7l.nix
-+    else if system == "mips64el-linux" then import ./bootstrap-files/loongson2f.nix
-     else abort "unsupported platform for the pure Linux stdenv"
- }:
  
+   # Download and unpack the bootstrap tools (coreutils, GCC, Glibc, ...).
+-  bootstrapTools = derivation {
+-    name = "bootstrap-tools";
+-
+-    builder = bootstrapFiles.busybox;
+-
+-    args = [ "ash" "-e" ./scripts/unpack-bootstrap-tools.sh ];
+-
+-    tarball = bootstrapFiles.bootstrapTools;
+-
+-    inherit system;
+-
+-    # Needed by the GCC wrapper.
+-    langC = true;
+-    langCC = true;
+-    isGNU = true;
+-  };
++  bootstrapTools = import ./bootstrap-tools { inherit system bootstrapFiles; };
+ 
+ 
+   # This function builds the various standard environments used during
+diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+index 26dfee252303..e13fb88eff0b 100644
+--- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+@@ -173,16 +173,7 @@ rec {
+     bootstrapTools = "${build}/on-server/bootstrap-tools.tar.xz";
+   };
+ 
+-  bootstrapTools = (import ./default.nix {
+-    inherit system bootstrapFiles;
+-
+-    lib = assert false; null;
+-    allPackages = assert false; null;
+-
+-    platform = assert false; null;
+-    crossSystem = null;
+-    config = assert false; null;
+-  }).bootstrapTools;
++  bootstrapTools = import ./bootstrap-tools { inherit system bootstrapFiles; };
+ 
+   test = derivation {
+     name = "test-bootstrap-tools";
+diff --git a/pkgs/stdenv/linux/scripts/unpack-bootstrap-tools.sh b/pkgs/stdenv/linux/scripts/unpack-bootstrap-tools.sh
+deleted file mode 100644
+index 85e74aea89ef..000000000000
+--- a/pkgs/stdenv/linux/scripts/unpack-bootstrap-tools.sh
++++ /dev/null
+@@ -1,63 +0,0 @@
+-# Unpack the bootstrap tools tarball.
+-echo Unpacking the bootstrap tools...
+-$builder mkdir $out
+-< $tarball $builder unxz | $builder tar x -C $out
+-
+-# Set the ELF interpreter / RPATH in the bootstrap binaries.
+-echo Patching the bootstrap tools...
+-
+-if test -f $out/lib/ld.so.?; then
+-   # MIPS case
+-   LD_BINARY=$out/lib/ld.so.?
+-else
+-   # i686, x86_64 and armv5tel
+-   LD_BINARY=$out/lib/ld-*so.?
+-fi
+-
+-# On x86_64, ld-linux-x86-64.so.2 barfs on patchelf'ed programs.  So
+-# use a copy of patchelf.
+-LD_LIBRARY_PATH=$out/lib $LD_BINARY $out/bin/cp $out/bin/patchelf .
+-
+-for i in $out/bin/* $out/libexec/gcc/*/*/*; do
+-    if [ -L "$i" ]; then continue; fi
+-    if [ -z "${i##*/liblto*}" ]; then continue; fi
+-    echo patching "$i"
+-    LD_LIBRARY_PATH=$out/lib $LD_BINARY \
+-        ./patchelf --set-interpreter $LD_BINARY --set-rpath $out/lib --force-rpath "$i"
+-done
+-
+-for i in $out/lib/librt-*.so $out/lib/libpcre*; do
+-    if [ -L "$i" ]; then continue; fi
+-    echo patching "$i"
+-    $out/bin/patchelf --set-rpath $out/lib --force-rpath "$i"
+-done
+-
+-# Fix the libc linker script.
+-export PATH=$out/bin
+-cat $out/lib/libc.so | sed "s|/nix/store/e*-[^/]*/|$out/|g" > $out/lib/libc.so.tmp
+-mv $out/lib/libc.so.tmp $out/lib/libc.so
+-cat $out/lib/libpthread.so | sed "s|/nix/store/e*-[^/]*/|$out/|g" > $out/lib/libpthread.so.tmp
+-mv $out/lib/libpthread.so.tmp $out/lib/libpthread.so
+-
+-# Provide some additional symlinks.
+-ln -s bash $out/bin/sh
+-ln -s bzip2 $out/bin/bunzip2
+-
+-# Provide a gunzip script.
+-cat > $out/bin/gunzip <<EOF
+-#!$out/bin/sh
+-exec $out/bin/gzip -d "\$@"
+-EOF
+-chmod +x $out/bin/gunzip
+-
+-# Provide fgrep/egrep.
+-echo "#! $out/bin/sh" > $out/bin/egrep
+-echo "exec $out/bin/grep -E \"\$@\"" >> $out/bin/egrep
+-echo "#! $out/bin/sh" > $out/bin/fgrep
+-echo "exec $out/bin/grep -F \"\$@\"" >> $out/bin/fgrep
+-
+-# Provide xz (actually only xz -d will work).
+-echo "#! $out/bin/sh" > $out/bin/xz
+-echo "exec $builder unxz \"\$@\"" >> $out/bin/xz
+-
+-chmod +x $out/bin/egrep $out/bin/fgrep $out/bin/xz
