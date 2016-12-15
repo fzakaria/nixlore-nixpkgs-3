@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode: 1.6.1 -> 1.7.2
-Date: Thu, 15 Dec 2016 11:04:51 +0000
-Message-ID: <21033.c267301174@nixpkgs.nixlore.dev>
-In-Reply-To: <21033@nixpkgs.nixlore.dev>
-References: <21033@nixpkgs.nixlore.dev>
+Subject: Re: yarn2nix
+Date: Thu, 15 Dec 2016 11:53:12 +0000
+Message-ID: <20637.c267310077@nixpkgs.nixlore.dev>
+In-Reply-To: <20637@nixpkgs.nixlore.dev>
+References: <20637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21033#issuecomment-267301174
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20637#issuecomment-267310077
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+I think it would be more maintainable to use yarn's parser directly. Here I made a small program that turns the yarn.lock into JSON: https://github.com/numtide/yarnlock2json . The URL still has to be split to extract the sha from the fragment.
