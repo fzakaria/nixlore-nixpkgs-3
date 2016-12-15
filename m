@@ -1,15 +1,37 @@
-From: "outergod" <outergod@users.noreply.github.com>
+From: "sh01" <sh01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sssd: init at 1.14.2
-Date: Thu, 15 Dec 2016 08:58:09 +0000
-Message-ID: <21150.c267273138@nixpkgs.nixlore.dev>
-In-Reply-To: <21150@nixpkgs.nixlore.dev>
-References: <21150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifont: Switch sources to GNU mirrors.
+Date: Thu, 15 Dec 2016 09:10:03 +0000
+Message-ID: <21170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21150#issuecomment-267273138
-X-GitHub-Login: outergod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21170
+X-GitHub-Login: sh01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done, email sent.
+###### Motivation for this change
+Fossies mirror has gone away. This brings the source specs in line with master; I'm not cherrypicking that commit since it changed the unifont version at the same time, and there's no need for that here.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+
+The current (fossies) mirror doesn't host these tarballs anymore.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21170
+base-commit: 953889b693dda8507df3677ff808420c3fdd7409
