@@ -1,19 +1,17 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/keystone: init at liberty version
-Date: Thu, 15 Dec 2016 20:00:09 +0000
-Message-ID: <20905.rc92688510@nixpkgs.nixlore.dev>
-In-Reply-To: <20905.rc92586586@nixpkgs.nixlore.dev>
-References: <20905@nixpkgs.nixlore.dev> <20905.rc92586586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musl: 1.1.11 -> 1.1.15, add security patch.
+Date: Thu, 15 Dec 2016 22:27:29 +0000
+Message-ID: <21023.c267463014@nixpkgs.nixlore.dev>
+In-Reply-To: <21023@nixpkgs.nixlore.dev>
+References: <21023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20905#discussion_r92688510
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21023#issuecomment-267463014
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/keystone.nix b/nixos/tests/keystone.nix
-> @@ -0,0 +1,79 @@
-> +{ system ? builtins.currentSystem }:
+The evaluation errors above are resolved in https://github.com/NixOS/nixpkgs/pull/21189 .
 
-Done.
+Rebasing onto that gets `test` working for x86_64-linux and i686-linux! 🎉
