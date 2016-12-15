@@ -1,16 +1,15 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Crazy idea: run ShellCheck on scripts, mkDerivation, runCommand, etc.
-Date: Thu, 15 Dec 2016 05:53:18 +0000
-Message-ID: <21166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add vim-markdown plugin
+Date: Thu, 15 Dec 2016 05:59:44 +0000
+Message-ID: <21162.merged.1481781584@nixpkgs.nixlore.dev>
+In-Reply-To: <21162@nixpkgs.nixlore.dev>
+References: <21162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21166
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21162
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What if we could easily run ShellCheck on scripts found in `writeScript`, `mkDerivation`'s various steps, `runCommand`, etc. during instantiation? At the very least options could be added to these library tools that would do it. I think it would make developing nix derivations much easier.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21166
+Merged into master as a8ff94ec95cb407f0322dfac680718051d5c9abf.
