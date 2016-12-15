@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.libunwind: fix source
-Date: Thu, 15 Dec 2016 14:17:25 +0000
-Message-ID: <21177.c267337739@nixpkgs.nixlore.dev>
-In-Reply-To: <21177@nixpkgs.nixlore.dev>
-References: <21177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] nsswitch: use libnss_resolve if resolved is enabled
+Date: Thu, 15 Dec 2016 14:18:48 +0000
+Message-ID: <21178.c267338046@nixpkgs.nixlore.dev>
+In-Reply-To: <21178@nixpkgs.nixlore.dev>
+References: <21178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21177#issuecomment-267337739
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21178#issuecomment-267338046
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @vbgl
+@Mic92, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @rickynils and @bjornfor to be potential reviewers.
