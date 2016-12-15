@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nssModules: include correct systemd output
-Date: Thu, 15 Dec 2016 14:08:27 +0000
-Message-ID: <21175.c267335692@nixpkgs.nixlore.dev>
-In-Reply-To: <21175@nixpkgs.nixlore.dev>
-References: <21175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: correct typo
+Date: Thu, 15 Dec 2016 14:14:10 +0000
+Message-ID: <21176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21175#issuecomment-267335692
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21176
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #18183
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21176
+base-commit: 7a586794d4378d7a6432192700a4706083d58388
