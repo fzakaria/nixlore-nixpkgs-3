@@ -1,47 +1,52 @@
 From: "Hoang Xuan Phu" <phuhimself@phunehehe.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] certbot: 0.6.0 -> 0.9.3
-Date: Thu, 15 Dec 2016 12:52:09 +0000
-Message-ID: <21174.patch.0ba192e3b5e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] simp_le: switch to zenhack/simp_le
+Date: Thu, 15 Dec 2016 12:52:10 +0000
+Message-ID: <21174.patch.c16ac10c13f3@nixpkgs.nixlore.dev>
 In-Reply-To: <21174@nixpkgs.nixlore.dev>
 References: <21174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21174/commits/0ba192e3b5e49df46cd182c6d393ad3741265df8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21174/commits/c16ac10c13f3cab1ebe39e72084b216770b07271
 X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+kuba/simp_le seems unmaintained
 ---
- pkgs/tools/admin/certbot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/admin/simp_le/default.nix | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/tools/admin/certbot/default.nix b/pkgs/tools/admin/certbot/default.nix
-index 998b8d2e13de..8ff147faacc4 100644
---- a/pkgs/tools/admin/certbot/default.nix
-+++ b/pkgs/tools/admin/certbot/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/tools/admin/simp_le/default.nix b/pkgs/tools/admin/simp_le/default.nix
+index 24bfe043b9d7..3bb5b0a9ec84 100644
+--- a/pkgs/tools/admin/simp_le/default.nix
++++ b/pkgs/tools/admin/simp_le/default.nix
+@@ -1,23 +1,16 @@
+ { stdenv, fetchFromGitHub, fetchpatch, pythonPackages }:
  
- python2Packages.buildPythonApplication rec {
-   name = "certbot-${version}";
--  version = "0.6.0";
-+  version = "0.9.3";
+ pythonPackages.buildPythonApplication rec {
+-  name = "simp_le-2016-04-17";
++  name = "simp_le-2016-12-16";
  
    src = fetchFromGitHub {
-     owner = "certbot";
-     repo = "certbot";
-     rev = "v${version}";
--    sha256 = "1x0prlldkgg0hxmya4m5h3k3c872wr0jylmzpr3m04mk339yiw0c";
-+    sha256 = "03yfr8vlq62l0h14qk03flrkbvbv9mc5cf6rmh37naj8jwpl8cic";
+-    owner = "kuba";
++    owner = "zenhack";
+     repo = "simp_le";
+-    rev = "3a103b76f933f9aef782a47401dd2eff5057a6f7";
+-    sha256 = "0x8gqazn09m30bn1l7xnf8snhbb7yz7sb09imciqmm4jqdvn797z";
++    rev = "63a43b8547cd9fbc87db6bcd9497c6e37f73abef";
++    sha256 = "04dr8lvcpi797722lsy06nxhlihrxdqgdy187pg3hl1ki2iq3ixx";
    };
  
-   propagatedBuildInputs = with python2Packages; [
-@@ -32,7 +32,7 @@ python2Packages.buildPythonApplication rec {
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/kuba/simp_le/commit/4bc788fdd611c4118c3f86b5f546779723aca5a7.patch";
+-      sha256 = "0036p11qn3plydv5s5z6i28r6ihy1ipjl0y8la0izpkiq273byfc";
+-    })
+-  ];
+-
+-  propagatedBuildInputs = with pythonPackages; [ acme_0_5_0 ];
++  propagatedBuildInputs = with pythonPackages; [ acme ];
  
-   patchPhase = ''
-     substituteInPlace certbot/notify.py --replace "/usr/sbin/sendmail" "/var/setuid-wrappers/sendmail"
--    substituteInPlace certbot/le_util.py --replace "sw_vers" "/usr/bin/sw_vers"
-+    substituteInPlace certbot/util.py --replace "sw_vers" "/usr/bin/sw_vers"
-   '';
- 
-   postInstall = ''
+   meta = with stdenv.lib; {
+     inherit (src.meta) homepage;
