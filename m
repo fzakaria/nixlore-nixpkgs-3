@@ -1,17 +1,22 @@
-From: "DavidEGrayson" <DavidEGrayson@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Make cross-compiling with the crossSystem argument work
-Date: Sun, 11 Dec 2016 06:27:39 +0000
-Message-ID: <18386.c266266007@nixpkgs.nixlore.dev>
-In-Reply-To: <18386@nixpkgs.nixlore.dev>
-References: <18386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: write our hostname to /etc/hosts
+Date: Thu, 15 Dec 2016 23:23:18 +0000
+Message-ID: <18183.rc92722615@nixpkgs.nixlore.dev>
+In-Reply-To: <18183.patch.dd4fcb1d8997@nixpkgs.nixlore.dev>
+References: <18183@nixpkgs.nixlore.dev> <18183.patch.dd4fcb1d8997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18386#issuecomment-266266007
-X-GitHub-Login: DavidEGrayson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18183#discussion_r92722615
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for figuring that out, @dezgeg!  After I fixed that (commit 9fde656117923b3e31df26fbfadce9611bb36945 of this PR), I was able to successfully cross-compile a "Hello world" program for the Raspberry Pi and run it.
+> diff --git a/nixos/modules/config/nsswitch.nix b/nixos/modules/config/nsswitch.nix
+> @@ -10,6 +10,22 @@ let
+>    inherit (config.services.samba) nsswins;
+>    ldap = (config.users.ldap.enable && config.users.ldap.nsswitch);
+>  
+> +  hostArray = with lib; [
 
-I fixed it by changing `stdenv.cross` to `cross` in the definition of `crossConfigureFlags` for GCC 5.  The reason `stdenv.cross` is null is because this PR removes some tricky circular references from nixpkgs: we use a normal stdenv without any cross-compilation (stdenv.cross is null) to build our cross compiler.  So when we are building the cross-compiler, `stdenv.cross` will be null.  Once the cross-compiler is built, then we create a stdenv with a `cross` attribute, as before.
+`with lib;` is unnecessary here.
