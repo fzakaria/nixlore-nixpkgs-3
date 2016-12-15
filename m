@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: coreutils-8.24: ARM patch hash out of date [does not affect master]
-Date: Thu, 15 Dec 2016 14:43:33 +0000
-Message-ID: <21179.c267344013@nixpkgs.nixlore.dev>
-In-Reply-To: <21179@nixpkgs.nixlore.dev>
-References: <21179@nixpkgs.nixlore.dev>
+Subject: Re: realpath called with unchecked arguments nullifies Docker image building support on NixOS
+Date: Thu, 15 Dec 2016 14:47:20 +0000
+Message-ID: <21100.c267345033@nixpkgs.nixlore.dev>
+In-Reply-To: <21100@nixpkgs.nixlore.dev>
+References: <21100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21179#issuecomment-267344013
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21100#issuecomment-267345033
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't affect 16.03 upwards. I suspect your time would be better spent moving to an actually supported channel.
+there way too much shell in this module given the complexity of the task. Also that a virtual machine is spawned is sounds wasteful to me. If I would use it, I would rewrite in a different language, like I did for https://github.com/Mic92/nix2aci
