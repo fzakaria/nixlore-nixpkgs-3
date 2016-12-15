@@ -1,40 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [WIP] nsswitch: use libnss_resolve if resolved is enabled
-Date: Thu, 15 Dec 2016 14:18:48 +0000
-Message-ID: <21178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nsswitch: use libnss_resolve if resolved is enabled
+Date: Thu, 15 Dec 2016 14:18:49 +0000
+Message-ID: <21178.patch.7c6c9886ce05@nixpkgs.nixlore.dev>
+In-Reply-To: <21178@nixpkgs.nixlore.dev>
+References: <21178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21178/commits/7c6c9886ce055a1bd984e1df8ba7f7fab1b89299
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Do not merge before some recent upstream bugs are resolved:
-
-https://github.com/systemd/systemd/issues/3826
-https://github.com/systemd/systemd/issues/4715
-https://github.com/systemd/systemd/issues/4801
-...
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/nsswitch.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21178
-base-commit: 987aac77945e2bee070723c9758f8173e9e7e974
+diff --git a/nixos/modules/config/nsswitch.nix b/nixos/modules/config/nsswitch.nix
+index 3f96cea22706..5c6480baa39d 100644
+--- a/nixos/modules/config/nsswitch.nix
++++ b/nixos/modules/config/nsswitch.nix
+@@ -9,10 +9,12 @@ let
+   inherit (config.services.avahi) nssmdns;
+   inherit (config.services.samba) nsswins;
+   ldap = (config.users.ldap.enable && config.users.ldap.nsswitch);
++  resolved = config.services.resolved.enable;
+ 
+   hostArray = [ "files" "mymachines" ]
+     ++ optionals nssmdns [ "mdns_minimal [!UNAVAIL=return]" ]
+     ++ optionals nsswins [ "wins" ]
++    ++ optionals resolved ["resolv [!UNAVAIL=return]"]
+     ++ [ "dns" ]
+     ++ optionals nssmdns [ "mdns" ]
+     ++ ["myhostname" ];
