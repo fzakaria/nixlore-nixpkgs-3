@@ -1,35 +1,50 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python27Packages.lxc: init at 2016-08-25
-Date: Thu, 15 Dec 2016 15:05:44 +0000
-Message-ID: <21181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python27Packages.lxc: init at 2016-08-25
+Date: Thu, 15 Dec 2016 15:05:45 +0000
+Message-ID: <21181.patch.4fccfcc406b7@nixpkgs.nixlore.dev>
+In-Reply-To: <21181@nixpkgs.nixlore.dev>
+References: <21181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21181/commits/4fccfcc406b7869bf69f540abdf42d146c579ca1
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- optional dependency for ansible
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21181
-base-commit: dc0c7104ea2412c39dc1199ac48688a44136ac84
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1910166105c0..f865cbe91deb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13902,6 +13902,27 @@ in {
+     };
+   });
+ 
++  lxc = buildPythonPackage (rec {
++    name = "python-lxc-unstable-2016-08-25";
++    disabled = !isPy27;
++
++    src = pkgs.fetchFromGitHub {
++      owner = "lxc";
++      repo = "python2-lxc";
++      rev = "0553f05d23b56b59bf3015fa5e45bfbfab9021ef";
++      sha256 = "0p9kb20xvq91gx2wfs3vppb7vsp8kmd90i3q95l4nl1y4aismdn4";
++    };
++
++    buildInputs = [ pkgs.lxc ];
++
++    meta = {
++      description = "Out of tree python 2.7 binding for liblxc";
++      homepage = https://github.com/lxc/python2-lxc;
++      license = licenses.lgpl2;
++      maintainers = with maintainers; [ mic92 ];
++    };
++  });
++
+   python_magic = buildPythonPackage rec {
+     name = "python-magic-0.4.10";
+ 
