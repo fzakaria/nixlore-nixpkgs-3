@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.zope_schema fails to build on current master
-Date: Thu, 15 Dec 2016 09:36:31 +0000
-Message-ID: <20791.c267282451@nixpkgs.nixlore.dev>
-In-Reply-To: <20791@nixpkgs.nixlore.dev>
-References: <20791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] android-studio: 2.1.3 -> 2.2.3
+Date: Thu, 15 Dec 2016 09:41:18 +0000
+Message-ID: <21040.merged.1481794878@nixpkgs.nixlore.dev>
+In-Reply-To: <21040@nixpkgs.nixlore.dev>
+References: <21040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20791#issuecomment-267282451
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21040
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is a setuptools issue as can be read in https://github.com/pypa/setuptools/issues/870. The issue hasn't been properly fixed yet.
+Merged into master as bd55e9db63cd7eb1e24609047eea71f44605d4af.
