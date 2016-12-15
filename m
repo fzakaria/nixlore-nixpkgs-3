@@ -1,18 +1,34 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xstatic-jquery-ui: 1.11.0.1 -> 1.12.0.1
-Date: Thu, 15 Dec 2016 00:18:21 +0000
-Message-ID: <21161.c267198350@nixpkgs.nixlore.dev>
-In-Reply-To: <21161@nixpkgs.nixlore.dev>
-References: <21161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add vim-markdown plugin
+Date: Thu, 15 Dec 2016 00:28:30 +0000
+Message-ID: <21162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21161#issuecomment-267198350
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21162
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc only bepasty-server depends on xstatic-jquery-ui.
-I tested building and executing bepasty-server and the webui worked fine (web console showed no issues). Also, i checked if the correct jquery-ui file gets send by the server.
+###### Motivation for this change
 
-Not sure if jquery-ui is bundled in other nix packages though ;)
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21162
+base-commit: 9871d3cb42b4cae9382a0a0fd87361e9d530e9b1
