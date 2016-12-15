@@ -1,15 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxqt: better organize system packages
-Date: Thu, 15 Dec 2016 21:45:45 +0000
-Message-ID: <20492.closed.1481838345@nixpkgs.nixlore.dev>
-In-Reply-To: <20492@nixpkgs.nixlore.dev>
-References: <20492@nixpkgs.nixlore.dev>
+Subject: Re: pcmanfm-qt "Computer" and "Network" locations broken in LXQt desktop
+Date: Thu, 15 Dec 2016 22:02:55 +0000
+Message-ID: <20363.c267457509@nixpkgs.nixlore.dev>
+In-Reply-To: <20363@nixpkgs.nixlore.dev>
+References: <20363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20363#issuecomment-267457509
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed by 2e7105467b22292eca1fc37c2c8019e6aacc7051. (Thanks @romildo!)
