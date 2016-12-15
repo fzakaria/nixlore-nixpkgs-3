@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifont: Switch sources to GNU mirrors.
-Date: Thu, 15 Dec 2016 09:10:06 +0000
-Message-ID: <21170.c267275427@nixpkgs.nixlore.dev>
-In-Reply-To: <21170@nixpkgs.nixlore.dev>
-References: <21170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] packagekit: add 'enableNixBackend' as an option
+Date: Thu, 15 Dec 2016 09:41:13 +0000
+Message-ID: <21157.c267283673@nixpkgs.nixlore.dev>
+In-Reply-To: <21157@nixpkgs.nixlore.dev>
+References: <21157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21170#issuecomment-267275427
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21157#issuecomment-267283673
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sh01, thanks for your PR! By analyzing the history of the files in this pull request, we identified @rycee, @edolstra and @vrthra to be potential reviewers.
+@bendlas: It was temporary, to fix my update/install issues and it raised the right amount of attention. Of course I'd love to see a correct fix asap, but I can't provide one. ;)
+
+@matthewbauer: I was amazed when I  saw packagekit has support for nix. Keep it up!
