@@ -1,15 +1,15 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] Preview: deterministic build
-Date: Fri, 04 Nov 2016 15:46:31 +0000
-Message-ID: <2281.c258468076@nixpkgs.nixlore.dev>
-In-Reply-To: <2281@nixpkgs.nixlore.dev>
-References: <2281@nixpkgs.nixlore.dev>
+Subject: Re: Add carl9170 firmware
+Date: Thu, 15 Dec 2016 21:14:09 +0000
+Message-ID: <2145.c267445734@nixpkgs.nixlore.dev>
+In-Reply-To: <2145@nixpkgs.nixlore.dev>
+References: <2145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2281#issuecomment-258468076
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2145#issuecomment-267445734
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc tag as security
+Closing since no reaction.
