@@ -1,15 +1,35 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.libunwind: fix source
-Date: Thu, 15 Dec 2016 20:12:47 +0000
-Message-ID: <21177.c267431453@nixpkgs.nixlore.dev>
-In-Reply-To: <21177@nixpkgs.nixlore.dev>
-References: <21177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: 1.7.2 -> 1.8.0
+Date: Thu, 15 Dec 2016 20:48:19 +0000
+Message-ID: <21188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21177#issuecomment-267431453
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21188
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged  into staging https://github.com/NixOS/nixpkgs/commit/a01a5ed925552fcd7df113ce043d936f11f418b3.
+###### Motivation for this change
+
+Up to date version of vscode
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21188
+base-commit: 921a6f8b560b7febcc3d07213a834ae3dec75a47
