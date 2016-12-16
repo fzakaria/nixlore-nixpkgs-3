@@ -1,15 +1,15 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GCC has unwanted flags
-Date: Wed, 14 Dec 2016 03:12:11 +0000
-Message-ID: <18995.c266930945@nixpkgs.nixlore.dev>
-In-Reply-To: <18995@nixpkgs.nixlore.dev>
-References: <18995@nixpkgs.nixlore.dev>
+Subject: Re: Trying to figure out lm-sensors
+Date: Fri, 16 Dec 2016 22:09:03 +0000
+Message-ID: <18991.c267707929@nixpkgs.nixlore.dev>
+In-Reply-To: <18991@nixpkgs.nixlore.dev>
+References: <18991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18995#issuecomment-266930945
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18991#issuecomment-267707929
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-even though I knew about this, I temporarily forgot and it caused me to file a bogus issue report on another project: https://github.com/thejoshwolfe/legend-of-swarkland/issues/36
+@erlandsona: Looks to me like the NixOS part of your problem is solved(?). (If you have trouble with fan control, maybe contact upstream?) Close?
