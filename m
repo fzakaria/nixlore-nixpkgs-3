@@ -1,50 +1,43 @@
-From: "kierdavis" <kierdavis@users.noreply.github.com>
+From: "Kier Davis" <kierdavis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] unigine-valley: refactor
-Date: Fri, 16 Dec 2016 11:15:55 +0000
-Message-ID: <21202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] unigine-valley: 1.0-1 -> 1.0 (remove unnecessary release version)
+Date: Fri, 16 Dec 2016 11:15:56 +0000
+Message-ID: <21202.patch.0d1d1bd7e2bf@nixpkgs.nixlore.dev>
+In-Reply-To: <21202@nixpkgs.nixlore.dev>
+References: <21202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21202/commits/0d1d1bd7e2bf2c825ea7685ec1427d7dfc79113c
 X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I was quite inexperienced with Nix/NixOS when I wrote this expression a couple of months ago. This PR cleans up the expression to be more consistent with other Nix expressions.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The upstream version is "1.0", so that's what the version of the Nix package should be too.
+When I packaged this I wasn't aware that a Nix package could update without its version number
+increasing, so I added an extra "release version" (like Arch Linux packages). Of course, this
+isn't necessary.
 ---
+ pkgs/applications/graphics/unigine-valley/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Changes:
-
-* Remove unnecessary and un-Nix-y "release version".
-* Only run strip over the directory containing binaries and shared libraries, rather than the entire installation directory.
-* Change install location from `$out/opt/unigine/valley` to `$out/lib/unigine/valley`.
-* Define the above install location in a derivation variable, so that it doesn't have to copy-pasted everywhere.
-* Remove debug messages from ELF patching phase.
-* Clean up some comments.
-
-There are a few other things that I'd like to fix in the near future, but need some more input:
-
-* The upstream package should work on 32-bit and 64-bit x86 systems; however I think this expression will only work on 64-bit systems, since I've hardcoded the ELF interpreter path to `${stdenv.cc.libc}/lib/ld-linux-x86-64.so.2`. Do I need to use a different ELF interpreter for 32-bit ELFs? If so, what path can it be found at? Alternatively, is choosing an appropriate ELF interpreter already handled somewhere else in nixpkgs, so I can just use something along the lines of `${stdenv.elfInterpreter}` instead?
-* This expression only works on NixOS at the moment. Getting it to work on Linux+Nix or macOS+Nix systems would require locating `libGL.so.1` on that system. Is there a built in way to pick the right directory to add to `LD_LIBRARY_PATH` for this, or does this expression need to do the logic itself?
-* As requested in #20547, I think it should be straightforward to package Unigine's other graphics benchmarks. Perhaps a single generic expression could be used for all of them.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21202
-base-commit: 8b9ced01812056887a8ea0af9d6d44752b910ed5
+diff --git a/pkgs/applications/graphics/unigine-valley/default.nix b/pkgs/applications/graphics/unigine-valley/default.nix
+index 8fef29fa1073..d2b3756cecbb 100644
+--- a/pkgs/applications/graphics/unigine-valley/default.nix
++++ b/pkgs/applications/graphics/unigine-valley/default.nix
+@@ -16,7 +16,6 @@
+ 
+ let
+   version = "1.0";
+-  pkgversion = "1";
+ 
+   arch = if stdenv.system == "x86_64-linux" then
+     "x64"
+@@ -27,7 +26,7 @@ let
+ 
+ in
+   stdenv.mkDerivation {
+-    name = "unigine-valley-${version}-${pkgversion}";
++    name = "unigine-valley-${version}";
+ 
+     src = fetchurl {
+       url = "http://assets.unigine.com/d/Unigine_Valley-${version}.run";
