@@ -1,31 +1,33 @@
-From: "Tom Saeger" <tom.saeger@gmail.com>
+From: "ninegua" <ninegua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fixup description of ripgrep.
-Date: Thu, 15 Dec 2016 23:43:00 +0000
-Message-ID: <21193.patch.e0e1bdc25c46@nixpkgs.nixlore.dev>
-In-Reply-To: <21193@nixpkgs.nixlore.dev>
-References: <21193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix netpbm installation for OS X
+Date: Fri, 16 Dec 2016 00:09:43 +0000
+Message-ID: <21194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21193/commits/e0e1bdc25c46abdeec359560b8ec1f7b10521cf3
-X-GitHub-Login: tsaeger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21194
+X-GitHub-Login: ninegua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/ripgrep/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/text/ripgrep/default.nix b/pkgs/tools/text/ripgrep/default.nix
-index 3c2ef2e9533a..bcf9312e9515 100644
---- a/pkgs/tools/text/ripgrep/default.nix
-+++ b/pkgs/tools/text/ripgrep/default.nix
-@@ -16,7 +16,7 @@ buildRustPackage rec {
-   depsSha256 = "10f7pkgaxwizl7kzhkry7wx1rgm9wsybwkk92myc29s7sqir2mx4";
- 
-   meta = with stdenv.lib; {
--    description = "An untility that combines the usability of The Silver Searcher with the raw speed of grep";
-+    description = "A utility that combines the usability of The Silver Searcher with the raw speed of grep";
-     homepage = https://github.com/BurntSushi/ripgrep;
-     license = with licenses; [ unlicense ];
-     maintainers = [ maintainers.tailhook ];
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21194
+base-commit: 96c05c1400545a35767a809040cf17f9cc079241
