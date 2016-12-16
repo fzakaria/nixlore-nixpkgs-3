@@ -1,43 +1,42 @@
 From: "Kier Davis" <kierdavis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] unigine-valley: 1.0-1 -> 1.0 (remove unnecessary release version)
-Date: Fri, 16 Dec 2016 11:15:56 +0000
-Message-ID: <21202.patch.0d1d1bd7e2bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] unigine-valley: install files to a more idiomatic location
+Date: Fri, 16 Dec 2016 11:15:57 +0000
+Message-ID: <21202.patch.c3f49dcaf07f@nixpkgs.nixlore.dev>
 In-Reply-To: <21202@nixpkgs.nixlore.dev>
 References: <21202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21202/commits/0d1d1bd7e2bf2c825ea7685ec1427d7dfc79113c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21202/commits/c3f49dcaf07f00a7f29d65f2429490089b24b3df
 X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream version is "1.0", so that's what the version of the Nix package should be too.
-When I packaged this I wasn't aware that a Nix package could update without its version number
-increasing, so I added an extra "release version" (like Arch Linux packages). Of course, this
-isn't necessary.
+Previously, the entire installation was copied to $out/opt/unigine/valley.
+Using $out/lib instead of $out/opt would be more consistent with other Nix packages.
 ---
- pkgs/applications/graphics/unigine-valley/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/applications/graphics/unigine-valley/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/graphics/unigine-valley/default.nix b/pkgs/applications/graphics/unigine-valley/default.nix
-index 8fef29fa1073..d2b3756cecbb 100644
+index d2b3756cecbb..9ff603f405e4 100644
 --- a/pkgs/applications/graphics/unigine-valley/default.nix
 +++ b/pkgs/applications/graphics/unigine-valley/default.nix
-@@ -16,7 +16,6 @@
+@@ -70,7 +70,7 @@ in
+     buildPhase = "";
  
- let
-   version = "1.0";
--  pkgversion = "1";
+     installPhase = ''
+-      instdir=$out/opt/unigine/valley
++      instdir=$out/lib/unigine/valley
  
-   arch = if stdenv.system == "x86_64-linux" then
-     "x64"
-@@ -27,7 +26,7 @@ let
- 
- in
-   stdenv.mkDerivation {
--    name = "unigine-valley-${version}-${pkgversion}";
-+    name = "unigine-valley-${version}";
- 
-     src = fetchurl {
-       url = "http://assets.unigine.com/d/Unigine_Valley-${version}.run";
+       # Install executables and libraries
+       mkdir -p $instdir/bin
+@@ -96,7 +96,7 @@ in
+     meta = {
+       description = "The Unigine Valley GPU benchmarking tool";
+       homepage = "http://unigine.com/products/benchmarks/valley/";
+-      license = stdenv.lib.licenses.unfree; # see also: /nix/store/*-unigine-valley-1.0/opt/unigine/valley/documentation/License.pdf
++      license = stdenv.lib.licenses.unfree; # see also: /nix/store/*-unigine-valley-1.0/lib/unigine/valley/documentation/License.pdf
+       maintainers = [ stdenv.lib.maintainers.kierdavis ];
+       platforms = ["x86_64-linux" "i686-linux"];
+     };
