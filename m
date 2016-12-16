@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Investigate using OverlayFS for nixos containers
-Date: Fri, 16 Dec 2016 20:28:10 +0000
-Message-ID: <21183.c267688392@nixpkgs.nixlore.dev>
-In-Reply-To: <21183@nixpkgs.nixlore.dev>
-References: <21183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Haskell generic builder: enable parallel builds for GHC 8.0.2
+Date: Fri, 16 Dec 2016 21:10:17 +0000
+Message-ID: <21214.rc92886499@nixpkgs.nixlore.dev>
+In-Reply-To: <21214.patch.d0250ad884bf@nixpkgs.nixlore.dev>
+References: <21214@nixpkgs.nixlore.dev> <21214.patch.d0250ad884bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21183#issuecomment-267688392
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21214#discussion_r92886499
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz yes it makes sense to have both options: copy vs bind mounts - we did something to build rkt images: https://github.com/Mic92/nix2aci. How did you perform the mounts? My idea was to make an shared bind mount of an arbitrary directory (let's called it `/mnt/containerstore`) in the host to container to `/nix/store`, so that mount events are propagated. In this directory every packages, which is used by container, can be bind mounted on the host to `/mnt/containerstore`. This approach has the advantage that containers can be updated without performing a restart. I plan to build something like this for lxc actually.
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -114,6 +114,7 @@ let
+>      (optionalString (isGhcjs || versionOlder "7" ghc.version) (enableFeature enableStaticLibraries "library-vanilla"))
+>      (optionalString (isGhcjs || versionOlder "7.4" ghc.version) (enableFeature enableSharedExecutables "executable-dynamic"))
+>      (optionalString (isGhcjs || versionOlder "7" ghc.version) (enableFeature doCheck "tests"))
+> +    (optionalString (versionOlder "8.1.1" ghc.version) "--ghc-option=-j$NIX_BUILD_CORES")
+
+Is the version 8.1.1 here a typo or am I missing something?
