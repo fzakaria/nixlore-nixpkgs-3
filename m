@@ -1,15 +1,34 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fmod broken
-Date: Fri, 16 Dec 2016 15:39:12 +0000
-Message-ID: <21154.c267621357@nixpkgs.nixlore.dev>
-In-Reply-To: <21154@nixpkgs.nixlore.dev>
-References: <21154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] update scripts for tp_smapi & thunderbird-bin
+Date: Fri, 16 Dec 2016 15:42:16 +0000
+Message-ID: <21208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21154#issuecomment-267621357
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21208
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only thing we can do I believe is to change `fetchurl` to `requireFile` with an explanation of how one can get fmod libraries nowadays. Maybe try mailing their support describing the situation and asking for a permalink?
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21208
+base-commit: f97bfcec9991d45a95398c29c038b416f54da9f2
