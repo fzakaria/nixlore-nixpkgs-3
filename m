@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "fubarbaz" <fubarbaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-bin: adopt common update script
-Date: Fri, 16 Dec 2016 15:00:29 +0000
-Message-ID: <21062.c267612296@nixpkgs.nixlore.dev>
-In-Reply-To: <21062@nixpkgs.nixlore.dev>
-References: <21062@nixpkgs.nixlore.dev>
+Subject: Re: [16.09 channel, docker] docker broken, cp: cannot overwrite directory 'layer/bin' with non-directory
+Date: Fri, 16 Dec 2016 15:05:18 +0000
+Message-ID: <21206.c267613419@nixpkgs.nixlore.dev>
+In-Reply-To: <21206@nixpkgs.nixlore.dev>
+References: <21206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21062#issuecomment-267612296
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21206#issuecomment-267613419
+X-GitHub-Login: fubarbaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@taku0 it looks like we could use almost the same update script for both firefox-bin and thunderbird-bin. probably it would also make sense to get updateScript in a separate nix file.
+This does work on nixos-unstable channel.
