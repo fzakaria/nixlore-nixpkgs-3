@@ -1,30 +1,15 @@
-From: "rnhmjoj" <micheleguerinirocco@me.com>
+From: "mdaiter" <mdaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uxrvtd: Fix clipboard
-Date: Fri, 16 Dec 2016 19:56:54 +0000
-Message-ID: <21213.patch.d10cd0ce1fdb@nixpkgs.nixlore.dev>
-In-Reply-To: <21213@nixpkgs.nixlore.dev>
-References: <21213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stanchion: add Darwin support
+Date: Fri, 16 Dec 2016 20:05:26 +0000
+Message-ID: <21210.c267684046@nixpkgs.nixlore.dev>
+In-Reply-To: <21210@nixpkgs.nixlore.dev>
+References: <21210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21213/commits/d10cd0ce1fdb256273e364f3116d2b9a7c85de07
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21210#issuecomment-267684046
+X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/urxvtd.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/x11/urxvtd.nix b/nixos/modules/services/x11/urxvtd.nix
-index ab47f4547aea..be36efaa5897 100644
---- a/nixos/modules/services/x11/urxvtd.nix
-+++ b/nixos/modules/services/x11/urxvtd.nix
-@@ -32,6 +32,7 @@ in {
- 
-       services.urxvtd = {
-         description = "urxvt terminal daemon";
-+        path = [ pkgs.xsel ];
-         serviceConfig = {
-           ExecStart = "${pkgs.rxvt_unicode-with-plugins}/bin/urxvtd -o";
-           Environment = "RXVT_SOCKET=%t/urxvtd-socket";
+Just for the record: this does build on Mac and Nix, but for some reason the first VM fails due to a Python permissions error
