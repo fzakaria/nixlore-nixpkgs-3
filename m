@@ -1,23 +1,27 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sssd: init at 1.14.2
-Date: Fri, 16 Dec 2016 10:09:48 +0000
-Message-ID: <21150.rc92784301@nixpkgs.nixlore.dev>
+Date: Fri, 16 Dec 2016 10:11:18 +0000
+Message-ID: <21150.rc92784523@nixpkgs.nixlore.dev>
 In-Reply-To: <21150.patch.c438b8187f33@nixpkgs.nixlore.dev>
 References: <21150@nixpkgs.nixlore.dev> <21150.patch.c438b8187f33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21150#discussion_r92784301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21150#discussion_r92784523
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sssd.nix b/nixos/modules/services/misc/sssd.nix
-> @@ -28,5 +33,10 @@ in {
->      };
->  
->      system.nssModules = optional cfg.enable pkgs.sssd;
-> +    services.nscd = {
-> +      enable = mkForce true;
+> diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
+> @@ -39,7 +41,11 @@ stdenv.mkDerivation {
+>        --without-semanage
+>        --with-xml-catalog-path=''${SGML_CATALOG_FILES%%:*}
+>        --with-ldb-lib-dir=$out/modules/ldb
+> -      --with-nscd=${glibc.bin}/sbin/nscd
+> +      ${lib.optionalString (nscdConfig != null) ''
+> +        --with-nscd=${glibc.bin}/sbin/nscd
+> +        --with-nscd-conf=${nscdConfig}
 
-I think we shouldn't use `mkForce`; rather, add an `assertion` that it's enabled. It is anyway by default but this way if user disables it for some reason they'd know of problems explicitly and can choose what to do.
+Ugh, why does it need nscd config? We can symlink it into `/etc` to make it accessible. Otherwise people need to rebuild SSSD each time they change config, which is not nice.
+
+EDIT: but maybe we can just point it to non-existent config? I'm not sure why would it need one.
