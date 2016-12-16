@@ -1,27 +1,60 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "outergod" <outergod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcrackzip: init at 1.0
-Date: Fri, 16 Dec 2016 10:25:20 +0000
-Message-ID: <21095.rc92786948@nixpkgs.nixlore.dev>
-In-Reply-To: <21095.patch.efea905e0d4a@nixpkgs.nixlore.dev>
-References: <21095@nixpkgs.nixlore.dev> <21095.patch.efea905e0d4a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sssd: init at 1.14.2
+Date: Fri, 16 Dec 2016 10:25:42 +0000
+Message-ID: <21150.rc92786993@nixpkgs.nixlore.dev>
+In-Reply-To: <21150.rc92784523@nixpkgs.nixlore.dev>
+References: <21150@nixpkgs.nixlore.dev> <21150.rc92784523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21095#discussion_r92786948
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21150#discussion_r92786993
+X-GitHub-Login: outergod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/fcrackzip/default.nix b/pkgs/tools/security/fcrackzip/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "zip password cracker, similar to fzc, zipcrack and others";
-> +    homepage = http://oldhome.schmorp.de/marc/fcrackzip.html;
-> +    license = licenses.gpl2;
-> +    maintainers = with maintainers; [ nico202 ];
-> +    platforms = with platforms; unix;
-> +    priority = 10;
+> diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
+> @@ -39,7 +41,11 @@ stdenv.mkDerivation {
+>        --without-semanage
+>        --with-xml-catalog-path=''${SGML_CATALOG_FILES%%:*}
+>        --with-ldb-lib-dir=$out/modules/ldb
+> -      --with-nscd=${glibc.bin}/sbin/nscd
+> +      ${lib.optionalString (nscdConfig != null) ''
+> +        --with-nscd=${glibc.bin}/sbin/nscd
+> +        --with-nscd-conf=${nscdConfig}
 
-Why the priority? Which binaries clash with other packages?
+Ha, I was exactly asking myself what the _proper_ way to do this would be - so I let nscd create a symlink for its current configuration file in `/etc` and just point SSSD at its absolute path..?
+
+I can elaborate on the SSSD-nscd specific bit. SSSD queries whether nscd is running (`--with-nscd`) and will additionally inspect its active configuration file (`--with-nscd-conf`). If it's not running, it won't do anything. If it is running and the configuration file doesn't disable passwd,  group, netgroup and services caching, it will print a warning to syslog because it essentially breaks SSSD. 
+
+In case you're interested about the details, it's defined in `src/monitor.c`:
+```c
+    /* Warn if nscd seems to be running */
+    ret = check_file(NSCD_SOCKET_PATH,
+                     -1, -1, S_IFSOCK, S_IFMT, NULL, false);
+    if (ret == EOK) {
+        ret = sss_nscd_parse_conf(NSCD_CONF_PATH);
+
+        switch (ret) {
+            case ENOENT:
+                sss_log(SSS_LOG_NOTICE,
+                        "NSCD socket was detected. NSCD caching capabilities "
+                        "may conflict with SSSD for users and groups. It is "
+                        "recommended not to run NSCD in parallel with SSSD, "
+                        "unless NSCD is configured not to cache the passwd, "
+                        "group, netgroup and services nsswitch maps.");
+                break;
+
+            case EEXIST:
+                sss_log(SSS_LOG_NOTICE,
+                        "NSCD socket was detected and seems to be configured "
+                        "to cache some of the databases controlled by "
+                        "SSSD [passwd,group,netgroup,services]. It is "
+                        "recommended not to run NSCD in parallel with SSSD, "
+                        "unless NSCD is configured not to cache these.");
+                break;
+
+            case EOK:
+                DEBUG(SSSDBG_TRACE_FUNC, "NSCD socket was detected and it "
+                            "seems to be configured not to interfere with "
+                            "SSSD's caching capabilities\n");
+```
