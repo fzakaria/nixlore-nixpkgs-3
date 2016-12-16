@@ -1,27 +1,27 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.stdenv: use minimal python to bootstrap clang
-Date: Fri, 16 Dec 2016 11:29:12 +0000
-Message-ID: <21078.rc92796334@nixpkgs.nixlore.dev>
-In-Reply-To: <21078.rc92006057@nixpkgs.nixlore.dev>
-References: <21078@nixpkgs.nixlore.dev> <21078.rc92006057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcrackzip: init at 1.0
+Date: Fri, 16 Dec 2016 11:29:31 +0000
+Message-ID: <21095.rc92796364@nixpkgs.nixlore.dev>
+In-Reply-To: <21095.rc92786948@nixpkgs.nixlore.dev>
+References: <21095@nixpkgs.nixlore.dev> <21095.rc92786948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21078#discussion_r92796334
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21095#discussion_r92796364
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5127,9 +5127,34 @@ in
+> diff --git a/pkgs/tools/security/fcrackzip/default.nix b/pkgs/tools/security/fcrackzip/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +        self = python27Boot;
-> +        inherit (darwin) CF configd;
-> +      };
 > +
-> +      llvmPackages = callPackage ../development/compilers/llvm/3.7 {
-> +        cmake = cmakeBoot;
-> +        libxml2 = libxml2Boot;
-> +        python2 = python27Boot;
+> +  meta = with stdenv.lib; {
+> +    description = "zip password cracker, similar to fzc, zipcrack and others";
+> +    homepage = http://oldhome.schmorp.de/marc/fcrackzip.html;
+> +    license = licenses.gpl2;
+> +    maintainers = with maintainers; [ nico202 ];
+> +    platforms = with platforms; unix;
+> +    priority = 10;
 
-Is there a reason not to do this on linux? It's only used when building llvmPackages_*
+That sounds useful! Please do, thanks! :+1:
