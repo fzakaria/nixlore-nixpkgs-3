@@ -1,35 +1,35 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ripgrep: 0.2.1 -> 0.3.2
-Date: Fri, 16 Dec 2016 23:20:49 +0000
-Message-ID: <21218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rustRegistry: 2016-12-03 -> 2016-12-16
+Date: Fri, 16 Dec 2016 23:20:50 +0000
+Message-ID: <21218.patch.cda47275f4c4@nixpkgs.nixlore.dev>
+In-Reply-To: <21218@nixpkgs.nixlore.dev>
+References: <21218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21218/commits/cda47275f4c40064907ca08c9d7beabd496859b5
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update first rustRegistry and then ripgrep to the last versions
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/rust-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21218
-base-commit: 1590461887333e2fda46f4bd74aef3785b253089
+diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
+index ef6dee3e3f7d..29fbac38bd0e 100644
+--- a/pkgs/top-level/rust-packages.nix
++++ b/pkgs/top-level/rust-packages.nix
+@@ -7,9 +7,9 @@
+ { runCommand, fetchFromGitHub, git }:
+ 
+ let
+-  version = "2016-12-03";
+-  rev = "94e482dd6667aa239e5b3b8590fc9bfa0c1fd376";
+-  sha256 = "0k300vhc0m8a0165pikl6rvyz0w20dnlacpb9b4jjl7gfixynlmz";
++  version = "2016-12-16";
++  rev = "1da5a7d0cd31d72324481760067bde5cf2e07be5";
++  sha256 = "0kbh3aq738sqns8w6yfia17fwrk98g6m763wqsqwhnrg2ndqrp8d";
+ 
+   src = fetchFromGitHub {
+       inherit rev;
