@@ -1,16 +1,35 @@
-From: "outergod" <outergod@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sssd: init at 1.14.2
-Date: Fri, 16 Dec 2016 09:19:59 +0000
-Message-ID: <21150.c267551271@nixpkgs.nixlore.dev>
-In-Reply-To: <21150@nixpkgs.nixlore.dev>
-References: <21150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Docutils: 0.12 -> 0.13.1
+Date: Fri, 16 Dec 2016 09:30:31 +0000
+Message-ID: <21199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21150#issuecomment-267551271
-X-GitHub-Login: outergod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21199
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I force-pushed a new branch that is cleansed from the previous mess and updates ding-libs to 0.6.0 and SSSD to the current stable release, 1.14.2. The most severe change is to how the NixOS nscd and SSSD modules are configured and interact, which will probably require a careful review.  
-What's still left to do is adding an option to supply SSSD with configuration, insert the default configuration without which SSSD will refuse to run and figure out how to enable its [DBUS-specific bits](https://fedorahosted.org/sssd/wiki/DesignDocs/DBusResponder). Also, there seems to be a PAM module whose purpose I'm not sure of, yet - but it seems to be required by the default configuration. I'm also not sure how and whether to tackle the Kerberos plugins SSSD provides.
+###### Motivation for this change
+
+Update Python docutils package.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21199
+base-commit: 96c05c1400545a35767a809040cf17f9cc079241
