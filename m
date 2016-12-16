@@ -1,27 +1,37 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ior: init at 3.0.1
-Date: Fri, 16 Dec 2016 22:13:54 +0000
-Message-ID: <21187.rc92895358@nixpkgs.nixlore.dev>
-In-Reply-To: <21187.rc92789275@nixpkgs.nixlore.dev>
-References: <21187@nixpkgs.nixlore.dev> <21187.rc92789275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openshift: 1.3.1 -> 1.3.2
+Date: Fri, 16 Dec 2016 22:36:04 +0000
+Message-ID: <21216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21187#discussion_r92895358
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21216
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/ior/default.nix b/pkgs/tools/system/ior/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  preConfigure = "./bootstrap";
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "http://www.nersc.gov/users/computational-systems/cori/nersc-8-procurement/trinity-nersc-8-rfp/nersc-8-trinity-benchmarks/ior/";
-> +    description = "Parallel file system I/O performance test";
-> +    license = licenses.gpl2;
-> +    platforms = platforms.unix;
+###### Motivation for this change
 
-OK!
+Update OpenShift to latest version including security fixes.
+
+Further remove some redundancy in version specification.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21216
+base-commit: ebe67d69d021e8970c717ac05195c07bae33b270
