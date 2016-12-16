@@ -1,16 +1,15 @@
-From: "outergod" <outergod@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sssd: init at 1.14.2
-Date: Fri, 16 Dec 2016 15:59:35 +0000
-Message-ID: <21150.c267626324@nixpkgs.nixlore.dev>
-In-Reply-To: <21150@nixpkgs.nixlore.dev>
-References: <21150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flow: 0.36.0 -> 0.37.1
+Date: Fri, 16 Dec 2016 16:02:27 +0000
+Message-ID: <21203.merged.1481904147@nixpkgs.nixlore.dev>
+In-Reply-To: <21203@nixpkgs.nixlore.dev>
+References: <21203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21150#issuecomment-267626324
-X-GitHub-Login: outergod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21203
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @dezgeg, for some reason, it works without setting that, for me.  
-But you were right about another thing: If nscd is configured to not cache users and groups, it actually won't even try to query SSSD for them. This is a little bit annoying as it means we have to create bogus caching on and eat SSSD's bootup error message, unless we patch it. *sigh*
+Merged into master as 1946e872c04079f25e30ed9b3fa9e09f9f9e661c.
