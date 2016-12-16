@@ -1,33 +1,33 @@
-From: "ninegua" <ninegua@users.noreply.github.com>
+From: "Paul Liu" <paul@thev.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix netpbm installation for OS X
-Date: Fri, 16 Dec 2016 00:09:43 +0000
-Message-ID: <21194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Fix netpbm installation for OS X
+Date: Fri, 16 Dec 2016 00:09:44 +0000
+Message-ID: <21194.patch.250fe3de57cc@nixpkgs.nixlore.dev>
+In-Reply-To: <21194@nixpkgs.nixlore.dev>
+References: <21194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21194/commits/250fe3de57ccec68b572dc211dc24ec318959685
 X-GitHub-Login: ninegua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/graphics/netpbm/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21194
-base-commit: 96c05c1400545a35767a809040cf17f9cc079241
+diff --git a/pkgs/tools/graphics/netpbm/default.nix b/pkgs/tools/graphics/netpbm/default.nix
+index 3c724ccc2b83..9c5bde86e44d 100644
+--- a/pkgs/tools/graphics/netpbm/default.nix
++++ b/pkgs/tools/graphics/netpbm/default.nix
+@@ -25,6 +25,10 @@ stdenv.mkDerivation rec {
+     substituteInPlace "config.mk" \
+         --replace "TIFFLIB = NONE" "TIFFLIB = ${libtiff.out}/lib/libtiff.so" \
+         --replace "TIFFHDR_DIR =" "TIFFHDR_DIR = ${libtiff.dev}/include"
++   '' + stdenv.lib.optionalString stdenv.isDarwin ''
++    echo "LDSHLIB=-dynamiclib -install_name $out/lib/libnetpbm.\$(MAJ).dylib" >> config.mk
++    echo "NETPBMLIBTYPE = dylib" >> config.mk
++    echo "NETPBMLIBSUFFIX = dylib" >> config.mk
+   '';
+ 
+   preBuild = ''
