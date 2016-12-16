@@ -1,27 +1,31 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "frontsideair" <frontsideair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sssd: init at 1.14.2
-Date: Fri, 16 Dec 2016 12:15:31 +0000
-Message-ID: <21150.rc92802070@nixpkgs.nixlore.dev>
-In-Reply-To: <21150.rc92798905@nixpkgs.nixlore.dev>
-References: <21150@nixpkgs.nixlore.dev> <21150.rc92798905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flow: 0.36.0 -> 0.37.1
+Date: Fri, 16 Dec 2016 12:28:30 +0000
+Message-ID: <21203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21150#discussion_r92802070
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21203
+X-GitHub-Login: frontsideair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/sgml/jade/default.nix b/pkgs/tools/text/sgml/jade/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  };
-> +
-> +  patches = [ patchsrc ];
-> +
-> +  enableParallelBuilding = true;
-> +  buildInputs = [ gcc gzip gnum4 ];
-> +
-> +  preConfigure = ''
+###### Motivation for this change
 
-Oh, only now I have noticed that not all changes are yours! Still, are you okay with fixing those?
+New upstream release
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21203
+base-commit: 38ea64e86793342b1384a71ae07f0088d9cd891f
