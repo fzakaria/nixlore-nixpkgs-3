@@ -1,15 +1,27 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Haskell generic builder: enable parallel builds for GHC 8.0.2
-Date: Fri, 16 Dec 2016 21:32:34 +0000
-Message-ID: <21214.c267700981@nixpkgs.nixlore.dev>
-In-Reply-To: <21214@nixpkgs.nixlore.dev>
-References: <21214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ior: init at 3.0.1
+Date: Fri, 16 Dec 2016 22:13:54 +0000
+Message-ID: <21187.rc92895358@nixpkgs.nixlore.dev>
+In-Reply-To: <21187.rc92789275@nixpkgs.nixlore.dev>
+References: <21187@nixpkgs.nixlore.dev> <21187.rc92789275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21214#issuecomment-267700981
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21187#discussion_r92895358
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-awesome!
+> diff --git a/pkgs/tools/system/ior/default.nix b/pkgs/tools/system/ior/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +  preConfigure = "./bootstrap";
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "http://www.nersc.gov/users/computational-systems/cori/nersc-8-procurement/trinity-nersc-8-rfp/nersc-8-trinity-benchmarks/ior/";
+> +    description = "Parallel file system I/O performance test";
+> +    license = licenses.gpl2;
+> +    platforms = platforms.unix;
+
+OK!
