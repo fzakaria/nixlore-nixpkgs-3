@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Declarative management of user environments and config files
-Date: Thu, 08 Dec 2016 10:54:06 +0000
-Message-ID: <1750.c265712210@nixpkgs.nixlore.dev>
-In-Reply-To: <1750@nixpkgs.nixlore.dev>
-References: <1750@nixpkgs.nixlore.dev>
+Subject: Re: services.postgresql does not work without local authentication
+Date: Fri, 16 Dec 2016 09:22:03 +0000
+Message-ID: <1735.c267551648@nixpkgs.nixlore.dev>
+In-Reply-To: <1735@nixpkgs.nixlore.dev>
+References: <1735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1750#issuecomment-265712210
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1735#issuecomment-267551648
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See http://nix-cookbook.readthedocs.io/en/latest/faq.html#how-can-i-manage-dotfiles-in-home-with-nix
+I believe this is a thing, but as mentioned above there is a possible solution. Needs someone to try it out and see if it works for older versions.
