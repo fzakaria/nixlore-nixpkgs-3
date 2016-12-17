@@ -2,14 +2,14 @@ From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] profile-cleaner: 2.35 -> 2.36
 Date: Sat, 17 Dec 2016 15:46:28 +0000
-Message-ID: <21237.c267769598@nixpkgs.nixlore.dev>
+Message-ID: <21237.closed.1481989588@nixpkgs.nixlore.dev>
 In-Reply-To: <21237@nixpkgs.nixlore.dev>
 References: <21237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21237#issuecomment-267769598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21237
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. bc was also required for this tool.
+Closed without merging.
