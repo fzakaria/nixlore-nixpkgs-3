@@ -1,27 +1,18 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Android Open Source Project
-Date: Sat, 17 Dec 2016 01:40:53 +0000
-Message-ID: <21222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpp-ethereum: fix description metadata
+Date: Sat, 17 Dec 2016 03:50:54 +0000
+Message-ID: <21223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21222
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21223
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Complete overview/guide for downloading AOSP source (including a custom kernel), building and running a QEMU image: https://www.collabora.com/news-and-blog/blog/2016/09/02/building-android-for-qemu-a-step-by-step-guide/
-
-Build environment requirements: https://source.android.com/source/initializing.html
-Source downloading: https://source.android.com/source/downloading.html
-Building: https://source.android.com/source/building.html
-(Included) compiler toolchain: https://source.android.com/source/jack.html
-Selecting build device targets: https://source.android.com/source/devices.html
-Kernel-only building: https://source.android.com/source/building-kernels.html
-Running builds: https://source.android.com/source/running.html
-
-Relevant for nixos (containers/nixops images): 
-QEMU kernel build script: https://android.googlesource.com/platform/prebuilts/qemu-kernel/+/master/build-kernel.sh
+I noticed some of the metadata wasn't showing up, and figured I'd send a PR to
+fix it.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/21222
+GitHub: https://github.com/NixOS/nixpkgs/pull/21223
+base-commit: 1590461887333e2fda46f4bd74aef3785b253089
