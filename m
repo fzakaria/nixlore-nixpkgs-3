@@ -1,49 +1,35 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amd-hybrid-graphics: fix race condition
-Date: Sat, 17 Dec 2016 10:42:24 +0000
-Message-ID: <21227.patch.689d8349aab7@nixpkgs.nixlore.dev>
-In-Reply-To: <21227@nixpkgs.nixlore.dev>
-References: <21227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poppler: 0.49.0 -> 0.50.0
+Date: Sat, 17 Dec 2016 11:41:25 +0000
+Message-ID: <21228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21227/commits/689d8349aab7fb0d44ad459f27cd231b7b784ce1
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21228
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/hardware/amd-hybrid-graphics.nix     | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/hardware/amd-hybrid-graphics.nix b/nixos/modules/services/hardware/amd-hybrid-graphics.nix
-index 087bd0e04098..b0f9ff56d1b2 100644
---- a/nixos/modules/services/hardware/amd-hybrid-graphics.nix
-+++ b/nixos/modules/services/hardware/amd-hybrid-graphics.nix
-@@ -25,15 +25,22 @@
-       path = [ pkgs.bash ];
-       description = "Disable AMD Card";
-       after = [ "sys-kernel-debug.mount" ];
--      requires = [ "sys-kernel-debug.mount" ];
--      wantedBy = [ "multi-user.target" ];
-+      before = [ "systemd-vconsole-setup.service" "display-manager.service" ];
-+      requires = [ "sys-kernel-debug.mount" "vgaswitcheroo.path" ];
-       serviceConfig = {
-         Type = "oneshot";
-         RemainAfterExit = true;
--        ExecStart = "${pkgs.bash}/bin/sh -c 'echo -e \"IGD\\nOFF\" > /sys/kernel/debug/vgaswitcheroo/switch; exit 0'";
--        ExecStop = "${pkgs.bash}/bin/sh -c 'echo ON >/sys/kernel/debug/vgaswitcheroo/switch; exit 0'";
-+        ExecStart = "${pkgs.bash}/bin/sh -c 'echo -e \"IGD\\nOFF\" > /sys/kernel/debug/vgaswitcheroo/switch'";
-+        ExecStop = "${pkgs.bash}/bin/sh -c 'echo ON >/sys/kernel/debug/vgaswitcheroo/switch'";
-       };
-     };
-+    systemd.paths."vgaswitcheroo" = {
-+      pathConfig = {
-+        PathExists = "/sys/kernel/debug/vgaswitcheroo/switch";
-+        Unit = "amd-hybrid-graphics.service";
-+      };
-+      wantedBy = ["multi-user.target"];
-+    };
-   };
- 
- }
+Update poppler to the last version
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21228
+base-commit: 3af715af900298476bea9f487429b1941130d0ec
