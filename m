@@ -2,14 +2,14 @@ From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fzf: 0.15.1 -> 0.15.9
 Date: Sat, 17 Dec 2016 14:02:17 +0000
-Message-ID: <21219.c267764550@nixpkgs.nixlore.dev>
+Message-ID: <21219.closed.1481983337@nixpkgs.nixlore.dev>
 In-Reply-To: <21219@nixpkgs.nixlore.dev>
 References: <21219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21219#issuecomment-267764550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21219
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry. I close it. Thanks
+Closed without merging.
