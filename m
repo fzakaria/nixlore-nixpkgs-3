@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell Z3 package can't find libz3.dylib at run-time on Darwin
-Date: Fri, 16 Dec 2016 23:08:14 +0000
-Message-ID: <16357.c267718011@nixpkgs.nixlore.dev>
-In-Reply-To: <16357@nixpkgs.nixlore.dev>
-References: <16357@nixpkgs.nixlore.dev>
+Subject: Re: Melpa refresh?
+Date: Sat, 17 Dec 2016 04:13:19 +0000
+Message-ID: <16174.closed.1481947999@nixpkgs.nixlore.dev>
+In-Reply-To: <16174@nixpkgs.nixlore.dev>
+References: <16174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16357#issuecomment-267718011
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16174
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/21215 seems to be a duplicate of this.
+Closed.
