@@ -1,15 +1,36 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS stage-2 fails cryptically when invoked with /proc but without /run
-Date: Sat, 17 Dec 2016 10:18:37 +0000
-Message-ID: <21224.c267755001@nixpkgs.nixlore.dev>
-In-Reply-To: <21224@nixpkgs.nixlore.dev>
-References: <21224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amd-hybrid-graphics: fix race condition
+Date: Sat, 17 Dec 2016 10:42:23 +0000
+Message-ID: <21227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21224#issuecomment-267755001
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21227
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Off the top of my head it is the intended behavior. My idea was that if `/proc` is already mounted, something already has handled all the needed mounts -- so this is to save us from checking every mount in hopes of saving some time during boot. I didn't know of any cases when it's not so on NixOS -- can you describe yours?
+###### Motivation for this change
+#19775 
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I'm really not sure about the correctness of my implementation. Feedback is very welcome!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21227
+base-commit: 67c92e92062a0b86ff0b7a9c9f35176d9afec054
