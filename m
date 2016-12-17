@@ -1,19 +1,35 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 13
-Date: Sat, 17 Dec 2016 11:50:13 +0000
-Message-ID: <21142.c267758613@nixpkgs.nixlore.dev>
-In-Reply-To: <21142@nixpkgs.nixlore.dev>
-References: <21142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireshark: 2.2.2 -> 2.2.3
+Date: Sat, 17 Dec 2016 12:16:24 +0000
+Message-ID: <21229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21142#issuecomment-267758613
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21229
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bachp: Excellent, thank you!
+###### Motivation for this change
 
-@NeQuissimus Looks great, thank you!
+Update wireshark to the last version
 
-@domenkozar That is part of what I feared, touching Openstack in general spooks me. It looks like there are patch releases within these major releases, 11.0.0 -> 11.0.2... 7.0.0 -> 7.0.2. Are these safe, do you think? Do they all need to go up in lock-step for these patch releases.
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21229
+base-commit: 9a50020398444879e10589199c335940270453f4
