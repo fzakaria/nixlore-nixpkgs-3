@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Optional services in Gnome 3
-Date: Thu, 15 Dec 2016 21:39:09 +0000
-Message-ID: <10241.c267451934@nixpkgs.nixlore.dev>
-In-Reply-To: <10241@nixpkgs.nixlore.dev>
-References: <10241@nixpkgs.nixlore.dev>
+Subject: Re: FMOD libraries source unavailable
+Date: Sat, 17 Dec 2016 12:51:47 +0000
+Message-ID: <10213.c267761192@nixpkgs.nixlore.dev>
+In-Reply-To: <10213@nixpkgs.nixlore.dev>
+References: <10213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10241#issuecomment-267451934
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10213#issuecomment-267761192
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) any updates?
+https://github.com/NixOS/nixpkgs/pull/21231 removes FMOD from top-level nixpkgs (it's still required for zandronum but they have their own package).
