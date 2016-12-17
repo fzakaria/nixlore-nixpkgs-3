@@ -1,19 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Mk wrapper fixes
-Date: Thu, 15 Dec 2016 21:33:58 +0000
-Message-ID: <19328.rc92704669@nixpkgs.nixlore.dev>
-In-Reply-To: <19328.rc82507358@nixpkgs.nixlore.dev>
-References: <19328@nixpkgs.nixlore.dev> <19328.rc82507358@nixpkgs.nixlore.dev>
+Subject: Re: Update btsync to resilio
+Date: Sat, 17 Dec 2016 22:40:00 +0000
+Message-ID: <19436.c267791727@nixpkgs.nixlore.dev>
+In-Reply-To: <19436@nixpkgs.nixlore.dev>
+References: <19436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19328#discussion_r92704669
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19436#issuecomment-267791727
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
-> @@ -1,8 +1,28 @@
-> +# construct an executable file that wraps the actual executable
+Resilio Sync is still fully compatible with BitTorrent Sync. So we can just change the expression name, rename `bittorrentSync = resilioSync` in `all-packages.nix` and I think that should take care of it just fine.
 
-@vcunat @fpletz @FRidh I’d like to merge this, but first this issue should be resolved. What are your thoughts?
+We might still have the old 1.x BTSync package though. We should probably nuke it as part of this, too.
