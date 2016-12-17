@@ -1,27 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rst2html5: init at 1.9.3
-Date: Sat, 17 Dec 2016 00:28:28 +0000
-Message-ID: <21017.rc92907995@nixpkgs.nixlore.dev>
-In-Reply-To: <21017.rc92766683@nixpkgs.nixlore.dev>
-References: <21017@nixpkgs.nixlore.dev> <21017.rc92766683@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_In_`lib/trivial/makeExtensible*`_allow_extender?= =?utf-8?q?s_to_refer_to_refixer_=E2=80=A6?=
+Date: Sat, 17 Dec 2016 00:35:09 +0000
+Message-ID: <20927.c267728964@nixpkgs.nixlore.dev>
+In-Reply-To: <20927@nixpkgs.nixlore.dev>
+References: <20927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21017#discussion_r92907995
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20927#issuecomment-267728964
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -22252,6 +22252,27 @@ in {
-> [...]
->  
->  
-> +  rst2html5 = buildPythonPackage rec {
-> +    name = "rst2html5-${version}";
-> +    version = "1.8.2";
-> +
-> +    src = pkgs.fetchurl {
-> +      url = "https://pypi.python.org/packages/bc/33/86da22a1b2fc63403f19567d9e07be311881abeb3e0380d7f6d7faf8b8b6/${name}.tar.gz";
+I guess for the composition we could just accept multiple new `overlays` (as called in gentoo) which are new  `self: super:` phases in the pipeline.  Adding these `overlays` next to the config argument should help at extending nixpkgs is a modular-ish fashion.
 
-I'll try now!
+I guess we could add both environment variable / list of paths, and load all overlays in the order in which they are listed.  Of course, if some argument are provided to nixpkgs, these overlays would take precedence.
+
+This way, we have options to get rid of `packageOverrides`, and make `nixpkgs` slightly more modular and customizable by external repositories.
+
+I will prototype this idea tomorrow.
