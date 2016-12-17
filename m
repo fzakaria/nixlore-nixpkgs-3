@@ -1,15 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fmod broken
-Date: Sat, 17 Dec 2016 01:10:24 +0000
-Message-ID: <21154.c267732307@nixpkgs.nixlore.dev>
-In-Reply-To: <21154@nixpkgs.nixlore.dev>
-References: <21154@nixpkgs.nixlore.dev>
+Subject: Package request: Android Open Source Project
+Date: Sat, 17 Dec 2016 01:40:53 +0000
+Message-ID: <21222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21154#issuecomment-267732307
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21222
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If they wanted to make people's lives easy they wouldn't have removed the permalink in the first place... I doubt any efforts in that direction would be fruitful.
+Complete overview/guide for downloading AOSP source (including a custom kernel), building and running a QEMU image: https://www.collabora.com/news-and-blog/blog/2016/09/02/building-android-for-qemu-a-step-by-step-guide/
+
+Build environment requirements: https://source.android.com/source/initializing.html
+Source downloading: https://source.android.com/source/downloading.html
+Building: https://source.android.com/source/building.html
+(Included) compiler toolchain: https://source.android.com/source/jack.html
+Selecting build device targets: https://source.android.com/source/devices.html
+Kernel-only building: https://source.android.com/source/building-kernels.html
+Running builds: https://source.android.com/source/running.html
+
+Relevant for nixos (containers/nixops images): 
+QEMU kernel build script: https://android.googlesource.com/platform/prebuilts/qemu-kernel/+/master/build-kernel.sh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21222
