@@ -1,27 +1,23 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stanchion: add Darwin support
-Date: Sat, 17 Dec 2016 23:22:36 +0000
-Message-ID: <21210.rc92930800@nixpkgs.nixlore.dev>
-In-Reply-To: <21210.rc92848893@nixpkgs.nixlore.dev>
-References: <21210@nixpkgs.nixlore.dev> <21210.rc92848893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add overlays mechanism to Nixpkgs.
+Date: Sat, 17 Dec 2016 23:23:07 +0000
+Message-ID: <21243.c267793532@nixpkgs.nixlore.dev>
+In-Reply-To: <21243@nixpkgs.nixlore.dev>
+References: <21243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21210#discussion_r92930800
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21243#issuecomment-267793532
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/riak-cs/stanchion.nix b/pkgs/servers/nosql/riak-cs/stanchion.nix
-> @@ -1,11 +1,12 @@
-> [...]
-> +{ stdenv, lib, fetchurl, unzip, erlang, git, wget, which, pam, coreutils, riak 
-> +, Carbon ? null, Cocoa ? null }:
->  
->  stdenv.mkDerivation rec {
->    name = "stanchion-2.1.1";
->  
->    buildInputs = [
->      which unzip erlang pam git wget
+@Ericson2314, @cstrahan:
 
-I mean using `lib.optional stdenv.isLinux [ pam ]` instead of using a null override in all-packages.nix
+The `security-updates` branch is using the fixed function a first time within the fix-point for base packages, and then as a standalone function for patching packages, and as a guide for another fix-point for propagating the patches.
+
+The `makeExtensibleWithCustomName` function create a new attribute which let you inject phases in the pipeline of fixed function.  If we wanted to carry the `security-updates` mechanism for the `pkgs.overridePackages`, then we would have to add special cases for this function, which I consider to be more painful than useful.
+
+By adding the `overlays` list of extra phases, you can easily combine orthogonal extensions of Nixpkgs, which surpass the `pkgs.overridePackages` which only take one extra phase. Moreover, the  `pkgs.overridePackages` function can easily be emulated as demonstrated in https://github.com/NixOS/nixpkgs/pull/20927#issuecomment-267474647
+
+Thus, I see no need to keep the `pkgs.overridePackages` function.
