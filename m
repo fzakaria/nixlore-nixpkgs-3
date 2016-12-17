@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profanity: 0.4.7 -> 0.5.0
-Date: Sat, 17 Dec 2016 17:03:28 +0000
-Message-ID: <21241.c267773873@nixpkgs.nixlore.dev>
-In-Reply-To: <21241@nixpkgs.nixlore.dev>
-References: <21241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: 8.25 -> 8.26
+Date: Sat, 17 Dec 2016 17:06:30 +0000
+Message-ID: <21234.c267774039@nixpkgs.nixlore.dev>
+In-Reply-To: <21234@nixpkgs.nixlore.dev>
+References: <21234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21241#issuecomment-267773873
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21234#issuecomment-267774039
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #21240.
+To master directly?!
