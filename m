@@ -1,15 +1,19 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "moretea" <moretea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add xpra display-manager
-Date: Sat, 17 Dec 2016 14:39:38 +0000
-Message-ID: <20904.c267766168@nixpkgs.nixlore.dev>
-In-Reply-To: <20904@nixpkgs.nixlore.dev>
-References: <20904@nixpkgs.nixlore.dev>
+Subject: Re: yarn2nix
+Date: Sat, 17 Dec 2016 15:30:50 +0000
+Message-ID: <20637.c267768726@nixpkgs.nixlore.dev>
+In-Reply-To: <20637@nixpkgs.nixlore.dev>
+References: <20637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20904#issuecomment-267766168
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20637#issuecomment-267768726
+X-GitHub-Login: moretea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor as opposed to xpra shadow, I don't want to run any other display manager/desktop besides xpra
+I started to patch `node2nix` to support importing a `yarn.lock` file in https://github.com/svanderburg/node2nix/pull/28.
+
+It was actually a lot less work than I anticipated.
+
+I'm closing this issue and proposing that we move the discussion to that PR.
