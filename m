@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ior: init at 3.0.1
-Date: Sat, 17 Dec 2016 20:54:35 +0000
-Message-ID: <21187.merged.1482008075@nixpkgs.nixlore.dev>
-In-Reply-To: <21187@nixpkgs.nixlore.dev>
-References: <21187@nixpkgs.nixlore.dev>
+Subject: Re: Understanding systemd integration in nixos
+Date: Sat, 17 Dec 2016 21:23:13 +0000
+Message-ID: <21248.c267787656@nixpkgs.nixlore.dev>
+In-Reply-To: <21248@nixpkgs.nixlore.dev>
+References: <21248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21187
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21248#issuecomment-267787656
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fb80e573f27cc288b88d19574d0b829e790a398.
+A good entrypoint is https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/systemd/default.nix; the build uses a specific checkout of our systemd repo, it's just not tagged.
