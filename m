@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] packagekit: add 'enableNixBackend' as an option
-Date: Sat, 17 Dec 2016 15:53:27 +0000
-Message-ID: <21157.merged.1481990007@nixpkgs.nixlore.dev>
-In-Reply-To: <21157@nixpkgs.nixlore.dev>
-References: <21157@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Unstable and 16.09 Release Channel Not Updating
+Date: Sat, 17 Dec 2016 16:32:09 +0000
+Message-ID: <21145.c267771930@nixpkgs.nixlore.dev>
+In-Reply-To: <21145@nixpkgs.nixlore.dev>
+References: <21145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21157
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21145#issuecomment-267771930
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa80bf7b0dda2d3380e7a3b0741c31c387837a8a.
+Update: @FRidh has disabled testing on pytest, and we're now seeing issues from samba.
