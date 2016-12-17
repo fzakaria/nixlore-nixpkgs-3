@@ -1,42 +1,27 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yarn2nix
-Date: Sat, 17 Dec 2016 16:08:31 +0000
-Message-ID: <20637.c267770703@nixpkgs.nixlore.dev>
-In-Reply-To: <20637@nixpkgs.nixlore.dev>
-References: <20637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos-container: support bridge and port forwarding for imperative nixos-container
+Date: Sat, 17 Dec 2016 16:08:34 +0000
+Message-ID: <20869.rc92924086@nixpkgs.nixlore.dev>
+In-Reply-To: <20869.patch.ae00ed30a876@nixpkgs.nixlore.dev>
+References: <20869@nixpkgs.nixlore.dev> <20869.patch.ae00ed30a876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20637#issuecomment-267770703
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20869#discussion_r92924086
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, the approach of node2nix is entirely different: basically it's yarn
-for Nixpkgs, building node_modules itself.
+> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+> @@ -319,12 +325,29 @@ let
+> [...]
+> +          };
+> +        };
+> +      });
+> +      default = [];
+> +      example = [ { protocol = "tcp"; hostPort = 8080; containerPort = 80; } ];
+>        description = ''
+> -        Allow port forwarding from the host to the container. 
+> +        List of forwarded ports from host to container. Each forwarded port is specified by protocol, hostPort and containerPort. By default, protocol is tcp and hostPort and containerPort are assumed to be the same if containerPort is not explicitly given.
 
-Looking at the huge list of issues yarn has had, it seems like that is very
-hard to do correctly.
-
-i think the approach of running yarn in offline mode is much more
-maintainable.
-
-On Sat, Dec 17, 2016, 4:30 PM Maarten Hoogendoorn <notifications@github.com>
-wrote:
-
-> I started to patch node2nix to support importing a yarn.lock file in
-> svanderburg/node2nix#28 <https://github.com/svanderburg/node2nix/pull/28>.
->
-> I'm closing this issue and proposing that we move the discussion to that
-> PR.
->
-> —
-> You are receiving this because you were mentioned.
->
->
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/20637#issuecomment-267768726>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AADWlofvaFJfPOuPS91etznaQKDk2kWkks5rJAArgaJpZM4K6DHj>
-> .
->
+Nitpick: I'd break this long line as it's a bit tedious to read, especially on larger resolutions.
