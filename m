@@ -1,15 +1,35 @@
-From: "sh01" <sh01@users.noreply.github.com>
+From: "jdagilliland" <jdagilliland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS stage-2 fails cryptically when invoked with /proc but without /run
-Date: Sat, 17 Dec 2016 05:31:17 +0000
-Message-ID: <21224.c267744577@nixpkgs.nixlore.dev>
-In-Reply-To: <21224@nixpkgs.nixlore.dev>
-References: <21224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freebayes: init at 1.1.0
+Date: Sat, 17 Dec 2016 07:11:22 +0000
+Message-ID: <21225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21224#issuecomment-267744577
-X-GitHub-Login: sh01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21225
+X-GitHub-Login: jdagilliland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar : You know this code better than I do; do you have a specific opinion on what the best way to fix this would be?
+###### Motivation for this change
+
+I wanted to make this variant calling package available for Nix users (recently including myself).
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21225
+base-commit: 67c92e92062a0b86ff0b7a9c9f35176d9afec054
