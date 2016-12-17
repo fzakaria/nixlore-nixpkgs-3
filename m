@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: 2.2.2 -> 2.2.3
-Date: Sat, 17 Dec 2016 15:23:36 +0000
-Message-ID: <21229.merged.1481988216@nixpkgs.nixlore.dev>
-In-Reply-To: <21229@nixpkgs.nixlore.dev>
-References: <21229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sssd: init at 1.14.2
+Date: Sat, 17 Dec 2016 15:25:35 +0000
+Message-ID: <21150.c267768455@nixpkgs.nixlore.dev>
+In-Reply-To: <21150@nixpkgs.nixlore.dev>
+References: <21150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21229
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21150#issuecomment-267768455
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8e4b7f0dd5a564e92d440576695f900b84ebc84.
+@e-user one option I see is to disable nscd, when sssd is enabled. Would that work?
