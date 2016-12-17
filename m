@@ -1,21 +1,17 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Crystal
-Date: Sat, 17 Dec 2016 20:35:00 +0000
-Message-ID: <21247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2016-11-16 -> 2016-12-14
+Date: Sat, 17 Dec 2016 20:40:49 +0000
+Message-ID: <21246.r13452658@nixpkgs.nixlore.dev>
+In-Reply-To: <21246@nixpkgs.nixlore.dev>
+References: <21246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21247
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21246#pullrequestreview-13452658
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated a lot of packages and I've added several ones but I'm still very newbie for doing this.
-I would be very grateful if someone could do it.
-Thanks in advance.
+Approved.
 
-https://github.com/crystal-lang/crystal: a compiled language with Ruby like syntax and type inference.
-https://github.com/crystal-lang/shards: dependency manager for the Crystal language.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21247
+Reviewed-by: grahamc <grahamc@users.noreply.github.com>
