@@ -1,21 +1,21 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_In_`lib/trivial/makeExtensible*`_allow_extender?= =?utf-8?q?s_to_refer_to_refixer_=E2=80=A6?=
-Date: Sat, 17 Dec 2016 00:35:09 +0000
-Message-ID: <20927.c267728964@nixpkgs.nixlore.dev>
-In-Reply-To: <20927@nixpkgs.nixlore.dev>
-References: <20927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ignition: init messages, tools, and transport2
+Date: Sat, 17 Dec 2016 01:50:00 +0000
+Message-ID: <20847.c267735186@nixpkgs.nixlore.dev>
+In-Reply-To: <20847@nixpkgs.nixlore.dev>
+References: <20847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20927#issuecomment-267728964
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20847#issuecomment-267735186
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess for the composition we could just accept multiple new `overlays` (as called in gentoo) which are new  `self: super:` phases in the pipeline.  Adding these `overlays` next to the config argument should help at extending nixpkgs is a modular-ish fashion.
+Thanks for adding these. :-)
 
-I guess we could add both environment variable / list of paths, and load all overlays in the order in which they are listed.  Of course, if some argument are provided to nixpkgs, these overlays would take precedence.
+Please do add me as a maintainer. I'm sorry my activity on GitHub has been low lately, hopefully I'll soon be more active.
 
-This way, we have options to get rid of `packageOverrides`, and make `nixpkgs` slightly more modular and customizable by external repositories.
+I'm interested in helping with these packages although my main use case for Gazebo dropped off a few months ago, and I would like to stay notified of problems with them so I can try fixing them when I have time. However, I don't consider myself an authority or expert of any kind on NixOS or Gazebo or even CMake.
 
-I will prototype this idea tomorrow.
+So with that in mind, may I ask why the manual .cmake.in hacking is necessary for this package but not its cousins/ancestors? I'm just curious about what has complicated this case.
