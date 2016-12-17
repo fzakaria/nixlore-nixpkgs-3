@@ -1,31 +1,37 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@nbp.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] Fix typo, lib.listOf --> types.listOf
-Date: Sat, 17 Dec 2016 19:42:37 +0000
-Message-ID: <21243.patch.17efce473183@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] Fix nixpkgs manual generation, missing para closing tag.
+Date: Sat, 17 Dec 2016 19:42:38 +0000
+Message-ID: <21243.patch.87982644d20e@nixpkgs.nixlore.dev>
 In-Reply-To: <21243@nixpkgs.nixlore.dev>
 References: <21243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21243/commits/17efce47318387ecdf6953db1581cdda2a2f603c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21243/commits/87982644d20eac36fc6048697656d0e86b599d52
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/nixpkgs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ doc/overlays.xml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-index f13f3e41df7c..7451888484f7 100644
---- a/nixos/modules/misc/nixpkgs.nix
-+++ b/nixos/modules/misc/nixpkgs.nix
-@@ -74,7 +74,7 @@ in
-             };
-           ) ]
-         '';
--      type = lib.listOf overlayType;
-+      type = types.listOf overlayType;
-       description = ''
-         List of overlays to use with the Nix Packages collection.
-         (For details, see the Nixpkgs documentation.)  It allows
+diff --git a/doc/overlays.xml b/doc/overlays.xml
+index c20045b217bd..cb54c33cf65f 100644
+--- a/doc/overlays.xml
++++ b/doc/overlays.xml
+@@ -29,12 +29,12 @@ first one present is considered, and all the rest are ignored:
+   <listitem>
+ 
+     <para>In the directory pointed by the environment variable
+-<varname>NIXPKGS_OVERLAYS</varname>.
++    <varname>NIXPKGS_OVERLAYS</varname>.</para>
+   </listitem>
+ 
+   <listitem>
+ 
+-    <para>In the directory <filename>~/.nixpkgs/overlays/</filename>.
++    <para>In the directory <filename>~/.nixpkgs/overlays/</filename>.</para>
+   </listitem>
+ 
+ </orderedlist>
