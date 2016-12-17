@@ -1,15 +1,15 @@
-From: "outergod" <outergod@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sssd: init at 1.14.2
-Date: Sat, 17 Dec 2016 17:57:18 +0000
-Message-ID: <21150.c267776868@nixpkgs.nixlore.dev>
-In-Reply-To: <21150@nixpkgs.nixlore.dev>
-References: <21150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {lib}mediainfo{-gui},libzen: 0.7.87 -> 0.7.91, 0.4.33 -> 0.4.34
+Date: Sat, 17 Dec 2016 18:00:37 +0000
+Message-ID: <21236.c267777089@nixpkgs.nixlore.dev>
+In-Reply-To: <21236@nixpkgs.nixlore.dev>
+References: <21236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21150#issuecomment-267776868
-X-GitHub-Login: outergod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21236#issuecomment-267777089
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 unfortunately and quite paradoxically that will break SSSD. @edolstra doesn't like the original approach to load NSS modules from a fixed location to circumvent the circular sssd->glibc->sssd dependency problem, so we're essentially abusing nscd as a no-cache module loader. I'm not 100% happy with it, but it does actually work.
+Dunno why the build is failing on travis. It built successfully locally.
