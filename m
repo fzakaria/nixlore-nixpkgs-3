@@ -1,15 +1,25 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Understanding systemd integration in nixos
-Date: Sun, 18 Dec 2016 11:17:06 +0000
-Message-ID: <21248.c267815601@nixpkgs.nixlore.dev>
-In-Reply-To: <21248@nixpkgs.nixlore.dev>
-References: <21248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntp: document new default ntp service in release notes
+Date: Sun, 18 Dec 2016 11:25:07 +0000
+Message-ID: <21257.rc92939141@nixpkgs.nixlore.dev>
+In-Reply-To: <21257.rc92938885@nixpkgs.nixlore.dev>
+References: <21257@nixpkgs.nixlore.dev> <21257.rc92938885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21248#issuecomment-267815601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21257#discussion_r92939141
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@toogley you can get an idea, what is required to integrate systemd into nixos by reading the commit messages added by @abbradar and @edolstra: https://github.com/NixOS/systemd/commits/nixos-v230
+> diff --git a/nixos/doc/manual/release-notes/rl-1703.xml b/nixos/doc/manual/release-notes/rl-1703.xml
+> @@ -77,6 +77,17 @@ following incompatible changes:</para>
+>       or attribute sets as specified in parsoid's documentation.
+>      </para>
+>    </listitem>
+> +
+> +  <listitem>
+> +    <para>
+> +      NixOS uses now <literal>systemd-timesyncd</literal> as default service to
+
+fixed
