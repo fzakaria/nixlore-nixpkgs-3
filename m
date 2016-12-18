@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stellarium: 0.14.3 -> 0.15.0
-Date: Sun, 18 Dec 2016 21:52:48 +0000
-Message-ID: <21271.c267849512@nixpkgs.nixlore.dev>
-In-Reply-To: <21271@nixpkgs.nixlore.dev>
-References: <21271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify: 1.0.43.125 -> 1.0.45.182 (fixes download)
+Date: Sun, 18 Dec 2016 21:53:42 +0000
+Message-ID: <21260.c267849577@nixpkgs.nixlore.dev>
+In-Reply-To: <21260@nixpkgs.nixlore.dev>
+References: <21260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21271#issuecomment-267849512
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21260#issuecomment-267849577
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@f--t, thanks for your PR! By analyzing the history of the files in this pull request, we identified @rycee and @peti to be potential reviewers.
+Thank you. Picked to release at 9760178c7a4f4a4b2d8bd2479996a57cd62bab7c
