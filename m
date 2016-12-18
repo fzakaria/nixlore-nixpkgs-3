@@ -1,15 +1,34 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "mdaiter" <mdaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stanchion: add Darwin support
-Date: Sun, 18 Dec 2016 00:04:19 +0000
-Message-ID: <21210.merged.1482019459@nixpkgs.nixlore.dev>
-In-Reply-To: <21210@nixpkgs.nixlore.dev>
-References: <21210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] riak-cs: add Darwin support
+Date: Sun, 18 Dec 2016 02:39:35 +0000
+Message-ID: <21250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21210
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21250
+X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05b305aa4bbbc0720c7d0784262f7912d3ec370f.
+###### Motivation for this change
+Add Darwin capabilities to Riak CS.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21250
+base-commit: 2fe1daf804d652962aa16e765894766365ae2909
