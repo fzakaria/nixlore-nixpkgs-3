@@ -1,15 +1,27 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] syncthing: 0.14.7 -> 0.14.15 (for NixOS 16.09)
-Date: Sun, 18 Dec 2016 10:36:13 +0000
-Message-ID: <21256.c267814096@nixpkgs.nixlore.dev>
-In-Reply-To: <21256@nixpkgs.nixlore.dev>
-References: <21256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cjdns: added option addExtraHosts
+Date: Sun, 18 Dec 2016 10:37:45 +0000
+Message-ID: <21249.rc92938416@nixpkgs.nixlore.dev>
+In-Reply-To: <21249.patch.925de43a8148@nixpkgs.nixlore.dev>
+References: <21249@nixpkgs.nixlore.dev> <21249.patch.925de43a8148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21256#issuecomment-267814096
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21249#discussion_r92938416
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't have a machine or VM with 16.09 in handy, so I couldn't test if it works. I am going to create a VM if needed.
+> diff --git a/nixos/modules/services/networking/cjdns.nix b/nixos/modules/services/networking/cjdns.nix
+> @@ -19,18 +19,35 @@ let
+> [...]
+>    };
+>  
+> +  # Additional /etc/hosts entries for peers with an associated hostname
+> +  cjdnsExtraHosts = import (pkgs.runCommand "cjdns-hosts" {}
+> +    # Generate a builder that produces an output usable as a Nix string value
+> +    ''
+> +      exec >$out
+> +      echo \'\'
+
+What is the purpose of the extra `''` in this case?
