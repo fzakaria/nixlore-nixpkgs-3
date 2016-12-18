@@ -1,15 +1,22 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Understanding systemd integration in nixos
-Date: Sun, 18 Dec 2016 12:36:35 +0000
-Message-ID: <21248.c267818857@nixpkgs.nixlore.dev>
-In-Reply-To: <21248@nixpkgs.nixlore.dev>
-References: <21248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GHC pax fixes
+Date: Sun, 18 Dec 2016 12:39:17 +0000
+Message-ID: <21163.rc92940582@nixpkgs.nixlore.dev>
+In-Reply-To: <21163.rc92887608@nixpkgs.nixlore.dev>
+References: <21163@nixpkgs.nixlore.dev> <21163.rc92887608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21248#issuecomment-267818857
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21163#discussion_r92940582
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@toogley If I understood your question correctly, we are just lazy in updating GitHub's default branch. There is `nixos-v231` branch in that repo.
+> diff --git a/pkgs/development/compilers/ghc/8.0.1.nix b/pkgs/development/compilers/ghc/8.0.1.nix
+> @@ -57,6 +57,8 @@ stdenv.mkDerivation rec {
+>    stripDebugFlags = [ "-S" ] ++ stdenv.lib.optional (!stdenv.isDarwin) "--keep-file-symbols";
+>  
+>    postInstall = ''
+> +    paxmark m $out/lib/${name}/bin/{ghc,haddock}
+
+Ah, cool. I didn't know that.
