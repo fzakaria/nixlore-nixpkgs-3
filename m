@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Eliom 6 and various OCaml package updates
-Date: Sun, 18 Dec 2016 19:08:29 +0000
-Message-ID: <21261.c267839609@nixpkgs.nixlore.dev>
-In-Reply-To: <21261@nixpkgs.nixlore.dev>
-References: <21261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gem-config: add lxc as a dependency for ruby-lxc
+Date: Sun, 18 Dec 2016 19:10:35 +0000
+Message-ID: <21265.merged.1482088235@nixpkgs.nixlore.dev>
+In-Reply-To: <21265@nixpkgs.nixlore.dev>
+References: <21265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21261#issuecomment-267839609
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21265
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eliom has never built with OCaml-4.03 (in nixpkgs).
-
-Can you please elaborate about the camlp4 stuff? Does `ocamlPackages_4_02.eliom` fails to build for you? Under which configuration? I tested with NixOS and that was fine.
+Merged into master as 4f57a25e62696d5beae7fd65e600c280cf0fee23.
