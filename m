@@ -1,27 +1,35 @@
 From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Eliom 6 and various OCaml package updates
-Date: Sun, 18 Dec 2016 15:06:02 +0000
-Message-ID: <21261.rc92943235@nixpkgs.nixlore.dev>
-In-Reply-To: <21261.patch.6f48e4d99dfa@nixpkgs.nixlore.dev>
-References: <21261@nixpkgs.nixlore.dev> <21261.patch.6f48e4d99dfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml-pcre: fix name
+Date: Sun, 18 Dec 2016 15:40:38 +0000
+Message-ID: <21262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21261#discussion_r92943235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21262
 X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/eliom/default.nix b/pkgs/development/ocaml-modules/eliom/default.nix
-> @@ -1,43 +1,32 @@
-> [...]
->  
->    src = fetchurl {
->      url = "https://github.com/ocsigen/eliom/archive/${version}.tar.gz";
-> -    sha256 = "1g9wq2qpn0sgzyb6iq0h9afq5p68il4h8pc7jppqsislk87m09k7";
-> +    sha256 = "1yaqi5fdzvi2ga412chw5rk3533a3xamwfmias1crk793d43cmpc";
->    };
->  
->    patches = [ ./camlp4.patch ];
+###### Motivation for this change
 
-actually, camlp4 needs to be added back to the dependencies
+the package name for ocaml-pcre is ocaml-ocaml-pcre. This changes that name to ocaml-pcre so that other packages can find the pcre dll stub.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21262
+base-commit: 3f206e34f252c702c8aa29f8baf51852d845c46d
