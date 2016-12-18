@@ -1,35 +1,39 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syncthing: 0.14.13 -> 0.14.15
-Date: Sun, 18 Dec 2016 10:12:19 +0000
-Message-ID: <21255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syncthing: 0.14.13 -> 0.14.15
+Date: Sun, 18 Dec 2016 10:12:20 +0000
+Message-ID: <21255.patch.eb9fd3c00d82@nixpkgs.nixlore.dev>
+In-Reply-To: <21255@nixpkgs.nixlore.dev>
+References: <21255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21255/commits/eb9fd3c00d82a13cd36d9b5a0264b73de9f640bd
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-0.14.14 fixes two distinct security vulnerabilities and 0.14.15 two minor bugs.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/syncthing/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21255
-base-commit: 3c7bd996e686b8dd51020f3ac0b767098664c136
+diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+index ee4bb586d552..4263b7e6f77b 100644
+--- a/pkgs/applications/networking/syncthing/default.nix
++++ b/pkgs/applications/networking/syncthing/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, lib, fetchFromGitHub, go, pkgs }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.14.13";
++  version = "0.14.15";
+   name = "syncthing-${version}";
+ 
+   src = fetchFromGitHub {
+     owner  = "syncthing";
+     repo   = "syncthing";
+     rev    = "v${version}";
+-    sha256 = "0gq218f1rhzjrqh2gjyvqksa7a1agwhm8rfqf5jw58pncblrn6v4";
++    sha256 = "0iq7pzb9f0vgikxxxwvrhi5rlgw9frcwy0lgvc61l6lbw3vl0rd7";
+   };
+ 
+   buildInputs = [ go ];
