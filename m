@@ -1,32 +1,35 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cjdns: added option addExtraHosts
-Date: Sun, 18 Dec 2016 13:16:16 +0000
-Message-ID: <21249.rc92941192@nixpkgs.nixlore.dev>
-In-Reply-To: <21249.rc92938416@nixpkgs.nixlore.dev>
-References: <21249@nixpkgs.nixlore.dev> <21249.rc92938416@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] Eliom 6 and various OCaml package updates
+Date: Sun, 18 Dec 2016 13:27:35 +0000
+Message-ID: <21261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21249#discussion_r92941192
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21261
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/cjdns.nix b/nixos/modules/services/networking/cjdns.nix
-> @@ -19,18 +19,35 @@ let
-> [...]
->    };
->  
-> +  # Additional /etc/hosts entries for peers with an associated hostname
-> +  cjdnsExtraHosts = import (pkgs.runCommand "cjdns-hosts" {}
-> +    # Generate a builder that produces an output usable as a Nix string value
-> +    ''
-> +      exec >$out
-> +      echo \'\'
+###### Motivation for this change
 
-The generated output is intended to look like
-```nix
-''
-  foo bar
-''
-```
+All these packages sort of work together: updating one required to update them all.
+
+In addition `txyml`, `notty` and `jackline` need patches. I had to update `notty` to the current development version to be able to apply said patch.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21261
+base-commit: b8b783221978bf8cbe1471bc9dae9fdf7ea4dce1
