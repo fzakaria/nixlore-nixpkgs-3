@@ -1,54 +1,68 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/18] ocamlPackages.jsonm: 0.9.1 -> 1.0.0
-Date: Sun, 18 Dec 2016 13:27:41 +0000
-Message-ID: <21261.patch.221f20413d4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/18] ocamlPackages.otfm: 0.2.0 -> 0.3.0
+Date: Sun, 18 Dec 2016 13:27:42 +0000
+Message-ID: <21261.patch.bf1723a89b6d@nixpkgs.nixlore.dev>
 In-Reply-To: <21261@nixpkgs.nixlore.dev>
 References: <21261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21261/commits/221f20413d4efe044f939f0af2c0851c58a2420b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21261/commits/bf1723a89b6d98ed64a935695b1b7ae39cd11696
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/jsonm/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ .../ocaml-modules/otfm/default.nix            | 21 +++++++------------
+ 1 file changed, 7 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/jsonm/default.nix b/pkgs/development/ocaml-modules/jsonm/default.nix
-index f473527c15c8..fb73df808fe7 100644
---- a/pkgs/development/ocaml-modules/jsonm/default.nix
-+++ b/pkgs/development/ocaml-modules/jsonm/default.nix
-@@ -1,24 +1,23 @@
--{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, uutf }:
-+{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, topkg, opam, uutf }:
+diff --git a/pkgs/development/ocaml-modules/otfm/default.nix b/pkgs/development/ocaml-modules/otfm/default.nix
+index 30946da1c0b2..5deef60520bd 100644
+--- a/pkgs/development/ocaml-modules/otfm/default.nix
++++ b/pkgs/development/ocaml-modules/otfm/default.nix
+@@ -1,14 +1,12 @@
+-{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, opam, uutf }:
++{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, opam, topkg, uutf, result }:
  
--let version = "0.9.1"; in
-+let version = "1.0.0"; in
+ let
+-  inherit (stdenv.lib) getVersion versionAtLeast;
+-
+   pname = "otfm";
+-  version = "0.2.0";
++  version = "0.3.0";
+   webpage = "http://erratique.ch/software/${pname}";
+ in
  
- stdenv.mkDerivation {
--  name = "ocaml-jsonm-${version}";
-+  name = "ocaml${ocaml.version}-jsonm-${version}";
+-assert versionAtLeast (getVersion ocaml) "4.01.0";
++assert stdenv.lib.versionAtLeast ocaml.version "4.01.0";
+ 
+ stdenv.mkDerivation rec {
+ 
+@@ -16,23 +14,18 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "http://erratique.ch/software/jsonm/releases/jsonm-${version}.tbz";
--    sha256 = "0wszqrmx8iqlwzvs76fjf4sqh15mv20yjrbyhkd348yq8nhdrm1z";
-+    sha256 = "1v3ln6d965lplj28snjdqdqablpp1kx8bw2cfx0m6i157mqyln62";
+     url = "${webpage}/releases/${pname}-${version}.tbz";
+-    sha256 = "1wgi9plf98gd7x3b7fzjxds089sivsap97bl1bw2lj73nxwnyb9c";
++    sha256 = "054s82539k3kc9na6s47g3scsl04icjahpas7pv5351jmsgqcq3k";
    };
  
--  buildInputs = [ ocaml findlib ocamlbuild ];
-+  buildInputs = [ ocaml findlib ocamlbuild topkg opam ];
-   propagatedBuildInputs = [ uutf ];
+-  buildInputs = [ ocaml findlib ocamlbuild opam ];
++  buildInputs = [ ocaml findlib ocamlbuild opam topkg ];
+ 
+-  propagatedBuildInputs = [ uutf ];
++  propagatedBuildInputs = [ uutf result ];
+ 
+   createFindlibDestdir = true;
  
    unpackCmd = "tar xjf $src";
  
--  configurePhase = "ocaml setup.ml -configure --prefix $prefix";
--  buildPhase = "ocaml setup.ml -build";
-   createFindlibDestdir = true;
--  installPhase = "ocaml setup.ml -install";
-+
+-  buildPhase = "ocaml pkg/build.ml native=true native-dynlink=true";
+-
+-  installPhase = ''
+-    opam-installer --script --prefix=$out ${pname}.install | sh
+-    ln -s $out/lib/${pname} $out/lib/ocaml/${getVersion ocaml}/site-lib/${pname}
+-  '';
 +  inherit (topkg) buildPhase installPhase;
  
-   meta = {
-     description = "An OCaml non-blocking streaming codec to decode and encode the JSON data format";
+   meta = with stdenv.lib; {
+     description = "OpenType font decoder for OCaml";
