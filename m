@@ -1,44 +1,39 @@
-From: "joepie91" <joepie91@users.noreply.github.com>
+From: "Balletie" <Balletie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Notifications not shown by default when using XFCE4
-Date: Sun, 18 Dec 2016 19:49:06 +0000
-Message-ID: <21266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pommed service: Replace broken pommed package with pommed-light
+Date: Sun, 18 Dec 2016 20:00:02 +0000
+Message-ID: <21267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21266
-X-GitHub-Login: joepie91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21267
+X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-When selecting XFCE as my desktop manager, I do not see any notifications by default, and there's no `org.freedesktop.Notifications` DBus service available. It appears that while `xfce.xfce4notifyd` is *installed* correctly, there's no corresponding service or anything else to make it run automatically with the rest of my system.
+The pommed package was marked as broken. It is also severely unmaintained. I therefore chose to replace it entirely with `pommed-light`, for now.
 
-When running `xfce4-notifyd`, it appears to work fine, so the issue is limited to it not being run automatically.
+There are some forks of the original pommed to be found (in fact, `pommed-light` seems to be one) which aren't unmaintained. For example, Arch's AUR has a package [`pommed-jalaziz`](https://aur.archlinux.org/packages/pommed-jalaziz/) which seems to be maintained well.
 
-### Steps to reproduce
+So we could maybe follow the same example, and add two versions of pommed in our package tree: `pommed-jalaziz` and `pommed-light`. And then we could extend the service with an option (e.g. `services.hardware.pommed.package`) to allow the user to select a package.
 
-The following is the relevant part of my system configuration, for selecting XFCE4:
+###### Things done
 
-```nix
-    services = {
-        xserver.desktopManager.xfce = {
-            enable = true;
-            thunarPlugins = with packages; [
-                nixpkgs.xfce.thunar-archive-plugin
-                nixpkgs.xfce.thunar_volman
-            ];
-        };
-
-        # ...
-    };
-```
-
-## Technical details
-
-* System: 16.09.1272.81428dd (Flounder)
-* Nix version: nix-env (Nix) 1.11.4
-* Nixpkgs version: 16.09.1272.81428dd
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/21266
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21267
+base-commit: 11fe837758d87cea8865159486cb0dcd34870436
