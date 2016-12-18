@@ -1,27 +1,35 @@
-From: "Balletie" <Balletie@users.noreply.github.com>
+From: "non-Jedi" <non-Jedi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pommed service: Replace broken pommed package with pommed-light
-Date: Sun, 18 Dec 2016 21:12:53 +0000
-Message-ID: <21267.rc92950759@nixpkgs.nixlore.dev>
-In-Reply-To: <21267.patch.8ffa6c5a96a3@nixpkgs.nixlore.dev>
-References: <21267@nixpkgs.nixlore.dev> <21267.patch.8ffa6c5a96a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mm: init at 2016.11.04
+Date: Sun, 18 Dec 2016 21:13:36 +0000
+Message-ID: <21269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21267#discussion_r92950759
-X-GitHub-Login: Balletie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21269
+X-GitHub-Login: non-Jedi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/pommed-light/default.nix b/pkgs/os-specific/linux/pommed-light/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +    sha256 = "1r2f28zqmyvzgymd0ng53hscbrq8vcqhxdnkq5dppjf9yrzn018b";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace pommed.conf.mactel --replace /usr $out
-> +    substituteInPlace pommed.conf.pmac --replace /usr $out
-> +    substituteInPlace pommed/beep.h --replace /usr $out
-> +    substituteInPlace pommed/evdev.h --replace 0262 0252
+###### Motivation for this change
 
-line 28: I added this substitution due to a personal bug that I had found (see https://github.com/bytbox/pommed-light/issues/31). Once a new version with a fix is published, I will remove this line. The bug probably affects a small group of people though (those with Macbook Pro 8.2)..
+Make mm package for chatting on matrix network available as part of nixpkgs.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21269
+base-commit: 8ca29a796068d65594d7c05aef01b45e07992011
