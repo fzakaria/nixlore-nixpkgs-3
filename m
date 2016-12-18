@@ -1,35 +1,60 @@
-From: "non-Jedi" <non-Jedi@users.noreply.github.com>
+From: "Adam Beckmeyer" <adam_git@thebeckmeyers.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mm: init at 2016.11.04
-Date: Sun, 18 Dec 2016 21:13:36 +0000
-Message-ID: <21269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mm: init at 2016.11.04
+Date: Sun, 18 Dec 2016 21:13:37 +0000
+Message-ID: <21269.patch.7e54f35d6573@nixpkgs.nixlore.dev>
+In-Reply-To: <21269@nixpkgs.nixlore.dev>
+References: <21269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21269/commits/7e54f35d65737f55525f8328dd9309bdb93b5ff9
 X-GitHub-Login: non-Jedi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Make mm package for chatting on matrix network available as part of nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/mm/default.nix         | 21 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/mm/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21269
-base-commit: 8ca29a796068d65594d7c05aef01b45e07992011
+diff --git a/pkgs/applications/networking/instant-messengers/mm/default.nix b/pkgs/applications/networking/instant-messengers/mm/default.nix
+new file mode 100644
+index 000000000000..a75835b3c7e9
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/mm/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, buildGoPackage, fetchFromGitLab }:
++
++buildGoPackage rec {
++  name = "mm-${version}";
++  version = "2016.11.04";
++
++  goPackagePath = "gitlab.com/meutraa/mm";
++
++  src = fetchFromGitLab {
++    owner = "meutraa";
++    repo = "mm";
++    rev = "473fdd97285168054b672dbad2ffc4047324c518";
++    sha256 = "1s8v5gxpw1sms1g3i8nq2x2mmmyz97qkmxs1fzlspfcd6i8vknkp";
++  };
++
++  meta = {
++    description = "A file system based matrix client";
++    homepage = https://gitlab.com/meutraa/mm;
++    license = stdenv.lib.licenses.isc;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 210fdcde7f6e..21227775ef96 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13971,6 +13971,8 @@ in
+ 
+   normalize = callPackage ../applications/audio/normalize { };
+ 
++  mm = callPackage ../applications/networking/instant-messengers/mm { };
++
+   mplayer = callPackage ../applications/video/mplayer ({
+     pulseSupport = config.pulseaudio or false;
+     libdvdnav = libdvdnav_4_2_1;
