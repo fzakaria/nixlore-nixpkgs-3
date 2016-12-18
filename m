@@ -1,15 +1,18 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepass-keefox: 1.6.3 -> 1.6.4
-Date: Sun, 18 Dec 2016 13:47:16 +0000
-Message-ID: <21259.c267822097@nixpkgs.nixlore.dev>
-In-Reply-To: <21259@nixpkgs.nixlore.dev>
-References: <21259@nixpkgs.nixlore.dev>
+Subject: Re: services definitions on OS X
+Date: Sun, 18 Dec 2016 13:51:24 +0000
+Message-ID: <21252.c267822288@nixpkgs.nixlore.dev>
+In-Reply-To: <21252@nixpkgs.nixlore.dev>
+References: <21252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21259#issuecomment-267822097
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21252#issuecomment-267822288
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rasendubi I can try doing that - should I create a PR updating metadata?
+I've been working working on a project that tries some of the parts of nixos to darwin. At the moment it's a separate project because I'm not sure yet how to integrate it with the existing nixos modules, but there should be very little difference for the parts that overlap.
+
+Feedback and help are appreciated to make it easier to get started with it.
+https://github.com/LnL7/nix-darwin
