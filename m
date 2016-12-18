@@ -1,15 +1,34 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: 1.8.7 -> 1.9.1
-Date: Sun, 18 Dec 2016 12:24:39 +0000
-Message-ID: <21173.c267818346@nixpkgs.nixlore.dev>
-In-Reply-To: <21173@nixpkgs.nixlore.dev>
-References: <21173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify: 1.0.43.125 -> 1.0.45.182 (fixes download)
+Date: Sun, 18 Dec 2016 12:26:08 +0000
+Message-ID: <21260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21173#issuecomment-267818346
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21260
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately rsync didn't seem to be sufficient either. @mikefaille well then there was the issue of how to have vagrant restart nfsd. Tricky :)
+###### Motivation for this change
+Version bump - the old version in unstable wouldn't even download.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21260
+base-commit: 1aaedd33f1331744aadff60a09a1e190a13bf554
