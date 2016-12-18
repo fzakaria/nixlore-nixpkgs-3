@@ -1,68 +1,58 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] ocamlPackages.notty: 0.1.1 -> 0.1.1a (53f5946)
-Date: Sun, 18 Dec 2016 13:27:49 +0000
-Message-ID: <21261.patch.5d309cc8345b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/18] ocamlPackages.reactivedata: 0.2 -> 0.2.1
+Date: Sun, 18 Dec 2016 13:27:50 +0000
+Message-ID: <21261.patch.6b546f254340@nixpkgs.nixlore.dev>
 In-Reply-To: <21261@nixpkgs.nixlore.dev>
 References: <21261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21261/commits/5d309cc8345b1346ea67be2805b751b107f6617f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21261/commits/6b546f254340f16dae30bfc00e3b6ca2373e96d1
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/notty/default.nix           | 23 +++++++++++--------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+ .../ocaml-modules/reactivedata/default.nix    | 22 ++++++-------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/notty/default.nix b/pkgs/development/ocaml-modules/notty/default.nix
-index 3178789c3993..b967728d048c 100644
---- a/pkgs/development/ocaml-modules/notty/default.nix
-+++ b/pkgs/development/ocaml-modules/notty/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildOcaml, fetchFromGitHub, findlib
-+{ stdenv, buildOcaml, fetchpatch, fetchFromGitHub, findlib, topkg, opam, ocb-stubblr
- , result, uucp, uuseg, uutf
- , lwt     ? null }:
+diff --git a/pkgs/development/ocaml-modules/reactivedata/default.nix b/pkgs/development/ocaml-modules/reactivedata/default.nix
+index cd64e6578c16..828a3fb60683 100644
+--- a/pkgs/development/ocaml-modules/reactivedata/default.nix
++++ b/pkgs/development/ocaml-modules/reactivedata/default.nix
+@@ -1,28 +1,20 @@
+-{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, ocaml_react, camlp4, opam }:
++{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, ocaml_react, opam }:
  
-@@ -7,7 +7,7 @@ with stdenv.lib;
- let withLwt = lwt != null; in
+-let
+-  ocamlVersion = stdenv.lib.getVersion ocaml;
+-in
+-
+-assert stdenv.lib.versionAtLeast ocamlVersion "3.11";
++assert stdenv.lib.versionAtLeast ocaml.version "3.11";
  
- buildOcaml rec {
--  version = "0.1.1";
-+  version = "0.1.1a";
-   name = "notty";
- 
-   minimumSupportedOcamlVersion = "4.02";
-@@ -15,18 +15,23 @@ buildOcaml rec {
-   src = fetchFromGitHub {
-     owner  = "pqwy";
-     repo   = "notty";
--    rev    = "v${version}";
--    sha256 = "0bw3bq8z2y1rhc20zn13s78sazywyzpg8nmyjch33p7ypxfglf01";
-+    rev    = "53f5946653490fce980dc5d8cadf8b122cff4f19";
-+    sha256 = "0qmwb1hrp04py2i5spy0yd6c5jqxyss3wzvlkgxyl9r07kvsx6xf";
+ stdenv.mkDerivation {
+-  name = "ocaml-reactiveData-0.2";
++  name = "ocaml${ocaml.version}-reactiveData-0.2.1";
+   src = fetchurl {
+-    url = https://github.com/ocsigen/reactiveData/archive/0.2.tar.gz;
+-    sha256 = "0rskcxnyjn8sxqnncdm6rh9wm99nha5m5sc83fywgzs64xfl43fq";
++    url = https://github.com/ocsigen/reactiveData/archive/0.2.1.tar.gz;
++    sha256 = "0wcs0z50nia1cpk8mh6i5qbc6sff9cc8x7s7q1q89d7m73bnv4vf";
    };
  
--  buildInputs = [ findlib ];
-+  patches = [ (fetchpatch {
-+    url = https://github.com/dbuenzli/notty/commit/b0e12930acc26d030a74d6d63d622ae220b12c92.patch;
-+    sha256 = "0pklplbnjbsjriqj73pc8fsadg404px534w7zknz2617zb44m6x6";
-+  })];
-+
-+  buildInputs = [ findlib opam topkg ocb-stubblr ];
-   propagatedBuildInputs = [ result uucp uuseg uutf ] ++
--                          optional withLwt [ lwt ];
-+                          optional withLwt lwt;
+-  buildInputs = [ ocaml findlib ocamlbuild opam camlp4 ];
++  buildInputs = [ ocaml findlib ocamlbuild opam ];
+   propagatedBuildInputs = [ocaml_react];
  
--  configureFlags = [ "--enable-unix" ] ++
--                   (if withLwt then ["--enable-lwt"] else ["--disable-lwt"]);
-+  buildPhase = topkg.buildPhase
-+  + " --with-lwt ${if withLwt then "true" else "false"}";
+   buildPhase = "ocaml pkg/build.ml native=true native-dynlink=true";
  
--  configurePhase = "./configure --prefix $out $configureFlags";
-+  inherit (topkg) installPhase;
+-  installPhase = ''
+-    opam-installer --script --prefix=$out reactiveData.install > install.sh
+-    sed -i s!lib/reactiveData!lib/ocaml/${ocamlVersion}/site-lib/reactiveData! install.sh
+-    sh install.sh
+-  '';
++  installPhase = "opam-installer -i --prefix=$out --libdir=$OCAMLFIND_DESTDIR";
  
-   meta = {
-     inherit (src.meta) homepage;
+   meta = with stdenv.lib; {
+     description = "An OCaml module for functional reactive programming (FRP) based on React";
