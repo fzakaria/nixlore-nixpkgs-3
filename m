@@ -1,20 +1,17 @@
-From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Eliom 6 and various OCaml package updates
-Date: Sun, 18 Dec 2016 14:57:46 +0000
-Message-ID: <21261.c267825725@nixpkgs.nixlore.dev>
-In-Reply-To: <21261@nixpkgs.nixlore.dev>
-References: <21261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zdoom: Fix typo from 1cc9d9ef2ce80dee5c8f2ef9f8ae20ae76337d73
+Date: Sun, 18 Dec 2016 15:04:44 +0000
+Message-ID: <21254.c267826188@nixpkgs.nixlore.dev>
+In-Reply-To: <21254@nixpkgs.nixlore.dev>
+References: <21254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21261#issuecomment-267825725
-X-GitHub-Login: FlorentBecker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21254#issuecomment-267826188
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, this breaks (at least) eliom with ocaml-4.02 and 4.03. 
+Don't feel bad, I broke nixpkgs recently too! We really need better CI so these things aren't possible; it's stupid to put the onus on us humans.
 
-With 4.03, sexplib does not build (and is now a dependency of eliom); sexplib needs version 
-113.33.00+4.03 on 4.03.
-
-With 4.02 (and presumably 4.03), camlp4 is still needed as a dependency. Can you restore that dependency (as well as camlp4.patch) in a followup?
+I'm going to make a label or something collecting evidence.
