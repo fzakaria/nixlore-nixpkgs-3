@@ -1,49 +1,54 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] ocamlPackages.uunf: 0.9.3 -> 2.0.0
-Date: Sun, 18 Dec 2016 13:27:38 +0000
-Message-ID: <21261.patch.8990a6c11627@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] ocamlPackages.uucp: 1.1.0 -> 2.0.0
+Date: Sun, 18 Dec 2016 13:27:39 +0000
+Message-ID: <21261.patch.7565673f718e@nixpkgs.nixlore.dev>
 In-Reply-To: <21261@nixpkgs.nixlore.dev>
 References: <21261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21261/commits/8990a6c1162742245d9ec46c6bf5a95343e3fda3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21261/commits/7565673f718eb2598612bfb9d613f3cdea49b580
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/uunf/default.nix            | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+ .../ocaml-modules/uucp/default.nix            | 23 ++++++++-----------
+ 1 file changed, 9 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/uunf/default.nix b/pkgs/development/ocaml-modules/uunf/default.nix
-index 11ff9a36a41c..a9c7add6129b 100644
---- a/pkgs/development/ocaml-modules/uunf/default.nix
-+++ b/pkgs/development/ocaml-modules/uunf/default.nix
-@@ -1,33 +1,29 @@
+diff --git a/pkgs/development/ocaml-modules/uucp/default.nix b/pkgs/development/ocaml-modules/uucp/default.nix
+index 456fc8a19761..db0b29d94c50 100644
+--- a/pkgs/development/ocaml-modules/uucp/default.nix
++++ b/pkgs/development/ocaml-modules/uucp/default.nix
+@@ -1,36 +1,31 @@
 -{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, opam }:
-+{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, opam, topkg, uchar, uutf, cmdliner }:
++{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, opam, topkg, uchar }:
+ 
  let
-   pname = "uunf";
+-  inherit (stdenv.lib) getVersion versionAtLeast;
+-
+   pname = "uucp";
+-  version = "1.1.0";
++  version = "2.0.0";
    webpage = "http://erratique.ch/software/${pname}";
  in
  
--assert stdenv.lib.versionAtLeast ocaml.version "3.12";
+-assert versionAtLeast (getVersion ocaml) "4.00";
 +assert stdenv.lib.versionAtLeast ocaml.version "4.01";
  
- stdenv.mkDerivation rec {
-   name = "ocaml-${pname}-${version}";
--  version = "0.9.3";
-+  version = "2.0.0";
+ stdenv.mkDerivation {
+ 
+-  name = "ocaml-${pname}-${version}";
++  name = "ocaml${ocaml.version}-${pname}-${version}";
  
    src = fetchurl {
      url = "${webpage}/releases/${pname}-${version}.tbz";
--    sha256 = "16cgjy1m0m61srv1pmlc3gr0y40kd4724clvpagdnz68raz4zmn0";
-+    sha256 = "1i132168949vdc8magycgf9mdysf50vvr7zngnjl4vi3zdayq20c";
+-    sha256 = "1vm5f2ppdrnk19j0ppjiqz56qf5bzyk26gs0lz071s7iblk459jz";
++    sha256 = "07m7pfpcf03dqsbvqpq88y9hzic8fighlp4fgbav6n6xla35mk5k";
    };
  
 -  buildInputs = [ ocaml findlib ocamlbuild opam ];
-+  buildInputs = [ ocaml findlib ocamlbuild opam topkg uutf cmdliner ];
++  buildInputs = [ ocaml findlib ocamlbuild opam topkg ];
 +
 +  propagatedBuildInputs = [ uchar ];
  
@@ -51,14 +56,13 @@ index 11ff9a36a41c..a9c7add6129b 100644
  
    unpackCmd = "tar xjf $src";
  
--  buildPhase = "./pkg/build true false";
+-  buildPhase = "ocaml pkg/build.ml native=true native-dynlink=true";
 -
 -  installPhase = ''
--    opam-installer --script --prefix=$out ${pname}.install > install.sh
--    sh install.sh
--    ln -s $out/lib/${pname} $out/lib/ocaml/${ocaml.version}/site-lib/
+-    opam-installer --script --prefix=$out ${pname}.install | sh
+-    ln -s $out/lib/${pname} $out/lib/ocaml/${getVersion ocaml}/site-lib/${pname}
 -  '';
 +  inherit (topkg) buildPhase installPhase;
  
    meta = with stdenv.lib; {
-     description = "An OCaml module for normalizing Unicode text";
+     description = "An OCaml library providing efficient access to a selection of character properties of the Unicode character database";
