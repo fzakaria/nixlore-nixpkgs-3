@@ -1,35 +1,40 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Peter Hoeg" <peter@speartail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] syncthing: 0.14.7 -> 0.14.15 (for NixOS 16.09)
-Date: Sun, 18 Dec 2016 10:33:14 +0000
-Message-ID: <21256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] syncthing: 0.14.7 -> 0.14.8
+Date: Sun, 18 Dec 2016 10:33:15 +0000
+Message-ID: <21256.patch.5e6b375fb429@nixpkgs.nixlore.dev>
+In-Reply-To: <21256@nixpkgs.nixlore.dev>
+References: <21256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21256/commits/5e6b375fb4293e57911bdd5fb1ad10eb099f7003
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There are two security vulnerabilities fixed in 0.14.14 and multiple minor bugs fixed in the rest of the versions. No notable API changes (besides how symlinks are treated due to the vulnerabilities).
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 0d183b30d469c476dbceff60194bef8df61c0e44)
 ---
+ pkgs/applications/networking/syncthing/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21256
-base-commit: 9db36f277dc5741abe78e1ef4b0ba1cbab0be9bb
+diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+index 82e0cce47d66..f72f811d4e97 100644
+--- a/pkgs/applications/networking/syncthing/default.nix
++++ b/pkgs/applications/networking/syncthing/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, go }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.14.7";
++  version = "0.14.8";
+   name = "syncthing-${version}";
+ 
+   src = fetchFromGitHub {
+     owner  = "syncthing";
+     repo   = "syncthing";
+     rev    = "v${version}";
+-    sha256 = "1mcn2vmv3hvp0ni9jxbjj3qp0l6ls07qmq33amhvjhpfafqzn279";
++    sha256 = "0zhxgl6pgf60x99cappdfzk7h23g37hlanh72bwypx7pwbvhc91l";
+   };
+ 
+   buildInputs = [ go ];
