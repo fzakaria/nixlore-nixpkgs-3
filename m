@@ -1,17 +1,15 @@
-From: "nhooyr" <nhooyr@users.noreply.github.com>
+From: "mikefaille" <mikefaille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: postgres: call initdb on macOS
-Date: Sun, 18 Dec 2016 05:31:43 +0000
-Message-ID: <21253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vagrant: 1.8.7 -> 1.9.1
+Date: Sun, 18 Dec 2016 05:35:18 +0000
+Message-ID: <21173.c267804524@nixpkgs.nixlore.dev>
+In-Reply-To: <21173@nixpkgs.nixlore.dev>
+References: <21173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21253
-X-GitHub-Login: nhooyr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21173#issuecomment-267804524
+X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-On macOS initdb is not called when postgres is installed. You have to do this manually. It'd be nice if nix could do this for you. I suspect this is related to #21252 as it would make more sense to call initdb if we could install a service definition.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21253
+@grahamc  To configure nfs export's,I think nixos should only configure file named nixos.export in /etc/exports.d.
