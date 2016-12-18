@@ -1,22 +1,21 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GHC pax fixes
-Date: Sun, 18 Dec 2016 12:39:17 +0000
-Message-ID: <21163.rc92940582@nixpkgs.nixlore.dev>
-In-Reply-To: <21163.rc92887608@nixpkgs.nixlore.dev>
-References: <21163@nixpkgs.nixlore.dev> <21163.rc92887608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepass-keefox: 1.6.3 -> 1.6.4
+Date: Sun, 18 Dec 2016 12:40:00 +0000
+Message-ID: <21259.r13463491@nixpkgs.nixlore.dev>
+In-Reply-To: <21259@nixpkgs.nixlore.dev>
+References: <21259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21163#discussion_r92940582
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21259#pullrequestreview-13463491
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/8.0.1.nix b/pkgs/development/compilers/ghc/8.0.1.nix
-> @@ -57,6 +57,8 @@ stdenv.mkDerivation rec {
->    stripDebugFlags = [ "-S" ] ++ stdenv.lib.optional (!stdenv.isDarwin) "--keep-file-symbols";
->  
->    postInstall = ''
-> +    paxmark m $out/lib/${name}/bin/{ghc,haddock}
+Approved.
 
-Ah, cool. I didn't know that.
+Builds fine on NixOS with sandboxing.
+
+The package is currently unmaintained. @mjanczyk would you like to become a maintainer?
+
+Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
