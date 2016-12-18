@@ -1,98 +1,68 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/18] ocamlPackages.ocb-stubblr: init at 0.1.0
-Date: Sun, 18 Dec 2016 13:27:48 +0000
-Message-ID: <21261.patch.6636dfa845f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/18] ocamlPackages.notty: 0.1.1 -> 0.1.1a (53f5946)
+Date: Sun, 18 Dec 2016 13:27:49 +0000
+Message-ID: <21261.patch.5d309cc8345b@nixpkgs.nixlore.dev>
 In-Reply-To: <21261@nixpkgs.nixlore.dev>
 References: <21261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21261/commits/6636dfa845f0290cc8fb7c8c59e9e33d12ef2269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21261/commits/5d309cc8345b1346ea67be2805b751b107f6617f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/ocb-stubblr/default.nix     | 26 +++++++++++++++++++
- .../ocb-stubblr/pkg-config.patch              | 25 ++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 3 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/ocb-stubblr/default.nix
- create mode 100644 pkgs/development/ocaml-modules/ocb-stubblr/pkg-config.patch
+ .../ocaml-modules/notty/default.nix           | 23 +++++++++++--------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ocb-stubblr/default.nix b/pkgs/development/ocaml-modules/ocb-stubblr/default.nix
-new file mode 100644
-index 000000000000..bb4b24cec67d
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/ocb-stubblr/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchzip, ocaml, findlib, ocamlbuild, opam, topkg, astring }:
-+
-+stdenv.mkDerivation {
-+  name = "ocaml${ocaml.version}-ocb-stubblr-0.1.0";
-+  src = fetchzip {
-+    url = http://github.com/pqwy/ocb-stubblr/releases/download/v0.1.0/ocb-stubblr-0.1.0.tbz;
-+    name = "src.tar.bz";
-+    sha256 = "0hpds1lkq4j8wgslv7hnirgfrjmqi36h5rarpw9mwf24gfp5ays2";
-+  };
-+
-+  patches = [ ./pkg-config.patch ];
-+
-+  buildInputs = [ ocaml findlib ocamlbuild opam topkg ];
-+
-+  propagatedBuildInputs = [ astring ];
-+
-+  inherit (topkg) buildPhase installPhase;
-+
-+  meta = {
-+    description = "OCamlbuild plugin for C stubs";
-+    homepage = https://github.com/pqwy/ocb-stubblr;
-+    license = stdenv.lib.licenses.isc;
-+    inherit (ocaml.meta) platforms;
-+    maintainers = [ stdenv.lib.maintainers.vbgl ];
-+  };
-+}
-diff --git a/pkgs/development/ocaml-modules/ocb-stubblr/pkg-config.patch b/pkgs/development/ocaml-modules/ocb-stubblr/pkg-config.patch
-new file mode 100644
-index 000000000000..d86b3f8da9f1
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/ocb-stubblr/pkg-config.patch
-@@ -0,0 +1,25 @@
-+--- a/src/ocb_stubblr.ml	1970-01-01 00:00:01.000000000 +0000
-++++ b/src/ocb_stubblr.ml	2016-12-04 11:10:10.000000000 +0000
-+@@ -31,20 +31,9 @@
-+ 
-+   (* XXX Would be nice to move pkg-config results to a build artefact. *)
-+ 
-+-  let opam_prefix =
-+-    let cmd = "opam config var prefix" in
-+-    lazy ( try run_and_read cmd with Failure _ ->
-+-            error_msgf "error running opam")
-+-
-+-  let var = "PKG_CONFIG_PATH"
-+-
-+-  let path () =
-+-    Lazy.force opam_prefix / "lib" / "pkgconfig" ::
-+-      (try [Sys.getenv var] with Not_found -> []) |> String.concat ~sep:":"
-+-
-+   let run ~flags package =
-+-    let cmd = strf "%s=%s pkg-config %s %s 2>/dev/null"
-+-              var (path ()) package (String.concat ~sep:" " flags) in
-++    let cmd = strf "pkg-config %s %s 2>/dev/null"
-++              package (String.concat ~sep:" " flags) in
-+     try `Res (run_and_read cmd) with Failure _ -> `Nonexistent
-+ end
-+ 
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 91e349eede99..583cbab0b346 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -414,6 +414,8 @@ let
-       minimal = false;
-     };
+diff --git a/pkgs/development/ocaml-modules/notty/default.nix b/pkgs/development/ocaml-modules/notty/default.nix
+index 3178789c3993..b967728d048c 100644
+--- a/pkgs/development/ocaml-modules/notty/default.nix
++++ b/pkgs/development/ocaml-modules/notty/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildOcaml, fetchFromGitHub, findlib
++{ stdenv, buildOcaml, fetchpatch, fetchFromGitHub, findlib, topkg, opam, ocb-stubblr
+ , result, uucp, uuseg, uutf
+ , lwt     ? null }:
  
-+    ocb-stubblr = callPackage ../development/ocaml-modules/ocb-stubblr { };
-+
-     ocurl = callPackage ../development/ocaml-modules/ocurl { };
+@@ -7,7 +7,7 @@ with stdenv.lib;
+ let withLwt = lwt != null; in
  
-     pa_ounit = callPackage ../development/ocaml-modules/pa_ounit { };
+ buildOcaml rec {
+-  version = "0.1.1";
++  version = "0.1.1a";
+   name = "notty";
+ 
+   minimumSupportedOcamlVersion = "4.02";
+@@ -15,18 +15,23 @@ buildOcaml rec {
+   src = fetchFromGitHub {
+     owner  = "pqwy";
+     repo   = "notty";
+-    rev    = "v${version}";
+-    sha256 = "0bw3bq8z2y1rhc20zn13s78sazywyzpg8nmyjch33p7ypxfglf01";
++    rev    = "53f5946653490fce980dc5d8cadf8b122cff4f19";
++    sha256 = "0qmwb1hrp04py2i5spy0yd6c5jqxyss3wzvlkgxyl9r07kvsx6xf";
+   };
+ 
+-  buildInputs = [ findlib ];
++  patches = [ (fetchpatch {
++    url = https://github.com/dbuenzli/notty/commit/b0e12930acc26d030a74d6d63d622ae220b12c92.patch;
++    sha256 = "0pklplbnjbsjriqj73pc8fsadg404px534w7zknz2617zb44m6x6";
++  })];
++
++  buildInputs = [ findlib opam topkg ocb-stubblr ];
+   propagatedBuildInputs = [ result uucp uuseg uutf ] ++
+-                          optional withLwt [ lwt ];
++                          optional withLwt lwt;
+ 
+-  configureFlags = [ "--enable-unix" ] ++
+-                   (if withLwt then ["--enable-lwt"] else ["--disable-lwt"]);
++  buildPhase = topkg.buildPhase
++  + " --with-lwt ${if withLwt then "true" else "false"}";
+ 
+-  configurePhase = "./configure --prefix $out $configureFlags";
++  inherit (topkg) installPhase;
+ 
+   meta = {
+     inherit (src.meta) homepage;
