@@ -1,15 +1,17 @@
-From: "phanimahesh" <phanimahesh@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yarn2nix
-Date: Sun, 18 Dec 2016 08:39:48 +0000
-Message-ID: <20637.c267809877@nixpkgs.nixlore.dev>
-In-Reply-To: <20637@nixpkgs.nixlore.dev>
-References: <20637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flask: 0.10.1 -> 0.11.1
+Date: Sun, 18 Dec 2016 12:34:59 +0000
+Message-ID: <20590.c267818801@nixpkgs.nixlore.dev>
+In-Reply-To: <20590@nixpkgs.nixlore.dev>
+References: <20590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20637#issuecomment-267809877
-X-GitHub-Login: phanimahesh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20590#issuecomment-267818801
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed. Yarn is a bunch of good ideas, implemented extremely poorly. We shouldn't trust yarn to do things right. If it can be convinced to use pre-downloaded files, that's what we should be doing. If it isn't supported, we should request/contribute that.
+I have updated octoprint to build against any flask version.
+
+/cc octoprint maintainer @abbradar.
