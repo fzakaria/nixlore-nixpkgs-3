@@ -1,15 +1,18 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Deterministic initramfs
-Date: Mon, 19 Dec 2016 09:57:55 +0000
-Message-ID: <21273.c267924897@nixpkgs.nixlore.dev>
-In-Reply-To: <21273@nixpkgs.nixlore.dev>
-References: <21273@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Unstable and 16.09 Release Channel Not Updating
+Date: Mon, 19 Dec 2016 10:04:35 +0000
+Message-ID: <21145.c267926270@nixpkgs.nixlore.dev>
+In-Reply-To: <21145@nixpkgs.nixlore.dev>
+References: <21145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21273#issuecomment-267924897
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21145#issuecomment-267926270
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexanderkjeldaas Thank you for your answers! Between this and re-reading the code again after a fresh sleep this seems pretty safe to me.
+For those who want reproduce the bugs happen on hydra:
+https://github.com/lethalman/nix-user-chroot
+
+Suffers from the same problems at it uses user namespaces. I was able to reproduce go bug for instance.
