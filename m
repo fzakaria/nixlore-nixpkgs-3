@@ -1,15 +1,21 @@
-From: "DavidEGrayson" <DavidEGrayson@users.noreply.github.com>
+From: "alexanderkjeldaas" <alexanderkjeldaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Sane cross-compiling through bootstrapping
-Date: Mon, 19 Dec 2016 02:41:17 +0000
-Message-ID: <21268.c267869725@nixpkgs.nixlore.dev>
-In-Reply-To: <21268@nixpkgs.nixlore.dev>
-References: <21268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Deterministic initramfs
+Date: Mon, 19 Dec 2016 02:51:48 +0000
+Message-ID: <21273.c267870760@nixpkgs.nixlore.dev>
+In-Reply-To: <21273@nixpkgs.nixlore.dev>
+References: <21273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21268#issuecomment-267869725
-X-GitHub-Login: DavidEGrayson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21273#issuecomment-267870760
+X-GitHub-Login: alexanderkjeldaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand how the n-1 thing is a good principle; it seems like it would cause you to rebuild some dependencies unnecessarily (e.g. having a zlib at stage k and another one at k+1).  My [earlier comment](https://github.com/NixOS/nixpkgs/pull/21268#issuecomment-267850894) is an example where you want to have several dependencies that come from stage n-2.  And if we're talking about a normal library and normal program they both would come from the same (final) stage.  Also, libc needs to be special because it is part of stdenv.
+The `>` vs `>>` is a bug.
+
+I might remember wrong, but I think I first tried setting `ino == 0` on all files in the cleanup, but then a more conservative fix is to just remap all inodes from whatever they are in the file-system to a consecutive range starting from 1.
+
+So the question is just whether having a slightly invalid cpio file with `ino == 0` works because nothing really uses this information, or whether a mapping like what this code does, is needed.
+
+I don't remember exactly at which point I had boot issues, and whether they were exactly related to this issue.
