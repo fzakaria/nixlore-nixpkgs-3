@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard: 0.0.20161209 -> 0.0.20161218
-Date: Mon, 19 Dec 2016 07:48:37 +0000
-Message-ID: <21277.c267901741@nixpkgs.nixlore.dev>
-In-Reply-To: <21277@nixpkgs.nixlore.dev>
-References: <21277@nixpkgs.nixlore.dev>
+Subject: Re: Notifications not shown by default when using XFCE4
+Date: Mon, 19 Dec 2016 08:14:06 +0000
+Message-ID: <21266.c267905536@nixpkgs.nixlore.dev>
+In-Reply-To: <21266@nixpkgs.nixlore.dev>
+References: <21266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21277#issuecomment-267901741
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21266#issuecomment-267905536
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92, thanks for your PR! By analyzing the history of the files in this pull request, we identified @ericsagnes, @fpletz and @womfoo to be potential reviewers.
+Hmm, I thought this used to work.  Xfce just adds stuff to `systemPackages` and expects dbus to find `dbus-1/services` in there.  Maybe we (now) have to use `services.dbus.packages`...
