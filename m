@@ -1,18 +1,19 @@
-From: "spy-tech" <spy-tech@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrade Terraform package
-Date: Mon, 19 Dec 2016 14:53:52 +0000
-Message-ID: <21140.c267983215@nixpkgs.nixlore.dev>
-In-Reply-To: <21140@nixpkgs.nixlore.dev>
-References: <21140@nixpkgs.nixlore.dev>
+Subject: Re: Lies on https://nixos.org/nixpkgs/download.html
+Date: Mon, 19 Dec 2016 14:54:21 +0000
+Message-ID: <21284.c267983341@nixpkgs.nixlore.dev>
+In-Reply-To: <21284@nixpkgs.nixlore.dev>
+References: <21284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21140#issuecomment-267983215
-X-GitHub-Login: spy-tech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21284#issuecomment-267983341
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm ,@kamilchm:
+`nixos-checkout` was removed in 25387a1bedefb391db9f8585cfa1d160fc3bacfe.
 
-This doesn't work without weird error messages:
-```grep: Invalid range end```
+I very much doubt the intent was deception.
+
+The source for nixos.org is hosted elsehwere, however; please open an issue against the correct repository.
