@@ -1,15 +1,17 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "alexanderkjeldaas" <alexanderkjeldaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: green :CheckHealth
-Date: Mon, 19 Dec 2016 22:05:32 +0000
-Message-ID: <21286.merged.1482185132@nixpkgs.nixlore.dev>
-In-Reply-To: <21286@nixpkgs.nixlore.dev>
-References: <21286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Deterministic initramfs
+Date: Mon, 19 Dec 2016 22:25:32 +0000
+Message-ID: <21273.c268096506@nixpkgs.nixlore.dev>
+In-Reply-To: <21273@nixpkgs.nixlore.dev>
+References: <21273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21286
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21273#issuecomment-268096506
+X-GitHub-Login: alexanderkjeldaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb80d77d8424cf07ba1ca293c81a081017db285b.
+@edolstra I don't think I've seen `--renumber-inodes` before. 
+
+@joachifm where do you see this `nlink` thing?  If the inode number is the same, then by definition it is a hardlink.
