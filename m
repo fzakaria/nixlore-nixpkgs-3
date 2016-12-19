@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Myrl" <Myrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild boot fails when xorg-server build script tries to open directories under /var/tmp
-Date: Sun, 18 Dec 2016 21:27:09 +0000
-Message-ID: <19673.c267848006@nixpkgs.nixlore.dev>
-In-Reply-To: <19673@nixpkgs.nixlore.dev>
-References: <19673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: enable intel vulkan driver
+Date: Mon, 19 Dec 2016 15:17:45 +0000
+Message-ID: <19918.c267989494@nixpkgs.nixlore.dev>
+In-Reply-To: <19918@nixpkgs.nixlore.dev>
+References: <19918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19673#issuecomment-267848006
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19918#issuecomment-267989494
+X-GitHub-Login: Myrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Picked to 16.09. It's a bit later than I anticipated, and moreover channels are stalled due to Hydra's current setup.
+I tried cube and tri demo. Failed to load textures and segfault respectively.
