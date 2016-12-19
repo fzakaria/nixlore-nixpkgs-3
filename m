@@ -1,15 +1,15 @@
-From: "mikefaille" <mikefaille@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: 1.8.7 -> 1.9.1
-Date: Mon, 19 Dec 2016 01:03:41 +0000
-Message-ID: <21173.c267861018@nixpkgs.nixlore.dev>
-In-Reply-To: <21173@nixpkgs.nixlore.dev>
-References: <21173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Deterministic initramfs
+Date: Mon, 19 Dec 2016 01:07:34 +0000
+Message-ID: <21273.c267861307@nixpkgs.nixlore.dev>
+In-Reply-To: <21273@nixpkgs.nixlore.dev>
+References: <21273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21173#issuecomment-267861018
-X-GitHub-Login: mikefaille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21273#issuecomment-267861307
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great !
+Anyway, I think it's prudent to hold off on this until somebody gives a proper explanation.
