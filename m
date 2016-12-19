@@ -1,29 +1,34 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "brainrake" <brainrake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freebayes: init at 1.1.0
-Date: Mon, 19 Dec 2016 23:37:31 +0000
-Message-ID: <21225.rc93144012@nixpkgs.nixlore.dev>
-In-Reply-To: <21225.patch.9d9bd459970e@nixpkgs.nixlore.dev>
-References: <21225@nixpkgs.nixlore.dev> <21225.patch.9d9bd459970e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idrisPackages.httpclient: init
+Date: Mon, 19 Dec 2016 23:51:12 +0000
+Message-ID: <21292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21225#discussion_r93144012
-X-GitHub-Login: mdaiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21292
+X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/freebayes/default.nix b/pkgs/applications/science/biology/freebayes/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    rev = "39e5e4bcb801556141f2da36aba1df5c5c60701f";
-> +    sha256 = "0xb8aicb36w9mfs1gq1x7mcp3p82kl7i61d162hfncqzg2npg8rr";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  buildInputs = [ cmake gcc zlib ];
-> +
-> +  builder = ./builder.sh;
+###### Motivation for this change
+Add Idris HTTP Client Library.
 
-Is the builder.sh necessary? Could you include all of the build steps inside of the nix expression?
+###### Things done
 
-Seems like (in `builder.sh`) lines 9-11 are the `installPhase`, 7 is the default build command, and 5 could be in placed in between the buildPhase and the configurePhase.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21292
+base-commit: 3e92b56be35605923b1f29f3f335aac1e2764065
