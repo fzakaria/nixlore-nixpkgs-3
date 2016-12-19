@@ -1,24 +1,15 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireguard: 20161209 -> 20161218
-Date: Mon, 19 Dec 2016 22:03:41 +0000
-Message-ID: <21288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard: 20161209 -> 20161218
+Date: Mon, 19 Dec 2016 22:03:42 +0000
+Message-ID: <21288.c268091866@nixpkgs.nixlore.dev>
+In-Reply-To: <21288@nixpkgs.nixlore.dev>
+References: <21288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21288
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21288#issuecomment-268091866
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-Upstream here. This is a rather important version bump, so I'm making the pull request.
-
-@grahamc 
-
-Thanks,
-Jason
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21288
-base-commit: 7199f1bd9470f6acabcfadddef50d4934727796e
+@zx2c4, thanks for your PR! By analyzing the history of the files in this pull request, we identified @fpletz, @ericsagnes and @womfoo to be potential reviewers.
