@@ -1,15 +1,35 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update docs for Nginx + ACME. Closes #20698.
-Date: Tue, 20 Dec 2016 22:58:19 +0000
-Message-ID: <21320.c268383990@nixpkgs.nixlore.dev>
-In-Reply-To: <21320@nixpkgs.nixlore.dev>
-References: <21320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meld: 3.16.2 -> 3.16.4
+Date: Tue, 20 Dec 2016 23:06:56 +0000
+Message-ID: <21322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21320#issuecomment-268383990
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21322
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobvanderlinden As mentioned in the bug I linked I think the restart is still needed though I am not sure why. I can reproduce the issue in #20947.
+###### Motivation for this change
+
+Update meld to the last stable version
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21322
+base-commit: 3fb785b0ad6902d765601e489e5f695411d2752f
