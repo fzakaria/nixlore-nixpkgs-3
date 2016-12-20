@@ -1,28 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bazel is not supported on darwin
-Date: Tue, 20 Dec 2016 00:27:15 +0000
-Message-ID: <20579.c268118577@nixpkgs.nixlore.dev>
-In-Reply-To: <20579@nixpkgs.nixlore.dev>
-References: <20579@nixpkgs.nixlore.dev>
+Subject: Re: [package request] Pale Moon
+Date: Tue, 20 Dec 2016 20:58:36 +0000
+Message-ID: <20693.c268357939@nixpkgs.nixlore.dev>
+In-Reply-To: <20693@nixpkgs.nixlore.dev>
+References: <20693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20579#issuecomment-268118577
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20693#issuecomment-268357939
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looking at the error it looks like user-chroot fails to mount one of the following directories:
+@rnhmjoj do you want to create a branch? I sounds like this could be a large package so maybe set in meta:
 
 ```
-mounts = { '/' => 'host',                                                                                                                                                    
-           '/proc' => nil,                                                                                                                                                   
-           '/sys' => nil,                                                                                                                                                    
-           '/nix' => nil,                                                                                                                                                    
-           '/tmp' => nil,                                                                                                                                                    
-           '/var' => nil,                                                                                                                                                    
-           '/run' => nil,                                                                                                                                                    
-           '/dev' => nil,                                                                                                                                                    
-           '/home' => nil,                                                                                                                                                   
-         }                                                                                                                                                                  
+hydraPlatforms = stdenv.lib.platforms.none; 
 ```
