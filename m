@@ -1,35 +1,46 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "Ricardo Ardissone" <ricardo.ardissone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Worldengine
-Date: Tue, 20 Dec 2016 22:41:28 +0000
-Message-ID: <21321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] pythonPackages.noise: init at 1.2.2
+Date: Tue, 20 Dec 2016 22:41:29 +0000
+Message-ID: <21321.patch.15d43bb0c114@nixpkgs.nixlore.dev>
+In-Reply-To: <21321@nixpkgs.nixlore.dev>
+References: <21321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21321/commits/15d43bb0c1141e4d0f9e901d347b465314a17e50
 X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-google_apputils seems to work on py3k as is? Why is it disabled? I also am not sure yet if ignoring the strict version requirements is advisable.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21321
-base-commit: 2cd599e5c0737922c423e593d2985cdb6d1e0a9a
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d1d2a3983007..da6313d9fdc4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1610,6 +1610,23 @@ in {
+     };
+   };
+ 
++  noise = buildPythonPackage rec {
++    name = "noise-${version}";
++    version = "1.2.2";
++
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/n/noise/${name}.tar.gz";
++      sha256 = "0rcv40dcshqpchwkdlhsv3n68h9swm9fh4d1cgzr2hsp6rs7k8jp";
++    };
++
++    meta = with stdenv.lib; {
++      homepage = "https://github.com/caseman/noise";
++      description = "Native-code and shader implementations of Perlin noise";
++      license = licenses.mit;
++      platforms = platforms.all;
++    };
++  };
++
+   awscli = buildPythonPackage rec {
+     name = "awscli-${version}";
+     version = "1.11.45";
