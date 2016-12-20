@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: make-wrapper.sh should fail if unknown option is given
-Date: Thu, 15 Dec 2016 21:26:43 +0000
-Message-ID: <3277.c267448849@nixpkgs.nixlore.dev>
-In-Reply-To: <3277@nixpkgs.nixlore.dev>
-References: <3277@nixpkgs.nixlore.dev>
+Subject: Re: Provide more assistance for users to find SSL certificates (the "unable to get local issuer certificate" problem)
+Date: Tue, 20 Dec 2016 13:21:13 +0000
+Message-ID: <3382.c268241328@nixpkgs.nixlore.dev>
+In-Reply-To: <3382@nixpkgs.nixlore.dev>
+References: <3382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3277#issuecomment-267448849
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3382#issuecomment-268241328
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was #19061, but with problems on OSX. Maybe someone wants to give it another shot?
+can this be fixed properly?
