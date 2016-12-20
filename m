@@ -1,15 +1,15 @@
-From: "phanimahesh" <phanimahesh@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python:html5lib: 0.999 -> 0.999999999
-Date: Tue, 20 Dec 2016 17:06:26 +0000
-Message-ID: <21299.c268299040@nixpkgs.nixlore.dev>
-In-Reply-To: <21299@nixpkgs.nixlore.dev>
-References: <21299@nixpkgs.nixlore.dev>
+Subject: Re: languagetool: desn't work with language other than english.
+Date: Tue, 20 Dec 2016 17:08:53 +0000
+Message-ID: <21283.c268299692@nixpkgs.nixlore.dev>
+In-Reply-To: <21283@nixpkgs.nixlore.dev>
+References: <21283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21299#issuecomment-268299040
-X-GitHub-Login: phanimahesh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21283#issuecomment-268299692
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's hilarious. For anyone curious, I'll save you hunting around for the upstream issue. See https://github.com/html5lib/html5lib-python/issues/282
+Interesting... it works with `nixpkgs-unstable` but not `release-16.09`. The `/tmp/jna8713236742918782736.libhunspell-linux-x86-64.so` exists in both cases.
