@@ -1,35 +1,36 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "mdaiter" <mdaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Deterministic initramfs
-Date: Tue, 20 Dec 2016 00:14:15 +0000
-Message-ID: <21273.c268116605@nixpkgs.nixlore.dev>
-In-Reply-To: <21273@nixpkgs.nixlore.dev>
-References: <21273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python/pillow: Disable tests on Darwin
+Date: Tue, 20 Dec 2016 00:21:08 +0000
+Message-ID: <21293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21273#issuecomment-268116605
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21293
+X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess the remaining part besides `cpio --reproducible` is the mtimes. This works for me at least (and gets rid of `cpio-clean.pl`):
+###### Motivation for this change
+On Darwin, Pillow breaks when testing `ImageGrab` due to its inability to add `screencapture`. This prevents NixOps from being built on NixOS. Disable tests from running on Mac until `screencapture` can be included in the build inputs (currently, `screencapture` is not included directly into nixpkgs).
 
-````
-diff --git a/pkgs/build-support/kernel/make-initrd.sh b/pkgs/build-support/kernel/make-initrd.sh
-index 89021ca..a9be7e5 100644
---- a/pkgs/build-support/kernel/make-initrd.sh
-+++ b/pkgs/build-support/kernel/make-initrd.sh
-@@ -39,7 +39,9 @@ mkdir -p $out
- for PREP in $prepend; do
-   cat $PREP >> $out/initrd
- done
--(cd root && find * -print0 | cpio -o -H newc -R 0:0 --null | perl $cpioClean | $compressor >> $out/initrd)
-+
-+find root -print0 | xargs -0r touch --no-dereference --date="@1"
-+(cd root && find * -print0 | sort -z | cpio -o -H newc -R +0:+0 --reproducible --null | $compressor >> $out/initrd)
- 
- if [ -n "$makeUInitrd" ]; then
-     mv $out/initrd $out/initrd.gz
-````
+Removing the `ImageGrab` test does not alleviate all problems, as other problems arise; therefore, this seems to be the best path until the situation is alleviated. 
 
-Stolen from https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=845034.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21293
+base-commit: 3e92b56be35605923b1f29f3f335aac1e2764065
