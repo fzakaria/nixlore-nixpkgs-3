@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fstamour" <fstamour@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Unstable and 16.09 Release Channel Not Updating
-Date: Tue, 20 Dec 2016 18:42:15 +0000
-Message-ID: <21145.c268322870@nixpkgs.nixlore.dev>
-In-Reply-To: <21145@nixpkgs.nixlore.dev>
-References: <21145@nixpkgs.nixlore.dev>
+Subject: Re: Typo in the name of a package (falcon)
+Date: Tue, 20 Dec 2016 18:49:02 +0000
+Message-ID: <21112.c268324578@nixpkgs.nixlore.dev>
+In-Reply-To: <21112@nixpkgs.nixlore.dev>
+References: <21112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21145#issuecomment-268322870
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21112#issuecomment-268324578
+X-GitHub-Login: fstamour
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-KDE5 tests fail on unstable and 16.09; I don't see why currently. On unstable it's actually the last issue preventing channel update.
+So many people involved in such a small issue 😆
