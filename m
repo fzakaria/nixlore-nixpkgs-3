@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libupnp: 1.6.20 -> 1.6.21
-Date: Tue, 20 Dec 2016 21:26:53 +0000
-Message-ID: <21317.c268364190@nixpkgs.nixlore.dev>
+Date: Tue, 20 Dec 2016 21:35:10 +0000
+Message-ID: <21317.c268365981@nixpkgs.nixlore.dev>
 In-Reply-To: <21317@nixpkgs.nixlore.dev>
 References: <21317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21317#issuecomment-268364190
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21317#issuecomment-268365981
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The sha in the url does match the commit of the `release-1.6.21` tag  [07c03d]
+Looks like it might be available via github: https://github.com/mrjimenez/pupnp/issues/14
