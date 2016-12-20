@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot install google-fonts: hash mismatch
-Date: Mon, 19 Dec 2016 20:46:31 +0000
-Message-ID: <20282.closed.1482180391@nixpkgs.nixlore.dev>
-In-Reply-To: <20282@nixpkgs.nixlore.dev>
-References: <20282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] WIP: mesa bleeding edge
+Date: Tue, 20 Dec 2016 17:02:48 +0000
+Message-ID: <20454.c268298053@nixpkgs.nixlore.dev>
+In-Reply-To: <20454@nixpkgs.nixlore.dev>
+References: <20454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20282
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20454#issuecomment-268298053
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Removing WIP.  Any thoughts on this @vcunat?
