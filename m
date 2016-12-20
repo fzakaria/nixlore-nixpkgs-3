@@ -1,39 +1,40 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libupnp: 1.6.20 -> 1.6.21
-Date: Tue, 20 Dec 2016 20:55:41 +0000
-Message-ID: <21317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libupnp: 1.6.20 -> 1.6.21
+Date: Tue, 20 Dec 2016 20:55:42 +0000
+Message-ID: <21317.patch.4a49422d97c1@nixpkgs.nixlore.dev>
+In-Reply-To: <21317@nixpkgs.nixlore.dev>
+References: <21317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21317/commits/4a49422d97c14671acce4fc3efdf7c0f67160afe
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'm not super familiar with sourceforge, I hope this is not a temporary url.
-
-
-/cc @grahamc
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/pupnp/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21317
-base-commit: 5ed1aee3af6ce80c63e534fc26d7ee611d4ca50d
+diff --git a/pkgs/development/libraries/pupnp/default.nix b/pkgs/development/libraries/pupnp/default.nix
+index b1d2b1fd92ec..fd94c121cd15 100644
+--- a/pkgs/development/libraries/pupnp/default.nix
++++ b/pkgs/development/libraries/pupnp/default.nix
+@@ -1,11 +1,12 @@
+-{ fetchurl, stdenv }:
++{ fetchzip, stdenv }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libupnp-1.6.20";
++  name = "libupnp-1.6.21";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/pupnp/${name}.tar.bz2";
+-    sha256 = "0qrsdsb1qm85hc4jy04qph895613d148f0x1mmk6z99y3q43fdgf";
++  # TODO: use proper source, but it's not available for now.
++  src = fetchzip {
++    url = "https://sourceforge.net/code-snapshots/git/p/pu/pupnp/code.git/pupnp-code-07c03def31d7d8fc6c04646a28432a580a3b2d85.zip";
++    sha256 = "07ksfhadinaa20542gblrxi9pqz0v6y70a836hp3qr4037id4nm9";
+   };
+ 
+   hardeningDisable = [ "fortify" ];
