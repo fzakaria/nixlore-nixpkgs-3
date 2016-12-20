@@ -1,15 +1,15 @@
-From: "erlandsona" <erlandsona@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Trying to figure out lm-sensors
-Date: Sun, 18 Dec 2016 02:00:05 +0000
-Message-ID: <18991.closed.1482026405@nixpkgs.nixlore.dev>
-In-Reply-To: <18991@nixpkgs.nixlore.dev>
-References: <18991@nixpkgs.nixlore.dev>
+Subject: Re: OCaml Compiler Versions
+Date: Tue, 20 Dec 2016 15:52:49 +0000
+Message-ID: <18819.c268278674@nixpkgs.nixlore.dev>
+In-Reply-To: <18819@nixpkgs.nixlore.dev>
+References: <18819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18991
-X-GitHub-Login: erlandsona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18819#issuecomment-268278674
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Any news on this topic?
