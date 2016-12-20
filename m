@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 14
-Date: Tue, 20 Dec 2016 20:57:58 +0000
-Message-ID: <21289.c268357791@nixpkgs.nixlore.dev>
-In-Reply-To: <21289@nixpkgs.nixlore.dev>
-References: <21289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libupnp: 1.6.20 -> 1.6.21
+Date: Tue, 20 Dec 2016 21:02:59 +0000
+Message-ID: <21317.c268358925@nixpkgs.nixlore.dev>
+In-Reply-To: <21317@nixpkgs.nixlore.dev>
+References: <21317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21289#issuecomment-268357791
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21317#issuecomment-268358925
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might work for libupnp https://github.com/NixOS/nixpkgs/pull/21317.
+Wouldn't it be better to fetch via git? I think that is supported by nix?
