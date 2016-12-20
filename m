@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnupg21: 2.1.16 -> 2.1.17
-Date: Tue, 20 Dec 2016 16:25:05 +0000
-Message-ID: <21310.c268287729@nixpkgs.nixlore.dev>
-In-Reply-To: <21310@nixpkgs.nixlore.dev>
-References: <21310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-gyp: fix darwin build without xcode
+Date: Tue, 20 Dec 2016 17:01:10 +0000
+Message-ID: <21274.c268297645@nixpkgs.nixlore.dev>
+In-Reply-To: <21274@nixpkgs.nixlore.dev>
+References: <21274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21310#issuecomment-268287729
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21274#issuecomment-268297645
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lsix, thanks for your PR! By analyzing the history of the files in this pull request, we identified @wkennington, @oxij and @vrthra to be potential reviewers.
+@LnL What happened when you tried to use `xcbuild`? You said it didn't like an empty path at some point, is that right?
