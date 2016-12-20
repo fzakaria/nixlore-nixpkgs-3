@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "phanimahesh" <phanimahesh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Sane cross-compiling through bootstrapping
-Date: Tue, 20 Dec 2016 06:10:33 +0000
-Message-ID: <21268.c268163701@nixpkgs.nixlore.dev>
-In-Reply-To: <21268@nixpkgs.nixlore.dev>
-References: <21268@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 14
+Date: Tue, 20 Dec 2016 06:24:45 +0000
+Message-ID: <21289.c268165483@nixpkgs.nixlore.dev>
+In-Reply-To: <21289@nixpkgs.nixlore.dev>
+References: <21289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21268#issuecomment-268163701
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21289#issuecomment-268165483
+X-GitHub-Login: phanimahesh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I scaled things back leaving the actual `hostPlatform` `targetPlatform` rename/refactor as future work. `crossSystem` vs `stdenv.cross` is an adequate hack for now to keep the diff down.
+Commit https://github.com/NixOS/nixpkgs/commit/86cf682cda6c3fc6bfbf783d20d93b75773ec1b1 fixes  `#709468` firefox: denial of service. Can be marked as done.
