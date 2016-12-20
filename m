@@ -1,36 +1,31 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "Matthew Daiter" <mdaiter8121@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python/pillow: Disable tests on Darwin
-Date: Tue, 20 Dec 2016 00:21:08 +0000
-Message-ID: <21293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python/pillow: Disable tests on Darwin
+Date: Tue, 20 Dec 2016 00:21:09 +0000
+Message-ID: <21293.patch.6bce0dc23f2b@nixpkgs.nixlore.dev>
+In-Reply-To: <21293@nixpkgs.nixlore.dev>
+References: <21293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21293/commits/6bce0dc23f2bb2d21ff9d0bb23091cf40a4f04b5
 X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-On Darwin, Pillow breaks when testing `ImageGrab` due to its inability to add `screencapture`. This prevents NixOps from being built on NixOS. Disable tests from running on Mac until `screencapture` can be included in the build inputs (currently, `screencapture` is not included directly into nixpkgs).
-
-Removing the `ImageGrab` test does not alleviate all problems, as other problems arise; therefore, this seems to be the best path until the situation is alleviated. 
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21293
-base-commit: 3e92b56be35605923b1f29f3f335aac1e2764065
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 715249f036be..82d5649120d4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18871,7 +18871,7 @@ in {
+       sha256 = "0ee9975c05602e755ff5000232e0335ba30d507f6261922a658ee11b1cec36d1";
+     };
+ 
+-    doCheck = !isPyPy;
++    doCheck = !stdenv.isDarwin && !isPyPy;
+ 
+     # Disable imagefont tests, because they don't work well with infinality:
+     # https://github.com/python-pillow/Pillow/issues/1259
