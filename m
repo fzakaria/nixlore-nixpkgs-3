@@ -1,16 +1,15 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Crystal
-Date: Tue, 20 Dec 2016 21:11:36 +0000
-Message-ID: <21247.c268360839@nixpkgs.nixlore.dev>
-In-Reply-To: <21247@nixpkgs.nixlore.dev>
-References: <21247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libupnp: 1.6.20 -> 1.6.21
+Date: Tue, 20 Dec 2016 21:20:02 +0000
+Message-ID: <21317.c268362692@nixpkgs.nixlore.dev>
+In-Reply-To: <21317@nixpkgs.nixlore.dev>
+References: <21317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21247#issuecomment-268360839
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21317#issuecomment-268362692
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I have created a nix expression for crystal compiler and I'm willing to open a pr.
-However, because boehm-gc 7.6.0 is required for the newest version of crystal, I have to wait until #20929 to be merged.
+That will pull in the entire history, we generally prefer an url. But I can switch if this doesn't work properly.
