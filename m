@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Grub should check if kernel/initrd/init exist while generating the grub.cfg
-Date: Sat, 17 Dec 2016 09:10:06 +0000
-Message-ID: <17531.c267752128@nixpkgs.nixlore.dev>
-In-Reply-To: <17531@nixpkgs.nixlore.dev>
-References: <17531@nixpkgs.nixlore.dev>
+Subject: Re: Unfree software is unintuitively hidden for new users
+Date: Tue, 20 Dec 2016 19:30:54 +0000
+Message-ID: <17126.c268335405@nixpkgs.nixlore.dev>
+In-Reply-To: <17126@nixpkgs.nixlore.dev>
+References: <17126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17531#issuecomment-267752128
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17126#issuecomment-268335405
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I edited the grub manually to boot and then redeployed nixos correctly.
+Today a user on IRC (ToxicFrog) spent four hours trying to package Sublime3 only to find out it was hidden behind unfree.
