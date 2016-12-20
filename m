@@ -1,25 +1,24 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-system-tarball: create reproducible tarballs
-Date: Tue, 20 Dec 2016 15:22:21 +0000
-Message-ID: <21305.rc93258149@nixpkgs.nixlore.dev>
-In-Reply-To: <21305.patch.168fe999e71e@nixpkgs.nixlore.dev>
-References: <21305@nixpkgs.nixlore.dev> <21305.patch.168fe999e71e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: disable socket activation by default
+Date: Tue, 20 Dec 2016 15:39:07 +0000
+Message-ID: <21303.c268274961@nixpkgs.nixlore.dev>
+In-Reply-To: <21303@nixpkgs.nixlore.dev>
+References: <21303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21305#discussion_r93258149
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21303#issuecomment-268274961
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-system-tarball.sh b/nixos/lib/make-system-tarball.sh
-> @@ -52,9 +52,10 @@ $extraCommands
->  
->  mkdir -p $out/tarball
->  
-> -tar cvJf $out/tarball/$fileName.tar.xz * $extraArgs
-> +rm env-vars
-> +
-> +tar --sort=name --mtime='1970-01-01' -cvJf $out/tarball/$fileName.tar.xz * $extraArgs
+Simply enable docker and then run `systemctl restart docker`. I'm not actually  running NixOS currently, this is just something we should've done a long time ago.
 
-IIRC tar needs more magic options or it will capture the name of the build user: 3d509896511fac1c73307fedf2060c9dddebf73a
+On December 20, 2016 2:39:48 PM GMT+01:00, "Jörg Thalheim" <notifications@github.com> wrote:
+>Can you give a configuration, where I can reproduce this issue? What is
+>the state of `systemctl status docker.socket` in this case?
+>
+>--
+>You are receiving this because you were mentioned.
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/21303#issuecomment-268245269
