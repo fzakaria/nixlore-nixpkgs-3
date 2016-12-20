@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-server: 1.11 -> 1.11.1
-Date: Tue, 20 Dec 2016 17:50:30 +0000
-Message-ID: <21312.merged.1482256230@nixpkgs.nixlore.dev>
-In-Reply-To: <21312@nixpkgs.nixlore.dev>
-References: <21312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-gyp: fix darwin build without xcode
+Date: Tue, 20 Dec 2016 17:55:18 +0000
+Message-ID: <21274.c268311283@nixpkgs.nixlore.dev>
+In-Reply-To: <21274@nixpkgs.nixlore.dev>
+References: <21274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21312
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21274#issuecomment-268311283
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7e342d185fd7c3f1f7d09d104764f1a66470818.
+The MacOSX sdk, didn't really look any further since I thought the patch worked.
