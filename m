@@ -1,15 +1,22 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 14
-Date: Wed, 21 Dec 2016 12:48:23 +0000
-Message-ID: <21289.c268515253@nixpkgs.nixlore.dev>
-In-Reply-To: <21289@nixpkgs.nixlore.dev>
-References: <21289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Worldengine
+Date: Wed, 21 Dec 2016 12:52:49 +0000
+Message-ID: <21321.rc93432527@nixpkgs.nixlore.dev>
+In-Reply-To: <21321.patch.ec9500793666@nixpkgs.nixlore.dev>
+References: <21321@nixpkgs.nixlore.dev> <21321.patch.ec9500793666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21289#issuecomment-268515253
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21321#discussion_r93432527
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't run debian's version of most, so we don't need patches.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -12171,7 +12171,6 @@ in {
+>  
+>    google_apputils = buildPythonPackage rec {
+>      name = "google-apputils-0.4.1";
+> -    disabled = isPy3k;
+
+probably it was not python3 ready in older versions.
