@@ -1,18 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] services.logstash: default options, examples and address update
-Date: Wed, 21 Dec 2016 15:27:46 +0000
-Message-ID: <21311.c268550418@nixpkgs.nixlore.dev>
-In-Reply-To: <21311@nixpkgs.nixlore.dev>
-References: <21311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flashplayer: 11.2.202.644 -> 24.0.0.186 [Critical security fix]
+Date: Wed, 21 Dec 2016 15:47:53 +0000
+Message-ID: <21337.c268556161@nixpkgs.nixlore.dev>
+In-Reply-To: <21337@nixpkgs.nixlore.dev>
+References: <21337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21311#issuecomment-268550418
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21337#issuecomment-268556161
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Error in travis-ci is:
-```
-subprocess.CalledProcessError: Command '['git', 'merge', '981553cbb8cebbd90dd26d1fceeeb270760a18a2', '-qm', 'Nox automatic merge']' returned non-zero exit status 1
-```
+As far as I know, it works without any problems. I didn't test advanced features like protected video or video chat.
