@@ -1,39 +1,33 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] game-music-emu: 0.6.0 -> 0.6.1 for multiple CVEs
-Date: Wed, 21 Dec 2016 14:03:36 +0000
-Message-ID: <21335.patch.2c24ce5cfa83@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] tomcat85: 8.5.8 -> 8.5.9 for CVE-2016-9774, CVE-2016-9775
+Date: Wed, 21 Dec 2016 14:03:37 +0000
+Message-ID: <21335.patch.a528c04612b8@nixpkgs.nixlore.dev>
 In-Reply-To: <21335@nixpkgs.nixlore.dev>
 References: <21335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21335/commits/2c24ce5cfa831677556a9fecec3488ea701285c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21335/commits/a528c04612b87e52fd6a07c3a31fc80a34bf00c2
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2016-9957 CVE-2016-9958 CVE-2016-9959 CVE-2016-9960 CVE-2016-9961
 ---
- pkgs/applications/audio/game-music-emu/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/http/tomcat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/game-music-emu/default.nix b/pkgs/applications/audio/game-music-emu/default.nix
-index 60d9c0e7b124..4f22ca62c1a8 100644
---- a/pkgs/applications/audio/game-music-emu/default.nix
-+++ b/pkgs/applications/audio/game-music-emu/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, cmake }:
+diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
+index edf1e59931ed..77c644450d68 100644
+--- a/pkgs/servers/http/tomcat/default.nix
++++ b/pkgs/servers/http/tomcat/default.nix
+@@ -51,8 +51,8 @@ in {
  
- stdenv.mkDerivation rec {
--  version = "0.6.0";
-+  version = "0.6.1";
-   name = "game-music-emu-${version}";
- 
-   src = fetchurl {
--    url = "https://game-music-emu.googlecode.com/files/${name}.tar.bz2";
--    sha256 = "11s9l938nxbrk7qb2k1ppfgizcz00cakbxgv0gajc6hyqv882vjh";
-+    url = "https://bitbucket.org/mpyne/game-music-emu/downloads/${name}.tar.bz2";
-+    sha256 = "08fk7zddpn7v93d0fa7fcypx7hvgwx9b5psj9l6m8b87k2hbw4fw";
+   tomcat85 = common {
+     versionMajor = "8";
+-    versionMinor = "5.8";
+-    sha256 = "1rfws897m09pbnb1jc4684didpklfhqp86szv2jcqzdx0hlfxxs0";
++    versionMinor = "5.9";
++    sha256 = "1dy8bf18jwyi6p7ayb96gbhd4iyfq4d37s3qxnlll8vklfx388np";
    };
  
-   buildInputs = [ cmake ];
+   tomcatUnstable = common {
