@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive: eqexam missing in scheme-full
-Date: Wed, 21 Dec 2016 14:22:20 +0000
-Message-ID: <21334.c268534111@nixpkgs.nixlore.dev>
-In-Reply-To: <21334@nixpkgs.nixlore.dev>
-References: <21334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nrg2iso: init at 0.4.0
+Date: Wed, 21 Dec 2016 14:29:36 +0000
+Message-ID: <21333.merged.1482330576@nixpkgs.nixlore.dev>
+In-Reply-To: <21333@nixpkgs.nixlore.dev>
+References: <21333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21334#issuecomment-268534111
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21333
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that (1) [upstream TeX Live](https://www.tug.org/texlive/) doesn't necessarily include everything on ctan.org, and (2) we lag behind upstream on the order of months (and they "release" yearly anyway).
+Merged into master as 44a8fb956e1490a5bf99ba977e2827c3cb45e6a9.
