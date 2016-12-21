@@ -1,33 +1,36 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] tomcatUnstable: 9.0.0.M13 -> 9.0.0.M15 for CVE-2016-9774, CVE-2016-9775
-Date: Wed, 21 Dec 2016 14:03:38 +0000
-Message-ID: <21335.patch.72faac9d358a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nagios: 4.2.3 -> 4.2.4 for CVE-2016-9566
+Date: Wed, 21 Dec 2016 14:03:39 +0000
+Message-ID: <21335.patch.2f17c3628e0c@nixpkgs.nixlore.dev>
 In-Reply-To: <21335@nixpkgs.nixlore.dev>
 References: <21335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21335/commits/72faac9d358a1e2645b49c1e15ac940226f07e9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21335/commits/2f17c3628e0cee6c5af051f21514da12f43aef6e
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/tomcat/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/servers/monitoring/nagios/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index 77c644450d68..909b26f162b0 100644
---- a/pkgs/servers/http/tomcat/default.nix
-+++ b/pkgs/servers/http/tomcat/default.nix
-@@ -57,8 +57,7 @@ in {
+diff --git a/pkgs/servers/monitoring/nagios/default.nix b/pkgs/servers/monitoring/nagios/default.nix
+index c4d60cabaa39..5d7becb16525 100644
+--- a/pkgs/servers/monitoring/nagios/default.nix
++++ b/pkgs/servers/monitoring/nagios/default.nix
+@@ -2,11 +2,11 @@
  
-   tomcatUnstable = common {
-     versionMajor = "9";
--    versionMinor = "0.0.M13";
--    sha256 = "0im3w4iqpar7x50vg7c9zkxyqf9x53xs5jvcq79xqgrmcqb9lk91";
-+    versionMinor = "0.0.M15";
-+    sha256 = "1spbq5vh2dplp83ki3fbbwl0klxq36s4rwkpcjdnwjxjymg9k432";
+ stdenv.mkDerivation rec {
+   name = "nagios-${version}";
+-  version = "4.2.3";
++  version = "4.2.4";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/nagios/nagios-4.x/${name}/${name}.tar.gz";
+-    sha256 = "0p16sm5pkbzf4py30hwzm38194cl23wfzsvkhk4jkf3p1fq7xvl3";
++    sha256 = "0w0blbwiw0ps04b7gkyyk89qkgwsxh6gydhmggbm1kl3ar3mq1dh";
    };
--
- }
+ 
+   patches = [ ./nagios.patch ];
