@@ -1,15 +1,35 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "massimo-zaniboni" <massimo-zaniboni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libssh2: 1.7.0 -> 1.8.0
-Date: Wed, 21 Dec 2016 23:01:05 +0000
-Message-ID: <21328.c268666614@nixpkgs.nixlore.dev>
-In-Reply-To: <21328@nixpkgs.nixlore.dev>
-References: <21328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Python sphinxcontrib-newsfeed-0.1.4
+Date: Wed, 21 Dec 2016 23:03:03 +0000
+Message-ID: <21346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21328#issuecomment-268666614
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21346
+X-GitHub-Login: massimo-zaniboni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fine by me! Is staging for doing mass updates to push to master all at once so hydra only builds it once or?
+###### Motivation for this change
+
+Added a Python package.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21346
+base-commit: bbd03e236a58e9344c91861513699e070186a3c5
