@@ -1,35 +1,39 @@
-From: "rlupton20" <rlupton20@users.noreply.github.com>
+From: "Richard Lupton" <richard.lupton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes-helm: 2.0.2 -> 2.1.2
-Date: Wed, 21 Dec 2016 21:25:49 +0000
-Message-ID: <21343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes-helm: 2.0.2 -> 2.1.2
+Date: Wed, 21 Dec 2016 21:25:50 +0000
+Message-ID: <21343.patch.6ecf5167b79b@nixpkgs.nixlore.dev>
+In-Reply-To: <21343@nixpkgs.nixlore.dev>
+References: <21343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21343/commits/6ecf5167b79bf0a85d6b0ea985fe062a3fcc2a19
 X-GitHub-Login: rlupton20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Bump package version
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/helm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21343
-base-commit: 4d2623869067d496cc9a18f857f00e33ba2cabf1
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index 58ac31ce49f5..a258a8024770 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -4,12 +4,12 @@ let
+          then "linux-amd64"
+          else "darwin-amd64";
+   checksum = if stdenv.isLinux
+-             then "dad3791fb07e6cf34f4cf611728cb8ae109a75234498a888529a68ac6923f200"
+-             else "d27bd7e40e12c0a5f08782a8a883166008565b28e0b82126d2089300ff3f8465";
++             then "1797ab74720f122432eace591fb415e5e5f5db97f4b6608ca8dbe59bae988374"
++             else "2b522dcfe27e987138f7826c79fb26a187075dd9be5c5a4c76fd6846bf109014";
+ in
+ stdenv.mkDerivation rec {
+   pname = "helm";
+-  version = "2.0.2";
++  version = "2.1.2";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
