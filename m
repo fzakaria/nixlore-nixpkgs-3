@@ -1,19 +1,36 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "volhovm" <volhovm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: add services.prometheus.configText option
-Date: Wed, 21 Dec 2016 07:32:47 +0000
-Message-ID: <21323.c268455922@nixpkgs.nixlore.dev>
-In-Reply-To: <21323@nixpkgs.nixlore.dev>
-References: <21323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scudcloud: 1.35 -> 1.38
+Date: Wed, 21 Dec 2016 07:48:03 +0000
+Message-ID: <21329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21323#issuecomment-268455922
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21329
+X-GitHub-Login: volhovm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there an advantage in replacing the full config like you do over the appendConfig style we use in some other nix services?
+###### Motivation for this change
+Just a regualar version update.
 
-Mostly, configText was just the first thing that popped into my head. But because of the structured sections in prometheus.yml, I think arbitrary merging makes less sense. Hence we might just as well force replace everything with configText.
+###### Things done
 
-On the other hand, I think the wording of the option fits nicely with what you probably want to achieve: provide the _whole_ config and nothing else. With append/extraConfig one may wonder, what does the full config look like? Does NixOS add stuff to the file before append/extraConfig?
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` 
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @jagajaga
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21329
+base-commit: c1ecf36b9320481837b688e32ee4bd6cfcf315f9
