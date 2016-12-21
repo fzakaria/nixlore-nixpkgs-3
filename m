@@ -1,15 +1,20 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSUserEnv doesn't work for non-root users in grsecurity
-Date: Wed, 21 Dec 2016 03:31:13 +0000
-Message-ID: <21327.c268426129@nixpkgs.nixlore.dev>
-In-Reply-To: <21327@nixpkgs.nixlore.dev>
-References: <21327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libssh2: 1.7.0 -> 1.8.0
+Date: Wed, 21 Dec 2016 03:59:04 +0000
+Message-ID: <21328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21327#issuecomment-268426129
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21328
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the context from last time we encountered this: https://github.com/NixOS/nixpkgs/issues/17460#issuecomment-237601115
+###### Motivation for this change
+version bump. enables libressl compatability for one thing
+
+:north_korea: :north_korea: :north_korea: :north_korea: travis ain't bitching cus of me but because of a g++ compiler error in cmake :north_korea: :north_korea: :north_korea: :north_korea:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21328
+base-commit: 7de8494be6768fedbcc921eb4da7256f2f81f3e2
