@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2016-12-15 -> 2016-12-20
-Date: Wed, 21 Dec 2016 21:11:08 +0000
-Message-ID: <21342.c268640870@nixpkgs.nixlore.dev>
-In-Reply-To: <21342@nixpkgs.nixlore.dev>
-References: <21342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] WIP: Roundup 14
+Date: Wed, 21 Dec 2016 21:15:09 +0000
+Message-ID: <21335.merged.1482354909@nixpkgs.nixlore.dev>
+In-Reply-To: <21335@nixpkgs.nixlore.dev>
+References: <21335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21342#issuecomment-268640870
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21335
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@goetzst, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Profpatsch, @peti and @AndersonTorres to be potential reviewers.
+Merged into master as 4d2623869067d496cc9a18f857f00e33ba2cabf1.
