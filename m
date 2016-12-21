@@ -1,22 +1,19 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Worldengine
-Date: Wed, 21 Dec 2016 13:48:18 +0000
-Message-ID: <21321.rc93439953@nixpkgs.nixlore.dev>
-In-Reply-To: <21321.rc93432527@nixpkgs.nixlore.dev>
-References: <21321@nixpkgs.nixlore.dev> <21321.rc93432527@nixpkgs.nixlore.dev>
+Subject: texlive: eqexam missing in scheme-full
+Date: Wed, 21 Dec 2016 14:00:10 +0000
+Message-ID: <21334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21321#discussion_r93439953
-X-GitHub-Login: rardiol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21334
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -12171,7 +12171,6 @@ in {
->  
->    google_apputils = buildPythonPackage rec {
->      name = "google-apputils-0.4.1";
-> -    disabled = isPy3k;
+## Issue description
+I downloaded a tex file that uses the `eqexam` package, which is not included in scheme-full nor can I find it manually in the texlive pkgs file. There is a CTAN package: https://www.ctan.org/pkg/eqexam, so I'm not sure why it's missing from the generated pkgs.nix
 
-Does the duplicated removal generate a conflict and I need to remove it or git handles it?
+@vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21334
