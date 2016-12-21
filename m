@@ -1,23 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] WIP: Roundup 14
-Date: Wed, 21 Dec 2016 15:05:45 +0000
-Message-ID: <21335.rc93453823@nixpkgs.nixlore.dev>
-In-Reply-To: <21335@nixpkgs.nixlore.dev>
-References: <21335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sauce-connect: 4.4.0 -> 4.4.2
+Date: Wed, 21 Dec 2016 15:07:28 +0000
+Message-ID: <21336.merged.1482332848@nixpkgs.nixlore.dev>
+In-Reply-To: <21336@nixpkgs.nixlore.dev>
+References: <21336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21335#discussion_r93453823
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21336
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-> @@ -19,11 +19,11 @@ with lib;
->  
->  stdenv.mkDerivation rec {
->    name = "samba-${version}";
-> -  version = "4.4.6";
-> +  version = "4.4.8";
-
-Do we still want this given that https://github.com/NixOS/nixpkgs/commit/b0a1028a1a18932aced53f36f0a80a3a213f91e4 is in staging?
+Merged into master as a211c1752ce3f6b017edefda49c1c8102a7ce812.
