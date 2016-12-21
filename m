@@ -1,37 +1,22 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] pythonPackages.bottle: 0.12.9 -> 0.12.11 for CVE-2016-9964
-Date: Wed, 21 Dec 2016 14:03:43 +0000
-Message-ID: <21335.patch.ecc7b3364c5b@nixpkgs.nixlore.dev>
-In-Reply-To: <21335@nixpkgs.nixlore.dev>
-References: <21335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Worldengine
+Date: Wed, 21 Dec 2016 14:06:05 +0000
+Message-ID: <21321.rc93442771@nixpkgs.nixlore.dev>
+In-Reply-To: <21321.rc93435384@nixpkgs.nixlore.dev>
+References: <21321@nixpkgs.nixlore.dev> <21321.rc93435384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21335/commits/ecc7b3364c5b43f2ea7bfeac9dbdb23eccb73947
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21321#discussion_r93442771
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -27805,6 +27805,36 @@ in {
+>      };
+>    };
+>  
+> +  worldengine = buildPythonPackage rec {
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3d44ad0707f7..8adec68bdcd1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3059,12 +3059,12 @@ in {
-   };
- 
-   bottle = buildPythonPackage rec {
--    version = "0.12.9";
-+    version = "0.12.11";
-     name = "bottle-${version}";
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/b/bottle/${name}.tar.gz";
--      sha256 = "0l80a1qkg7zbi8s077brfgm5w4ypwxgq9rvsvw16snc5jfsj82py";
-+      sha256 = "0cd787lzggs933qfav6xicx5c78dz6npwgg3xc4rhah44nbqz5d1";
-     };
- 
-     propagatedBuildInputs = with self; [ setuptools ];
+Ok, but I wanted to add the [gui application](https://github.com/Mindwerks/worldengine-gui/) that depends on this on the near future, so it's a library too. Should I move it anyway? Also, where does this belong? applications/misc?
