@@ -1,15 +1,16 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: missing parentheses
-Date: Wed, 21 Dec 2016 00:30:41 +0000
-Message-ID: <21324.c268399994@nixpkgs.nixlore.dev>
-In-Reply-To: <21324@nixpkgs.nixlore.dev>
-References: <21324@nixpkgs.nixlore.dev>
+Subject: Documentation for ability to save nix-shell environments in configuration.nix
+Date: Wed, 21 Dec 2016 00:46:20 +0000
+Message-ID: <21325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21324#issuecomment-268399994
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21325
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@elitak, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Ericson2314 and @nbp to be potential reviewers.
+So, I've been trying to set up a bunch of nix-shell environments that I want to keep in my configuration.nix, but I can't seem to find how to do it anywhere. I'm sure a lot of people want something similar, so there really should be documentation on how to do this!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21325
