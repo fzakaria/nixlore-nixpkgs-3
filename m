@@ -1,15 +1,34 @@
-From: "moretea" <moretea@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kubernetes: 1.4.6 -> 1.5.1
-Date: Wed, 21 Dec 2016 12:54:54 +0000
-Message-ID: <21125.c268516331@nixpkgs.nixlore.dev>
-In-Reply-To: <21125@nixpkgs.nixlore.dev>
-References: <21125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nrg2iso: init at 0.4.0
+Date: Wed, 21 Dec 2016 12:55:33 +0000
+Message-ID: <21333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21125#issuecomment-268516331
-X-GitHub-Login: moretea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21333
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker After rebasing it's getting OOM errors on my 16GB laptop, see https://gist.github.com/moretea/961bb2bac9bee39416c43a4204aebedc
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21333
+base-commit: 8e08ed10623718a936945dba2619c8461e6e470d
