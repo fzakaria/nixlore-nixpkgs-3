@@ -1,15 +1,34 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "ftrvxmtrx" <ftrvxmtrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssrc: init at 1.33
-Date: Wed, 21 Dec 2016 20:40:57 +0000
-Message-ID: <21318.c268633679@nixpkgs.nixlore.dev>
-In-Reply-To: <21318@nixpkgs.nixlore.dev>
-References: <21318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify: 1.0.45.182 -> 1.0.45.186
+Date: Wed, 21 Dec 2016 20:46:58 +0000
+Message-ID: <21341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21318#issuecomment-268633679
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21341
+X-GitHub-Login: ftrvxmtrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shibatch: ssrc now part of NixOS. Thank you for this nice piece of software!
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21341
+base-commit: 2cfe735d1aa9179561c200486fba285f967ff10b
