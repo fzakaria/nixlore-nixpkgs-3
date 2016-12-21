@@ -1,17 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nrg2iso: init at 0.4.0
-Date: Wed, 21 Dec 2016 13:24:23 +0000
-Message-ID: <21333.r13963285@nixpkgs.nixlore.dev>
-In-Reply-To: <21333@nixpkgs.nixlore.dev>
-References: <21333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Worldengine
+Date: Wed, 21 Dec 2016 13:26:48 +0000
+Message-ID: <21321.rc93436765@nixpkgs.nixlore.dev>
+In-Reply-To: <21321.rc93435384@nixpkgs.nixlore.dev>
+References: <21321@nixpkgs.nixlore.dev> <21321.rc93435384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21333#pullrequestreview-13963285
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21321#discussion_r93436765
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -27805,6 +27805,36 @@ in {
+>      };
+>    };
+>  
+> +  worldengine = buildPythonPackage rec {
 
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+command line application
