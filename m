@@ -1,15 +1,27 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nrg2iso: init at 0.4.0
-Date: Wed, 21 Dec 2016 14:29:36 +0000
-Message-ID: <21333.merged.1482330576@nixpkgs.nixlore.dev>
-In-Reply-To: <21333@nixpkgs.nixlore.dev>
-References: <21333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] WIP: Roundup 14
+Date: Wed, 21 Dec 2016 14:31:08 +0000
+Message-ID: <21335.rc93447204@nixpkgs.nixlore.dev>
+In-Reply-To: <21335.rc93442972@nixpkgs.nixlore.dev>
+References: <21335@nixpkgs.nixlore.dev> <21335.rc93442972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21333
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21335#discussion_r93447204
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44a8fb956e1490a5bf99ba977e2827c3cb45e6a9.
+> diff --git a/pkgs/applications/virtualization/xen/4.5.nix b/pkgs/applications/virtualization/xen/4.5.nix
+> @@ -52,25 +63,60 @@ let
+> [...]
+> -                 ];
+> +      # Note this lacks patches for:
+> +      # XSA-201
+> +      # XSA-199
+> +      # XSA-197
+> +      # they didn't apply, and there are plenty of other patches here
+> +      # to get this deployed as-is.
+> +      xenPatches = [ ./0001-libxl-Spice-image-compression-setting-support-for-up.patch
+
+Oh wow... Are they separate?
