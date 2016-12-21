@@ -1,22 +1,27 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Worldengine
-Date: Wed, 21 Dec 2016 14:06:05 +0000
-Message-ID: <21321.rc93442771@nixpkgs.nixlore.dev>
-In-Reply-To: <21321.rc93435384@nixpkgs.nixlore.dev>
-References: <21321@nixpkgs.nixlore.dev> <21321.rc93435384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] WIP: Roundup 14
+Date: Wed, 21 Dec 2016 14:07:08 +0000
+Message-ID: <21335.rc93442972@nixpkgs.nixlore.dev>
+In-Reply-To: <21335.patch.4e6c7faf3680@nixpkgs.nixlore.dev>
+References: <21335@nixpkgs.nixlore.dev> <21335.patch.4e6c7faf3680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21321#discussion_r93442771
-X-GitHub-Login: rardiol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21335#discussion_r93442972
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -27805,6 +27805,36 @@ in {
->      };
->    };
->  
-> +  worldengine = buildPythonPackage rec {
+> diff --git a/pkgs/applications/virtualization/xen/4.5.nix b/pkgs/applications/virtualization/xen/4.5.nix
+> @@ -52,25 +63,60 @@ let
+> [...]
+> -                 ];
+> +      # Note this lacks patches for:
+> +      # XSA-201
+> +      # XSA-199
+> +      # XSA-197
+> +      # they didn't apply, and there are plenty of other patches here
+> +      # to get this deployed as-is.
+> +      xenPatches = [ ./0001-libxl-Spice-image-compression-setting-support-for-up.patch
 
-Ok, but I wanted to add the [gui application](https://github.com/Mindwerks/worldengine-gui/) that depends on this on the near future, so it's a library too. Should I move it anyway? Also, where does this belong? applications/misc?
+@NeQuissimus I found surprises today :P I've been missing these for ages.
