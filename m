@@ -1,136 +1,68 @@
 From: "mingchuan" <ming@culpring.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] crystal: init at 0.20.3
-Date: Wed, 21 Dec 2016 16:32:54 +0000
-Message-ID: <21339.patch.790818540081@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] shards: init at 0.7.1
+Date: Wed, 21 Dec 2016 16:32:55 +0000
+Message-ID: <21339.patch.6db2c983c1d7@nixpkgs.nixlore.dev>
 In-Reply-To: <21339@nixpkgs.nixlore.dev>
 References: <21339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21339/commits/790818540081420d30a5a04cd8cb4c823c711fee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21339/commits/6db2c983c1d7b2fb994c18b91ce9ed381d4053f4
 X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A compiled language with Ruby like syntax and type inference.
+Dependency manager for the Crystal language
 ---
- .../development/compilers/crystal/default.nix | 96 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 98 insertions(+)
- create mode 100644 pkgs/development/compilers/crystal/default.nix
+ .../tools/build-managers/shards/default.nix   | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/tools/build-managers/shards/default.nix
 
-diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+diff --git a/pkgs/development/tools/build-managers/shards/default.nix b/pkgs/development/tools/build-managers/shards/default.nix
 new file mode 100644
-index 000000000000..ed9907a283b5
+index 000000000000..7db0d89e8b1f
 --- /dev/null
-+++ b/pkgs/development/compilers/crystal/default.nix
-@@ -0,0 +1,96 @@
-+{ stdenv, fetchurl, boehmgc, libatomic_ops, pcre, libevent, libiconv, llvm_39, makeWrapper }:
++++ b/pkgs/development/tools/build-managers/shards/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchurl, crystal, libyaml, which }:
 +
 +stdenv.mkDerivation rec {
-+  version = "0.20.3";
-+  name = "crystal-${version}-1";
-+  arch =
-+    {
-+      "x86_64-linux" = "linux-x86_64";
-+      "i686-linux" = "linux-i686";
-+      "x86_64-darwin" = "darwin-x86_64";
-+    }."${stdenv.system}" or (throw "system ${stdenv.system} not supported");
-+
-+  prebuiltBinary = fetchurl {
-+    url = "https://github.com/crystal-lang/crystal/releases/download/${version}/crystal-${version}-1-${arch}.tar.gz";
-+    sha256 =
-+      {
-+        "x86_64-linux" = "c656dc8092a6161262f527df441aaab4ea9dd9a836a013f7155c6378b26b8cd7";
-+        "i686-linux" = "85edfa1dda5e712341869bab87f6de0f7c6860e2a04dec2f00e8dc6aa1418611";
-+        "x86_64-darwin" = "0088972c5cad9543f262976ae6c8ee1dbcbefdee3a8bedae851998bfa7098637";
-+      }."${stdenv.system}" or (throw "system ${stdenv.system} not supported");
-+  };
++  name = "shards-${version}";
++  version = "0.7.1";
 +
 +  src = fetchurl {
-+    url = "https://github.com/crystal-lang/crystal/archive/${version}.tar.gz";
-+    sha256 = "5372ba2a35d885345207047a51b9389f9190fd12389847e7f7298618bcf59ad6";
++    url = "https://github.com/crystal-lang/shards/archive/v${version}.tar.gz";
++    sha256 = "31de819c66518479682ec781a39ef42c157a1a8e6e865544194534e2567cb110";
 +  };
 +
-+  # crystal on Darwin needs libiconv to build
-+  buildInputs = [
-+    boehmgc libatomic_ops pcre libevent llvm_39 makeWrapper
-+  ] ++ stdenv.lib.optionals stdenv.isDarwin [
-+    libiconv
-+  ];
++  buildInputs = [ crystal libyaml which ];
 +
-+  libPath = stdenv.lib.makeLibraryPath ([
-+    boehmgc libatomic_ops pcre libevent
-+  ] ++ stdenv.lib.optionals stdenv.isDarwin [
-+    libiconv
-+  ]);
-+
-+  unpackPhase = ''
-+    tar zxf ${src}
-+    tar zxf ${prebuiltBinary}
-+  '';
-+
-+  sourceRoot = ".";
-+
-+  fixPrebuiltBinary = if stdenv.isDarwin then ''
-+    wrapProgram $(pwd)/crystal-${version}-1/embedded/bin/crystal \
-+        --suffix DYLD_LIBRARY_PATH : $libPath
-+  ''
-+  else ''
-+    patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-+      crystal-${version}-1/embedded/bin/crystal
-+    patchelf --set-rpath ${ stdenv.lib.makeLibraryPath [ stdenv.cc.cc ] } \
-+      crystal-${version}-1/embedded/bin/crystal
-+  '';
-+
-+  buildPhase = ''
-+    ${fixPrebuiltBinary}
-+
-+    cd crystal-${version}
-+    make release=1 PATH="../crystal-${version}-1/bin:$PATH"
-+    make doc
-+  '';
++  buildFlags = [ "CRFLAGS=" "release" ];
 +
 +  installPhase = ''
-+    install -Dm755 .build/crystal $out/bin/crystal
-+    wrapProgram $out/bin/crystal \
-+        --suffix CRYSTAL_PATH : $out/lib/crystal \
-+        --suffix LIBRARY_PATH : $libPath
-+
-+    install -dm755 $out/lib/crystal
-+    cp -r src/* $out/lib/crystal/
-+
-+    install -dm755 $out/share/doc/crystal/api
-+    cp -r doc/* $out/share/doc/crystal/api/
-+    cp -r samples $out/share/doc/crystal/
-+
-+    install -Dm644 etc/completion.bash $out/share/bash-completion/completions/crystal
-+    install -Dm644 etc/completion.zsh $out/share/zsh/site-functions/_crystal
-+
-+    install -Dm644 LICENSE $out/share/licenses/crystal/LICENSE
++    mkdir -p $out/bin
++    cp bin/shards $out/bin/
 +  '';
 +
-+  dontStrip = true;
-+
-+  meta = {
-+    description = "A compiled language with Ruby like syntax and type inference";
++  meta = with stdenv.lib; {
 +    homepage = "https://crystal-lang.org/";
-+    license = stdenv.lib.licenses.asl20;
-+    maintainers = with stdenv.lib.maintainers; [ mingchuan ];
++    license = licenses.asl20;
++    description = "Dependency manager for the Crystal language";
++    maintainers = with maintainers; [ mingchuan ];
 +    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" ];
 +  };
 +}
-+
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7df99796df89..6b619add3133 100644
+index 6b619add3133..932013bcf293 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4643,6 +4643,8 @@ in
-     '';
-   });
+@@ -6495,6 +6495,8 @@ in
+   sbt = callPackage ../development/tools/build-managers/sbt { };
+   simpleBuildTool = sbt;
  
-+  crystal = callPackage ../development/compilers/crystal { };
++  shards = callPackage ../development/tools/build-managers/shards { };
 +
-   devpi-client = callPackage ../development/tools/devpi-client {};
+   shellcheck = self.haskellPackages.ShellCheck;
  
-   drumstick = callPackage ../development/libraries/drumstick { };
+   shncpd = callPackage ../tools/networking/shncpd { };
