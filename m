@@ -1,19 +1,27 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: texlive: eqexam missing in scheme-full
-Date: Wed, 21 Dec 2016 14:00:10 +0000
-Message-ID: <21334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Worldengine
+Date: Wed, 21 Dec 2016 14:00:49 +0000
+Message-ID: <21321.rc93441927@nixpkgs.nixlore.dev>
+In-Reply-To: <21321.rc93435542@nixpkgs.nixlore.dev>
+References: <21321@nixpkgs.nixlore.dev> <21321.rc93435542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21334
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21321#discussion_r93441927
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I downloaded a tex file that uses the `eqexam` package, which is not included in scheme-full nor can I find it manually in the texlive pkgs file. There is a CTAN package: https://www.ctan.org/pkg/eqexam, so I'm not sure why it's missing from the generated pkgs.nix
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -27805,6 +27805,36 @@ in {
+> [...]
+> +      substituteInPlace setup.py \
+> +        --replace pypng>=0.0.18 purepng \
+> +        --replace 'numpy>=1.9.2, <= 1.10.0.post2' 'numpy' \
+> +        --replace 'argparse==1.2.1' 'argparse' \
+> +        --replace 'protobuf==3.0.0a3' 'protobuf' \
+> +    '';
+> +      # --replace 'noise==1.2.2' 'noise' \
+> +      # --replace 'PyPlatec==1.4.0' 'PyPlatec' \
 
-@vcunat
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21334
+Ok, done.
