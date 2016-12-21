@@ -1,15 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Coq package questions
-Date: Wed, 21 Dec 2016 15:29:08 +0000
-Message-ID: <14829.c268550773@nixpkgs.nixlore.dev>
-In-Reply-To: <14829@nixpkgs.nixlore.dev>
-References: <14829@nixpkgs.nixlore.dev>
+Subject: Re: KWin crashes on first boot in virtualbox image
+Date: Wed, 21 Dec 2016 16:39:39 +0000
+Message-ID: <14972.c268570049@nixpkgs.nixlore.dev>
+In-Reply-To: <14972@nixpkgs.nixlore.dev>
+References: <14972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14829#issuecomment-268550773
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14972#issuecomment-268570049
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @jwiegley, MathComp/SSReflect 8.6 compatible versions have now been released but you probably know other widely used libraries which have not been ported yet. Do you have a list in mind which we could track to know when to switch?
+This is fixed now, but please ping me if it recurs.
