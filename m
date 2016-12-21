@@ -1,28 +1,17 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crystal: init at 0.20.3
-Date: Wed, 21 Dec 2016 16:56:42 +0000
-Message-ID: <21339.rc93476930@nixpkgs.nixlore.dev>
-In-Reply-To: <21339.patch.790818540081@nixpkgs.nixlore.dev>
-References: <21339@nixpkgs.nixlore.dev> <21339.patch.790818540081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: missing parentheses
+Date: Wed, 21 Dec 2016 16:58:22 +0000
+Message-ID: <21324.c268575456@nixpkgs.nixlore.dev>
+In-Reply-To: <21324@nixpkgs.nixlore.dev>
+References: <21324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21339#discussion_r93476930
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21324#issuecomment-268575456
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +      crystal-${version}-1/embedded/bin/crystal
-> +  '';
-> +
-> +  buildPhase = ''
-> +    ${fixPrebuiltBinary}
-> +
-> +    cd crystal-${version}
-> +    make PATH="../crystal-${version}-1/bin:$PATH"
+Sheesh sorry about that. I do wish `or` syntax wasn't so picky though.
 
-You are the expert here but perhaps it is better build the compiler in release mode with release=1. 
-https://github.com/crystal-lang/crystal/blob/master/Makefile
+@edolstra what would you think of e.g. `??` or some other non-alphanumeric infix-looking thing as a replacement for `or` to avoid conflicts with valid identifiers?
