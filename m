@@ -1,27 +1,15 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcrackzip: init at 1.0
-Date: Wed, 21 Dec 2016 09:39:50 +0000
-Message-ID: <21095.rc93404172@nixpkgs.nixlore.dev>
-In-Reply-To: <21095.rc92786948@nixpkgs.nixlore.dev>
-References: <21095@nixpkgs.nixlore.dev> <21095.rc92786948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cataract: init at 1.1.0 and HEAD
+Date: Wed, 21 Dec 2016 09:49:23 +0000
+Message-ID: <21307.c268480589@nixpkgs.nixlore.dev>
+In-Reply-To: <21307@nixpkgs.nixlore.dev>
+References: <21307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21095#discussion_r93404172
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21307#issuecomment-268480589
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/fcrackzip/default.nix b/pkgs/tools/security/fcrackzip/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "zip password cracker, similar to fzc, zipcrack and others";
-> +    homepage = http://oldhome.schmorp.de/marc/fcrackzip.html;
-> +    license = licenses.gpl2;
-> +    maintainers = with maintainers; [ nico202 ];
-> +    platforms = with platforms; unix;
-> +    priority = 10;
-
-@fpletz renamed (line 14)
+Updated the packages, I had some errors in the way I call the `build.nix` helper anyways. Thank you for your time!
