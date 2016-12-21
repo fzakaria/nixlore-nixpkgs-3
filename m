@@ -1,17 +1,27 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Unstable and 16.09 Release Channel Not Updating
-Date: Wed, 21 Dec 2016 16:48:17 +0000
-Message-ID: <21145.c268572451@nixpkgs.nixlore.dev>
-In-Reply-To: <21145@nixpkgs.nixlore.dev>
-References: <21145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] WIP: Roundup 14
+Date: Wed, 21 Dec 2016 16:51:18 +0000
+Message-ID: <21335.rc93475857@nixpkgs.nixlore.dev>
+In-Reply-To: <21335.rc93442972@nixpkgs.nixlore.dev>
+References: <21335@nixpkgs.nixlore.dev> <21335.rc93442972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21145#issuecomment-268572451
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21335#discussion_r93475857
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> KDE5 tests fail on unstable and 16.09; I don't see why currently. On unstable it's actually the last issue preventing channel update.
+> diff --git a/pkgs/applications/virtualization/xen/4.5.nix b/pkgs/applications/virtualization/xen/4.5.nix
+> @@ -52,25 +63,60 @@ let
+> [...]
+> -                 ];
+> +      # Note this lacks patches for:
+> +      # XSA-201
+> +      # XSA-199
+> +      # XSA-197
+> +      # they didn't apply, and there are plenty of other patches here
+> +      # to get this deployed as-is.
+> +      xenPatches = [ ./0001-libxl-Spice-image-compression-setting-support-for-up.patch
 
-These tests frequently time-out, I'm afraid.
+lol, I don't know anymore what I meant either :D
