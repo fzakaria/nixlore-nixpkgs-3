@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard: 20161209 -> 20161218
-Date: Thu, 22 Dec 2016 02:05:00 +0000
-Message-ID: <21288.c268699339@nixpkgs.nixlore.dev>
-In-Reply-To: <21288@nixpkgs.nixlore.dev>
-References: <21288@nixpkgs.nixlore.dev>
+Subject: Re: buildFHSUserEnv doesn't work for non-root users in grsecurity
+Date: Thu, 22 Dec 2016 02:15:06 +0000
+Message-ID: <21327.c268700657@nixpkgs.nixlore.dev>
+In-Reply-To: <21327@nixpkgs.nixlore.dev>
+References: <21327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21288#issuecomment-268699339
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21327#issuecomment-268700657
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+So, how can this be fixed?
