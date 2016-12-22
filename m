@@ -1,29 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE 5 applications are slow
-Date: Thu, 22 Dec 2016 14:37:14 +0000
-Message-ID: <21345.c268811994@nixpkgs.nixlore.dev>
-In-Reply-To: <21345@nixpkgs.nixlore.dev>
-References: <21345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnupg21: 2.1.16 -> 2.1.17
+Date: Thu, 22 Dec 2016 15:05:10 +0000
+Message-ID: <21310.r14169923@nixpkgs.nixlore.dev>
+In-Reply-To: <21310@nixpkgs.nixlore.dev>
+References: <21310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21345#issuecomment-268811994
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21310#pullrequestreview-14169923
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, and even better: we can get rid of `wrapPackages` completely! In pseudo-code:
+Approved.
 
-```
-kdeWrapper pkgs =
-  let targets = concatMap (p: p.targets) pkgs;
-      paths = concatMap (p: p.paths) pkgs;
-  in stdenv.mkDerivation {
-    ...
-    passthru = { inherit targets paths; };
-  };
-```
-
-This way you can re-wrap packages endlessly:
-
-`kdeWrapper [(kdeWrapper [a]) (kdeWrapper [b])] = kdeWrapper [a b]`
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
