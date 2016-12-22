@@ -1,27 +1,19 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gwrap: remove unnecessary checks
-Date: Thu, 22 Dec 2016 21:18:07 +0000
-Message-ID: <21344.rc93698081@nixpkgs.nixlore.dev>
-In-Reply-To: <21344.rc93683545@nixpkgs.nixlore.dev>
-References: <21344@nixpkgs.nixlore.dev> <21344.rc93683545@nixpkgs.nixlore.dev>
+Subject: Re: KDE 5 applications are slow
+Date: Thu, 22 Dec 2016 21:39:45 +0000
+Message-ID: <21345.c268896379@nixpkgs.nixlore.dev>
+In-Reply-To: <21345@nixpkgs.nixlore.dev>
+References: <21345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21344#discussion_r93698081
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21345#issuecomment-268896379
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/guile/g-wrap/default.nix b/pkgs/development/tools/guile/g-wrap/default.nix
-> @@ -9,13 +9,10 @@ stdenv.mkDerivation rec {
-> [...]
->    # used by Guile-GNOME).
-> -  buildInputs = [ guile pkgconfig glib ]
-> -    ++ stdenv.lib.optional doCheck guile_lib;
-> +  buildInputs = [ guile pkgconfig glib guile_lib ];
->  
->    propagatedBuildInputs = [ libffi ];
->  
-> -  doCheck = !stdenv.isFreeBSD; # XXX: 00-socket.test hangs
+> Notice that you can pass both manually-constructed KDEPackages (like one defined in dolphin.nix) and results of previous kdeWrappers (because of passthru) in that list -- all the targets and paths will be combined, and no symlinks are involved!
 
-Yup
+I appreciate the time it took to write out this Haskell pseudo-code, but your example won't typecheck: the result of `kdeWrapper` is a `Package` not a `KDEPackage`. `KDEPackage` is not a Nix derivation, but merely an attribute set; it's not something you can install and it's not something you can put in the `paths` list. Now, you can create a `Package` from a `KDEPackage`, but that creates an extra build in the Nix store whose only purpose is to serve as an indirection. 
+
+It's still a good idea to allow `kdeWrapper` to take a list of packages! It's just not a semigroup because it's not associative.
