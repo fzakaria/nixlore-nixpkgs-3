@@ -1,15 +1,35 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dochang" <dochang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stellarium: 0.14.3 -> 0.15.0
-Date: Thu, 22 Dec 2016 01:23:41 +0000
-Message-ID: <21271.closed.1482369821@nixpkgs.nixlore.dev>
-In-Reply-To: <21271@nixpkgs.nixlore.dev>
-References: <21271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yank: 0.7.0 -> 0.7.1
+Date: Thu, 22 Dec 2016 01:27:24 +0000
+Message-ID: <21347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21271
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21347
+X-GitHub-Login: dochang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+
+Bump version.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21347
+base-commit: 1b8aec421b4d4423ed82f3734068531f3e7bcddd
