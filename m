@@ -1,52 +1,27 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SDDM recently broke loging in i3
-Date: Thu, 22 Dec 2016 10:50:55 +0000
-Message-ID: <21353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update docs for Nginx + ACME. Closes #20698.
+Date: Thu, 22 Dec 2016 11:34:31 +0000
+Message-ID: <21320.rc93608613@nixpkgs.nixlore.dev>
+In-Reply-To: <21320.rc93551611@nixpkgs.nixlore.dev>
+References: <21320@nixpkgs.nixlore.dev> <21320.rc93551611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21353
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21320#discussion_r93608613
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/nixos/modules/security/acme.xml b/nixos/modules/security/acme.xml
+> @@ -67,52 +67,30 @@ options for the <literal>security.acme</literal> module.</para>
+> [...]
+> -  the certificates to actually start. For this reason the ACME module
+> -  automatically generates self-signed certificates that will be used by Nginx to
+> -  start. After that Nginx is used by ACME to retrieve the actual ACME
+> -  certificates. <literal>security.acme.preliminarySelfsigned</literal> can be
+> -  used to control whether to generate the self-signed certificates.
+> -</para>
+> +<para>At the moment you still have to restart Nginx after the ACME
+> +certs arrive.</para>
 
-When logging in i3 from the SDDM login manager, I get an xterm window instead, with the latest nixos-16.09 channel.
-
-### Steps to reproduce
-
-I was able to reproduce the problem on two different machines:
-
-With the following configuration.nix:
-
-```
-{ config, pkgs, ... }:
-
-{
-  # Basic hardware and boot-loader config
-
-  # Enable the X11 windowing system.
-  services.xserver = {
-    enable = true;
-
-    displayManager.sddm.enable = true;
-    windowManager.i3.enable = true;
-  };
-
-  # Basic user declaration
-  };
-}
-```
-
-With version 16.03.1299.a8e0739 (Emu), everything works fine.
-With version 16.09.1324.1dd0fb6 (Flounder), I cannot log in i3 anymore.
-
-To note: on the other machine where I had the same problem I did not save the version number before the upgrade but I'm pretty sure that it was > 16.09 so I think the problem appeared in a recent update of this channel.
-
-Switching to another login manager (LightDM) fixes the problem.
-
-This may be related to #15722 but I'm not too sure about that, plus this issue seem pretty old.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21353
+We have that and it's not always working but I don't know why (see #20947).
