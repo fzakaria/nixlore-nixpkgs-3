@@ -1,15 +1,15 @@
 From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ncurses: Create libtinfo symlink
-Date: Thu, 22 Dec 2016 04:35:06 +0000
-Message-ID: <21350.c268716531@nixpkgs.nixlore.dev>
+Date: Thu, 22 Dec 2016 04:37:53 +0000
+Message-ID: <21350.c268716779@nixpkgs.nixlore.dev>
 In-Reply-To: <21350@nixpkgs.nixlore.dev>
 References: <21350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21350#issuecomment-268716531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21350#issuecomment-268716779
 X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well it works
+@vcunat staging?
