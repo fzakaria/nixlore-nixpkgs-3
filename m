@@ -1,17 +1,15 @@
-From: "dylanwh" <dylanwh@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_perl: init at 2.0.10
-Date: Thu, 22 Dec 2016 14:08:43 +0000
-Message-ID: <21354.c268806565@nixpkgs.nixlore.dev>
-In-Reply-To: <21354@nixpkgs.nixlore.dev>
-References: <21354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freebayes: init at 1.1.0
+Date: Thu, 22 Dec 2016 14:11:16 +0000
+Message-ID: <21225.c268807063@nixpkgs.nixlore.dev>
+In-Reply-To: <21225@nixpkgs.nixlore.dev>
+References: <21225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21354#issuecomment-268806565
-X-GitHub-Login: dylanwh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21225#issuecomment-268807063
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, bugzilla upstream is much farther along. For instance, I wouldn't make it depend on apache because the recommended way (by me) of running it is with Starman
-
-https://metacpan.org/pod/distribution/Starman/script/starman
+Merged as 59ca5d213f99d10f9cc187763876b5c4008bac7d in master. I fixed the reference to use the version
