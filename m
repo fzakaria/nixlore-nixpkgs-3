@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: missing parentheses
-Date: Thu, 22 Dec 2016 15:24:15 +0000
-Message-ID: <21324.c268821900@nixpkgs.nixlore.dev>
-In-Reply-To: <21324@nixpkgs.nixlore.dev>
-References: <21324@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Unstable and 16.09 Release Channel Not Updating
+Date: Thu, 22 Dec 2016 15:33:11 +0000
+Message-ID: <21145.c268823800@nixpkgs.nixlore.dev>
+In-Reply-To: <21145@nixpkgs.nixlore.dev>
+References: <21145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21324#issuecomment-268821900
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21145#issuecomment-268823800
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat yeah then using a new previously keyword will solve the awkward overlap with indents *and* precedence problem in a backwards-compatable way.
+They passed ok, but the instability is a bit troubling. Not the biggest worry, perhaps, though...
