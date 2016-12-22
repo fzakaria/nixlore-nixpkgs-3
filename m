@@ -1,15 +1,15 @@
-From: "shibatch" <shibatch@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssrc: init at 1.33
-Date: Thu, 22 Dec 2016 02:28:51 +0000
-Message-ID: <21318.c268702375@nixpkgs.nixlore.dev>
-In-Reply-To: <21318@nixpkgs.nixlore.dev>
-References: <21318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: missing parentheses
+Date: Thu, 22 Dec 2016 02:37:58 +0000
+Message-ID: <21324.merged.1482374278@nixpkgs.nixlore.dev>
+In-Reply-To: <21324@nixpkgs.nixlore.dev>
+References: <21324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21318#issuecomment-268702375
-X-GitHub-Login: shibatch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21324
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@leenaars Thank you for informing me about inclusion of my software. I will continue improving SSRC.
+Merged into master as b6f8b0d911cc8715c8c4782e1935aca170273a7b.
