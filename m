@@ -1,43 +1,34 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "jdagilliland" <jdagilliland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE 5 applications are slow
-Date: Wed, 21 Dec 2016 23:57:44 +0000
-Message-ID: <21345.c268678414@nixpkgs.nixlore.dev>
-In-Reply-To: <21345@nixpkgs.nixlore.dev>
-References: <21345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freebayes: init at 1.1.0
+Date: Thu, 22 Dec 2016 00:06:37 +0000
+Message-ID: <21225.rc93545229@nixpkgs.nixlore.dev>
+In-Reply-To: <21225.rc93144012@nixpkgs.nixlore.dev>
+References: <21225@nixpkgs.nixlore.dev> <21225.rc93144012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21345#issuecomment-268678414
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21225#discussion_r93545229
+X-GitHub-Login: jdagilliland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a patch for smaller symlink farms now; ~10MB instead of ~50MB. I get these timings before:
-```
-ELAPSED: 6.46
-ELAPSED: 6.75
-ELAPSED: 5.95
-ELAPSED: 6.27
-ELAPSED: 6.58
-ELAPSED: 6.52
-ELAPSED: 6.49
-ELAPSED: 6.27
-ELAPSED: 6.45
-ELAPSED: 6.47
-```
-and these timings after
-```
-ELAPSED: 4.08
-ELAPSED: 4.63
-ELAPSED: 4.45
-ELAPSED: 4.64
-ELAPSED: 4.87
-ELAPSED: 4.60
-ELAPSED: 4.35
-ELAPSED: 4.86
-ELAPSED: 4.63
-ELAPSED: 4.67
-```
-That is a significant speed improvement!
+> diff --git a/pkgs/applications/science/biology/freebayes/default.nix b/pkgs/applications/science/biology/freebayes/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    rev = "39e5e4bcb801556141f2da36aba1df5c5c60701f";
+> +    sha256 = "0xb8aicb36w9mfs1gq1x7mcp3p82kl7i61d162hfncqzg2npg8rr";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  buildInputs = [ cmake gcc zlib ];
+> +
+> +  builder = ./builder.sh;
 
-@edolstra Is a ~10MB per-application overhead acceptable for a ~30% improvement in startup time?
+The problem with the default phases was not what was missing, but the fact that the default builder tried to build it as though completely governed by CMake. So specifying those steps per-phase didn't seem to solve the problem.
+
+Perhaps a more appropriate solution would be for me to just specifiy
+```
+phases = [ unpackPhase buildPhase installPhase ];
+```
+and rewrite the installPhase (because the Makefile hard-codes `/usr/local/bin`).
+To me as a beginner it just seemed simpler to write a `./builder.sh`.
