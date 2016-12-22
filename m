@@ -1,22 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "KentJames" <KentJames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: missing parentheses
-Date: Thu, 22 Dec 2016 15:35:14 +0000
-Message-ID: <21324.c268824248@nixpkgs.nixlore.dev>
-In-Reply-To: <21324@nixpkgs.nixlore.dev>
-References: <21324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] gnuchess and xboard on Darwin
+Date: Thu, 22 Dec 2016 15:39:41 +0000
+Message-ID: <21361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21324#issuecomment-268824248
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21361
+X-GitHub-Login: KentJames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The indents are a non-issue here, if I understand what you meant. `or` is just associative as one would expect. It should work perfectly well to have
-```nix
-args.platform
-or config.platform
-or ((import ./platforms.nix).selectPlatformBySystem system)
-```
+###### Motivation for this change
 
-The problem addressed by this PR was that `or` has a higher priority than a function call, so you do need the (outer) parentheses on the last line above.
+Don't know why but gnuchess and xboard are marked as linux only. They compile and run perfectly fine on macOS however. Someone changed xboard from unix to linux recently, also cutting that off for darwin. 
+
+I've tested both on macOS and CentOS and they work fine. 
+
+Next time someone updates the package version they need to keep it as unix.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x ] macOS
+   - [ ] Linux
+- [x ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21361
+base-commit: 6ed4339e8f9a0b806ca26924073dabc13ae5c2ec
