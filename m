@@ -1,38 +1,20 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firejail: cannot switch euid/egid to root
-Date: Thu, 22 Dec 2016 13:34:10 +0000
-Message-ID: <21356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flashplayer: 11.2.202.644 -> 24.0.0.186 [Critical security fix]
+Date: Thu, 22 Dec 2016 13:38:55 +0000
+Message-ID: <21337.c268801233@nixpkgs.nixlore.dev>
+In-Reply-To: <21337@nixpkgs.nixlore.dev>
+References: <21337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21356
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21337#issuecomment-268801233
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+@grahamc added debug versions and standalone versions. The standalone versions are now 64 bit rather than 32 bit.
 
-❯ firejail
-Warning: cannot switch euid to root
-Warning: cannot switch egid to root
-Warning: cannot switch euid to root
-Warning: cannot switch egid to root
-Warning: cannot switch euid to root
-Warning: cannot switch egid to root
+Bad news: the source URLs of debug versions and standalone versions don't contain version numbers (e.g. https://fpdownload.macromedia.com/pub/flashplayer/updaters/24/flash_player_npapi_linux_debug.x86_64.tar.gz), so that the packages will be broken when Adobe updates the archive files.
+Minor problem: standalone versions crash with unhandled SIGSEGV when quitting. For other normal operations, it works fine.
 
-### Steps to reproduce
-
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-17.03pre96925.1c50bdd (Gorilla)
-* Nix version: (run `nix-env --version`)
-nix-env (Nix) 1.11.4
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-"17.03pre96925.1c50bdd"
-
-* uname -a
-Linux nixos 4.8.12 #1-NixOS SMP Fri Dec 2 08:11:45 UTC 2016 x86_64 GNU/Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21356
+We can merge them anyway.
