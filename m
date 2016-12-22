@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "KentJames" <KentJames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gnuchess and xboard on Darwin
+Subject: [PATCH 2/5] Merge pull request #2 from NixOS/master
 Date: Thu, 22 Dec 2016 15:39:43 +0000
-Message-ID: <21361.c268825218@nixpkgs.nixlore.dev>
+Message-ID: <21361.patch.1b1b4c335c5e@nixpkgs.nixlore.dev>
 In-Reply-To: <21361@nixpkgs.nixlore.dev>
 References: <21361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21361#issuecomment-268825218
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21361/commits/1b1b4c335c5ef7d83a03180f28da21c29281ed9d
+X-GitHub-Login: KentJames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KentJames, thanks for your PR! By analyzing the history of the files in this pull request, we identified @7c6f434c, @grahamc and @lsix to be potential reviewers.
+[nixlore: commit 1b1b4c335c5ef7d83a03180f28da21c29281ed9d is a merge and has no patch of its own.]
