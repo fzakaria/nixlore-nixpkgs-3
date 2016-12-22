@@ -1,19 +1,39 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE 5 applications are slow
-Date: Thu, 22 Dec 2016 14:18:40 +0000
-Message-ID: <21345.c268808415@nixpkgs.nixlore.dev>
-In-Reply-To: <21345@nixpkgs.nixlore.dev>
-References: <21345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wineUnstable: 1.9.23 -> 2.0-rc2
+Date: Thu, 22 Dec 2016 14:19:39 +0000
+Message-ID: <21358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21345#issuecomment-268808415
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21358
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm sorry but I'm not sure what do you mean by targets -- maybe outputs?
+Update staging as well
 
-`kdeWrapper` doesn't wrap every executable in the `bin` output, but only specific ones. Some packages have utilities programs that aren't intended to be user-accessible; it doesn't make sense to wrap these. I don't see how to make `withPackages` aware of application-specific logic like this.
+###### Motivation for this change
 
-`kdeWrapper` also does application-specific cycle breaking. For example, `dolphin-plugins` provides plugins for the Dolphin file manager. Building the plugins requires headers and libraries provided by the Dolphin build. The unwrapped Dolphin build cannot depend on the plugins, but the Dolphin wrapper needs to include the plugins! We can do this because the Dolphin expression has application-specific wrapper logic. If we defer making the wrapper to `withPackages`, I don't know how to communicate that logic.
+Update unstable wine to last version.
+
+PS Only 32bit version tested
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21358
+base-commit: 59ca5d213f99d10f9cc187763876b5c4008bac7d
