@@ -1,13 +1,13 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "mdaiter" <mdaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gwrap: remove unnecessary checks
-Date: Thu, 22 Dec 2016 19:34:10 +0000
-Message-ID: <21344.rc93683545@nixpkgs.nixlore.dev>
-In-Reply-To: <21344.patch.8be93a55bfcb@nixpkgs.nixlore.dev>
-References: <21344@nixpkgs.nixlore.dev> <21344.patch.8be93a55bfcb@nixpkgs.nixlore.dev>
+Date: Thu, 22 Dec 2016 19:46:17 +0000
+Message-ID: <21344.rc93685502@nixpkgs.nixlore.dev>
+In-Reply-To: <21344.rc93683545@nixpkgs.nixlore.dev>
+References: <21344@nixpkgs.nixlore.dev> <21344.rc93683545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21344#discussion_r93683545
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21344#discussion_r93685502
+X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  doCheck = !stdenv.isFreeBSD; # XXX: 00-socket.test hangs
 
-Note that `doCheck` defaults to `false`; this PR effectively disables the check phase.
+We could change this to `doCheck = true;`
