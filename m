@@ -1,35 +1,60 @@
-From: "sh01" <sh01@users.noreply.github.com>
+From: "Sebastian Hagen" <sh_c_git@memespace.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/stage2: Fix behavior when invoked with some early mounts present
-Date: Fri, 23 Dec 2016 03:15:56 +0000
-Message-ID: <21370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/stage2: Check for each special mount individually and mount missing ones.
+Date: Fri, 23 Dec 2016 03:15:57 +0000
+Message-ID: <21370.patch.8f47aea7fb93@nixpkgs.nixlore.dev>
+In-Reply-To: <21370@nixpkgs.nixlore.dev>
+References: <21370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21370/commits/8f47aea7fb93abed6f61a7ac6b4179860c30c3c8
 X-GitHub-Login: sh01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is a suggested fix for issue #21224, which is NixOS being fragile about having its stage-2 bootscript invoked with /proc but not /run having been mounted before that point, and failing obscurely in that configuration.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-I've verified that this boots for me and does the right thing with only the /proc mount being present.
+ nixos/modules/system/boot/stage-2-init.sh | 30 +++++++++++++----------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21370
-base-commit: 556ca974aa0750c7a120d952601ebaacd1a658c3
+diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
+index f827e530f877..7a54bb03e297 100644
+--- a/nixos/modules/system/boot/stage-2-init.sh
++++ b/nixos/modules/system/boot/stage-2-init.sh
+@@ -34,20 +34,24 @@ if [ -z "$container" ]; then
+ fi
+ 
+ 
+-# Likewise, stage 1 mounts /proc, /dev and /sys, so if we don't have a
++# Likewise, stage 1 mounts /proc, /dev, /sys and /run, so if we don't have a
+ # stage 1, we need to do that here.
+-if [ ! -e /proc/1 ]; then
+-    specialMount() {
+-        local device="$1"
+-        local mountPoint="$2"
+-        local options="$3"
+-        local fsType="$4"
+-
+-        mkdir -m 0755 -p "$mountPoint"
+-        mount -n -t "$fsType" -o "$options" "$device" "$mountPoint"
+-    }
+-    source @earlyMountScript@
+-fi
++# We check for each mountpoint separately to avoid esoteric failure modes
++# if only a subset was mounted by whatever called us.
++specialMount() {
++    local device="$1"
++    local mountPoint="$2"
++    local options="$3"
++    local fsType="$4"
++
++    if mountpoint -q "$mountpoint"; then
++        return 0
++    fi
++
++    mkdir -m 0755 -p "$mountPoint"
++    mount -n -t "$fsType" -o "$options" "$device" "$mountPoint"
++}
++source @earlyMountScript@
+ 
+ 
+ echo "booting system configuration $systemConfig" > /dev/kmsg
