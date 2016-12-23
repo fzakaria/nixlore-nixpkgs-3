@@ -1,18 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "sh01" <sh01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE 5 applications are slow
-Date: Fri, 23 Dec 2016 09:15:46 +0000
-Message-ID: <21345.c268961102@nixpkgs.nixlore.dev>
-In-Reply-To: <21345@nixpkgs.nixlore.dev>
-References: <21345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] digikam: Add patch to fix compilation against Lensfun 0.3.2
+Date: Fri, 23 Dec 2016 09:25:25 +0000
+Message-ID: <21366.c268962216@nixpkgs.nixlore.dev>
+In-Reply-To: <21366@nixpkgs.nixlore.dev>
+References: <21366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21345#issuecomment-268961102
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21366#issuecomment-268962216
+X-GitHub-Login: sh01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar nice! 
-
-I guess the next step is to apply this to the packages that are put in `environment.systemPackages` at https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/desktop-managers/kde5.nix
-. I think it would be good to have an `kde5.extraPackages` option that adds those to the env before adding the env to `environment.systemPackages`.
+The Travis  failure is a build time limit overrun. I don't think it indicates a real issue.
