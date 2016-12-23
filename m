@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSUserEnv doesn't work for non-root users in grsecurity
-Date: Fri, 23 Dec 2016 10:16:10 +0000
-Message-ID: <21327.c268968300@nixpkgs.nixlore.dev>
-In-Reply-To: <21327@nixpkgs.nixlore.dev>
-References: <21327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hhpc: init at 0.3.1
+Date: Fri, 23 Dec 2016 10:29:56 +0000
+Message-ID: <21363.rc93750359@nixpkgs.nixlore.dev>
+In-Reply-To: <21363.patch.54be55f47c1c@nixpkgs.nixlore.dev>
+References: <21363@nixpkgs.nixlore.dev> <21363.patch.54be55f47c1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21327#issuecomment-268968300
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21363#discussion_r93750359
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be basically mount namespaces + setuid back to the unprivileged user. An alternative would be proot: https://github.com/proot-me/PRoot This tools would introduce a little overhead due the use of ptrace.
+> diff --git a/pkgs/tools/misc/hhpc/default.nix b/pkgs/tools/misc/hhpc/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  buildInputs = [ xorg.libX11 pkgconfig ];
+> +
+> +  installPhase = ''
+> +      mkdir -p $out/bin
+> +      cp hhpc $out/bin/
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+
+Please add the license (3-clause BSD).
