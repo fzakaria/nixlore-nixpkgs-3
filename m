@@ -1,36 +1,48 @@
 From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gexiv2: 0.10.3 -> 0.10.4
-Date: Fri, 23 Dec 2016 22:28:37 +0000
-Message-ID: <21384.patch.be07d4304e76@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] shotwell: 0.23.5 -> 0.25.2
+Date: Fri, 23 Dec 2016 22:28:38 +0000
+Message-ID: <21384.patch.5e3c4b2bf70f@nixpkgs.nixlore.dev>
 In-Reply-To: <21384@nixpkgs.nixlore.dev>
 References: <21384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21384/commits/be07d4304e760fefb91104eaebea6350ebae5489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21384/commits/5e3c4b2bf70ff227ffb5c05a3005c7ac390c672e
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/3.22/misc/gexiv2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/shotwell/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.22/misc/gexiv2/default.nix b/pkgs/desktops/gnome-3/3.22/misc/gexiv2/default.nix
-index 7cea9cd8d150..d27e10f104c3 100644
---- a/pkgs/desktops/gnome-3/3.22/misc/gexiv2/default.nix
-+++ b/pkgs/desktops/gnome-3/3.22/misc/gexiv2/default.nix
-@@ -5,11 +5,11 @@ let
- in
+diff --git a/pkgs/applications/graphics/shotwell/default.nix b/pkgs/applications/graphics/shotwell/default.nix
+index 3f9fd132c09e..ca74cd1a4aa3 100644
+--- a/pkgs/applications/graphics/shotwell/default.nix
++++ b/pkgs/applications/graphics/shotwell/default.nix
+@@ -7,13 +7,13 @@
+ 
  stdenv.mkDerivation rec {
-   name = "gexiv2-${version}";
--  version = "${majorVersion}.3";
-+  version = "${majorVersion}.4";
+   version = "${major}.${minor}";
+-  major = "0.23";
+-  minor = "5";
++  major = "0.25";
++  minor = "2";
+   name = "shotwell-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gexiv2/${majorVersion}/${name}.tar.xz";
--    sha256 = "390cfb966197fa9f3f32200bc578d7c7f3560358c235e6419657206a362d3988";
-+    sha256 = "190www3b61spfgwx42jw8h5hsz2996jcxky48k63468avjpk33dd";
+     url = "mirror://gnome/sources/shotwell/${major}/${name}.tar.xz";
+-    sha256 = "0fgs1rgvkmy79bmpxrsvm5w8rvqml4l1vnwma0xqx5zzm02p8a07";
++    sha256 = "1bih5hr3pvpkx3fck55bnhngn4fl92ryjizc34wb8pwigbkxnaj1";
    };
  
-   preConfigure = ''
+   NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/glib-2.0 -I${glib.out}/lib/glib-2.0/include";
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+                   pkgconfig gst_all_1.gstreamer gst_all_1.gst-plugins-base gnome3.libgee
+                   which udev libgudev gnome3.gexiv2 hicolor_icon_theme
+                   libraw json_glib gettext desktop_file_utils glib lcms2 gdk_pixbuf librsvg
+-                  wrapGAppsHook gnome_doc_utils gnome3.rest
++                  wrapGAppsHook gnome_doc_utils gnome3.rest gnome3.gcr
+                   gnome3.defaultIconTheme itstool ];
+ 
+   meta = with stdenv.lib; {
