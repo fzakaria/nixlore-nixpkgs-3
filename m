@@ -1,71 +1,67 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Johannes Bornhold" <johannes@bornhold.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] gtk-mac-integration: init at 2.0.8
-Date: Fri, 23 Dec 2016 21:41:20 +0000
-Message-ID: <21382.patch.ea053cad7a3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] gtksourceview: Add gtk-mac-integration for darwin
+Date: Fri, 23 Dec 2016 21:41:21 +0000
+Message-ID: <21382.patch.f025d2c1898a@nixpkgs.nixlore.dev>
 In-Reply-To: <21382@nixpkgs.nixlore.dev>
 References: <21382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21382/commits/ea053cad7a3c54a8fcb29d697c5c07f1f31c0937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21382/commits/f025d2c1898a5697ca109d51412850375883db44
 X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Had to pick two commits as patches from the repository which update the
+dependency ige-mac-integration to gtk-mac-integration.
 ---
- .../libraries/gtk-mac-integration/default.nix | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/libraries/gtk-mac-integration/default.nix
+ .../gnome-2/desktop/gtksourceview/default.nix | 34 ++++++++++++++++---
+ 1 file changed, 30 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk-mac-integration/default.nix b/pkgs/development/libraries/gtk-mac-integration/default.nix
-new file mode 100644
-index 000000000000..30ac8f2fe280
---- /dev/null
-+++ b/pkgs/development/libraries/gtk-mac-integration/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, lib, fetchFromGitHub, autoreconfHook, pkgconfig, glib, gtk_doc, gtk }:
+diff --git a/pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix b/pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix
+index c69ee82fa265..7c9cd42a0e97 100644
+--- a/pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix
++++ b/pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix
+@@ -1,5 +1,8 @@
+-{stdenv, fetchurl, pkgconfig, atk, cairo, glib, gtk, pango, 
+-  libxml2Python, perl, intltool, gettext}:
++{stdenv, fetchpatch, fetchurl, autoreconfHook, pkgconfig, atk, cairo, glib
++, gnome_common, gtk, pango
++, libxml2Python, perl, intltool, gettext, gtk-mac-integration }:
 +
-+stdenv.mkDerivation rec {
-+  name = "gtk-mac-integration-2.0.8";
++with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "gtksourceview-${version}";
+@@ -9,6 +12,29 @@ stdenv.mkDerivation rec {
+     url = "mirror://gnome/sources/gtksourceview/2.10/${name}.tar.bz2";
+     sha256 = "c585773743b1df8a04b1be7f7d90eecdf22681490d6810be54c81a7ae152191e";
+   };
+-  buildInputs = [pkgconfig atk cairo glib gtk pango libxml2Python perl intltool
+-    gettext];
 +
-+  src = fetchFromGitHub {
-+    owner = "GNOME";
-+    repo = "gtk-mac-integration";
-+    rev = "79e708870cdeea24ecdb036c77b4630104ae1776";
-+    sha256 = "1fbhnvj0rqc3089ypvgnpkp6ad2rr37v5qk38008dgamb9h7f3qs";
-+  };
++  patches = optionals stdenv.isDarwin [
++    (fetchpatch {
++      name = "change-igemacintegration-to-gtkosxapplication.patch";
++      url = "https://git.gnome.org/browse/gtksourceview/patch/?id=e88357c5f210a8796104505c090fb6a04c213902";
++      sha256 = "0h5q79q9dqbg46zcyay71xn1pm4aji925gjd5j93v4wqn41wj5m7";
++    })
++    (fetchpatch {
++      name = "update-to-gtk-mac-integration-2.0-api.patch";
++      url = "https://git.gnome.org/browse/gtksourceview/patch/?id=ab46e552e1d0dae73f72adac8d578e40bdadaf95";
++      sha256 = "0qzrbv4hpa0v8qbmpi2vp575n13lkrvp3cgllwrd2pslw1v9q3aj";
++    })
++  ];
 +
-+  nativeBuildInputs = [ autoreconfHook pkgconfig gtk_doc ];
-+  buildInputs = [ glib gtk ];
++  buildInputs = [
++    pkgconfig atk cairo glib gtk
++    pango libxml2Python perl intltool
++    gettext
++  ] ++ optionals stdenv.isDarwin [
++    autoreconfHook gnome_common gtk-mac-integration
++  ];
 +
-+  preAutoreconf = ''
-+    gtkdocize
++  preConfigure = optionalString stdenv.isDarwin ''
++    intltoolize --force
 +  '';
-+
-+  meta = with lib; {
-+    description = "Provides integration for Gtk+ applications into the Mac desktop";
-+
-+    license = licenses.lgpl21;
-+
-+    homepage = https://wiki.gnome.org/Projects/GTK+/OSX/Integration;
-+
-+    maintainers = [ maintainers.matthewbauer ];
-+    platforms = platforms.darwin;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ba5358f19066..0d79a295854b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7515,6 +7515,10 @@ in
- 
-   gtk-sharp-beans = callPackage ../development/libraries/gtk-sharp-beans { };
- 
-+  gtk-mac-integration = callPackage ../development/libraries/gtk-mac-integration {
-+    gtk = gtk2;
-+  };
-+
-   gtkspell2 = callPackage ../development/libraries/gtkspell { };
- 
-   gtkspell3 = callPackage ../development/libraries/gtkspell/3.nix { };
+ }
