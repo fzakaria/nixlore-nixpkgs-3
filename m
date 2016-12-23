@@ -1,36 +1,34 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] igv: 2.3.77 -> 2.3.89
-Date: Fri, 23 Dec 2016 21:18:47 +0000
-Message-ID: <21379.patch.d49cf83af687@nixpkgs.nixlore.dev>
-In-Reply-To: <21379@nixpkgs.nixlore.dev>
-References: <21379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qmmp: 1.1.2 -> 1.1.5
+Date: Fri, 23 Dec 2016 21:26:37 +0000
+Message-ID: <21380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21379/commits/d49cf83af6874e09e441431938370407f1803508
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21380
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/igv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/biology/igv/default.nix b/pkgs/applications/science/biology/igv/default.nix
-index 3d0f7154e0e0..3acf7d965279 100644
---- a/pkgs/applications/science/biology/igv/default.nix
-+++ b/pkgs/applications/science/biology/igv/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "igv-${version}";
--  version = "2.3.77";
-+  version = "2.3.89";
- 
-   src = fetchurl {
-     url = "http://data.broadinstitute.org/igv/projects/downloads/IGV_${version}.zip";
--    sha256 = "9d8c622649f9f02026e92fa44006bb57e897baad4359c8708ca9cdbb71f94bb5";
-+    sha256 = "06bmj9jsnk5010ipv0w4qlcvgw67dy8hsvgcx9l74v3s0zp5di3y";
-   };
- 
-   buildInputs = [ unzip jre ];
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21380
+base-commit: c23032a8b11d0585c1f1aece1d2b0abd82148e82
