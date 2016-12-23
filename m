@@ -1,36 +1,39 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "johbo" <johbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] htslib: 1.3.1 -> 1.3.2
-Date: Fri, 23 Dec 2016 21:29:27 +0000
-Message-ID: <21381.patch.0e76a7c022eb@nixpkgs.nixlore.dev>
-In-Reply-To: <21381@nixpkgs.nixlore.dev>
-References: <21381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Darwin gtk2/pygtk quartz backend
+Date: Fri, 23 Dec 2016 21:41:13 +0000
+Message-ID: <21382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21381/commits/0e76a7c022eb9bf7d39a609b46631eb763ae7bfb
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21382
+X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/biology/htslib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/science/biology/htslib/default.nix b/pkgs/development/libraries/science/biology/htslib/default.nix
-index 2609861e319e..29fb338c8389 100644
---- a/pkgs/development/libraries/science/biology/htslib/default.nix
-+++ b/pkgs/development/libraries/science/biology/htslib/default.nix
-@@ -3,11 +3,11 @@
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
-   pname = "htslib";
--  version = "1.3.1";
-+  version = "1.3.2";
- 
-   src = fetchurl {
-     url = "https://github.com/samtools/${pname}/releases/download/${version}/${name}.tar.bz2";
--    sha256 = "49d53a2395b8cef7d1d11270a09de888df8ba06f70fe68282e8235ee04124ae6";
-+    sha256 = "0iq3blw23s55vkr1z88p9y2dqrb2dybzhl6hz2nlk53ncihrxcdr";
-   };
- 
-   buildInputs = [ zlib ];
+I wanted to use a pygtk based application on darwin and noticed that it relied on the X11 backend of gtk which leads to trouble in multi screen setups (lost windows out of screen). Using the quartz backend also leads to a nicer display of the applications.
+
+This Pull Request adjust GTK2 based on the work from #20658. I aimed to keep the changes to the GTK2 Derivation as close as possible to the other PR. The main change is that I added the CoreText dependencies to cairo and pango, so that fonts are actually visible.
+
+Due to #12346 starting the applications still needs a twist by using something like `DYLD_FRAMEWORK_PATH=/System/Library/Frameworks`.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21382
+base-commit: 96504cd75cde6b733385dcb44bcb18da7bf8d18a
