@@ -1,39 +1,32 @@
-From: "johbo" <johbo@users.noreply.github.com>
+From: "Johannes Bornhold" <johannes@bornhold.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Darwin gtk2/pygtk quartz backend
-Date: Fri, 23 Dec 2016 21:41:13 +0000
-Message-ID: <21382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] cairo: Add CoreText for darwin
+Date: Fri, 23 Dec 2016 21:41:14 +0000
+Message-ID: <21382.patch.bbdca635cf0b@nixpkgs.nixlore.dev>
+In-Reply-To: <21382@nixpkgs.nixlore.dev>
+References: <21382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21382/commits/bbdca635cf0b2e1f7f0b33eebc07686cfcebf975
 X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I wanted to use a pygtk based application on darwin and noticed that it relied on the X11 backend of gtk which leads to trouble in multi screen setups (lost windows out of screen). Using the quartz backend also leads to a nicer display of the applications.
-
-This Pull Request adjust GTK2 based on the work from #20658. I aimed to keep the changes to the GTK2 Derivation as close as possible to the other PR. The main change is that I added the CoreText dependencies to cairo and pango, so that fonts are actually visible.
-
-Due to #12346 starting the applications still needs a twist by using something like `DYLD_FRAMEWORK_PATH=/System/Library/Frameworks`.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This helps so that fonts are properly rendered in gtk when used with the backend
+"quartz".
 ---
+ pkgs/development/libraries/cairo/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21382
-base-commit: 96504cd75cde6b733385dcb44bcb18da7bf8d18a
+diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
+index 5d201c52312f..7df72bc05605 100644
+--- a/pkgs/development/libraries/cairo/default.nix
++++ b/pkgs/development/libraries/cairo/default.nix
+@@ -47,6 +47,7 @@ stdenv.mkDerivation rec {
+     libiconv
+   ] ++ libintlOrEmpty ++ optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
+     CoreGraphics
++    CoreText
+     ApplicationServices
+     Carbon
+   ]);
