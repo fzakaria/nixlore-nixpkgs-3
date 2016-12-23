@@ -1,65 +1,71 @@
-From: "Johannes Bornhold" <johannes@bornhold.name>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] cairo: Add ApplicationServices as propagatedBuildInput
-Date: Fri, 23 Dec 2016 21:41:19 +0000
-Message-ID: <21382.patch.0f67005c4a26@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] gtk-mac-integration: init at 2.0.8
+Date: Fri, 23 Dec 2016 21:41:20 +0000
+Message-ID: <21382.patch.ea053cad7a3c@nixpkgs.nixlore.dev>
 In-Reply-To: <21382@nixpkgs.nixlore.dev>
 References: <21382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21382/commits/0f67005c4a2651ab0d9a48468a4873cff3551b8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21382/commits/ea053cad7a3c54a8fcb29d697c5c07f1f31c0937
 X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed that it caused depending packages to fail, like librsvg, imagemagiv, graphviz.
 ---
- pkgs/development/libraries/cairo/default.nix   | 4 +++-
- pkgs/development/libraries/librsvg/default.nix | 7 ++-----
- 2 files changed, 5 insertions(+), 6 deletions(-)
+ .../libraries/gtk-mac-integration/default.nix | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/libraries/gtk-mac-integration/default.nix
 
-diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
-index 7df72bc05605..5b40f27674da 100644
---- a/pkgs/development/libraries/cairo/default.nix
-+++ b/pkgs/development/libraries/cairo/default.nix
-@@ -48,7 +48,6 @@ stdenv.mkDerivation rec {
-   ] ++ libintlOrEmpty ++ optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
-     CoreGraphics
-     CoreText
--    ApplicationServices
-     Carbon
-   ]);
+diff --git a/pkgs/development/libraries/gtk-mac-integration/default.nix b/pkgs/development/libraries/gtk-mac-integration/default.nix
+new file mode 100644
+index 000000000000..30ac8f2fe280
+--- /dev/null
++++ b/pkgs/development/libraries/gtk-mac-integration/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, lib, fetchFromGitHub, autoreconfHook, pkgconfig, glib, gtk_doc, gtk }:
++
++stdenv.mkDerivation rec {
++  name = "gtk-mac-integration-2.0.8";
++
++  src = fetchFromGitHub {
++    owner = "GNOME";
++    repo = "gtk-mac-integration";
++    rev = "79e708870cdeea24ecdb036c77b4630104ae1776";
++    sha256 = "1fbhnvj0rqc3089ypvgnpkp6ad2rr37v5qk38008dgamb9h7f3qs";
++  };
++
++  nativeBuildInputs = [ autoreconfHook pkgconfig gtk_doc ];
++  buildInputs = [ glib gtk ];
++
++  preAutoreconf = ''
++    gtkdocize
++  '';
++
++  meta = with lib; {
++    description = "Provides integration for Gtk+ applications into the Mac desktop";
++
++    license = licenses.lgpl21;
++
++    homepage = https://wiki.gnome.org/Projects/GTK+/OSX/Integration;
++
++    maintainers = [ maintainers.matthewbauer ];
++    platforms = platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ba5358f19066..0d79a295854b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7515,6 +7515,10 @@ in
  
-@@ -57,6 +56,9 @@ stdenv.mkDerivation rec {
-     ++ optionals xcbSupport [ libxcb xcbutil ]
-     ++ optional gobjectSupport glib
-     ++ optional glSupport mesa_noglu
-+    ++ optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
-+      ApplicationServices
-+    ])
-     ; # TODO: maybe liblzo but what would it be for here?
+   gtk-sharp-beans = callPackage ../development/libraries/gtk-sharp-beans { };
  
-   configureFlags = if stdenv.isDarwin then [
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index ebd0f79cd47b..409307fb52b0 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, pkgconfig, glib, gdk_pixbuf, pango, cairo, libxml2, libgsf
--, bzip2, libcroco, libintlOrEmpty, darwin
-+, bzip2, libcroco, libintlOrEmpty
- , withGTK ? false, gtk3 ? null
- , gobjectIntrospection ? null, enableIntrospection ? false }:
++  gtk-mac-integration = callPackage ../development/libraries/gtk-mac-integration {
++    gtk = gtk2;
++  };
++
+   gtkspell2 = callPackage ../development/libraries/gtkspell { };
  
-@@ -22,10 +22,7 @@ stdenv.mkDerivation rec {
- 
-   propagatedBuildInputs = [ glib gdk_pixbuf cairo ] ++ lib.optional withGTK gtk3;
- 
--  nativeBuildInputs = [ pkgconfig ]
--    ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
--      ApplicationServices
--    ]);
-+  nativeBuildInputs = [ pkgconfig ];
- 
-   configureFlags = [ "--enable-introspection=auto" ]
-     ++ stdenv.lib.optional stdenv.isDarwin "--disable-Bsymbolic";
+   gtkspell3 = callPackage ../development/libraries/gtkspell/3.nix { };
