@@ -1,15 +1,20 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "l2dy" <l2dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginx service: use `default_server` parameter instead of `default`
-Date: Fri, 23 Dec 2016 10:52:45 +0000
-Message-ID: <21371.merged.1482490365@nixpkgs.nixlore.dev>
-In-Reply-To: <21371@nixpkgs.nixlore.dev>
-References: <21371@nixpkgs.nixlore.dev>
+Subject: Broken download links on nixpkgs/download.html
+Date: Fri, 23 Dec 2016 11:23:20 +0000
+Message-ID: <21372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21371
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21372
+X-GitHub-Login: l2dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de44544cebe3cec242d752afcff71a8203b81102.
+## Issue description
+`Release nixpkgs-0.13 doesn't exist.
+`
+`File /nix/store/5idsdfgrxc7x6k2w5dj1av2m7w2fc4wa-nixpkgs-tarball-17.03pre97623.556ca97/tarballs/nixpkgs-17.03pre97623.556ca97.tar.xz has disappeared.
+`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21372
