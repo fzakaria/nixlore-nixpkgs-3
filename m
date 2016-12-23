@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: disable socket activation by default
-Date: Fri, 23 Dec 2016 20:41:16 +0000
-Message-ID: <21303.closed.1482525676@nixpkgs.nixlore.dev>
-In-Reply-To: <21303@nixpkgs.nixlore.dev>
-References: <21303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crystal: init at 0.20.3
+Date: Fri, 23 Dec 2016 20:48:01 +0000
+Message-ID: <21339.rc93801026@nixpkgs.nixlore.dev>
+In-Reply-To: <21339.patch.790818540081@nixpkgs.nixlore.dev>
+References: <21339@nixpkgs.nixlore.dev> <21339.patch.790818540081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21339#discussion_r93801026
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +    boehmgc libatomic_ops pcre libevent
+> +  ] ++ stdenv.lib.optionals stdenv.isDarwin [
+> +    libiconv
+> +  ]);
+> +
+> +  unpackPhase = ''
+> +    tar zxf ${src}
+> +    tar zxf ${prebuiltBinary}
+
+So native compilation is not possible here?
