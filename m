@@ -1,51 +1,41 @@
 From: "Johannes Bornhold" <johannes@bornhold.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] pango: Add darwin frameworks for fond rendering
-Date: Fri, 23 Dec 2016 21:41:15 +0000
-Message-ID: <21382.patch.354c91df2e40@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] librsvg: Add framework ApplicationServices for darwin
+Date: Fri, 23 Dec 2016 21:41:16 +0000
+Message-ID: <21382.patch.9f31633a5006@nixpkgs.nixlore.dev>
 In-Reply-To: <21382@nixpkgs.nixlore.dev>
 References: <21382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21382/commits/354c91df2e40e2f61719e33b7186fe089d2219e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21382/commits/9f31633a5006c511c97df77dcc025138b4c38e48
 X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/pango/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/librsvg/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
-index f39fc2afe7da..22cf7be84d03 100644
---- a/pkgs/development/libraries/pango/default.nix
-+++ b/pkgs/development/libraries/pango/default.nix
+diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+index 409307fb52b0..ebd0f79cd47b 100644
+--- a/pkgs/development/libraries/librsvg/default.nix
++++ b/pkgs/development/libraries/librsvg/default.nix
 @@ -1,5 +1,5 @@
- { stdenv, fetchurl, pkgconfig, libXft, cairo, harfbuzz
--, libintlOrEmpty, gobjectIntrospection
-+, libintlOrEmpty, gobjectIntrospection, darwin
- }:
+ { lib, stdenv, fetchurl, pkgconfig, glib, gdk_pixbuf, pango, cairo, libxml2, libgsf
+-, bzip2, libcroco, libintlOrEmpty
++, bzip2, libcroco, libintlOrEmpty, darwin
+ , withGTK ? false, gtk3 ? null
+ , gobjectIntrospection ? null, enableIntrospection ? false }:
  
- with stdenv.lib;
-@@ -19,7 +19,12 @@ stdenv.mkDerivation rec {
-   outputs = [ "bin" "dev" "out" "devdoc" ];
+@@ -22,7 +22,10 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [ gobjectIntrospection ];
+   propagatedBuildInputs = [ glib gdk_pixbuf cairo ] ++ lib.optional withGTK gtk3;
+ 
 -  nativeBuildInputs = [ pkgconfig ];
 +  nativeBuildInputs = [ pkgconfig ]
-+    ++ optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
-+       Carbon
-+       CoreGraphics
-+       CoreText
++    ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
++      ApplicationServices
 +    ]);
-   propagatedBuildInputs = [ cairo harfbuzz libXft ] ++ libintlOrEmpty;
  
-   enableParallelBuilding = true;
-@@ -48,6 +53,6 @@ stdenv.mkDerivation rec {
-     license = licenses.lgpl2Plus;
- 
-     maintainers = with maintainers; [ raskin urkud ];
--    platforms = with platforms; linux ++ darwin;
-+    platforms = platforms.linux ++ platforms.darwin;
-   };
- }
+   configureFlags = [ "--enable-introspection=auto" ]
+     ++ stdenv.lib.optional stdenv.isDarwin "--disable-Bsymbolic";
