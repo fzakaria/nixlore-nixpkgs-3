@@ -1,24 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] os-prober: init at 1.65
-Date: Sat, 24 Dec 2016 13:18:38 +0000
-Message-ID: <21385.rc93817104@nixpkgs.nixlore.dev>
-In-Reply-To: <21385.rc93816603@nixpkgs.nixlore.dev>
-References: <21385@nixpkgs.nixlore.dev> <21385.rc93816603@nixpkgs.nixlore.dev>
+Subject: Re: buildFHSUserEnv: Create a setuid wrapper
+Date: Sat, 24 Dec 2016 13:26:36 +0000
+Message-ID: <21387.c269084369@nixpkgs.nixlore.dev>
+In-Reply-To: <21387@nixpkgs.nixlore.dev>
+References: <21387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21385#discussion_r93817104
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21387#issuecomment-269084369
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/os-prober/default.nix b/pkgs/tools/misc/os-prober/default.nix
-> @@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
->    version = "1.65";
->    name = "os-prober-${version}";
->    src = fetchurl {
-> -    url = "mirror://debian/debian/pool/main/o/os-prober_${version}.tar.xz";
-> +    url = "mirror://debian/pool/main/o/os-prober/os-prober_${version}.tar.xz";
->      md5 = "a7e833555f54387a4798ffea8c2bf0d4";
-
-Done
+This is indeed very difficult to write, as there are a lot of potential things going on (what about symlinks? applications which trust `/bin` contents? bind-mounts, like @Mic92 mentioned)? I, for one, don't consider myself qualified to audit all potential security consequences. I'm not even sure whom to ask in our community -- I don't think we have something this critical in terms of required audit that was written for NixOS specifically. The worst we have now are setuid-wrappers that do orders of magnitude less.
