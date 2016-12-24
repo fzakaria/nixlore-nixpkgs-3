@@ -1,26 +1,16 @@
-From: "non-Jedi" <non-Jedi@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.livereload: init at 2.5.0
-Date: Sat, 24 Dec 2016 16:49:00 +0000
-Message-ID: <21377.rc93819094@nixpkgs.nixlore.dev>
-In-Reply-To: <21377.rc93804937@nixpkgs.nixlore.dev>
-References: <21377@nixpkgs.nixlore.dev> <21377.rc93804937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crystal: init at 0.20.3
+Date: Sat, 24 Dec 2016 17:32:45 +0000
+Message-ID: <21339.c269093277@nixpkgs.nixlore.dev>
+In-Reply-To: <21339@nixpkgs.nixlore.dev>
+References: <21339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21377#discussion_r93819094
-X-GitHub-Login: non-Jedi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21339#issuecomment-269093277
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -13825,6 +13825,28 @@ in {
->      };
->    };
->  
-> +  livereload = buildPythonPackage rec {
-> +    name = "livereload-${version}";
-> +    version = "2.5.0";
-> +
-> +    src = pkgs.fetchFromGitHub {
-
-You're right. Tests only run for python3. I'll take a look.
+updated to the latest version of crystal (0.20.3).
+PR title also updated.
