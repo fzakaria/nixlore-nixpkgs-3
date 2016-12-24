@@ -1,17 +1,15 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Rewrite chroot-user.rb in C/C++
-Date: Sat, 24 Dec 2016 11:01:43 +0000
-Message-ID: <19047.c269079760@nixpkgs.nixlore.dev>
+Date: Sat, 24 Dec 2016 14:02:35 +0000
+Message-ID: <19047.c269085567@nixpkgs.nixlore.dev>
 In-Reply-To: <19047@nixpkgs.nixlore.dev>
 References: <19047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19047#issuecomment-269079760
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19047#issuecomment-269085567
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Anything related to grsecurity is security-related.
-
-A rewrite into a compiled language means that a setuid wrapper can be created, which means I don't have to run shit as root.
+@spacekitteh You can drop your privileges via `sudo` right after you enter the environment as `root` -- it's less convenient but you get roughly what you want.
