@@ -1,17 +1,15 @@
 From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.rocksdb-haskell won't compile on OSX
-Date: Sat, 24 Dec 2016 22:23:45 +0000
-Message-ID: <21215.c269102591@nixpkgs.nixlore.dev>
-In-Reply-To: <21215@nixpkgs.nixlore.dev>
-References: <21215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: workaround for bug with dynamic libraries on darwin
+Date: Sat, 24 Dec 2016 22:24:22 +0000
+Message-ID: <21351.c269102609@nixpkgs.nixlore.dev>
+In-Reply-To: <21351@nixpkgs.nixlore.dev>
+References: <21351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21215#issuecomment-269102591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21351#issuecomment-269102609
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is fixed by https://github.com/NixOS/nixpkgs/pull/21351, but `meta.platforms` does not include darwin so it's still marked as broken. I'm not sure where that comes from.
-
-/cc @peti
+Merged master at 19e2e7290a25819bd66a94db389e7e0d268f7fc0.
