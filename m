@@ -1,21 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] WIP: mesa bleeding edge
-Date: Fri, 23 Dec 2016 16:02:08 +0000
-Message-ID: <20454.c269010408@nixpkgs.nixlore.dev>
-In-Reply-To: <20454@nixpkgs.nixlore.dev>
-References: <20454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple-sdk: Include system cups libraries
+Date: Sat, 24 Dec 2016 10:31:01 +0000
+Message-ID: <20352.c269078809@nixpkgs.nixlore.dev>
+In-Reply-To: <20352@nixpkgs.nixlore.dev>
+References: <20352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20454#issuecomment-269010408
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20352#issuecomment-269078809
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking bleeding edge llvm + mesa is important these days for good GPU support/performance.  It's the only way I can get a Vulkan driver and OpenGL 4.5 core context for my GPU, for example.
-
-I do think it's probably a bad idea to be putting svn/git refs in nixpkgs, so how about if I just do the abstractions necessary to make this achievable via user config?
-
-Having non-default bleeding edge configs in nixpkgs is probably worth doing in the future, but only for upstream releases, not just random commits.
-
-I'll mark this WIP again, and do those changes next time I update.
+Merged into master by https://github.com/NixOS/nixpkgs/commit/86e4c9ed463b0e71e046c902638c0c0ed99e666f
