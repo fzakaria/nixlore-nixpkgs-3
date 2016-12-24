@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: workaround for bug with dynamic libraries on darwin
-Date: Sat, 24 Dec 2016 22:24:22 +0000
-Message-ID: <21351.closed.1482618262@nixpkgs.nixlore.dev>
-In-Reply-To: <21351@nixpkgs.nixlore.dev>
-References: <21351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: add config option to open recommended network ports
+Date: Sat, 24 Dec 2016 22:31:05 +0000
+Message-ID: <21395.merged.1482618665@nixpkgs.nixlore.dev>
+In-Reply-To: <21395@nixpkgs.nixlore.dev>
+References: <21395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21351
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21395
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f4e58c2eb265688ab0fd450673ede524561a23c7.
