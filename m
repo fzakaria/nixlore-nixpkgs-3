@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rewrite chroot-user.rb in C/C++
-Date: Sat, 24 Dec 2016 14:02:35 +0000
-Message-ID: <19047.c269085567@nixpkgs.nixlore.dev>
-In-Reply-To: <19047@nixpkgs.nixlore.dev>
-References: <19047@nixpkgs.nixlore.dev>
+Subject: Re: Avahi issues with 16.09
+Date: Sat, 24 Dec 2016 23:21:48 +0000
+Message-ID: <19034.c269103924@nixpkgs.nixlore.dev>
+In-Reply-To: <19034@nixpkgs.nixlore.dev>
+References: <19034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19047#issuecomment-269085567
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19034#issuecomment-269103924
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@spacekitteh You can drop your privileges via `sudo` right after you enter the environment as `root` -- it's less convenient but you get roughly what you want.
+@tomberek kdbus will be probably superseded by http://www.bus1.org/ at some point.
