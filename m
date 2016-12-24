@@ -1,19 +1,35 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSUserEnv doesn't work for non-root users in grsecurity
-Date: Sat, 24 Dec 2016 09:39:19 +0000
-Message-ID: <21327.c269077184@nixpkgs.nixlore.dev>
-In-Reply-To: <21327@nixpkgs.nixlore.dev>
-References: <21327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonarr: 2.0.0.4409 -> 2.0.0.4427
+Date: Sat, 24 Dec 2016 09:56:25 +0000
+Message-ID: <21389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21327#issuecomment-269077184
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21389
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@spacekitteh I can't talk about Grsecurity because I haven't used it much, but if I understood https://github.com/NixOS/nixpkgs/issues/17460#issuecomment-237601115 correctly you won't be able to use `CLONE_NEWUSER` and, therefore, `CLONE_NEWNS` as a regular user _at all_ with current NixOS Grsecurity configuration. What this means is that you either need some sort of setuid wrapper, yes, or to disable this particular Grsecurity limitation.
+###### Motivation for this change
+Bugfix release available: 
+https://github.com/Sonarr/Sonarr/releases/tag/v2.0.0.4427
 
-See also https://github.com/NixOS/nixpkgs/issues/19047 as setuid interpreted scripts are forbidden (so Ruby is out of question).
+###### Things done
 
-Fakeroot won't likely help, but something like proot may (but you need to rewrite `chroot-user.rb`'s logic as `proot` call). Proot has its limitations (as it's implemented as a "debugger" which overrides several syscalls).
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21389
+base-commit: c655399126608c80b66566e847764346a4b4383d
