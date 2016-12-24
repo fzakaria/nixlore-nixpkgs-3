@@ -1,24 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSUserEnv: Create a setuid wrapper
-Date: Sat, 24 Dec 2016 11:41:33 +0000
-Message-ID: <21387.c269081058@nixpkgs.nixlore.dev>
-In-Reply-To: <21387@nixpkgs.nixlore.dev>
-References: <21387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] jdk8: Allow selection of specific update+build
+Date: Sat, 24 Dec 2016 11:57:43 +0000
+Message-ID: <21392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21387#issuecomment-269081058
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21392
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Who ever wants to implement must be very clear about the consequence of writing setuid applications in general: `http://docstore.mik.ua/orelly/networking/puis/ch23_04.htm`
-and about the consequence for mount namespaces in particular:
-While this is safe in user namespaces:
+###### Motivation for this change
+To be able to work around specific bugs.
 
-```
-CHROOTENV_EXTRA_BINDS=/tmp/shadow:/etc/shadow chroot-user.rb
-```
+###### Things done
 
-It would become a privilege escalation when a setuid wrapper is used.
-Having that said, I would stick to the current approach by default, if the running kernel support it.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21392
+base-commit: 65830800bdaac91eae965d16df4473fc2a698fca
