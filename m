@@ -1,33 +1,16 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 14
-Date: Sat, 24 Dec 2016 22:07:06 +0000
-Message-ID: <21289.c269102153@nixpkgs.nixlore.dev>
-In-Reply-To: <21289@nixpkgs.nixlore.dev>
-References: <21289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crystal: init at 0.20.3
+Date: Sat, 24 Dec 2016 22:11:59 +0000
+Message-ID: <21339.c269102279@nixpkgs.nixlore.dev>
+In-Reply-To: <21339@nixpkgs.nixlore.dev>
+References: <21339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21289#issuecomment-269102153
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21339#issuecomment-269102279
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Sorry it took so long. Holidays. Just pushed
-bdc880e49df1515c92c2c9f4f2600d57ad7d686b to master.
-
-I'm not sure if this should be backported to our current stable release
-as we skipped quite a few major releases. Any other comments on this?
-
-Cheers
-Moritz
-
-Moritz Ulrich <moritz@tarn-vedra.de> writes:
-
-> Graham Christensen <notifications@github.com> writes:
->
->> @the-kenny can you update flightgear?
->
-> will do!
-
---
+I'm not sure, but I've seen hydra timing out builds that don't produce any output for some time (something like 7200s).
+But we can merge this and fix it afterwards if it turns out hydra doesn't like it.
