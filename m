@@ -1,15 +1,35 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "non-Jedi" <non-Jedi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] digikam: Add patch to fix compilation against Lensfun 0.3.2
-Date: Sat, 24 Dec 2016 01:32:42 +0000
-Message-ID: <21366.c269062806@nixpkgs.nixlore.dev>
-In-Reply-To: <21366@nixpkgs.nixlore.dev>
-References: <21366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.markdown: 2.6.4 -> 2.6.7
+Date: Sat, 24 Dec 2016 01:46:33 +0000
+Message-ID: <21386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21366#issuecomment-269062806
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21386
+X-GitHub-Login: non-Jedi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems fine to me now.
+###### Motivation for this change
+
+Bump version of pythonPackages.markdown to allow building of [statik](https://github.com/thanethomson/statik).
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21386
+base-commit: c4f46949a6b0c14182ff91c5705aab91d1b2c562
