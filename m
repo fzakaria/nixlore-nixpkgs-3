@@ -1,15 +1,15 @@
-From: "DavidEGrayson" <DavidEGrayson@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make cross-compiling with the crossSystem argument work (v2)
-Date: Sat, 24 Dec 2016 05:42:05 +0000
-Message-ID: <21388.c269070429@nixpkgs.nixlore.dev>
-In-Reply-To: <21388@nixpkgs.nixlore.dev>
-References: <21388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.markdown: 2.6.4 -> 2.6.7
+Date: Sat, 24 Dec 2016 07:49:15 +0000
+Message-ID: <21386.merged.1482565755@nixpkgs.nixlore.dev>
+In-Reply-To: <21386@nixpkgs.nixlore.dev>
+References: <21386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21388#issuecomment-269070429
-X-GitHub-Login: DavidEGrayson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21386
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @shlevy and @bjornfor because they both asked for status updates on the previous pull request.  Also @dezgeg because he helped make the previous pull request work.  Also, @viric and @rasendubi.
+Merged into master as 231d7755ca65cd4caa3fd0234be3655e224c9bf6.
