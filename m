@@ -1,24 +1,38 @@
-From: "ThomasWaldmann" <ThomasWaldmann@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS VM window too big to fit on physical screen
-Date: Sun, 25 Dec 2016 05:30:25 +0000
-Message-ID: <21402@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/88] [WIP] NixOS integration of nixpart
+Date: Sun, 25 Dec 2016 06:09:51 +0000
+Message-ID: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21402
-X-GitHub-Login: ThomasWaldmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was playing with Qubes OS and tried to install NixOS 16.09 into a VM there.
+## WIP branch of upcoming `nixpart` integration into NixOS
 
-Used the graphical installer:
+Storage configuration is done like this:
 
-1. with defaults. After booting from the ISO, when one has to fdisk/mkfs/configure one gets a NixOS VM window that is higher than the physical screen (> 768px).
-2. with "nomodeset". same thing.
-3. with vga=0 on kernel commandline. same thing (it starts ok, but later switches to another mode).
+https://github.com/aszlig/nixpart/wiki/Device-tree-representation
 
-The window can not be resized, so there is no chance seeing the bottom lines of the shell == where one usually inputs stuff, where nano UI asks when saving stuff, ...
+Todo list until the first merge to master:
+
+ * [x] Fully package latest blivet release.
+ * [x] Fix up NixOS tests of blivet.
+ * [x] Rewrite [nixpart](https://github.com/aszlig/nixpart) with new blivet API.
+ * [x] Support disk device matchers in nixpart.
+ * [x] Support mounting in nixpart.
+ * [ ] Refactor building the device tree.
+ * [ ] (Re)write NixOS storage tests.
+ * [ ] Mark `storage.*` options experimental.
+ * [ ] Add an experimental NixOS installer CD with nixpart.
+ * [ ] Write thorough documentation with examples on how to use this for installing NixOS.
+
+This is part 1 of 2 of #2079 (`nixos-assimilate`).
+
+Test jobset: https://headcounter.org/hydra/jobset/aszlig/nixpart
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/21402
+GitHub: https://github.com/NixOS/nixpkgs/pull/21403
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
