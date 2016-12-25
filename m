@@ -1,100 +1,46 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/88] nixos/storage/disk: Add apply function to script
-Date: Sun, 25 Dec 2016 06:10:49 +0000
-Message-ID: <21403.patch.0fb966196944@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/88] nixos/storage: Provide system.build.nixpart-spec
+Date: Sun, 25 Dec 2016 06:10:50 +0000
+Message-ID: <21403.patch.dbfb050cbd0c@nixpkgs.nixlore.dev>
 In-Reply-To: <21403@nixpkgs.nixlore.dev>
 References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/0fb96619694464cc26cfcdcdbbfb64d094ae8bf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/dbfb050cbd0c8c7efba73c2572b80a4b42241b09
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having this as ready to be instantiated derivation is better than doing
-this within nixpart, because we can make sure that all dependencies we
-need for that script are in place.
+This is to make it easier to evaluate the config with only the storage
+options returned as JSON, along with all the stuff already built like
+for example match.script options for disks.
 
-Note that I'm using ${pkgs.bash}/bin/bash instead of
-${pkgs.stdenv.shell}, so that it's guaranteed that the documentation is
-right even if stdenv.shell should change someday.
+If we'd only nix-instantiate the config we'd only get the .drv for the
+script which we'd need to realize in another step.
+
+In addition to that, it also makes it easier to do more extensive
+validation on the storage options and we also have a way to even return
+an entirely different JSON structure to what we have set in the options,
+even though we don't intend to do that.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- nixos/modules/tasks/storage/default.nix |  4 ++--
- nixos/modules/tasks/storage/disk.nix    | 27 +++++++++++++++++++++----
- 2 files changed, 25 insertions(+), 6 deletions(-)
+ nixos/modules/tasks/storage/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/nixos/modules/tasks/storage/default.nix b/nixos/modules/tasks/storage/default.nix
-index f62e144e34e2..8312cfd1834a 100644
+index 8312cfd1834a..304ecd45bd62 100644
 --- a/nixos/modules/tasks/storage/default.nix
 +++ b/nixos/modules/tasks/storage/default.nix
-@@ -1,4 +1,4 @@
--{ config, lib, ... }:
-+{ config, pkgs, lib, ... }:
- 
- let
-   inherit (lib) mkOption types;
-@@ -125,7 +125,7 @@ let
-     disk = {
-       description = "disk";
-       isContainer = true;
--      options = import ./disk.nix;
-+      options = import ./disk.nix { inherit pkgs; };
-     };
-     partition = {
-       description = "disk partition";
-diff --git a/nixos/modules/tasks/storage/disk.nix b/nixos/modules/tasks/storage/disk.nix
-index 310313920f82..756e1e557fd7 100644
---- a/nixos/modules/tasks/storage/disk.nix
-+++ b/nixos/modules/tasks/storage/disk.nix
-@@ -1,3 +1,5 @@
-+{ pkgs }:
+@@ -222,4 +222,10 @@ in
+             + " \"btrfs\" is expected because `fileSystems.${fs}.storage'"
+             + " is set to `${cfg.storage}'.";
+   }) config.fileSystems;
 +
- { name, lib, config, ... }:
- 
- let
-@@ -58,11 +60,22 @@ let
-       default = null;
-       example = ''
-         # Match on the first path that includes the disk specification name.
--        ls -1 /dev/*''${disk}*
-+        for i in /dev/*''${disk}*; do echo "$i"; done
-         # Match on Nth device found in /dev/sd*, where N is the integer within
-         # the disk's specification name.
-         ls -1 /dev/sd* | tail -n+''${disk//[^0-9]}
-       '';
-+      apply = script: let
-+        scriptFile = pkgs.writeScript "match-${name}.sh" ''
-+          #!${pkgs.bash}/bin/bash -e
-+          set -o pipefail
-+          shopt -s nullglob
-+          export disk="$1" PATH=${lib.escapeShellArg (lib.makeBinPath [
-+            pkgs.coreutils pkgs.gnused pkgs.utillinux pkgs.bash
-+          ])}
-+          ${script}
-+        '';
-+      in if script == null then null else scriptFile;
-       description = ''
-         Match based on the shell script lines set here.
- 
-@@ -76,9 +89,15 @@ let
-         <varname>$disk</varname> variable would be set to
-         <literal>foo</literal>.
- 
--        In addition the script is run within bash and has coreutils, sed and
--        util-linux in <envar>PATH</envar>, everything else needs to be
--        explicitly referenced using absolute paths.
-+        In addition the script is run within bash and has
-+        <application>coreutils</application>, <application>GNU
-+        sed</application> and <application>util-linux</application> in
-+        <envar>PATH</envar>, everything else needs to be explicitly referenced
-+        using absolute paths.
-+
-+        Within that shell the <literal>pipefail</literal> and
-+        <literal>nullglob</literal> options are set in addition to
-+        <literal>set -e</literal>, so any errors will cause the match to fail.
-       '';
-     };
- 
++  config.system.build.nixpart-spec = let
++    json = builtins.toJSON {
++      inherit (config) fileSystems swapDevices storage;
++    };
++  in pkgs.writeText "nixpart.json" json;
+ }
