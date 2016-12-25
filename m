@@ -1,40 +1,177 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/88] libblockdev: Use lvm2 with thin provisioning
-Date: Sun, 25 Dec 2016 06:10:13 +0000
-Message-ID: <21403.patch.74adc1ee5fb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/88] libblockdev: Skip tests using fake paths/utils
+Date: Sun, 25 Dec 2016 06:10:14 +0000
+Message-ID: <21403.patch.f26b8d8f704e@nixpkgs.nixlore.dev>
 In-Reply-To: <21403@nixpkgs.nixlore.dev>
 References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/74adc1ee5fb97457a47a175e0c1bf99be28fc090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/f26b8d8f704e904bae1c3e0a304789205bf97fc2
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While it probably doesn't make sense to include lvm2 with enabled thin
-provisioning to the initrd it certainly makes sense for libblockdev and
-in turn for nixpart.
+These tests are irrelevant on Nix(OS) because we ship libblockdev with
+all the binary paths directly built in (bin-paths.patch and "binPaths"
+attribute), so there is no way to actually fake these utilities except
+by rebuilding the package.
 
-It remains to be seen whether we'd need to add this to a generated NixOS
-configuration once someone actually wants to use it with rootfs volumes
-but for now this is enough to let libblockdev's LVM tests pass.
+Apart from that the tests try to recompile libblockdev on-the-fly to
+check whether plugin loading works correctly. This is also a non-issue
+with Nix, because *all* plugins are always available.
+
+So the tests.patch skips all of these tests involving these non-issues.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/development/libraries/libblockdev/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../libraries/libblockdev/default.nix         |   2 +-
+ .../libraries/libblockdev/tests.patch         | 126 ++++++++++++++++++
+ 2 files changed, 127 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/libblockdev/tests.patch
 
 diff --git a/pkgs/development/libraries/libblockdev/default.nix b/pkgs/development/libraries/libblockdev/default.nix
-index 2fc45352fda9..317d07d6658f 100644
+index 317d07d6658f..03de231a9e88 100644
 --- a/pkgs/development/libraries/libblockdev/default.nix
 +++ b/pkgs/development/libraries/libblockdev/default.nix
-@@ -17,7 +17,7 @@ let
-     FATLABEL = "${dosfstools}/bin/fatlabel";
-     FSCK_VFAT = "${dosfstools}/bin/fsck.vfat";
-     LOSETUP = "${utillinux}/bin/losetup";
--    LVM = "${lvm2}/bin/lvm";
-+    LVM = "${lvm2.override { enableThinProvisioning = true; }}/bin/lvm";
-     MAKE_BCACHE = "${bcache-tools}/bin/make-bcache";
-     MDADM = "${mdadm}/bin/mdadm";
-     MKFS_BTRFS = "${btrfs-progs}/bin/mkfs.btrfs";
+@@ -64,7 +64,7 @@ in stdenv.mkDerivation rec {
+     sha256 = "17q07bvh61l0d9iq9y30fgsa4yigsxkp4b93c6dyb7p1nzmb2085";
+   };
+ 
+-  patches = [ ./bin-paths.patch ];
++  patches = [ ./bin-paths.patch ./tests.patch ];
+ 
+   outputs = [ "out" "tests" ];
+ 
+diff --git a/pkgs/development/libraries/libblockdev/tests.patch b/pkgs/development/libraries/libblockdev/tests.patch
+new file mode 100644
+index 000000000000..cc329ecdc7bf
+--- /dev/null
++++ b/pkgs/development/libraries/libblockdev/tests.patch
+@@ -0,0 +1,126 @@
++diff --git a/tests/library_test.py b/tests/library_test.py
++index 100889b..df94c07 100644
++--- a/tests/library_test.py
+++++ b/tests/library_test.py
++@@ -15,15 +15,11 @@ class LibraryOpsTestCase(unittest.TestCase):
++         self.addCleanup(self._clean_up)
++ 
++     def _clean_up(self):
++-        # change the sources back and recompile
++-        os.system("sed -ri 's?1024;//test-change?BD_LVM_MAX_LV_SIZE;?' src/plugins/lvm.c > /dev/null")
++-        os.system("make -C src/plugins/ libbd_lvm.la &> /dev/null")
++-
++         # try to get everything back to normal by (re)loading all plugins
++         BlockDev.reinit(None, True, None)
++ 
++     # recompiles the LVM plugin
++-    @unittest.skipIf("SKIP_SLOW" in os.environ, "skipping slow tests")
+++    @unittest.skip("Do not assume that the source code is available")
++     def test_reload(self):
++         """Verify that reloading plugins works as expected"""
++ 
++@@ -55,7 +51,7 @@ class LibraryOpsTestCase(unittest.TestCase):
++         self.assertTrue(BlockDev.reinit(None, True, None))
++ 
++     # recompiles the LVM plugin
++-    @unittest.skipIf("SKIP_SLOW" in os.environ, "skipping slow tests")
+++    @unittest.skip("Do not assume that the source code is available")
++     def test_force_plugin(self):
++         """Verify that forcing plugin to be used works as expected"""
++ 
++@@ -101,7 +97,7 @@ class LibraryOpsTestCase(unittest.TestCase):
++         self.assertEqual(BlockDev.lvm_get_max_lv_size(), orig_max_size)
++ 
++     # recompiles the LVM plugin
++-    @unittest.skipIf("SKIP_SLOW" in os.environ, "skipping slow tests")
+++    @unittest.skip("Do not assume that the source code is available")
++     def test_plugin_priority(self):
++         """Verify that preferring plugin to be used works as expected"""
++ 
++@@ -164,7 +160,7 @@ class LibraryOpsTestCase(unittest.TestCase):
++         os.system ("rm -f src/plugins/.libs/libbd_lvm2.so")
++ 
++     # recompiles the LVM plugin
++-    @unittest.skipIf("SKIP_SLOW" in os.environ, "skipping slow tests")
+++    @unittest.skip("Do not assume that the source code is available")
++     def test_plugin_fallback(self):
++         """Verify that fallback when loading plugins works as expected"""
++ 
++diff --git a/tests/overrides_hack.py b/tests/overrides_hack.py
++index 0f10ee5..50a4dea 100644
++--- a/tests/overrides_hack.py
+++++ b/tests/overrides_hack.py
++@@ -6,5 +6,6 @@ if not gi.overrides.__path__[0].endswith("src/python/gi/overrides"):
++         if path.endswith("src/python/gi/overrides"):
++             local_overrides = path
++ 
++-    gi.overrides.__path__.remove(local_overrides)
++-    gi.overrides.__path__.insert(0, local_overrides)
+++    if local_overrides is not None:
+++        gi.overrides.__path__.remove(local_overrides)
+++        gi.overrides.__path__.insert(0, local_overrides)
++diff --git a/tests/utils.py b/tests/utils.py
++index d523fb9..644b39b 100644
++--- a/tests/utils.py
+++++ b/tests/utils.py
++@@ -2,6 +2,7 @@ import os
++ import tempfile
++ from contextlib import contextmanager
++ from itertools import chain
+++import unittest
++ 
++ from gi.repository import GLib
++ 
++@@ -41,34 +42,12 @@ def udev_settle():
++ 
++ @contextmanager
++ def fake_utils(path="."):
++-    old_path = os.environ.get("PATH", "")
++-    if old_path:
++-        new_path = path + ":" + old_path
++-    else:
++-        new_path = path
++-    os.environ["PATH"] = new_path
++-
++-    try:
++-        yield
++-    finally:
++-        os.environ["PATH"] = old_path
+++    msg = "Nix package has executable files built-in,"
+++    msg += " so the tests can't fake utilities!"
+++    raise unittest.SkipTest(msg)
++ 
++ @contextmanager
++ def fake_path(path=None, keep_utils=None):
++-    keep_utils = keep_utils or []
++-    created_utils = set()
++-    if path:
++-        for util in keep_utils:
++-            util_path = GLib.find_program_in_path(util)
++-            if util_path:
++-                os.symlink(util_path, os.path.join(path, util))
++-                created_utils.add(util)
++-    old_path = os.environ.get("PATH", "")
++-    os.environ["PATH"] = path or ""
++-
++-    try:
++-        yield
++-    finally:
++-        os.environ["PATH"] = old_path
++-        for util in created_utils:
++-            os.unlink(os.path.join(path, util))
+++    msg = "Nix package has executable files built-in,"
+++    msg += " so the tests can't fake utilities!"
+++    raise unittest.SkipTest(msg)
++diff --git a/tests/utils_test.py b/tests/utils_test.py
++index 71ff94e..a25b9f3 100644
++--- a/tests/utils_test.py
+++++ b/tests/utils_test.py
++@@ -87,6 +87,7 @@ class UtilsExecLoggingTest(unittest.TestCase):
++         self.assertEqual(BlockDev.utils_version_cmp("1.1.1", "1.1.1-1"), -1)
++         self.assertEqual(BlockDev.utils_version_cmp("1.1.2", "1.2"), -1)
++ 
+++    @unittest.skip("Nix package has executables built-in!")
++     def test_util_version(self):
++         """Verify that checking utility availability works as expected"""
++ 
