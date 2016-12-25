@@ -1,12 +1,12 @@
 From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] Add overlays mechanism to Nixpkgs.
-Date: Sun, 25 Dec 2016 08:46:31 +0000
-Message-ID: <21243.rc93825659@nixpkgs.nixlore.dev>
+Date: Sun, 25 Dec 2016 08:47:07 +0000
+Message-ID: <21243.rc93825665@nixpkgs.nixlore.dev>
 In-Reply-To: <21243.patch.87982644d20e@nixpkgs.nixlore.dev>
 References: <21243@nixpkgs.nixlore.dev> <21243.patch.87982644d20e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21243#discussion_r93825659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21243#discussion_r93825665
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/overlays.xml b/doc/overlays.xml
 > @@ -0,0 +1,99 @@
 > [...]
-> +<varname>NIXPKGS_OVERLAYS</varname>. This directory can contain symbolic
-> +links to Nix expressions.
+> +<para>Overlays are looked for in the following order, the first valid one is
+> +considered, and all the rest are ignored:
 > +
-> +  </listitem>
+> +<orderedlist>
 > +
 > +  <listitem>
 > +
-> +    <para>As the directory located at
+> +    <para>As argument of the imported attribute set. When importing Nixpkgs,
 
-How does this option work with different users? Will only the overlay set of the user executing `nixos-rebuild` considered or will it always use root's?
+Is it possible to hard-code this directory for `nixos-rebuild` from `configuration.nix`? I think that might be useful.
