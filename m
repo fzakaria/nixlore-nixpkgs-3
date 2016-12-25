@@ -1,81 +1,59 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/88] nixos/storage: Gracefully handle storage.btrfs
-Date: Sun, 25 Dec 2016 06:10:40 +0000
-Message-ID: <21403.patch.6217686df59b@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/88] nixos/doc: Add stub chapter for storage config
+Date: Sun, 25 Dec 2016 06:10:41 +0000
+Message-ID: <21403.patch.c32d4097fe7f@nixpkgs.nixlore.dev>
 In-Reply-To: <21403@nixpkgs.nixlore.dev>
 References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/6217686df59b93868776dac35ee8560ae9864406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/c32d4097fe7f04090efa6ecc77437e1c0b9fc293
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an exception to the container types (isContainer in
-deviceTypes) in that we *only* allow fsType to be "btrfs" for btrfs
-subvolumes.
+Currently only contains a small warning about the options being
+experimental and is going to be written as we go with refactoring the
+storage module.
 
-If this is set to something else than "btrfs", throw an assertion error
-printing the conflicting options.
+Note that I've put it to be included *before* file-systems.xml because
+the storage configuration also includes setting various fileSystems.*
+options.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- nixos/modules/tasks/storage.nix | 24 +++++++++++++++++++++---
- 1 file changed, 21 insertions(+), 3 deletions(-)
+ nixos/doc/manual/configuration/configuration.xml |  1 +
+ nixos/doc/manual/configuration/storage.xml       | 12 ++++++++++++
+ 2 files changed, 13 insertions(+)
+ create mode 100644 nixos/doc/manual/configuration/storage.xml
 
-diff --git a/nixos/modules/tasks/storage.nix b/nixos/modules/tasks/storage.nix
-index 19a07a9a7ffd..4a8039285512 100644
---- a/nixos/modules/tasks/storage.nix
-+++ b/nixos/modules/tasks/storage.nix
-@@ -297,6 +297,9 @@ let
-     };
-   };
- 
-+  # Return true if an option is referencing a btrfs storage specification.
-+  isBtrfs = storage: lib.isString storage && lib.hasPrefix "btrfs." storage;
+diff --git a/nixos/doc/manual/configuration/configuration.xml b/nixos/doc/manual/configuration/configuration.xml
+index 448e2a932e91..6953403859ef 100644
+--- a/nixos/doc/manual/configuration/configuration.xml
++++ b/nixos/doc/manual/configuration/configuration.xml
+@@ -19,6 +19,7 @@ effect after you run <command>nixos-rebuild</command>.</para>
+ <xi:include href="config-syntax.xml" />
+ <xi:include href="package-mgmt.xml" />
+ <xi:include href="user-mgmt.xml" />
++<xi:include href="storage.xml" />
+ <xi:include href="file-systems.xml" />
+ <xi:include href="x-windows.xml" />
+ <xi:include href="networking.xml" />
+diff --git a/nixos/doc/manual/configuration/storage.xml b/nixos/doc/manual/configuration/storage.xml
+new file mode 100644
+index 000000000000..a551125c7327
+--- /dev/null
++++ b/nixos/doc/manual/configuration/storage.xml
+@@ -0,0 +1,12 @@
++<chapter xmlns="http://docbook.org/ns/docbook"
++         xmlns:xlink="http://www.w3.org/1999/xlink"
++         xmlns:xi="http://www.w3.org/2001/XInclude"
++         version="5.0"
++         xml:id="ch-storage">
 +
- in
- 
- {
-@@ -315,17 +318,23 @@ in
-   }) deviceTypes;
- 
-   options.fileSystems = mkOption {
--    type = types.loaOf (types.submodule {
-+    type = types.loaOf (types.submodule ({ config, ... }: {
-       options.storage = mkOption {
-         default = null;
-         example = "partition.root";
--        type = types.nullOr (deviceSpecType containerTypes);
-+        type = types.nullOr (deviceSpecType (containerTypes ++ [ "btrfs" ]));
-         description = ''
-           Storage device from <option>storage.*</option> to use for
-           this file system.
-         '';
-       };
--    });
++<title>Storage configuration</title>
 +
-+      # If a fileSystems submodule references "btrfs." via the storage option,
-+      # set the default value for fsType to "btrfs".
-+      config = lib.mkIf (isBtrfs config.storage) {
-+        fsType = lib.mkDefault "btrfs";
-+      };
-+    }));
-   };
- 
-   options.swapDevices = mkOption {
-@@ -341,4 +350,13 @@ in
-       };
-     });
-   };
++<warning><para>The <option>storage.*</option> options are experimental
++and are subject to change without a deprecation phase.</para></warning>
 +
-+  # Make sure that whenever a fsType is set to something different than "btrfs"
-+  # while using a "btrfs" device spec type we throw an assertion error.
-+  config.assertions = lib.mapAttrsToList (fs: cfg: {
-+    assertion = if isBtrfs cfg.storage then cfg.fsType == "btrfs" else true;
-+    message = "The option `fileSystems.${fs}.fsType' is `${cfg.fsType}' but"
-+            + " \"btrfs\" is expected because `fileSystems.${fs}.storage'"
-+            + " is set to `${cfg.storage}'.";
-+  }) config.fileSystems;
- }
++</chapter>
