@@ -1,38 +1,50 @@
-From: "johbo" <johbo@users.noreply.github.com>
+From: "Johannes Bornhold" <johannes@bornhold.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Xournal: Darwin support
-Date: Sun, 25 Dec 2016 02:53:18 +0000
-Message-ID: <21400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xournal: Allow to build it on darwin with X11 backend
+Date: Sun, 25 Dec 2016 02:53:19 +0000
+Message-ID: <21400.patch.346c1db2ac33@nixpkgs.nixlore.dev>
+In-Reply-To: <21400@nixpkgs.nixlore.dev>
+References: <21400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21400/commits/346c1db2ac336e15f2c0019292963a9c5ba37f58
 X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR has two small changes:
-
-1. It allows to build Xournal on Darwin.
-2. In enables xinput also on Darwin, so that e.g. pressure sensitivity works in Xournal.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/xournal/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21400
-base-commit: 35667f04741545ada3752e95d30567811ab68a60
+diff --git a/pkgs/applications/graphics/xournal/default.nix b/pkgs/applications/graphics/xournal/default.nix
+index 669fc5a28a73..97b418f08c10 100644
+--- a/pkgs/applications/graphics/xournal/default.nix
++++ b/pkgs/applications/graphics/xournal/default.nix
+@@ -13,8 +13,10 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     ghostscript atk gtk2 glib fontconfig freetype
+-    libgnomecanvas libgnomeprint libgnomeprintui
++    libgnomecanvas
+     pango libX11 xproto zlib poppler
++  ] ++ stdenv.lib.optionals (!stdenv.isDarwin) [
++    libgnomeprint libgnomeprintui
+   ];
+ 
+   nativeBuildInputs = [ autoconf automake libtool pkgconfig ];
+@@ -47,11 +49,11 @@ stdenv.mkDerivation rec {
+       cp $out/share/xournal/pixmaps/xournal.png $out/share/icons
+   '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = http://xournal.sourceforge.net/;
+     description = "Note-taking application (supposes stylus)";
+-    maintainers = [ stdenv.lib.maintainers.guibert ];
+-    license = stdenv.lib.licenses.gpl2;
+-    platforms = stdenv.lib.platforms.linux;
++    maintainers = [ maintainers.guibert ];
++    license = licenses.gpl2;
++    platforms = with platforms; linux ++ darwin;
+   };
+ }
