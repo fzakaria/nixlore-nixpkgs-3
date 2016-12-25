@@ -1,27 +1,77 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "psychomario" <psychomario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Small improvements to development GHC derivations
-Date: Sun, 25 Dec 2016 12:14:52 +0000
-Message-ID: <21393.rc93828145@nixpkgs.nixlore.dev>
-In-Reply-To: <21393.rc93827875@nixpkgs.nixlore.dev>
-References: <21393@nixpkgs.nixlore.dev> <21393.rc93827875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages.voltron: init at 0.1.7
+Date: Sun, 25 Dec 2016 12:19:44 +0000
+Message-ID: <21398.c269120343@nixpkgs.nixlore.dev>
+In-Reply-To: <21398@nixpkgs.nixlore.dev>
+References: <21398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21393#discussion_r93828145
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21398#issuecomment-269120343
+X-GitHub-Login: psychomario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-> @@ -19,27 +19,26 @@ let
-> [...]
->      url = "git://git.haskell.org/ghc.git";
->      inherit rev;
-> -    sha256 = "1ryggmz961qd0fl50rkjjvi6g9azwla2vx9310a9nzjaj5x6ib4y";
-> +    sha256 = "0rk6xy7kgxx849nprq1ji459p88nyy93236g841m5p6mdh7mmrcr";
->    };
->  
-> -  postPatch = ''
-> +  patchPhase = "patchShebangs .";
+#### Test status
+I will fill this out as I verify each package.
 
-Ah yes this was a mistake sorry. I meant to set postPatch.
+|                     	| Python27 	| Python33 	| Python34 	| Python35 	| Python36 	|
+|---------------------	|----------	|----------	|----------	|----------	|----------	|
+| requests-unixsocket+/++ 	|
+- [x]      	|
+- [x]      	|
+- [x]      	|
+- [x]      	|
+- [x]      	|
+| ~~pysigset~~**            	|
+- [ ]      	|
+- [ ]      	|
+- [ ]      	|
+- [ ]      	|
+- [ ]      	|
+| blessed+/++             	|
+- [x]      	|
+- [x]      	|
+- [x]      	|
+- [x]      	|
+- [x]      	|
+| __Flask-RESTful__       	|
+- [x]      	|
+- [x]      	|
+- [x]      	|
+- [x]      	|
+- [x]      	|
+| __aniso8601__           	|
+- [x]      	|
+- [x]      	|
+- [x]      	|
+- [x]      	|
+- [x]      	|
+| scruffington***        	|
+- [x]      	|
+- [x]      	|
+- [x]      	|
+- [x]      	|
+- [x]      	|
+| voltron++             	|
+- [x]      	|
+- [x]      	|
+- [x]      	|
+- [x]      	|
+- [x]      	|
+
+~~\* Tests not found~~
+\** No tests present
+\*** [First run only](https://github.com/snare/scruffy/issues/15)
+\+
+```
+______ ERROR collecting dist/tmpbuild/blessed/blessed/tests/test_wrap.py _______
+import file mismatch:
+imported module 'blessed.tests.test_wrap' has this __file__ attribute:
+  /tmp/nix-build-python3.6-blessed-1.14.1.drv-0/blessed-1.14.1/blessed/tests/test_wrap.py
+which is not the same as the test file we want to collect:
+  /tmp/nix-build-python3.6-blessed-1.14.1.drv-0/blessed-1.14.1/dist/tmpbuild/blessed/blessed/tests/test_wrap.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+```
+\++ fails
+__bold__ All testing and OK
