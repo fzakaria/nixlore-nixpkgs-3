@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "psychomario" <psychomario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 14
-Date: Sun, 25 Dec 2016 13:07:14 +0000
-Message-ID: <21289.c269121950@nixpkgs.nixlore.dev>
-In-Reply-To: <21289@nixpkgs.nixlore.dev>
-References: <21289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages.voltron: init at 0.1.7
+Date: Sun, 25 Dec 2016 13:30:06 +0000
+Message-ID: <21398.c269122817@nixpkgs.nixlore.dev>
+In-Reply-To: <21398@nixpkgs.nixlore.dev>
+References: <21398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21289#issuecomment-269121950
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21398#issuecomment-269122817
+X-GitHub-Login: psychomario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc the new html5lib has quite some extra dependencies. I'll have a look at it.
+I've noticed some inconsistencies in the way `-` are handled in package names. For example, [`pytest-mock` has the `-`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/python-packages.nix#L5050), but [`pytestpep8` does not](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/python-packages.nix#L5072).
+
+Which is the preferred method which I should apply to `requests-unixsocket` and `Flask-RESTful`?
