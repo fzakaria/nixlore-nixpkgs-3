@@ -1,23 +1,19 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/88] nixos/tests/storage: Always show stdout of nixpart
-Date: Sun, 25 Dec 2016 06:10:30 +0000
-Message-ID: <21403.patch.37ca379834a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/88] nixos/tests/storage/ext: Fix check of boot sector
+Date: Sun, 25 Dec 2016 06:10:31 +0000
+Message-ID: <21403.patch.8ec55bf596d8@nixpkgs.nixlore.dev>
 In-Reply-To: <21403@nixpkgs.nixlore.dev>
 References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/37ca379834a616304df70533f7b2723c98e170c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/8ec55bf596d863db9e7c340479d744f9facc658b
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right now we have a print() at the end of the realize() function within
-nixpart, which is going to print the device tree to stdout.
-
-While I could print it to stderr instead it nevertheless make sense to
-always show all the results from nixpart, regardless of whether it has
-failed or not.
+This was a typo I did in the first implementation and we really want to
+check for the existance of a MBR on /dev/vdb instead of /dev/vdb4.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
@@ -25,15 +21,15 @@ Signed-off-by: aszlig <aszlig@redmoonstudios.org>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/tests/storage.nix b/nixos/tests/storage.nix
-index 5b686ddeca13..8759a06490fa 100644
+index 8759a06490fa..5ed1d6ddb64e 100644
 --- a/nixos/tests/storage.nix
 +++ b/nixos/tests/storage.nix
-@@ -51,7 +51,7 @@ let
-       }
- 
-       sub nixpart {
--        $machine->succeed("nixpart -v --xml /etc/storage.xml");
-+        $machine->succeed('nixpart -v --xml /etc/storage.xml >&2');
-         ensureSanity;
-       }
- 
+@@ -164,7 +164,7 @@ in pkgs.lib.mapAttrs mkStorageTest {
+       ensurePartition("swap", "swap");
+       ensurePartition("nix", "ext3");
+       ensurePartition("root", "ext4");
+-      ensurePartition("/dev/vdb4", "boot sector");
++      ensurePartition("/dev/vdb", "boot sector");
+       ensureNoPartition("vdb6");
+       ensureNoPartition("vdc1");
+       remountAndCheck;
