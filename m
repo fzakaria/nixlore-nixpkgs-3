@@ -1,105 +1,226 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/88] nixos: Add storage opt to fileSystems/swapDevices
-Date: Sun, 25 Dec 2016 06:09:52 +0000
-Message-ID: <21403.patch.0f6f3a961e70@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/88] nixos: Add storage module for nixpart
+Date: Sun, 25 Dec 2016 06:09:53 +0000
+Message-ID: <21403.patch.f0f7869c74c7@nixpkgs.nixlore.dev>
 In-Reply-To: <21403@nixpkgs.nixlore.dev>
 References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/0f6f3a961e701965f10175c539f743fcace7392f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/f0f7869c74c71c2fdc76a9f3658ffe689a81ecdf
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-References a partition, disk, volume or whatever you like instead of
-using a device path or label. Creating those storage devices is done by
-nixpart and we can infer the right labels and/or poths from the device
-tree.
-
-I've added those hooks here, because duplicating things such as fsType,
-label, options or mountPoint in the storage configuration look kinda
-pointless to me.
+This is not the final version, because I'm not yet sure whether we want
+BTRFS as a special option here. Also, we don't check types properly yet.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- nixos/modules/config/swap.nix       | 17 ++++++++++++++---
- nixos/modules/tasks/filesystems.nix | 14 ++++++++++++--
- 2 files changed, 26 insertions(+), 5 deletions(-)
+ nixos/modules/module-list.nix   |   1 +
+ nixos/modules/tasks/storage.nix | 184 ++++++++++++++++++++++++++++++++
+ 2 files changed, 185 insertions(+)
+ create mode 100644 nixos/modules/tasks/storage.nix
 
-diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
-index e57ed2565a10..fa2d69b60edb 100644
---- a/nixos/modules/config/swap.nix
-+++ b/nixos/modules/config/swap.nix
-@@ -15,6 +15,16 @@ let
-         description = "Path of the device.";
-       };
- 
-+      storage = mkOption {
-+        default = null;
-+        example = "partition.swap";
-+        type = types.nullOr types.str;
-+        description = ''
-+          Storage device from <option>storage.*</option> to use for
-+          this swap device.
-+        '';
-+      };
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index cd12fe4f9b36..fed8f429ef37 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -612,6 +612,7 @@
+   ./tasks/network-interfaces-systemd.nix
+   ./tasks/network-interfaces-scripted.nix
+   ./tasks/scsi-link-power-management.nix
++  ./tasks/storage.nix
+   ./tasks/swraid.nix
+   ./tasks/trackpoint.nix
+   ./testing/service-runner.nix
+diff --git a/nixos/modules/tasks/storage.nix b/nixos/modules/tasks/storage.nix
+new file mode 100644
+index 000000000000..b10e56e13eab
+--- /dev/null
++++ b/nixos/modules/tasks/storage.nix
+@@ -0,0 +1,184 @@
++{ lib, ... }:
 +
-       label = mkOption {
-         example = "swap";
-         type = types.str;
-@@ -101,8 +111,9 @@ in
-         The swap devices and swap files.  These must have been
-         initialised using <command>mkswap</command>.  Each element
-         should be an attribute set specifying either the path of the
--        swap device or file (<literal>device</literal>) or the label
--        of the swap device (<literal>label</literal>, see
-+        swap device or file (<literal>device</literal>), the device
-+        from the storage configuration (<option>storage.*</option>) or
-+        the label of the swap device (<literal>label</literal>, see
-         <command>mkswap -L</command>).  Using a label is
-         recommended.
-       '';
-@@ -164,7 +175,7 @@ in
-             restartIfChanged = false;
-           };
- 
--      in listToAttrs (map createSwapDevice (filter (sw: sw.size != null || sw.randomEncryption) config.swapDevices));
-+      in listToAttrs (map createSwapDevice (filter (sw: sw.device == null && (sw.size != null || sw.randomEncryption)) config.swapDevices));
- 
-   };
- 
-diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-index 49ba66ad50af..7ec206a7f770 100644
---- a/nixos/modules/tasks/filesystems.nix
-+++ b/nixos/modules/tasks/filesystems.nix
-@@ -64,6 +64,16 @@ let
- 
-     options = {
- 
-+      storage = mkOption {
-+        default = null;
-+        example = "partition.root";
-+        type = types.nullOr types.str;
-+        description = ''
-+          Storage device from <option>storage.*</option> to use for
-+          this file system.
-+        '';
-+      };
++with lib;
 +
-       label = mkOption {
-         default = null;
-         example = "root-partition";
-@@ -159,10 +169,10 @@ in
-         (the mount options passed to <command>mount</command> using the
-         <option>-o</option> flag; defaults to <literal>[ "defaults" ]</literal>).
- 
--        Instead of specifying <literal>device</literal>, you can also
-+        Instead of specifying <literal>device</literal>, you can also either
-         specify a volume label (<literal>label</literal>) for file
-         systems that support it, such as ext2/ext3 (see <command>mke2fs
--        -L</command>).
-+        -L</command>) or reference a device from <option>storage.*</option>.
-       '';
-     };
- 
++let
++  sizeType = types.either types.int types.str;
++  deviceType = types.str;
++
++  commonOptions = {
++    grow = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Grow the partition to the remaining size of the target device.
++      '';
++    };
++
++    size = mkOption {
++      type = types.nullOr sizeType;
++      default = null;
++      description = ''
++        Size of the partition either as an integer in megabytes or
++        as a string with a size multiplier suffix (M, G, T, ...).
++      '';
++    };
++
++    before = mkOption {
++      type = types.listOf deviceType;
++      default = [];
++      description = ''
++        List of devices/partitions that will be created
++        after this partition.
++      '';
++    };
++
++    after = mkOption {
++      type = types.listOf deviceType;
++      default = [];
++      description = ''
++        List of devices/partitions that will be created
++        prior to this partition.
++      '';
++    };
++  };
++
++  partitionOptions.options = commonOptions // {
++    targetDevice = mkOption {
++      type = deviceType;
++      description = ''
++        The target device of this partition.
++      '';
++    };
++  };
++
++  mdraidOptions.options = commonOptions // {
++    level = mkOption {
++      type = types.int;
++      default = 1;
++      description = ''
++        RAID level, default is 1 for mirroring.
++      '';
++    };
++
++    devices = mkOption {
++      type = types.listOf deviceType;
++      description = ''
++        List of devices that will be part of this array.
++      '';
++    };
++  };
++
++  volgroupOptions.options = commonOptions // {
++    devices = mkOption {
++      type = types.listOf deviceType;
++      description = ''
++        List of devices that will be part of this volume group.
++      '';
++    };
++  };
++
++  logvolOptions.options = commonOptions // {
++    group = mkOption {
++      type = volgroupType;
++      description = ''
++        The volume group this volume should be part of.
++      '';
++    };
++  };
++
++  btrfsOptions.options = commonOptions // {
++    devices = mkOption {
++      type = types.listOf deviceType;
++      description = ''
++        List of devices that will be part of this BTRFS volume.
++      '';
++    };
++
++    data = mkOption {
++      type = types.nullOr types.int;
++      default = null;
++      description = ''
++        RAID level to use for filesystem data.
++      '';
++    };
++
++    metadata = mkOption {
++      type = types.nullOr types.int;
++      default = null;
++      description = ''
++        RAID level to use for filesystem metadata.
++      '';
++    };
++  };
++
++  diskOptions.options = {
++    clear = mkOption {
++      type = types.bool;
++      description = ''
++        Clear the partition table of this device.
++      '';
++    };
++
++    initlabel = mkOption {
++      type = types.bool;
++      description = ''
++        Create a new disk label for this device (implies
++        <option>clear</option>).
++      '';
++    };
++  };
++
++in
++
++{
++  options.storage = {
++    partition = mkOption {
++      type = types.attrsOf (types.submodule partitionOptions);
++      default = {};
++      description = ''
++        Storage configuration for a disk partition.
++      '';
++    };
++
++    mdraid = mkOption {
++      type = types.attrsOf (types.submodule mdraidOptions);
++      default = {};
++      description = ''
++        Storage configuration for a RAID device.
++      '';
++    };
++
++    volgroup = mkOption {
++      type = types.attrsOf (types.submodule volgroupOptions);
++      default = {};
++      description = ''
++        Storage configuration for a LVM volume group.
++      '';
++    };
++
++    logvol = mkOption {
++      type = types.attrsOf (types.submodule logvolOptions);
++      default = {};
++      description = ''
++        Storage configuration for a LVM logical volume.
++      '';
++    };
++
++    btrfs = mkOption {
++      type = types.attrsOf (types.submodule btrfsOptions);
++      default = {};
++      description = ''
++        Storage configuration for a BTRFS volume.
++      '';
++    };
++
++    disk = mkOption {
++      type = types.attrsOf (types.submodule diskOptions);
++      default = {};
++      description = ''
++        Storage configuration for a disk.
++      '';
++    };
++  };
++}
