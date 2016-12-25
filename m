@@ -1,18 +1,15 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firejail firefox desktop
-Date: Sun, 25 Dec 2016 21:21:11 +0000
-Message-ID: <21413@nixpkgs.nixlore.dev>
+Subject: Re: `openssl ciphers ALL:-EXP:-SRP:-SEED:-CAMELLIA:-DSS:-RC2:-DES-CBC-MD5:-DES-CBC3-MD5 | grep DH-DSS-AES256-GCM-SHA384` returns a result when it shouldn't
+Date: Sun, 25 Dec 2016 21:24:43 +0000
+Message-ID: <21408.c269138017@nixpkgs.nixlore.dev>
+In-Reply-To: <21408@nixpkgs.nixlore.dev>
+References: <21408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21413
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21408#issuecomment-269138017
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-How to modify desktop entries from NixOS configuration.nix to run Firefox in Firejail?
-The end state is that uses clicks on Firefox icon and Firefox gets executed as 'firejail firefox'.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21413
+Did you report this to upstream?
