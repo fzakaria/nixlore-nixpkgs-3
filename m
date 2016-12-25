@@ -1,27 +1,32 @@
-From: "psychomario" <psychomario@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.voltron: init at 0.1.7
-Date: Sun, 25 Dec 2016 11:54:09 +0000
-Message-ID: <21398.rc93827890@nixpkgs.nixlore.dev>
-In-Reply-To: <21398.rc93824919@nixpkgs.nixlore.dev>
-References: <21398@nixpkgs.nixlore.dev> <21398.rc93824919@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.rocksdb-haskell won't compile on OSX
+Date: Sun, 25 Dec 2016 11:54:38 +0000
+Message-ID: <21215.c269119498@nixpkgs.nixlore.dev>
+In-Reply-To: <21215@nixpkgs.nixlore.dev>
+References: <21215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21398#discussion_r93827890
-X-GitHub-Login: psychomario
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21215#issuecomment-269119498
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -31763,6 +31763,128 @@ EOF
-> [...]
-> +
-> +  scruffington = buildPythonPackage rec {
-> +    pname = "scruffington";
-> +    name = "${pname}-${version}";
-> +    version = "0.3.7";
-> +    format = "wheel";
-> +    src = pkgs.fetchurl {
-> +      url = "https://pypi.python.org/packages/6c/73/18d180df19d55e8803731ad638513038906914063bd9bde8eea3cfa1ece5/${name}-py2.py3-none-any.whl";
+Rocksdb didn't build on osx until recently.
 
-The two libraries I've not done this for only offer `.whl` files on pypi, and I couldn't find any examples of the hashless url, do you know the correct format for this?
+On Sun, Dec 25, 2016, 11:42 Peter Simons <notifications@github.com> wrote:
+
+> NixOS/cabal2nix@234191b
+> <https://github.com/NixOS/cabal2nix/commit/234191bf4d39ff8d9bc41411c51e909b765e251c>
+> prevents Hydra from building the package on anything other than
+> Linux/x86_64. I wish I still knew why I made that change. There's no
+> reference to a github issue, unfortunately.
+>
+> —
+> You are receiving this because you modified the open/close state.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/21215#issuecomment-269119104>,
+> or mute the thread
+> <https://github.com/notifications/unsubscribe-auth/AAHtgyBR3d9-TKw85E2pepEBFy7cCJ6bks5rLlaJgaJpZM4LPkKT>
+> .
+>
