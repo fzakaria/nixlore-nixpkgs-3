@@ -1,27 +1,48 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "psychomario" <psychomario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Closure size: go applications depend on go compiler
-Date: Sun, 25 Dec 2016 00:52:05 +0000
-Message-ID: <21397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] pythonPackages.voltron: init at 0.1.7
+Date: Sun, 25 Dec 2016 00:54:17 +0000
+Message-ID: <21398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21397
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21398
+X-GitHub-Login: psychomario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Applications programmed in go, like syncthing, camlistore and go-ethereum depend on the go compiler at runtime. I lack wizardry to work out exactly why and what to do about it, but I suspect that this is related to debugging info that is kept in executables even if the go compiler is asked to strip them (debugging symbols for debuggers are removed, but paths for mapping machine code to source code are kept). This results in nix detecting the reference and making go a dependency of the application.
+###### Motivation for this change
 
-### Steps to reproduce
-`nix-env -iA nixos.syncthing`
-<watch as go is downloaded and installed>
+Add the [voltron](https://github.com/snare/voltron) package and required dependencies:
 
-## Technical details
+ - requests-unixsocket
+ - pysigset
+ - blessed
+ - Flask-RESTful
+ - aniso8601
+ - scruffington
+ - voltron
 
-* System: 16.09.1349.ce7e9cb (Flounder)
-* Nix version: nix-env (Nix) 1.11.4
-* Nixpkgs version: "16.09.1349.ce7e9cb"
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/21397
+Note that for testing purposes I had to recompile my gdb to use the full version of python27 due to the curses library not being there. This is likely due to my own stupidity.
+
+Python27, Python3{3,4,5,6} all compile, fully tested with Python27.
+
+Apologies if I've done this completely wrong, I'm very new to this packaging format.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21398
+base-commit: f49a23c28e8382d60136efeb3ef47844fe9da6fb
