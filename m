@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.rocksdb-haskell won't compile on OSX
-Date: Sun, 25 Dec 2016 11:41:59 +0000
-Message-ID: <21215.c269119104@nixpkgs.nixlore.dev>
-In-Reply-To: <21215@nixpkgs.nixlore.dev>
-References: <21215@nixpkgs.nixlore.dev>
+Subject: Re: provide our manuals (nix, nixOS, nixOps) as pdf
+Date: Sun, 25 Dec 2016 11:46:17 +0000
+Message-ID: <21391.c269119254@nixpkgs.nixlore.dev>
+In-Reply-To: <21391@nixpkgs.nixlore.dev>
+References: <21391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21215#issuecomment-269119104
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21391#issuecomment-269119254
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/cabal2nix/commit/234191bf4d39ff8d9bc41411c51e909b765e251c prevents Hydra from building the package on anything other than Linux/x86_64. I wish I still knew why I made that change. There's no reference to a github issue, unfortunately.
+On NixOS, there is always an offline version of the maual available by running the `nixos-help` command.
