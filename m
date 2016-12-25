@@ -1,15 +1,35 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "johbo" <johbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: provide our manuals (nix, nixOS, nixOps) as pdf
-Date: Sun, 25 Dec 2016 03:03:48 +0000
-Message-ID: <21391.c269108314@nixpkgs.nixlore.dev>
-In-Reply-To: <21391@nixpkgs.nixlore.dev>
-References: <21391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dmd: Fix build for Darwin
+Date: Sun, 25 Dec 2016 04:01:55 +0000
+Message-ID: <21401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21391#issuecomment-269108314
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21401
+X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was a pdf manual for NixOS but it was removed in https://github.com/NixOS/nixpkgs/commit/d5756cdf0afb066af91b837856867bd8e1bc7fe0.
+###### Motivation for this change
+
+Noticed that the dmd build was broken on Hydra: http://hydra.nixos.org/build/45029212/nixlog/1
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21401
+base-commit: 6af6cec8b279efe864e1fd995aa95ca32bba504e
