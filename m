@@ -1,138 +1,776 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/88] blivet: Include patch fixing tests
-Date: Sun, 25 Dec 2016 06:10:43 +0000
-Message-ID: <21403.patch.ddc083d8729d@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/88] nixos/storage: Move module into its own directory
+Date: Sun, 25 Dec 2016 06:10:44 +0000
+Message-ID: <21403.patch.567ce6863b21@nixpkgs.nixlore.dev>
 In-Reply-To: <21403@nixpkgs.nixlore.dev>
 References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/ddc083d8729dfdb77cf160efc3df100658a539ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/567ce6863b219bf40292c9539b1616b3fbd8df65
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So it turned out that the test failures we get with tmpfs are actually
-an upstream problem because they seem to be not running tests that
-require to be run as root. Here is a paste from an earlier run posted by
-@vojtechtrefny:
-
-https://paste.fedoraproject.org/518572/33694971/
-
-The patch I'm using here is from @vojtechtrefny as well (pull request
-rhinstaller/blivet#532) and should not only fix the tmpfs tests but a
-few other issues.
-
-After running the test suite with this patch applied the tests are now
-succeeding:
-
-https://headcounter.org/hydra/log/ncy4wdpnhzww5yfqv9p8l9cl97dp3cac-vm-test-run-blivet.drv
+We're going to break down various parts of the module into smaller
+files, so that the main default.nix doesn't get cluttered up by
+implementation details.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- .../python-modules/blivet/default.nix         |  2 +-
- .../python-modules/blivet/test-fixes.patch    | 82 +++++++++++++++++++
- 2 files changed, 83 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/blivet/test-fixes.patch
+ nixos/modules/module-list.nix           |   2 +-
+ nixos/modules/tasks/storage.nix         | 362 ------------------------
+ nixos/modules/tasks/storage/default.nix | 362 ++++++++++++++++++++++++
+ 3 files changed, 363 insertions(+), 363 deletions(-)
+ delete mode 100644 nixos/modules/tasks/storage.nix
+ create mode 100644 nixos/modules/tasks/storage/default.nix
 
-diff --git a/pkgs/development/python-modules/blivet/default.nix b/pkgs/development/python-modules/blivet/default.nix
-index fb78f9d65f56..0a8cabd2352b 100644
---- a/pkgs/development/python-modules/blivet/default.nix
-+++ b/pkgs/development/python-modules/blivet/default.nix
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   # Only works with Python 3!
-   disabled = !isPy3k;
- 
--  patches = [ ./no-hawkey.patch ];
-+  patches = [ ./no-hawkey.patch ./test-fixes.patch ];
- 
-   postPatch = ''
-     cat > blivet/kickstart_stubs.py <<EOF
-diff --git a/pkgs/development/python-modules/blivet/test-fixes.patch b/pkgs/development/python-modules/blivet/test-fixes.patch
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index fed8f429ef37..428c98d6733b 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -612,7 +612,7 @@
+   ./tasks/network-interfaces-systemd.nix
+   ./tasks/network-interfaces-scripted.nix
+   ./tasks/scsi-link-power-management.nix
+-  ./tasks/storage.nix
++  ./tasks/storage
+   ./tasks/swraid.nix
+   ./tasks/trackpoint.nix
+   ./testing/service-runner.nix
+diff --git a/nixos/modules/tasks/storage.nix b/nixos/modules/tasks/storage.nix
+deleted file mode 100644
+index 4a8039285512..000000000000
+--- a/nixos/modules/tasks/storage.nix
++++ /dev/null
+@@ -1,362 +0,0 @@
+-{ config, lib, ... }:
+-
+-let
+-  inherit (lib) mkOption types;
+-
+-  sizeUnits = {
+-    b = "byte";
+-    kib = "kibibyte (1024 bytes)";
+-    mib = "mebibyte (1024 kibibytes)";
+-    gib = "gibibyte (1024 mebibytes)";
+-    tib = "tebibyte (1024 gibibytes)";
+-    pib = "pebibyte (1024 tebibytes)";
+-    eib = "exbibyte (1024 pebibytes)";
+-    zib = "zebibyte (1024 exbibytes)";
+-    yib = "yobibyte (1024 zebibytes)";
+-    kb = "kilobyte (1000 bytes)";
+-    mb = "megabyte (1000 kilobytes)";
+-    gb = "gigabyte (1000 megabytes)";
+-    tb = "terabyte (1000 gigabytes)";
+-    pb = "petabyte (1000 terabytes)";
+-    eb = "exabyte (1000 petabytes)";
+-    zb = "zettabyte (1000 exabytes)";
+-    yb = "yottabyte (1000 zettabytes)";
+-  };
+-
+-  /* Return a string enumerating the list of `valids' in a way to be more
+-   * friendly to human readers.
+-   *
+-   * For example if the list is [ "a" "b" "c" ] the result is:
+-   *
+-   *   "one of `a', `b' or `c'"
+-   *
+-   * If `valids' contains only two elements, like [ "a" "b" ] the result is:
+-   *
+-   *   "either `a' or `b'"
+-   *
+-   * If `valids' is a singleton list, like [ "lonely" ] the result is:
+-   *
+-   *   "`lonely'"
+-   *
+-   * Note that it is expected that `valids' is non-empty and no extra
+-   * checking is done to show a reasonable error message if that's the
+-   * case.
+-   */
+-  oneOf = valids: let
+-    inherit (lib) head init last;
+-    quote = name: "`${name}'";
+-    len = builtins.length valids;
+-    two = "either ${quote (head valids)} or ${quote (last valids)}";
+-    multi = "one of " + lib.concatMapStringsSep ", " quote (init valids)
+-          + " or ${quote (last valids)}";
+-  in if len > 2 then multi else if len == 2 then two else quote (head valids);
+-
+-  /* Make sure that the size units defined in a size type are correct.
+-   *
+-   * We can have simple `{ kb = 123; }' size units but also multiple size units,
+-   * like this:
+-   *
+-   *   { b = 100; kb = 200; mib = 300; yib = 400; }
+-   *
+-   * This function returns true or false depending on whether the unit size type
+-   * is correct or not. If it's incorrect, builtins.trace is used to print a
+-   * more helpful error message than the generic one we get from the NixOS
+-   * module system.
+-   */
+-  assertUnits = attrs: let
+-    quoteUnit = unit: "`${unit}'";
+-    unitList = lib.attrNames sizeUnits;
+-    validStr = lib.concatMapStringsSep ", " quoteUnit (lib.init unitList)
+-             + " or ${quoteUnit (lib.last unitList)}";
+-    errSize = unit: "Size for ${quoteUnit unit} has to be an integer.";
+-    errUnit = unit: "Unit ${quoteUnit unit} is not valid, "
+-                  + "it has to be one of ${validStr}.";
+-    errEmpty = "Size units attribute set cannot be empty.";
+-    assertSize = unit: size: lib.optional (!lib.isInt size) (errSize unit);
+-    assertUnit = unit: size: if sizeUnits ? ${unit} then assertSize unit size
+-                             else lib.singleton (errUnit unit);
+-    assertions = if attrs == {} then lib.singleton errEmpty
+-                 else lib.flatten (lib.mapAttrsToList assertUnit attrs);
+-    strAssertions = lib.concatStringsSep "\n" (assertions);
+-  in if assertions == [] then true else builtins.trace strAssertions false;
+-
+-  sizeType = lib.mkOptionType {
+-    name = "size";
+-    description = "\"fill\", integer in bytes or attrset of unit -> size";
+-    check = s: s == "fill" || lib.isInt s || (lib.isAttrs s && assertUnits s);
+-    merge = lib.mergeEqualOption;
+-  };
+-
+-  /* Validate the device specification and return true if it's valid or false if
+-   * it's not.
+-   *
+-   * As with assertUnits, builtins.trace is used to print an additional error
+-   * message.
+-   */
+-  assertSpec = validTypes: spec: let
+-    syntaxErrorMsg =
+-      "Device specification \"${spec}\" needs to be in the form " +
+-      "`<type>.<name>', where `name' may only contain letters (lower and " +
+-      "upper case), numbers, underscores (_) and dashes (-)";
+-    invalidTypeMsg =
+-      "Device type `${type}' is invalid and needs to be ${oneOf validTypes}.";
+-    invalidNameMsg =
+-      "Device `${type}.${name}' does not exist in `config.storage.*'.";
+-    syntaxError = builtins.trace syntaxErrorMsg false;
+-    typeAndName = builtins.match "([a-z]+)\\.([a-zA-Z0-9_-]+)" spec;
+-    type = lib.head typeAndName;
+-    name = lib.last typeAndName;
+-    assertName = if (config.storage.${type} or {}) ? ${name} then true
+-                 else builtins.trace invalidNameMsg false;
+-    assertType = if lib.elem type validTypes then assertName
+-                 else builtins.trace invalidTypeMsg false;
+-  in if typeAndName == null then syntaxError else assertType;
+-
+-  deviceSpecType = validTypes: lib.mkOptionType {
+-    name = "deviceSpec";
+-    description = "device specification of <type>.<name>";
+-    check = spec: lib.isString spec && assertSpec validTypes spec;
+-    merge = lib.mergeEqualOption;
+-  };
+-
+-  containerTypes = let
+-    filterFun = lib.const (attrs: attrs.isContainer or false);
+-  in lib.attrNames (lib.filterAttrs filterFun deviceTypes);
+-
+-  resizableOptions = deviceSpec: {
+-    options.size = mkOption {
+-      type = sizeType;
+-      example = { gib = 1; mb = 234; };
+-      apply = s: if lib.isInt s then { b = s; } else s;
+-      description = ''
+-        Size of the ${deviceSpec.description} either as an integer in bytes, an
+-        attribute set of size units or the special string
+-        <literal>fill</literal> which uses the remaining size of the target
+-        device.
+-
+-        Allowed size units are:
+-        <variablelist>
+-          ${lib.concatStrings (lib.mapAttrsToList (size: desc: ''
+-          <varlistentry>
+-            <term><option>${size}</option></term>
+-            <listitem><para>${desc}</para></listitem>
+-          </varlistentry>
+-          '') sizeUnits)}
+-        </variablelist>
+-      '';
+-    };
+-  };
+-
+-  orderableOptions = deviceSpec: {
+-    options.before = mkOption {
+-      type = types.listOf (deviceSpecType [ deviceSpec.name ]);
+-      default = [];
+-      description = ''
+-        List of ${deviceSpec.description}s that will be created after this
+-        ${deviceSpec.description}.
+-      '';
+-    };
+-
+-    options.after = mkOption {
+-      type = types.listOf (deviceSpecType [ deviceSpec.name ]);
+-      default = [];
+-      description = ''
+-        List of ${deviceSpec.description}s that will be created prior to this
+-        ${deviceSpec.description}.
+-      '';
+-    };
+-  };
+-
+-  partitionOptions.options = {
+-    targetDevice = mkOption {
+-      type = deviceSpecType containerTypes;
+-      description = ''
+-        The target device of this partition.
+-      '';
+-    };
+-  };
+-
+-  mdraidOptions.options = {
+-    level = mkOption {
+-      type = types.int;
+-      default = 1;
+-      description = ''
+-        RAID level, default is 1 for mirroring.
+-      '';
+-    };
+-
+-    devices = mkOption {
+-      type = types.listOf (deviceSpecType containerTypes);
+-      description = ''
+-        List of devices that will be part of this array.
+-      '';
+-    };
+-  };
+-
+-  volgroupOptions.options = {
+-    devices = mkOption {
+-      type = types.listOf (deviceSpecType containerTypes);
+-      description = ''
+-        List of devices that will be part of this volume group.
+-      '';
+-    };
+-  };
+-
+-  logvolOptions.options = {
+-    group = mkOption {
+-      type = deviceSpecType [ "volgroup" ];
+-      description = ''
+-        The volume group this volume should be part of.
+-      '';
+-    };
+-  };
+-
+-  btrfsOptions.options = {
+-    devices = mkOption {
+-      type = types.listOf (deviceSpecType containerTypes);
+-      description = ''
+-        List of devices that will be part of this BTRFS volume.
+-      '';
+-    };
+-
+-    data = mkOption {
+-      type = types.nullOr types.int;
+-      default = null;
+-      description = ''
+-        RAID level to use for filesystem data.
+-      '';
+-    };
+-
+-    metadata = mkOption {
+-      type = types.nullOr types.int;
+-      default = null;
+-      description = ''
+-        RAID level to use for filesystem metadata.
+-      '';
+-    };
+-  };
+-
+-  diskOptions = { config, ... }: {
+-    options = {
+-      clear = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Clear the partition table of this device.
+-        '';
+-      };
+-
+-      initlabel = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Create a new disk label for this device (implies
+-          <option>clear</option>).
+-        '';
+-      };
+-    };
+-
+-    config = lib.mkIf config.initlabel {
+-      clear = true;
+-    };
+-  };
+-
+-  deviceTypes = {
+-    disk = {
+-      description = "disk";
+-      isContainer = true;
+-      options = diskOptions;
+-    };
+-    partition = {
+-      description = "disk partition";
+-      isContainer = true;
+-      orderable = true;
+-      resizable = true;
+-      options = partitionOptions;
+-    };
+-    mdraid = {
+-      description = "MD RAID device";
+-      isContainer = true;
+-      orderable = true;
+-      options = mdraidOptions;
+-    };
+-    volgroup = {
+-      description = "LVM volume group";
+-      options = volgroupOptions;
+-    };
+-    logvol = {
+-      description = "LVM logical volume";
+-      isContainer = true;
+-      orderable = true;
+-      resizable = true;
+-      options = logvolOptions;
+-    };
+-    btrfs = {
+-      description = "BTRFS volume";
+-      options = btrfsOptions;
+-    };
+-  };
+-
+-  # Return true if an option is referencing a btrfs storage specification.
+-  isBtrfs = storage: lib.isString storage && lib.hasPrefix "btrfs." storage;
+-
+-in
+-
+-{
+-  options.storage = lib.mapAttrs (devType: attrs: mkOption {
+-    type = let
+-      deviceSpec = attrs // { name = devType; };
+-      orderable = attrs.orderable or false;
+-      resizable = attrs.resizable or false;
+-    in types.attrsOf (types.submodule {
+-      imports = lib.singleton attrs.options
+-             ++ lib.optional orderable (orderableOptions deviceSpec)
+-             ++ lib.optional resizable (resizableOptions deviceSpec);
+-    });
+-    default = {};
+-    description = "Storage configuration for a ${attrs.description}.";
+-  }) deviceTypes;
+-
+-  options.fileSystems = mkOption {
+-    type = types.loaOf (types.submodule ({ config, ... }: {
+-      options.storage = mkOption {
+-        default = null;
+-        example = "partition.root";
+-        type = types.nullOr (deviceSpecType (containerTypes ++ [ "btrfs" ]));
+-        description = ''
+-          Storage device from <option>storage.*</option> to use for
+-          this file system.
+-        '';
+-      };
+-
+-      # If a fileSystems submodule references "btrfs." via the storage option,
+-      # set the default value for fsType to "btrfs".
+-      config = lib.mkIf (isBtrfs config.storage) {
+-        fsType = lib.mkDefault "btrfs";
+-      };
+-    }));
+-  };
+-
+-  options.swapDevices = mkOption {
+-    type = types.listOf (types.submodule {
+-      options.storage = mkOption {
+-        default = null;
+-        example = "partition.swap";
+-        type = types.nullOr (deviceSpecType containerTypes);
+-        description = ''
+-          Storage device from <option>storage.*</option> to use for
+-          this swap device.
+-        '';
+-      };
+-    });
+-  };
+-
+-  # Make sure that whenever a fsType is set to something different than "btrfs"
+-  # while using a "btrfs" device spec type we throw an assertion error.
+-  config.assertions = lib.mapAttrsToList (fs: cfg: {
+-    assertion = if isBtrfs cfg.storage then cfg.fsType == "btrfs" else true;
+-    message = "The option `fileSystems.${fs}.fsType' is `${cfg.fsType}' but"
+-            + " \"btrfs\" is expected because `fileSystems.${fs}.storage'"
+-            + " is set to `${cfg.storage}'.";
+-  }) config.fileSystems;
+-}
+diff --git a/nixos/modules/tasks/storage/default.nix b/nixos/modules/tasks/storage/default.nix
 new file mode 100644
-index 000000000000..9d1dfeffe73f
+index 000000000000..4a8039285512
 --- /dev/null
-+++ b/pkgs/development/python-modules/blivet/test-fixes.patch
-@@ -0,0 +1,82 @@
-+From 5ce95c061a340d14addb88914b08e3be64b62248 Mon Sep 17 00:00:00 2001
-+From: Vojtech Trefny <vtrefny@redhat.com>
-+Date: Mon, 2 Jan 2017 15:20:07 +0100
-+Subject: [PATCH 1/3] Fix task availability test
++++ b/nixos/modules/tasks/storage/default.nix
+@@ -0,0 +1,362 @@
++{ config, lib, ... }:
 +
-+---
-+ tests/devices_test/dependencies_test.py | 1 +
-+ 1 file changed, 1 insertion(+)
++let
++  inherit (lib) mkOption types;
 +
-+diff --git a/tests/devices_test/dependencies_test.py b/tests/devices_test/dependencies_test.py
-+index 9f2d82e..bf264fe 100644
-+--- a/tests/devices_test/dependencies_test.py
-++++ b/tests/devices_test/dependencies_test.py
-+@@ -63,6 +63,7 @@ def test_availability_mdraidplugin(self):
-+ 
-+         # dev is not among its unavailable dependencies
-+         availability.BLOCKDEV_MDRAID_PLUGIN._method = availability.AvailableMethod
-++        availability.MKFS_HFSPLUS_APP._method = availability.AvailableMethod  # macefi
-+         self.assertNotIn(availability.BLOCKDEV_MDRAID_PLUGIN, self.luks.unavailable_dependencies)
-+         self.assertIsNotNone(ActionCreateDevice(self.luks))
-+         self.assertIsNotNone(ActionDestroyDevice(self.luks))
++  sizeUnits = {
++    b = "byte";
++    kib = "kibibyte (1024 bytes)";
++    mib = "mebibyte (1024 kibibytes)";
++    gib = "gibibyte (1024 mebibytes)";
++    tib = "tebibyte (1024 gibibytes)";
++    pib = "pebibyte (1024 tebibytes)";
++    eib = "exbibyte (1024 pebibytes)";
++    zib = "zebibyte (1024 exbibytes)";
++    yib = "yobibyte (1024 zebibytes)";
++    kb = "kilobyte (1000 bytes)";
++    mb = "megabyte (1000 kilobytes)";
++    gb = "gigabyte (1000 megabytes)";
++    tb = "terabyte (1000 gigabytes)";
++    pb = "petabyte (1000 terabytes)";
++    eb = "exabyte (1000 petabytes)";
++    zb = "zettabyte (1000 exabytes)";
++    yb = "yottabyte (1000 zettabytes)";
++  };
 +
-+From 1101460899ba08f65bedff22e7d08a6df1f1015b Mon Sep 17 00:00:00 2001
-+From: Vojtech Trefny <vtrefny@redhat.com>
-+Date: Mon, 2 Jan 2017 15:20:43 +0100
-+Subject: [PATCH 2/3] Fix resize test in fstesting
++  /* Return a string enumerating the list of `valids' in a way to be more
++   * friendly to human readers.
++   *
++   * For example if the list is [ "a" "b" "c" ] the result is:
++   *
++   *   "one of `a', `b' or `c'"
++   *
++   * If `valids' contains only two elements, like [ "a" "b" ] the result is:
++   *
++   *   "either `a' or `b'"
++   *
++   * If `valids' is a singleton list, like [ "lonely" ] the result is:
++   *
++   *   "`lonely'"
++   *
++   * Note that it is expected that `valids' is non-empty and no extra
++   * checking is done to show a reasonable error message if that's the
++   * case.
++   */
++  oneOf = valids: let
++    inherit (lib) head init last;
++    quote = name: "`${name}'";
++    len = builtins.length valids;
++    two = "either ${quote (head valids)} or ${quote (last valids)}";
++    multi = "one of " + lib.concatMapStringsSep ", " quote (init valids)
++          + " or ${quote (last valids)}";
++  in if len > 2 then multi else if len == 2 then two else quote (head valids);
 +
-+Resizing raises DeviceFormatError, not FSError (changed in
-+298984306e6e56f43444f73eed075db54dd0a057).
-+---
-+ tests/formats_test/fstesting.py | 6 +++---
-+ 1 file changed, 3 insertions(+), 3 deletions(-)
++  /* Make sure that the size units defined in a size type are correct.
++   *
++   * We can have simple `{ kb = 123; }' size units but also multiple size units,
++   * like this:
++   *
++   *   { b = 100; kb = 200; mib = 300; yib = 400; }
++   *
++   * This function returns true or false depending on whether the unit size type
++   * is correct or not. If it's incorrect, builtins.trace is used to print a
++   * more helpful error message than the generic one we get from the NixOS
++   * module system.
++   */
++  assertUnits = attrs: let
++    quoteUnit = unit: "`${unit}'";
++    unitList = lib.attrNames sizeUnits;
++    validStr = lib.concatMapStringsSep ", " quoteUnit (lib.init unitList)
++             + " or ${quoteUnit (lib.last unitList)}";
++    errSize = unit: "Size for ${quoteUnit unit} has to be an integer.";
++    errUnit = unit: "Unit ${quoteUnit unit} is not valid, "
++                  + "it has to be one of ${validStr}.";
++    errEmpty = "Size units attribute set cannot be empty.";
++    assertSize = unit: size: lib.optional (!lib.isInt size) (errSize unit);
++    assertUnit = unit: size: if sizeUnits ? ${unit} then assertSize unit size
++                             else lib.singleton (errUnit unit);
++    assertions = if attrs == {} then lib.singleton errEmpty
++                 else lib.flatten (lib.mapAttrsToList assertUnit attrs);
++    strAssertions = lib.concatStringsSep "\n" (assertions);
++  in if assertions == [] then true else builtins.trace strAssertions false;
 +
-+diff --git a/tests/formats_test/fstesting.py b/tests/formats_test/fstesting.py
-+index 0f7ddc4..7b7bbc6 100644
-+--- a/tests/formats_test/fstesting.py
-++++ b/tests/formats_test/fstesting.py
-+@@ -6,7 +6,7 @@
-+ import tempfile
-+ 
-+ from tests import loopbackedtestcase
-+-from blivet.errors import FSError, FSResizeError
-++from blivet.errors import FSError, FSResizeError, DeviceFormatError
-+ from blivet.size import Size, ROUND_DOWN
-+ from blivet.formats import fs
-+ 
-+@@ -199,9 +199,9 @@ def test_resize(self):
-+         if not can_resize(an_fs):
-+             self.assertFalse(an_fs.resizable)
-+             # Not resizable, so can not do resizing actions.
-+-            with self.assertRaises(FSError):
-++            with self.assertRaises(DeviceFormatError):
-+                 an_fs.target_size = Size("64 MiB")
-+-            with self.assertRaises(FSError):
-++            with self.assertRaises(DeviceFormatError):
-+                 an_fs.do_resize()
-+         else:
-+             self.assertTrue(an_fs.resizable)
++  sizeType = lib.mkOptionType {
++    name = "size";
++    description = "\"fill\", integer in bytes or attrset of unit -> size";
++    check = s: s == "fill" || lib.isInt s || (lib.isAttrs s && assertUnits s);
++    merge = lib.mergeEqualOption;
++  };
 +
-+From df69e6ce760df62b56a2d46d1891aff638a21440 Mon Sep 17 00:00:00 2001
-+From: Vojtech Trefny <vtrefny@redhat.com>
-+Date: Mon, 2 Jan 2017 15:23:15 +0100
-+Subject: [PATCH 3/3] Do not try to search for 'tmpfs' devices in udev database
++  /* Validate the device specification and return true if it's valid or false if
++   * it's not.
++   *
++   * As with assertUnits, builtins.trace is used to print an additional error
++   * message.
++   */
++  assertSpec = validTypes: spec: let
++    syntaxErrorMsg =
++      "Device specification \"${spec}\" needs to be in the form " +
++      "`<type>.<name>', where `name' may only contain letters (lower and " +
++      "upper case), numbers, underscores (_) and dashes (-)";
++    invalidTypeMsg =
++      "Device type `${type}' is invalid and needs to be ${oneOf validTypes}.";
++    invalidNameMsg =
++      "Device `${type}.${name}' does not exist in `config.storage.*'.";
++    syntaxError = builtins.trace syntaxErrorMsg false;
++    typeAndName = builtins.match "([a-z]+)\\.([a-zA-Z0-9_-]+)" spec;
++    type = lib.head typeAndName;
++    name = lib.last typeAndName;
++    assertName = if (config.storage.${type} or {}) ? ${name} then true
++                 else builtins.trace invalidNameMsg false;
++    assertType = if lib.elem type validTypes then assertName
++                 else builtins.trace invalidTypeMsg false;
++  in if typeAndName == null then syntaxError else assertType;
 +
-+There is no "real" tmpfs device, so we can't find it using udev.
-+---
-+ blivet/mounts.py | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
++  deviceSpecType = validTypes: lib.mkOptionType {
++    name = "deviceSpec";
++    description = "device specification of <type>.<name>";
++    check = spec: lib.isString spec && assertSpec validTypes spec;
++    merge = lib.mergeEqualOption;
++  };
 +
-+diff --git a/blivet/mounts.py b/blivet/mounts.py
-+index c787fde..26df6f0 100644
-+--- a/blivet/mounts.py
-++++ b/blivet/mounts.py
-+@@ -112,7 +112,7 @@ def get_mountpoints(self, devspec, subvolspec=None):
-+             subvolspec = str(subvolspec)
-+ 
-+         # devspec == None means "get 'nodev' mount points"
-+-        if devspec is not None:
-++        if devspec not in (None, "tmpfs"):
-+             # use the canonical device path (if available)
-+             canon_devspec = resolve_devspec(devspec, sysname=True)
-+             if canon_devspec is not None:
++  containerTypes = let
++    filterFun = lib.const (attrs: attrs.isContainer or false);
++  in lib.attrNames (lib.filterAttrs filterFun deviceTypes);
++
++  resizableOptions = deviceSpec: {
++    options.size = mkOption {
++      type = sizeType;
++      example = { gib = 1; mb = 234; };
++      apply = s: if lib.isInt s then { b = s; } else s;
++      description = ''
++        Size of the ${deviceSpec.description} either as an integer in bytes, an
++        attribute set of size units or the special string
++        <literal>fill</literal> which uses the remaining size of the target
++        device.
++
++        Allowed size units are:
++        <variablelist>
++          ${lib.concatStrings (lib.mapAttrsToList (size: desc: ''
++          <varlistentry>
++            <term><option>${size}</option></term>
++            <listitem><para>${desc}</para></listitem>
++          </varlistentry>
++          '') sizeUnits)}
++        </variablelist>
++      '';
++    };
++  };
++
++  orderableOptions = deviceSpec: {
++    options.before = mkOption {
++      type = types.listOf (deviceSpecType [ deviceSpec.name ]);
++      default = [];
++      description = ''
++        List of ${deviceSpec.description}s that will be created after this
++        ${deviceSpec.description}.
++      '';
++    };
++
++    options.after = mkOption {
++      type = types.listOf (deviceSpecType [ deviceSpec.name ]);
++      default = [];
++      description = ''
++        List of ${deviceSpec.description}s that will be created prior to this
++        ${deviceSpec.description}.
++      '';
++    };
++  };
++
++  partitionOptions.options = {
++    targetDevice = mkOption {
++      type = deviceSpecType containerTypes;
++      description = ''
++        The target device of this partition.
++      '';
++    };
++  };
++
++  mdraidOptions.options = {
++    level = mkOption {
++      type = types.int;
++      default = 1;
++      description = ''
++        RAID level, default is 1 for mirroring.
++      '';
++    };
++
++    devices = mkOption {
++      type = types.listOf (deviceSpecType containerTypes);
++      description = ''
++        List of devices that will be part of this array.
++      '';
++    };
++  };
++
++  volgroupOptions.options = {
++    devices = mkOption {
++      type = types.listOf (deviceSpecType containerTypes);
++      description = ''
++        List of devices that will be part of this volume group.
++      '';
++    };
++  };
++
++  logvolOptions.options = {
++    group = mkOption {
++      type = deviceSpecType [ "volgroup" ];
++      description = ''
++        The volume group this volume should be part of.
++      '';
++    };
++  };
++
++  btrfsOptions.options = {
++    devices = mkOption {
++      type = types.listOf (deviceSpecType containerTypes);
++      description = ''
++        List of devices that will be part of this BTRFS volume.
++      '';
++    };
++
++    data = mkOption {
++      type = types.nullOr types.int;
++      default = null;
++      description = ''
++        RAID level to use for filesystem data.
++      '';
++    };
++
++    metadata = mkOption {
++      type = types.nullOr types.int;
++      default = null;
++      description = ''
++        RAID level to use for filesystem metadata.
++      '';
++    };
++  };
++
++  diskOptions = { config, ... }: {
++    options = {
++      clear = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Clear the partition table of this device.
++        '';
++      };
++
++      initlabel = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Create a new disk label for this device (implies
++          <option>clear</option>).
++        '';
++      };
++    };
++
++    config = lib.mkIf config.initlabel {
++      clear = true;
++    };
++  };
++
++  deviceTypes = {
++    disk = {
++      description = "disk";
++      isContainer = true;
++      options = diskOptions;
++    };
++    partition = {
++      description = "disk partition";
++      isContainer = true;
++      orderable = true;
++      resizable = true;
++      options = partitionOptions;
++    };
++    mdraid = {
++      description = "MD RAID device";
++      isContainer = true;
++      orderable = true;
++      options = mdraidOptions;
++    };
++    volgroup = {
++      description = "LVM volume group";
++      options = volgroupOptions;
++    };
++    logvol = {
++      description = "LVM logical volume";
++      isContainer = true;
++      orderable = true;
++      resizable = true;
++      options = logvolOptions;
++    };
++    btrfs = {
++      description = "BTRFS volume";
++      options = btrfsOptions;
++    };
++  };
++
++  # Return true if an option is referencing a btrfs storage specification.
++  isBtrfs = storage: lib.isString storage && lib.hasPrefix "btrfs." storage;
++
++in
++
++{
++  options.storage = lib.mapAttrs (devType: attrs: mkOption {
++    type = let
++      deviceSpec = attrs // { name = devType; };
++      orderable = attrs.orderable or false;
++      resizable = attrs.resizable or false;
++    in types.attrsOf (types.submodule {
++      imports = lib.singleton attrs.options
++             ++ lib.optional orderable (orderableOptions deviceSpec)
++             ++ lib.optional resizable (resizableOptions deviceSpec);
++    });
++    default = {};
++    description = "Storage configuration for a ${attrs.description}.";
++  }) deviceTypes;
++
++  options.fileSystems = mkOption {
++    type = types.loaOf (types.submodule ({ config, ... }: {
++      options.storage = mkOption {
++        default = null;
++        example = "partition.root";
++        type = types.nullOr (deviceSpecType (containerTypes ++ [ "btrfs" ]));
++        description = ''
++          Storage device from <option>storage.*</option> to use for
++          this file system.
++        '';
++      };
++
++      # If a fileSystems submodule references "btrfs." via the storage option,
++      # set the default value for fsType to "btrfs".
++      config = lib.mkIf (isBtrfs config.storage) {
++        fsType = lib.mkDefault "btrfs";
++      };
++    }));
++  };
++
++  options.swapDevices = mkOption {
++    type = types.listOf (types.submodule {
++      options.storage = mkOption {
++        default = null;
++        example = "partition.swap";
++        type = types.nullOr (deviceSpecType containerTypes);
++        description = ''
++          Storage device from <option>storage.*</option> to use for
++          this swap device.
++        '';
++      };
++    });
++  };
++
++  # Make sure that whenever a fsType is set to something different than "btrfs"
++  # while using a "btrfs" device spec type we throw an assertion error.
++  config.assertions = lib.mapAttrsToList (fs: cfg: {
++    assertion = if isBtrfs cfg.storage then cfg.fsType == "btrfs" else true;
++    message = "The option `fileSystems.${fs}.fsType' is `${cfg.fsType}' but"
++            + " \"btrfs\" is expected because `fileSystems.${fs}.storage'"
++            + " is set to `${cfg.storage}'.";
++  }) config.fileSystems;
++}
