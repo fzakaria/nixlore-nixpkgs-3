@@ -1,48 +1,65 @@
-From: "psychomario" <psychomario@users.noreply.github.com>
+From: "Rory McNamara" <git@rorym.cnamara.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] pythonPackages.voltron: init at 0.1.7
-Date: Sun, 25 Dec 2016 00:54:17 +0000
-Message-ID: <21398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] pythonPackages.requests-unixsocket: init at 0.1.5
+Date: Sun, 25 Dec 2016 00:54:18 +0000
+Message-ID: <21398.patch.77b90be3d261@nixpkgs.nixlore.dev>
+In-Reply-To: <21398@nixpkgs.nixlore.dev>
+References: <21398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21398/commits/77b90be3d261feddbf58f03900065f603fb23b39
 X-GitHub-Login: psychomario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add the [voltron](https://github.com/snare/voltron) package and required dependencies:
-
- - requests-unixsocket
- - pysigset
- - blessed
- - Flask-RESTful
- - aniso8601
- - scruffington
- - voltron
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-Note that for testing purposes I had to recompile my gdb to use the full version of python27 due to the curses library not being there. This is likely due to my own stupidity.
+ .../requests-unixsocket/default.nix           | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/requests-unixsocket/default.nix
 
-Python27, Python3{3,4,5,6} all compile, fully tested with Python27.
-
-Apologies if I've done this completely wrong, I'm very new to this packaging format.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21398
-base-commit: f49a23c28e8382d60136efeb3ef47844fe9da6fb
+diff --git a/pkgs/development/python-modules/requests-unixsocket/default.nix b/pkgs/development/python-modules/requests-unixsocket/default.nix
+new file mode 100644
+index 000000000000..26dd5adad2ae
+--- /dev/null
++++ b/pkgs/development/python-modules/requests-unixsocket/default.nix
+@@ -0,0 +1,26 @@
++{
++stdenv, pkgs, python, wrapPython, buildPythonPackage, isPy3k,
++urllib3, pytest, pytestpep8, waitress, requests, requests2
++}:
++
++buildPythonPackage rec {
++  pname = "requests-unixsocket";
++  name = "${pname}-${version}";
++  version = "0.1.5";
++  src = pkgs.fetchurl {
++    url = "mirror://pypi/r/${pname}/${name}.tar.gz";
++    sha256 = "0k19knydh0fzd7w12lfy18arl1ndwa0zln33vsb37yv1iw9w06x9";
++  };
++  doCheck = false;
++  checkPhase = ''
++    py.test
++  '';
++  meta = with stdenv.lib; {
++    description = "Use requests to talk HTTP via a UNIX domain socket";
++    homepage    = "https://github.com/msabramo/requests-unixsocket";
++    license     = licenses.asl20;
++    platforms   = platforms.linux;
++  };
++  propagatedBuildInputs = [ urllib3 pytest pytestpep8 waitress ] ++ (if isPy3k then [requests2] else [requests]);
++  maintainer = with stdenv.lib.maintainers; [ psychomario ];
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8cc49d53c704..133c10881eed 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -31763,6 +31763,8 @@ EOF
+     };
+   };
+ 
++  requests-unixsocket = callPackage ../development/python-modules/requests-unixsocket { };
++
+ });
+ 
+ in fix' (extends overrides packages)
