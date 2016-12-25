@@ -1,53 +1,36 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/88] nixos/storage: Move module into its own directory
-Date: Sun, 25 Dec 2016 06:10:44 +0000
-Message-ID: <21403.patch.567ce6863b21@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/88] storage: Move types and sizeUnits into new lib.nix
+Date: Sun, 25 Dec 2016 06:10:45 +0000
+Message-ID: <21403.patch.cf912a178a94@nixpkgs.nixlore.dev>
 In-Reply-To: <21403@nixpkgs.nixlore.dev>
 References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/567ce6863b219bf40292c9539b1616b3fbd8df65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/cf912a178a948955927d8304c25d3e2654e3a632
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're going to break down various parts of the module into smaller
-files, so that the main default.nix doesn't get cluttered up by
-implementation details.
+This should leave the default.nix with only option declarations and
+without our custom types. The move of sizeUnits to lib.nix is currently
+a bit of a workaround, but we're going to untangle that later.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- nixos/modules/module-list.nix           |   2 +-
- nixos/modules/tasks/storage.nix         | 362 ------------------------
- nixos/modules/tasks/storage/default.nix | 362 ++++++++++++++++++++++++
- 3 files changed, 363 insertions(+), 363 deletions(-)
- delete mode 100644 nixos/modules/tasks/storage.nix
- create mode 100644 nixos/modules/tasks/storage/default.nix
+ nixos/modules/tasks/storage/default.nix | 141 +++---------------------
+ nixos/modules/tasks/storage/lib.nix     | 129 ++++++++++++++++++++++
+ 2 files changed, 143 insertions(+), 127 deletions(-)
+ create mode 100644 nixos/modules/tasks/storage/lib.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index fed8f429ef37..428c98d6733b 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -612,7 +612,7 @@
-   ./tasks/network-interfaces-systemd.nix
-   ./tasks/network-interfaces-scripted.nix
-   ./tasks/scsi-link-power-management.nix
--  ./tasks/storage.nix
-+  ./tasks/storage
-   ./tasks/swraid.nix
-   ./tasks/trackpoint.nix
-   ./testing/service-runner.nix
-diff --git a/nixos/modules/tasks/storage.nix b/nixos/modules/tasks/storage.nix
-deleted file mode 100644
-index 4a8039285512..000000000000
---- a/nixos/modules/tasks/storage.nix
-+++ /dev/null
-@@ -1,362 +0,0 @@
--{ config, lib, ... }:
--
--let
--  inherit (lib) mkOption types;
+diff --git a/nixos/modules/tasks/storage/default.nix b/nixos/modules/tasks/storage/default.nix
+index 4a8039285512..10b7d94a6457 100644
+--- a/nixos/modules/tasks/storage/default.nix
++++ b/nixos/modules/tasks/storage/default.nix
+@@ -2,122 +2,7 @@
+ 
+ let
+   inherit (lib) mkOption types;
 -
 -  sizeUnits = {
 -    b = "byte";
@@ -164,259 +147,125 @@ index 4a8039285512..000000000000
 -    check = spec: lib.isString spec && assertSpec validTypes spec;
 -    merge = lib.mergeEqualOption;
 -  };
--
--  containerTypes = let
--    filterFun = lib.const (attrs: attrs.isContainer or false);
--  in lib.attrNames (lib.filterAttrs filterFun deviceTypes);
--
--  resizableOptions = deviceSpec: {
--    options.size = mkOption {
++  storageLib = import ./lib.nix { inherit lib; cfg = config.storage; };
+ 
+   containerTypes = let
+     filterFun = lib.const (attrs: attrs.isContainer or false);
+@@ -125,7 +10,7 @@ let
+ 
+   resizableOptions = deviceSpec: {
+     options.size = mkOption {
 -      type = sizeType;
--      example = { gib = 1; mb = 234; };
--      apply = s: if lib.isInt s then { b = s; } else s;
--      description = ''
--        Size of the ${deviceSpec.description} either as an integer in bytes, an
--        attribute set of size units or the special string
--        <literal>fill</literal> which uses the remaining size of the target
--        device.
--
--        Allowed size units are:
--        <variablelist>
--          ${lib.concatStrings (lib.mapAttrsToList (size: desc: ''
--          <varlistentry>
--            <term><option>${size}</option></term>
--            <listitem><para>${desc}</para></listitem>
--          </varlistentry>
++      type = storageLib.types.size;
+       example = { gib = 1; mb = 234; };
+       apply = s: if lib.isInt s then { b = s; } else s;
+       description = ''
+@@ -141,7 +26,7 @@ let
+             <term><option>${size}</option></term>
+             <listitem><para>${desc}</para></listitem>
+           </varlistentry>
 -          '') sizeUnits)}
--        </variablelist>
--      '';
--    };
--  };
--
--  orderableOptions = deviceSpec: {
--    options.before = mkOption {
++          '') storageLib.sizeUnits)}
+         </variablelist>
+       '';
+     };
+@@ -149,7 +34,7 @@ let
+ 
+   orderableOptions = deviceSpec: {
+     options.before = mkOption {
 -      type = types.listOf (deviceSpecType [ deviceSpec.name ]);
--      default = [];
--      description = ''
--        List of ${deviceSpec.description}s that will be created after this
--        ${deviceSpec.description}.
--      '';
--    };
--
--    options.after = mkOption {
++      type = types.listOf (storageLib.types.deviceSpec [ deviceSpec.name ]);
+       default = [];
+       description = ''
+         List of ${deviceSpec.description}s that will be created after this
+@@ -158,7 +43,7 @@ let
+     };
+ 
+     options.after = mkOption {
 -      type = types.listOf (deviceSpecType [ deviceSpec.name ]);
--      default = [];
--      description = ''
--        List of ${deviceSpec.description}s that will be created prior to this
--        ${deviceSpec.description}.
--      '';
--    };
--  };
--
--  partitionOptions.options = {
--    targetDevice = mkOption {
++      type = types.listOf (storageLib.types.deviceSpec [ deviceSpec.name ]);
+       default = [];
+       description = ''
+         List of ${deviceSpec.description}s that will be created prior to this
+@@ -169,7 +54,7 @@ let
+ 
+   partitionOptions.options = {
+     targetDevice = mkOption {
 -      type = deviceSpecType containerTypes;
--      description = ''
--        The target device of this partition.
--      '';
--    };
--  };
--
--  mdraidOptions.options = {
--    level = mkOption {
--      type = types.int;
--      default = 1;
--      description = ''
--        RAID level, default is 1 for mirroring.
--      '';
--    };
--
--    devices = mkOption {
++      type = storageLib.types.deviceSpec containerTypes;
+       description = ''
+         The target device of this partition.
+       '';
+@@ -186,7 +71,7 @@ let
+     };
+ 
+     devices = mkOption {
 -      type = types.listOf (deviceSpecType containerTypes);
--      description = ''
--        List of devices that will be part of this array.
--      '';
--    };
--  };
--
--  volgroupOptions.options = {
--    devices = mkOption {
++      type = types.listOf (storageLib.types.deviceSpec containerTypes);
+       description = ''
+         List of devices that will be part of this array.
+       '';
+@@ -195,7 +80,7 @@ let
+ 
+   volgroupOptions.options = {
+     devices = mkOption {
 -      type = types.listOf (deviceSpecType containerTypes);
--      description = ''
--        List of devices that will be part of this volume group.
--      '';
--    };
--  };
--
--  logvolOptions.options = {
--    group = mkOption {
++      type = types.listOf (storageLib.types.deviceSpec containerTypes);
+       description = ''
+         List of devices that will be part of this volume group.
+       '';
+@@ -204,7 +89,7 @@ let
+ 
+   logvolOptions.options = {
+     group = mkOption {
 -      type = deviceSpecType [ "volgroup" ];
--      description = ''
--        The volume group this volume should be part of.
--      '';
--    };
--  };
--
--  btrfsOptions.options = {
--    devices = mkOption {
++      type = storageLib.types.deviceSpec [ "volgroup" ];
+       description = ''
+         The volume group this volume should be part of.
+       '';
+@@ -213,7 +98,7 @@ let
+ 
+   btrfsOptions.options = {
+     devices = mkOption {
 -      type = types.listOf (deviceSpecType containerTypes);
--      description = ''
--        List of devices that will be part of this BTRFS volume.
--      '';
--    };
--
--    data = mkOption {
--      type = types.nullOr types.int;
--      default = null;
--      description = ''
--        RAID level to use for filesystem data.
--      '';
--    };
--
--    metadata = mkOption {
--      type = types.nullOr types.int;
--      default = null;
--      description = ''
--        RAID level to use for filesystem metadata.
--      '';
--    };
--  };
--
--  diskOptions = { config, ... }: {
--    options = {
--      clear = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Clear the partition table of this device.
--        '';
--      };
--
--      initlabel = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Create a new disk label for this device (implies
--          <option>clear</option>).
--        '';
--      };
--    };
--
--    config = lib.mkIf config.initlabel {
--      clear = true;
--    };
--  };
--
--  deviceTypes = {
--    disk = {
--      description = "disk";
--      isContainer = true;
--      options = diskOptions;
--    };
--    partition = {
--      description = "disk partition";
--      isContainer = true;
--      orderable = true;
--      resizable = true;
--      options = partitionOptions;
--    };
--    mdraid = {
--      description = "MD RAID device";
--      isContainer = true;
--      orderable = true;
--      options = mdraidOptions;
--    };
--    volgroup = {
--      description = "LVM volume group";
--      options = volgroupOptions;
--    };
--    logvol = {
--      description = "LVM logical volume";
--      isContainer = true;
--      orderable = true;
--      resizable = true;
--      options = logvolOptions;
--    };
--    btrfs = {
--      description = "BTRFS volume";
--      options = btrfsOptions;
--    };
--  };
--
--  # Return true if an option is referencing a btrfs storage specification.
--  isBtrfs = storage: lib.isString storage && lib.hasPrefix "btrfs." storage;
--
--in
--
--{
--  options.storage = lib.mapAttrs (devType: attrs: mkOption {
--    type = let
--      deviceSpec = attrs // { name = devType; };
--      orderable = attrs.orderable or false;
--      resizable = attrs.resizable or false;
--    in types.attrsOf (types.submodule {
--      imports = lib.singleton attrs.options
--             ++ lib.optional orderable (orderableOptions deviceSpec)
--             ++ lib.optional resizable (resizableOptions deviceSpec);
--    });
--    default = {};
--    description = "Storage configuration for a ${attrs.description}.";
--  }) deviceTypes;
--
--  options.fileSystems = mkOption {
--    type = types.loaOf (types.submodule ({ config, ... }: {
--      options.storage = mkOption {
--        default = null;
--        example = "partition.root";
++      type = types.listOf (storageLib.types.deviceSpec containerTypes);
+       description = ''
+         List of devices that will be part of this BTRFS volume.
+       '';
+@@ -322,7 +207,9 @@ in
+       options.storage = mkOption {
+         default = null;
+         example = "partition.root";
 -        type = types.nullOr (deviceSpecType (containerTypes ++ [ "btrfs" ]));
--        description = ''
--          Storage device from <option>storage.*</option> to use for
--          this file system.
--        '';
--      };
--
--      # If a fileSystems submodule references "btrfs." via the storage option,
--      # set the default value for fsType to "btrfs".
--      config = lib.mkIf (isBtrfs config.storage) {
--        fsType = lib.mkDefault "btrfs";
--      };
--    }));
--  };
--
--  options.swapDevices = mkOption {
--    type = types.listOf (types.submodule {
--      options.storage = mkOption {
--        default = null;
--        example = "partition.swap";
++        type = types.nullOr (storageLib.types.deviceSpec (containerTypes ++ [
++          "btrfs"
++        ]));
+         description = ''
+           Storage device from <option>storage.*</option> to use for
+           this file system.
+@@ -342,7 +229,7 @@ in
+       options.storage = mkOption {
+         default = null;
+         example = "partition.swap";
 -        type = types.nullOr (deviceSpecType containerTypes);
--        description = ''
--          Storage device from <option>storage.*</option> to use for
--          this swap device.
--        '';
--      };
--    });
--  };
--
--  # Make sure that whenever a fsType is set to something different than "btrfs"
--  # while using a "btrfs" device spec type we throw an assertion error.
--  config.assertions = lib.mapAttrsToList (fs: cfg: {
--    assertion = if isBtrfs cfg.storage then cfg.fsType == "btrfs" else true;
--    message = "The option `fileSystems.${fs}.fsType' is `${cfg.fsType}' but"
--            + " \"btrfs\" is expected because `fileSystems.${fs}.storage'"
--            + " is set to `${cfg.storage}'.";
--  }) config.fileSystems;
--}
-diff --git a/nixos/modules/tasks/storage/default.nix b/nixos/modules/tasks/storage/default.nix
++        type = types.nullOr (storageLib.types.deviceSpec containerTypes);
+         description = ''
+           Storage device from <option>storage.*</option> to use for
+           this swap device.
+diff --git a/nixos/modules/tasks/storage/lib.nix b/nixos/modules/tasks/storage/lib.nix
 new file mode 100644
-index 000000000000..4a8039285512
+index 000000000000..8a6dd30ad384
 --- /dev/null
-+++ b/nixos/modules/tasks/storage/default.nix
-@@ -0,0 +1,362 @@
-+{ config, lib, ... }:
++++ b/nixos/modules/tasks/storage/lib.nix
+@@ -0,0 +1,129 @@
++{ lib ? import ../../../../lib
++# This is the value of config.storage and it's needed to look up valid device
++# specifications.
++, cfg ? {}
++}:
 +
 +let
-+  inherit (lib) mkOption types;
-+
++  # A map of valid size units (attribute name) to their descriptions.
 +  sizeUnits = {
 +    b = "byte";
 +    kib = "kibibyte (1024 bytes)";
@@ -494,13 +343,6 @@ index 000000000000..4a8039285512
 +    strAssertions = lib.concatStringsSep "\n" (assertions);
 +  in if assertions == [] then true else builtins.trace strAssertions false;
 +
-+  sizeType = lib.mkOptionType {
-+    name = "size";
-+    description = "\"fill\", integer in bytes or attrset of unit -> size";
-+    check = s: s == "fill" || lib.isInt s || (lib.isAttrs s && assertUnits s);
-+    merge = lib.mergeEqualOption;
-+  };
-+
 +  /* Validate the device specification and return true if it's valid or false if
 +   * it's not.
 +   *
@@ -520,257 +362,28 @@ index 000000000000..4a8039285512
 +    typeAndName = builtins.match "([a-z]+)\\.([a-zA-Z0-9_-]+)" spec;
 +    type = lib.head typeAndName;
 +    name = lib.last typeAndName;
-+    assertName = if (config.storage.${type} or {}) ? ${name} then true
++    assertName = if (cfg.${type} or {}) ? ${name} then true
 +                 else builtins.trace invalidNameMsg false;
 +    assertType = if lib.elem type validTypes then assertName
 +                 else builtins.trace invalidTypeMsg false;
 +  in if typeAndName == null then syntaxError else assertType;
 +
-+  deviceSpecType = validTypes: lib.mkOptionType {
-+    name = "deviceSpec";
-+    description = "device specification of <type>.<name>";
-+    check = spec: lib.isString spec && assertSpec validTypes spec;
-+    merge = lib.mergeEqualOption;
-+  };
++in {
++  inherit sizeUnits;
 +
-+  containerTypes = let
-+    filterFun = lib.const (attrs: attrs.isContainer or false);
-+  in lib.attrNames (lib.filterAttrs filterFun deviceTypes);
++  types = {
++    size = lib.mkOptionType {
++      name = "size";
++      description = "\"fill\", integer in bytes or attrset of unit -> size";
++      check = s: s == "fill" || lib.isInt s || (lib.isAttrs s && assertUnits s);
++      merge = lib.mergeEqualOption;
++    };
 +
-+  resizableOptions = deviceSpec: {
-+    options.size = mkOption {
-+      type = sizeType;
-+      example = { gib = 1; mb = 234; };
-+      apply = s: if lib.isInt s then { b = s; } else s;
-+      description = ''
-+        Size of the ${deviceSpec.description} either as an integer in bytes, an
-+        attribute set of size units or the special string
-+        <literal>fill</literal> which uses the remaining size of the target
-+        device.
-+
-+        Allowed size units are:
-+        <variablelist>
-+          ${lib.concatStrings (lib.mapAttrsToList (size: desc: ''
-+          <varlistentry>
-+            <term><option>${size}</option></term>
-+            <listitem><para>${desc}</para></listitem>
-+          </varlistentry>
-+          '') sizeUnits)}
-+        </variablelist>
-+      '';
++    deviceSpec = validTypes: lib.mkOptionType {
++      name = "deviceSpec";
++      description = "device specification of <type>.<name>";
++      check = spec: lib.isString spec && assertSpec validTypes spec;
++      merge = lib.mergeEqualOption;
 +    };
 +  };
-+
-+  orderableOptions = deviceSpec: {
-+    options.before = mkOption {
-+      type = types.listOf (deviceSpecType [ deviceSpec.name ]);
-+      default = [];
-+      description = ''
-+        List of ${deviceSpec.description}s that will be created after this
-+        ${deviceSpec.description}.
-+      '';
-+    };
-+
-+    options.after = mkOption {
-+      type = types.listOf (deviceSpecType [ deviceSpec.name ]);
-+      default = [];
-+      description = ''
-+        List of ${deviceSpec.description}s that will be created prior to this
-+        ${deviceSpec.description}.
-+      '';
-+    };
-+  };
-+
-+  partitionOptions.options = {
-+    targetDevice = mkOption {
-+      type = deviceSpecType containerTypes;
-+      description = ''
-+        The target device of this partition.
-+      '';
-+    };
-+  };
-+
-+  mdraidOptions.options = {
-+    level = mkOption {
-+      type = types.int;
-+      default = 1;
-+      description = ''
-+        RAID level, default is 1 for mirroring.
-+      '';
-+    };
-+
-+    devices = mkOption {
-+      type = types.listOf (deviceSpecType containerTypes);
-+      description = ''
-+        List of devices that will be part of this array.
-+      '';
-+    };
-+  };
-+
-+  volgroupOptions.options = {
-+    devices = mkOption {
-+      type = types.listOf (deviceSpecType containerTypes);
-+      description = ''
-+        List of devices that will be part of this volume group.
-+      '';
-+    };
-+  };
-+
-+  logvolOptions.options = {
-+    group = mkOption {
-+      type = deviceSpecType [ "volgroup" ];
-+      description = ''
-+        The volume group this volume should be part of.
-+      '';
-+    };
-+  };
-+
-+  btrfsOptions.options = {
-+    devices = mkOption {
-+      type = types.listOf (deviceSpecType containerTypes);
-+      description = ''
-+        List of devices that will be part of this BTRFS volume.
-+      '';
-+    };
-+
-+    data = mkOption {
-+      type = types.nullOr types.int;
-+      default = null;
-+      description = ''
-+        RAID level to use for filesystem data.
-+      '';
-+    };
-+
-+    metadata = mkOption {
-+      type = types.nullOr types.int;
-+      default = null;
-+      description = ''
-+        RAID level to use for filesystem metadata.
-+      '';
-+    };
-+  };
-+
-+  diskOptions = { config, ... }: {
-+    options = {
-+      clear = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Clear the partition table of this device.
-+        '';
-+      };
-+
-+      initlabel = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Create a new disk label for this device (implies
-+          <option>clear</option>).
-+        '';
-+      };
-+    };
-+
-+    config = lib.mkIf config.initlabel {
-+      clear = true;
-+    };
-+  };
-+
-+  deviceTypes = {
-+    disk = {
-+      description = "disk";
-+      isContainer = true;
-+      options = diskOptions;
-+    };
-+    partition = {
-+      description = "disk partition";
-+      isContainer = true;
-+      orderable = true;
-+      resizable = true;
-+      options = partitionOptions;
-+    };
-+    mdraid = {
-+      description = "MD RAID device";
-+      isContainer = true;
-+      orderable = true;
-+      options = mdraidOptions;
-+    };
-+    volgroup = {
-+      description = "LVM volume group";
-+      options = volgroupOptions;
-+    };
-+    logvol = {
-+      description = "LVM logical volume";
-+      isContainer = true;
-+      orderable = true;
-+      resizable = true;
-+      options = logvolOptions;
-+    };
-+    btrfs = {
-+      description = "BTRFS volume";
-+      options = btrfsOptions;
-+    };
-+  };
-+
-+  # Return true if an option is referencing a btrfs storage specification.
-+  isBtrfs = storage: lib.isString storage && lib.hasPrefix "btrfs." storage;
-+
-+in
-+
-+{
-+  options.storage = lib.mapAttrs (devType: attrs: mkOption {
-+    type = let
-+      deviceSpec = attrs // { name = devType; };
-+      orderable = attrs.orderable or false;
-+      resizable = attrs.resizable or false;
-+    in types.attrsOf (types.submodule {
-+      imports = lib.singleton attrs.options
-+             ++ lib.optional orderable (orderableOptions deviceSpec)
-+             ++ lib.optional resizable (resizableOptions deviceSpec);
-+    });
-+    default = {};
-+    description = "Storage configuration for a ${attrs.description}.";
-+  }) deviceTypes;
-+
-+  options.fileSystems = mkOption {
-+    type = types.loaOf (types.submodule ({ config, ... }: {
-+      options.storage = mkOption {
-+        default = null;
-+        example = "partition.root";
-+        type = types.nullOr (deviceSpecType (containerTypes ++ [ "btrfs" ]));
-+        description = ''
-+          Storage device from <option>storage.*</option> to use for
-+          this file system.
-+        '';
-+      };
-+
-+      # If a fileSystems submodule references "btrfs." via the storage option,
-+      # set the default value for fsType to "btrfs".
-+      config = lib.mkIf (isBtrfs config.storage) {
-+        fsType = lib.mkDefault "btrfs";
-+      };
-+    }));
-+  };
-+
-+  options.swapDevices = mkOption {
-+    type = types.listOf (types.submodule {
-+      options.storage = mkOption {
-+        default = null;
-+        example = "partition.swap";
-+        type = types.nullOr (deviceSpecType containerTypes);
-+        description = ''
-+          Storage device from <option>storage.*</option> to use for
-+          this swap device.
-+        '';
-+      };
-+    });
-+  };
-+
-+  # Make sure that whenever a fsType is set to something different than "btrfs"
-+  # while using a "btrfs" device spec type we throw an assertion error.
-+  config.assertions = lib.mapAttrsToList (fs: cfg: {
-+    assertion = if isBtrfs cfg.storage then cfg.fsType == "btrfs" else true;
-+    message = "The option `fileSystems.${fs}.fsType' is `${cfg.fsType}' but"
-+            + " \"btrfs\" is expected because `fileSystems.${fs}.storage'"
-+            + " is set to `${cfg.storage}'.";
-+  }) config.fileSystems;
 +}
