@@ -1,95 +1,63 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/88] blivet: Simplify the no-hawkey.patch
-Date: Sun, 25 Dec 2016 06:10:52 +0000
-Message-ID: <21403.patch.5a3b198da869@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/88] nixos/tests/storage: Switch to using --json
+Date: Sun, 25 Dec 2016 06:10:53 +0000
+Message-ID: <21403.patch.cd8a05c2917e@nixpkgs.nixlore.dev>
 In-Reply-To: <21403@nixpkgs.nixlore.dev>
 References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/5a3b198da869e31c20d5729be17353464785c33b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/cd8a05c2917e22525fe7c4305cb27214641bfd43
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hawkey is normally used to get package versions and we have used
-nix-store -qR to query the full dependency graph.
-
-However, for just checking the versions for programs we have in $PATH it
-should suffice to just traverse $PATH and run a regex on the package
-name and version without walking the whole dependency graph.
-
-I've used the latter only because we might have wrapped programs, but
-after running the tests it turns out that we really don't need such an
-overhead.
-
-Also, it's quite a nuisance if we want to run tests in an isolated
-environment where we don't have access to the store database (which
-nix-store -q is trying to open).
+The latest version of nixpart no longer needs XML nor do we now need to
+gather the various option definitions from within the NixOS test but we
+simply use config.system.build.nixpart-spec, which is the resulting JSON
+file we need to pass to nixpart.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- .../python-modules/blivet/no-hawkey.patch     | 25 ++++++++-----------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ nixos/tests/storage.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/blivet/no-hawkey.patch b/pkgs/development/python-modules/blivet/no-hawkey.patch
-index 714efad5bf52..7237596620cf 100644
---- a/pkgs/development/python-modules/blivet/no-hawkey.patch
-+++ b/pkgs/development/python-modules/blivet/no-hawkey.patch
-@@ -1,30 +1,29 @@
- diff --git a/blivet/tasks/availability.py b/blivet/tasks/availability.py
--index 61426c6..bfa466b 100644
-+index 7811be1..9e94cb2 100644
- --- a/blivet/tasks/availability.py
- +++ b/blivet/tasks/availability.py
--@@ -19,9 +19,11 @@
-+@@ -19,9 +19,10 @@
-  #
-  # Red Hat Author(s): Anne Mulhern <amulhern@redhat.com>
-  
- +import re
- +import os
--+import subprocess
-  import abc
-  from distutils.version import LooseVersion
- -import hawkey
-  
-  from six import add_metaclass
-  
--@@ -37,6 +39,8 @@ import logging
-+@@ -37,6 +38,8 @@ import logging
-  log = logging.getLogger("blivet")
-  
-  CACHE_AVAILABILITY = True
--+NIX_STOREPATH_RE = re.compile('^/nix/store/[a-z0-9]+-([^-]+)-(.*)$',
-++NIX_STOREPATH_RE = re.compile('^/nix/store/[a-z0-9]+-([^/]+?)-([^/]*)/.*$',
- +                              re.IGNORECASE)
-  
-  
-  class ExternalResource(object):
--@@ -153,22 +157,24 @@ class PackageMethod(Method):
-+@@ -153,22 +156,22 @@ class PackageMethod(Method):
-              :rtype: LooseVersion
-              :raises AvailabilityError: on failure to obtain package version
-          """
-@@ -52,14 +51,12 @@ index 61426c6..bfa466b 100644
- +            lambda p: p.startswith('/nix/store/'),
- +            [os.path.realpath(p) for p in bin_searchpath.split(':')]
- +        )):
--+            graph = subprocess.check_output(['nix-store', '-qR', store_path])
--+            for sp in graph.splitlines():
--+                match = NIX_STOREPATH_RE.match(sp.decode('utf-8'))
--+                if match is None:
--+                    continue
--+                if match.group(1) != self.package.package_name:
--+                    continue
--+                return LooseVersion(match.group(2))
-++            match = NIX_STOREPATH_RE.match(store_path)
-++            if match is None:
-++                continue
-++            if match.group(1) != self.package.package_name:
-++                continue
-++            return LooseVersion(match.group(2))
- +
- +        raise AvailabilityError("Could not determine package version for %s" % self.package.package_name)
-  
+diff --git a/nixos/tests/storage.nix b/nixos/tests/storage.nix
+index 90da8bd47419..54decd3fe801 100644
+--- a/nixos/tests/storage.nix
++++ b/nixos/tests/storage.nix
+@@ -11,13 +11,9 @@ let
+         pkgs.nixpart pkgs.file pkgs.btrfs-progs pkgs.xfsprogs pkgs.lvm2
+       ];
+       virtualisation.emptyDiskImages = [ 4096 4096 ];
+-      environment.etc."storage.xml".text = let
+-        config = (import ../lib/eval-config.nix {
+-          modules = pkgs.lib.singleton attrs.config;
+-        }).config;
+-      in builtins.toXML {
+-        inherit (config) storage fileSystems swapDevices;
+-      };
++      environment.etc."nixpart.json".source = (import ../lib/eval-config.nix {
++        modules = pkgs.lib.singleton attrs.config;
++      }).config.system.build.nixpart-spec;
+     };
+ 
+     testScript = ''
+@@ -51,7 +47,7 @@ let
+       }
+ 
+       sub nixpart {
+-        $machine->succeed('nixpart -v --xml /etc/storage.xml >&2');
++        $machine->succeed('nixpart -v --json /etc/nixpart.json >&2');
+         ensureSanity;
+       }
+ 
+@@ -94,7 +90,7 @@ let
+             die;
+           }
+           # Try to remount with nixpart
+-          $machine->succeed("nixpart -vm --xml /etc/storage.xml");
++          $machine->succeed("nixpart -vm --json /etc/nixpart.json");
+           ensureMountPoint("/mnt");
+           # Check if our beloved canaries are dead
+           chomp $canaries;
