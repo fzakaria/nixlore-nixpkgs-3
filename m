@@ -1,152 +1,274 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/88] parted: Add patch to correctly get sector size
-Date: Sun, 25 Dec 2016 06:10:15 +0000
-Message-ID: <21403.patch.96f98dd47d9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/88] nixos/tests/blivet: Add libblockdev subtest
+Date: Sun, 25 Dec 2016 06:10:16 +0000
+Message-ID: <21403.patch.8fcd2ed52634@nixpkgs.nixlore.dev>
 In-Reply-To: <21403@nixpkgs.nixlore.dev>
 References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/96f98dd47d9d11f34e64ca464d1f2600515d22c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/8fcd2ed526349f4354959c36d893eeee8285e2e1
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once again a patch from Fedora:
+This includes a lot of cruft that has accumulated during my previous
+tries to get the tests working. After several tries (several revisions
+of libblockdev and blivet) now the libblockdev tests succeed so we can
+finally move over to get blivet working.
 
-http://pkgs.fedoraproject.org/cgit/rpms/parted.git/tree/0031-Use-BLKSSZGET-to-get-device-sector-size-in-_device_p.patch
-
-Submitted upstream at:
-
-http://lists.alioth.debian.org/pipermail/parted-devel/2016-March/004817.html
-
-This fixes the remaining failing tests for libblockdev.
-
-Tested by building against i686-linux and x86_64-linux.
+Right now the blivet subtest is commented out entirely because it will
+fail to evaluate. First we need to refactor blivet and its tests and
+then we need to refactor the whole NixOS test with both sutests so
+they're as DRY as possible.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/tools/misc/parted/default.nix            |   1 +
- .../parted/fix-determining-sector-size.patch  | 101 ++++++++++++++++++
- 2 files changed, 102 insertions(+)
- create mode 100644 pkgs/tools/misc/parted/fix-determining-sector-size.patch
+ nixos/release.nix      |   2 +-
+ nixos/tests/blivet.nix | 209 +++++++++++++++++++++++++++--------------
+ 2 files changed, 140 insertions(+), 71 deletions(-)
 
-diff --git a/pkgs/tools/misc/parted/default.nix b/pkgs/tools/misc/parted/default.nix
-index 26a869b7428a..85a905afd090 100644
---- a/pkgs/tools/misc/parted/default.nix
-+++ b/pkgs/tools/misc/parted/default.nix
-@@ -14,6 +14,7 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/nixos/release.nix b/nixos/release.nix
+index ebfe14fe649b..83398b5b40bd 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -216,7 +216,7 @@ in rec {
+   # ‘nix-build tests/login.nix -A result’.
+   tests.avahi = callTest tests/avahi.nix {};
+   tests.bittorrent = callTest tests/bittorrent.nix {};
+-  tests.blivet = callTest tests/blivet.nix {};
++  tests.blivet = callSubTests tests/blivet.nix {};
+   tests.boot = callSubTests tests/boot.nix {};
+   tests.boot-stage1 = callTest tests/boot-stage1.nix {};
+   tests.cadvisor = hydraJob (import tests/cadvisor.nix { system = "x86_64-linux"; });
+diff --git a/nixos/tests/blivet.nix b/nixos/tests/blivet.nix
+index 2adc2ee1eeea..6b6961532094 100644
+--- a/nixos/tests/blivet.nix
++++ b/nixos/tests/blivet.nix
+@@ -1,87 +1,156 @@
+-import ./make-test.nix ({ pkgs, ... }: with pkgs.python2Packages; rec {
+-  name = "blivet";
+-  meta = with pkgs.stdenv.lib.maintainers; {
+-    maintainers = [ aszlig ];
+-  };
++{ system ? builtins.currentSystem }:
  
-   patches = [
-+    ./fix-determining-sector-size.patch
-     ./add-libparted-fs-resize.pc.patch
-     ./fix-fat16-resize-crash.patch
-   ] ++ stdenv.lib.optional doCheck ./gpt-unicode-test-fix.patch;
-diff --git a/pkgs/tools/misc/parted/fix-determining-sector-size.patch b/pkgs/tools/misc/parted/fix-determining-sector-size.patch
-new file mode 100644
-index 000000000000..b458a2d937d3
---- /dev/null
-+++ b/pkgs/tools/misc/parted/fix-determining-sector-size.patch
-@@ -0,0 +1,101 @@
-+From 61dd3d4c5eb782eb43caa95342e63727db3f8281 Mon Sep 17 00:00:00 2001
-+From: David Cantrell <dcantrell@redhat.com>
-+Date: Thu, 17 Mar 2016 09:24:55 -0400
-+Subject: [PATCH] Use BLKSSZGET to get device sector size in
-+ _device_probe_geometry()
+-  machine = {
+-    environment.systemPackages = [ pkgs.python blivet mock ];
+-    boot.supportedFilesystems = [ "btrfs" "jfs" "reiserfs" "xfs" ];
+-    virtualisation.memorySize = 768;
+-  };
++with import ../lib/testing.nix { inherit system; };
++with import ../lib/qemu-flags.nix;
++with pkgs.lib;
+ 
+-  debugBlivet       = false;
+-  debugProgramCalls = false;
++let
++  usePythonPackages = pkgs.python3Packages;
+ 
+-  pythonTestRunner = pkgs.writeText "run-blivet-tests.py" ''
+-    import sys
+-    import logging
++  mkTestEnvVar = deps: name: { prepend ? "", append ? "" }: let
++    contentFile = pkgs.stdenv.mkDerivation {
++      name = "test-env-var-${name}";
++      buildInputs = deps;
++      buildCommand = "echo \"\$${name}\" > \"$out\"";
++    };
++  in "${name}=\"${prepend}$(< \"${contentFile}\")${append}\"";
+ 
+-    from unittest import TestLoader
+-    from unittest.runner import TextTestRunner
++  mkTestEnvVars = vars: deps:
++    concatStringsSep " " (mapAttrsToList (mkTestEnvVar deps) vars);
+ 
+-    ${pkgs.lib.optionalString debugProgramCalls ''
+-      blivet_program_log = logging.getLogger("program")
+-      blivet_program_log.setLevel(logging.DEBUG)
+-      blivet_program_log.addHandler(logging.StreamHandler(sys.stderr))
+-    ''}
++  interpreter = usePythonPackages.python.interpreter;
+ 
+-    ${pkgs.lib.optionalString debugBlivet ''
+-      blivet_log = logging.getLogger("blivet")
+-      blivet_log.setLevel(logging.DEBUG)
+-      blivet_log.addHandler(logging.StreamHandler(sys.stderr))
+-    ''}
++  runTestPython = vars: deps: "${mkTestEnvVars vars deps} \"${interpreter}\"";
+ 
+-    runner = TextTestRunner(verbosity=2, failfast=False, buffer=False)
+-    result = runner.run(TestLoader().discover('tests/', pattern='*_test.py'))
+-    sys.exit(not result.wasSuccessful())
++  defaultEnv = {
++    PYTHONPATH.prepend = ".:";
++    LD_LIBRARY_PATH = {};
++    GI_TYPELIB_PATH = {};
++  };
 +
-+Seen on certain newer devices (such as >32G SDHC memory cards), the
-+HDIO_GETGEO ioctl does not return useful information.  The libparted
-+code records hardware and bios reported geometry information, but all of
-+that is largely unusable these days.  The information is used in the
-+PedConstraint code for aligning partitions.  The sector count is most
-+useful.  Rather than only trying HDIO_GETGIO, first initialize the
-+bios_geom fields to 0 and then use BLKSSZGET to capture the sector size.
-+If that fails, try HDIO_GETGEO.  And if that fails, raise a warning and
-+fall back on the library's default sector size macro.
++  extractTests = drv: dir: ''
++    cp -Rd "${drv.overrideDerivation (const {
++      phases = [ "unpackPhase" "patchPhase" "installPhase" ];
++      installPhase = ''
++        mkdir "$out"
++        cp -Rd "${dir}" "$out/${dir}"
++      '';
++    })}/${dir}" .
+   '';
+ 
+-  blivetTest = pkgs.writeScript "blivet-test.sh" ''
++  commonMachine = {
++    boot.kernelModules = [
++      "dm-bufio"
++      "dm-cache"
++      "dm-cache-cleaner"
++      "dm-cache-mq"
++      "dm-mirror"
++      "dm-multipath"
++      "dm-persistent-data"
++      "dm-raid"
++      "dm-snapshot"
++      "dm-thin-pool"
++      "zram"
++    ];
++    boot.supportedFilesystems = [ "btrfs" "jfs" "reiserfs" "xfs" ];
++    virtualisation.memorySize = 768;
++    virtualisation.emptyDiskImages = [ 10240 ];
++    fileSystems."/scratch" = {
++      device = "/dev/vdb";
++      fsType = "ext4";
++      autoFormat = true;
++    };
++  };
 +
-+This problem showed up on Raspberry Pi devices where users were
-+attempting to grow a partition to fill the SDHC card.  Using the
-+optimal_aligned_constraint returned invalid geometry information
-+(98703359 instead of 124735488 sectors).  The issue was reported here:
++  writeTestScript = commands: pkgs.writeScript "run-tests.sh" ''
+     #!${pkgs.stdenv.shell} -e
+ 
+     # Use the hosts temporary directory, because we have a tmpfs within the VM
+     # and we don't want to increase the memory size of the VM for no reason.
+-    mkdir -p /tmp/xchg/bigtmp
+-    TMPDIR=/tmp/xchg/bigtmp
++    mkdir -p /scratch/tmp
++    TMPDIR=/scratch/tmp
+     export TMPDIR
+ 
+-    cp -Rd "${blivet.src}/tests" .
+-
+-    # Skip SELinux tests
+-    rm -f tests/formats_test/selinux_test.py
+-
+-    # Race conditions in growing/shrinking during resync
+-    rm -f tests/devicelibs_test/mdraid_*
+-
+-    # Deactivate small BTRFS device test, because it fails with newer btrfsprogs
+-    sed -i -e '/^class *BTRFSAsRootTestCase3(/,/^[^ ]/ {
+-      /^class *BTRFSAsRootTestCase3(/d
+-      /^$/d
+-      /^ /d
+-    }' tests/devicelibs_test/btrfs_test.py
+-
+-    # How on earth can these tests ever work even upstream? O_o
+-    sed -i -e '/def testDiskChunk[12]/,/^ *[^ ]/{n; s/^ */&return # /}' \
+-      tests/partitioning_test.py
+-
+-    # fix hardcoded temporary directory
+-    sed -i \
+-      -e '1i import tempfile' \
+-      -e 's|_STORE_FILE_PATH = .*|_STORE_FILE_PATH = tempfile.gettempdir()|' \
+-      -e 's|DEFAULT_STORE_SIZE = .*|DEFAULT_STORE_SIZE = 409600|' \
+-      tests/loopbackedtestcase.py
+-
+-    PYTHONPATH=".:$(< "${pkgs.stdenv.mkDerivation {
+-      name = "blivet-pythonpath";
+-      buildInputs = [ blivet mock ];
+-      buildCommand = "echo \"$PYTHONPATH\" > \"$out\"";
+-    }}")" python "${pythonTestRunner}"
+-  '';
++    # Tests are put into the current working directory so let's make sure we are
++    # actually using the additional disk instead of the tmpfs.
++    cd /scratch
+ 
+-  testScript = ''
+-    $machine->waitForUnit("multi-user.target");
+-    $machine->succeed("${blivetTest}");
+-    $machine->execute("rm -rf /tmp/xchg/bigtmp");
++    ${commands}
+   '';
+-})
 +
-+    https://github.com/fedberry/fedberry/issues/8
++in {
++  /*
++  blivet = makeTest rec {
++    name = "blivet";
++    meta.maintainers = [ pkgs.stdenv.lib.maintainers.aszlig ];
 +
-+And to the pyparted project:
++    machine = commonMachine;
 +
-+    https://github.com/rhinstaller/pyparted/issues/25
++    debugBlivet       = false;
++    debugProgramCalls = false;
 +
-+I've applied this patch locally to parted, rebuilt, and reinstalled it
-+and it is working correctly for the problem SDHC cards.
++    blivetTestRunner = pkgs.writeText "run-blivet-tests.py" ''
++      import sys
++      import logging
 +
-+Signed-off-by: Brian C. Lane <bcl@redhat.com>
-+---
-+ libparted/arch/linux.c | 40 +++++++++++++++++++++++++---------------
-+ 1 file changed, 25 insertions(+), 15 deletions(-)
++      from unittest import TestLoader
++      from unittest.runner import TextTestRunner
 +
-+diff --git a/libparted/arch/linux.c b/libparted/arch/linux.c
-+index 1198f52..326b956 100644
-+--- a/libparted/arch/linux.c
-++++ b/libparted/arch/linux.c
-+@@ -852,6 +852,7 @@ _device_probe_geometry (PedDevice* dev)
-+         LinuxSpecific*          arch_specific = LINUX_SPECIFIC (dev);
-+         struct stat             dev_stat;
-+         struct hd_geometry      geometry;
-++        int                     sector_size = 0;
-+ 
-+         if (!_device_stat (dev, &dev_stat))
-+                 return 0;
-+@@ -863,26 +864,35 @@ _device_probe_geometry (PedDevice* dev)
-+         if (!dev->length)
-+                 return 0;
-+ 
-+-        /* The GETGEO ioctl is no longer useful (as of linux 2.6.x).  We could
-+-         * still use it in 2.4.x, but this is contentious.  Perhaps we should
-+-         * move to EDD. */
-+-        dev->bios_geom.sectors = 63;
-+-        dev->bios_geom.heads = 255;
-+-        dev->bios_geom.cylinders
-+-                = dev->length / (63 * 255);
-++        /* initialize the bios_geom values to something */
-++        dev->bios_geom.sectors = 0;
-++        dev->bios_geom.heads = 0;
-++        dev->bios_geom.cylinders = 0;
-+ 
-+-        /* FIXME: what should we put here?  (TODO: discuss on linux-kernel) */
-+-        if (!ioctl (arch_specific->fd, HDIO_GETGEO, &geometry)
-++        if (!ioctl (arch_specific->fd, BLKSSZGET, &sector_size)) {
-++                /* get the sector count first */
-++                dev->bios_geom.sectors = 1 + (sector_size / PED_SECTOR_SIZE_DEFAULT);
-++                dev->bios_geom.heads = 255;
-++        } else if (!ioctl (arch_specific->fd, HDIO_GETGEO, &geometry)
-+                         && geometry.sectors && geometry.heads) {
-+-                dev->hw_geom.sectors = geometry.sectors;
-+-                dev->hw_geom.heads = geometry.heads;
-+-                dev->hw_geom.cylinders
-+-                        = dev->length / (dev->hw_geom.heads
-+-                                         * dev->hw_geom.sectors);
-++                /* if BLKSSZGET failed, try the deprecated HDIO_GETGEO */
-++                dev->bios_geom.sectors = geometry.sectors;
-++                dev->bios_geom.heads = geometry.heads;
-+         } else {
-+-                dev->hw_geom = dev->bios_geom;
-++                ped_exception_throw (
-++                        PED_EXCEPTION_WARNING,
-++                        PED_EXCEPTION_OK,
-++                        _("Could not determine sector size for %s: %s.\n"
-++                          "Using the default sector size (%lld)."),
-++                        dev->path, strerror (errno), PED_SECTOR_SIZE_DEFAULT);
-++                dev->bios_geom.sectors = 2;
-++                dev->bios_geom.heads = 255;
-+         }
-+ 
-++        dev->bios_geom.cylinders
-++                = dev->length / (dev->bios_geom.heads
-++                                 * dev->bios_geom.sectors);
-++        dev->hw_geom = dev->bios_geom;
-+         return 1;
-+ }
-+ 
-+-- 
-+2.5.0
++      ${pkgs.lib.optionalString debugProgramCalls ''
++        blivet_program_log = logging.getLogger("program")
++        blivet_program_log.setLevel(logging.DEBUG)
++        blivet_program_log.addHandler(logging.StreamHandler(sys.stderr))
++      ''}
 +
++      ${pkgs.lib.optionalString debugBlivet ''
++        blivet_log = logging.getLogger("blivet")
++        blivet_log.setLevel(logging.DEBUG)
++        blivet_log.addHandler(logging.StreamHandler(sys.stderr))
++      ''}
++
++      runner = TextTestRunner(verbosity=2, failfast=False, buffer=False)
++      result = runner.run(TestLoader().discover('tests/', pattern='*_test.py'))
++      sys.exit(not result.wasSuccessful())
++    '';
++
++    blivetDeps = with usePythonPackages; [ blivet mock six ];
++
++    blivetTest = writeTestScript ''
++      ${extractTests usePythonPackages.blivet "tests"}
++      ${runTestPython defaultEnv blivetDeps} "${blivetTestRunner}"
++    '';
++
++    testScript = ''
++      $machine->waitForUnit("multi-user.target");
++      $machine->succeed("p
++      ${runTestPython defaultEnv} "${blivetTestRunner}"
++      ${blivetTest}");
++      $machine->execute("rm -rf /tmp/xchg/bigtmp");
++    '';
++  };
++  */
++
++  libblockdev = makeTest rec {
++    name = "libblockdev";
++    meta.maintainers = [ pkgs.stdenv.lib.maintainers.aszlig ];
++
++    machine = { config, pkgs, ... }: {
++      imports = [ commonMachine ];
++      environment.systemPackages = [
++        # For generating test escrow certificates
++        pkgs.nssTools
++        # While libblockdev is linked against volume_key, the tests require
++        # the 'volume_key' to be in PATH.
++        pkgs.volume_key
++      ];
++    };
++
++    testScript = ''
++      $machine->waitForUnit("multi-user.target");
++      $machine->succeed("${writeTestScript ''
++        ${runTestPython defaultEnv [ pkgs.libblockdev ]} \
++          -m unittest discover -v -s ${pkgs.libblockdev.tests}/ -p '*_test.py'
++      ''}");
++    '';
++  };
++}
