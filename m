@@ -1,132 +1,145 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/88] nixos/storage: Refactor size/grow options
-Date: Sun, 25 Dec 2016 06:10:27 +0000
-Message-ID: <21403.patch.b73449b002dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/88] nixos/tests/storage: Fix size/grow definitions
+Date: Sun, 25 Dec 2016 06:10:28 +0000
+Message-ID: <21403.patch.a5fd32ed7544@nixpkgs.nixlore.dev>
 In-Reply-To: <21403@nixpkgs.nixlore.dev>
 References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/b73449b002dd45948a43a7dbe8a69fc2e0ac9f08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/a5fd32ed75444658a703a95c9f4b8e14134f7baa
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The grow option now is no longer necessary, because the same effect can
-be achieved by setting size to "fill". This also means that setting the
-size option is now mandatory, thus it doesn't have a default value.
+Use the new way to specify sizes as implemented in the previous commit.
 
-Instead of allowing a string for specifying size units we now use
-attribute sets to do so, for example:
-
-storage.partition.foo.size.mb = 123;
-
-This would result into the "foo" partition being created with a size of
-123 MB.
-
-Of course it's possible to specify several units, for example:
-
-storage.partition.foo.size = { mb = 123; kb = 456; b = 789; };
-
-Now the type checking is also improved, so it actually shows more
-information about which value is incorrectly set and why.
+Right now we only specify megabytes in the tests, so the tests do not
+serve as very good examples on different size specifications which we
+need to change soon.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- nixos/modules/tasks/storage.nix | 78 ++++++++++++++++++++++++++-------
- 1 file changed, 62 insertions(+), 16 deletions(-)
+ nixos/tests/storage.nix | 44 ++++++++++++++++++++---------------------
+ 1 file changed, 22 insertions(+), 22 deletions(-)
 
-diff --git a/nixos/modules/tasks/storage.nix b/nixos/modules/tasks/storage.nix
-index ddba145926af..1e4c0b46ada9 100644
---- a/nixos/modules/tasks/storage.nix
-+++ b/nixos/modules/tasks/storage.nix
-@@ -1,27 +1,73 @@
- { lib, ... }:
+diff --git a/nixos/tests/storage.nix b/nixos/tests/storage.nix
+index 4ca07bd174ad..5b686ddeca13 100644
+--- a/nixos/tests/storage.nix
++++ b/nixos/tests/storage.nix
+@@ -125,13 +125,13 @@ in pkgs.lib.mapAttrs mkStorageTest {
+         disk.vdb.clear = true;
+         disk.vdb.initlabel = true;
  
--with lib;
--
- let
--  sizeType = types.either types.int types.str;
-+  inherit (lib) mkOption types;
-+
-+  sizeUnits = {
-+    b = "byte";
-+    kib = "kibibyte";
-+    mib = "mebibyte";
-+    gib = "gibibyte";
-+    tib = "tebibyte";
-+    pib = "pebibyte";
-+    eib = "exbibyte";
-+    zib = "zebibyte";
-+    yib = "yobibyte";
-+    kb = "kilobyte";
-+    mb = "megabyte";
-+    gb = "gigabyte";
-+    tb = "terabyte";
-+    pb = "petabyte";
-+    eb = "exabyte";
-+    zb = "zettabyte";
-+    yb = "yottabyte";
-+  };
-+
-+  assertUnits = attrs: let
-+    quoteUnit = unit: "`${unit}'";
-+    unitList = lib.attrNames sizeUnits;
-+    validStr = lib.concatMapStringsSep ", " quoteUnit (lib.init unitList)
-+             + " or ${quoteUnit (lib.last unitList)}";
-+    errSize = unit: "Size for ${quoteUnit unit} has to be an integer.";
-+    errUnit = unit: "Unit ${quoteUnit unit} is not valid, "
-+                  + "it has to be one of ${validStr}.";
-+    errEmpty = "Size units attribute set cannot be empty.";
-+    assertSize = unit: size: lib.optional (!lib.isInt size) (errSize unit);
-+    assertUnit = unit: size: if sizeUnits ? ${unit} then assertSize unit size
-+                             else lib.singleton (errUnit unit);
-+    assertions = if attrs == {} then lib.singleton errEmpty
-+                 else lib.flatten (lib.mapAttrsToList assertUnit attrs);
-+    strAssertions = lib.concatStringsSep "\n" (assertions);
-+  in if assertions == [] then true else builtins.trace strAssertions false;
-+
-+  sizeType = lib.mkOptionType {
-+    name = "size";
-+    description = "\"fill\", integer in megabytes or attrset of unit -> size";
-+    check = s: s == "fill" || lib.isInt s || (lib.isAttrs s && assertUnits s);
-+    merge = lib.mergeEqualOption;
-+  };
-+
-   deviceType = types.str;
-   volgroupType = types.str;
+-        partition.boot.size = "100M";
++        partition.boot.size.mb = 100;
+         partition.boot.targetDevice = "disk.vdb";
+-        partition.swap.size = "500M";
++        partition.swap.size.mb = 500;
+         partition.swap.targetDevice = "disk.vdb";
+-        partition.nix.size = "500M";
++        partition.nix.size.mb = 500;
+         partition.nix.targetDevice = "disk.vdb";
+-        partition.root.grow = true;
++        partition.root.size = "fill";
+         partition.root.targetDevice = "disk.vdb";
+       };
  
-   commonOptions = {
--    grow = mkOption {
--      type = types.bool;
--      default = false;
--      description = ''
--        Grow the partition to the remaining size of the target device.
--      '';
--    };
--
-     size = mkOption {
--      type = types.nullOr sizeType;
--      default = null;
--      description = ''
--        Size of the partition either as an integer in megabytes or
--        as a string with a size multiplier suffix (M, G, T, ...).
-+      type = sizeType;
-+      example = { gib = 1; mb = 234; };
-+      description = ''
-+        Size of the partition either as an integer in megabytes, an attribute
-+        set of size units or the special string <literal>fill</iiteral> which
-+        uses the remaining size of the target device.
-+
-+        Allowed size units are:
-+        <variablelist>
-+          ${lib.concatStrings (lib.mapAttrsToList (size: desc: ''
-+          <varlistentry>
-+            <term><option>${size}</option></term>
-+            <listitem><para>${desc}</para></listitem>
-+          </varlistentry>
-+          '') sizeUnits)}
-+        </variablelist>
-       '';
-     };
+@@ -179,17 +179,17 @@ in pkgs.lib.mapAttrs mkStorageTest {
+         disk.vdb.clear = true;
+         disk.vdb.initlabel = true;
+ 
+-        partition.swap1.size = "500M";
++        partition.swap1.size.mb = 500;
+         partition.swap1.targetDevice = "disk.vdb";
+-        partition.btrfs1.grow = true;
++        partition.btrfs1.size = "fill";
+         partition.btrfs1.targetDevice = "disk.vdb";
+ 
+         disk.vdc.clear = true;
+         disk.vdc.initlabel = true;
+ 
+-        partition.swap2.size = "500M";
++        partition.swap2.size.mb = 500;
+         partition.swap2.targetDevice = "disk.vdc";
+-        partition.btrfs2.grow = true;
++        partition.btrfs2.size = "fill";
+         partition.btrfs2.targetDevice = "disk.vdc";
+ 
+         btrfs.root.data = 0;
+@@ -227,11 +227,11 @@ in pkgs.lib.mapAttrs mkStorageTest {
+         disk.vdb.clear = true;
+         disk.vdb.initlabel = true;
+ 
+-        partition.swap.size = "500M";
++        partition.swap.size.mb = 500;
+         partition.swap.targetDevice = "disk.vdb";
+-        partition.boot.size = "100M";
++        partition.boot.size.mb = 100;
+         partition.boot.targetDevice = "disk.vdb";
+-        partition.root.grow = true;
++        partition.root.size = "fill";
+         partition.root.targetDevice = "disk.vdb";
+       };
+ 
+@@ -269,21 +269,21 @@ in pkgs.lib.mapAttrs mkStorageTest {
+         disk.vdb.clear = true;
+         disk.vdb.initlabel = true;
+ 
+-        partition.raid01.size = "200M";
++        partition.raid01.size.mb = 200;
+         partition.raid01.targetDevice = "disk.vdb";
+-        partition.swap1.size = "500M";
++        partition.swap1.size.mb = 500;
+         partition.swap1.targetDevice = "disk.vdb";
+-        partition.raid11.grow = true;
++        partition.raid11.size = "fill";
+         partition.raid11.targetDevice = "disk.vdb";
+ 
+         disk.vdc.clear = true;
+         disk.vdc.initlabel = true;
+ 
+-        partition.raid02.size = "200M";
++        partition.raid02.size.mb = 200;
+         partition.raid02.targetDevice = "disk.vdc";
+-        partition.swap2.size = "500M";
++        partition.swap2.size.mb = 500;
+         partition.swap2.targetDevice = "disk.vdc";
+-        partition.raid12.grow = true;
++        partition.raid12.size = "fill";
+         partition.raid12.targetDevice = "disk.vdc";
+ 
+         mdraid.boot.level = 1;
+@@ -331,13 +331,13 @@ in pkgs.lib.mapAttrs mkStorageTest {
+         disk.vdb.clear = true;
+         disk.vdb.initlabel = true;
+ 
+-        partition.raid1.grow = true;
++        partition.raid1.size = "fill";
+         partition.raid1.targetDevice = "disk.vdb";
+ 
+         disk.vdc.clear = true;
+         disk.vdc.initlabel = true;
+ 
+-        partition.raid2.grow = true;
++        partition.raid2.size = "fill";
+         partition.raid2.targetDevice = "disk.vdc";
+ 
+         mdraid.raid.level = 1;
+@@ -350,13 +350,13 @@ in pkgs.lib.mapAttrs mkStorageTest {
+ 
+         volgroup.nixos.devices = [ "luks.volroot" ];
+ 
+-        logvol.boot.size = "200M";
++        logvol.boot.size.mb = 200;
+         logvol.boot.group = "volgroup.nixos";
+ 
+-        logvol.swap.size = "500M";
++        logvol.swap.size.mb = 500;
+         logvol.swap.group = "volgroup.nixos";
+ 
+-        logvol.root.grow = true;
++        logvol.root.size = "fill";
+         logvol.root.group = "volgroup.nixos";
+       };
  
