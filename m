@@ -1,76 +1,320 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/88] python/pyudev: 0.16.1 -> 0.21.0
-Date: Sun, 25 Dec 2016 06:10:17 +0000
-Message-ID: <21403.patch.d99ceaeb9eb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/88] nixos/tests/blivet: Refactor test runner
+Date: Sun, 25 Dec 2016 06:10:18 +0000
+Message-ID: <21403.patch.108ba655a2f7@nixpkgs.nixlore.dev>
 In-Reply-To: <21403@nixpkgs.nixlore.dev>
 References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/d99ceaeb9eb649bccce6fe21037fd7c0c2fc006f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/108ba655a2f79fa1a012442de94d3d10cdc4ae9d
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream changes are a bit longer, see:
+First of all, this gets rid of all the copying of the test sources by
+providing them via a separate output directly from the corresponding
+packages.
 
-https://github.com/pyudev/pyudev/blob/v0.21.0/CHANGES.rst
+This also simplifies the way we retrieve environment variables needed
+for running the tests. Previously we used one derivation for every
+environment variable, the latter being defined in an attrset so we can
+make customizations.
 
-While doCheck is implicitly true, the tests aren't actually hooked into
-setup.py but need to be run via py.test.
+We no longer need these customizations, especially because libblockdev
+and blivet are both rhinstaller projects and pretty much have the same
+testing setup.
 
-I'm not running them on purpose because pyudev's tests assume they're on
-a full-featured (GNU/)Linux system and thus the majority of the tests
-fail.
+So now we gather these variables in one derivation and also do not fetch
+LD_LIBRARY_PATH anymore, because all of the library path references are
+built into the corresponding libraries.
 
-Tested against Python 2.7, 3.4, 3.5 and 3.6.
-
-Note that Python 3.3 doesn't work because the package requires the enum
-module, which is only available since Python 3.4 so I've disabled
-support for Python 3.3 for pyudev.
+I'm also no longer using "with pkgs.lib;" for the whole expression to
+make sure we can catch eval errors very early on (my Vim config does
+"nix-instantiate --parse" when writing the file).
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/top-level/python-packages.nix | 21 +++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+ nixos/tests/blivet.nix                        | 217 +++++++-----------
+ .../libraries/libblockdev/default.nix         |   4 +-
+ .../python-modules/blivet/default.nix         |   5 +
+ 3 files changed, 94 insertions(+), 132 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c1b20380049e..2870f415a7a1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -21072,20 +21072,29 @@ in {
+diff --git a/nixos/tests/blivet.nix b/nixos/tests/blivet.nix
+index 6b6961532094..e5fa676c8be2 100644
+--- a/nixos/tests/blivet.nix
++++ b/nixos/tests/blivet.nix
+@@ -1,156 +1,111 @@
+-{ system ? builtins.currentSystem }:
+-
+-with import ../lib/testing.nix { inherit system; };
+-with import ../lib/qemu-flags.nix;
+-with pkgs.lib;
++{ system ? builtins.currentSystem, debug ? false }:
  
-   pyudev = buildPythonPackage rec {
-     name = "pyudev-${version}";
--    version = "0.16.1";
-+    version = "0.21.0";
+ let
+-  usePythonPackages = pkgs.python3Packages;
+-
+-  mkTestEnvVar = deps: name: { prepend ? "", append ? "" }: let
+-    contentFile = pkgs.stdenv.mkDerivation {
+-      name = "test-env-var-${name}";
+-      buildInputs = deps;
+-      buildCommand = "echo \"\$${name}\" > \"$out\"";
+-    };
+-  in "${name}=\"${prepend}$(< \"${contentFile}\")${append}\"";
+-
+-  mkTestEnvVars = vars: deps:
+-    concatStringsSep " " (mapAttrsToList (mkTestEnvVar deps) vars);
+-
+-  interpreter = usePythonPackages.python.interpreter;
+-
+-  runTestPython = vars: deps: "${mkTestEnvVars vars deps} \"${interpreter}\"";
+-
+-  defaultEnv = {
+-    PYTHONPATH.prepend = ".:";
+-    LD_LIBRARY_PATH = {};
+-    GI_TYPELIB_PATH = {};
+-  };
+-
+-  extractTests = drv: dir: ''
+-    cp -Rd "${drv.overrideDerivation (const {
+-      phases = [ "unpackPhase" "patchPhase" "installPhase" ];
+-      installPhase = ''
+-        mkdir "$out"
+-        cp -Rd "${dir}" "$out/${dir}"
+-      '';
+-    })}/${dir}" .
+-  '';
+-
+-  commonMachine = {
+-    boot.kernelModules = [
+-      "dm-bufio"
+-      "dm-cache"
+-      "dm-cache-cleaner"
+-      "dm-cache-mq"
+-      "dm-mirror"
+-      "dm-multipath"
+-      "dm-persistent-data"
+-      "dm-raid"
+-      "dm-snapshot"
+-      "dm-thin-pool"
+-      "zram"
+-    ];
+-    boot.supportedFilesystems = [ "btrfs" "jfs" "reiserfs" "xfs" ];
+-    virtualisation.memorySize = 768;
+-    virtualisation.emptyDiskImages = [ 10240 ];
+-    fileSystems."/scratch" = {
+-      device = "/dev/vdb";
+-      fsType = "ext4";
+-      autoFormat = true;
+-    };
+-  };
+-
+-  writeTestScript = commands: pkgs.writeScript "run-tests.sh" ''
+-    #!${pkgs.stdenv.shell} -e
+-
+-    # Use the hosts temporary directory, because we have a tmpfs within the VM
+-    # and we don't want to increase the memory size of the VM for no reason.
+-    mkdir -p /scratch/tmp
+-    TMPDIR=/scratch/tmp
+-    export TMPDIR
+-
+-    # Tests are put into the current working directory so let's make sure we are
+-    # actually using the additional disk instead of the tmpfs.
+-    cd /scratch
+-
+-    ${commands}
+-  '';
+-
+-in {
+-  /*
+-  blivet = makeTest rec {
+-    name = "blivet";
+-    meta.maintainers = [ pkgs.stdenv.lib.maintainers.aszlig ];
++  inherit (import ../lib/testing.nix { inherit system; }) pkgs makeTest;
++  inherit (pkgs) lib;
  
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/p/pyudev/${name}.tar.gz";
--      sha256 = "765d1c14bd9bd031f64e2612225621984cb2bbb8cbc0c03538bcc4c735ff1c95";
-+      sha256 = "0arz0dqp75sszsmgm6vhg92n1lsx91ihddx3m944f4ah0487ljq9";
-     };
+-    machine = commonMachine;
+-
+-    debugBlivet       = false;
+-    debugProgramCalls = false;
+-
+-    blivetTestRunner = pkgs.writeText "run-blivet-tests.py" ''
++  mkCommonTest = name: attrs@{ package, ... }: let
++    pythonTestRunner = pkgs.writeText "run-python-tests.py" ''
+       import sys
+       import logging
  
-+    disabled = isPy33;
-+
-     postPatch = ''
--      sed -i -e '/udev_library_name/,/^ *libudev/ {
--        s|CDLL([^,]*|CDLL("${pkgs.systemd.lib}/lib/libudev.so.1"|p; d
--      }' pyudev/_libudev.py
-+      sed -i -e '/library_name *= */d' -e 's/library_name/name/g' \
-+        src/pyudev/_ctypeslib/utils.py
-+
-+      sed -i -e '/load_ctypes_library/ {
-+        s,"libc","${stdenv.glibc.out}/lib/libc.so.6",g
-+        s,'\'''udev'\''',"${pkgs.systemd.lib}/lib/libudev.so",g
-+      }' src/pyudev/_os/pipe.py src/pyudev/core.py
+       from unittest import TestLoader
+       from unittest.runner import TextTestRunner
+ 
+-      ${pkgs.lib.optionalString debugProgramCalls ''
+-        blivet_program_log = logging.getLogger("program")
+-        blivet_program_log.setLevel(logging.DEBUG)
+-        blivet_program_log.addHandler(logging.StreamHandler(sys.stderr))
+-      ''}
+-
+-      ${pkgs.lib.optionalString debugBlivet ''
+-        blivet_log = logging.getLogger("blivet")
+-        blivet_log.setLevel(logging.DEBUG)
+-        blivet_log.addHandler(logging.StreamHandler(sys.stderr))
+-      ''}
++      ${attrs.extraCode or ""}
+ 
++      testdir = '${package.tests}/tests/'
++      sys.path.insert(0, '${package.tests}')
+       runner = TextTestRunner(verbosity=2, failfast=False, buffer=False)
+-      result = runner.run(TestLoader().discover('tests/', pattern='*_test.py'))
++      result = runner.run(TestLoader().discover(testdir, pattern='*_test.py'))
+       sys.exit(not result.wasSuccessful())
      '';
  
--    propagatedBuildInputs = with self; [ pkgs.systemd ];
-+    # Note that tests aren't actually run, because there is no setup.py hook.
-+    # This is fine because the tests would fail in the builder sandbox anyway.
-+    checkInputs = with self; [ pytest mock docutils hypothesis ];
-+    propagatedBuildInputs = [ self.six pkgs.systemd ];
+-    blivetDeps = with usePythonPackages; [ blivet mock six ];
+-
+-    blivetTest = writeTestScript ''
+-      ${extractTests usePythonPackages.blivet "tests"}
+-      ${runTestPython defaultEnv blivetDeps} "${blivetTestRunner}"
++    testRunner = let
++      testVars = [ "PYTHONPATH" "GI_TYPELIB_PATH" ];
++      varsRe = lib.concatStringsSep "|" testVars;
++      testEnv = pkgs.runCommand "test-env" {
++        buildInputs = lib.singleton package ++ (attrs.extraDeps or []);
++      } "set | sed -nr -e '/^(${varsRe})/s/^/export /p' > \"$out\"";
++      interpreter = pkgs.python3Packages.python.interpreter;
++    in pkgs.writeScript "run-tests.sh" ''
++      #!${pkgs.stdenv.shell} -e
++
++      # Use the hosts temporary directory, because we have a tmpfs within
++      # the VM and we don't want to increase the memory size of the VM for
++      # no reason.
++      mkdir -p /scratch/tmp
++      TMPDIR=/scratch/tmp
++      export TMPDIR
++
++      # Tests are put into the current working directory so let's make sure
++      # we are actually using the additional disk instead of the tmpfs.
++      cd /scratch
++
++      source ${lib.escapeShellArg testEnv}
++      exec ${lib.escapeShellArg pkgs.python3Packages.python.interpreter} \
++        ${lib.escapeShellArg pythonTestRunner}
+     '';
  
-     meta = {
-       homepage = "http://pyudev.readthedocs.org/";
++  in makeTest {
++    inherit name;
++
++    machine = {
++      boot.kernelModules = [
++        "dm-bufio"
++        "dm-cache"
++        "dm-cache-cleaner"
++        "dm-cache-mq"
++        "dm-mirror"
++        "dm-multipath"
++        "dm-persistent-data"
++        "dm-raid"
++        "dm-snapshot"
++        "dm-thin-pool"
++        "zram"
++      ];
++      boot.supportedFilesystems = [ "btrfs" "jfs" "reiserfs" "xfs" ];
++      virtualisation.memorySize = 768;
++      virtualisation.emptyDiskImages = [ 10240 ];
++      environment.systemPackages = attrs.extraSystemDeps or [];
++      fileSystems."/scratch" = {
++        device = "/dev/vdb";
++        fsType = "ext4";
++        autoFormat = true;
++      };
++    };
++
+     testScript = ''
+       $machine->waitForUnit("multi-user.target");
+-      $machine->succeed("p
+-      ${runTestPython defaultEnv} "${blivetTestRunner}"
+-      ${blivetTest}");
+-      $machine->execute("rm -rf /tmp/xchg/bigtmp");
++      $machine->succeed("${testRunner}");
+     '';
+-  };
+-  */
+ 
+-  libblockdev = makeTest rec {
+-    name = "libblockdev";
+     meta.maintainers = [ pkgs.stdenv.lib.maintainers.aszlig ];
++  };
+ 
+-    machine = { config, pkgs, ... }: {
+-      imports = [ commonMachine ];
+-      environment.systemPackages = [
+-        # For generating test escrow certificates
+-        pkgs.nssTools
+-        # While libblockdev is linked against volume_key, the tests require
+-        # the 'volume_key' to be in PATH.
+-        pkgs.volume_key
+-      ];
+-    };
+-
+-    testScript = ''
+-      $machine->waitForUnit("multi-user.target");
+-      $machine->succeed("${writeTestScript ''
+-        ${runTestPython defaultEnv [ pkgs.libblockdev ]} \
+-          -m unittest discover -v -s ${pkgs.libblockdev.tests}/ -p '*_test.py'
+-      ''}");
++in {
++  blivet = mkCommonTest "blivet" rec {
++    package = pkgs.python3Packages.blivet;
++    extraDeps = [ pkgs.python3Packages.mock ];
++    extraCode = lib.optionalString debug ''
++      blivet_program_log = logging.getLogger("program")
++      blivet_program_log.setLevel(logging.DEBUG)
++      blivet_program_log.addHandler(logging.StreamHandler(sys.stderr))
++
++      blivet_log = logging.getLogger("blivet")
++      blivet_log.setLevel(logging.DEBUG)
++      blivet_log.addHandler(logging.StreamHandler(sys.stderr))
+     '';
+   };
++
++  libblockdev = mkCommonTest "libblockdev" rec {
++    package = pkgs.libblockdev;
++    extraSystemDeps = [
++      # For generating test escrow certificates
++      pkgs.nssTools
++      # While libblockdev is linked against volume_key,
++      # the tests require the 'volume_key' to be in PATH.
++      pkgs.volume_key
++    ];
++  };
+ }
+diff --git a/pkgs/development/libraries/libblockdev/default.nix b/pkgs/development/libraries/libblockdev/default.nix
+index 03de231a9e88..ec1966ef93d4 100644
+--- a/pkgs/development/libraries/libblockdev/default.nix
++++ b/pkgs/development/libraries/libblockdev/default.nix
+@@ -105,7 +105,9 @@ in stdenv.mkDerivation rec {
+   postInstall = ''
+     sed -i -e 's,^ *sonames *= *,&'"$out/lib/"',' \
+       "$out/etc/libblockdev/conf.d/"*
+-    cp -Rd tests "$tests"
++
++    mkdir "$tests"
++    cp -Rd tests "$tests/"
+   '';
+ 
+   meta = {
+diff --git a/pkgs/development/python-modules/blivet/default.nix b/pkgs/development/python-modules/blivet/default.nix
+index 42a7401b09d6..c5f69bd63b6e 100644
+--- a/pkgs/development/python-modules/blivet/default.nix
++++ b/pkgs/development/python-modules/blivet/default.nix
+@@ -35,6 +35,11 @@ in buildPythonPackage rec {
+     six
+   ];
+ 
++  postInstall = ''
++    mkdir "$tests"
++    cp -Rd tests "$tests/"
++  '';
++
+   # Tests are in nixos/tests/blivet.nix.
+   doCheck = false;
+ 
