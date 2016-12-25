@@ -1,27 +1,43 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.voltron: init at 0.1.7
-Date: Sun, 25 Dec 2016 08:42:58 +0000
-Message-ID: <21398.rc93825543@nixpkgs.nixlore.dev>
-In-Reply-To: <21398.patch.f66bef78d49f@nixpkgs.nixlore.dev>
-References: <21398@nixpkgs.nixlore.dev> <21398.patch.f66bef78d49f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox, thunderbird: add updateScript
+Date: Sun, 25 Dec 2016 08:43:27 +0000
+Message-ID: <21405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21398#discussion_r93825543
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21405
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -31763,6 +31763,128 @@ EOF
-> [...]
-> +    src = pkgs.fetchurl {
-> +      url = "mirror://pypi/r/${pname}/${name}.tar.gz";
-> +      sha256 = "0k19knydh0fzd7w12lfy18arl1ndwa0zln33vsb37yv1iw9w06x9";
-> +    };
-> +    meta = {
-> +      description = "Use requests to talk HTTP via a UNIX domain socket";
-> +      homepage    = "https://github.com/msabramo/requests-unixsocket";
-> +      license     = licenses.apache;
+###### Motivation for this change
 
-licenses.asl20
+Automating updating packages (#20844).
+
+```
+nix-shell maintainers/scripts/update.nix --argstr package firefox-unwrapped
+nix-shell maintainers/scripts/update.nix --argstr package firefox-esr-unwrapped
+nix-shell maintainers/scripts/update.nix --argstr package thunderbird
+```
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc: @garbas
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21405
+base-commit: 1d67f6e3eafc2c5f9a7f8b986f2f18d027cd2b2f
