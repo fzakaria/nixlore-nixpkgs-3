@@ -1,15 +1,15 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Small improvements to development GHC derivations
-Date: Sun, 25 Dec 2016 09:08:57 +0000
-Message-ID: <21393.c269115211@nixpkgs.nixlore.dev>
-In-Reply-To: <21393@nixpkgs.nixlore.dev>
-References: <21393@nixpkgs.nixlore.dev>
+Subject: Re: buildFHSUserEnv: Create a setuid wrapper
+Date: Sun, 25 Dec 2016 09:10:31 +0000
+Message-ID: <21387.c269115239@nixpkgs.nixlore.dev>
+In-Reply-To: <21387@nixpkgs.nixlore.dev>
+References: <21387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21393#issuecomment-269115211
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21387#issuecomment-269115239
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, `nokinds`  had to go quite a while ago, thank you for cleaning it up @mpickering! (And shame on me for not doing it earlier..)
+Let's close this -- if someone believes that setuid wrapper may still be useful in some form, feel free to reopen and describe your idea!
