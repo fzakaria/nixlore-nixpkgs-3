@@ -1,43 +1,138 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/88] nixos/tests/blivet: Add support for HFS+
-Date: Sun, 25 Dec 2016 06:10:42 +0000
-Message-ID: <21403.patch.1c746cc0392a@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/88] blivet: Include patch fixing tests
+Date: Sun, 25 Dec 2016 06:10:43 +0000
+Message-ID: <21403.patch.ddc083d8729d@nixpkgs.nixlore.dev>
 In-Reply-To: <21403@nixpkgs.nixlore.dev>
 References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/1c746cc0392ab4a9815441121dbab4ae7cc0eb2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/ddc083d8729dfdb77cf160efc3df100658a539ec
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed for the macefi and HFS tests and I'm adding solely for
-the sake of completeness so that we have the biggest test coverage
-possible.
+So it turned out that the test failures we get with tmpfs are actually
+an upstream problem because they seem to be not running tests that
+require to be run as root. Here is a paste from an earlier run posted by
+@vojtechtrefny:
+
+https://paste.fedoraproject.org/518572/33694971/
+
+The patch I'm using here is from @vojtechtrefny as well (pull request
+rhinstaller/blivet#532) and should not only fix the tmpfs tests but a
+few other issues.
+
+After running the test suite with this patch applied the tests are now
+succeeding:
+
+https://headcounter.org/hydra/log/ncy4wdpnhzww5yfqv9p8l9cl97dp3cac-vm-test-run-blivet.drv
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- nixos/tests/blivet.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../python-modules/blivet/default.nix         |  2 +-
+ .../python-modules/blivet/test-fixes.patch    | 82 +++++++++++++++++++
+ 2 files changed, 83 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/blivet/test-fixes.patch
 
-diff --git a/nixos/tests/blivet.nix b/nixos/tests/blivet.nix
-index fdfd163f6e49..3d8f19b9a629 100644
---- a/nixos/tests/blivet.nix
-+++ b/nixos/tests/blivet.nix
-@@ -62,12 +62,14 @@ let
-         "dm-raid"
-         "dm-snapshot"
-         "dm-thin-pool"
-+        "hfsplus"
-         "zram"
-       ];
-       boot.supportedFilesystems = [ "btrfs" "jfs" "reiserfs" "xfs" ];
-       virtualisation.memorySize = 768;
-       virtualisation.emptyDiskImages = [ 10240 ];
--      environment.systemPackages = attrs.extraSystemDeps or [];
-+      environment.systemPackages = [ pkgs.hfsprogs ]
-+                                ++ (attrs.extraSystemDeps or []);
-       fileSystems."/scratch" = {
-         device = "/dev/vdb";
-         fsType = "ext4";
+diff --git a/pkgs/development/python-modules/blivet/default.nix b/pkgs/development/python-modules/blivet/default.nix
+index fb78f9d65f56..0a8cabd2352b 100644
+--- a/pkgs/development/python-modules/blivet/default.nix
++++ b/pkgs/development/python-modules/blivet/default.nix
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   # Only works with Python 3!
+   disabled = !isPy3k;
+ 
+-  patches = [ ./no-hawkey.patch ];
++  patches = [ ./no-hawkey.patch ./test-fixes.patch ];
+ 
+   postPatch = ''
+     cat > blivet/kickstart_stubs.py <<EOF
+diff --git a/pkgs/development/python-modules/blivet/test-fixes.patch b/pkgs/development/python-modules/blivet/test-fixes.patch
+new file mode 100644
+index 000000000000..9d1dfeffe73f
+--- /dev/null
++++ b/pkgs/development/python-modules/blivet/test-fixes.patch
+@@ -0,0 +1,82 @@
++From 5ce95c061a340d14addb88914b08e3be64b62248 Mon Sep 17 00:00:00 2001
++From: Vojtech Trefny <vtrefny@redhat.com>
++Date: Mon, 2 Jan 2017 15:20:07 +0100
++Subject: [PATCH 1/3] Fix task availability test
++
++---
++ tests/devices_test/dependencies_test.py | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/tests/devices_test/dependencies_test.py b/tests/devices_test/dependencies_test.py
++index 9f2d82e..bf264fe 100644
++--- a/tests/devices_test/dependencies_test.py
+++++ b/tests/devices_test/dependencies_test.py
++@@ -63,6 +63,7 @@ def test_availability_mdraidplugin(self):
++ 
++         # dev is not among its unavailable dependencies
++         availability.BLOCKDEV_MDRAID_PLUGIN._method = availability.AvailableMethod
+++        availability.MKFS_HFSPLUS_APP._method = availability.AvailableMethod  # macefi
++         self.assertNotIn(availability.BLOCKDEV_MDRAID_PLUGIN, self.luks.unavailable_dependencies)
++         self.assertIsNotNone(ActionCreateDevice(self.luks))
++         self.assertIsNotNone(ActionDestroyDevice(self.luks))
++
++From 1101460899ba08f65bedff22e7d08a6df1f1015b Mon Sep 17 00:00:00 2001
++From: Vojtech Trefny <vtrefny@redhat.com>
++Date: Mon, 2 Jan 2017 15:20:43 +0100
++Subject: [PATCH 2/3] Fix resize test in fstesting
++
++Resizing raises DeviceFormatError, not FSError (changed in
++298984306e6e56f43444f73eed075db54dd0a057).
++---
++ tests/formats_test/fstesting.py | 6 +++---
++ 1 file changed, 3 insertions(+), 3 deletions(-)
++
++diff --git a/tests/formats_test/fstesting.py b/tests/formats_test/fstesting.py
++index 0f7ddc4..7b7bbc6 100644
++--- a/tests/formats_test/fstesting.py
+++++ b/tests/formats_test/fstesting.py
++@@ -6,7 +6,7 @@
++ import tempfile
++ 
++ from tests import loopbackedtestcase
++-from blivet.errors import FSError, FSResizeError
+++from blivet.errors import FSError, FSResizeError, DeviceFormatError
++ from blivet.size import Size, ROUND_DOWN
++ from blivet.formats import fs
++ 
++@@ -199,9 +199,9 @@ def test_resize(self):
++         if not can_resize(an_fs):
++             self.assertFalse(an_fs.resizable)
++             # Not resizable, so can not do resizing actions.
++-            with self.assertRaises(FSError):
+++            with self.assertRaises(DeviceFormatError):
++                 an_fs.target_size = Size("64 MiB")
++-            with self.assertRaises(FSError):
+++            with self.assertRaises(DeviceFormatError):
++                 an_fs.do_resize()
++         else:
++             self.assertTrue(an_fs.resizable)
++
++From df69e6ce760df62b56a2d46d1891aff638a21440 Mon Sep 17 00:00:00 2001
++From: Vojtech Trefny <vtrefny@redhat.com>
++Date: Mon, 2 Jan 2017 15:23:15 +0100
++Subject: [PATCH 3/3] Do not try to search for 'tmpfs' devices in udev database
++
++There is no "real" tmpfs device, so we can't find it using udev.
++---
++ blivet/mounts.py | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/blivet/mounts.py b/blivet/mounts.py
++index c787fde..26df6f0 100644
++--- a/blivet/mounts.py
+++++ b/blivet/mounts.py
++@@ -112,7 +112,7 @@ def get_mountpoints(self, devspec, subvolspec=None):
++             subvolspec = str(subvolspec)
++ 
++         # devspec == None means "get 'nodev' mount points"
++-        if devspec is not None:
+++        if devspec not in (None, "tmpfs"):
++             # use the canonical device path (if available)
++             canon_devspec = resolve_devspec(devspec, sysname=True)
++             if canon_devspec is not None:
