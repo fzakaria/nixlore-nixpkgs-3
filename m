@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 0.6.5.8 -> 0.7.0-rc2
-Date: Sun, 25 Dec 2016 23:10:47 +0000
-Message-ID: <21359.c269141152@nixpkgs.nixlore.dev>
-In-Reply-To: <21359@nixpkgs.nixlore.dev>
-References: <21359@nixpkgs.nixlore.dev>
+Subject: Re: `openssl ciphers ALL:-EXP:-SRP:-SEED:-CAMELLIA:-DSS:-RC2:-DES-CBC-MD5:-DES-CBC3-MD5 | grep DH-DSS-AES256-GCM-SHA384` returns a result when it shouldn't
+Date: Sun, 25 Dec 2016 23:41:27 +0000
+Message-ID: <21408.c269141951@nixpkgs.nixlore.dev>
+In-Reply-To: <21408@nixpkgs.nixlore.dev>
+References: <21408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21359#issuecomment-269141152
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21408#issuecomment-269141951
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm against merging this as is as ZFS is a fairly critical system piece and I'm not sure we want something with -rc suffix and "not recommended for production" here. On the other hand I fully support adding it as `zfs-unstable`, `zfs-rc` or something similar and advertising it for those who feel lucky and need it to run on the latest kernels. What do you think?
+Not yet. I wasn't sure if it was NixOS specific or not and was waiting for results from another OS. I'm reporting it now, though!
