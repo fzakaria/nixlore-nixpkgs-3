@@ -1,177 +1,152 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/88] libblockdev: Skip tests using fake paths/utils
-Date: Sun, 25 Dec 2016 06:10:14 +0000
-Message-ID: <21403.patch.f26b8d8f704e@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/88] parted: Add patch to correctly get sector size
+Date: Sun, 25 Dec 2016 06:10:15 +0000
+Message-ID: <21403.patch.96f98dd47d9d@nixpkgs.nixlore.dev>
 In-Reply-To: <21403@nixpkgs.nixlore.dev>
 References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/f26b8d8f704e904bae1c3e0a304789205bf97fc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/96f98dd47d9d11f34e64ca464d1f2600515d22c6
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These tests are irrelevant on Nix(OS) because we ship libblockdev with
-all the binary paths directly built in (bin-paths.patch and "binPaths"
-attribute), so there is no way to actually fake these utilities except
-by rebuilding the package.
+Once again a patch from Fedora:
 
-Apart from that the tests try to recompile libblockdev on-the-fly to
-check whether plugin loading works correctly. This is also a non-issue
-with Nix, because *all* plugins are always available.
+http://pkgs.fedoraproject.org/cgit/rpms/parted.git/tree/0031-Use-BLKSSZGET-to-get-device-sector-size-in-_device_p.patch
 
-So the tests.patch skips all of these tests involving these non-issues.
+Submitted upstream at:
+
+http://lists.alioth.debian.org/pipermail/parted-devel/2016-March/004817.html
+
+This fixes the remaining failing tests for libblockdev.
+
+Tested by building against i686-linux and x86_64-linux.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- .../libraries/libblockdev/default.nix         |   2 +-
- .../libraries/libblockdev/tests.patch         | 126 ++++++++++++++++++
- 2 files changed, 127 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/libblockdev/tests.patch
+ pkgs/tools/misc/parted/default.nix            |   1 +
+ .../parted/fix-determining-sector-size.patch  | 101 ++++++++++++++++++
+ 2 files changed, 102 insertions(+)
+ create mode 100644 pkgs/tools/misc/parted/fix-determining-sector-size.patch
 
-diff --git a/pkgs/development/libraries/libblockdev/default.nix b/pkgs/development/libraries/libblockdev/default.nix
-index 317d07d6658f..03de231a9e88 100644
---- a/pkgs/development/libraries/libblockdev/default.nix
-+++ b/pkgs/development/libraries/libblockdev/default.nix
-@@ -64,7 +64,7 @@ in stdenv.mkDerivation rec {
-     sha256 = "17q07bvh61l0d9iq9y30fgsa4yigsxkp4b93c6dyb7p1nzmb2085";
+diff --git a/pkgs/tools/misc/parted/default.nix b/pkgs/tools/misc/parted/default.nix
+index 26a869b7428a..85a905afd090 100644
+--- a/pkgs/tools/misc/parted/default.nix
++++ b/pkgs/tools/misc/parted/default.nix
+@@ -14,6 +14,7 @@ stdenv.mkDerivation rec {
    };
  
--  patches = [ ./bin-paths.patch ];
-+  patches = [ ./bin-paths.patch ./tests.patch ];
- 
-   outputs = [ "out" "tests" ];
- 
-diff --git a/pkgs/development/libraries/libblockdev/tests.patch b/pkgs/development/libraries/libblockdev/tests.patch
+   patches = [
++    ./fix-determining-sector-size.patch
+     ./add-libparted-fs-resize.pc.patch
+     ./fix-fat16-resize-crash.patch
+   ] ++ stdenv.lib.optional doCheck ./gpt-unicode-test-fix.patch;
+diff --git a/pkgs/tools/misc/parted/fix-determining-sector-size.patch b/pkgs/tools/misc/parted/fix-determining-sector-size.patch
 new file mode 100644
-index 000000000000..cc329ecdc7bf
+index 000000000000..b458a2d937d3
 --- /dev/null
-+++ b/pkgs/development/libraries/libblockdev/tests.patch
-@@ -0,0 +1,126 @@
-+diff --git a/tests/library_test.py b/tests/library_test.py
-+index 100889b..df94c07 100644
-+--- a/tests/library_test.py
-++++ b/tests/library_test.py
-+@@ -15,15 +15,11 @@ class LibraryOpsTestCase(unittest.TestCase):
-+         self.addCleanup(self._clean_up)
++++ b/pkgs/tools/misc/parted/fix-determining-sector-size.patch
+@@ -0,0 +1,101 @@
++From 61dd3d4c5eb782eb43caa95342e63727db3f8281 Mon Sep 17 00:00:00 2001
++From: David Cantrell <dcantrell@redhat.com>
++Date: Thu, 17 Mar 2016 09:24:55 -0400
++Subject: [PATCH] Use BLKSSZGET to get device sector size in
++ _device_probe_geometry()
++
++Seen on certain newer devices (such as >32G SDHC memory cards), the
++HDIO_GETGEO ioctl does not return useful information.  The libparted
++code records hardware and bios reported geometry information, but all of
++that is largely unusable these days.  The information is used in the
++PedConstraint code for aligning partitions.  The sector count is most
++useful.  Rather than only trying HDIO_GETGIO, first initialize the
++bios_geom fields to 0 and then use BLKSSZGET to capture the sector size.
++If that fails, try HDIO_GETGEO.  And if that fails, raise a warning and
++fall back on the library's default sector size macro.
++
++This problem showed up on Raspberry Pi devices where users were
++attempting to grow a partition to fill the SDHC card.  Using the
++optimal_aligned_constraint returned invalid geometry information
++(98703359 instead of 124735488 sectors).  The issue was reported here:
++
++    https://github.com/fedberry/fedberry/issues/8
++
++And to the pyparted project:
++
++    https://github.com/rhinstaller/pyparted/issues/25
++
++I've applied this patch locally to parted, rebuilt, and reinstalled it
++and it is working correctly for the problem SDHC cards.
++
++Signed-off-by: Brian C. Lane <bcl@redhat.com>
++---
++ libparted/arch/linux.c | 40 +++++++++++++++++++++++++---------------
++ 1 file changed, 25 insertions(+), 15 deletions(-)
++
++diff --git a/libparted/arch/linux.c b/libparted/arch/linux.c
++index 1198f52..326b956 100644
++--- a/libparted/arch/linux.c
+++++ b/libparted/arch/linux.c
++@@ -852,6 +852,7 @@ _device_probe_geometry (PedDevice* dev)
++         LinuxSpecific*          arch_specific = LINUX_SPECIFIC (dev);
++         struct stat             dev_stat;
++         struct hd_geometry      geometry;
+++        int                     sector_size = 0;
 + 
-+     def _clean_up(self):
-+-        # change the sources back and recompile
-+-        os.system("sed -ri 's?1024;//test-change?BD_LVM_MAX_LV_SIZE;?' src/plugins/lvm.c > /dev/null")
-+-        os.system("make -C src/plugins/ libbd_lvm.la &> /dev/null")
-+-
-+         # try to get everything back to normal by (re)loading all plugins
-+         BlockDev.reinit(None, True, None)
++         if (!_device_stat (dev, &dev_stat))
++                 return 0;
++@@ -863,26 +864,35 @@ _device_probe_geometry (PedDevice* dev)
++         if (!dev->length)
++                 return 0;
 + 
-+     # recompiles the LVM plugin
-+-    @unittest.skipIf("SKIP_SLOW" in os.environ, "skipping slow tests")
-++    @unittest.skip("Do not assume that the source code is available")
-+     def test_reload(self):
-+         """Verify that reloading plugins works as expected"""
++-        /* The GETGEO ioctl is no longer useful (as of linux 2.6.x).  We could
++-         * still use it in 2.4.x, but this is contentious.  Perhaps we should
++-         * move to EDD. */
++-        dev->bios_geom.sectors = 63;
++-        dev->bios_geom.heads = 255;
++-        dev->bios_geom.cylinders
++-                = dev->length / (63 * 255);
+++        /* initialize the bios_geom values to something */
+++        dev->bios_geom.sectors = 0;
+++        dev->bios_geom.heads = 0;
+++        dev->bios_geom.cylinders = 0;
 + 
-+@@ -55,7 +51,7 @@ class LibraryOpsTestCase(unittest.TestCase):
-+         self.assertTrue(BlockDev.reinit(None, True, None))
++-        /* FIXME: what should we put here?  (TODO: discuss on linux-kernel) */
++-        if (!ioctl (arch_specific->fd, HDIO_GETGEO, &geometry)
+++        if (!ioctl (arch_specific->fd, BLKSSZGET, &sector_size)) {
+++                /* get the sector count first */
+++                dev->bios_geom.sectors = 1 + (sector_size / PED_SECTOR_SIZE_DEFAULT);
+++                dev->bios_geom.heads = 255;
+++        } else if (!ioctl (arch_specific->fd, HDIO_GETGEO, &geometry)
++                         && geometry.sectors && geometry.heads) {
++-                dev->hw_geom.sectors = geometry.sectors;
++-                dev->hw_geom.heads = geometry.heads;
++-                dev->hw_geom.cylinders
++-                        = dev->length / (dev->hw_geom.heads
++-                                         * dev->hw_geom.sectors);
+++                /* if BLKSSZGET failed, try the deprecated HDIO_GETGEO */
+++                dev->bios_geom.sectors = geometry.sectors;
+++                dev->bios_geom.heads = geometry.heads;
++         } else {
++-                dev->hw_geom = dev->bios_geom;
+++                ped_exception_throw (
+++                        PED_EXCEPTION_WARNING,
+++                        PED_EXCEPTION_OK,
+++                        _("Could not determine sector size for %s: %s.\n"
+++                          "Using the default sector size (%lld)."),
+++                        dev->path, strerror (errno), PED_SECTOR_SIZE_DEFAULT);
+++                dev->bios_geom.sectors = 2;
+++                dev->bios_geom.heads = 255;
++         }
 + 
-+     # recompiles the LVM plugin
-+-    @unittest.skipIf("SKIP_SLOW" in os.environ, "skipping slow tests")
-++    @unittest.skip("Do not assume that the source code is available")
-+     def test_force_plugin(self):
-+         """Verify that forcing plugin to be used works as expected"""
+++        dev->bios_geom.cylinders
+++                = dev->length / (dev->bios_geom.heads
+++                                 * dev->bios_geom.sectors);
+++        dev->hw_geom = dev->bios_geom;
++         return 1;
++ }
 + 
-+@@ -101,7 +97,7 @@ class LibraryOpsTestCase(unittest.TestCase):
-+         self.assertEqual(BlockDev.lvm_get_max_lv_size(), orig_max_size)
-+ 
-+     # recompiles the LVM plugin
-+-    @unittest.skipIf("SKIP_SLOW" in os.environ, "skipping slow tests")
-++    @unittest.skip("Do not assume that the source code is available")
-+     def test_plugin_priority(self):
-+         """Verify that preferring plugin to be used works as expected"""
-+ 
-+@@ -164,7 +160,7 @@ class LibraryOpsTestCase(unittest.TestCase):
-+         os.system ("rm -f src/plugins/.libs/libbd_lvm2.so")
-+ 
-+     # recompiles the LVM plugin
-+-    @unittest.skipIf("SKIP_SLOW" in os.environ, "skipping slow tests")
-++    @unittest.skip("Do not assume that the source code is available")
-+     def test_plugin_fallback(self):
-+         """Verify that fallback when loading plugins works as expected"""
-+ 
-+diff --git a/tests/overrides_hack.py b/tests/overrides_hack.py
-+index 0f10ee5..50a4dea 100644
-+--- a/tests/overrides_hack.py
-++++ b/tests/overrides_hack.py
-+@@ -6,5 +6,6 @@ if not gi.overrides.__path__[0].endswith("src/python/gi/overrides"):
-+         if path.endswith("src/python/gi/overrides"):
-+             local_overrides = path
-+ 
-+-    gi.overrides.__path__.remove(local_overrides)
-+-    gi.overrides.__path__.insert(0, local_overrides)
-++    if local_overrides is not None:
-++        gi.overrides.__path__.remove(local_overrides)
-++        gi.overrides.__path__.insert(0, local_overrides)
-+diff --git a/tests/utils.py b/tests/utils.py
-+index d523fb9..644b39b 100644
-+--- a/tests/utils.py
-++++ b/tests/utils.py
-+@@ -2,6 +2,7 @@ import os
-+ import tempfile
-+ from contextlib import contextmanager
-+ from itertools import chain
-++import unittest
-+ 
-+ from gi.repository import GLib
-+ 
-+@@ -41,34 +42,12 @@ def udev_settle():
-+ 
-+ @contextmanager
-+ def fake_utils(path="."):
-+-    old_path = os.environ.get("PATH", "")
-+-    if old_path:
-+-        new_path = path + ":" + old_path
-+-    else:
-+-        new_path = path
-+-    os.environ["PATH"] = new_path
-+-
-+-    try:
-+-        yield
-+-    finally:
-+-        os.environ["PATH"] = old_path
-++    msg = "Nix package has executable files built-in,"
-++    msg += " so the tests can't fake utilities!"
-++    raise unittest.SkipTest(msg)
-+ 
-+ @contextmanager
-+ def fake_path(path=None, keep_utils=None):
-+-    keep_utils = keep_utils or []
-+-    created_utils = set()
-+-    if path:
-+-        for util in keep_utils:
-+-            util_path = GLib.find_program_in_path(util)
-+-            if util_path:
-+-                os.symlink(util_path, os.path.join(path, util))
-+-                created_utils.add(util)
-+-    old_path = os.environ.get("PATH", "")
-+-    os.environ["PATH"] = path or ""
-+-
-+-    try:
-+-        yield
-+-    finally:
-+-        os.environ["PATH"] = old_path
-+-        for util in created_utils:
-+-            os.unlink(os.path.join(path, util))
-++    msg = "Nix package has executable files built-in,"
-++    msg += " so the tests can't fake utilities!"
-++    raise unittest.SkipTest(msg)
-+diff --git a/tests/utils_test.py b/tests/utils_test.py
-+index 71ff94e..a25b9f3 100644
-+--- a/tests/utils_test.py
-++++ b/tests/utils_test.py
-+@@ -87,6 +87,7 @@ class UtilsExecLoggingTest(unittest.TestCase):
-+         self.assertEqual(BlockDev.utils_version_cmp("1.1.1", "1.1.1-1"), -1)
-+         self.assertEqual(BlockDev.utils_version_cmp("1.1.2", "1.2"), -1)
-+ 
-++    @unittest.skip("Nix package has executables built-in!")
-+     def test_util_version(self):
-+         """Verify that checking utility availability works as expected"""
-+ 
++-- 
++2.5.0
++
