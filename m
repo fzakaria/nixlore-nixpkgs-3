@@ -1,87 +1,81 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/88] nixos/storage: Validate device specification names
-Date: Sun, 25 Dec 2016 06:10:39 +0000
-Message-ID: <21403.patch.0fdc325fe6aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/88] nixos/storage: Gracefully handle storage.btrfs
+Date: Sun, 25 Dec 2016 06:10:40 +0000
+Message-ID: <21403.patch.6217686df59b@nixpkgs.nixlore.dev>
 In-Reply-To: <21403@nixpkgs.nixlore.dev>
 References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/0fdc325fe6aa4393a701011fe3cb58249313dcab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/6217686df59b93868776dac35ee8560ae9864406
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whenever a device specification is cross-referenced we need to check
-whether a definition for the exists. So for example if we have:
+This is an exception to the container types (isContainer in
+deviceTypes) in that we *only* allow fsType to be "btrfs" for btrfs
+subvolumes.
 
-storage.mdraid.raid.devices = [ "partition.raid1" "partition.raid2" ];
-
-We need to make sure here that storage.partition.raid1 and
-storage.partition.raid2 are actually defined.
-
-Of course we could check this within nixpart as well, but we want to
-avoid such errors at run time.
+If this is set to something else than "btrfs", throw an assertion error
+printing the conflicting options.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- nixos/modules/tasks/storage.nix | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ nixos/modules/tasks/storage.nix | 24 +++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/tasks/storage.nix b/nixos/modules/tasks/storage.nix
-index 7190dbb15621..19a07a9a7ffd 100644
+index 19a07a9a7ffd..4a8039285512 100644
 --- a/nixos/modules/tasks/storage.nix
 +++ b/nixos/modules/tasks/storage.nix
-@@ -1,4 +1,4 @@
--{ lib, ... }:
-+{ config, lib, ... }:
+@@ -297,6 +297,9 @@ let
+     };
+   };
  
- let
-   inherit (lib) mkOption types;
-@@ -91,7 +91,7 @@ let
-    * it's not.
-    *
-    * As with assertUnits, builtins.trace is used to print an additional error
--   * message. TODO: Check device name!
-+   * message.
-    */
-   assertSpec = validTypes: spec: let
-     syntaxErrorMsg =
-@@ -99,11 +99,16 @@ let
-       "`<type>.<name>', where `name' may only contain letters (lower and " +
-       "upper case), numbers, underscores (_) and dashes (-)";
-     invalidTypeMsg =
--      "Device type `${lib.head typeAndName}' is invalid and needs to be " +
--      "${oneOf validTypes}.";
-+      "Device type `${type}' is invalid and needs to be ${oneOf validTypes}.";
-+    invalidNameMsg =
-+      "Device `${type}.${name}' does not exist in `config.storage.*'.";
-     syntaxError = builtins.trace syntaxErrorMsg false;
-     typeAndName = builtins.match "([a-z]+)\\.([a-zA-Z0-9_-]+)" spec;
--    assertType = if lib.elem (lib.head typeAndName) validTypes then true
-+    type = lib.head typeAndName;
-+    name = lib.last typeAndName;
-+    assertName = if (config.storage.${type} or {}) ? ${name} then true
-+                 else builtins.trace invalidNameMsg false;
-+    assertType = if lib.elem type validTypes then assertName
-                  else builtins.trace invalidTypeMsg false;
-   in if typeAndName == null then syntaxError else assertType;
++  # Return true if an option is referencing a btrfs storage specification.
++  isBtrfs = storage: lib.isString storage && lib.hasPrefix "btrfs." storage;
++
+ in
  
-@@ -314,7 +319,7 @@ in
+ {
+@@ -315,17 +318,23 @@ in
+   }) deviceTypes;
+ 
+   options.fileSystems = mkOption {
+-    type = types.loaOf (types.submodule {
++    type = types.loaOf (types.submodule ({ config, ... }: {
        options.storage = mkOption {
          default = null;
          example = "partition.root";
--        type = types.nullOr types.str;
-+        type = types.nullOr (deviceSpecType containerTypes);
+-        type = types.nullOr (deviceSpecType containerTypes);
++        type = types.nullOr (deviceSpecType (containerTypes ++ [ "btrfs" ]));
          description = ''
            Storage device from <option>storage.*</option> to use for
            this file system.
-@@ -328,7 +333,7 @@ in
-       options.storage = mkOption {
-         default = null;
-         example = "partition.swap";
--        type = types.nullOr types.str;
-+        type = types.nullOr (deviceSpecType containerTypes);
-         description = ''
-           Storage device from <option>storage.*</option> to use for
-           this swap device.
+         '';
+       };
+-    });
++
++      # If a fileSystems submodule references "btrfs." via the storage option,
++      # set the default value for fsType to "btrfs".
++      config = lib.mkIf (isBtrfs config.storage) {
++        fsType = lib.mkDefault "btrfs";
++      };
++    }));
+   };
+ 
+   options.swapDevices = mkOption {
+@@ -341,4 +350,13 @@ in
+       };
+     });
+   };
++
++  # Make sure that whenever a fsType is set to something different than "btrfs"
++  # while using a "btrfs" device spec type we throw an assertion error.
++  config.assertions = lib.mapAttrsToList (fs: cfg: {
++    assertion = if isBtrfs cfg.storage then cfg.fsType == "btrfs" else true;
++    message = "The option `fileSystems.${fs}.fsType' is `${cfg.fsType}' but"
++            + " \"btrfs\" is expected because `fileSystems.${fs}.storage'"
++            + " is set to `${cfg.storage}'.";
++  }) config.fileSystems;
+ }
