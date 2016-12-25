@@ -1,59 +1,50 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/88] lvm2: Set a default fallback profile dir
-Date: Sun, 25 Dec 2016 06:10:11 +0000
-Message-ID: <21403.patch.fc76501a6675@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/88] lvm2: Add an option to enable thin provisioning
+Date: Sun, 25 Dec 2016 06:10:12 +0000
+Message-ID: <21403.patch.3e79944c9fbc@nixpkgs.nixlore.dev>
 In-Reply-To: <21403@nixpkgs.nixlore.dev>
 References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/fc76501a66758e491aad30985560a679d003263d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403/commits/3e79944c9fbc8fe22e6132aa677de4f16d64351b
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For example the following fails on NixOS:
+This is going to be used for libblockdev. I'm a bit hesitant to enable
+this by default though, to make sure we don't unnecessarily increase the
+closure size of lvm2 (especially if it comes to the initrd, this could
+be quite dangerous).
 
-lvcreate --profile thin-performance ...
-
-It tries to look for a thin-performance.profile file in
-/etc/lvm/profile, which by default doesn't exist.
-
-So in order to make those profiles work we now set a default profile
-directory which is used if lvm doesn't have a configuration file.
-
-Tested against the tests.installer.lvm NixOS VM test.
+Tested against the tests.installer.lvm NixOS VM test even though it
+shouldn't affect the result.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
-Cc: @7c6f434c
 ---
- pkgs/os-specific/linux/lvm2/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/os-specific/linux/lvm2/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
-index 3e08025700de..9dcf9373ed23 100644
+index 9dcf9373ed23..bc0c780f67a9 100644
 --- a/pkgs/os-specific/linux/lvm2/default.nix
 +++ b/pkgs/os-specific/linux/lvm2/default.nix
-@@ -20,6 +20,14 @@ stdenv.mkDerivation rec {
-     "--enable-cmdlib"
-   ] ++ stdenv.lib.optional enable_dmeventd " --enable-dmeventd";
+@@ -1,5 +1,6 @@
+ { stdenv, fetchurl, pkgconfig, systemd, libudev, utillinux, coreutils, libuuid
+ , enable_dmeventd ? false
++, enableThinProvisioning ? false, thin-provisioning-tools ? null
+ }:
  
-+  # Make sure we use the default profile dir within the package if we don't
-+  # have a valid /etc/lvm/lvm.conf.
-+  postPatch = ''
-+    sed -i -e '/get_default_\(unconfigured_\)\?config_profile_dir_CFG/,/^}/ {
-+      /^{/,/^}/c { return "'"$out/etc/lvm/profile"'"; }
-+    }' lib/config/config.c
-+  '';
-+
+ stdenv.mkDerivation rec {
+@@ -29,7 +30,10 @@ stdenv.mkDerivation rec {
+   '';
+ 
    nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ libudev libuuid ];
+-  buildInputs = [ libudev libuuid ];
++
++  buildInputs = [
++    libudev libuuid
++  ] ++ stdenv.lib.optional enableThinProvisioning thin-provisioning-tools;
  
-@@ -34,6 +42,7 @@ stdenv.mkDerivation rec {
-     "systemd_dir=$(out)/lib/systemd"
-     "systemd_unit_dir=$(systemd_dir)/system"
-     "systemd_generator_dir=$(systemd_dir)/system-generators"
-+    "DEFAULT_PROFILE_DIR=$(out)/etc/lvm/profile"
-   ];
- 
-   installFlags = [ "confdir=$(out)/etc/lvm" "DEFAULT_SYS_DIR=$(confdir)" ];
+   preConfigure = ''
+     substituteInPlace scripts/lvm2_activation_generator_systemd_red_hat.c \
