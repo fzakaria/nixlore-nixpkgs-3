@@ -1,35 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] ddclient: Make it work.
-Date: Sun, 25 Dec 2016 22:34:52 +0000
-Message-ID: <21417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] ddclient: Make it work.
+Date: Sun, 25 Dec 2016 22:34:54 +0000
+Message-ID: <21417.c269140127@nixpkgs.nixlore.dev>
+In-Reply-To: <21417@nixpkgs.nixlore.dev>
+References: <21417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21417
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21417#issuecomment-269140127
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ddclient did not work when using structured config. Now it does.
- 
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21417
-base-commit: 339313cf48bad0534ca21cb470a317d3c7c4ca2e
+@Baughn, thanks for your PR! By analyzing the history of the files in this pull request, we identified @eduarrrd, @tomberek and @rbvermaa to be potential reviewers.
