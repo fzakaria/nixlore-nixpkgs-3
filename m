@@ -1,15 +1,35 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesos: 1.0.1 -> 1.1.0
-Date: Sun, 25 Dec 2016 22:29:32 +0000
-Message-ID: <21416.c269139934@nixpkgs.nixlore.dev>
-In-Reply-To: <21416@nixpkgs.nixlore.dev>
-References: <21416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] ddclient: Make it work.
+Date: Sun, 25 Dec 2016 22:34:52 +0000
+Message-ID: <21417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21416#issuecomment-269139934
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21417
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've fixed a few of the problems outlined in https://github.com/NixOS/nixpkgs/pull/19064, but I still need to figure out how to fix the python bindings.
+###### Motivation for this change
+
+ddclient did not work when using structured config. Now it does.
+ 
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21417
+base-commit: 339313cf48bad0534ca21cb470a317d3c7c4ca2e
