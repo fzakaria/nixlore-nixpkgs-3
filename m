@@ -1,15 +1,17 @@
-From: "4z3" <4z3@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exim: 4.87 -> 4.88
-Date: Sun, 25 Dec 2016 10:35:17 +0000
-Message-ID: <21406.closed.1482662117@nixpkgs.nixlore.dev>
-In-Reply-To: <21406@nixpkgs.nixlore.dev>
-References: <21406@nixpkgs.nixlore.dev>
+Subject: Re: provide our manuals (nix, nixOS, nixOps) as pdf
+Date: Sun, 25 Dec 2016 10:49:12 +0000
+Message-ID: <21391.c269117732@nixpkgs.nixlore.dev>
+In-Reply-To: <21391@nixpkgs.nixlore.dev>
+References: <21391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21406
-X-GitHub-Login: 4z3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21391#issuecomment-269117732
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+ Hm, i personally like to have some kind of up-to-date offline manual - when my system breaks and i don't have internet connection, its good to have some documentation.
+
+Furthermore, i think the reason given by @edolstra is a bit flawed, because providing the manual additionally as pdf doesn't hurt in any way (IMHO).
