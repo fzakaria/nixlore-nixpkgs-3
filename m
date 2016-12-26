@@ -1,10 +1,12 @@
-From: "mikesperber" <mikesperber@users.noreply.github.com>
+From: "Mike Sperber" <sperber@deinprogramm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] procmail: unbreak "make install"
-Date: Mon, 26 Dec 2016 13:59:06 +0000
-Message-ID: <21427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] procmail: unbreak "make install"
+Date: Mon, 26 Dec 2016 13:59:07 +0000
+Message-ID: <21427.patch.20c5aa5b7dc5@nixpkgs.nixlore.dev>
+In-Reply-To: <21427@nixpkgs.nixlore.dev>
+References: <21427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21427/commits/20c5aa5b7dc5f681b6dfd05c88b3287714beb481
 X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 procmail's Makefile lacks a ".PHONY: install" line, which turns "make
 install" into a no-op, at least on macOS.  Insert one.
-
-###### Motivation for this change
-
-nix-env -i procmail would not install anything into the store.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/procmail/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21427
-base-commit: 3ac20e92e8d187dea5315432f94e5109177386b2
+diff --git a/pkgs/applications/misc/procmail/default.nix b/pkgs/applications/misc/procmail/default.nix
+index 0bdc771e2bdd..b62c6b77cac3 100644
+--- a/pkgs/applications/misc/procmail/default.nix
++++ b/pkgs/applications/misc/procmail/default.nix
+@@ -6,11 +6,15 @@ stdenv.mkDerivation {
+   patches = [ ./CVE-2014-3618.patch ];
+ 
+   # getline is defined differently in glibc now. So rename it.
++  # Without the .PHONY target "make install" won't install anything on Darwin.
+   postPatch = ''
+     sed -e "s%^RM.*$%#%" -i Makefile
+     sed -e "s%^BASENAME.*%\BASENAME=$out%" -i Makefile
+     sed -e "s%^LIBS=.*%LIBS=-lm%" -i Makefile
+     sed -e "s%getline%thisgetline%g" -i src/*.c src/*.h
++    sed -e "3i\
++.PHONY: install
++" -i Makefile
+   '';
+ 
+   src = fetchurl {
