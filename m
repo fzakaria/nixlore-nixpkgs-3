@@ -1,27 +1,22 @@
-From: "DavidEGrayson" <DavidEGrayson@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Improve release-cross tests
-Date: Mon, 26 Dec 2016 00:49:05 +0000
-Message-ID: <21414.rc93835665@nixpkgs.nixlore.dev>
-In-Reply-To: <21414.patch.1d0e91831be9@nixpkgs.nixlore.dev>
-References: <21414@nixpkgs.nixlore.dev> <21414.patch.1d0e91831be9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesos: 1.0.1 -> 1.1.0
+Date: Mon, 26 Dec 2016 01:06:05 +0000
+Message-ID: <21416.c269144868@nixpkgs.nixlore.dev>
+In-Reply-To: <21416@nixpkgs.nixlore.dev>
+References: <21416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21414#discussion_r93835665
-X-GitHub-Login: DavidEGrayson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21416#issuecomment-269144868
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
-> @@ -20,39 +22,68 @@ let
-> [...]
-> +    # cause false negatives.
-> +    testEqualOne = path: system: let
-> +      f = attrs: builtins.toString (lib.getAttrFromPath path (allPackages attrs));
-> +    in assert f { inherit system; } == f { inherit system crossSystem; }; true;
-> +
-> +    testEqual = path: systems: forAllSupportedSystems systems (testEqualOne path);
-> +
-> +    mapTestEqual = lib.mapAttrsRecursive (path: systems: testEqual path systems);
+Regarding the python problems:
 
-The expression in parentheses is really just  a verbose way of writing `testEqual`.
+I think the crash might have been introduced when we moved to protobuf 2.6 (from 2.5) when we moved to Mesos 1.0.1. With the protobuf 2.6 python bindings, we pass `--cpp_implementation`, which presumably links to the native lib instead of using pure python. (EDIT: this turned out to be false - our python protobuf package is broken and doesn't even include the C extension)
+
+I don't know what the fix is, but I want to try the following:
+
+* Run a build of Mesos without the `--cpp_implementation` flag, just to sanity check things.
+* Run a build of Mesos *with* `--cpp_implementation`, but *also* pass `--compile_static_extension`.
