@@ -1,27 +1,15 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hhpc: init at 0.3.1
-Date: Mon, 26 Dec 2016 11:45:36 +0000
-Message-ID: <21363.rc93862148@nixpkgs.nixlore.dev>
-In-Reply-To: <21363.rc93750359@nixpkgs.nixlore.dev>
-References: <21363@nixpkgs.nixlore.dev> <21363.rc93750359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: workaround for bug with dynamic libraries on darwin
+Date: Mon, 26 Dec 2016 11:46:48 +0000
+Message-ID: <21351.c269203887@nixpkgs.nixlore.dev>
+In-Reply-To: <21351@nixpkgs.nixlore.dev>
+References: <21351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21363#discussion_r93862148
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21351#issuecomment-269203887
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/hhpc/default.nix b/pkgs/tools/misc/hhpc/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  buildInputs = [ xorg.libX11 pkgconfig ];
-> +
-> +  installPhase = ''
-> +      mkdir -p $out/bin
-> +      cp hhpc $out/bin/
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-
-#21425 Adds the licence to unclutter
+I assumed that https://github.com/NixOS/nixpkgs/issues/16357 would also be fixed by this, but it looks like something still goes wrong during the checkPhase.
