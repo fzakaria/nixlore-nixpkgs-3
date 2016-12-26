@@ -1,26 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add overlays mechanism to Nixpkgs.
-Date: Mon, 26 Dec 2016 18:55:52 +0000
-Message-ID: <21243.rc93881118@nixpkgs.nixlore.dev>
-In-Reply-To: <21243.rc93876927@nixpkgs.nixlore.dev>
-References: <21243@nixpkgs.nixlore.dev> <21243.rc93876927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: 1.8.0 -> 1.9.0
+Date: Mon, 26 Dec 2016 19:25:40 +0000
+Message-ID: <21412.merged.1482780340@nixpkgs.nixlore.dev>
+In-Reply-To: <21412@nixpkgs.nixlore.dev>
+References: <21412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21243#discussion_r93881118
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21412
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/overlays.xml b/doc/overlays.xml
-> @@ -0,0 +1,99 @@
-> +<chapter xmlns="http://docbook.org/ns/docbook"
-> +         xmlns:xlink="http://www.w3.org/1999/xlink"
-> +         xml:id="chap-overlays">
-> +
-> +<title>Overlays</title>
-> +
-> +<para>This chapter describes how to extend and change Nixpkgs content using
-> +overlays.  Overlays are used to add phases in the fix-point used by Nixpkgs
-
-I think "layer" would be better, too.
+Merged into master as 34cc46bfa7b6b22ecbd0c0a82d43e9520a9f8e27.
