@@ -1,19 +1,31 @@
-From: "eduarrrd" <eduarrrd@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] ddclient: Make it work.
-Date: Mon, 26 Dec 2016 20:17:21 +0000
-Message-ID: <21417.c269239237@nixpkgs.nixlore.dev>
-In-Reply-To: <21417@nixpkgs.nixlore.dev>
-References: <21417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxMac: fixed main compile on 10.6
+Date: Mon, 26 Dec 2016 20:31:00 +0000
+Message-ID: <21410.r14416315@nixpkgs.nixlore.dev>
+In-Reply-To: <21410@nixpkgs.nixlore.dev>
+References: <21410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21417#issuecomment-269239237
-X-GitHub-Login: eduarrrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21410#pullrequestreview-14416315
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm with tomberek here. Unless it is a highly exceptional case not to use dyndns.com it should not be default. So far, I don't know anyone using it (I certainly don't) but I open to any evidence. In general I doubt that the majority of dynamic DNS user use an oracle-owned pay-only service.
+The build still fails for me.
 
-Also I'm not convinced by the broken config file. If you don't set the other parameters such as domain or user it doesn't work either. 
-
-Why is the path quoted? It's a simple value (https://nixos.org/nix/manual/#idm140737318208368).
+```
+In file included from ./include/wx/mac/private.h:4:
+./include/wx/mac/carbon/private.h:1459:9: error: unknown type name 'Cursor'; did you mean 'NSCursor'?
+typedef Cursor ClassicCursor;
+        ^~~~~~
+        NSCursor
+./include/wx/defs.h:2508:28: note: 'NSCursor' declared here
+DECLARE_WXCOCOA_OBJC_CLASS(NSCursor);
+                           ^
+./include/wx/defs.h:2486:16: note: expanded from macro 'DECLARE_WXCOCOA_OBJC_CLASS'
+typedef struct klass *WX_##klass
+               ^
+60 warnings and 1 error generated.
+make: *** [Makefile:21236: basedll_encconv.o] Error 1
+```
