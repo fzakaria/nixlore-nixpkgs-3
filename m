@@ -1,15 +1,27 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/88] [WIP] NixOS integration of nixpart
-Date: Mon, 26 Dec 2016 21:32:49 +0000
-Message-ID: <21403.c269243141@nixpkgs.nixlore.dev>
-In-Reply-To: <21403@nixpkgs.nixlore.dev>
-References: <21403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amd-hybrid-graphics: fix race condition
+Date: Mon, 26 Dec 2016 21:39:57 +0000
+Message-ID: <21227.rc93885263@nixpkgs.nixlore.dev>
+In-Reply-To: <21227.patch.689d8349aab7@nixpkgs.nixlore.dev>
+References: <21227@nixpkgs.nixlore.dev> <21227.patch.689d8349aab7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403#issuecomment-269243141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21227#discussion_r93885263
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These sorts of features being part of NixOS modules itself spook me, and they may or may not be well founded fears. I worry about turning a safe operation (nixos-rebuild build / switch) in to one which can cause data loss (can this cause data loss?). I wonder about how changes in the specification are applied, and what support is there for rolling back.
+> diff --git a/nixos/modules/services/hardware/amd-hybrid-graphics.nix b/nixos/modules/services/hardware/amd-hybrid-graphics.nix
+> @@ -25,15 +25,22 @@
+> [...]
+> +      requires = [ "sys-kernel-debug.mount" "vgaswitcheroo.path" ];
+>        serviceConfig = {
+>          Type = "oneshot";
+>          RemainAfterExit = true;
+> -        ExecStart = "${pkgs.bash}/bin/sh -c 'echo -e \"IGD\\nOFF\" > /sys/kernel/debug/vgaswitcheroo/switch; exit 0'";
+> -        ExecStop = "${pkgs.bash}/bin/sh -c 'echo ON >/sys/kernel/debug/vgaswitcheroo/switch; exit 0'";
+> +        ExecStart = "${pkgs.bash}/bin/sh -c 'echo -e \"IGD\\nOFF\" > /sys/kernel/debug/vgaswitcheroo/switch'";
+> +        ExecStop = "${pkgs.bash}/bin/sh -c 'echo ON >/sys/kernel/debug/vgaswitcheroo/switch'";
+
+Do you know why the exit 0's were there? / Why did you remove them?
