@@ -1,33 +1,26 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] ddclient: Make it work.
-Date: Mon, 26 Dec 2016 17:44:21 +0000
-Message-ID: <21417.c269229931@nixpkgs.nixlore.dev>
-In-Reply-To: <21417@nixpkgs.nixlore.dev>
-References: <21417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add overlays mechanism to Nixpkgs.
+Date: Mon, 26 Dec 2016 18:16:35 +0000
+Message-ID: <21243.rc93880052@nixpkgs.nixlore.dev>
+In-Reply-To: <21243.rc93876927@nixpkgs.nixlore.dev>
+References: <21243@nixpkgs.nixlore.dev> <21243.rc93876927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21417#issuecomment-269229931
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21243#discussion_r93880052
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the rationale for the default server? Is that the overwhelming
-case? Is there value to ensure that users make the server explicit,
-considering they may be sending passwords?
+> diff --git a/doc/overlays.xml b/doc/overlays.xml
+> @@ -0,0 +1,99 @@
+> +<chapter xmlns="http://docbook.org/ns/docbook"
+> +         xmlns:xlink="http://www.w3.org/1999/xlink"
+> +         xml:id="chap-overlays">
+> +
+> +<title>Overlays</title>
+> +
+> +<para>This chapter describes how to extend and change Nixpkgs content using
+> +overlays.  Overlays are used to add phases in the fix-point used by Nixpkgs
 
-On Sun, Dec 25, 2016, 17:34 Mention Bot <notifications@github.com> wrote:
-
-> @Baughn <https://github.com/Baughn>, thanks for your PR! By analyzing the
-> history of the files in this pull request, we identified @eduarrrd
-> <https://github.com/eduarrrd>, @tomberek <https://github.com/tomberek>
-> and @rbvermaa <https://github.com/rbvermaa> to be potential reviewers.
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/21417#issuecomment-269140127>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AAK5DCFfaxzt_mlt76kEeg-2lBwgEb13ks5rLu-QgaJpZM4LVepR>
-> .
->
+Yes, one phase / layer is one overlay, which is a single function `self: super: { ... }`. Maybe I should use the term layer instead of phase?
