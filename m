@@ -1,17 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awesome: 3.5.9 -> 4.0
-Date: Mon, 26 Dec 2016 21:24:41 +0000
-Message-ID: <21430.c269242746@nixpkgs.nixlore.dev>
-In-Reply-To: <21430@nixpkgs.nixlore.dev>
-References: <21430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/88] [WIP] NixOS integration of nixpart
+Date: Mon, 26 Dec 2016 21:32:49 +0000
+Message-ID: <21403.c269243141@nixpkgs.nixlore.dev>
+In-Reply-To: <21403@nixpkgs.nixlore.dev>
+References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21430#issuecomment-269242746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403#issuecomment-269243141
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Is there a really good reason to keep 3.4 around?
-2. Is there a really good reason to keep 3.5 around?
-3. Is there a really good reason to expose an attribute named `awesome-4-0`?
+These sorts of features being part of NixOS modules itself spook me, and they may or may not be well founded fears. I worry about turning a safe operation (nixos-rebuild build / switch) in to one which can cause data loss (can this cause data loss?). I wonder about how changes in the specification are applied, and what support is there for rolling back.
