@@ -1,19 +1,21 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awesome: 3.5.9 -> 4.0
-Date: Mon, 26 Dec 2016 23:36:31 +0000
-Message-ID: <21430.c269249199@nixpkgs.nixlore.dev>
-In-Reply-To: <21430@nixpkgs.nixlore.dev>
-References: <21430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] ddclient: Make it work.
+Date: Mon, 26 Dec 2016 23:43:32 +0000
+Message-ID: <21417.c269249538@nixpkgs.nixlore.dev>
+In-Reply-To: <21417@nixpkgs.nixlore.dev>
+References: <21417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21430#issuecomment-269249199
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21417#issuecomment-269249538
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-awesome-3.4, awesome-3.5 and awesome-4.0 are not compatible, which means people must adapt their configs to the new version. That's why keeping 3.5 is reasonable.
+> I think the point behind the comparison was to detect if someone (like me) wanted to place a full config file somewhere instead of using the options. This keeps any secrets out of the Nix store. Will this change that?
 
-As for 3.4, there still might be users who haven't migrated to 3.5. (Though, I don't know any usage statistics.)
+No. It fixes a false negative, I don't see how it could add any false positives.
 
-As for naming, I've just followed the pattern—I'm fine with renaming it to `awesome-4_0` if you like that.
+As for the rest of it... I wouldn't object strongly to making the lack of an explicit server a fatal error instead of silently constructing a non-working configuration, but I stand by my patch. Users of ddclient on different OSs do not need to explicitly state their server, if they use Dyn, and IMO therefore neither should we.
+
+A number of the example configs you can look up won't even include their server address, since it's the default, so it might be a mite confusing if it's needed.
