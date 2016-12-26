@@ -1,16 +1,17 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cjdns should use nixpkgs's nodejs for building, rather than its own copy in source.
-Date: Mon, 26 Dec 2016 03:40:13 +0000
-Message-ID: <21421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: 0.6.5.8 -> 0.7.0-rc2
+Date: Mon, 26 Dec 2016 04:01:41 +0000
+Message-ID: <21359.c269157664@nixpkgs.nixlore.dev>
+In-Reply-To: <21359@nixpkgs.nixlore.dev>
+References: <21359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21421
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21359#issuecomment-269157664
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This way we don't have to build the damn thing twice. Plus, for grsec, it only has to be fixed once instead of twice!
+I am ok with making zfs-unstable (and maybe pick proper version depending from kernel version maybe -- 4.9 can't use 0.6.x.x, it why I made this PR).
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21421
+Or we can just keep this PR hanging open, until proper 0.7 release will be done.
