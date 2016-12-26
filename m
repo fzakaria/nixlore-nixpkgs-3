@@ -1,34 +1,33 @@
-From: "mingchuan" <ming@culpring.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crystal: fix build in chroot environment
-Date: Mon, 26 Dec 2016 17:28:34 +0000
-Message-ID: <21428.patch.a0922271d37c@nixpkgs.nixlore.dev>
-In-Reply-To: <21428@nixpkgs.nixlore.dev>
-References: <21428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] ddclient: Make it work.
+Date: Mon, 26 Dec 2016 17:44:21 +0000
+Message-ID: <21417.c269229931@nixpkgs.nixlore.dev>
+In-Reply-To: <21417@nixpkgs.nixlore.dev>
+References: <21417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21428/commits/a0922271d37ce3ed3c2a6b48d6f284d185d07e26
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21417#issuecomment-269229931
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-previous build failed on hydra because /usr/bin/env
-do not exist in a chroot build environment.
----
- pkgs/development/compilers/crystal/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+What is the rationale for the default server? Is that the overwhelming
+case? Is there value to ensure that users make the server explicit,
+considering they may be sending passwords?
 
-diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-index ed9907a283b5..5bb3b60d96d5 100644
---- a/pkgs/development/compilers/crystal/default.nix
-+++ b/pkgs/development/compilers/crystal/default.nix
-@@ -57,6 +57,9 @@ stdenv.mkDerivation rec {
-   '';
- 
-   buildPhase = ''
-+    # patch the script which launches the prebuilt compiler
-+    substituteInPlace $(pwd)/crystal-${version}-1/bin/crystal --replace \
-+      "/usr/bin/env bash" "${stdenv.shell}"
-     ${fixPrebuiltBinary}
- 
-     cd crystal-${version}
+On Sun, Dec 25, 2016, 17:34 Mention Bot <notifications@github.com> wrote:
+
+> @Baughn <https://github.com/Baughn>, thanks for your PR! By analyzing the
+> history of the files in this pull request, we identified @eduarrrd
+> <https://github.com/eduarrrd>, @tomberek <https://github.com/tomberek>
+> and @rbvermaa <https://github.com/rbvermaa> to be potential reviewers.
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/21417#issuecomment-269140127>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AAK5DCFfaxzt_mlt76kEeg-2lBwgEb13ks5rLu-QgaJpZM4LVepR>
+> .
+>
