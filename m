@@ -1,35 +1,30 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] facter: use boost160
-Date: Tue, 27 Dec 2016 05:10:29 +0000
-Message-ID: <21435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] facter: use boost160
+Date: Tue, 27 Dec 2016 05:10:30 +0000
+Message-ID: <21435.patch.c2ebec3c23cc@nixpkgs.nixlore.dev>
+In-Reply-To: <21435@nixpkgs.nixlore.dev>
+References: <21435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21435/commits/c2ebec3c23ccdb11b3fe756ff97add92ed22de64
 X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-boost version in unstable now defaults to boost162 which breaks the build. switching to boost160 for now.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21435
-base-commit: 5ba7f33e3a4f8ebee9944e5e7f092edf4cb57f3e
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 95b8baf7be29..eefeab88681c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -865,6 +865,7 @@ in
+   f3 = callPackage ../tools/filesystems/f3 { };
+ 
+   facter = callPackage ../tools/system/facter {
++    boost = boost160;
+     ruby = ruby_2_1;
+   };
+ 
