@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gphoto2: nixos programs module to configure udev
-Date: Tue, 27 Dec 2016 19:02:34 +0000
-Message-ID: <21444.c269368049@nixpkgs.nixlore.dev>
-In-Reply-To: <21444@nixpkgs.nixlore.dev>
-References: <21444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Small improvements to development GHC derivations
+Date: Tue, 27 Dec 2016 19:12:40 +0000
+Message-ID: <21393.c269369284@nixpkgs.nixlore.dev>
+In-Reply-To: <21393@nixpkgs.nixlore.dev>
+References: <21393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21444#issuecomment-269368049
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21393#issuecomment-269369284
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@league, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @bjornfor and @offlinehacker to be potential reviewers.
+> Python is needed for the GHC testsuite.
+
+Do we run that test suite? I believe the expression has `doCheck = false`? Am I missing something?
