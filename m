@@ -1,17 +1,15 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "georgewhewell" <georgewhewell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] syncthing: 0.14.7 -> 0.14.15 (for NixOS 16.09)
-Date: Tue, 27 Dec 2016 21:24:31 +0000
-Message-ID: <21256.c269384732@nixpkgs.nixlore.dev>
-In-Reply-To: <21256@nixpkgs.nixlore.dev>
-References: <21256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.joblib: skip failing test on darwin
+Date: Tue, 27 Dec 2016 21:39:16 +0000
+Message-ID: <21437.c269386377@nixpkgs.nixlore.dev>
+In-Reply-To: <21437@nixpkgs.nixlore.dev>
+References: <21437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21256#issuecomment-269384732
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21437#issuecomment-269386377
+X-GitHub-Login: georgewhewell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And it compiles! Apparently it was not `syncthing-gtk` at all, @grahamc please merge this.
-
-If anyone wants to run syncthing-gtk on nixos-16.09, then we could cherry-pick the commit of #21446, but I leave it as it is for the time being, as I am not using it.
+well, tests check that lib works correctly on currently platform but also whether nix packaging has broken anything. in this case it seems to be the latter as full suite passes when run outside of nix. turning off tests would mean there is no warning when other functionality is broken by future changes to nixpkgs
