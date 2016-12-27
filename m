@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python:graphite_beacon: 0.22.1 -> 0.27.0
-Date: Tue, 27 Dec 2016 22:04:30 +0000
-Message-ID: <21448.merged.1482876270@nixpkgs.nixlore.dev>
-In-Reply-To: <21448@nixpkgs.nixlore.dev>
-References: <21448@nixpkgs.nixlore.dev>
+Subject: Re: SDDM recently broke loging in i3
+Date: Tue, 27 Dec 2016 22:08:57 +0000
+Message-ID: <21353.c269389608@nixpkgs.nixlore.dev>
+In-Reply-To: <21353@nixpkgs.nixlore.dev>
+References: <21353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21448
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21353#issuecomment-269389608
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0ad9b5a893512943b38851226cbaeed3daf7476.
+@Zimmi48 could you report back the versions of sddm and i3 you are using from both channels?
