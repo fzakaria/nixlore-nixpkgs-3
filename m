@@ -1,20 +1,34 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing-gtk: 0.6.3 -> 0.9.2.3
-Date: Tue, 27 Dec 2016 20:58:35 +0000
-Message-ID: <21446.c269381819@nixpkgs.nixlore.dev>
-In-Reply-To: <21446@nixpkgs.nixlore.dev>
-References: <21446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/glance: init at liberty version
+Date: Tue, 27 Dec 2016 21:07:35 +0000
+Message-ID: <21447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21446#issuecomment-269381819
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21447
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have made some changes there, so I would welcome any review, particularly coming from maintainers of Python+GTK packages.
+###### Motivation for this change
 
-I would like comments most for:
 
-* `(pkgs.librsvg.override rec { withGTK = true; })`
-* placing a wrapper which sets `GDK_PIXBUF_MODULE_FILE` and `GI_TYPELIB_PATH`
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21447
+base-commit: c7bff3d71d6ffa8fa4a2c0daa0b974ee011ce469
