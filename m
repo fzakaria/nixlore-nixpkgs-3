@@ -1,27 +1,34 @@
-From: "johbo" <johbo@users.noreply.github.com>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Xournal: Darwin support
-Date: Tue, 27 Dec 2016 13:15:35 +0000
-Message-ID: <21400.rc93929858@nixpkgs.nixlore.dev>
-In-Reply-To: <21400.rc93924663@nixpkgs.nixlore.dev>
-References: <21400@nixpkgs.nixlore.dev> <21400.rc93924663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enpass: bump to 5.4.0.post4 and fix application icon
+Date: Tue, 27 Dec 2016 13:24:16 +0000
+Message-ID: <21436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21400#discussion_r93929858
-X-GitHub-Login: johbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21436
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/xournal/default.nix b/pkgs/applications/graphics/xournal/default.nix
-> @@ -47,11 +49,11 @@ stdenv.mkDerivation rec {
-> [...]
->      homepage = http://xournal.sourceforge.net/;
->      description = "Note-taking application (supposes stylus)";
-> -    maintainers = [ stdenv.lib.maintainers.guibert ];
-> -    license = stdenv.lib.licenses.gpl2;
-> -    platforms = stdenv.lib.platforms.linux;
-> +    maintainers = [ maintainers.guibert ];
-> +    license = licenses.gpl2;
-> +    platforms = with platforms; [ linux darwin ];
+###### Motivation for this change
 
-LOL, got trapped by the other comments, I'll fix this back again
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21436
+base-commit: 35667f04741545ada3752e95d30567811ab68a60
