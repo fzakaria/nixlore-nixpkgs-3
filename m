@@ -1,39 +1,35 @@
-From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: 0.14.15 -> 0.14.17
-Date: Tue, 27 Dec 2016 20:50:43 +0000
-Message-ID: <21445.patch.474b35994b5e@nixpkgs.nixlore.dev>
-In-Reply-To: <21445@nixpkgs.nixlore.dev>
-References: <21445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing-gtk: 0.6.3 -> 0.9.2.3
+Date: Tue, 27 Dec 2016 20:52:31 +0000
+Message-ID: <21446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21445/commits/474b35994b5e3b0aa750504ff95bd868ab96ef72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21446
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncthing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 4263b7e6f77b..628e645ab608 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, lib, fetchFromGitHub, go, pkgs }:
- 
- stdenv.mkDerivation rec {
--  version = "0.14.15";
-+  version = "0.14.17";
-   name = "syncthing-${version}";
- 
-   src = fetchFromGitHub {
-     owner  = "syncthing";
-     repo   = "syncthing";
-     rev    = "v${version}";
--    sha256 = "0iq7pzb9f0vgikxxxwvrhi5rlgw9frcwy0lgvc61l6lbw3vl0rd7";
-+    sha256 = "0l220jnm8xwfc5jrznan15290al05bim5yyy4wngj9c55av6mlzq";
-   };
- 
-   buildInputs = [ go ];
+A test in the stable release branch was failing and thought to update it.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21446
+base-commit: 76923648afac56e817018e0903d6425b3455f201
