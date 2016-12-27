@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add overlays mechanism to Nixpkgs.
-Date: Tue, 27 Dec 2016 17:10:58 +0000
-Message-ID: <21243.c269354011@nixpkgs.nixlore.dev>
-In-Reply-To: <21243@nixpkgs.nixlore.dev>
-References: <21243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pygraphviz: 1.3.1 -> 1.4rc1
+Date: Tue, 27 Dec 2016 17:12:20 +0000
+Message-ID: <21440.c269354204@nixpkgs.nixlore.dev>
+In-Reply-To: <21440@nixpkgs.nixlore.dev>
+References: <21440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21243#issuecomment-269354011
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21440#issuecomment-269354204
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note in https://github.com/NixOS/nixpkgs/pull/21268/commits/22784143012662f14db34b03fd073f4d8f69ab9c#diff-19c9515018ff76dea736b57000a62d5bR49 I use `overridePackages` in a way that I worry would be hard to replicate with this.
+I agree that the release-candidate policy is reasonable if it's just features or minor bugfixes, but currently pygraphviz doesn't even install on my darwin box.
