@@ -1,15 +1,34 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "flosse" <flosse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/88] [WIP] NixOS integration of nixpart
-Date: Tue, 27 Dec 2016 14:19:46 +0000
-Message-ID: <21403.c269331934@nixpkgs.nixlore.dev>
-In-Reply-To: <21403@nixpkgs.nixlore.dev>
-References: <21403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libstrophe: 0.8.8 -> 0.9.1
+Date: Tue, 27 Dec 2016 14:26:12 +0000
+Message-ID: <21438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403#issuecomment-269331934
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21438
+X-GitHub-Login: flosse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's only the `storage.*` options and the hooks to it (`fileSystems.*.storage` and `swapDevices.*.storage`), nothing more.
+###### Motivation for this change
+I'm using a rust wrapper that depends on the new version.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21438
+base-commit: a55bf2b812463c992dad5f441efb8831dde10a0b
