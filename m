@@ -1,27 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Xournal: Darwin support
-Date: Tue, 27 Dec 2016 12:04:18 +0000
-Message-ID: <21400.rc93924663@nixpkgs.nixlore.dev>
-In-Reply-To: <21400.patch.346c1db2ac33@nixpkgs.nixlore.dev>
-References: <21400@nixpkgs.nixlore.dev> <21400.patch.346c1db2ac33@nixpkgs.nixlore.dev>
+Subject: Re: Feature Request: define firefox settings from about:config declaratively
+Date: Tue, 27 Dec 2016 12:26:27 +0000
+Message-ID: <21244.c269319539@nixpkgs.nixlore.dev>
+In-Reply-To: <21244@nixpkgs.nixlore.dev>
+References: <21244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21400#discussion_r93924663
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21244#issuecomment-269319539
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/xournal/default.nix b/pkgs/applications/graphics/xournal/default.nix
-> @@ -47,11 +49,11 @@ stdenv.mkDerivation rec {
-> [...]
->      homepage = http://xournal.sourceforge.net/;
->      description = "Note-taking application (supposes stylus)";
-> -    maintainers = [ stdenv.lib.maintainers.guibert ];
-> -    license = stdenv.lib.licenses.gpl2;
-> -    platforms = stdenv.lib.platforms.linux;
-> +    maintainers = [ maintainers.guibert ];
-> +    license = licenses.gpl2;
-> +    platforms = with platforms; [ linux darwin ];
+> If I'm not wrong, is not something nix can do, since firefox configuration is per-profile and resides under the user folder.
+> 
+> However, you can achieve it by following this:
+> http://askubuntu.com/questions/313483/how-do-i-change-firefoxs-aboutconfig-from-a-shell-script
+> 
+> The file `user.js` can be generated from nix with
+> ```
+> pkgs.writeText "user.js" ''
+> configuration example
+> ''
+> ```
+> 
+> And then linked/copied to the firefox profile dir.
+> 
+> Correct me if I'm wrong
 
-Attributes in platforms [are lists](https://github.com/NixOS/nixpkgs/blob/master/lib/platforms.nix) so this will result in nested lists: `[ [ "i686-linux" ... ] [ "x86_64-darwin" ] ]`
+I missed that feature, so thank you. I'll try it the next weeks or so.
