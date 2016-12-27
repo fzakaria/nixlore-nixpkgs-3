@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hydra not building - known issue, but no warning in manual for hydra
-Date: Tue, 27 Dec 2016 13:05:41 +0000
-Message-ID: <21424.c269323445@nixpkgs.nixlore.dev>
-In-Reply-To: <21424@nixpkgs.nixlore.dev>
-References: <21424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hhpc: init at 0.3.1
+Date: Tue, 27 Dec 2016 13:08:57 +0000
+Message-ID: <21363.r14460692@nixpkgs.nixlore.dev>
+In-Reply-To: <21363@nixpkgs.nixlore.dev>
+References: <21363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21424#issuecomment-269323445
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21363#pullrequestreview-14460692
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it's appropriate to use the manual as a bug tracker.
+Approved.
+
+Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
