@@ -1,15 +1,35 @@
-From: "georgewhewell" <georgewhewell@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.joblib: skip failing test on darwin
-Date: Tue, 27 Dec 2016 21:39:16 +0000
-Message-ID: <21437.c269386377@nixpkgs.nixlore.dev>
-In-Reply-To: <21437@nixpkgs.nixlore.dev>
-References: <21437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python:graphite_beacon: 0.22.1 -> 0.27.0
+Date: Tue, 27 Dec 2016 21:56:03 +0000
+Message-ID: <21448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21437#issuecomment-269386377
-X-GitHub-Login: georgewhewell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21448
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-well, tests check that lib works correctly on currently platform but also whether nix packaging has broken anything. in this case it seems to be the latter as full suite passes when run outside of nix. turning off tests would mean there is no warning when other functionality is broken by future changes to nixpkgs
+###### Motivation for this change
+
+graphite_beacon cli plugin was broken. Now it's working
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21448
+base-commit: 7d4e04c7950196e26dad5067045eb8a4cb2718f2
