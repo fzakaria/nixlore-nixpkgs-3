@@ -1,15 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesos: 1.0.1 -> 1.1.0
-Date: Wed, 28 Dec 2016 07:16:04 +0000
-Message-ID: <21416.c269436914@nixpkgs.nixlore.dev>
-In-Reply-To: <21416@nixpkgs.nixlore.dev>
-References: <21416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketsphinx: 0.8 -> 5prealpha
+Date: Wed, 28 Dec 2016 07:44:11 +0000
+Message-ID: <21452.merged.1482911051@nixpkgs.nixlore.dev>
+In-Reply-To: <21452@nixpkgs.nixlore.dev>
+References: <21452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21416#issuecomment-269436914
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21452
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, so I made some bad assumptions, and I need to patch out some more paths. I'm going to let mesos build overnight, and then I'll update this tomorrow morning. Hopefully that's the last big change before I have the new tests working.
+Merged into master as 7cd1a58a753e0cf7bb17dfc96ad51d3dbd3a354a.
