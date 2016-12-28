@@ -1,16 +1,15 @@
-From: "fubarbaz" <fubarbaz@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: PyXB
-Date: Wed, 28 Dec 2016 13:31:35 +0000
-Message-ID: <21465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] natron: init at 2.1.9
+Date: Wed, 28 Dec 2016 13:31:36 +0000
+Message-ID: <21455.c269477355@nixpkgs.nixlore.dev>
+In-Reply-To: <21455@nixpkgs.nixlore.dev>
+References: <21455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21465
-X-GitHub-Login: fubarbaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21455#issuecomment-269477355
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See http://pyxb.sourceforge.net/overview_how.html
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21465
+@rasendubi thanks I forgot to commit that file.
