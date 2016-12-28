@@ -1,27 +1,28 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] physlock: git-20150126 -> 0.5
-Date: Wed, 28 Dec 2016 10:55:50 +0000
-Message-ID: <20951.rc94019459@nixpkgs.nixlore.dev>
-In-Reply-To: <20951.rc91489774@nixpkgs.nixlore.dev>
-References: <20951@nixpkgs.nixlore.dev> <20951.rc91489774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] android-studio: 2.1.3 -> 2.2.3
+Date: Wed, 28 Dec 2016 12:25:35 +0000
+Message-ID: <21040.rc94027121@nixpkgs.nixlore.dev>
+In-Reply-To: <21040.patch.9fc7edc08031@nixpkgs.nixlore.dev>
+References: <21040@nixpkgs.nixlore.dev> <21040.patch.9fc7edc08031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20951#discussion_r94019459
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21040#discussion_r94027121
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/screensavers/physlock/default.nix b/pkgs/misc/screensavers/physlock/default.nix
-> @@ -1,13 +1,11 @@
+> diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
+> @@ -75,11 +81,23 @@ let
 > [...]
->  
->  stdenv.mkDerivation rec {
-> -  version = "git-20150126";
-> -  name = "physlock-${version}";
-> -  src = fetchFromGitHub {
-> -    owner  = "muennich";
-> -    repo   = "physlock";
-> -    rev    = "b64dccc8c22710f8bf01eb5419590cdb0e65cabb";
+>          libpulseaudio
+>          libX11
+> +        libXext
+> +        libXrender
+> +        libXtst
+> +        libXi
+> +        freetype
+> +        fontconfig
 
-I am afraid that _without_ fetchFromGitHub the hash of the tarball is unstable over time.
+These libraries aren't "For Android emulator", they are needed during startup and should be marked as such.
+(I'm doing that in https://github.com/NixOS/nixpkgs/pull/21462.)
