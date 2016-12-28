@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 15
-Date: Wed, 28 Dec 2016 21:10:22 +0000
-Message-ID: <21457.c269541304@nixpkgs.nixlore.dev>
-In-Reply-To: <21457@nixpkgs.nixlore.dev>
-References: <21457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Freeciv
+Date: Wed, 28 Dec 2016 21:12:05 +0000
+Message-ID: <21479.rc94077939@nixpkgs.nixlore.dev>
+In-Reply-To: <21479.rc94076082@nixpkgs.nixlore.dev>
+References: <21479@nixpkgs.nixlore.dev> <21479.rc94076082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21457#issuecomment-269541304
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21479#discussion_r94077939
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No idea. That's why I had reverted that update in 661b5a987.
+> diff --git a/pkgs/games/freeciv/default.nix b/pkgs/games/freeciv/default.nix
+> @@ -1,7 +1,7 @@
+>  { stdenv, fetchurl, zlib, bzip2, pkgconfig, curl, lzma, gettext
+>  , sdlClient ? true, SDL, SDL_mixer, SDL_image, SDL_ttf, SDL_gfx, freetype, fluidsynth
+>  , gtkClient ? false, gtk2
+> -, server ? true, readline }:
+> +, server ? true, enable_sqlite ? true, readline, sqlite }:
+
+sure, no problem.
