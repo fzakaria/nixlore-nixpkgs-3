@@ -1,15 +1,34 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Freeciv
-Date: Wed, 28 Dec 2016 21:34:03 +0000
-Message-ID: <21479.merged.1482960843@nixpkgs.nixlore.dev>
-In-Reply-To: <21479@nixpkgs.nixlore.dev>
-References: <21479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ranger 1.7.2 - 1.8.0
+Date: Wed, 28 Dec 2016 21:59:11 +0000
+Message-ID: <21480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21479
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21480
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00c46ecd74ee8c85c30191652e3bb25f9c91867a.
+###### Motivation for this change
+Update to latest version.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21480
+base-commit: d479639187d0b3142aa158e15f1014e928a9f90c
