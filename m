@@ -1,15 +1,26 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeorion: 0.4.5 -> 0.4.6
-Date: Wed, 28 Dec 2016 23:21:53 +0000
-Message-ID: <21483.c269557343@nixpkgs.nixlore.dev>
-In-Reply-To: <21483@nixpkgs.nixlore.dev>
-References: <21483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packer: 0.10.1 -> 0.12.1
+Date: Wed, 28 Dec 2016 23:24:59 +0000
+Message-ID: <21469.rc94088284@nixpkgs.nixlore.dev>
+In-Reply-To: <21469.patch.4a6918a93b25@nixpkgs.nixlore.dev>
+References: <21469@nixpkgs.nixlore.dev> <21469.patch.4a6918a93b25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21483#issuecomment-269557343
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21469#discussion_r94088284
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rardiol, thanks for your PR! By analyzing the history of the files in this pull request, we identified @abbradar to be a potential reviewer.
+> diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
+> @@ -40,7 +44,178 @@ stdenv.mkDerivation rec {
+>  
+>    installPhase = ''
+>      mkdir -p $out/bin
+> -    mv bin/* $out/bin
+> +    mv bin/* $out/bin # */
+> +  '';
+> +
+> +  passthru.updateScript = writeScript "update-packer" ''
+
+I think this would be better served with a separate .sh file and substituteInPlace for the PATH and what-not. what do you think, @garbas? Seems not good having this in line.
