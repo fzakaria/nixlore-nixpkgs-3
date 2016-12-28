@@ -1,38 +1,21 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerdfonts: 0.8.0 -> 1.0.0
-Date: Wed, 28 Dec 2016 20:19:13 +0000
-Message-ID: <21478.patch.312d77449c51@nixpkgs.nixlore.dev>
-In-Reply-To: <21478@nixpkgs.nixlore.dev>
-References: <21478@nixpkgs.nixlore.dev>
+Subject: Re: SDDM recently broke loging in i3
+Date: Wed, 28 Dec 2016 20:30:27 +0000
+Message-ID: <21353.c269536128@nixpkgs.nixlore.dev>
+In-Reply-To: <21353@nixpkgs.nixlore.dev>
+References: <21353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21478/commits/312d77449c518cdc01fdc1bd2f7cd7aa8d91e168
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21353#issuecomment-269536128
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/nerdfonts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Zimmi48 I have managed to reproduce your issue and it appears that no sessions work with SDDM at all.
 
-diff --git a/pkgs/data/fonts/nerdfonts/default.nix b/pkgs/data/fonts/nerdfonts/default.nix
-index aee4a63c3085..d0d831f8cc71 100644
---- a/pkgs/data/fonts/nerdfonts/default.nix
-+++ b/pkgs/data/fonts/nerdfonts/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchFromGitHub, bash, which, withFont ? "" }:
- 
- stdenv.mkDerivation rec {
--  version = "0.8.0";
-+  version = "1.0.0";
-   name = "nerdfonts-${version}";
-   src = fetchFromGitHub {
-     owner = "ryanoasis";
-     repo = "nerd-fonts";
-     rev = version;
--    sha256 = "0n7idfk4460j8g0rw73hzz195pdh4c916hpc5r6dxpvgcmvryzc5";
-+    sha256 = "1kz4hhshi3lsaja20kg258jc220q1b6nhwiyv0w433m0kvsgzdqd";
-   };
-   dontPatchShebangs = true;
-   buildInputs = [ which ];
+As a workaround, you could create a `~/.xsession` file where you put `exec i3`.
+
+In my system, it appears that `/nix/store/cajai5ysa23jdxc10nma7s22r1k9sn6p-xsession /nix/store/cajai5ysa23jdxc10nma7s22r1k9sn6p-xsession 'none + i3'` is trying to be executed, which is wrong. It is strange to me that other display managers don't have an issue with that. But anyway, even if I set `SessionCommand` in `/etc/sddm.conf` to `/run/current-system/sw/bin/sh`, it is not working.
+
+If anyone has a suggestion, please hop in.
