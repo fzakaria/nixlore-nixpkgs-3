@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hydra not building - known issue, but no warning in manual for hydra
-Date: Tue, 27 Dec 2016 23:48:41 +0000
-Message-ID: <21424.c269399324@nixpkgs.nixlore.dev>
-In-Reply-To: <21424@nixpkgs.nixlore.dev>
-References: <21424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ncurses: Create ABI-version'd libtinfo
+Date: Wed, 28 Dec 2016 00:44:14 +0000
+Message-ID: <21368.c269403964@nixpkgs.nixlore.dev>
+In-Reply-To: <21368@nixpkgs.nixlore.dev>
+References: <21368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21424#issuecomment-269399324
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21368#issuecomment-269403964
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EDIT: never mind, I kind of see what you mean now, but given that the hydra jobset has completed successfully, I wonder whether you're actually running the latest hydra channel.
+c826ec60909a00b6093b708aa907f7f1dd018558 breaks Vim. Can you look into this? Possibly we need to separate `libtinfo` (a compat derivation with just symlinks) and `ncurses` after all, but I'm not sure.
