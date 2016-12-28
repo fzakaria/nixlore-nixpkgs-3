@@ -1,19 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add overlays mechanism to Nixpkgs.
-Date: Wed, 28 Dec 2016 14:49:19 +0000
-Message-ID: <21243.r14566208@nixpkgs.nixlore.dev>
-In-Reply-To: <21243@nixpkgs.nixlore.dev>
-References: <21243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Flatten nested kdeWrappers
+Date: Wed, 28 Dec 2016 14:53:28 +0000
+Message-ID: <21466.rc94040572@nixpkgs.nixlore.dev>
+In-Reply-To: <21466.rc94039691@nixpkgs.nixlore.dev>
+References: <21466@nixpkgs.nixlore.dev> <21466.rc94039691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21243#pullrequestreview-14566208
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21466#discussion_r94040572
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overall looks good.
+> diff --git a/nixos/modules/services/x11/desktop-managers/kde5.nix b/nixos/modules/services/x11/desktop-managers/kde5.nix
+> @@ -31,204 +31,224 @@ in
+> [...]
+>  
+>    };
+>  
+>  
+> -  config = mkIf (xcfg.enable && cfg.enable) {
+> +  config = mkMerge [
+> +    (mkIf (cfg.extraPackages != []) {
+> +      environment.systemPackages = [ (kde5.kdeWrapper cfg.extraPackages) ];
 
-I think documentation needs someone who speaks English natively to flesh it out.
-
-For Overlays I think we should have a tool that manages them. Something similar to git submodule that would sync git repositories. We should decide to go this route from the first day, prohibiting manipulation of `~/.nixpkgs/overlays` by hand.
+You mean so that it can't be `mkForce`d? Good idea!
