@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "mightybyte" <mightybyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrading to nixos-16.03-small shows these errors at stage 1 booting
-Date: Thu, 15 Dec 2016 19:46:45 +0000
-Message-ID: <16644.c267424994@nixpkgs.nixlore.dev>
-In-Reply-To: <16644@nixpkgs.nixlore.dev>
-References: <16644@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build useful docker images on OS X (darwin)
+Date: Wed, 28 Dec 2016 18:59:02 +0000
+Message-ID: <16696.c269523124@nixpkgs.nixlore.dev>
+In-Reply-To: <16696@nixpkgs.nixlore.dev>
+References: <16696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16644#issuecomment-267424994
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16696#issuecomment-269523124
+X-GitHub-Login: mightybyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Were you able to update? If not does a update to 16.09-small succeeds?
+I would like to second @jml's desire to be able to use Nix expressions to build Docker images while running on OS X.
