@@ -1,18 +1,23 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ricochet: 1.1.2 -> 1.1.4
-Date: Wed, 28 Dec 2016 13:40:39 +0000
-Message-ID: <21458.c269478394@nixpkgs.nixlore.dev>
-In-Reply-To: <21458@nixpkgs.nixlore.dev>
-References: <21458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sssd: init at 1.14.2
+Date: Wed, 28 Dec 2016 13:46:22 +0000
+Message-ID: <21150.c269479081@nixpkgs.nixlore.dev>
+In-Reply-To: <21150@nixpkgs.nixlore.dev>
+References: <21150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21458#issuecomment-269478394
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21150#issuecomment-269479081
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@np can you check the Travis result? It looks like pythonOlder hasn't been imported in the derivation context.
+Still on the `/run/nss-modules` vs nscd discussion: It's not just the `libnss` ABI stability that needs consideration but also any dependent shared libraries of the NSS module itself. E.g. `libnss_hostname.so` has this:
 
-EDIT: urlscan is unrelated to this PR, someone has broken master
-EDIT2: fixed in 842a3010e1593db3a8172117fddb7315eaaa0a74
+````
+	libcap.so.2 => /nix/store/73zh7aw558bdahk27j4l825wiz46p1g8-libcap-2.25-lib/lib/libcap.so.2 (0x00007f6fe145d000)
+````
+
+I don't know if it applies to `__libc_dlopen` used by glibc when loading the NSS module, but at least in some other cases (https://github.com/NixOS/nixpkgs/issues/16779) impurely loaded shared library dependencies have been incompatible with a different version of the corresponding library causing really weird failure modes.
+
+Maybe it's worth asking the glibc folks for a better way of doing this non-caching passthru with nscd (and support for automount maps). I'd imagine other distros would find this use case useful as well.
