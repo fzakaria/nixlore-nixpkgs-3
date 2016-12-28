@@ -1,17 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesos: 1.0.1 -> 1.1.0
-Date: Wed, 28 Dec 2016 03:13:46 +0000
-Message-ID: <21416.c269418840@nixpkgs.nixlore.dev>
-In-Reply-To: <21416@nixpkgs.nixlore.dev>
-References: <21416@nixpkgs.nixlore.dev>
+Subject: Re: zsh-completion
+Date: Wed, 28 Dec 2016 03:19:54 +0000
+Message-ID: <21443.c269419248@nixpkgs.nixlore.dev>
+In-Reply-To: <21443@nixpkgs.nixlore.dev>
+References: <21443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21416#issuecomment-269418840
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21443#issuecomment-269419248
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I resolved the `os::Shell::name` problem by replacing `"sh"` with `"/bin/sh"`. Now the master and agent both run without crashing.
-
-I'm still adapting @kamilchm's tests, as I'm running into issues with the "docker" containerizer (it *really* wants to connect to the internet to fetch the test image, despite having already `docker load`ed the image...). I'm going to try switching to the "mesos" containerizer and point the agent at a directory containing the test image(s) via `--docker_registry`.
+We could probably make that `ZSH_CACHE_DIR` entry part of `oh-my-zsh`. Does it cause any harm if `zsh-completions` is not installed?
