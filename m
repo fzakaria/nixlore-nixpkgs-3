@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "husnoo" <husnoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Missing /run/opengl-driver/lib/dri/vboxvideo_dri.so
-Date: Wed, 28 Dec 2016 13:56:31 +0000
-Message-ID: <5051.c269480242@nixpkgs.nixlore.dev>
+Date: Wed, 28 Dec 2016 14:45:34 +0000
+Message-ID: <5051.c269486270@nixpkgs.nixlore.dev>
 In-Reply-To: <5051@nixpkgs.nixlore.dev>
 References: <5051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5051#issuecomment-269480242
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5051#issuecomment-269486270
+X-GitHub-Login: husnoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`services.xserver.videoDrivers = [ "virtualbox" ]` but note that `virtualisation.virtualbox.guest.enable = true;` should include it automatically.
+Hmm.. unfortunately I have both, and it still didn't help...
+
+```
+glxinfo| grep "renderer string"
+OpenGL renderer string: Gallium 0.4 on llvmpipe (LLVM 3.9, 256 bits)
+```
