@@ -1,15 +1,18 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 15
-Date: Wed, 28 Dec 2016 13:37:42 +0000
-Message-ID: <21457.c269478083@nixpkgs.nixlore.dev>
-In-Reply-To: <21457@nixpkgs.nixlore.dev>
-References: <21457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ricochet: 1.1.2 -> 1.1.4
+Date: Wed, 28 Dec 2016 13:40:39 +0000
+Message-ID: <21458.c269478394@nixpkgs.nixlore.dev>
+In-Reply-To: <21458@nixpkgs.nixlore.dev>
+References: <21458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21457#issuecomment-269478083
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21458#issuecomment-269478394
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`imagemagick`: I have updated to the latest repository release tag, no idea if it fixes all the vulnerabilities.
+@np can you check the Travis result? It looks like pythonOlder hasn't been imported in the derivation context.
+
+EDIT: urlscan is unrelated to this PR, someone has broken master
+EDIT2: fixed in 842a3010e1593db3a8172117fddb7315eaaa0a74
