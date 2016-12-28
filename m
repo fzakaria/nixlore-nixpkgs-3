@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] GHC add man pages
-Date: Wed, 28 Dec 2016 16:31:11 +0000
-Message-ID: <21434.closed.1482942671@nixpkgs.nixlore.dev>
-In-Reply-To: <21434@nixpkgs.nixlore.dev>
-References: <21434@nixpkgs.nixlore.dev>
+Subject: Re: SDDM recently broke loging in i3
+Date: Wed, 28 Dec 2016 17:01:30 +0000
+Message-ID: <21353.c269506278@nixpkgs.nixlore.dev>
+In-Reply-To: <21353@nixpkgs.nixlore.dev>
+References: <21353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21434
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21353#issuecomment-269506278
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@jokogr I've just git bisected the problem and I've seen it was introduced by commit ca1e677 (upgrading SDDM from 0.13.0 to 0.14.0).
