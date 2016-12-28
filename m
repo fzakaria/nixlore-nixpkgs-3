@@ -1,15 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Fix asterisk & asterisk: 13.6.0 -> 14.1.2
-Date: Wed, 28 Dec 2016 15:52:47 +0000
-Message-ID: <20788.c269496033@nixpkgs.nixlore.dev>
-In-Reply-To: <20788@nixpkgs.nixlore.dev>
-References: <20788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: disable HTTP/2 support
+Date: Wed, 28 Dec 2016 16:05:33 +0000
+Message-ID: <20639.c269497956@nixpkgs.nixlore.dev>
+In-Reply-To: <20639@nixpkgs.nixlore.dev>
+References: <20639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20788#issuecomment-269496033
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20639#issuecomment-269497956
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'd love to see this module back in nixOS
+I've backported this to 16.09: 8845b74b166c362795e0e5930195234c8e1086f9 d68873db35ad132606f774b7cf4eb119a2ce0156
