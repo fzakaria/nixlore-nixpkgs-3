@@ -1,31 +1,17 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "namore" <namore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add top-level attr for lldb.
-Date: Wed, 28 Dec 2016 19:31:43 +0000
-Message-ID: <21476.patch.0554b0e451b4@nixpkgs.nixlore.dev>
-In-Reply-To: <21476@nixpkgs.nixlore.dev>
-References: <21476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gorilla-bin: init at 1.5.3.7
+Date: Wed, 28 Dec 2016 19:36:45 +0000
+Message-ID: <21449.c269528528@nixpkgs.nixlore.dev>
+In-Reply-To: <21449@nixpkgs.nixlore.dev>
+References: <21449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21476/commits/0554b0e451b4d3f91766bf3b50e70f30ff46dd24
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21449#issuecomment-269528528
+X-GitHub-Login: namore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@7c6f434c, I followed your advice and postfixed the package name to gorilla-bin.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 39ddbf8022f2..5b261c83b65c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5140,6 +5140,8 @@ in
- 
-   lizardfs = callPackage ../tools/filesystems/lizardfs { };
- 
-+  lldb = llvmPackages.lldb;
-+
-   llvm = llvmPackages.llvm;
- 
-   llvm_39 = llvmPackages_39.llvm;
+Also: yes, I consider the build process rather complex for nix (e.g., binary shared objects in the source tree for common platforms..).
