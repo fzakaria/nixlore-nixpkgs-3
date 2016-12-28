@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ncurses: Create ABI-version'd libtinfo
-Date: Wed, 28 Dec 2016 08:07:27 +0000
-Message-ID: <21368.c269441655@nixpkgs.nixlore.dev>
-In-Reply-To: <21368@nixpkgs.nixlore.dev>
-References: <21368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: fix build in chroot environment, again
+Date: Wed, 28 Dec 2016 08:13:55 +0000
+Message-ID: <21453.c269442296@nixpkgs.nixlore.dev>
+In-Reply-To: <21453@nixpkgs.nixlore.dev>
+References: <21453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21368#issuecomment-269441655
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21453#issuecomment-269442296
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The symlink points to bad target, I believe. It's `libpanelw.so` ATM. I fail to understand the intention of c826ec6 &ndash; EDIT: why attempt to link every library to libtinfo?
+I've recently tested this patch and now crystal is compiling without any break.
+Great job, @sifmelcara.
