@@ -1,34 +1,15 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openntpd: v6+ requires libressl for constraints
-Date: Wed, 28 Dec 2016 03:35:52 +0000
-Message-ID: <21451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openntpd: v6+ requires libressl for constraints
+Date: Wed, 28 Dec 2016 03:35:53 +0000
+Message-ID: <21451.c269420437@nixpkgs.nixlore.dev>
+In-Reply-To: <21451@nixpkgs.nixlore.dev>
+References: <21451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21451
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21451#issuecomment-269420437
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21451
-base-commit: c311871a6d0a3f83a0cec3e6b8804a741b83dcb5
+@spacekitteh, thanks for your PR! By analyzing the history of the files in this pull request, we identified @wkennington and @aszlig to be potential reviewers.
