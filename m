@@ -1,62 +1,64 @@
 From: "Hoang Xuan Phu" <phuhimself@phunehehe.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] android-studio: no need for jdk anymore
-Date: Wed, 28 Dec 2016 12:50:44 +0000
-Message-ID: <21462.patch.4e513cbc9fbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] android-studio: rearrange dependencies
+Date: Wed, 28 Dec 2016 12:50:45 +0000
+Message-ID: <21462.patch.1f67c179acb8@nixpkgs.nixlore.dev>
 In-Reply-To: <21462@nixpkgs.nixlore.dev>
 References: <21462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21462/commits/4e513cbc9fbc0fc0ead6f8f897fcc73d544a62be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21462/commits/1f67c179acb8b2d9b711d38b4ddd2103f386589f
 X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Android Studio now bundles its own JDK ¯\_(ツ)_/¯
 ---
- pkgs/applications/editors/android-studio/default.nix |  2 --
- pkgs/top-level/all-packages.nix                      | 11 -----------
- 2 files changed, 13 deletions(-)
+ .../editors/android-studio/default.nix            | 15 +++++++++------
+ pkgs/top-level/all-packages.nix                   |  1 -
+ 2 files changed, 9 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index 2e14ae339cf7..eb2d27c61399 100644
+index eb2d27c61399..ac8140a845ce 100644
 --- a/pkgs/applications/editors/android-studio/default.nix
 +++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -9,7 +9,6 @@
- , gnugrep
- , gnutar
- , gzip
--, jdk
- , fontconfig
- , freetype
- , libpulseaudio
-@@ -50,7 +49,6 @@ let
-         coreutils
-         findutils
-         gnugrep
--        jdk
-         which
+@@ -65,6 +65,15 @@ let
+         git
  
+       ]}" --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [
++
++        # Crash at startup without these
++        fontconfig
++        freetype
++        libXext
++        libXi
++        libXrender
++        libXtst
++
+         # Gradle wants libstdc++.so.6
+         stdenv.cc.cc.lib
+         # mksdcard wants 32 bit libstdc++.so.6
+@@ -79,12 +88,6 @@ let
          # For Android emulator
+         libpulseaudio
+         libX11
+-        libXext
+-        libXrender
+-        libXtst
+-        libXi
+-        freetype
+-        fontconfig
+       ]}" --set QT_XKB_CONFIG_ROOT "${xkeyboard_config}/share/X11/xkb"
+     '';
+     src = fetchurl {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 52e4194fab1d..0f2f9186562c 100644
+index 0f2f9186562c..7c4039c374f5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12322,17 +12322,6 @@ in
- 
+@@ -12323,7 +12323,6 @@ in
    amsn = callPackage ../applications/networking/instant-messengers/amsn { };
  
--  # Oracle JDK is recommended upstream, but unfree and requires a manual
--  # download. OpenJDK is straightforward, but may suffer from compatibility
--  # problems e.g. https://code.google.com/p/android/issues/detail?id=174496.
--  # To use Oracle JDK add an override to ~/.nixpkgs/config.nix:
--  # {
--  #   packageOverrides = pkgs: {
--  #     android-studio = pkgs.android-studio.override {
--  #       jdk = pkgs.oraclejdk8;
--  #     };
--  #   };
--  # }
    android-studio = callPackage ../applications/editors/android-studio {
-       inherit (xorg) libX11 libXext libXi libXrandr libXrender libXtst;
+-      inherit (xorg) libX11 libXext libXi libXrandr libXrender libXtst;
    };
+ 
+   antimony = qt5.callPackage ../applications/graphics/antimony {};
