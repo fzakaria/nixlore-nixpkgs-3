@@ -1,37 +1,39 @@
-From: "Sophie Taylor" <sophie@traumapony.org>
+From: "sboosali" <sboosali@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openntpd: v6+ requires libressl for constraints
-Date: Wed, 28 Dec 2016 03:35:53 +0000
-Message-ID: <21451.patch.0e0fb196cae4@nixpkgs.nixlore.dev>
-In-Reply-To: <21451@nixpkgs.nixlore.dev>
-References: <21451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pocketsphinx: 0.8 -> 5prealpha
+Date: Wed, 28 Dec 2016 03:38:14 +0000
+Message-ID: <21452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21451/commits/0e0fb196cae4224809b3e829e9c6f258b2bcd9ca
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21452
+X-GitHub-Login: sboosali
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/openntpd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/openntpd/default.nix b/pkgs/tools/networking/openntpd/default.nix
-index 47d1dbbcbe69..6f3aab3082f0 100644
---- a/pkgs/tools/networking/openntpd/default.nix
-+++ b/pkgs/tools/networking/openntpd/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, openssl
-+{ stdenv, fetchurl, libressl
- , privsepPath ? "/var/empty"
- , privsepUser ? "ntp"
- }:
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     "--localstatedir=/var"
-   ];
- 
--  buildInputs = [ openssl ];
-+  buildInputs = [ libressl ];
- 
-   installFlags = [
-     "sysconfdir=\${out}/etc"
+Version was outdated, the old `pocketsphinx_continuous` lacked features. 
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+(This is my first commit) `nix-shell -p nox --run "nox-review wip"` errored, but sphinxbase/pocketsphinx don't seem to have any reverse dependencies. 
+
+cc @Fuuzetsu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21452
+base-commit: c311871a6d0a3f83a0cec3e6b8804a741b83dcb5
