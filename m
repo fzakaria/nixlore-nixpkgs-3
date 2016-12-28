@@ -1,16 +1,34 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hydra not building - known issue, but no warning in manual for hydra
-Date: Wed, 28 Dec 2016 01:18:42 +0000
-Message-ID: <21424.c269408397@nixpkgs.nixlore.dev>
-In-Reply-To: <21424@nixpkgs.nixlore.dev>
-References: <21424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python-packages: bleach 1.4.3 -> 1.5
+Date: Wed, 28 Dec 2016 02:05:19 +0000
+Message-ID: <21450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21424#issuecomment-269408397
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21450
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm thanks for following my not straight-to-the-point comments, being tired doesn't help me explain myself correctly ;)
-i'll try again, reporting about what works/doesn't work.
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21450
+base-commit: c311871a6d0a3f83a0cec3e6b8804a741b83dcb5
