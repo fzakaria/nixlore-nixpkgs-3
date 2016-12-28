@@ -1,27 +1,35 @@
-From: "mitchty" <mitchty@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: statically linked GHC libraries on darwin still depend on haskell libraries
-Date: Wed, 28 Dec 2016 19:53:11 +0000
-Message-ID: <21200.c269531259@nixpkgs.nixlore.dev>
-In-Reply-To: <21200@nixpkgs.nixlore.dev>
-References: <21200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openmw: 0.40.0 -> 0.41.0
+Date: Wed, 28 Dec 2016 20:03:40 +0000
+Message-ID: <21477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21200#issuecomment-269531259
-X-GitHub-Login: mitchty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21477
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a note, this causes ghc bug 12479 where the OS X sierra linker no longer accepts mach o binaries with greater than 32k of linked libraries to run:
+###### Motivation for this change
 
-```
-$ stack new whatever
-dyld: malformed mach-o: load commands size (40960) > 32768
-```
+update. maintainer @abbradar
 
-If you run otool on the binary and add up the path lengths for each library, it adds up to the 40960 length. Its likely this will also affect any other haskell binary on sierra that uses a lot of libraries.
+###### Things done
 
-```
-$ otool -l $(which stack) | grep cmdsize | awk '{print $2}' | paste -s -d+ - | bc
-40960
-```
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21477
+base-commit: e4a25aabf26082ac11ecb98371bef595fad4ba33
