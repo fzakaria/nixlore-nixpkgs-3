@@ -1,27 +1,34 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] GHC add man pages
-Date: Wed, 28 Dec 2016 12:29:27 +0000
-Message-ID: <21434.c269470728@nixpkgs.nixlore.dev>
-In-Reply-To: <21434@nixpkgs.nixlore.dev>
-References: <21434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] urlscan: replace input 'isPy35' with 'pythonOlder'
+Date: Wed, 28 Dec 2016 12:30:25 +0000
+Message-ID: <21461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21434#issuecomment-269470728
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21461
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-8.0.2 has no man page either:
+###### Motivation for this change
+fix build inputs
 
-~~~
-$ nix-build --no-out-link "<nixpkgs>" -A haskell.compiler.ghc802
-/nix/store/b63hrp0sanr0wrddg7kvmvzxsa272lq1-ghc-8.0.1.20161213
-$ tree /nix/store/b63hrp0sanr0wrddg7kvmvzxsa272lq1-ghc-8.0.1.20161213/share/
-/nix/store/b63hrp0sanr0wrddg7kvmvzxsa272lq1-ghc-8.0.1.20161213/share/
-└── bash-completion
-    └── completions
-        └── ghc
-~~~
+###### Things done
 
-Am I missing something?
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21461
+base-commit: 93fc4281ba4cb0464909941a59a60057bd6c9cd3
