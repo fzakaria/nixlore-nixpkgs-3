@@ -1,64 +1,116 @@
 From: "Hoang Xuan Phu" <phuhimself@phunehehe.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] android-studio: rearrange dependencies
-Date: Wed, 28 Dec 2016 12:50:45 +0000
-Message-ID: <21462.patch.1f67c179acb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] android-studio: reindent wrapProgram parameters
+Date: Wed, 28 Dec 2016 12:50:46 +0000
+Message-ID: <21462.patch.d849f00af52c@nixpkgs.nixlore.dev>
 In-Reply-To: <21462@nixpkgs.nixlore.dev>
 References: <21462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21462/commits/1f67c179acb8b2d9b711d38b4ddd2103f386589f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21462/commits/d849f00af52c0cebe8d09e026d9871b9a2a175ca
 X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/android-studio/default.nix            | 15 +++++++++------
- pkgs/top-level/all-packages.nix                   |  1 -
- 2 files changed, 9 insertions(+), 7 deletions(-)
+ .../editors/android-studio/default.nix        | 78 ++++++++++---------
+ 1 file changed, 41 insertions(+), 37 deletions(-)
 
 diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index eb2d27c61399..ac8140a845ce 100644
+index ac8140a845ce..abb93d745a6e 100644
 --- a/pkgs/applications/editors/android-studio/default.nix
 +++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -65,6 +65,15 @@ let
-         git
+@@ -43,52 +43,56 @@ let
+     ];
+     installPhase = ''
+       cp -r . $out
+-      wrapProgram $out/bin/studio.sh --set PATH "${stdenv.lib.makeBinPath [
++      wrapProgram $out/bin/studio.sh \
++        --set PATH "${stdenv.lib.makeBinPath [
  
-       ]}" --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [
-+
-+        # Crash at startup without these
-+        fontconfig
-+        freetype
-+        libXext
-+        libXi
-+        libXrender
-+        libXtst
-+
-         # Gradle wants libstdc++.so.6
-         stdenv.cc.cc.lib
-         # mksdcard wants 32 bit libstdc++.so.6
-@@ -79,12 +88,6 @@ let
-         # For Android emulator
-         libpulseaudio
-         libX11
+-        # Checked in studio.sh
+-        coreutils
+-        findutils
+-        gnugrep
+-        which
++          # Checked in studio.sh
++          coreutils
++          findutils
++          gnugrep
++          which
+ 
+-        # For Android emulator
+-        file
+-        glxinfo
+-        pciutils
+-        setxkbmap
++          # For Android emulator
++          file
++          glxinfo
++          pciutils
++          setxkbmap
+ 
+-        # Used during setup wizard
+-        gnutar
+-        gzip
++          # Used during setup wizard
++          gnutar
++          gzip
+ 
+-        # Runtime stuff
+-        git
++          # Runtime stuff
++          git
+ 
+-      ]}" --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [
++        ]}" \
++        --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [
+ 
+-        # Crash at startup without these
+-        fontconfig
+-        freetype
 -        libXext
+-        libXi
 -        libXrender
 -        libXtst
--        libXi
--        freetype
--        fontconfig
-       ]}" --set QT_XKB_CONFIG_ROOT "${xkeyboard_config}/share/X11/xkb"
++          # Crash at startup without these
++          fontconfig
++          freetype
++          libXext
++          libXi
++          libXrender
++          libXtst
+ 
+-        # Gradle wants libstdc++.so.6
+-        stdenv.cc.cc.lib
+-        # mksdcard wants 32 bit libstdc++.so.6
+-        pkgsi686Linux.stdenv.cc.cc.lib
++          # Gradle wants libstdc++.so.6
++          stdenv.cc.cc.lib
++          # mksdcard wants 32 bit libstdc++.so.6
++          pkgsi686Linux.stdenv.cc.cc.lib
+ 
+-        # aapt wants libz.so.1
+-        zlib
+-        pkgsi686Linux.zlib
+-        # Support multiple monitors
+-        libXrandr
++          # aapt wants libz.so.1
++          zlib
++          pkgsi686Linux.zlib
++          # Support multiple monitors
++          libXrandr
+ 
+-        # For Android emulator
+-        libpulseaudio
+-        libX11
+-      ]}" --set QT_XKB_CONFIG_ROOT "${xkeyboard_config}/share/X11/xkb"
++          # For Android emulator
++          libpulseaudio
++          libX11
++
++        ]}" \
++        --set QT_XKB_CONFIG_ROOT "${xkeyboard_config}/share/X11/xkb"
      '';
      src = fetchurl {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0f2f9186562c..7c4039c374f5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12323,7 +12323,6 @@ in
-   amsn = callPackage ../applications/networking/instant-messengers/amsn { };
- 
-   android-studio = callPackage ../applications/editors/android-studio {
--      inherit (xorg) libX11 libXext libXi libXrandr libXrender libXtst;
-   };
- 
-   antimony = qt5.callPackage ../applications/graphics/antimony {};
+       url = "https://dl.google.com/dl/android/studio/ide-zips/${version}/android-studio-ide-${build}-linux.zip";
