@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qemu: fix CVE-2016-9911, CVE 2016-9921 and 2016-9922
-Date: Thu, 29 Dec 2016 02:22:06 +0000
-Message-ID: <21482.closed.1482978126@nixpkgs.nixlore.dev>
-In-Reply-To: <21482@nixpkgs.nixlore.dev>
-References: <21482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-bin: 45.5.1 -> 45.6.0 [Critical security fix]
+Date: Thu, 29 Dec 2016 02:34:31 +0000
+Message-ID: <21487.merged.1482978871@nixpkgs.nixlore.dev>
+In-Reply-To: <21487@nixpkgs.nixlore.dev>
+References: <21487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21487
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f4568952d6647fe417d3d7fffd2620b56ac98eb1.
