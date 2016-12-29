@@ -1,27 +1,16 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "mitchty" <mitchty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/glance: init at liberty version
-Date: Thu, 29 Dec 2016 14:36:45 +0000
-Message-ID: <21447.rc94141608@nixpkgs.nixlore.dev>
-In-Reply-To: <21447.rc94119223@nixpkgs.nixlore.dev>
-References: <21447@nixpkgs.nixlore.dev> <21447.rc94119223@nixpkgs.nixlore.dev>
+Subject: Re: statically linked GHC libraries on darwin still depend on haskell libraries
+Date: Thu, 29 Dec 2016 14:38:57 +0000
+Message-ID: <21200.c269639006@nixpkgs.nixlore.dev>
+In-Reply-To: <21200@nixpkgs.nixlore.dev>
+References: <21200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21447#discussion_r94141608
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21200#issuecomment-269639006
+X-GitHub-Login: mitchty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/openstack/glance.nix b/nixos/modules/virtualisation/openstack/glance.nix
-> @@ -0,0 +1,249 @@
-> [...]
-> +        description = ''
-> +          Bootstrap the Glance service by creating the service
-> +          tenant, an admin account and a public endpoint. This options
-> +          provides a ready-to-use glance service. This is only done at
-> +          the first Glance execution by the systemd post start.
-> +
-> +	  The keystone admin account is used to create required
-> +	  Keystone resource for the Glance service.
-
-Done.
+Looks to be !isCross evaluating to true from this commit, reverting the enableSharedExecutables line to before restores static haskell libraries being linked into executables.
+https://github.com/NixOS/nixpkgs/commit/64ec4dd87bf7b211773541fa350ef2f56b9c658f
