@@ -1,15 +1,15 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: calibre fails to run (html5lib related)
-Date: Thu, 29 Dec 2016 22:04:19 +0000
-Message-ID: <21504.c269700703@nixpkgs.nixlore.dev>
-In-Reply-To: <21504@nixpkgs.nixlore.dev>
-References: <21504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Patch Openssh for Roundup #15
+Date: Thu, 29 Dec 2016 22:06:33 +0000
+Message-ID: <21500.c269700972@nixpkgs.nixlore.dev>
+In-Reply-To: <21500@nixpkgs.nixlore.dev>
+References: <21500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21504#issuecomment-269700703
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21500#issuecomment-269700972
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would appear that calibre is built to run against (and by default carries a local copy of) a 0.999999-dev version of html5lib.  That is, unfortunately, pretty old; I don't know how reasonable it is to try and patch calibre to work against the newer release.  For the moment, I've altered the derivation locally to use the locally-included copy.
+Changes around daemonization and testing LGTM as well. Building + testing this locally now.
