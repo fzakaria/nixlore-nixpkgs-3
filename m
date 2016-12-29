@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eval-config.nix: Clarify (`configuration`) comment
-Date: Thu, 29 Dec 2016 21:24:12 +0000
-Message-ID: <21507.c269695709@nixpkgs.nixlore.dev>
-In-Reply-To: <21507@nixpkgs.nixlore.dev>
-References: <21507@nixpkgs.nixlore.dev>
+Subject: Re: `intero` is broken: `stack` cannot run `intero`
+Date: Thu, 29 Dec 2016 21:28:57 +0000
+Message-ID: <21495.c269696293@nixpkgs.nixlore.dev>
+In-Reply-To: <21495@nixpkgs.nixlore.dev>
+References: <21495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21507#issuecomment-269695709
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21495#issuecomment-269696293
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chris-martin, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @nbp and @bluescreen303 to be potential reviewers.
+..same goes for fresher `nixpkgs`, `614ae8f66042dd9337d8fbc1375abc2cea700d39`, with `stack` 3.2.0
