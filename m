@@ -1,36 +1,35 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enpass backport #21436 to Release 16.09
-Date: Thu, 29 Dec 2016 19:13:01 +0000
-Message-ID: <21493.c269678270@nixpkgs.nixlore.dev>
-In-Reply-To: <21493@nixpkgs.nixlore.dev>
-References: <21493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amdgpu-pro: 16.40 -> 16.50
+Date: Thu, 29 Dec 2016 19:34:30 +0000
+Message-ID: <21502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21493#issuecomment-269678270
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21502
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two things:
+###### Motivation for this change
 
-1. Backports should be cherry-picked with `-x` 
-2. What is the purpose of this update?
+WIP because this seems to be somewhat unstable on my machine (HAWAII gpu), but it's here in case anyone wants to test it.
 
-Typically these are what we backport:
+###### Things done
 
-```
-# What to backport:
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
- - Security patches which aren't major updates
- - If a security patch is a major upgrade, try and find patches to our
-   current version which accomplish the same goal. Apply the major
-   update to master, and the patches to stable.
- - Bug fixes to applications which, again, aren't major updates.
-   Generally be cautious about these.
- - Any updates when the current stable version is utterly broken. A
-   key example of this is Spotify, who regularly breaks their old
-   versions.
- - Extremely security-sensitive software, in particular Chrome,
-   Chromium, Firefox, Thunderbird, and of course the kernel.
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21502
+base-commit: 9d03fe2dfbdc68e0d5b72f27226536796004a4fa
