@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd: listen on 127.0.0.1 by default
-Date: Thu, 29 Dec 2016 20:42:41 +0000
-Message-ID: <21505.c269690413@nixpkgs.nixlore.dev>
-In-Reply-To: <21505@nixpkgs.nixlore.dev>
-References: <21505@nixpkgs.nixlore.dev>
+Subject: Re: calibre fails to run (html5lib related)
+Date: Thu, 29 Dec 2016 20:46:09 +0000
+Message-ID: <21504.c269690870@nixpkgs.nixlore.dev>
+In-Reply-To: <21504@nixpkgs.nixlore.dev>
+References: <21504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21505#issuecomment-269690413
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21504#issuecomment-269690870
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tg-x, thanks for your PR! By analyzing the history of the files in this pull request, we identified @dmalikov, @rickynils and @unaizalakain to be potential reviewers.
+If I revert just that change, indeed, it starts to work again.
