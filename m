@@ -1,27 +1,41 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/glance: init at liberty version
-Date: Thu, 29 Dec 2016 14:46:29 +0000
-Message-ID: <21447.rc94142598@nixpkgs.nixlore.dev>
-In-Reply-To: <21447.patch.49efa083c780@nixpkgs.nixlore.dev>
-References: <21447@nixpkgs.nixlore.dev> <21447.patch.49efa083c780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Patch Openssh for Roundup #15
+Date: Thu, 29 Dec 2016 14:51:19 +0000
+Message-ID: <21500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21447#discussion_r94142598
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21500
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/openstack/glance.nix b/nixos/modules/virtualisation/openstack/glance.nix
-> @@ -0,0 +1,249 @@
-> [...]
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    # Note: when changing the default, make it conditional on
-> +    # ‘system.stateVersion’ to maintain compatibility with existing
-> +    # systems!
-> +    virtualisation.openstack.glance.package = mkDefault pkgs.glance;
+###### Motivation for this change
 
-I think would be easier just to add "default" to mkOption above rather than modifying it here.
+
+
+ https://github.com/NixOS/nixpkgs/issues/21457#issuecomment-269619564
+
+
+
+cc @vcunat @aneeshusa @LnL7 
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21500
+base-commit: bbd03e236a58e9344c91861513699e070186a3c5
