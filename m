@@ -1,19 +1,24 @@
-From: "DavidEGrayson" <DavidEGrayson@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Improve release-cross tests
-Date: Thu, 29 Dec 2016 05:37:27 +0000
-Message-ID: <21414.r14369798@nixpkgs.nixlore.dev>
-In-Reply-To: <21414@nixpkgs.nixlore.dev>
-References: <21414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cpu-freq: Try powersave if ondemand is not available
+Date: Thu, 29 Dec 2016 07:25:47 +0000
+Message-ID: <21423.rc94107655@nixpkgs.nixlore.dev>
+In-Reply-To: <21423.rc94100600@nixpkgs.nixlore.dev>
+References: <21423@nixpkgs.nixlore.dev> <21423.rc94100600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21414#pullrequestreview-14369798
-X-GitHub-Login: DavidEGrayson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21423#discussion_r94107655
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/config/power-management.nix b/nixos/modules/config/power-management.nix
+> @@ -69,9 +69,6 @@ in
+>  
+>    config = mkIf cfg.enable {
+>  
+> -    # FIXME: Implement powersave governor for sandy bridge or later Intel CPUs
+> -    powerManagement.cpuFreqGovernor = mkDefault "ondemand";
+> -
 
-The first commit was a little hard to review so I only glanced over it.  The rest looks good, though I did point out one nit.
-
-Reviewed-by: DavidEGrayson <DavidEGrayson@users.noreply.github.com>
+@grahamc Fixed, thanks!
