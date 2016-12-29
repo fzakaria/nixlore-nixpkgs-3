@@ -1,91 +1,30 @@
-From: "Ronny Pfannschmidt" <opensource@ronnypfannschmidt.de>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enpass: bump to 5.4.0.post4 and fix application icon
-Date: Thu, 29 Dec 2016 09:32:39 +0000
-Message-ID: <21493.patch.3e13c11fab46@nixpkgs.nixlore.dev>
-In-Reply-To: <21493@nixpkgs.nixlore.dev>
-References: <21493@nixpkgs.nixlore.dev>
+Subject: Re: statically linked GHC libraries on darwin still depend on haskell libraries
+Date: Thu, 29 Dec 2016 09:50:11 +0000
+Message-ID: <21200.c269606079@nixpkgs.nixlore.dev>
+In-Reply-To: <21200@nixpkgs.nixlore.dev>
+References: <21200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21493/commits/3e13c11fab4624069d62f582e234af02fc7f0458
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21200#issuecomment-269606079
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/enpass/data.json   | 12 ++++++------
- pkgs/tools/security/enpass/default.nix | 22 +++++++---------------
- 2 files changed, 13 insertions(+), 21 deletions(-)
+This issue *might* be caused by the fact that the generic Haskell builder cannot use `--enable-split-objs` on Darwin. Is there something like `ldd` on Darwin? I.e. could someone please check whether the `stack` binary on Darwin actually uses all those shared libraries? This is what the output on Linux looks like:
 
-diff --git a/pkgs/tools/security/enpass/data.json b/pkgs/tools/security/enpass/data.json
-index 4e245d1c80fc..b3625d928b5f 100644
---- a/pkgs/tools/security/enpass/data.json
-+++ b/pkgs/tools/security/enpass/data.json
-@@ -1,12 +1,12 @@
- {
-   "amd64": {
--    "path": "pool/main/e/enpass/enpass_5.3.0_amd64.deb", 
--    "sha256": "d9da061c6456281da836bdd78bdb7baeced4b7f1805bb2495e4f1d15038cf86b", 
--    "version": "5.3.0"
-+    "path": "pool/main/e/enpass/enpass_5.4.0-4_amd64.deb", 
-+    "sha256": "6b460fed2d7d8473e2b5d069dbe60263195b916c8b79a8fc7c2e8cb953134579", 
-+    "version": "5.4.0.post4"
-   }, 
-   "i386": {
--    "path": "pool/main/e/enpass/enpass_5.3.0_i386.deb", 
--    "sha256": "58d9f3b83c2da477c13976e1826d112236eabd46a389de7e8767ee99ac41f469", 
--    "version": "5.3.0"
-+    "path": "pool/main/e/enpass/enpass_5.4.0-4_i386.deb", 
-+    "sha256": "1ec8088d5c3b2906d6820f96e1868c473e78dbe882f04e74a7816d19d43e3692", 
-+    "version": "5.4.0.post4"
-   }
- }
-\ No newline at end of file
-diff --git a/pkgs/tools/security/enpass/default.nix b/pkgs/tools/security/enpass/default.nix
-index b7f7282d2929..f2e73e2749ed 100644
---- a/pkgs/tools/security/enpass/default.nix
-+++ b/pkgs/tools/security/enpass/default.nix
-@@ -44,16 +44,6 @@ let
-     inherit (data) version;
-     name = "enpass-${version}";
- 
--    desktopItem = makeDesktopItem {
--      name = "Enpass";
--      exec = "$out/bin/Enpass";
--      #icon = "Enpass";
--      desktopName = "Enpass";
--      genericName = "Password manager";
--      categories = "Application;Security;";
--    };
--
--
-     src = fetchurl {
-       inherit (data) sha256;
-       url = "${baseUrl}/${data.path}";
-@@ -74,11 +64,12 @@ let
-     installPhase=''
-       mkdir $out
-       cp -r opt/Enpass/*  $out
-+      cp -r usr/* $out
-+      rm $out/bin/runenpass.sh
- 
--      # Make desktop item
--      mkdir -p "$out"/share/applications
--      cp "$desktopItem"/share/applications/* "$out"/share/applications/
--      mkdir -p "$out"/share/icons
-+      sed \
-+      	-i s@/opt/Enpass/bin/runenpass.sh@$out/bin/Enpass@ \
-+      	$out/share/applications/enpass.desktop 
- 
-       patchelf  \
-         --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-@@ -88,7 +79,8 @@ let
-         --set LD_LIBRARY_PATH "${libPath}:$out/lib:$out/plugins/sqldrivers" \
-         --set QT_PLUGIN_PATH "$out/plugins" \
-         --set QT_QPA_PLATFORM_PLUGIN_PATH "$out/plugins/platforms" \
--        --set QT_XKB_CONFIG_ROOT "${xkeyboardconfig}/share/X11/xkb"
-+        --set QT_XKB_CONFIG_ROOT "${xkeyboardconfig}/share/X11/xkb" \
-+        --set HIDE_TOOLBAR_LINE 0
-     '';
-   };
-   updater = {
+~~~
+$ nix-shell -p stack --run 'ldd $(type -p stack)'
+	linux-vdso.so.1 (0x00007ffcc39f4000)
+	libz.so.1 => /nix/store/nlvp2f6p41k0bf3ymqkmsg2llqm19xwp-zlib-1.2.8/lib/libz.so.1 (0x00007f80c3d72000)
+	libpthread.so.0 => /nix/store/8lbpq1vmajrbnc96xhv84r87fa4wvfds-glibc-2.24/lib/libpthread.so.0 (0x00007f80c3b55000)
+	libyaml-0.so.2 => /nix/store/fajxyfbvqqlwq9wbkzn7qg9fkcf3mcbp-libyaml-0.1.7/lib/libyaml-0.so.2 (0x00007f80c3936000)
+	librt.so.1 => /nix/store/8lbpq1vmajrbnc96xhv84r87fa4wvfds-glibc-2.24/lib/librt.so.1 (0x00007f80c372e000)
+	libutil.so.1 => /nix/store/8lbpq1vmajrbnc96xhv84r87fa4wvfds-glibc-2.24/lib/libutil.so.1 (0x00007f80c3529000)
+	libdl.so.2 => /nix/store/8lbpq1vmajrbnc96xhv84r87fa4wvfds-glibc-2.24/lib/libdl.so.2 (0x00007f80c3325000)
+	libgmp.so.10 => /nix/store/z658anjp1piihwl3z4q5pkvvkpdmc28r-gmp-6.1.1/lib/libgmp.so.10 (0x00007f80c3092000)
+	libm.so.6 => /nix/store/8lbpq1vmajrbnc96xhv84r87fa4wvfds-glibc-2.24/lib/libm.so.6 (0x00007f80c2d8d000)
+	libc.so.6 => /nix/store/8lbpq1vmajrbnc96xhv84r87fa4wvfds-glibc-2.24/lib/libc.so.6 (0x00007f80c29ef000)
+	/nix/store/8lbpq1vmajrbnc96xhv84r87fa4wvfds-glibc-2.24/lib/ld-linux-x86-64.so.2 => /lib64/ld-linux-x86-64.so.2 (0x00005627621a7000)
+~~~
