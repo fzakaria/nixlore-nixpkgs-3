@@ -1,29 +1,15 @@
-From: "Tadas Barzdzius" <tadas@barzdzius.lt>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] pijul: mark as broken
-Date: Thu, 29 Dec 2016 08:00:56 +0000
-Message-ID: <21489.patch.d27a6588467f@nixpkgs.nixlore.dev>
-In-Reply-To: <21489@nixpkgs.nixlore.dev>
-References: <21489@nixpkgs.nixlore.dev>
+Subject: Re: We still support Apache 2.2
+Date: Thu, 29 Dec 2016 08:05:11 +0000
+Message-ID: <21484.c269595207@nixpkgs.nixlore.dev>
+In-Reply-To: <21484@nixpkgs.nixlore.dev>
+References: <21484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21489/commits/d27a6588467fc80ca5ef7970509448f56bf83b16
-X-GitHub-Login: retrry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21484#issuecomment-269595207
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/pijul/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
-index 4f1f28a7aac7..04a91a6b4a44 100644
---- a/pkgs/applications/version-management/pijul/default.nix
-+++ b/pkgs/applications/version-management/pijul/default.nix
-@@ -33,5 +33,6 @@ buildRustPackage rec {
-     license = licenses.gpl3;
-     platforms = stdenv.lib.platforms.x86_64;  # i686 builds fail due to lmdb
-     maintainers = with maintainers; [ puffnfresh ];
-+    broken = true;
-   };
- }
+gnome-user-share still depends on it, though it might be easy to switch.
