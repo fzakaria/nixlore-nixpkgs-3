@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Patch Openssh for Roundup #15
-Date: Thu, 29 Dec 2016 21:03:23 +0000
-Message-ID: <21500.c269693117@nixpkgs.nixlore.dev>
-In-Reply-To: <21500@nixpkgs.nixlore.dev>
-References: <21500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eval-config.nix: Clarify (`configuration`) comment
+Date: Thu, 29 Dec 2016 21:24:09 +0000
+Message-ID: <21507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21500#issuecomment-269693117
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21507
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No need for that, really. If you had a look and are convinced it will work...
+`configuration` seems to be a reference to an argument that was removed seven years ago in commit 2892aed7.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21507
+base-commit: d7a65bdf47eaadbec9bd91d77573b50da4aae095
