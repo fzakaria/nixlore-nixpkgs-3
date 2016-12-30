@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: light broken because tries to use `/etc`
-Date: Fri, 30 Dec 2016 10:28:23 +0000
-Message-ID: <21499.c269755798@nixpkgs.nixlore.dev>
-In-Reply-To: <21499@nixpkgs.nixlore.dev>
-References: <21499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peruse: 1.1 -> 1.2
+Date: Fri, 30 Dec 2016 10:28:32 +0000
+Message-ID: <21510.c269755813@nixpkgs.nixlore.dev>
+In-Reply-To: <21510@nixpkgs.nixlore.dev>
+References: <21510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21499#issuecomment-269755798
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21510#issuecomment-269755813
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @puffnfresh, @asymmetric (from git log)
+@Mic92, that's odd, works here. Let me check.
