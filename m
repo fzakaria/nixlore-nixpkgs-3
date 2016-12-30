@@ -1,15 +1,37 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSUserEnv: Create a setuid wrapper
-Date: Fri, 30 Dec 2016 11:02:09 +0000
-Message-ID: <21387.c269758995@nixpkgs.nixlore.dev>
-In-Reply-To: <21387@nixpkgs.nixlore.dev>
-References: <21387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remarshal: 0.3.0 -> 0.6.0
+Date: Fri, 30 Dec 2016 11:10:49 +0000
+Message-ID: <21523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21387#issuecomment-269758995
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21523
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd still prefer a minimal stub to be used only for a specific purpose over making userns completely unprivileged. This is not a feature I rely on or feel confident in implementing, so I'm happy to let it remain wontfix. Maintaining patches ontop of grsec, however innocuous, I'll leave to somebody else :)
+###### Motivation for this change
+
+remarshal: 0.3.0 -> 0.6.0
+
+upstream rewrote the application in python.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21523
+base-commit: b6fbcc1dd335c3e6e6e3612e4219c118c67001ff
