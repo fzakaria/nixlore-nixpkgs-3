@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 0.18.5 -> 0.18.6-rc2
-Date: Fri, 30 Dec 2016 22:22:09 +0000
-Message-ID: <21518.merged.1483136529@nixpkgs.nixlore.dev>
-In-Reply-To: <21518@nixpkgs.nixlore.dev>
-References: <21518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: fix library path
+Date: Fri, 30 Dec 2016 22:23:12 +0000
+Message-ID: <21514.c269829306@nixpkgs.nixlore.dev>
+In-Reply-To: <21514@nixpkgs.nixlore.dev>
+References: <21514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21518
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21514#issuecomment-269829306
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0bde169bd8e1054bd1d51b4bd5a78ea159a16f8.
+@abbradar interesting, that fixes the binary at runtime?
