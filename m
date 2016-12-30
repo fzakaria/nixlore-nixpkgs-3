@@ -1,72 +1,15 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "releaseTools.debBuild: split checkinstall into separate phase"
-Date: Fri, 30 Dec 2016 22:13:44 +0000
-Message-ID: <21530.patch.0a16269198bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "releaseTools.debBuild: split checkinstall into separate phase"
+Date: Fri, 30 Dec 2016 22:13:45 +0000
+Message-ID: <21530.c269828249@nixpkgs.nixlore.dev>
 In-Reply-To: <21530@nixpkgs.nixlore.dev>
 References: <21530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21530/commits/0a16269198bdc71109e5c8b77b7e3ed5e601bdab
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21530#issuecomment-269828249
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/release/debian-build.nix | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/build-support/release/debian-build.nix b/pkgs/build-support/release/debian-build.nix
-index 74e061966bca..f4bc3e73056d 100644
---- a/pkgs/build-support/release/debian-build.nix
-+++ b/pkgs/build-support/release/debian-build.nix
-@@ -16,14 +16,17 @@ with stdenv.lib;
- vmTools.runInLinuxImage (stdenv.mkDerivation (
- 
-   {
--    name = name + "-" + diskImage.name + (if src ? version then "-" + src.version else "");
--
-     doCheck = true;
- 
-     prefix = "/usr";
- 
--    prePhases = [ "installExtraDebsPhase" "sysInfoPhase" ];
--    postPhases = [ "debInstallPhase" ];
-+    prePhases = "installExtraDebsPhase sysInfoPhase";
-+  }
-+
-+  // removeAttrs args ["vmTools"] //
-+
-+  {
-+    name = name + "-" + diskImage.name + (if src ? version then "-" + src.version else "");
- 
-     # !!! cut&paste from rpm-build.nix
-     postHook = ''
-@@ -69,12 +72,6 @@ vmTools.runInLinuxImage (stdenv.mkDerivation (
-       mkdir -p $out/debs
-       find . -name "*.deb" -exec cp {} $out/debs \;
- 
--      eval "$postInstall"
--    '';
--
--    debInstallPhase = ''
--      eval "$preDebInstall"
--
-       [ "$(echo $out/debs/*.deb)" != "" ]
- 
-       for i in $out/debs/*.deb; do
-@@ -90,12 +87,12 @@ vmTools.runInLinuxImage (stdenv.mkDerivation (
-         echo "file deb-extra $(ls $i/debs/*.deb | sort | head -1)" >> $out/nix-support/hydra-build-products
-       done
- 
--      eval "$postDebInstall"
-+      eval "$postInstall"
-     ''; # */
- 
-     meta = (if args ? meta then args.meta else {}) // {
-       description = "Deb package for ${diskImage.fullName}";
-     };
--  } // removeAttrs args ["name" "meta" "vmTools"]
-+  }
- 
- ))
+@abbradar, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @rbvermaa and @Profpatsch to be potential reviewers.
