@@ -1,15 +1,27 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ppl-address-book: init at 2.4.0
-Date: Fri, 30 Dec 2016 22:42:11 +0000
-Message-ID: <21515.merged.1483137731@nixpkgs.nixlore.dev>
-In-Reply-To: <21515@nixpkgs.nixlore.dev>
-References: <21515@nixpkgs.nixlore.dev>
+Subject: Option to add extra entries to systemd-boot
+Date: Fri, 30 Dec 2016 22:43:29 +0000
+Message-ID: <21534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21515
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21534
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d0a9bc9d61f6e94d720486ddbe972af8547382d.
+## Issue description
+While the GRUB bootloader has the `boot.loader.grub.extraEntries` and `boot.loader.grub.extraConfig` options, there is nothing similar under `boot.loader.systemd-boot`.
+
+I have another distro on a second partition, is there a workaround for configuring systemd-boot to see it?
+
+### Steps to reproduce
+n/a
+
+## Technical details
+    System: 17.03pre97896.d15c62a
+    Nix version: 1.11.4
+    Nixpkgs version: 17.03pre97896.d15c62a
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21534
