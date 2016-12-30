@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remarshal: 0.3.0 -> 0.6.0
-Date: Fri, 30 Dec 2016 11:10:59 +0000
-Message-ID: <21523.c269759852@nixpkgs.nixlore.dev>
-In-Reply-To: <21523@nixpkgs.nixlore.dev>
-References: <21523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peruse: 1.1 -> 1.2
+Date: Fri, 30 Dec 2016 11:13:49 +0000
+Message-ID: <21510.c269760097@nixpkgs.nixlore.dev>
+In-Reply-To: <21510@nixpkgs.nixlore.dev>
+References: <21510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21523#issuecomment-269759852
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21510#issuecomment-269760097
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg, thanks for your PR! By analyzing the history of the files in this pull request, we identified @offlinehacker, @kamilchm, @pSub and @FRidh to be potential reviewers.
+@Mic92, you cannot run the binary directly from there - you need to use the wrapper.
