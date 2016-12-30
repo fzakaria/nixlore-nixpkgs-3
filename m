@@ -1,23 +1,27 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] remarshal: 0.3.0 -> 0.6.0
-Date: Fri, 30 Dec 2016 11:14:39 +0000
-Message-ID: <21523.rc94220290@nixpkgs.nixlore.dev>
+Date: Fri, 30 Dec 2016 11:15:41 +0000
+Message-ID: <21523.rc94220376@nixpkgs.nixlore.dev>
 In-Reply-To: <21523.patch.db90dd8de2e2@nixpkgs.nixlore.dev>
 References: <21523@nixpkgs.nixlore.dev> <21523.patch.db90dd8de2e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21523#discussion_r94220290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21523#discussion_r94220376
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -5868,7 +5868,7 @@ in {
->        sha256 = "1v9j9fmf8g911yg6k01xa2db6dx3wv73zkk7fncsj7vagjqgs20l";
->      };
->  
-> -    propagatedBuildInputs = with self; [ self.six ];
-> +    propagatedBuildInputs = with self; [ six ];
+> @@ -31653,6 +31653,28 @@ EOF
+> [...]
+> +  pytoml = buildPythonPackage rec {
+> +    name = "pytoml-${version}";
+> +    version = "0.1.11";
+> +
+> +    checkPhase = "${python.interpreter} test/test.py";
+> +
+> +    # fetchgit used to ensure test submodule is available
+> +    src = pkgs.fetchgit {
 
-Please remove this unrelated change as it can cause trouble in the future with cherry-picking.
+`pkgs.fetchFromGitHub`
