@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enpass backport #21436 to Release 16.09
-Date: Fri, 30 Dec 2016 00:23:15 +0000
-Message-ID: <21493.c269714361@nixpkgs.nixlore.dev>
-In-Reply-To: <21493@nixpkgs.nixlore.dev>
-References: <21493@nixpkgs.nixlore.dev>
+Subject: Re: NixOS VMs: `boot.tmpOnTmpfs` tmpfs masks 9P mount-points
+Date: Fri, 30 Dec 2016 00:24:11 +0000
+Message-ID: <21490.c269714434@nixpkgs.nixlore.dev>
+In-Reply-To: <21490@nixpkgs.nixlore.dev>
+References: <21490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21493#issuecomment-269714361
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21490#issuecomment-269714434
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RonnyPfannschmidt do you use the browser extensions? I'm not able to connect them (with firefox.)
+Oh, the file modes are the same as on the host, which makes sense, but raises the question of why I could access them as non-root before.
