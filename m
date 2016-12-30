@@ -1,15 +1,15 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: missing zsh completions
-Date: Fri, 30 Dec 2016 16:05:58 +0000
-Message-ID: <10572.closed.1483113958@nixpkgs.nixlore.dev>
-In-Reply-To: <10572@nixpkgs.nixlore.dev>
-References: <10572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [RFC][WIP] uboot refactoring and new board support
+Date: Fri, 30 Dec 2016 20:50:20 +0000
+Message-ID: <10799.c269820378@nixpkgs.nixlore.dev>
+In-Reply-To: <10799@nixpkgs.nixlore.dev>
+References: <10799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10572
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10799#issuecomment-269820378
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing due to inactivity. If you'd like it reopened, let me know, I'd be happy to!
