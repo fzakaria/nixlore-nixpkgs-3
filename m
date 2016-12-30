@@ -1,21 +1,37 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmd: init at 0.0.0
-Date: Fri, 30 Dec 2016 01:38:19 +0000
-Message-ID: <21503.c269719995@nixpkgs.nixlore.dev>
-In-Reply-To: <21503@nixpkgs.nixlore.dev>
-References: <21503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] peruse: 1.1 -> 1.2
+Date: Fri, 30 Dec 2016 02:20:51 +0000
+Message-ID: <21510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21503#issuecomment-269719995
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21510
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think that, for our purposes, it's the terms & conditions that matter. As far as I can tell, the terms are the same here. Whether the verbiage refers to "the author", "the copyright holder and contributors", or "the NetBSD foundation" seems irrelevant to me.
+###### Motivation for this change
 
-ok, sounds reasonable - I removed them, thx :smile:
+peruse: 1.1 -> 1.2
 
-> Are there any substantive differences I've missed?
+1.2 is the last in the 1.x series as the new version 2.x will depend on kirigami 2.
 
-No, I don't think so.
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21510
+base-commit: 845dd121f8922dd8171ded470ef302c3602de9ea
