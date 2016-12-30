@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmd: init at 0.0.0
-Date: Fri, 30 Dec 2016 20:45:33 +0000
-Message-ID: <21503.c269819944@nixpkgs.nixlore.dev>
-In-Reply-To: <21503@nixpkgs.nixlore.dev>
-References: <21503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing-gtk: 0.6.3 -> 0.9.2.3
+Date: Fri, 30 Dec 2016 20:47:12 +0000
+Message-ID: <21446.r14788433@nixpkgs.nixlore.dev>
+In-Reply-To: <21446@nixpkgs.nixlore.dev>
+References: <21446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21503#issuecomment-269819944
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21446#pullrequestreview-14788433
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+Approved.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
