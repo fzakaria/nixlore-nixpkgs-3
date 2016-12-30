@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmd: init at 0.0.0
-Date: Fri, 30 Dec 2016 16:06:56 +0000
-Message-ID: <21503.c269788513@nixpkgs.nixlore.dev>
-In-Reply-To: <21503@nixpkgs.nixlore.dev>
-References: <21503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python sphinxcontrib-newsfeed-0.1.4
+Date: Fri, 30 Dec 2016 16:27:35 +0000
+Message-ID: <21346.merged.1483115255@nixpkgs.nixlore.dev>
+In-Reply-To: <21346@nixpkgs.nixlore.dev>
+References: <21346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21503#issuecomment-269788513
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21346
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a strong preference for using source archives that can be fetched with `fetchurl`; as the manual points out, it is the only one which supports caching. A user who wishes to replace `src` with a more recent set of sources can do so via the various override mechanisms.
+Merged into master as 2cac3742415a1fd32438be8bb4300a9ceb5d7dd6.
