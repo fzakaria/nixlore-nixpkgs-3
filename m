@@ -1,15 +1,15 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 0.18.5 -> 0.18.6-rc2
-Date: Fri, 30 Dec 2016 20:44:24 +0000
-Message-ID: <21518.c269819834@nixpkgs.nixlore.dev>
-In-Reply-To: <21518@nixpkgs.nixlore.dev>
-References: <21518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmd: init at 0.0.0
+Date: Fri, 30 Dec 2016 20:45:25 +0000
+Message-ID: <21503.merged.1483130725@nixpkgs.nixlore.dev>
+In-Reply-To: <21503@nixpkgs.nixlore.dev>
+References: <21503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21518#issuecomment-269819834
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21503
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-s/rc1/rc2/
+Merged into master as b1ac86db875ab498b184630bdb5f856f5bea7c11.
