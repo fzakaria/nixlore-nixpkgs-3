@@ -1,15 +1,15 @@
-From: "jml" <jml@users.noreply.github.com>
+From: "Rotsor" <Rotsor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build useful docker images on OS X (darwin)
-Date: Fri, 30 Dec 2016 10:30:57 +0000
-Message-ID: <16696.c269756032@nixpkgs.nixlore.dev>
-In-Reply-To: <16696@nixpkgs.nixlore.dev>
-References: <16696@nixpkgs.nixlore.dev>
+Subject: Re: libEGL.so.1: undefined reference to `wl_proxy_*`
+Date: Fri, 30 Dec 2016 22:07:17 +0000
+Message-ID: <16779.c269827563@nixpkgs.nixlore.dev>
+In-Reply-To: <16779@nixpkgs.nixlore.dev>
+References: <16779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16696#issuecomment-269756032
-X-GitHub-Login: jml
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16779#issuecomment-269827563
+X-GitHub-Login: Rotsor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a significantly worse user experience than the Docker CLI, which does all of that for you automatically.
+So, what are the downsides to building Mesa without Wayland as a workaround? If that works, it seems better than the really invasive "upgrade everything" approach.
