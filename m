@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] remarshal: 0.3.0 -> 0.6.0
-Date: Fri, 30 Dec 2016 11:15:41 +0000
-Message-ID: <21523.rc94220376@nixpkgs.nixlore.dev>
-In-Reply-To: <21523.patch.db90dd8de2e2@nixpkgs.nixlore.dev>
-References: <21523@nixpkgs.nixlore.dev> <21523.patch.db90dd8de2e2@nixpkgs.nixlore.dev>
+Date: Fri, 30 Dec 2016 11:18:00 +0000
+Message-ID: <21523.rc94220492@nixpkgs.nixlore.dev>
+In-Reply-To: <21523.rc94220376@nixpkgs.nixlore.dev>
+References: <21523@nixpkgs.nixlore.dev> <21523.rc94220376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21523#discussion_r94220376
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21523#discussion_r94220492
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # fetchgit used to ensure test submodule is available
 > +    src = pkgs.fetchgit {
 
-`pkgs.fetchFromGitHub`
+```fetchFromGitHub``` retrieves the tarball. We need a proper git checkout in order to get the submodule.
