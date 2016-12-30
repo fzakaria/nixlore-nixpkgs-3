@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dermetfan" <dermetfan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] urlscan: init at 0.8.3
-Date: Wed, 28 Dec 2016 11:14:37 +0000
-Message-ID: <19801.closed.1482923677@nixpkgs.nixlore.dev>
-In-Reply-To: <19801@nixpkgs.nixlore.dev>
-References: <19801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add `sound.volumeStep` config option
+Date: Fri, 30 Dec 2016 19:50:34 +0000
+Message-ID: <20020.closed.1483127434@nixpkgs.nixlore.dev>
+In-Reply-To: <20020@nixpkgs.nixlore.dev>
+References: <20020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19801
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20020
+X-GitHub-Login: dermetfan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
