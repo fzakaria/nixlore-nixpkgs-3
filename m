@@ -1,15 +1,108 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Robin Stumm" <serverkorken@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rename sound.enableMediaKeys to sound.mediaKeys.enable and add sound.mediaKeys.volumeStep
+Subject: [PATCH 2/4] rename sound.enableMediaKeys to sound.mediaKeys.enable
 Date: Sat, 31 Dec 2016 01:05:41 +0000
-Message-ID: <21538.c269840809@nixpkgs.nixlore.dev>
+Message-ID: <21538.patch.11fdfa8863d9@nixpkgs.nixlore.dev>
 In-Reply-To: <21538@nixpkgs.nixlore.dev>
 References: <21538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21538#issuecomment-269840809
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21538/commits/11fdfa8863d943a1deffb760096349dfa83c1398
+X-GitHub-Login: dermetfan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dermetfan, thanks for your PR! By analyzing the history of the files in this pull request, we identified @oxij, @edolstra and @obadz to be potential reviewers.
+and add sound.mediaKeys.volumeStep
+---
+ nixos/modules/rename.nix              |  3 ++
+ nixos/modules/services/audio/alsa.nix | 41 ++++++++++++++++++---------
+ 2 files changed, 31 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+index a89ce2c743d4..8102e0e1f642 100644
+--- a/nixos/modules/rename.nix
++++ b/nixos/modules/rename.nix
+@@ -150,6 +150,9 @@ with lib;
+     # tarsnap
+     (mkRemovedOptionModule [ "services" "tarsnap" "cachedir" ] "Use services.tarsnap.archives.<name>.cachedir")
+ 
++    # alsa
++    (mkRenamedOptionModule [ "sound" "enableMediaKeys" ] [ "sound" "mediaKeys" "enable" ])
++
+     # Options that are obsolete and have no replacement.
+     (mkRemovedOptionModule [ "boot" "initrd" "luks" "enable" ] "")
+     (mkRemovedOptionModule [ "programs" "bash" "enable" ] "")
+diff --git a/nixos/modules/services/audio/alsa.nix b/nixos/modules/services/audio/alsa.nix
+index c63f4dc8d7f1..53786dbc6270 100644
+--- a/nixos/modules/services/audio/alsa.nix
++++ b/nixos/modules/services/audio/alsa.nix
+@@ -33,16 +33,6 @@ in
+         '';
+       };
+ 
+-      enableMediaKeys = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Whether to enable volume and capture control with keyboard media keys.
+-
+-          Enabling this will turn on <option>services.actkbd</option>.
+-        '';
+-      };
+-
+       extraConfig = mkOption {
+         type = types.lines;
+         default = "";
+@@ -54,6 +44,31 @@ in
+         '';
+       };
+ 
++      mediaKeys = {
++
++        enable = mkOption {
++          type = types.bool;
++          default = false;
++          description = ''
++            Whether to enable volume and capture control with keyboard media keys.
++
++            Enabling this will turn on <option>services.actkbd</option>.
++          '';
++        };
++
++        volumeStep = mkOption {
++          type = types.string;
++          default = "1";
++          example = "1%";
++          description = ''
++            The value by which to increment/decrement volume on media keys.
++
++            See amixer(1) for allowed values.
++          '';
++        };
++
++      };
++
+     };
+ 
+   };
+@@ -90,17 +105,17 @@ in
+         };
+       };
+ 
+-    services.actkbd = mkIf config.sound.enableMediaKeys {
++    services.actkbd = mkIf config.sound.mediaKeys.enable {
+       enable = true;
+       bindings = [
+         # "Mute" media key
+         { keys = [ 113 ]; events = [ "key" ];       command = "${alsaUtils}/bin/amixer -q set Master toggle"; }
+ 
+         # "Lower Volume" media key
+-        { keys = [ 114 ]; events = [ "key" "rep" ]; command = "${alsaUtils}/bin/amixer -q set Master 1- unmute"; }
++        { keys = [ 114 ]; events = [ "key" "rep" ]; command = "${alsaUtils}/bin/amixer -q set Master ${config.sound.mediaKeys.volumeStep}- unmute"; }
+ 
+         # "Raise Volume" media key
+-        { keys = [ 115 ]; events = [ "key" "rep" ]; command = "${alsaUtils}/bin/amixer -q set Master 1+ unmute"; }
++        { keys = [ 115 ]; events = [ "key" "rep" ]; command = "${alsaUtils}/bin/amixer -q set Master ${config.sound.mediaKeys.volumeStep}+ unmute"; }
+ 
+         # "Mic Mute" media key
+         { keys = [ 190 ]; events = [ "key" ];       command = "${alsaUtils}/bin/amixer -q set Capture toggle"; }
