@@ -1,27 +1,17 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] update rivet, kakoune, add fastnlo, sherpa, mcgrid
-Date: Sat, 31 Dec 2016 03:36:37 +0000
-Message-ID: <21528.rc94268392@nixpkgs.nixlore.dev>
-In-Reply-To: <21528.rc94253477@nixpkgs.nixlore.dev>
-References: <21528@nixpkgs.nixlore.dev> <21528.rc94253477@nixpkgs.nixlore.dev>
+Date: Sat, 31 Dec 2016 03:36:41 +0000
+Message-ID: <21528.r14799574@nixpkgs.nixlore.dev>
+In-Reply-To: <21528@nixpkgs.nixlore.dev>
+References: <21528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21528#discussion_r94268392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21528#pullrequestreview-14799574
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/physics/sherpa/default.nix b/pkgs/applications/science/physics/sherpa/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = [ gfortran sqlite ];
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  meta = {
-> +    description = "Simulation of High-Energy Reactions of PArticles in lepton-lepton, lepton-photon, photon-photon, lepton-hadron and hadron-hadron collisions";
+Approved.
 
-... D,E,R,PA. Thank you :)
+Reviewed-by: grahamc <grahamc@users.noreply.github.com>
