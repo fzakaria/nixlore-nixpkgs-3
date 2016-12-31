@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Review security of nixpkgs commit process
-Date: Fri, 30 Dec 2016 22:52:07 +0000
-Message-ID: <20836.c269831864@nixpkgs.nixlore.dev>
-In-Reply-To: <20836@nixpkgs.nixlore.dev>
-References: <20836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] physlock: git-20150126 -> 0.5
+Date: Sat, 31 Dec 2016 03:46:12 +0000
+Message-ID: <20951.c269847341@nixpkgs.nixlore.dev>
+In-Reply-To: <20951@nixpkgs.nixlore.dev>
+References: <20951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20836#issuecomment-269831864
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20951#issuecomment-269847341
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And another very fun problem: huge generated chunks of code for Ruby/NodeJS/etc. These create diffs that are unreadable for a human, and just rerunning the generating tool a day later will probably catch some version update upstream (and therefore give a different pile of text). Replacing source of some core Ruby package to a typosquatted domain could be a fun game to play…
+Merged in 59dbcefaa74b940f9b7490c034dc4ff885fa2627 thank you!
