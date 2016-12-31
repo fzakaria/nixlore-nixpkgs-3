@@ -1,15 +1,34 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "mdaiter" <mdaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rustc, cargo, rustRegistry updates
-Date: Sat, 31 Dec 2016 02:01:17 +0000
-Message-ID: <21489.merged.1483149677@nixpkgs.nixlore.dev>
-In-Reply-To: <21489@nixpkgs.nixlore.dev>
-References: <21489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wxGTK30: added Darwin support
+Date: Sat, 31 Dec 2016 02:09:11 +0000
+Message-ID: <21539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21489
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21539
+X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b86d256e9c91b7d6331818186bb32302f2cb79ff.
+###### Motivation for this change
+Adding Darwin support to wxGTK30.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21539
+base-commit: b86d256e9c91b7d6331818186bb32302f2cb79ff
