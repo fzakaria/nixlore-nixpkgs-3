@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libc++3.7: fix to use with clang 3.9
-Date: Sat, 31 Dec 2016 03:34:30 +0000
-Message-ID: <21541.c269846979@nixpkgs.nixlore.dev>
-In-Reply-To: <21541@nixpkgs.nixlore.dev>
-References: <21541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] update rivet, kakoune, add fastnlo, sherpa, mcgrid
+Date: Sat, 31 Dec 2016 03:36:37 +0000
+Message-ID: <21528.rc94268392@nixpkgs.nixlore.dev>
+In-Reply-To: <21528.rc94253477@nixpkgs.nixlore.dev>
+References: <21528@nixpkgs.nixlore.dev> <21528.rc94253477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21541#issuecomment-269846979
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21528#discussion_r94268392
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga gotcha!
+> diff --git a/pkgs/applications/science/physics/sherpa/default.nix b/pkgs/applications/science/physics/sherpa/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [ gfortran sqlite ];
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  meta = {
+> +    description = "Simulation of High-Energy Reactions of PArticles in lepton-lepton, lepton-photon, photon-photon, lepton-hadron and hadron-hadron collisions";
+
+... D,E,R,PA. Thank you :)
