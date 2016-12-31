@@ -1,15 +1,24 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kirigami: add pre-release v2
-Date: Sat, 31 Dec 2016 11:36:50 +0000
-Message-ID: <21511.merged.1483184210@nixpkgs.nixlore.dev>
-In-Reply-To: <21511@nixpkgs.nixlore.dev>
-References: <21511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nrpl: init at 20150521
+Date: Sat, 31 Dec 2016 11:37:26 +0000
+Message-ID: <21520.c269861239@nixpkgs.nixlore.dev>
+In-Reply-To: <21520@nixpkgs.nixlore.dev>
+References: <21520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21511
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21520#issuecomment-269861239
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4cab206914edb88d2fcb13288a67b93318f6b7f.
+It works here:
+
+```
+> hi
+Hint: nrpltmp [Processing]
+nrpltmp.nim(1, 1) Error: undeclared identifier: 'hi'
+> ^CSIGINT: Interrupted by Ctrl-C.
+```
+
+Very odd indeed. I'll take a look tomorrow.
