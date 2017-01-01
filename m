@@ -1,15 +1,15 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `intero` is broken: `stack` cannot run `intero`
-Date: Sun, 01 Jan 2017 17:20:04 +0000
-Message-ID: <21495.c269911216@nixpkgs.nixlore.dev>
-In-Reply-To: <21495@nixpkgs.nixlore.dev>
-References: <21495@nixpkgs.nixlore.dev>
+Subject: Re: firejail firefox desktop
+Date: Sun, 01 Jan 2017 20:19:46 +0000
+Message-ID: <21413.c269917846@nixpkgs.nixlore.dev>
+In-Reply-To: <21413@nixpkgs.nixlore.dev>
+References: <21413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21495#issuecomment-269911216
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21413#issuecomment-269917846
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes, but you can avoid that and make everything work by setting `resolver:` to match the ghc version installed via nix - e.g. https://github.com/anderspapitto/nix-stack-ghcjs-demo/blob/master/stack.yaml#L1
+Hi @rnhmjoj , I tried the similar for Zathura (pdf viewer), it does create modified .desktop but it is not used by system. Do you know what is difference between them in terms of .desktop?
