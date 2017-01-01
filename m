@@ -1,15 +1,16 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "witkamp" <witkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] physlock: git-20150126 -> 0.5
-Date: Sat, 31 Dec 2016 03:46:12 +0000
-Message-ID: <20951.closed.1483155972@nixpkgs.nixlore.dev>
-In-Reply-To: <20951@nixpkgs.nixlore.dev>
-References: <20951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] PostgREST: 0.3.2 -> HEAD
+Date: Sun, 01 Jan 2017 02:36:31 +0000
+Message-ID: <20884.c269890106@nixpkgs.nixlore.dev>
+In-Reply-To: <20884@nixpkgs.nixlore.dev>
+References: <20884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20951
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20884#issuecomment-269890106
+X-GitHub-Login: witkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This works for me.
+Lets get it merged
