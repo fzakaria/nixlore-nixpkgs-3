@@ -1,27 +1,45 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: provide /etc/hostname
-Date: Sun, 01 Jan 2017 22:02:49 +0000
-Message-ID: <21566.c269921601@nixpkgs.nixlore.dev>
-In-Reply-To: <21566@nixpkgs.nixlore.dev>
-References: <21566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youcompleteme: fix compilation
+Date: Sun, 01 Jan 2017 22:50:58 +0000
+Message-ID: <21574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21566#issuecomment-269921601
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21574
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92: I think it's because they are fetching more than just the "transient" hostname that you get from the kernel. Basically, they get "PrettyHostname", "StaticHostname" and "Chassis", all provided by org.freedesktop.hostname1[1].
+1) Replace --system-libclang with an explicit setting for the path to
+nix libclang 3.9. Otherwise it will find system's libclang on darwin.
 
-See bluez code here: http://git.kernel.org/cgit/bluetooth/bluez.git/tree/plugins/hostname.c#n133
+2) Remove clang/llvm from build inputs. This prevents ycm itself from
+being compiled by clang 3.9. stdenv's standard compiler (gcc or
+clang 3.7) will suffice.
 
-[1] https://www.freedesktop.org/wiki/Software/systemd/hostnamed/
+3) Enable C++11 again as #16212 is caused by incopatibility between
+clang 3.9 and libc++ 3.7, but we don't compile YCM with clang 3.9, so
+this is not needed anymore.
+
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
 
-I thought about patching bluez at first. But when I saw that hostnamectl prints "Static hostname: n/a" without an ```/etc/hostname``` file, I dropped that thought. (How much energy should we spend to work around/against upstream?)
-
-Another option could be patching systemd to treat the hostname from the kernel as "static hostname". But I kind of like the idea of a static vs transient hostname. Snippet from hostnamed documentation:
-
-> The transient (dynamic) host name is the one configured via the kernel's sethostbyname(). It can be different from the static hostname in case DHCP or mDNS have been configured to change the name based on network information.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21574
+base-commit: 0890ce6f09787096c878b14c9b5d37831093a404
