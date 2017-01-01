@@ -1,15 +1,27 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arbtt service: init
-Date: Sun, 01 Jan 2017 19:00:13 +0000
-Message-ID: <21570.c269914826@nixpkgs.nixlore.dev>
-In-Reply-To: <21570@nixpkgs.nixlore.dev>
-References: <21570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: provide /etc/hostname
+Date: Sun, 01 Jan 2017 19:01:05 +0000
+Message-ID: <21566.c269914865@nixpkgs.nixlore.dev>
+In-Reply-To: <21566@nixpkgs.nixlore.dev>
+References: <21566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21570#issuecomment-269914826
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21566#issuecomment-269914865
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, it's already a user service, but it's just that enabling it seems to enable it for all users. I guess there isn't really a sensible way this could work without some kind of user-specific nixos configuration, which doesn't seem to exist yet.
+One side effect I just noticed. Without this PR, hostnamectl prints
+
+```
+Static hostname: n/a
+Transient hostname: the_hostname
+...
+```
+
+and if I run ```sudo hostname foo```, that "Transient hostname" line gets updated. As expected.
+
+With this PR, only the "Static hostname" line is shown. (I guess that's fine, now that it includes the proper hostname.) BUT, there is no "Transient hostname" line, even after ```sudo hostname foo```. That surprised me.
+
+cc @edolstra
