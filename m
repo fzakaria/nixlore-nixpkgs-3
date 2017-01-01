@@ -1,15 +1,31 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.dpdk: 16.07 -> 16.11
-Date: Sun, 01 Jan 2017 03:28:39 +0000
-Message-ID: <20642.closed.1483241319@nixpkgs.nixlore.dev>
-In-Reply-To: <20642@nixpkgs.nixlore.dev>
-References: <20642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] PostgREST: 0.3.2 -> HEAD
+Date: Sun, 01 Jan 2017 07:29:14 +0000
+Message-ID: <20884.rc94280628@nixpkgs.nixlore.dev>
+In-Reply-To: <20884@nixpkgs.nixlore.dev>
+References: <20884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20642
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20884#discussion_r94280628
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -283,7 +283,22 @@ self: super: {
+> [...]
+> -  postgrest = dontCheck super.postgrest;
+> +  
+> +  postgrest = let 
+> +      postgrest_pre = addBuildDepends super.postgrest [super.configurator super.heredoc super.insert-ordered-containers super.lens super.lens-aeson super.protolude self.swagger2];
+> +      in
+> +  dontHaddock (dontCheck (( overrideCabal postgrest_pre (drv: {
+> +    enableSharedExecutables=false;
+> +    version = "0.3.2-head";
+
+we usually use the following scheme for unstable packages in nixpkgs:
+ 
+```
+  version = "unstable-2016-12-19";
+```
