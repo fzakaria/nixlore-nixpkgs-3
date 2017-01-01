@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: Steam
-Date: Sat, 31 Dec 2016 09:59:58 +0000
-Message-ID: <13237.closed.1483178398@nixpkgs.nixlore.dev>
-In-Reply-To: <13237@nixpkgs.nixlore.dev>
-References: <13237@nixpkgs.nixlore.dev>
+Subject: Re: wiki: Rust
+Date: Sun, 01 Jan 2017 11:02:50 +0000
+Message-ID: <13242.c269898927@nixpkgs.nixlore.dev>
+In-Reply-To: <13242@nixpkgs.nixlore.dev>
+References: <13242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13237
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13242#issuecomment-269898927
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Addendum: Common thought is that we shouldn't remove unstable just yet.
