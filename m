@@ -1,43 +1,35 @@
-From: "Brandon Dimcheff" <bdimchef-git@wieldim.com>
+From: "abuibrahim" <abuibrahim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] switch to fetchFromGithub
-Date: Sat, 31 Dec 2016 23:25:45 +0000
-Message-ID: <21558.patch.3933717551fe@nixpkgs.nixlore.dev>
-In-Reply-To: <21558@nixpkgs.nixlore.dev>
-References: <21558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] update dpdk and related packages
+Date: Sun, 01 Jan 2017 00:47:10 +0000
+Message-ID: <21559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21558/commits/3933717551fe0a63e232c54220dcbf91699d8d8f
-X-GitHub-Login: bdimcheff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21559
+X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/astroid/default.nix       | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/mailreaders/astroid/default.nix b/pkgs/applications/networking/mailreaders/astroid/default.nix
-index 36d610c0efb2..31cad15296cf 100644
---- a/pkgs/applications/networking/mailreaders/astroid/default.nix
-+++ b/pkgs/applications/networking/mailreaders/astroid/default.nix
-@@ -1,13 +1,15 @@
--{ stdenv, fetchurl, scons, pkgconfig, gnome3, gmime, webkitgtk24x, libsass
--  , notmuch, boost, makeWrapper }:
-+{ stdenv, fetchFromGitHub, scons, pkgconfig, gnome3, gmime, webkitgtk24x
-+  , libsass, notmuch, boost, makeWrapper }:
- 
- stdenv.mkDerivation rec {
-   name = "astroid-${version}";
-   version = "0.6";
- 
--  src = fetchurl {
--    url = "https://github.com/astroidmail/astroid/archive/v${version}.tar.gz";
--    sha256 = "1d1ivn3vaddlz6bxcgifw4n5jaf7d8y35kk1a457gdq9n1mq87mr";
-+  src = fetchFromGitHub {
-+    owner = "astroidmail";
-+    repo = "astroid";
-+    rev = "v${version}";
-+    sha256 = "0zashjmqv8ips9q8ckyhgm9hfyf01wpgs6g21cwl05q5iklc5x7r";
-   };
- 
-   patches = [ ./propagate-environment.patch ];
+Update DPDK and related packages to latest stable versions.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21559
+base-commit: 6e6334a5144f6d744dad02eaf12455a921b8fe71
