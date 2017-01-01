@@ -1,35 +1,101 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "Michael Peyton Jones" <michaelpj@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arbtt service: init
-Date: Sun, 01 Jan 2017 17:27:58 +0000
-Message-ID: <21570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arbtt service: init
+Date: Sun, 01 Jan 2017 17:27:59 +0000
+Message-ID: <21570.patch.10e2d88f6c52@nixpkgs.nixlore.dev>
+In-Reply-To: <21570@nixpkgs.nixlore.dev>
+References: <21570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21570/commits/10e2d88f6c528e2945306d22b5fc5a53e60ba228
 X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds a systemd user service for the [arbtt](http://arbtt.nomeata.de) time-tracking tool. Since arbtt is a passive tracker, you want it to be automatically running in the background at all times.
-
-The one thing I couldn't work out how to do is to have the service only be enabled for some users. Currently if `arbtt.enable = true`, then the service runs for all users, which seems potentially undesirable.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/21570
-base-commit: 3b754e525fea495e90a9542a41140803214c1fcc
+ nixos/modules/module-list.nix               |  1 +
+ nixos/modules/services/monitoring/arbtt.nix | 63 +++++++++++++++++++++
+ 2 files changed, 64 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/arbtt.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index be09fb80e0ac..54a70d6fcea4 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -293,6 +293,7 @@
+   ./services/misc/uhub.nix
+   ./services/misc/zookeeper.nix
+   ./services/monitoring/apcupsd.nix
++  ./services/monitoring/arbtt.nix
+   ./services/monitoring/bosun.nix
+   ./services/monitoring/cadvisor.nix
+   ./services/monitoring/collectd.nix
+diff --git a/nixos/modules/services/monitoring/arbtt.nix b/nixos/modules/services/monitoring/arbtt.nix
+new file mode 100644
+index 000000000000..27d59e367d5c
+--- /dev/null
++++ b/nixos/modules/services/monitoring/arbtt.nix
+@@ -0,0 +1,63 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.services.arbtt;
++in {
++  options = {
++    services.arbtt = {
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        example = true;
++        description = ''
++          Enable the arbtt statistics capture service.
++        '';
++      };
++
++      package = mkOption {
++        type = types.package;
++        default = pkgs.haskellPackages.arbtt;
++        defaultText = "pkgs.haskellPackages.arbtt";
++        example = literalExample "pkgs.haskellPackages.arbtt";
++        description = ''
++          The package to use for the arbtt binaries.
++        '';
++      };
++
++      logFile = mkOption {
++        type = types.str;
++        default = "%h/.arbtt/capture.log";
++        example = "/home/username/.arbtt-capture.log";
++        description = ''
++          The log file for captured samples.
++        '';
++      };
++
++      sampleRate = mkOption {
++        type = types.int;
++        default = 60;
++        example = 120;
++        description = ''
++          The sampling interval in seconds.
++        '';
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    systemd.user.services.arbtt = {
++      description = "arbtt statistics capture service";
++      wantedBy = [ "multi-user.target" ];
++
++      serviceConfig = {
++        Type = "simple";
++        ExecStart = "${cfg.package}/bin/arbtt-capture --logfile=${cfg.logFile} --sample-rate=${toString cfg.sampleRate}";
++        Restart = "always";
++      };
++    };
++  };
++
++  meta.maintainers = [ maintainers.michaelpj ];
++}
