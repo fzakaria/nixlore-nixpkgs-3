@@ -1,50 +1,37 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos: provide /etc/hostname
-Date: Sun, 01 Jan 2017 16:12:25 +0000
-Message-ID: <21566.patch.cb9195b7bcde@nixpkgs.nixlore.dev>
-In-Reply-To: <21566@nixpkgs.nixlore.dev>
-References: <21566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xca: qt4 -> qt5
+Date: Sun, 01 Jan 2017 16:20:39 +0000
+Message-ID: <21567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21566/commits/cb9195b7bcde7ec8a2d5fa99df0a93afacd5c537
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21567
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/etc/hostname is the file used by hostnamectl(1) and the
-org.freedesktop.hostname1 dbus service (both provided by systemd) to get
-the "static hostname". Better provide it so that users of those
-tools/services get a proper hostname.
+###### Motivation for this change
 
-An example of an issue created by the lack of /etc/hostname is that the
-bluetooth stack on NixOS identifies itself to peers as "BlueZ $VERSION"
-instead of the hostname.
+v1.3.2 gained support for being compiled against qt5, so let's do that!
 
-References:
-https://www.freedesktop.org/software/systemd/man/hostname.html
+Cc: @offlinehacker - I added you as maintainer based on ```git blame``` info.
 
-Changes v1 -> v2:
-  * ensure /etc/hostname ends with a newline
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/tasks/network-interfaces.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
 
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index 74f7e5fcc2c3..83d9854d3517 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -921,6 +921,13 @@ in
-         '';
-       };
- 
-+    # static hostname configuration needed for hostnamectl and the
-+    # org.freedesktop.hostname1 dbus service (both provided by systemd)
-+    environment.etc."hostname" = mkIf (cfg.hostName != "")
-+      {
-+        text = cfg.hostName + "\n";
-+      };
-+
-     environment.systemPackages =
-       [ pkgs.host
-         pkgs.iproute
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21567
+base-commit: d3f01c3531bdcd3e105bcb9de42f22776d0c3078
