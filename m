@@ -1,15 +1,29 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSUserEnv: Create a setuid wrapper
-Date: Sun, 01 Jan 2017 12:16:18 +0000
-Message-ID: <21387.c269900948@nixpkgs.nixlore.dev>
-In-Reply-To: <21387@nixpkgs.nixlore.dev>
-References: <21387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pommed service: Replace broken pommed package with pommed-light
+Date: Sun, 01 Jan 2017 12:25:14 +0000
+Message-ID: <21267.rc94283307@nixpkgs.nixlore.dev>
+In-Reply-To: <21267.patch.8ffa6c5a96a3@nixpkgs.nixlore.dev>
+References: <21267@nixpkgs.nixlore.dev> <21267.patch.8ffa6c5a96a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21387#issuecomment-269900948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21267#discussion_r94283307
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now, the above presumes that the stub absolutely needs to run the target process within the user namespace.  Even then, I think a stub is superior, because 1) it can be toggled by the admin without rebooting/switching kernels & so is much more convenient; 2) you *can* control who gets to use the stub via policy (at the process level), which ought to somewhat mitigate the issue.
+> diff --git a/pkgs/os-specific/linux/pommed-light/default.nix b/pkgs/os-specific/linux/pommed-light/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    install -Dm644 pommed.1 $out/share/man/man1/pommed.1
+> +
+> +    # Sounds
+> +    install -Dm644 pommed/data/goutte.wav $out/share/pommed/goutte.wav
+> +    install -Dm644 pommed/data/click.wav $out/share/pommed/click.wav
+> +  '';
+> +
+> +  meta = {
+
+Perhaps add `meta.platforms = stdenv.lib.platforms.linux`.
+
+Also, have you considered adding yourself as the maintainer?
