@@ -1,37 +1,51 @@
 From: "Ruslan Babayev" <ruslan@babayev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] dpdk: 16.07 -> 16.07.2
-Date: Sun, 01 Jan 2017 00:47:11 +0000
-Message-ID: <21559.patch.dd45691fe04a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] odp-dpdk: 2016-08-16 -> 1.12.0.0
+Date: Sun, 01 Jan 2017 00:47:12 +0000
+Message-ID: <21559.patch.aeb41bbf754b@nixpkgs.nixlore.dev>
 In-Reply-To: <21559@nixpkgs.nixlore.dev>
 References: <21559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21559/commits/dd45691fe04a49a5a28053f7f5b28ab33c2e5849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21559/commits/aeb41bbf754b1a9f8ddb815f5ad5f966fa82d25a
 X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/dpdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/odp-dpdk/default.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
-index 0f55fa963a42..cd561df0ec41 100644
---- a/pkgs/os-specific/linux/dpdk/default.nix
-+++ b/pkgs/os-specific/linux/dpdk/default.nix
-@@ -4,11 +4,11 @@ assert lib.versionAtLeast kernel.version "3.18";
+diff --git a/pkgs/os-specific/linux/odp-dpdk/default.nix b/pkgs/os-specific/linux/odp-dpdk/default.nix
+index e8b6cea08eb6..8182394536c5 100644
+--- a/pkgs/os-specific/linux/odp-dpdk/default.nix
++++ b/pkgs/os-specific/linux/odp-dpdk/default.nix
+@@ -2,12 +2,12 @@
  
  stdenv.mkDerivation rec {
-   name = "dpdk-${version}-${kernel.version}";
--  version = "16.07";
-+  version = "16.07.2";
+   name = "odp-dpdk-${version}";
+-  version = "2016-08-16";
++  version = "1.12.0.0";
  
-   src = fetchurl {
--    url = "http://dpdk.org/browse/dpdk/snapshot/dpdk-${version}.tar.gz";
--    sha256 = "1sgh55w3xpc0lb70s74cbyryxdjijk1fbv9b25jy8ms3lxaj966c";
-+    url = "http://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
-+    sha256 = "1mzwazmzpq8mvwiham80y6h53qpvjpp76v0d58gz9bfiphbi9876";
+   src = fetchgit {
+     url = "https://git.linaro.org/lng/odp-dpdk.git";
+-    rev = "7068593f600e2b5a23ee1780d5c722c54e966df1";
+-    sha256 = "0pz0zkxqaac193x21wmj3x88gfza6bvhmv5yf8fzkpm9zxnl2sy4";
++    rev = "5e370e1113973feafb43a8e57d4c59be40e9aeab";
++    sha256 = "0rrakbxnbsqaj148xaz2hwxjvg3cmzlynfkvcp8w56sqyly75d0n";
    };
  
-   buildInputs = [ pkgconfig libvirt ];
+   nativeBuildInputs = [ autoreconfHook ];
+@@ -16,12 +16,6 @@ stdenv.mkDerivation rec {
+   RTE_SDK = "${dpdk}";
+   RTE_TARGET = "x86_64-native-linuxapp-gcc";
+ 
+-  patchPhase = ''
+-    substituteInPlace scripts/git_hash.sh --replace /bin/bash /bin/sh
+-    substituteInPlace scripts/get_impl_str.sh --replace /bin/bash /bin/sh
+-    echo -n ${version} > .scmversion
+-  '';
+-
+   dontDisableStatic = true;
+ 
+   configureFlags = [
