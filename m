@@ -1,38 +1,57 @@
-From: "outergod" <outergod@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS shell handling is broken for network users
-Date: Sun, 01 Jan 2017 13:21:47 +0000
-Message-ID: <21562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dropbox: 16.4.29 -> 16.4.30
+Date: Sun, 01 Jan 2017 14:29:58 +0000
+Message-ID: <21564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21562
-X-GitHub-Login: outergod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21564
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-As NixOS provides a non-standard way of locating its user shells, `passwd` entries from non-local sources are usually broken unless they were specifically made just for NixOS. This means NixOS installations can't properly participate in a network environment with centrally managed users.  
+dropbox: 16.4.29 -> 16.4.30
 
-The current workaround is to manually create links in `/bin`.  
-I can imagine two possible solutions to this. The simple one is to add a module that manages symlinks in `/bin` for all active, system-wide shells. The tedious, more "pure" Nix-ish way would be to provide an additional PAM module that re-writes the shell part of a passwd entry before attempting to log in.
-
-I would like to get opinions on this before actually attempting a fix as I've read somewhere else there was the plan to get rid of `/bin` altogether, even including `/bin/sh`. 
-
-### Steps to reproduce
-
-1. Set up a non-local user source such as LDAP and configure NixOS to use it
-2. Create typical user entries with default shell locations such as `/bin/bash` or `/bin/zsh`
-3. Attempt to log in as a network user
-
-Expected result: User logs in and uses shell provided
-Actual result: Login failure because of invalid shell 
-
-## Technical details
-
-* System: 16.09.1389.d7a3160 (Flounder)
-* Nix version: nix-env (Nix) 1.11.4
-* Nixpkgs version: 16.09.1389.d7a3160
+Apologies in advance if this is seen as politicizing something which shouldn't be (or if this is not the right platform for doing so) - I will naturally edit the text here if it is not in line with what the project wants, but otherwise I'll simply copy paste in this text every time I do a new PR for dropbox.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/21562
+
+Dropbox on NixOS is a royal pain in the rear due to:
+
+1. Forced upgrades where anything but the latest version will simply stop working
+2. No changelog when new versions are released
+
+This user hostile approach by Dropbox means that dropbox stops working on NixOS from the time a new version is released and until the nixpkgs repository is updated.
+
+Please consider using one (or more) of these free and open source alternatives:
+
+ - [Librevault](https://librevault.com)
+ - [Nextcloud](https://nextcloud.org)
+ - [ownCloud](https://owncloud.org)
+ - [Syncthing](https://syncthing.net)
+
+Note: This is not in any way an endorsement of any of the projects mentioned above.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Cc: @ttuegel @aristidb @domenkozar @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21564
+base-commit: c58b4cf69394c406b963c9b141b45886d68e9593
