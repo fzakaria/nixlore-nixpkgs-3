@@ -1,15 +1,15 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSUserEnv doesn't work for non-root users in grsecurity
-Date: Sun, 01 Jan 2017 02:27:26 +0000
-Message-ID: <21327.c269889910@nixpkgs.nixlore.dev>
-In-Reply-To: <21327@nixpkgs.nixlore.dev>
-References: <21327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/glance: init at liberty version
+Date: Sun, 01 Jan 2017 05:39:38 +0000
+Message-ID: <21447.merged.1483249178@nixpkgs.nixlore.dev>
+In-Reply-To: <21447@nixpkgs.nixlore.dev>
+References: <21447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21327#issuecomment-269889910
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21447
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But https://github.com/NixOS/nixpkgs/issues/21387#issuecomment-269756654 would disable it for EVERYTHING, whereas a stub would disable it only when setting up a FHS env, right?
+Merged into master as dd4bedba5223e7ec8de92aaa15c1f6a42f599cc3.
