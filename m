@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rename sound.enableMediaKeys to sound.mediaKeys.enable and add sound.mediaKeys.volumeStep
-Date: Sun, 01 Jan 2017 10:44:08 +0000
-Message-ID: <21538.merged.1483267448@nixpkgs.nixlore.dev>
-In-Reply-To: <21538@nixpkgs.nixlore.dev>
-References: <21538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libc++3.7: fix to use with clang 3.9
+Date: Sun, 01 Jan 2017 10:58:04 +0000
+Message-ID: <21541.c269898830@nixpkgs.nixlore.dev>
+In-Reply-To: <21541@nixpkgs.nixlore.dev>
+References: <21541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21538
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21541#issuecomment-269898830
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11fe837758d87cea8865159486cb0dcd34870436.
+Oh, I thought youcompleteme really needed clang-3.9.
