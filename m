@@ -1,27 +1,33 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libc++3.7: fix to use with clang 3.9
-Date: Sun, 01 Jan 2017 11:44:16 +0000
-Message-ID: <21541.rc94282903@nixpkgs.nixlore.dev>
-In-Reply-To: <21541@nixpkgs.nixlore.dev>
-References: <21541@nixpkgs.nixlore.dev>
+Subject: Re: buildFHSUserEnv: Create a setuid wrapper
+Date: Sun, 01 Jan 2017 11:58:30 +0000
+Message-ID: <21387.c269900353@nixpkgs.nixlore.dev>
+In-Reply-To: <21387@nixpkgs.nixlore.dev>
+References: <21387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21541#discussion_r94282903
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21387#issuecomment-269900353
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-> @@ -1309,27 +1309,29 @@ rec {
-> [...]
->      propagatedBuildInputs = stdenv.lib.optional (!stdenv.isDarwin) rustracerd;
->  
->      patches = [
-> -      ./patches/youcompleteme/1-top-cmake.patch
->        ./patches/youcompleteme/2-ycm-cmake.patch
->      ];
->  
-> +    # YCM requires path to external libclang 3.9
+But surely, since it would only be a stub program which sets up the
+namespace and exits, AND we control the executable, the risk is gone...?
 
-Remove the version here to avoid confusion.
+On Sun, 1 Jan 2017 at 21:10 Nikolay Amiantov <notifications@github.com>
+wrote:
+
+> It's not much difference in terms of attack surface (again, in my opinion
+> -- that is, if I rightly understand where the most security risk comes from
+> with userns) -- one only needs now to perform the attack via blessed
+> executable instead of their own.
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/21387#issuecomment-269899100>,
+> or mute the thread
+> <https://github.com/notifications/unsubscribe-auth/AB2crAoWUVcW7K217z3KNxhGPlvxZ27Nks5rN4mTgaJpZM4LVKXx>
+> .
+>
