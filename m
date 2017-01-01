@@ -1,15 +1,15 @@
-From: "Taeradan" <Taeradan@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: K3b doesn't work
-Date: Fri, 30 Dec 2016 11:10:06 +0000
-Message-ID: <19154.c269759746@nixpkgs.nixlore.dev>
-In-Reply-To: <19154@nixpkgs.nixlore.dev>
-References: <19154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bge: init at 3.1
+Date: Sun, 01 Jan 2017 15:15:01 +0000
+Message-ID: <19073.c269906663@nixpkgs.nixlore.dev>
+In-Reply-To: <19073@nixpkgs.nixlore.dev>
+References: <19073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19154#issuecomment-269759746
-X-GitHub-Login: Taeradan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19073#issuecomment-269906663
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same problem, being in the "cdrom" group doesn't help and k3bsetup results in `/run/current-system/sw/bin/k3bsetup: line 16: kcmshell4: command not found`
+I tried building this locally; it is completely broken in non-trivial ways.
