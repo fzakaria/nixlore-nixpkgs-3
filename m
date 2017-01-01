@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libc++3.7: fix to use with clang 3.9
-Date: Sun, 01 Jan 2017 10:58:04 +0000
-Message-ID: <21541.c269898830@nixpkgs.nixlore.dev>
-In-Reply-To: <21541@nixpkgs.nixlore.dev>
-References: <21541@nixpkgs.nixlore.dev>
+Subject: Re: buildFHSUserEnv: Create a setuid wrapper
+Date: Sun, 01 Jan 2017 11:10:09 +0000
+Message-ID: <21387.c269899100@nixpkgs.nixlore.dev>
+In-Reply-To: <21387@nixpkgs.nixlore.dev>
+References: <21387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21541#issuecomment-269898830
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21387#issuecomment-269899100
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I thought youcompleteme really needed clang-3.9.
+It's not much difference in terms of attack surface (again, in my opinion -- that is, if I rightly understand where the most security risk comes from with userns) -- one only needs now to perform the attack via blessed executable instead of their own.
