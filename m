@@ -1,36 +1,48 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "Alexey Shmalko" <rasen.dubi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.lgi: 0.7.2 -> 0.9.1
-Date: Mon, 02 Jan 2017 12:05:00 +0000
-Message-ID: <21580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.lgi: 0.7.2 -> 0.9.1
+Date: Mon, 02 Jan 2017 12:05:01 +0000
+Message-ID: <21580.patch.9e3b2cbd210f@nixpkgs.nixlore.dev>
+In-Reply-To: <21580@nixpkgs.nixlore.dev>
+References: <21580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21580/commits/9e3b2cbd210f5c021439877c5efffb78887b585d
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This fixes https://github.com/awesomeWM/awesome/issues/1348.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/lua-packages.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-/cc @flosse
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21580
-base-commit: 1fa75a5bb7cdb9f2413d8b20726ce69523bfe4c6
+diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+index 4087edd21273..839db36ca7a4 100644
+--- a/pkgs/top-level/lua-packages.nix
++++ b/pkgs/top-level/lua-packages.nix
+@@ -382,18 +382,20 @@ let
+ 
+   lgi = stdenv.mkDerivation rec {
+     name = "lgi-${version}";
+-    version = "0.7.2";
++    version = "0.9.1";
+ 
+-    src = fetchzip {
+-      url    = "https://github.com/pavouk/lgi/archive/${version}.tar.gz";
+-      sha256 = "10i2ssfs01d49fdmmriqzxc8pshys4rixhx30wzd9p1m1q47a5pn";
++    src = fetchFromGitHub {
++      owner = "pavouk";
++      repo = "lgi";
++      rev = version;
++      sha256 = "09pbapjhyc3sn0jgx747shqr9286wqfzw02h43p4pk8fv2b766b9";
+     };
+ 
+     meta = with stdenv.lib; {
+       description = "GObject-introspection based dynamic Lua binding to GObject based libraries";
+       homepage    = https://github.com/pavouk/lgi;
+       license     = "custom";
+-      maintainers = with maintainers; [ lovek323 ];
++      maintainers = with maintainers; [ lovek323 rasendubi ];
+       platforms   = platforms.unix;
+     };
+ 
