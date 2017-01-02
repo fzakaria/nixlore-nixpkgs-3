@@ -1,67 +1,15 @@
-From: "Maurizio Di Pietro" <dc1mdp@gmail.com>
+From: "polyrod" <polyrod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] chase: init at 0.5.2
-Date: Mon, 02 Jan 2017 17:06:27 +0000
-Message-ID: <21590.patch.b6728ae660a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Merge branch 'master' of https://github.com/polyrod/nixpkgs
+Date: Mon, 02 Jan 2017 17:06:28 +0000
+Message-ID: <21590.patch.7a6242e843e3@nixpkgs.nixlore.dev>
 In-Reply-To: <21590@nixpkgs.nixlore.dev>
 References: <21590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21590/commits/b6728ae660a941929facd8a8c3be6f67aba9af34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21590/commits/7a6242e843e31b60014e01850788752808f4463b
 X-GitHub-Login: polyrod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/chase/default.nix | 26 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  4 ++++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/tools/system/chase/default.nix
-
-diff --git a/pkgs/tools/system/chase/default.nix b/pkgs/tools/system/chase/default.nix
-new file mode 100644
-index 000000000000..0085565fec7d
---- /dev/null
-+++ b/pkgs/tools/system/chase/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchurl ,pkgconfig, libatomic_ops , boehmgc , ... }:
-+
-+stdenv.mkDerivation rec {
-+  name = "chase_0.5.2.orig";
-+
-+  buildInputs = [ pkgconfig libatomic_ops boehmgc ] ;
-+  src = fetchurl {
-+    url = "http://ftp.stw-bonn.de/debian/pool/main/c/chase/${name}.tar.gz";
-+    sha256 = "68d95c2d4dc45553b75790fcea4413b7204a2618dff148116ca9bdb0310d737f";
-+  };
-+
-+  doCheck = true;
-+  makeFlags = [ "-e" ];
-+  makeFlagsArray="LIBS=-lgc";
-+
-+  meta = {
-+    description = "Follow a symlink and print out its target file";
-+    longDescription = ''
-+      A commandline program that chases symbolic filesystems links to the original file
-+    '';
-+    homepage = "https://qa.debian.org/developer.php?login=rotty%40debian.org";
-+    license = stdenv.lib.licenses.gpl2Plus;
-+    maintainers = [ "Maurizio Di Pietro" ];
-+    platforms = stdenv.lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2de21fe90068..5609e5c931f1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4359,6 +4359,10 @@ in
- 
-   which = callPackage ../tools/system/which { };
- 
-+  chase = callPackage ../tools/system/chase {
-+    inherit boehmgc;
-+  };
-+
-   wicd = callPackage ../tools/networking/wicd { };
- 
-   wipe = callPackage ../tools/security/wipe { };
+[nixlore: commit 7a6242e843e31b60014e01850788752808f4463b is a merge and has no patch of its own.]
