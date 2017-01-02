@@ -1,17 +1,15 @@
-From: "peter-holm" <peter-holm@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: KDE Plasma widget installer needs GPG
-Date: Sat, 31 Dec 2016 23:21:44 +0000
-Message-ID: <10979.c269885696@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jan 2017 19:23:55 +0000
+Message-ID: <10979.c270011018@nixpkgs.nixlore.dev>
 In-Reply-To: <10979@nixpkgs.nixlore.dev>
 References: <10979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10979#issuecomment-269885696
-X-GitHub-Login: peter-holm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10979#issuecomment-270011018
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It just happened me when when I was going to install gui-addons in kde4. 
-And in Kde5
-As mucabo suggested,, nix-env -i gnupg fixed  iit.
+I am re-opening this issue because it affects KDE 5.
