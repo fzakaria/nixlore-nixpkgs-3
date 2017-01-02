@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Python: script names now include full path
-Date: Mon, 02 Jan 2017 10:30:47 +0000
-Message-ID: <21568.closed.1483353047@nixpkgs.nixlore.dev>
-In-Reply-To: <21568@nixpkgs.nixlore.dev>
-References: <21568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: provide /etc/hostname
+Date: Mon, 02 Jan 2017 10:50:41 +0000
+Message-ID: <21566.c269957053@nixpkgs.nixlore.dev>
+In-Reply-To: <21566@nixpkgs.nixlore.dev>
+References: <21566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21568
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21566#issuecomment-269957053
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This looks fine to me.
