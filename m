@@ -1,12 +1,12 @@
 From: "Maurizio Di Pietro" <dc1mdp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Added "chase" a symlink chaser
-Date: Mon, 02 Jan 2017 17:06:26 +0000
-Message-ID: <21590.patch.fa68a26ed9ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] chase: init at 0.5.2
+Date: Mon, 02 Jan 2017 17:06:27 +0000
+Message-ID: <21590.patch.b6728ae660a9@nixpkgs.nixlore.dev>
 In-Reply-To: <21590@nixpkgs.nixlore.dev>
 References: <21590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21590/commits/fa68a26ed9ee024bd56b6a8e16df14df337c61e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21590/commits/b6728ae660a941929facd8a8c3be6f67aba9af34
 X-GitHub-Login: polyrod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
