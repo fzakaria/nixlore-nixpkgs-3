@@ -1,15 +1,26 @@
-From: "Abdillah" <Abdillah@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Subsequent nixos-rebuild switch fails on wrongly modified nix.conf
-Date: Mon, 02 Jan 2017 12:07:39 +0000
-Message-ID: <21576.c269964412@nixpkgs.nixlore.dev>
-In-Reply-To: <21576@nixpkgs.nixlore.dev>
-References: <21576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i2p: 0.9.26 -> 0.9.28
+Date: Mon, 02 Jan 2017 12:17:26 +0000
+Message-ID: <21581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21576#issuecomment-269964412
-X-GitHub-Login: Abdillah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21581
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While `nix-env` and friends able to receive `--option`, `nixos-rebuild switch` can't. I haven't find anyway to recover without `nixos-rebuild` (without reboot, of course). Thanks for the hint note.
+###### Things done
+
+updated patch
+
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21581
+base-commit: 1fa75a5bb7cdb9f2413d8b20726ce69523bfe4c6
