@@ -2,14 +2,14 @@ From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] darwin.stdenv: use minimal python to bootstrap clang
 Date: Mon, 02 Jan 2017 21:42:14 +0000
-Message-ID: <21078.c270023320@nixpkgs.nixlore.dev>
+Message-ID: <21078.closed.1483393334@nixpkgs.nixlore.dev>
 In-Reply-To: <21078@nixpkgs.nixlore.dev>
 References: <21078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21078#issuecomment-270023320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21078
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing in favor of #21596
+Closed without merging.
