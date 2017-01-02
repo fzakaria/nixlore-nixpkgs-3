@@ -1,27 +1,25 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Flatten nested kdeWrappers
-Date: Mon, 02 Jan 2017 19:27:49 +0000
-Message-ID: <21466.rc94341263@nixpkgs.nixlore.dev>
-In-Reply-To: <21466.patch.1dceb2290cb9@nixpkgs.nixlore.dev>
-References: <21466@nixpkgs.nixlore.dev> <21466.patch.1dceb2290cb9@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jan 2017 19:28:46 +0000
+Message-ID: <21466.rc94341301@nixpkgs.nixlore.dev>
+In-Reply-To: <21466.patch.e90844269352@nixpkgs.nixlore.dev>
+References: <21466@nixpkgs.nixlore.dev> <21466.patch.e90844269352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21466#discussion_r94341263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21466#discussion_r94341301
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/kde5.nix b/nixos/modules/services/x11/desktop-managers/kde5.nix
-> @@ -31,204 +31,224 @@ in
-> [...]
-> +
-> +      environment.etc = singleton {
-> +        source = "${pkgs.xkeyboard_config}/etc/X11/xkb";
-> +        target = "X11/xkb";
-> +      };
->  
-> -  };
-> +      # Enable GTK applications to load SVG icons
+> diff --git a/pkgs/applications/editors/kile/frameworks.nix b/pkgs/applications/editors/kile/frameworks.nix
+> @@ -60,8 +60,9 @@ let
+>        };
+>      };
+>  in
+> -kdeWrapper unwrapped
+> +kdeWrapper
+>  {
+> +  unwrapped = [ unwrapped ];
 
-Could you move this down to the line that sets `GDK_PIXBUF_MODULE_FILE`?
+Please make `kdeWrapper` able to accept a list of derivations *or* a single derivation as `unwrapped` so that we may simply do `inherit unwrapped;` here.
