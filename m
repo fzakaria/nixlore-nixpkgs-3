@@ -1,24 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "gkleen" <gkleen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubber: 1.3 -> 1.4
-Date: Mon, 02 Jan 2017 14:47:40 +0000
-Message-ID: <21565.rc94324442@nixpkgs.nixlore.dev>
-In-Reply-To: <21565.rc94286075@nixpkgs.nixlore.dev>
-References: <21565@nixpkgs.nixlore.dev> <21565.rc94286075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Postgrey
+Date: Mon, 02 Jan 2017 14:52:02 +0000
+Message-ID: <21586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21565#discussion_r94324442
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21586
+X-GitHub-Login: gkleen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/rubber/default.nix b/pkgs/tools/typesetting/rubber/default.nix
-> @@ -1,23 +1,34 @@
->  { fetchurl, stdenv, python2Packages, texinfo }:
->  
-> -stdenv.mkDerivation rec {
-> -  name = "rubber-1.3";
-> +let
-> +  pypkgs = python2Packages;
+###### Motivation for this change
+The postgrey module was rather rudimentary
 
-That would be a simple search & replace. In any case, you can still use the let expression but don't use another name; everywhere `pythonPackages` is used so stick with it.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+`configuration.nix` does not show `socket` nicely, I worked around that by making sure the default and example cover all options available in both submodules – is there a prettier solution?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21586
+base-commit: 277e7119be926b4fcdf4e73654490caaf350b3e1
