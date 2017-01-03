@@ -1,15 +1,36 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "goetzst" <goetzst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSUserEnv chroot, openjdk, statically-linked libraries in .so's, clang, and the procedure linkage table
-Date: Tue, 03 Jan 2017 09:30:29 +0000
-Message-ID: <21606.c270076345@nixpkgs.nixlore.dev>
-In-Reply-To: <21606@nixpkgs.nixlore.dev>
-References: <21606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2016.12.22 -> 2017.01.02
+Date: Tue, 03 Jan 2017 09:30:54 +0000
+Message-ID: <21607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21606#issuecomment-270076345
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21607
+X-GitHub-Login: goetzst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Here](https://android.googlesource.com/platform/external/conscrypt/+/android-7.1.1_r6/Android.mk#341)'s where the BoringSSL library is (or at least, should be) statically linked into the libconscrypt_openjdk_jni.so file, which should then be used instead of openjdk loading openssl from the host.
+###### Motivation for this change
+youtube-dl update
+most notable chagnes:
++ Introduce --config-location option for custom configuration files
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21607
+base-commit: 4620c03eb558b3b13746b2a644565c2d47001482
