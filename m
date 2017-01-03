@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use different license in documentation/manual
-Date: Tue, 03 Jan 2017 23:25:24 +0000
-Message-ID: <21623.c270254737@nixpkgs.nixlore.dev>
-In-Reply-To: <21623@nixpkgs.nixlore.dev>
-References: <21623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang: explicitly link appropriate wxGTK versions for R18/R19
+Date: Tue, 03 Jan 2017 23:44:20 +0000
+Message-ID: <21600.merged.1483487060@nixpkgs.nixlore.dev>
+In-Reply-To: <21600@nixpkgs.nixlore.dev>
+References: <21600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21623#issuecomment-270254737
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21600
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the printer probably does not understand licenses such as LGPL, but found a copyright tag, which it complains about. Stripping the metadata could solve the problem.
-
-**Update** try to slice the pdf and skip the second page (which has the copyright remark). What kind of printer do you have? I hope you got it for free.
+Merged into master as 708bdd229a281a030af85eeba9f35a8191a9ac67.
