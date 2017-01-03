@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "outergod" <outergod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heist haskell package: fixed missing test dependency
-Date: Tue, 03 Jan 2017 13:02:50 +0000
-Message-ID: <20832.closed.1483448570@nixpkgs.nixlore.dev>
-In-Reply-To: <20832@nixpkgs.nixlore.dev>
-References: <20832@nixpkgs.nixlore.dev>
+Subject: Re: GNOME should probably add gtk to systemPackages, or else hicolor icons are missing
+Date: Tue, 03 Jan 2017 17:24:15 +0000
+Message-ID: <20874.c270169962@nixpkgs.nixlore.dev>
+In-Reply-To: <20874@nixpkgs.nixlore.dev>
+References: <20874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20832
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20874#issuecomment-270169962
+X-GitHub-Login: outergod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I can confirm the behavior and the workaround.
