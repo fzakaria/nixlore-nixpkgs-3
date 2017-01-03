@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "3noch" <3noch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Flatten nested kdeWrappers
-Date: Tue, 03 Jan 2017 14:21:40 +0000
-Message-ID: <21466.merged.1483453300@nixpkgs.nixlore.dev>
-In-Reply-To: <21466@nixpkgs.nixlore.dev>
-References: <21466@nixpkgs.nixlore.dev>
+Subject: Re: Crazy idea: run ShellCheck on scripts, mkDerivation, runCommand, etc.
+Date: Tue, 03 Jan 2017 14:44:15 +0000
+Message-ID: <21166.c270129066@nixpkgs.nixlore.dev>
+In-Reply-To: <21166@nixpkgs.nixlore.dev>
+References: <21166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21466
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21166#issuecomment-270129066
+X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0723aa810898613fa2a6e11f6bcfd3eca79ab8d1.
+@grahamc This is awesome! Thanks. Regarding the "bootstrapping problem", how does nixpkgs currently handle things like `coreutils`? I'd imagine a similar problem exists for `bash`, `gcc`, etc.
