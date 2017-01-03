@@ -1,15 +1,15 @@
-From: "abuibrahim" <abuibrahim@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ofp: init at 2.0.0
-Date: Tue, 03 Jan 2017 21:33:20 +0000
-Message-ID: <21603.c270230939@nixpkgs.nixlore.dev>
-In-Reply-To: <21603@nixpkgs.nixlore.dev>
-References: <21603@nixpkgs.nixlore.dev>
+Subject: Re: OSX: fixDarwinDylibNames should be part of stdenv builder
+Date: Tue, 03 Jan 2017 21:47:28 +0000
+Message-ID: <21624.c270234234@nixpkgs.nixlore.dev>
+In-Reply-To: <21624@nixpkgs.nixlore.dev>
+References: <21624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21603#issuecomment-270230939
-X-GitHub-Login: abuibrahim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21624#issuecomment-270234234
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pSub, thanks for reviewing it! I pushed the changes you requested.
+It seems fine to be run by default to me. I guess we can test and see if anything breaks, but we could still make it optional, defaulting to on.
