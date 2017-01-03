@@ -1,13 +1,13 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] GHC 8.0.2: use -split-sections
-Date: Tue, 03 Jan 2017 13:42:32 +0000
-Message-ID: <21589.rc94406214@nixpkgs.nixlore.dev>
-In-Reply-To: <21589.patch.f031f3105a81@nixpkgs.nixlore.dev>
-References: <21589@nixpkgs.nixlore.dev> <21589.patch.f031f3105a81@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jan 2017 13:44:32 +0000
+Message-ID: <21589.rc94406497@nixpkgs.nixlore.dev>
+In-Reply-To: <21589.rc94406214@nixpkgs.nixlore.dev>
+References: <21589@nixpkgs.nixlore.dev> <21589.rc94406214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21589#discussion_r94406214
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21589#discussion_r94406497
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +, enableSplitObjs ? (!stdenv.isDarwin && (stdenv.lib.versionAtLeast "8.0.1" ghc.version))
 > +, enableSplitSections ? (!stdenv.isDarwin && (stdenv.lib.versionOlder "8.0.1" ghc.version))
 
-Do we really need a new argument `enableSplitSections` for this change? It seems to me like "split objects" and "split sections" are two different implementations of the same concept, and IMHO it seems fine to control both with *one* option.
+There is also `dead_strip` for OSX, but it doesn't work all the time.
+
+I was thinking of joining these, but based on different situations you might need to turn on/off different implementations of them.
