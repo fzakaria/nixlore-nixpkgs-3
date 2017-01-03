@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Small improvements to development GHC derivations
-Date: Tue, 03 Jan 2017 13:40:19 +0000
-Message-ID: <21393.merged.1483450819@nixpkgs.nixlore.dev>
-In-Reply-To: <21393@nixpkgs.nixlore.dev>
-References: <21393@nixpkgs.nixlore.dev>
+Subject: Re: statically linked GHC libraries on darwin still depend on haskell libraries
+Date: Tue, 03 Jan 2017 14:02:09 +0000
+Message-ID: <21200.c270120144@nixpkgs.nixlore.dev>
+In-Reply-To: <21200@nixpkgs.nixlore.dev>
+References: <21200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21393
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21200#issuecomment-270120144
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 494d695b97c276325de867260b156ee4a7a709f7.
+I'll add my fixes to https://github.com/NixOS/nixpkgs/pull/21589 which brings closure down to ~700MB, but if we want stack closure to be down to ~150MB on darwin we'll have to wait for https://github.com/NixOS/nixpkgs/issues/15718#issuecomment-270119262
