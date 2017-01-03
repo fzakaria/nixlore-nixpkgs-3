@@ -1,36 +1,55 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] pipes: 1.1.0 -> 1.2.0
-Date: Tue, 03 Jan 2017 13:53:58 +0000
-Message-ID: <21615.patch.eb07e355549e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] sc-im: 0.2.1 -> 0.4.0
+Date: Tue, 03 Jan 2017 13:53:59 +0000
+Message-ID: <21615.patch.be4caf3ef751@nixpkgs.nixlore.dev>
 In-Reply-To: <21615@nixpkgs.nixlore.dev>
 References: <21615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21615/commits/eb07e355549e9851d810b03ff2237a2a3ca4cf07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21615/commits/be4caf3ef75158aadf85dfe2ac4fb3d498ee5c7f
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/screensavers/pipes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/sc-im/default.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/misc/screensavers/pipes/default.nix b/pkgs/misc/screensavers/pipes/default.nix
-index 8ff4a1074e61..9393a978b071 100644
---- a/pkgs/misc/screensavers/pipes/default.nix
-+++ b/pkgs/misc/screensavers/pipes/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/misc/sc-im/default.nix b/pkgs/applications/misc/sc-im/default.nix
+index cb18278d1ed4..75d08ec81883 100644
+--- a/pkgs/applications/misc/sc-im/default.nix
++++ b/pkgs/applications/misc/sc-im/default.nix
+@@ -1,26 +1,23 @@
+-{ stdenv, fetchFromGitHub, yacc, ncurses, libxml2 }:
++{ stdenv, fetchFromGitHub, yacc, ncurses, libxml2, pkgconfig }:
  
+-let
+-  version = "0.2.1";
+-in
  stdenv.mkDerivation rec {
-   name = "pipes-${version}";
--  version = "1.1.0";
-+  version = "1.2.0";
+-
++  version = "0.4.0";
+   name = "sc-im-${version}";
  
-   src = fetchurl {
-     url = "https://github.com/pipeseroni/pipes.sh/archive/v${version}.tar.gz";
--    sha256 = "1225llbm0zfnkqykfi7qz7z5p102pwldmj22761m653jy0ahi7w2";
-+    sha256 = "1v0xhgq30zkfjk9l5g8swpivh7rxfjbzhbjpr2c5c836wgn026fb";
+   src = fetchFromGitHub {
+     owner = "andmarti1424";
+     repo = "sc-im";
+     rev = "v${version}";
+-    sha256 = "0v6b8xksvd12vmz198vik2ranyr5mhnp85hl9yxh9svibs7jxsbb";
++    sha256 = "1v1cfmfqs5997bqlirp6p7smc3qrinq8dvsi33sk09r33zkzyar0";
    };
  
-   buildInputs = with pkgs; [ bash ];
+-  buildInputs = [ yacc ncurses libxml2 ];
++  buildInputs = [ yacc ncurses libxml2 pkgconfig ];
+ 
+   buildPhase = ''
+     cd src
+ 
+-    sed "s,prefix=/usr,prefix=$out," Makefile
+-    sed "s,-I/usr/include/libxml2,-I$libxml2," Makefile
++    sed -i "s,prefix=/usr,prefix=$out," Makefile
++    sed -i "s,-I/usr/include/libxml2,-I$libxml2," Makefile
+ 
+     make
+     export DESTDIR=$out
