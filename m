@@ -1,15 +1,34 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "spy-tech" <spy-tech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2016.12.22 -> 2017.01.02
-Date: Tue, 03 Jan 2017 13:13:35 +0000
-Message-ID: <21607.merged.1483449215@nixpkgs.nixlore.dev>
-In-Reply-To: <21607@nixpkgs.nixlore.dev>
-References: <21607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] awscli: 1.11.30 -> 1.11.35
+Date: Tue, 03 Jan 2017 13:21:07 +0000
+Message-ID: <21611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21607
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21611
+X-GitHub-Login: spy-tech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85ff5a2583a893b928e5471d5716658306ab9daf.
+###### Motivation for this change
+Fixes #21591 
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21611
+base-commit: 85ff5a2583a893b928e5471d5716658306ab9daf
