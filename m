@@ -1,44 +1,39 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/16] rtv: 1.10.0 -> 1.13.0
-Date: Tue, 03 Jan 2017 13:54:02 +0000
-Message-ID: <21615.patch.a52ac0a5c6f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/16] buku: 2.5 -> 2.7
+Date: Tue, 03 Jan 2017 13:54:03 +0000
+Message-ID: <21615.patch.6587d6bf1d9b@nixpkgs.nixlore.dev>
 In-Reply-To: <21615@nixpkgs.nixlore.dev>
 References: <21615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21615/commits/a52ac0a5c6f5a1eba62a1bc01d92f7bcf672089c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21615/commits/6587d6bf1d9bcbbcbc5c27ac2082ff8980b55392
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/rtv/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/buku/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/rtv/default.nix b/pkgs/applications/misc/rtv/default.nix
-index 8488a8e6842c..e2af415e60a3 100644
---- a/pkgs/applications/misc/rtv/default.nix
-+++ b/pkgs/applications/misc/rtv/default.nix
-@@ -1,17 +1,19 @@
- { stdenv, fetchFromGitHub, pkgs, lib, python, pythonPackages }:
+diff --git a/pkgs/applications/misc/buku/default.nix b/pkgs/applications/misc/buku/default.nix
+index 85d3c4e49f96..a0414786ba42 100644
+--- a/pkgs/applications/misc/buku/default.nix
++++ b/pkgs/applications/misc/buku/default.nix
+@@ -2,14 +2,14 @@
+ }:
  
- pythonPackages.buildPythonApplication rec {
--  version = "1.10.0";
-+  version = "1.13.0";
-   name = "rtv-${version}";
+ with pythonPackages; buildPythonApplication rec {
+-  version = "2.5";
++  version = "2.7";
+   name = "buku-${version}";
  
    src = fetchFromGitHub {
-     owner = "michael-lazar";
-     repo = "rtv";
+     owner = "jarun";
+     repo = "buku";
      rev = "v${version}";
--    sha256 = "1gm5jyqqssf69lfx0svhzsb9m0dffm6zsf9jqnwh6gjihfz25a45";
-+    sha256 = "0rxncbzb4a7zlfxmnn5jm6yvwviaaj0v220vwv82hkjiwcdjj8jf";
+-    sha256 = "0m6km37zylinsblwm2p8pm760xlsf9m82xyws3762xs8zxbnfmsd";
++    sha256 = "1hb5283xaz1ll3iv5542i6f9qshrdgg33dg7gvghz0fwdh8i0jbk";
    };
  
-   propagatedBuildInputs = with pythonPackages; [
-+    beautifulsoup4
-+    mailcap-fix
-     tornado
-     requests2
-     six
+   buildInputs = [
