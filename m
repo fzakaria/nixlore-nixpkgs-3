@@ -1,15 +1,34 @@
 From: "spy-tech" <spy-tech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: awscli upgrade
-Date: Tue, 03 Jan 2017 10:59:49 +0000
-Message-ID: <21591.c270091292@nixpkgs.nixlore.dev>
-In-Reply-To: <21591@nixpkgs.nixlore.dev>
-References: <21591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awscli: 1.11.30 -> 1.11.35
+Date: Tue, 03 Jan 2017 11:19:32 +0000
+Message-ID: <21609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21591#issuecomment-270091292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21609
 X-GitHub-Login: spy-tech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Yes, I will do so. I believe I already got it it to work on my machine. It also required upgrading a different package.
+###### Motivation for this change
+Fixes #21591 
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21609
+base-commit: 1d72e81d6f6d7af15cae5a5d105149640ec82a7f
