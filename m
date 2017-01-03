@@ -1,47 +1,44 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] mailcap-fix: init at 1.0.1
-Date: Tue, 03 Jan 2017 13:54:01 +0000
-Message-ID: <21615.patch.71c247b3ad27@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] rtv: 1.10.0 -> 1.13.0
+Date: Tue, 03 Jan 2017 13:54:02 +0000
+Message-ID: <21615.patch.a52ac0a5c6f5@nixpkgs.nixlore.dev>
 In-Reply-To: <21615@nixpkgs.nixlore.dev>
 References: <21615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21615/commits/71c247b3ad27f982312de7f858ffc31ec8593e26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21615/commits/a52ac0a5c6f5a1eba62a1bc01d92f7bcf672089c
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/applications/misc/rtv/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a0141729e30f..852268831935 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -30047,6 +30047,24 @@ EOF
-     };
+diff --git a/pkgs/applications/misc/rtv/default.nix b/pkgs/applications/misc/rtv/default.nix
+index 8488a8e6842c..e2af415e60a3 100644
+--- a/pkgs/applications/misc/rtv/default.nix
++++ b/pkgs/applications/misc/rtv/default.nix
+@@ -1,17 +1,19 @@
+ { stdenv, fetchFromGitHub, pkgs, lib, python, pythonPackages }:
+ 
+ pythonPackages.buildPythonApplication rec {
+-  version = "1.10.0";
++  version = "1.13.0";
+   name = "rtv-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "michael-lazar";
+     repo = "rtv";
+     rev = "v${version}";
+-    sha256 = "1gm5jyqqssf69lfx0svhzsb9m0dffm6zsf9jqnwh6gjihfz25a45";
++    sha256 = "0rxncbzb4a7zlfxmnn5jm6yvwviaaj0v220vwv82hkjiwcdjj8jf";
    };
  
-+  mailcap-fix = buildPythonPackage rec {
-+    name = "mailcap-fix-${version}";
-+    version = "1.0.1";
-+
-+    disabled = isPy36; # this fix is merged into python 3.6
-+
-+    src = pkgs.fetchurl {
-+      url = "mirror://pypi/m/mailcap-fix/${name}.tar.gz";
-+      sha256 = "02lijkq6v379r8zkqg9q2srin3i80m4wvwik3hcbih0s14v0ng0i";
-+    };
-+
-+    meta = with stdenv.lib; {
-+      description = "A patched mailcap module that conforms to RFC 1524";
-+      homepage = "https://github.com/michael-lazar/mailcap_fix";
-+      license = licenses.unlicense;
-+    };
-+  };
-+
-   maildir-deduplicate = buildPythonPackage rec {
-     name = "maildir-deduplicate-${version}";
-     version = "1.0.2";
+   propagatedBuildInputs = with pythonPackages; [
++    beautifulsoup4
++    mailcap-fix
+     tornado
+     requests2
+     six
