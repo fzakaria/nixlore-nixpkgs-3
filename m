@@ -1,51 +1,35 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "abuibrahim" <abuibrahim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: 0.14.17 -> 0.14.18
-Date: Tue, 03 Jan 2017 05:18:53 +0000
-Message-ID: <21602.patch.d997ea6a380f@nixpkgs.nixlore.dev>
-In-Reply-To: <21602@nixpkgs.nixlore.dev>
-References: <21602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ofp: init at 2.0.0
+Date: Tue, 03 Jan 2017 06:03:05 +0000
+Message-ID: <21603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21602/commits/d997ea6a380fe2e8f7e336fd82b470b56c01d04b
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21603
+X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncthing/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 628e645ab608..8e568798df81 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, lib, fetchFromGitHub, go, pkgs }:
- 
- stdenv.mkDerivation rec {
--  version = "0.14.17";
-+  version = "0.14.18";
-   name = "syncthing-${version}";
- 
-   src = fetchFromGitHub {
-     owner  = "syncthing";
-     repo   = "syncthing";
-     rev    = "v${version}";
--    sha256 = "0l220jnm8xwfc5jrznan15290al05bim5yyy4wngj9c55av6mlzq";
-+    sha256 = "099r1n9awznv17ac1fm4ff6az40bvk6xxwaw8x8fx7ikqi1wv8vp";
-   };
- 
-   buildInputs = [ go ];
-@@ -45,8 +45,8 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     homepage = https://www.syncthing.net/;
-     description = "Open Source Continuous File Synchronization";
--    license = stdenv.lib.licenses.mpl20;
--    maintainers = with stdenv.lib.maintainers; [ pshendry joko peterhoeg ];
--    platforms = stdenv.lib.platforms.unix;
-+    license = licenses.mpl20;
-+    maintainers = with maintainers; [ pshendry joko peterhoeg ];
-+    platforms = platforms.unix;
-   };
- }
+Package OpenFastPath library (http://www.openfastpath.org)
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21603
+base-commit: d05656a9ca7b31df0170656f9ba0a23659361d8f
