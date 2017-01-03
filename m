@@ -1,39 +1,37 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/16] bean-add: 2016-10-03 -> 2016-12-02
-Date: Tue, 03 Jan 2017 13:54:09 +0000
-Message-ID: <21615.patch.d35910189170@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/16] weather: 2.0 -> 2.3
+Date: Tue, 03 Jan 2017 13:54:10 +0000
+Message-ID: <21615.patch.a3d42f3999da@nixpkgs.nixlore.dev>
 In-Reply-To: <21615@nixpkgs.nixlore.dev>
 References: <21615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21615/commits/d359101891708c3ce3ffaa645c30666fa7d0b521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21615/commits/a3d42f3999da04246d4d25bcc2dd16df53847c93
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/beancount/bean-add.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/weather/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/beancount/bean-add.nix b/pkgs/applications/office/beancount/bean-add.nix
-index 3afb7ce4b10a..4e73a305ea46 100644
---- a/pkgs/applications/office/beancount/bean-add.nix
-+++ b/pkgs/applications/office/beancount/bean-add.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchFromGitHub, python3Packages }:
+diff --git a/pkgs/applications/misc/weather/default.nix b/pkgs/applications/misc/weather/default.nix
+index 192e4406b6d8..a184d31233c4 100644
+--- a/pkgs/applications/misc/weather/default.nix
++++ b/pkgs/applications/misc/weather/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, pythonPackages }:
  
  stdenv.mkDerivation rec {
--  name = "bean-add-2016-10-03";
-+  name = "bean-add-2016-12-02";
+-    version = "2.0";
++    version = "2.3";
+     name = "weather-${version}";
  
-   src = fetchFromGitHub {
-     owner = "simon-v";
-     repo = "bean-add";
--    rev = "41deacc09b992db5eede34fefbfb2c0faeba1652";
--    sha256 = "09xdsskk5rc3xsf1v1vq7nkdxrxy8w2fixx2vdv8c97ak6a4hrca";
-+    rev = "8038dabf5838c880c8e750c0e65cf0da4faf40b9";
-+    sha256 = "016ybq570xicj90x4kxrbxhzdvkjh0d6v3r6s3k3qfzz2c5vwh09";
-   };
+     src = fetchurl {
+         url = "http://fungi.yuggoth.org/weather/src/${name}.tar.xz";
+-        sha256 = "0yil363y9iyr4mkd7xxq0p2260wh50f9i5p0map83k9i5l0gyyl0";
++        sha256 = "0inij30prqqcmzjwcmfzjjn0ya5klv18qmajgxipz1jr3lpqs546";
+     };
  
-   propagatedBuildInputs = with python3Packages; [ python ];
+     nativeBuildInputs = [ pythonPackages.wrapPython ];
