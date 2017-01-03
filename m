@@ -1,34 +1,64 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "Matthew Daiter" <mdaiter8121@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] erlang: explicitly link appropriate wxGTK versions for R18/R19
-Date: Tue, 03 Jan 2017 00:38:45 +0000
-Message-ID: <21600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] erlang: explicitly link appropriate wxGTK versions for R18/R19
+Date: Tue, 03 Jan 2017 00:38:46 +0000
+Message-ID: <21600.patch.b65e5d8c9674@nixpkgs.nixlore.dev>
+In-Reply-To: <21600@nixpkgs.nixlore.dev>
+References: <21600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21600/commits/b65e5d8c9674ca7ee0677e5f646fb9857e8e69f5
 X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This documentation provided here: http://erlang.org/download/otp_src_18.0.readme explicitly states that the default version of wxWidgets for which to be searched is 3.0, first and foremost, starting with OTP18. We should explicitly provide this, as it allows Erlang wxWidgets to be able to build on Linux systems by default without specific user intervention.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21600
-base-commit: 93cabca3bd8207682246122fa4c735b1bc6b8022
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e5773c94bdbe..0ddd03b729a7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5488,32 +5488,40 @@ in
+   };
+   erlangR18 = callPackage ../development/interpreters/erlang/R18.nix {
+     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
++    wxGTK = wxGTK30;
+   };
+   erlangR18_odbc = callPackage ../development/interpreters/erlang/R18.nix {
+     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
++    wxGTK = wxGTK30;
+     odbcSupport = true;
+   };
+   erlangR18_javac = callPackage ../development/interpreters/erlang/R18.nix {
+     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
++    wxGTK = wxGTK30;
+     javacSupport = true;
+   };
+   erlangR18_odbc_javac = callPackage ../development/interpreters/erlang/R18.nix {
+     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
++    wxGTK = wxGTK30;
+     javacSupport = true; odbcSupport = true;
+   };
+   erlangR19 = callPackage ../development/interpreters/erlang/R19.nix {
+     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
++    wxGTK = wxGTK30;
+   };
+   erlangR19_odbc = callPackage ../development/interpreters/erlang/R19.nix {
+     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
++    wxGTK = wxGTK30;
+     odbcSupport = true;
+   };
+   erlangR19_javac = callPackage ../development/interpreters/erlang/R19.nix {
+     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
+-      javacSupport = true;
++    wxGTK = wxGTK30;
++    javacSupport = true;
+   };
+   erlangR19_odbc_javac = callPackage ../development/interpreters/erlang/R19.nix {
+     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
++    wxGTK = wxGTK30;
+     javacSupport = true; odbcSupport = true;
+   };
+   erlang = erlangR18;
