@@ -1,24 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitbucket-server-cli: init at 0.7.0
-Date: Tue, 03 Jan 2017 23:17:44 +0000
-Message-ID: <21616.rc94504396@nixpkgs.nixlore.dev>
-In-Reply-To: <21616.patch.e208b3bcf258@nixpkgs.nixlore.dev>
-References: <21616@nixpkgs.nixlore.dev> <21616.patch.e208b3bcf258@nixpkgs.nixlore.dev>
+Subject: Re: Use different license in documentation/manual
+Date: Tue, 03 Jan 2017 23:21:04 +0000
+Message-ID: <21623.c270253992@nixpkgs.nixlore.dev>
+In-Reply-To: <21623@nixpkgs.nixlore.dev>
+References: <21623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21616#discussion_r94504396
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21623#issuecomment-270253992
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/bitbucket-server-cli/default.nix b/pkgs/applications/version-management/git-and-tools/bitbucket-server-cli/default.nix
-> @@ -0,0 +1,19 @@
-> +{ lib, bundlerEnv, ruby }:
-> +
-> +bundlerEnv rec {
-> +  name = "bitbucket-server-cli-${version}";
-> +
-> +  version = (import gemset).atlassian-stash.version;
-
-Hmm... fancy!
+What do you mean your printer refuses to print it?? I thought Nix along with the manuals are released under the LGPL so you are allowed to make copies.
