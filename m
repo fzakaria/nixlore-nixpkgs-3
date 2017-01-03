@@ -1,38 +1,39 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] beancount: 2.0b12 -> 2.0b13
-Date: Tue, 03 Jan 2017 13:54:08 +0000
-Message-ID: <21615.patch.b1f4c1dffe70@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] bean-add: 2016-10-03 -> 2016-12-02
+Date: Tue, 03 Jan 2017 13:54:09 +0000
+Message-ID: <21615.patch.d35910189170@nixpkgs.nixlore.dev>
 In-Reply-To: <21615@nixpkgs.nixlore.dev>
 References: <21615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21615/commits/b1f4c1dffe7090014ebfcda76a6b78f655e5f7ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21615/commits/d359101891708c3ce3ffaa645c30666fa7d0b521
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/beancount/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/office/beancount/bean-add.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/office/beancount/default.nix b/pkgs/applications/office/beancount/default.nix
-index 2034c832294f..72f6c5de8a19 100644
---- a/pkgs/applications/office/beancount/default.nix
-+++ b/pkgs/applications/office/beancount/default.nix
+diff --git a/pkgs/applications/office/beancount/bean-add.nix b/pkgs/applications/office/beancount/bean-add.nix
+index 3afb7ce4b10a..4e73a305ea46 100644
+--- a/pkgs/applications/office/beancount/bean-add.nix
++++ b/pkgs/applications/office/beancount/bean-add.nix
 @@ -1,13 +1,13 @@
- { stdenv, fetchhg, pkgs, pythonPackages }:
+ { stdenv, fetchFromGitHub, python3Packages }:
  
- pythonPackages.buildPythonApplication rec {
--  version = "2.0b12";
-+  version = "2.0b13";
-   name = "beancount-${version}";
-   namePrefix = "";
+ stdenv.mkDerivation rec {
+-  name = "bean-add-2016-10-03";
++  name = "bean-add-2016-12-02";
  
-   src = pkgs.fetchurl {
-     url = "mirror://pypi/b/beancount/${name}.tar.gz";
--    sha256 = "0n0wyi2yhmf8l46l5z68psk4rrzqkgqaqn93l0wnxsmp1nmqly9z";
-+    sha256 = "16gkcq28bwd015b1qhdr5d7vhxid8xfn6ia4n9n8dnl5n448yqkm";
+   src = fetchFromGitHub {
+     owner = "simon-v";
+     repo = "bean-add";
+-    rev = "41deacc09b992db5eede34fefbfb2c0faeba1652";
+-    sha256 = "09xdsskk5rc3xsf1v1vq7nkdxrxy8w2fixx2vdv8c97ak6a4hrca";
++    rev = "8038dabf5838c880c8e750c0e65cf0da4faf40b9";
++    sha256 = "016ybq570xicj90x4kxrbxhzdvkjh0d6v3r6s3k3qfzz2c5vwh09";
    };
  
-   buildInputs = with pythonPackages; [ nose ];
+   propagatedBuildInputs = with python3Packages; [ python ];
