@@ -1,40 +1,39 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] gotty: 0.0.10 -> 0.0.13
-Date: Tue, 03 Jan 2017 13:54:04 +0000
-Message-ID: <21615.patch.91a248009c1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] http-prompt: 0.2.0 -> 0.8.0
+Date: Tue, 03 Jan 2017 13:54:05 +0000
+Message-ID: <21615.patch.b5c7ce015f61@nixpkgs.nixlore.dev>
 In-Reply-To: <21615@nixpkgs.nixlore.dev>
 References: <21615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21615/commits/91a248009c1f76b8569368476cfe5f1318342425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21615/commits/b5c7ce015f61547721c8bbf6e03a4a5944fcfe76
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/gotty/default.nix | 4 ++--
+ pkgs/tools/networking/http-prompt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/gotty/default.nix b/pkgs/servers/gotty/default.nix
-index 28ca858440b8..ccab31ce225f 100644
---- a/pkgs/servers/gotty/default.nix
-+++ b/pkgs/servers/gotty/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/tools/networking/http-prompt/default.nix b/pkgs/tools/networking/http-prompt/default.nix
+index ba9b8b2d7712..55ba6b9db558 100644
+--- a/pkgs/tools/networking/http-prompt/default.nix
++++ b/pkgs/tools/networking/http-prompt/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, pythonPackages, httpie }:
  
- buildGoPackage rec {
-   name = "gotty-${version}";
--  version = "0.0.10";
-+  version = "0.0.13";
-   rev = "v${version}";
+ pythonPackages.buildPythonApplication rec {
+-  version = "0.2.0";
++  version = "0.8.0";
+   name = "http-prompt";
  
-   goPackagePath = "github.com/yudai/gotty";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "yudai";
-     repo = "gotty";
--    sha256 = "0gvnbr61d5si06ik2j075jg00r9b94ryfgg06nqxkf10dp8lgi09";
-+    sha256 = "1hsfjyjjzr1zc9m8bnhid1ag6ipcbx59111y9p7k8az8jiyr112g";
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     repo = "http-prompt";
+     owner = "eliangcs";
+-    sha256 = "0hgw3kx9rfdg394darms3vqcjm6xw6qrm8gnz54nahmyxnhrxnpp";
++    sha256 = "0zvkmdc6mhc5kk7cbrgzxsl8n2d02gnxy1sppm83mhwx6s1dkz30";
    };
  
-   goDeps = ./deps.nix;
+   propagatedBuildInputs = with pythonPackages; [
