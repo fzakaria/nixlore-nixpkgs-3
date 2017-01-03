@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: add unstable variant
-Date: Tue, 03 Jan 2017 21:51:12 +0000
-Message-ID: <21578.c270235134@nixpkgs.nixlore.dev>
-In-Reply-To: <21578@nixpkgs.nixlore.dev>
-References: <21578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smokeping: Allow customization of cgiurl and imgurl
+Date: Tue, 03 Jan 2017 22:16:40 +0000
+Message-ID: <21625.c270241108@nixpkgs.nixlore.dev>
+In-Reply-To: <21625@nixpkgs.nixlore.dev>
+References: <21625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21578#issuecomment-270235134
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21625#issuecomment-270241108
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done.
+@fadenb, thanks for your PR! By analyzing the history of the files in this pull request, we identified @cransom, @ehmry and @mbrgm to be potential reviewers.
