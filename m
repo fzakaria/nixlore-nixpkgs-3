@@ -1,15 +1,23 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: 0.14.17 -> 0.14.18
-Date: Tue, 03 Jan 2017 22:54:37 +0000
-Message-ID: <21602.c270249228@nixpkgs.nixlore.dev>
-In-Reply-To: <21602@nixpkgs.nixlore.dev>
-References: <21602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] chase: init at 0.5.2
+Date: Tue, 03 Jan 2017 22:59:04 +0000
+Message-ID: <21590.rc94502088@nixpkgs.nixlore.dev>
+In-Reply-To: <21590.patch.68a6c47c0998@nixpkgs.nixlore.dev>
+References: <21590@nixpkgs.nixlore.dev> <21590.patch.68a6c47c0998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21602#issuecomment-270249228
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21590#discussion_r94502088
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the review, @jokogr!
+> diff --git a/pkgs/tools/system/chase/default.nix b/pkgs/tools/system/chase/default.nix
+> @@ -0,0 +1,26 @@
+> +{ stdenv, fetchurl ,pkgconfig, libatomic_ops , boehmgc }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "chase_0.5.2";
+
+The convention is to separate the version and name with a dash.
+This is actually necessary to make `nix-env -u` work properly. http://nixos.org/nixpkgs/manual/#sec-package-naming
