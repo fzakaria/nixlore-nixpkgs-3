@@ -1,79 +1,42 @@
-From: "Ruslan Babayev" <ruslan@babayev.com>
+From: "fubarbaz" <fubarbaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ofp: init at 2.0.0
-Date: Tue, 03 Jan 2017 06:03:06 +0000
-Message-ID: <21603.patch.f3e2feb057e4@nixpkgs.nixlore.dev>
-In-Reply-To: <21603@nixpkgs.nixlore.dev>
-References: <21603@nixpkgs.nixlore.dev>
+Subject: Bluetooth doesn't work
+Date: Tue, 03 Jan 2017 08:04:23 +0000
+Message-ID: <21604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21603/commits/f3e2feb057e4f1c98276b4392536facca7d2f0c1
-X-GitHub-Login: abuibrahim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21604
+X-GitHub-Login: fubarbaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/ofp/default.nix | 40 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/os-specific/linux/ofp/default.nix
+https://nixos.org/wiki/Bluetooth (the out of date wiki) says:
+```
+hardware.bluetooth.enable = true;
+```
+is enough to make Bluetooth work. 
 
-diff --git a/pkgs/os-specific/linux/ofp/default.nix b/pkgs/os-specific/linux/ofp/default.nix
-new file mode 100644
-index 000000000000..e083c0f04570
---- /dev/null
-+++ b/pkgs/os-specific/linux/ofp/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook
-+, openssl, libpcap, odp-dpdk, dpdk
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "ofp-${version}";
-+  version = "2.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "OpenFastPath";
-+    repo = "ofp";
-+    rev = "${version}";
-+    sha256 = "05902593fycgkwzk5g7wzgk0k40nrrgybplkdka3rqnlj6aydhqf";
-+  };
-+
-+  nativeBuildInputs = [ pkgconfig autoreconfHook ];
-+  buildInputs = [ openssl libpcap odp-dpdk dpdk ];
-+
-+  dontDisableStatic = true;
-+
-+  postPatch = ''
-+    substituteInPlace configure.ac --replace m4_esyscmd m4_esyscmd_s
-+    substituteInPlace scripts/git_hash.sh --replace /bin/bash /bin/sh
-+    echo ${version} > .scmversion
-+  '';
-+
-+  configureFlags = [
-+    "--with-odp=${odp-dpdk}"
-+    "--with-odp-lib=odp-dpdk"
-+    "--disable-shared"
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "High performance TCP/IP stack";
-+    homepage = http://www.openfastpath.org;
-+    license = licenses.bsd3;
-+    platforms =  [ "x86_64-linux" ];
-+    maintainers = [ maintainers.abuibrahim ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 74b87a0d96fd..ac8fcd66d29e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11197,6 +11197,8 @@ in
- 
-     odp-dpdk = callPackage ../os-specific/linux/odp-dpdk { };
- 
-+    ofp = callPackage ../os-specific/linux/ofp { };
-+
-     e1000e = callPackage ../os-specific/linux/e1000e {};
- 
-     ixgbevf = callPackage ../os-specific/linux/ixgbevf {};
+This is not the case: 
+```
+● dbus-org.bluez.service - Bluetooth Service
+   Loaded: loaded (/nix/store/sp89f27awjh8qm56024zhixyd89bkhdi-unit-dbus-org.bluez.service/dbus-org.bluez.service; static; vendor preset: enabled)
+      Active: failed (Result: exit-code) since Tue 2017-01-03 08:54:11 CET; 17ms ago
+        Process: 6646 ExecStart=/nix/store/2bh8qhig0908shgch7hq56kias9pbzw5-bluez-5.40/bin/bluetoothd -n (code=exited, status=1/FAILURE)
+         Main PID: 6646 (code=exited, status=1/FAILURE)
+
+Jan 03 08:54:11 node1 systemd[1]: Starting Bluetooth Service...
+Jan 03 08:54:11 node1 bluetoothd[6646]: bluetoothd[6646]: Bluetooth daemon 5.40
+Jan 03 08:54:11 node1 bluetoothd[6646]: Bluetooth daemon 5.40
+Jan 03 08:54:11 node1 bluetoothd[6646]: D-Bus setup failed: Connection ":1.120" is not allowed to own the service "org.bluez" due to security policies in the configuration file
+Jan 03 08:54:11 node1 bluetoothd[6646]: bluetoothd[6646]: Unable to get on D-Bus
+Jan 03 08:54:11 node1 systemd[1]: dbus-org.bluez.service: Main process exited, code=exited, status=1/FAILURE
+Jan 03 08:54:11 node1 systemd[1]: Failed to start Bluetooth Service.
+Jan 03 08:54:11 node1 systemd[1]: dbus-org.bluez.service: Unit entered failed state.
+Jan 03 08:54:11 node1 systemd[1]: dbus-org.bluez.service: Failed with result 'exit-code'.
+warning: error(s) occurred while switching to the new configuration
+```
+
+`16.09.git.741213d (Flounder)`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21604
