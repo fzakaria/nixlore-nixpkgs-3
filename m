@@ -1,15 +1,27 @@
 From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] subsurface 4.5.6 -> 4.5.97
-Date: Tue, 03 Jan 2017 16:30:39 +0000
-Message-ID: <21617.merged.1483461039@nixpkgs.nixlore.dev>
-In-Reply-To: <21617@nixpkgs.nixlore.dev>
-References: <21617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ofp: init at 2.0.0
+Date: Tue, 03 Jan 2017 16:32:57 +0000
+Message-ID: <21603.rc94435862@nixpkgs.nixlore.dev>
+In-Reply-To: <21603.patch.f3e2feb057e4@nixpkgs.nixlore.dev>
+References: <21603@nixpkgs.nixlore.dev> <21603.patch.f3e2feb057e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21603#discussion_r94435862
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4175a071b35379456631c7ece8c01f0ff5c759d.
+> diff --git a/pkgs/os-specific/linux/ofp/default.nix b/pkgs/os-specific/linux/ofp/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  configureFlags = [
+> +    "--with-odp=${odp-dpdk}"
+> +    "--with-odp-lib=odp-dpdk"
+> +    "--disable-shared"
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "OpenFastPath";
+
+Pleases provide a better description. Eg. "An open source implementation of a high performance TCP/IP stack".
