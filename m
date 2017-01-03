@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: when building with 8.0.2 or later, enable parallel builds
-Date: Tue, 03 Jan 2017 09:53:24 +0000
-Message-ID: <21595.c270080124@nixpkgs.nixlore.dev>
-In-Reply-To: <21595@nixpkgs.nixlore.dev>
-References: <21595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add networkd notify
+Date: Tue, 03 Jan 2017 09:54:45 +0000
+Message-ID: <21593.c270080359@nixpkgs.nixlore.dev>
+In-Reply-To: <21593@nixpkgs.nixlore.dev>
+References: <21593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21595#issuecomment-270080124
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21593#issuecomment-270080359
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged in 711c23577749dea88514df778fd73e42c2f3eb45.
+I also need some help with the package itself. I was told that "gi" (the dependency) is the "python Gobject-Introspection package", though I do not find it in nixpkgs (python-gobject2/3 does not work). Ideas?
