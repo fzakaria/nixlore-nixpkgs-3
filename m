@@ -1,15 +1,35 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 0.8.1 -> 0.8.2
-Date: Tue, 03 Jan 2017 02:01:46 +0000
-Message-ID: <21601.c270041704@nixpkgs.nixlore.dev>
-In-Reply-To: <21601@nixpkgs.nixlore.dev>
-References: <21601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: 0.14.17 -> 0.14.18
+Date: Tue, 03 Jan 2017 05:18:52 +0000
+Message-ID: <21602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21601#issuecomment-270041704
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21602
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adamcstephens, thanks for your PR! By analyzing the history of the files in this pull request, we identified @zimbatm, @kamilchm and @brainrape to be potential reviewers.
+###### Motivation for this change
+
+Upstream recommended upgrade. ~~Not tested yet but should be~~ safe.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21602
+base-commit: 3ac20e92e8d187dea5315432f94e5109177386b2
