@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build haskell package 'mysql' on 16.09 (16.09.741.354fd37)
-Date: Tue, 03 Jan 2017 18:45:37 +0000
-Message-ID: <19593.c270190266@nixpkgs.nixlore.dev>
-In-Reply-To: <19593@nixpkgs.nixlore.dev>
-References: <19593@nixpkgs.nixlore.dev>
+Subject: Re: Add binary snapshots of GHC versions newer than 7.4.x for quicker bootstrapping
+Date: Tue, 03 Jan 2017 23:25:06 +0000
+Message-ID: <19926.c270254688@nixpkgs.nixlore.dev>
+In-Reply-To: <19926@nixpkgs.nixlore.dev>
+References: <19926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19593#issuecomment-270190266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19926#issuecomment-270254688
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, we should disable check phase as it depends on networking and enable this package again.
+What's the status, anyone working on this? It would help a lot doing mass changed to GHC.
