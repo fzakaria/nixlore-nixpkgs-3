@@ -1,15 +1,17 @@
 From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add some more details about the nix.useSandbox option
-Date: Tue, 03 Jan 2017 23:10:49 +0000
-Message-ID: <21622.merged.1483485049@nixpkgs.nixlore.dev>
-In-Reply-To: <21622@nixpkgs.nixlore.dev>
-References: <21622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ofp: init at 2.0.0
+Date: Tue, 03 Jan 2017 23:12:54 +0000
+Message-ID: <21603.r15031992@nixpkgs.nixlore.dev>
+In-Reply-To: <21603@nixpkgs.nixlore.dev>
+References: <21603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21603#pullrequestreview-15031992
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 353952938f0bf77ce7c16a34586ce0f23e022e99.
+Approved.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
