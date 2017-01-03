@@ -1,15 +1,24 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stellar-core: init at 0.5.1
-Date: Tue, 03 Jan 2017 23:17:04 +0000
-Message-ID: <21605.r15032174@nixpkgs.nixlore.dev>
-In-Reply-To: <21605@nixpkgs.nixlore.dev>
-References: <21605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitbucket-server-cli: init at 0.7.0
+Date: Tue, 03 Jan 2017 23:17:44 +0000
+Message-ID: <21616.rc94504396@nixpkgs.nixlore.dev>
+In-Reply-To: <21616.patch.e208b3bcf258@nixpkgs.nixlore.dev>
+References: <21616@nixpkgs.nixlore.dev> <21616.patch.e208b3bcf258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21605#pullrequestreview-15032174
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21616#discussion_r94504396
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just some minor stuff
+> diff --git a/pkgs/applications/version-management/git-and-tools/bitbucket-server-cli/default.nix b/pkgs/applications/version-management/git-and-tools/bitbucket-server-cli/default.nix
+> @@ -0,0 +1,19 @@
+> +{ lib, bundlerEnv, ruby }:
+> +
+> +bundlerEnv rec {
+> +  name = "bitbucket-server-cli-${version}";
+> +
+> +  version = (import gemset).atlassian-stash.version;
+
+Hmm... fancy!
