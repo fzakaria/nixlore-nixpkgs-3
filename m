@@ -1,15 +1,35 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.51.0 -> 7.52.1
-Date: Tue, 03 Jan 2017 18:25:07 +0000
-Message-ID: <21612.c270185004@nixpkgs.nixlore.dev>
-In-Reply-To: <21612@nixpkgs.nixlore.dev>
-References: <21612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add some more details about the nix.useSandbox option
+Date: Tue, 03 Jan 2017 19:26:43 +0000
+Message-ID: <21622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21612#issuecomment-270185004
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21622
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Probably, yeah... Could you port it over, I am away from my Nix machine
+###### Motivation for this change
+
+@copumpkin just helpfully cleared up some confusion about `useSandbox` for me. I figure this stuff ought to be in the manual.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21622
+base-commit: d05656a9ca7b31df0170656f9ba0a23659361d8f
