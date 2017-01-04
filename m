@@ -1,50 +1,49 @@
 From: "Peter Marheine" <peter@taricorp.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] flask-restful: init at 0.3.5
-Date: Wed, 04 Jan 2017 08:02:19 +0000
-Message-ID: <21636.patch.13b24f810175@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] flask-restplus: init at 0.8.6
+Date: Wed, 04 Jan 2017 08:02:20 +0000
+Message-ID: <21636.patch.4194588004bc@nixpkgs.nixlore.dev>
 In-Reply-To: <21636@nixpkgs.nixlore.dev>
 References: <21636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21636/commits/13b24f81017574b8250b9c89e842bff27a913ce9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21636/commits/4194588004bc5bf52266c2e758eb7a367dabfcf0
 X-GitHub-Login: tari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ pkgs/top-level/python-packages.nix | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 61908e4a42bf..4faaa037333b 100644
+index 4faaa037333b..ec141de8c57e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11581,6 +11581,30 @@ in {
+@@ -11605,6 +11605,29 @@ in {
      };
    };
  
-+  flask-restful = buildPythonPackage rec {
-+    name = "Flask-RESTful-${version}";
-+    version = "0.3.5";
++  flask-restplus = buildPythonPackage rec {
++    name = "flask-restplus-${version}";
++    # Exactly 0.8.6 is required by flexget
++    version = "0.8.6";
++    disabled = isPy3k;
 +
 +    src = pkgs.fetchurl {
-+      url = "mirror://pypi/F/Flask-RESTful/${name}.tar.gz";
-+      sha256 = "cce4aeff959b571136b5af098bebe7d3deeca7eb1411c4e722ff2c5356ab4c42";
++      url = "mirror://pypi/f/flask-restplus/${name}.tar.gz";
++      sha256 = "3bb76cc156b9a09da62396d82b29fa31e4f27cccf79528538fe7155cf2785593";
 +    };
 +
-+    # TypeError: Only byte strings can be passed to C code
-+    patchPhase = if isPy3k then ''
-+      rm tests/test_crypto.py tests/test_paging.py
-+    '' else null;
-+    buildInputs = with self; [ nose mock blinker ];
-+    propagatedBuildInputs = with self; [ flask six pytz aniso8601 pycrypto ];
-+    PYTHON_EGG_CACHE = "`pwd`/.egg-cache";
++    # Requires additional packages.
++    doCheck = false;
++    buildInputs = with self; [ nose blinker tzlocal ];
++    propagatedBuildInputs = with self; [ flask six jsonschema pytz aniso8601 flask-restful ];
 +
 +    meta = {
-+      homepage = "http://flask-restful.readthedocs.io/";
-+      description = "REST API building blocks for Flask";
-+      license = licenses.bsd3;
++      homepage = "https://github.com/noirbizarre/flask-restplus";
++      description = "Fast, easy and documented API development with Flask";
++      license = licenses.mit;
 +    };
 +  };
 +
