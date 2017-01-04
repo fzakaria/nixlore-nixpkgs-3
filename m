@@ -1,49 +1,37 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] pythonPackages.construct: 2.5.2 -> 2.8.10
-Date: Wed, 04 Jan 2017 08:39:34 +0000
-Message-ID: <21639.patch.fa696a3e7097@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] pythonPackages.cssutils: 0.9.9 -> 1.0.1
+Date: Wed, 04 Jan 2017 08:39:35 +0000
+Message-ID: <21639.patch.da8023b8c376@nixpkgs.nixlore.dev>
 In-Reply-To: <21639@nixpkgs.nixlore.dev>
 References: <21639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21639/commits/fa696a3e7097bf56f5e6069f20b2979de6d49a0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21639/commits/da8023b8c376f78207504113577cd4950a77057c
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ pkgs/top-level/python-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eca41433a5a8..f5205e685746 100644
+index f5205e685746..c3aa172022bd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4125,15 +4125,22 @@ in {
+@@ -5413,11 +5413,11 @@ in {
+   };
  
+   cssutils = buildPythonPackage (rec {
+-    name = "cssutils-0.9.9";
++    name = "cssutils-1.0.1";
  
-   construct = buildPythonPackage rec {
--    name = "construct-2.5.2";
-+    name = "construct-${version}";
-+    version = "2.8.10";
- 
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/c/construct/${name}.tar.gz";
--      sha256 = "084h02p0m8lhmlywlwjdg0kd0hd6sz481c96qwcm5wddxrqn4nv6";
-+    src = pkgs.fetchFromGitHub {
-+      owner = "construct";
-+      repo = "construct";
-+      rev = "v${version}";
-+      sha256 = "1xfmmc5pihn3ql9f7blrciy06y2bwczqvkbcpvh96dmgqwc3wys3";
+     src = pkgs.fetchurl {
+-      url = mirror://pypi/c/cssutils/cssutils-0.9.9.zip;
+-      sha256 = "139yfm9yz9k33kgqw4khsljs10rkhhxyywbq9i82bh2r31cil1pp";
++      url = mirror://pypi/c/cssutils/cssutils-1.0.1.tar.gz;
++      sha256 = "0qwha9x1wml2qmipbcz03gndnlwhzrjdvw9i09si247a90l8p8fq";
      };
  
-     propagatedBuildInputs = with self; [ six ];
- 
-+    # Tests fail with the following error on Python 3.5+
-+    # TypeError: not all arguments converted during string formatting
-+    doCheck = pythonOlder "3.5";
-+
-     meta = {
-       description = "Powerful declarative parser (and builder) for binary data";
-       homepage = http://construct.readthedocs.org/;
+     buildInputs = with self; [ self.mock ];
