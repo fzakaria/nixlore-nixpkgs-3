@@ -1,55 +1,38 @@
 From: "Peter Marheine" <peter@taricorp.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/21] apscheduler: 3.0.4 -> 3.3.1
-Date: Wed, 04 Jan 2017 08:02:15 +0000
-Message-ID: <21636.patch.fbb9c67d27d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/21] babelfish: 0.5.3 -> 0.5.5
+Date: Wed, 04 Jan 2017 08:02:16 +0000
+Message-ID: <21636.patch.6e3ba0b09fdd@nixpkgs.nixlore.dev>
 In-Reply-To: <21636@nixpkgs.nixlore.dev>
 References: <21636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21636/commits/fbb9c67d27d20db488d57ecb7c251d9ddf16001a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21636/commits/6e3ba0b09fdd8a346f7e8fadb9407436bb2ea583
 X-GitHub-Login: tari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 46832e217ebb..cec4b4170f02 100644
+index cec4b4170f02..747fa7ac1763 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1226,12 +1226,11 @@ in {
+@@ -2036,13 +2036,13 @@ in {
    };
  
-   apscheduler = buildPythonPackage rec {
--    name = "APScheduler-3.0.4";
--    disabled = !isPy27;
-+    name = "APScheduler-3.3.1";
+   babelfish = buildPythonPackage rec {
+-    version = "0.5.3";
++    version = "0.5.5";
+     name = "babelfish-${version}";
+     disabled = isPy3k;
  
      src = pkgs.fetchurl {
-       url = "mirror://pypi/A/APScheduler/${name}.tar.gz";
--      sha256 = "1ljjhn6cv8b1pccsi3mgc887ypi2vim317r9p0zh0amd0bhkk6wb";
-+      sha256 = "f68874dff1bdffcc6ce3adb7840c1e4d162c609a3e3f831351df30b75732767b";
+       url = "mirror://pypi/b/babelfish/${name}.tar.gz";
+-      sha256 = "0wrw21dyq7v6lbffwvi1ik43d7dhmcv8xvgrrihhiv7ys1rd3gag";
++      sha256 = "8380879fa51164ac54a3e393f83c4551a275f03617f54a99d70151358e444104";
      };
  
-     buildInputs = with self; [
-@@ -1241,8 +1240,8 @@ in {
-       twisted
-       mock
-       trollius
--      funcsigs
-       gevent
-+      setuptools_scm
-     ];
- 
-     propagatedBuildInputs = with self; [
-@@ -1250,6 +1249,7 @@ in {
-       pytz
-       tzlocal
-       futures
-+      funcsigs
-     ];
- 
-     meta = with pkgs.stdenv.lib; {
+     meta = {
