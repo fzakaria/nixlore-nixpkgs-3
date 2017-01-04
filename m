@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Java packages
-Date: Wed, 04 Jan 2017 04:32:55 +0000
-Message-ID: <20444.c270292937@nixpkgs.nixlore.dev>
-In-Reply-To: <20444@nixpkgs.nixlore.dev>
-References: <20444@nixpkgs.nixlore.dev>
+Subject: Re: haskell.packages.ghcjs.cabal-install fails to build
+Date: Wed, 04 Jan 2017 15:49:01 +0000
+Message-ID: <20173.c270404005@nixpkgs.nixlore.dev>
+In-Reply-To: <20173@nixpkgs.nixlore.dev>
+References: <20173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20444#issuecomment-270292937
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20173#issuecomment-270404005
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry i just notices, that this PR is meant for feedback. ignore me
+cc @cstrahan
