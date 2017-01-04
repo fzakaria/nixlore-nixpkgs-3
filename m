@@ -1,46 +1,32 @@
 From: "Peter Marheine" <peter@taricorp.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/21] flexget: enable tests
-Date: Wed, 04 Jan 2017 08:02:33 +0000
-Message-ID: <21636.patch.660f28e4f000@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/21] release notes: incompatible flexget upgrade
+Date: Wed, 04 Jan 2017 08:02:34 +0000
+Message-ID: <21636.patch.80473b768ec3@nixpkgs.nixlore.dev>
 In-Reply-To: <21636@nixpkgs.nixlore.dev>
 References: <21636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21636/commits/660f28e4f000f64272b4c575d9abc08ede50ace2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21636/commits/80473b768ec3681f6135b80a8f0b5afe3f153398
 X-GitHub-Login: tari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/flexget/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ nixos/doc/manual/release-notes/rl-1709.xml | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index 1f5af89f4c09..9ce0f4d16cd6 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -17,13 +17,20 @@ buildPythonPackage rec {
-     sha256 = "925e6bf62dfae73194dbf8b963ff2b60fb500f2457463b744086706da94dabd7";
-   };
- 
--  # Requires vcrpy
--  doCheck = false;
-+  doCheck = true;
-+  # test_regexp requires that HOME exist, test_filesystem requires a
-+  # unicode-capable filesystem (and setting LC_ALL doesn't work).
-+  # setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
-+  patchPhase = ''
-+    sed -i '/def test_non_ascii/i\    import pytest\
-+        @pytest.mark.skip' flexget/tests/test_filesystem.py
-+  '';
-   checkPhase = ''
-+    export HOME=.
-     py.test
-   '';
- 
--  buildInputs = [ pytest mock ];
-+  buildInputs = [ pytest mock vcrpy pytest-catchlog boto3 ];
-   propagatedBuildInputs = [
-     feedparser sqlalchemy pyyaml
-     beautifulsoup4 html5lib pyrss2gen pynzb
+diff --git a/nixos/doc/manual/release-notes/rl-1709.xml b/nixos/doc/manual/release-notes/rl-1709.xml
+index 66b88eab09bc..0170c09d1dde 100644
+--- a/nixos/doc/manual/release-notes/rl-1709.xml
++++ b/nixos/doc/manual/release-notes/rl-1709.xml
+@@ -31,6 +31,9 @@ following incompatible changes:</para>
+ <itemizedlist>
+   <listitem>
+     <para>
++      <literal>flexget</literal>'s state database cannot be upgraded to its
++      new internal format, requiring removal of any existing
++      <literal>db-config.sqlite</literal> which will be automatically recreated.
+     </para>
+   </listitem>
+ </itemizedlist>
