@@ -1,27 +1,22 @@
-From: "tari" <tari@users.noreply.github.com>
+From: "jgertm" <jgertm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] flexget: 1.2.337 -> 2.8.17
-Date: Wed, 04 Jan 2017 09:20:01 +0000
-Message-ID: <21636.rc94550160@nixpkgs.nixlore.dev>
-In-Reply-To: <21636.rc94541730@nixpkgs.nixlore.dev>
-References: <21636@nixpkgs.nixlore.dev> <21636.rc94541730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitbucket-server-cli: init at 0.7.0
+Date: Wed, 04 Jan 2017 09:25:40 +0000
+Message-ID: <21616.rc94550941@nixpkgs.nixlore.dev>
+In-Reply-To: <21616.rc94504096@nixpkgs.nixlore.dev>
+References: <21616@nixpkgs.nixlore.dev> <21616.rc94504096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21636#discussion_r94550160
-X-GitHub-Login: tari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21616#discussion_r94550941
+X-GitHub-Login: jgertm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-> @@ -9,23 +9,30 @@
-> [...]
-> +    sha256 = "e707bcbdf6d17244bc104753274f33044a4140a8aaac91016cf4a2f9d1f4e5bf";
->    };
+> diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
+> @@ -22,6 +22,8 @@ in
+>  rec {
+>    # Try to keep this generally alphabetized
 >  
-> +  # Unclear what it wants, but doesn't work.
->    doCheck = false;
-> +  checkPhase = ''
-> +    py.test
-> +  '';
+> +  bitbucket-server-cli = callPackage ./bitbucket-server-cli { };
 
-Oh, interesting. I was referring to sources on github and didn't even consider there might be items missing from the pypi distribution. It works a little better when fetched from github, but requires additional (unpackaged) modules so I'll leave the tests disabled for now.
+I tried to stick closely to ```gitAndTools.hub```, since I consider this tool analogous in functionality.
