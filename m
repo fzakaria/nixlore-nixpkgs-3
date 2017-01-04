@@ -1,37 +1,47 @@
-From: "tari" <tari@users.noreply.github.com>
+From: "Peter Marheine" <peter@taricorp.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] flexget: 1.2.337 -> 2.8.17
-Date: Wed, 04 Jan 2017 08:02:13 +0000
-Message-ID: <21636@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] aniso8601: init at 1.2.0
+Date: Wed, 04 Jan 2017 08:02:14 +0000
+Message-ID: <21636.patch.79bae97cec4e@nixpkgs.nixlore.dev>
+In-Reply-To: <21636@nixpkgs.nixlore.dev>
+References: <21636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21636/commits/79bae97cec4ecfe2716b7f54a88f8e92b244fd52
 X-GitHub-Login: tari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Flexget 1.2.337 isn't as old as it sounds (released July 2015) but this update does away with some dependencies on obsolete library versions.
-
-Flexget's state does not upgrade from the old version successfully, so upgrading requires some manual intervention.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21636
-base-commit: f48cd9503dd0e56b7bde6a9d997acf5f8d2c1900
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8fd95ea65d75..46832e217ebb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -742,6 +742,24 @@ in {
+     };
+   };
+ 
++  aniso8601 = buildPythonPackage rec {
++    name = "aniso8601-${version}";
++    version = "1.2.0";
++ 
++    meta = {
++      description = "Parses ISO 8601 strings.";
++      homepage    = "https://bitbucket.org/nielsenb/aniso8601";
++      license     = licenses.bsd3;
++    };
++ 
++    propagatedBuildInputs = with self; [ dateutil ];
++ 
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/a/aniso8601/${name}.tar.gz";
++      sha256 = "502400f82574afa804cc915d83f15c67533d364dcd594f8a6b9d2053f3404dd4";
++    };
++  };
++
+   asgiref = buildPythonPackage rec {
+     name = "asgiref-${version}";
+     version = "1.0.0";
