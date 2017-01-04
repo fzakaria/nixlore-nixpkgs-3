@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSUserEnv chroot, openjdk, statically-linked libraries in .so's, clang, and the procedure linkage table
-Date: Wed, 04 Jan 2017 11:17:35 +0000
-Message-ID: <21606.c270349005@nixpkgs.nixlore.dev>
-In-Reply-To: <21606@nixpkgs.nixlore.dev>
-References: <21606@nixpkgs.nixlore.dev>
+Subject: Re: create a fetchpypi function thats using blake2b for the crypto hash (python)
+Date: Wed, 04 Jan 2017 12:07:27 +0000
+Message-ID: <21637.c270356832@nixpkgs.nixlore.dev>
+In-Reply-To: <21637@nixpkgs.nixlore.dev>
+References: <21637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21606#issuecomment-270349005
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21637#issuecomment-270356832
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I think that's because we link to GTK+ in non-headless version.
-
-Can you try to use `jre8_headless` in the chrootenv?
+Unfortunately those hashes are checked by nix itself, and we'd need to add blake2b to nix.
