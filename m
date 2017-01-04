@@ -1,50 +1,74 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] sherpa: add useful dependencies
-Date: Wed, 04 Jan 2017 05:03:48 +0000
-Message-ID: <21632.patch.0f71012fe644@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] rivet: fix runtime on darwin
+Date: Wed, 04 Jan 2017 05:03:49 +0000
+Message-ID: <21632.patch.44a78fb0da4d@nixpkgs.nixlore.dev>
 In-Reply-To: <21632@nixpkgs.nixlore.dev>
 References: <21632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21632/commits/0f71012fe6448f4e31e464659cc266fa8f980891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21632/commits/44a78fb0da4d9fb4c0c8f7bd4bcf8649a751693e
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/physics/sherpa/default.nix             | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ .../libraries/physics/rivet/darwin.patch      | 33 +++++++++++++++++++
+ .../libraries/physics/rivet/default.nix       |  4 +++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/libraries/physics/rivet/darwin.patch
 
-diff --git a/pkgs/applications/science/physics/sherpa/default.nix b/pkgs/applications/science/physics/sherpa/default.nix
-index c674c0cbb2f2..e815ddfc1c2f 100644
---- a/pkgs/applications/science/physics/sherpa/default.nix
-+++ b/pkgs/applications/science/physics/sherpa/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, gfortran, sqlite }:
-+{ stdenv, fetchurl, gfortran, hepmc, fastjet, lhapdf, rivet, sqlite }:
+diff --git a/pkgs/development/libraries/physics/rivet/darwin.patch b/pkgs/development/libraries/physics/rivet/darwin.patch
+new file mode 100644
+index 000000000000..2d397f1da6ca
+--- /dev/null
++++ b/pkgs/development/libraries/physics/rivet/darwin.patch
+@@ -0,0 +1,33 @@
++diff --git a/include/Rivet/Tools/osdir.hh b/include/Rivet/Tools/osdir.hh
++index 05f06ca..59af7de 100644
++--- a/include/Rivet/Tools/osdir.hh
+++++ b/include/Rivet/Tools/osdir.hh
++@@ -21,7 +21,7 @@
++ 
++ /// @cond OSDIR
++ 
++-#if defined(unix) || defined(__unix) || defined(__unix__)
+++#if defined(unix) || defined(__unix) || defined(__unix__) || defined(__APPLE__)
++ #define OSLINK_OSDIR_POSIX
++ #elif defined(_WIN32)
++ #define OSLINK_OSDIR_WINDOWS
++@@ -32,18 +32,7 @@
++ #include <string>
++ 
++ #if defined(OSLINK_OSDIR_NOTSUPPORTED)
++-
++-namespace oslink
++-{
++-	class directory
++-	{
++-		public:
++-			directory(const std::string&)		{ }
++-			operator void*() const				{ return (void*)0; }
++-			std::string next()					{ return ""; }
++-	};
++-}
++-
+++#error Platform misdetected or oslink is not implemented
++ #elif defined(OSLINK_OSDIR_POSIX)
++ 
++ #include <sys/types.h>
+diff --git a/pkgs/development/libraries/physics/rivet/default.nix b/pkgs/development/libraries/physics/rivet/default.nix
+index 91b5881d1a8b..a82c14fee773 100644
+--- a/pkgs/development/libraries/physics/rivet/default.nix
++++ b/pkgs/development/libraries/physics/rivet/default.nix
+@@ -13,6 +13,10 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   name = "sherpa-${version}";
-@@ -9,11 +9,19 @@ stdenv.mkDerivation rec {
-     sha256 = "13vkz6w8kqyv8sgy3mxnlps5ykml5rnlj50vjj0pp9rgbl5y8ali";
-   };
+   pythonPath = []; # python wrapper support
  
--  buildInputs = [ gfortran sqlite ];
-+  buildInputs = [ gfortran sqlite lhapdf rivet ];
- 
-   enableParallelBuilding = true;
- 
--  configureFlags = "--with-sqlite3=${sqlite.dev}";
-+  configureFlags = [
-+    "--with-sqlite3=${sqlite.dev}"
-+    "--enable-hepmc2=${hepmc}"
-+    "--enable-fastjet=${fastjet}"
-+    "--enable-lhapdf=${lhapdf}"
-+    "--enable-rivet=${rivet}"
++  patches = [
++    ./darwin.patch # configure relies on impure sw_vers to -Dunix
 +  ];
 +
-+  CXXFLAGS = "-std=c++11"; # needed for rivet on OSX
- 
-   meta = {
-     description = "Simulation of High-Energy Reactions of PArticles in lepton-lepton, lepton-photon, photon-photon, lepton-hadron and hadron-hadron collisions";
+   latex = texlive.combine { inherit (texlive)
+     scheme-basic
+     collection-pstricks
