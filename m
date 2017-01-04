@@ -1,43 +1,54 @@
 From: "Peter Marheine" <peter@taricorp.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/21] pytest-httpbin: init at 0.2.3
-Date: Wed, 04 Jan 2017 08:02:30 +0000
-Message-ID: <21636.patch.279c9fca98af@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/21] vcrpy: init at 1.10.5
+Date: Wed, 04 Jan 2017 08:02:31 +0000
+Message-ID: <21636.patch.73417c95e9df@nixpkgs.nixlore.dev>
 In-Reply-To: <21636@nixpkgs.nixlore.dev>
 References: <21636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21636/commits/279c9fca98af6d508a7d731d91078924206254c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21636/commits/73417c95e9df4f614ce6c86bbbdc31d90906c5be
 X-GitHub-Login: tari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/top-level/python-packages.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 620f583e8fc0..eb4dd7c98708 100644
+index eb4dd7c98708..a4b02d078974 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -26852,6 +26852,22 @@ in {
-     };
+@@ -26868,6 +26868,33 @@ in {
+     propagatedBuildInputs = with self; [ flask decorator httpbin six ];
    };
  
-+  pytest-httpbin = buildPythonPackage rec {
-+    name = "pytest-httpbin-${version}";
-+    version = "0.2.3";
++  vcrpy = buildPythonPackage rec {
++    name = "vcrpy-${version}";
++    version = "1.10.5";
 +
 +    src = pkgs.fetchurl {
-+      url = "https://github.com/kevin1024/pytest-httpbin/archive/v${version}.tar.gz";
-+      sha256 = "a7217b2cd3f91bc2c31529b0c9d95b46ad9101baf5ad12128a41b9a619996b9e";
++      url = "mirror://pypi/v/vcrpy/${name}.tar.gz";
++      sha256 = "c70464484e036e6e9339df433bca813174e14828e42886622d416e2fcd63768a";
 +    };
 +
-+    # test_dont_crash_on_certificate_problems fails
-+    doCheck = false;
-+    checkPhase = "py.test tests/";
-+    buildInputs = with self; [ pytest requests ];
-+    propagatedBuildInputs = with self; [ flask decorator httpbin six ];
++    # These tests try to use the network to reach external services.
++    patchPhase = ''
++      rm tests/unit/test_stubs.py tests/integration/test_wild.py
++    '';
++    checkPhase = ''
++      cat $(python -c 'import requests; print(requests.certs.where())') \
++          $(python -m pytest_httpbin.certs) > certs.pem
++      export REQUESTS_CA_BUNDLE=certs.pem
++      py.test
++    '';
++    buildInputs = with self; [ pytest pytest-httpbin mock requests2 ];
++    propagatedBuildInputs = with self; [ six wrapt pyyaml ]
++      ++ (if isPy27 then [ contextlib2 mock ] else [ yarl ]);
++    # 2.6 and older require backport_collections which isn't packaged, and
++    # 3.3 isn't supported at all.
++    disabled = (pythonOlder "2.7") || isPy33;
 +  };
 +
    virtkey = buildPythonPackage rec {
