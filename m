@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: easier detection of mass rebuilds
-Date: Wed, 04 Jan 2017 23:07:24 +0000
-Message-ID: <19045.c270513734@nixpkgs.nixlore.dev>
-In-Reply-To: <19045@nixpkgs.nixlore.dev>
-References: <19045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bash: 4.3 -> 4.4
+Date: Wed, 04 Jan 2017 23:25:17 +0000
+Message-ID: <18676.c270517291@nixpkgs.nixlore.dev>
+In-Reply-To: <18676@nixpkgs.nixlore.dev>
+References: <18676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19045#issuecomment-270513734
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18676#issuecomment-270517291
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not aware of anyone.
+@vcunat Sorry. I meant to say: do you remember what the non-trivial changes in bash were, which prevented an upgrade in stdenv?
