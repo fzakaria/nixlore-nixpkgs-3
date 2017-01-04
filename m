@@ -1,38 +1,23 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: arduino: No GSettings schemas are installed on the system
-Date: Wed, 04 Jan 2017 15:26:15 +0000
-Message-ID: <21647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Update pkgs
+Date: Wed, 04 Jan 2017 15:29:56 +0000
+Message-ID: <21615.c270398558@nixpkgs.nixlore.dev>
+In-Reply-To: <21615@nixpkgs.nixlore.dev>
+References: <21615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21647
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21615#issuecomment-270398558
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Excluded:
 
-Starting the arduino IDE I get the following error and the program exits
-```
-Picked up JAVA_TOOL_OPTIONS: 
+* sqlitebrowser
+* khard
+* hstr
 
-(java:9959): GLib-GIO-ERROR **: No GSettings schemas are installed on the system
-/home/bara/.nix-profile/bin/arduino: line 34:  9959 Trace/breakpoint trap   "$JAVA" "${JAVA_OPTIONS[@]}" processing.app.Base "$@"
-```
+All other packages build on my testing machine. So I'm ready to merge now.
 
-
-### Steps to reproduce
-
-```
-nix-env -i arduino
-arduino
-```
-
-## Technical details
-
-* System: NixOS: ` 16.09.1229.f52eaf4 (Flounder)
-* Nix version: 1.11.4
-* Nixpkgs version:  16.09.1229.f52eaf4
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21647
+I had to introduce a new package in this set to be able to update "rtv" - hope that's okay for you!
