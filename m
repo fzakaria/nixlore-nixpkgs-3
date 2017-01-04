@@ -1,27 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Python tix module
-Date: Wed, 04 Jan 2017 14:18:07 +0000
-Message-ID: <21643.rc94589704@nixpkgs.nixlore.dev>
-In-Reply-To: <21643.rc94588595@nixpkgs.nixlore.dev>
-References: <21643@nixpkgs.nixlore.dev> <21643.rc94588595@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 16
+Date: Wed, 04 Jan 2017 14:18:57 +0000
+Message-ID: <21642.c270380534@nixpkgs.nixlore.dev>
+In-Reply-To: <21642@nixpkgs.nixlore.dev>
+References: <21642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21643#discussion_r94589704
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21642#issuecomment-270380534
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tix/default.nix b/pkgs/development/libraries/tix/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  meta = with stdenv.lib; {
-> +    description = "A widget library for Tcl/Tk";
-> +    homepage    = http://tix.sourceforge.net/;
-> +    platforms   = platforms.all;
-> +    license     = with licenses; [
-> +      bsd2 # tix
-> +      gpl2 # patches from portage
-> +    ];
-
-No.
+We might use the opportunity and switch the default non-interactive bash to 4.4 (on master/staging).  Can you see a reference to an upstream fix?  I see nothing in the official 4.4 patch list.
