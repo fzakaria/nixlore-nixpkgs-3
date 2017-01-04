@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 0.6.5.8 -> 0.7.0-rc2
-Date: Wed, 04 Jan 2017 00:45:30 +0000
-Message-ID: <21359.closed.1483490730@nixpkgs.nixlore.dev>
-In-Reply-To: <21359@nixpkgs.nixlore.dev>
-References: <21359@nixpkgs.nixlore.dev>
+Subject: Re: `intero` is broken: `stack` cannot run `intero`
+Date: Wed, 04 Jan 2017 00:56:50 +0000
+Message-ID: <21495.c270268728@nixpkgs.nixlore.dev>
+In-Reply-To: <21495@nixpkgs.nixlore.dev>
+References: <21495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21359
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21495#issuecomment-270268728
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> you actually can get away with using nix to manage haskell deps, alongside intero. The trick is to set `nix: enable: false`
+
+This sounds like in case of intero "nix support" is actually counterproductive..
