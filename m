@@ -1,30 +1,15 @@
-From: "dckc" <dckc@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-channel --update buries SSL cert problems
-Date: Wed, 04 Jan 2017 01:26:25 +0000
-Message-ID: <21628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.nose-cprof: 0.1-0 -> 0.1.4
+Date: Wed, 04 Jan 2017 01:26:43 +0000
+Message-ID: <21627.merged.1483493203@nixpkgs.nixlore.dev>
+In-Reply-To: <21627@nixpkgs.nixlore.dev>
+References: <21627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21628
-X-GitHub-Login: dckc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21627
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps to reproduce
-
-Do a `nix-channel --update` when one of your channels has a bad SSL cert.
-
-The diagnostic is:
-```
-nix-channel: unable to check ‘https://ci.monte-language.org/project/monte/channel/latest’
-```
-
-Using curl, I can see that the problem is:
-
-```
-$ curl https://ci.monte-language.org/project/monte/channel/latest
-curl: (51) SSL: certificate subject name (hydra.matador.cloud) does not match target host name 'ci.monte-language.org'
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21628
+Merged into master as 10c526d4872d607fa362c62d830e5ceecbbebde9.
