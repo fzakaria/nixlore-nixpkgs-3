@@ -1,19 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "timbertson" <timbertson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 16
-Date: Wed, 04 Jan 2017 20:25:00 +0000
-Message-ID: <21642.c270476907@nixpkgs.nixlore.dev>
-In-Reply-To: <21642@nixpkgs.nixlore.dev>
-References: <21642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-git: remove call to nonexistent print_metadata function
+Date: Wed, 04 Jan 2017 20:28:45 +0000
+Message-ID: <21654.c270477766@nixpkgs.nixlore.dev>
+In-Reply-To: <21654@nixpkgs.nixlore.dev>
+References: <21654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21642#issuecomment-270476907
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21654#issuecomment-270477766
+X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pillow: 
-
-> Integer overflow in the ImagingResampleHorizontal function in libImaging/Resample.c in Pillow before 3.1.1 allows remote attackers to have unspecified impact via negative values of the new size, which triggers a heap-based buffer overflow.
-
-We have 3.4.2 on both stable and master so we're fine.
+Ouch, LGTM 👍
