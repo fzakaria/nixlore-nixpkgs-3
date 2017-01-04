@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: coreutils: cp does not support xattrs
-Date: Wed, 04 Jan 2017 16:35:59 +0000
-Message-ID: <21649.c270417284@nixpkgs.nixlore.dev>
-In-Reply-To: <21649@nixpkgs.nixlore.dev>
-References: <21649@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 16
+Date: Wed, 04 Jan 2017 16:46:12 +0000
+Message-ID: <21642.c270420188@nixpkgs.nixlore.dev>
+In-Reply-To: <21642@nixpkgs.nixlore.dev>
+References: <21642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21649#issuecomment-270417284
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21642#issuecomment-270420188
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default, the `.dev` output should be propagated and it should propagate libs and some others in turn.  I'll re-check all this later (if noone else is faster).
+`irssi_otr`: updated. Not sure whether we have some problems with `irssi` header installation; in this case it was easier to bruteforce `-I` flags to fit the layout, but it looks like `irssi` headers expect strange relative paths to work.
+
+MySQL also updated.
+
+Both fixes ported to release branch.
