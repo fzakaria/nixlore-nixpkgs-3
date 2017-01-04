@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntp: make timesyncd the new default
-Date: Wed, 04 Jan 2017 00:20:38 +0000
-Message-ID: <21160.c270263394@nixpkgs.nixlore.dev>
-In-Reply-To: <21160@nixpkgs.nixlore.dev>
-References: <21160@nixpkgs.nixlore.dev>
+Subject: Re: `stack exec` fails to find installed executables (nix support enabled)
+Date: Wed, 04 Jan 2017 00:23:34 +0000
+Message-ID: <21494.c270263809@nixpkgs.nixlore.dev>
+In-Reply-To: <21494@nixpkgs.nixlore.dev>
+References: <21494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21160#issuecomment-270263394
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21494#issuecomment-270263809
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we maybe add an assertion so that you cannot enable all ntp daemons simultaneously? I had both timesyncd and chrony running on a machine because I just disabled the ntp service before.
+@anderspapitto, `{}` was my `config.yaml` for a long time, indeed -- but that has stopped working recently.  I'm going to try following your recipe more closely -- that is setting `system-ghc: true`.
