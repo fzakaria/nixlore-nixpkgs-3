@@ -1,17 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "tari" <tari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] mitmproxy: 0.17.1 -> 1.0.2
-Date: Wed, 04 Jan 2017 09:19:32 +0000
-Message-ID: <21639.c270327238@nixpkgs.nixlore.dev>
-In-Reply-To: <21639@nixpkgs.nixlore.dev>
-References: <21639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] flexget: 1.2.337 -> 2.8.17
+Date: Wed, 04 Jan 2017 09:20:01 +0000
+Message-ID: <21636.rc94550160@nixpkgs.nixlore.dev>
+In-Reply-To: <21636.rc94541730@nixpkgs.nixlore.dev>
+References: <21636@nixpkgs.nixlore.dev> <21636.rc94541730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21639#issuecomment-270327238
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21636#discussion_r94550160
+X-GitHub-Login: tari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added comments with explanations for disabling the tests. I don't have time to fix the tests and packaging new and bumping existing python packages was tedious enough for me.
+> diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
+> @@ -9,23 +9,30 @@
+> [...]
+> +    sha256 = "e707bcbdf6d17244bc104753274f33044a4140a8aaac91016cf4a2f9d1f4e5bf";
+>    };
+>  
+> +  # Unclear what it wants, but doesn't work.
+>    doCheck = false;
+> +  checkPhase = ''
+> +    py.test
+> +  '';
 
-As indicated above, I have not run `nox-review`, so no idea yet if the bumps break other packages. I want to wait for travis to maybe finish successfully.
+Oh, interesting. I was referring to sources on github and didn't even consider there might be items missing from the pypi distribution. It works a little better when fetched from github, but requires additional (unpackaged) modules so I'll leave the tests disabled for now.
