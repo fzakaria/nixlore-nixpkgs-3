@@ -1,17 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Python tix module
-Date: Wed, 04 Jan 2017 18:51:08 +0000
-Message-ID: <21643.c270452945@nixpkgs.nixlore.dev>
-In-Reply-To: <21643@nixpkgs.nixlore.dev>
-References: <21643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] packer: 0.10.1 -> 0.12.1
+Date: Wed, 04 Jan 2017 18:59:52 +0000
+Message-ID: <21656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21643#issuecomment-270452945
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21656
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Regarding pythonFull, do you mean that the x11support value is to be eventually removed ?
+###### Motivation for this change
 
-The parameter will stay; just the attibute `pkgs.pythonFull` is deprecated. The parameter is used to actually be able to build `pythonPackages.tkinter`.
+Package update
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21656
+base-commit: 567c1a360f1f3b531847432e734e6f7e6eec41a5
