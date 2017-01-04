@@ -1,34 +1,30 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: buildFHSUserEnv chroot, openjdk, statically-linked libraries in .so's, clang, and the procedure linkage table
-Date: Wed, 04 Jan 2017 11:03:51 +0000
-Message-ID: <21606.c270346658@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jan 2017 11:15:39 +0000
+Message-ID: <21606.c270348688@nixpkgs.nixlore.dev>
 In-Reply-To: <21606@nixpkgs.nixlore.dev>
 References: <21606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21606#issuecomment-270346658
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21606#issuecomment-270348688
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep. Try `make BasicDreams`
+Hm, that's better but I still don't have necessary space for downloading all the AOSP now (I can meddle with manifests but I don't have this much time).
 
-On Wed, 4 Jan 2017 at 20:54 Nikolay Amiantov <notifications@github.com>
-wrote:
+Interesting fact: Arch Linux's Java doesn't reference `libcrypto`:
 
-> Can this be reproduced without building all the AOSP? I've successfully
-> built and ran unit tests for Conscrypt (standalone) in a chrootenv. I don't
-> remember anything specific which we do that can cause this (in my knowledge
-> symbols can't be overridden with anything short of LD_PRELOAD -- and I
-> haven't even imagined that *statically linked* PIC code can be affected
-> with this!).
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/21606#issuecomment-270345029>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AB2crBJEcLTURk-CZKyaZABheMzto9b8ks5rO3pdgaJpZM4LZcj3>
-> .
->
+```
+[root@e7e065246fe8 /]# ldd `which java`
+	linux-vdso.so.1 (0x00007ffc5e96b000)
+	libpthread.so.0 => /usr/lib/libpthread.so.0 (0x00007fc623d26000)
+	libz.so.1 => /usr/lib/libz.so.1 (0x00007fc623b10000)
+	libjli.so => /usr/lib/jvm/java-8-openjdk/jre/bin/../lib/amd64/jli/libjli.so (0x00007fc623902000)
+	libdl.so.2 => /usr/lib/libdl.so.2 (0x00007fc6236fe000)
+	libc.so.6 => /usr/lib/libc.so.6 (0x00007fc623360000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fc623f43000)
+```
+
+I think they link statically more things than we are.
