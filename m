@@ -1,10 +1,12 @@
-From: "edanaher" <edanaher@users.noreply.github.com>
+From: "Evan Danaher" <github@edanaher.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim: Inherit meta into neovim-configured
-Date: Wed, 04 Jan 2017 17:07:24 +0000
-Message-ID: <21652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim: Inherit meta into neovim-configured
+Date: Wed, 04 Jan 2017 17:07:25 +0000
+Message-ID: <21652.patch.0572f242ea80@nixpkgs.nixlore.dev>
+In-Reply-To: <21652@nixpkgs.nixlore.dev>
+References: <21652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21652/commits/0572f242ea8026a6e452f317a88c7f58b1d37eb3
 X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,26 +18,20 @@ When adding neovim's configure option to config.nix, builds fail with
   /nix/store/*/nixos/pkgs/applications/editors/neovim/qt.nix:41:28
 
 Inheriting meta into neovim-configured fixes this, and seems reasonable.
-
-###### Motivation for this change
-To fix the error described in the commit message as simply as possible.  No testing performed, since this should be a trivial change.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/neovim/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21652
-base-commit: 68ab32fbf880787a6e7340d749483cdc743b4b96
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index 354aaf6db546..a9a9b6952bda 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -167,7 +167,7 @@ let
+ 
+ in if (vimAlias == false && configure == null) then neovim else stdenv.mkDerivation {
+   name = "neovim-${neovim.version}-configured";
+-  inherit (neovim) version;
++  inherit (neovim) version meta;
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
