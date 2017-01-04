@@ -1,50 +1,51 @@
 From: "Peter Marheine" <peter@taricorp.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/21] rebulk: init at 0.8.2
-Date: Wed, 04 Jan 2017 08:02:21 +0000
-Message-ID: <21636.patch.c50b423afd55@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/21] guessit: 0.9.4 -> 2.0.4
+Date: Wed, 04 Jan 2017 08:02:22 +0000
+Message-ID: <21636.patch.4a7853d8cf5e@nixpkgs.nixlore.dev>
 In-Reply-To: <21636@nixpkgs.nixlore.dev>
 References: <21636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21636/commits/c50b423afd555a271dd8039442f302d50c67652c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21636/commits/4a7853d8cf5e08d43d56502d28852c532dddf721
 X-GitHub-Login: tari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ pkgs/top-level/python-packages.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ec141de8c57e..0fbd87a0a9e7 100644
+index 0fbd87a0a9e7..bc47b95f30f7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12652,6 +12652,27 @@ in {
-     };
+@@ -12629,22 +12629,22 @@ in {
    };
  
-+  rebulk = buildPythonPackage rec {
-+    version = "0.8.2";
-+    name = "rebulk-${version}";
-+
-+    src = pkgs.fetchurl {
-+      url = "mirror://pypi/r/rebulk/${name}.tar.gz";
-+      sha256 = "8c09901bda7b79a21d46faf489d67d017aa54d38bdabdb53f824068a6640401a";
-+    };
-+
-+    # Some kind of trickery with imports that doesn't work.
-+    doCheck = false;
-+    buildInputs = with self; [ pytest pytestrunner ];
-+    propagatedBuildInputs = with self; [ six regex ];
-+
-+    meta = {
-+      homepage = "https://github.com/Toilal/rebulk/";
-+      license = licenses.mit;
-+      description = "Advanced string matching from simple patterns";
-+    };
-+  };
-+
-   gunicorn = callPackage ../development/python-modules/gunicorn.nix { };
+   guessit = buildPythonPackage rec {
+-    version = "0.9.4";
++    version = "2.0.4";
+     name = "guessit-${version}";
+     disabled = isPy3k;
  
-   hawkauthlib = buildPythonPackage rec {
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/g/guessit/${name}.tar.gz";
+-      sha256 = "068d3dmyk4v04p2zna0340lsdnpkm10gyza62apd9akgjh9rfs48";
++      sha256 = "4f72e21fca9c294651abee26554e2ad778220d90a84f6e1195299a7ec17accb1";
+     };
+ 
++    # Tests require more packages.
++    doCheck = false;
++    buildInputs = with self; [ pytestrunner ];
+     propagatedBuildInputs = with self; [
+-      dateutil_2_1 requests stevedore babelfish pyyaml
++      dateutil babelfish rebulk
+     ];
+ 
+-    # A unicode test fails
+-    doCheck = false;
+-
+     meta = {
+       homepage = http://pypi.python.org/pypi/guessit;
+       license = licenses.lgpl3;
