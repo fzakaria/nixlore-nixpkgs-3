@@ -1,19 +1,34 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use different license in documentation/manual
-Date: Wed, 04 Jan 2017 04:06:54 +0000
-Message-ID: <21623.c270290771@nixpkgs.nixlore.dev>
-In-Reply-To: <21623@nixpkgs.nixlore.dev>
-References: <21623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: update to latest
+Date: Wed, 04 Jan 2017 04:20:25 +0000
+Message-ID: <21631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21623#issuecomment-270290771
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21631
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahhh understood!
+###### Motivation for this change
 
-But still, educate them! On page 4 it says that it's released under the LGPL. And remember the source for the manuals are in the source repositories so COPYING files of the repositories apply (unless stated otherwise). Don't give in to printing yourself, insist on it. If they refuse to print for another reason, okay, but don't take copyright as a reason.
 
-Don't be sorry!
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21631
+base-commit: fa89f84c546b2f7e669cacb4e457e2460a487e0a
