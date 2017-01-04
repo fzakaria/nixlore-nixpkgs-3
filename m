@@ -1,15 +1,21 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "efferifick" <efferifick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.nose-cprof: 0.1-0 -> 0.1.4
-Date: Wed, 04 Jan 2017 00:53:41 +0000
-Message-ID: <21627.c270268297@nixpkgs.nixlore.dev>
-In-Reply-To: <21627@nixpkgs.nixlore.dev>
-References: <21627@nixpkgs.nixlore.dev>
+Subject: Re: Use different license in documentation/manual
+Date: Wed, 04 Jan 2017 01:05:59 +0000
+Message-ID: <21623.c270270000@nixpkgs.nixlore.dev>
+In-Reply-To: <21623@nixpkgs.nixlore.dev>
+References: <21623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21627#issuecomment-270268297
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21623#issuecomment-270270000
+X-GitHub-Login: efferifick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nixy, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
+@Mic92 I meant the printer station at the university. It is managed by people and the people are the ones refusing, not the hardware printer.
+
+@vyp Yes, they did mention that they would print it if I got permission to make a copy. I think because the license is not stated on the pdf, the people refused to print it. I guess I can print it myself but I just wanted to point out that explicitly mentioning the license in the manual could be a good idea. 
+
+Update: I just sent the printer station a link to the COPYING license. Sorry about this issue.
+
+I'll close the ticket now.
