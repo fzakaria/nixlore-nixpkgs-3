@@ -1,15 +1,35 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "berdario" <berdario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt4.8: segmentation fault 11 on macOS
-Date: Thu, 05 Jan 2017 08:51:14 +0000
-Message-ID: <21664.c270593238@nixpkgs.nixlore.dev>
-In-Reply-To: <21664@nixpkgs.nixlore.dev>
-References: <21664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Python3.6 compatibility upgrade for xdis zopetesting
+Date: Thu, 05 Jan 2017 09:00:23 +0000
+Message-ID: <21670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21664#issuecomment-270593238
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21670
+X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a feeling this might be the same issue as https://github.com/NixOS/nixpkgs/issues/20484
+###### Motivation for this change
+
+Python3.6 compat
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21670
+base-commit: 6ab2e401762a63324b852e04d284d9ff3a9e8ea2
