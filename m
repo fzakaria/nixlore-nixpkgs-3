@@ -1,37 +1,26 @@
-From: "3noch" <eacameron@gmail.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginx: add 'cache_purge' module for purging FastCGI cache
-Date: Thu, 05 Jan 2017 21:34:01 +0000
-Message-ID: <21691.patch.7f99fd086b70@nixpkgs.nixlore.dev>
-In-Reply-To: <21691@nixpkgs.nixlore.dev>
-References: <21691@nixpkgs.nixlore.dev>
+Subject: Re: Apache httpd NixOS module can no longer serve up content from the store
+Date: Thu, 05 Jan 2017 21:39:40 +0000
+Message-ID: <21684.c270765310@nixpkgs.nixlore.dev>
+In-Reply-To: <21684@nixpkgs.nixlore.dev>
+References: <21684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21691/commits/7f99fd086b70dec7419d3402e076656850e9e68e
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21684#issuecomment-270765310
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/modules.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Oh! I guess it's [this stuff](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-servers/apache-httpd/default.nix#L712-L717) hiding the real bug then:
 
-diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index e5c53aec7260..d19c147ce932 100644
---- a/pkgs/servers/http/nginx/modules.nix
-+++ b/pkgs/servers/http/nginx/modules.nix
-@@ -136,4 +136,14 @@
-       sha256 = "0h98a8kiw2qkqfavysm1v16kf4cs4h39j583wapif4p0qx3bbm89";
-     };
-   };
-+
-+  # For an example usage, see https://easyengine.io/wordpress-nginx/tutorials/single-site/fastcgi-cache-with-purging/
-+  fastcgi-cache-purge = {
-+    src = fetchFromGitHub {
-+      owner  = "FRiCKLE";
-+      repo   = "ngx_cache_purge";
-+      rev    = "2.3";
-+      sha256 = "0ib2jrbjwrhvmihhnzkp4w87fxssbbmmmj6lfdwpm6ni8p9g60dw";
-+    };
-+  };
- }
+```nix
+            ${optionalString (mainCfg.documentRoot != null)
+            ''
+              # Create the document root directory if does not exists yet
+              mkdir -p ${mainCfg.documentRoot}
+            ''
+            }
+```
+
+Is that really necessary? How often do you want to point your server at a directory that doesn't exist and have the server create it? @svanderburg
