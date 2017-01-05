@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "3noch" <3noch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmemcached: update sha256 hash
-Date: Thu, 05 Jan 2017 14:54:55 +0000
-Message-ID: <21678.c270662557@nixpkgs.nixlore.dev>
-In-Reply-To: <21678@nixpkgs.nixlore.dev>
-References: <21678@nixpkgs.nixlore.dev>
+Subject: Re: nginx recommends mainline as default branch
+Date: Thu, 05 Jan 2017 15:40:51 +0000
+Message-ID: <21665.c270674199@nixpkgs.nixlore.dev>
+In-Reply-To: <21665@nixpkgs.nixlore.dev>
+References: <21665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21678#issuecomment-270662557
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21665#issuecomment-270674199
+X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NejcZupec, thanks for your PR! By analyzing the history of the files in this pull request, we identified @maxxk, @rbvermaa and @bjornfor to be potential reviewers.
+@peterhoeg Right...perhaps we could just add documentation telling people to change it if they want to use the recommended branch.
+
+@Mic92 I'm not sure I understand your concern?
