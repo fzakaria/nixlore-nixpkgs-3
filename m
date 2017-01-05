@@ -1,15 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: fix collision of binaries in outputs
-Date: Thu, 05 Jan 2017 19:51:11 +0000
-Message-ID: <21685.c270739981@nixpkgs.nixlore.dev>
-In-Reply-To: <21685@nixpkgs.nixlore.dev>
-References: <21685@nixpkgs.nixlore.dev>
+Subject: Octave broken on darwin
+Date: Thu, 05 Jan 2017 19:55:03 +0000
+Message-ID: <21687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21685#issuecomment-270739981
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21687
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a `bind.bin` reference in the service.  I can't see anything else that might cause problems.
+## Issue description
+
+https://gist.github.com/LnL7/92c752f511836744aad1b986f4284bf0
+```
+Terminating app due to uncaught exception 'NSRangeException', reason: '*** -[__NSArray0 objectAtIndex:]: index 0 beyond bounds for empty NSArray'
+```
+
+### Steps to reproduce
+
+```
+nix-build -A octave --argstr system x86_64-darwin
+```
+
+## Technical details
+
+* System: (macOS 10.11.6)
+* Nix version: (1.11.5)
+* Nixpkgs version: (master: 1f6bb81)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21687
