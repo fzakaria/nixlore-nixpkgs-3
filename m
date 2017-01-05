@@ -1,33 +1,26 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdgpu-pro: 16.40 -> 16.50
-Date: Thu, 05 Jan 2017 22:12:37 +0000
-Message-ID: <21502.c270772845@nixpkgs.nixlore.dev>
-In-Reply-To: <21502@nixpkgs.nixlore.dev>
-References: <21502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Darwin gtk2/pygtk quartz backend
+Date: Thu, 05 Jan 2017 23:33:40 +0000
+Message-ID: <21382.rc94875229@nixpkgs.nixlore.dev>
+In-Reply-To: <21382.patch.f025d2c1898a@nixpkgs.nixlore.dev>
+References: <21382@nixpkgs.nixlore.dev> <21382.patch.f025d2c1898a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21502#issuecomment-270772845
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21382#discussion_r94875229
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@plchldr Thanks for the help.  Are you comfortable pulling this branch and building from the git repo?  If not, I can walk you through that.
+> diff --git a/pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix b/pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix
+> @@ -9,6 +12,21 @@ stdenv.mkDerivation rec {
+>      url = "mirror://gnome/sources/gtksourceview/2.10/${name}.tar.bz2";
+>      sha256 = "c585773743b1df8a04b1be7f7d90eecdf22681490d6810be54c81a7ae152191e";
+>    };
+> -  buildInputs = [pkgconfig atk cairo glib gtk pango libxml2Python perl intltool
+> -    gettext];
+> +
+> +  patches = optionals stdenv.isDarwin [
+> +    ./0001-Change-IgeMacIntegration-to-GtkOSXApplication.patch
 
-The relevant bits of my config are:
-```
-  nixpkgs.config.allowUnfree = true;
-```
-```
-  boot.kernelPackages = pkgs.linuxPackages_latest;
-```
-use latest kernel (4.8.13 currently on my branch).
-```
-  services.xserver.videoDrivers = [ "amdgpu-pro" ];
-```
-
-That should be it.  I have to build my kernel with `DRM_AMDGPU_CIK=y` for CI support, but yours should be fine on a stock kernel.
-
-If you try it on a different kernel version and get errors building the kernel module, just let me know which version it is and I'll take a look.
-
-Once it's running, just test as much of [GL, vdpau, vulkan, OpenCL] as you can.
+Can you use fetchpatch for these?
