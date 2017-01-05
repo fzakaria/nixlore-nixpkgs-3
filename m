@@ -1,37 +1,30 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Anki: Darwin support
-Date: Thu, 05 Jan 2017 17:35:05 +0000
-Message-ID: <21681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mplayer: add darwin platform
+Date: Thu, 05 Jan 2017 17:35:06 +0000
+Message-ID: <21681.patch.0ede72738db3@nixpkgs.nixlore.dev>
+In-Reply-To: <21681@nixpkgs.nixlore.dev>
+References: <21681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21681/commits/0ede72738db3f62597d0fc8d4a22b3d33f987c5f
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-These are all changes needed to get Anki working on macOS. No changes to the Anki derivation are necessary. However, to run Anki correctly you must set DYLD_FRAMEWORK_PATH correctly until #20484 is fixed:
-```
-DYLD_FRAMEWORK_PATH=/System/Library/Frameworks `nix-build '<nixpkgs>' -A anki --no-out-link`/bin/anki
-```
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/mplayer/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21681
-base-commit: 69ed58d88ff7eb864ddb9cf0fd4fff9eebca9f0c
+diff --git a/pkgs/applications/video/mplayer/default.nix b/pkgs/applications/video/mplayer/default.nix
+index 3a270da21e97..60625412617a 100644
+--- a/pkgs/applications/video/mplayer/default.nix
++++ b/pkgs/applications/video/mplayer/default.nix
+@@ -199,6 +199,6 @@ stdenv.mkDerivation rec {
+     homepage = "http://mplayerhq.hu";
+     license = "GPL";
+     maintainers = [ stdenv.lib.maintainers.eelco stdenv.lib.maintainers.urkud ];
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
+   };
+ }
