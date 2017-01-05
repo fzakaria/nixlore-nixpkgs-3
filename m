@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: containers: some tests always succeed
-Date: Thu, 05 Jan 2017 17:47:55 +0000
-Message-ID: <21044.c270708768@nixpkgs.nixlore.dev>
-In-Reply-To: <21044@nixpkgs.nixlore.dev>
-References: <21044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GIMP on Darwin (use Quartz)
+Date: Thu, 05 Jan 2017 23:36:01 +0000
+Message-ID: <20658.reopened.1483659361@nixpkgs.nixlore.dev>
+In-Reply-To: <20658@nixpkgs.nixlore.dev>
+References: <20658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21044#issuecomment-270708768
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20658
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wlhlm Thanks a lot for the hint! If nobody else wants to take a shot at it I'll try to implement and test this in the next few days.
+Reopened.
