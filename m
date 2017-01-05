@@ -1,15 +1,15 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: add 'cache_purge' module for purging FastCGI cache
-Date: Thu, 05 Jan 2017 21:41:44 +0000
-Message-ID: <21691.c270765759@nixpkgs.nixlore.dev>
-In-Reply-To: <21691@nixpkgs.nixlore.dev>
-References: <21691@nixpkgs.nixlore.dev>
+Subject: Re: Apache httpd NixOS module can no longer serve up content from the store
+Date: Thu, 05 Jan 2017 21:42:23 +0000
+Message-ID: <21684.c270765892@nixpkgs.nixlore.dev>
+In-Reply-To: <21684@nixpkgs.nixlore.dev>
+References: <21684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21691#issuecomment-270765759
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21684#issuecomment-270765892
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently running with this module in staging using `nginxMainline`.
+So I guess this isn't a real bug and I can close it, but I still don't see why it should need to `mkdir -p` that directory. It should just check that it exists and complain if not?
