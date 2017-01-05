@@ -1,22 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Disable tests for zope.configuration on Python3.6
-Date: Thu, 05 Jan 2017 10:03:51 +0000
-Message-ID: <21672.rc94741254@nixpkgs.nixlore.dev>
-In-Reply-To: <21672.patch.f67a059a9d02@nixpkgs.nixlore.dev>
-References: <21672@nixpkgs.nixlore.dev> <21672.patch.f67a059a9d02@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.pycrypto: deprecate in favor of pycryptodome
+Date: Thu, 05 Jan 2017 10:05:24 +0000
+Message-ID: <21671.c270607992@nixpkgs.nixlore.dev>
+In-Reply-To: <21671@nixpkgs.nixlore.dev>
+References: <21671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21672#discussion_r94741254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21671#issuecomment-270607992
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -27230,6 +27230,8 @@ EOF
->        sha256 = "1x9dfqypgympnlm25p9m43xh4qv3p7d75vksv9pzqibrb4cggw5n";
->      };
->  
-> +    doCheck = pythonOlder "3.6";
-
-add a comment here explaining why
+The dummy is now in master and not in stable. I suggest we wait and see before we backport this dummy, since most dependents don't have any test suites.
