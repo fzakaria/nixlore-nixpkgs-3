@@ -1,16 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: fix collision of binaries in outputs
-Date: Thu, 05 Jan 2017 19:03:10 +0000
-Message-ID: <21685.c270728331@nixpkgs.nixlore.dev>
-In-Reply-To: <21685@nixpkgs.nixlore.dev>
-References: <21685@nixpkgs.nixlore.dev>
+Subject: Re: Apache httpd NixOS module can no longer serve up content from the store
+Date: Thu, 05 Jan 2017 19:08:50 +0000
+Message-ID: <21684.c270729764@nixpkgs.nixlore.dev>
+In-Reply-To: <21684@nixpkgs.nixlore.dev>
+References: <21684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21685#issuecomment-270728331
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21684#issuecomment-270729764
+X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @vcunat @NeQuissimus @polyrod
-ref #21677
+I have used this technique before and I'm sorry to hear that it's broken. We should fix it.
