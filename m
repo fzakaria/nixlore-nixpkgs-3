@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "plchldr" <plchldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multimc: 0.4.9 -> 0.4.11
-Date: Thu, 05 Jan 2017 10:21:53 +0000
-Message-ID: <21172.closed.1483611713@nixpkgs.nixlore.dev>
-In-Reply-To: <21172@nixpkgs.nixlore.dev>
-References: <21172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdgpu-pro: 16.40 -> 16.50
+Date: Thu, 05 Jan 2017 18:14:28 +0000
+Message-ID: <21502.c270715381@nixpkgs.nixlore.dev>
+In-Reply-To: <21502@nixpkgs.nixlore.dev>
+References: <21502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21172
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21502#issuecomment-270715381
+X-GitHub-Login: plchldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi, I have a RX 480 and would like to help with this. What exactly do you want tested and how should the config look like besides `services.xserver.videoDrivers` (e.g. kernel version)? I'm not too familiar with what's relevant here.
