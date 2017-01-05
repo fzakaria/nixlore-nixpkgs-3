@@ -1,15 +1,26 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 16
-Date: Thu, 05 Jan 2017 09:21:35 +0000
-Message-ID: <21642.c270598935@nixpkgs.nixlore.dev>
-In-Reply-To: <21642@nixpkgs.nixlore.dev>
-References: <21642@nixpkgs.nixlore.dev>
+Subject: pythonPackages.pycrypto: deprecate in favor of pycryptodome
+Date: Thu, 05 Jan 2017 09:29:28 +0000
+Message-ID: <21671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21642#issuecomment-270598935
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21671
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh pycryptodome advertises itself as a drop-in replacement for pycrypto, so I guess they ensure the API is backwards-compatible. So the only issue is that packages still depend on pycrypto instead of pycryptodome, right? Can't we fake the package name or introduce a dummy package named pycrypto which pulls in pycryptodome and in turn the Crypto python module?
+## Issue description
+
+`pycrypto` is a package that hasn't been maintained for a long time now. A maintained fork and drop-in replacement is `pycryptodome`. Therefore, we should get rid of `pycrypto` and use `pycryptodome`.
+
+Packages typically have `pycrypto` as `install_requires` either in `setup.py` or `requirements.txt`. Packages that have this should be patched.
+
+https://pycryptodome.readthedocs.io/en/latest/src/introduction.html
+
+## Technical details
+
+This applies to both  16.09 and master.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21671
