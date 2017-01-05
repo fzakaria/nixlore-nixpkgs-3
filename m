@@ -1,36 +1,31 @@
-From: "berdario" <berdario@users.noreply.github.com>
+From: "Dario Bertini" <berdario@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Disable tests for zope.configuration on Python3.6
-Date: Thu, 05 Jan 2017 09:33:04 +0000
-Message-ID: <21672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Disable tests for zope.configuration on Python3.6
+Date: Thu, 05 Jan 2017 09:33:05 +0000
+Message-ID: <21672.patch.f67a059a9d02@nixpkgs.nixlore.dev>
+In-Reply-To: <21672@nixpkgs.nixlore.dev>
+References: <21672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21672/commits/f67a059a9d02d8b37863072e2cfd241526413fcc
 X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/zopefoundation/zope.configuration/issues/16
-https://github.com/pypa/setuptools/issues/912
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21672
-base-commit: 28c06567f8d91528c4f9feca5a7afe7a269b0f55
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2f0b5e10896c..740a94ea54c4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -27230,6 +27230,8 @@ EOF
+       sha256 = "1x9dfqypgympnlm25p9m43xh4qv3p7d75vksv9pzqibrb4cggw5n";
+     };
+ 
++    doCheck = pythonOlder "3.6";
++
+     propagatedBuildInputs = with self; [ zope_i18nmessageid zope_schema ];
+ 
+     meta = {
