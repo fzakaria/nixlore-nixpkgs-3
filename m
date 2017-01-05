@@ -1,15 +1,34 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "berdario" <berdario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: 4.10-rc1 -> 4.10-rc2
-Date: Thu, 05 Jan 2017 17:57:05 +0000
-Message-ID: <21613.c270711011@nixpkgs.nixlore.dev>
-In-Reply-To: <21613@nixpkgs.nixlore.dev>
-References: <21613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raven: 3.4.1 -> 5.32.0
+Date: Thu, 05 Jan 2017 18:12:29 +0000
+Message-ID: <21683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21613#issuecomment-270711011
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21683
+X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc «accidental clean merge» is allowed not to show a conflict. You can merge it just fine, I guess.
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21683
+base-commit: efb6c30d109a35168fb82021f16f67fd8f6d7441
