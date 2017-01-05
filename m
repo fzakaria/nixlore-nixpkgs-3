@@ -1,19 +1,26 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "svejcik" <svejcik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldns 1.6.17 -> 1.7.0
-Date: Thu, 05 Jan 2017 20:09:37 +0000
-Message-ID: <21650.r15382140@nixpkgs.nixlore.dev>
-In-Reply-To: <21650@nixpkgs.nixlore.dev>
-References: <21650@nixpkgs.nixlore.dev>
+Subject: neo4j permissions fail on config, log, and data directories
+Date: Thu, 05 Jan 2017 20:24:41 +0000
+Message-ID: <21688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21650#pullrequestreview-15382140
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21688
+X-GitHub-Login: svejcik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
+Starting neo4j after nix-env -i fails due to systems (non-user) permissions on volatile directories, conf, var, data
 
-Didn't test but changes look fine.
+### Steps to reproduce
+neo4j start
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+* Nix version: (run `nix-env --version`)
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21688
