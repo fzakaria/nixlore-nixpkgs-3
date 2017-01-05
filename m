@@ -1,39 +1,36 @@
 From: "Dario Bertini" <berdario@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xdis: 2.3.1 -> 3.2.4
-Date: Thu, 05 Jan 2017 09:00:24 +0000
-Message-ID: <21670.patch.744cd7b12bff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zope.testing: 4.5.0 -> 4.6.1
+Date: Thu, 05 Jan 2017 09:00:25 +0000
+Message-ID: <21670.patch.aeb311f6c0e5@nixpkgs.nixlore.dev>
 In-Reply-To: <21670@nixpkgs.nixlore.dev>
 References: <21670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21670/commits/744cd7b12bffb2d1df7603d9134b065d83e64fbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21670/commits/aeb311f6c0e57aae8c1c1488d9502368c92469b5
 X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a0141729e30f..8faff132e19f 100644
+index 8faff132e19f..2f0b5e10896c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12677,12 +12677,13 @@ in {
+@@ -27529,11 +27529,11 @@ EOF
  
-   xdis = buildPythonPackage rec {
-     name = "xdis-${version}";
--    version = "2.3.1";
-+    version = "3.2.4";
+   zope_testing = buildPythonPackage rec {
+     name = "zope.testing-${version}";
+-    version = "4.5.0";
++    version = "4.6.1";
+ 
      src = pkgs.fetchurl {
-       url = "mirror://pypi/x/xdis/${name}.tar.gz";
--      sha256 = "1bi53n9fifjz2ja5inm546vzhjpgwx6n0qrhp106fss7bdm44a4v";
-+      sha256 = "0g2lh70837vigcbc1i58349wp2xzrhlsg2ahc92sn8d3jwxja4dk";
+       url = "mirror://pypi/z/zope.testing/${name}.tar.gz";
+-      sha256 = "1yvglxhzvhl45mndvn9gskx2ph30zz1bz7rrlyfs62fv2pvih90s";
++      sha256 = "1vvxhjmzl7vw2i1akfj1xbggwn36270ym7f2ic9xwbaswfw1ap56";
      };
--    propagatedBuildInputs = with self; [ nose ];
-+    propagatedBuildInputs = with self; [ nose six ];
-+
-     meta = {
-       description = "Python cross-version byte-code disassembler and marshal routines";
-       homepage = https://github.com/rocky/python-xdis/;
+ 
+     doCheck = !isPyPy;
