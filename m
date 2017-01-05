@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSUserEnv chroot, openjdk, statically-linked libraries in .so's, clang, and the procedure linkage table
-Date: Thu, 05 Jan 2017 11:09:43 +0000
-Message-ID: <21606.closed.1483614583@nixpkgs.nixlore.dev>
-In-Reply-To: <21606@nixpkgs.nixlore.dev>
-References: <21606@nixpkgs.nixlore.dev>
+Subject: Re: nginx recommends mainline as default branch
+Date: Thu, 05 Jan 2017 11:47:50 +0000
+Message-ID: <21665.c270626767@nixpkgs.nixlore.dev>
+In-Reply-To: <21665@nixpkgs.nixlore.dev>
+References: <21665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21606
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21665#issuecomment-270626767
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+It could be a little problematic in Nixos releases, that we cannot backport security fixes without adding new functionality.
