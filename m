@@ -1,35 +1,39 @@
-From: "berdario" <berdario@users.noreply.github.com>
+From: "Dario Bertini" <berdario@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Python3.6 compatibility upgrade for xdis zopetesting
-Date: Thu, 05 Jan 2017 09:00:23 +0000
-Message-ID: <21670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xdis: 2.3.1 -> 3.2.4
+Date: Thu, 05 Jan 2017 09:00:24 +0000
+Message-ID: <21670.patch.744cd7b12bff@nixpkgs.nixlore.dev>
+In-Reply-To: <21670@nixpkgs.nixlore.dev>
+References: <21670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21670/commits/744cd7b12bffb2d1df7603d9134b065d83e64fbb
 X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Python3.6 compat
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21670
-base-commit: 6ab2e401762a63324b852e04d284d9ff3a9e8ea2
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a0141729e30f..8faff132e19f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12677,12 +12677,13 @@ in {
+ 
+   xdis = buildPythonPackage rec {
+     name = "xdis-${version}";
+-    version = "2.3.1";
++    version = "3.2.4";
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/x/xdis/${name}.tar.gz";
+-      sha256 = "1bi53n9fifjz2ja5inm546vzhjpgwx6n0qrhp106fss7bdm44a4v";
++      sha256 = "0g2lh70837vigcbc1i58349wp2xzrhlsg2ahc92sn8d3jwxja4dk";
+     };
+-    propagatedBuildInputs = with self; [ nose ];
++    propagatedBuildInputs = with self; [ nose six ];
++
+     meta = {
+       description = "Python cross-version byte-code disassembler and marshal routines";
+       homepage = https://github.com/rocky/python-xdis/;
