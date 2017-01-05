@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.pycrypto: deprecate in favor of pycryptodome
-Date: Thu, 05 Jan 2017 10:05:24 +0000
-Message-ID: <21671.c270607992@nixpkgs.nixlore.dev>
-In-Reply-To: <21671@nixpkgs.nixlore.dev>
-References: <21671@nixpkgs.nixlore.dev>
+Subject: Re: Glusterfs does not install mount.glusterfs
+Date: Thu, 05 Jan 2017 10:20:06 +0000
+Message-ID: <21619.closed.1483611606@nixpkgs.nixlore.dev>
+In-Reply-To: <21619@nixpkgs.nixlore.dev>
+References: <21619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21671#issuecomment-270607992
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21619
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dummy is now in master and not in stable. I suggest we wait and see before we backport this dummy, since most dependents don't have any test suites.
+Closed.
