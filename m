@@ -1,17 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qscintilla: 2.9 -> 2.9.4 and support for qt5
-Date: Thu, 05 Jan 2017 09:06:13 +0000
-Message-ID: <21634.c270595998@nixpkgs.nixlore.dev>
-In-Reply-To: <21634@nixpkgs.nixlore.dev>
-References: <21634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Python3.6 compatibility upgrade for xdis zopetesting
+Date: Thu, 05 Jan 2017 09:12:44 +0000
+Message-ID: <21670.merged.1483607564@nixpkgs.nixlore.dev>
+In-Reply-To: <21670@nixpkgs.nixlore.dev>
+References: <21670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21634#issuecomment-270595998
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21670
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```nox-review``` works, although on master it fails with ```octave```, but that is due to a separate octave issue. Compilation fails on master for octave 4.0.3 but 4.0.1 is fine.
-
- If I test against the previous version of octave, everything compiles.
+Merged into master as 8f046ce0c09668d326c95437d2cca51897741f31.
