@@ -1,20 +1,15 @@
-From: "mineo" <mineo@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: picard has unnecessary build inputs
-Date: Thu, 05 Jan 2017 22:36:28 +0000
-Message-ID: <21696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discord: 0.0.11 -> 0.0.13, PaX fix.
+Date: Thu, 05 Jan 2017 22:40:06 +0000
+Message-ID: <21693.merged.1483656006@nixpkgs.nixlore.dev>
+In-Reply-To: <21693@nixpkgs.nixlore.dev>
+References: <21693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21696
-X-GitHub-Login: mineo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21693
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-(I'm not using Nix, just looking at how it handles software I'm involved with, so I've removed parts of the issue template)
-
-Looking at https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/audio/picard/default.nix, I can see that the buildInputs include ffmpeg and libofa, but both of them are not need anymore since a few years ago (https://github.com/metabrainz/picard/commit/504052ffc50608dec5431fcae7e5cefc7b213c70). Together with libofa, the build dependency on pkgconfig is also gone.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21696
+Merged into master as 40f9eb1f22f06dfb53fd8bb42146a71e12e4ca18.
