@@ -1,34 +1,15 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginx: add 'cache_purge' module for purging FastCGI cache
-Date: Thu, 05 Jan 2017 21:34:00 +0000
-Message-ID: <21691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: add 'cache_purge' module for purging FastCGI cache
+Date: Thu, 05 Jan 2017 21:34:01 +0000
+Message-ID: <21691.c270764001@nixpkgs.nixlore.dev>
+In-Reply-To: <21691@nixpkgs.nixlore.dev>
+References: <21691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21691
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21691#issuecomment-270764001
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It is common to use something like this for WordPress or Craft CMS sites.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21691
-base-commit: fb2e0e1eaac10016b58cea346bf303c45c99e3f7
+@3noch, thanks for your PR! By analyzing the history of the files in this pull request, we identified @abbradar, @mattbillenstein and @knupfer to be potential reviewers.
