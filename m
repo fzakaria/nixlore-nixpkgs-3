@@ -1,36 +1,34 @@
-From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
+From: "3noch" <3noch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skrooge: 2.5.0 -> 2.6.0
-Date: Thu, 05 Jan 2017 21:15:40 +0000
-Message-ID: <21690.patch.daab6eb1d1bc@nixpkgs.nixlore.dev>
-In-Reply-To: <21690@nixpkgs.nixlore.dev>
-References: <21690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginx: add 'cache_purge' module for purging FastCGI cache
+Date: Thu, 05 Jan 2017 21:34:00 +0000
+Message-ID: <21691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21690/commits/daab6eb1d1bcd4bd63f271cb0a95c4353a8503da
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21691
+X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/skrooge/2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+It is common to use something like this for WordPress or Craft CMS sites.
 
-diff --git a/pkgs/applications/office/skrooge/2.nix b/pkgs/applications/office/skrooge/2.nix
-index 6751e7d6d116..98c1c4c8b79f 100644
---- a/pkgs/applications/office/skrooge/2.nix
-+++ b/pkgs/applications/office/skrooge/2.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "skrooge-${version}";
--  version = "2.5.0";
-+  version = "2.6.0";
- 
-   src = fetchurl {
-     url = "http://download.kde.org/stable/skrooge/${name}.tar.xz";
--    sha256 = "03ayrrr7rrj1jl1qh3sgn56hbi44wn4ldgcj08b93mqw7wdvpglp";
-+    sha256 = "13sd669rx66fpk9pm72nr2y69k2h4mcs4b904i9xm41i0fiy6szp";
-   };
- 
-   nativeBuildInputs = [ cmake ecm makeQtWrapper ];
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21691
+base-commit: fb2e0e1eaac10016b58cea346bf303c45c99e3f7
