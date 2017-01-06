@@ -1,15 +1,22 @@
-From: "polyrod" <polyrod@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sakura: fixed GLib-GIO-ERROR #21698
-Date: Fri, 06 Jan 2017 14:08:56 +0000
-Message-ID: <21700.c270909737@nixpkgs.nixlore.dev>
-In-Reply-To: <21700@nixpkgs.nixlore.dev>
-References: <21700@nixpkgs.nixlore.dev>
+Subject: xkeystone: Is it needed?
+Date: Fri, 06 Jan 2017 14:16:02 +0000
+Message-ID: <21714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21700#issuecomment-270909737
-X-GitHub-Login: polyrod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21714
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh @LnL7  hope its ok like this
+## Issue description
+
+Found `xkeystone` - a script which [seems to be useless](http://archive.linuxfromscratch.org/mail-archives/blfs-dev/2015-August/030809.html). Do we really need it?
+
+* System: 17.03pre98008.59dbcef (Gorilla)
+* Nix version: nix-env (Nix) 1.11.4
+* Nixpkgs version: "17.03pre98008.59dbcef"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21714
