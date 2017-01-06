@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] natron: init at 2.1.9
-Date: Fri, 06 Jan 2017 07:22:08 +0000
-Message-ID: <21455.merged.1483687328@nixpkgs.nixlore.dev>
-In-Reply-To: <21455@nixpkgs.nixlore.dev>
-References: <21455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Eliom 6 and various OCaml package updates
+Date: Fri, 06 Jan 2017 09:19:07 +0000
+Message-ID: <21261.c270863134@nixpkgs.nixlore.dev>
+In-Reply-To: <21261@nixpkgs.nixlore.dev>
+References: <21261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21455
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21261#issuecomment-270863134
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4187179f7ba0414e3f467595d5d94fab7b6f392d.
+@sternenseemann Do you have any comment about the `jackline` patch? Thanks.
