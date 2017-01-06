@@ -1,43 +1,44 @@
 From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mutagen: 1.34 -> 1.36
-Date: Fri, 06 Jan 2017 11:51:24 +0000
-Message-ID: <21711.patch.9fc4536ac886@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] picard: remove unused buildInputs
+Date: Fri, 06 Jan 2017 11:51:25 +0000
+Message-ID: <21711.patch.0b3e1e0486bd@nixpkgs.nixlore.dev>
 In-Reply-To: <21711@nixpkgs.nixlore.dev>
 References: <21711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21711/commits/9fc4536ac886c082790c48c47b3d90b250a879e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21711/commits/0b3e1e0486bd85fe8163cbc62d64fef3cc8a94c2
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/audio/picard/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 875837d10321..a278b2ecbfb7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15016,16 +15016,16 @@ in {
+diff --git a/pkgs/applications/audio/picard/default.nix b/pkgs/applications/audio/picard/default.nix
+index 4b789e158bbf..bbd59f56f707 100644
+--- a/pkgs/applications/audio/picard/default.nix
++++ b/pkgs/applications/audio/picard/default.nix
+@@ -1,6 +1,4 @@
+-{ stdenv, python2Packages, fetchurl, gettext
+-, pkgconfig, libofa, ffmpeg, chromaprint
+-}:
++{ stdenv, python2Packages, fetchurl, gettext, chromaprint }:
+ 
+ let
+   version = "1.3.2";
+@@ -14,12 +12,7 @@ in pythonPackages.buildPythonApplication {
+     sha256 = "0821xb7gyg0rhch8s3qkzmak90wjpcxkv9a364yv6bmqc12j6a77";
    };
  
-   mutagen = buildPythonPackage (rec {
--    name = "mutagen-1.34";
-+    name = "mutagen-1.36";
+-  buildInputs = [
+-    pkgconfig
+-    ffmpeg
+-    libofa
+-    gettext
+-  ];
++  buildInputs = [ gettext ];
  
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/m/mutagen/${name}.tar.gz";
--      sha256 = "06anfzpjajwwh25n3afavwafrix3abahgwfr2zinrhqh2w98kw5s";
-+      sha256 = "1kabb9b81hgvpd3wcznww549vss12b1xlvpnxg1r6n4c7gikgvnp";
-     };
- 
-     # Needed for tests only
--    buildInputs = [ pkgs.faad2 pkgs.flac pkgs.vorbis-tools pkgs.liboggz
--      pkgs.glibcLocales
-+    buildInputs = with self; [ pkgs.faad2 pkgs.flac pkgs.vorbis-tools pkgs.liboggz
-+      pkgs.glibcLocales pytest
-     ];
-     LC_ALL = "en_US.UTF-8";
- 
+   propagatedBuildInputs = with pythonPackages; [
+     pyqt4
