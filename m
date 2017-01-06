@@ -1,12 +1,12 @@
 From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/53] r-modules: fix gmp package
-Date: Fri, 06 Jan 2017 20:01:59 +0000
-Message-ID: <21722.patch.e3a2c97c7b8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/53] r-module: fix jpeg package
+Date: Fri, 06 Jan 2017 20:02:00 +0000
+Message-ID: <21722.patch.debb12ce1a5e@nixpkgs.nixlore.dev>
 In-Reply-To: <21722@nixpkgs.nixlore.dev>
 References: <21722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21722/commits/e3a2c97c7b8cdb783cd655cc6d093ff539d47b2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21722/commits/debb12ce1a5e06fb2348746ac34c1dbc8567a496
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 96d0d8af4574..37c6b4e81347 100644
+index 37c6b4e81347..509dba07f982 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -263,7 +263,7 @@ let
-     git2r = [ pkgs.zlib.dev pkgs.openssl.dev ];
-     GLAD = [ pkgs.gsl_1 ];
-     glpkAPI = [ pkgs.gmp pkgs.glpk ];
--    gmp = [ pkgs.gmp ];
-+    gmp = [ pkgs.gmp.dev ];
-     graphscan = [ pkgs.gsl_1 ];
-     gsl = [ pkgs.gsl_1 ];
-     h5 = [ pkgs.hdf5-cpp pkgs.which ];
+@@ -272,7 +272,7 @@ let
+     iBMQ = [ pkgs.gsl_1 ];
+     igraph = [ pkgs.gmp ];
+     JavaGD = [ pkgs.jdk ];
+-    jpeg = [ pkgs.libjpeg ];
++    jpeg = [ pkgs.libjpeg.dev ];
+     KFKSDS = [ pkgs.gsl_1 ];
+     kza = [ pkgs.fftw ];
+     libamtrack = [ pkgs.gsl_1 ];
