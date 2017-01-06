@@ -1,35 +1,42 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/53] Fix a lot of rPackages
-Date: Fri, 06 Jan 2017 20:01:51 +0000
-Message-ID: <21722@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/53] r-modules: fix Cairo package
+Date: Fri, 06 Jan 2017 20:01:52 +0000
+Message-ID: <21722.patch.6f9124e11860@nixpkgs.nixlore.dev>
+In-Reply-To: <21722@nixpkgs.nixlore.dev>
+References: <21722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21722/commits/6f9124e11860095d90515e7fb8f702f1779b3fe8
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix a lot of rPackages
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/r-modules/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21722
-base-commit: 6d3183e7daa07d730d644803b842c0696e02f01e
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 093bc2f78848..529c6db091d3 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -247,7 +247,7 @@ let
+     bnpmr = [ pkgs.gsl_1 ];
+     BNSP = [ pkgs.gsl_1 ];
+     cairoDevice = [ pkgs.gtk2 ];
+-    Cairo = [ pkgs.libtiff pkgs.libjpeg pkgs.cairo ];
++    Cairo = [ pkgs.libtiff pkgs.libjpeg pkgs.cairo.dev pkgs.x11 pkgs.fontconfig.lib ];
+     Cardinal = [ pkgs.which ];
+     chebpol = [ pkgs.fftw ];
+     ChemmineOB = [ pkgs.openbabel pkgs.pkgconfig ];
+@@ -1791,6 +1791,10 @@ let
+         '';
+     });
+ 
++    Cairo = old.Cairo.overrideDerivation (attrs: {
++      NIX_LDFLAGS = "-lfontconfig";
++    });
++
+     curl = old.curl.overrideDerivation (attrs: {
+       preConfigure = "patchShebangs configure";
+     });
