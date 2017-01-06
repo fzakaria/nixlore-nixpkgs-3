@@ -1,15 +1,35 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Anki: Darwin support
-Date: Fri, 06 Jan 2017 17:57:26 +0000
-Message-ID: <21681.c270962779@nixpkgs.nixlore.dev>
-In-Reply-To: <21681@nixpkgs.nixlore.dev>
-References: <21681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Transmission: Darwin support
+Date: Fri, 06 Jan 2017 18:04:18 +0000
+Message-ID: <21720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21681#issuecomment-270962779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21720
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 It shouldn't require Xcode. Do you have any clues as to where it uses Xcode?
+###### Motivation for this change
+
+This adds a Transmission support of Darwin. Like my other Darwin App PR #20658, it depends on #21382 to work correctly.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21720
+base-commit: 826d6aa6cd555775f384774d0de4a4b2a759b8b9
