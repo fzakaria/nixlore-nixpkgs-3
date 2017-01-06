@@ -1,18 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libpulseaudio questions
-Date: Fri, 06 Jan 2017 06:21:06 +0000
-Message-ID: <21701.c270840378@nixpkgs.nixlore.dev>
-In-Reply-To: <21701@nixpkgs.nixlore.dev>
-References: <21701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skype: paxmark to fix execution on PaX-enabled kernels
+Date: Fri, 06 Jan 2017 06:24:56 +0000
+Message-ID: <21694.c270840763@nixpkgs.nixlore.dev>
+In-Reply-To: <21694@nixpkgs.nixlore.dev>
+References: <21694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21701#issuecomment-270840378
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21694#issuecomment-270840763
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/21681 contains a fix for pulseaudio.
+> Is this a known problem?
 
-The reason you noticed the issues with the other variants is because you installed the package by name. In order for nix to find the correct name it has to evaluate each package.
-I you use `-A` you can install a package by attribute name instead eg. `nix-env -iA pulseaudioFull`. This is actually quite a bit faster because nix does not evaluate all the packages in that case, but you have to know the exact attribute name.
+Yes; `patchelf` and `paxctl` don't always play nice when dealing with pre-compiled binaries. Sometimes changing the order works, but there are cases where it doesn't work at all (tor-browser being one).
