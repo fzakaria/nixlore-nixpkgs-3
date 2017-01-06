@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-up: not a python package
-Date: Fri, 06 Jan 2017 10:59:27 +0000
-Message-ID: <21710.c270881275@nixpkgs.nixlore.dev>
-In-Reply-To: <21710@nixpkgs.nixlore.dev>
-References: <21710@nixpkgs.nixlore.dev>
+Subject: Re: fzf: missing manpage
+Date: Fri, 06 Jan 2017 11:04:47 +0000
+Message-ID: <21706.c270882150@nixpkgs.nixlore.dev>
+In-Reply-To: <21706@nixpkgs.nixlore.dev>
+References: <21706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21710#issuecomment-270881275
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21706#issuecomment-270882150
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
+I don't know, can't help you with this one.
