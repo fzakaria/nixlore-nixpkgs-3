@@ -1,15 +1,26 @@
-From: "retrry" <retrry@users.noreply.github.com>
+From: "plchldr" <plchldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-gyp: fix darwin build without xcode
-Date: Fri, 06 Jan 2017 20:18:35 +0000
-Message-ID: <21274.c270995880@nixpkgs.nixlore.dev>
-In-Reply-To: <21274@nixpkgs.nixlore.dev>
-References: <21274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdgpu-pro: 16.40 -> 16.50
+Date: Fri, 06 Jan 2017 22:08:38 +0000
+Message-ID: <21502.c271022581@nixpkgs.nixlore.dev>
+In-Reply-To: <21502@nixpkgs.nixlore.dev>
+References: <21502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21274#issuecomment-270995880
-X-GitHub-Login: retrry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21502#issuecomment-271022581
+X-GitHub-Login: plchldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 could you check my branch here: https://github.com/retrry/nixpkgs/tree/fix-gyp-darwin? It has one commit https://github.com/retrry/nixpkgs/commit/cd5955db68615f48e3b1feb6fa59f650ff574bcc. With it everything compiles on my machine, which doesn't have xcode installed. Maybe add that commit to your pull request and that would be enough?
+I'm not sure so that's what I did:
+```
+git clone https://github.com/corngood/nixpkgs.git
+cd nixpkgs/
+git checkout amdgpu-pro-update
+sudo nixos-rebuild switch -I nixpkgs=./
+-> the usual "Permission denied" error ..
+sudo rm -rf /var/tmp/*
+sudo nixos-rebuild switch -I nixpkgs=./
+```
+Scores in glmark2 and glxgears improved quite a bit, Dota2 and CS:GO are still working. However Dota2-vulkan doesn't start with the same error as 16.40.
+How to test vdpau and OpenCL?
