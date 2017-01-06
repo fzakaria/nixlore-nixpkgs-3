@@ -1,46 +1,18 @@
-From: "Mica Semrick" <mica@silentumbrella.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darktable 2.2.0 -> 2.2.1
-Date: Fri, 06 Jan 2017 05:50:42 +0000
-Message-ID: <21707.patch.8f22697c624b@nixpkgs.nixlore.dev>
-In-Reply-To: <21707@nixpkgs.nixlore.dev>
-References: <21707@nixpkgs.nixlore.dev>
+Subject: Re: libpulseaudio questions
+Date: Fri, 06 Jan 2017 06:21:06 +0000
+Message-ID: <21701.c270840378@nixpkgs.nixlore.dev>
+In-Reply-To: <21701@nixpkgs.nixlore.dev>
+References: <21701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21707/commits/8f22697c624b06410471c562450dbc873077964c
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21701#issuecomment-270840378
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/darktable/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/NixOS/nixpkgs/pull/21681 contains a fix for pulseaudio.
 
-diff --git a/pkgs/applications/graphics/darktable/default.nix b/pkgs/applications/graphics/darktable/default.nix
-index ea5113246ba9..7213ddcc366c 100644
---- a/pkgs/applications/graphics/darktable/default.nix
-+++ b/pkgs/applications/graphics/darktable/default.nix
-@@ -11,12 +11,12 @@
- assert stdenv ? glibc;
- 
- stdenv.mkDerivation rec {
--  version = "2.2.0";
-+  version = "2.2.1";
-   name = "darktable-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/darktable-org/darktable/releases/download/release-${version}/darktable-${version}.tar.xz";
--    sha256 = "3eca193831faae58200bb1cb6ef29e658bce43a81706b54420953a7c33d79377";
-+    sha256 = "da843190f08e02df19ccbc02b9d1bef6bd242b81499494c7da2cccdc520e24fc";
-   };
- 
-   buildInputs =
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
-       --prefix LD_LIBRARY_PATH ":" "$out/lib/darktable"
-     )
-   '';
--  
-+
-   meta = with stdenv.lib; {
-     description = "Virtual lighttable and darkroom for photographers";
-     homepage = https://www.darktable.org;
+The reason you noticed the issues with the other variants is because you installed the package by name. In order for nix to find the correct name it has to evaluate each package.
+I you use `-A` you can install a package by attribute name instead eg. `nix-env -iA pulseaudioFull`. This is actually quite a bit faster because nix does not evaluate all the packages in that case, but you have to know the exact attribute name.
