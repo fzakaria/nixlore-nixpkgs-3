@@ -1,17 +1,35 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "elasticdog" <elasticdog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mu: allow gtk-free builds
-Date: Thu, 05 Jan 2017 23:56:31 +0000
-Message-ID: <21658.r15419471@nixpkgs.nixlore.dev>
-In-Reply-To: <21658@nixpkgs.nixlore.dev>
-References: <21658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] transcrypt: 1.0.0 -> 1.0.1
+Date: Fri, 06 Jan 2017 00:21:51 +0000
+Message-ID: <21699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21658#pullrequestreview-15419471
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21699
+X-GitHub-Login: elasticdog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+Bump to the latest upstream release version.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21699
+base-commit: 7ab5bf4bb6a3b1474a062afd8a23d2821ddfcb88
