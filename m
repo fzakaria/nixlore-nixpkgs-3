@@ -1,15 +1,37 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ivan-tkatchev" <ivan-tkatchev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtpass: 1.1.4 -> 1.1.6
-Date: Fri, 06 Jan 2017 20:39:40 +0000
-Message-ID: <21723.c271000311@nixpkgs.nixlore.dev>
-In-Reply-To: <21723@nixpkgs.nixlore.dev>
-References: <21723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtest, gmock: fix broken package by updating to 1.8.0.
+Date: Fri, 06 Jan 2017 20:45:50 +0000
+Message-ID: <21724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21723#issuecomment-271000311
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21724
+X-GitHub-Login: ivan-tkatchev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jokogr, thanks for your PR! By analyzing the history of the files in this pull request, we identified @peterhoeg, @hrdinka and @abbradar to be potential reviewers.
+###### Motivation for this change
+
+The current master of nixpkgs has broken gtest and gmock libraries -- Google Code has been taken offline and sources fail to download.
+
+gtest and gmock are now hosted on Github and have been merged into a single library. I've updated the derivations to reflect this.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21724
+base-commit: 9fdbb624e37c2de1dc0a6e088c3b3d403b12407d
