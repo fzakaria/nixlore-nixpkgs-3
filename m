@@ -1,15 +1,15 @@
-From: "binarin" <binarin@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packer: 0.10.1 -> 0.12.1
-Date: Fri, 06 Jan 2017 17:02:24 +0000
-Message-ID: <21469.closed.1483722144@nixpkgs.nixlore.dev>
-In-Reply-To: <21469@nixpkgs.nixlore.dev>
-References: <21469@nixpkgs.nixlore.dev>
+Subject: Re: Package request: generateDS
+Date: Fri, 06 Jan 2017 17:20:57 +0000
+Message-ID: <21468.c270954540@nixpkgs.nixlore.dev>
+In-Reply-To: <21468@nixpkgs.nixlore.dev>
+References: <21468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21469
-X-GitHub-Login: binarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21468#issuecomment-270954540
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for your request. If you like to get a package in, then the best approach would be to roll up your sleeves and open a PR! :) People on this tracker and the NixOS IRC channel are typically quite willing to help out, and especially when discussing a PR.
