@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add xpra display-manager
-Date: Fri, 06 Jan 2017 11:12:01 +0000
-Message-ID: <20904.c270883447@nixpkgs.nixlore.dev>
-In-Reply-To: <20904@nixpkgs.nixlore.dev>
-References: <20904@nixpkgs.nixlore.dev>
+Subject: Re: [package request] hadoop-lzo
+Date: Fri, 06 Jan 2017 17:23:49 +0000
+Message-ID: <20987.c270955172@nixpkgs.nixlore.dev>
+In-Reply-To: <20987@nixpkgs.nixlore.dev>
+References: <20987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20904#issuecomment-270883447
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20987#issuecomment-270955172
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NodeGuy i'm using it instead of display manager, so i can connect on it with xpra client and have separated windows for each application in a secure manner, not whole new desktop manager. I'm running it in my vm-s.
+Thanks for your request. If you like to get a package in, then the best approach would be to roll up your sleeves and open a PR! :) People on this tracker and the NixOS IRC channel are typically quite willing to help out, and especially when discussing a PR.
