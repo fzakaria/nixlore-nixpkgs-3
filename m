@@ -1,29 +1,45 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/geoip-updater: new service
-Date: Fri, 06 Jan 2017 21:59:09 +0000
-Message-ID: <16027.c271020028@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jan 2017 22:48:50 +0000
+Message-ID: <16027.c271031588@nixpkgs.nixlore.dev>
 In-Reply-To: <16027@nixpkgs.nixlore.dev>
 References: <16027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16027#issuecomment-271020028
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16027#issuecomment-271031588
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that the service would fail started at boot. It seems to be running before the network is up. I looked at ```man systemd.special``` and tried to fix it with
+@bjornfor I think `network-online.target` will become only useful, if you use systemd-networkd:
 
-```patch
--      after = [ "network.target" ];
-+      after = [ "network-online.target" "nss-lookup.target" ];
-+      wants = [ "network-online.target" ];
+```
+$ systemctl cat systemd-networkd-wait-online.service
+# /nix/store/v5mly2b8568snc2swxs1br7dbcwn7p9f-systemd-231/example/systemd/system/systemd-networkd-wait-online.service
+#  This file is part of systemd.
+#
+#  systemd is free software; you can redistribute it and/or modify it
+#  under the terms of the GNU Lesser General Public License as published by
+#  the Free Software Foundation; either version 2.1 of the License, or
+#  (at your option) any later version.
+
+[Unit]
+Description=Wait for Network to be Configured
+Documentation=man:systemd-networkd-wait-online.service(8)
+DefaultDependencies=no
+Conflicts=shutdown.target
+Requisite=systemd-networkd.service
+After=systemd-networkd.service
+Before=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/nix/store/v5mly2b8568snc2swxs1br7dbcwn7p9f-systemd-231/lib/systemd/systemd-networkd-wait-online
+RemainAfterExit=yes
+
+[Install]
+WantedBy=network-online.target
 ```
 
-It doesn't make a difference, it still fails. Also had a look at https://www.freedesktop.org/wiki/Software/systemd/NetworkTarget/ (suggested by the man page). But not liking the options.
-
-Any ideas?
-
-I guess either I'll add a "try a few times" loop or dig into the systemd special targets and how they are implemented on NixOS. (Perhaps we have a network-online.target dependency bug?)
-
-(I added some error handling so that we'll know when the service fails.)
+dhcpcd does not fit into this.
