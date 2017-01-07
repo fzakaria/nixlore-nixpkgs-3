@@ -1,28 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: add PageSpeed module (Linux only)
-Date: Sat, 07 Jan 2017 12:03:22 +0000
-Message-ID: <21708.rc95057178@nixpkgs.nixlore.dev>
-In-Reply-To: <21708.rc95056514@nixpkgs.nixlore.dev>
-References: <21708@nixpkgs.nixlore.dev> <21708.rc95056514@nixpkgs.nixlore.dev>
+Subject: nix-prefetch-github?
+Date: Sat, 07 Jan 2017 12:05:50 +0000
+Message-ID: <21732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21708#discussion_r95057178
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21732
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-> @@ -136,4 +136,37 @@
-> [...]
-> +      owner  = "pagespeed";
-> +      repo   = "ngx_pagespeed";
-> +      rev    = "v${version}-beta";
-> +      sha256 = "03dvzf1lgsjxcs1jjxq95n2rhgq0wy0f9ahvgascy0fak7qx4xj9";
-> +    };
-> +
-> +    psol = pkgs.fetchzip {
-> +      url    = "https://dl.google.com/dl/page-speed/psol/${version}.tar.gz";
+Just wondering: Is there a `nix-prefetch-github` command somewhere?
 
-The AUR people mean it is apache: https://aur.archlinux.org/packages/psol/
-In this case there is most likely a LICENSE file in the source tarball.
+Imaginary example:
+
+```
+$ nix-prefetch-github nixos nixpkgs 16.09
+{
+  owner = "nixos";
+  repo = "nixpkgs";
+  rev = "...";
+  sha256 = "...";
+}
+```
+
+Just thinking this could be very handy for automatically generating sources lists e.g. if you want to be able to address all releases of a given project. Just to avoid the busy-work of manually translating the branch/tag to a revision id and "use a fake sha256, get real sha256 from error message, copy-paste and build again" dance.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21732
