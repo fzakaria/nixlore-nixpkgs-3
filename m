@@ -1,17 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-gyp: fix darwin build without xcode
-Date: Fri, 06 Jan 2017 23:33:03 +0000
-Message-ID: <21274.c271038829@nixpkgs.nixlore.dev>
-In-Reply-To: <21274@nixpkgs.nixlore.dev>
-References: <21274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Normalize bootstrapping
+Date: Sat, 07 Jan 2017 01:05:02 +0000
+Message-ID: <21415.c271049955@nixpkgs.nixlore.dev>
+In-Reply-To: <21415@nixpkgs.nixlore.dev>
+References: <21415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21274#issuecomment-271038829
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21415#issuecomment-271049955
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@retrry Yes, that looks like the missing part!
+@shlevy any sort of ETA?
 
-It's actually the only change that seems to be required.
+@nbp If @shlevy or @cstrahan gives this a go I want to merge and then try the single-fixpoint stuff we scratched at in the other PR's thread.
