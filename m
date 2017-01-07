@@ -1,41 +1,37 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Binaries are not stripped
-Date: Sat, 07 Jan 2017 01:45:57 +0000
-Message-ID: <21667.c271053692@nixpkgs.nixlore.dev>
-In-Reply-To: <21667@nixpkgs.nixlore.dev>
-References: <21667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] palemoon: init at 27.0.3
+Date: Sat, 07 Jan 2017 01:47:22 +0000
+Message-ID: <21726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21667#issuecomment-271053692
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21726
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat, no, those binaries are not stripped. Using ```hello``` as the example again.
+###### Motivation for this change
+See #20693 
 
-```shell
-#!/usr/bin/env nix-shell
-#!nix-shell -i bash -p binutils file hello
+###### Things done
 
-cp -L $(which hello) .
-chmod 755 hello
-du -h hello
-file hello
-strip hello
-du -h hello
-file hello
+- [x] Tested using sandboxing
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change (new package)
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+I could build and run it fine from a nix-shell but the build fails with this error in a clean environment:
 ```
-
-And this is the output:
-
-``` shell
-32K     hello
-hello: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /nix/store/8lbpq1vmajrbnc96xhv84r87fa4wvfds-glibc-2.24/lib/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, not stripped
-24K     hello
-hello: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /nix/store/8lbpq1vmajrbnc96xhv84r87fa4wvfds-glibc-2.24/lib/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, stripped
+0:17.54 js/src> creating ./config.status
+0:17.54 js/src> /nix/store/3wyrnmp1bjfqg7njx6kzj6fnzyampbf5-bash-4.3-p46/bin/bash: ./config.status: /tmp/nix-build-palemoon-27.0.3.drv-0/Pale-Moon-c09119484da17c682a66e32bacbffb: bad interpreter: No such file or directory
 ```
+There must be something needing to be patched.
 
-Seems to be the case with all the binaries - not just hello.
-
-I just looked at ```syncthing``` as an example and manually stripping it makes it drop from 89MB to 80MB. Looks like there are some closure size savings here!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21726
+base-commit: f0338024b9278b44ff97bc86778d4fd618401df8
