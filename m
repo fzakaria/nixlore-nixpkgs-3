@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpp-ipfs-api: 2016-11-09 -> 2017-01-04
-Date: Fri, 06 Jan 2017 23:44:01 +0000
-Message-ID: <21640.merged.1483746241@nixpkgs.nixlore.dev>
-In-Reply-To: <21640@nixpkgs.nixlore.dev>
-References: <21640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Transmission: Darwin support
+Date: Sat, 07 Jan 2017 00:31:33 +0000
+Message-ID: <21720.c271046511@nixpkgs.nixlore.dev>
+In-Reply-To: <21720@nixpkgs.nixlore.dev>
+References: <21720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21640
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21720#issuecomment-271046511
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 887e703d42f213f1cc72600bce616c4e575c685e.
+I'll mark this as WIP for now since it depends on the other changes.
