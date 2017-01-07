@@ -1,15 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 16
-Date: Sat, 07 Jan 2017 11:38:03 +0000
-Message-ID: <21642.c271078554@nixpkgs.nixlore.dev>
-In-Reply-To: <21642@nixpkgs.nixlore.dev>
-References: <21642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exim: corrected implementation of services.exim.config
+Date: Sat, 07 Jan 2017 11:57:21 +0000
+Message-ID: <21727.c271079440@nixpkgs.nixlore.dev>
+In-Reply-To: <21727@nixpkgs.nixlore.dev>
+References: <21727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21642#issuecomment-271078554
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21727#issuecomment-271079440
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've decided to apply the patches that I do have, and leave openjpeg2 in the list for next week to see if any development has taken place.
+@redvers you can achieve the same effect by using:
+
+```
+services.exim.config = ''
+  .include /path/to/configuration
+'';
+```
+
+or 
+
+```
+services.exim.config = ''
+  .include ${/etc/nixos/exim.conf}
+'';
+```
+
+if you want rollback support for your configuration (the path will be copied to `/nix/store` in this case).
