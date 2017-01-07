@@ -1,66 +1,23 @@
-From: "sunnystormy" <sunnystormy@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Godot: Packaging a Godot binary and running it only displays a gray window.
-Date: Sat, 07 Jan 2017 23:05:37 +0000
-Message-ID: <21743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: enable codegen units and parallel building
+Date: Sat, 07 Jan 2017 23:35:35 +0000
+Message-ID: <21742.rc95068052@nixpkgs.nixlore.dev>
+In-Reply-To: <21742.rc95066230@nixpkgs.nixlore.dev>
+References: <21742@nixpkgs.nixlore.dev> <21742.rc95066230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21743
-X-GitHub-Login: sunnystormy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21742#discussion_r95068052
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When running a Godot-based binary that's been packaged, a window will display, but with no content.
+> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+> @@ -52,6 +42,9 @@ stdenv.mkDerivation {
+>    # versions.
+>    RUSTC_BOOTSTRAP = "1";
+>  
+> +  # Increase codegen units to introduce parallelism within the compiler.
+> +  RUSTFLAGS = "-Ccodegen-units=10";
 
-
-### Steps to reproduce
-Export a Godot project into a fat binary using the X11 export template (non-fat binaries won't even run). Build a package using the below "default.nix" configuration file. Replace the folder and binary names with your own. (It's interesting, because the build process never complains about anything GL-related...)
-
-`
-    {stdenv, libX11, libXinerama, libXcursor, libXrandr, freetype, alsaLib, libpulseaudio}:
-
-        stdenv.mkDerivation {
-            name = "shader_mats";
-            src = ./shadermats.tar;
-
-            libPath = stdenv.lib.makeLibraryPath [
-                libX11
-                libXinerama
-                libXcursor
-                libXrandr
-                freetype
-                alsaLib
-                libpulseaudio
-            ];
-
-            phases = [ "unpackPhase" "installPhase" ];
-            installPhase = ''
-                mkdir -p "$out/shadermats"
-                cp -r shader_mats "$out/shadermats"
-                chmod +x "$out/shadermats/shader_mats"
-
-                patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) --set-rpath "$libPath" "$out/shadermats/shader_mats"
-
-                mkdir "$out/bin"
-                ln -s "$out/shadermats/shader_mats" "$out/bin/shader_mats"
-            '';
-        }
-`
-
-Upon running from the command line, this error also gets displayed at the top:
-
-`ERROR: _load_settings_binary: Corrupted header in binary engine.cfb (not ECFG)
-   At: core/globals.cpp:773.
-`
-
-Created a ticket in the Godot repo here: https://github.com/godotengine/godot/issues/7472
-
-## Technical details
-
-* System: 16.09.1423.b0539b9 (Flounder)
-* Nix version: nix-env (Nix) 1.11.4
-* Nixpkgs version: 16.09.1423.b0539b9
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21743
+That won't help, you'll still have to disable it before the `checkPhase` anyway. And this is more related to `--cores` then parallel building, it's still a single `rustc` process if you use this with parallel building enabled.
