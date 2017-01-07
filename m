@@ -1,15 +1,23 @@
-From: "timbertson" <timbertson@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add nix-prefetch-source
-Date: Sat, 07 Jan 2017 13:31:23 +0000
-Message-ID: <21734.c271083982@nixpkgs.nixlore.dev>
-In-Reply-To: <21734@nixpkgs.nixlore.dev>
-References: <21734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exim: corrected implementation of services.exim.config
+Date: Sat, 07 Jan 2017 14:09:25 +0000
+Message-ID: <21727.c271085875@nixpkgs.nixlore.dev>
+In-Reply-To: <21727@nixpkgs.nixlore.dev>
+References: <21727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21734#issuecomment-271083982
-X-GitHub-Login: timbertson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21727#issuecomment-271085875
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the pointer, I hadn't noticed that discussion. @zimbatm and @garbas, I seem to be aiming at a similar thing to you, is there overlap? Have I missed an important use case? Have I just reimplemented your various wheels? ;)
+@fpletz, .config is unfortunately used inconsistently throughout the repo.
+
+I quick (unscientific) browse through the docs shows it used as a filename, application configuration literal contents, NixOS modules, expressions... and so on.
+
+Guess I'm used to seeing extraConf for literals and .config for files or expressions.
+
+Maybe a series of docpatches for docs which are not explicit would be useful.
+
+Thanks for looking at the PR, enjoy your day.
