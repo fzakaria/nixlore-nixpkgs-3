@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "retrry" <retrry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxMac: fixed main compile on 10.6
-Date: Sat, 07 Jan 2017 12:01:01 +0000
-Message-ID: <21410.c271079612@nixpkgs.nixlore.dev>
-In-Reply-To: <21410@nixpkgs.nixlore.dev>
-References: <21410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-gyp: fix darwin build without xcode
+Date: Sat, 07 Jan 2017 14:08:41 +0000
+Message-ID: <21274.c271085845@nixpkgs.nixlore.dev>
+In-Reply-To: <21274@nixpkgs.nixlore.dev>
+References: <21274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21410#issuecomment-271079612
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21274#issuecomment-271085845
+X-GitHub-Login: retrry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would suggest we just mark this as broken on darwin.
+@FRidh @LnL7 so can we get this merged? :) I would really like to get rust stuff working on Darwin again.
