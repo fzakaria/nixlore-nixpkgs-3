@@ -1,30 +1,15 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-prefetch-github?
-Date: Sat, 07 Jan 2017 12:05:50 +0000
-Message-ID: <21732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] flexget: 1.2.337 -> 2.8.17
+Date: Sat, 07 Jan 2017 12:22:36 +0000
+Message-ID: <21636.c271080552@nixpkgs.nixlore.dev>
+In-Reply-To: <21636@nixpkgs.nixlore.dev>
+References: <21636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21732
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21636#issuecomment-271080552
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just wondering: Is there a `nix-prefetch-github` command somewhere?
-
-Imaginary example:
-
-```
-$ nix-prefetch-github nixos nixpkgs 16.09
-{
-  owner = "nixos";
-  repo = "nixpkgs";
-  rev = "...";
-  sha256 = "...";
-}
-```
-
-Just thinking this could be very handy for automatically generating sources lists e.g. if you want to be able to address all releases of a given project. Just to avoid the busy-work of manually translating the branch/tag to a revision id and "use a fake sha256, get real sha256 from error message, copy-paste and build again" dance.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21732
+Maybe the necessary manual intervention could be added to the changelog.
