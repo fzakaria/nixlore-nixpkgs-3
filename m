@@ -1,16 +1,15 @@
-From: "sh01" <sh01@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib: Fix zlib.net URL.
-Date: Sun, 08 Jan 2017 15:38:18 +0000
-Message-ID: <21753.c271158388@nixpkgs.nixlore.dev>
-In-Reply-To: <21753@nixpkgs.nixlore.dev>
-References: <21753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: disable fragile tests on darwin
+Date: Sun, 08 Jan 2017 15:58:58 +0000
+Message-ID: <21741.c271159694@nixpkgs.nixlore.dev>
+In-Reply-To: <21741@nixpkgs.nixlore.dev>
+References: <21741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21753#issuecomment-271158388
-X-GitHub-Login: sh01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21741#issuecomment-271159694
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That would definitely be nice. Still, this is a simple change right now, and IMO a major improvement in keeping this buildable as part of bootstrap; having it broken is causing me major pain (of the "patch local copy of nixpkgs to work around" kind).
-It'll also keep working at least until the zlib version in nixpkgs is changed again.
+I just pushed a fix in 7435fefd26f27b14e6b3c6820a51cb7c499bd8d6.
