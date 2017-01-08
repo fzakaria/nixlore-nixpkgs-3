@@ -1,15 +1,34 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ed: Add fedoraproject mirror.
-Date: Sun, 08 Jan 2017 15:02:53 +0000
-Message-ID: <21752.c271156330@nixpkgs.nixlore.dev>
-In-Reply-To: <21752@nixpkgs.nixlore.dev>
-References: <21752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonarr: 2.0.0.4427 -> 2.0.0.4472
+Date: Sun, 08 Jan 2017 15:31:43 +0000
+Message-ID: <21754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21752#issuecomment-271156330
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21754
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why does travis fail?
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21754
+base-commit: 50ec3fe1ac93d6059f67396fc7954c17084a1b20
