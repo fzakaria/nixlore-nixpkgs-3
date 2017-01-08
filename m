@@ -1,10 +1,12 @@
-From: "sh01" <sh01@users.noreply.github.com>
+From: "Sebastian Hagen" <sh_c_git@memespace.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ed: Add fedoraproject mirror.
-Date: Sun, 08 Jan 2017 14:20:22 +0000
-Message-ID: <21752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ed: Add fedoraproject mirror.
+Date: Sun, 08 Jan 2017 14:20:23 +0000
+Message-ID: <21752.patch.547b203b9a28@nixpkgs.nixlore.dev>
+In-Reply-To: <21752@nixpkgs.nixlore.dev>
+References: <21752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21752/commits/547b203b9a28968bba9e9902dbff4600779ed75b
 X-GitHub-Login: sh01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,26 +15,31 @@ Content-Transfer-Encoding: 8bit
 The existing URL has gone dark; this commit adds one from fedoraproject.org
 that still works. We put the new mirror first since ed is in the bootstrap
 path, and 16.09 bootstrap doesn't try later URLs.
-
-###### Motivation for this change
-Bootstrap source tarball fetch is broken because the existing source URL went dark.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/ed/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21752
-base-commit: 50ec3fe1ac93d6059f67396fc7954c17084a1b20
+diff --git a/pkgs/applications/editors/ed/default.nix b/pkgs/applications/editors/ed/default.nix
+index 650a551cb601..680b7f8a0307 100644
+--- a/pkgs/applications/editors/ed/default.nix
++++ b/pkgs/applications/editors/ed/default.nix
+@@ -2,6 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ed-1.13";
++  file_md5 = "fb8ffc8d8072e13dd5799131e889bfa5"; # for fedora mirror
+ 
+   src = fetchurl {
+     # gnu only provides *.lz tarball, which is unfriendly for stdenv bootstrapping
+@@ -9,7 +10,10 @@ stdenv.mkDerivation rec {
+     # When updating, please make sure the sources pulled match those upstream by
+     # Unpacking both tarballs and running `find . -type f -exec sha256sum \{\} \; | sha256sum`
+     # in the resulting directory
+-    url = "http://fossies.org/linux/privat/${name}.tar.bz2";
++    urls = [
++      "http://pkgs.fedoraproject.org/repo/extras/ed/${name}.tar.bz2/${file_md5}/${name}.tar.bz2"
++      "http://fossies.org/linux/privat/${name}.tar.bz2"
++    ];
+     sha256 = "1iym2fsamxr886l3sz8lqzgf00bip5cr0aly8jp04f89kf5mvl0j";
+   };
+ 
