@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubber: 1.3 -> 1.4
-Date: Sun, 08 Jan 2017 23:29:55 +0000
-Message-ID: <21565.c271188438@nixpkgs.nixlore.dev>
-In-Reply-To: <21565@nixpkgs.nixlore.dev>
-References: <21565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ed: Merge mirror addition from master
+Date: Sun, 08 Jan 2017 23:39:35 +0000
+Message-ID: <21757.merged.1483918775@nixpkgs.nixlore.dev>
+In-Reply-To: <21757@nixpkgs.nixlore.dev>
+References: <21757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21565#issuecomment-271188438
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21757
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into release-16.09 as 8a4eae7ca690c2684d0da6e8015a1ccda0df7851.
