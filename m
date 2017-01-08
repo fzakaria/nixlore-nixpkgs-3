@@ -1,15 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: 0.20.3 -> 0.20.4
-Date: Sun, 08 Jan 2017 13:49:59 +0000
-Message-ID: <21749.merged.1483883399@nixpkgs.nixlore.dev>
-In-Reply-To: <21749@nixpkgs.nixlore.dev>
-References: <21749@nixpkgs.nixlore.dev>
+Subject: Re: Binaries are not stripped
+Date: Sun, 08 Jan 2017 13:55:13 +0000
+Message-ID: <21667.c271152620@nixpkgs.nixlore.dev>
+In-Reply-To: <21667@nixpkgs.nixlore.dev>
+References: <21667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21749
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21667#issuecomment-271152620
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07e425b9b9ffde9243e0230e5946978145cf3edb.
+@layus has **clearly** put in a lot more effort than me but what's your preferred approach @vcunat?
+
+This is truly a minor thing, but in any kind of shell scripting I generally use the long form of parameters passed to programs - it's far easier to remember what's going on when you're looking at it 6 months later.
