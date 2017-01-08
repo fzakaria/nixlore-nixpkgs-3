@@ -1,23 +1,17 @@
 From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustc: enable codegen units and parallel building
-Date: Sun, 08 Jan 2017 09:32:57 +0000
-Message-ID: <21742.rc95075024@nixpkgs.nixlore.dev>
-In-Reply-To: <21742.rc95066230@nixpkgs.nixlore.dev>
-References: <21742@nixpkgs.nixlore.dev> <21742.rc95066230@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jan 2017 09:51:02 +0000
+Message-ID: <21742.c271140986@nixpkgs.nixlore.dev>
+In-Reply-To: <21742@nixpkgs.nixlore.dev>
+References: <21742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21742#discussion_r95075024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21742#issuecomment-271140986
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -52,6 +42,9 @@ stdenv.mkDerivation {
->    # versions.
->    RUSTC_BOOTSTRAP = "1";
->  
-> +  # Increase codegen units to introduce parallelism within the compiler.
-> +  RUSTFLAGS = "-Ccodegen-units=10";
+I'll run the `check` stuff over the day on my machine and merge this if everything checks out. 
 
-Ah! I didn't know that. Sounds fine to me :)
+I also got a few other small `rustc` improvements which I'll push right after this here is merged so we can benefit from the reduced build time.
