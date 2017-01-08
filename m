@@ -1,10 +1,12 @@
-From: "sh01" <sh01@users.noreply.github.com>
+From: "Sebastian Hagen" <sh_c_git@memespace.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zlib: Fix zlib.net URL.
-Date: Sun, 08 Jan 2017 14:21:47 +0000
-Message-ID: <21753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zlib: Fix zlib.net URL.
+Date: Sun, 08 Jan 2017 14:21:48 +0000
+Message-ID: <21753.patch.c3cec705eaff@nixpkgs.nixlore.dev>
+In-Reply-To: <21753@nixpkgs.nixlore.dev>
+References: <21753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21753/commits/c3cec705eaffdc7bda0b4f976c39bff8ffc19f04
 X-GitHub-Login: sh01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,26 +19,20 @@ Look for primary source file below
 remain there. In addition, it's important that the first URL work since zlib
 is in the bootstrap path, and 16.09 (at least) bootstrap doesn't try to fetch
 from later ones.
-
-###### Motivation for this change
-Bootstrap source tarball fetch is broken due the first URL going dark.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/zlib/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21753
-base-commit: 50ec3fe1ac93d6059f67396fc7954c17084a1b20
+diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+index 21a7e81ce3ed..dd73974b140e 100644
+--- a/pkgs/development/libraries/zlib/default.nix
++++ b/pkgs/development/libraries/zlib/default.nix
+@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     urls =
+-      [ "http://www.zlib.net/${name}.tar.gz"  # old versions vanish from here
++      [ "http://www.zlib.net/fossils/${name}.tar.gz"  # stable archive path
+         "mirror://sourceforge/libpng/zlib/${version}/${name}.tar.gz"
+       ];
+     sha256 = "039agw5rqvqny92cpkrfn243x2gd4xn13hs3xi6isk55d2vqqr9n";
