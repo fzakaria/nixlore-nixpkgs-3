@@ -1,16 +1,40 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: enable codegen units and parallel building
-Date: Sun, 08 Jan 2017 11:00:22 +0000
-Message-ID: <21742.c271144003@nixpkgs.nixlore.dev>
-In-Reply-To: <21742@nixpkgs.nixlore.dev>
-References: <21742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grib-api: 1.14.4 -> 1.19.0
+Date: Sun, 08 Jan 2017 11:48:31 +0000
+Message-ID: <21750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21742#issuecomment-271144003
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21750
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, I was thinking the same thing. Running `--check` indicates that it's not deterministic there either.
-Perhaps this is related to https://github.com/NixOS/nixpkgs/issues/21629?
+###### Motivation for this change
+The hydra build for this package never worked, because the package tries to download data during the checkPhase.
+
+###### Things done
+- Remove downloading of testdata during checkPhase to
+    - fix hydra build
+    - remove impurity
+    - reduce traffic
+- Bump version
+- Add myself as a maintainer
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21750
+base-commit: 3dc8b5d904803853946e5c6637ab703edf764c89
