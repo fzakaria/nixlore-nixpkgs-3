@@ -1,8 +1,8 @@
 From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustc: disable fragile tests on darwin
-Date: Sun, 08 Jan 2017 16:32:53 +0000
-Message-ID: <21741.reopened.1483893173@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jan 2017 16:32:54 +0000
+Message-ID: <21741.closed.1483893174@nixpkgs.nixlore.dev>
 In-Reply-To: <21741@nixpkgs.nixlore.dev>
 References: <21741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
