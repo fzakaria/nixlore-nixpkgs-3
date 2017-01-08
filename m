@@ -1,27 +1,19 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pidgin-osd: 0.1.0 -> 0.2.0
-Date: Sun, 08 Jan 2017 22:56:35 +0000
-Message-ID: <21655.rc95091180@nixpkgs.nixlore.dev>
-In-Reply-To: <21655.patch.1e44d281bd2f@nixpkgs.nixlore.dev>
-References: <21655@nixpkgs.nixlore.dev> <21655.patch.1e44d281bd2f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tora: init at 3.1
+Date: Sun, 08 Jan 2017 22:58:15 +0000
+Message-ID: <21635.c271186607@nixpkgs.nixlore.dev>
+In-Reply-To: <21635@nixpkgs.nixlore.dev>
+References: <21635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21655#discussion_r95091180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21635#issuecomment-271186607
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-osd/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-osd/default.nix
-> @@ -2,21 +2,19 @@
-> [...]
->  stdenv.mkDerivation rec {
-> -  name = "pidgin-osd-0.1.0";
-> +  name = "pidgin-osd-0.2.0";
->    src = fetchurl {
-> -    url = https://github.com/mbroemme/pidgin-osd/archive/pidgin-osd-0.1.0.tar.gz;
-> -    sha256 = "11hqfifhxa9gijbnp9kq85k37hvr36spdd79cj9bkkvw4kyrdp3j";
-> +    url = https://github.com/edanaher/pidgin-osd/archive/pidgin-osd-0.2.0.tar.gz;
-> +    sha256 = "1dfb0957wwm5zly4w4g815svhkhvjbj3dgik1lbyac8adh9ks784";
+Checksum for tora broke:
 
-Could you change the version number the same or change to `-unstable-<year>-<month>-<day>` scheme. Otherwise this would irritate users.
+```
+output path ‘/nix/store/n7s3a6s58kfwbjnpqvkbiw737nl0xi7d-tora-v3.1-src’ has r:sha256 hash ‘0wninl10bcgiljf6wnhn2rv8kmzryw78x5qvbw8s2zfjlnxjsbn7’ when ‘0q4wckm5i479vcncvqxbq5fj7bv9n9cjmy5lvx5xx2sd146grgsb’ was expected
+```
