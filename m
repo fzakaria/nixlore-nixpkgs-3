@@ -1,47 +1,35 @@
-From: "Andrew Scott" <andj.scott@gmail.com>
+From: "FaustXVI" <FaustXVI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mmex: v1.2.7 -> v1.3.1
-Date: Sun, 08 Jan 2017 17:24:11 +0000
-Message-ID: <21755.patch.38f173172535@nixpkgs.nixlore.dev>
-In-Reply-To: <21755@nixpkgs.nixlore.dev>
-References: <21755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord: 0.0.11 -> 0.0.13
+Date: Sun, 08 Jan 2017 17:31:06 +0000
+Message-ID: <21756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21755/commits/38f1731725350d2556e4406cf5de54f23c688034
-X-GitHub-Login: ayyess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21756
+X-GitHub-Login: FaustXVI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/mmex/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/office/mmex/default.nix b/pkgs/applications/office/mmex/default.nix
-index 9e02377eaa53..2981a0f7f890 100644
---- a/pkgs/applications/office/mmex/default.nix
-+++ b/pkgs/applications/office/mmex/default.nix
-@@ -2,7 +2,7 @@
- 
- 
- let
--  version = "1.2.7";
-+  version = "1.3.1";
- in
-   stdenv.mkDerivation {
-     name = "money-manager-ex-${version}";
-@@ -10,14 +10,9 @@ in
-     src = fetchgit {
-       url = "https://github.com/moneymanagerex/moneymanagerex.git";
-       rev = "refs/tags/v${version}";
--      sha256 = "0d6jcsj3m3b9mj68vfwr7dn67dws11p0pdys3spyyiv1464vmywi";
-+      sha256 = "1cmwmvlzg7r85qq23lbbmq2y91vhf9f5pblpja5ph98bsd218pc0";
-     };
- 
--    preConfigure = ''
--      export CFLAGS="-I`pwd`/include"
--      export CXXFLAGS="$CFLAGS"
--    '';
--
-     buildInputs = [ sqlite wxGTK30 gettext ];
- 
-     meta = {
+Discord 0.0.13 is required
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21756
+base-commit: d042abef267435a5b387198070dc9ff80a62efec
