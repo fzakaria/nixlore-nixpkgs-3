@@ -1,22 +1,19 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "marvin2k" <marvin2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slack URL handler
-Date: Mon, 09 Jan 2017 14:40:45 +0000
-Message-ID: <18791.c271300388@nixpkgs.nixlore.dev>
-In-Reply-To: <18791@nixpkgs.nixlore.dev>
-References: <18791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-tools: New package
+Date: Mon, 09 Jan 2017 15:55:43 +0000
+Message-ID: <19020.c271321773@nixpkgs.nixlore.dev>
+In-Reply-To: <19020@nixpkgs.nixlore.dev>
+References: <19020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18791#issuecomment-271300388
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19020#issuecomment-271321773
+X-GitHub-Login: marvin2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @sheenobu ,
+The wrapper-script for clang-tidy does not set the `-system` and `-idirafter` compiler flags, which libtooling will need to locate the local system headers (like `iostream`). I found a working combination after looking into the clang wrapper-script and the `libc-flags.sh`, but I'm not sure what the full and generic set of flags is.
 
-Not sure if it was fixed recently of so, but it works correctly for me.
-Could you confirm that it works correctly on an updated system ?
+Any plans to add a sensible wrapper script for tools like clang-tidy?
 
-It may have been fixed by https://github.com/NixOS/nixpkgs/commit/7081325518c275b3d40f19c3be54fddfb7355c71 or https://github.com/NixOS/nixpkgs/commit/b6c80ee36c56071c99e016569a351eeadd408720
-
-If fixed, would you mind closing this issue ?
+Additionally I'm having trouble to have clang-tidy load flags from the compile_commands.json. I can see open/read from the file using strace, but the flags are not applied. Am not sure what is going wrong here...
