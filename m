@@ -1,28 +1,15 @@
-From: "DerTim1" <DerTim1@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Modular OpenLDAP
-Date: Mon, 09 Jan 2017 13:00:01 +0000
-Message-ID: <21764.rc95150384@nixpkgs.nixlore.dev>
-In-Reply-To: <21764.rc95147163@nixpkgs.nixlore.dev>
-References: <21764@nixpkgs.nixlore.dev> <21764.rc95147163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] RFC: More common updater script implementations
+Date: Mon, 09 Jan 2017 13:13:04 +0000
+Message-ID: <21766.c271281033@nixpkgs.nixlore.dev>
+In-Reply-To: <21766@nixpkgs.nixlore.dev>
+References: <21766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21764#discussion_r95150384
-X-GitHub-Login: DerTim1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21766#issuecomment-271281033
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
-> @@ -16,9 +16,14 @@ stdenv.mkDerivation rec {
-> [...]
->    configureFlags =
-> -    [ "--enable-overlays"
-> +    [
->        "--disable-dependency-tracking"   # speeds up one-time build
-> +      "--disable-ndb"
-> +      "--disable-perl"
-> +      "--disable-sql"
-> +      "--enable-backends=mod"
-
-Ok, I will retry with a different slap.d-configuration.
-Be right back...
+I prefer generating separate JSON file. I should have done so for Firefox/Thunderbird. After all, we need rewrite each packages to adopt `updateScript`, which may not a simple task. We may need to write a web scraper to know the latest version. Compared to it, rewriting `default.nix` to using separate JSON file is a simple task.
