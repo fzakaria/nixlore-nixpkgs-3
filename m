@@ -1,15 +1,17 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipster: 2016-09-12 -> 2016-12-08
-Date: Mon, 09 Jan 2017 05:42:15 +0000
-Message-ID: <21761.merged.1483940535@nixpkgs.nixlore.dev>
-In-Reply-To: <21761@nixpkgs.nixlore.dev>
-References: <21761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pidgin-osd: 0.1.0 -> 0.2.0
+Date: Mon, 09 Jan 2017 05:47:49 +0000
+Message-ID: <21655.c271214878@nixpkgs.nixlore.dev>
+In-Reply-To: <21655@nixpkgs.nixlore.dev>
+References: <21655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21655#issuecomment-271214878
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5324a5dac75de0e78087a8ca84a44fc1111032c3.
+Another small "improvement". :)
+
+Thanks!
