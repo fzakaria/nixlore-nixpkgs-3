@@ -1,17 +1,15 @@
-From: "timbertson" <timbertson@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add nix-prefetch-source
-Date: Mon, 09 Jan 2017 11:28:43 +0000
-Message-ID: <21734.c271262690@nixpkgs.nixlore.dev>
-In-Reply-To: <21734@nixpkgs.nixlore.dev>
-References: <21734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseaudio nixos: do not force start pulseaudio.service and use upstream units
+Date: Mon, 09 Jan 2017 11:45:57 +0000
+Message-ID: <21633.c271265580@nixpkgs.nixlore.dev>
+In-Reply-To: <21633@nixpkgs.nixlore.dev>
+References: <21633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21734#issuecomment-271262690
-X-GitHub-Login: timbertson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21633#issuecomment-271265580
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> one definitely doesn’t want automatic updates without being able to test if something breaks.
-
-Agreed, although you need to update an expression before you can test it - I think they're independent concerns.
+@fpletz merge?
