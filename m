@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "DerTim1" <DerTim1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Modular OpenLDAP
-Date: Mon, 09 Jan 2017 10:07:41 +0000
-Message-ID: <21764.c271247864@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jan 2017 10:08:55 +0000
+Message-ID: <21764.c271248089@nixpkgs.nixlore.dev>
 In-Reply-To: <21764@nixpkgs.nixlore.dev>
 References: <21764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21764#issuecomment-271247864
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21764#issuecomment-271248089
+X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you agree on this change @DerTim1 ? I am not an expert on ldap myself.
+I'm doing a review at the moment...
