@@ -1,15 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ed: Merge mirror addition from master
-Date: Sun, 08 Jan 2017 23:39:35 +0000
-Message-ID: <21757.merged.1483918775@nixpkgs.nixlore.dev>
-In-Reply-To: <21757@nixpkgs.nixlore.dev>
-References: <21757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rescuetime: 2.9.10.1255 -> 2.9.11.1285
+Date: Mon, 09 Jan 2017 00:41:26 +0000
+Message-ID: <21760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21757
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21760
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-16.09 as 8a4eae7ca690c2684d0da6e8015a1ccda0df7851.
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21760
+base-commit: 5b78b3ef4cc452142f8345e6bd77a2f43001eade
