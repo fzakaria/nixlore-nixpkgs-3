@@ -1,17 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Option to add extra entries to systemd-boot
-Date: Mon, 09 Jan 2017 11:36:40 +0000
-Message-ID: <21534.c271264085@nixpkgs.nixlore.dev>
-In-Reply-To: <21534@nixpkgs.nixlore.dev>
-References: <21534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox, thunderbird: add updateScript
+Date: Mon, 09 Jan 2017 14:17:24 +0000
+Message-ID: <21405.rc95162217@nixpkgs.nixlore.dev>
+In-Reply-To: <21405.patch.138407abd76e@nixpkgs.nixlore.dev>
+References: <21405@nixpkgs.nixlore.dev> <21405.patch.138407abd76e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21534#issuecomment-271264085
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21405#discussion_r95162217
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I think NixOS leaves boot entries it didn't create itself alone. At least this is the case for me — my Debian boot entries appear in the NixOS-installed systemd-boot.
+> diff --git a/pkgs/applications/networking/browsers/firefox/update.nix b/pkgs/applications/networking/browsers/firefox/update.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    /sha512/
+> +  # update the hash
+> +    s/".*"/"$shasum"/
+> +  # write then quit
+> +    wq
+> +  COMMANDS
+> +
+> +  popd
 
-As the other OS isn't really part of NixOS's declarative configuration, I think it makes sense to leave it out.
+Why are pushd/popd necessary?
