@@ -1,17 +1,27 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "3noch" <3noch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] RFC: More common updater script implementations
-Date: Mon, 09 Jan 2017 14:42:03 +0000
-Message-ID: <21766.c271300731@nixpkgs.nixlore.dev>
-In-Reply-To: <21766@nixpkgs.nixlore.dev>
-References: <21766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: add PageSpeed module (Linux only)
+Date: Mon, 09 Jan 2017 15:38:42 +0000
+Message-ID: <21708.rc95178779@nixpkgs.nixlore.dev>
+In-Reply-To: <21708.rc95056514@nixpkgs.nixlore.dev>
+References: <21708@nixpkgs.nixlore.dev> <21708.rc95056514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21766#issuecomment-271300731
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21708#discussion_r95178779
+X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas I agree.
+> diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+> @@ -136,4 +136,37 @@
+> [...]
+> +      owner  = "pagespeed";
+> +      repo   = "ngx_pagespeed";
+> +      rev    = "v${version}-beta";
+> +      sha256 = "03dvzf1lgsjxcs1jjxq95n2rhgq0wy0f9ahvgascy0fak7qx4xj9";
+> +    };
+> +
+> +    psol = pkgs.fetchzip {
+> +      url    = "https://dl.google.com/dl/page-speed/psol/${version}.tar.gz";
 
-@dezgeg Regarding `callPackage`, I think the real issue is abstracting away boilerplate code in update scripts. We really don't want to pass in `coreutils` etc. in every update script. See my comment here: https://github.com/NixOS/nixpkgs/pull/21405/files#r95163181. Such a `mkUpdateScript` function would presumably also have `update-source-version` in its default `PATH`.
+It's Apache 2 license. I'll add the meta anyway.
