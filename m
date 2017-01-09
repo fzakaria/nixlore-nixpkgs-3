@@ -1,10 +1,12 @@
-From: "ip1981" <ip1981@users.noreply.github.com>
+From: "Igor Pashev" <pashev.igor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Modular OpenLDAP
-Date: Mon, 09 Jan 2017 06:43:15 +0000
-Message-ID: <21764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Modular OpenLDAP
+Date: Mon, 09 Jan 2017 06:43:16 +0000
+Message-ID: <21764.patch.43805ec49051@nixpkgs.nixlore.dev>
+In-Reply-To: <21764@nixpkgs.nixlore.dev>
+References: <21764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21764/commits/43805ec4905103742fbab3c2ec4100b133fa10ac
 X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,26 +19,27 @@ This change does not add new dependencies, but will require
 additional configuration to load modules, including `back_mdb`.
 
 This is how OpenLDAP is built in Debian.
-
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/openldap/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21764
-base-commit: ee2edd4527e18ae942609e718018e4072046f7a8
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index cdef4d9a49f4..75940bffa6ab 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -16,9 +16,14 @@ stdenv.mkDerivation rec {
+   buildInputs = [ openssl cyrus_sasl db groff libtool ];
+ 
+   configureFlags =
+-    [ "--enable-overlays"
++    [
+       "--disable-dependency-tracking"   # speeds up one-time build
++      "--disable-ndb"
++      "--disable-perl"
++      "--disable-sql"
++      "--enable-backends=mod"
+       "--enable-modules"
++      "--enable-overlays=mod"
+     ] ++ stdenv.lib.optional (openssl == null) "--without-tls"
+       ++ stdenv.lib.optional (cyrus_sasl == null) "--without-cyrus-sasl"
+       ++ stdenv.lib.optional stdenv.isFreeBSD "--with-pic";
