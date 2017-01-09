@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: add PageSpeed module (Linux only)
-Date: Mon, 09 Jan 2017 17:39:31 +0000
-Message-ID: <21708.c271351291@nixpkgs.nixlore.dev>
-In-Reply-To: <21708@nixpkgs.nixlore.dev>
-References: <21708@nixpkgs.nixlore.dev>
+Subject: Re: Huge amount of collissions between KDE programs
+Date: Mon, 09 Jan 2017 17:53:32 +0000
+Message-ID: <21763.c271354909@nixpkgs.nixlore.dev>
+In-Reply-To: <21763@nixpkgs.nixlore.dev>
+References: <21763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21708#issuecomment-271351291
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21763#issuecomment-271354909
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@3noch  in `pkgs/development/libraries` and add a reference in `top-level/all-packages.nix`.
+Ouch, it seems so. I'll investigate (not sure how NetworkManager got there...). 
+-- 
+Nikolay.
