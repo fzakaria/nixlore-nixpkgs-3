@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "tdroxler" <tdroxler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcef: init at 51.0.2704.47-1414
-Date: Wed, 04 Jan 2017 03:34:19 +0000
-Message-ID: <15648.c270287833@nixpkgs.nixlore.dev>
-In-Reply-To: <15648@nixpkgs.nixlore.dev>
-References: <15648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Unity3D package
+Date: Mon, 09 Jan 2017 08:02:06 +0000
+Message-ID: <15793.c271227470@nixpkgs.nixlore.dev>
+In-Reply-To: <15793@nixpkgs.nixlore.dev>
+References: <15793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15648#issuecomment-270287833
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15793#issuecomment-271227470
+X-GitHub-Login: tdroxler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: This looks good. The merge conflicts should be trivial.
-
-I think we should be able to use this to build "Brackets" which is currently just using a binary blob. Similarly, "libchromiumcontent" should be buildable using this same method and enable us to build Electron from source.
+Hi, everything went fine with the rebuild and `programs.unity3d.enable = true` in my config file, but then I've got a `unity-editor: command not found` when trying to run it, did I miss something? thx
