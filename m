@@ -1,27 +1,22 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ipfsapi: init at 0.4.0
-Date: Mon, 09 Jan 2017 23:12:27 +0000
-Message-ID: <21762.rc95268563@nixpkgs.nixlore.dev>
-In-Reply-To: <21762.rc95112742@nixpkgs.nixlore.dev>
-References: <21762@nixpkgs.nixlore.dev> <21762.rc95112742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdeWrapper: postpone /share linking till final buildEnv
+Date: Mon, 09 Jan 2017 23:15:10 +0000
+Message-ID: <21771.rc95268970@nixpkgs.nixlore.dev>
+In-Reply-To: <21771.rc95267723@nixpkgs.nixlore.dev>
+References: <21771@nixpkgs.nixlore.dev> <21771.rc95267723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21762#discussion_r95268563
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21771#discussion_r95268970
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -7719,6 +7719,25 @@ in {
-> [...]
-> +    };
-> +
-> +    buildInputs = with self; [ pkgs.pandoc ];
-> +    propagatedBuildInputs = with self; [ six requests2 ];
-> +
-> +    meta = {
-> +      description = "A python client library for the IPFS API";
-> +      homepage = "https://pypi.python.org/pypi/ipfsapi";
+> diff --git a/pkgs/development/libraries/kde-frameworks/kde-wrapper.nix b/pkgs/development/libraries/kde-frameworks/kde-wrapper.nix
+> @@ -61,13 +61,9 @@ stdenv.mkDerivation {
+>          fi
+>      done
+>  
+> -    ln -s "$env/share" "$out"
 
-Sorry. Fixed :+1:
+I think we need to do this because of `/share/applications` and other paths that we would want to see in the user environment.
