@@ -1,20 +1,37 @@
-From: "timbertson" <timbertson@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add nix-prefetch-source
-Date: Mon, 09 Jan 2017 21:45:37 +0000
-Message-ID: <21734.c271417447@nixpkgs.nixlore.dev>
-In-Reply-To: <21734@nixpkgs.nixlore.dev>
-References: <21734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdeWrapper: postpone /share linking till final buildEnv
+Date: Mon, 09 Jan 2017 22:09:52 +0000
+Message-ID: <21771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21734#issuecomment-271417447
-X-GitHub-Login: timbertson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21771
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra as Rok said, the intent is to remove the need for manual editing of source infromation at all (in practice, this means copy/pasting from a `nix-prefetch-*`tool). And the separation of source code from the rest of the derivation is useful enough that there are more than 200 `src.nix` files in nixpkgs currently.
+###### Motivation for this change
 
-There's certainly nothing forcing maintainers to adopt this process, but _if_ you want to be able to automate the updating of sources, I don't see any way to allow that other than:
+Fix https://github.com/NixOS/nixpkgs/issues/21763. The idea is that now `/share` doesn't get linked to wrapped package. Instead we list unwrapped packages in `propagated-user-env-pkgs`, so that final `buildEnv` builds `/share` for us.
 
- - keeping that information in a separate machine-writeable file, or
- - have a script edit the .nix file in place to just replace the `src` attribute and leave all other modifications. This is surely possible, but much more risky (and hacky)
+I'm not sure this is the right way to fix the problem -- review appreciated!
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21771
+base-commit: b0106b66fd1d898b4322d1851c3dbe090d74ae2a
