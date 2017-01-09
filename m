@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Ensure dbus detects new services
-Date: Sun, 08 Jan 2017 14:19:34 +0000
-Message-ID: <20871.c271153902@nixpkgs.nixlore.dev>
-In-Reply-To: <20871@nixpkgs.nixlore.dev>
-References: <20871@nixpkgs.nixlore.dev>
+Subject: Re: NixOS manual contains obsolete ACME instructions
+Date: Mon, 09 Jan 2017 05:39:47 +0000
+Message-ID: <20698.closed.1483940387@nixpkgs.nixlore.dev>
+In-Reply-To: <20698@nixpkgs.nixlore.dev>
+References: <20698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20871#issuecomment-271153902
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20698
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Status update?
+Closed.
