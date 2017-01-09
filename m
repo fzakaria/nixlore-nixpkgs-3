@@ -1,15 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "goetzst" <goetzst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: fix collision of binaries in outputs
-Date: Mon, 09 Jan 2017 19:24:58 +0000
-Message-ID: <21685.c271381531@nixpkgs.nixlore.dev>
-In-Reply-To: <21685@nixpkgs.nixlore.dev>
-References: <21685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2017.01.02 -> 2017.01.08
+Date: Mon, 09 Jan 2017 19:49:42 +0000
+Message-ID: <21768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21685#issuecomment-271381531
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21768
+X-GitHub-Login: goetzst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, there's a small catch.  Previously, adding `bind` into `buildInputs` made those utilities available, and now it doesn't anymore.  We might use `propagatedBuildOutputs`, though for now I'll just use more explicit specifications of dependencies, e.g. in c82baee8aca.
+###### Motivation for this change
+youtube-dl update.
+Most notable changes:
+* Fix "invalid escape sequence" errors under Python 3.6
+* removed videott extractor
+* removed aol:features extractor
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21768
+base-commit: 7a8656407df674e9d840a74e0136aaba3b0e6eb1
