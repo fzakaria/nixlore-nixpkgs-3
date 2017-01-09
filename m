@@ -1,27 +1,22 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kdeWrapper: postpone /share linking till final buildEnv
-Date: Mon, 09 Jan 2017 23:30:49 +0000
-Message-ID: <21771.rc95271342@nixpkgs.nixlore.dev>
-In-Reply-To: <21771.rc95267184@nixpkgs.nixlore.dev>
-References: <21771@nixpkgs.nixlore.dev> <21771.rc95267184@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jan 2017 23:43:47 +0000
+Message-ID: <21771.rc95273136@nixpkgs.nixlore.dev>
+In-Reply-To: <21771.rc95267723@nixpkgs.nixlore.dev>
+References: <21771@nixpkgs.nixlore.dev> <21771.rc95267723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21771#discussion_r95271342
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21771#discussion_r95273136
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/kde-frameworks/kde-wrapper.nix b/pkgs/development/libraries/kde-frameworks/kde-wrapper.nix
 > @@ -61,13 +61,9 @@ stdenv.mkDerivation {
-> [...]
-> -
-> +    mkdir -p "$out/nix-support"
->      for drv in $unwrapped; do
-> -        if [ -a "$drv/nix-support/propagated-user-env-packages" ]; then
-> -            mkdir -p "$out/nix-support"
-> -            cat "$drv/nix-support/propagated-user-env-packages" >> "$out/nix-support/propagated-user-env-packages"
-> -        fi
-> +        echo "$drv" >> "$out/nix-support/propagated-user-env-packages"
+>          fi
+>      done
+>  
+> -    ln -s "$env/share" "$out"
 
-Aren't collision warnings printed by `buildEnv` builder script? `environment.systemPackages` is also `buildEnv` so if we don't get them with this command we shouldn't get them at all. Still, I'm not sure there isn't anything else in the equation...
+That's OK! `buildEnv` is smart enough to avoid collisions if the same package ends up in `propagatedUserEnvPkgs` many times. What it is *not* smart enough to do is avoid collisions if you have two different packages that provide symlinks to the same destination! That's the root problem here.
