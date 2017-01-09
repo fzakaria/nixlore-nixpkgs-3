@@ -1,26 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] RFC: More common updater script implementations
-Date: Mon, 09 Jan 2017 14:26:11 +0000
-Message-ID: <21766.rc95163781@nixpkgs.nixlore.dev>
-In-Reply-To: <21766.rc95159421@nixpkgs.nixlore.dev>
-References: <21766@nixpkgs.nixlore.dev> <21766.rc95159421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add nix-prefetch-source
+Date: Mon, 09 Jan 2017 14:27:11 +0000
+Message-ID: <21734.c271297004@nixpkgs.nixlore.dev>
+In-Reply-To: <21734@nixpkgs.nixlore.dev>
+References: <21734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21766#discussion_r95163781
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21734#issuecomment-271297004
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-> @@ -130,11 +129,8 @@ stdenv.mkDerivation rec {
->      platforms = platforms.linux;
->    };
->  
-> -  passthru.updateScript = import ./../../browsers/firefox/update.nix {
-> -    name = "thunderbird";
-> -    sourceSectionRegex = ".";
-> -    basePath = "pkgs/applications/networking/mailreaders/thunderbird";
-> +  passthru.updateScript = callPackage ./../../browsers/firefox/update.nix {
-
-Should we have the same thing under a different name? It's quite painful to duplicate the list of upgrade script dependencies four times.
+I'm very much against `src.json` or `src.nix` or whatever. This would add literally thousands of files to the Nixpkgs repository. Nix expressions are ideally relatively short and self-contained. I don't want to have to read/edit multiple files when updating a package.
