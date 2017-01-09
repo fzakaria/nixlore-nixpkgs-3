@@ -1,13 +1,13 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kdeWrapper: postpone /share linking till final buildEnv
-Date: Mon, 09 Jan 2017 23:22:38 +0000
-Message-ID: <21771.rc95270065@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jan 2017 23:28:48 +0000
+Message-ID: <21771.rc95270988@nixpkgs.nixlore.dev>
 In-Reply-To: <21771.rc95267723@nixpkgs.nixlore.dev>
 References: <21771@nixpkgs.nixlore.dev> <21771.rc95267723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21771#discussion_r95270065
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21771#discussion_r95270988
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -    ln -s "$env/share" "$out"
 
-That's true. What we should probably do, then, is to switch from `mkDerivation` to `buildEnv` and set `pathsToLink = [ "/share"]`. We can set up the wrappers in a `postBuild` script. Does that sound good?
+This would give us the same problem -- unwrapped packages' `propagated-user-env-pkgs` would get there too, and so we'll get collisions later.
