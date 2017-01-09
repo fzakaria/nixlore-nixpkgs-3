@@ -1,38 +1,35 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@klandest.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] subsurface: rev update for 4.5.97
-Date: Mon, 09 Jan 2017 23:08:07 +0000
-Message-ID: <21772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] subsurface: rev update for 4.5.97
+Date: Mon, 09 Jan 2017 23:08:08 +0000
+Message-ID: <21772.patch.9112410f650a@nixpkgs.nixlore.dev>
+In-Reply-To: <21772@nixpkgs.nixlore.dev>
+References: <21772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21772/commits/9112410f650a37caeeb8ad666db0c8db18c3cb67
 X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The build of subsurface fails in a non-deterministic way. The updated rev fixes that.
-
-Ref: https://hydra.nixos.org/build/46165175
-Ref: http://git.subsurface-divelog.org/index.cgi?p=subsurface.git;a=commit;h=72bcb6481f3b935444d7868a74599dda133f9b43
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Maximilian Güntner <code@klandest.in>
 ---
+ pkgs/applications/misc/subsurface/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21772
-base-commit: 41b69a09b68af24c9d554c6eb6cdad491baf962c
+diff --git a/pkgs/applications/misc/subsurface/default.nix b/pkgs/applications/misc/subsurface/default.nix
+index a1b03f48b220..a18a06f1b873 100644
+--- a/pkgs/applications/misc/subsurface/default.nix
++++ b/pkgs/applications/misc/subsurface/default.nix
+@@ -24,9 +24,9 @@ stdenv.mkDerivation rec {
+   name = "subsurface-${version}";
+ 
+   src = fetchgit {
+-    sha256 = "0mbf8m5sbimbyvlh65sjlydrycr4ssfyfzdlqyl0wcpzw7h0qfp8";
++    sha256 = "035ywhicadmr9sh7zhfxsvpchwa9sywccacbspfam39n2hpyqnmm";
+     url = "git://git.subsurface-divelog.org/subsurface";
+-    rev = "5f15ad5a86ada3c5e574041a5f9d85235322dabb";
++    rev = "72bcb6481f3b935444d7868a74599dda133f9b43";
+     branchName = "master";
+   };
+ 
