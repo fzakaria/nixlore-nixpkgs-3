@@ -1,15 +1,23 @@
-From: "DerTim1" <DerTim1@users.noreply.github.com>
+From: "mdaiter" <mdaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] erlangR19: 19.1.6 -> 19.2
-Date: Tue, 10 Jan 2017 12:27:05 +0000
-Message-ID: <21775.c271563037@nixpkgs.nixlore.dev>
-In-Reply-To: <21775@nixpkgs.nixlore.dev>
-References: <21775@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jan 2017 12:30:35 +0000
+Message-ID: <21775.rc95354221@nixpkgs.nixlore.dev>
+In-Reply-To: <21775.rc95353320@nixpkgs.nixlore.dev>
+References: <21775@nixpkgs.nixlore.dev> <21775.rc95353320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21775#issuecomment-271563037
-X-GitHub-Login: DerTim1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21775#discussion_r95354221
+X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc No problem. I thought a build von a linux-system is always useful. :)
+> diff --git a/pkgs/development/interpreters/erlang/R19.nix b/pkgs/development/interpreters/erlang/R19.nix
+> @@ -45,6 +45,8 @@ stdenv.mkDerivation rec {
+>  
+>    preConfigure = ''
+>      ./otp_build autoconf
+> +  '' + optionalString stdenv.isDarwin ''
+> +    substituteInPlace configure --replace "sw_vers" "/usr/bin/sw_vers"
+
+So for me, running the "sw_vers" command without the prepended "/usr/bin/" works perfectly alright. I want to see if NixOS contains this already
