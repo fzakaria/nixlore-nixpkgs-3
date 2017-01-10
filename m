@@ -1,93 +1,88 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] graphviz: add darwin frameworks
-Date: Tue, 10 Jan 2017 22:38:24 +0000
-Message-ID: <21791.patch.6bdecbf1ba41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] imagemagick: add darwin frameworks
+Date: Tue, 10 Jan 2017 22:38:25 +0000
+Message-ID: <21791.patch.581a5aec887f@nixpkgs.nixlore.dev>
 In-Reply-To: <21791@nixpkgs.nixlore.dev>
 References: <21791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21791/commits/6bdecbf1ba4121c09ab120999e9f8cd3ca32f482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21791/commits/581a5aec887fc399a44fad4f2dae322395ab13ff
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/graphviz/2.32.nix    |  3 ++-
- pkgs/tools/graphics/graphviz/default.nix |  5 +++--
- pkgs/top-level/all-packages.nix          | 10 +++++++---
- 3 files changed, 12 insertions(+), 6 deletions(-)
+ pkgs/applications/graphics/ImageMagick/7.0.nix     | 3 ++-
+ pkgs/applications/graphics/ImageMagick/default.nix | 3 ++-
+ pkgs/top-level/all-packages.nix                    | 8 ++++++--
+ 3 files changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/graphics/graphviz/2.32.nix b/pkgs/tools/graphics/graphviz/2.32.nix
-index a09d60f788c7..c4a0981dbb3c 100644
---- a/pkgs/tools/graphics/graphviz/2.32.nix
-+++ b/pkgs/tools/graphics/graphviz/2.32.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchurl, pkgconfig, libpng, libjpeg, expat, libXaw
- , yacc, libtool, fontconfig, pango, gd, xorg, gts, gettext, cairo
-+, ApplicationServices
- }:
- 
- stdenv.mkDerivation rec {
-@@ -15,7 +16,7 @@ stdenv.mkDerivation rec {
-     [ pkgconfig libpng libjpeg expat libXaw yacc libtool fontconfig
-       pango gd gts
-     ] ++ stdenv.lib.optionals (xorg != null) [ xorg.xlibsWrapper xorg.libXrender ]
--    ++ stdenv.lib.optional (stdenv.system == "x86_64-darwin") gettext;
-+    ++ stdenv.lib.optionals stdenv.isDarwin [ ApplicationServices gettext ];
- 
-   CPPFLAGS = stdenv.lib.optionalString (stdenv.system == "x86_64-darwin") "-I${cairo.dev}/include/cairo";
- 
-diff --git a/pkgs/tools/graphics/graphviz/default.nix b/pkgs/tools/graphics/graphviz/default.nix
-index e815cded09a1..b0ccc5428bb8 100644
---- a/pkgs/tools/graphics/graphviz/default.nix
-+++ b/pkgs/tools/graphics/graphviz/default.nix
+diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
+index 3a0771a73ef7..f5c475ef93a9 100644
+--- a/pkgs/applications/graphics/ImageMagick/7.0.nix
++++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
 @@ -1,6 +1,7 @@
- { stdenv, fetchurl, pkgconfig, libpng, libjpeg, expat
- , yacc, libtool, fontconfig, pango, gd, xorg, gts, libdevil, gettext, cairo
- , flex
+ { lib, stdenv, fetchurl, fetchpatch, pkgconfig, libtool
+ , bzip2, zlib, libX11, libXext, libXt, fontconfig, freetype, ghostscript, libjpeg
+ , lcms2, openexr, libpng, librsvg, libtiff, libxml2, openjpeg, libwebp
 +, ApplicationServices
  }:
  
- stdenv.mkDerivation rec {
-@@ -20,9 +21,9 @@ stdenv.mkDerivation rec {
-     [ pkgconfig libpng libjpeg expat yacc libtool fontconfig gd gts libdevil flex pango
-     ] ++ stdenv.lib.optionals (xorg != null)
-       (with xorg; [ xlibsWrapper libXrender libXaw libXpm ])
--    ++ stdenv.lib.optional (stdenv.system == "x86_64-darwin") gettext;
-+    ++ stdenv.lib.optionals (stdenv.isDarwin) [ ApplicationServices gettext ];
+ let
+@@ -58,7 +59,7 @@ stdenv.mkDerivation rec {
+     ]
+     ++ lib.optionals (stdenv.cross.libc or null != "msvcrt")
+       [ openexr librsvg openjpeg ]
+-    ;
++    ++ lib.optional stdenv.isDarwin ApplicationServices;
  
--  CPPFLAGS = stdenv.lib.optionalString (xorg != null && stdenv.system == "x86_64-darwin")
-+  CPPFLAGS = stdenv.lib.optionalString (xorg != null && stdenv.isDarwin)
-     "-I${cairo.dev}/include/cairo";
+   propagatedBuildInputs =
+     [ bzip2 freetype libjpeg lcms2 ]
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index e7f0a6b11d99..3364a661e0c5 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv, fetchurl, fetchpatch, pkgconfig, libtool
+ , bzip2, zlib, libX11, libXext, libXt, fontconfig, freetype, ghostscript, libjpeg
+ , lcms2, openexr, libpng, librsvg, libtiff, libxml2, openjpeg, libwebp
++, ApplicationServices
+ }:
  
-   configureFlags = stdenv.lib.optional (xorg == null) "--without-x";
+ let
+@@ -70,7 +71,7 @@ stdenv.mkDerivation rec {
+     ]
+     ++ lib.optionals (stdenv.cross.libc or null != "msvcrt")
+       [ openexr librsvg openjpeg ]
+-    ;
++    ++ lib.optional stdenv.isDarwin ApplicationServices;
+ 
+   propagatedBuildInputs =
+     [ bzip2 freetype libjpeg lcms2 ]
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ed648b568c2d..ae8ea57eb017 100644
+index ae8ea57eb017..7fb528c6465c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1988,9 +1988,11 @@ in
-     pythonPackages = pypyPackages;
+@@ -13697,7 +13697,9 @@ in
+     ghostscript = null;
    };
  
--  graphviz = callPackage ../tools/graphics/graphviz { };
-+  graphviz = callPackage ../tools/graphics/graphviz {
+-  imagemagickBig = callPackage ../applications/graphics/ImageMagick { };
++  imagemagickBig = callPackage ../applications/graphics/ImageMagick {
 +    inherit (darwin.apple_sdk.frameworks) ApplicationServices;
 +  };
  
--  graphviz-nox = callPackage ../tools/graphics/graphviz {
-+  graphviz-nox = graphviz.override {
-     xorg = null;
-     libdevil = libdevil-nox;
-   };
-@@ -2005,7 +2007,9 @@ in
-    * that do want 2.32 but not 2.0 or 2.36. Please give a day's notice for
-    * objections before removal. The feature is libgraph.
-    */
--  graphviz_2_32 = callPackage ../tools/graphics/graphviz/2.32.nix { };
-+  graphviz_2_32 = callPackage ../tools/graphics/graphviz/2.32.nix {
-+    inherit (darwin.apple_sdk.frameworks) ApplicationServices;
-+  };
+   imagemagick7_light = lowPrio (imagemagick7.override {
+     bzip2 = null;
+@@ -13723,7 +13725,9 @@ in
+     ghostscript = null;
+   });
  
-   grin = callPackage ../tools/text/grin { };
-   ripgrep = callPackage ../tools/text/ripgrep { };
+-  imagemagick7Big = lowPrio (callPackage ../applications/graphics/ImageMagick/7.0.nix { });
++  imagemagick7Big = lowPrio (callPackage ../applications/graphics/ImageMagick/7.0.nix {
++    inherit (darwin.apple_sdk.frameworks) ApplicationServices;
++  });
+ 
+   # Impressive, formerly known as "KeyJNote".
+   impressive = callPackage ../applications/office/impressive { };
