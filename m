@@ -1,18 +1,23 @@
-From: "nhooyr" <nhooyr@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: how should a persistent folder for a package be created?
-Date: Tue, 10 Jan 2017 23:01:58 +0000
-Message-ID: <21793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlangR19: 19.1.6 -> 19.2
+Date: Tue, 10 Jan 2017 23:18:16 +0000
+Message-ID: <21775.rc95480301@nixpkgs.nixlore.dev>
+In-Reply-To: <21775.rc95353320@nixpkgs.nixlore.dev>
+References: <21775@nixpkgs.nixlore.dev> <21775.rc95353320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21793
-X-GitHub-Login: nhooyr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21775#discussion_r95480301
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/interpreters/erlang/R19.nix b/pkgs/development/interpreters/erlang/R19.nix
+> @@ -45,6 +45,8 @@ stdenv.mkDerivation rec {
+>  
+>    preConfigure = ''
+>      ./otp_build autoconf
+> +  '' + optionalString stdenv.isDarwin ''
+> +    substituteInPlace configure --replace "sw_vers" "/usr/bin/sw_vers"
 
-If I have a server (this server has a nix package) that allows users to upload files, where should I be storing these files? somewhere in /var/lib/myserver? and should the server be responsible for creating this folder or should the package create it?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21793
+@LnL7, I'm giving that a try locally now. If it works, I'll update this PR.
