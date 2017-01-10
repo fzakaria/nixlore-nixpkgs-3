@@ -1,15 +1,17 @@
-From: "roman" <roman@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (ZSH?) JAVA_HOME isn't set correctly when installed to the system profile
-Date: Fri, 23 Dec 2016 01:58:28 +0000
-Message-ID: <13653.c268928712@nixpkgs.nixlore.dev>
-In-Reply-To: <13653@nixpkgs.nixlore.dev>
-References: <13653@nixpkgs.nixlore.dev>
+Subject: Re: fatal error: 'CoreFoundation/CFAttributedString.h' file not found
+Date: Tue, 10 Jan 2017 02:22:22 +0000
+Message-ID: <13778.c271468308@nixpkgs.nixlore.dev>
+In-Reply-To: <13778@nixpkgs.nixlore.dev>
+References: <13778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13653#issuecomment-268928712
-X-GitHub-Login: roman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13778#issuecomment-271468308
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would like to know if there is a well documented workaround for this somewhere, trying to install `sbt-ensime` and it complains with this error, not sure if this is something that can be fixed the "nix way"... correct me if I'm wrong please.
+Yeah, so putting cf-private first in the list of inputs does seem to fix the problem. What you have to make sure though is that CoreText is inserted before all other frameworks (that depend on CF).
+
+see: f85fc4bbbff22db848ecc1cf0834c20d6c57cf57
