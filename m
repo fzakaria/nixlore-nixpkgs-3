@@ -1,23 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Anki: Darwin support
-Date: Tue, 10 Jan 2017 02:21:06 +0000
-Message-ID: <21681.rc95289617@nixpkgs.nixlore.dev>
-In-Reply-To: <21681.rc94827386@nixpkgs.nixlore.dev>
-References: <21681@nixpkgs.nixlore.dev> <21681.rc94827386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: load configuration files from global sysconfdir /etc
+Date: Tue, 10 Jan 2017 02:22:31 +0000
+Message-ID: <21648.c271468333@nixpkgs.nixlore.dev>
+In-Reply-To: <21648@nixpkgs.nixlore.dev>
+References: <21648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21681#discussion_r95289617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21648#issuecomment-271468333
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-> @@ -41,7 +43,8 @@ stdenv.mkDerivation rec {
->      sha256 = "11j682g2mn723sz3bh4i44ggq29z053zcggy0glzn63zh9mxdly3";
->    };
->  
-> -  patches = [ ./caps-fix.patch ];
-> +  patches = [ ./caps-fix.patch ]
-
-Note this patch was already here
+Out of curiosity, why load it from /etc, instead of a configuration in the nix store? This seems a bit antithetical to NixOS.
