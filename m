@@ -1,23 +1,44 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Anki: Darwin support
-Date: Tue, 10 Jan 2017 11:27:29 +0000
-Message-ID: <21681.rc95345568@nixpkgs.nixlore.dev>
-In-Reply-To: <21681.rc94827386@nixpkgs.nixlore.dev>
-References: <21681@nixpkgs.nixlore.dev> <21681.rc94827386@nixpkgs.nixlore.dev>
+Subject: compress-man-pages.sh broken by recent changes in 'master'
+Date: Tue, 10 Jan 2017 11:42:44 +0000
+Message-ID: <21777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21681#discussion_r95345568
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21777
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-> @@ -41,7 +43,8 @@ stdenv.mkDerivation rec {
->      sha256 = "11j682g2mn723sz3bh4i44ggq29z053zcggy0glzn63zh9mxdly3";
->    };
->  
-> -  patches = [ ./caps-fix.patch ];
-> +  patches = [ ./caps-fix.patch ]
+The following derivation used to work fine:
 
-Indeed, the changes are good now apart from the xcode dependency.
+~~~
+    ledgerEnv = self.stdenv.mkDerivation {
+      name = "ledger-env-0";
+      unpackPhase = ":";
+      installPhase = ''
+        mkdir -p $out/{bin,share}
+        ln -sv ${self.ledger2}/bin/ledger $out/bin/ledger2
+        ln -sv ${self.ledger3}/bin/ledger $out/bin/ledger3
+        ln -sv ledger3 $out/bin/ledger
+        ln -sv ${self.ledger3}/share/man $out/share/
+      '';
+    };
+~~~
+
+But now it's broken in current Nixpkgs `master`, giving the following error message:
+
+~~~~
+[...]
+'/nix/store/9mwh4azklkq62ss1rrpl0v0pv928q76f-ledger-env-0/share/man' -> '/nix/store/9szv7hrhplvw8b931bqv5fgpza91vcvb-ledger-3.1.1/share/man'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/9mwh4azklkq62ss1rrpl0v0pv928q76f-ledger-env-0
+gzipping man pages in /nix/store/9mwh4azklkq62ss1rrpl0v0pv928q76f-ledger-env-0
+/nix/store/cc7k5l8k7q0lqsanciz3q4mili9bwxpy-compress-man-pages.sh: line 13: /nix/store/9mwh4azklkq62ss1rrpl0v0pv928q76f-ledger-env-0/share/man/man1/ledger.1.gz.gz: Permission denied
+rm: cannot remove '/nix/store/9mwh4azklkq62ss1rrpl0v0pv928q76f-ledger-env-0/share/man/man1/ledger.1.gz.gz': No such file or directory
+builder for ‘/nix/store/ayhif4mj1zmvx6hij1nc79baas791gji-ledger-env-0.drv’ failed with exit code 1
+error: build of ‘/nix/store/ayhif4mj1zmvx6hij1nc79baas791gji-ledger-env-0.drv’ failed
+~~~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21777
