@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/geoip-updater: new service
-Date: Tue, 10 Jan 2017 11:01:23 +0000
-Message-ID: <16027.rc95341795@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jan 2017 14:17:20 +0000
+Message-ID: <16027.rc95370965@nixpkgs.nixlore.dev>
 In-Reply-To: <16027.rc95090700@nixpkgs.nixlore.dev>
 References: <16027@nixpkgs.nixlore.dev> <16027.rc95090700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16027#discussion_r95341795
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16027#discussion_r95370965
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                    *.gz)
 > +                        cmd_out=$("${pkgs.gzip}/bin/gzip" --decompress --force "$cf" 2>&1)
 
-I would keep the old ones around. I don't want nginx fail to start for instance, just because of temporary network issues.
+Agree.
