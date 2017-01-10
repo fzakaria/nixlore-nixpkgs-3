@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: New package: sbt-extras
-Date: Tue, 10 Jan 2017 17:55:37 +0000
-Message-ID: <21783.c271647889@nixpkgs.nixlore.dev>
-In-Reply-To: <21783@nixpkgs.nixlore.dev>
-References: <21783@nixpkgs.nixlore.dev>
+Subject: Re: compress-man-pages.sh broken by recent changes in 'master'
+Date: Tue, 10 Jan 2017 18:01:17 +0000
+Message-ID: <21777.c271649586@nixpkgs.nixlore.dev>
+In-Reply-To: <21777@nixpkgs.nixlore.dev>
+References: <21777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21783#issuecomment-271647889
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21777#issuecomment-271649586
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minus the parts where it auto-downloads sbt for you, I expect 😄
+Reading the compression hook, I can't see how it could ever work in this case.
