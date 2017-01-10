@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdeWrapper: postpone /share linking till final buildEnv
-Date: Tue, 10 Jan 2017 02:23:01 +0000
-Message-ID: <21771.merged.1484014981@nixpkgs.nixlore.dev>
-In-Reply-To: <21771@nixpkgs.nixlore.dev>
-References: <21771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jid: 0.6.1 -> 0.7.1
+Date: Tue, 10 Jan 2017 02:25:40 +0000
+Message-ID: <21773.merged.1484015140@nixpkgs.nixlore.dev>
+In-Reply-To: <21773@nixpkgs.nixlore.dev>
+References: <21773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21771
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21773
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 127b2fc7d8e75d9c2079c5b4061ad0ff634a96a3.
+Merged into master as 1f700e6a9a9b0f3d4b371b6ad92b7a7d433cf78d.
