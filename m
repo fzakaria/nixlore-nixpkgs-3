@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin packages get linked with two different copies of system framework, causing strange runtime errors
-Date: Mon, 09 Jan 2017 14:46:49 +0000
-Message-ID: <12346.c271302055@nixpkgs.nixlore.dev>
-In-Reply-To: <12346@nixpkgs.nixlore.dev>
-References: <12346@nixpkgs.nixlore.dev>
+Subject: Re: openssh VerifyHostKeyDNS=yes can not verify sshfp-rr via dnssec
+Date: Tue, 10 Jan 2017 14:15:34 +0000
+Message-ID: <12470.c271585661@nixpkgs.nixlore.dev>
+In-Reply-To: <12470@nixpkgs.nixlore.dev>
+References: <12470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12346#issuecomment-271302055
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12470#issuecomment-271585661
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See my suggestion in #20484 for what I think is necessary.
+Pushed 11696e29.
