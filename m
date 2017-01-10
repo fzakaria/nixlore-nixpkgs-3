@@ -1,8 +1,8 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/geoip-updater: new service
-Date: Tue, 10 Jan 2017 16:34:58 +0000
-Message-ID: <16027.closed.1484066098@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jan 2017 16:35:09 +0000
+Message-ID: <16027.reopened.1484066109@nixpkgs.nixlore.dev>
 In-Reply-To: <16027@nixpkgs.nixlore.dev>
 References: <16027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
