@@ -1,15 +1,23 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Godot: Packaging a Godot binary and running it only displays a gray window.
-Date: Tue, 10 Jan 2017 21:30:58 +0000
-Message-ID: <21743.c271704032@nixpkgs.nixlore.dev>
-In-Reply-To: <21743@nixpkgs.nixlore.dev>
-References: <21743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlangR19: 19.1.6 -> 19.2
+Date: Tue, 10 Jan 2017 21:39:39 +0000
+Message-ID: <21775.rc95463374@nixpkgs.nixlore.dev>
+In-Reply-To: <21775.rc95353320@nixpkgs.nixlore.dev>
+References: <21775@nixpkgs.nixlore.dev> <21775.rc95353320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21743#issuecomment-271704032
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21775#discussion_r95463374
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A program inside Steam is run in FHS user environments -- that is, something very resembling Ubuntu 12.04. You can try to run your stand-alone executable with `steam-run` and see if it works.
+> diff --git a/pkgs/development/interpreters/erlang/R19.nix b/pkgs/development/interpreters/erlang/R19.nix
+> @@ -45,6 +45,8 @@ stdenv.mkDerivation rec {
+>  
+>    preConfigure = ''
+>      ./otp_build autoconf
+> +  '' + optionalString stdenv.isDarwin ''
+> +    substituteInPlace configure --replace "sw_vers" "/usr/bin/sw_vers"
+
+Here's an example of a package that patches this with a hardcoded value: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/science/misc/root/sw_vers.patch
