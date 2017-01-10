@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Gajim OMEMO
-Date: Tue, 10 Jan 2017 14:39:34 +0000
-Message-ID: <21692.c271591794@nixpkgs.nixlore.dev>
-In-Reply-To: <21692@nixpkgs.nixlore.dev>
-References: <21692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashplayer: 24.0.0.186 -> 24.0.0.194
+Date: Tue, 10 Jan 2017 14:41:27 +0000
+Message-ID: <21778.c271592259@nixpkgs.nixlore.dev>
+In-Reply-To: <21778@nixpkgs.nixlore.dev>
+References: <21778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21692#issuecomment-271591794
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21778#issuecomment-271592259
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the flag is now enabled by default: https://github.com/NixOS/nixpkgs/commit/98bcca88134be2934b4d4947d880954b46d3f06c
+Thank you!
