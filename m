@@ -1,15 +1,23 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auctex: 11.89 -> 11.90
-Date: Wed, 11 Jan 2017 10:13:56 +0000
-Message-ID: <21798.c271830066@nixpkgs.nixlore.dev>
-In-Reply-To: <21798@nixpkgs.nixlore.dev>
-References: <21798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] update rustBeta and rustNightly
+Date: Wed, 11 Jan 2017 10:19:41 +0000
+Message-ID: <21800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21798#issuecomment-271830066
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21800
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lsix, are you using the auctex tex package ? I would be glad to know if it works for other guys.
+###### Motivation for this change
+rustBeta is out of date, cargo as well. Nightly fails to build currently.
+
+As the rust code has changed quite a lot recently, i needed to add more workaround to make it compile.
+Those should be merged up to rustc.nix once stable hits those issues.
+
+@Ericson2314
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21800
+base-commit: 5746eec9fd8b0180b11a3bb7bde109d4c9217a6d
