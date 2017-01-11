@@ -1,15 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesos module: add running tasks in service tests
-Date: Tue, 10 Jan 2017 13:24:28 +0000
-Message-ID: <19825.closed.1484054668@nixpkgs.nixlore.dev>
-In-Reply-To: <19825@nixpkgs.nixlore.dev>
-References: <19825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Lv2libs
+Date: Wed, 11 Jan 2017 01:26:23 +0000
+Message-ID: <20037.c271751364@nixpkgs.nixlore.dev>
+In-Reply-To: <20037@nixpkgs.nixlore.dev>
+References: <20037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19825
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20037#issuecomment-271751364
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@FRidh :  I was away for a while, but finally managed to rebase.
