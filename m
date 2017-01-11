@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 17
-Date: Wed, 11 Jan 2017 12:17:27 +0000
-Message-ID: <21803.c271854411@nixpkgs.nixlore.dev>
-In-Reply-To: <21803@nixpkgs.nixlore.dev>
-References: <21803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arbtt service: init
+Date: Wed, 11 Jan 2017 12:30:16 +0000
+Message-ID: <21570.c271856743@nixpkgs.nixlore.dev>
+In-Reply-To: <21570@nixpkgs.nixlore.dev>
+References: <21570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21803#issuecomment-271854411
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21570#issuecomment-271856743
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice work, @fpletz, you fixed the php7 issue a month ago :)
+Were there any other comments on this, or is it good to go?
