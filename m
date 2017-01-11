@@ -1,17 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syslog-ng: make sure the service activates
-Date: Wed, 11 Jan 2017 16:08:00 +0000
-Message-ID: <20211.c271910373@nixpkgs.nixlore.dev>
-In-Reply-To: <20211@nixpkgs.nixlore.dev>
-References: <20211@nixpkgs.nixlore.dev>
+Subject: Re: nixos/lib/make-disk-image: performance regression since 16.03
+Date: Wed, 11 Jan 2017 20:05:37 +0000
+Message-ID: <20471.c271978893@nixpkgs.nixlore.dev>
+In-Reply-To: <20471@nixpkgs.nixlore.dev>
+References: <20471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20211#issuecomment-271910373
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20471#issuecomment-271978893
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@basvandijk Thanks for the reminder. Sorry, I forgot about this because I wanted to do more tests before pushing.
-
-I've assigned myself to #20153 and will take care of it in the next few days.
+@domenkozar fundamentally, it doesn't seem like `nixos-install` should need `chroot`, right?
