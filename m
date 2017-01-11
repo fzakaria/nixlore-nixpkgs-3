@@ -1,15 +1,18 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auctex: 11.89 -> 11.90
-Date: Wed, 11 Jan 2017 09:59:59 +0000
-Message-ID: <21798.merged.1484128799@nixpkgs.nixlore.dev>
-In-Reply-To: <21798@nixpkgs.nixlore.dev>
-References: <21798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo: Do not make install in cargo
+Date: Wed, 11 Jan 2017 10:05:24 +0000
+Message-ID: <21799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21798
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21799
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5746eec9fd8b0180b11a3bb7bde109d4c9217a6d.
+cargo is already a cargo package, so why not build it with cargo
+and safe us the special cases.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21799
+base-commit: 5746eec9fd8b0180b11a3bb7bde109d4c9217a6d
