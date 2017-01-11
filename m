@@ -1,15 +1,18 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latex2html: init at 2016
-Date: Wed, 11 Jan 2017 21:46:59 +0000
-Message-ID: <21802.c272005368@nixpkgs.nixlore.dev>
-In-Reply-To: <21802@nixpkgs.nixlore.dev>
-References: <21802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: Remove 4.8
+Date: Wed, 11 Jan 2017 22:00:39 +0000
+Message-ID: <21816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21802#issuecomment-272005368
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21816
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92: I've ticked the "Allow edits from maintainers" box, so feel free to make any changes you see fit. I don't have the time for now.
+###### Motivation for this change
+The 4.8.x kernel series has been EOL'd, we should get rid of it before we close in on the next release.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21816
+base-commit: 5fa5ab0eedb1b1b03a4737e11a3f5789664c6537
