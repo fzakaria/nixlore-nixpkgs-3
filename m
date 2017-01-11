@@ -1,18 +1,15 @@
-From: "exi" <exi@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo: Do not make install in cargo
-Date: Wed, 11 Jan 2017 10:05:24 +0000
-Message-ID: <21799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo: Do not make install in cargo
+Date: Wed, 11 Jan 2017 10:05:25 +0000
+Message-ID: <21799.c271828120@nixpkgs.nixlore.dev>
+In-Reply-To: <21799@nixpkgs.nixlore.dev>
+References: <21799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21799
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21799#issuecomment-271828120
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cargo is already a cargo package, so why not build it with cargo
-and safe us the special cases.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21799
-base-commit: 5746eec9fd8b0180b11a3bb7bde109d4c9217a6d
+@exi, thanks for your PR! By analyzing the history of the files in this pull request, we identified @dvc94ch, @retrry and @the-kenny to be potential reviewers.
