@@ -1,19 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cjdns can't create keys in /etc
-Date: Wed, 11 Jan 2017 19:02:28 +0000
-Message-ID: <21038.c271962138@nixpkgs.nixlore.dev>
-In-Reply-To: <21038@nixpkgs.nixlore.dev>
-References: <21038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GIMP on Darwin (use Quartz)
+Date: Wed, 11 Jan 2017 20:43:36 +0000
+Message-ID: <20658.r16231113@nixpkgs.nixlore.dev>
+In-Reply-To: <20658@nixpkgs.nixlore.dev>
+References: <20658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21038#issuecomment-271962138
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20658#pullrequestreview-16231113
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ProtectSystem = "full" prevents writing the keys (/etc is read-only).
+Approved.
 
-pre-start should be refactored to a separate systemd service without
-that restriction, and cjdns run with that restriction in another
-service.
+my bad, I didn't realise this needed DYLD_FRAMEWORK_PATH
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
