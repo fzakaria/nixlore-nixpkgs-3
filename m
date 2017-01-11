@@ -1,43 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cjdns module doesnt support multiple networks
-Date: Wed, 11 Jan 2017 19:56:36 +0000
-Message-ID: <21813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Anki: Darwin support
+Date: Wed, 11 Jan 2017 20:09:35 +0000
+Message-ID: <21681.rc95661019@nixpkgs.nixlore.dev>
+In-Reply-To: <21681.rc95595634@nixpkgs.nixlore.dev>
+References: <21681@nixpkgs.nixlore.dev> <21681.rc95595634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21813
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21681#discussion_r95661019
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/libraries/portaudio/default.nix b/pkgs/development/libraries/portaudio/default.nix
+> @@ -12,30 +13,26 @@ stdenv.mkDerivation rec {
+>      ++ stdenv.lib.optional (!stdenv.isDarwin) alsaLib;
+>  
+>    configureFlags = stdenv.lib.optionals stdenv.isDarwin
+> -    [ "--build=x86_64" "--without-oss" "--enable-static" "--enable-shared" ];
+> +    [ "--disable-mac-universal" ];
 
-At the moment, there can be one cjdns network only.  It would be nice, if one could configure many independent cjdns networks.
-
-Now:
-```
-services.cjdns = {
-   enable = true;
-   ...
-}
-```
-Multiple networks:
-```
-services.cjdns.networks = {
-   home = {
-      enable = true;
-      ...
-   };
-   hyperboria = {
-      enable = true;
-      ...
-   };
-   test = {
-      enable = true;
-      ...
-   };
-}
-````
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21813
+it will just appear on stdenv..isDarwin
