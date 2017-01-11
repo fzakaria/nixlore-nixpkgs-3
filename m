@@ -1,15 +1,20 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auctex: 11.89 -> 11.90
-Date: Wed, 11 Jan 2017 10:20:29 +0000
-Message-ID: <21798.c271831473@nixpkgs.nixlore.dev>
-In-Reply-To: <21798@nixpkgs.nixlore.dev>
-References: <21798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add alacritty
+Date: Wed, 11 Jan 2017 10:22:50 +0000
+Message-ID: <21801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21798#issuecomment-271831473
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21801
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@layus actually no (I am a vim user). I have propagated here the release announcement I received, checked it builds properly but I do not use it.
+###### Motivation for this change
+Add alacritty.
+
+This package will only build once https://github.com/NixOS/nixpkgs/pull/21800 is merged
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21801
+base-commit: 44efd447b65df3bc76089900fe34efdb17854a55
