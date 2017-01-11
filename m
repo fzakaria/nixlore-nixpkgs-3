@@ -1,23 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Anki: Darwin support
-Date: Wed, 11 Jan 2017 20:30:20 +0000
-Message-ID: <21681.rc95665156@nixpkgs.nixlore.dev>
-In-Reply-To: <21681.rc95595634@nixpkgs.nixlore.dev>
-References: <21681@nixpkgs.nixlore.dev> <21681.rc95595634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GHC cross compilation native jailbreak and hsc2hs
+Date: Wed, 11 Jan 2017 20:33:00 +0000
+Message-ID: <21811.merged.1484166780@nixpkgs.nixlore.dev>
+In-Reply-To: <21811@nixpkgs.nixlore.dev>
+References: <21811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21681#discussion_r95665156
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21811
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/portaudio/default.nix b/pkgs/development/libraries/portaudio/default.nix
-> @@ -12,30 +13,26 @@ stdenv.mkDerivation rec {
->      ++ stdenv.lib.optional (!stdenv.isDarwin) alsaLib;
->  
->    configureFlags = stdenv.lib.optionals stdenv.isDarwin
-> -    [ "--build=x86_64" "--without-oss" "--enable-static" "--enable-shared" ];
-> +    [ "--disable-mac-universal" ];
-
-That's what I mean. Does it need to be conditional at all? Wouldn't a linux build just ignore the flag?
+Merged into master as e755dc3fd733ec6d399724cae29e44a81cf0aa4d.
