@@ -1,15 +1,23 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Anki: Darwin support
-Date: Wed, 11 Jan 2017 22:23:32 +0000
-Message-ID: <21681.c272014866@nixpkgs.nixlore.dev>
-In-Reply-To: <21681@nixpkgs.nixlore.dev>
-References: <21681@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jan 2017 22:27:52 +0000
+Message-ID: <21681.rc95686785@nixpkgs.nixlore.dev>
+In-Reply-To: <21681.rc95595634@nixpkgs.nixlore.dev>
+References: <21681@nixpkgs.nixlore.dev> <21681.rc95595634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21681#issuecomment-272014866
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21681#discussion_r95686785
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gist.github.com/9a33c428ab2748fcba50dd5727600bb4
+> diff --git a/pkgs/development/libraries/portaudio/default.nix b/pkgs/development/libraries/portaudio/default.nix
+> @@ -12,30 +13,26 @@ stdenv.mkDerivation rec {
+>      ++ stdenv.lib.optional (!stdenv.isDarwin) alsaLib;
+>  
+>    configureFlags = stdenv.lib.optionals stdenv.isDarwin
+> -    [ "--build=x86_64" "--without-oss" "--enable-static" "--enable-shared" ];
+> +    [ "--disable-mac-universal" ];
+
+The conditional is probably not needed but it will cause a rebuild without it.
