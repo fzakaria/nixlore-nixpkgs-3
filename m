@@ -1,37 +1,29 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sbot: init at 9d686ee70c6b2073da626fa08e38a8e988b5c5b4
-Date: Wed, 11 Jan 2017 16:16:10 +0000
-Message-ID: <21809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sbot: init at 9.4.2
+Date: Wed, 11 Jan 2017 16:16:11 +0000
+Message-ID: <21809.patch.b86b40d5d66d@nixpkgs.nixlore.dev>
+In-Reply-To: <21809@nixpkgs.nixlore.dev>
+References: <21809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21809/commits/b86b40d5d66df16fc1818601e2c33123b9d1e3ca
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package `sbot`
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/sbot/default.nix |   738 +
+ .../networking/sbot/generated.nix             | 11796 ++++++++++++++++
+ pkgs/top-level/all-packages.nix               |     2 +
+ 3 files changed, 12536 insertions(+)
+ create mode 100644 pkgs/applications/networking/sbot/default.nix
+ create mode 100644 pkgs/applications/networking/sbot/generated.nix
 
-I need help here. That's actually the first application from the node-js ecosystem I'm trying to package.
+[nixlore: this patch is 402981 bytes, so its hunks are left out. The file headers below are complete.]
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21809
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/applications/networking/sbot/default.nix b/pkgs/applications/networking/sbot/default.nix
+diff --git a/pkgs/applications/networking/sbot/generated.nix b/pkgs/applications/networking/sbot/generated.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/b86b40d5d66df16fc1818601e2c33123b9d1e3ca.patch
