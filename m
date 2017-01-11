@@ -1,15 +1,15 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: arduino: No GSettings schemas are installed on the system
-Date: Wed, 11 Jan 2017 13:36:51 +0000
-Message-ID: <21647.c271870019@nixpkgs.nixlore.dev>
-In-Reply-To: <21647@nixpkgs.nixlore.dev>
-References: <21647@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 17
+Date: Wed, 11 Jan 2017 13:41:52 +0000
+Message-ID: <21803.c271871090@nixpkgs.nixlore.dev>
+In-Reply-To: <21803@nixpkgs.nixlore.dev>
+References: <21803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21647#issuecomment-271870019
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21803#issuecomment-271871090
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i have tried to add `wrapGAppsHook` to `buildInputs` but it seams to be not enough.
+We're in good company with the openjpeg2 issues: https://security-tracker.debian.org/tracker/source-package/openjpeg2
