@@ -1,23 +1,23 @@
 From: "mdaiter" <mdaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Anki: Darwin support
-Date: Wed, 11 Jan 2017 10:44:12 +0000
-Message-ID: <21681.rc95553737@nixpkgs.nixlore.dev>
-In-Reply-To: <21681.patch.0ede72738db3@nixpkgs.nixlore.dev>
-References: <21681@nixpkgs.nixlore.dev> <21681.patch.0ede72738db3@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jan 2017 10:46:19 +0000
+Message-ID: <21681.rc95554106@nixpkgs.nixlore.dev>
+In-Reply-To: <21681.patch.74b206bce2ae@nixpkgs.nixlore.dev>
+References: <21681@nixpkgs.nixlore.dev> <21681.patch.74b206bce2ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21681#discussion_r95553737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21681#discussion_r95554106
 X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mplayer/default.nix b/pkgs/applications/video/mplayer/default.nix
-> @@ -199,6 +199,6 @@ stdenv.mkDerivation rec {
->      homepage = "http://mplayerhq.hu";
->      license = "GPL";
->      maintainers = [ stdenv.lib.maintainers.eelco stdenv.lib.maintainers.urkud ];
-> -    platforms = stdenv.lib.platforms.linux;
-> +    platforms = stdenv.lib.platforms.unix;
+> diff --git a/pkgs/development/libraries/qt-4.x/4.8/default.nix b/pkgs/development/libraries/qt-4.x/4.8/default.nix
+> @@ -4,7 +4,7 @@
+>  , libmng, which, mesaSupported, mesa, mesa_glu, openssl, dbus, cups, pkgconfig
+>  , libtiff, glib, icu, mysql, postgresql, sqlite, perl, coreutils, libXi
+>  , buildMultimedia ? stdenv.isLinux, alsaLib, gstreamer, gst_plugins_base
+> -, buildWebkit ? stdenv.isLinux
+> +, buildWebkit ? true
 
-Hesitations about changing this to "unix" when the title says "Darwin support". Unix is defined to be Linux, Darwin, FreeBSD, OpenBSD, NetBSD and Illumos; as defined here: https://github.com/NixOS/nixpkgs/blob/56904d7c423f2b13b37fbd29f39bbb4b52bc7824/lib/platforms.nix#L21 . This might want to be formatted as `with stdenv.lib.platforms; linux ++ darwin ;` to conform to the header.
+Why is this now set to `true`? Seems like a change for any library dependent on qt-4.8. Why not `buildWebkit ? stdenv.isLinux | stdenv.isDarwin`?
