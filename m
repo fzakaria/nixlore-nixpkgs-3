@@ -1,22 +1,36 @@
-From: "jdagilliland" <jdagilliland@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `stack setup` fails to compile a sanity check
-Date: Wed, 11 Jan 2017 00:50:26 +0000
-Message-ID: <21744.c271745267@nixpkgs.nixlore.dev>
-In-Reply-To: <21744@nixpkgs.nixlore.dev>
-References: <21744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atlas: change platforms to unix
+Date: Wed, 11 Jan 2017 02:03:12 +0000
+Message-ID: <21794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21744#issuecomment-271745267
-X-GitHub-Login: jdagilliland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21794
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But my `stack` executable comes from Nix:
-```
--> % readlink -f $(which stack)
-/nix/store/ic8kcv1sanm922h9xq75x52p51gqm0i5-stack-1.3.2/bin/stack
-```
-And as you can see from the original traceback, my `ld` executable comes from Nix too, and I have libgmp installed in Nix.
+The build succeeds on darwin and linux.
 
-I guess my real question is: given that I can get gmp inside a Nix-shell, how can I make the same resource available to tools I use under Nix, without being inside a Nix-shell.
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21794
+base-commit: acc889f5ed82c7fbdc3fb24bf3a767a875b8eb9c
