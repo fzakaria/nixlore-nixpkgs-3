@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 17
-Date: Wed, 11 Jan 2017 16:45:15 +0000
-Message-ID: <21803.c271921798@nixpkgs.nixlore.dev>
-In-Reply-To: <21803@nixpkgs.nixlore.dev>
-References: <21803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latex2html: init at 2016
+Date: Wed, 11 Jan 2017 17:08:33 +0000
+Message-ID: <21802.c271928490@nixpkgs.nixlore.dev>
+In-Reply-To: <21802@nixpkgs.nixlore.dev>
+References: <21802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21803#issuecomment-271921798
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21802#issuecomment-271928490
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc our kopete is new enough: https://portal.cert.dfn.de/adv/DFN-CERT-2017-0026/
+Good call! Thank you.
