@@ -1,15 +1,28 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "AtnNn" <AtnNn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Anki: Darwin support
-Date: Wed, 11 Jan 2017 22:31:46 +0000
-Message-ID: <21681.c272016783@nixpkgs.nixlore.dev>
-In-Reply-To: <21681@nixpkgs.nixlore.dev>
-References: <21681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] isabelle: 2016 -> 2016-1
+Date: Wed, 11 Jan 2017 22:32:54 +0000
+Message-ID: <21819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21681#issuecomment-272016783
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21819
+X-GitHub-Login: AtnNn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 see 7165b389084966b7a5c96e9b512b7312ae9c676d
+Update to newest version and fix #17659
+
+- [x] Tested using sandboxing
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21819
+base-commit: 5fa5ab0eedb1b1b03a4737e11a3f5789664c6537
