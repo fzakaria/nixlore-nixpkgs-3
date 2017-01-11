@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncthing-gtk cannot start: "ImportError: cannot import name Gtk"
-Date: Wed, 11 Jan 2017 17:16:20 +0000
-Message-ID: <21717.c271930733@nixpkgs.nixlore.dev>
-In-Reply-To: <21717@nixpkgs.nixlore.dev>
-References: <21717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] palemoon: init at 27.0.3
+Date: Wed, 11 Jan 2017 17:18:38 +0000
+Message-ID: <21726.c271931428@nixpkgs.nixlore.dev>
+In-Reply-To: <21726@nixpkgs.nixlore.dev>
+References: <21726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21717#issuecomment-271930733
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21726#issuecomment-271931428
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-how is it since #21721 has been merged?
+Just great. `status4evar` is mentioned in two places: default preferences, and installation manifest. Not anywhere else. Upstream packaging bug? Maybe just `sed` it out?
