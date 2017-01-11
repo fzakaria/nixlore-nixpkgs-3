@@ -1,16 +1,15 @@
-From: "exi" <exi@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add alacritty
-Date: Wed, 11 Jan 2017 12:37:23 +0000
-Message-ID: <21801.c271857980@nixpkgs.nixlore.dev>
-In-Reply-To: <21801@nixpkgs.nixlore.dev>
-References: <21801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auctex: 11.89 -> 11.90
+Date: Wed, 11 Jan 2017 12:38:12 +0000
+Message-ID: <21798.c271858152@nixpkgs.nixlore.dev>
+In-Reply-To: <21798@nixpkgs.nixlore.dev>
+References: <21798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21801#issuecomment-271857980
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21798#issuecomment-271858152
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gebner @the-kenny https://github.com/NixOS/nixpkgs/pull/21804
-Did not see the original discussion so i tried to introduce it again :)
+I am asking this because some time ago I turned this package into a tex package. The preview package provided by auctex is used by qtikz (ktikz on Kde). I would like to know if there are more ktikz users around here :-). Anyway, thanks for the update.
