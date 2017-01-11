@@ -1,23 +1,34 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Anki: Darwin support
-Date: Wed, 11 Jan 2017 22:27:52 +0000
-Message-ID: <21681.rc95686785@nixpkgs.nixlore.dev>
-In-Reply-To: <21681.rc95595634@nixpkgs.nixlore.dev>
-References: <21681@nixpkgs.nixlore.dev> <21681.rc95595634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atom: 1.12.9 -> 1.13.0
+Date: Wed, 11 Jan 2017 22:27:56 +0000
+Message-ID: <21817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21681#discussion_r95686785
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21817
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/portaudio/default.nix b/pkgs/development/libraries/portaudio/default.nix
-> @@ -12,30 +13,26 @@ stdenv.mkDerivation rec {
->      ++ stdenv.lib.optional (!stdenv.isDarwin) alsaLib;
->  
->    configureFlags = stdenv.lib.optionals stdenv.isDarwin
-> -    [ "--build=x86_64" "--without-oss" "--enable-static" "--enable-shared" ];
-> +    [ "--disable-mac-universal" ];
+###### Motivation for this change
+Update
 
-The conditional is probably not needed but it will cause a rebuild without it.
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21817
+base-commit: 5fa5ab0eedb1b1b03a4737e11a3f5789664c6537
