@@ -1,19 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/geoip-updater: new service
-Date: Thu, 12 Jan 2017 16:28:00 +0000
-Message-ID: <16027.c272210197@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jan 2017 16:38:07 +0000
+Message-ID: <16027.c272213064@nixpkgs.nixlore.dev>
 In-Reply-To: <16027@nixpkgs.nixlore.dev>
 References: <16027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16027#issuecomment-272210197
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16027#issuecomment-272213064
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed some timer weirdness too, with short interval.
+The only thing we can do with timers and short intervals is to specify in `interval` option description, that it adds randomized delay to that interval, so it will be inprecise for short intervals. 
 
-Just pushed an update with RemainAfterExit=true. I guess it's better that way. (Still, the design with the two services and the "conflict" feels a bit odd...)
-
-Is having a test for this service really needed? I was under the impression that tests couldn't use (external) networking, so either I'm wrong and we can write a test (if wanted) or else we have to write the test so that it creates a fake maxmind.com server.
+As for test, I think you're right, it will be hard to write such test. ping @kampfschlaefer for his opinion on using fake maxmind server.
