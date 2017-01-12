@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] palemoon: init at 27.0.3
-Date: Thu, 12 Jan 2017 21:53:26 +0000
-Message-ID: <21726.c272295633@nixpkgs.nixlore.dev>
-In-Reply-To: <21726@nixpkgs.nixlore.dev>
-References: <21726@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell --pure: non-POSIX locales do not work (by default)
+Date: Thu, 12 Jan 2017 22:00:15 +0000
+Message-ID: <21820.c272297392@nixpkgs.nixlore.dev>
+In-Reply-To: <21820@nixpkgs.nixlore.dev>
+References: <21820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21726#issuecomment-272295633
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21820#issuecomment-272297392
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe just sed it out?
-
-That works but it requires to copy the entire source (about 1GB unpacked) because the store is read only.
+Yes, that sounds good, at a quick glance, though I'm not certain of the top of my head whether the location for OS locale archive is the same on most distros (or easy to find in the script).
