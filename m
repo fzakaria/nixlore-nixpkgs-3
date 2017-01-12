@@ -1,12 +1,12 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.daphne: 0.15.0 -> 1.0.1
-Date: Thu, 12 Jan 2017 09:19:09 +0000
-Message-ID: <21831.patch.eeda593de45c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.channels: 0.17.3 -> 1.0.1
+Date: Thu, 12 Jan 2017 09:19:10 +0000
+Message-ID: <21831.patch.8b8bba90b7ce@nixpkgs.nixlore.dev>
 In-Reply-To: <21831@nixpkgs.nixlore.dev>
 References: <21831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21831/commits/eeda593de45ca095db982d0d30b7a6d79a4cdb14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21831/commits/8b8bba90b7ce4a2224b247c0d9af4a7e95fcb16f
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e58cc0f63feb..3feac773df99 100644
+index 3feac773df99..c407c3780d1b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5833,11 +5833,11 @@ in {
+@@ -2321,11 +2321,11 @@ in {
  
-   daphne = buildPythonPackage rec {
-     name = "daphne-${version}";
--    version = "0.15.0";
+   channels = buildPythonPackage rec {
+     name = "channels-${version}";
+-    version = "0.17.3";
 +    version = "1.0.1";
  
      src = pkgs.fetchurl {
-       url = "mirror://pypi/d/daphne/${name}.tar.gz";
--      sha256 = "095xdh10v8sqwyas02q72ij3ivd5qjg5ki5cvha0fpzd361izdnp";
-+      sha256 = "0l62bd9swv0k9qcpl2s8kj4mgl6qayi0krwkkg1x73a9y48xpi9z";
+       url = "mirror://pypi/c/channels/${name}.tar.gz";
+-      sha256 = "03nalz0mqjxqlgqwkmranair2c1amry2aw52dd78ihf07dfinnc9";
++      sha256 = "0m55qzifg47s0zndnh3w7fnpd3skcbkq3lv8m87xgmcrczl7x5mf";
      };
  
-     propagatedBuildInputs = with self; [ asgiref autobahn ];
+     # Files are missing in the distribution
