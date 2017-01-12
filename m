@@ -1,36 +1,27 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdesktop: 0.10.19 -> 1.0.0
-Date: Thu, 12 Jan 2017 08:31:54 +0000
-Message-ID: <21821.c272104053@nixpkgs.nixlore.dev>
-In-Reply-To: <21821@nixpkgs.nixlore.dev>
-References: <21821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [wip] Add pyobjc to nixpkgs
+Date: Thu, 12 Jan 2017 08:37:43 +0000
+Message-ID: <21829.rc95743466@nixpkgs.nixlore.dev>
+In-Reply-To: <21829.patch.28e7f556ce22@nixpkgs.nixlore.dev>
+References: <21829@nixpkgs.nixlore.dev> <21829.patch.28e7f556ce22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21821#issuecomment-272104053
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21829#discussion_r95743466
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does it build for you? I have this when trying:
+> diff --git a/pkgs/development/python-modules/pyobjc/default.nix b/pkgs/development/python-modules/pyobjc/default.nix
+> @@ -0,0 +1,173 @@
+> [...]
+> +        description = "Wrappers for the framework ${_name} on Mac OS X";
+> +        maintainers = [ stdenv.lib.maintainers.matthewbauer ];
+> +        license = stdenv.lib.licenses.mit;
+> +      };
+> +    };
+> +
+> +  frameworks = rec { # 3.1.1 corresponds to SDK 10.9 because we only have CF 10.9
+> +    Accounts = buildPyObjcFramework "Accounts" "3.1.1" "1jgasyz88mhl58ks1k06qqxd6ifzbkcjkir6ny0hjr6vc07lk99h" [ Cocoa ];
 
-```
-building path(s) ‘/nix/store/32p78l86cz96zfbxnbwcchp6k81kmgp5-telegram-desktop-1.0.0’
-unpacking source archive /nix/store/r3f3f9mp7acm2lcn0imc9diqzzypawiw-tdesktop-v1.0.0-src
-source root is tdesktop-v1.0.0-src
-applying patch /nix/store/16p3pj8xyl8y4ndjdi9ayazf95aaasw1-telegram-desktop-99bb051/aur-fixes.diff
-patching file Telegram/SourceFiles/platform/linux/linux_libs.cpp
-patching file Telegram/SourceFiles/platform/linux/linux_libs.h
-patching file Telegram/SourceFiles/stdafx.cpp
-patching file Telegram/gyp/Telegram.gyp
-Hunk #1 succeeded at 79 (offset 1 line).
-patching file Telegram/gyp/qt.gypi
-patching file Telegram/gyp/telegram_linux.gypi
-Hunk #2 FAILED at 42.
-1 out of 2 hunks FAILED -- saving rejects to file Telegram/gyp/telegram_linux.gypi.rej
-
-builder for ‘/nix/store/wcddn44614j8lx237b8lp0xfw93psgjy-telegram-desktop-1.0.0.drv’ failed with exit code 1
-error: build of ‘/nix/store/wcddn44614j8lx237b8lp0xfw93psgjy-telegram-desktop-1.0.0.drv’ failed
-```
-
-Supposedly you need to also update patch from AUR. FWIW I'm testing atop current unstable channel (I don't think it can influence a bad patch however).
+How do you deal with updates of these packages? Do you edit these hashes manually or automatically?
