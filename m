@@ -1,15 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "johbo" <johbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell --pure: non-POSIX locales do not work (by default)
-Date: Thu, 12 Jan 2017 22:00:15 +0000
-Message-ID: <21820.c272297392@nixpkgs.nixlore.dev>
-In-Reply-To: <21820@nixpkgs.nixlore.dev>
-References: <21820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xournal: Support gtk with quartz or x11 backend
+Date: Thu, 12 Jan 2017 22:01:57 +0000
+Message-ID: <21842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21820#issuecomment-272297392
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21842
+X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that sounds good, at a quick glance, though I'm not certain of the top of my head whether the location for OS locale archive is the same on most distros (or easy to find in the script).
+###### Motivation for this change
+
+Allows to use gtk2 with either quartz or x11 backend to build xournal on darwin.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21842
+base-commit: befc29454b6057969ebfc3cbd338c2e55d94114f
