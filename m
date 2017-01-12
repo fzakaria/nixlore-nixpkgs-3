@@ -1,100 +1,34 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GRUB install failure on recent master
-Date: Thu, 12 Jan 2017 09:16:26 +0000
-Message-ID: <21830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update python channels
+Date: Thu, 12 Jan 2017 09:19:08 +0000
+Message-ID: <21831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21830
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21831
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-A `nixos-rebuild switch` ends with the following:
-```
-building path(s) ‘/nix/store/1vwmbbk863daaph4s3j3yi0mappxk19k-nixos-system-andromedae-17.03.git
-.6e2d15c’
-updating GRUB 2 menu...
-installing the GRUB 2 boot loader on /dev/sda...
-Installing for i386-pc platform.
-You have a memory leak (not released memory pool):
- [0x14866f0] dtree
- [0x14867d0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x14866f0] dtree
- [0x14867d0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x14866f0] dtree
- [0x14867d0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x14866f0] dtree
- [0x14867d0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x14866f0] dtree
- [0x14867d0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x14866f0] dtree
- [0x14867d0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x14866f0] dtree
- [0x14867d0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x14866f0] dtree
- [0x14867d0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x14866f0] dtree
- [0x14867d0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x14866f0] dtree
- [0x14867d0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x14866f0] dtree
- [0x14867d0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x14866f0] dtree
- [0x14867d0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x14866f0] dtree
- [0x14867d0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x1486930] dtree
- [0x148bd50] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x1486930] dtree
- [0x148bd50] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x1486930] dtree
- [0x148bd50] dtree
-Internal error: Unreleased memory pool(s) found.
-/nix/store/1wgbs2w2qq4zr7rl57lll605lj35wshm-grub-2.x-2015-11-16/sbin/grub-install: error: attempt to install to encrypted disk without cryptodisk enabled. Set `GRUB_ENABLE_CRYPTODISK=y' in file `/nix/store/1wgbs2w2qq4zr7rl57lll605lj35wshm-grub-2.x-2015-11-16/etc/default/grub'.
-/nix/store/n6f6r34ni21zyj4xddw72bci4klk81j8-install-grub.pl: installation of GRUB on /dev/sda failed
-warning: error(s) occurred while switching to the new configuration
-```
-### Steps to reproduce
-1. nixpkgs commit `4488203d0c01671ef2b73e858c316865953bb3c0`
-2. nixos-rebuild switch
+###### Motivation for this change
 
-## Technical details
 
-* System: NixOS: 17.03.git.4488203
-* Nix version:nix-env (Nix) 1.11.4
-* Nixpkgs version: 17.03.git.4488203d0c
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/21830
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21831
+base-commit: 086fbfa3088defd3e6b0278161cdca792f1bd704
