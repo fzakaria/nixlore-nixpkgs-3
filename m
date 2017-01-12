@@ -1,27 +1,19 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ckb: init at 0.2.6
-Date: Thu, 12 Jan 2017 17:29:18 +0000
-Message-ID: <21836.rc95842318@nixpkgs.nixlore.dev>
-In-Reply-To: <21836.patch.ea7a8bf2d990@nixpkgs.nixlore.dev>
-References: <21836@nixpkgs.nixlore.dev> <21836.patch.ea7a8bf2d990@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell --pure: non-POSIX locales do not work (by default)
+Date: Thu, 12 Jan 2017 18:02:04 +0000
+Message-ID: <21820.c272235784@nixpkgs.nixlore.dev>
+In-Reply-To: <21820@nixpkgs.nixlore.dev>
+References: <21820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21836#discussion_r95842318
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21820#issuecomment-272235784
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ckb/default.nix b/pkgs/tools/misc/ckb/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "ccMSC";
-> +    repo = "ckb";
-> +    rev = "v${version}";
-> +    sha256 = "04h50qdzsbi77mj62jghr52i35vxvmhnvsb7pdfdq95ryry8bnwm";
-> +  };
-> +
-> +  buildInputs = [
+> WDYT?
 
-pkgconfig and qmakeHook can be nativeBuildInputs.
+IMO the point of `--pure` is precisely **not** to pick up all the stuff you normally have in your environment, including path to whatever locale archive your system is using at that moment.
+
+The package including all theoretically-supported locales is very big, so typically you don't want packages to depend on it (i.e. contain a reference to it).
