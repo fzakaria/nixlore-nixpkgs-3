@@ -1,30 +1,57 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] objc4: add objc/Object.h header
-Date: Thu, 12 Jan 2017 08:29:10 +0000
-Message-ID: <21829.patch.25fb0d1c8243@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] apple-sdk: add unlisted framework dependencies
+Date: Thu, 12 Jan 2017 08:29:11 +0000
+Message-ID: <21829.patch.66ab10cf385a@nixpkgs.nixlore.dev>
 In-Reply-To: <21829@nixpkgs.nixlore.dev>
 References: <21829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21829/commits/25fb0d1c82432e31b506c2037bccebea67bcffd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21829/commits/66ab10cf385a63b4bdd3bdd8bfa43f257b0a49ab
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/apple-source-releases/objc4/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/os-specific/darwin/apple-sdk/frameworks.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/objc4/default.nix b/pkgs/os-specific/darwin/apple-source-releases/objc4/default.nix
-index cea5fc9a4e2c..613e06f36bf3 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/objc4/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/objc4/default.nix
-@@ -18,6 +18,7 @@ appleDerivation {
-     cp runtime/OldClasses.subproj/List.h $out/include/objc/List.h
-     cp runtime/NSObjCRuntime.h $out/include/objc/NSObjCRuntime.h
-     cp runtime/NSObject.h $out/include/objc/NSObject.h
-+    cp runtime/Object.h $out/include/objc/Object.h
-     cp runtime/Protocol.h $out/include/objc/Protocol.h
-     cp runtime/hashtable.h $out/include/objc/hashtable.h
-     cp runtime/hashtable2.h $out/include/objc/hashtable2.h
+diff --git a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
+index 3ecb35114220..0e68c3efe7eb 100644
+--- a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
++++ b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
+@@ -6,7 +6,7 @@
+ 
+ with frameworks; with libs; {
+   AGL                     = [ Carbon OpenGL ];
+-  AVFoundation            = [ ApplicationServices CoreGraphics ];
++  AVFoundation            = [ ApplicationServices CoreGraphics CoreMedia MediaToolbox ];
+   AVKit                   = [];
+   Accounts                = [];
+   AddressBook             = [ Carbon CF ];
+@@ -68,7 +68,7 @@ with frameworks; with libs; {
+   Kernel                  = [ CF IOKit ];
+   LDAP                    = [];
+   LatentSemanticMapping   = [ Carbon CF ];
+-  MapKit                  = [];
++  MapKit                  = [ CoreLocation ];
+   MediaAccessibility      = [ CF CoreGraphics CoreText QuartzCore ];
+   MediaToolbox            = [ AudioToolbox CF CoreMedia ];
+   NetFS                   = [ CF ];
+@@ -85,7 +85,7 @@ with frameworks; with libs; {
+   QuickTime               = [ ApplicationServices AudioUnit Carbon CoreAudio CoreServices OpenGL QuartzCore ];
+   Ruby                    = [];
+   RubyCocoa               = [];
+-  SceneKit                = [];
++  SceneKit                = [ GLKit ];
+   ScreenSaver             = [];
+   Scripting               = [];
+   ScriptingBridge         = [];
+@@ -114,6 +114,6 @@ with frameworks; with libs; {
+   IOBluetooth         = [ IOKit ];
+   JavaVM              = [];
+   OpenDirectory       = [];
+-  Quartz              = [ QuickLook QTKit ];
++  Quartz              = [ QuickLook QTKit ImageCaptureCore ];
+   QuartzCore          = [ ApplicationServices CF CoreVideo OpenCL ];
+ }
