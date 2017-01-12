@@ -1,33 +1,35 @@
-From: "Ignat Loskutov" <loskutov@google.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tdesktop-1.0.0: fix the build
-Date: Thu, 12 Jan 2017 00:13:37 +0000
-Message-ID: <21821.patch.e06e8994e32c@nixpkgs.nixlore.dev>
-In-Reply-To: <21821@nixpkgs.nixlore.dev>
-References: <21821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] coq_HEAD: Update to the latest commit
+Date: Thu, 12 Jan 2017 01:19:02 +0000
+Message-ID: <21822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21821/commits/e06e8994e32c42c3faa69864ed19884473dce4c4
-X-GitHub-Login: loskutov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21822
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/telegram/tdesktop/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Testing an automatically generated nix file update, through https://github.com/rht/nixpkg-git-fetch-head/blob/master/nixpkg-git-fetch-head.sh.
+With tiny modification (e.g. replace the ls-remote HEAD tag with release tags), this could be used for other packages that mainly use `fetchgit`.
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-index c7d0c4752f28..bc2904cae77e 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-@@ -31,8 +31,8 @@ in stdenv.mkDerivation rec {
- 
-   tgaur = fetchgit {
-     url = "https://aur.archlinux.org/telegram-desktop.git";
--    rev = "99bb0519f14e23fafb6884fe296d34b6f8bed5c3";
--    sha256 = "0z5m3binbl06kk34plmfblhqz6hlnkbnjb93sam0c6c995k3sz82";
-+    rev = "957a76f9fb691486341bcf4781ad0ef3d16f6b69";
-+    sha256 = "01nrvvq0mrdyvamjgqr4z5aahyd1wrf28jyddpfsnixp2w5kxqj8";
-   };
- 
-   buildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21822
+base-commit: ee20e8964429288df5f8186c4d6b0771633be86d
