@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvi: link against libncurses as there is no libcurses
-Date: Thu, 12 Jan 2017 03:24:58 +0000
-Message-ID: <21827.c272066208@nixpkgs.nixlore.dev>
-In-Reply-To: <21827@nixpkgs.nixlore.dev>
-References: <21827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add alacritty
+Date: Thu, 12 Jan 2017 04:22:35 +0000
+Message-ID: <21801.c272072720@nixpkgs.nixlore.dev>
+In-Reply-To: <21801@nixpkgs.nixlore.dev>
+References: <21801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21827#issuecomment-272066208
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21801#issuecomment-272072720
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@srp, thanks for your PR! By analyzing the history of the files in this pull request, we identified @wkennington, @edolstra and @MarcWeber to be potential reviewers.
+I was unable to build locally due to the Rust compiler stopping compilation with:
+
+> udp_clone_smoke has been running for over 60 seconds
+
+But was able to build by overriding it with `rustPlatform = (makeRustPlatform rustNightlyBin);` - tried it out, it runs well!
