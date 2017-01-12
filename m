@@ -1,35 +1,34 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] udev service: verify that hwdb is generated without errors
-Date: Thu, 12 Jan 2017 08:23:01 +0000
-Message-ID: <21828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] udev service: verify that hwdb is generated without errors
+Date: Thu, 12 Jan 2017 08:23:02 +0000
+Message-ID: <21828.patch.6dbcf7d2e93e@nixpkgs.nixlore.dev>
+In-Reply-To: <21828@nixpkgs.nixlore.dev>
+References: <21828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21828/commits/6dbcf7d2e93eb204fd468ca540c37350b97051ea
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Catch errors in hwdb generation.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/hardware/udev.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21828
-base-commit: 715ff285b65bbdfd747c1db1e904a22740528431
+diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+index 14d65978c320..028907693a5a 100644
+--- a/nixos/modules/services/hardware/udev.nix
++++ b/nixos/modules/services/hardware/udev.nix
+@@ -143,7 +143,10 @@ let
+       done
+ 
+       echo "Generating hwdb database..."
+-      ${udev}/bin/udevadm hwdb --update --root=$(pwd)
++      # hwdb --update doesn't return error code even on errors!
++      res="$(${udev}/bin/udevadm hwdb --update --root=$(pwd) 2>&1)"
++      echo "$res"
++      [ -z "$(echo "$res" | egrep '^Error')" ]
+       mv etc/udev/hwdb.bin $out
+     '';
+ 
