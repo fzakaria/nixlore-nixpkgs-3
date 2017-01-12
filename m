@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "joamaki" <joamaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clean up or refactor all-packages.nix
-Date: Thu, 12 Jan 2017 13:56:28 +0000
-Message-ID: <7866.closed.1484229388@nixpkgs.nixlore.dev>
-In-Reply-To: <7866@nixpkgs.nixlore.dev>
-References: <7866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-vm-tools: Add kernel modules for shared folders support
+Date: Thu, 12 Jan 2017 19:29:18 +0000
+Message-ID: <8004.c272258272@nixpkgs.nixlore.dev>
+In-Reply-To: <8004@nixpkgs.nixlore.dev>
+References: <8004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7866
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8004#issuecomment-272258272
+X-GitHub-Login: joamaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Heh, don't actually remember at all why the patches were necessary and as I don't actually have a VMware license anymore it'd be great if someone could take this over. @jekor?
