@@ -1,23 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] add nix-prefetch-source
-Date: Thu, 12 Jan 2017 11:13:31 +0000
-Message-ID: <21734.c272137573@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jan 2017 11:53:56 +0000
+Message-ID: <21734.c272145023@nixpkgs.nixlore.dev>
 In-Reply-To: <21734@nixpkgs.nixlore.dev>
 References: <21734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21734#issuecomment-272137573
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21734#issuecomment-272145023
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> rename it to something less canonical-sounding than "nix-prefetch-source" (if you have ideas?)
+I am still 👎 on this PR since it adds another way how to run updates for packages in nixpkgs.
 
-`nix-prefetch-and-update`?
-
-> move the importSource helper into a passthru attribute of the package instead of directly in lib
-
-How about moving it to `tools/package-management/nix-prefetch-and-update`, alongside `nix-prefetch-scripts`?
-
-I’d merge, since I think it’s a valuable addition. Once nicer ways come around we can merge the packages to them.
+I don't have time during the week but I would like to look over the coming weekend the ideas from this PR and #21766 and make sure they work with ``maintainers/scripts/update.nix`` and propose a new PR with changes we can all agree upon. I'm sure if I would documented my work on ``./maintainers/scripts/updates.nix`` properly then this would avoid this confusion or at least part of it. I'll make sure docs are also part of my weekend todo.
