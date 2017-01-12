@@ -1,34 +1,32 @@
-From: "srp" <srp@users.noreply.github.com>
+From: "Scott R. Parish" <srparish@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvi: link against libncurses as there is no libcurses
-Date: Thu, 12 Jan 2017 03:24:56 +0000
-Message-ID: <21827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvi: fix linking with ncurses
+Date: Thu, 12 Jan 2017 03:24:57 +0000
+Message-ID: <21827.patch.4c1703786c82@nixpkgs.nixlore.dev>
+In-Reply-To: <21827@nixpkgs.nixlore.dev>
+References: <21827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21827/commits/4c1703786c82898281c815b7958a896a12340306
 X-GitHub-Login: srp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/nvi/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21827
-base-commit: dd3c2876426c6e1668e647a5efeb09117465f59f
+diff --git a/pkgs/applications/editors/nvi/default.nix b/pkgs/applications/editors/nvi/default.nix
+index 89762d5bc333..82c89ebdca6e 100644
+--- a/pkgs/applications/editors/nvi/default.nix
++++ b/pkgs/applications/editors/nvi/default.nix
+@@ -19,7 +19,8 @@ stdenv.mkDerivation rec {
+   patchPhase = ''
+     sed -i build/configure \
+       -e s@vi_cv_path_preserve=no@vi_cv_path_preserve=/tmp/vi.recover@ \
+-      -e s@/var/tmp@@
++      -e s@/var/tmp@@ \
++      -e s@-lcurses@-lncurses@
+   '';
+ 
+   configurePhase = ''
