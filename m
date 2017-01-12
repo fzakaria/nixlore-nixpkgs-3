@@ -1,12 +1,12 @@
 From: "Ignat Loskutov" <loskutov@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tdesktop: 0.10.19 -> 1.0.0
-Date: Thu, 12 Jan 2017 00:13:36 +0000
-Message-ID: <21821.patch.38060ad9fca5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tdesktop-1.0.0: fix the build
+Date: Thu, 12 Jan 2017 00:13:37 +0000
+Message-ID: <21821.patch.e06e8994e32c@nixpkgs.nixlore.dev>
 In-Reply-To: <21821@nixpkgs.nixlore.dev>
 References: <21821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21821/commits/38060ad9fca53a05cd4d8ace59bf5f0c25f75dfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21821/commits/e06e8994e32c42c3faa69864ed19884473dce4c4
 X-GitHub-Login: loskutov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-index c07258a78371..c7d0c4752f28 100644
+index c7d0c4752f28..bc2904cae77e 100644
 --- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-@@ -19,14 +19,14 @@ let
- 
- in stdenv.mkDerivation rec {
-   name = "telegram-desktop-${version}";
--  version = "0.10.19";
-+  version = "1.0.0";
-   qtVersion = lib.replaceStrings ["."] ["_"] packagedQt;
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${version}";
--    sha256 = "1p07kxfmcd90sx9bq046x03h1h807vs0pn64lfghr6m6ln8z44s3";
-+    sha256 = "1qxzi82cgd8klk6rn83rzrmik0s76alarfaknknww5iw5px7gi8b";
-   };
+@@ -31,8 +31,8 @@ in stdenv.mkDerivation rec {
  
    tgaur = fetchgit {
+     url = "https://aur.archlinux.org/telegram-desktop.git";
+-    rev = "99bb0519f14e23fafb6884fe296d34b6f8bed5c3";
+-    sha256 = "0z5m3binbl06kk34plmfblhqz6hlnkbnjb93sam0c6c995k3sz82";
++    rev = "957a76f9fb691486341bcf4781ad0ef3d16f6b69";
++    sha256 = "01nrvvq0mrdyvamjgqr4z5aahyd1wrf28jyddpfsnixp2w5kxqj8";
+   };
+ 
+   buildInputs = [
