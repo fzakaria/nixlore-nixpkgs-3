@@ -1,31 +1,38 @@
-From: "exi" <exi@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: enable codegen units and parallel building
-Date: Thu, 12 Jan 2017 22:35:12 +0000
-Message-ID: <21742.c272305764@nixpkgs.nixlore.dev>
-In-Reply-To: <21742@nixpkgs.nixlore.dev>
-References: <21742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix: Revert "nix: 1.11.4 -> 1.11.5"
+Date: Thu, 12 Jan 2017 22:46:54 +0000
+Message-ID: <21843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21742#issuecomment-272305764
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21843
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 this might have broken the build:
-http://hydra.nixos.org/build/46497849/nixlog/1
+###### Motivation for this change
 
-errors like:
-```
-thread '[compile-fail] compile-fail/proc-macro/load-panic.rs' panicked at 'explicit panic', /tmp/nix-build-rustc-1.14.drv-0/rust-e8a0123/src/tools/compiletest/src/runtest.rs:2394
+There is a critical bug in 1.11.5, namely
+https://github.com/NixOS/nix/issues/1186; it breaks many uses of nix-shell.
 
----- [compile-fail] compile-fail/macro-crate-doesnt-resolve.rs stdout ----
-	
+This reverts commit 0108c31e22ea9500c8f81da436e8756cefec83ed.
 
-executing x86_64-unknown-linux-gnu/stage2/bin/rustc /tmp/nix-build-rustc-1.14.drv-0/rust-e8a0123/src/test/compile-fail-fulldeps/auxiliary/macro_crate_test.rs -L x86_64-unknown-linux-gnu/test/compile-fail-fulldeps/ --target=x86_64-unknown-linux-gnu --error-format json --crate-type=dylib -L x86_64-unknown-linux-gnu/test/compile-fail-fulldeps/macro-crate-doesnt-resolve.stage2-x86_64-unknown-linux-gnu.compile-fail.libaux -C prefer-dynamic --out-dir x86_64-unknown-linux-gnu/test/compile-fail-fulldeps/macro-crate-doesnt-resolve.stage2-x86_64-unknown-linux-gnu.compile-fail.libaux --cfg rtopt -C rpath -O -L x86_64-unknown-linux-gnu/rt
-------stdout------------------------------
+###### Things done
 
-------stderr------------------------------
-{"message":"could not write output to x86_64-unknown-linux-gnu/test/compile-fail-fulldeps/macro-crate-doesnt-resolve.stage2-x86_64-unknown-linux-gnu.compile-fail.libaux/macro_crate_test.0.o: No such file or directory","code":null,"level":"error","spans":[],"children":[],"rendered":null}
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21843
+base-commit: befc29454b6057969ebfc3cbd338c2e55d94114f
