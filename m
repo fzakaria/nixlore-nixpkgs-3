@@ -1,15 +1,21 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "johbo" <johbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: Revert "nix: 1.11.4 -> 1.11.5"
-Date: Thu, 12 Jan 2017 22:46:56 +0000
-Message-ID: <21843.c272308350@nixpkgs.nixlore.dev>
-In-Reply-To: <21843@nixpkgs.nixlore.dev>
-References: <21843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Do not trim trailing whitespace in patch files
+Date: Thu, 12 Jan 2017 22:49:10 +0000
+Message-ID: <21844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21843#issuecomment-272308350
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21844
+X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Baughn, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @vcunat and @dezgeg to be potential reviewers.
+###### Motivation for this change
+
+The automatic removal of trailing whitespace can cause trouble when working on a patch file. It can lead to hunks not being applied anymore.
+
+This change switches it off for files ending in `.diff` and `.patch`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21844
+base-commit: befc29454b6057969ebfc3cbd338c2e55d94114f
