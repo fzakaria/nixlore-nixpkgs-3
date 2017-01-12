@@ -1,50 +1,54 @@
-From: "Kier Davis" <kierdavis@gmail.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3blocks: search for config in correct system directory
-Date: Thu, 12 Jan 2017 20:47:21 +0000
-Message-ID: <21839.patch.90b3648f9c36@nixpkgs.nixlore.dev>
-In-Reply-To: <21839@nixpkgs.nixlore.dev>
-References: <21839@nixpkgs.nixlore.dev>
+Subject: Improve documentation on how to generate NixOS ISO
+Date: Thu, 12 Jan 2017 20:58:59 +0000
+Message-ID: <21840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21839/commits/90b3648f9c36f4f078ed6d0ff3682fe88ddf663a
-X-GitHub-Login: kierdavis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21840
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The SYSCONFDIR variable used in the Makefile servers two purposes:
+## Issue description
+Following steps in [NixOS Manual chapter 31.](http://nixos.org/nixos/manual/index.html#sec-building-cd) failes.
 
-1) During buildPhase, it is hardcoded into the executable as one of
-   the locations that will be searched for the i3blocks.conf config
-   file. We want this set to "/etc", so that "/etc/i3blocks.conf"
-   will be automatically loaded if it exists, as specified in the
-   manpage.
+### Steps to reproduce
+#### Approach setting NIXOS_CONFIG in read-only nixos/
+```
+$ export NIXOS_CONFIG=/etc/nixos/configuration.nix
+$ cd ~/.nix-defexpr/channels_root/nixos/nixos
+$ nix-build -A config.system.build.isoImage -I nixos-config=modules/installer/cd-dvd/installation-cd-minimal.nix
+error: attribute ‘isoImage’ in selection path ‘config.system.build.isoImage’ not found
+```
+Analysis: nixos/default.nix includes via ./lib/from-env.nix NIXOS_CONFIG and not nixos-config.
 
-2) During installPhase, it specifies the location that the sample
-   i3blocks.conf should be installed to. We want this to be "$out/etc".
+#### Approach without NIXOS_CONFIG in read-only nixos/
 
-Case 2 was already handled correctly, but case 1 was not. This resulted
-in i3blocks instead searching for i3blocks.conf in the default value of
-SYSCONFDIR, which is "/usr/local/etc", a directory which generally does
-not exist on NixOS. This commit remedies this problem by setting
-SYSCONFDIR=/etc during buildPhase.
+```
+$ cd ~/.nix-defexpr/channels_root/nixos/nixos
+$ nix-build -A config.system.build.isoImage -I nixos-config=modules/installer/cd-dvd/installation-cd-minimal.nix
+...
+error: creating a garbage collector root (/nix/store/933gjnzyi22z4l0qbsnhvm7r7136g144-nixos-17.03pre98682.f673243/nixos/nixos/result) in the Nix store is forbidden (are you running nix-build inside the store?)
+```
+It seems, that write access is needed in current working directory.
 
-A minor stylistic fix (correcting a usage of "makeFlags" to "buildFlags"
-in the expression) has also been applied in this commit.
+#### Approach without NIXOS_CONFIG in writeable nixos/
+```
+$ git clone --branch nixos-unstable https://github.com/NixOS/nixpkgs-channels.git nixpkgs
+$ cd nixpkgs/nixos
+$ nix-build -A config.system.build.isoImage -I nixos-config=modules/installer/cd-dvd/installation-cd-minimal.nix
+...
+Making image hybrid...
+/nix/store/askpf8v8gmy14cwqayn0yx0h88zl8cyz-nixos-17.03.git.f673243-x86_64-linux.iso
+```
+It created an image, but without my custom configuration.nix.
+
+## Technical details
+
+* System: 17.03pre98682.f673243 (Gorilla)
+* Nix version: 1.11.5
+* Nixpkgs version: 17.03pre98682.f673243
+
 ---
- pkgs/applications/window-managers/i3/blocks.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/window-managers/i3/blocks.nix b/pkgs/applications/window-managers/i3/blocks.nix
-index c3880b92bdf8..496da4232a40 100644
---- a/pkgs/applications/window-managers/i3/blocks.nix
-+++ b/pkgs/applications/window-managers/i3/blocks.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "c64720057e22cc7cac5e8fcd58fd37e75be3a7d5a3cb8995841a7f18d30c0536";
-   };
- 
--  makeFlags = "all";
-+  buildFlags = "SYSCONFDIR=/etc all";
-   installFlags = "PREFIX=\${out} VERSION=${version}";
- 
-   meta = with stdenv.lib; {
+GitHub: https://github.com/NixOS/nixpkgs/issues/21840
