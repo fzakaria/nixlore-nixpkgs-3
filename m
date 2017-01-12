@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Weird Behaviour after trying to switch TTYs
-Date: Thu, 12 Jan 2017 14:06:35 +0000
-Message-ID: <21497.c272171254@nixpkgs.nixlore.dev>
-In-Reply-To: <21497@nixpkgs.nixlore.dev>
-References: <21497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] services.logstash: default options, examples and address update
+Date: Thu, 12 Jan 2017 17:36:31 +0000
+Message-ID: <21311.c272229246@nixpkgs.nixlore.dev>
+In-Reply-To: <21311@nixpkgs.nixlore.dev>
+References: <21311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21497#issuecomment-272171254
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21311#issuecomment-272229246
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg Do you think  intel-gfx@lists.freedesktop.org would fit?
+I've restarted the Travis job, as this looks like a temporary problem. @makefu can you reproduce the error reported by @Mic92 and if so do you plan to fix it?
