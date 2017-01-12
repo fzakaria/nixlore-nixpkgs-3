@@ -1,50 +1,30 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] py2app: init at 0.10
-Date: Thu, 12 Jan 2017 08:29:09 +0000
-Message-ID: <21829.patch.96181e65821e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] objc4: add objc/Object.h header
+Date: Thu, 12 Jan 2017 08:29:10 +0000
+Message-ID: <21829.patch.25fb0d1c8243@nixpkgs.nixlore.dev>
 In-Reply-To: <21829@nixpkgs.nixlore.dev>
 References: <21829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21829/commits/96181e65821e187450a216bb4f72c426e4885cf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21829/commits/25fb0d1c82432e31b506c2037bccebea67bcffd0
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ pkgs/os-specific/darwin/apple-source-releases/objc4/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fe646cdb34de..62fb2dd3f0c6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19427,6 +19427,27 @@ in {
-   };
- 
- 
-+  py2app = buildPythonPackage rec {
-+    name = "py2app-0.10";
-+
-+    src = pkgs.fetchurl {
-+      url = "mirror://pypi/p/py2app/${name}.tar.gz";
-+      sha256 = "0pmaxrvx2vnlgsdlbzqr32v2j0n81n07x4xrc2nigfdnrxsxvcc2";
-+    };
-+
-+    doCheck = false;
-+
-+    propagatedBuildInputs = with self; [ altgraph macholib modulegraph ];
-+
-+    meta = {
-+      description = "Create standalone Mac OS X applications with Python";
-+      homepage = "https://pythonhosted.org/py2app/";
-+      license = licenses.mit;
-+      platforms = platforms.darwin;
-+    };
-+  };
-+
-+
-   pyacoustid = buildPythonPackage rec {
-     name = "pyacoustid-1.1.0";
- 
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/objc4/default.nix b/pkgs/os-specific/darwin/apple-source-releases/objc4/default.nix
+index cea5fc9a4e2c..613e06f36bf3 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/objc4/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/objc4/default.nix
+@@ -18,6 +18,7 @@ appleDerivation {
+     cp runtime/OldClasses.subproj/List.h $out/include/objc/List.h
+     cp runtime/NSObjCRuntime.h $out/include/objc/NSObjCRuntime.h
+     cp runtime/NSObject.h $out/include/objc/NSObject.h
++    cp runtime/Object.h $out/include/objc/Object.h
+     cp runtime/Protocol.h $out/include/objc/Protocol.h
+     cp runtime/hashtable.h $out/include/objc/hashtable.h
+     cp runtime/hashtable2.h $out/include/objc/hashtable2.h
