@@ -1,27 +1,17 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Normalize bootstrapping
-Date: Fri, 13 Jan 2017 18:07:13 +0000
-Message-ID: <21415.rc96042114@nixpkgs.nixlore.dev>
-In-Reply-To: <21415.rc95991942@nixpkgs.nixlore.dev>
-References: <21415@nixpkgs.nixlore.dev> <21415.rc95991942@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jan 2017 18:10:07 +0000
+Message-ID: <21415.r16617066@nixpkgs.nixlore.dev>
+In-Reply-To: <21415@nixpkgs.nixlore.dev>
+References: <21415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21415#discussion_r96042114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21415#pullrequestreview-16617066
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-> @@ -58,16 +58,11 @@ let
-> [...]
->  
-> -  # stdenvOverrides is used to avoid circular dependencies for building
-> -  # the standard build environment. This mechanism uses the override
-> -  # mechanism to implement some staged compilation of the stdenv.
-> -  #
-> -  # We don't want stdenv overrides in the case of cross-building, or
-> -  # otherwise the basic overridden packages will not be built with the
-> -  # crossStdenv adapter.
+Changes requested.
 
-:+1:
+Just the one indexing issue but overall looks good!
