@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3blocks: search for config in correct system directory
-Date: Fri, 13 Jan 2017 15:58:28 +0000
-Message-ID: <21839.c272477897@nixpkgs.nixlore.dev>
-In-Reply-To: <21839@nixpkgs.nixlore.dev>
-References: <21839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minikube: 0.13.1 -> 0.15.0
+Date: Fri, 13 Jan 2017 16:08:33 +0000
+Message-ID: <21857.merged.1484323713@nixpkgs.nixlore.dev>
+In-Reply-To: <21857@nixpkgs.nixlore.dev>
+References: <21857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21839#issuecomment-272477897
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21857
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see what you're getting at, and I'll up a PR :-)
+Merged into master as af299d94ebc383b391dc58f165f40e8b4e25897a.
