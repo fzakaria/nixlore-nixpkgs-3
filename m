@@ -1,30 +1,15 @@
-From: "outergod" <outergod@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GDM doesn't unlock the GNOME keyring
-Date: Fri, 13 Jan 2017 16:29:13 +0000
-Message-ID: <21859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3blocks: specify supported platforms
+Date: Fri, 13 Jan 2017 16:34:52 +0000
+Message-ID: <21858.merged.1484325292@nixpkgs.nixlore.dev>
+In-Reply-To: <21858@nixpkgs.nixlore.dev>
+References: <21858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21859
-X-GitHub-Login: outergod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21858
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-GDM's PAM modules are currently built so that the password stack of the keyring PAM module get loaded *before* a password input module is loaded, which results in the keyring never being unlocked automatically.
-
-### Steps to reproduce
-
-1. Log in with GDM
-2. Try to use an application that has its password stored in GNOME keyring
-3. It will ask you for the unlock password
-
-## Technical details
-
-* System: 16.09.git.fd1dbe5 (Flounder)
-* Nix version: nix-env (Nix) 1.11.4
-* Nixpkgs version: 16.09.1465.fd1dbe5
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21859
+Merged into master as f30a854844b24b9c2ece4fa9cca6956c6a14e1cd.
