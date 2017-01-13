@@ -1,15 +1,34 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvi: link against libncurses as there is no libcurses
-Date: Fri, 13 Jan 2017 10:44:48 +0000
-Message-ID: <21827.merged.1484304288@nixpkgs.nixlore.dev>
-In-Reply-To: <21827@nixpkgs.nixlore.dev>
-References: <21827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tensorflow: add 0.12.0
+Date: Fri, 13 Jan 2017 10:48:04 +0000
+Message-ID: <21854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21827
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21854
+X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbe3a9c2290c2cc2e25e5252ed754b805db33c92.
+###### Motivation for this change
+Bring popular machine learning framework up to date. Make it compatible with Python3 packages.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21854
+base-commit: fbe3a9c2290c2cc2e25e5252ed754b805db33c92
