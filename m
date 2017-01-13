@@ -1,29 +1,27 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hydra not building - known issue, but no warning in manual for hydra
-Date: Fri, 13 Jan 2017 03:36:10 +0000
-Message-ID: <21424.c272352987@nixpkgs.nixlore.dev>
-In-Reply-To: <21424@nixpkgs.nixlore.dev>
-References: <21424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make cross-compiling with the crossSystem argument work (v2)
+Date: Fri, 13 Jan 2017 03:38:56 +0000
+Message-ID: <21388.rc95933054@nixpkgs.nixlore.dev>
+In-Reply-To: <21388.patch.3d3836bde367@nixpkgs.nixlore.dev>
+References: <21388@nixpkgs.nixlore.dev> <21388.patch.3d3836bde367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21424#issuecomment-272352987
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21388#discussion_r95933054
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using hydra from master yields:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4701,13 +4701,19 @@ in
+> [...]
+>  
+>    gccCrossStageFinal = wrapGCCCross {
+> -    gcc = forceNativeDrv (gcc.cc.override {
+> +    gcc = forceNativeDrv (callPackage ../development/compilers/gcc/5 {
+>        cross = crossSystem;
+>        crossStageStatic = false;
+> +      noSysDirs = true;
+> +      isl = isl_0_14;
 
-```
-Jan 13 03:31:53 hydra hydra-server[2566]: [warn] Unicode::Encoding plugin is auto-applied, please remove this from your appclass and make sure to define "encoding" config
-Jan 13 03:31:53 hydra hydra-server[2566]: Compress::Raw::Bzip2 version 2.07 required--this is only version 2.064 at /nix/store/v4b73k27ijng18d38d79hghxmjisif1k-hydra-perl-deps/lib/perl5/site_perl/5.22.2/IO/Compress/Adapter/Bzip2.pm line 9.
-Jan 13 03:31:53 hydra hydra-server[2566]: BEGIN failed--compilation aborted at /nix/store/v4b73k27ijng18d38d79hghxmjisif1k-hydra-perl-deps/lib/perl5/site_perl/5.22.2/IO/Compress/Adapter/Bzip2.pm line 9.
-Jan 13 03:31:53 hydra hydra-server[2566]: Compilation failed in require at /nix/store/v4b73k27ijng18d38d79hghxmjisif1k-hydra-perl-deps/lib/perl5/site_perl/5.22.2/IO/Compress/Bzip2.pm line 11.
-Jan 13 03:31:53 hydra hydra-server[2566]: BEGIN failed--compilation aborted at /nix/store/v4b73k27ijng18d38d79hghxmjisif1k-hydra-perl-deps/lib/perl5/site_perl/5.22.2/IO/Compress/Bzip2.pm line 11.
-Jan 13 03:31:53 hydra hydra-server[2566]: Compilation failed in require at /nix/store/b20crf8yisk36kwnvfdiqcqf0d8ryih4-hydra-2016-12-09/libexec/hydra/lib/Hydra/View/NixExprs.pm line 7.
-Jan 13 03:31:53 hydra hydra-server[2566]: BEGIN failed--compilation aborted at /nix/store/b20crf8yisk36kwnvfdiqcqf0d8ryih4-hydra-2016-12-09/libexec/hydra/lib/Hydra/View/NixExprs.pm line 7.
-Jan 13 03:31:53 hydra hydra-server[2566]: Compilation failed in require at /nix/store/v4b73k27ijng18d38d79hghxmjisif1k-hydra-perl-deps/lib/perl5/site_perl/5.22.2/Catalyst/Utils.pm line 309.
-Jan 13 03:31:53 hydra hydra-server[2566]: Compilation failed in require at /nix/store/v4b73k27ijng18d38d79hghxmjisif1k-hydra-perl-deps/lib/perl5/site_perl/5.22.2/Catalyst/ScriptRunner.pm line 50.
-```
-
-looks like we just don't have a working hydra? What is hydra.nixos.org running?
+Ok for now, but we should figure out why this can't be the default so this and the Linux stdenv don't need to special case.
