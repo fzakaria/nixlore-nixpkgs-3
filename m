@@ -1,27 +1,27 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Normalize bootstrapping
-Date: Fri, 13 Jan 2017 17:58:58 +0000
-Message-ID: <21415.rc96040792@nixpkgs.nixlore.dev>
-In-Reply-To: <21415.patch.abaf790ea915@nixpkgs.nixlore.dev>
-References: <21415@nixpkgs.nixlore.dev> <21415.patch.abaf790ea915@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jan 2017 18:00:01 +0000
+Message-ID: <21415.rc96040950@nixpkgs.nixlore.dev>
+In-Reply-To: <21415.patch.0f33b9f7f11e@nixpkgs.nixlore.dev>
+References: <21415@nixpkgs.nixlore.dev> <21415.patch.0f33b9f7f11e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21415#discussion_r96040792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21415#discussion_r96040950
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/booter.nix b/pkgs/stdenv/booter.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
+> @@ -1,35 +1,48 @@
 > [...]
-> +  # Adds the stdenv to the arguments, and sticks in it the previous stage for
-> +  # debugging purposes.
-> +  folder = stageFun: finalSoFar: let
-> +    args = stageFun finalSoFar;
-> +    inherit (args) stdenv;
-> +  in
-> +    if args.__raw or false
-> +    then args
+> -  vanillaStdenv = (import ../. {
+> -    inherit lib allPackages system platform;
+> +let
+> +  bootStages = import ../. {
+> +    inherit lib system platform;
+>      crossSystem = null;
+> -    # Ignore custom stdenvs when cross compiling for compatability
+> +    # Remove config.replaceStdenv to ensure termination.
 
-Should maybe document somewhere that this function doesn't add `__bootPackages` when `__raw == true`
+No need to change this, but can you explain the termination issue when `replaceStdenv` is there?
