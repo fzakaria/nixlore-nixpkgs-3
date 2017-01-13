@@ -1,15 +1,20 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "jpierre03" <jpierre03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clarify the policy on branches, point contribution.md to the manual
-Date: Sat, 17 Dec 2016 04:20:55 +0000
-Message-ID: <8734.closed.1481948455@nixpkgs.nixlore.dev>
-In-Reply-To: <8734@nixpkgs.nixlore.dev>
-References: <8734@nixpkgs.nixlore.dev>
+Subject: Re: Evil regex in pkgs/build-support/fetchurl/write-mirror-list.sh
+Date: Fri, 13 Jan 2017 17:48:46 +0000
+Message-ID: <8561.c272501367@nixpkgs.nixlore.dev>
+In-Reply-To: <8561@nixpkgs.nixlore.dev>
+References: <8561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8734
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8561#issuecomment-272501367
+X-GitHub-Login: jpierre03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+(triage) @gitfoxi @Profpatsch @edolstra 
+cc @domenkozar @globin 
+Original file : https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchurl/write-mirror-list.sh
+This file is unchanged since 2008.
+
+PR #21861 created with @gitfoxi idea or maybe this issue can be closed ?
