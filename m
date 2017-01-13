@@ -1,40 +1,49 @@
-From: "Daniel Brockman" <daniel@brockman.se>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solc: 0.4.6 -> 0.4.8
-Date: Fri, 13 Jan 2017 22:05:12 +0000
-Message-ID: <21865.patch.df6081544ca6@nixpkgs.nixlore.dev>
-In-Reply-To: <21865@nixpkgs.nixlore.dev>
-References: <21865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rmilter: Fix a couple of bugs
+Date: Fri, 13 Jan 2017 22:28:14 +0000
+Message-ID: <21866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21865/commits/df6081544ca6ab57cc1382c2226a514e186de905
-X-GitHub-Login: dbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21866
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/solc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
-index 0935891dcbd5..354c8f4e5f57 100644
---- a/pkgs/development/compilers/solc/default.nix
-+++ b/pkgs/development/compilers/solc/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchgit, boost, cmake, jsoncpp }:
- 
- stdenv.mkDerivation rec {
--  version = "0.4.6";
-+  version = "0.4.8";
-   name = "solc-${version}";
- 
-   # Cannot use `fetchFromGitHub' because of submodules
-   src = fetchgit {
-     url = "https://github.com/ethereum/solidity";
--    rev = "2dabbdf06f414750ef0425c664f861aeb3e470b8";
--    sha256 = "0q1dvizx60f7l97w8241wra7vpghimc9x7gzb18vn34sxv4bqy9g";
-+    rev = "60cc1668517f56ce6ca8225555472e7a27eab8b0";
-+    sha256 = "09mwah7c5ca1bgnqp5qgghsi6mbsi7p16z8yxm0aylsn2cjk23na";
-   };
- 
-   patchPhase = ''
+  * The module uses `stringSplit` but it should be `splitString`
+
+  * `rmilter` doesn't actually support binding to multiple sockets.
+    Therefore, bind to the last one specified if `socketActivation` is
+    `false`.
+
+I also believe there is a bug in this module related to systemd
+`ListenStream`.  If `socketActivation` is true, Postfix gets
+connection timeouts trying to connect to one of the `ListenStream`
+inet addresses.  I don't know enough about `ListenStream` passing
+connections on to `fd:3` to understand what's going on.
+
+These changes are in production (with `socketActivation = false`) via NixOps.
+
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21866
+base-commit: ca3fb4d1d406ab20f7fc3ade0fb92ec0a9d077d1
