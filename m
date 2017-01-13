@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update write-mirror-list.sh with idea from issue #8561
-Date: Fri, 13 Jan 2017 18:02:47 +0000
-Message-ID: <21861.c272504802@nixpkgs.nixlore.dev>
-In-Reply-To: <21861@nixpkgs.nixlore.dev>
-References: <21861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3blocks: specify supported platforms
+Date: Fri, 13 Jan 2017 18:03:10 +0000
+Message-ID: <21858.c272504894@nixpkgs.nixlore.dev>
+In-Reply-To: <21858@nixpkgs.nixlore.dev>
+References: <21858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21861#issuecomment-272504802
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21858#issuecomment-272504894
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me it fails with `egrep` or `grep -E` and succeeds with `grep`.  Nevertheless, it's a really hacky piece of code.
+Oops.
+
+Fixed.
