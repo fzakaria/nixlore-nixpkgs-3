@@ -1,15 +1,35 @@
-From: "rht" <rht@users.noreply.github.com>
+From: "LutzCle" <LutzCle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coq_HEAD: Update to the latest commit
-Date: Sat, 14 Jan 2017 16:57:44 +0000
-Message-ID: <21822.c272636680@nixpkgs.nixlore.dev>
-In-Reply-To: <21822@nixpkgs.nixlore.dev>
-References: <21822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] makemkv: 1.9.10 -> 1.10.4
+Date: Sat, 14 Jan 2017 17:01:34 +0000
+Message-ID: <21885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21822#issuecomment-272636680
-X-GitHub-Login: rht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21885
+X-GitHub-Login: LutzCle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see, tho is it possible to specify something along the line of `">=4.02.1"` then have nix automatically overrides the default if it is older than that, rather than having a broken package? Currently, I have to put this by hand at `./pkgs/top-level/all-packages.nix`.
+###### Motivation for this change
+
+Version 1.9.10 is not available for download anymore at makemkv.com.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21885
+base-commit: afb73be9f7de5ee4c69419aa47916caf23c806a1
