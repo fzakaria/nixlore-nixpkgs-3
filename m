@@ -1,22 +1,15 @@
-From: "mogria" <mogria@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ClamAV/clamscan doesn't work
-Date: Fri, 13 Jan 2017 15:08:14 +0000
-Message-ID: <21006.c272465089@nixpkgs.nixlore.dev>
-In-Reply-To: <21006@nixpkgs.nixlore.dev>
-References: <21006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pulseaudio: make daemon.conf configurable
+Date: Sat, 14 Jan 2017 14:21:44 +0000
+Message-ID: <20888.c272627097@nixpkgs.nixlore.dev>
+In-Reply-To: <20888@nixpkgs.nixlore.dev>
+References: <20888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21006#issuecomment-272465089
-X-GitHub-Login: mogria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20888#issuecomment-272627097
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the other hand clamd seems to be in the `bin` directory when used with nix-shell (but it uses another build???):
-
-```
-[root@nixos:/nix/store]# nix-shell --packages clamav
-
-[nix-shell:/nix/store]$ which clamd
-/nix/store/vflqq0rl0z5ck5zwncx2ff5dv27m5c4b-clamav-0.99.2/bin/clamd
-```
+Implemented @Profpatsch's suggestions.
