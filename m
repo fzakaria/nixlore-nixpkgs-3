@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "hsenag" <hsenag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdm: init at 1.4
-Date: Sat, 14 Jan 2017 10:42:56 +0000
-Message-ID: <21870.c272616204@nixpkgs.nixlore.dev>
-In-Reply-To: <21870@nixpkgs.nixlore.dev>
-References: <21870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] selenium-server-standalone: restore htmlunit-driver support
+Date: Sat, 14 Jan 2017 10:49:44 +0000
+Message-ID: <21868.c272616522@nixpkgs.nixlore.dev>
+In-Reply-To: <21868@nixpkgs.nixlore.dev>
+References: <21868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21870#issuecomment-272616204
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21868#issuecomment-272616522
+X-GitHub-Login: hsenag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nitpick: I wonder if *gdm* might be too ambiguous name; in particular, around Linux packaging this name tends to be mostly associated with gnome display manager &ndash; and we use the name as well:
-```
-nix-repl> gnome3.gdm.name
-"gdm-3.22.0"
-```
+@Mic92 thanks, I've updated the commit with your suggestions.
