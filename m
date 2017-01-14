@@ -1,27 +1,24 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Sane cross-compiling through bootstrapping
-Date: Sat, 14 Jan 2017 01:18:14 +0000
-Message-ID: <21268.rc96103190@nixpkgs.nixlore.dev>
-In-Reply-To: <21268.rc96100343@nixpkgs.nixlore.dev>
-References: <21268@nixpkgs.nixlore.dev> <21268.rc96100343@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jan 2017 01:19:38 +0000
+Message-ID: <21268.rc96103265@nixpkgs.nixlore.dev>
+In-Reply-To: <21268.rc96100861@nixpkgs.nixlore.dev>
+References: <21268@nixpkgs.nixlore.dev> <21268.rc96100861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21268#discussion_r96103190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21268#discussion_r96103265
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-> @@ -115,7 +115,19 @@ let
-> [...]
-> +      propagatedNativeBuildInputs__ = propagatedNativeBuildInputs;
-> +    in let
-> +      getNativeDrv = drv: drv.nativeDrv or drv;
-> +      getCrossDrv = drv: drv.crossDrv or drv;
-> +      nativeBuildInputs = map getNativeDrv nativeBuildInputs__;
-> +      buildInputs = map getCrossDrv buildInputs__;
-> +      propagatedBuildInputs = map getCrossDrv propagatedBuildInputs__;
-> +      propagatedNativeBuildInputs = map getNativeDrv propagatedNativeBuildInputs__;
+> diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
+> @@ -0,0 +1,76 @@
+> +# The `splicedPackages' package set, and its use by `callPackage`
+> +#
+> +# The `buildPackages` pkg set is a new concept, and the vast majority package
+> +# expression (the other *.nix files) are not designed with it in mind. This
+> +# presents us with a problem with how to get the right version (build-time vs
+> +# run-time) of a package to a consumer that isn't used to thinking so cleverly.
 
-The idea is to consistently use `nativeDrv` and `crossDrv`, even when not cross-compiling, so things are less likely to break behind our backs.
+The splicing is slow. I could imagine a `double` `callPackage` which takes a `{ .. } @ buildOrNative: { .. } @ foreignOrRun: ..`
