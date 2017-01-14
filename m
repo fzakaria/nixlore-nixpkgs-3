@@ -1,28 +1,36 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdm: init at 1.4
-Date: Sat, 14 Jan 2017 14:17:39 +0000
-Message-ID: <21870.rc96116382@nixpkgs.nixlore.dev>
-In-Reply-To: <21870.rc96113641@nixpkgs.nixlore.dev>
-References: <21870@nixpkgs.nixlore.dev> <21870.rc96113641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] services: ipfs: add emptyRepo option, refactor
+Date: Sat, 14 Jan 2017 14:26:10 +0000
+Message-ID: <21880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21870#discussion_r96116382
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21880
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gdm/default.nix b/pkgs/development/tools/gdm/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  version = "1.4";
-> +
-> +  goPackagePath = "github.com/sparrc/gdm";
-> +
-> +  src = fetchgit {
-> +    url = "https://github.com/sparrc/gdm";
-> +    sha256 = "0kpqmbg144qcvd8k88j9yx9lrld85ray2viw161xajafk16plvld";
-> +    rev = version;
+###### Motivation for this change
 
-I was trying to do it not only for the main source, but for all `goDeps` https://github.com/NixOS/nixpkgs/pull/19311
-I need to get back to it in near future.
+This should fixes some issues since all configs are set using `--local` which does not use the daemon.
+This PR also adds an option to init the repo without creating a sample folder that contains a README and a bunch of other demo files.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21880
+base-commit: 4e88fe4998eca8ac15f8ac36c587471ef477b8df
