@@ -1,61 +1,59 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] pythonPackages.flask_testing: init at 0.6.1
-Date: Sat, 14 Jan 2017 00:11:37 +0000
-Message-ID: <21873.patch.5da2caab634d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] pythonPackages.flask_wtf: init at 0.14.2
+Date: Sat, 14 Jan 2017 00:11:38 +0000
+Message-ID: <21873.patch.3b44782026bc@nixpkgs.nixlore.dev>
 In-Reply-To: <21873@nixpkgs.nixlore.dev>
 References: <21873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21873/commits/5da2caab634d052f44933a9dbf47a41d7c4c14d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21873/commits/3b44782026bcd839b5c98690d548c75e8dce3619
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-testing.nix          | 23 +++++++++++++++++++
+ pkgs/development/python-modules/flask-wtf.nix | 21 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-testing.nix
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-wtf.nix
 
-diff --git a/pkgs/development/python-modules/flask-testing.nix b/pkgs/development/python-modules/flask-testing.nix
+diff --git a/pkgs/development/python-modules/flask-wtf.nix b/pkgs/development/python-modules/flask-wtf.nix
 new file mode 100644
-index 000000000000..c5fe8f8bdbee
+index 000000000000..f8f947366806
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-testing.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchurl, buildPythonPackage, pythonOlder
-+, flask, blinker, twill }:
-+
-+with stdenv.lib;
++++ b/pkgs/development/python-modules/flask-wtf.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchurl, buildPythonPackage, flask, wtforms, nose }:
 +
 +buildPythonPackage rec {
-+  name = "Flask-Testing-0.6.1";
++  name = "Flask-WTF-0.14.2";
 +
 +  src = fetchurl {
-+    url = "mirror://pypi/F/Flask-Testing/${name}.tar.gz";
-+    sha256 = "1ckmy7kz2qkggdlm9y5wx6gvd2x7qv921dyb059ywfh15hrkkxdb";
++    url = "mirror://pypi/F/Flask-WTF/${name}.tar.gz";
++    sha256 = "0dncc5as2k61b28k8kal5yh3prmv7zya1jz7kvci7ximzmfda52x";
 +  };
 +
-+  buildInputs = optionals (pythonOlder "3.0") [ twill ];
-+  propagatedBuildInputs = [ flask blinker ];
++  propagatedBuildInputs = [ flask wtforms nose ];
 +
-+  meta = {
-+    description = "Flask unittest integration.";
-+    homepage = https://pythonhosted.org/Flask-Testing/;
-+    license = licenses.bsd3;
++  doCheck = false; # requires external service
++
++  meta = with stdenv.lib; {
++    description = "Simple integration of Flask and WTForms.";
++    license = licenses.bsd;
 +    maintainers = [ maintainers.mic92 ];
++    homepage = https://github.com/lepture/flask-wtf/;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b400c5a41a59..62294be8b35f 100644
+index 62294be8b35f..6ec0a9606116 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11430,6 +11430,8 @@ in {
-     };
-   };
+@@ -11432,6 +11432,8 @@ in {
  
-+  flask_testing = callPackage ../development/python-modules/flask-testing.nix { };
+   flask_testing = callPackage ../development/python-modules/flask-testing.nix { };
+ 
++  flask_wtf = callPackage ../development/python-modules/flask-wtf.nix { };
 +
    wtforms = buildPythonPackage rec {
      version = "2.1";
