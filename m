@@ -1,79 +1,65 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] pythonPackages.bcrypt: 3.1.0 -> 3.1.2
-Date: Sat, 14 Jan 2017 00:11:26 +0000
-Message-ID: <21873.patch.1f6ca0f37b93@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] pythonPackages.ldap: 2.4.19 -> 2.4.22
+Date: Sat, 14 Jan 2017 00:11:27 +0000
+Message-ID: <21873.patch.14a65c5ecdaa@nixpkgs.nixlore.dev>
 In-Reply-To: <21873@nixpkgs.nixlore.dev>
 References: <21873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21873/commits/1f6ca0f37b93efde3fff877799a8f94b11aa545b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21873/commits/14a65c5ecdaa68ee811a686c9c6ace3bf6710eb1
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bcrypt.nix | 23 ++++++++++++++++++++++
- pkgs/top-level/python-packages.nix         | 19 +-----------------
- 2 files changed, 24 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/bcrypt.nix
+ pkgs/development/python-modules/ldap.nix | 15 +++++++++++++++
+ pkgs/top-level/python-packages.nix       | 13 ++-----------
+ 2 files changed, 17 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ldap.nix
 
-diff --git a/pkgs/development/python-modules/bcrypt.nix b/pkgs/development/python-modules/bcrypt.nix
+diff --git a/pkgs/development/python-modules/ldap.nix b/pkgs/development/python-modules/ldap.nix
 new file mode 100644
-index 000000000000..94f04880c8e1
+index 000000000000..95243f52a38a
 --- /dev/null
-+++ b/pkgs/development/python-modules/bcrypt.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildPythonPackage, isPyPy, fetchurl
-+, cffi, pycparser, mock, pytest, py }:
-+
-+with stdenv.lib;
++++ b/pkgs/development/python-modules/ldap.nix
+@@ -0,0 +1,15 @@
++{ buildPythonPackage, isPy3k, fetchurl
++, openldap, cyrus_sasl, openssl }:
 +
 +buildPythonPackage rec {
-+  name = "bcrypt-${version}";
-+  version = "3.1.2";
++  name = "ldap-2.4.22";
++  disabled = isPy3k;
 +
 +  src = fetchurl {
-+    url = "mirror://pypi/b/bcrypt/${name}.tar.gz";
-+    sha256 = "1al54xafv1aharpb22yv5rjjc63fm60z3pn2shbiq48ah9f1fvil";
++    url = "mirror://pypi/p/python-ldap/python-${name}.tar.gz";
++    sha256 = "1dshpq84kl4xpa0hmnjrh6q5h5bybn09r83sa3z3ybr9jlm8gxcy";
 +  };
-+  buildInputs = [ pycparser mock pytest py ];
-+  propagatedBuildInputs = optional (!isPyPy) cffi;
 +
-+  meta = {
-+    maintainers = with maintainers; [ domenkozar ];
-+    description = "Modern password hashing for your software and your servers";
-+    license = licenses.asl20;
-+    homepage = https://github.com/pyca/bcrypt/;
-+  };
++  NIX_CFLAGS_COMPILE = "-I${cyrus_sasl.dev}/include/sasl";
++  propagatedBuildInputs = [openldap cyrus_sasl openssl];
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c971c926619c..fcfe8bebadf6 100644
+index fcfe8bebadf6..db000770a734 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4781,24 +4781,7 @@ in {
+@@ -21164,17 +21164,8 @@ in {
      };
-   };
+   });
  
--  bcrypt = buildPythonPackage rec {
--    name = "bcrypt-${version}";
--    version = "3.1.0";
+-  ldap = buildPythonPackage rec {
+-    name = "ldap-2.4.19";
+-    disabled = isPy3k;
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/b/bcrypt/${name}.tar.gz";
--      sha256 = "e54820d8b9eff357d1003f5b8d4b949a632b76b89610d8a933783fd476033ebe";
+-      url = "mirror://pypi/p/python-ldap/python-${name}.tar.gz";
+-      sha256 = "0j5hzaar4d0vhnrlpmkczgwm7ci2wibr99a7zx04xddzrhxdpz82";
 -    };
--    buildInputs = with self; [ pycparser mock pytest py ];
--    propagatedBuildInputs = with self; optional (!isPyPy) cffi;
 -
--    meta = {
--      maintainers = with maintainers; [ domenkozar ];
--      description = "Modern password hashing for your software and your servers";
--      license = licenses.asl20;
--      homepage = https://github.com/pyca/bcrypt/;
--    };
--  };
-+  bcrypt = callPackage ../development/python-modules/bcrypt.nix { };
+-    NIX_CFLAGS_COMPILE = "-I${pkgs.cyrus_sasl.dev}/include/sasl";
+-    propagatedBuildInputs = with self; [pkgs.openldap pkgs.cyrus_sasl pkgs.openssl];
++  ldap = callPackage ../development/python-modules/ldap.nix {
++    inherit (pkgs) openldap cyrus_sasl openssl;
+   };
  
-   cffi = if isPyPy then null else buildPythonPackage rec {
-     name = "cffi-1.9.1";
+   ldap3 = buildPythonPackage rec {
