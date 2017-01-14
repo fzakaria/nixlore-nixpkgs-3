@@ -1,92 +1,76 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] pythonPackages.dulwich: 0.14.0 -> 0.14.1
-Date: Sat, 14 Jan 2017 00:11:29 +0000
-Message-ID: <21873.patch.bbe73c77c1cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] pythonPackages.gunicorn: 19.1.0 -> 19.3.0
+Date: Sat, 14 Jan 2017 00:11:30 +0000
+Message-ID: <21873.patch.1f5b7484a3b4@nixpkgs.nixlore.dev>
 In-Reply-To: <21873@nixpkgs.nixlore.dev>
 References: <21873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21873/commits/bbe73c77c1cde3e05097fba9593d485fb38e7f04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21873/commits/1f5b7484a3b423fc3de67835edc031bdea44fcea
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dulwich.nix | 27 +++++++++++++++++++++
- pkgs/top-level/python-packages.nix          | 26 ++------------------
- 2 files changed, 29 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/development/python-modules/dulwich.nix
+ pkgs/development/python-modules/gunicorn.nix | 23 ++++++++++++++++++++
+ pkgs/top-level/python-packages.nix           | 16 +-------------
+ 2 files changed, 24 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/gunicorn.nix
 
-diff --git a/pkgs/development/python-modules/dulwich.nix b/pkgs/development/python-modules/dulwich.nix
+diff --git a/pkgs/development/python-modules/gunicorn.nix b/pkgs/development/python-modules/gunicorn.nix
 new file mode 100644
-index 000000000000..d482aa146279
+index 000000000000..026e9df360ce
 --- /dev/null
-+++ b/pkgs/development/python-modules/dulwich.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/gunicorn.nix
+@@ -0,0 +1,23 @@
 +{ stdenv, buildPythonPackage, fetchurl
-+, gevent, geventhttpclient, mock, fastimport
-+, git, glibcLocales }:
++, pytest, mock, pytestcov, coverage }:
 +
 +buildPythonPackage rec {
-+  name = "dulwich-${version}";
-+  version = "0.14.1";
++  name = "gunicorn-19.3.0";
 +
 +  src = fetchurl {
-+    url = "mirror://pypi/d/dulwich/${name}.tar.gz";
-+    sha256 = "14xsyxha6qyxxyf0ma3zv1sy31iy22vzwayk519n7a1gwzk4j7vw";
++    url = "mirror://pypi/g/gunicorn/${name}.tar.gz";
++    sha256 = "12d0jd9y9fyssc28mn8j6nzrck8y05hc946p5h0rmbc25043bj4b";
 +  };
 +
-+  LC_ALL = "en_US.UTF-8";
++  buildInputs = [ pytest mock pytestcov coverage ];
 +
-+  # Only test dependencies
-+  buildInputs = [ git glibcLocales gevent geventhttpclient mock fastimport ];
-+
-+  doCheck = !stdenv.isDarwin;
++  prePatch = ''
++    substituteInPlace requirements_test.txt --replace "==" ">="
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Simple Python implementation of the Git file formats and protocols";
-+    homepage = http://samba.org/~jelmer/dulwich/;
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ koral ];
++    homepage = http://pypi.python.org/pypi/gunicorn;
++    description = "WSGI HTTP Server for UNIX";
++    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4fab1ec75837..1d5ccf6c170f 100644
+index 1d5ccf6c170f..639d7dc5bc2a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10758,32 +10758,10 @@ in {
+@@ -12418,21 +12418,7 @@ in {
      };
    };
  
--
--  dulwich = buildPythonPackage rec {
--    name = "dulwich-${version}";
--    version = "0.12.0";
+-  gunicorn = buildPythonPackage rec {
+-    name = "gunicorn-19.1.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/d/dulwich/${name}.tar.gz";
--      sha256 = "1ihc1bdgxj7i068mhhmkzar56r2vdcj68w0dnsm7aqgcgvrp144g";
+-      url = "mirror://pypi/g/gunicorn/${name}.tar.gz";
+-      sha256 = "ae1dd6452f62b3470bc9acaf62cb5301545fbb9c697d863a5bfe35097ed7a0b3";
 -    };
 -
--    LC_ALL = "en_US.UTF-8";
--
--    # Only test dependencies
--    buildInputs = with self; [ pkgs.git gevent geventhttpclient pkgs.glibcLocales mock fastimport ];
--
--    doCheck = !stdenv.isDarwin;
+-    buildInputs = with self; [ pytest ];
 -
 -    meta = {
--      description = "Simple Python implementation of the Git file formats and protocols";
--      homepage = http://samba.org/~jelmer/dulwich/;
--      license = licenses.gpl2Plus;
--      maintainers = with maintainers; [ koral ];
+-      homepage = http://pypi.python.org/pypi/gunicorn;
+-      description = "WSGI HTTP Server for UNIX";
 -    };
-+  dulwich = callPackage ../development/python-modules/dulwich.nix {
-+    inherit (pkgs) git glibcLocales;
-   };
+-  };
++  gunicorn = callPackage ../development/python-modules/gunicorn.nix { };
  
--
-   hg-git = buildPythonPackage rec {
-     name = "hg-git-${version}";
-     version = "0.8.5";
+   hawkauthlib = buildPythonPackage rec {
+     name = "hawkauthlib-${version}";
