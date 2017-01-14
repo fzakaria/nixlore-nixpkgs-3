@@ -1,19 +1,20 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/88] [WIP] NixOS integration of nixpart
-Date: Sat, 14 Jan 2017 11:38:48 +0000
-Message-ID: <21403.c272618812@nixpkgs.nixlore.dev>
-In-Reply-To: <21403@nixpkgs.nixlore.dev>
-References: <21403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add overlays mechanism to Nixpkgs.
+Date: Sat, 14 Jan 2017 14:23:27 +0000
+Message-ID: <21243.c272627209@nixpkgs.nixlore.dev>
+In-Reply-To: <21243@nixpkgs.nixlore.dev>
+References: <21243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403#issuecomment-272618812
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21243#issuecomment-272627209
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The way to achieve determinism (config-wise) is that whenever we match a device we first check whether partitioning has already happened (which is the tricky part here)
+I think this changes are good, and should be merged, and if possible before they bit-rot once more.
+I fixed the documentation issue reported by @domenkozar , but I have not yet made a tool to handle repository under `~/.nixpkgs/overlay`, because I do not think this is yet necessary to enforce such thing yet.
 
-If we know what filesystem should be on particular partition, can't we actually check if it is(blkid -o value -s TYPE /dev/block/device), and format if no filesystem is found? While this requires for partitions to be formated, labes or uuids could be used in rare cases where no filesystem is on partition.
+I think having a tool would be better once this feature is getting more adoptions from users and companies.  Then we can standardize what layout of overlay repositories should be.
 
-One other idea is to put devspec to some system path(/boot), so everytime devspec would be changed and applied old devspec partition information would be taken into account.
+Concerning having a native speaker reviewing the documentation, I did not got any answer from @domenkozar.  Maybe @zimbatm could do the review of the documentation?
