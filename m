@@ -1,68 +1,60 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] pythonPackages.flask_oauthlib: init at 0.9.3
-Date: Sat, 14 Jan 2017 00:11:35 +0000
-Message-ID: <21873.patch.f957ce45c477@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] pythonPackages.ghdiff: init at 0.4
+Date: Sat, 14 Jan 2017 00:11:36 +0000
+Message-ID: <21873.patch.b9e0da457a59@nixpkgs.nixlore.dev>
 In-Reply-To: <21873@nixpkgs.nixlore.dev>
 References: <21873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21873/commits/f957ce45c477b37fbd6fa559c5b9fc47d1fae86f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21873/commits/b9e0da457a593dff4541ad9b8191835ea61d3d48
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-oauthlib.nix         | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-oauthlib.nix
+ pkgs/development/python-modules/ghdiff.nix | 21 +++++++++++++++++++++
+ pkgs/top-level/python-packages.nix         |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ghdiff.nix
 
-diff --git a/pkgs/development/python-modules/flask-oauthlib.nix b/pkgs/development/python-modules/flask-oauthlib.nix
+diff --git a/pkgs/development/python-modules/ghdiff.nix b/pkgs/development/python-modules/ghdiff.nix
 new file mode 100644
-index 000000000000..83413dadb7f8
+index 000000000000..156d9f23729b
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-oauthlib.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, buildPythonPackage, fetchFromGitHub
-+, flask, oauthlib, requests_oauthlib, flask_sqlalchemy
-+, mock, nose}:
-+buildPythonPackage rec {
-+  name = "Flask-OAuthlib-${version}";
-+  version = "0.9.3";
++++ b/pkgs/development/python-modules/ghdiff.nix
+@@ -0,0 +1,21 @@
++{ stdenv, buildPythonPackage, fetchurl
++, zope_testrunner, six, chardet}:
 +
-+  src = fetchFromGitHub {
-+    owner = "lepture";
-+    repo = "flask-oauthlib";
-+    rev = "v${version}";
-+    sha256 = "1vnr2kmbwl6mv2fsv92jjxzfibq2m3pnbcs6ba9k32jr1ci7wfh7";
++buildPythonPackage rec {
++  name = "ghdiff-0.4";
++
++  src = fetchurl {
++    url = "mirror://pypi/g/ghdiff/${name}.tar.gz";
++    sha256 = "17mdhi2sq9017nq8rkjhhc87djpi5z99xiil0xz17dyplr7nmkqk";
 +  };
 +
-+  buildInputs = [ mock nose ];
-+  propagatedBuildInputs = [
-+    flask flask_sqlalchemy oauthlib requests_oauthlib
-+  ];
-+
-+  checkPhase = "nosetests -d";
-+  doCheck = false; # request mocking fails
++  buildInputs = [ zope_testrunner ];
++  propagatedBuildInputs = [ six chardet ];
 +
 +  meta = with stdenv.lib; {
-+    description = "OAuthlib implementation for Flask";
-+    license = licenses.mit;
++    homepage =  https://github.com/kilink/ghdiff;
++    license = license.mit;
++    description = "Generate Github-style HTML for unified diffs.";
 +    maintainers = [ maintainers.mic92 ];
-+    homepage = https://github.com/lepture/flask-oauthlib;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c0f8bac35239..cb28d01b2b81 100644
+index cb28d01b2b81..b400c5a41a59 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11351,6 +11351,8 @@ in {
+@@ -12082,6 +12082,8 @@ in {
      };
    };
  
-+  flask_oauthlib = callPackage ../development/python-modules/flask-oauthlib.nix { };
++  ghdiff = callPackage ../development/python-modules/ghdiff.nix { };
 +
-   flask_principal = buildPythonPackage rec {
-     name = "Flask-Principal-${version}";
-     version = "0.4.0";
+   gipc = buildPythonPackage rec {
+     name = "gipc-0.5.0";
+     disabled = !isPy26 && !isPy27;
