@@ -1,19 +1,27 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Sane cross-compiling through bootstrapping
-Date: Sat, 14 Jan 2017 01:17:42 +0000
-Message-ID: <21268.c272589295@nixpkgs.nixlore.dev>
-In-Reply-To: <21268@nixpkgs.nixlore.dev>
-References: <21268@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jan 2017 01:18:14 +0000
+Message-ID: <21268.rc96103190@nixpkgs.nixlore.dev>
+In-Reply-To: <21268.rc96100343@nixpkgs.nixlore.dev>
+References: <21268@nixpkgs.nixlore.dev> <21268.rc96100343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21268#issuecomment-272589295
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21268#discussion_r96103190
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally docs would show:
+> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+> @@ -115,7 +115,19 @@ let
+> [...]
+> +      propagatedNativeBuildInputs__ = propagatedNativeBuildInputs;
+> +    in let
+> +      getNativeDrv = drv: drv.nativeDrv or drv;
+> +      getCrossDrv = drv: drv.crossDrv or drv;
+> +      nativeBuildInputs = map getNativeDrv nativeBuildInputs__;
+> +      buildInputs = map getCrossDrv buildInputs__;
+> +      propagatedBuildInputs = map getCrossDrv propagatedBuildInputs__;
+> +      propagatedNativeBuildInputs = map getNativeDrv propagatedNativeBuildInputs__;
 
-1. How do I import nixpkgs with cross-compiling in mind
-2. If I want to ensure my nixpkgs package is properly supported for cross-compiling, what are the proper attributes etc. to use?
-3. If I want to add cross-compilation support to a new compiler, what do I have to do?
+The idea is to consistently use `nativeDrv` and `crossDrv`, even when not cross-compiling, so things are less likely to break behind our backs.
