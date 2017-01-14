@@ -1,15 +1,17 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot: Fix sieve scripts
-Date: Sat, 14 Jan 2017 18:17:37 +0000
-Message-ID: <21864.c272642386@nixpkgs.nixlore.dev>
-In-Reply-To: <21864@nixpkgs.nixlore.dev>
-References: <21864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-boot: allow setting editor security option
+Date: Sat, 14 Jan 2017 18:18:46 +0000
+Message-ID: <21853.r16699322@nixpkgs.nixlore.dev>
+In-Reply-To: <21853@nixpkgs.nixlore.dev>
+References: <21853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21864#issuecomment-272642386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21853#pullrequestreview-16699322
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does Dovecot recompile the sieve scripts based on their mtime or their content? With this change, all sieve files would have the same mtime.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
