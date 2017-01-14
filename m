@@ -1,15 +1,35 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "sheenobu" <sheenobu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC as a test case for complications with cross-compiling
-Date: Sat, 14 Jan 2017 02:54:21 +0000
-Message-ID: <21874.c272596388@nixpkgs.nixlore.dev>
-In-Reply-To: <21874@nixpkgs.nixlore.dev>
-References: <21874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] caddy: add package config option
+Date: Sat, 14 Jan 2017 03:35:45 +0000
+Message-ID: <21877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21874#issuecomment-272596388
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21877
+X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A stop-gap hack is just to call the entire derivation, not just wrapper script, from https://github.com/Ericson2314/nixpkgs/blob/host-target/pkgs/top-level/build-wrappers.nix
+###### Motivation for this change
+
+Allow overriding the caddy service package. Allows users use more recent or custom builds of caddy with the service.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21877
+base-commit: 40083709922eca7fd9da0ebffe79654fe6fb5f24
