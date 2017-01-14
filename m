@@ -1,19 +1,15 @@
-From: "dbeecham" <dbeecham@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-tweak-tool-3.22 does not start; confused dependencies.
-Date: Sat, 14 Jan 2017 11:29:02 +0000
-Message-ID: <21851.c272618363@nixpkgs.nixlore.dev>
-In-Reply-To: <21851@nixpkgs.nixlore.dev>
-References: <21851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coq_HEAD: Update to the latest commit
+Date: Sat, 14 Jan 2017 11:29:31 +0000
+Message-ID: <21822.c272618388@nixpkgs.nixlore.dev>
+In-Reply-To: <21822@nixpkgs.nixlore.dev>
+References: <21822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21851#issuecomment-272618363
-X-GitHub-Login: dbeecham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21822#issuecomment-272618388
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I found the issue. It's this line here:
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/desktops/gnome-3/3.22/core/gnome-shell/default.nix#L28
-
-It propagates python3 as dependency making gnome-tweak-tool compile to python3 even though the library does not support it. Should gnome-shell really propagate python3? Is it possible for gnome-tweak-tool to override this propagation?
+I just checked from https://git-scm.com/docs/git-describe that the number represents the number of additional commits since the most recent tag. The prefix 'g' refers to git. Have yet to check how other vcs describe the version of their most recent commits.
