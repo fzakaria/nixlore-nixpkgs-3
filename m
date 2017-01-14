@@ -1,17 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gzip: `xz.bin` should be native input---accidentally worked because `bin`
-Date: Sat, 14 Jan 2017 18:19:44 +0000
-Message-ID: <21887.c272642536@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jan 2017 18:21:10 +0000
+Message-ID: <21887.merged.1484418070@nixpkgs.nixlore.dev>
 In-Reply-To: <21887@nixpkgs.nixlore.dev>
 References: <21887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21887#issuecomment-272642536
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21887
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An easy check for a mass rebuild is `nix-instantiate -A stdenv.outPath --eval` with and without the patch.
-
-(I'd really like to reconsider disabling travis...)
+Merged into master as b518598a402a294d0ffdd84a92d324440265777d.
