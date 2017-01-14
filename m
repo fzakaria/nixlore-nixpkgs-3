@@ -1,27 +1,15 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add overlays mechanism to Nixpkgs.
-Date: Sat, 14 Jan 2017 21:10:37 +0000
-Message-ID: <21243.rc96124709@nixpkgs.nixlore.dev>
-In-Reply-To: <21243.rc93825659@nixpkgs.nixlore.dev>
-References: <21243@nixpkgs.nixlore.dev> <21243.rc93825659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Sane cross-compiling through bootstrapping
+Date: Sat, 14 Jan 2017 21:14:54 +0000
+Message-ID: <21268.c272653647@nixpkgs.nixlore.dev>
+In-Reply-To: <21268@nixpkgs.nixlore.dev>
+References: <21268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21243#discussion_r96124709
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21268#issuecomment-272653647
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/overlays.xml b/doc/overlays.xml
-> @@ -0,0 +1,99 @@
-> [...]
-> +<varname>NIXPKGS_OVERLAYS</varname>. This directory can contain symbolic
-> +links to Nix expressions.
-> +
-> +  </listitem>
-> +
-> +  <listitem>
-> +
-> +    <para>As the directory located at
-
-`In the directory <filename>~/.nixpkgs/overlays/</filename>.`
+That failure is due to perl's configure script not being passed the right flags for cross-compiling, but not sure of anything beyond that
