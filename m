@@ -1,15 +1,15 @@
-From: "ip1981" <ip1981@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strongswan: enable charon-systemd
-Date: Sat, 14 Jan 2017 09:34:14 +0000
-Message-ID: <21872.c272613204@nixpkgs.nixlore.dev>
-In-Reply-To: <21872@nixpkgs.nixlore.dev>
-References: <21872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Dependencies for realms-wiki
+Date: Sat, 14 Jan 2017 09:36:07 +0000
+Message-ID: <21873.c272613288@nixpkgs.nixlore.dev>
+In-Reply-To: <21873@nixpkgs.nixlore.dev>
+References: <21873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21872#issuecomment-272613204
-X-GitHub-Login: ip1981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21873#issuecomment-272613288
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, then. Though systemd as a dependency is a trigger :D
+I will put all packages into separate files.
