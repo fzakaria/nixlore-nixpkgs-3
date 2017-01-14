@@ -1,15 +1,34 @@
-From: "rht" <rht@users.noreply.github.com>
+From: "goetzst" <goetzst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coq_HEAD: Update to the latest commit
-Date: Sat, 14 Jan 2017 17:36:08 +0000
-Message-ID: <21822.c272639346@nixpkgs.nixlore.dev>
-In-Reply-To: <21822@nixpkgs.nixlore.dev>
-References: <21822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2017-01-10 -> 2017-01-14
+Date: Sat, 14 Jan 2017 17:45:37 +0000
+Message-ID: <21886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21822#issuecomment-272639346
-X-GitHub-Login: rht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21886
+X-GitHub-Login: goetzst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the only objection remaining for this PR is the versioning scheme, which as I stated, would be better to reuse the existing tag by the coq package maintainer (the number of extra commits rather than the timestamp).
+###### Motivation for this change
+youtube-dl update
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21886
+base-commit: 34b6f1f18b22743de12eac6397fffd108512dd7d
