@@ -1,17 +1,34 @@
-From: "pjones" <pjones@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rmilter: Fix a couple of bugs
-Date: Fri, 13 Jan 2017 23:50:26 +0000
-Message-ID: <21866.c272578893@nixpkgs.nixlore.dev>
-In-Reply-To: <21866@nixpkgs.nixlore.dev>
-References: <21866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyroute2: init at 0.4.12
+Date: Sat, 14 Jan 2017 00:00:54 +0000
+Message-ID: <21869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21866#issuecomment-272578893
-X-GitHub-Login: pjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21869
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When multiple sockets are specified systemd socket activation will pass them as file descriptors from fd:3 upwards (fd:3, fd:4, ..., fd:n)
+###### Motivation for this change
 
-Then that also causes a problem since `rmilter` can only bind/listen to one address.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21869
+base-commit: 5ad75554b685dcfd0bde8fe0bcc2074ce5659e3d
