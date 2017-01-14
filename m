@@ -1,60 +1,62 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] pythonPackages.ghdiff: init at 0.4
-Date: Sat, 14 Jan 2017 00:11:36 +0000
-Message-ID: <21873.patch.b9e0da457a59@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] pythonPackages.flask_testing: init at 0.6.1
+Date: Sat, 14 Jan 2017 00:11:37 +0000
+Message-ID: <21873.patch.5da2caab634d@nixpkgs.nixlore.dev>
 In-Reply-To: <21873@nixpkgs.nixlore.dev>
 References: <21873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21873/commits/b9e0da457a593dff4541ad9b8191835ea61d3d48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21873/commits/5da2caab634d052f44933a9dbf47a41d7c4c14d5
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ghdiff.nix | 21 +++++++++++++++++++++
- pkgs/top-level/python-packages.nix         |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/ghdiff.nix
+ .../python-modules/flask-testing.nix          | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-testing.nix
 
-diff --git a/pkgs/development/python-modules/ghdiff.nix b/pkgs/development/python-modules/ghdiff.nix
+diff --git a/pkgs/development/python-modules/flask-testing.nix b/pkgs/development/python-modules/flask-testing.nix
 new file mode 100644
-index 000000000000..156d9f23729b
+index 000000000000..c5fe8f8bdbee
 --- /dev/null
-+++ b/pkgs/development/python-modules/ghdiff.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, buildPythonPackage, fetchurl
-+, zope_testrunner, six, chardet}:
++++ b/pkgs/development/python-modules/flask-testing.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchurl, buildPythonPackage, pythonOlder
++, flask, blinker, twill }:
++
++with stdenv.lib;
 +
 +buildPythonPackage rec {
-+  name = "ghdiff-0.4";
++  name = "Flask-Testing-0.6.1";
 +
 +  src = fetchurl {
-+    url = "mirror://pypi/g/ghdiff/${name}.tar.gz";
-+    sha256 = "17mdhi2sq9017nq8rkjhhc87djpi5z99xiil0xz17dyplr7nmkqk";
++    url = "mirror://pypi/F/Flask-Testing/${name}.tar.gz";
++    sha256 = "1ckmy7kz2qkggdlm9y5wx6gvd2x7qv921dyb059ywfh15hrkkxdb";
 +  };
 +
-+  buildInputs = [ zope_testrunner ];
-+  propagatedBuildInputs = [ six chardet ];
++  buildInputs = optionals (pythonOlder "3.0") [ twill ];
++  propagatedBuildInputs = [ flask blinker ];
 +
-+  meta = with stdenv.lib; {
-+    homepage =  https://github.com/kilink/ghdiff;
-+    license = license.mit;
-+    description = "Generate Github-style HTML for unified diffs.";
++  meta = {
++    description = "Flask unittest integration.";
++    homepage = https://pythonhosted.org/Flask-Testing/;
++    license = licenses.bsd3;
 +    maintainers = [ maintainers.mic92 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cb28d01b2b81..b400c5a41a59 100644
+index b400c5a41a59..62294be8b35f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12082,6 +12082,8 @@ in {
+@@ -11430,6 +11430,8 @@ in {
      };
    };
  
-+  ghdiff = callPackage ../development/python-modules/ghdiff.nix { };
++  flask_testing = callPackage ../development/python-modules/flask-testing.nix { };
 +
-   gipc = buildPythonPackage rec {
-     name = "gipc-0.5.0";
-     disabled = !isPy26 && !isPy27;
+   wtforms = buildPythonPackage rec {
+     version = "2.1";
+     name = "wtforms-${version}";
