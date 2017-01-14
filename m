@@ -1,74 +1,89 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] pythonPackages.markdown2: 2.3.0 -> 2.3.1
-Date: Sat, 14 Jan 2017 00:11:31 +0000
-Message-ID: <21873.patch.1094e948bfde@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] pythonPackages.flask_login: enable python3 tests
+Date: Sat, 14 Jan 2017 00:11:32 +0000
+Message-ID: <21873.patch.0b3d711fc4e6@nixpkgs.nixlore.dev>
 In-Reply-To: <21873@nixpkgs.nixlore.dev>
 References: <21873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21873/commits/1094e948bfde4deb76221950554e0893bc654490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21873/commits/0b3d711fc4e65c03f197736843250ecb5e1d6452
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/markdown2.nix | 18 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +------------------
- 2 files changed, 19 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/markdown2.nix
+ .../python-modules/flask-login.nix            | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +--------------
+ 2 files changed, 30 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/flask-login.nix
 
-diff --git a/pkgs/development/python-modules/markdown2.nix b/pkgs/development/python-modules/markdown2.nix
+diff --git a/pkgs/development/python-modules/flask-login.nix b/pkgs/development/python-modules/flask-login.nix
 new file mode 100644
-index 000000000000..af7511bc9aa3
+index 000000000000..0149e29bcf78
 --- /dev/null
-+++ b/pkgs/development/python-modules/markdown2.nix
-@@ -0,0 +1,18 @@
-+{ stdenv, buildPythonPackage, fetchurl }:
++++ b/pkgs/development/python-modules/flask-login.nix
+@@ -0,0 +1,29 @@
++{ stdenv, buildPythonPackage, fetchFromGitHub, pythonAtLeast
++, flask, nose, mock, blinker}:
 +
 +buildPythonPackage rec {
-+  name = "markdown2-${version}";
-+  version = "2.3.1";
++  name = "Flask-Login-${version}";
++  version = "0.4.0";
 +
-+  src = fetchurl {
-+    url = "mirror://pypi/m/markdown2/${name}.zip";
-+    sha256 = "03nqcx79r9lr5gp2zpqa1n54hnxqczdq27f2j3aazr3r9rsxsqs4";
++  src = fetchFromGitHub {
++    owner = "maxcountryman";
++    repo = "flask-login";
++    rev = version;
++    sha256 = "0sjbmk8m4mmd9g99n6c6lx9nv2jwwqp6qsqhl945w2m0f1sknwdh";
 +  };
 +
++  buildInputs = [ nose mock ];
++  propagatedBuildInputs = [ flask blinker ];
++
++  checkPhase = "nosetests -d";
++
++  doCheck = pythonAtLeast "3.3";
++
 +  meta = with stdenv.lib; {
-+    description = "A fast and complete Python implementation of Markdown";
-+    homepage =  https://github.com/trentm/python-markdown2;
++    homepage = "https://github.com/maxcountryman/flask-login";
++    description = "User session management for Flask";
 +    license = licenses.mit;
-+    maintainers = with maintainers; [ hbunke ];
++    platforms = platforms.all;
++    maintainers = with maintainers; [ abbradar ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 639d7dc5bc2a..4b249d169cc1 100644
+index 4b249d169cc1..716d8a4c0567 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -29530,24 +29530,7 @@ EOF
+@@ -11320,28 +11320,7 @@ in {
      };
    };
  
--
--  markdown2 = buildPythonPackage rec {
--    name = "markdown2-${version}";
--    version = "2.3.0";
+-  flask_login = buildPythonPackage rec {
+-    name = "Flask-Login-${version}";
+-    version = "0.4.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/m/markdown2/${name}.zip";
--      sha256 = "073zyx3caqa9zlzxa82k9k2nhhn8c5imqpgp5nwqnh0fgaj9pqn8";
+-      url = "mirror://pypi/F/Flask-Login/${name}.tar.gz";
+-      sha256 = "19w2f33lglkyvxqnj3qghhxa4pr8mp13235k1bd557x52imkapnj";
 -    };
--    propagatedBuildInputs = with self; [];
+-
+-    propagatedBuildInputs = with self; [ flask ];
+-
+-    # FIXME
+-    doCheck = false;
+-
 -    meta = {
--      description = "A fast and complete Python implementation of Markdown";
--      homepage =  https://github.com/trentm/python-markdown2;
+-      homepage = "https://github.com/maxcountryman/flask-login";
+-      description = "User session management for Flask";
 -      license = licenses.mit;
--      maintainers = with maintainers; [ hbunke ];
+-      platforms = platforms.all;
+-      maintainers = with maintainers; [ abbradar ];
 -    };
 -  };
--
-+  markdown2 = callPackage ../development/python-modules/markdown2.nix { };
++  flask_login = callPackage ../development/python-modules/flask-login.nix { };
  
-   evernote = buildPythonPackage rec {
-     name = "evernote-${version}";
+   flask_migrate = buildPythonPackage rec {
+     name = "Flask-Migrate-${version}";
