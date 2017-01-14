@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gzip: `xz.bin` should be native input---accidentally worked because `bin`
-Date: Sat, 14 Jan 2017 18:17:03 +0000
-Message-ID: <21887.c272642344@nixpkgs.nixlore.dev>
-In-Reply-To: <21887@nixpkgs.nixlore.dev>
-References: <21887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot: Fix sieve scripts
+Date: Sat, 14 Jan 2017 18:17:37 +0000
+Message-ID: <21864.c272642386@nixpkgs.nixlore.dev>
+In-Reply-To: <21864@nixpkgs.nixlore.dev>
+References: <21864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21887#issuecomment-272642344
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21864#issuecomment-272642386
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know what travis is doing---it finished http://hydra.nixos.org/eval/1322704#tabs-unfinished . Is this a mass rebuild? Otherwise I want to merge pronto.
-
-CC @shlevy
+Does Dovecot recompile the sieve scripts based on their mtime or their content? With this change, all sieve files would have the same mtime.
