@@ -1,13 +1,13 @@
-From: "joepie91" <joepie91@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] capstone: fix pkgconfig file generation
-Date: Sat, 14 Jan 2017 23:23:06 +0000
-Message-ID: <21897.rc96126611@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jan 2017 23:37:40 +0000
+Message-ID: <21897.rc96126782@nixpkgs.nixlore.dev>
 In-Reply-To: <21897.rc96126547@nixpkgs.nixlore.dev>
 References: <21897@nixpkgs.nixlore.dev> <21897.rc96126547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21897#discussion_r96126611
-X-GitHub-Login: joepie91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21897#discussion_r96126782
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [
 > +    pkgconfig
 
-I can't say I really fully understand the difference between `buildInputs` and `nativeBuildInputs`. Could you elaborate?
+This is important for cross-compilation. All build-time dependencies should be specified in `nativeBuildInputs`.
+For example host compiler would be in `nativeBuildInputs`, while a library linked against the program would be in `buildInputs`. Pkg-config needs to be run on host, which build the package.
