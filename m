@@ -1,12 +1,12 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Sane cross-compiling through bootstrapping
-Date: Sat, 14 Jan 2017 01:46:55 +0000
-Message-ID: <21268.rc96104623@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jan 2017 01:46:58 +0000
+Message-ID: <21268.rc96104625@nixpkgs.nixlore.dev>
 In-Reply-To: <21268.rc96102038@nixpkgs.nixlore.dev>
 References: <21268@nixpkgs.nixlore.dev> <21268.rc96102038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21268#discussion_r96104623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21268#discussion_r96104625
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  dontStrip = stdenv ? cross;
 > +  dontStrip = crossSystem != null;
 
-Aaah right thanks.
+:+1:
