@@ -1,17 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] selenium-server-standalone: restore htmlunit-driver support
-Date: Sat, 14 Jan 2017 18:45:54 +0000
-Message-ID: <21868.r16699751@nixpkgs.nixlore.dev>
-In-Reply-To: <21868@nixpkgs.nixlore.dev>
-References: <21868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services: ipfs: add emptyRepo option, refactor
+Date: Sat, 14 Jan 2017 18:47:30 +0000
+Message-ID: <21880.rc96121873@nixpkgs.nixlore.dev>
+In-Reply-To: <21880.rc96121820@nixpkgs.nixlore.dev>
+References: <21880@nixpkgs.nixlore.dev> <21880.rc96121820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21868#pullrequestreview-16699751
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21880#discussion_r96121873
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+> @@ -103,16 +111,17 @@ in
+> [...]
+> -          ${pkgs.su}/bin/su -s ${pkgs.bash}/bin/sh ${cfg.user} -c "${ipfs}/bin/ipfs config Addresses.Gateway ${cfg.gatewayAddress}"
+> -        '';
+> +      preStart = ''
+> +        install -m 0755 -o ${cfg.user} -g ${cfg.group} -d ${cfg.dataDir}
+> +        if [[ ! -d ${cfg.dataDir}/.ipfs ]]; then
+> +          cd ${cfg.dataDir}
+> +          ${pkgs.su}/bin/su -s ${pkgs.bash}/bin/sh ${cfg.user} -c \
+> +             "${ipfs}/bin/ipfs init ${if cfg.emptyRepo then "-e" else ""}"
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Got it. Will fix it in the next round :)
