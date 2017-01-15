@@ -1,25 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] h2: init at 1.4.193
-Date: Sun, 15 Jan 2017 00:33:56 +0000
-Message-ID: <21893.rc96127479@nixpkgs.nixlore.dev>
-In-Reply-To: <21893.patch.3da0f4726331@nixpkgs.nixlore.dev>
-References: <21893@nixpkgs.nixlore.dev> <21893.patch.3da0f4726331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] DHCPv6 improvements
+Date: Sun, 15 Jan 2017 00:35:58 +0000
+Message-ID: <21882.c272664532@nixpkgs.nixlore.dev>
+In-Reply-To: <21882@nixpkgs.nixlore.dev>
+References: <21882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21893#discussion_r96127479
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21882#issuecomment-272664532
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/h2/default.nix b/pkgs/servers/h2/default.nix
-> @@ -0,0 +1,46 @@
-> +{ stdenv, fetchurl, jre, makeWrapper, unzip }:
-> +stdenv.mkDerivation rec {
-> +  name = "h2-${version}";
-> +
-> +  version = "1.4.193";
-> +
-> +  src = fetchurl {
-
-`fetchzip`  can be used instead of `fetchurl`. This would make `unpackPhase` and `unzip` unnecessary.
+@fpletz Do you think it's okay to allow DHCPv6 client traffic in firewall unconditionally? I don't see any immediate security problems (it's also enabled in Red Hat by default it seems, not sure about others) but I'm a newcomer to IPv6...
