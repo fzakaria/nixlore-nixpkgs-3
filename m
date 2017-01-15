@@ -1,15 +1,23 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oraclejdk8jce oraclejre8jce: add JCE versions JDK8 & JRE8
-Date: Fri, 30 Dec 2016 20:48:43 +0000
-Message-ID: <9361.closed.1483130923@nixpkgs.nixlore.dev>
-In-Reply-To: <9361@nixpkgs.nixlore.dev>
-References: <9361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixuser: declarative user environments
+Date: Sun, 15 Jan 2017 16:12:08 +0000
+Message-ID: <9250.rc96141034@nixpkgs.nixlore.dev>
+In-Reply-To: <9250.patch.324ec9f48db1@nixpkgs.nixlore.dev>
+References: <9250@nixpkgs.nixlore.dev> <9250.patch.324ec9f48db1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9361
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9250#discussion_r96141034
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
+> @@ -21,6 +21,8 @@ in
+>          NIXPKGS_CONFIG = "/etc/nix/nixpkgs-config.nix";
+>          PAGER = mkDefault "less -R";
+>          EDITOR = mkDefault "nano";
+> +        XDG_CONFIG_HOME = "$HOME/.config";
+> +        XDG_DATA_HOME = "$HOME/.local/share";
+
+AFAIK, there's some broken software that won't work correctly without explicitly setting them. I don't remember exactly which applications, but I set them explicitly in my config.
