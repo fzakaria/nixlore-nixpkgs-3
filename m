@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/88] [WIP] NixOS integration of nixpart
-Date: Sun, 15 Jan 2017 04:01:31 +0000
-Message-ID: <21403.c272672104@nixpkgs.nixlore.dev>
-In-Reply-To: <21403@nixpkgs.nixlore.dev>
-References: <21403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kubernetes: 1.4.6 -> 1.5.1
+Date: Sun, 15 Jan 2017 07:49:44 +0000
+Message-ID: <21125.c272679805@nixpkgs.nixlore.dev>
+In-Reply-To: <21125@nixpkgs.nixlore.dev>
+References: <21125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403#issuecomment-272672104
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21125#issuecomment-272679805
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aszlig thanks for the explanation, i understand problem better now and solution with infohash uuids seems really clever, and covers majority of use cases.
+@offlinehacker btw. you can squash commits also as a maintainer on merge.
