@@ -1,15 +1,25 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] /bin/sh -> ${stdenv.shell}
-Date: Sun, 15 Jan 2017 12:57:43 +0000
-Message-ID: <21905.c272693578@nixpkgs.nixlore.dev>
-In-Reply-To: <21905@nixpkgs.nixlore.dev>
-References: <21905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: add typescript-vim, tsuquyomi
+Date: Sun, 15 Jan 2017 12:59:32 +0000
+Message-ID: <21904.rc96137222@nixpkgs.nixlore.dev>
+In-Reply-To: <21904.patch.3ba22934e8f5@nixpkgs.nixlore.dev>
+References: <21904@nixpkgs.nixlore.dev> <21904.patch.3ba22934e8f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21905#issuecomment-272693578
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21904#discussion_r96137222
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rht, thanks for your PR! By analyzing the history of the files in this pull request, we identified @lethalman, @viric and @rbvermaa to be potential reviewers.
+> diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
+> @@ -1752,6 +1763,17 @@ rec {
+>  
+>    };
+>  
+> +  tsuquyomi = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+> +    name = "tsuquyomi-2017-01-02";
+> +    src = fetchgit {
+> +      url = "git://github.com/Quramy/tsuquyomi";
+
+Are there additional dependencies needed for this plugin?
