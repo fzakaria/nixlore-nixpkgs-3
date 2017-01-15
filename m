@@ -1,10 +1,12 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@speartail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terragrunt: fix typo
-Date: Sun, 15 Jan 2017 11:13:51 +0000
-Message-ID: <21902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terragrunt: fix typo
+Date: Sun, 15 Jan 2017 11:13:52 +0000
+Message-ID: <21902.patch.388371152a1b@nixpkgs.nixlore.dev>
+In-Reply-To: <21902@nixpkgs.nixlore.dev>
+References: <21902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21902/commits/388371152a1b94d39ca771729d02d30d79e679d2
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,23 +15,20 @@ Content-Transfer-Encoding: 8bit
 In my earlier PR #21901, I had pushed the wrong local branch without a '$'.
 
 Apologies @Mic92 - please apply.
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/terragrunt/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21902
-base-commit: d6517b6e5e111e85ce46c97b366d5f2493533188
+diff --git a/pkgs/applications/networking/cluster/terragrunt/default.nix b/pkgs/applications/networking/cluster/terragrunt/default.nix
+index 98f5870ca695..4362d7cff90d 100644
+--- a/pkgs/applications/networking/cluster/terragrunt/default.nix
++++ b/pkgs/applications/networking/cluster/terragrunt/default.nix
+@@ -19,7 +19,7 @@ buildGoPackage rec {
+ 
+   postInstall = ''
+     wrapProgram $bin/bin/terragrunt \
+-      --set TERRAGRUNT_TFPATH {lib.getBin terraform}/bin/terraform
++      --set TERRAGRUNT_TFPATH ${lib.getBin terraform}/bin/terraform
+   '';
+ 
+   meta = with stdenv.lib; {
