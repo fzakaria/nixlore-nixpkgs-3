@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Sane cross-compiling through bootstrapping
-Date: Sun, 15 Jan 2017 14:05:46 +0000
-Message-ID: <21268.c272697244@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jan 2017 14:07:10 +0000
+Message-ID: <21268.c272697319@nixpkgs.nixlore.dev>
 In-Reply-To: <21268@nixpkgs.nixlore.dev>
 References: <21268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21268#issuecomment-272697244
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21268#issuecomment-272697319
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I think it's probably time to think about how to properly separate build and target packages in callPackage. FWIW for now I'd prefer to fix this at the import site, not the use site.
+@shlevy If you saw those new commits there, they are in my compare branch. I agree it's an ugly fix, but it has the advantage of working before and after this change, so I think merging that first (temporarily) is the right choice for the almighty goal of minimal hash changes.
