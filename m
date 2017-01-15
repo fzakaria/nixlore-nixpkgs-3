@@ -1,15 +1,19 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtags: 2.3 -> 2.8
-Date: Sun, 15 Jan 2017 22:08:09 +0000
-Message-ID: <21909.r16724757@nixpkgs.nixlore.dev>
-In-Reply-To: <21909@nixpkgs.nixlore.dev>
-References: <21909@nixpkgs.nixlore.dev>
+Subject: Re: Use case for wine64 vs winewow?
+Date: Sun, 15 Jan 2017 22:27:44 +0000
+Message-ID: <21913.c272742019@nixpkgs.nixlore.dev>
+In-Reply-To: <21913@nixpkgs.nixlore.dev>
+References: <21913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21909#pullrequestreview-16724757
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21913#issuecomment-272742019
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Should both be packaged in nixpkgs?
+
+They are (from wine/default.nix):
+
+build = "wineWow"; # "wine32", "wine64", "wineWow"
