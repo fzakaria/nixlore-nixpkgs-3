@@ -1,22 +1,15 @@
-From: "rht" <rht@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Coq: minor refactoring
-Date: Sun, 15 Jan 2017 14:10:01 +0000
-Message-ID: <21879.rc96138664@nixpkgs.nixlore.dev>
-In-Reply-To: <21879.patch.9b949be617ec@nixpkgs.nixlore.dev>
-References: <21879@nixpkgs.nixlore.dev> <21879.patch.9b949be617ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sbot: init at 9d686ee70c6b2073da626fa08e38a8e988b5c5b4
+Date: Sun, 15 Jan 2017 14:12:46 +0000
+Message-ID: <21809.c272697645@nixpkgs.nixlore.dev>
+In-Reply-To: <21809@nixpkgs.nixlore.dev>
+References: <21809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21879#discussion_r96138664
-X-GitHub-Login: rht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21809#issuecomment-272697645
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16929,13 +16929,8 @@ in
->    };
->    coq_8_5 = callPackage ../applications/science/logic/coq {
->      version = "8.5pl3";
-> -    inherit (ocamlPackages) ocaml findlib lablgtk;
-
-I see, so indeed this makes the `all-packages.nix` cleaner. If this can be extended to other packages as well?
+@matthiasbeyer add it to pkgs/development/node-packages/node-packages.json and run `generate.sh` in the same directory.
