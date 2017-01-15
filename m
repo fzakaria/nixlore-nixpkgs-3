@@ -1,15 +1,15 @@
-From: "jpierre03" <jpierre03@users.noreply.github.com>
+From: "ChrisJefferson" <ChrisJefferson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Can't access shared folder in virtualbox appliance
-Date: Sun, 15 Jan 2017 17:50:09 +0000
-Message-ID: <15760.c272711276@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jan 2017 18:17:25 +0000
+Message-ID: <15760.c272712913@nixpkgs.nixlore.dev>
 In-Reply-To: <15760@nixpkgs.nixlore.dev>
 References: <15760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15760#issuecomment-272711276
-X-GitHub-Login: jpierre03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15760#issuecomment-272712913
+X-GitHub-Login: ChrisJefferson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) @ChrisJefferson is this issue still relevant ?
+Sorry, no idea. I am unable to recheck.
