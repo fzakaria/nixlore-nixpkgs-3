@@ -1,23 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] /bin/sh -> ${stdenv.shell}
-Date: Sun, 15 Jan 2017 18:26:22 +0000
-Message-ID: <21905.rc96144366@nixpkgs.nixlore.dev>
-In-Reply-To: <21905.rc96137973@nixpkgs.nixlore.dev>
-References: <21905@nixpkgs.nixlore.dev> <21905.rc96137973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim plugins: added vim-speeddating
+Date: Sun, 15 Jan 2017 18:48:46 +0000
+Message-ID: <21910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21905#discussion_r96144366
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21910
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-> @@ -82,7 +82,7 @@ rec {
->      export PATH=${shadow}/bin:$PATH
->      mkdir -p /etc/pam.d
->      if [[ ! -f /etc/passwd ]]; then
-> -      echo "root:x:0:0::/root:/bin/sh" > /etc/passwd
-> +      echo "root:x:0:0::/root:${stdenv.shell}" > /etc/passwd
+###### Motivation for this change
 
-Though in a docker container the risk might be very low.
+vim-orgmode likes this
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21910
+base-commit: f9a9ea920a3bf225a932220e6bce0ba0f947542d
