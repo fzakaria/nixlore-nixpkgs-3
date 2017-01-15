@@ -1,20 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: add servant sphinx docs to build
-Date: Sun, 15 Jan 2017 20:04:07 +0000
-Message-ID: <21900.rc96146380@nixpkgs.nixlore.dev>
-In-Reply-To: <21900.patch.0ef29213b593@nixpkgs.nixlore.dev>
-References: <21900@nixpkgs.nixlore.dev> <21900.patch.0ef29213b593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.lentil: override dep versions
+Date: Sun, 15 Jan 2017 20:05:01 +0000
+Message-ID: <21878.merged.1484510701@nixpkgs.nixlore.dev>
+In-Reply-To: <21878@nixpkgs.nixlore.dev>
+References: <21878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21900#discussion_r96146380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21878
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1,4 +1,4 @@
-> -{ pkgs }:
-> +{ stdenv, pkgs }:
-
-Why not use `pkgs.stdenv`?
+Merged into master as 5b052661805913894d5568fb6251acb77840b55d.
