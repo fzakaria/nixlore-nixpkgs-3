@@ -1,12 +1,12 @@
 From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] Add overlays mechanism to Nixpkgs.
-Date: Sun, 15 Jan 2017 18:42:18 +0000
-Message-ID: <21243.rc96144711@nixpkgs.nixlore.dev>
-In-Reply-To: <21243.patch.87982644d20e@nixpkgs.nixlore.dev>
-References: <21243@nixpkgs.nixlore.dev> <21243.patch.87982644d20e@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jan 2017 18:43:32 +0000
+Message-ID: <21243.rc96144733@nixpkgs.nixlore.dev>
+In-Reply-To: <21243.rc96144711@nixpkgs.nixlore.dev>
+References: <21243@nixpkgs.nixlore.dev> <21243.rc96144711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21243#discussion_r96144711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21243#discussion_r96144733
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +  rr = super.callPackage ./pkgs/rr {
 
-Why is this `super.callPackage`? I would think `super.callPackage` would use packages from `super` for dependencies, where the documentation says to use packages from `self`.
+E.g. I would think we need to provide a custom `callPackage` for each `self` layer using
+`lib.callPackagesWith`.
