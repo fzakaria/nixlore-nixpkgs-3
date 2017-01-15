@@ -1,25 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: add typescript-vim, tsuquyomi
-Date: Sun, 15 Jan 2017 12:59:32 +0000
-Message-ID: <21904.rc96137222@nixpkgs.nixlore.dev>
-In-Reply-To: <21904.patch.3ba22934e8f5@nixpkgs.nixlore.dev>
-References: <21904@nixpkgs.nixlore.dev> <21904.patch.3ba22934e8f5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] h2: init at 1.4.193
+Date: Sun, 15 Jan 2017 13:01:02 +0000
+Message-ID: <21893.c272693754@nixpkgs.nixlore.dev>
+In-Reply-To: <21893@nixpkgs.nixlore.dev>
+References: <21893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21904#discussion_r96137222
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21893#issuecomment-272693754
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-> @@ -1752,6 +1763,17 @@ rec {
->  
->    };
->  
-> +  tsuquyomi = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-> +    name = "tsuquyomi-2017-01-02";
-> +    src = fetchgit {
-> +      url = "git://github.com/Quramy/tsuquyomi";
-
-Are there additional dependencies needed for this plugin?
+Tested successfully. Thanks!
