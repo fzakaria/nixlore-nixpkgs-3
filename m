@@ -1,35 +1,30 @@
-From: "johbo" <johbo@users.noreply.github.com>
+From: "Johannes Bornhold" <johannes@bornhold.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tryton: init 4.2.1
-Date: Sun, 15 Jan 2017 00:13:43 +0000
-Message-ID: <21899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add johbo to maintainers
+Date: Sun, 15 Jan 2017 00:13:44 +0000
+Message-ID: <21899.patch.17c61810e37c@nixpkgs.nixlore.dev>
+In-Reply-To: <21899@nixpkgs.nixlore.dev>
+References: <21899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21899/commits/17c61810e37c57fd83dcbf48bf5b348e33d1fad0
 X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add a new package Tryton to make the client of the Tryton application platform available via Nix.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21899
-base-commit: b5f4db21706b0bcd579697f87b0f45b771cfac32
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 95b836130af4..9ba52bdefb42 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -221,6 +221,7 @@
+   joamaki = "Jussi Maki <joamaki@gmail.com>";
+   joelmo = "Joel Moberg <joel.moberg@gmail.com>";
+   joelteon = "Joel Taylor <me@joelt.io>";
++  johbo = "Johannes Bornhold <johannes@bornhold.name>";
+   joko = "Ioannis Koutras <ioannis.koutras@gmail.com>";
+   jonafato = "Jon Banafato <jon@jonafato.com>";
+   jpbernardy = "Jean-Philippe Bernardy <jeanphilippe.bernardy@gmail.com>";
