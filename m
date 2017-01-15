@@ -1,15 +1,15 @@
-From: "instantepiphany" <instantepiphany@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: add typescript-vim, tsuquyomi
-Date: Sun, 15 Jan 2017 13:03:41 +0000
-Message-ID: <21904.c272693876@nixpkgs.nixlore.dev>
-In-Reply-To: <21904@nixpkgs.nixlore.dev>
-References: <21904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: fix typo
+Date: Sun, 15 Jan 2017 13:04:11 +0000
+Message-ID: <21902.c272693898@nixpkgs.nixlore.dev>
+In-Reply-To: <21902@nixpkgs.nixlore.dev>
+References: <21902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21904#issuecomment-272693876
-X-GitHub-Login: instantepiphany
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21902#issuecomment-272693898
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, my bad I will update the PR.
+oh. I just test the binary, because I have not terraform setup at the moment.
