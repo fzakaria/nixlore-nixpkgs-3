@@ -1,82 +1,109 @@
 From: "Tristan Helmich" <tristan.helmich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] couchpotato: init at 3.0.1
-Date: Sun, 15 Jan 2017 15:35:08 +0000
-Message-ID: <21907.patch.aee06881adfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] couchpotato module: init
+Date: Sun, 15 Jan 2017 15:35:09 +0000
+Message-ID: <21907.patch.405fdee91aae@nixpkgs.nixlore.dev>
 In-Reply-To: <21907@nixpkgs.nixlore.dev>
 References: <21907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21907/commits/aee06881adfb01577194481eb0903ffeabf3d02b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21907/commits/405fdee91aaed46ca27383a26fcd80e6fe2ca6f0
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/couchpotato/default.nix | 43 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/servers/couchpotato/default.nix
+ nixos/modules/misc/ids.nix                  |  2 +
+ nixos/modules/module-list.nix               |  1 +
+ nixos/modules/services/misc/couchpotato.nix | 50 +++++++++++++++++++++
+ 3 files changed, 53 insertions(+)
+ create mode 100644 nixos/modules/services/misc/couchpotato.nix
 
-diff --git a/pkgs/servers/couchpotato/default.nix b/pkgs/servers/couchpotato/default.nix
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index 6ab4b24a3491..de69ada5bfe7 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -282,6 +282,7 @@
+       infinoted = 264;
+       keystone = 265;
+       glance = 266;
++      couchpotato = 267;
+ 
+       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
+ 
+@@ -534,6 +535,7 @@
+       infinoted = 264;
+       keystone = 265;
+       glance = 266;
++      couchpotato = 267;
+ 
+       # When adding a gid, make sure it doesn't match an existing
+       # uid. Users and groups with the same name should have equal
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index f76852793d46..395d2ecb93c0 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -242,6 +242,7 @@
+   ./services/misc/cpuminer-cryptonight.nix
+   ./services/misc/cgminer.nix
+   ./services/misc/confd.nix
++  ./services/misc/couchpotato.nix
+   ./services/misc/devmon.nix
+   ./services/misc/dictd.nix
+   ./services/misc/dysnomia.nix
+diff --git a/nixos/modules/services/misc/couchpotato.nix b/nixos/modules/services/misc/couchpotato.nix
 new file mode 100644
-index 000000000000..a996cec0d5b5
+index 000000000000..496487622351
 --- /dev/null
-+++ b/pkgs/servers/couchpotato/default.nix
-@@ -0,0 +1,43 @@
-+{ fetchurl, pythonPackages, lib }:
++++ b/nixos/modules/services/misc/couchpotato.nix
+@@ -0,0 +1,50 @@
++{ config, pkgs, lib, ... }:
 +
-+with pythonPackages;
++with lib;
 +
-+buildPythonApplication rec {
-+  name = "couchpotato-${version}";
-+  version = "3.0.1";
-+  disabled = isPy3k;
++let
++  cfg = config.services.couchpotato;
 +
-+  src = fetchurl {
-+    url = "https://github.com/CouchPotato/CouchPotatoServer/archive/build/${version}.tar.gz";
-+    sha256 = "1xwjis3ijh1rff32mpdsphmsclf0lkpd3phpgxkccrigq1m9r3zh";
++in
++{
++  options = {
++    services.couchpotato = {
++      enable = mkEnableOption "CouchPotato Server";
++    };
 +  };
 +
-+  format = "other";
++  config = mkIf cfg.enable {
++    systemd.services.couchpotato = {
++      description = "CouchPotato Server";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
 +
-+  postPatch = ''
-+    substituteInPlace CouchPotato.py --replace "dirname(os.path.abspath(__file__))" "os.path.join(dirname(os.path.abspath(__file__)), '../${python.sitePackages}')"
-+  '';
++      preStart = ''
++        mkdir -p /var/lib/couchpotato
++        chown -R couchpotato:couchpotato /var/lib/couchpotato
++      '';
 +
-+  installPhase = ''
-+    mkdir -p $out/bin/
-+    mkdir -p $out/${python.sitePackages}/
++      serviceConfig = {
++        Type = "simple";
++        User = "couchpotato";
++        Group = "couchpotato";
++        PermissionsStartOnly = "true";
++        ExecStart = "${pkgs.couchpotato}/bin/couchpotato";
++        Restart = "on-failure";
++      };
++    };
 +
-+    cp -r libs/* $out/${python.sitePackages}/
-+    cp -r couchpotato $out/${python.sitePackages}/
++    users.extraUsers = singleton
++      { name = "couchpotato";
++        group = "couchpotato";
++        home = "/var/lib/couchpotato/";
++        description = "CouchPotato daemon user";
++        uid = config.ids.uids.couchpotato;
++      };
 +
-+    cp CouchPotato.py $out/bin/couchpotato
-+    chmod +x $out/bin/*
-+  '';
-+
-+  fixupPhase = ''
-+    wrapProgram "$out/bin/couchpotato" --set PYTHONPATH "$PYTHONPATH:$out/${python.sitePackages}" \
-+                                       --set PATH ${python}/bin
-+  '';
-+
-+  meta = {
-+    description = "Automatic movie downloading via NZBs and torrents";
-+    license     = lib.licenses.gpl3;
-+    homepage    = https://couchpota.to/;
-+    maintainers = with lib.maintainers; [ fadenb ];
++    users.extraGroups = singleton
++      { name = "couchpotato";
++        gid = config.ids.gids.couchpotato;
++      };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4bcbf0260d7c..3c0da0c30899 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10220,6 +10220,8 @@ in
-     erlang = erlangR16;
-   };
- 
-+  couchpotato = callPackage ../servers/couchpotato {};
-+
-   dico = callPackage ../servers/dico { };
- 
-   dict = callPackage ../servers/dict {
