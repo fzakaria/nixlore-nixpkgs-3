@@ -1,23 +1,26 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Allow specifying interface for default gateway
-Date: Sun, 15 Jan 2017 20:00:19 +0000
-Message-ID: <21875.c272719483@nixpkgs.nixlore.dev>
-In-Reply-To: <21875@nixpkgs.nixlore.dev>
-References: <21875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GHC 8.0.2: use -split-sections
+Date: Sun, 15 Jan 2017 20:02:42 +0000
+Message-ID: <21589.rc96146342@nixpkgs.nixlore.dev>
+In-Reply-To: <21589.rc94406214@nixpkgs.nixlore.dev>
+References: <21589@nixpkgs.nixlore.dev> <21589.rc94406214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21875#issuecomment-272719483
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21589#discussion_r96146342
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nice addition, I will note that the module system has a way to post-process options with the apply function of option definitions, but as the either type does not check for submodules, this could be a bit complicated.
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -20,7 +20,10 @@
+>  # TODO enable shared libs for cross-compiling
+>  , enableSharedExecutables ? !isCross && (((ghc.isGhcjs or false) || stdenv.lib.versionOlder "7.7" ghc.version))
+>  , enableSharedLibraries ? !isCross && (((ghc.isGhcjs or false) || stdenv.lib.versionOlder "7.7" ghc.version))
+> -, enableSplitObjs ? !stdenv.isDarwin # http://hackage.haskell.org/trac/ghc/ticket/4013
+> +# For GHC 8.0.2 we use split-sections instead
+> +# Unsupported for Darwin/Clang, see http://hackage.haskell.org/trac/ghc/ticket/4013
+> +, enableSplitObjs ? (!stdenv.isDarwin && (stdenv.lib.versionAtLeast "8.0.1" ghc.version))
+> +, enableSplitSections ? (!stdenv.isDarwin && (stdenv.lib.versionOlder "8.0.1" ghc.version))
 
-`apply` won't work here because I want to save ability to merge multiple definitions; see my example (pointing that out because I haven't fully understood what you meant about `either`, sorry if I just repeated you)
-
-> I have one concern about this coerceTo function, which is that the error messages can report errors to code that the user did not wrote, which would generate potentially confusing error messages. In which case I would agree that this would be a NixOS issue, if this happens.
-
-You mean assertions to check that types are correct? Yeah, not sure what can we do about that other than carefully writing coercing functions...
-
-I'll address other comments and add tests, thank you for the review!
+Yes, I think that's a good solution. I like the name, too.
