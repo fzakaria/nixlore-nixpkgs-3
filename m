@@ -1,15 +1,22 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-prefetch-github?
-Date: Sun, 15 Jan 2017 19:41:54 +0000
-Message-ID: <21732.c272718327@nixpkgs.nixlore.dev>
-In-Reply-To: <21732@nixpkgs.nixlore.dev>
-References: <21732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Allow specifying interface for default gateway
+Date: Sun, 15 Jan 2017 19:43:25 +0000
+Message-ID: <21875.rc96145863@nixpkgs.nixlore.dev>
+In-Reply-To: <21875.patch.5cbcd3af69d8@nixpkgs.nixlore.dev>
+References: <21875@nixpkgs.nixlore.dev> <21875.patch.5cbcd3af69d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21732#issuecomment-272718327
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21875#discussion_r96145863
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it's just updating the sha256 then `nix-prefetch-url -A mypackage.src` can be used
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -352,6 +352,25 @@ rec {
+>        functor = (defaultFunctor name) // { wrapped = [ t1 t2 ]; };
+>      };
+>  
+> +    coercedTo = coercedType: coerceFunc: finalType: mkOptionType rec {
+
+Assert that `coercedType` does not contain any submodule by checking that `getSubmodule` is `null`.
