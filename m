@@ -1,17 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Sane cross-compiling through bootstrapping
-Date: Sun, 15 Jan 2017 16:18:31 +0000
-Message-ID: <21268.c272705287@nixpkgs.nixlore.dev>
-In-Reply-To: <21268@nixpkgs.nixlore.dev>
-References: <21268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add overlays mechanism to Nixpkgs.
+Date: Sun, 15 Jan 2017 18:38:51 +0000
+Message-ID: <21243.rc96144610@nixpkgs.nixlore.dev>
+In-Reply-To: <21243.patch.87982644d20e@nixpkgs.nixlore.dev>
+References: <21243@nixpkgs.nixlore.dev> <21243.patch.87982644d20e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21268#issuecomment-272705287
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21243#discussion_r96144610
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, now that I think of it, I sort of arbitrarily picked which of `stdenv.cross` vs `crossSystem` would be host vs target. The reality is old code is mostly ad-hoc, but with a smidgen of doing the *other* way than what I picked more often that not. [That would be `host  = stdenv.cross` `target = crossSystem`.]
+> diff --git a/doc/overlays.xml b/doc/overlays.xml
+> @@ -4,56 +4,53 @@
+> [...]
+>  </para>
+> 
+> -<para>For the second and third option, the directory contains either
+> -directories providing a default.nix expression, or files, or symbolic links
+> -to the entry Nix expression of the overlay.  These Nix expressions are
+> -following the syntax described in <xref
+> -linkend="sec-overlays-layout"/>.</para>
+> +<para>For the second and third option, the directory should contain Nix expressions defining the
 
-I'll probably redo with this in a bit.
+grammar: options
