@@ -1,105 +1,79 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Michele Guerini Rocco" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python.pkgs.distro: Re-enable the package for now
-Date: Mon, 16 Jan 2017 15:42:09 +0000
-Message-ID: <21930.patch.c857cab70825@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] arx-libertatis: 2018-08-26 -> 2019-02-16 (#57873)
+Date: Mon, 16 Jan 2017 15:42:10 +0000
+Message-ID: <21930.patch.7827ea7e7f0b@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/c857cab70825b5dbc9d466f0e9b8ce5b2ec810c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/7827ea7e7f0b081babd40e2dc8acda592c9eeb46
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most tests are fine (only 20 out of 173 fail, 10 because lsb_release is
-not available or returns exit code 3 and the other 10 might also fail
-due to the sandboxed build environment).
-Manual tests show that distro works as intended in a normal environment.
-
-See https://github.com/NixOS/nixpkgs/commit/9382d2ea762302c7a7a5c970679e4fca14256eca
-
-(cherry picked from commit 871cd756c8a398b1949c527588ae6f0f1a682ccb)
-Reason: The package works as expected outside of the build sandbox and
-the packages google-cloud-sdk-gce and google-compute-engine depend on it
-(and soon also gns3-gui and gns3-server).
+(cherry picked from commit d10f3e985ad0c68273a1d0d29cce566a81777124)
 ---
- .../python-modules/distro/default.nix         | 16 +++++-----
- .../python-modules/distro/nixos.patch         | 31 +++++++++++++++++++
- 2 files changed, 40 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/development/python-modules/distro/nixos.patch
+ pkgs/games/arx-libertatis/default.nix | 34 ++++++++++++++++++---------
+ 1 file changed, 23 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/distro/default.nix b/pkgs/development/python-modules/distro/default.nix
-index b13954e8263a..09868b2f7555 100644
---- a/pkgs/development/python-modules/distro/default.nix
-+++ b/pkgs/development/python-modules/distro/default.nix
-@@ -4,23 +4,25 @@ buildPythonPackage rec {
-   pname = "distro";
-   version = "1.4.0";
- 
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0mrg75w4ap7mdzyga75yaid9n8bgb345ih5mwjp3plj6v1jxwb9n";
-+  };
+diff --git a/pkgs/games/arx-libertatis/default.nix b/pkgs/games/arx-libertatis/default.nix
+index 1ac5ce5007d9..a8e9063a35f4 100644
+--- a/pkgs/games/arx-libertatis/default.nix
++++ b/pkgs/games/arx-libertatis/default.nix
+@@ -1,24 +1,36 @@
+-{ stdenv, fetchFromGitHub, cmake, zlib, boost,
+-  openal, glm, freetype, libGLU_combined, glew, SDL2,
+-  dejavu_fonts, inkscape, optipng, imagemagick }:
++{ stdenv, fetchFromGitHub, cmake, zlib, boost
++, openal, glm, freetype, libGLU, SDL2, epoxy
++, dejavu_fonts, inkscape, optipng, imagemagick
++, withCrashReporter ? !stdenv.isDarwin
++,   qt5  ? null
++,   curl ? null
++,   gdb  ? null
++}:
 +
-+  # TODO: Enable more tests on NixOS (20 out of 173 are failing, 10 due to the
-+  # missing lsb_release binary):
-+  patches = [ ./nixos.patch ];
-+
-   checkInputs = [ pytest pytestcov ];
++with stdenv.lib;
  
-   checkPhase = ''
-     py.test
-   '';
+ stdenv.mkDerivation rec {
+   name = "arx-libertatis-${version}";
+-  version = "2018-08-26";
++  version = "2019-02-16";
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "362dde65d846d23baee4b5c058c8586f219b5a54be1cf5fc6ff55c4578392f57";
--  };
--
-   meta = with stdenv.lib; {
-     homepage = https://github.com/nir0s/distro;
-     description = "Linux Distribution - a Linux OS platform information API.";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ nand0p ];
--    # Many failing tests
--    broken = true;
+   src = fetchFromGitHub {
+     owner  = "arx";
+     repo   = "ArxLibertatis";
+-    rev    = "7b551739cc22fa25dae83bcc1a2b784ddecc729c";
+-    sha256 = "1ybv3p74rywn0ajdbw7pyk7pd7py1db9h6x2pav2d28ndkkj4z8n";
++    rev    = "fbce6ccbc7f58583f33f29b838c38ef527edc267";
++    sha256 = "0qrygp09dqhpb5q6a1zl6l03qh9bi7xcahd8hy9177z1cix3k0kz";
    };
- }
-diff --git a/pkgs/development/python-modules/distro/nixos.patch b/pkgs/development/python-modules/distro/nixos.patch
-new file mode 100644
-index 000000000000..21aa4827b635
---- /dev/null
-+++ b/pkgs/development/python-modules/distro/nixos.patch
-@@ -0,0 +1,31 @@
-+diff --git a/tests/test_distro.py b/tests/test_distro.py
-+index 5521068..4e1bab8 100644
-+--- a/tests/test_distro.py
-++++ b/tests/test_distro.py
-+@@ -432,7 +432,7 @@ class TestOSRelease:
-+         self._test_outcome(desired_outcome)
-+ 
-+ 
-+-@pytest.mark.skipif(not IS_LINUX, reason='Irrelevant on non-linux')
-++@pytest.mark.skip(reason='lsb_release is not available and would return exit code 3')
-+ class TestLSBRelease(DistroTestCase):
-+ 
-+     def setup_method(self, test_method):
-+@@ -919,7 +919,7 @@ class TestDistroRelease:
-+         self._test_outcome(desired_outcome, 'cloudlinux', '7', 'redhat')
-+ 
-+ 
-+-@pytest.mark.skipif(not IS_LINUX, reason='Irrelevant on non-linux')
-++@pytest.mark.skip(reason='Unknown (TODO)')
-+ class TestOverall(DistroTestCase):
-+     """Test a LinuxDistribution object created with default arguments.
-+ 
-+@@ -1618,7 +1618,7 @@ def _bad_os_listdir(path='.'):
-+     raise OSError()
-+ 
-+ 
-+-@pytest.mark.skipIf(not IS_LINUX, reason='Irrelevant on non-linx')
-++@pytest.mark.skip(reason='Unknown (TODO)')
-+ class TestOverallWithEtcNotReadable(TestOverall):
-+     def setup_method(self, test_method):
-+         self._old_listdir = os.listdir
+ 
+-  buildInputs = [
+-    cmake zlib boost openal glm
+-    freetype libGLU_combined glew SDL2 inkscape
+-    optipng imagemagick
++
++  nativeBuildInputs = [
++    cmake inkscape imagemagick optipng
+   ];
+ 
++  buildInputs = [
++    zlib boost openal glm
++    freetype libGLU SDL2 epoxy
++  ] ++ optionals withCrashReporter [ qt5.qtbase curl ]
++    ++ optionals stdenv.isLinux    [ gdb ];
++
+   cmakeFlags = [
+     "-DDATA_DIR_PREFIXES=$out/share"
+     "-DImageMagick_convert_EXECUTABLE=${imagemagick.out}/bin/convert"
+@@ -33,7 +45,7 @@ stdenv.mkDerivation rec {
+       $out/share/games/arx/misc/dejavusansmono.ttf
+   '';
+   
+-  meta = with stdenv.lib; {
++  meta = {
+     description = ''
+       A cross-platform, open source port of Arx Fatalis, a 2002
+       first-person role-playing game / dungeon crawler
