@@ -1,40 +1,51 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] pantheon.switchboard-plug-security-privacy: 2.2.0 -> 2.2.1
-Date: Mon, 16 Jan 2017 15:42:13 +0000
-Message-ID: <21930.patch.acb0b4b948a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] pantheon.wingpanel: 2.2.2 -> 2.2.3
+Date: Mon, 16 Jan 2017 15:42:14 +0000
+Message-ID: <21930.patch.dafdf3864384@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/acb0b4b948a6ab23b87e530b44b8f04a59adeec6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/dafdf38643849db7441b8eb87bf9d706caac3d4a
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/switchboard-plug-security-privacy/releases/tag/2.2.1
-(cherry picked from commit 735b047ead5662c0d46c82a8aa64bf3f73a69d6b)
+(cherry picked from commit 201de89641f0a2f62021a27187fa412b5915a122)
 ---
- .../apps/switchboard-plugs/security-privacy/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/pantheon/desktop/wingpanel/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/security-privacy/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/security-privacy/default.nix
-index 4060e0717891..089777e399ae 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/security-privacy/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/security-privacy/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
+index c34beab7600d..405e2d934259 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
 @@ -4,13 +4,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-security-privacy";
--  version = "2.2.0";
-+  version = "2.2.1";
+   pname = "wingpanel";
+-  version = "2.2.2";
++  version = "2.2.3";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "0f1idh36hlgmdva5jn0xnj2b6gbic0asnj3b7j283gyziibm3pxa";
-+    sha256 = "0k2bq7l0m7qfpy1mkb3qvsinqd8n4lp0vwz3x64wlgfn2qipm1fn";
+-    sha256 = "1knkqh9q6yp7qf27zi6ki20fq4w0ia2hklvv84ivfmfa0irz0j6r";
++    sha256 = "1kd1w3mxysg33niryrz5yp6fdayzjpg73ihvq7dlasj8ls5d0qyj";
    };
  
    passthru = {
+@@ -42,11 +42,6 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./indicators.patch
+-    # Fix wingpanel potentially overlapping windows: https://github.com/elementary/wingpanel/pull/198
+-    (fetchpatch {
+-      url = "https://github.com/elementary/wingpanel/commit/fc1b8ea3d6cfc5d6e4034af177eecd4542a59833.patch";
+-      sha256 = "0w5z56di5lxwg9vb96f9y4r2q05znwpn814m2w12l3impf5xsdqs";
+-    })
+   ];
+ 
+   postPatch = ''
