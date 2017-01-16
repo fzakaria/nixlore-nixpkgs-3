@@ -1,58 +1,46 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python.pkgs.pycares: 2.4.0 -> 3.0.0
-Date: Mon, 16 Jan 2017 15:42:30 +0000
-Message-ID: <21930.patch.789b88a9401e@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python.pkgs.aiodns: 1.2.0 -> 2.0.0
+Date: Mon, 16 Jan 2017 15:42:31 +0000
+Message-ID: <21930.patch.9cc637a90e9b@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/789b88a9401e0118b15e012faf142054c3560fc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/9cc637a90e9bfe63091d749d6b9b7e05d1cd497c
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 99cd4a106320fd55444a111fffaf7cc9411dee02)
+(cherry picked from commit fc172b3590c358c6024b57b4626420a777e096b0)
 ---
- .../python-modules/pycares/default.nix         | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/aiodns/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycares/default.nix b/pkgs/development/python-modules/pycares/default.nix
-index 341e9519d80c..f68a10d6186e 100644
---- a/pkgs/development/python-modules/pycares/default.nix
-+++ b/pkgs/development/python-modules/pycares/default.nix
-@@ -1,21 +1,29 @@
- { stdenv
- , buildPythonPackage
- , fetchPypi
--, pkgs
-+, python
-+, c-ares
-+, cffi
- }:
+diff --git a/pkgs/development/python-modules/aiodns/default.nix b/pkgs/development/python-modules/aiodns/default.nix
+index f7ac236a520d..a8287df10f62 100644
+--- a/pkgs/development/python-modules/aiodns/default.nix
++++ b/pkgs/development/python-modules/aiodns/default.nix
+@@ -1,16 +1,17 @@
+-{ stdenv, buildPythonPackage, fetchPypi
+-, isPy33, isPy27, isPyPy, python, pycares, typing, asyncio, trollius }:
++{ stdenv, buildPythonPackage, fetchPypi, pythonOlder
++, isPy27, isPyPy, python, pycares, typing, trollius }:
  
  buildPythonPackage rec {
-   pname = "pycares";
--  version = "2.4.0";
-+  version = "3.0.0";
+   pname = "aiodns";
+-  version = "1.2.0";
++  version = "2.0.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "15pwsxsj1nr33n6x2918bfbzdnqv1qkwd2d5jgvxsm81zxnvgk0f";
-+    sha256 = "b253f5dcaa0ac7076b79388a3ac80dd8f3bd979108f813baade40d3a9b8bf0bd";
+-    sha256 = "d67e14b32176bcf3ff79b5d47c466011ce4adeadfa264f7949da1377332a0449";
++    sha256 = "815fdef4607474295d68da46978a54481dd1e7be153c7d60f9e72773cd38d77d";
    };
  
--  propagatedBuildInputs = [ pkgs.c-ares ];
-+  buildInputs = [ c-ares ];
+-  propagatedBuildInputs = with stdenv.lib; [ pycares typing ]
++  propagatedBuildInputs = with stdenv.lib; [ pycares ]
++    ++ optional (pythonOlder "3.7") typing
+     ++ optional (isPy27 || isPyPy) trollius;
  
--  # No tests included
-+  propagatedBuildInputs = [ cffi ];
-+
-+  checkPhase = ''
-+    ${python.interpreter} tests/tests.py
-+  '';
-+
-+  # requires network access
-   doCheck = false;
- 
-   meta = with stdenv.lib; {
+   checkPhase = ''
