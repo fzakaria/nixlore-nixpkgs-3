@@ -1,28 +1,24 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: keybase login doesn't work
-Date: Mon, 16 Jan 2017 12:12:11 +0000
-Message-ID: <21925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] rust: add update script
+Date: Mon, 16 Jan 2017 12:12:18 +0000
+Message-ID: <21922.rc96216439@nixpkgs.nixlore.dev>
+In-Reply-To: <21922.rc96215484@nixpkgs.nixlore.dev>
+References: <21922@nixpkgs.nixlore.dev> <21922.rc96215484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21925
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21922#discussion_r96216439
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-$ keybase login
-<type details>
-ERROR no auth system available; consider upgrading your client if it's old (error 100)
-```
-## Technical details
+> diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
+> @@ -7,12 +7,14 @@ rustPlatform.buildRustPackage rec {
+>    name = "cargo-${version}";
+>    inherit version;
+>  
+> -  src = fetchgit {
+> -    url = "https://github.com/rust-lang/cargo";
+> +  src = fetchFromGitHub {
 
-* System: 16.09.1465.fd1dbe5 (Flounder)
-* Nix version: nix-env (Nix) 1.11.4
-* Nixpkgs version: 16.09.1465.fd1dbe5
-
-This is fixed in the latest version of keybase; cherry-picking 711a42e03aa44439142bb820319c0d61a6faa7ae onto my copy of nixpkgs and updating keybase fixed the issue for me.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21925
+I don't use github here. The source code comes from rust-lang.org
