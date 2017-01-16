@@ -1,23 +1,37 @@
-From: "rht" <rht@users.noreply.github.com>
+From: "fstamour" <fstamour@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] /bin/sh -> ${stdenv.shell}
-Date: Mon, 16 Jan 2017 01:17:08 +0000
-Message-ID: <21905.rc96154057@nixpkgs.nixlore.dev>
-In-Reply-To: <21905.rc96142921@nixpkgs.nixlore.dev>
-References: <21905@nixpkgs.nixlore.dev> <21905.rc96142921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stumpwm: 0.9.9 -> 1.0.0
+Date: Mon, 16 Jan 2017 02:27:25 +0000
+Message-ID: <21917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21905#discussion_r96154057
-X-GitHub-Login: rht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21917
+X-GitHub-Login: fstamour
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/vm/windows/default.nix b/pkgs/build-support/vm/windows/default.nix
-> @@ -22,7 +22,7 @@ in {
->    runInWindowsVM = drv: let
->      newDrv = drv.override {
->        stdenv = drv.stdenv.override {
-> -        shell = "/bin/sh";
-> +        shell = "${stdenv.shell}";
+###### Motivation for this change
 
-I see.
+New version
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I am using it right now.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21917
+base-commit: 8366525cbf40920f11663e33bcddde1e4787fd89
