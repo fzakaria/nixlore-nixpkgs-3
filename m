@@ -1,37 +1,35 @@
-From: "Scott Olson" <scott@solson.me>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdeWrapper: Fix XDG_{DATA,CONFIG}_DIRS mixup.
-Date: Mon, 16 Jan 2017 04:11:05 +0000
-Message-ID: <21918.patch.0c5966b13f9e@nixpkgs.nixlore.dev>
-In-Reply-To: <21918@nixpkgs.nixlore.dev>
-References: <21918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: 0.14.18 -> 0.14.19
+Date: Mon, 16 Jan 2017 05:08:15 +0000
+Message-ID: <21919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21918/commits/0c5966b13f9e55130ab98a8a7d693f2a2daf645c
-X-GitHub-Login: solson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21919
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`.../share` directories go with `XDG_DATA_DIRS`, and `.../etc/xdg`
-directories go with `XDG_CONFIG_DIRS`. These were accidentally reversed.
+###### Motivation for this change
 
-See https://userbase.kde.org/KDE_System_Administration/Environment_Variables#freedesktop.org_Compliance
+Upstream recommended upgrade.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/kde-frameworks/kde-wrapper.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kde-wrapper.nix b/pkgs/development/libraries/kde-frameworks/kde-wrapper.nix
-index f0fa991a38ad..f5add12e8eca 100644
---- a/pkgs/development/libraries/kde-frameworks/kde-wrapper.nix
-+++ b/pkgs/development/libraries/kde-frameworks/kde-wrapper.nix
-@@ -46,8 +46,8 @@ stdenv.mkDerivation {
-                 makeWrapper "$drv/$t" "$out/$t" \
-                     --argv0 '"$0"' \
-                     --suffix PATH : "$env/bin" \
--                    --prefix XDG_CONFIG_DIRS : "$env/share" \
--                    --prefix XDG_DATA_DIRS : "$env/etc/xdg" \
-+                    --prefix XDG_CONFIG_DIRS : "$env/etc/xdg" \
-+                    --prefix XDG_DATA_DIRS : "$env/share" \
-                     --set QML_IMPORT_PATH "$env/lib/qt5/imports" \
-                     --set QML2_IMPORT_PATH "$env/lib/qt5/qml" \
-                     --set QT_PLUGIN_PATH "$env/lib/qt5/plugins"
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21919
+base-commit: 8366525cbf40920f11663e33bcddde1e4787fd89
