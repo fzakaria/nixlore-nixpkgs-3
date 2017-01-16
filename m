@@ -1,41 +1,60 @@
-From: "Daniel Frank" <git@danielfrank.net>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] PuTTY: 0.70 -> 0.71
-Date: Mon, 16 Jan 2017 15:42:02 +0000
-Message-ID: <21930.patch.c6733c5c3e9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] ghc{822,863}Binary: fix to work w/musl again, __strdup -> strdup
+Date: Mon, 16 Jan 2017 15:42:03 +0000
+Message-ID: <21930.patch.8830b12dc8cc@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/c6733c5c3e9b67992b235a6013dfcf133827d98c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/8830b12dc8cce9804ff2e098b20a0490d729e3bb
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9d95c9d78f393eb59ce6ff5908f31a1219c56d6d)
+(cherry picked from commit 9a10434f4d1265dd93ff7ae78bc8f97418efc7ff)
 ---
- pkgs/applications/networking/remote/putty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/ghc/8.2.2-binary.nix | 9 +++++++++
+ pkgs/development/compilers/ghc/8.6.3-binary.nix | 9 +++++++++
+ 2 files changed, 18 insertions(+)
 
-diff --git a/pkgs/applications/networking/remote/putty/default.nix b/pkgs/applications/networking/remote/putty/default.nix
-index 13613774b7c2..fdd367f97c03 100644
---- a/pkgs/applications/networking/remote/putty/default.nix
-+++ b/pkgs/applications/networking/remote/putty/default.nix
-@@ -3,7 +3,7 @@
- }:
+diff --git a/pkgs/development/compilers/ghc/8.2.2-binary.nix b/pkgs/development/compilers/ghc/8.2.2-binary.nix
+index 678245d3e437..d9c44cb47e79 100644
+--- a/pkgs/development/compilers/ghc/8.2.2-binary.nix
++++ b/pkgs/development/compilers/ghc/8.2.2-binary.nix
+@@ -107,6 +107,15 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
--  version = "0.70";
-+  version = "0.71";
-   name = "putty-${version}";
+       sed -i "s|/usr/bin/perl|perl\x00        |" ghc-${version}/ghc/stage2/build/tmp/ghc-stage2
+       sed -i "s|/usr/bin/gcc|gcc\x00        |" ghc-${version}/ghc/stage2/build/tmp/ghc-stage2
++    '' +
++    # We're kludging a glibc bindist into working with non-glibc...
++    # Here we patch up the use of `__strdup` (part of glibc binary ABI)
++    # to instead use `strdup` since musl doesn't provide __strdup
++    # (`__strdup` is defined to be an alias of `strdup` anyway[1]).
++    # [1] http://refspecs.linuxbase.org/LSB_4.0.0/LSB-Core-generic/LSB-Core-generic/baselib---strdup-1.html
++    # Use objcopy magic to make the change:
++    stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
++      find ./ghc-${version}/rts -name "libHSrts*.a" -exec objcopy --redefine-sym __strdup=strdup {} \;
+     '';
  
-   src = fetchurl {
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-       "https://the.earth.li/~sgtatham/putty/${version}/${name}.tar.gz"
-       "ftp://ftp.wayne.edu/putty/putty-website-mirror/${version}/${name}.tar.gz"
-     ];
--    sha256 = "1gmhwwj1y7b5hgkrkxpf4jddjpk9l5832zq5ibhsiicndsfs92mv";
-+    sha256 = "1f66iss0kqk982azmxbk4xfm2i1csby91vdvly6cr04pz3i1r4rg";
-   };
+   configurePlatforms = [ ];
+diff --git a/pkgs/development/compilers/ghc/8.6.3-binary.nix b/pkgs/development/compilers/ghc/8.6.3-binary.nix
+index cde67183ef49..907eded2094a 100644
+--- a/pkgs/development/compilers/ghc/8.6.3-binary.nix
++++ b/pkgs/development/compilers/ghc/8.6.3-binary.nix
+@@ -99,6 +99,15 @@ stdenv.mkDerivation rec {
  
-   preConfigure = lib.optionalString stdenv.hostPlatform.isUnix ''
+       sed -i "s|/usr/bin/perl|perl\x00        |" ghc-${version}/ghc/stage2/build/tmp/ghc-stage2
+       sed -i "s|/usr/bin/gcc|gcc\x00        |" ghc-${version}/ghc/stage2/build/tmp/ghc-stage2
++    '' +
++    # We're kludging a glibc bindist into working with non-glibc...
++    # Here we patch up the use of `__strdup` (part of glibc binary ABI)
++    # to instead use `strdup` since musl doesn't provide __strdup
++    # (`__strdup` is defined to be an alias of `strdup` anyway[1]).
++    # [1] http://refspecs.linuxbase.org/LSB_4.0.0/LSB-Core-generic/LSB-Core-generic/baselib---strdup-1.html
++    # Use objcopy magic to make the change:
++    stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
++      find ./ghc-${version}/rts -name "libHSrts*.a" -exec objcopy --redefine-sym __strdup=strdup {} \;
+     '';
+ 
+   configurePlatforms = [ ];
