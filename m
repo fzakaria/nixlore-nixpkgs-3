@@ -1,88 +1,33 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python.pkgs.python-mapnik: fix build
-Date: Mon, 16 Jan 2017 15:43:14 +0000
-Message-ID: <21930.patch.3560766a3afe@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python.pkgs.tilestache: fix build
+Date: Mon, 16 Jan 2017 15:43:15 +0000
+Message-ID: <21930.patch.de4b0ab5a853@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/3560766a3afe94788f34c51599a5eb55bcfafe1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/de4b0ab5a8532848c853ff23042ac30b5d881909
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fallout of https://github.com/NixOS/nixpkgs/pull/54182
-
-(cherry picked from commit 8519983a319967586f76c807eedd8cda1f0df51f)
+(cherry picked from commit 48d1219a92e93954bbae6cd7402a8fe1c9b3ea9f)
 ---
- .../python-modules/python-mapnik/default.nix  | 49 +++++++++++--------
- 1 file changed, 29 insertions(+), 20 deletions(-)
+ pkgs/development/python-modules/tilestache/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/python-mapnik/default.nix b/pkgs/development/python-modules/python-mapnik/default.nix
-index 692bbe4bcd89..02097d75ac87 100644
---- a/pkgs/development/python-modules/python-mapnik/default.nix
-+++ b/pkgs/development/python-modules/python-mapnik/default.nix
-@@ -8,7 +8,16 @@
- , pycairo
- }:
+diff --git a/pkgs/development/python-modules/tilestache/default.nix b/pkgs/development/python-modules/tilestache/default.nix
+index 097a7368c835..2b0fc68ca4c4 100644
+--- a/pkgs/development/python-modules/tilestache/default.nix
++++ b/pkgs/development/python-modules/tilestache/default.nix
+@@ -16,7 +16,8 @@ buildPythonPackage rec {
+   disabled = !isPy27;
  
--buildPythonPackage rec {
-+let
-+  boost = pkgs.boost.override {
-+    enablePython = true;
-+    inherit python;
-+  };
-+  mapnik = pkgs.mapnik.override {
-+    inherit python boost;
-+  };
-+
-+in buildPythonPackage rec {
-   pname = "python-mapnik";
-   version = "3.0.16";
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "TileStache";
++    inherit version;
+     sha256 = "11e15dd85501345bcfeb18dce5b1c8fb74ac8d867df2520afe0eefe1edd85f27";
+   };
  
-@@ -28,25 +37,25 @@ buildPythonPackage rec {
-     export BOOST_THREAD_LIB="boost_thread"
-     export BOOST_SYSTEM_LIB="boost_system"
-   '';
--  buildInputs = with pkgs; [
--      (boost.override {
--        enablePython = true;
--        inherit python;
--      })
--      (mapnik.override {
--        inherit python;
--        boost = (boost.override { enablePython = true; inherit python; });
--      })
--      cairo
--      harfbuzz
--      icu
--      libjpeg
--      libpng
--      libtiff
--      libwebp
--      proj
--      zlib
--    ];
-+
-+  nativeBuildInputs = [
-+    mapnik # for mapnik_config
-+  ];
-+
-+  buildInputs = [
-+    mapnik
-+    boost
-+  ] ++ (with pkgs; [
-+    cairo
-+    harfbuzz
-+    icu
-+    libjpeg
-+    libpng
-+    libtiff
-+    libwebp
-+    proj
-+    zlib
-+  ]);
-   propagatedBuildInputs = [ pillow pycairo ];
- 
-   meta = with stdenv.lib; {
