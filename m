@@ -1,31 +1,40 @@
-From: "Vladyslav M" <dywedir@pm.me>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] buildGoModule: Allow pname attribute (#57787)
-Date: Mon, 16 Jan 2017 15:41:59 +0000
-Message-ID: <21930.patch.a456b83d4173@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] pythonPackages.secretstorage: 3.1.0 -> 3.1.1 (#57857)
+Date: Mon, 16 Jan 2017 15:42:00 +0000
+Message-ID: <21930.patch.7ec0f48526e7@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/a456b83d4173d917df2f3b942aebace3572ddf41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/7ec0f48526e7d3cb7cbfe9d3af3ce92636bb3437
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 832eb2559d4a4280a0cc3e539080993e121e8d98)
+(cherry picked from commit 379ff387f493a25bc74b0c8a75a205267dde47bc)
 ---
- pkgs/development/go-modules/generic/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/secretstorage/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-index b4c18343aad3..b7fdfe61570b 100644
---- a/pkgs/development/go-modules/generic/default.nix
-+++ b/pkgs/development/go-modules/generic/default.nix
-@@ -1,6 +1,6 @@
- { go, cacert, git, lib, removeReferencesTo, stdenv }:
+diff --git a/pkgs/development/python-modules/secretstorage/default.nix b/pkgs/development/python-modules/secretstorage/default.nix
+index bff45c7f2c3c..e2c3e975b9a3 100644
+--- a/pkgs/development/python-modules/secretstorage/default.nix
++++ b/pkgs/development/python-modules/secretstorage/default.nix
+@@ -2,14 +2,14 @@
  
--{ name
-+{ name ? "${args'.pname}-${args'.version}"
- , src
- , buildInputs ? []
- , nativeBuildInputs ? []
+ buildPythonPackage rec {
+   pname = "secretstorage";
+-  version = "3.1.0";
++  version = "3.1.1";
+ 
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+     pname = "SecretStorage";
+     inherit version;
+-    sha256 = "12vxzradibfmznssh7x2zd7qym2hl7wn34fn2yn58pnx6sykrai9";
++    sha256 = "14lznnn916ddn6yrd3w2nr2zq49zc8hw53yjz1k9yhd492p9gir0";
+   };
+ 
+   propagatedBuildInputs = [
