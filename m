@@ -1,13 +1,13 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] /bin/sh -> ${stdenv.shell}
-Date: Mon, 16 Jan 2017 01:04:23 +0000
-Message-ID: <21905.rc96153597@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jan 2017 01:17:08 +0000
+Message-ID: <21905.rc96154057@nixpkgs.nixlore.dev>
 In-Reply-To: <21905.rc96142921@nixpkgs.nixlore.dev>
 References: <21905@nixpkgs.nixlore.dev> <21905.rc96142921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21905#discussion_r96153597
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21905#discussion_r96154057
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        shell = "/bin/sh";
 > +        shell = "${stdenv.shell}";
 
-Yes, this is deliberate, because this is within a VM and within a cygwin shell and there is no access to the store.
+I see.
