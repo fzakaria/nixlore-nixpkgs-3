@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve documentation on how to generate NixOS ISO
-Date: Mon, 16 Jan 2017 17:51:26 +0000
-Message-ID: <21840.c272925888@nixpkgs.nixlore.dev>
-In-Reply-To: <21840@nixpkgs.nixlore.dev>
-References: <21840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddclient: Don't include blank server= lines.
+Date: Mon, 16 Jan 2017 17:59:16 +0000
+Message-ID: <21933.c272927529@nixpkgs.nixlore.dev>
+In-Reply-To: <21933@nixpkgs.nixlore.dev>
+References: <21933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21840#issuecomment-272925888
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21933#issuecomment-272927529
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that manual section would deserve to get clearer.
+Looks good and appears to work fine. Rebased into master in commit fec95a40f1d4eba786f8404b4dcc5dc1de15393f. Thanks!
