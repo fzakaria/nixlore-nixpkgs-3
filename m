@@ -1,40 +1,15 @@
-From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] pythonPackages.secretstorage: 3.1.0 -> 3.1.1 (#57857)
-Date: Mon, 16 Jan 2017 15:42:00 +0000
-Message-ID: <21930.patch.7ec0f48526e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] Merge pull request #57805 from kalbasit/nixpkgs_backport-build-go-module
+Date: Mon, 16 Jan 2017 15:42:01 +0000
+Message-ID: <21930.patch.e0e29a5996ec@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/7ec0f48526e7d3cb7cbfe9d3af3ce92636bb3437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/e0e29a5996ece75567c744f360f1c4f6bb3884d8
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 379ff387f493a25bc74b0c8a75a205267dde47bc)
----
- pkgs/development/python-modules/secretstorage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/secretstorage/default.nix b/pkgs/development/python-modules/secretstorage/default.nix
-index bff45c7f2c3c..e2c3e975b9a3 100644
---- a/pkgs/development/python-modules/secretstorage/default.nix
-+++ b/pkgs/development/python-modules/secretstorage/default.nix
-@@ -2,14 +2,14 @@
- 
- buildPythonPackage rec {
-   pname = "secretstorage";
--  version = "3.1.0";
-+  version = "3.1.1";
- 
-   disabled = pythonOlder "3.5";
- 
-   src = fetchPypi {
-     pname = "SecretStorage";
-     inherit version;
--    sha256 = "12vxzradibfmznssh7x2zd7qym2hl7wn34fn2yn58pnx6sykrai9";
-+    sha256 = "14lznnn916ddn6yrd3w2nr2zq49zc8hw53yjz1k9yhd492p9gir0";
-   };
- 
-   propagatedBuildInputs = [
+[nixlore: commit e0e29a5996ece75567c744f360f1c4f6bb3884d8 is a merge and has no patch of its own.]
