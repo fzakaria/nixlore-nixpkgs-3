@@ -1,308 +1,367 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] buildGoPackage: move it under a different path
-Date: Mon, 16 Jan 2017 15:41:49 +0000
-Message-ID: <21930.patch.ec8ba3e101f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] buildGoModule: function for packaging Go modules
+Date: Mon, 16 Jan 2017 15:41:50 +0000
+Message-ID: <21930.patch.3121c905f4b8@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/ec8ba3e101f881474d31f8e2b248ca3bc71d6e94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/3121c905f4b873d35251ee246b1972d5e3f9c1fd
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change moves buildGoPackage from pkgs/development/go-modules to
-pkgs/development/go-packages, so we can have buildGoModule at
-pkgs/development/go-modules.
+The function buildGoModule builds Go programs managed with Go modules. It builds
+a Go module through a two phase build:
 
-(cherry picked from commit a0d835e95d3e99d57e14adc6116e2b498f32f323)
+- An intermediate fetcher derivation. This derivation will be used to
+  fetch all of the dependencies of the Go module.
+- A final derivation will use the output of the intermediate derivation
+  to build the binaries and produce the final output.
+
+(cherry picked from commit 28435e47b149623dd55b83aee3b016063d9d391b)
 ---
- .../go-modules/generic/default.nix            | 247 ------------------
- .../go-modules/tools/setup-hook.sh            |   1 -
- .../go-packages/generic/default.nix           | 247 ++++++++++++++++++
- .../go-packages/tools/setup-hook.sh           |   1 +
- pkgs/top-level/all-packages.nix               |   4 +-
- 5 files changed, 250 insertions(+), 250 deletions(-)
- delete mode 100644 pkgs/development/go-modules/generic/default.nix
- delete mode 100644 pkgs/development/go-modules/tools/setup-hook.sh
- create mode 100644 pkgs/development/go-packages/generic/default.nix
- create mode 100644 pkgs/development/go-packages/tools/setup-hook.sh
+ doc/languages-frameworks/go.xml               | 279 +++++++++++-------
+ .../go-modules/generic/default.nix            | 214 ++++++++++++++
+ .../go-modules/tools/setup-hook.sh            |   1 +
+ pkgs/top-level/all-packages.nix               |   6 +
+ 4 files changed, 401 insertions(+), 99 deletions(-)
+ create mode 100644 pkgs/development/go-modules/generic/default.nix
+ create mode 100644 pkgs/development/go-modules/tools/setup-hook.sh
 
-diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-deleted file mode 100644
-index eb45f446dc9d..000000000000
---- a/pkgs/development/go-modules/generic/default.nix
-+++ /dev/null
-@@ -1,247 +0,0 @@
--{ go, govers, lib, fetchgit, fetchhg, fetchbzr, rsync
--, removeReferencesTo, fetchFromGitHub, stdenv }:
--
--{ buildInputs ? []
--, nativeBuildInputs ? []
--, passthru ? {}
--, preFixup ? ""
--, shellHook ? ""
--
--# We want parallel builds by default
--, enableParallelBuilding ? true
--
--# Disabled flag
--, disabled ? false
--
--# Go import path of the package
--, goPackagePath
--
--# Go package aliases
--, goPackageAliases ? [ ]
--
--# Extra sources to include in the gopath
--, extraSrcs ? [ ]
--
--# Extra gopaths containing src subfolder
--# with sources to include in the gopath
--, extraSrcPaths ? [ ]
--
--# go2nix dependency file
--, goDeps ? null
--
--, dontRenameImports ? false
--
--# Do not enable this without good reason
--# IE: programs coupled with the compiler
--, allowGoReference ? false
--
--, meta ? {}, ... } @ args':
--
--
--with builtins;
--
--let
--  args = lib.filterAttrs (name: _: name != "extraSrcs") args';
--
--  removeReferences = [ ] ++ lib.optional (!allowGoReference) go;
--
--  removeExpr = refs: ''remove-references-to ${lib.concatMapStrings (ref: " -t ${ref}") refs}'';
--
--  dep2src = goDep:
--    {
--      inherit (goDep) goPackagePath;
--      src = if goDep.fetch.type == "git" then
--        fetchgit {
--          inherit (goDep.fetch) url rev sha256;
--        }
--      else if goDep.fetch.type == "hg" then
--        fetchhg {
--          inherit (goDep.fetch) url rev sha256;
--        }
--      else if goDep.fetch.type == "bzr" then
--        fetchbzr {
--          inherit (goDep.fetch) url rev sha256;
--        }
--      else if goDep.fetch.type == "FromGitHub" then
--        fetchFromGitHub {
--          inherit (goDep.fetch) owner repo rev sha256;
--        }
--      else abort "Unrecognized package fetch type: ${goDep.fetch.type}";
--    };
--
--  importGodeps = { depsFile }:
--    map dep2src (import depsFile);
--
--  goPath = if goDeps != null then importGodeps { depsFile = goDeps; } ++ extraSrcs
--                             else extraSrcs;
--  package = go.stdenv.mkDerivation (
--    (builtins.removeAttrs args [ "goPackageAliases" "disabled" ]) // {
--
--    nativeBuildInputs = [ removeReferencesTo go ]
--      ++ (lib.optional (!dontRenameImports) govers) ++ nativeBuildInputs;
--    buildInputs = buildInputs;
--
--    inherit (go) GOOS GOARCH;
--
--    configurePhase = args.configurePhase or ''
--      runHook preConfigure
--
--      # Extract the source
--      cd "$NIX_BUILD_TOP"
--      mkdir -p "go/src/$(dirname "$goPackagePath")"
--      mv "$sourceRoot" "go/src/$goPackagePath"
--
--    '' + lib.flip lib.concatMapStrings goPath ({ src, goPackagePath }: ''
--      mkdir goPath
--      (cd goPath; unpackFile "${src}")
--      mkdir -p "go/src/$(dirname "${goPackagePath}")"
--      chmod -R u+w goPath/*
--      mv goPath/* "go/src/${goPackagePath}"
--      rmdir goPath
--
--    '') + (lib.optionalString (extraSrcPaths != []) ''
--      ${rsync}/bin/rsync -a ${lib.concatMapStringsSep " " (p: "${p}/src") extraSrcPaths} go
--
--    '') + ''
--      export GOPATH=$NIX_BUILD_TOP/go:$GOPATH
--      export GOCACHE=$TMPDIR/go-cache
--
--      runHook postConfigure
--    '';
--
--    renameImports = args.renameImports or (
--      let
--        inputsWithAliases = lib.filter (x: x ? goPackageAliases)
--          (buildInputs ++ (args.propagatedBuildInputs or [ ]));
--        rename = to: from: "echo Renaming '${from}' to '${to}'; govers -d -m ${from} ${to}";
--        renames = p: lib.concatMapStringsSep "\n" (rename p.goPackagePath) p.goPackageAliases;
--      in lib.concatMapStringsSep "\n" renames inputsWithAliases);
--
--    buildPhase = args.buildPhase or ''
--      runHook preBuild
--
--      runHook renameImports
--
--      buildGoDir() {
--        local d; local cmd;
--        cmd="$1"
--        d="$2"
--        . $TMPDIR/buildFlagsArray
--        echo "$d" | grep -q "\(/_\|examples\|Godeps\)" && return 0
--        [ -n "$excludedPackages" ] && echo "$d" | grep -q "$excludedPackages" && return 0
--        local OUT
--        if ! OUT="$(go $cmd $buildFlags "''${buildFlagsArray[@]}" -v -p $NIX_BUILD_CORES $d 2>&1)"; then
--          if ! echo "$OUT" | grep -qE '(no( buildable| non-test)?|build constraints exclude all) Go (source )?files'; then
--            echo "$OUT" >&2
--            return 1
--          fi
--        fi
--        if [ -n "$OUT" ]; then
--          echo "$OUT" >&2
--        fi
--        return 0
--      }
--
--      getGoDirs() {
--        local type;
--        type="$1"
--        if [ -n "$subPackages" ]; then
--          echo "$subPackages" | sed "s,\(^\| \),\1$goPackagePath/,g"
--        else
--          pushd "$NIX_BUILD_TOP/go/src" >/dev/null
--          find "$goPackagePath" -type f -name \*$type.go -exec dirname {} \; | grep -v "/vendor/" | sort | uniq
--          popd >/dev/null
--        fi
--      }
--
--      if (( "''${NIX_DEBUG:-0}" >= 1 )); then
--        buildFlagsArray+=(-x)
--      fi
--
--      if [ ''${#buildFlagsArray[@]} -ne 0 ]; then
--        declare -p buildFlagsArray > $TMPDIR/buildFlagsArray
--      else
--        touch $TMPDIR/buildFlagsArray
--      fi
--      if [ -z "$enableParallelBuilding" ]; then
--          export NIX_BUILD_CORES=1
--      fi
--      for pkg in $(getGoDirs ""); do
--        buildGoDir install "$pkg"
--      done
--    '' + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
--      # normalize cross-compiled builds w.r.t. native builds
--      (
--        dir=$NIX_BUILD_TOP/go/bin/${go.GOOS}_${go.GOARCH}
--        if [[ -n "$(shopt -s nullglob; echo $dir/*)" ]]; then
--          mv $dir/* $dir/..
--        fi
--        if [[ -d $dir ]]; then
--          rmdir $dir
--        fi
--      )
--    '' + ''
--      runHook postBuild
--    '';
--
--    doCheck = args.doCheck or false;
--    checkPhase = args.checkPhase or ''
--      runHook preCheck
--
--      for pkg in $(getGoDirs test); do
--        buildGoDir test "$pkg"
--      done
--
--      runHook postCheck
--    '';
--
--    installPhase = args.installPhase or ''
--      runHook preInstall
--
--      mkdir -p $bin
--      dir="$NIX_BUILD_TOP/go/bin"
--      [ -e "$dir" ] && cp -r $dir $bin
--
--      runHook postInstall
--    '';
--
--    preFixup = preFixup + ''
--      find $bin/bin -type f -exec ${removeExpr removeReferences} '{}' + || true
--    '';
--
--    shellHook = ''
--      d=$(mktemp -d "--suffix=-$name")
--    '' + toString (map (dep: ''
--       mkdir -p "$d/src/$(dirname "${dep.goPackagePath}")"
--       ln -s "${dep.src}" "$d/src/${dep.goPackagePath}"
--    ''
--    ) goPath) + ''
--      export GOPATH=${lib.concatStringsSep ":" ( ["$d"] ++ ["$GOPATH"] ++ ["$PWD"] ++ extraSrcPaths)}
--    '' + shellHook;
--
--    disallowedReferences = lib.optional (!allowGoReference) go
--      ++ lib.optional (!dontRenameImports) govers;
--
--    passthru = passthru //
--      { inherit go; } //
--      lib.optionalAttrs (goPackageAliases != []) { inherit goPackageAliases; };
--
--    enableParallelBuilding = enableParallelBuilding;
--
--    # I prefer to call this dev but propagatedBuildInputs expects $out to exist
--    outputs = args.outputs or [ "bin" "out" ];
--
--    meta = {
--      # Add default meta information
--      homepage = "https://${goPackagePath}";
--      platforms = go.meta.platforms or lib.platforms.all;
--    } // meta // {
--      # add an extra maintainer to every package
--      maintainers = (meta.maintainers or []) ++
--                    [ lib.maintainers.ehmry lib.maintainers.lethalman ];
--    };
--  });
--in if disabled then
--  throw "${package.name} not supported for go ${go.meta.branch}"
--else
--  package
-diff --git a/pkgs/development/go-modules/tools/setup-hook.sh b/pkgs/development/go-modules/tools/setup-hook.sh
-deleted file mode 100644
-index e354e50c35aa..000000000000
---- a/pkgs/development/go-modules/tools/setup-hook.sh
-+++ /dev/null
-@@ -1 +0,0 @@
--export GOTOOLDIR=@bin@/bin
-diff --git a/pkgs/development/go-packages/generic/default.nix b/pkgs/development/go-packages/generic/default.nix
-new file mode 100644
-index 000000000000..eb45f446dc9d
---- /dev/null
-+++ b/pkgs/development/go-packages/generic/default.nix
-@@ -0,0 +1,247 @@
-+{ go, govers, lib, fetchgit, fetchhg, fetchbzr, rsync
-+, removeReferencesTo, fetchFromGitHub, stdenv }:
+diff --git a/doc/languages-frameworks/go.xml b/doc/languages-frameworks/go.xml
+index ab4c9f0f7c88..6f6e7925a1b5 100644
+--- a/doc/languages-frameworks/go.xml
++++ b/doc/languages-frameworks/go.xml
+@@ -3,12 +3,91 @@
+          xml:id="sec-language-go">
+  <title>Go</title>
+ 
+- <para>
+-  The function <varname>buildGoPackage</varname> builds standard Go programs.
+- </para>
++ <section xml:id="ssec-go-modules">
++  <title>Go modules</title>
+ 
+- <example xml:id='ex-buildGoPackage'>
+-  <title>buildGoPackage</title>
++  <para>
++   The function <varname> buildGoModule </varname> builds Go programs managed
++   with Go modules. It builds a
++   <link xlink:href="https://github.com/golang/go/wiki/Modules">Go
++   modules</link> through a two phase build:
++   <itemizedlist>
++    <listitem>
++     <para>
++      An intermediate fetcher derivation. This derivation will be used to fetch
++      all of the dependencies of the Go module.
++     </para>
++    </listitem>
++    <listitem>
++     <para>
++      A final derivation will use the output of the intermediate derivation to
++      build the binaries and produce the final output.
++     </para>
++    </listitem>
++   </itemizedlist>
++  </para>
 +
-+{ buildInputs ? []
++  <example xml:id='ex-buildGoModule'>
++   <title>buildGoModule</title>
++<programlisting>
++pet = buildGoModule rec {
++  name = "pet-${version}";
++  version = "0.3.4";
++
++  src = fetchFromGitHub {
++    owner = "knqyf263";
++    repo = "pet";
++    rev = "v${version}";
++    sha256 = "0m2fzpqxk7hrbxsgqplkg7h2p7gv6s1miymv3gvw0cz039skag0s";
++  };
++
++  modSha256 = "1879j77k96684wi554rkjxydrj8g3hpp0kvxz03sd8dmwr3lh83j"; <co xml:id='ex-buildGoModule-1' />
++
++  subPackages = [ "." ]; <co xml:id='ex-buildGoModule-2' />
++
++  meta = with lib; {
++    description = "Simple command-line snippet manager, written in Go";
++    homepage = https://github.com/knqyf263/pet;
++    license = licenses.mit;
++    maintainers = with maintainers; [ kalbasit ];
++    platforms = platforms.linux ++ platforms.darwin;
++  };
++}
++</programlisting>
++  </example>
++
++  <para>
++   <xref linkend='ex-buildGoModule'/> is an example expression using
++   buildGoModule, the following arguments are of special significance to the
++   function:
++   <calloutlist>
++    <callout arearefs='ex-buildGoModule-1'>
++     <para>
++      <varname>modSha256</varname> is the hash of the output of the
++      intermediate fetcher derivation.
++     </para>
++    </callout>
++    <callout arearefs='ex-buildGoModule-2'>
++     <para>
++      <varname>subPackages</varname> limits the builder from building child
++      packages that have not been listed. If <varname>subPackages</varname> is
++      not specified, all child packages will be built.
++     </para>
++    </callout>
++   </calloutlist>
++  </para>
++ </section>
++
++ <section xml:id="ssec-go-legacy">
++  <title>Go legacy</title>
++
++  <para>
++   The function <varname> buildGoPackage </varname> builds legacy Go programs,
++   not supporting Go modules.
++  </para>
++
++  <example xml:id='ex-buildGoPackage'>
++   <title>buildGoPackage</title>
+ <programlisting>
+ deis = buildGoPackage rec {
+   name = "deis-${version}";
+@@ -29,56 +108,56 @@ deis = buildGoPackage rec {
+   buildFlags = "--tags release"; <co xml:id='ex-buildGoPackage-4' />
+ }
+ </programlisting>
+- </example>
+-
+- <para>
+-  <xref linkend='ex-buildGoPackage'/> is an example expression using
+-  buildGoPackage, the following arguments are of special significance to the
+-  function:
+-  <calloutlist>
+-   <callout arearefs='ex-buildGoPackage-1'>
+-    <para>
+-     <varname>goPackagePath</varname> specifies the package's canonical Go
+-     import path.
+-    </para>
+-   </callout>
+-   <callout arearefs='ex-buildGoPackage-2'>
+-    <para>
+-     <varname>subPackages</varname> limits the builder from building child
+-     packages that have not been listed. If <varname>subPackages</varname> is
+-     not specified, all child packages will be built.
+-    </para>
+-    <para>
+-     In this example only <literal>github.com/deis/deis/client</literal> will
+-     be built.
+-    </para>
+-   </callout>
+-   <callout arearefs='ex-buildGoPackage-3'>
+-    <para>
+-     <varname>goDeps</varname> is where the Go dependencies of a Go program are
+-     listed as a list of package source identified by Go import path. It could
+-     be imported as a separate <varname>deps.nix</varname> file for
+-     readability. The dependency data structure is described below.
+-    </para>
+-   </callout>
+-   <callout arearefs='ex-buildGoPackage-4'>
+-    <para>
+-     <varname>buildFlags</varname> is a list of flags passed to the go build
+-     command.
+-    </para>
+-   </callout>
+-  </calloutlist>
+- </para>
+-
+- <para>
+-  The <varname>goDeps</varname> attribute can be imported from a separate
+-  <varname>nix</varname> file that defines which Go libraries are needed and
+-  should be included in <varname>GOPATH</varname> for
+-  <varname>buildPhase</varname>.
+- </para>
+-
+- <example xml:id='ex-goDeps'>
+-  <title>deps.nix</title>
++  </example>
++
++  <para>
++   <xref linkend='ex-buildGoPackage'/> is an example expression using
++   buildGoPackage, the following arguments are of special significance to the
++   function:
++   <calloutlist>
++    <callout arearefs='ex-buildGoPackage-1'>
++     <para>
++      <varname>goPackagePath</varname> specifies the package's canonical Go
++      import path.
++     </para>
++    </callout>
++    <callout arearefs='ex-buildGoPackage-2'>
++     <para>
++      <varname>subPackages</varname> limits the builder from building child
++      packages that have not been listed. If <varname>subPackages</varname> is
++      not specified, all child packages will be built.
++     </para>
++     <para>
++      In this example only <literal>github.com/deis/deis/client</literal> will
++      be built.
++     </para>
++    </callout>
++    <callout arearefs='ex-buildGoPackage-3'>
++     <para>
++      <varname>goDeps</varname> is where the Go dependencies of a Go program
++      are listed as a list of package source identified by Go import path. It
++      could be imported as a separate <varname>deps.nix</varname> file for
++      readability. The dependency data structure is described below.
++     </para>
++    </callout>
++    <callout arearefs='ex-buildGoPackage-4'>
++     <para>
++      <varname>buildFlags</varname> is a list of flags passed to the go build
++      command.
++     </para>
++    </callout>
++   </calloutlist>
++  </para>
++
++  <para>
++   The <varname>goDeps</varname> attribute can be imported from a separate
++   <varname>nix</varname> file that defines which Go libraries are needed and
++   should be included in <varname>GOPATH</varname> for
++   <varname>buildPhase</varname>.
++  </para>
++
++  <example xml:id='ex-goDeps'>
++   <title>deps.nix</title>
+ <programlisting>
+ [ <co xml:id='ex-goDeps-1' />
+   {
+@@ -101,60 +180,62 @@ deis = buildGoPackage rec {
+   }
+ ]
+ </programlisting>
+- </example>
+-
+- <para>
+-  <calloutlist>
+-   <callout arearefs='ex-goDeps-1'>
+-    <para>
+-     <varname>goDeps</varname> is a list of Go dependencies.
+-    </para>
+-   </callout>
+-   <callout arearefs='ex-goDeps-2'>
+-    <para>
+-     <varname>goPackagePath</varname> specifies Go package import path.
+-    </para>
+-   </callout>
+-   <callout arearefs='ex-goDeps-3'>
+-    <para>
+-     <varname>fetch type</varname> that needs to be used to get package source.
+-     If <varname>git</varname> is used there should be <varname>url</varname>,
+-     <varname>rev</varname> and <varname>sha256</varname> defined next to it.
+-    </para>
+-   </callout>
+-  </calloutlist>
+- </para>
+-
+- <para>
+-  To extract dependency information from a Go package in automated way use
+-  <link xlink:href="https://github.com/kamilchm/go2nix">go2nix</link>. It can
+-  produce complete derivation and <varname>goDeps</varname> file for Go
+-  programs.
+- </para>
+-
+- <para>
+-  <varname>buildGoPackage</varname> produces
+-  <xref linkend='chap-multiple-output' xrefstyle="select: title" /> where
+-  <varname>bin</varname> includes program binaries. You can test build a Go
+-  binary as follows:
++  </example>
++
++  <para>
++   <calloutlist>
++    <callout arearefs='ex-goDeps-1'>
++     <para>
++      <varname>goDeps</varname> is a list of Go dependencies.
++     </para>
++    </callout>
++    <callout arearefs='ex-goDeps-2'>
++     <para>
++      <varname>goPackagePath</varname> specifies Go package import path.
++     </para>
++    </callout>
++    <callout arearefs='ex-goDeps-3'>
++     <para>
++      <varname>fetch type</varname> that needs to be used to get package
++      source. If <varname>git</varname> is used there should be
++      <varname>url</varname>, <varname>rev</varname> and
++      <varname>sha256</varname> defined next to it.
++     </para>
++    </callout>
++   </calloutlist>
++  </para>
++
++  <para>
++   To extract dependency information from a Go package in automated way use
++   <link xlink:href="https://github.com/kamilchm/go2nix">go2nix</link>. It can
++   produce complete derivation and <varname>goDeps</varname> file for Go
++   programs.
++  </para>
++
++  <para>
++   <varname>buildGoPackage</varname> produces
++   <xref linkend='chap-multiple-output' xrefstyle="select: title" /> where
++   <varname>bin</varname> includes program binaries. You can test build a Go
++   binary as follows:
+ <screen>
+     $ nix-build -A deis.bin
+   </screen>
+-  or build all outputs with:
++   or build all outputs with:
+ <screen>
+     $ nix-build -A deis.all
+   </screen>
+-  <varname>bin</varname> output will be installed by default with
+-  <varname>nix-env -i</varname> or <varname>systemPackages</varname>.
+- </para>
++   <varname>bin</varname> output will be installed by default with
++   <varname>nix-env -i</varname> or <varname>systemPackages</varname>.
++  </para>
+ 
+- <para>
+-  You may use Go packages installed into the active Nix profiles by adding the
+-  following to your ~/.bashrc:
++  <para>
++   You may use Go packages installed into the active Nix profiles by adding the
++   following to your ~/.bashrc:
+ <screen>
+ for p in $NIX_PROFILES; do
+     GOPATH="$p/share/go:$GOPATH"
+ done
+ </screen>
+- </para>
++  </para>
++ </section>
+ </section>
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+new file mode 100644
+index 000000000000..b4c18343aad3
+--- /dev/null
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -0,0 +1,214 @@
++{ go, cacert, git, lib, removeReferencesTo, stdenv }:
++
++{ name
++, src
++, buildInputs ? []
 +, nativeBuildInputs ? []
 +, passthru ? {}
-+, preFixup ? ""
-+, shellHook ? ""
++, patches ? []
++
++# modSha256 is the sha256 of the vendored dependencies
++, modSha256
 +
 +# We want parallel builds by default
 +, enableParallelBuilding ? true
@@ -310,121 +369,106 @@ index 000000000000..eb45f446dc9d
 +# Disabled flag
 +, disabled ? false
 +
-+# Go import path of the package
-+, goPackagePath
-+
-+# Go package aliases
-+, goPackageAliases ? [ ]
-+
-+# Extra sources to include in the gopath
-+, extraSrcs ? [ ]
-+
-+# Extra gopaths containing src subfolder
-+# with sources to include in the gopath
-+, extraSrcPaths ? [ ]
-+
-+# go2nix dependency file
-+, goDeps ? null
-+
-+, dontRenameImports ? false
-+
 +# Do not enable this without good reason
 +# IE: programs coupled with the compiler
 +, allowGoReference ? false
 +
-+, meta ? {}, ... } @ args':
++, meta ? {}
 +
++, ... }@args':
 +
 +with builtins;
 +
 +let
-+  args = lib.filterAttrs (name: _: name != "extraSrcs") args';
++  args = removeAttrs args' [ "modSha256" "disabled" ];
 +
 +  removeReferences = [ ] ++ lib.optional (!allowGoReference) go;
 +
 +  removeExpr = refs: ''remove-references-to ${lib.concatMapStrings (ref: " -t ${ref}") refs}'';
 +
-+  dep2src = goDep:
-+    {
-+      inherit (goDep) goPackagePath;
-+      src = if goDep.fetch.type == "git" then
-+        fetchgit {
-+          inherit (goDep.fetch) url rev sha256;
-+        }
-+      else if goDep.fetch.type == "hg" then
-+        fetchhg {
-+          inherit (goDep.fetch) url rev sha256;
-+        }
-+      else if goDep.fetch.type == "bzr" then
-+        fetchbzr {
-+          inherit (goDep.fetch) url rev sha256;
-+        }
-+      else if goDep.fetch.type == "FromGitHub" then
-+        fetchFromGitHub {
-+          inherit (goDep.fetch) owner repo rev sha256;
-+        }
-+      else abort "Unrecognized package fetch type: ${goDep.fetch.type}";
-+    };
++  go-modules = go.stdenv.mkDerivation {
++    name = "${name}-go-modules";
 +
-+  importGodeps = { depsFile }:
-+    map dep2src (import depsFile);
++    nativeBuildInputs = [ go git ];
 +
-+  goPath = if goDeps != null then importGodeps { depsFile = goDeps; } ++ extraSrcs
-+                             else extraSrcs;
-+  package = go.stdenv.mkDerivation (
-+    (builtins.removeAttrs args [ "goPackageAliases" "disabled" ]) // {
-+
-+    nativeBuildInputs = [ removeReferencesTo go ]
-+      ++ (lib.optional (!dontRenameImports) govers) ++ nativeBuildInputs;
-+    buildInputs = buildInputs;
-+
++    inherit (args) src;
 +    inherit (go) GOOS GOARCH;
 +
-+    configurePhase = args.configurePhase or ''
++    patches = args.patches or [];
++
++    GO111MODULE = "on";
++
++    # XXX: Add support for other fetchers, such as hg, bzr and alike.
++    GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++
++    # Instruct Go where to find the cacert.
++    # SSL_CERT_FILE is used by Linux machines.
++    # NIX_SSL_CERT_FILE is used by Darwin machines based on
++    # pkgs/development/compilers/go/ssl-cert-file-1.9.patch.
++    NIX_SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++    SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++
++    impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
++      "GIT_PROXY_COMMAND" "SOCKS_SERVER"
++    ];
++
++    configurePhase = args.modConfigurePhase or ''
 +      runHook preConfigure
 +
-+      # Extract the source
-+      cd "$NIX_BUILD_TOP"
-+      mkdir -p "go/src/$(dirname "$goPackagePath")"
-+      mv "$sourceRoot" "go/src/$goPackagePath"
-+
-+    '' + lib.flip lib.concatMapStrings goPath ({ src, goPackagePath }: ''
-+      mkdir goPath
-+      (cd goPath; unpackFile "${src}")
-+      mkdir -p "go/src/$(dirname "${goPackagePath}")"
-+      chmod -R u+w goPath/*
-+      mv goPath/* "go/src/${goPackagePath}"
-+      rmdir goPath
-+
-+    '') + (lib.optionalString (extraSrcPaths != []) ''
-+      ${rsync}/bin/rsync -a ${lib.concatMapStringsSep " " (p: "${p}/src") extraSrcPaths} go
-+
-+    '') + ''
-+      export GOPATH=$NIX_BUILD_TOP/go:$GOPATH
 +      export GOCACHE=$TMPDIR/go-cache
++      export GOPATH="$TMPDIR/go"
 +
 +      runHook postConfigure
 +    '';
 +
-+    renameImports = args.renameImports or (
-+      let
-+        inputsWithAliases = lib.filter (x: x ? goPackageAliases)
-+          (buildInputs ++ (args.propagatedBuildInputs or [ ]));
-+        rename = to: from: "echo Renaming '${from}' to '${to}'; govers -d -m ${from} ${to}";
-+        renames = p: lib.concatMapStringsSep "\n" (rename p.goPackagePath) p.goPackageAliases;
-+      in lib.concatMapStringsSep "\n" renames inputsWithAliases);
++    buildPhase = args.modBuildPhase or ''
++      runHook preBuild
++
++      go mod download
++
++      runHook postBuild
++    '';
++
++    installPhase = args.modInstallPhase or ''
++      runHook preInstall
++
++      cp -r "''${GOPATH}/pkg/mod/cache/download" $out
++
++      runHook postInstall
++    '';
++
++    dontFixup = true;
++    outputHashMode = "recursive";
++    outputHashAlgo = "sha256";
++    outputHash = modSha256;
++  };
++
++  package = go.stdenv.mkDerivation (args // {
++    nativeBuildInputs = [ removeReferencesTo go ] ++ nativeBuildInputs;
++
++    inherit (go) GOOS GOARCH;
++
++    GO111MODULE = "on";
++
++    configurePhase = args.configurePhase or ''
++      runHook preConfigure
++
++      export GOCACHE=$TMPDIR/go-cache
++      export GOPATH="$TMPDIR/go"
++      export GOPROXY=file://${go-modules}
++
++      runHook postConfigure
++    '';
 +
 +    buildPhase = args.buildPhase or ''
 +      runHook preBuild
-+
-+      runHook renameImports
 +
 +      buildGoDir() {
 +        local d; local cmd;
 +        cmd="$1"
 +        d="$2"
 +        . $TMPDIR/buildFlagsArray
-+        echo "$d" | grep -q "\(/_\|examples\|Godeps\)" && return 0
++        echo "$d" | grep -q "\(/_\|examples\|Godeps\|testdata\)" && return 0
 +        [ -n "$excludedPackages" ] && echo "$d" | grep -q "$excludedPackages" && return 0
 +        local OUT
 +        if ! OUT="$(go $cmd $buildFlags "''${buildFlagsArray[@]}" -v -p $NIX_BUILD_CORES $d 2>&1)"; then
@@ -443,11 +487,9 @@ index 000000000000..eb45f446dc9d
 +        local type;
 +        type="$1"
 +        if [ -n "$subPackages" ]; then
-+          echo "$subPackages" | sed "s,\(^\| \),\1$goPackagePath/,g"
++          echo "./$subPackages"
 +        else
-+          pushd "$NIX_BUILD_TOP/go/src" >/dev/null
-+          find "$goPackagePath" -type f -name \*$type.go -exec dirname {} \; | grep -v "/vendor/" | sort | uniq
-+          popd >/dev/null
++          find . -type f -name \*$type.go -exec dirname {} \; | grep -v "/vendor/" | sort --unique
 +        fi
 +      }
 +
@@ -469,7 +511,7 @@ index 000000000000..eb45f446dc9d
 +    '' + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
 +      # normalize cross-compiled builds w.r.t. native builds
 +      (
-+        dir=$NIX_BUILD_TOP/go/bin/${go.GOOS}_${go.GOARCH}
++        dir=$GOPATH/bin/${go.GOOS}_${go.GOARCH}
 +        if [[ -n "$(shopt -s nullglob; echo $dir/*)" ]]; then
 +          mv $dir/* $dir/..
 +        fi
@@ -495,74 +537,55 @@ index 000000000000..eb45f446dc9d
 +    installPhase = args.installPhase or ''
 +      runHook preInstall
 +
-+      mkdir -p $bin
-+      dir="$NIX_BUILD_TOP/go/bin"
-+      [ -e "$dir" ] && cp -r $dir $bin
++      mkdir -p $out
++      dir="$GOPATH/bin"
++      [ -e "$dir" ] && cp -r $dir $out
 +
 +      runHook postInstall
 +    '';
 +
-+    preFixup = preFixup + ''
-+      find $bin/bin -type f -exec ${removeExpr removeReferences} '{}' + || true
++    preFixup = (args.preFixup or "") + ''
++      find $out/bin -type f -exec ${removeExpr removeReferences} '{}' + || true
 +    '';
 +
-+    shellHook = ''
-+      d=$(mktemp -d "--suffix=-$name")
-+    '' + toString (map (dep: ''
-+       mkdir -p "$d/src/$(dirname "${dep.goPackagePath}")"
-+       ln -s "${dep.src}" "$d/src/${dep.goPackagePath}"
-+    ''
-+    ) goPath) + ''
-+      export GOPATH=${lib.concatStringsSep ":" ( ["$d"] ++ ["$GOPATH"] ++ ["$PWD"] ++ extraSrcPaths)}
-+    '' + shellHook;
++    disallowedReferences = lib.optional (!allowGoReference) go;
 +
-+    disallowedReferences = lib.optional (!allowGoReference) go
-+      ++ lib.optional (!dontRenameImports) govers;
-+
-+    passthru = passthru //
-+      { inherit go; } //
-+      lib.optionalAttrs (goPackageAliases != []) { inherit goPackageAliases; };
-+
-+    enableParallelBuilding = enableParallelBuilding;
-+
-+    # I prefer to call this dev but propagatedBuildInputs expects $out to exist
-+    outputs = args.outputs or [ "bin" "out" ];
++    passthru = passthru // { inherit go go-modules; };
 +
 +    meta = {
 +      # Add default meta information
-+      homepage = "https://${goPackagePath}";
 +      platforms = go.meta.platforms or lib.platforms.all;
 +    } // meta // {
 +      # add an extra maintainer to every package
 +      maintainers = (meta.maintainers or []) ++
-+                    [ lib.maintainers.ehmry lib.maintainers.lethalman ];
++                    [ lib.maintainers.kalbasit ];
 +    };
 +  });
 +in if disabled then
 +  throw "${package.name} not supported for go ${go.meta.branch}"
 +else
 +  package
-diff --git a/pkgs/development/go-packages/tools/setup-hook.sh b/pkgs/development/go-packages/tools/setup-hook.sh
+diff --git a/pkgs/development/go-modules/tools/setup-hook.sh b/pkgs/development/go-modules/tools/setup-hook.sh
 new file mode 100644
 index 000000000000..e354e50c35aa
 --- /dev/null
-+++ b/pkgs/development/go-packages/tools/setup-hook.sh
++++ b/pkgs/development/go-modules/tools/setup-hook.sh
 @@ -0,0 +1 @@
 +export GOTOOLDIR=@bin@/bin
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 837b027b237b..82a2cd381492 100644
+index 82a2cd381492..e78c247db33d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13299,10 +13299,10 @@ in
+@@ -13308,6 +13308,12 @@ in
  
-   ### DEVELOPMENT / GO MODULES
+   buildGoPackage = buildGo111Package;
  
--  buildGo110Package = callPackage ../development/go-modules/generic {
-+  buildGo110Package = callPackage ../development/go-packages/generic {
-     go = buildPackages.go_1_10;
-   };
--  buildGo111Package = callPackage ../development/go-modules/generic {
-+  buildGo111Package = callPackage ../development/go-packages/generic {
-     go = buildPackages.go_1_11;
-   };
++  buildGo111Module = callPackage ../development/go-modules/generic {
++    go = buildPackages.go_1_11;
++  };
++
++  buildGoModule = buildGo111Module;
++
+   go2nix = callPackage ../development/tools/go2nix { };
  
+   leaps = callPackage ../development/tools/leaps { };
