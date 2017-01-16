@@ -1,27 +1,39 @@
-From: "dbeecham" <dbeecham@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-tweak-tool-3.22 does not start; confused dependencies.
-Date: Mon, 16 Jan 2017 15:40:08 +0000
-Message-ID: <21851.c272894676@nixpkgs.nixlore.dev>
-In-Reply-To: <21851@nixpkgs.nixlore.dev>
-References: <21851@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] pam: Support Google Authenticator for OTPs
+Date: Mon, 16 Jan 2017 15:41:44 +0000
+Message-ID: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21851#issuecomment-272894676
-X-GitHub-Login: dbeecham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somewhat. When I run gnome-tweak-tool which has been compiled against python3, I get this error:
+###### Motivation for this change
+ 
+Google Authenticator is a a common OTP generator. We had the package, but no real way of using it.
 
-    File "/nix/store/q8a3cdw476z6nnin69i731c15qpcgb7l-gnome-tweak-tool-3.22.0/lib/python3.5/site-packages/gtweak/app.py", line 87
-        print "This does nothing. It is only a demonstration."
+It's low-security by itself, generating 6-digit OTPs, so I did the common thing and configured it as a required but not sufficient source of authentication.
 
-                                                            ^
-    SyntaxError: Missing parentheses in call to 'print'
+SSH public-key authentication bypasses this whole system, which is usually what you want.
 
+###### Things done
 
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-That's definitely a python2 print statement. Unless there is some weird patching taking place, I'd guess there is no python3 support in the library.
+---
 
-The solution I used was to add "python" as the first dependency in buildInputs of gnome-tweak-tool. That puts python2 before python3 in the PATH, and everything is fine. Seems a bit like a kludge, but it works.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21930
+base-commit: 05d15b143fe33c2cfb5d2b046c94b1b92e704f43
