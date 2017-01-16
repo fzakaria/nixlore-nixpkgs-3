@@ -1,43 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python.pkgs.pytest-server-fixtures: fix build
-Date: Mon, 16 Jan 2017 15:43:18 +0000
-Message-ID: <21930.patch.176f00b1cab4@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python.pkgs.envs: fix build
+Date: Mon, 16 Jan 2017 15:43:19 +0000
+Message-ID: <21930.patch.ced961a914c0@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/176f00b1cab453e2fe8fe3a0f3c2b9114236f2f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/ced961a914c036837d0d2d8a1b2b1d22eb9830f5
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dc884633a4fa8c5700850a4c9976fa1d0563d0b4)
+(cherry picked from commit 76bfc09ff3403fa23f0837e4f43645fd8c72338e)
 ---
- .../python-modules/pytest-server-fixtures/default.nix     | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/envs/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-server-fixtures/default.nix b/pkgs/development/python-modules/pytest-server-fixtures/default.nix
-index df34c3361d07..98cae527672f 100644
---- a/pkgs/development/python-modules/pytest-server-fixtures/default.nix
-+++ b/pkgs/development/python-modules/pytest-server-fixtures/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, buildPythonPackage, fetchPypi
--, pytest, setuptools-git, pytest-shutil, pytest-fixture-config, psutil
--, requests, future }:
-+, pytest_3, pytest-shutil, pytest-fixture-config, psutil
-+, requests, future, retry }:
+diff --git a/pkgs/development/python-modules/envs/default.nix b/pkgs/development/python-modules/envs/default.nix
+index e39292049da0..600cb3b0320e 100644
+--- a/pkgs/development/python-modules/envs/default.nix
++++ b/pkgs/development/python-modules/envs/default.nix
+@@ -1,5 +1,6 @@
+ { lib, buildPythonPackage, fetchPypi
+-, click, jinja2, terminaltables }:
++, mock, jinja2, click, terminaltables
++}:
  
  buildPythonPackage rec {
-   pname = "pytest-server-fixtures";
-@@ -11,8 +11,8 @@ buildPythonPackage rec {
-     sha256 = "c89f9532f62cf851489082ece1ec692b6ed5b0f88f20823bea25e2a963ebee8f";
+   pname = "envs";
+@@ -10,7 +11,7 @@ buildPythonPackage rec {
+     sha256 = "ccf5cd85ddb8ed335e39ed8a22e0d23658f5a6d7da430f225e6f750c6f50ae42";
    };
  
--  buildInputs = [ pytest ];
--  propagatedBuildInputs = [ setuptools-git pytest-shutil pytest-fixture-config psutil requests future ];
-+  buildInputs = [ pytest_3 ];
-+  propagatedBuildInputs = [ pytest-shutil pytest-fixture-config psutil requests future retry ];
+-  checkInputs = [ click jinja2 terminaltables ];
++  checkInputs = [ mock jinja2 click terminaltables ];
  
-   # RuntimeError: Unable to find a free server number to start Xvfb
-   doCheck = false;
+   meta = with lib; {
+     description = "Easy access to environment variables from Python";
