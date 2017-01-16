@@ -1,40 +1,29 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] linux: 5.0.2 -> 5.0.3
-Date: Mon, 16 Jan 2017 15:42:27 +0000
-Message-ID: <21930.patch.bf3c19558244@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] COPYING: include 2019
+Date: Mon, 16 Jan 2017 15:42:28 +0000
+Message-ID: <21930.patch.8ae5486cfeff@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/bf3c19558244f038dce7993274da241e72e03da1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/8ae5486cfeff5b8ba3432fdb3d7ca65c43ffcd5e
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6a9896b41145a4b74203595b4f53ccc3a24c418b)
+(cherry picked from commit a46b89df91f56c8aca7de32d270422353d855483)
 ---
- pkgs/os-specific/linux/kernel/linux-5.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ COPYING | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.0.nix b/pkgs/os-specific/linux/kernel/linux-5.0.nix
-index 50578e15b5b3..d0c7c6439c2f 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.0.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.0.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
+diff --git a/COPYING b/COPYING
+index 7c52fb768978..9a73903d6df1 100644
+--- a/COPYING
++++ b/COPYING
+@@ -1,4 +1,4 @@
+-Copyright (c) 2003-2018 Eelco Dolstra and the Nixpkgs/NixOS contributors
++Copyright (c) 2003-2019 Eelco Dolstra and the Nixpkgs/NixOS contributors
  
- buildLinux (args // rec {
--  version = "5.0.2";
-+  version = "5.0.3";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "16vwvzmphw01gynm4750pqyvk37fkccrlh4h67vfbd14dcxfmgs3";
-+    sha256 = "12gzpz53kgznk5xg2cgbhfrgxflbx5zsnbpwki8zsjvq59wk7ma0";
-   };
- } // (args.argsOverride or {}))
+ Permission is hereby granted, free of charge, to any person obtaining
+ a copy of this software and associated documentation files (the
