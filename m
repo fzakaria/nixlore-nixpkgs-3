@@ -1,46 +1,15 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] ghc*Binary: use $OBJCOPY when invoking objcopy (touchup musl fix)
-Date: Mon, 16 Jan 2017 15:42:04 +0000
-Message-ID: <21930.patch.ac40691ad3f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] Merge pull request #57570 from andir/19.03/nodejs
+Date: Mon, 16 Jan 2017 15:42:05 +0000
+Message-ID: <21930.patch.9fea0be389a7@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/ac40691ad3f8be4ca5f49922c89960c832cadf25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/9fea0be389a7040c4675a9d24eb9ced0cf6272db
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 93e3eecdb3c98ba2c7afc59b38f98a2827e5c47d)
----
- pkgs/development/compilers/ghc/8.2.2-binary.nix | 2 +-
- pkgs/development/compilers/ghc/8.6.3-binary.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/ghc/8.2.2-binary.nix b/pkgs/development/compilers/ghc/8.2.2-binary.nix
-index d9c44cb47e79..af98e9a311d5 100644
---- a/pkgs/development/compilers/ghc/8.2.2-binary.nix
-+++ b/pkgs/development/compilers/ghc/8.2.2-binary.nix
-@@ -115,7 +115,7 @@ stdenv.mkDerivation rec {
-     # [1] http://refspecs.linuxbase.org/LSB_4.0.0/LSB-Core-generic/LSB-Core-generic/baselib---strdup-1.html
-     # Use objcopy magic to make the change:
-     stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
--      find ./ghc-${version}/rts -name "libHSrts*.a" -exec objcopy --redefine-sym __strdup=strdup {} \;
-+      find ./ghc-${version}/rts -name "libHSrts*.a" -exec ''${OBJCOPY:-objcopy} --redefine-sym __strdup=strdup {} \;
-     '';
- 
-   configurePlatforms = [ ];
-diff --git a/pkgs/development/compilers/ghc/8.6.3-binary.nix b/pkgs/development/compilers/ghc/8.6.3-binary.nix
-index 907eded2094a..7e845da5b648 100644
---- a/pkgs/development/compilers/ghc/8.6.3-binary.nix
-+++ b/pkgs/development/compilers/ghc/8.6.3-binary.nix
-@@ -107,7 +107,7 @@ stdenv.mkDerivation rec {
-     # [1] http://refspecs.linuxbase.org/LSB_4.0.0/LSB-Core-generic/LSB-Core-generic/baselib---strdup-1.html
-     # Use objcopy magic to make the change:
-     stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
--      find ./ghc-${version}/rts -name "libHSrts*.a" -exec objcopy --redefine-sym __strdup=strdup {} \;
-+      find ./ghc-${version}/rts -name "libHSrts*.a" -exec ''${OBJCOPY:-objcopy} --redefine-sym __strdup=strdup {} \;
-     '';
- 
-   configurePlatforms = [ ];
+[nixlore: commit 9fea0be389a7040c4675a9d24eb9ced0cf6272db is a merge and has no patch of its own.]
