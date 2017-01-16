@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Backport: gnupg: build with sqlite to enable TOFU
-Date: Mon, 16 Jan 2017 11:20:19 +0000
-Message-ID: <21924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnupg: build with sqlite to enable TOFU
+Date: Mon, 16 Jan 2017 11:20:20 +0000
+Message-ID: <21924.patch.d84e9e722263@nixpkgs.nixlore.dev>
+In-Reply-To: <21924@nixpkgs.nixlore.dev>
+References: <21924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21924/commits/d84e9e722263faa331837293336c60ed39056af8
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,28 +15,27 @@ Content-Transfer-Encoding: 8bit
 See https://lists.gnupg.org/pipermail/gnupg-users/2015-October/054608.html.
 
 (cherry-picked from 3c104ca71c37b664b4bb62d32c6ffa398e716b18)
-
-fixes #21923
-
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/gnupg/21.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21924
-base-commit: 30bb4aac38f8c604252f772aaf5da31f3c9be809
+diff --git a/pkgs/tools/security/gnupg/21.nix b/pkgs/tools/security/gnupg/21.nix
+index a6328a2140ef..4baa54eb2ab6 100644
+--- a/pkgs/tools/security/gnupg/21.nix
++++ b/pkgs/tools/security/gnupg/21.nix
+@@ -1,5 +1,5 @@
+ { fetchurl, stdenv, pkgconfig, libgcrypt, libassuan, libksba, libiconv, npth
+-, gettext, texinfo, pcsclite
++, gettext, texinfo, pcsclite, sqlite
+ 
+ # Each of the dependencies below are optional.
+ # Gnupg can be built without them at the cost of reduced functionality.
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     pkgconfig libgcrypt libassuan libksba libiconv npth gettext texinfo
+-    readline libusb gnutls adns openldap zlib bzip2
++    readline libusb gnutls adns openldap zlib bzip2 sqlite
+   ];
+ 
+   patches = [ ./fix-libusb-include-path.patch ];
