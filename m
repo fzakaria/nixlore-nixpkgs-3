@@ -1,31 +1,33 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "Miguel Bernadin" <Miguel.Bernadin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] tt-rss-theme-feedly: Package additional themes
-Date: Mon, 16 Jan 2017 15:43:02 +0000
-Message-ID: <21930.patch.c9c188475bc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] terraform_0_11: 0.11.11 -> 0.11.13
+Date: Mon, 16 Jan 2017 15:43:03 +0000
+Message-ID: <21930.patch.60e937361d8e@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/c9c188475bc469f07f71e86aa521a34aabf81872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/60e937361d8e5b88677b99afe50498d7c259bdc8
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/tt-rss/theme-feedly/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/cluster/terraform/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/tt-rss/theme-feedly/default.nix b/pkgs/servers/tt-rss/theme-feedly/default.nix
-index 710775f3f16b..d0b279eb859b 100644
---- a/pkgs/servers/tt-rss/theme-feedly/default.nix
-+++ b/pkgs/servers/tt-rss/theme-feedly/default.nix
-@@ -14,7 +14,7 @@
-   installPhase = ''
-     mkdir $out
- 
--    cp -ra feedly feedly.css $out
-+    cp -ra feedly *.css $out
-   '';
- 
-   meta = with stdenv.lib; {
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index a9d8faf62b56..80a5c4898888 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -88,8 +88,8 @@ let
+   plugins = removeAttrs terraform-providers ["override" "overrideDerivation" "recurseForDerivations"];
+ in rec {
+   terraform_0_11 = pluggable (generic {
+-    version = "0.11.11";
+-    sha256 = "1hsi5sibs0fk1620wzzxrc1gqjs6slqrjvlqcgvgg1yl22q9g7f5";
++    version = "0.11.13";
++    sha256 = "014d2ibmbp5yc1802ckdcpwqbm5v70xmjdyh5nadn02dfynaylna";
+     patches = [ ./provider-path.patch ];
+     passthru = { inherit plugins; };
+   });
