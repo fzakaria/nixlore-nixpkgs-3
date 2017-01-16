@@ -1,10 +1,12 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "Anthony Cowley" <acowley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell-packages: fix purescript_0_10_5 deps
-Date: Mon, 16 Jan 2017 19:55:21 +0000
-Message-ID: <21938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell-packages: fix purescript_0_10_5 deps
+Date: Mon, 16 Jan 2017 19:55:22 +0000
+Message-ID: <21938.patch.15389b51cea6@nixpkgs.nixlore.dev>
+In-Reply-To: <21938@nixpkgs.nixlore.dev>
+References: <21938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21938/commits/15389b51cea6a3a25272a1bb198a1db9a6fec0a8
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 purescript-0.10.5 requires bower-json >= 1.0.0.1 && < 1.1, which is
 available as bower-json_1_0_0_1.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21938
-base-commit: b280b6c568764d32fc955448411775f2e39ee4bc
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 8a4dfa60151a..2d9a04b7576b 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -614,6 +614,11 @@ self: super: {
+   # /homeless-shelter. Disabled.
+   purescript = dontCheck super.purescript;
+ 
++  # Requires bower-json >= 1.0.0.1 && < 1.1
++  purescript_0_10_5 = super.purescript_0_10_5.overrideScope (self: super: {
++    bower-json = self.bower-json_1_0_0_1;
++  });
++
+   # https://github.com/tych0/xcffib/issues/37
+   xcffib = dontCheck super.xcffib;
+ 
