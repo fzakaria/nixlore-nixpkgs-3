@@ -1,80 +1,69 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python.pkgs.msrest: 0.6.2 -> 0.6.4
-Date: Mon, 16 Jan 2017 15:42:32 +0000
-Message-ID: <21930.patch.5d15bf5c4c7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python.pkgs.msrest: cleanup
+Date: Mon, 16 Jan 2017 15:42:33 +0000
+Message-ID: <21930.patch.fe76cf8e60c4@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/5d15bf5c4c7d7c67c515455338f647709852fbbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/fe76cf8e60c40a3f5ccc0a396d1b49ab5b91bf22
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fcf74c6dc05d5a41bc04e1ce56072321d715ccfb)
+I accidentally pushed fcf74c6 in a premature state.
+
+(cherry picked from commit 0cbe2fa18cd5c3d788b7045a76984241227f20d0)
 ---
- .../python-modules/msrest/default.nix         | 42 ++++++++++++++-----
- 1 file changed, 31 insertions(+), 11 deletions(-)
+ .../development/python-modules/msrest/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/msrest/default.nix b/pkgs/development/python-modules/msrest/default.nix
-index d57eb1cd1a0f..7e40f555cd74 100644
+index 7e40f555cd74..bb7f8a9c62dd 100644
 --- a/pkgs/development/python-modules/msrest/default.nix
 +++ b/pkgs/development/python-modules/msrest/default.nix
-@@ -1,25 +1,45 @@
--{ pkgs
-+{ lib
+@@ -1,6 +1,7 @@
+ { lib
  , buildPythonPackage
--, fetchPypi
--, python
--, certifi
-+, fetchFromGitHub
-+, requests
+ , fetchFromGitHub
++, pythonAtLeast
+ , requests
  , requests_oauthlib
--, typing
  , isodate
-+, certifi
-+, aiohttp
-+, aiodns
-+, pytest
-+, httpretty
+@@ -9,17 +10,15 @@
+ , aiodns
+ , pytest
+ , httpretty
++, trio
  }:
  
  buildPythonPackage rec {
--  version = "0.6.2";
-+  version = "0.6.4";
+   version = "0.6.4";
    pname = "msrest";
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "0icklfjaagk0j9iwq897avmqhwwmgs7c5yy5jw3ppdqz6h0sm38v";
-+  #src = fetchPypi {
-+  #  inherit pname version;
-+  #  sha256 = "5dadd54bec98d52cd9f43fb095015c346135b8cafaa35f24c7309cc25d3ad266";
-+  #};
-+
-+  src = fetchFromGitHub {
-+    owner = "Azure";
-+    repo = "msrest-for-python";
-+    rev = "v${version}";
-+    sha256 = "0ilrc06qq0dw4qqzq1dq2vs6nymc39h19w52dwcyawwfalalnjzi";
-   };
+-  #src = fetchPypi {
+-  #  inherit pname version;
+-  #  sha256 = "5dadd54bec98d52cd9f43fb095015c346135b8cafaa35f24c7309cc25d3ad266";
+-  #};
+-
++  # no tests in PyPI tarball
++  # see https://github.com/Azure/msrest-for-python/pull/152
+   src = fetchFromGitHub {
+     owner = "Azure";
+     repo = "msrest-for-python";
+@@ -33,10 +32,12 @@ buildPythonPackage rec {
+     aiohttp aiodns
+   ];
  
--  propagatedBuildInputs = [ certifi requests_oauthlib typing isodate ];
-+  propagatedBuildInputs = [
-+    requests requests_oauthlib isodate certifi
-+    # optional
-+    aiohttp aiodns
-+  ];
-+
-+  checkInputs = [ pytest httpretty ];
-+
-+  checkPhase = ''
-+    pytest tests/
-+  '';
+-  checkInputs = [ pytest httpretty ];
++  checkInputs = [ pytest httpretty ]
++    ++ lib.optional (pythonAtLeast "3.5") trio;
  
--  meta = with pkgs.lib; {
-+  meta = with lib; {
-     description = "The runtime library 'msrest' for AutoRest generated Python clients.";
-     homepage = "https://azure.microsoft.com/en-us/develop/python/";
-     license = licenses.mit;
++  # Deselected tests require network access
+   checkPhase = ''
+-    pytest tests/
++    pytest tests/ -k "not test_conf_async_trio_requests"
+   '';
+ 
+   meta = with lib; {
