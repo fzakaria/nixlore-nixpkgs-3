@@ -1,45 +1,48 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] pantheon.contractor: add wrapGAppsHook
-Date: Mon, 16 Jan 2017 15:42:15 +0000
-Message-ID: <21930.patch.8e21b831f645@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python.pkgs.ws4py: enable for all Python versions
+Date: Mon, 16 Jan 2017 15:42:16 +0000
+Message-ID: <21930.patch.5b2f46fa1db7@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/8e21b831f645a98e7fd566cc4b14e5a8358226a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/5b2f46fa1db7b49d6bf8a18ad9a967897b20e39b
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably got tossed out somehow.
-
-(cherry picked from commit d04c4ff1c29869e414a89dd2d93aa14e1832fb17)
+(cherry picked from commit ae5b83683af823e532f3b9bdd5fe755717375087)
 ---
- pkgs/desktops/pantheon/services/contractor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ws4py/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/services/contractor/default.nix b/pkgs/desktops/pantheon/services/contractor/default.nix
-index a979b1341954..d7d3cdb03125 100644
---- a/pkgs/desktops/pantheon/services/contractor/default.nix
-+++ b/pkgs/desktops/pantheon/services/contractor/default.nix
+diff --git a/pkgs/development/python-modules/ws4py/default.nix b/pkgs/development/python-modules/ws4py/default.nix
+index 3d81fe532aba..60f0f3cc9696 100644
+--- a/pkgs/development/python-modules/ws4py/default.nix
++++ b/pkgs/development/python-modules/ws4py/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, pantheon, meson, python3, ninja, pkgconfig, vala, glib, libgee, dbus, glib-networking, gobject-introspection }:
-+{ stdenv, fetchFromGitHub, pantheon, meson, python3, ninja, pkgconfig, vala, glib, libgee, dbus, glib-networking, wrapGAppsHook }:
+-{ stdenv, buildPythonPackage, fetchPypi, pytest, mock, git, asyncio
++{ stdenv, buildPythonPackage, fetchPypi, pytest, mock, git
+ , cherrypy, gevent, tornado }:
  
- stdenv.mkDerivation rec {
-   pname = "contractor";
-@@ -19,12 +19,12 @@ stdenv.mkDerivation rec {
+ buildPythonPackage rec {
+@@ -11,15 +11,16 @@ buildPythonPackage rec {
+   };
  
-   nativeBuildInputs = [
-     dbus
--    gobject-introspection
-     meson
-     ninja
-     pkgconfig
-     python3
-     vala
-+    wrapGAppsHook
-   ];
+   checkInputs = [ pytest mock git ];
+-  propagatedBuildInputs = [ asyncio cherrypy gevent tornado ];
++  propagatedBuildInputs = [ cherrypy gevent tornado ];
  
-   buildInputs = [
+   checkPhase = ''
+-    pytest -k 'not test_timeout_when_no_registered_fds and not test_mainloop_can_be_stopped_when_no_websocket_were_registered'
++    pytest
+   '';
+ 
+   meta = with stdenv.lib; {
+     homepage = https://ws4py.readthedocs.org;
+     description = "A WebSocket package for Python";
+     maintainers = with maintainers; [ rickynils ];
++    license = licenses.bsd3;
+   };
+ }
