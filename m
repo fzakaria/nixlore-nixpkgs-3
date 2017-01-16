@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rqcy" <rqcy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sbot: init at 9d686ee70c6b2073da626fa08e38a8e988b5c5b4
-Date: Mon, 16 Jan 2017 11:10:53 +0000
-Message-ID: <21809.c272833879@nixpkgs.nixlore.dev>
-In-Reply-To: <21809@nixpkgs.nixlore.dev>
-References: <21809@nixpkgs.nixlore.dev>
+Subject: Re: gnupg: unknown trust model 'tofu+pgp'
+Date: Mon, 16 Jan 2017 11:16:31 +0000
+Message-ID: <21923.c272835004@nixpkgs.nixlore.dev>
+In-Reply-To: <21923@nixpkgs.nixlore.dev>
+References: <21923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21809#issuecomment-272833879
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21923#issuecomment-272835004
+X-GitHub-Login: rqcy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add your package to `node-packages.json` and then regenerate node-packages-v4.nix and node-packages-v6.nix with the script `generate.sh`
+> It's a fairly old feature, never heard of a downside to enabling it
+> (at least insofar as violating the "stable" contract of not breaking
+> existing configs) so I'm +1 on backporting. cc @globin
+
+that would be great!  thanks for consideration!
