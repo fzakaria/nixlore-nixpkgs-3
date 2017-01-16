@@ -1,27 +1,34 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "carlsverre" <carlsverre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nano: add nix syntax hightlight, nano module: provide default
-Date: Mon, 16 Jan 2017 21:52:12 +0000
-Message-ID: <21912.rc96310472@nixpkgs.nixlore.dev>
-In-Reply-To: <21912.rc96242070@nixpkgs.nixlore.dev>
-References: <21912@nixpkgs.nixlore.dev> <21912.rc96242070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify: 1.0.45.186.g3b5036d6-95 -> 1.0.47.13.gd8e05b1f-47
+Date: Mon, 16 Jan 2017 23:23:15 +0000
+Message-ID: <21939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21912#discussion_r96310472
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21939
+X-GitHub-Login: carlsverre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/nano.nix b/nixos/modules/programs/nano.nix
-> @@ -12,16 +12,16 @@ in
-> [...]
->        nanorc = lib.mkOption {
->          type = lib.types.lines;
-> -        default = "";
-> +        default = ''
-> +          set nowrap
-> +          set tabstospaces
-> +          set tabsize 2
-> +          include "${pkgs.nano}/share/nano/*.nanorc"
+###### Motivation for this change
+Current version is missing in the Spotify deb repo.
 
-@gnidorah I took that to mean that perhaps the include should be addded unconditionally
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21939
+base-commit: 922d0eb1521892823d94e30456e9c1d3415b41ab
