@@ -1,29 +1,27 @@
-From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `zfs-mount.service` doesn't have the correct dependencies
-Date: Mon, 16 Jan 2017 14:12:51 +0000
-Message-ID: <21929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nano: add nix syntax hightlight, nano module: provide default
+Date: Mon, 16 Jan 2017 14:39:41 +0000
+Message-ID: <21912.rc96242070@nixpkgs.nixlore.dev>
+In-Reply-To: <21912.patch.a7f08c04ea79@nixpkgs.nixlore.dev>
+References: <21912@nixpkgs.nixlore.dev> <21912.patch.a7f08c04ea79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21929
-X-GitHub-Login: ToxicFrog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21912#discussion_r96242070
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[zfs-mount.service](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/tasks/filesystems/zfs.nix#L340) doesn't have any ordering information except for `after = systemd-modules-load.service`. This means it's entirely possible for the system to reach `local-fs.target` while most of its filesystems are still unmounted.
+> diff --git a/nixos/modules/programs/nano.nix b/nixos/modules/programs/nano.nix
+> @@ -12,16 +12,16 @@ in
+> [...]
+>        nanorc = lib.mkOption {
+>          type = lib.types.lines;
+> -        default = "";
+> +        default = ''
+> +          set nowrap
+> +          set tabstospaces
+> +          set tabsize 2
+> +          include "${pkgs.nano}/share/nano/*.nanorc"
 
-This is easy to work around; just add to configuration.nix:
-
-    systemd.services.zfs-mount.wantedBy = ["local-fs.target"];
-    systemd.services.zfs-mount.requires = ["zfs-import.target"];
-
-but this should probably be part of `filesystems/zfs.nix`.
-
-## Technical details
-
-* System: NixOS 16.09
-* Nix version: 1.11.4
-* Nixpkgs version: 16.09.1465.fd1dbe5
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/21929
+Should this line be added always? Not only when no other value is set?
