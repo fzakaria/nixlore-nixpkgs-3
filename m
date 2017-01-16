@@ -1,22 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firewall: Improve the comments (documentation)
-Date: Mon, 16 Jan 2017 09:46:54 +0000
-Message-ID: <21862.rc96192060@nixpkgs.nixlore.dev>
-In-Reply-To: <21862.patch.8377c1fa15a7@nixpkgs.nixlore.dev>
-References: <21862@nixpkgs.nixlore.dev> <21862.patch.8377c1fa15a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: add servant sphinx docs to build
+Date: Mon, 16 Jan 2017 09:56:17 +0000
+Message-ID: <21900.merged.1484560577@nixpkgs.nixlore.dev>
+In-Reply-To: <21900@nixpkgs.nixlore.dev>
+References: <21900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21862#discussion_r96192060
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21900
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
-> @@ -1,20 +1,31 @@
->  /* This module enables a simple firewall.
->  
-> -   The firewall can be customised in arbitrary ways by setting
-> +   The firewall can be customized in arbitrary ways by setting
-
-No reason to change British to US spelling...
+Merged into master as ad412ba63af9b83a3007558bcbc24fd180d9cb62.
