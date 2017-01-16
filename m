@@ -1,35 +1,37 @@
 From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] openstackImage: set the / fsType to reenable root FS resizing
-Date: Mon, 16 Jan 2017 15:43:23 +0000
-Message-ID: <21930.patch.a25ad68a554d@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] dockerTools.buildImage.runAsRoot: preserve layers ordering at image unpacking
+Date: Mon, 16 Jan 2017 15:43:24 +0000
+Message-ID: <21930.patch.8002a7f1e41b@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/a25ad68a554da6ad446cff9c1a7d5e0d31715525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/8002a7f1e41b290d307a1dbec819898c0c522d21
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 34234dcb511066dd1e4fe75d80ee89519a8c8001, the reisizefs tool is
-embeded only if the `fsType` starts with `ext`. The default `fsType`
-value is `auto`.
+This patch preserves the ordering of layers of a parent image when the
+image is unpacked.
 
-(cherry picked from commit f116d046f6e79c5400ebb0bdce5d8f4cf33b1015)
+Fixes #55290
+
+(cherry picked from commit fe6860800b1e3729e6d05968f788c2b0eb7f8a01)
 ---
- nixos/modules/virtualisation/openstack-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/build-support/docker/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/virtualisation/openstack-config.nix b/nixos/modules/virtualisation/openstack-config.nix
-index d5e862da0ea4..c2da5d0d2301 100644
---- a/nixos/modules/virtualisation/openstack-config.nix
-+++ b/nixos/modules/virtualisation/openstack-config.nix
-@@ -20,6 +20,7 @@ in
-   config = {
-     fileSystems."/" = {
-       device = "/dev/disk/by-label/nixos";
-+      fsType = "ext4";
-       autoResize = true;
-     };
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 011ff3685093..c5465d365a23 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -199,7 +199,7 @@ rec {
+       # Unpack all of the parent layers into the image.
+       lowerdir=""
+       extractionID=0
+-      for layerTar in $(cat layer-list); do
++      for layerTar in $(tac layer-list); do
+         echo "Unpacking layer $layerTar"
+         extractionID=$((extractionID + 1))
  
