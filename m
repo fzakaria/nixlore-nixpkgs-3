@@ -1,73 +1,66 @@
-From: "Michael Peyton Jones" <me@michaelpj.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] generic Haskell builder: don't copy packages from GHC
-Date: Mon, 16 Jan 2017 15:41:53 +0000
-Message-ID: <21930.patch.757bbe726ffb@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python.pkgs.agate-excel: 0.2.2 -> 0.2.3
+Date: Mon, 16 Jan 2017 15:41:54 +0000
+Message-ID: <21930.patch.b5bf9f306359@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/757bbe726ffb6de82fcc8b4b8a2bcc43bd49d7f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/b5bf9f306359401f411a08f5d03b7413c57a3120
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In order to build the package databases that we will use when compiling
-a Haskell package, we iterate over the relevant dependencies, and if
-they contain a package db, we copy its contents over.
-
-So far so good, except when one of those dependencies is GHC. This
-doesn't happen ordinarily, but it will happen when we construct the
-package database for compiling `Setup.hs`.  This is compiled for the
-build architecture, so we get the build deps, including both the native
-and the cross GHC (if there is one).
-
-In this case, we end up copying the packages from the GHC's package
-database. This is at best unnecessary, since we will get those packages
-from the GHC when we compile with it.
-
-At worst, however, this is semantically questionable. We can end up
-having multiple copies of e.g. Cabal with the same version, but
-(potentially) different contents. At the moment, GHC will expose one of
-these at semi-random depending on which one it looks at "first".
-However, there is a MR open [in
-GHC](https://gitlab.haskell.org/ghc/ghc/merge_requests/545) which as a
-side effect will instead expose both, leading to ambiguous module
-warnings (which is not unreasonable, since it *is* ambiguous).
-
-So what can we do about it? The simplest solution is just to not copy
-the package databases from GHC. GHC is special in this regard, so I
-think it's okay to treat it specially.
-
-This PR should have no effect on anything now, but will prevent any
-breakage when/if the GHC patch lands.
-
-Closes https://github.com/NixOS/nixpkgs/pull/57706.
-
-(cherry picked from commit 387c513d124694e44057446006b524e4ed367f35)
+(cherry picked from commit b1454f587ee86516994d7f79ee99f200c35203f3)
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ .../python-modules/agate-excel/default.nix    | 35 +++++++++++--------
+ 1 file changed, 21 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index e8195668c41c..a6fd7bb0ba96 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -212,7 +212,16 @@ let
-   nativeGhcCommand = "${nativeGhc.targetPrefix}ghc";
+diff --git a/pkgs/development/python-modules/agate-excel/default.nix b/pkgs/development/python-modules/agate-excel/default.nix
+index 24287039abdc..4636f51d4bd1 100644
+--- a/pkgs/development/python-modules/agate-excel/default.nix
++++ b/pkgs/development/python-modules/agate-excel/default.nix
+@@ -1,21 +1,28 @@
+-{ stdenv, fetchPypi, buildPythonPackage, agate, openpyxl, xlrd }:
++{ lib, fetchPypi, fetchpatch, buildPythonPackage
++, agate, openpyxl, xlrd, nose
++}:
  
-   buildPkgDb = ghcName: packageConfDir: ''
--    if [ -d "$p/lib/${ghcName}/package.conf.d" ]; then
-+    # If this dependency has a package database, then copy the contents of it,
-+    # unless it is one of our GHCs. These can appear in our dependencies when
-+    # we are doing native builds, and they have package databases in them, but
-+    # we do not want to copy them over.
-+    #
-+    # We don't need to, since those packages will be provided by the GHC when
-+    # we compile with it, and doing so can result in having multiple copies of
-+    # e.g. Cabal in the database with the same name and version, which is
-+    # ambiguous.
-+    if [ -d "$p/lib/${ghcName}/package.conf.d" ] && [ "$p" != "${ghc}" ] && [ "$p" != "${nativeGhc}" ]; then
-       cp -f "$p/lib/${ghcName}/package.conf.d/"*.conf ${packageConfDir}/
-       continue
-     fi
+ buildPythonPackage rec {
+-    pname = "agate-excel";
+-    version = "0.2.2";
++  pname = "agate-excel";
++  version = "0.2.3";
+ 
+-    src = fetchPypi {
+-      inherit pname version;
+-      sha256 = "8923f71ee2b5b7b21e52fb314a769b28fb902f647534f5cbbb41991d8710f4c7";
+-    };
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "8f255ef2c87c436b7132049e1dd86c8e08bf82d8c773aea86f3069b461a17d52";
++  };
+ 
+-    propagatedBuildInputs = [ agate openpyxl xlrd ];
++  propagatedBuildInputs = [ agate openpyxl xlrd ];
+ 
+-    meta = with stdenv.lib; {
+-      description = "Adds read support for excel files to agate";
+-      homepage    = "https://github.com/wireservice/agate-excel";
+-      license     = licenses.mit;
+-      maintainers = with maintainers; [ vrthra ];
+-    };
++  checkInputs = [ nose ];
+ 
++  checkPhase = ''
++    nosetests
++  '';
++
++  meta = with lib; {
++    description = "Adds read support for excel files to agate";
++    homepage    = https://github.com/wireservice/agate-excel;
++    license     = licenses.mit;
++    maintainers = with maintainers; [ vrthra ];
++  };
+ }
