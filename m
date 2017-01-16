@@ -1,70 +1,51 @@
 From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] lastwatch: Remove no longer maintained package
-Date: Mon, 16 Jan 2017 15:42:40 +0000
-Message-ID: <21930.patch.e48495f132d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] ip2unix: 2.0.0 -> 2.0.1
+Date: Mon, 16 Jan 2017 15:42:41 +0000
+Message-ID: <21930.patch.8b93cc45ffa0@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/e48495f132d59e7e59e6ad56b60cef95cebc2d64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/8b93cc45ffa08611b0ddebb042ee235cadc5bc6c
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I no longer use nor do I maintain this package upstream and with the
-current version of pylast moving to Python 3, this package is hereby
-obsolete as I'm not willing to port this to Python 3.
+Upstream fixes:
+
+  - Unregister socket as soon as we know that no rule matches.
+
+I also removed the encode_rules() function which was an artifact left in
+version 2.0.0.
+
+Built and tested on i686-linux and x86_64-linux.
 
 Signed-off-by: aszlig <aszlig@nix.build>
-(cherry picked from commit 7c3311d152f156419822068d036f13fb4e323353)
+(cherry picked from commit 6dc9f79c0f625e6f781a78a72b7a96074f79b21d)
+Reason: Without this fix, ip2unix is pretty much useless for more
+        substantial services.
 ---
- pkgs/applications/audio/lastwatch/default.nix | 25 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 2 files changed, 27 deletions(-)
- delete mode 100644 pkgs/applications/audio/lastwatch/default.nix
+ pkgs/tools/networking/ip2unix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/lastwatch/default.nix b/pkgs/applications/audio/lastwatch/default.nix
-deleted file mode 100644
-index d2ef7434c4db..000000000000
---- a/pkgs/applications/audio/lastwatch/default.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{ stdenv, fetchgit, python2Packages }:
--
--python2Packages.buildPythonApplication rec {
--  pname = "lastwatch";
--  version = "0.4.1";
--
--  src = fetchgit {
--    url = "git://github.com/aszlig/LastWatch.git";
--    rev = "refs/tags/v${version}";
--    sha256 = "0nlng3595j5jvnikk8i5hb915zak5zsmfn2306cc4gfcns9xzjwp";
--  };
--
--  propagatedBuildInputs = with python2Packages; [
--    pyinotify
--    pylast
--    mutagen
--  ];
--
--  meta = {
--    homepage = https://github.com/aszlig/LastWatch;
--    description = "An inotify-based last.fm audio scrobbler";
--    license = stdenv.lib.licenses.gpl2;
--    platforms = stdenv.lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 35ba1c3d2658..7ca1cd506f54 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18031,8 +18031,6 @@ in
+diff --git a/pkgs/tools/networking/ip2unix/default.nix b/pkgs/tools/networking/ip2unix/default.nix
+index a37626c14dac..e85cfb52553d 100644
+--- a/pkgs/tools/networking/ip2unix/default.nix
++++ b/pkgs/tools/networking/ip2unix/default.nix
+@@ -5,13 +5,13 @@
  
-   caps = callPackage ../applications/audio/caps { };
+ stdenv.mkDerivation rec {
+   name = "ip2unix-${version}";
+-  version = "2.0.0";
++  version = "2.0.1";
  
--  lastwatch = callPackage ../applications/audio/lastwatch { };
--
-   lastfmsubmitd = callPackage ../applications/audio/lastfmsubmitd { };
+   src = fetchFromGitHub {
+     owner = "nixcloud";
+     repo = "ip2unix";
+     rev = "v${version}";
+-    sha256 = "0xxwx1ip5jhkq93b91gcqd1i4njlvl9c4vjzijbdhjrrzz971iwk";
++    sha256 = "1x2nfv15a1hg8vrw5vh8fqady12v9hfrb4p3cfg0ybx52y0xs48a";
+   };
  
-   lbdb = callPackage ../tools/misc/lbdb { abook = null; gnupg = null; goobook = null; khard = null; mu = null; };
+   nativeBuildInputs = [
