@@ -1,80 +1,65 @@
-From: =?utf-8?q?Carles_Pag=C3=A8s?= <page@ruiec.cat>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] duckmarines: fix build
-Date: Mon, 16 Jan 2017 15:42:58 +0000
-Message-ID: <21930.patch.91cb80e4397d@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] haskellPackages.arbtt: 0.10.1 -> 0.10.2
+Date: Mon, 16 Jan 2017 15:42:59 +0000
+Message-ID: <21930.patch.31a58683525e@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/91cb80e4397d55b19b0beba3fa3846f1a02d0342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/31a58683525ee32997a2f99226b0ed12999ac6bc
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually updated to 1.0c. Prevent hydra from building it.
-
-(cherry picked from commit d918001898da44b7fbff21e1d3f1317f34ce9324)
+This is a backport of e98e4d21fa6744da13cd08fd4ebf585fdcdb19c2 and
+7c04e3eb7571ad8ce31a15a22beb11bfe921a387 to make arbtt build again.
 ---
- pkgs/games/duckmarines/default.nix | 13 +++++++------
- pkgs/top-level/all-packages.nix    |  2 +-
- 2 files changed, 8 insertions(+), 7 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 8 +++++++-
+ pkgs/development/haskell-modules/hackage-packages.nix     | 7 ++-----
+ 2 files changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/games/duckmarines/default.nix b/pkgs/games/duckmarines/default.nix
-index b4dca34b11fd..6da1e8ffe4b5 100644
---- a/pkgs/games/duckmarines/default.nix
-+++ b/pkgs/games/duckmarines/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, unzip, love, lua, makeWrapper, makeDesktopItem }:
-+{ stdenv, fetchurl, love, lua, makeWrapper, makeDesktopItem }:
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 2729a3d2dc30..d2fe8ec7ec12 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1156,7 +1156,13 @@ self: super: {
  
- let
-   pname = "duckmarines";
-@@ -25,21 +25,21 @@ stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
+   xmonad-extras = doJailbreak super.xmonad-extras;
  
-   src = fetchurl {
--    url = "https://github.com/SimonLarsen/${pname}/releases/download/v${version}/${pname}-1.0-love.zip";
--    sha256 = "0fpzbsgrhbwm1lff9gyzh6c9jigw328ngddvrj5w7qmjcm2lv6lv";
-+    url = "https://github.com/SimonLarsen/${pname}/releases/download/v${version}/${pname}-1.0c.love";
-+    sha256 = "1rvgpkvi4h9zhc4fwb4knhsa789yjcx4a14fi4vqfdyybhvg5sh9";
-   };
+-  arbtt = doJailbreak super.arbtt;
++  arbtt = overrideCabal super.arbtt (drv: {
++    # See this for context:
++    # https://github.com/NixOS/nixpkgs/commit/7c04e3eb7571ad8ce31a15a22beb11bfe921a387
++    preCheck = ''
++      for n in $PWD/dist/build/*; do PATH+=":$n"; done
++    '';
++  });
  
--  nativeBuildInputs = [ makeWrapper unzip ];
-+  nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ lua love ];
+   # https://github.com/danfran/cabal-macosx/issues/13
+   cabal-macosx = dontCheck super.cabal-macosx;
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index eb668960c9d6..4b474677fcd7 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -29797,10 +29797,8 @@ self: {
+      }:
+      mkDerivation {
+        pname = "arbtt";
+-       version = "0.10.1";
+-       sha256 = "09n6v32yz612ag4acjd4jwnmv0ljarxi3b7v2mp4bj18c2gx1wbq";
+-       revision = "1";
+-       editedCabalFile = "0wnm1izr12yjh1kc7bhhj87sd7jwbh7qf6qpij0z84mlk58nq0mb";
++       version = "0.10.2";
++       sha256 = "02izfga7nv2saq4d1xwigq41hhbc02830sjppqsqw6vcb8082vs1";
+        isLibrary = false;
+        isExecutable = true;
+        executableHaskellDepends = [
+@@ -29817,7 +29815,6 @@ self: {
+        description = "Automatic Rule-Based Time Tracker";
+        license = stdenv.lib.licenses.gpl2;
+        hydraPlatforms = stdenv.lib.platforms.none;
+-       broken = true;
+      }) {};
  
--  phases = [ "unpackPhase" "installPhase" ];
-+  phases = [ "installPhase" ];
- 
-   installPhase =
-   ''
-     mkdir -p $out/bin
-     mkdir -p $out/share/games/lovegames
- 
--    cp -v ./${pname}-1.0.love $out/share/games/lovegames/${pname}.love
-+    cp -v ${src} $out/share/games/lovegames/${pname}.love
- 
-     makeWrapper ${love}/bin/love $out/bin/${pname} --add-flags $out/share/games/lovegames/${pname}.love
- 
-@@ -52,6 +52,7 @@ stdenv.mkDerivation rec {
-     description = "Duck-themed action puzzle video game";
-     maintainers = with maintainers; [ leenaars ];
-     platforms = platforms.linux;
-+    hydraPlatforms = [];
-     license = licenses.free;
-     downloadPage = http://tangramgames.dk/games/duckmarines;
-   };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 85261783f3cd..8b83dfcce72f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20606,7 +20606,7 @@ in
- 
-   drumkv1 = callPackage ../applications/audio/drumkv1 { };
- 
--  duckmarines = callPackage ../games/duckmarines { love = love_0_9; };
-+  duckmarines = callPackage ../games/duckmarines { love = love_0_10; };
- 
-   dwarf-fortress-packages = recurseIntoAttrs (callPackage ../games/dwarf-fortress { });
- 
+   "arcgrid" = callPackage
