@@ -1,37 +1,45 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python.pkgs.mysqlclient: fix build
-Date: Mon, 16 Jan 2017 15:41:56 +0000
-Message-ID: <21930.patch.0dd99c0fa0cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] jl: Patch to work with MonadFail GHC 8.6 change
+Date: Mon, 16 Jan 2017 15:41:57 +0000
+Message-ID: <21930.patch.db7dc9472f95@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/0dd99c0fa0cf8416dec9c10b7abb9b1c943a6a63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/db7dc9472f95fc8991645ddea0737d391e31a397
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fallout of https://github.com/NixOS/nixpkgs/pull/54182
-fixes https://github.com/NixOS/nixpkgs/issues/57263
-
-(cherry picked from commit ea7885fd7a5e544b0aa8ec65c1d15eee3be73022)
+Backport of #57284
+(cherry picked from commit 79e3dcb01371c3dc08633741f11b983136d308fe)
 ---
- pkgs/development/python-modules/mysqlclient/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/tools/jl/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/mysqlclient/default.nix b/pkgs/development/python-modules/mysqlclient/default.nix
-index 58d545da6243..c43c45df600c 100644
---- a/pkgs/development/python-modules/mysqlclient/default.nix
-+++ b/pkgs/development/python-modules/mysqlclient/default.nix
-@@ -4,6 +4,10 @@ buildPythonPackage rec {
-   pname = "mysqlclient";
-   version = "1.4.2.post1";
- 
-+  nativeBuildInputs = [
-+    mysql.connector-c
+diff --git a/pkgs/development/tools/jl/default.nix b/pkgs/development/tools/jl/default.nix
+index 6ffe5ef80bf8..0d9ce143a834 100644
+--- a/pkgs/development/tools/jl/default.nix
++++ b/pkgs/development/tools/jl/default.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation, fetchFromGitHub
++{ mkDerivation, fetchFromGitHub, fetchpatch
+ , aeson, aeson-pretty, attoparsec, base, bytestring, conduit, conduit-extra
+ , containers, exceptions, mtl, optparse-simple, parsec, scientific, stdenv
+ , text, unordered-containers, vector
+@@ -12,6 +12,14 @@ mkDerivation rec {
+     rev = "v${version}";
+     sha256 = "1hlnwsl4cj0l4x8dxwda2fcnk789cwlphl9gv9cfrivl43mgkgar";
+   };
++  patches = [
++    # MonadFail compatibility patch. Should be removed with the next release
++    (fetchpatch {
++      url = https://github.com/chrisdone/jl/commit/6d40308811cbc22a96b47ebe69ec308b4e9fd356.patch;
++      sha256 = "1pg92ffkg8kim5r8rz8js6fjqyjisg1266sf7p9jyxjgsskwpa4g";
++    })
 +  ];
 +
-   buildInputs = [
-     mysql.connector-c
-   ];
+   isLibrary = true;
+   isExecutable = true;
+   libraryHaskellDepends = [
