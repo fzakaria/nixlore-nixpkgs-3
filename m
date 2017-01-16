@@ -1,66 +1,133 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python.pkgs.agate-excel: 0.2.2 -> 0.2.3
-Date: Mon, 16 Jan 2017 15:41:54 +0000
-Message-ID: <21930.patch.b5bf9f306359@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] csvkit: move out of pythonPackages
+Date: Mon, 16 Jan 2017 15:41:55 +0000
+Message-ID: <21930.patch.57e067f544ea@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/b5bf9f306359401f411a08f5d03b7413c57a3120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/57e067f544ead368902634c692abf88a93b6fab7
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b1454f587ee86516994d7f79ee99f200c35203f3)
----
- .../python-modules/agate-excel/default.nix    | 35 +++++++++++--------
- 1 file changed, 21 insertions(+), 14 deletions(-)
+From https://csvkit.readthedocs.io/en/1.0.3/index.html:
+> csvkit is a suite of *command-line tools* for [...]
 
-diff --git a/pkgs/development/python-modules/agate-excel/default.nix b/pkgs/development/python-modules/agate-excel/default.nix
-index 24287039abdc..4636f51d4bd1 100644
---- a/pkgs/development/python-modules/agate-excel/default.nix
-+++ b/pkgs/development/python-modules/agate-excel/default.nix
-@@ -1,21 +1,28 @@
--{ stdenv, fetchPypi, buildPythonPackage, agate, openpyxl, xlrd }:
-+{ lib, fetchPypi, fetchpatch, buildPythonPackage
-+, agate, openpyxl, xlrd, nose
-+}:
- 
- buildPythonPackage rec {
--    pname = "agate-excel";
--    version = "0.2.2";
-+  pname = "agate-excel";
-+  version = "0.2.3";
- 
--    src = fetchPypi {
--      inherit pname version;
--      sha256 = "8923f71ee2b5b7b21e52fb314a769b28fb902f647534f5cbbb41991d8710f4c7";
--    };
-+  src = fetchPypi {
+(cherry picked from commit 5e39aa231aac56af03d7f75e10573fdc517a1052)
+---
+ .../python-modules/csvkit/default.nix         | 38 -------------------
+ pkgs/tools/text/csvkit/default.nix            | 30 +++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 4 files changed, 32 insertions(+), 40 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/csvkit/default.nix
+ create mode 100644 pkgs/tools/text/csvkit/default.nix
+
+diff --git a/pkgs/development/python-modules/csvkit/default.nix b/pkgs/development/python-modules/csvkit/default.nix
+deleted file mode 100644
+index 48f932086cc6..000000000000
+--- a/pkgs/development/python-modules/csvkit/default.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{ lib, fetchPypi, buildPythonPackage, isPy3k
+-, agate, agate-excel, agate-dbf, agate-sql, six
+-, ordereddict, simplejson
+-, glibcLocales, nose, mock, unittest2
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "csvkit";
+-  version = "1.0.3";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "a6c859c1321d4697dc41252877249091681297f093e08d9c1e1828a6d52c260c";
+-  };
+-
+-  propagatedBuildInputs = [
+-    agate agate-excel agate-dbf agate-sql six
+-  ] ++ lib.optionals (!isPy3k) [
+-    ordereddict simplejson
+-  ];
+-
+-  checkInputs = [
+-    glibcLocales nose
+-  ] ++ lib.optionals (!isPy3k) [
+-    mock unittest2
+-  ];
+-
+-  checkPhase = ''
+-    LC_ALL="en_US.UTF-8" nosetests -e test_csvsql
+-  '';
+-
+-  meta = with lib; {
+-    description = "A library of utilities for working with CSV, the king of tabular file formats";
+-    maintainers = with maintainers; [ vrthra ];
+-    license = with licenses; [ mit ];
+-    homepage = https://github.com/wireservice/csvkit;
+-  };
+-}
+diff --git a/pkgs/tools/text/csvkit/default.nix b/pkgs/tools/text/csvkit/default.nix
+new file mode 100644
+index 000000000000..1ff9cee241c6
+--- /dev/null
++++ b/pkgs/tools/text/csvkit/default.nix
+@@ -0,0 +1,30 @@
++{ lib, python3, glibcLocales }:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "csvkit";
++  version = "1.0.3";
++
++  src = python3.pkgs.fetchPypi {
 +    inherit pname version;
-+    sha256 = "8f255ef2c87c436b7132049e1dd86c8e08bf82d8c773aea86f3069b461a17d52";
++    sha256 = "a6c859c1321d4697dc41252877249091681297f093e08d9c1e1828a6d52c260c";
 +  };
- 
--    propagatedBuildInputs = [ agate openpyxl xlrd ];
-+  propagatedBuildInputs = [ agate openpyxl xlrd ];
- 
--    meta = with stdenv.lib; {
--      description = "Adds read support for excel files to agate";
--      homepage    = "https://github.com/wireservice/agate-excel";
--      license     = licenses.mit;
--      maintainers = with maintainers; [ vrthra ];
--    };
-+  checkInputs = [ nose ];
- 
++
++  propagatedBuildInputs = with python3.pkgs; [
++    agate agate-excel agate-dbf agate-sql six
++  ];
++
++  checkInputs = with python3.pkgs; [
++    glibcLocales nose
++  ];
++
 +  checkPhase = ''
-+    nosetests
++    LC_ALL="en_US.UTF-8" nosetests -e test_csvsql
 +  '';
 +
 +  meta = with lib; {
-+    description = "Adds read support for excel files to agate";
-+    homepage    = https://github.com/wireservice/agate-excel;
-+    license     = licenses.mit;
++    description = "A suite of command-line tools for converting to and working with CSV";
 +    maintainers = with maintainers; [ vrthra ];
++    license = licenses.mit;
++    homepage = https://github.com/wireservice/csvkit;
 +  };
- }
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 837b027b237b..c4b44fa0e999 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1240,6 +1240,8 @@ in
+ 
+   crudini = callPackage ../tools/misc/crudini { };
+ 
++  csvkit = callPackage ../tools/text/csvkit { };
++
+   cucumber = callPackage ../development/tools/cucumber {};
+ 
+   daemontools = callPackage ../tools/admin/daemontools { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dadf005dbb87..9cbcb9f9a07c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1155,8 +1155,6 @@ in {
+ 
+   csscompressor = callPackage ../development/python-modules/csscompressor {};
+ 
+-  csvkit =  callPackage ../development/python-modules/csvkit { };
+-
+   cufflinks = callPackage ../development/python-modules/cufflinks { };
+ 
+   cupy = callPackage ../development/python-modules/cupy {
