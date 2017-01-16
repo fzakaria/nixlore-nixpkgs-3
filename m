@@ -1,15 +1,27 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddclient: Don't include blank server= lines.
-Date: Mon, 16 Jan 2017 16:33:01 +0000
-Message-ID: <21933.c272908256@nixpkgs.nixlore.dev>
-In-Reply-To: <21933@nixpkgs.nixlore.dev>
-References: <21933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nano: add nix syntax hightlight, nano module: provide default
+Date: Mon, 16 Jan 2017 16:36:14 +0000
+Message-ID: <21912.rc96266048@nixpkgs.nixlore.dev>
+In-Reply-To: <21912.rc96242070@nixpkgs.nixlore.dev>
+References: <21912@nixpkgs.nixlore.dev> <21912.rc96242070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21933#issuecomment-272908256
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21912#discussion_r96266048
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't currently have access to a machine running ddclient, but I've confirmed that the ddclient.conf generated looks good.
+> diff --git a/nixos/modules/programs/nano.nix b/nixos/modules/programs/nano.nix
+> @@ -12,16 +12,16 @@ in
+> [...]
+>        nanorc = lib.mkOption {
+>          type = lib.types.lines;
+> -        default = "";
+> +        default = ''
+> +          set nowrap
+> +          set tabstospaces
+> +          set tabsize 2
+> +          include "${pkgs.nano}/share/nano/*.nanorc"
+
+@globin For me this line is not added when I set `programs.nano.nanorc` in configuration.nix, or am I miss something?
