@@ -1,22 +1,34 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtags: 2.3 -> 2.8
-Date: Mon, 16 Jan 2017 19:33:50 +0000
-Message-ID: <21909.rc96293206@nixpkgs.nixlore.dev>
-In-Reply-To: <21909.rc96149003@nixpkgs.nixlore.dev>
-References: <21909@nixpkgs.nixlore.dev> <21909.rc96149003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitlbee: 3.4.2 -> 3.5
+Date: Mon, 16 Jan 2017 19:46:04 +0000
+Message-ID: <21937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21909#discussion_r96293206
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21937
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rtags/default.nix b/pkgs/development/tools/rtags/default.nix
-> @@ -16,11 +16,13 @@ stdenv.mkDerivation rec {
->             MACOSX_DEPLOYMENT_TARGET="10.9"
->    '';
->  
-> +  NIX_CFLAGS_COMPILE = "-fexceptions";
+###### Motivation for this change
+Update to latest version containing a bunch of fixes and new features. I've also moved compile-time dependencies into nativeBuildInputs. 
+ 
+###### Things done
 
-On investigation, it looks like `-fno-exceptions` is coming from `$(llvm-config --cxxflags)` on line 11. If you add `-fexceptions` after that, and remove the `NIX_CFLAGS_COMPILE` line here, I'll approve these changes.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21937
+base-commit: b280b6c568764d32fc955448411775f2e39ee4bc
