@@ -1,39 +1,51 @@
-From: "Simon Lackerbauer" <simon@lackerbauer.com>
+From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] atlassian-confluence: 6.14.1 -> 6.14.2
-Date: Mon, 16 Jan 2017 15:43:10 +0000
-Message-ID: <21930.patch.eee28af86669@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] buildGoModule: remove SSL env vars in favor of cacert in buildInputs (#58082)
+Date: Mon, 16 Jan 2017 15:43:11 +0000
+Message-ID: <21930.patch.83734065f29d@nixpkgs.nixlore.dev>
 In-Reply-To: <21930@nixpkgs.nixlore.dev>
 References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/eee28af866693f254f8a2b3124400dfae8b16946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930/commits/83734065f29dbeedf706e45c346858aea463b26f
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2019-3395, CVE-2019-3396
+cacert already exposes NIX_SSL_CERT_FILE in its setupHook. Fetchers and builders are already setup to use this variable and there's no need to export them manually.
 
-(cherry picked from commit 5ef5bbcd46aab2ba6ea65eff19ef3e9e7037e207)
+(cherry picked from commit 6d7d69ff3e4d107201e75576431bf06cdf463a8e)
 ---
- pkgs/servers/atlassian/confluence.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/go-modules/generic/default.nix | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
-diff --git a/pkgs/servers/atlassian/confluence.nix b/pkgs/servers/atlassian/confluence.nix
-index 586b51ee346d..f7b39c3cf7c6 100644
---- a/pkgs/servers/atlassian/confluence.nix
-+++ b/pkgs/servers/atlassian/confluence.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index b7fdfe61570b..fed0234b46c2 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -36,7 +36,7 @@ let
+   go-modules = go.stdenv.mkDerivation {
+     name = "${name}-go-modules";
  
- stdenv.mkDerivation rec {
-   name = "atlassian-confluence-${version}";
--  version = "6.14.1";
-+  version = "6.14.2";
+-    nativeBuildInputs = [ go git ];
++    nativeBuildInputs = [ go git cacert ];
  
-   src = fetchurl {
-     url = "https://product-downloads.atlassian.com/software/confluence/downloads/${name}.tar.gz";
--    sha256 = "1pmxfikkydfi2m0bx1rgaj1ijhwh84zwwxkpw1f0vryvkl7av2gz";
-+    sha256 = "012lh2838l2n7wkj42isxspxw3ix54467vnzvxbsq8wnf2m367ln";
-   };
+     inherit (args) src;
+     inherit (go) GOOS GOARCH;
+@@ -45,16 +45,6 @@ let
  
-   buildPhase = ''
+     GO111MODULE = "on";
+ 
+-    # XXX: Add support for other fetchers, such as hg, bzr and alike.
+-    GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-
+-    # Instruct Go where to find the cacert.
+-    # SSL_CERT_FILE is used by Linux machines.
+-    # NIX_SSL_CERT_FILE is used by Darwin machines based on
+-    # pkgs/development/compilers/go/ssl-cert-file-1.9.patch.
+-    NIX_SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-    SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-
+     impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
+       "GIT_PROXY_COMMAND" "SOCKS_SERVER"
+     ];
