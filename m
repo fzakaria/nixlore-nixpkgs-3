@@ -1,33 +1,15 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monero: 0.9.4 -> 0.10.1 (release-16.09)
-Date: Tue, 17 Jan 2017 01:18:06 +0000
-Message-ID: <21942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monero: 0.9.4 -> 0.10.1 (release-16.09)
+Date: Tue, 17 Jan 2017 01:18:07 +0000
+Message-ID: <21942.c272997539@nixpkgs.nixlore.dev>
+In-Reply-To: <21942@nixpkgs.nixlore.dev>
+References: <21942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21942
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21942#issuecomment-272997539
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-backport #21941
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21942
-base-commit: bb58438b2e46dde6cc7f055ad4b33dee99e67d23
+@womfoo, thanks for your PR! By analyzing the history of the files in this pull request, we identified @ehmry, @vcunat and @cillianderoiste to be potential reviewers.
