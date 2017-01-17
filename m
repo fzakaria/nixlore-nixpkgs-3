@@ -1,24 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild switch produces warnings about systemd-udev-settle service
-Date: Tue, 17 Jan 2017 22:53:51 +0000
-Message-ID: <21954.c273327052@nixpkgs.nixlore.dev>
-In-Reply-To: <21954@nixpkgs.nixlore.dev>
-References: <21954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oh-my-zsh: 2016-12-16 -> 2017-01-15
+Date: Tue, 17 Jan 2017 22:57:11 +0000
+Message-ID: <21960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21954#issuecomment-273327052
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21960
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this issue. It also delays restarting of other units (probably dependent services) after upgrade.
+###### Motivation for this change
+Update, fix of #21957
 
-I do:
+###### Things done
 
-```
-$ systemctl stop systemd-udev-settle.service
-```
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-as a workaround when this happens, so that the other services can restart faster.
-It only happens on my physical machine. My v-server never had this problem.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21960
+base-commit: 37530a4dbce0a984bd824a44932f70b1bbfd74f8
