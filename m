@@ -1,36 +1,33 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/31] bitbucket-server-cli: use gemdir
-Date: Tue, 17 Jan 2017 23:55:37 +0000
-Message-ID: <21962.patch.202b953c9292@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/31] taskjuggler: use gemdir
+Date: Tue, 17 Jan 2017 23:55:38 +0000
+Message-ID: <21962.patch.9b688135efc8@nixpkgs.nixlore.dev>
 In-Reply-To: <21962@nixpkgs.nixlore.dev>
 References: <21962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21962/commits/202b953c9292083e0171bafbb337c68f0a9c6b57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21962/commits/9b688135efc829552b26a60f8a73344a55ab516d
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../git-and-tools/bitbucket-server-cli/default.nix          | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/taskjuggler/3.x/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/bitbucket-server-cli/default.nix b/pkgs/applications/version-management/git-and-tools/bitbucket-server-cli/default.nix
-index a3cf434360b9..341b50f0ef22 100644
---- a/pkgs/applications/version-management/git-and-tools/bitbucket-server-cli/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/bitbucket-server-cli/default.nix
-@@ -3,11 +3,9 @@
- bundlerEnv rec {
-   name = "bitbucket-server-cli-${version}";
+diff --git a/pkgs/applications/misc/taskjuggler/3.x/default.nix b/pkgs/applications/misc/taskjuggler/3.x/default.nix
+index eaca537356b3..23252d0c4807 100644
+--- a/pkgs/applications/misc/taskjuggler/3.x/default.nix
++++ b/pkgs/applications/misc/taskjuggler/3.x/default.nix
+@@ -4,9 +4,7 @@ bundlerEnv {
+   name = "taskjuggler-3.5.0";
  
--  version = (import gemset).atlassian-stash.version;
-+  version = (import ./gemset.nix).atlassian-stash.version;
    inherit ruby;
 -  gemfile = ./Gemfile;
 -  lockfile = ./Gemfile.lock;
 -  gemset = ./gemset.nix;
 +  gemdir = ./.;
  
-   pname = "atlassian-stash";
- 
+   meta = {
+     description = "A modern and powerful project management tool";
