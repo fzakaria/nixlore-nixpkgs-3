@@ -1,33 +1,33 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/31] panamax_api: use gemdir
-Date: Tue, 17 Jan 2017 23:55:18 +0000
-Message-ID: <21962.patch.8c70770e3064@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/31] ruby-zoom: use gemdir
+Date: Tue, 17 Jan 2017 23:55:19 +0000
+Message-ID: <21962.patch.57b06f45dba3@nixpkgs.nixlore.dev>
 In-Reply-To: <21962@nixpkgs.nixlore.dev>
 References: <21962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21962/commits/8c70770e3064e26e3aa1a994f141adfdb8e9a22e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21962/commits/57b06f45dba3764c74e8164d22445f92b34acdd5
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/panamax/api/default.nix | 4 +---
+ pkgs/tools/text/ruby-zoom/default.nix | 4 +---
  1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/panamax/api/default.nix b/pkgs/applications/networking/cluster/panamax/api/default.nix
-index 2b801ec1acf3..3347af83585f 100644
---- a/pkgs/applications/networking/cluster/panamax/api/default.nix
-+++ b/pkgs/applications/networking/cluster/panamax/api/default.nix
-@@ -11,9 +11,7 @@ stdenv.mkDerivation rec {
-   env = bundlerEnv {
-     name = "panamax-api-gems-${version}";
-     inherit ruby;
--    gemset = ./gemset.nix;
--    gemfile = ./Gemfile;
--    lockfile = ./Gemfile.lock;
-+    gemdir = ./.;
-   };
+diff --git a/pkgs/tools/text/ruby-zoom/default.nix b/pkgs/tools/text/ruby-zoom/default.nix
+index eb3968a0db93..b939e1500e49 100644
+--- a/pkgs/tools/text/ruby-zoom/default.nix
++++ b/pkgs/tools/text/ruby-zoom/default.nix
+@@ -4,9 +4,7 @@ bundlerEnv {
+   pname = "ruby-zoom";
  
-   bundler = args.bundler.override { inherit ruby; };
+   inherit ruby;
+-  gemfile = ./Gemfile;
+-  lockfile = ./Gemfile.lock;
+-  gemset = ./gemset.nix;
++  gemdir = ./.;
+ 
+   meta = with lib; {
+     description = "Quickly open CLI search results in your favorite editor!";
