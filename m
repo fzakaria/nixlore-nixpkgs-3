@@ -1,24 +1,15 @@
-From: "scolobb" <scolobb@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: add share dir to pathsToLink
-Date: Tue, 17 Jan 2017 22:17:26 +0000
-Message-ID: <21957.rc96524364@nixpkgs.nixlore.dev>
-In-Reply-To: <21957.rc96516641@nixpkgs.nixlore.dev>
-References: <21957@nixpkgs.nixlore.dev> <21957.rc96516641@nixpkgs.nixlore.dev>
+Subject: Re: xf86-video-intel: release is very old and possibly incompatible with current kernel; consider building from git?
+Date: Tue, 17 Jan 2017 22:27:09 +0000
+Message-ID: <21953.c273320757@nixpkgs.nixlore.dev>
+In-Reply-To: <21953@nixpkgs.nixlore.dev>
+References: <21953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21957#discussion_r96524364
-X-GitHub-Login: scolobb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21953#issuecomment-273320757
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/oh-my-zsh/default.nix b/pkgs/shells/oh-my-zsh/default.nix
-> @@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
->      sha256 = "1adgj0p4c8aq9rpkv33k8ra69922vfkjw63b666i66v6zr0s8znp";
->    };
->  
-> +  environment.pathsToLink = [ "/share/oh-my-zsh" ];
-
-Oh, nice search engine, didn't know it existed, thanks a lot!
-
-Your change seems reasonable to me.
+I think Fedora [moves](http://www.phoronix.com/scan.php?page=news_item&px=Fedora-Xorg-Intel-DDX-Switch) to using `xf86-video-modesetting` for Intel now. Why don't we do the same thing?
