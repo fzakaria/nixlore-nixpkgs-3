@@ -1,24 +1,23 @@
-From: "scolobb" <scolobb@users.noreply.github.com>
+From: "kierdavis" <kierdavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: add share dir to pathsToLink
-Date: Tue, 17 Jan 2017 21:37:37 +0000
-Message-ID: <21957.rc96516641@nixpkgs.nixlore.dev>
-In-Reply-To: <21957.patch.381aaebe3e01@nixpkgs.nixlore.dev>
-References: <21957@nixpkgs.nixlore.dev> <21957.patch.381aaebe3e01@nixpkgs.nixlore.dev>
+Subject: Re: slim changes session type to "xterm" after an failed login attempt
+Date: Tue, 17 Jan 2017 21:38:59 +0000
+Message-ID: <21958.c273308279@nixpkgs.nixlore.dev>
+In-Reply-To: <21958@nixpkgs.nixlore.dev>
+References: <21958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21957#discussion_r96516641
-X-GitHub-Login: scolobb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21958#issuecomment-273308279
+X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/oh-my-zsh/default.nix b/pkgs/shells/oh-my-zsh/default.nix
-> @@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
->      sha256 = "1adgj0p4c8aq9rpkv33k8ra69922vfkjw63b666i66v6zr0s8znp";
->    };
->  
-> +  environment.pathsToLink = [ "/share/oh-my-zsh" ];
+The aforementioned issue, #4300, suggests adding
 
-What does this give us?
+```nix
+services.xserver.desktopManager.xterm.enable = false;
+```
 
-I haven't found anything looking like a doc for this attribute :-(
+to `configuration.nix` to work around their problem.
+
+When I tried this, `xterm` was indeed removed from the list of alternative session types I could switch between by pressing F1. However, if I didn't press F1 after failing a login, the session type is still left blank, and attempted to log in like this causes the X server to immediately restart. No error messages are produced in the journal, so presumably its doing something along the lines of running an empty session script, which of course terminates immediately.
