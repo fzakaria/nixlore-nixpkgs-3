@@ -1,15 +1,33 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustc darwin broken on hydra
-Date: Tue, 17 Jan 2017 00:54:27 +0000
-Message-ID: <21936.c272994815@nixpkgs.nixlore.dev>
-In-Reply-To: <21936@nixpkgs.nixlore.dev>
-References: <21936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] monero: 0.9.4 -> 0.10.1 (release-16.09)
+Date: Tue, 17 Jan 2017 01:18:06 +0000
+Message-ID: <21942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21936#issuecomment-272994815
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21942
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 There is a failed test, but it's hard to find in all that output (search for `write_close`). It's similar to two other failing tests that @the-kenny recently disabled to get things working on `darwin`, so I'm hoping he can add this one to the collection. It's something where macOS doesn't always release sockets as quickly as the test expects. Local builds will often work.
+###### Motivation for this change
+
+backport #21941
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21942
+base-commit: bb58438b2e46dde6cc7f055ad4b33dee99e67d23
