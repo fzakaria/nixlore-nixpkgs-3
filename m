@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] bundleEnv: Used gemdir for most applications now
+Subject: [PATCH 01/31] r10k: use gemdir
 Date: Tue, 17 Jan 2017 23:55:16 +0000
-Message-ID: <21962.c273339526@nixpkgs.nixlore.dev>
+Message-ID: <21962.patch.068c9c6c53e6@nixpkgs.nixlore.dev>
 In-Reply-To: <21962@nixpkgs.nixlore.dev>
 References: <21962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21962#issuecomment-273339526
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21962/commits/068c9c6c53e65e9ef7ca12bf1784ffec9f433279
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92, thanks for your PR! By analyzing the history of the files in this pull request, we identified @peterhoeg, @jgertm and @namore to be potential reviewers.
+---
+ pkgs/tools/system/r10k/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/r10k/default.nix b/pkgs/tools/system/r10k/default.nix
+index 0695504cc012..95462e2c0035 100644
+--- a/pkgs/tools/system/r10k/default.nix
++++ b/pkgs/tools/system/r10k/default.nix
+@@ -8,9 +8,7 @@ stdenv.mkDerivation rec {
+   env = bundlerEnv {
+     name = "${name}-gems";
+ 
+-    gemfile = ./Gemfile;
+-    lockfile = ./Gemfile.lock;
+-    gemset = ./gemset.nix;
++    gemdir = ./.;
+     inherit ruby;
+   };
+ 
