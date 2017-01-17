@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fping: 3.13 -> 3.15
-Date: Tue, 17 Jan 2017 10:55:10 +0000
-Message-ID: <21949.merged.1484650510@nixpkgs.nixlore.dev>
-In-Reply-To: <21949@nixpkgs.nixlore.dev>
-References: <21949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add alacritty
+Date: Tue, 17 Jan 2017 11:31:23 +0000
+Message-ID: <21801.c273115319@nixpkgs.nixlore.dev>
+In-Reply-To: <21801@nixpkgs.nixlore.dev>
+References: <21801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21949
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21801#issuecomment-273115319
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7ea194b415dfc8582446cbd82967ab0c169ea36.
+@puffnfresh @Mic92 could you check out the latest master and try again? I am wondering if this was an issue with the parallel/codegen PR that has been reverted 3 days ago
