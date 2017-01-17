@@ -1,33 +1,34 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/31] gollum: use gemdir
-Date: Tue, 17 Jan 2017 23:55:45 +0000
-Message-ID: <21962.patch.69c10e529063@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/31] docs: gemdir is now preferred attribute for bundlerEnv
+Date: Tue, 17 Jan 2017 23:55:46 +0000
+Message-ID: <21962.patch.c9ff7e49a830@nixpkgs.nixlore.dev>
 In-Reply-To: <21962@nixpkgs.nixlore.dev>
 References: <21962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21962/commits/69c10e52906392c62fa81043d231886f498fa64d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21962/commits/c9ff7e49a8303bd13a61b5c5cdf33cecfa52457c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/gollum/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ doc/languages-frameworks/ruby.xml | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/gollum/default.nix b/pkgs/applications/misc/gollum/default.nix
-index 1c58aec02332..1f3cc9e27c0c 100644
---- a/pkgs/applications/misc/gollum/default.nix
-+++ b/pkgs/applications/misc/gollum/default.nix
-@@ -5,9 +5,7 @@ bundlerEnv rec {
-   version = "4.0.1";
+diff --git a/doc/languages-frameworks/ruby.xml b/doc/languages-frameworks/ruby.xml
+index 15c0802ad694..b52361212f3a 100644
+--- a/doc/languages-frameworks/ruby.xml
++++ b/doc/languages-frameworks/ruby.xml
+@@ -26,9 +26,8 @@ bundlerEnv rec {
  
-   ruby = ruby_2_2;
+   version = (import gemset).sensu.version;
+   inherit ruby;
 -  gemfile = ./Gemfile;
 -  lockfile = ./Gemfile.lock;
 -  gemset = ./gemset.nix;
++  # expects Gemfile, Gemfile.lock and gemset.nix in the same directory
 +  gemdir = ./.;
  
    meta = with lib; {
-     description = "A simple, Git-powered wiki";
+     description = "A monitoring framework that aims to be simple, malleable, and scalable";
