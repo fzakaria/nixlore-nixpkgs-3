@@ -1,36 +1,36 @@
-From: "Tristan Helmich" <tristan.helmich@gmail.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fping: 3.13 -> 3.15
-Date: Tue, 17 Jan 2017 10:34:26 +0000
-Message-ID: <21949.patch.959d402c4494@nixpkgs.nixlore.dev>
-In-Reply-To: <21949@nixpkgs.nixlore.dev>
-References: <21949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP, don't merge] make-disk-image: change to be less VM-centric
+Date: Tue, 17 Jan 2017 10:37:27 +0000
+Message-ID: <21943.c273099401@nixpkgs.nixlore.dev>
+In-Reply-To: <21943@nixpkgs.nixlore.dev>
+References: <21943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21949/commits/959d402c4494a761f490631dea97697abbb71d7c
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21943#issuecomment-273099401
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/fping/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@edolstra "Works fine" until we try to use any of the cloud providers out
+there? I want to expand use of NixOS; it makes it hard for me to argue to
+do that when building a simple image takes half an hour because it assumes
+things that force us to use a different compute provider just because
+nobody thought that avoiding incidental global resource use was worth
+slightly more cautious code? You may be the only Hydra out there today but
+I'm trying to change that and it'll be hard if you fight changes that make
+it easier for others to spin them up...
+On Tue, Jan 17, 2017 at 04:43 Eelco Dolstra <notifications@github.com>
+wrote:
 
-diff --git a/pkgs/tools/networking/fping/default.nix b/pkgs/tools/networking/fping/default.nix
-index 83899c2380c3..3afeb0a0c925 100644
---- a/pkgs/tools/networking/fping/default.nix
-+++ b/pkgs/tools/networking/fping/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "fping-3.13";
-+  name = "fping-3.15";
- 
-   src = fetchurl {
-     url = "http://www.fping.org/dist/${name}.tar.gz";
--    sha256 = "082pis2c2ad6kkj35zmsf6xb2lm8v8hdrnjiwl529ldk3kyqxcjb";
-+    sha256 = "072jhm9wpz1bvwnwgvz24ijw0xwwnn3z3zan4mgr5s5y6ml8z54n";
-   };
- 
-   meta = {
+> Not really in favor of this. The VM implementation works fine and doesn't
+> require tricks like fakechroot or cptofs.
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/21943#issuecomment-273067542>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AAAKPymlA4aBx6aQwzZEDjnVrotf1zH_ks5rTI0qgaJpZM4LlNZN>
+> .
+>
