@@ -1,23 +1,50 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Hodapp87" <Hodapp87@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add nix-prefetch-source
-Date: Tue, 17 Jan 2017 15:47:07 +0000
-Message-ID: <21734.c273206889@nixpkgs.nixlore.dev>
-In-Reply-To: <21734@nixpkgs.nixlore.dev>
-References: <21734@nixpkgs.nixlore.dev>
+Subject: R's Sweave.sty not accessible to texlive
+Date: Tue, 17 Jan 2017 16:25:18 +0000
+Message-ID: <21952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21734#issuecomment-273206889
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21952
+X-GitHub-Login: Hodapp87
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> that's because I wasn't using _propagated_buildinputs
+## Issue description
 
-Yeah, I know that feeling
+The R package in nixpkgs produces the directory `lib/R/share/texmf/tex/latex/` which has files like `Sweave.sty`. These files (to my knowledge) serve only to allow LaTeX to use the `.tex` files which Sweave produces - but texlive can't exactly find them.
 
-> is just a side effect
+I would solve this myself but I don't yet know Nix well enough. If anyone could point to any packages that solve a similar problem, that would help.
 
-Well, side effects should never be “just” sideeffects.
+### Steps to reproduce
 
-“It prefetches stuff. Oh, by the way, it also overwrites code in the repository.”
+Install `R` and `texlive.combined.scheme-full` (other texlive packages may work similarly). Save the below as `example.Rnw`:
+```latex
+\documentclass{article}
+\begin{document}
+<<>>=
+print("foo")
+@ 
+\end{document}
+```
+Then run:
+
+    R CMD Sweave example.Rnw
+    latex example.tex
+
+latex will halt with:
+
+    ! LaTeX Error: File `Sweave.sty' not found.
+
+This has a somewhat kludgey workaround in the form of instead running something like:
+
+    TEXINPUTS=".:/nix/store/i8cbhc7q0l1lkq3ynzxx0q5dh4s3dmd1-R-3.2.3/lib/R/share/texmf/tex/latex:" latex example.tex
+
+## Technical details
+
+* System: 16.09.1324.1dd0fb6 (Flounder)
+* Nix version: nix-env (Nix) 1.11.4
+* Nixpkgs version: "16.09.1324.1dd0fb6"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/21952
