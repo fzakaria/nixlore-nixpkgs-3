@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP, don't merge] make-disk-image: change to be less VM-centric
-Date: Tue, 17 Jan 2017 09:43:03 +0000
-Message-ID: <21943.c273067542@nixpkgs.nixlore.dev>
-In-Reply-To: <21943@nixpkgs.nixlore.dev>
-References: <21943@nixpkgs.nixlore.dev>
+Subject: Re: Mono needs mprotect disabled when pax is enabled
+Date: Tue, 17 Jan 2017 09:46:38 +0000
+Message-ID: <21944.c273068314@nixpkgs.nixlore.dev>
+In-Reply-To: <21944@nixpkgs.nixlore.dev>
+References: <21944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21943#issuecomment-273067542
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21944#issuecomment-273068314
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not really in favor of this. The VM implementation works fine and doesn't require tricks like `fakechroot` or `cptofs`.
+The usual workaround is `paxmark m $out/bin/foo`, though ideally you'd patch the software to work correctly with `mprotect()` hardening.
+
+(EDIT: also slight nitpick, it's not disabling `mprotect()`, as that'd break far more stuff than PaX does :))
