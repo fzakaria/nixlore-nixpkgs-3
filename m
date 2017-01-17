@@ -1,15 +1,15 @@
-From: "lverns" <lverns@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser: startup failure when running under KDM
-Date: Mon, 16 Jan 2017 03:42:42 +0000
-Message-ID: <20157.c272767442@nixpkgs.nixlore.dev>
-In-Reply-To: <20157@nixpkgs.nixlore.dev>
-References: <20157@nixpkgs.nixlore.dev>
+Subject: Re: nixos/lib/make-disk-image: performance regression since 16.03
+Date: Tue, 17 Jan 2017 04:05:35 +0000
+Message-ID: <20471.c273017545@nixpkgs.nixlore.dev>
+In-Reply-To: <20471@nixpkgs.nixlore.dev>
+References: <20471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20157#issuecomment-272767442
-X-GitHub-Login: lverns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20471#issuecomment-273017545
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found a workaround [here](https://trac.torproject.org/projects/tor/ticket/1945). Running `XAUTHORITY="$HOME/.Xauthority" tor-browser` should work just fine.
+@cleverca22 @domenkozar @obadz see #21943 for current WIP
