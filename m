@@ -1,45 +1,48 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "league" <league@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild switch produces warnings about systemd-udev-settle service
-Date: Tue, 17 Jan 2017 17:32:56 +0000
-Message-ID: <21954@nixpkgs.nixlore.dev>
+Subject: Hard-coded /usr/share in canon-cups-ufr2-2.90
+Date: Tue, 17 Jan 2017 17:34:03 +0000
+Message-ID: <21955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21954
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21955
+X-GitHub-Login: league
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-When running `nixos-rebuild switch`, sometimes `systemd-udev-settle` fails to start with an error message:
+I'm trying to set up a Canon printer, and I got this error from CUPS (the job was marked as completed although no printout was produced):
 
 ```
-$ systemctl status systemd-udev-settle
-● systemd-udev-settle.service - udev Wait for Complete Device Initialization
-   Loaded: loaded (/nix/store/qzvya9kh5wh3bkcryd3g14xax48i1klc-systemd-231/example/systemd/system/systemd-udev-settle.s
-   Active: failed (Result: exit-code) since Tue 2017-01-17 17:35:55 CET; 53min ago
-     Docs: man:udev(7)
-           man:systemd-udevd.service(8)
-  Process: 3392 ExecStart=/nix/store/qzvya9kh5wh3bkcryd3g14xax48i1klc-systemd-231/bin/udevadm settle (code=exited, stat
- Main PID: 3392 (code=exited, status=1/FAILURE)
-
-Jan 17 17:33:54 c-cube systemd[1]: Starting udev Wait for Complete Device Initialization...
-Jan 17 17:35:55 c-cube systemd[1]: systemd-udev-settle.service: Main process exited, code=exited, status=1/FAILURE
-Jan 17 17:35:55 c-cube systemd[1]: Failed to start udev Wait for Complete Device Initialization.
-Jan 17 17:35:55 c-cube systemd[1]: systemd-udev-settle.service: Unit entered failed state.
-Jan 17 17:35:55 c-cube systemd[1]: systemd-udev-settle.service: Failed with result 'exit-code'.
+completed at
+Tue Jan 17 12:09:14 2017 
+"src = bidiCommon.c, line = 1085, err = 0¥nI/O warning :
+failed to load external entity "/usr/share/cnpkbidi/cnpkbidi_info_003.xml""
 ```
+
+Of course that `/usr/share/` will cause a problem with Nix. [The derivation](https://github.com/NixOS/nixpkgs/blob/master/pkgs/misc/cups/drivers/canon/default.nix) goes to some trouble to patch up the paths, but I guess it missed this one. I'm not sure I follow the sequence of binaries that are involved.
 
 ### Steps to reproduce
 
-Run `nixos-rebuild switch`
+My `configuration.nix`:
+
+```
+  services.printing.enable = true;
+  services.printing.drivers = [pkgs.canon-cups-ufr2];
+```
+
+Then through the `localhost:631` interface I set up a printer at `https://$IP/` and set its PPD to "Canon iR-ADV 4225/4235 UFR II ver.2.9" (`share/cups/model/CNCUPSIRADV4235ZK.ppd`) and tried to send a test page.
 
 ## Technical details
 
-* System: NixOS: `17.03.git.f673243aff (Gorilla)`
-* Nix version: `nix-env (Nix) 1.11.5`
-* Nixpkgs version: `17.03.git.f673243aff`
+* System: nixos 16.09.1465.fd1dbe5 (Flounder)
+* Nix version: nix-env (Nix) 1.11.4
+* Nixpkgs version: "16.09.1465.fd1dbe5"
+
+One other thing I tried is using `strings` to find which executable files in the nix store path hard-code `/usr/share/cnpkbidi`, and it's `lib32/libcanonufr2.so.1.0.0`.
+
+Incidentally, there are also some PPDs that hard-code `/usr/share/ufr2filter`, but not the ones for my printer.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/21954
+GitHub: https://github.com/NixOS/nixpkgs/issues/21955
