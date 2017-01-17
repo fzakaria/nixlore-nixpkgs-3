@@ -1,27 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubocop: init at 0.47.0
-Date: Tue, 17 Jan 2017 08:15:22 +0000
-Message-ID: <21934.rc96360514@nixpkgs.nixlore.dev>
-In-Reply-To: <21934.rc96277621@nixpkgs.nixlore.dev>
-References: <21934@nixpkgs.nixlore.dev> <21934.rc96277621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloc: 1.70 -> 1.72
+Date: Tue, 17 Jan 2017 08:29:28 +0000
+Message-ID: <21948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21934#discussion_r96360514
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21948
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rubocop/default.nix b/pkgs/development/tools/rubocop/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +  name = "rubocop-${version}";
-> +  version = "0.47.0";
-> +
-> +  inherit ruby;
-> +
-> +  gemfile = ./Gemfile;
-> +  lockfile = ./Gemfile.lock;
-> +  gemset = ./gemset.nix;
+###### Motivation for this change
 
-@zimbatm how about throwing a deprecation message for the old variant?
+To bump version.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21948
+base-commit: 922d0eb1521892823d94e30456e9c1d3415b41ab
