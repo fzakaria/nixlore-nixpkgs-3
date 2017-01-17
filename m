@@ -1,17 +1,29 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add alacritty
-Date: Tue, 17 Jan 2017 12:21:30 +0000
-Message-ID: <21801.c273124641@nixpkgs.nixlore.dev>
-In-Reply-To: <21801@nixpkgs.nixlore.dev>
-References: <21801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nano: add nix syntax hightlight, nano module: provide default
+Date: Tue, 17 Jan 2017 12:22:59 +0000
+Message-ID: <21912.rc96399821@nixpkgs.nixlore.dev>
+In-Reply-To: <21912.rc96242070@nixpkgs.nixlore.dev>
+References: <21912@nixpkgs.nixlore.dev> <21912.rc96242070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21801#issuecomment-273124641
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21912#discussion_r96399821
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I merged master into this branch and tried to build but I got the hang again:
+> diff --git a/nixos/modules/programs/nano.nix b/nixos/modules/programs/nano.nix
+> @@ -12,16 +12,16 @@ in
+> [...]
+>        nanorc = lib.mkOption {
+>          type = lib.types.lines;
+> -        default = "";
+> +        default = ''
+> +          set nowrap
+> +          set tabstospaces
+> +          set tabsize 2
+> +          include "${pkgs.nano}/share/nano/*.nanorc"
 
-> test net::udp::tests::udp_clone_smoke has been running for over 60 seconds
+Note that now nix must build nano to generate the manual; usually, we use `defaultText` to work around that.
+
+Perhaps enabling syntax highlighting could be made into an option?
