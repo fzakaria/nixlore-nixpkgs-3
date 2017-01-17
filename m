@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Allow specifying interface for default gateway
-Date: Tue, 17 Jan 2017 09:06:56 +0000
-Message-ID: <21875.c273059421@nixpkgs.nixlore.dev>
-In-Reply-To: <21875@nixpkgs.nixlore.dev>
-References: <21875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP, don't merge] make-disk-image: change to be less VM-centric
+Date: Tue, 17 Jan 2017 09:17:42 +0000
+Message-ID: <21943.c273061732@nixpkgs.nixlore.dev>
+In-Reply-To: <21943@nixpkgs.nixlore.dev>
+References: <21943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21875#issuecomment-273059421
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21943#issuecomment-273061732
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed `coercedTo` according to @nbp's comments.
+Does Amazon support UEFI? With it it might be simple enough to just manually do the bootloader installation, which AFAICT is the only thing the VM is used for.
