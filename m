@@ -1,43 +1,35 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP, don't merge] make-disk-image: change to be less VM-centric
-Date: Tue, 17 Jan 2017 10:45:38 +0000
-Message-ID: <21943.c273102608@nixpkgs.nixlore.dev>
-In-Reply-To: <21943@nixpkgs.nixlore.dev>
-References: <21943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fping: enable IPv6 (provides fping6 binary)
+Date: Tue, 17 Jan 2017 10:45:54 +0000
+Message-ID: <21950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21943#issuecomment-273102608
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21950
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hell, this doesn't even seem much more complicated in concept than the old
-way; it's just different and needs a few refactors to support it nicely,
-that I'm willing to do.
-On Tue, Jan 17, 2017 at 05:44 Daniel Peebles <pumpkingod@gmail.com> wrote:
+###### Motivation for this change
+In order to allow my smokeping to monitor IPv6 hosts I require fping6.
+This change builds `fping` as well as `fping6` binaries so nothing should break.
 
-> It's not just EC2. None of the major cloud providers (GCE, Azure, etc.)
-> do, and I can't really argue with a straight face to companies that they
-> should send their compute loads to another country (Hetzner) because NixOS
-> decided to use VMs for simplicity where everything else they run works fine
-> on their current provider.
-> On Tue, Jan 17, 2017 at 05:40 Domen Kožar <notifications@github.com>
-> wrote:
->
-> The slowness comes from the fact that EC2 doesn't use nested
-> virtualization. This is hurting me as well, having 1h cycles to deploy a
-> change is painful. With this and some improvements to image generation we
-> could get down to a few minutes.
->
-> I wonder what @obadz <https://github.com/obadz> think about this :)
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/21943#issuecomment-273100941>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AAAKP5SUDne3IFyOnJgsH7UBUgUlUEJSks5rTJqpgaJpZM4LlNZN>
-> .
->
->
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21950
+base-commit: a42044c6b5a0ebaccf675d0f8fe42263fb0bffc3
