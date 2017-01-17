@@ -1,27 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boinc service: optionally use a FHS environment
-Date: Tue, 17 Jan 2017 13:53:46 +0000
-Message-ID: <21890.rc96415003@nixpkgs.nixlore.dev>
-In-Reply-To: <21890.rc96122206@nixpkgs.nixlore.dev>
-References: <21890@nixpkgs.nixlore.dev> <21890.rc96122206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitlbee: 3.4.2 -> 3.5
+Date: Tue, 17 Jan 2017 13:54:08 +0000
+Message-ID: <21937.c273165499@nixpkgs.nixlore.dev>
+In-Reply-To: <21937@nixpkgs.nixlore.dev>
+References: <21937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21890#discussion_r96415003
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21937#issuecomment-273165499
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/computing/boinc/client.nix b/nixos/modules/services/computing/boinc/client.nix
-> @@ -6,6 +6,24 @@ let
-> [...]
-> +      extraBuildCommands = ''
-> +        if [ -e lib/vendors ]; then
-> +          chmod +w etc
-> +          mkdir -p etc/OpenCL
-> +          ln -s $(realpath lib/vendors) etc/OpenCL/vendors
-> +          chmod -w etc
-> +        fi
-> +      '';
-
-Eeh, strange. Github hasn't shown me @zimbatm's previous message previously...
+Thanks!
