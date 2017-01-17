@@ -1,29 +1,35 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nano: add nix syntax hightlight, nano module: provide default
-Date: Tue, 17 Jan 2017 12:22:59 +0000
-Message-ID: <21912.rc96399821@nixpkgs.nixlore.dev>
-In-Reply-To: <21912.rc96242070@nixpkgs.nixlore.dev>
-References: <21912@nixpkgs.nixlore.dev> <21912.rc96242070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] packet: init at 20161215-2b8f07a
+Date: Tue, 17 Jan 2017 13:22:21 +0000
+Message-ID: <21951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21912#discussion_r96399821
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21951
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/nano.nix b/nixos/modules/programs/nano.nix
-> @@ -12,16 +12,16 @@ in
-> [...]
->        nanorc = lib.mkOption {
->          type = lib.types.lines;
-> -        default = "";
-> +        default = ''
-> +          set nowrap
-> +          set tabstospaces
-> +          set tabsize 2
-> +          include "${pkgs.nano}/share/nano/*.nanorc"
+###### Motivation for this change
 
-Note that now nix must build nano to generate the manual; usually, we use `defaultText` to work around that.
+I'm using Packet.net for certain server uses lately, and they have a pretty nice API / CLI.
 
-Perhaps enabling syntax highlighting could be made into an option?
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21951
+base-commit: 1b5d5e3913f3b1b736aebb06f99c57968370cb62
