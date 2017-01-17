@@ -1,19 +1,24 @@
-From: "Nekroze" <Nekroze@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mono needs mprotect disabled when pax is enabled
-Date: Tue, 17 Jan 2017 22:44:14 +0000
-Message-ID: <21944.c273324743@nixpkgs.nixlore.dev>
-In-Reply-To: <21944@nixpkgs.nixlore.dev>
-References: <21944@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild switch produces warnings about systemd-udev-settle service
+Date: Tue, 17 Jan 2017 22:53:51 +0000
+Message-ID: <21954.c273327052@nixpkgs.nixlore.dev>
+In-Reply-To: <21954@nixpkgs.nixlore.dev>
+References: <21954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21944#issuecomment-273324743
-X-GitHub-Login: Nekroze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21954#issuecomment-273327052
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks, I am newish to pax so I appreciate the clarification.
+I can confirm this issue. It also delays restarting of other units (probably dependent services) after upgrade.
 
-By patching the software do you mean there is something we can do for example in the sonar (or any other mono app) package, or is this something that should be handled by the upstream developers of the application?
+I do:
 
-Would mono's ahead of time compile perhaps obviate this as it would no longer need to be interpreted by the mono executable? if so perhaps we could do that to resolve this without upstream changes to the software.
+```
+$ systemctl stop systemd-udev-settle.service
+```
+
+as a workaround when this happens, so that the other services can restart faster.
+It only happens on my physical machine. My v-server never had this problem.
