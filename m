@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 18
-Date: Wed, 18 Jan 2017 15:38:23 +0000
-Message-ID: <21967.c273509406@nixpkgs.nixlore.dev>
-In-Reply-To: <21967@nixpkgs.nixlore.dev>
-References: <21967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Somewhat saner cross-compiling through bootstrapping
+Date: Wed, 18 Jan 2017 15:48:25 +0000
+Message-ID: <21915.c273512388@nixpkgs.nixlore.dev>
+In-Reply-To: <21915@nixpkgs.nixlore.dev>
+References: <21915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21967#issuecomment-273509406
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21915#issuecomment-273512388
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**gnutls**: their [advisories](https://gnutls.org/security.html#GNUTLS-SA-2017-2) possibly imply that 3.4 branch is no longer maintained at this point, though I see no explicit saying of that.  In any case, master and 16.09 have 3.4 as the default which was last updated on Dec 08 upstream.
+OK, got lucky and the channel bumped. But my change from the first commit introduces some sort of infinite loop into the tester (too many recurse from derivations?). I'd love to get a stack overflow with a nix backtrace, but I get neither unfortunately.
