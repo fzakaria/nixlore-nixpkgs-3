@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hard-coded /usr/share in canon-cups-ufr2-2.90
-Date: Wed, 18 Jan 2017 09:36:59 +0000
-Message-ID: <21955.c273427742@nixpkgs.nixlore.dev>
-In-Reply-To: <21955@nixpkgs.nixlore.dev>
-References: <21955@nixpkgs.nixlore.dev>
+Subject: Re: attribute 'xorgserver' missing
+Date: Wed, 18 Jan 2017 10:10:38 +0000
+Message-ID: <21834.c273435700@nixpkgs.nixlore.dev>
+In-Reply-To: <21834@nixpkgs.nixlore.dev>
+References: <21834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21955#issuecomment-273427742
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21834#issuecomment-273435700
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know much about how cups driver works: Are they executables or shared objects? We have libredirect to work around such a assumptions. It will rewrite paths according to a `NIX_REDIRECTS` environment variable. An example is present in the teamspeak package: `pkgs/applications/networking/instant-messengers/teamspeak/client.nix`
+Just reporting that the backport to 16.03 is not fully working for me. I connect on VNC and the first step works - I get a graphical login prompt that I can authenticate with - but then I just get a blank desktop that does not seem to have any window manager running.
+
+Any tips on finding the relevant logs for troubleshooting?
