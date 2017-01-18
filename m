@@ -1,15 +1,22 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xf86-video-intel: release is very old and possibly incompatible with current kernel; consider building from git?
-Date: Wed, 18 Jan 2017 13:15:44 +0000
-Message-ID: <21953.c273472238@nixpkgs.nixlore.dev>
-In-Reply-To: <21953@nixpkgs.nixlore.dev>
-References: <21953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oraclejdk: 8u111, 8u112 -> 8u121 [Critical security fix]
+Date: Wed, 18 Jan 2017 13:27:53 +0000
+Message-ID: <21968.rc96633256@nixpkgs.nixlore.dev>
+In-Reply-To: <21968.patch.4f94657beea5@nixpkgs.nixlore.dev>
+References: <21968@nixpkgs.nixlore.dev> <21968.patch.4f94657beea5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21953#issuecomment-273472238
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21968#discussion_r96633256
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 My concerns were that `videoDrivers` also specified exactly which Mesa drivers get installed. Turns out they were ungrounded, nice!
+> diff --git a/pkgs/development/compilers/oraclejdk/jdk8psu-linux.nix b/pkgs/development/compilers/oraclejdk/jdk8psu-linux.nix
+> @@ -1,9 +1,9 @@
+>  import ./jdk-linux-base.nix {
+>    productVersion = "8";
+> -  patchVersion = "112";
+> +  patchVersion = "121";
+
+Do you happen to know why there is no 122 this time around?
