@@ -1,15 +1,17 @@
-From: "moretea" <moretea@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Setting src = ../../.; sourceRoot = "subproject" results in file system permission errors
-Date: Sat, 14 Jan 2017 15:21:03 +0000
-Message-ID: <15495.closed.1484407263@nixpkgs.nixlore.dev>
-In-Reply-To: <15495@nixpkgs.nixlore.dev>
-References: <15495@nixpkgs.nixlore.dev>
+Subject: Re: keepass: no way to install plugins
+Date: Wed, 18 Jan 2017 15:33:55 +0000
+Message-ID: <15514.c273508050@nixpkgs.nixlore.dev>
+In-Reply-To: <15514@nixpkgs.nixlore.dev>
+References: <15514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15495
-X-GitHub-Login: moretea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15514#issuecomment-273508050
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm closing this issue because it is actually possible to install plugins. @mjanczyk please open a separate issue for synchronizing plugin and addon versions, or at least the documentation thereof.
+
+Thanks for your support @mikael-andersson, @mirrexagon, and @Shados
