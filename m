@@ -1,17 +1,37 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "nixy" <nixy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 18
-Date: Wed, 18 Jan 2017 14:36:45 +0000
-Message-ID: <21967.c273491138@nixpkgs.nixlore.dev>
-In-Reply-To: <21967@nixpkgs.nixlore.dev>
-References: <21967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hy: init at 0.11.1
+Date: Wed, 18 Jan 2017 14:40:44 +0000
+Message-ID: <21973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21967#issuecomment-273491138
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21973
+X-GitHub-Login: nixy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our simgear doesn't seem to be vulnerable either: The [Fedora alert](https://lwn.net/Alerts/711820/) is about `2016.3.1` and we're on `2016.4.3`. 
+This is the hy language, a dialect of lisp designed to be closely
+intergrated with python.
 
-I'll push an update to `2016.4.4` in a few hours.
+###### Motivation for this change
+I wanted to add the interpreter for Hy to nixpkgs. Seems like a cool project.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21973
+base-commit: 6ced9ee7a49081d3019dfa10ae49af83a12d038f
