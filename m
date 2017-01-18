@@ -1,15 +1,16 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oraclejdk: 8u111, 8u112 -> 8u121 [Critical security fix]
-Date: Wed, 18 Jan 2017 12:37:39 +0000
-Message-ID: <21968.merged.1484743059@nixpkgs.nixlore.dev>
-In-Reply-To: <21968@nixpkgs.nixlore.dev>
-References: <21968@nixpkgs.nixlore.dev>
+Subject: Re: xf86-video-intel: release is very old and possibly incompatible with current kernel; consider building from git?
+Date: Wed, 18 Jan 2017 12:39:21 +0000
+Message-ID: <21953.c273465012@nixpkgs.nixlore.dev>
+In-Reply-To: <21953@nixpkgs.nixlore.dev>
+References: <21953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21968
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21953#issuecomment-273465012
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8ce321ccb3f346fd39629466eb29c878521ccad.
+@vcunat will the driver be selected by the `nixos-generate-config`? Otherwise it is just a matter of documentation. I think we could stick to the same git revision, archlinux does: https://www.archlinux.org/packages/extra/i686/xf86-video-intel/
+Their user base is larger and they are up to date most of the time without applying too much patches.
