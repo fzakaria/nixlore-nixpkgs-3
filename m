@@ -1,15 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jpierre03" <jpierre03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 18
-Date: Wed, 18 Jan 2017 13:40:46 +0000
-Message-ID: <21967.c273477610@nixpkgs.nixlore.dev>
-In-Reply-To: <21967@nixpkgs.nixlore.dev>
-References: <21967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] munin: 2.0.25 -> 2.0.29
+Date: Wed, 18 Jan 2017 13:47:44 +0000
+Message-ID: <21969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21967#issuecomment-273477610
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21969
+X-GitHub-Login: jpierre03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our libX11 is not vulnerable.  According to [the Debian commit](https://anonscm.debian.org/cgit/pkg-xorg/lib/libx11.git/commit/?id=a2dc2a69d6b4a3706ea3b3ac1b05c250ae8c7be3) the problem was introduced [after 1.6.4 release](https://cgit.freedesktop.org/xorg/lib/libX11/log/) as an incorrect attempt to fix a memory leak.  So, our version may only leak memory. I'd personally wait for a release for this one.
+###### Motivation for this change
+
+Package upgrade
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21969
+base-commit: e8ce321ccb3f346fd39629466eb29c878521ccad
