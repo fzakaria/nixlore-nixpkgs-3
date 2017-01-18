@@ -1,15 +1,15 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refactor pam-u2f: add keysPath, verbose, fix docs about u2f_keys path
-Date: Tue, 17 Jan 2017 00:08:24 +0000
-Message-ID: <11886.c272989578@nixpkgs.nixlore.dev>
-In-Reply-To: <11886@nixpkgs.nixlore.dev>
-References: <11886@nixpkgs.nixlore.dev>
+Subject: Re: ldWrapper tries to call non-existent binary when cross compiling
+Date: Wed, 18 Jan 2017 16:48:50 +0000
+Message-ID: <11834.c273530989@nixpkgs.nixlore.dev>
+In-Reply-To: <11834@nixpkgs.nixlore.dev>
+References: <11834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11886#issuecomment-272989578
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11834#issuecomment-273530989
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jb55 waits for me to refactor it, my current estimation is I'll take a look in next 2 weeks.
+@dvc94ch did you look at what we do on darwin to use clang/llvm systemwide? I think we have quite a bit of badly conditioned logic in individual derivations that asks for `stdenv.isDarwin` when it really should be `stdenv.isLLVM` but that should be a fairly easy fix.
