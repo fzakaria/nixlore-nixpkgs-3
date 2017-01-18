@@ -1,15 +1,24 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why is there both an `intel-gpu-tools` and an `xorg.intelgputools`?
-Date: Wed, 18 Jan 2017 20:49:48 +0000
-Message-ID: <21976.c273597492@nixpkgs.nixlore.dev>
-In-Reply-To: <21976@nixpkgs.nixlore.dev>
-References: <21976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchBower: fold arg in all-packages into the nix file
+Date: Wed, 18 Jan 2017 21:02:34 +0000
+Message-ID: <21906.c273600790@nixpkgs.nixlore.dev>
+In-Reply-To: <21906@nixpkgs.nixlore.dev>
+References: <21906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21976#issuecomment-273597492
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21906#issuecomment-273600790
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes the separate expression is easier to maintain. In fact I wasn't are of the expression in xorg. I've created #21979 to remove xorg.intelgputools.
+I see. I have checked that both are used extensively.
+
+```
+$ ag buildinput | ag '\[.*packages' | wc -l
+139
+$ ag inherit | ag 'packages\)' | wc -l
+206
+```
+
+With `.*Packages\.packagename` in `inherit` being used 1.5x more often.
