@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ruby source checksum mismatch on OS X
-Date: Wed, 18 Jan 2017 07:44:12 +0000
-Message-ID: <21963.c273405643@nixpkgs.nixlore.dev>
-In-Reply-To: <21963@nixpkgs.nixlore.dev>
-References: <21963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nano: add nix syntax hightlight, nano module: provide default
+Date: Wed, 18 Jan 2017 08:15:16 +0000
+Message-ID: <21912.c273410793@nixpkgs.nixlore.dev>
+In-Reply-To: <21912@nixpkgs.nixlore.dev>
+References: <21912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21963#issuecomment-273405643
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21912#issuecomment-273410793
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@duane can you include the log lines with the checksum error again.
+@qknight Thanks! The default was composed for nix files in mind, but since it breaks Makefile format, I've undo that change.
