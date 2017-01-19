@@ -1,62 +1,44 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] util-linux: remove seccomp sandbox for CVE-2016-2279
-Date: Thu, 19 Jan 2017 14:18:45 +0000
-Message-ID: <21990.patch.4b9b1fa9456b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] util-linux: improve purity by using login from shadow
+Date: Thu, 19 Jan 2017 14:18:46 +0000
+Message-ID: <21990.patch.104a37a9fbd1@nixpkgs.nixlore.dev>
 In-Reply-To: <21990@nixpkgs.nixlore.dev>
 References: <21990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21990/commits/4b9b1fa9456b0858244fc5ba36cfbc71944cad75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21990/commits/104a37a9fbd101de63562b8560e27e843887fe9f
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the patch for CVE-2016-2779 was reverted by upstream and was not adopted
-by any other downstream distributions. Upstream waits for a better fix
-in the kernel:
-https://www.kernel.org/pub/linux/utils/util-linux/v2.28/v2.28-ReleaseNotes
+replacing shutdown in postPatch phase is not necessary as rtcwake was already
+patched to use the search path (the only user of shutdown)
 ---
- pkgs/os-specific/linux/util-linux/default.nix | 17 +++++------------
- 1 file changed, 5 insertions(+), 12 deletions(-)
+ pkgs/os-specific/linux/util-linux/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-index f6e26f51cc82..a97ce920533c 100644
+index a97ce920533c..f7f60e8997fa 100644
 --- a/pkgs/os-specific/linux/util-linux/default.nix
 +++ b/pkgs/os-specific/linux/util-linux/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv, fetchurl, pkgconfig, zlib, libseccomp, fetchpatch, autoreconfHook, ncurses ? null, perl ? null, pam, systemd, minimal ? false }:
-+{ lib, stdenv, fetchurl, pkgconfig, zlib, fetchpatch
-+, ncurses ? null, perl ? null, pam, systemd, minimal ? false }:
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, pkgconfig, zlib, fetchpatch
++{ lib, stdenv, fetchurl, pkgconfig, zlib, fetchpatch, shadow
+ , ncurses ? null, perl ? null, pam, systemd, minimal ? false }:
  
  stdenv.mkDerivation rec {
-   name = "util-linux-${version}";
-@@ -12,13 +13,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1rzrmdrz51p9sy7vlw5qmj8pmqazm7hgcch5yq242mkvrikyln9c";
-   };
- 
--  patches = [
--    ./rtcwake-search-PATH-for-shutdown.patch
--    (fetchpatch {
--      name = "CVE-2016-2779.diff";
--      url = https://github.com/karelzak/util-linux/commit/8e4925016875c6a4f2ab4f833ba66f0fc57396a2.patch;
--      sha256 = "0kmigkq4s1b1ijrq8vcg2a5cw4qnm065m7cb1jn1q1f4x99ycy60";
--  })];
-+  patches = [ ./rtcwake-search-PATH-for-shutdown.patch ];
+@@ -17,12 +17,9 @@ stdenv.mkDerivation rec {
  
    outputs = [ "bin" "dev" "out" "man" ];
  
-@@ -54,11 +49,9 @@ stdenv.mkDerivation rec {
+-  #FIXME: make it also work on non-nixos?
+   postPatch = ''
+-    # Substituting store paths would create a circular dependency on systemd
+     substituteInPlace include/pathnames.h \
+-      --replace "/bin/login" "/run/current-system/sw/bin/login" \
+-      --replace "/sbin/shutdown" "/run/current-system/sw/bin/shutdown"
++      --replace "/bin/login" "${shadow}/bin/login"
+   '';
  
-   makeFlags = "usrbin_execdir=$(bin)/bin usrsbin_execdir=$(bin)/sbin";
- 
--  # autoreconfHook is required for CVE-2016-2779
--  nativeBuildInputs = [ pkgconfig autoreconfHook ];
--  # libseccomp is required for CVE-2016-2779
-+  nativeBuildInputs = [ pkgconfig ];
-   buildInputs =
--    [ zlib pam libseccomp ]
-+    [ zlib pam ]
-     ++ lib.optional (ncurses != null) ncurses
-     ++ lib.optional (systemd != null) systemd
-     ++ lib.optional (perl != null) perl;
+   crossAttrs = {
