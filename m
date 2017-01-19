@@ -1,15 +1,35 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ivan-tkatchev" <ivan-tkatchev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xf86-video-intel: release is very old and possibly incompatible with current kernel; consider building from git?
-Date: Thu, 19 Jan 2017 10:09:11 +0000
-Message-ID: <21953.c273732363@nixpkgs.nixlore.dev>
-In-Reply-To: <21953@nixpkgs.nixlore.dev>
-References: <21953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libkrb5: fix issue #16161.
+Date: Thu, 19 Jan 2017 10:21:33 +0000
+Message-ID: <21987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21953#issuecomment-273732363
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21987
+X-GitHub-Login: ivan-tkatchev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suddenly I found a fix for this: run [Compton](https://wiki.archlinux.org/index.php/Compton) with `--backend=glx` flag (like, just run) and the tearing is fixed! Not sure how it works (I thought that WM must support GLX rendering by itself but it works happily alongside XMonad).
+###### Motivation for this change
+
+See issue #16161.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21987
+base-commit: 7f2769ff6203f13b1887b21a956471ef47239bb0
