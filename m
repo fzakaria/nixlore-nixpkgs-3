@@ -1,15 +1,15 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Packaging Swift
-Date: Mon, 16 Jan 2017 06:42:56 +0000
-Message-ID: <11463.c272785118@nixpkgs.nixlore.dev>
+Date: Thu, 19 Jan 2017 19:37:09 +0000
+Message-ID: <11463.c273875856@nixpkgs.nixlore.dev>
 In-Reply-To: <11463@nixpkgs.nixlore.dev>
 References: <11463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11463#issuecomment-272785118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11463#issuecomment-273875856
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping! Any progress (or blockers) on this?
+I'm poking at this now in some spare time, I'll share if I get anything that seems to work! :)
