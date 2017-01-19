@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "duane" <duane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [don't merge] qt55.qtbase: fix patch sha with fetchpatch instead of fetchurl
-Date: Thu, 19 Jan 2017 21:01:19 +0000
-Message-ID: <21932.c273897270@nixpkgs.nixlore.dev>
-In-Reply-To: <21932@nixpkgs.nixlore.dev>
-References: <21932@nixpkgs.nixlore.dev>
+Subject: Re: Ruby source checksum mismatch on OS X
+Date: Thu, 19 Jan 2017 21:02:54 +0000
+Message-ID: <21963.c273897690@nixpkgs.nixlore.dev>
+In-Reply-To: <21963@nixpkgs.nixlore.dev>
+References: <21963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21932#issuecomment-273897270
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21963#issuecomment-273897690
+X-GitHub-Login: duane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the reason for not merging this?
+@LnL7, @matthewbauer, thanks much!
+
+@Mic92, I'll update later this week with logs; I've since lost them.
