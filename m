@@ -1,35 +1,32 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "berdario" <berdario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boinc service: optionally use a FHS environment
-Date: Thu, 19 Jan 2017 12:22:14 +0000
-Message-ID: <21890.rc96848761@nixpkgs.nixlore.dev>
-In-Reply-To: <21890.rc96122206@nixpkgs.nixlore.dev>
-References: <21890@nixpkgs.nixlore.dev> <21890.rc96122206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Disable tests for zope.configuration on Python3.6
+Date: Thu, 19 Jan 2017 12:32:23 +0000
+Message-ID: <21672.c273765280@nixpkgs.nixlore.dev>
+In-Reply-To: <21672@nixpkgs.nixlore.dev>
+References: <21672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21890#discussion_r96848761
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21672#issuecomment-273765280
+X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/computing/boinc/client.nix b/nixos/modules/services/computing/boinc/client.nix
-> @@ -6,6 +6,24 @@ let
-> [...]
-> +      extraBuildCommands = ''
-> +        if [ -e lib/vendors ]; then
-> +          chmod +w etc
-> +          mkdir -p etc/OpenCL
-> +          ln -s $(realpath lib/vendors) etc/OpenCL/vendors
-> +          chmod -w etc
-> +        fi
-> +      '';
+Yeah, it's a regression in setuptools :/
 
-I'm not sure on OpenCL story but we should probably see how/if it works on NixOS currently, what paths are used etc. Probably we should have `nvidia-x11` installing it in the correct place.
+https://github.com/pypa/setuptools/issues/912
 
-BTW, you can make this less hacky by adding a bogus package with symlink to the environment:
+Sent from mobile. Please excuse my brevity.
 
-```
-pkg = runCommand "nvidia-opencl" {} ''
-  mkdir -p $out/etc/OpenCL
-  ln -s ${nvidia-x11}/lib/vendors $out/etc/OpenCL
-'';
+On 19 Jan 2017 12:02 p.m., "Robin Gloster" <notifications@github.com> wrote:
+
+> Fails on 3.5, too.
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/21672#issuecomment-273759274>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AAt8w7Wi0cBsLG2dlMr6UShG-56ajbcsks5rT1C3gaJpZM4Lbf42>
+> .
+>
