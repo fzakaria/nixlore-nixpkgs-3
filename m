@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ccacheWrapper broken
-Date: Thu, 19 Jan 2017 22:23:14 +0000
-Message-ID: <21984.c273917823@nixpkgs.nixlore.dev>
-In-Reply-To: <21984@nixpkgs.nixlore.dev>
-References: <21984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xcbuild: 0ab861ab -> 0.1.1
+Date: Thu, 19 Jan 2017 22:30:17 +0000
+Message-ID: <21895.c273919483@nixpkgs.nixlore.dev>
+In-Reply-To: <21895@nixpkgs.nixlore.dev>
+References: <21895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21984#issuecomment-273917823
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21895#issuecomment-273919483
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the issue that your `ccacheWrapper` no longer affects the *building* of the custom stdenv? That makes sense, and is easily fixable. I earlier made custom stdenvs a custom stage, and in that commit set a default so that overrides only affect the last stage. I can change custom stdenvs stage so that it makes sure the previous stage is also affected by overrides, if you like.
+There also seems to be a problem with some of the darwin packages that depend on it https://gist.github.com/LnL7/8f6b4714b587549ba23b06c614f6cd32
