@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add yubioath-desktop application and required pyscard module
-Date: Thu, 19 Jan 2017 09:35:53 +0000
-Message-ID: <21983.merged.1484818553@nixpkgs.nixlore.dev>
-In-Reply-To: <21983@nixpkgs.nixlore.dev>
-References: <21983@nixpkgs.nixlore.dev>
+Subject: Re: xf86-video-intel: release is very old and possibly incompatible with current kernel; consider building from git?
+Date: Thu, 19 Jan 2017 09:50:35 +0000
+Message-ID: <21953.c273728004@nixpkgs.nixlore.dev>
+In-Reply-To: <21953@nixpkgs.nixlore.dev>
+References: <21953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21983
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21953#issuecomment-273728004
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f2769ff6203f13b1887b21a956471ef47239bb0.
+I moved to modesetting yesterday and it seems to have solved my long-standing issue with black screen and kernel panic (presumably -- SysRq doesn't work and I don't see the screen) on resume from suspend :D 
+
+EDIT: And now I have [tearing](https://www.youtube.com/watch?v=5xkNy9gfKOg). Oh well...
