@@ -1,21 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: slim changes session type to "xterm" after an failed login attempt
-Date: Thu, 19 Jan 2017 17:23:42 +0000
-Message-ID: <21958.c273840384@nixpkgs.nixlore.dev>
+Date: Thu, 19 Jan 2017 18:13:35 +0000
+Message-ID: <21958.c273853646@nixpkgs.nixlore.dev>
 In-Reply-To: <21958@nixpkgs.nixlore.dev>
 References: <21958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21958#issuecomment-273840384
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21958#issuecomment-273853646
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was bitten by this too.
-
-But the real solution **should be** not to use SLiM as default DM, according to NixOS deprecation policies. [SLiM is discontinued](https://www.reddit.com/r/linux/comments/2hc72g/anyone_know_what_happened_to_the_slim_display/)
-
-I remember there already was a discussion about switching default DM, but I don't remember what was proposed instead. 
-
-Maybe SDDM?
+LightDM as well; see https://github.com/NixOS/nixpkgs/issues/12516  I think that (additional) closure size is one of the main concerns for the default.
