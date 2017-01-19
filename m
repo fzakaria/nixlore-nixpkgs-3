@@ -1,41 +1,76 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] RaspberryPi boot loader: fix booting Raspberry Pi 3
-Date: Thu, 19 Jan 2017 13:34:39 +0000
-Message-ID: <21988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] raspberryPi boot loader: fix booting Raspberry Pi 3
+Date: Thu, 19 Jan 2017 13:34:40 +0000
+Message-ID: <21988.patch.e3fa278627c2@nixpkgs.nixlore.dev>
+In-Reply-To: <21988@nixpkgs.nixlore.dev>
+References: <21988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21988/commits/e3fa278627c25ab653d1637305b994a0041046b1
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR makes the Raspberry Pi boot loader boot the Raspberry Pi 3 correctly (apart from not generating/overwriting `/boot/config.txt`, like it would be necessary for the other Raspberry Pi models).
-
-In addition to what was already being done for the other Raspberry Pi models, this basically just copies the .DTB files of the default installed kernel to `/boot`, and deletes any old .DTB files that could have been lying around in that directory.
-
-I have also fixed a bug where all `/boot/old/xx-initrd` files (where `xx` is a small number between 1 and the number of system profile generations) were getting accidentally deleted after having been created.
-
-Note that this PR does not copy old .DTB files to `/boot/old`, especially because maintaining the same deduplicating scheme seems like it would greatly complicate the code (but perhaps I am mistaken). However, there's nothing in this PR that would prevent that from being done in the future.
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The Raspberry Pi 3 seems to need the .DTB file when booting the kernel,
+so we must copy it to /boot when installing a new kernel.
 ---
+ .../system/boot/loader/raspberrypi/builder.sh        | 12 +++++++++---
+ .../system/boot/loader/raspberrypi/raspberrypi.nix   |  2 +-
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/21988
-base-commit: 805e6804b1e8ad7e91850db2bbd8d9ce7333e25d
+diff --git a/nixos/modules/system/boot/loader/raspberrypi/builder.sh b/nixos/modules/system/boot/loader/raspberrypi/builder.sh
+index ccb88ca1c529..1a02bf231709 100644
+--- a/nixos/modules/system/boot/loader/raspberrypi/builder.sh
++++ b/nixos/modules/system/boot/loader/raspberrypi/builder.sh
+@@ -61,12 +61,13 @@ addEntry() {
+ 
+     local kernel=$(readlink -f $path/kernel)
+     local initrd=$(readlink -f $path/initrd)
++    local dtb_path=$(readlink -f $path/kernel-modules/dtbs)
+ 
+     if test -n "@copyKernels@"; then
+         copyToKernelsDir $kernel; kernel=$result
+         copyToKernelsDir $initrd; initrd=$result
+     fi
+-    
++
+     echo $(readlink -f $path) > $outdir/$generation-system
+     echo $(readlink -f $path/init) > $outdir/$generation-init
+     cp $path/kernel-params $outdir/$generation-cmdline.txt
+@@ -80,6 +81,11 @@ addEntry() {
+         copyForced $kernel /boot/kernel7.img
+       fi
+       copyForced $initrd /boot/initrd
++      for dtb in $dtb_path/bcm*.dtb; do
++        dst="/boot/$(basename $dtb)"
++        copyForced $dtb "$dst"
++        filesCopied[$dst]=1
++      done
+       cp "$(readlink -f "$path/init")" /boot/nixos-init
+       echo "`cat $path/kernel-params` init=$path/init" >/boot/cmdline.txt
+ 
+@@ -108,8 +114,8 @@ copyForced $fwdir/start_cd.elf  /boot/start_cd.elf
+ copyForced $fwdir/start_db.elf  /boot/start_db.elf
+ copyForced $fwdir/start_x.elf   /boot/start_x.elf
+ 
+-# Remove obsolete files from /boot/old.
+-for fn in /boot/old/*linux* /boot/old/*initrd*; do
++# Remove obsolete files from /boot and /boot/old.
++for fn in /boot/old/*linux* /boot/old/*initrd* /boot/bcm*.dtb; do
+     if ! test "${filesCopied[$fn]}" = 1; then
+         rm -vf -- "$fn"
+     fi
+diff --git a/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix b/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
+index eb8ea6130972..f246d04284ca 100644
+--- a/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
++++ b/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
+@@ -33,7 +33,7 @@ in
+ 
+     boot.loader.raspberryPi.version = mkOption {
+       default = 2;
+-      type = types.enum [ 1 2 ];
++      type = types.enum [ 1 2 3 ];
+       description = ''
+       '';
+     };
