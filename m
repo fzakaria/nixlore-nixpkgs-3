@@ -1,51 +1,68 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "jascase901" <jascase901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages.gi-pangocairo fails to build
-Date: Thu, 19 Jan 2017 23:09:52 +0000
-Message-ID: <21993@nixpkgs.nixlore.dev>
+Subject: impure path when trying to build opencv with cuda
+Date: Thu, 19 Jan 2017 23:30:56 +0000
+Message-ID: <21994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21993
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21994
+X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-`gi-pango` is essentially unavailable, since the most common case is for it to be used with cairo via pangocairo.
-```
-deepfire@andromedae:~/src$ nix-shell -p haskellPackages.gi-pangocairo
-these derivations will be built:
-  /nix/store/m7pdfp6vfgmh418gkk6i6wzpw4j8bs1x-gi-pangocairo-1.0.11.drv
-building path(s) ‘/nix/store/jiszf5159x9gxvc4mam7dyv8kxc081fl-gi-pangocairo-1.0.11’
-setupCompilerEnvironmentPhase
-Build with /nix/store/6nawh234zi6hbwyj8r83c0myz2sk2scm-ghc-8.0.1.
-unpacking sources
-unpacking source archive /nix/store/sgd10ifvvc7wkzjy1a1ni714rsyixrnq-gi-pangocairo-1.0.11.tar.gz
-source root is gi-pangocairo-1.0.11
-setting SOURCE_DATE_EPOCH to timestamp 1482837289 of file gi-pangocairo-1.0.11/stack.yaml
-patching sources
-compileBuildDriverPhase
-setupCompileFlags: -package-db=/tmp/nix-build-gi-pangocairo-1.0.11.drv-0/package.conf.d -j1 -threaded -L/nix/store/a438r7c5w8dr118sfl2wpd9r8rfvjr6b-cairo-1.14.8/lib -L/nix/store/xp725ljpfh2x5
-xci19x994p67kdrmpcv-glib-2.50.2/lib -lcairo-gobject -lcairo -lgobject-2.0 -lglib-2.0
-[1 of 1] Compiling Main             ( Setup.hs, /tmp/nix-build-gi-pangocairo-1.0.11.drv-0/Main.o )
-Linking Setup ...
-configuring
-configureFlags: --verbose --prefix=/nix/store/jiszf5159x9gxvc4mam7dyv8kxc081fl-gi-pangocairo-1.0.11 --libdir=$prefix/lib/$compiler --libsubdir=$pkgid --with-gcc=gcc --package-db=/tmp/nix-build-gi-pangocairo-1.0.11.drv-0/package.conf.d --ghc-option=-optl=-Wl,-rpath=/nix/store/jiszf5159x9gxvc4mam7dyv8kxc081fl-gi-pangocairo-1.0.11/lib/ghc-8.0.1/gi-pangocairo-1.0.11 --enable-split-objs --disable-library-profiling --disable-profiling --enable-shared --enable-library-vanilla --enable-executable-dynamic --enable-tests --extra-include-dirs=/nix/store/67lnryknlfir3sq9g2mar335i9ammr5m-cairo-1.14.8-dev/include --extra-lib-dirs=/nix/store/67lnryknlfir3sq9g2mar335i9ammr5m-cairo-1.14.8-dev/lib --extra-include-dirs=/nix/store/gmwzdyxng38dhlh5g18b62y0dr40va18-libXext-1.3.3-dev/include --extra-lib-dirs=/nix/store/gmwzdyxng38dhlh5g18b62y0dr40va18-libXext-1.3.3-dev/lib --extra-include-dirs=/nix/store/8778qz0hf3jsvgwiiwldvxjinysv9yc4-xproto-7.0.31/include --extra-lib-dirs=/nix/store/8778qz0hf3jsvgwiiwldvxjinysv9yc4-xproto-7.0.31/lib --extra-include-dirs=/nix/store/zi9cd9lss0yfwxix2mqfcfppfjsgr98c-libXau-1.0.8-dev/include --extra-lib-dirs=/nix/store/zi9cd9lss0yfwxix2mqfcfppfjsgr98c-libXau-1.0.8-dev/lib --extra-lib-dirs=/nix/store/h7mlw56yl03lqbwkpi6jnpvn88r0qk21-libXau-1.0.8/lib --extra-include-dirs=/nix/store/hfiixc5291wj8rqwbsl1b7p4q0q73412-xextproto-7.3.0/include --extra-lib-dirs=/nix/store/hfiixc5291wj8rqwbsl1b7p4q0q73412-xextproto-7.3.0/lib --extra-lib-dirs=/nix/store/sfh7by3lmb032lp7yi600l3ja9gkb249-libXext-1.3.3/lib --extra-include-dirs=/nix/store/l89708h8xkc4mic303pwpkfgj8ym61zd-fontconfig-2.12.1-dev/include --extra-lib-dirs=/nix/store/l89708h8xkc4mic303pwpkfgj8ym61zd-fontconfig-2.12.1-dev/lib --extra-include-dirs=/nix/store/f03di2jyh25m7zxqivdq2rb1vg222l7v-freetype-2.6.5-dev/include --extra-lib-dirs=/nix/store/f03di2jyh25m7zxqivdq2rb1vg222l7v-freetype-2.6.5-dev/lib --extra-include-dirs=/nix/store/w95hz9gg3wnxq20xsjb5dwwh72nixsps-zlib-1.2.10-dev/include --extra-lib-dirs=/nix/store/w95hz9gg3wnxq20xsjb5dwwh72nixsps-zlib-1.2.10-dev/lib --extra-lib-dirs=/nix/store/gdw5qz99ihbv3l3nc91jdynfm3va46qq-zlib-1.2.10/lib --extra-include-dirs=/nix/store/9nykrlfv2fmx2sqli3g035slk9l7afdc-bzip2-1.0.6.0.1-dev/include --extra-lib-dirs=/nix/store/9nykrlfv2fmx2sqli3g035slk9l7afdc-bzip2-1.0.6.0.1-dev/lib --extra-lib-dirs=/nix/store/r9naizgz7w8wwsb64j2ir0fp4qqhlgc6-bzip2-1.0.6.0.1/lib --extra-include-dirs=/nix/store/k26lisf1hj24i2ahq4nv0riib4jm435r-libpng-apng-1.6.28-dev/include --extra-lib-dirs=/nix/store/k26lisf1hj24i2ahq4nv0riib4jm435r-libpng-apng-1.6.28-dev/lib --extra-lib-dirs=/nix/store/781s9dc59hf16279503nbx55wwjz9v65-libpng-apng-1.6.28/lib --extra-lib-dirs=/nix/store/08a1n3w2jyf0hrzrq5ssxhig5m156yif-freetype-2.6.5/lib --extra-lib-dirs=/nix/store/lgd612f6bwciqrcyfa0vrb3hmrnqjp7f-fontconfig-2.12.1-lib/lib --extra-include-dirs=/nix/store/nifzz8js2kp1kfvhvrzcjszbqh7g7ywd-expat-2.2.0-dev/include --extra-lib-dirs=/nix/store/nifzz8js2kp1kfvhvrzcjszbqh7g7ywd-expat-2.2.0-dev/lib --extra-lib-dirs=/nix/store/lac506c49ld1vcpzk6amqq1ypglcbcxy-expat-2.2.0/lib --extra-include-dirs=/nix/store/8xmm24c7wy56l9idhgz2k207pbnk1y6l-pixman-0.34.0/include --extra-lib-dirs=/nix/store/8xmm24c7wy56l9idhgz2k207pbnk1y6l-pixman-0.34.0/lib --extra-include-dirs=/nix/store/8l3dxbyrlsmxlcmfvd826wfls52r67sz-libXrender-0.9.10-dev/include --extra-lib-dirs=/nix/store/8l3dxbyrlsmxlcmfvd826wfls52r67sz-libXrender-0.9.10-dev/lib --extra-include-dirs=/nix/store/5hb0iwn4jzsqzmn8mv4y2hpm3v0afv8j-renderproto-0.11.1/include --extra-lib-dirs=/nix/store/5hb0iwn4jzsqzmn8mv4y2hpm3v0afv8j-renderproto-0.11.1/lib --extra-include-dirs=/nix/store/bgsx9jfqr9cma8i3qdm5smw64f4d3yj8-libX11-1.6.4-dev/include --extra-lib-dirs=/nix/store/bgsx9jfqr9cma8i3qdm5smw64f4d3yj8-libX11-1.6.4-dev/lib --extra-include-dirs=/nix/store/kh59mjag1mrbzc3mxg796xvh69mz015z-libxcb-1.12-dev/include --extra-lib-dirs=/nix/store/kh59mjag1mrbzc3mxg796xvh69mz015z-libxcb-1.12-dev/lib --extra-lib-dirs=/nix/store/h95kpf63pjk92jsni4p1wncfpfapd53f-libxcb-1.12/lib --extra-include-dirs=/nix/store/16dv748c79fw7h5g9hcmfr6689fws49y-kbproto-1.0.7/include --extra-lib-dirs=/nix/store/16dv748c79fw7h5g9hcmfr6689fws49y-kbproto-1.0.7/lib --extra-lib-dirs=/nix/store/221q2bqr497mbx6wllg7j7x48iq6xgif-libX11-1.6.4/lib --extra-lib-dirs=/nix/store/1gvfkkqjmid7958y5gfx8l0c8z4inxcl-libXrender-0.9.10/lib --extra-include-dirs=/nix/store/vwgfnmbw13nsj5dn1j4k4216629g4g9k-xcb-util-0.4.0-dev/include --extra-lib-dirs=/nix/store/vwgfnmbw13nsj5dn1j4k4216629g4g9k-xcb-util-0.4.0-dev/lib --extra-lib-dirs=/nix/store/6f9ixnf41mp3kii14a9f0x47fpw54vbj-xcb-util-0.4.0/lib --extra-include-dirs=/nix/store/4q23rjic0p32lmg7h4g2v1hkmr7mbbpm-glib-2.50.2-dev/include --extra-lib-dirs=/nix/store/4q23rjic0p32lmg7h4g2v1hkmr7mbbpm-glib-2.50.2-dev/lib --extra-include-dirs=/nix/store/p8vkwcn816zgk130ihdvlv11l9pm7gh9-libffi-3.2.1-dev/include --extra-lib-dirs=/nix/store/p8vkwcn816zgk130ihdvlv11l9pm7gh9-libffi-3.2.1-dev/lib --extra-lib-dirs=/nix/store/lf4crikwjgafbwr441qxjkmw4qgkg9vn-libffi-3.2.1/lib --extra-include-dirs=/nix/store/iyvj5p6xq12f5b24cjiqi4pphsvna0cc-glibc-iconv-2.24/include --extra-lib-dirs=/nix/store/xp725ljpfh2x5xci19x994p67kdrmpcv-glib-2.50.2/lib --extra-include-dirs=/nix/store/xnvw5i2hisp7vd3zbir2s5ixzshqyhcq-mesa-noglu-13.0.3-dev/include --extra-lib-dirs=/nix/store/xnvw5i2hisp7vd3zbir2s5ixzshqyhcq-mesa-noglu-13.0.3-dev/lib --extra-include-dirs=/nix/store/qykaky31ncaxk272qmybjzy96x2cga07-libXdamage-1.1.4-dev/include --extra-lib-dirs=/nix/store/qykaky31ncaxk272qmybjzy96x2cga07-libXdamage-1.1.4-dev/lib --extra-include-dirs=/nix/store/wk4agav574jnpvgi8fbknbvmrgvs0637-damageproto-1.2.1/include --extra-lib-dirs=/nix/store/wk4agav574jnpvgi8fbknbvmrgvs0637-damageproto-1.2.1/lib --extra-include-dirs=/nix/store/xkz4rpi8rvkgrn6y1ws1iswigmx3mmvb-libXfixes-5.0.2-dev/include --extra-lib-dirs=/nix/store/xkz4rpi8rvkgrn6y1ws1iswigmx3mmvb-libXfixes-5.0.2-dev/lib --extra-include-dirs=/nix/store/nd87gqp8w34kjz81fs2zq2din88ivn7x-fixesproto-5.0/include --extra-lib-dirs=/nix/store/nd87gqp8w34kjz81fs2zq2din88ivn7x-fixesproto-5.0/lib --extra-lib-dirs=/nix/store/gf9v9s9wrh5rchhrdjcan0k2cvsbvj8y-libXfixes-5.0.2/lib --extra-lib-dirs=/nix/store/7km4n144dfsnzglkamd1kbhxbi2np8v2-libXdamage-1.1.4/lib --extra-include-dirs=/nix/store/x4pv226jafsc6hpb372ihxc3nq01pwk3-libXxf86vm-1.1.4-dev/include --extra-lib-dirs=/nix/store/x4pv226jafsc6hpb372ihxc3nq01pwk3-libXxf86vm-1.1.4-dev/lib --extra-include-dirs=/nix/store/z38rp2klqikyfk0b0hlacwzvsbnpwwg6-xf86vidmodeproto-2.3.1/include --extra-lib-dirs=/nix/store/z38rp2klqikyfk0b0hlacwzvsbnpwwg6-xf86vidmodeproto-2.3.1/lib --extra-lib-dirs=/nix/store/s3s809vq68vz1vlixrn7blhyz4p02pjk-libXxf86vm-1.1.4/lib --extra-include-dirs=/nix/store/351vfyyg0jfvfm8gvra5xrcppln8bmbr-libdrm-2.4.74-dev/include --extra-lib-dirs=/nix/store/351vfyyg0jfvfm8gvra5xrcppln8bmbr-libdrm-2.4.74-dev/lib --extra-lib-dirs=/nix/store/j7xwl14cwrapvpa2lbd0vjk2llviva7w-libdrm-2.4.74/lib --extra-lib-dirs=/nix/store/s53c2gdckv1wdinkwddggn3syyq3jim2-mesa-noglu-13.0.3/lib --extra-lib-dirs=/nix/store/a438r7c5w8dr118sfl2wpd9r8rfvjr6b-cairo-1.14.8/lib --extra-include-dirs=/nix/store/b7mwz2r6zyx94r6grbv7r12v2jn11faq-gobject-introspection-1.50.0-dev/include --extra-lib-dirs=/nix/store/b7mwz2r6zyx94r6grbv7r12v2jn11faq-gobject-introspection-1.50.0-dev/lib --extra-lib-dirs=/nix/store/m2fqz2jr5qa26hb2c6xflsdd4rzzdd9d-gobject-introspection-1.50.0/lib --extra-include-dirs=/nix/store/6xnq3g9mgqqrksp0484sg6w7xpkcgxdc-pango-1.40.3-dev/include --extra-lib-dirs=/nix/store/6xnq3g9mgqqrksp0484sg6w7xpkcgxdc-pango-1.40.3-dev/lib --extra-include-dirs=/nix/store/a51ckjcs6yf2wq31hzxxvwmnm4z20l51-harfbuzz-1.4.1-dev/include --extra-lib-dirs=/nix/store/a51ckjcs6yf2wq31hzxxvwmnm4z20l51-harfbuzz-1.4.1-dev/lib --extra-include-dirs=/nix/store/8pi4vrmv7w9mc5z5lxji4s2p0qw7ja2q-graphite2-1.3.6/include --extra-lib-dirs=/nix/store/8pi4vrmv7w9mc5z5lxji4s2p0qw7ja2q-graphite2-1.3.6/lib --extra-lib-dirs=/nix/store/5l2sadw53a5qyrs45xppi350ylm2f97n-harfbuzz-1.4.1/lib --extra-include-dirs=/nix/store/v4jbg0qds7g64h38binjzzbg0hmbff29-libXft-2.3.2-dev/include --extra-lib-dirs=/nix/store/v4jbg0qds7g64h38binjzzbg0hmbff29-libXft-2.3.2-dev/lib --extra-lib-dirs=/nix/store/jr9cxzd7vfxqafzbwka8zb8lg9k4qy65-libXft-2.3.2/lib --extra-lib-dirs=/nix/store/2y1zhn3p36c98a32vmd8i2qjdk4qlkyk-pango-1.40.3/lib
-Configuring gi-pangocairo-1.0.11...
-Setup: Encountered missing dependencies:
-haskell-gi >=0.20 && <1, haskell-gi-base >=0.20 && <1
-builder for ‘/nix/store/m7pdfp6vfgmh418gkk6i6wzpw4j8bs1x-gi-pangocairo-1.0.11.drv’ failed with exit code 1
-error: build of ‘/nix/store/m7pdfp6vfgmh418gkk6i6wzpw4j8bs1x-gi-pangocairo-1.0.11.drv’ failed
-/home/deepfire/.nix-profile/bin/nix-shell: failed to build all dependencies
-```
-### Steps to reproduce
-..as shown above.
+running nix-shell . with default.nix that sets enableCuda to true causes opencv to fail building with
 
+impure path `/lib64/libz.so' used in link
+collect2: error: ld returned 1 exit status
+
+### Steps to reproduce
+nix-shell .
+
+##### Default.nix:
+```
+let
+  pkgs = import <nixpkgs> {};
+  stdenv = pkgs.stdenv;
+  cuda-opencv3 = pkgs.opencv3.override{
+enableCuda = true;
+};
+in rec {
+  examplecuda = stdenv.mkDerivation rec {
+    name = "example-cuda";
+    src = ./.;
+    buildInputs = [pkgs.cmake cuda-opencv3 pkgs.cudatoolkit pkgs.linuxPackages.nvidia_x11 pkgs.makeWrapper ];
+
+    preBuild = ''
+      export CUDA_PATH="${pkgs.cudatoolkit}"
+    '';
+
+    installPhase = ''
+      mkdir -p "$out/bin"
+      cp -r ./bin/*/*/release/* "$out/bin"
+
+      for file in `ls $out/bin`; do
+      	  echo "$file";
+	  wrapProgram "$out/bin/$file" \
+	              --prefix LD_LIBRARY_PATH ":" "${pkgs.linuxPackages.nvidia_x11}/lib"
+      done
+    '';
+
+
+  };
+}
+```
 ## Technical details
 
-* System: 17.03.git.4a662e5 (Gorilla)
-* Nix version: nix-env (Nix) 1.11.6
-* Nixpkgs version: "17.03.git.4a662e5206"
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+Centos 7
+3.10.0-327.22.2.el7.x86_64
+
+* Nix version: (run `nix-env --version`)
+nix-env (Nix) 1.11.4
+
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+17.03pre97542.c1ecf36
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/21993
+GitHub: https://github.com/NixOS/nixpkgs/issues/21994
