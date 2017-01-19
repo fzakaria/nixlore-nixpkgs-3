@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firewall improvements/suggestions/discussion
-Date: Thu, 19 Jan 2017 09:04:50 +0000
-Message-ID: <21974.c273717874@nixpkgs.nixlore.dev>
-In-Reply-To: <21974@nixpkgs.nixlore.dev>
-References: <21974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hy: init at 0.11.1
+Date: Thu, 19 Jan 2017 09:32:10 +0000
+Message-ID: <21973.merged.1484818330@nixpkgs.nixlore.dev>
+In-Reply-To: <21973@nixpkgs.nixlore.dev>
+References: <21973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21974#issuecomment-273717874
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21973
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I understand correctly you can't just block ICMPv6 because that would break neighbour discovery and as the result you won't be able to connect to a host on the same subnet (it's something like ARP), discover a router and so on. I'm not sure but blocking non-`fe00::/9` addresses may work though. But yes, if we can block IPv6 pings with this option it would be more consistent (I'm not a fan of ICMP blackholing myself but we are not talking about defaults here).
-
-:+1: to other suggestions (I like autoloading conntrack helpers by default though).
+Merged into master as 90e7568bfc5c06adab63232a0ad75e4b22ed2028.
