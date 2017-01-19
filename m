@@ -1,30 +1,17 @@
-From: "Svein Ove Aas" <sveina@gmail.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipfs: Set IPFS_PATH globally when daemon is enabled
-Date: Thu, 19 Jan 2017 18:20:34 +0000
-Message-ID: <21992.patch.3e74d2c179d8@nixpkgs.nixlore.dev>
-In-Reply-To: <21992@nixpkgs.nixlore.dev>
-References: <21992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] pam: Support Google Authenticator for OTPs
+Date: Thu, 19 Jan 2017 18:35:46 +0000
+Message-ID: <21930.c273859416@nixpkgs.nixlore.dev>
+In-Reply-To: <21930@nixpkgs.nixlore.dev>
+References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21992/commits/3e74d2c179d81dafd890285bf8faed6aff338fa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930#issuecomment-273859416
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/network-filesystems/ipfs.nix | 1 +
- 1 file changed, 1 insertion(+)
+It seems like that might be difficult, without a refactor I'm probably not capable of doing.
 
-diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
-index 104b5b92620e..c54bed0c8a27 100644
---- a/nixos/modules/services/network-filesystems/ipfs.nix
-+++ b/nixos/modules/services/network-filesystems/ipfs.nix
-@@ -79,6 +79,7 @@ in
- 
-   config = mkIf cfg.enable {
-     environment.systemPackages = [ pkgs.ipfs ];
-+    environment.variables.IPFS_PATH = cfg.dataDir + "/.ipfs";
- 
-     users.extraUsers = mkIf (cfg.user == "ipfs") {
-       ipfs = {
+Can we agree to do something simpler in the meantime? If you would accept this PR as-is, that'd be great, but I could also add an option to e.g. activate it only for ssh, or anything else you'd prefer. (Within reason.)
