@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gogs: init at v0.9.97
-Date: Fri, 20 Jan 2017 08:33:57 +0000
-Message-ID: <19361.c274009386@nixpkgs.nixlore.dev>
-In-Reply-To: <19361@nixpkgs.nixlore.dev>
-References: <19361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: build embedded, uwsgi: enable php plugin
+Date: Fri, 20 Jan 2017 11:54:10 +0000
+Message-ID: <19139.c274055281@nixpkgs.nixlore.dev>
+In-Reply-To: <19139@nixpkgs.nixlore.dev>
+References: <19139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19361#issuecomment-274009386
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19139#issuecomment-274055281
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the status on this? Is there something needed to be done? I'd love to see this merged.
+@bachp can you provide me a configuration to test uwsgi + php. Just something which shows that plugin gets initialized.
