@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using `buildTools = [ ghcjs ];` results in file permission error
-Date: Sun, 04 Dec 2016 18:36:23 +0000
-Message-ID: <9802.closed.1480876583@nixpkgs.nixlore.dev>
-In-Reply-To: <9802@nixpkgs.nixlore.dev>
-References: <9802@nixpkgs.nixlore.dev>
+Subject: Re: Stopping display-manager leads to black screen on 15.09
+Date: Fri, 20 Jan 2017 16:10:49 +0000
+Message-ID: <9755.c274110703@nixpkgs.nixlore.dev>
+In-Reply-To: <9755@nixpkgs.nixlore.dev>
+References: <9755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9802
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9755#issuecomment-274110703
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+We don't support 16.03 anymore. Please open a new ticket for 17.03 is this still happens on master. Thanks!
