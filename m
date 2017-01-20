@@ -1,41 +1,27 @@
-From: "Kranium Gikos Mendoza" <kranium@gikos.net>
+From: "league" <league@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] facter: 3.4.1 -> 3.5.1
-Date: Fri, 20 Jan 2017 15:42:41 +0000
-Message-ID: <22006.patch.46cb55ced8f7@nixpkgs.nixlore.dev>
-In-Reply-To: <22006@nixpkgs.nixlore.dev>
-References: <22006@nixpkgs.nixlore.dev>
+Subject: Re: Hard-coded /usr/share in canon-cups-ufr2-2.90
+Date: Fri, 20 Jan 2017 15:55:07 +0000
+Message-ID: <21955.c274106538@nixpkgs.nixlore.dev>
+In-Reply-To: <21955@nixpkgs.nixlore.dev>
+References: <21955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22006/commits/46cb55ced8f75d6ae222a7c4608cd54846740327
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21955#issuecomment-274106538
+X-GitHub-Login: league
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/facter/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+I dug a little deeper. The CUPS log file shows the executable that (I think) is failing, it's `lib/cups/filter/pstoufr2cpca`. This one was not wrapped at all, so I tried this:
 
-diff --git a/pkgs/tools/system/facter/default.nix b/pkgs/tools/system/facter/default.nix
-index 83936ca65a5e..677981b97ca5 100644
---- a/pkgs/tools/system/facter/default.nix
-+++ b/pkgs/tools/system/facter/default.nix
-@@ -1,11 +1,13 @@
--{ stdenv, fetchurl, boost, cmake, cpp-hocon, curl, leatherman, libyamlcpp, openssl, ruby, utillinux }:
-+{ stdenv, fetchFromGitHub, boost, cmake, cpp-hocon, curl, leatherman, libyamlcpp, openssl, ruby, utillinux }:
- 
- stdenv.mkDerivation rec {
-   name = "facter-${version}";
--  version = "3.4.1";
--  src = fetchurl {
--    url = "https://downloads.puppetlabs.com/facter/${name}.tar.gz";
--    sha256 = "1vvvqni68l3hmnxi8jp0n2rwzxyh1vmgv6xa2954h94dfax6dmcj";
-+  version = "3.5.1";
-+  src = fetchFromGitHub {
-+    sha256 = "1rhfww0knjh6bj3b0ykxgfgw6rg2bzibkdrisq3nhl3djfq7r1a8";
-+    rev = version;
-+    repo = "facter";
-+    owner = "puppetlabs";
-   };
- 
-   cmakeFlags = [ "-DFACTER_RUBY=${ruby}/lib/libruby.so" ];
+```
+    wrapProgram "$out/lib/cups/filter/pstoufr2cpca" \
+      --set NIX_REDIRECTS /usr/share/cnpkbidi=$out/share/cnpkbidi
+```
+
+Trying the test page again, CUPS picks up the new wrapped executable but the error is the same.
+
+Using `strings`, that executable doesn't itself refer to `/usr/share`; and using `ldd`, the executable doesn't appear to link the shared object that does contain `/usr/share` (`lib32/libcanonufr2.so.1.0.0`). Maybe it loads it at run-time, but I'm doubtful: in the build script the lib32 stuff seems to apply only to the `c3pldrv` executable, not `pstoufr2cpca`. I added the `NIX_REDIRECTS` to the existing wrapper for `c3pldrv` too, but same result.
+
+So, I don't know. For posterity, here's a CUPS log fragment:
+https://gist.github.com/league/25ada18a8907fc60115ae88d7b0a9c69
