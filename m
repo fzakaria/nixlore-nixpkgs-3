@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: build embedded, uwsgi: enable php plugin
-Date: Thu, 19 Jan 2017 21:47:11 +0000
-Message-ID: <19139.merged.1484862431@nixpkgs.nixlore.dev>
-In-Reply-To: <19139@nixpkgs.nixlore.dev>
-References: <19139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gogs: init at v0.9.97
+Date: Fri, 20 Jan 2017 08:33:57 +0000
+Message-ID: <19361.c274009386@nixpkgs.nixlore.dev>
+In-Reply-To: <19361@nixpkgs.nixlore.dev>
+References: <19361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19139
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19361#issuecomment-274009386
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f3b6e6b6cbee2fb0512657d9757f7d4d33bd339.
+What's the status on this? Is there something needed to be done? I'd love to see this merged.
