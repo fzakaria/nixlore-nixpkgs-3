@@ -1,19 +1,35 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ivan-tkatchev" <ivan-tkatchev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 18
-Date: Fri, 20 Jan 2017 11:34:01 +0000
-Message-ID: <21967.c274051922@nixpkgs.nixlore.dev>
-In-Reply-To: <21967@nixpkgs.nixlore.dev>
-References: <21967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swig: fix problem similar to #16161.
+Date: Fri, 20 Jan 2017 11:41:22 +0000
+Message-ID: <22002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21967#issuecomment-274051922
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22002
+X-GitHub-Login: ivan-tkatchev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nlewo thanks
+###### Motivation for this change
 
-@grahamc I cherry-picked to stable, but I used the merge commit; not sure if I should have picked one-by-one
+Update to pull request #22000; sorry, it seems like both swig 2 and 3 suffer from the same problem.
 
-Re: `qemu_28`: NixPkgs-wise it is a no-brainer; NixOS tests need to be re-checked by people actually using NixOS and its tests, I guess.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22002
+base-commit: ac27b9d836c736c127136d20015b15c9c46da41c
