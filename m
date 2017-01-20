@@ -1,27 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boinc service: optionally use a FHS environment
-Date: Fri, 20 Jan 2017 10:52:07 +0000
-Message-ID: <21890.rc97050261@nixpkgs.nixlore.dev>
-In-Reply-To: <21890.rc96122206@nixpkgs.nixlore.dev>
-References: <21890@nixpkgs.nixlore.dev> <21890.rc96122206@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 18
+Date: Fri, 20 Jan 2017 10:55:58 +0000
+Message-ID: <21967.c274044781@nixpkgs.nixlore.dev>
+In-Reply-To: <21967@nixpkgs.nixlore.dev>
+References: <21967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21890#discussion_r97050261
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21967#issuecomment-274044781
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/computing/boinc/client.nix b/nixos/modules/services/computing/boinc/client.nix
-> @@ -6,6 +6,24 @@ let
-> [...]
-> +      extraBuildCommands = ''
-> +        if [ -e lib/vendors ]; then
-> +          chmod +w etc
-> +          mkdir -p etc/OpenCL
-> +          ln -s $(realpath lib/vendors) etc/OpenCL/vendors
-> +          chmod -w etc
-> +        fi
-> +      '';
-
-I've merged the PR in question. `nvidia_x11` should be unnecessary in the environment for OpenCL -- instead add `ocl-icd`.
+`php` security update ported to stable, except the `php71` part which is not relevant there.
