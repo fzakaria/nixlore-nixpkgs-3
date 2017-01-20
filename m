@@ -1,41 +1,41 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.pysaml2: patch against external XML entities (CVE-2016-10127)
-Date: Fri, 20 Jan 2017 02:45:22 +0000
-Message-ID: <21998.patch.39019990844e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wordpress: 4.6.1 -> 4.7.1 for multiple CVEs
+Date: Fri, 20 Jan 2017 02:45:23 +0000
+Message-ID: <21998.patch.90aadd2cefac@nixpkgs.nixlore.dev>
 In-Reply-To: <21998@nixpkgs.nixlore.dev>
 References: <21998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21998/commits/39019990844e2f536c3845f76696cb0b0d60c171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21998/commits/90aadd2cefacd3ce1ed6560b94914044dcb26f35
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+CVE-2017-5487 CVE-2017-5488 CVE-2017-5489 CVE-2017-5490 CVE-2017-5491 CVE-2017-5492 CVE-2017-5493
 ---
- pkgs/top-level/python-packages.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ nixos/modules/services/web-servers/apache-httpd/wordpress.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ebab286c9001..ef520db327b1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19540,9 +19540,18 @@ in {
-       sha256 = "0y2iw1dddcvi13xjh3l52z1mvnrbc41ik9k4nn7lwj8x5kimnk9n";
-     };
+diff --git a/nixos/modules/services/web-servers/apache-httpd/wordpress.nix b/nixos/modules/services/web-servers/apache-httpd/wordpress.nix
+index 32dd4439675a..26f0bdec6559 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/wordpress.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/wordpress.nix
+@@ -6,7 +6,7 @@ with lib;
+ let
  
-+    patches = [
-+      (pkgs.fetchpatch {
-+        name = "CVE-2016-10127.patch";
-+        url = "https://sources.debian.net/data/main/p/python-pysaml2/3.0.0-5/debian/patches/fix-xxe-in-xml-parsing.patch";
-+        sha256 = "184lkwdayjqiahzsn4yp15parqpmphjsb1z7zwd636jvarxqgs2q";
-+      })
-+    ];
-+
-     propagatedBuildInputs = with self; [
-       repoze_who paste cryptography pycrypto pyopenssl ipaddress six cffi idna
-       enum34 pytz setuptools zope_interface dateutil requests2 pyasn1 webob decorator pycparser
-+      defusedxml
-     ];
-     buildInputs = with self; [
-       Mako pytest memcached pymongo mongodict pkgs.xmlsec
+   # Upgrading? We have a test! nix-build ./nixos/tests/wordpress.nix
+-  version = "4.6.1";
++  version = "4.7.1";
+   fullversion = "${version}";
+ 
+   # Our bare-bones wp-config.php file using the above settings
+@@ -75,7 +75,7 @@ let
+       owner = "WordPress";
+       repo = "WordPress";
+       rev = "${fullversion}";
+-      sha256 = "0n82xgjg1ry2p73hhgpslnkdzrma5n6hxxq76s7qskkzj0qjfvpn";
++      sha256 = "1wb4f4zn55d23qi0whsfpbpcd4sjvzswgmni6f5rzrmlawq9ssgr";
+     };
+     installPhase = ''
+       mkdir -p $out
