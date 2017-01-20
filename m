@@ -1,12 +1,12 @@
 From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.matplotlib: 1.5.3 -> 2.0.0
-Date: Fri, 20 Jan 2017 16:30:58 +0000
-Message-ID: <22003.rc97106680@nixpkgs.nixlore.dev>
+Date: Fri, 20 Jan 2017 16:31:13 +0000
+Message-ID: <22003.rc97106745@nixpkgs.nixlore.dev>
 In-Reply-To: <22003.rc97060873@nixpkgs.nixlore.dev>
 References: <22003@nixpkgs.nixlore.dev> <22003.rc97060873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22003#discussion_r97106680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22003#discussion_r97106745
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ python which sphinx stdenv ]
 > +  uildInputs = [ python which sphinx stdenv ]
 
-I’ve fixed and re-pushed it.
-
-I am (re) running `nox-review` to be sure but that might take some time before I have rebuilt everything (I’ve have had to `nix-collect-garbage` since I did my previous testing)
+Thanks for spotting this (silly) error.
