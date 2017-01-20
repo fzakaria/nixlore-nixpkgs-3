@@ -1,19 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 18
-Date: Fri, 20 Jan 2017 11:50:10 +0000
-Message-ID: <21967.c274054594@nixpkgs.nixlore.dev>
-In-Reply-To: <21967@nixpkgs.nixlore.dev>
-References: <21967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rmilter: Fix a couple of bugs
+Date: Fri, 20 Jan 2017 11:56:20 +0000
+Message-ID: <21866.c274055622@nixpkgs.nixlore.dev>
+In-Reply-To: <21866@nixpkgs.nixlore.dev>
+References: <21866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21967#issuecomment-274054594
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21866#issuecomment-274055622
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amazing, @nlewo, thank you so much! How did you find the patches?
-
-@7c6f434c Nice! _Extremely_ timely on those, thank you! Usually I pick one by one, but this should be fine :)
-
-I'll see about running tests with qemu_28.
+@fpletz It why I implement socket activation in module (and also why upstream author add it), libmilter unable to set proper permissions on socket (as well, as listen to more than one socket)
