@@ -1,33 +1,23 @@
-From: "woehr" <woehr@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Haskell: tasty-ant-xml is broken with ghc7103
-Date: Fri, 20 Jan 2017 19:29:09 +0000
-Message-ID: <22008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs: Set IPFS_PATH globally when daemon is enabled
+Date: Fri, 20 Jan 2017 20:29:09 +0000
+Message-ID: <21992.c274171960@nixpkgs.nixlore.dev>
+In-Reply-To: <21992@nixpkgs.nixlore.dev>
+References: <21992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22008
-X-GitHub-Login: woehr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21992#issuecomment-274171960
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+The IPFS daemon runs under the `ipfs` user.
+If you want to access IPFS content from the system service you should use the HTTP API.
 
-When trying to build tasty-ant-xml, the following error is reported.
+Example:
 ```
-Configuring tasty-ant-xml-1.0.4...
-Setup: At least the following dependencies are missing:
-directory >=1.2.6.2, filepath >=1.4.1.0
-builder for ‘/nix/store/9c37m8ffxmplxgg2in95gcwli758vs1z-tasty-ant-xml-1.0.4.drv’ failed with exit code 1
+ipfs --api /ip4/127.0.0.1/tcp/5001 version
 ```
-### Steps to reproduce
-```
-nix-env -i -A haskell.packages.ghc7103.tasty-ant-xml -f <nixpkgs>
-```
-## Technical details
 
-* System: Arch Linux (`uname -r` -> 4.8.13-1-ARCH)
-* Nix version: nix-env (Nix) 1.11.6
-* Nixpkgs version: "17.03pre-git" (commit 305e3e27b6a5346d24fd8cdbf71667245707bbb0)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/22008
+Or you can always init a repo for your user in the respective home directory.
