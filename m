@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 18
-Date: Fri, 20 Jan 2017 02:55:37 +0000
-Message-ID: <21967.c273964446@nixpkgs.nixlore.dev>
-In-Reply-To: <21967@nixpkgs.nixlore.dev>
-References: <21967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Roundup 18 Rollup
+Date: Fri, 20 Jan 2017 03:56:22 +0000
+Message-ID: <21998.closed.1484884582@nixpkgs.nixlore.dev>
+In-Reply-To: <21998@nixpkgs.nixlore.dev>
+References: <21998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21967#issuecomment-273964446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21998
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bachp I suspect we need to fix ark on 16.09. Can you check in to that?
+Closed without merging.
