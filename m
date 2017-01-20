@@ -1,17 +1,27 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 18
-Date: Fri, 20 Jan 2017 12:08:47 +0000
-Message-ID: <21967.c274057830@nixpkgs.nixlore.dev>
-In-Reply-To: <21967@nixpkgs.nixlore.dev>
-References: <21967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.matplotlib: 1.5.3 -> 2.0.0
+Date: Fri, 20 Jan 2017 12:09:11 +0000
+Message-ID: <22003.rc97060873@nixpkgs.nixlore.dev>
+In-Reply-To: <22003.patch.43753eafd2c1@nixpkgs.nixlore.dev>
+References: <22003@nixpkgs.nixlore.dev> <22003.patch.43753eafd2c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21967#issuecomment-274057830
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22003#discussion_r97060873
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c There are some tests that are declared in nixos/release.nix but I don't know if the CI executes them. I'm responsible of two of them and I'll try to run them with qemu 2.8.
+> diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+> @@ -15,32 +16,35 @@ assert enableTk -> (tcl != null)
+> [...]
+>    };
+>  
+>    NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
+>  
+>    XDG_RUNTIME_DIR = "/tmp";
+>  
+> -  buildInputs = [ python which sphinx stdenv ]
+> +  uildInputs = [ python which sphinx stdenv ]
 
-@grahamc  By reading mails associated to the CVE desc on http://cve.mitre.org. I also get some information from https://security-tracker.debian.org (which is really nice).
+You made a typo here… I guess it has happened _after_ the testing.
