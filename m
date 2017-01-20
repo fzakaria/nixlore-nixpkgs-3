@@ -1,27 +1,37 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boinc service: optionally use a FHS environment
-Date: Fri, 20 Jan 2017 00:47:05 +0000
-Message-ID: <21890.rc96992883@nixpkgs.nixlore.dev>
-In-Reply-To: <21890.rc96122206@nixpkgs.nixlore.dev>
-References: <21890@nixpkgs.nixlore.dev> <21890.rc96122206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Newsbeuter: fix darwin build and podbeuter download
+Date: Fri, 20 Jan 2017 01:42:59 +0000
+Message-ID: <21996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21890#discussion_r96992883
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21996
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/computing/boinc/client.nix b/nixos/modules/services/computing/boinc/client.nix
-> @@ -6,6 +6,24 @@ let
-> [...]
-> +      extraBuildCommands = ''
-> +        if [ -e lib/vendors ]; then
-> +          chmod +w etc
-> +          mkdir -p etc/OpenCL
-> +          ln -s $(realpath lib/vendors) etc/OpenCL/vendors
-> +          chmod -w etc
-> +        fi
-> +      '';
+###### Motivation for this change
 
-See https://github.com/NixOS/nixpkgs/pull/21995.
+I've been installing newsbeuter with homebrew, but I noticed that whenever I tried to download anything in podbeuter, it would segfault.  That got me off my butt to get the whole thing working via nix instead.
+
+I'm willing to add myself as a maintainer.
+
+###### Things done
+
+- ~~[ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)~~
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- ~~[ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`~~
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/21996
+base-commit: f11a0e0efffe017fe6c4bee44f4e39b74a12516f
