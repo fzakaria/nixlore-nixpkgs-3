@@ -1,16 +1,15 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild overwrites existing files in /etc
-Date: Fri, 20 Jan 2017 15:25:38 +0000
-Message-ID: <22005@nixpkgs.nixlore.dev>
+Subject: Re: purescript-0.10.5 needs newer bower-json
+Date: Fri, 20 Jan 2017 15:40:55 +0000
+Message-ID: <21784.c274102759@nixpkgs.nixlore.dev>
+In-Reply-To: <21784@nixpkgs.nixlore.dev>
+References: <21784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22005
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21784#issuecomment-274102759
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As it is implemented currently, nixos-rebuild will overwrite existing files in /etc. Wouldn't it be better if instead of overwriting them, it printed a warning?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/22005
+Yes, I have the same issue.
