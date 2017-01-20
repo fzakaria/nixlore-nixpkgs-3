@@ -2,14 +2,14 @@ From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Update to chromium causes yellow boxes in the UI
 Date: Fri, 20 Jan 2017 16:50:56 +0000
-Message-ID: <17958.c274121073@nixpkgs.nixlore.dev>
+Message-ID: <17958.closed.1484931056@nixpkgs.nixlore.dev>
 In-Reply-To: <17958@nixpkgs.nixlore.dev>
 References: <17958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17958#issuecomment-274121073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17958
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed. See #20293.
+Closed.
