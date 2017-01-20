@@ -1,32 +1,33 @@
-From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
+From: "woehr" <woehr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: createHome attempts to create home directories before local filesystems are mounted
-Date: Fri, 20 Jan 2017 19:18:19 +0000
-Message-ID: <21928.c274155848@nixpkgs.nixlore.dev>
-In-Reply-To: <21928@nixpkgs.nixlore.dev>
-References: <21928@nixpkgs.nixlore.dev>
+Subject: Haskell: tasty-ant-xml is broken with ghc7103
+Date: Fri, 20 Jan 2017 19:29:09 +0000
+Message-ID: <22008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21928#issuecomment-274155848
-X-GitHub-Login: ToxicFrog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22008
+X-GitHub-Login: woehr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the pointers -- that sheds a lot more light on it for me!
+## Issue description
 
-It looks like the correct behaviour here is that individual units list the specific mount points that they depend on, and systemd makes sure they don't start until those filesystems are mounted; they don't need to be ordered after local-fs.target, which isn't reached until *all* local filesystems are mounted. So, e.g., something that depends on /srv but not /home can start up as soon as /srv is mounted even if /home isn't available yet.
+When trying to build tasty-ant-xml, the following error is reported.
+```
+Configuring tasty-ant-xml-1.0.4...
+Setup: At least the following dependencies are missing:
+directory >=1.2.6.2, filepath >=1.4.1.0
+builder for ‘/nix/store/9c37m8ffxmplxgg2in95gcwli758vs1z-tasty-ant-xml-1.0.4.drv’ failed with exit code 1
+```
+### Steps to reproduce
+```
+nix-env -i -A haskell.packages.ghc7103.tasty-ant-xml -f <nixpkgs>
+```
+## Technical details
 
-ZFS breaks that assumption because systemd doesn't know where the zfs mount points are unless you set mountpoint=legacy and manage the mounts by hand (which I haven't been doing for most mounts because I have 30+ datasets).
+* System: Arch Linux (`uname -r` -> 4.8.13-1-ARCH)
+* Nix version: nix-env (Nix) 1.11.6
+* Nixpkgs version: "17.03pre-git" (commit 305e3e27b6a5346d24fd8cdbf71667245707bbb0)
 
-This explains why I'm seeing these problems but things work in general even without an after=local-fs.target ordering, and it also explains why making sure that `zfs mount -a` runs before local-fs.target is reached doesn't actually fix things.
-
-zfs#4943 looks promising as a "proper" fix for this.
-
-In the meantime, making sure that zfs datasets get mounted before sysinit.target seems to be a functioning workaround:
-
-    systemd.targets.zfs = {
-      wantedBy = ["local-fs.target" "multi-user.target"];
-      wants = ["zfs-mount.service"];
-      before = ["local-fs.target" "multi-user.target" "sysinit.target"];
-    };
-    systemd.services.zfs-mount.requires = ["zfs-import.target"];
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22008
