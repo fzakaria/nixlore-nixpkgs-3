@@ -1,253 +1,293 @@
 From: "rnhmjoj" <micheleguerinirocco@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] dnschain: improve service integration
-Date: Fri, 20 Jan 2017 09:01:24 +0000
-Message-ID: <21999.patch.f9abc9ada746@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] namecoind: refactor nixos module
+Date: Fri, 20 Jan 2017 09:01:25 +0000
+Message-ID: <21999.patch.cf0147e3de52@nixpkgs.nixlore.dev>
 In-Reply-To: <21999@nixpkgs.nixlore.dev>
 References: <21999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21999/commits/f9abc9ada746c830268f15f748dee99eb2040b43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21999/commits/cf0147e3de52548208e8643c94283fb78ed73ea9
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/dnschain.nix  | 188 ++++++++++++------
- 1 file changed, 129 insertions(+), 59 deletions(-)
+ .../modules/services/networking/namecoind.nix | 209 +++++++++++-------
+ 1 file changed, 130 insertions(+), 79 deletions(-)
 
-diff --git a/nixos/modules/services/networking/dnschain.nix b/nixos/modules/services/networking/dnschain.nix
-index f17f8c832ee4..12718d3c22e8 100644
---- a/nixos/modules/services/networking/dnschain.nix
-+++ b/nixos/modules/services/networking/dnschain.nix
-@@ -3,23 +3,31 @@
+diff --git a/nixos/modules/services/networking/namecoind.nix b/nixos/modules/services/networking/namecoind.nix
+index 83fc1ec66679..af84ed886872 100644
+--- a/nixos/modules/services/networking/namecoind.nix
++++ b/nixos/modules/services/networking/namecoind.nix
+@@ -3,25 +3,35 @@
  with lib;
  
  let
--  cfg = config.services;
-+  cfgs = config.services;
-+  cfg  = cfgs.dnschain;
+-  cfg = config.services.namecoind;
++  cfg     = config.services.namecoind;
++  dataDir = "/var/lib/namecoind";
++  useSSL  = (cfg.rpc.certificate != null) && (cfg.rpc.key != null);
++  useRPC  = (cfg.rpc.user != null) && (cfg.rpc.password != null);
  
--  dnschainConf = pkgs.writeText "dnschain.conf" ''
-+  dataDir  = "/var/lib/dnschain";
-+  username = "dnschain";
+-  namecoinConf =
+-  let
+-    useSSL = (cfg.rpcCertificate != null) && (cfg.rpcKey != null);
+-  in
+-  pkgs.writeText "namecoin.conf" ''
++  listToConf = option: list:
++    concatMapStrings (value :"${option}=${value}\n") list;
 +
-+  configFile = pkgs.writeText "dnschain.conf" ''
-     [log]
-     level=info
- 
-     [dns]
--    host = 127.0.0.1
--    port = 5333
-+    host = ${cfg.dns.address}
-+    port = ${toString cfg.dns.port}
-     oldDNSMethod = NO_OLD_DNS
--    # TODO: check what that address is acutally used for
--    externalIP = 127.0.0.1
-+    externalIP = ${cfg.dns.address}
- 
-     [http]
--    host = 127.0.0.1
--    port=8088
--    tlsPort=4443
-+    host = ${cfg.api.hostname}
-+    port = ${toString cfg.api.port}
-+    tlsPort = ${toString cfg.api.tlsPort}
-+
-+    [namecoin]
-+    config=${optionalString cfgs.namecoind.enable cfg.namecoin.configFile}
-+
-+    ${cfg.extraConfig}
-   '';
++  configFile = pkgs.writeText "namecoin.conf" (''
+     server=1
+     daemon=0
+-    rpcallowip=127.0.0.1
+-    walletpath=${cfg.wallet}
+-    gen=${if cfg.generate then "1" else "0"}
+-    rpcssl=${if useSSL then "1" else "0"}
+-    ${optionalString useSSL "rpcsslcertificatechainfile=${cfg.rpcCertificate}"}
+-    ${optionalString useSSL "rpcsslprivatekeyfile=${cfg.rpcKey}"}
+-    ${optionalString useSSL "rpcsslciphers=TLSv1.2+HIGH:TLSv1+HIGH:!SSLv2:!aNULL:!eNULL:!3DES:@STRENGTH"}
+     txindex=1
+     txprevcache=1
+-  '';
++    walletpath=${cfg.wallet}
++    gen=${if cfg.generate then "1" else "0"}
++    ${listToConf "addnode" cfg.extraNodes}
++    ${listToConf "connect" cfg.trustedNodes}
++  '' + optionalString useRPC ''
++    rpcbind=${cfg.rpc.address}
++    rpcport=${toString cfg.rpc.port}
++    rpcuser=${cfg.rpc.user}
++    rpcpassword=${cfg.rpc.password}
++    ${listToConf "rpcallowip" cfg.rpc.allowFrom}
++  '' + optionalString useSSL ''
++    rpcssl=1
++    rpcsslcertificatechainfile=${cfg.rpc.certificate}
++    rpcsslprivatekeyfile=${cfg.rpc.key}
++    rpcsslciphers=TLSv1.2+HIGH:TLSv1+HIGH:!SSLv2:!aNULL:!eNULL:!3DES:@STRENGTH
++  '');
  
  in
-@@ -32,28 +40,91 @@ in
  
-     services.dnschain = {
+@@ -33,66 +43,102 @@ in
+ 
+     services.namecoind = {
  
 -      enable = mkOption {
--        type = types.bool;
--        default = false;
-+      enable = mkEnableOption ''
-+        DNSChain, a blockchain based DNS + HTTP server.
-+        To resolve .bit domains set <literal>services.namecoind.enable = true;</literal>
-+        and an RPC username/password.
-+      '';
++      enable = mkEnableOption "namecoind, Namecoin client.";
 +
-+      dns.address = mkOption {
-+        type = types.string;
-+        default = "127.0.0.1";
++      wallet = mkOption {
++        type = types.path;
++        default = "${dataDir}/wallet.dat";
++        description = ''
++          Wallet file. The ownership of the file has to be
++          namecoin:namecoin, and the permissions must be 0640.
++        '';
++      };
++
++      generate = mkOption {
+         type = types.bool;
+         default = false;
          description = ''
--          Whether to run dnschain. That implies running
--          namecoind as well, so make sure to configure
--          it appropriately.
-+          The IP address that will be used to reach this machine.
-+          Leave this unchanged if you do not wish to directly expose the DNSChain resolver.
+-          Whether to run namecoind.
++          Whether to generate (mine) Namecoins.
          '';
        };
  
--    };
-+      dns.port = mkOption {
-+        type = types.int;
-+        default = 5333;
-+        description = ''
-+          The port the DNSChain resolver will bind to.
-+        '';
-+      };
- 
--    services.dnsmasq = {
--      resolveDnschainQueries = mkOption {
--        type = types.bool;
--        default = false;
-+      api.hostname = mkOption {
-+        type = types.string;
-+        default = "0.0.0.0";
+-      wallet = mkOption {
+-        type = types.path;
+-        example = "/etc/namecoin/wallet.dat";
++      extraNodes = mkOption {
++        type = types.listOf types.str;
++        default = [ ];
          description = ''
--          Resolve <literal>.bit</literal> top-level domains
--          with dnschain and namecoind.
-+          The hostname (or IP address) the DNSChain API server will bind to.
+-          Wallet file. The ownership of the file has to be
+-          namecoin:namecoin, and the permissions must be 0640.
++          List of additional peer IP addresses to connect to.
          '';
        };
  
-+      api.port = mkOption {
-+        type = types.int;
-+        default = 8080;
+-      userFile = mkOption {
+-        type = types.nullOr types.path;
++      trustedNodes = mkOption {
++        type = types.listOf types.str;
++        default = [ ];
 +        description = ''
-+          The port the DNSChain API server (HTTP) will bind to.
++          List of the only peer IP addresses to connect to. If specified
++          no other connection will be made.
 +        '';
 +      };
 +
-+      api.tlsPort = mkOption {
-+        type = types.int;
-+        default = 4433;
-+        description = ''
-+          The port the DNSChain API server (HTTPS) will bind to.
-+        '';
-+      };
-+
-+
-+      namecoin.configFile = mkOption {
-+        type = types.nullOr types.path;
++      rpc.user = mkOption {
++        type = types.nullOr types.str;
+         default = null;
+-        example = "/etc/namecoin/user";
+         description = ''
+-          File containing the user name and user password to
+-          authenticate RPC connections to namecoind.
+-          The content of the file is of the form:
+-          <literal>
+-          USER=namecoin
+-          PASSWORD=secret
+-          </literal>
+-          The ownership of the file has to be namecoin:namecoin,
+-          and the permissions must be 0640.
++          User name for RPC connections.
+         '';
+       };
+ 
+-      generate = mkOption {
+-        type = types.bool;
+-        default = false;
++      rpc.password = mkOption {
++        type = types.str;
 +        default = null;
+         description = ''
+-          Whether to generate (mine) Namecoins.
++          Password for RPC connections.
+         '';
+       };
+ 
+-      rpcCertificate = mkOption {
++      rpc.address = mkOption {
++        type = types.str;
++        default = "0.0.0.0";
 +        description = ''
-+          Path to namecoind configuration file (needed to access the RPC API).
++          IP address the RPC server will bind to.
 +        '';
 +      };
 +
-+      extraConfig = mkOption {
-+        type = types.lines;
-+        default = "";
-+        example = ''
-+          [log]
-+          level = debug
-+        '';
++      rpc.port = mkOption {
++        type = types.int;
++        default = 8332;
 +        description = ''
-+          Additional options that will be appended to the configuration file.
++          Port the RPC server will bind to.
 +        '';
 +      };
 +
++      rpc.certificate = mkOption {
+         type = types.nullOr types.path;
+         default = null;
+-        example = "/etc/namecoin/server.cert";
++        example = "/var/lib/namecoind/server.cert";
+         description = ''
+           Certificate file for securing RPC connections.
+         '';
+       };
+ 
+-      rpcKey = mkOption {
++      rpc.key = mkOption {
+         type = types.nullOr types.path;
+         default = null;
+-        example = "/etc/namecoin/server.pem";
++        example = "/var/lib/namecoind/server.pem";
+         description = ''
+           Key file for securing RPC connections.
+         '';
+       };
+ 
 +
-+    };
++      rpc.allowFrom = mkOption {
++        type = types.listOf types.str;
++        default = [ "127.0.0.1" ];
++        description = ''
++          List of IP address ranges allowed to use the RPC API.
++          Wiledcards (*) can be user to specify a range.
++        '';
++      };
 +
-+    services.dnsmasq.resolveDNSChainQueries = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Resolve <literal>.bit</literal> top-level domains using DNSChain and namecoin.
-+      '';
-+    };
-+
-+    services.pdns-recursor.resolveDNSChainQueries = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Resolve <literal>.bit</literal> top-level domains using DNSChain and namecoin.
-+      '';
      };
  
    };
-@@ -61,48 +132,47 @@ in
+@@ -102,47 +148,52 @@ in
  
-   ###### implementation
+   config = mkIf cfg.enable {
  
--  config = mkIf cfg.dnschain.enable {
-+  config = mkIf cfg.enable {
- 
--    services.namecoind.enable = true;
-+    services.dnsmasq.servers = optionals cfgs.dnsmasq.resolveDNSChainQueries
-+      [ "/.bit/127.0.0.1#${toString cfg.dns.port}"
-+        "/.dns/127.0.0.1#${toString cfg.dns.port}"
-+      ];
- 
--    services.dnsmasq.servers = optionals cfg.dnsmasq.resolveDnschainQueries [ "/.bit/127.0.0.1#5333" ];
--
 -    users.extraUsers = singleton
--      { name = "dnschain";
--        uid = config.ids.uids.dnschain;
--        extraGroups = [ "namecoin" ];
--        description = "Dnschain daemon user";
--        home = "/var/lib/dnschain";
+-      { name = "namecoin";
+-        uid = config.ids.uids.namecoin;
+-        description = "Namecoin daemon user";
+-        home = "/var/lib/namecoin";
 -        createHome = true;
-+    services.pdns-recursor.forwardZones = mkIf cfgs.pdns-recursor.resolveDNSChainQueries
-+      { bit = "127.0.0.1:${toString cfg.dns.port}";
-+        dns = "127.0.0.1:${toString cfg.dns.port}";
-       };
+-      };
++    services.dnschain.namecoin.configFile =
++      mkIf config.services.dnschain.enable configFile;
  
+-    users.extraGroups = singleton
+-      { name = "namecoin";
+-        gid = config.ids.gids.namecoin;
+-      };
 +    users.extraUsers = singleton {
-+      name = username;
-+      description = "DNSChain daemon user";
++      name = "namecoin";
++      uid  = config.ids.uids.namecoin;
++      description = "Namecoin daemon user";
 +      home = dataDir;
 +      createHome = true;
-+      uid = config.ids.uids.dnschain;
-+      extraGroups = optional cfgs.namecoind.enable "namecoin";
 +    };
 +
-     systemd.services.dnschain = {
--        description = "Dnschain Daemon";
--        after = [ "namecoind.target" ];
++    users.extraGroups = singleton {
++      name = "namecoin";
++      gid  = config.ids.gids.namecoin;
++    };
+ 
+     systemd.services.namecoind = {
+-        description = "Namecoind Daemon";
+-        after = [ "network.target" ];
 -        wantedBy = [ "multi-user.target" ];
--        path = [ pkgs.openssl ];
 -        preStart = ''
--          # Link configuration file into dnschain HOME directory
--          if [ "$(${pkgs.coreutils}/bin/realpath /var/lib/dnschain/.dnschain.conf)" != "${dnschainConf}" ]; then
--              rm -rf /var/lib/dnschain/.dnschain.conf
--              ln -s ${dnschainConf} /var/lib/dnschain/.dnschain.conf
+-          if [  "$(stat --printf '%u' ${cfg.userFile})" != "${toString config.ids.uids.namecoin}" \
+-             -o "$(stat --printf '%g' ${cfg.userFile})" != "${toString config.ids.gids.namecoin}" \
+-             -o "$(stat --printf '%a' ${cfg.userFile})" != "640" ]; then
+-             echo "ERROR: bad ownership or rights on ${cfg.userFile}" >&2
+-             exit 1
 -          fi
--
--          # Create empty namecoin.conf so that dnschain is not
--          # searching for /etc/namecoin/namecoin.conf
--          if [ ! -e /var/lib/dnschain/.namecoin/namecoin.conf ]; then
--              mkdir -p /var/lib/dnschain/.namecoin
--              touch /var/lib/dnschain/.namecoin/namecoin.conf
+-          if [  "$(stat --printf '%u' ${cfg.wallet})" != "${toString config.ids.uids.namecoin}" \
+-             -o "$(stat --printf '%g' ${cfg.wallet})" != "${toString config.ids.gids.namecoin}" \
+-             -o "$(stat --printf '%a' ${cfg.wallet})" != "640" ]; then
+-             echo "ERROR: bad ownership or rights on ${cfg.wallet}" >&2
+-             exit 1
 -          fi
 -        '';
 -        serviceConfig = {
 -          Type = "simple";
--          User = "dnschain";
--          EnvironmentFile = config.services.namecoind.userFile;
--          ExecStart = "${pkgs.dnschain}/bin/dnschain --rpcuser=\${USER} --rpcpassword=\${PASSWORD} --rpcport=8336";
+-          User = "namecoin";
+-          EnvironmentFile = cfg.userFile;
+-          ExecStart = "${pkgs.altcoins.namecoind}/bin/namecoind -conf=${namecoinConf} -rpcuser=\${USER} -rpcpassword=\${PASSWORD} -printtoconsole";
 -          ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
 -          ExecStop = "${pkgs.coreutils}/bin/kill -KILL $MAINPID";
+-          StandardOutput = "null";
+-          Nice = "10";
 -        };
-+      description = "DNSChain daemon";
-+      after    = [ "namecoind.target" ];
++      description = "Namecoind daemon";
++      after    = [ "network.target" ];
 +      wantedBy = [ "multi-user.target" ];
 +
 +      serviceConfig = {
-+        User = "dnschain";
-+        Restart = "on-failure";
-+        ExecStart = "${pkgs.dnschain}/bin/dnschain";
++        User  = "namecoin";
++        Griup = "namecoin";
++        ExecStart  = "${pkgs.altcoins.namecoind}/bin/namecoind -conf=${configFile} -datadir=${dataDir} -printtoconsole";
++        ExecStop   = "${pkgs.coreutils}/bin/kill -KILL $MAINPID";
++        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
++        Nice = "10";
++        PrivateTmp = true;
++        TimeoutStopSec     = "60s";
++        TimeoutStartSec    = "2s";
++        Restart            = "always";
++        StartLimitInterval = "120s";
++        StartLimitBurst    = "5";
 +      };
 +
-+      preStart = ''
-+        # Link configuration file into dnschain home directory
-+        configPath=${dataDir}/.dnschain/dnschain.conf
-+        mkdir -p ${dataDir}/.dnschain
-+        if [ "$(realpath $configPath)" != "${configFile}" ]; then
-+          rm -f $configPath
-+          ln -s ${configFile} $configPath
++      preStart = optionalString (cfg.wallet != "${dataDir}/wallet.dat")  ''
++        # check wallet file permissions
++        if [ "$(stat --printf '%u' ${cfg.wallet})" != "${toString config.ids.uids.namecoin}" \
++           -o "$(stat --printf '%g' ${cfg.wallet})" != "${toString config.ids.gids.namecoin}" \
++           -o "$(stat --printf '%a' ${cfg.wallet})" != "640" ]; then
++           echo "ERROR: bad ownership or rights on ${cfg.wallet}" >&2
++           exit 1
 +        fi
 +      '';
++
      };
  
    };
