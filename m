@@ -1,15 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Eliom 6 and various OCaml package updates
-Date: Fri, 20 Jan 2017 16:50:37 +0000
-Message-ID: <21261.c274120982@nixpkgs.nixlore.dev>
-In-Reply-To: <21261@nixpkgs.nixlore.dev>
-References: <21261@nixpkgs.nixlore.dev>
+Subject: Re: systemd user-units can't be easily enabled/disabled per user
+Date: Fri, 20 Jan 2017 19:08:54 +0000
+Message-ID: <21460.c274153654@nixpkgs.nixlore.dev>
+In-Reply-To: <21460@nixpkgs.nixlore.dev>
+References: <21460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21261#issuecomment-274120982
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21460#issuecomment-274153654
+X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I did, last week, to (try to) address the change of coordinates that happened in `notty`. However, some cursors may be off by one in some context: I did not test all `jackline`’s functionality.
+Also, for the record: users can do the install "by hand" with:
+
+    mkdir -p ~/.config/systemd/user/default.target.wants
+    ln -s /etc/systemd/user/<unit name> ~/.config/systemd/user/default.target.wants/
+
+which is all that 'systemctl --user enable' is really doing under the hood.
