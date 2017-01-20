@@ -2,14 +2,14 @@ From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: including syslimits.h fails if glibc is in build inputs
 Date: Fri, 20 Jan 2017 16:15:12 +0000
-Message-ID: <8962.c274111871@nixpkgs.nixlore.dev>
+Message-ID: <8962.closed.1484928912@nixpkgs.nixlore.dev>
 In-Reply-To: <8962@nixpkgs.nixlore.dev>
 References: <8962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8962#issuecomment-274111871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8962
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works as of 16.09.
+Closed.
