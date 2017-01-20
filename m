@@ -1,15 +1,15 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Newsbeuter: fix darwin build and podbeuter download
-Date: Fri, 20 Jan 2017 09:33:36 +0000
-Message-ID: <21996.merged.1484904816@nixpkgs.nixlore.dev>
-In-Reply-To: <21996@nixpkgs.nixlore.dev>
-References: <21996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blockdiag: use version as part of name
+Date: Fri, 20 Jan 2017 09:34:19 +0000
+Message-ID: <21997.merged.1484904859@nixpkgs.nixlore.dev>
+In-Reply-To: <21997@nixpkgs.nixlore.dev>
+References: <21997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21997
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 505b3f3c944af845c6a4c7740bbea9216ca26f41.
+Merged into master as c50361b91ac0cb0502b8dcb1da502e1ea1cfcbdb.
