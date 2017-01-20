@@ -1,31 +1,27 @@
-From: "tkatchev" <tkatchev@gmail.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swig: fix problem similar to #16161.
-Date: Fri, 20 Jan 2017 10:51:26 +0000
-Message-ID: <22000.patch.cf8ca492af07@nixpkgs.nixlore.dev>
-In-Reply-To: <22000@nixpkgs.nixlore.dev>
-References: <22000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boinc service: optionally use a FHS environment
+Date: Fri, 20 Jan 2017 10:52:07 +0000
+Message-ID: <21890.rc97050261@nixpkgs.nixlore.dev>
+In-Reply-To: <21890.rc96122206@nixpkgs.nixlore.dev>
+References: <21890@nixpkgs.nixlore.dev> <21890.rc96122206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22000/commits/cf8ca492af0704bece4dbdc125cea75532f8786a
-X-GitHub-Login: ivan-tkatchev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21890#discussion_r97050261
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/swig/3.x.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/nixos/modules/services/computing/boinc/client.nix b/nixos/modules/services/computing/boinc/client.nix
+> @@ -6,6 +6,24 @@ let
+> [...]
+> +      extraBuildCommands = ''
+> +        if [ -e lib/vendors ]; then
+> +          chmod +w etc
+> +          mkdir -p etc/OpenCL
+> +          ln -s $(realpath lib/vendors) etc/OpenCL/vendors
+> +          chmod -w etc
+> +        fi
+> +      '';
 
-diff --git a/pkgs/development/tools/misc/swig/3.x.nix b/pkgs/development/tools/misc/swig/3.x.nix
-index 2d5358b2255f..dfcfe7c9e897 100644
---- a/pkgs/development/tools/misc/swig/3.x.nix
-+++ b/pkgs/development/tools/misc/swig/3.x.nix
-@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoconf automake libtool bison ];
-   buildInputs = [ pcre ];
- 
-+  configureFlags = "--without-tcl";
-+
-   postPatch = ''
-     # Disable ccache documentation as it need yodl
-     sed -i '/man1/d' CCache/Makefile.in
+I've merged the PR in question. `nvidia_x11` should be unnecessary in the environment for OpenCL -- instead add `ocl-icd`.
