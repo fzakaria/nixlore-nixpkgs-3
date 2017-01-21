@@ -1,81 +1,86 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.pytestdjango: 2.9.1 -> 3.1.2
-Date: Sat, 21 Jan 2017 21:46:42 +0000
-Message-ID: <22025.patch.93d0e4ab5b79@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.django_guardian: 1.4.4 -> 1.4.6
+Date: Sat, 21 Jan 2017 21:46:43 +0000
+Message-ID: <22025.patch.b6e5976d4b55@nixpkgs.nixlore.dev>
 In-Reply-To: <22025@nixpkgs.nixlore.dev>
 References: <22025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22025/commits/93d0e4ab5b790207842d7bba03d5bc3383c55edf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22025/commits/b6e5976d4b55e15b5f204a659c92fbb87b7d9031
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytestdjango.nix           | 21 +++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 ++-----------------
- 2 files changed, 23 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/pytestdjango.nix
+ .../python-modules/django_guardian.nix        | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 ++--------------
+ 2 files changed, 28 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/django_guardian.nix
 
-diff --git a/pkgs/development/python-modules/pytestdjango.nix b/pkgs/development/python-modules/pytestdjango.nix
+diff --git a/pkgs/development/python-modules/django_guardian.nix b/pkgs/development/python-modules/django_guardian.nix
 new file mode 100644
-index 000000000000..5a8dd85f4bdb
+index 000000000000..c9217955213d
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytestdjango.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, buildPythonPackage, fetchurl
-+, pytest, django, setuptools_scm
++++ b/pkgs/development/python-modules/django_guardian.nix
+@@ -0,0 +1,26 @@
++{ stdenv, buildPythonPackage, python, fetchurl
++, django_environ, mock, django, six
++, pytest, pytestrunner, pytestdjango, setuptools_scm
 +}:
 +buildPythonPackage rec {
-+  name = "pytest-django-${version}";
-+  version = "3.1.2";
++  name = "django-guardian-${version}";
++  version = "1.4.6";
 +
 +  src = fetchurl {
-+    url = "mirror://pypi/p/pytest-django/${name}.tar.gz";
-+    sha256 = "02932m2sr8x22m4az8syr8g835g4ak77varrnw71n6xakmdcr303";
++    url = "mirror://pypi/d/django-guardian/${name}.tar.gz";
++    sha256 = "1r3xj0ik0hh6dfak4kjndxk5v73x95nfbppgr394nhnmiayv4zc5";
 +  };
 +
-+  buildInputs = [ pytest setuptools_scm ];
-+  propagatedBuildInputs = [ django ];
++  buildInputs = [ pytest pytestrunner pytestdjango django_environ mock setuptools_scm ];
++  propagatedBuildInputs = [ django six ];
++
++  checkPhase = ''
++    ${python.interpreter} nix_run_setup.py test --addopts="--ignore build"
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "py.test plugin for testing of Django applications";
-+    homepage = http://pytest-django.readthedocs.org/en/latest/;
-+    license = licenses.bsd3;
++    description = "Per object permissions for Django";
++    homepage = https://github.com/django-guardian/django-guardian;
++    licenses = [ licenses.mit licenses.bsd2 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ffb1aefdd336..893cce234c1c 100644
+index 893cce234c1c..0118abd57cf8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5077,27 +5077,8 @@ in {
+@@ -10405,27 +10405,8 @@ in {
      };
    };
  
--  pytestdjango = buildPythonPackage rec {
--    name = "pytest-django-${version}";
--    version = "2.9.1";
+-  django_guardian = buildPythonPackage rec {
+-    name = "django-guardian-${version}";
+-    version = "1.4.4";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pytest-django/${name}.tar.gz";
--      sha256 = "1mmc7zsz3dlhs6sx4sppkj1vgshabi362r1a8b8wpj1qfximpqcb";
+-      url = "mirror://pypi/d/django-guardian/${name}.tar.gz";
+-      sha256 = "1m7y3brk3697hr2cvkzl8dry4pp7wkmhvxmf8db1ardz1r9d8895";
 -    };
 -
--    # doing this to allow depending packages to find
--    # pytest's binaries
--    pytest = self.pytest;
+-    buildInputs = with self ; [ pytest pytestrunner pytestdjango django_environ mock ];
+-    propagatedBuildInputs = with self ; [ django six ];
 -
--    buildInputs = with self; [ pytest ];
--    propagatedBuildInputs = with self; [ django setuptools_scm_18 ];
+-    checkPhase = ''
+-      ${python.interpreter} nix_run_setup.py test --addopts="--ignore build"
+-    '';
 -
 -    meta = {
--      description = "py.test plugin for testing of Django applications";
--      homepage = http://pytest-django.readthedocs.org/en/latest/;
--      license = licenses.bsd3;
+-      description = "Per object permissions for Django";
+-      homepage = https://github.com/django-guardian/django-guardian;
+-      licenses = [ licenses.mit licenses.bsd2 ];
 -    };
-+  pytestdjango = callPackage ../development/python-modules/pytestdjango.nix {
++  django_guardian = callPackage ../development/python-modules/django_guardian.nix {
 +    pytest = self.pytest_30;
    };
  
-   pytest-fixture-config = buildPythonPackage rec {
+   django_tagging = buildPythonPackage rec {
