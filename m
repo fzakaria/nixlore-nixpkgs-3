@@ -1,21 +1,37 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add alacritty
-Date: Sat, 21 Jan 2017 18:03:34 +0000
-Message-ID: <21801.c274277597@nixpkgs.nixlore.dev>
-In-Reply-To: <21801@nixpkgs.nixlore.dev>
-References: <21801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildRustPackage: use frozen cargo fetches
+Date: Sat, 21 Jan 2017 18:06:46 +0000
+Message-ID: <22021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21801#issuecomment-274277597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22021
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sandbox build failed because a dependency was attempt to download from git.
+cargo will not try to download anything from the web but will instead
+return a clean error message stating which dependency is not up to date.
 
-```
-warning: custom registry support via the `registry.index` configuration is being removed, thisfunctionality will not work in the future
-    Updating git repository `https://github.com/jwilm/glutin`
-error: failed to load source for a dependency on `glutin`
-```
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22021
+base-commit: fc8233a64f49207bcb7a1774eba4e1384dfce200
