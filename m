@@ -1,17 +1,26 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xf86-video-intel: release is very old and possibly incompatible with current kernel; consider building from git?
-Date: Sat, 21 Jan 2017 14:19:59 +0000
-Message-ID: <21953.c274264494@nixpkgs.nixlore.dev>
-In-Reply-To: <21953@nixpkgs.nixlore.dev>
-References: <21953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supertuxkart: 0.9 -> 0.9.2
+Date: Sat, 21 Jan 2017 14:26:34 +0000
+Message-ID: <22013.rc97199140@nixpkgs.nixlore.dev>
+In-Reply-To: <22013.patch.0d785c598616@nixpkgs.nixlore.dev>
+References: <22013@nixpkgs.nixlore.dev> <22013.patch.0d785c598616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21953#issuecomment-274264494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22013#discussion_r97199140
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The modesetting fixes the graphics glitches for my graphics card (Intel HD Graphics 5500). Using vaapi also works out of the box like with the intel driver.
+> diff --git a/pkgs/games/super-tux-kart/default.nix b/pkgs/games/super-tux-kart/default.nix
+> @@ -1,45 +1,53 @@
+> -{ fetchgit, fetchsvn, cmake, stdenv, plib, SDL, openal, freealut, mesa
+> -, libvorbis, libogg, gettext, libXxf86vm, curl, pkgconfig
+> -, fribidi, autoconf, automake, libtool, bluez, libjpeg, libpng }:
+> +{ stdenv, fetchFromGitHub, fetchsvn, cmake, pkgconfig
+> +, openal, freealut, mesa
+> +, libvorbis, libogg, gettext, curl, pkgconfig, freetype
 
-Only downsides for me are that the xrandr outputs are named differently and xbacklight doesn't work. Setting via `/sys/class/backlight/intel_backlight/brightness` still works, though.
+You're using pkgconfig twice here. This doesn't evaluate: 
+
+    error: duplicate formal function argument ‘pkgconfig’ at /home/fpletz/src/nixpkgs/pkgs/games/super-tux-kart/default.nix:1:45
