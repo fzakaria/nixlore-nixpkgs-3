@@ -1,62 +1,48 @@
-From: "fdietze" <fdietze@users.noreply.github.com>
+From: "timbertson" <timbertson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Raspberry Pi 3 Support
-Date: Sat, 21 Jan 2017 11:59:48 +0000
-Message-ID: <22014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildPythonPackage: accept developmentPrefix and send `pip` output to stderr
+Date: Sat, 21 Jan 2017 12:11:20 +0000
+Message-ID: <22015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014
-X-GitHub-Login: fdietze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22015
+X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far, I was unable to install nix on rpi3. What I tried:
+###### Motivation for this change
 
-* Flash Armv7 image to sdcard and boot Pi. Kernel does not boot, missing dtb files. So I copied bcm2710-rpi-3-b.dtb and bcm2837-rpi-3-b.dtb from the official raspberry image on the sdcard.
-* It boots but has a black screen.
-* I copied my public key into /root/.ssh/authorized_keys, bootet pi and blindly typed `systemctl start sshd`. It worked! Now I had ssh access to my pi.
-* I changed my configuration.nix to:
-```
-{ config, pkgs, lib, ... }:
- {
-   # NixOS wants to enable GRUB by default
-   boot.loader.grub.enable = false;
-   # Enables the generation of /boot/extlinux/extlinux.conf
-   boot.loader.generic-extlinux-compatible.enable = true;
- 
-   boot.kernelPackages = pkgs.linuxPackages_rpi;
- 
-   # Manual doesn't currently evaluate on ARM
-   services.nixosManual.enable = false;
- 
-   nix.binaryCaches = lib.mkForce [ "http://nixos-arm.dezgeg.me/channel" ];
-   nix.binaryCachePublicKeys = [ "nixos-arm.dezgeg.me-1:xBaUKS3n17BZPKeyxL4JfbTqECsT+ysbDJz29kLFRW0=%" ];
- 
-   # File systems configuration for using the installer's partition layout
-   fileSystems = {
-     "/boot" = {
-       device = "/dev/disk/by-label/NIXOS_BOOT";
-       fsType = "vfat";
-     };
-     "/" = {
-       device = "/dev/disk/by-label/NIXOS_SD";
-       fsType = "ext4";
-     };
-   };
+This changes 2 small parts about `buildPythonPackage`. I'm happy to split them into two PRs if you prefer, but I figured I'd combine them since they require a rebuild of all python packages.
 
+1) send `pip install` output to `stderr`. The nix integration in direnv (https://direnv.net/, from @zimbatm) relies on `nix-shell --run CMD` producing _only_ the output from `CMD` on stdout (it dumps the environment from inside nix-shell and recreates it in your current shell). The python shellHook logs the following `pip` boilerplate to stdout, which breaks this functionality:
 
-   environment.systemPackages = [ pkgs.vim ];
-   services.openssh.enable = true;
-   users.extraUsers.root.openssh.authorizedKeys.keys =
-	   [ "ssh-rsa  xxxxxxxxxxxxx" ];
- }
 ```
-Then:
-```
-nixos-rebuild switch --fast --option binary-caches http://nixos-arm.dezgeg.me/channel --option binary-cache-public-keys nixos-arm.dezgeg.me-1:xBaUKS3n17BZPKeyxL4JfbTqECsT+ysbDJz29kLFRW0=%
+Obtaining file:///home/tim/dev/python/test
+Installing collected packages: test
+  Running setup.py develop for test
+Successfully installed test
 ```
 
-After success, the newly installed rpi-kernel does not boot. Any Ideas?
+This is clearly output that belongs on `stderr`, so I've added a `>&2` redirect in the shell hook.
+
+2) allow passing `developmentPrefix` to `buildPythonPackage`. This is used only in the shellHook, and allows a specific path to be used for development installation, rather than creating a tempfile each time. This keeps the $PATH reproducible, which is important if you store it somewhere to be reused at a later time (since nix-shell can take a while on complex inputs, I cache the results used by `direnv` to set my environment). The default behaviour is unchanged.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22014
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22015
+base-commit: 4884fa45028e0105b0503fb933f522fddf4df90d
