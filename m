@@ -1,15 +1,19 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update to docker 1.13.x
-Date: Sat, 21 Jan 2017 11:19:07 +0000
-Message-ID: <20656.merged.1484997547@nixpkgs.nixlore.dev>
-In-Reply-To: <20656@nixpkgs.nixlore.dev>
-References: <20656@nixpkgs.nixlore.dev>
+Subject: Re: pipelight lacks mozilla plugin
+Date: Sat, 21 Jan 2017 12:25:14 +0000
+Message-ID: <21004.c274258618@nixpkgs.nixlore.dev>
+In-Reply-To: <21004@nixpkgs.nixlore.dev>
+References: <21004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20656
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21004#issuecomment-274258618
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4884fa45028e0105b0503fb933f522fddf4df90d.
+Pipelight is now officially discontinued: http://pipelight.net/
+
+I found some issues with the nixpkgs package[1], but fixing those didn't fix HBO Nordic :-)
+
+[1] A bad substituteInPlace messing up a "cabextract" function name, wrong --wine-path=... pointing to a directory instead of wine binary, reference to /usr/bin/id. Found via "pipelight-plugin --system-check".
