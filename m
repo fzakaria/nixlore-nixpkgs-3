@@ -1,32 +1,23 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.gi-pangocairo fails to build
-Date: Sat, 21 Jan 2017 20:51:02 +0000
-Message-ID: <21993.c274287469@nixpkgs.nixlore.dev>
-In-Reply-To: <21993@nixpkgs.nixlore.dev>
-References: <21993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add nix-prefetch-source
+Date: Sat, 21 Jan 2017 21:03:08 +0000
+Message-ID: <21734.rc97206444@nixpkgs.nixlore.dev>
+In-Reply-To: <21734.patch.fd92dd062336@nixpkgs.nixlore.dev>
+References: <21734@nixpkgs.nixlore.dev> <21734.patch.fd92dd062336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21993#issuecomment-274287469
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21734#discussion_r97206444
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try putting the following in `nixpkgs/pkgs/development/haskell-modules/configuration-common.nix`:
+> diff --git a/pkgs/tools/package-management/nix-update-source/default.nix b/pkgs/tools/package-management/nix-update-source/default.nix
+> @@ -0,0 +1,27 @@
+> +{ lib, pkgs, fetchurl, python3Packages, nix-prefetch-scripts }:
+> +python3Packages.buildPythonApplication rec {
+> +  version = "0.2.1";
+> +  name = "nix-update-source-${version}";
+> +  src = fetchurl {
 
-```
-  gi-pangocairo = overrideCabal (super.gi-pangocairo.overrideScope (self: super: {
-    haskell-gi = super.haskell-gi_0_20;
-    haskell-gi-base = super.haskell-gi-base_0_20;
-    gi-gobject = super.gi-gobject_2_0_11;
-  })) (old: with pkgs; {
-    libraryPkgconfigDepends = [ pango.dev cairo gobjectIntrospection ];
-    preConfigure = ''export HASKELL_GI_GIR_SEARCH_PATH=${pango.dev}/share/gir-1.0'';
-    preCompileBuildDriver = ''
-      PKG_CONFIG_PATH+=":${pango.dev}/lib/pkgconfig:${cairo}/lib/pkgconfig"
-      setupCompileFlags+=" $(pkg-config --libs pangocairo cairo-gobject)"
-    '';
-  });
-```
-
-It builds but I never tested that it works. There is probably a better way to do the pkgconfig/gir search path thing.
+`fetchFromGitHub`
