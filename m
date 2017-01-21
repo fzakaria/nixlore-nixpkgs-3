@@ -1,34 +1,37 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "Thane Gill" <me@thanegill.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix syncthing-gtk hard coded paths
-Date: Sat, 21 Jan 2017 06:09:35 +0000
-Message-ID: <22012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix syncthing-gtk hard coded paths
+Date: Sat, 21 Jan 2017 06:09:36 +0000
+Message-ID: <22012.patch.bdd5b81f5656@nixpkgs.nixlore.dev>
+In-Reply-To: <22012@nixpkgs.nixlore.dev>
+References: <22012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22012/commits/bdd5b81f565619efd4bccf634fd69b716309969f
 X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-syncthing-gtk.desktop link is broken.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22012
-base-commit: df89b9b9e98d6cd7a1ab7bf3532ff5f79b7ffa57
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ffb1aefdd336..d6456c13645a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -25264,9 +25264,11 @@ in {
+     '';
+ 
+     patchPhase = ''
+-      substituteInPlace "scripts/syncthing-gtk" \
+-              --replace "/usr/share" "$out/share"
+-      substituteInPlace setup.py --replace "version = get_version()" "version = '${version}'"
++        substituteInPlace setup.py --replace "version = get_version()" "version = '${version}'"
++        substituteInPlace scripts/syncthing-gtk --replace "/usr/share" "$out/share"
++        substituteInPlace syncthing_gtk/app.py --replace "/usr/share" "$out/share"
++        substituteInPlace syncthing_gtk/wizard.py --replace "/usr/share" "$out/share"
++        substituteInPlace syncthing-gtk.desktop --replace "/usr/bin/syncthing-gtk" "$out/bin/syncthing-gtk"
+     '';
+ 
+     meta = {
