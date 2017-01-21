@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildRustPackage: use frozen cargo fetches
-Date: Sat, 21 Jan 2017 18:06:46 +0000
-Message-ID: <22021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildRustPackage: use frozen cargo fetches
+Date: Sat, 21 Jan 2017 18:06:47 +0000
+Message-ID: <22021.patch.3d855d1c29f2@nixpkgs.nixlore.dev>
+In-Reply-To: <22021@nixpkgs.nixlore.dev>
+References: <22021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22021/commits/3d855d1c29f2542bae0ce910d9614ac0dfeaa001
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,26 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 cargo will not try to download anything from the web but will instead
 return a clean error message stating which dependency is not up to date.
-
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/rust/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22021
-base-commit: fc8233a64f49207bcb7a1774eba4e1384dfce200
+diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+index a69ef5c6b07f..ae1ae3b75742 100644
+--- a/pkgs/build-support/rust/default.nix
++++ b/pkgs/build-support/rust/default.nix
+@@ -71,7 +71,7 @@ in stdenv.mkDerivation (args // {
+     (
+         cd $sourceRoot
+ 
+-        cargo fetch
++        cargo fetch --frozen
+         cargo clean
+     )
+   '' + (args.postUnpack or "");
