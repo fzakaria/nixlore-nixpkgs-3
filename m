@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update django guardian
-Date: Sat, 21 Jan 2017 21:46:51 +0000
-Message-ID: <22025.c274290411@nixpkgs.nixlore.dev>
-In-Reply-To: <22025@nixpkgs.nixlore.dev>
-References: <22025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: 11.0.0 -> 11.0.1
+Date: Sat, 21 Jan 2017 22:26:11 +0000
+Message-ID: <22024.merged.1485037571@nixpkgs.nixlore.dev>
+In-Reply-To: <22024@nixpkgs.nixlore.dev>
+References: <22024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22025#issuecomment-274290411
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22024
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lsix, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
+Merged into master as 8642b6ce996b187a30e2d45bdedb0d553517e5bf.
