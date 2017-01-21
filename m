@@ -1,27 +1,33 @@
-From: "kierdavis" <kierdavis@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boinc service: optionally use a FHS environment
-Date: Sat, 21 Jan 2017 19:13:23 +0000
-Message-ID: <21890.rc97204398@nixpkgs.nixlore.dev>
-In-Reply-To: <21890.rc96122206@nixpkgs.nixlore.dev>
-References: <21890@nixpkgs.nixlore.dev> <21890.rc96122206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ocamlPackages.apron: init at 20160125
+Date: Sat, 21 Jan 2017 19:47:02 +0000
+Message-ID: <22023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21890#discussion_r97204398
-X-GitHub-Login: kierdavis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22023
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/computing/boinc/client.nix b/nixos/modules/services/computing/boinc/client.nix
-> @@ -6,6 +6,24 @@ let
-> [...]
-> +      extraBuildCommands = ''
-> +        if [ -e lib/vendors ]; then
-> +          chmod +w etc
-> +          mkdir -p etc/OpenCL
-> +          ln -s $(realpath lib/vendors) etc/OpenCL/vendors
-> +          chmod -w etc
-> +        fi
-> +      '';
+###### Motivation for this change
 
-@abbradar awesome, thanks. It'll still need to optionally depend on `nvidia_x11` since the CUDA libraries are required as well for NVIDIA support, but I'll make OpenCL support a separate option that pulls in `ocl-icd`. This new option ought to cover AMD and Intel GPUs as well.
+APRON is an OCaml library that is dedicated to the static analysis of the numerical variables of a program by Abstract Interpretation. It is in particular used in the Frama-C static analyzer.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22023
+base-commit: 3c49d9788cb489c76eeeea00511d55a76e5bff92
