@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "timbertson" <timbertson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.0.45 -> 1.0.47 (#21856) (backport to 16.09)
-Date: Sat, 21 Jan 2017 12:17:05 +0000
-Message-ID: <22011.closed.1485001025@nixpkgs.nixlore.dev>
-In-Reply-To: <22011@nixpkgs.nixlore.dev>
-References: <22011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add nix-prefetch-source
+Date: Sat, 21 Jan 2017 12:20:07 +0000
+Message-ID: <21734.c274258377@nixpkgs.nixlore.dev>
+In-Reply-To: <21734@nixpkgs.nixlore.dev>
+References: <21734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22011
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21734#issuecomment-274258377
+X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+OK, https://github.com/timbertson/nix-update-source it is! I've pushed new code to this branch to reflect the rename.
