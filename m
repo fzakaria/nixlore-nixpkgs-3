@@ -1,78 +1,66 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ocamlPackages.mlgmpidl: init at 1.2.4
-Date: Sat, 21 Jan 2017 19:47:04 +0000
-Message-ID: <22023.patch.2f2fbc9966f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ocamlPackages.apron: init at 20160125
+Date: Sat, 21 Jan 2017 19:47:05 +0000
+Message-ID: <22023.patch.67a583333057@nixpkgs.nixlore.dev>
 In-Reply-To: <22023@nixpkgs.nixlore.dev>
 References: <22023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22023/commits/2f2fbc9966f56789d6f513ba7d57cea6b5797d7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22023/commits/67a583333057efd0ba1b16af6388881c365c703e
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mlgmpidl is an OCaml interface to the GMP library.
+APRON is an OCaml library of numerical abstract domains
 
-Homepage: https://www.inrialpes.fr/pop-art/people/bjeannet/mlxxxidl-forge/mlgmpidl/
+Homepage: http://apron.cri.ensmp.fr/library/
 ---
- .../ocaml-modules/mlgmpidl/default.nix        | 36 +++++++++++++++++++
+ .../ocaml-modules/apron/default.nix           | 24 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/mlgmpidl/default.nix
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/apron/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/mlgmpidl/default.nix b/pkgs/development/ocaml-modules/mlgmpidl/default.nix
+diff --git a/pkgs/development/ocaml-modules/apron/default.nix b/pkgs/development/ocaml-modules/apron/default.nix
 new file mode 100644
-index 000000000000..7e12abe386b8
+index 000000000000..0e73c6a73d31
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/mlgmpidl/default.nix
-@@ -0,0 +1,36 @@
-+{ stdenv, fetchFromGitHub, ocaml, findlib, camlidl, gmp, mpfr }:
++++ b/pkgs/development/ocaml-modules/apron/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchzip, perl, gmp, mpfr, ppl, ocaml, findlib, camlidl, mlgmpidl }:
 +
 +stdenv.mkDerivation rec {
-+  name = "ocaml${ocaml.version}-mlgmpidl-${version}";
-+  version = "1.2.4";
-+  src = fetchFromGitHub {
-+    owner = "nberth";
-+    repo = "mlgmpidl";
-+    rev = version;
-+    sha256 = "09f9rk2bavhb7cdwjpibjf8bcjk59z85ac9dr8nvks1s842dp65s";
++  name = "ocaml${ocaml.version}-apron-${version}";
++  version = "20160125";
++  src = fetchzip {
++    url = "http://apron.gforge.inria.fr/apron-${version}.tar.gz";
++    sha256 = "1a7b7b9wsd0gdvm41lgg6ayb85wxc2a3ggcrghy4qiphs4b9v4m4";
 +  };
 +
-+  buildInputs = [ gmp mpfr ocaml findlib camlidl ];
++  buildInputs = [ perl gmp mpfr ppl ocaml findlib camlidl ];
++  propagatedBuildInputs = [ mlgmpidl ];
 +
-+  configurePhase = ''
-+    cp Makefile.config.model Makefile.config
-+    sed -i Makefile.config \
-+      -e 's|^MLGMPIDL_PREFIX.*$|MLGMPIDL_PREFIX = $out|' \
-+      -e 's|^GMP_PREFIX.*$|GMP_PREFIX = ${gmp.dev}|' \
-+      -e 's|^MPFR_PREFIX.*$|MPFR_PREFIX = ${mpfr.dev}|' \
-+      -e 's|^CAMLIDL_DIR.*$|CAMLIDL_DIR = ${camlidl}/lib/ocaml/${ocaml.version}/site-lib/camlidl|'
-+    echo HAS_NATIVE_PLUGINS = 1 >> Makefile.config
-+    sed -i Makefile \
-+      -e 's|^	/bin/rm |	rm |'
-+  '';
-+
++  prefixKey = "-prefix ";
 +  createFindlibDestdir = true;
 +
 +  meta = {
-+    description = "OCaml interface to the GMP library";
-+    homepage = https://www.inrialpes.fr/pop-art/people/bjeannet/mlxxxidl-forge/mlgmpidl/;
 +    license = stdenv.lib.licenses.lgpl21;
-+    inherit (ocaml.meta) platforms;
++    homepage = http://apron.cri.ensmp.fr/library/;
 +    maintainers = [ stdenv.lib.maintainers.vbgl ];
++    description = "Numerical abstract domain library";
++    inherit (ocaml.meta) platforms;
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 91e349eede99..c66bd2e518f0 100644
+index c66bd2e518f0..4b4d1e150b38 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -263,6 +263,8 @@ let
+@@ -20,6 +20,8 @@ let
  
-     mlgmp =  callPackage ../development/ocaml-modules/mlgmp { };
+     ansiterminal = callPackage ../development/ocaml-modules/ansiterminal { };
  
-+    mlgmpidl =  callPackage ../development/ocaml-modules/mlgmpidl { };
++    apron = callPackage ../development/ocaml-modules/apron { };
 +
-     nocrypto =  callPackage ../development/ocaml-modules/nocrypto {
-       lwt = ocaml_lwt;
-     };
+     asn1-combinators = callPackage ../development/ocaml-modules/asn1-combinators { };
+ 
+     astring = callPackage ../development/ocaml-modules/astring { };
