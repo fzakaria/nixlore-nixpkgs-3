@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stripHash documentation functionality mismatch
-Date: Thu, 15 Dec 2016 21:21:18 +0000
-Message-ID: <4045.closed.1481836878@nixpkgs.nixlore.dev>
-In-Reply-To: <4045@nixpkgs.nixlore.dev>
-References: <4045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add cross-compilation support for go compiler
+Date: Sat, 21 Jan 2017 23:54:41 +0000
+Message-ID: <3603.c274296436@nixpkgs.nixlore.dev>
+In-Reply-To: <3603@nixpkgs.nixlore.dev>
+References: <3603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4045
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3603#issuecomment-274296436
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I *think* this is resolved, thanks to the latest Go releases; closing.
