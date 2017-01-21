@@ -1,33 +1,31 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ocamlPackages.apron: init at 20160125
-Date: Sat, 21 Jan 2017 19:47:02 +0000
-Message-ID: <22023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] camlidl: fix build with OCaml 4.03
+Date: Sat, 21 Jan 2017 19:47:03 +0000
+Message-ID: <22023.patch.0121066f5f34@nixpkgs.nixlore.dev>
+In-Reply-To: <22023@nixpkgs.nixlore.dev>
+References: <22023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22023/commits/0121066f5f34701a4c404d04434083fb83f82942
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-APRON is an OCaml library that is dedicated to the static analysis of the numerical variables of a program by Abstract Interpretation. It is in particular used in the Frama-C static analyzer.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+ by making warning 31 non fatal
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/22023
-base-commit: 3c49d9788cb489c76eeeea00511d55a76e5bff92
+ pkgs/development/tools/ocaml/camlidl/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/tools/ocaml/camlidl/default.nix b/pkgs/development/tools/ocaml/camlidl/default.nix
+index feedd8835485..780862b6727f 100644
+--- a/pkgs/development/tools/ocaml/camlidl/default.nix
++++ b/pkgs/development/tools/ocaml/camlidl/default.nix
+@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
+     substituteInPlace config/Makefile --replace BINDIR=/usr/local/bin BINDIR=$out
+     substituteInPlace config/Makefile --replace OCAMLLIB=/usr/local/lib/ocaml OCAMLLIB=$out/lib/ocaml/${ocaml.version}/site-lib/camlidl
+     substituteInPlace config/Makefile --replace CPP=/lib/cpp CPP=${stdenv.cc}/bin/cpp
++    substituteInPlace config/Makefile --replace "OCAMLC=ocamlc -g" "OCAMLC=ocamlc -g -warn-error -31"
+     mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/camlidl/caml
+   '';
+ 
