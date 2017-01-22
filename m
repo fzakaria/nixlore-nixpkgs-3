@@ -1,31 +1,27 @@
-From: "Alexander Batischev" <eual.jp@gmail.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paratype-pt-sane: s/sane/sans/
-Date: Sun, 22 Jan 2017 12:47:01 +0000
-Message-ID: <22029.patch.733365b22f53@nixpkgs.nixlore.dev>
-In-Reply-To: <22029@nixpkgs.nixlore.dev>
-References: <22029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coq_HEAD: Update to the latest commit
+Date: Sun, 22 Jan 2017 12:49:21 +0000
+Message-ID: <21822.rc97221844@nixpkgs.nixlore.dev>
+In-Reply-To: <21822.rc97219431@nixpkgs.nixlore.dev>
+References: <21822@nixpkgs.nixlore.dev> <21822.rc97219431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22029/commits/733365b22f5351494ae1fc5fd8e708ddf4890c6d
-X-GitHub-Login: Minoru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21822#discussion_r97221844
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/paratype-pt/sans.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/science/logic/coq/HEAD.nix b/pkgs/applications/science/logic/coq/HEAD.nix
+> @@ -1,31 +1,34 @@
+> [...]
+>  in
+>  
+>  stdenv.mkDerivation {
+>    name = "coq-${version}";
+>  
+>    inherit coq-version;
+> -  inherit ocaml camlp5;
+> +  inherit ocaml findlib lablgtk camlp5;
 
-diff --git a/pkgs/data/fonts/paratype-pt/sans.nix b/pkgs/data/fonts/paratype-pt/sans.nix
-index 2958611e474b..fe9d30854708 100644
---- a/pkgs/data/fonts/paratype-pt/sans.nix
-+++ b/pkgs/data/fonts/paratype-pt/sans.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, unzip }:
- 
- stdenv.mkDerivation rec {
--  name = "paratype-pt-sane";
-+  name = "paratype-pt-sans";
- 
-   src = fetchurl rec {
-     url = "http://www.paratype.ru/uni/public/PTSans.zip";
+There are several ways to specify the scope (in all-packages.nix, in the let clause, or casted in inherit and buildInputs), I picked the `let` option because it is most localized within each packages nix file. If it were to be casted in inherit and buildInputs it'd be too verbose.
