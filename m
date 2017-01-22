@@ -1,87 +1,109 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] firewall: disable conntrack helper autoloading by default
-Date: Sun, 22 Jan 2017 16:35:37 +0000
-Message-ID: <22034.patch.8322a12ef2ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tests/nat: add test for conntrack helper autoloading
+Date: Sun, 22 Jan 2017 16:35:38 +0000
+Message-ID: <22034.patch.2d9152d509da@nixpkgs.nixlore.dev>
 In-Reply-To: <22034@nixpkgs.nixlore.dev>
 References: <22034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22034/commits/8322a12ef2ce6ea5a239b2221aa6f9a2fe84d904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22034/commits/2d9152d509da7fb6b4d156b094ca7525358634bd
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was disabled in the Linux kernel since 4.7 and poses a security risk
-if not configured properly.
-
-https://git.kernel.org/cgit/linux/kernel/git/stable/linux-stable.git/commit/?id=486dcf43da7815baa615822f3e46883ccca5400f
 ---
- nixos/modules/services/networking/firewall.nix | 17 ++++++++++-------
- nixos/tests/nat.nix                            |  3 ---
- 2 files changed, 10 insertions(+), 10 deletions(-)
+ nixos/release.nix   |  1 +
+ nixos/tests/nat.nix | 47 ++++++++++++++++++++++++++++++---------------
+ 2 files changed, 33 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
-index 0b0ee57cf7ad..34b731ad35c9 100644
---- a/nixos/modules/services/networking/firewall.nix
-+++ b/nixos/modules/services/networking/firewall.nix
-@@ -425,7 +425,7 @@ in
- 
-     networking.firewall.connectionTrackingModules = mkOption {
-       type = types.listOf types.str;
--      default = [ "ftp" ];
-+      default = [ ];
-       example = [ "ftp" "irc" "sane" "sip" "tftp" "amanda" "h323" "netbios_sn" "pptp" "snmp" ];
-       description =
-         ''
-@@ -434,9 +434,11 @@ in
- 
-           As helpers can pose as a security risk, it is advised to
-           set this to an empty list and disable the setting
--          networking.firewall.autoLoadConntrackHelpers
-+          networking.firewall.autoLoadConntrackHelpers unless you
-+          know what you are doing. Connection tracking is disabled
-+          by default.
- 
--          Loading of helpers is recommended to be done through the new
-+          Loading of helpers is recommended to be done through the
-           CT target.  More info:
-           https://home.regit.org/netfilter-en/secure-use-of-helpers/
-         '';
-@@ -444,7 +446,7 @@ in
- 
-     networking.firewall.autoLoadConntrackHelpers = mkOption {
-       type = types.bool;
--      default = true;
-+      default = false;
-       description =
-         ''
-           Whether to auto-load connection-tracking helpers.
-@@ -504,9 +506,10 @@ in
- 
-     environment.systemPackages = [ pkgs.iptables ] ++ cfg.extraPackages;
- 
--    boot.kernelModules = map (x: "nf_conntrack_${x}") cfg.connectionTrackingModules;
--    boot.extraModprobeConfig = optionalString (!cfg.autoLoadConntrackHelpers) ''
--      options nf_conntrack nf_conntrack_helper=0
-+    boot.kernelModules = (optional cfg.autoLoadConntrackHelpers "nf_conntrack")
-+      ++ map (x: "nf_conntrack_${x}") cfg.connectionTrackingModules;
-+    boot.extraModprobeConfig = optionalString cfg.autoLoadConntrackHelpers ''
-+      options nf_conntrack nf_conntrack_helper=1
-     '';
- 
-     assertions = [ { assertion = (cfg.checkReversePath != false) || kernelHasRPFilter;
+diff --git a/nixos/release.nix b/nixos/release.nix
+index dfa9b67654fb..2d78a4db9736 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -273,6 +273,7 @@ in rec {
+   tests.mysql = callTest tests/mysql.nix {};
+   tests.mysqlReplication = callTest tests/mysql-replication.nix {};
+   tests.nat.firewall = callTest tests/nat.nix { withFirewall = true; };
++  tests.nat.firewall-conntrack = callTest tests/nat.nix { withFirewall = true; withConntrackHelpers = true; };
+   tests.nat.standalone = callTest tests/nat.nix { withFirewall = false; };
+   tests.networking.networkd = callSubTests tests/networking.nix { networkd = true; };
+   tests.networking.scripted = callSubTests tests/networking.nix { networkd = false; };
 diff --git a/nixos/tests/nat.nix b/nixos/tests/nat.nix
-index 4fbf64462682..b16260be38c4 100644
+index b16260be38c4..74e20bff8d81 100644
 --- a/nixos/tests/nat.nix
 +++ b/nixos/tests/nat.nix
-@@ -65,9 +65,6 @@ import ./make-test.nix ({ pkgs, withFirewall, ... }:
+@@ -3,34 +3,47 @@
+ # client on the inside network, a server on the outside network, and a
+ # router connected to both that performs Network Address Translation
+ # for the client.
+-import ./make-test.nix ({ pkgs, withFirewall, ... }:
++import ./make-test.nix ({ pkgs, lib, withFirewall, withConntrackHelpers ? false, ... }:
+   let
+     unit = if withFirewall then "firewall" else "nat";
+   in
+   {
+-    name = "nat${if withFirewall then "WithFirewall" else "Standalone"}";
+-  meta = with pkgs.stdenv.lib.maintainers; {
++    name = "nat" + (if withFirewall then "WithFirewall" else "Standalone")
++                 + (lib.optionalString withConntrackHelpers "withConntrackHelpers");
++    meta = with pkgs.stdenv.lib.maintainers; {
+       maintainers = [ eelco chaoflow rob wkennington ];
+     };
+ 
+     nodes =
+       { client =
+           { config, pkgs, nodes, ... }:
+-          { virtualisation.vlans = [ 1 ];
+-            networking.firewall.allowPing = true;
+-            networking.defaultGateway =
+-              (pkgs.lib.head nodes.router.config.networking.interfaces.eth2.ip4).address;
+-          };
++          lib.mkMerge [
++            { virtualisation.vlans = [ 1 ];
++              networking.firewall.allowPing = true;
++              networking.defaultGateway =
++                (pkgs.lib.head nodes.router.config.networking.interfaces.eth2.ip4).address;
++            }
++            (lib.optionalAttrs withConntrackHelpers {
++              networking.firewall.connectionTrackingModules = [ "ftp" ];
++              networking.firewall.autoLoadConntrackHelpers = true;
++            })
++          ];
+ 
+         router =
+           { config, pkgs, ... }:
+-          { virtualisation.vlans = [ 2 1 ];
+-            networking.firewall.enable = withFirewall;
+-            networking.firewall.allowPing = true;
+-            networking.nat.enable = true;
+-            networking.nat.internalIPs = [ "192.168.1.0/24" ];
+-            networking.nat.externalInterface = "eth1";
+-          };
++          lib.mkMerge [
++            { virtualisation.vlans = [ 2 1 ];
++              networking.firewall.enable = withFirewall;
++              networking.firewall.allowPing = true;
++              networking.nat.enable = true;
++              networking.nat.internalIPs = [ "192.168.1.0/24" ];
++              networking.nat.externalInterface = "eth1";
++            }
++            (lib.optionalAttrs withConntrackHelpers {
++              networking.firewall.connectionTrackingModules = [ "ftp" ];
++              networking.firewall.autoLoadConntrackHelpers = true;
++            })
++          ];
+ 
+         server =
+           { config, pkgs, ... }:
+@@ -65,6 +78,10 @@ import ./make-test.nix ({ pkgs, withFirewall, ... }:
          $server->succeed("echo Hello World > /home/ftp/foo.txt");
          $client->succeed("curl -v ftp://server/foo.txt >&2");
  
--        # Test whether active FTP works.
--        $client->succeed("curl -v -P - ftp://server/foo.txt >&2");
--
++        # Test whether active FTP works.
++        $client->${if withConntrackHelpers then "succeed" else "fail"}(
++          "curl -v -P - ftp://server/foo.txt >&2");
++
          # Test ICMP.
          $client->succeed("ping -c 1 router >&2");
          $router->succeed("ping -c 1 client >&2");
