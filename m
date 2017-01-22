@@ -1,48 +1,47 @@
 From: "Corbin" <cds@corbinsimpson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.foolscap: 0.10.1 -> 0.12.6
-Date: Sun, 22 Jan 2017 04:49:42 +0000
-Message-ID: <22028.patch.a1906fb54136@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] tahoelafs: 1.11.0 -> 1.12.1
+Date: Sun, 22 Jan 2017 04:49:43 +0000
+Message-ID: <22028.patch.c90cab9d8ae1@nixpkgs.nixlore.dev>
 In-Reply-To: <22028@nixpkgs.nixlore.dev>
 References: <22028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22028/commits/a1906fb54136a046fc7667578a240d3d7eb32ec6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22028/commits/c90cab9d8ae1c164656e4bc87b8b4c706160ac1e
 X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ pkgs/tools/networking/p2p/tahoe-lafs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 039779361210..4d9ebdca2e50 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11778,14 +11778,21 @@ in {
-   });
+diff --git a/pkgs/tools/networking/p2p/tahoe-lafs/default.nix b/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
+index 6b88d2d2b7df..4bdc630efd79 100644
+--- a/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
++++ b/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
+@@ -6,13 +6,13 @@
+ # some loss of functionality because of it.
  
-   foolscap = buildPythonPackage (rec {
--    name = "foolscap-0.10.1";
-+    name = "foolscap-${version}";
-+    version = "0.12.6";
+ pythonPackages.buildPythonApplication rec {
+-  version = "1.11.0";
++  version = "1.12.1";
+   name = "tahoe-lafs-${version}";
+   namePrefix = "";
  
-     src = pkgs.fetchurl {
--      url = "http://foolscap.lothar.com/releases/${name}.tar.gz";
--      sha256 = "1wrnbdq3y3lfxnhx30yj9xbr3iy9512jb60k8qi1da1phalnwz5x";
-+      url = "mirror://pypi/f/foolscap/${name}.tar.gz";
-+      sha256 = "1bpmqq6485mmr5jza9q2c55l9m1bfsvsbd9drsip7p5qcsi22jrz";
-     };
+   src = fetchurl {
+     url = "https://tahoe-lafs.org/downloads/tahoe-lafs-${version}.tar.bz2";
+-    sha256 = "0hrp87rarbmmpnrxk91s83h6irkykds3pl263dagcddbdl5inqdi";
++    sha256 = "0x9f1kjym1188fp6l5sqy0zz8mdb4xw861bni2ccv26q482ynbks";
+   };
  
--    propagatedBuildInputs = [ self.twisted self.pyopenssl self.service-identity ];
-+    propagatedBuildInputs = with self; [ mock twisted pyopenssl service-identity ];
-+
-+    checkPhase = ''
-+      # Either uncomment this, or remove this custom check phase entirely, if
-+      # you wish to do battle with the foolscap tests. ~ C.
-+      # trial foolscap
-+    '';
+   patchPhase = ''
+@@ -36,7 +36,7 @@ pythonPackages.buildPythonApplication rec {
+   propagatedBuildInputs = with pythonPackages; [
+     twisted foolscap nevow simplejson zfec pycryptopp darcsver
+     setuptoolsTrial setuptoolsDarcs pycrypto pyasn1 zope_interface
+-    service-identity
++    service-identity pyyaml
+   ];
  
-     meta = {
-       homepage = http://foolscap.lothar.com/;
+   postInstall = ''
