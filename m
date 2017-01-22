@@ -1,25 +1,22 @@
-From: "joncojonathan" <joncojonathan@users.noreply.github.com>
+From: "jpierre03" <jpierre03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Updated_versions_of_various_Jetbrains_applicati?= =?utf-8?q?ons,_including_PHPStor=E2=80=A6?=
-Date: Sun, 22 Jan 2017 15:51:26 +0000
-Message-ID: <22030.rc97226206@nixpkgs.nixlore.dev>
-In-Reply-To: <22030.rc97225357@nixpkgs.nixlore.dev>
-References: <22030@nixpkgs.nixlore.dev> <22030.rc97225357@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild overwrites existing files in /etc
+Date: Sun, 22 Jan 2017 15:55:38 +0000
+Message-ID: <22005.c274339140@nixpkgs.nixlore.dev>
+In-Reply-To: <22005@nixpkgs.nixlore.dev>
+References: <22005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22030#discussion_r97226206
-X-GitHub-Login: joncojonathan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22005#issuecomment-274339140
+X-GitHub-Login: jpierre03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/idea/default.nix b/pkgs/applications/editors/idea/default.nix
-> @@ -340,12 +340,12 @@ in
->  
->    datagrip = buildDataGrip rec {
->      name = "datagrip-${version}";
-> -    version = "2016.3.2";
-> +    version = "2016.3";
+@bennofs 
+1. IMHO, a failure should trigger an error.
+2. add a file in /etc/xxx is supported in nixos with `environment.etc` attribute
 
-@globin @Mic92 I've updated the commit message and corrected the datagrip version.  I've also corrected the hash for it as that seems to have regressed.
+Example: 
+ `environment.etc."pulse/daemon.conf".text = "flat-volumes = no"`
 
-I've tested datagrip too.
+an existing file can be fetched with `builtins.readFile`
