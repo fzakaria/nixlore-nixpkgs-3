@@ -1,16 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Termite broken
-Date: Sun, 22 Jan 2017 09:51:50 +0000
-Message-ID: <22026.c274320730@nixpkgs.nixlore.dev>
-In-Reply-To: <22026@nixpkgs.nixlore.dev>
-References: <22026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtags: 2.3 -> 2.8
+Date: Sun, 22 Jan 2017 10:23:10 +0000
+Message-ID: <21909.c274322200@nixpkgs.nixlore.dev>
+In-Reply-To: <21909@nixpkgs.nixlore.dev>
+References: <21909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22026#issuecomment-274320730
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21909#issuecomment-274322200
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dependency it needs is not in NixPkgs, so it has to be packaged and
-nobody cared enough to do it.
+@Mic92 The rtags maintainer fixed the bug in upstream and i pinned the release to that commit. I've asked for a release tag and will deliver that asap. Now we can merge this PR.
