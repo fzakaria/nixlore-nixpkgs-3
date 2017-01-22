@@ -1,18 +1,34 @@
-From: "rht" <rht@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coq_HEAD: Update to the latest commit
-Date: Sun, 22 Jan 2017 17:22:14 +0000
-Message-ID: <21822.c274344509@nixpkgs.nixlore.dev>
-In-Reply-To: <21822@nixpkgs.nixlore.dev>
-References: <21822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rkt: 1.22.0 -> 1.23.0
+Date: Sun, 22 Jan 2017 17:22:24 +0000
+Message-ID: <22035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21822#issuecomment-274344509
-X-GitHub-Login: rht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22035
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, fine, in C-like langs, typecasting / type conversion can't be stated as a stand-alone expression, while `++` could.
+###### Motivation for this change
+Update
 
-Since version MUST start with a number, so I suppose it should inserted into the name attribute.
-The point of this PR is to update the coq_HEAD version (making the package name properly formed, when it previously wasn't, is a side effect).
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22035
+base-commit: fc8233a64f49207bcb7a1774eba4e1384dfce200
