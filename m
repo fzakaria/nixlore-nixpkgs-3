@@ -1,47 +1,133 @@
 From: "Shaun Sharples" <shaun.sharples@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] factorio: 0.13.20 -> 0.14.21
-Date: Sun, 22 Jan 2017 16:03:50 +0000
-Message-ID: <22032.patch.4352e7c355ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] factorio: settings moved from command-line options to server-settings.json
+Date: Sun, 22 Jan 2017 16:03:51 +0000
+Message-ID: <22032.patch.0fe50d78ae57@nixpkgs.nixlore.dev>
 In-Reply-To: <22032@nixpkgs.nixlore.dev>
 References: <22032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22032/commits/4352e7c355adb78a2a56917060052aee42fd1e05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22032/commits/0fe50d78ae57e18fb05df0d28249de2eb13f02c4
 X-GitHub-Login: bflyblue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/factorio/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/games/factorio.nix | 86 ++++++++++++++++++++++-
+ 1 file changed, 84 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
-index fe01667f5318..e071edfeb815 100644
---- a/pkgs/games/factorio/default.nix
-+++ b/pkgs/games/factorio/default.nix
-@@ -10,7 +10,7 @@ assert releaseType == "alpha" || releaseType == "headless";
- 
- with stdenv.lib;
- let
--  version = "0.13.20";
-+  version = "0.14.21";
-   isHeadless = releaseType == "headless";
- 
-   arch = if stdenv.system == "x86_64-linux" then {
-@@ -27,12 +27,12 @@ let
-     url = "https://www.factorio.com/get-download/${version}/${releaseType}/${arch.inUrl}";
-     name = "factorio_${releaseType}_${arch.inTar}-${version}.tar.gz";
-     x64 = {
--      headless = fetchurl        { inherit name url; sha256 = "0nf1sxcgnbx52iwx7jgkjxass10lzz1iyskvgk0gq3ky9cg4ixfb"; };
--      alpha = authenticatedFetch { inherit      url; sha256 = "0rgjdxdcqf9m3ghzr076q3xi1g01ix14jldjwn6jgnvggzqkph9l"; };
-+      headless = fetchurl        { inherit name url; sha256 = "0bx4fq46781vv9vr0ciyckaskksjrqikvcdv1yz0wj8mrb2j08cw"; };
-+      alpha = authenticatedFetch { inherit      url; sha256 = "067p1i5wcxk88kmblyklc4lh8fqjc5pqjdarvhjz420vqmdls7k6"; };
+diff --git a/nixos/modules/services/games/factorio.nix b/nixos/modules/services/games/factorio.nix
+index 0369752997a7..68ebcf35f6b0 100644
+--- a/nixos/modules/services/games/factorio.nix
++++ b/nixos/modules/services/games/factorio.nix
+@@ -14,6 +14,31 @@ let
+     read-data=${factorio}/share/factorio/data
+     write-data=${stateDir}
+   '';
++  serverSettings = {
++    name = cfg.game-name;
++    description = cfg.description;
++    visibility = {
++      public = cfg.public;
++      lan = cfg.lan;
++    };
++    username = cfg.username;
++    password = cfg.password;
++    token = cfg.token;
++    game_password = cfg.game-password;
++    require_user_verification = true;
++    max_upload_in_kilobytes_per_second = 0;
++    minimum_latency_in_ticks = 0;
++    ignore_player_limit_for_returning_players = false;
++    allow_commands = "admins-only";
++    autosave_interval = cfg.autosave-interval;
++    autosave_slots = 5;
++    afk_autokick_interval = 0;
++    auto_pause = true;
++    only_admins_can_pause_the_game = true;
++    autosave_only_on_server = true;
++    admins = [];
++  };
++  serverSettingsFile = pkgs.writeText "server-settings.json" (builtins.toJSON (filterAttrsRecursive (n: v: v != null) serverSettings));
+   modDir = pkgs.factorio-mkModDirDrv cfg.mods;
+ in
+ {
+@@ -67,12 +92,68 @@ in
+           derivations via nixos-channel. Until then, this is for experts only.
+         '';
+       };
++      game-name = mkOption {
++        type = types.nullOr types.string;
++        default = "Factorio Game";
++        description = ''
++          Name of the game as it will appear in the game listing.
++        '';
++      };
++      description = mkOption {
++        type = types.nullOr types.string;
++        default = "";
++        description = ''
++          Description of the game that will appear in the listing.
++        '';
++      };
++      public = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Game will be published on the official Factorio matching server.
++        '';
++      };
++      lan = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Game will be broadcast on LAN.
++        '';
++      };
++      username = mkOption {
++        type = types.nullOr types.string;
++        default = null;
++        description = ''
++          Your factorio.com login credentials. Required for games with visibility public.
++        '';
++      };
++      password = mkOption {
++        type = types.nullOr types.string;
++        default = null;
++        description = ''
++          Your factorio.com login credentials. Required for games with visibility public.
++        '';
++      };
++      token = mkOption {
++        type = types.nullOr types.string;
++        default = null;
++        description = ''
++          Authentication token. May be used instead of 'password' above.
++        '';
++      };
++      game-password = mkOption {
++        type = types.nullOr types.string;
++        default = null;
++        description = ''
++          Game password.
++        '';
++      };
+       autosave-interval = mkOption {
+         type = types.nullOr types.int;
+         default = null;
+-        example = 2;
++        example = 10;
+         description = ''
+-          The time, in minutes, between autosaves.
++          Autosave interval in minutes.
+         '';
+       };
      };
-     i386 = {
-       headless = abort "Factorio 32-bit headless binaries are not available for download.";
--      alpha = authenticatedFetch { inherit      url; sha256 = "0hda2z1q22xanl328kic5q09ck59mr3aa5cy4dbjv86s4dx9kxfq"; };
-+      alpha = authenticatedFetch { inherit      url; sha256 = "0iwhachp0z02w19x5y70qy3b0yp79dspawkcygdfna5cfqrybvx6"; };
-     };
-   };
- 
+@@ -120,6 +201,7 @@ in
+           "--config=${cfg.configFile}"
+           "--port=${toString cfg.port}"
+           "--start-server=${mkSavePath cfg.saveName}"
++          "--server-settings=${serverSettingsFile}"
+           (optionalString (cfg.mods != []) "--mod-directory=${modDir}")
+           (optionalString (cfg.autosave-interval != null) "--autosave-interval ${toString cfg.autosave-interval}")
+         ];
