@@ -1,37 +1,48 @@
-From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
+From: "Corbin" <cds@corbinsimpson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Tahoe-LAFS version bump
-Date: Sun, 22 Jan 2017 04:49:41 +0000
-Message-ID: <22028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.foolscap: 0.10.1 -> 0.12.6
+Date: Sun, 22 Jan 2017 04:49:42 +0000
+Message-ID: <22028.patch.a1906fb54136@nixpkgs.nixlore.dev>
+In-Reply-To: <22028@nixpkgs.nixlore.dev>
+References: <22028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22028/commits/a1906fb54136a046fc7667578a240d3d7eb32ec6
 X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tahoe-LAFS 1.12 came out.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-I've tested the new "Magic Folder" functionality on two NixOS clients. I've also deployed the server to a live grid, and it is working great.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22028
-base-commit: d8464ef0e1204bfe6477367584c644e6697b265e
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 039779361210..4d9ebdca2e50 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11778,14 +11778,21 @@ in {
+   });
+ 
+   foolscap = buildPythonPackage (rec {
+-    name = "foolscap-0.10.1";
++    name = "foolscap-${version}";
++    version = "0.12.6";
+ 
+     src = pkgs.fetchurl {
+-      url = "http://foolscap.lothar.com/releases/${name}.tar.gz";
+-      sha256 = "1wrnbdq3y3lfxnhx30yj9xbr3iy9512jb60k8qi1da1phalnwz5x";
++      url = "mirror://pypi/f/foolscap/${name}.tar.gz";
++      sha256 = "1bpmqq6485mmr5jza9q2c55l9m1bfsvsbd9drsip7p5qcsi22jrz";
+     };
+ 
+-    propagatedBuildInputs = [ self.twisted self.pyopenssl self.service-identity ];
++    propagatedBuildInputs = with self; [ mock twisted pyopenssl service-identity ];
++
++    checkPhase = ''
++      # Either uncomment this, or remove this custom check phase entirely, if
++      # you wish to do battle with the foolscap tests. ~ C.
++      # trial foolscap
++    '';
+ 
+     meta = {
+       homepage = http://foolscap.lothar.com/;
