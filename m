@@ -1,15 +1,23 @@
 From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtags: 2.3 -> 2.8
-Date: Sun, 22 Jan 2017 16:46:28 +0000
-Message-ID: <21909.merged.1485103588@nixpkgs.nixlore.dev>
-In-Reply-To: <21909@nixpkgs.nixlore.dev>
-References: <21909@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Updated_versions_of_various_Jetbrains_applicati?= =?utf-8?q?ons,_including_PHPStor=E2=80=A6?=
+Date: Sun, 22 Jan 2017 16:48:36 +0000
+Message-ID: <22030.rc97227448@nixpkgs.nixlore.dev>
+In-Reply-To: <22030.rc97225357@nixpkgs.nixlore.dev>
+References: <22030@nixpkgs.nixlore.dev> <22030.rc97225357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22030#discussion_r97227448
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01fef925fc6c7562e782e2c46b65c341803b825c.
+> diff --git a/pkgs/applications/editors/idea/default.nix b/pkgs/applications/editors/idea/default.nix
+> @@ -340,12 +340,12 @@ in
+>  
+>    datagrip = buildDataGrip rec {
+>      name = "datagrip-${version}";
+> -    version = "2016.3.2";
+> +    version = "2016.3";
+
+You don't seem to have pushed the fix to the downgrade, might need to git add before amending the commit
