@@ -1,19 +1,34 @@
-From: "jpierre03" <jpierre03@users.noreply.github.com>
+From: "alistairbill" <alistairbill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] DNS related changes
-Date: Sun, 22 Jan 2017 21:26:10 +0000
-Message-ID: <21999.c274360961@nixpkgs.nixlore.dev>
-In-Reply-To: <21999@nixpkgs.nixlore.dev>
-References: <21999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] msgpack-tools: init at 0.6
+Date: Sun, 22 Jan 2017 21:27:02 +0000
+Message-ID: <22039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21999#issuecomment-274360961
-X-GitHub-Login: jpierre03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22039
+X-GitHub-Login: alistairbill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj usually distincts packages updates are splitted in multiple PR.
+###### Motivation for this change
+msgpack-tools is a set of 2 useful utilities for converting between MessagePack and JSON format. It's useful both for debugging and for scripts that need to send MessagePack data.
 
-You PR mix package creation with package update and refactoring.
+###### Things done
 
-IMHO, your changeset could be merged faster splitted in 4 PR (dnschain, power dns, namecoind, dnscrypt)
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22039
+base-commit: 513a564fba82e0a001d6d4244d1f043f822ef236
