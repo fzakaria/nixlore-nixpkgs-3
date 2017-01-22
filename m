@@ -1,27 +1,17 @@
-From: "jpierre03" <jpierre03@users.noreply.github.com>
+From: "joncojonathan" <joncojonathan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] DNS related changes
-Date: Sun, 22 Jan 2017 21:31:17 +0000
-Message-ID: <21999.rc97234612@nixpkgs.nixlore.dev>
-In-Reply-To: <21999.patch.50e23ab57c01@nixpkgs.nixlore.dev>
-References: <21999@nixpkgs.nixlore.dev> <21999.patch.50e23ab57c01@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Updated_versions_of_various_Jetbrains_applicati?= =?utf-8?q?ons,_including_PHPStor=E2=80=A6?=
+Date: Sun, 22 Jan 2017 21:33:56 +0000
+Message-ID: <22030.c274361460@nixpkgs.nixlore.dev>
+In-Reply-To: <22030@nixpkgs.nixlore.dev>
+References: <22030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21999#discussion_r97234612
-X-GitHub-Login: jpierre03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22030#issuecomment-274361460
+X-GitHub-Login: joncojonathan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pdns-recursor.nix b/nixos/modules/services/networking/pdns-recursor.nix
-> @@ -0,0 +1,145 @@
-> [...]
-> +      example = { eth = "127.0.0.1:5353"; };
-> +      default = {};
-> +      description = ''
-> +        DNS zones to be forwarded to other servers.
-> +      '';
-> +    };
-> +
-> +    extraConfig = mkOption {
+@Mic92 @globin I think that's everything ironed out now.  I've also added the remaining jetbrains packages.
 
-An option to enable DNSSEC validation might be usefull https://doc.powerdns.com/md/recursor/dnssec/.
+Please let me know if you require anything further?
