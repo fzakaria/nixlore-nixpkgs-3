@@ -1,26 +1,35 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jpierre03" <jpierre03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coq_HEAD: Update to the latest commit
-Date: Sun, 22 Jan 2017 16:18:40 +0000
-Message-ID: <21822.c274340560@nixpkgs.nixlore.dev>
-In-Reply-To: <21822@nixpkgs.nixlore.dev>
-References: <21822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qgis: 2.16.2 -> 2.18.3
+Date: Sun, 22 Jan 2017 16:26:41 +0000
+Message-ID: <22033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21822#issuecomment-274340560
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22033
+X-GitHub-Login: jpierre03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I know, I was just using 'casting' to describe the parentheses syntax.
+###### Motivation for this change
 
-If you really want to compare with C or Java syntax, it is much more
-similar to an `if` construct (as in `if (b) ++x`; from this snippet, it
-would make no sense to refer only to the `(b) ++x` fragment).
+Upgrade QGis package with new release http://qgis.org/en/site/forusers/visualchangelog218/index.html
 
-Back to the topic of this PR, the Nixpkgs contributor guide has [clear
-recommendations on how to name
-packages](https://nixos.org/nixpkgs/manual/#sec-package-naming),
-specially when packaging “not a release but a commit from a repository”.
-So please prepend `unstable-` to the version attribute (or insert it in
-the name attribute).
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22033
+base-commit: cb602a472885f0b32c917b73ec1e5353f8e5e450
