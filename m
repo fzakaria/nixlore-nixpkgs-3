@@ -1,15 +1,15 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "moretea" <moretea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: should `nixos-rebuild switch` warn instead of silently failing to replace regular files with a symlink?
-Date: Mon, 23 Jan 2017 23:46:13 +0000
-Message-ID: <22063.c274655135@nixpkgs.nixlore.dev>
-In-Reply-To: <22063@nixpkgs.nixlore.dev>
-References: <22063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: add kubeadm command
+Date: Mon, 23 Jan 2017 23:48:47 +0000
+Message-ID: <22071.c274655688@nixpkgs.nixlore.dev>
+In-Reply-To: <22071@nixpkgs.nixlore.dev>
+References: <22071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22063#issuecomment-274655135
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22071#issuecomment-274655688
+X-GitHub-Login: moretea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat, it's the opposite dual, actually -- #22005 is about silent overwrites, whereas this is about silent failures to overwrite.
+Cool. LGTM :)
