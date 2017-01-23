@@ -1,27 +1,34 @@
-From: "Avaq" <Avaq@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mongodb: 3.2.9 -> 3.4.1
-Date: Mon, 23 Jan 2017 10:56:58 +0000
-Message-ID: <22050.rc97294033@nixpkgs.nixlore.dev>
-In-Reply-To: <22050.patch.a387a0f1717a@nixpkgs.nixlore.dev>
-References: <22050@nixpkgs.nixlore.dev> <22050.patch.a387a0f1717a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crystal: 0.20.4 -> 0.20.5
+Date: Mon, 23 Jan 2017 11:06:57 +0000
+Message-ID: <22051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22050#discussion_r97294033
-X-GitHub-Login: Avaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22051
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/mongodb/default.nix b/pkgs/servers/nosql/mongodb/default.nix
-> @@ -43,21 +43,15 @@ in stdenv.mkDerivation rec {
-> [...]
->    patches =
->      [
-> -      # When not building with the system valgrind, the build should use the
-> -      # vendored header file - regardless of whether or not we're using the system
-> -      # tcmalloc - so we need to lift the include path manipulation out of the
-> -      # conditional.
-> -      ./valgrind-include.patch
-> -
+###### Motivation for this change
 
-Patch removed because it is included in the source.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22051
+base-commit: 90e0ed32efd16d151fe8ae9362e84f17703f0b3f
