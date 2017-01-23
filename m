@@ -1,17 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "thanegill" <thanegill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.gi-pangocairo fails to build
-Date: Mon, 23 Jan 2017 21:01:45 +0000
-Message-ID: <21993.c274615682@nixpkgs.nixlore.dev>
-In-Reply-To: <21993@nixpkgs.nixlore.dev>
-References: <21993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix syncthing-gtk hard coded paths
+Date: Mon, 23 Jan 2017 21:10:13 +0000
+Message-ID: <22012.c274617827@nixpkgs.nixlore.dev>
+In-Reply-To: <22012@nixpkgs.nixlore.dev>
+References: <22012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21993#issuecomment-274615682
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22012#issuecomment-274617827
+X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It *probably* works. Which package are you actually trying to build?
-
-If we were to make a PR, the pkgconfig/gir search path thing may need to be cleaned up.
+Updated with suggested changes, tested, and fixed other hard-coded paths.
