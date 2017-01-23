@@ -1,22 +1,33 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rmilter: Fix a couple of bugs
-Date: Mon, 23 Jan 2017 06:59:56 +0000
-Message-ID: <21866.c274413883@nixpkgs.nixlore.dev>
-In-Reply-To: <21866@nixpkgs.nixlore.dev>
-References: <21866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] namecoind: refactor nixos module
+Date: Mon, 23 Jan 2017 07:06:26 +0000
+Message-ID: <22044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21866#issuecomment-274413883
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22044
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sat, Jan 21, 2017 at 01:26:31PM -0800, Peter J. Jones wrote:
+###### Motivation for this change
+See #21999 
 
-> @avnik If rmilter can't listen on more than one socket the Nix module shouldn't allow someone to configure more than one socket. 
-> 
+needs #22041 to be merged first.
 
-Correct.
-Will try to improve it from my side (unless you want to do it as part of
-this PR)
+###### Things done
+
+- [x] Tested using sandboxing
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change (none)
+- [x] Tested execution of all binary files (none)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22044
+base-commit: 21541082700a27f22dbc094a785bdba098f77e56
