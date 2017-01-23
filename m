@@ -1,36 +1,30 @@
-From: "Andraz Bajt" <andraz@bajt.me>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix fetchbower to handle SSL origins
-Date: Mon, 23 Jan 2017 14:53:43 +0000
-Message-ID: <22059.patch.d72406985b9d@nixpkgs.nixlore.dev>
-In-Reply-To: <22059@nixpkgs.nixlore.dev>
-References: <22059@nixpkgs.nixlore.dev>
+Subject: No in-build execution for CMake managed builds
+Date: Mon, 23 Jan 2017 14:59:13 +0000
+Message-ID: <22060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22059/commits/d72406985b9d7c2feeada257e64bfb7aa6ae71ce
-X-GitHub-Login: edofic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22060
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchbower/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## Issue description
+I try to migrate a library written in C++ build via CMake to Nix. The test executables also written in C++ are part of this project. CMake allows in-build execution (and therefor in-build testing), because it sets the RPATH for the build executable.
 
-diff --git a/pkgs/build-support/fetchbower/default.nix b/pkgs/build-support/fetchbower/default.nix
-index 11d88ae10e9f..835fbec6bf0e 100644
---- a/pkgs/build-support/fetchbower/default.nix
-+++ b/pkgs/build-support/fetchbower/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, bower2nix }:
-+{ stdenv, lib, bower2nix, cacert }:
- let
-   bowerVersion = version:
-     let
-@@ -9,6 +9,7 @@ let
- 
-   fetchbower = name: version: target: outputHash: stdenv.mkDerivation {
-     name = "${name}-${bowerVersion version}";
-+    SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-     buildCommand = ''
-       fetch-bower --quiet --out=$PWD/out "${name}" "${target}" "${version}"
-       # In some cases, the result of fetchBower is different depending
+Nixpkgs skips adding this RPATH by setting [CMAKE_SKIP_BUILD_RPATH`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L52). This behavior breaks the possibility to test the library or call built executables during build.
+
+### Workarounds
+* Expand LD_LIBRARY_PATH; Following command gives an overview how many derivations tackle this issue.
+`.../nixpkgs $ git grep -E "LD_LIBRARY_PATH.*pwd"`
+* Install before checking/install project before checking/testing
+
+
+## Proposal
+The canonical behavior of CMake should be preserved and CMAKE_SKIP_BUILD_RPATH should not be set.
+
+What do you think about this issue?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22060
