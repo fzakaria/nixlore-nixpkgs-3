@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "tkelman" <tkelman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] db: disable dbm support by default
-Date: Mon, 23 Jan 2017 21:23:08 +0000
-Message-ID: <21049.merged.1485206588@nixpkgs.nixlore.dev>
-In-Reply-To: <21049@nixpkgs.nixlore.dev>
-References: <21049@nixpkgs.nixlore.dev>
+Subject: Re: Julia Pkgs in NixOS
+Date: Mon, 23 Jan 2017 21:57:20 +0000
+Message-ID: <20649.c274630420@nixpkgs.nixlore.dev>
+In-Reply-To: <20649@nixpkgs.nixlore.dev>
+References: <20649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21049
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-274630420
+X-GitHub-Login: tkelman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as dca3a4e3f46a76120049aea0f16c6e45b92a6732.
+The Julia package manager is due for a rewrite, any integration you do with it now would have to be redone.
