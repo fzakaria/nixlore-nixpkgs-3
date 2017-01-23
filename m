@@ -1,36 +1,36 @@
-From: "edofic" <edofic@users.noreply.github.com>
+From: "Andraz Bajt" <andraz@bajt.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchbower: fix SSL support
-Date: Mon, 23 Jan 2017 14:53:42 +0000
-Message-ID: <22059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix fetchbower to handle SSL origins
+Date: Mon, 23 Jan 2017 14:53:43 +0000
+Message-ID: <22059.patch.d72406985b9d@nixpkgs.nixlore.dev>
+In-Reply-To: <22059@nixpkgs.nixlore.dev>
+References: <22059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22059/commits/d72406985b9d7c2feeada257e64bfb7aa6ae71ce
 X-GitHub-Login: edofic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`fetchbower` is does'nt handle SSL origins properly. This fixes #18454 
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/fetchbower/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-I tested this on a few bower packages and I successfully fetches them.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22059
-base-commit: cc3ecce324a98b085dd04d2681f53591fa1da5b4
+diff --git a/pkgs/build-support/fetchbower/default.nix b/pkgs/build-support/fetchbower/default.nix
+index 11d88ae10e9f..835fbec6bf0e 100644
+--- a/pkgs/build-support/fetchbower/default.nix
++++ b/pkgs/build-support/fetchbower/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, bower2nix }:
++{ stdenv, lib, bower2nix, cacert }:
+ let
+   bowerVersion = version:
+     let
+@@ -9,6 +9,7 @@ let
+ 
+   fetchbower = name: version: target: outputHash: stdenv.mkDerivation {
+     name = "${name}-${bowerVersion version}";
++    SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+     buildCommand = ''
+       fetch-bower --quiet --out=$PWD/out "${name}" "${target}" "${version}"
+       # In some cases, the result of fetchBower is different depending
