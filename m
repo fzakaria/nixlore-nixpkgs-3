@@ -1,30 +1,32 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes: add kubeadm command
-Date: Mon, 23 Jan 2017 20:14:17 +0000
-Message-ID: <22071.patch.0097db08d737@nixpkgs.nixlore.dev>
-In-Reply-To: <22071@nixpkgs.nixlore.dev>
-References: <22071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kwm: init at 4.0.4
+Date: Mon, 23 Jan 2017 20:47:28 +0000
+Message-ID: <22072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22071/commits/0097db08d73731bede7c9d52e5c459d7001b8738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22072
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubernetes/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
-index 2b2cca6a6095..0040d0ca8238 100644
---- a/pkgs/applications/networking/cluster/kubernetes/default.nix
-+++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
-@@ -1,6 +1,7 @@
- { stdenv, lib, fetchFromGitHub, which, go, go-bindata, makeWrapper, rsync
- , iptables, coreutils
- , components ? [
-+    "cmd/kubeadm"
-     "cmd/kubectl"
-     "cmd/kubelet"
-     "cmd/kube-apiserver"
+Tiling window manager with focus follows mouse for OSX.
+
+###### Things done
+
+- [x] Tested without xcode
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] macOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22072
+base-commit: 2bcc678f5ad1eca9997b8740aef03aeda47746a8
