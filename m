@@ -1,27 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] DNS related changes
-Date: Mon, 23 Jan 2017 15:51:18 +0000
-Message-ID: <21999.rc97347066@nixpkgs.nixlore.dev>
-In-Reply-To: <21999.rc97279133@nixpkgs.nixlore.dev>
-References: <21999@nixpkgs.nixlore.dev> <21999.rc97279133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.matplotlib: 1.5.3 -> 2.0.0
+Date: Mon, 23 Jan 2017 15:54:13 +0000
+Message-ID: <22003.c274526116@nixpkgs.nixlore.dev>
+In-Reply-To: <22003@nixpkgs.nixlore.dev>
+References: <22003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21999#discussion_r97347066
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22003#issuecomment-274526116
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dnschain.nix b/nixos/modules/services/networking/dnschain.nix
-> @@ -3,23 +3,31 @@
-> [...]
-> -    host = 127.0.0.1
-> -    port=8088
-> -    tlsPort=4443
-> +    host = ${cfg.api.hostname}
-> +    port = ${toString cfg.api.port}
-> +    tlsPort = ${toString cfg.api.tlsPort}
-> +
-> +    [namecoin]
-
-I haven't thought about this, it's definitely better.
+I’ve pushed an update but I’m waiting for a darwin build to make sure I did not remove to much darwin related dependencies (I do not have such a box available to run proper tests locally).
