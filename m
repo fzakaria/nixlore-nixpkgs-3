@@ -1,28 +1,34 @@
-From: "benrob0329" <benrob0329@users.noreply.github.com>
+From: "alistairbill" <alistairbill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot Browse Network Shares in Thunar
-Date: Mon, 23 Jan 2017 17:17:04 +0000
-Message-ID: <22064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neofetch: 2.0.2 -> 3.0
+Date: Mon, 23 Jan 2017 17:48:25 +0000
+Message-ID: <22065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22064
-X-GitHub-Login: benrob0329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22065
+X-GitHub-Login: alistairbill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I have samba, gvfs, fuse, and fusesmb enabled/loaded/installed. However, Thunar does not show anything on the network.
+###### Motivation for this change
 
 
-### Steps to reproduce
-Go into Thunar, click network. Mouse busy (background) cursor will appear, but nothing will happen.
+###### Things done
 
-
-## Technical details
-
-* System: NixOS: 16.09
-* Nix version: 1.11.6
-* Nixpkgs version: 16.09.1512.6b28bd0
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22064
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22065
+base-commit: ca38ef79e9d1530cd32890bf9e4760096f25f048
