@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Losing audio on the host when VirtualBox is installed
-Date: Fri, 20 Jan 2017 16:59:19 +0000
-Message-ID: <15005.closed.1484931559@nixpkgs.nixlore.dev>
-In-Reply-To: <15005@nixpkgs.nixlore.dev>
-References: <15005@nixpkgs.nixlore.dev>
+Subject: Re: Coq package questions
+Date: Mon, 23 Jan 2017 16:27:32 +0000
+Message-ID: <14829.c274536885@nixpkgs.nixlore.dev>
+In-Reply-To: <14829@nixpkgs.nixlore.dev>
+References: <14829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15005
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14829#issuecomment-274536885
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Any progress on making mathcomp compile with Coq 8.6?
