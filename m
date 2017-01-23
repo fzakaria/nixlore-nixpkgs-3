@@ -1,29 +1,46 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {lib,pcman}fm: 1.2.4 -> 1.2.5
-Date: Mon, 23 Jan 2017 21:03:34 +0000
-Message-ID: <22073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libfm: 1.2.4 -> 1.2.5
+Date: Mon, 23 Jan 2017 21:03:35 +0000
+Message-ID: <22073.patch.32a3f7114943@nixpkgs.nixlore.dev>
+In-Reply-To: <22073@nixpkgs.nixlore.dev>
+References: <22073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22073/commits/32a3f7114943e7f753b3b660a3ab307b4b17da5d
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/22073
-base-commit: df89b9b9e98d6cd7a1ab7bf3532ff5f79b7ffa57
+ pkgs/development/libraries/libfm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libfm/default.nix b/pkgs/development/libraries/libfm/default.nix
+index 32eb4e04f03c..2b30dacb58fa 100644
+--- a/pkgs/development/libraries/libfm/default.nix
++++ b/pkgs/development/libraries/libfm/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, glib, gtk2, intltool, menu-cache, pango, pkgconfig, vala_0_23
++{ stdenv, fetchurl, glib, gtk2, intltool, menu-cache, pango, pkgconfig, vala_0_34
+ , extraOnly ? false }:
+ let
+     inherit (stdenv.lib) optional;
+@@ -7,14 +7,14 @@ stdenv.mkDerivation rec {
+   name = if extraOnly
+     then "libfm-extra-${version}"
+     else "libfm-${version}";
+-  version = "1.2.4";
++  version = "1.2.5";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/pcmanfm/libfm-${version}.tar.xz";
+-    sha256 = "0bsh4p7h2glhxf1cc1lvbxyb4qy0y1zsnl9izf7vrldkikrgc13q";
++    sha256 = "0nlvfwh09gbq8bkbvwnw6iqr918rrs9gc9ljb9pjspyg408bn1n7";
+   };
+ 
+-  buildInputs = [ glib gtk2 intltool pango pkgconfig vala_0_23 ]
++  buildInputs = [ glib gtk2 intltool pango pkgconfig vala_0_34 ]
+                 ++ optional (!extraOnly) menu-cache;
+ 
+   configureFlags = optional extraOnly "--with-extra-only";
