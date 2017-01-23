@@ -1,19 +1,18 @@
-From: "jpierre03" <jpierre03@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] PowerDNS Recursor: add package and service
-Date: Mon, 23 Jan 2017 18:52:39 +0000
-Message-ID: <22045.r17996209@nixpkgs.nixlore.dev>
-In-Reply-To: <22045@nixpkgs.nixlore.dev>
-References: <22045@nixpkgs.nixlore.dev>
+Subject: Re: Ruby source checksum mismatch on OS X
+Date: Mon, 23 Jan 2017 19:09:32 +0000
+Message-ID: <21963.c274585964@nixpkgs.nixlore.dev>
+In-Reply-To: <21963@nixpkgs.nixlore.dev>
+References: <21963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22045#pullrequestreview-17996209
-X-GitHub-Login: jpierre03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21963#issuecomment-274585964
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sorry for the delay, I couldn't reproduce it myself and a darwin rebuild takes some time on hydra.
 
-Looks got to me. Thanks for RFC1918 and DNSSEC options
-
-Reviewed-by: jpierre03 <jpierre03@users.noreply.github.com>
+- [libuv](http://hydra.nixos.org/eval/1325203?filter=libuv&compare=1325111)
+- [ruby_2_2](http://hydra.nixos.org/eval/1325203?filter=ruby_2_2&compare=1325111&full=#tabs-still-succeed)
