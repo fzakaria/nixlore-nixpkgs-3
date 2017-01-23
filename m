@@ -1,17 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update django guardian
-Date: Mon, 23 Jan 2017 19:49:45 +0000
-Message-ID: <22025.c274597019@nixpkgs.nixlore.dev>
-In-Reply-To: <22025@nixpkgs.nixlore.dev>
-References: <22025@nixpkgs.nixlore.dev>
+Subject: Re: Proper way of creating a hook for network devices?
+Date: Mon, 23 Jan 2017 19:51:07 +0000
+Message-ID: <21920.c274597390@nixpkgs.nixlore.dev>
+In-Reply-To: <21920@nixpkgs.nixlore.dev>
+References: <21920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22025#issuecomment-274597019
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21920#issuecomment-274597390
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lsix there wasn't any mail about this. At some point I started moving new packages into new files and asked others to do the same.
+The script has to be executable in the first place. You can take [`overrideNameserversScript`](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/networkmanager.nix#L59) as an example:
 
-I will update #11567 to reflect this change.
+```
+overrideNameserversScript = writeScript "02overridedns" ''
+# ...
+'';
+```
+
+The secret sauce here is to use: `writeScript`
