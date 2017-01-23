@@ -1,15 +1,15 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.gi-pangocairo fails to build
-Date: Mon, 23 Jan 2017 11:12:43 +0000
-Message-ID: <21993.c274460464@nixpkgs.nixlore.dev>
-In-Reply-To: <21993@nixpkgs.nixlore.dev>
-References: <21993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscrypt-wrapper: add service
+Date: Mon, 23 Jan 2017 11:14:02 +0000
+Message-ID: <22043.c274460758@nixpkgs.nixlore.dev>
+In-Reply-To: <22043@nixpkgs.nixlore.dev>
+References: <22043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21993#issuecomment-274460464
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22043#issuecomment-274460758
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-..although I too can't check, with satisfactory completeness, that it actually works..
+@offlinehacker Would you mind reviewing #22041, #22042, #22044, #22045 as they are all related ? Merging this one alone is pointless. (see #21999)
