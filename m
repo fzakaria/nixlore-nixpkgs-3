@@ -1,24 +1,28 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "benrob0329" <benrob0329@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: should `nixos-rebuild switch` warn instead of silently failing to replace regular files with a symlink?
-Date: Mon, 23 Jan 2017 17:06:53 +0000
-Message-ID: <22063@nixpkgs.nixlore.dev>
+Subject: Cannot Browse Network Shares in Thunar
+Date: Mon, 23 Jan 2017 17:17:04 +0000
+Message-ID: <22064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22063
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22064
+X-GitHub-Login: benrob0329
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/22062 was caused by `nixos-rebuild switch` silently failing to update `/etc/cups/cupsd.conf`, which (for a trivial, boring reason) was a regular file on my system (as opposed to a Nix-controlled symlink to `/nix/store`), and which, to my demise, I failed to notice.
+## Issue description
+I have samba, gvfs, fuse, and fusesmb enabled/loaded/installed. However, Thunar does not show anything on the network.
 
-Such _silent divergences_ from a declaratively stated configuration should be proclaimed, instead of ignored in silence.
 
-There's also an accompanying issue to this (silent overwrites of regular files in `/etc/` by generated symlinks): https://github.com/NixOS/nixpkgs/issues/22005
+### Steps to reproduce
+Go into Thunar, click network. Mouse busy (background) cursor will appear, but nothing will happen.
 
-Therefore, it appears as if there's not even a coherent policy on what happens -- sometimes the regular file silently wins, sometimes it's silently overwritten.
 
-It seems like some design work is due on the combined issue..
+## Technical details
+
+* System: NixOS: 16.09
+* Nix version: 1.11.6
+* Nixpkgs version: 16.09.1512.6b28bd0
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22063
+GitHub: https://github.com/NixOS/nixpkgs/issues/22064
