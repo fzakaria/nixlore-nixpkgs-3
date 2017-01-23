@@ -1,22 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "bflyblue" <bflyblue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPythonPackage: accept developmentPrefix and send `pip` output to stderr
-Date: Mon, 23 Jan 2017 17:43:15 +0000
-Message-ID: <22015.rc97374219@nixpkgs.nixlore.dev>
-In-Reply-To: <22015.rc97373971@nixpkgs.nixlore.dev>
-References: <22015@nixpkgs.nixlore.dev> <22015.rc97373971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Factorio update
+Date: Mon, 23 Jan 2017 17:43:57 +0000
+Message-ID: <22032.rc97374361@nixpkgs.nixlore.dev>
+In-Reply-To: <22032.rc97341625@nixpkgs.nixlore.dev>
+References: <22032@nixpkgs.nixlore.dev> <22032.rc97341625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22015#discussion_r97374219
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22032#discussion_r97374361
+X-GitHub-Login: bflyblue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/build-python-package-setuptools.nix b/pkgs/development/interpreters/python/build-python-package-setuptools.nix
-> @@ -13,6 +13,7 @@
->  , preShellHook ? ""
->  # Execute after shell hook
->  , postShellHook ? ""
-> +, developmentPrefix ? ""
+> diff --git a/nixos/modules/services/games/factorio.nix b/nixos/modules/services/games/factorio.nix
+> @@ -67,12 +92,68 @@ in
+> [...]
+> +      lan = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = ''
+> +          Game will be broadcast on LAN.
+> +        '';
+> +      };
+> +      username = mkOption {
 
-What about `shellHookPipDir`?
+That's a good question, I wasn't sure which is preferable. Does anyone know if it would be desirable for a server to authenticate using different credentials to a player?
