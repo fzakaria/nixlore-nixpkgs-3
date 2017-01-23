@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPythonPackage: accept developmentPrefix and send `pip` output to stderr
-Date: Mon, 23 Jan 2017 18:02:00 +0000
-Message-ID: <22015.c274566947@nixpkgs.nixlore.dev>
-In-Reply-To: <22015@nixpkgs.nixlore.dev>
-References: <22015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: 0.20.4 -> 0.20.5
+Date: Mon, 23 Jan 2017 18:07:51 +0000
+Message-ID: <22051.r17986708@nixpkgs.nixlore.dev>
+In-Reply-To: <22051@nixpkgs.nixlore.dev>
+References: <22051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22015#issuecomment-274566947
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22051#pullrequestreview-17986708
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timbertson would you argue this feature is important enough to warrant a change in `buildPythonPackage` in `nixpkgs` that we basically will have to support, instead of passing a custom `shellHook` yourself?
+Approved.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
