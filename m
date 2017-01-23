@@ -1,15 +1,35 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: add asOf helper
-Date: Mon, 23 Jan 2017 19:14:04 +0000
-Message-ID: <22058.c274587185@nixpkgs.nixlore.dev>
-In-Reply-To: <22058@nixpkgs.nixlore.dev>
-References: <22058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 1.9.0 -> 1.10.0
+Date: Mon, 23 Jan 2017 19:34:00 +0000
+Message-ID: <22068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22058#issuecomment-274587185
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22068
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In it's defence, there are number of instances of needing nixpkgs just to get another instances of nixpkgs---e.g. picking nixpkgs from the module system, or for the new command line in lieu of channels. Together, these constitute a good need for a general solution.
+###### Motivation for this change
+
+Update to latest version 1.10.0
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22068
+base-commit: 034d39b2447b251e9613decb6e987efd794a1c15
