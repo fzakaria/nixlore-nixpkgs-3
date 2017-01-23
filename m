@@ -1,15 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchbower: fix SSL support
-Date: Mon, 23 Jan 2017 21:27:58 +0000
-Message-ID: <22059.c274622511@nixpkgs.nixlore.dev>
-In-Reply-To: <22059@nixpkgs.nixlore.dev>
-References: <22059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {lib,pcman}fm: 1.2.4 -> 1.2.5
+Date: Mon, 23 Jan 2017 21:30:34 +0000
+Message-ID: <22073.c274623231@nixpkgs.nixlore.dev>
+In-Reply-To: <22073@nixpkgs.nixlore.dev>
+References: <22073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22059#issuecomment-274622511
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22073#issuecomment-274623231
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @edofic + @domenkozar! :-)
+Thanks!
