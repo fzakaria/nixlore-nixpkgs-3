@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.matplotlib: 1.5.3 -> 2.0.0
-Date: Mon, 23 Jan 2017 15:36:05 +0000
-Message-ID: <22003.c274520593@nixpkgs.nixlore.dev>
-In-Reply-To: <22003@nixpkgs.nixlore.dev>
-References: <22003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viber: 6.0.1.5 -> 6.5.5.1481
+Date: Mon, 23 Jan 2017 15:42:12 +0000
+Message-ID: <22053.merged.1485186132@nixpkgs.nixlore.dev>
+In-Reply-To: <22053@nixpkgs.nixlore.dev>
+References: <22053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22003#issuecomment-274520593
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22053
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If they're still functioning I don't think they should be dropped.
+Merged into master as 8156293bacd5dab009ebb9e36a6d023825aa2431.
