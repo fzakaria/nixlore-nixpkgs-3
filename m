@@ -1,36 +1,37 @@
-From: "Tim Digel" <tim.digel@active-group.de>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nagiosPluginsOfficial: 2.1.4 -> 2.2.0
-Date: Mon, 23 Jan 2017 08:01:53 +0000
-Message-ID: <22046.patch.016bec0e5ed6@nixpkgs.nixlore.dev>
-In-Reply-To: <22046@nixpkgs.nixlore.dev>
-References: <22046@nixpkgs.nixlore.dev>
+Subject: ihaskell fails to build
+Date: Mon, 23 Jan 2017 08:22:45 +0000
+Message-ID: <22047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22046/commits/016bec0e5ed69b6a03f4b53710adc3de9d9fbda0
-X-GitHub-Login: DerTim1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22047
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/nagios/plugins/official-2.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/servers/monitoring/nagios/plugins/official-2.x.nix b/pkgs/servers/monitoring/nagios/plugins/official-2.x.nix
-index 6e4de51963d5..897182fe225c 100644
---- a/pkgs/servers/monitoring/nagios/plugins/official-2.x.nix
-+++ b/pkgs/servers/monitoring/nagios/plugins/official-2.x.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "nagios-plugins-${version}";
--  version = "2.1.4";
-+  version = "2.2.0";
- 
-   src = fetchurl {
-     url = "http://nagios-plugins.org/download/${name}.tar.gz";
--    sha256 = "146hrpcwciz0niqsv4k5yvkhaggs9mr5v02xnnxp5yp0xpdbama3";
-+    sha256 = "074yia04py5y07sbgkvri10dv8nf41kqq1x6kmwqcix5vvm9qyy3";
-   };
- 
-   # !!! Awful hack. Grrr... this of course only works on NixOS.
+IHaskell is not GHC 8 compatible, and so it doesn't build on 16.09 onwards. Instead I get this error:
+```
+Setup: Encountered missing dependencies:
+base >=4.6 && <4.9, ghc >=7.6 && <7.11
+builder for ‘/nix/store/9bbjk1lknn94y4b7wf9wd9pfgfcfms37-ghc-parser-0.1.8.0.drv’ failed with exit code 1
+cannot build derivation ‘/nix/store/ybqc2p7qk1p2i8ka889xh5ksid1xv0kn-ghc-8.0.1-with-packages.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/6mg7sz0sl6ki7r877g3agc3slqwmnlsf-ihaskell-0.8.4.0.drv’: 1 dependencies couldn't be built
+building path(s) ‘/nix/store/qjcg07sw2hammhy3jxkarif5i0jszpgk-ipykernel-4.3.1.tar.gz’
+cannot build derivation ‘/nix/store/5z2rsbvisv77hqz7rmxlhg1m7kfj7c7y-ihaskell-with-packages.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/5z2rsbvisv77hqz7rmxlhg1m7kfj7c7y-ihaskell-with-packages.drv’ failed
+```
+### Steps to reproduce
+```bash
+nix-build '<nixpkgs>' -A ihaskell
+```
+## Technical details
+
+* System: 16.09.1512.6b28bd0 (Flounder)
+* Nix version: nix-env (Nix) 1.11.6
+* Nixpkgs version: 16.09.1512.6b28bd0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22047
