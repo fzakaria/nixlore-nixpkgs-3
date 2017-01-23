@@ -1,36 +1,32 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "Kamil Chmielewski" <kamil.chm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vagrant: FIX #21365 add libxml2 and libxslt paths
-Date: Mon, 23 Jan 2017 19:36:27 +0000
-Message-ID: <22069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vagrant: FIX #21365 add libxml2 and libxslt paths
+Date: Mon, 23 Jan 2017 19:36:28 +0000
+Message-ID: <22069.patch.29ac5d5209e2@nixpkgs.nixlore.dev>
+In-Reply-To: <22069@nixpkgs.nixlore.dev>
+References: <22069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22069/commits/29ac5d5209e2541888983ca05a2ca5cf293b02c8
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/vagrant/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-CC: @michalrus
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22069
-base-commit: 034d39b2447b251e9613decb6e987efd794a1c15
+diff --git a/pkgs/development/tools/vagrant/default.nix b/pkgs/development/tools/vagrant/default.nix
+index 39c7ca77f8f6..659c831bbe3c 100644
+--- a/pkgs/development/tools/vagrant/default.nix
++++ b/pkgs/development/tools/vagrant/default.nix
+@@ -117,7 +117,8 @@ in stdenv.mkDerivation rec {
+     mkdir -p "$out"
+     cp -r opt "$out"
+     cp -r usr/bin "$out"
+-    wrapProgram "$out/bin/vagrant" --prefix LD_LIBRARY_PATH : "$out/opt/vagrant/embedded/lib"
++    wrapProgram "$out/bin/vagrant" --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ libxml2 libxslt ]}" \
++                                   --prefix LD_LIBRARY_PATH : "$out/opt/vagrant/embedded/lib"
+   '';
+ 
+   preFixup = ''
