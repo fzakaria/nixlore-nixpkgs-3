@@ -1,27 +1,42 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] DNS related changes
-Date: Mon, 23 Jan 2017 09:31:11 +0000
-Message-ID: <21999.rc97279146@nixpkgs.nixlore.dev>
-In-Reply-To: <21999.patch.f9abc9ada746@nixpkgs.nixlore.dev>
-References: <21999@nixpkgs.nixlore.dev> <21999.patch.f9abc9ada746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fixing the wrong Git Commit hash in docker version
+Date: Mon, 23 Jan 2017 09:35:42 +0000
+Message-ID: <22048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21999#discussion_r97279146
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22048
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dnschain.nix b/nixos/modules/services/networking/dnschain.nix
-> @@ -32,77 +40,139 @@ in
-> [...]
-> +        default = 4433;
-> +        description = ''
-> +          The port the DNSChain API server (HTTPS) will bind to.
-> +        '';
-> +      };
-> +
-> +
-> +      namecoin.configFile = mkOption {
+`DOCKER_GITCOMMIT` needs to match the tagged commit used to build the
+binary. The current commit refers to 1.12.1 and wasn't update each
+time we updated the package. Using a variable near the version and
+adding a comment so we don't forget to update next time.
 
-as above, move to namecoind.nix
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
+
+###### Motivation for this change
+
+The current output of `docker version` is incoherent (tag is 1.13.0 but the commit refers to 1.12.1). My bad for not seeing this when updating the package 😅 🐻.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22048
+base-commit: 13d6681ce72ac265f03013247f60ab3d001779e0
