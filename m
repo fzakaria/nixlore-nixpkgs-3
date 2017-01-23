@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv-3.1: get ippicv from the nix store
-Date: Mon, 23 Jan 2017 21:27:17 +0000
-Message-ID: <22074.closed.1485206837@nixpkgs.nixlore.dev>
-In-Reply-To: <22074@nixpkgs.nixlore.dev>
-References: <22074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchbower: fix SSL support
+Date: Mon, 23 Jan 2017 21:27:58 +0000
+Message-ID: <22059.c274622511@nixpkgs.nixlore.dev>
+In-Reply-To: <22059@nixpkgs.nixlore.dev>
+References: <22059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22074
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22059#issuecomment-274622511
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks @edofic + @domenkozar! :-)
