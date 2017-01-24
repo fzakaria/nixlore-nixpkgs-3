@@ -1,75 +1,57 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] libjpeg62: remove
-Date: Tue, 24 Jan 2017 17:01:50 +0000
-Message-ID: <22101.patch.1005d786ba87@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] doc/old/cross.txt: md5 -> sha256
+Date: Tue, 24 Jan 2017 17:01:51 +0000
+Message-ID: <22101.patch.6f21a99bdd3f@nixpkgs.nixlore.dev>
 In-Reply-To: <22101@nixpkgs.nixlore.dev>
 References: <22101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22101/commits/1005d786ba87a7e3507423e38dba02d04c01819a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22101/commits/6f21a99bdd3fe8386aebef9f0f30aea255922b3a
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package has broken upstream url and was only used by warsow
 ---
- pkgs/development/libraries/libjpeg/62.nix | 33 -----------------------
- pkgs/top-level/all-packages.nix           |  4 ---
- 2 files changed, 37 deletions(-)
- delete mode 100644 pkgs/development/libraries/libjpeg/62.nix
+ doc/old/cross.txt | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/libjpeg/62.nix b/pkgs/development/libraries/libjpeg/62.nix
-deleted file mode 100644
-index 3ae8cfac39c0..000000000000
---- a/pkgs/development/libraries/libjpeg/62.nix
-+++ /dev/null
-@@ -1,33 +0,0 @@
--{stdenv, fetchurl, libtool, static ? false, ...}: 
--
--stdenv.mkDerivation {
--  name = "libjpeg-6b";
--  
--  builder = ./builder.sh;
--  
--  src = fetchurl {
--    url = http://www.ijg.org/files/jpegsrc.v6b.tar.gz;
--    sha256 = "0pg34z6rbkk5kvdz6wirf7g4mdqn5z8x97iaw17m15lr3qjfrhvm";
--  };
--  
--  inherit libtool;
--
--  configureFlags = "--enable-shared ${if static then " --enable-static" else ""}";
--    
--  # Required for building of dynamic libraries on Darwin.
--  patches = [
--    (fetchurl {
--      url = http://svn.macports.org/repository/macports/trunk/dports/graphics/jpeg/files/patch-ltconfig;
--      md5 = "e6725fa4a09aa1de4ca75343fd0f61d5";
--    })
--    (fetchurl {
--      url = http://svn.macports.org/repository/macports/trunk/dports/graphics/jpeg/files/patch-ltmain.sh;
--      #md5 = "489986ad8e7a93aef036766b25f321d5";
--      md5 = "092a12aeb0c386dd7dae059109d950ba";
--    })
--  ];
--
--  meta = {
--        platforms = stdenv.lib.platforms.unix;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ad5d0d7f9daa..2dccf8213b28 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8309,10 +8309,6 @@ in
-   libjpeg_drop = callPackage ../development/libraries/libjpeg-drop { };
-   libjpeg = if stdenv.isLinux then libjpeg_turbo else libjpeg_original; # some problems, both on FreeBSD and Darwin
+diff --git a/doc/old/cross.txt b/doc/old/cross.txt
+index 82a69f6f3792..73103ea0c6d9 100644
+--- a/doc/old/cross.txt
++++ b/doc/old/cross.txt
+@@ -61,7 +61,7 @@ stdenv.mkDerivation {
+   builder = ./builder.sh;
+   src = fetchurl {
+     url = http://ftp.nluug.nl/gnu/binutils/binutils-2.16.1.tar.bz2;
+-    md5 = "6a9d529efb285071dad10e1f3d2b2967";
++    sha256 = "1ian3kwh2vg6hr3ymrv48s04gijs539vzrq62xr76bxbhbwnz2np";
+   };
+   inherit noSysDirs;
+   configureFlags = "--target=arm-linux";
+@@ -81,11 +81,11 @@ Step 2: build kernel headers for the target architecture
+ assert stdenv.system == "i686-linux";
  
--  libjpeg62 = callPackage ../development/libraries/libjpeg/62.nix {
--    libtool = libtool_1_5;
--  };
--
-   libjreen = callPackage ../development/libraries/libjreen { };
- 
-   libjson_rpc_cpp = callPackage ../development/libraries/libjson-rpc-cpp { };
+ stdenv.mkDerivation {
+-  name = "linux-headers-2.6.13.4-arm";
++  name = "linux-headers-2.6.13.1-arm";
+   builder = ./builder.sh;
+   src = fetchurl {
+-    url = http://www.kernel.org/pub/linux/kernel/v2.6/linux-2.6.13.4.tar.bz2;
+-    md5 = "94768d7eef90a9d8174639b2a7d3f58d";
++    url = http://www.kernel.org/pub/linux/kernel/v2.6/linux-2.6.13.1.tar.bz2;
++    sha256 = "12qxmc827fjhaz53kjy7vyrzsaqcg78amiqsb3qm20z26w705lma";
+   };
+ }
+ ---
+@@ -152,9 +152,7 @@ stdenv.mkDerivation {
+   builder = ./builder.sh;
+   src = fetchurl {
+     url = ftp://ftp.nluug.nl/pub/gnu/gcc/gcc-4.0.2/gcc-core-4.0.2.tar.bz2;
+-    md5 = "f7781398ada62ba255486673e6274b26";
+-    #url = ftp://ftp.nluug.nl/pub/gnu/gcc/gcc-4.0.2/gcc-4.0.2.tar.bz2;
+-    #md5 = "a659b8388cac9db2b13e056e574ceeb0";
++    sha256 = "02fxh0asflm8825w23l2jq1wvs7hbnam0jayrivg7zdv2ifnc0rc";
+   };
+   # !!! apply only if noSysDirs is set
+   patches = [./no-sys-dirs.patch ./gcc-inhibit.patch];
