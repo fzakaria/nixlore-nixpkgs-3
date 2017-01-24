@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogs: init module
-Date: Sat, 21 Jan 2017 15:25:51 +0000
-Message-ID: <19363.c274268121@nixpkgs.nixlore.dev>
-In-Reply-To: <19363@nixpkgs.nixlore.dev>
-References: <19363@nixpkgs.nixlore.dev>
+Subject: Re: aspell-dict-en-2016.06.26-0 fails on osx
+Date: Tue, 24 Jan 2017 19:00:58 +0000
+Message-ID: <19147.c274901496@nixpkgs.nixlore.dev>
+In-Reply-To: <19147@nixpkgs.nixlore.dev>
+References: <19147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19363#issuecomment-274268121
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19147#issuecomment-274901496
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gitea packaging should be also easier as they vendorize their dependencies better.
+I also hit this and opened https://github.com/NixOS/nix/pull/1199
