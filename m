@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible2: 2.2.0.0 -> 2.2.1.0
-Date: Tue, 24 Jan 2017 11:31:31 +0000
-Message-ID: <22056.c274779604@nixpkgs.nixlore.dev>
-In-Reply-To: <22056@nixpkgs.nixlore.dev>
-References: <22056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv: upgrade from 3.1.0 to 3.2.0
+Date: Tue, 24 Jan 2017 11:33:04 +0000
+Message-ID: <22084.c274779944@nixpkgs.nixlore.dev>
+In-Reply-To: <22084@nixpkgs.nixlore.dev>
+References: <22084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22056#issuecomment-274779604
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22084#issuecomment-274779944
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @FRidh, can't most python packages be used as libraries? In any case, I'll change that part so it goes back to the python-packages.nix but uses the generric builder instead.
+Ah I didn't know about #21552. Thanks for pointing it out to me.
 
-If they install their modules in `site-packages`, then yes. But that's not a requirement for applications, only for libraries.
+Regarding the downloads during the build phase, I also noticed that myself. What I can do is download these files via `fetchurl` to the nix store like we do for `ippicv`.
