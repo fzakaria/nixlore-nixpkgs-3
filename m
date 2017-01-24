@@ -1,41 +1,59 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/16] lucene: 1.4.1 -> 1.4.3
-Date: Tue, 24 Jan 2017 17:01:54 +0000
-Message-ID: <22101.patch.31d1a52b0cb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/16] jjtraveler: remove package
+Date: Tue, 24 Jan 2017 17:01:55 +0000
+Message-ID: <22101.patch.c3e4c2f17915@nixpkgs.nixlore.dev>
 In-Reply-To: <22101@nixpkgs.nixlore.dev>
 References: <22101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22101/commits/31d1a52b0cb8ea721486653c12c50273454ca287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22101/commits/c3e4c2f17915a503225faa46ef79fcf8fd17dd7b
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/java/lucene/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+The package is a java library that no other project is using and which
+upstream source doesn't work.
 
-diff --git a/pkgs/development/libraries/java/lucene/default.nix b/pkgs/development/libraries/java/lucene/default.nix
-index d6e26a02d676..6f6534cee3ea 100644
---- a/pkgs/development/libraries/java/lucene/default.nix
-+++ b/pkgs/development/libraries/java/lucene/default.nix
-@@ -1,12 +1,14 @@
- {stdenv, fetchurl} :
- 
+See http://www.program-transformation.org/Tools/JJTraveler
+---
+ .../libraries/java/jjtraveler/default.nix          | 14 --------------
+ pkgs/top-level/all-packages.nix                    |  4 ----
+ 2 files changed, 18 deletions(-)
+ delete mode 100644 pkgs/development/libraries/java/jjtraveler/default.nix
+
+diff --git a/pkgs/development/libraries/java/jjtraveler/default.nix b/pkgs/development/libraries/java/jjtraveler/default.nix
+deleted file mode 100644
+index b9dc1d688605..000000000000
+--- a/pkgs/development/libraries/java/jjtraveler/default.nix
++++ /dev/null
+@@ -1,14 +0,0 @@
+-{stdenv, fetchurl, jdk}:
+-
 -stdenv.mkDerivation {
--  name = "lucene-1.4.1";
-+stdenv.mkDerivation rec {
-+  name = "lucene-${version}";
-+  version = "1.4.3";
-+
-   builder = ./builder.sh;
+-  name = "jjtraveler-0.4.3";
+-  src = fetchurl {
+-    url = http://www.cwi.nl/projects/MetaEnv/jjtraveler/JJTraveler-0.4.3.tar.gz;
+-    md5 = "35bf801ee61f042513ae88247fe1bf1d";
+-  };
+-  buildInputs = [stdenv jdk];
+-
+-  meta = {
+-    platforms = stdenv.lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2dccf8213b28..5440cf42ea49 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10014,10 +10014,6 @@ in
  
-   src = fetchurl {
--    url = http://cvs.apache.org/dist/jakarta/lucene/v1.4.1/lucene-1.4.1.tar.gz;
--    md5 = "656a6f40f5b8f7d2e19453436848bfe8";
-+    url = "https://archive.apache.org/dist/jakarta/lucene/${name}.tar.gz";
-+    sha256 = "1mxaxg65f7v8n60irjwm24v7hcisbl0srmpvcy1l4scs6rjj1awh";
-   };
+   jflex = callPackage ../development/libraries/java/jflex { };
  
-   meta = {
+-  jjtraveler = callPackage ../development/libraries/java/jjtraveler {
+-    stdenv = overrideInStdenv stdenv [gnumake380];
+-  };
+-
+   junit = callPackage ../development/libraries/java/junit { antBuild = releaseTools.antBuild; };
+ 
+   junixsocket = callPackage ../development/libraries/java/junixsocket { };
