@@ -1,15 +1,31 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible2: 2.2.0.0 -> 2.2.1.0
-Date: Tue, 24 Jan 2017 10:54:10 +0000
-Message-ID: <22056.c274771089@nixpkgs.nixlore.dev>
-In-Reply-To: <22056@nixpkgs.nixlore.dev>
-References: <22056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.doctest-discover: fix
+Date: Tue, 24 Jan 2017 11:01:30 +0000
+Message-ID: <22088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22056#issuecomment-274771089
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22088
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python applications should IMHO be referenced from python-packages.nix and then be aliased in all-packages.nix with e.g `ansible = python3Packages.ansible`
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22088
+base-commit: 7c5324f29ad67aca5b4fee3074e70e807249e46f
