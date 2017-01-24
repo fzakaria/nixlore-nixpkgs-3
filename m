@@ -1,17 +1,20 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift: init at 3.1
-Date: Tue, 24 Jan 2017 17:16:44 +0000
-Message-ID: <22098.c274871874@nixpkgs.nixlore.dev>
-In-Reply-To: <22098@nixpkgs.nixlore.dev>
-References: <22098@nixpkgs.nixlore.dev>
+Subject: Allow "meta" and "src" to evaluate in broken derivations
+Date: Tue, 24 Jan 2017 17:20:54 +0000
+Message-ID: <22102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22098#issuecomment-274871874
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22102
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the curious, working on a variant of this using the 3.0.2 release on this branch: https://github.com/dtzWill/nixpkgs/tree/feature/swift-3.0.2
+## Issue description
 
-Don't even know if that branch builds yet though, but thought I'd share :).
+Occasionally we want to access attributes on derivations without actually building them. For instance, a Darwin-only derivation may want to share the same "src" attribute with a Linux-only derivation. Or we may want to determine what systems the platform builds on (see #21845).
+
+This may not be very easy to implement. Assertions abort evaluation, so perhaps we need something, else like a setup hook error?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22102
