@@ -1,21 +1,45 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] Aarch64 (ARM64) support
-Date: Tue, 24 Jan 2017 22:21:25 +0000
-Message-ID: <22117@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] platforms.nix: selectPlatformBySystem: Convert to "switch-case"
+Date: Tue, 24 Jan 2017 22:21:26 +0000
+Message-ID: <22117.patch.fd60260a7707@nixpkgs.nixlore.dev>
+In-Reply-To: <22117@nixpkgs.nixlore.dev>
+References: <22117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22117/commits/fd60260a770739eb206f6f063cc30bf4beb21b88
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This series adds support for the Aarch64 architecture, which is the 64-bit variant of ARM. I have tested this on a HiKey, Raspberry Pi 3 and some Cavium ThunderX server hardware. For RPi3, an expression for building an SD card image using U-Boot is provided (which should work out-of-the-box). For the rest, UEFI + GRUB is used, which still needs some more work to make GRUB work properly in a serial-only environment.
-
-Most of the changes are quite straightforward except for one change to stdenv. This is needed because a lot of packages using tarballs containing autotools-generated stuff are built with obsolete versions of autotools and don't recognize aarch64. Fortunately, this is easy to work around by looking for files named `config.sub` and `config.guess` and replacing them with new versions. I have added a stdenv hook for that (`updateAutotoolsGnuConfigScriptsHook`), only enabled for aarch64. The current way of enabling that is slightly ugly, any suggestions on doing that in a cleaner way are welcome.
-
-Thanks to @edef1c for testing and some of the patches here, and @grahamc for providing me access for the Cavium ThunderX box.
-
+Looks generally nicer and used recently in nixpkgs in e.g.
+3e197f7d8 ("top-level: Normalize stdenv booting")
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/22117
-base-commit: c50c55114264dc369a60efb1735694324d904714
+ pkgs/top-level/platforms.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/top-level/platforms.nix b/pkgs/top-level/platforms.nix
+index 671aaea4491a..e6c55241b354 100644
+--- a/pkgs/top-level/platforms.nix
++++ b/pkgs/top-level/platforms.nix
+@@ -443,12 +443,12 @@ rec {
+     };
+   };
+ 
+-  selectPlatformBySystem = system:
+-    if system == "armv6l-linux" then raspberrypi
+-    else if system == "armv7l-linux" then armv7l-hf-multiplatform
+-    else if system == "armv5tel-linux" then sheevaplug
+-    else if system == "mips64el-linux" then fuloong2f_n32
+-    else if system == "x86_64-linux" then pc64
+-    else if system == "i686-linux" then pc32
+-    else pcBase;
++  selectPlatformBySystem = system: {
++      "i686-linux" = pc32;
++      "x86_64-linux" = pc64;
++      "armv5tel-linux" = sheevaplug;
++      "armv6l-linux" = raspberrypi;
++      "armv7l-linux" = armv7l-hf-multiplatform;
++      "mips64el-linux" = fuloong2f_n32;
++    }.${system} or pcBase;
+ }
