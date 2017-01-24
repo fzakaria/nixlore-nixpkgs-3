@@ -1,85 +1,23 @@
-From: "Eric Sagnes" <eric.sagnes@gmail.com>
+From: "3noch" <3noch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] groonga: 6.1.1 -> 6.1.5
-Date: Tue, 24 Jan 2017 04:39:37 +0000
-Message-ID: <22081.patch.4ef84c31157b@nixpkgs.nixlore.dev>
-In-Reply-To: <22081@nixpkgs.nixlore.dev>
-References: <22081@nixpkgs.nixlore.dev>
+Subject: Protect users when disabling users.mutableUsers
+Date: Tue, 24 Jan 2017 05:00:21 +0000
+Message-ID: <22082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22081/commits/4ef84c31157bccce1d159599980d8962c9ce92c8
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22082
+X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/search/groonga/default.nix | 36 +++++++++++--------------
- 1 file changed, 16 insertions(+), 20 deletions(-)
+I stumbled upon the reality that turning off `users.mutableUsers` will only use passwords as they are defined in `users.users.<user>.password*` fields. If passwords are not set, then the user is not given a password and cannot login via password. Unfortunately in my case I did this and lost access to my computer. I had to use a bootable drive to add an SSH key to the root user so I could regain access. (Thanks @cleverca22!)
 
-diff --git a/pkgs/servers/search/groonga/default.nix b/pkgs/servers/search/groonga/default.nix
-index 8dce24948fe3..6e3ab5a4eaea 100644
---- a/pkgs/servers/search/groonga/default.nix
-+++ b/pkgs/servers/search/groonga/default.nix
-@@ -1,46 +1,42 @@
- { stdenv, fetchurl, mecab, kytea, libedit, pkgconfig
- , suggestSupport ? false, zeromq, libevent, libmsgpack
--, lz4Support ? false, lz4
-+, lz4Support  ? false, lz4
- , zlibSupport ? false, zlib
- }:
- 
- stdenv.mkDerivation rec {
- 
-   name    = "groonga-${version}";
--  version = "6.1.1";
-+  version = "6.1.5";
- 
-   src = fetchurl {
-     url    = "http://packages.groonga.org/source/groonga/${name}.tar.gz";
--    sha256 = "03h65gycy0j2q4n5h62x3sw76ibdywdvmiciys5a7ppxb2mncabz";
-+    sha256 = "0phh4qp7ky5rw8xgxv3gjzw2cadkjl604xrdyxxbpd30i354sh5x";
-   };
- 
--  buildInputs = with stdenv.lib; [ pkgconfig mecab kytea libedit ] ++
--    optional lz4Support lz4 ++
--    optional zlibSupport zlib ++
--    optional suggestSupport [ zeromq libevent libmsgpack ];
-+  buildInputs = with stdenv.lib;
-+     [ pkgconfig mecab kytea libedit ]
-+    ++ optional lz4Support lz4
-+    ++ optional zlibSupport zlib
-+    ++ optionals suggestSupport [ zeromq libevent libmsgpack ];
- 
--  configureFlags = with stdenv.lib; ''
--    ${optionalString zlibSupport "--with-zlib"}
--    ${optionalString lz4Support "--with-lz4"}
--  '';
--
--  doInstallCheck = true;
-+  configureFlags = with stdenv.lib;
-+       optional zlibSupport "--with-zlib"
-+    ++ optional lz4Support  "--with-lz4";
- 
-+  doInstallCheck    = true;
-   installCheckPhase = "$out/bin/groonga --version";
- 
-   meta = with stdenv.lib; {
--    homepage = http://groonga.org/;
-+    homepage    = http://groonga.org/;
-     description = "An open-source fulltext search engine and column store";
--
-+    license     = licenses.lgpl21;
-+    maintainers = [ maintainers.ericsagnes ];
-+    platforms   = platforms.linux;
-     longDescription = ''
-       Groonga is an open-source fulltext search engine and column store. 
-       It lets you write high-performance applications that requires fulltext search.
-     '';
--
--    license = licenses.lgpl21;
--
--    maintainers = [ maintainers.ericsagnes ];
--    platforms = platforms.linux;
-   };
- 
- }
+Two things could have helped in this case:
+
+  1. The docs in the *manual* do not mention how passwords are handled when `users.mutableUsers = false`. I made the mistake in believing that passwords would remain mutable, which I think is not too idiotic a conclusion because of how the manual is worded.
+  2. We could add an assert that when `mutableUsers = false`, each normal user *must* have either a password or an SSH key. If neither is given, then it truly makes little sense to have the user at all, or at least have them be a normal user.
+
+@grahamc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22082
