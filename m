@@ -1,46 +1,75 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/16] warsow: mark as broken
-Date: Tue, 24 Jan 2017 17:01:49 +0000
-Message-ID: <22101.patch.38cc58896c9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/16] libjpeg62: remove
+Date: Tue, 24 Jan 2017 17:01:50 +0000
+Message-ID: <22101.patch.1005d786ba87@nixpkgs.nixlore.dev>
 In-Reply-To: <22101@nixpkgs.nixlore.dev>
 References: <22101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22101/commits/38cc58896c9c368bd1b470a9760b28462401033c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22101/commits/1005d786ba87a7e3507423e38dba02d04c01819a
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libjpeg62 is broken as well
+This package has broken upstream url and was only used by warsow
 ---
- pkgs/games/warsow/default.nix   | 1 +
- pkgs/top-level/all-packages.nix | 4 +---
- 2 files changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libjpeg/62.nix | 33 -----------------------
+ pkgs/top-level/all-packages.nix           |  4 ---
+ 2 files changed, 37 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libjpeg/62.nix
 
-diff --git a/pkgs/games/warsow/default.nix b/pkgs/games/warsow/default.nix
-index 9f2dfbab2ecd..ef0e4640c393 100644
---- a/pkgs/games/warsow/default.nix
-+++ b/pkgs/games/warsow/default.nix
-@@ -59,5 +59,6 @@ stdenv.mkDerivation rec {
-     license = licenses.unfreeRedistributable;
-     maintainers = with maintainers; [ astsmtl ];
-     platforms = platforms.linux;
-+    broken = true; # Depends on a specific old libjpeg version
-   };
- }
+diff --git a/pkgs/development/libraries/libjpeg/62.nix b/pkgs/development/libraries/libjpeg/62.nix
+deleted file mode 100644
+index 3ae8cfac39c0..000000000000
+--- a/pkgs/development/libraries/libjpeg/62.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{stdenv, fetchurl, libtool, static ? false, ...}: 
+-
+-stdenv.mkDerivation {
+-  name = "libjpeg-6b";
+-  
+-  builder = ./builder.sh;
+-  
+-  src = fetchurl {
+-    url = http://www.ijg.org/files/jpegsrc.v6b.tar.gz;
+-    sha256 = "0pg34z6rbkk5kvdz6wirf7g4mdqn5z8x97iaw17m15lr3qjfrhvm";
+-  };
+-  
+-  inherit libtool;
+-
+-  configureFlags = "--enable-shared ${if static then " --enable-static" else ""}";
+-    
+-  # Required for building of dynamic libraries on Darwin.
+-  patches = [
+-    (fetchurl {
+-      url = http://svn.macports.org/repository/macports/trunk/dports/graphics/jpeg/files/patch-ltconfig;
+-      md5 = "e6725fa4a09aa1de4ca75343fd0f61d5";
+-    })
+-    (fetchurl {
+-      url = http://svn.macports.org/repository/macports/trunk/dports/graphics/jpeg/files/patch-ltmain.sh;
+-      #md5 = "489986ad8e7a93aef036766b25f321d5";
+-      md5 = "092a12aeb0c386dd7dae059109d950ba";
+-    })
+-  ];
+-
+-  meta = {
+-        platforms = stdenv.lib.platforms.unix;
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7f3958aaf295..ad5d0d7f9daa 100644
+index ad5d0d7f9daa..2dccf8213b28 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16426,9 +16426,7 @@ in
+@@ -8309,10 +8309,6 @@ in
+   libjpeg_drop = callPackage ../development/libraries/libjpeg-drop { };
+   libjpeg = if stdenv.isLinux then libjpeg_turbo else libjpeg_original; # some problems, both on FreeBSD and Darwin
  
-   warmux = callPackage ../games/warmux { };
- 
--  warsow = callPackage ../games/warsow {
--    libjpeg = libjpeg62;
+-  libjpeg62 = callPackage ../development/libraries/libjpeg/62.nix {
+-    libtool = libtool_1_5;
 -  };
-+  warsow = callPackage ../games/warsow { };
+-
+   libjreen = callPackage ../development/libraries/libjreen { };
  
-   warzone2100 = qt5.callPackage ../games/warzone2100 { };
- 
+   libjson_rpc_cpp = callPackage ../development/libraries/libjson-rpc-cpp { };
