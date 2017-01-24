@@ -1,17 +1,15 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Bye bye MD5
-Date: Tue, 24 Jan 2017 18:03:18 +0000
-Message-ID: <22101.c274884978@nixpkgs.nixlore.dev>
-In-Reply-To: <22101@nixpkgs.nixlore.dev>
-References: <22101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pasystray: 0.5.2 -> 0.6.0
+Date: Tue, 24 Jan 2017 18:03:39 +0000
+Message-ID: <22083.merged.1485281019@nixpkgs.nixlore.dev>
+In-Reply-To: <22083@nixpkgs.nixlore.dev>
+References: <22083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22101#issuecomment-274884978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22083
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes we can put an assert in fetch*. Probably a good idea now… Do we want
-to allow overriding the assert with a special parameter? Is there 
-a reason not to block MD5?
+Merged into master as c058fde4406b9a22aa9f6960b9ed7d628cb6b4f3.
