@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix syncthing-gtk hard coded paths
-Date: Tue, 24 Jan 2017 17:42:41 +0000
-Message-ID: <22012.merged.1485279761@nixpkgs.nixlore.dev>
-In-Reply-To: <22012@nixpkgs.nixlore.dev>
-References: <22012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rmilter: Fix a couple of bugs
+Date: Tue, 24 Jan 2017 17:45:27 +0000
+Message-ID: <21866.c274879913@nixpkgs.nixlore.dev>
+In-Reply-To: <21866@nixpkgs.nixlore.dev>
+References: <21866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22012
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21866#issuecomment-274879913
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 359ad7f6c0d533c7f1330dbda0aeec14776daebc.
+@avnik If you have time please go ahead and work on it.  I've got a lot on my plate right now so this is going to have to sit on the back burner for now.
