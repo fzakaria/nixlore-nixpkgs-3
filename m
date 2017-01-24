@@ -1,38 +1,38 @@
-From: "Nathan Zadoks" <nathan@nathan7.eu>
+From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/19] busybox: Fix in-store invocation of busybox
-Date: Tue, 24 Jan 2017 22:21:33 +0000
-Message-ID: <22117.patch.bfff3d6e23c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/19] stdenv: Add aarch64 bootstrap files
+Date: Tue, 24 Jan 2017 22:21:34 +0000
+Message-ID: <22117.patch.5c0a385e1caf@nixpkgs.nixlore.dev>
 In-Reply-To: <22117@nixpkgs.nixlore.dev>
 References: <22117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22117/commits/bfff3d6e23c02186043b9c8ce4dc2131b803dbac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22117/commits/5c0a385e1cafb369529bb304ff8600c1f44b3fc3
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the usage for stdenv bootstrap.
-
-Additionally, dezgeg ported the patch from 1.25.1 to 1.26.1
+These are temporary and will be switched to Hydra-build ones once all
+the aarch4 changs are merged.
 ---
- pkgs/os-specific/linux/busybox/busybox-in-store.patch | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/stdenv/linux/bootstrap-files/aarch64.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+ create mode 100644 pkgs/stdenv/linux/bootstrap-files/aarch64.nix
 
-diff --git a/pkgs/os-specific/linux/busybox/busybox-in-store.patch b/pkgs/os-specific/linux/busybox/busybox-in-store.patch
-index d3111efbdc48..0de7348c44fe 100644
---- a/pkgs/os-specific/linux/busybox/busybox-in-store.patch
-+++ b/pkgs/os-specific/linux/busybox/busybox-in-store.patch
-@@ -12,3 +12,12 @@ stdenv bootstrap.
-  		exit(busybox_main(argv));
-  #  endif
-  #  if NUM_APPLETS > 0
-+@@ -981,7 +981,7 @@ int main(int argc UNUSED_PARAM, char **argv)
-+ 
-+ 	lbb_prepare("busybox" IF_FEATURE_INDIVIDUAL(, argv));
-+ # if !ENABLE_BUSYBOX
-+-	if (argv[1] && is_prefixed_with(bb_basename(argv[0]), "busybox"))
-++	if (argv[1] && strstr(bb_basename(argv[0]), "busybox") != 0)
-+ 		argv++;
-+ # endif
-+ 	applet_name = argv[0];
+diff --git a/pkgs/stdenv/linux/bootstrap-files/aarch64.nix b/pkgs/stdenv/linux/bootstrap-files/aarch64.nix
+new file mode 100644
+index 000000000000..7f1acc83433b
+--- /dev/null
++++ b/pkgs/stdenv/linux/bootstrap-files/aarch64.nix
+@@ -0,0 +1,11 @@
++{
++  busybox = import <nix/fetchurl.nix> {
++    url = http://nixos-arm.dezgeg.me/bootstrap-aarch64-for-merge/busybox;
++    sha256 = "12qcml1l67skpjhfjwy7gr10nc86gqcwjmz9ggp7knss8gq8pv7f";
++    executable = true;
++  };
++  bootstrapTools = import <nix/fetchurl.nix> {
++    url = http://nixos-arm.dezgeg.me/bootstrap-aarch64-for-merge/bootstrap-tools.tar.xz;
++    sha256 = "10sqgh0dchp1906h06jznxh8gfflnzbpfy27hng2mmc1l0c7irjr";
++  };
++}
