@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible2: 2.2.0.0 -> 2.2.1.0
-Date: Tue, 24 Jan 2017 09:17:00 +0000
-Message-ID: <22056.c274749466@nixpkgs.nixlore.dev>
-In-Reply-To: <22056@nixpkgs.nixlore.dev>
-References: <22056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: add asOf helper
+Date: Tue, 24 Jan 2017 09:18:45 +0000
+Message-ID: <22058.c274749863@nixpkgs.nixlore.dev>
+In-Reply-To: <22058@nixpkgs.nixlore.dev>
+References: <22058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22056#issuecomment-274749466
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22058#issuecomment-274749863
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @FRidh, kargo imports amsible. Checking kargo after the change, the script runs and the import path gets set correctly.
+I'm not really seeing the use of this. This adds a function to Nixpkgs to fetch Nixpkgs, which presents an obvious chicken-and-egg problem. Indeed you're better off using `fetchTarball`, which in the next Nix release supports a sha256 attribute (https://github.com/NixOS/nix/commit/06bbfb6004942bfcddd930e746ee7a2bfe5c3872).
 
-Exactly, so it is used as a library. I think that was also the reason why I put `ansible` in `python-packages.nix`, or at least, called it via `python-packages.nix`.
+Also the name `asOf` is very non-descriptive.
