@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allow "meta" and "src" to evaluate in broken derivations
-Date: Tue, 24 Jan 2017 21:39:29 +0000
-Message-ID: <22102.c274947341@nixpkgs.nixlore.dev>
-In-Reply-To: <22102@nixpkgs.nixlore.dev>
-References: <22102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diagrams: Fix the 1.4.* versions of the ecosystem
+Date: Tue, 24 Jan 2017 21:40:15 +0000
+Message-ID: <22104.merged.1485294015@nixpkgs.nixlore.dev>
+In-Reply-To: <22104@nixpkgs.nixlore.dev>
+References: <22104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22102#issuecomment-274947341
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22104
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems related to https://github.com/NixOS/nixpkgs/issues/7541
+Merged into master as 7673d5932d41a022938ffccf28781a03e3c35ec4.
