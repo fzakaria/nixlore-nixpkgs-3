@@ -1,15 +1,15 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jdk8: Allow selection of specific update+build
-Date: Mon, 23 Jan 2017 23:32:19 +0000
-Message-ID: <21392.closed.1485214339@nixpkgs.nixlore.dev>
-In-Reply-To: <21392@nixpkgs.nixlore.dev>
-References: <21392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gwrap: remove unnecessary checks
+Date: Tue, 24 Jan 2017 00:56:41 +0000
+Message-ID: <21344.merged.1485219401@nixpkgs.nixlore.dev>
+In-Reply-To: <21344@nixpkgs.nixlore.dev>
+References: <21344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21392
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21344
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 5c84eaaec30379596f4b049f9632b8ded1774a7e.
