@@ -1,31 +1,27 @@
-From: "Tristan Helmich" <tristan.helmich@gmail.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smokeping: setuid for fping6
-Date: Tue, 24 Jan 2017 10:45:20 +0000
-Message-ID: <22087.patch.08324d535514@nixpkgs.nixlore.dev>
-In-Reply-To: <22087@nixpkgs.nixlore.dev>
-References: <22087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Install ssh permitroot
+Date: Tue, 24 Jan 2017 10:46:26 +0000
+Message-ID: <22076.rc97518896@nixpkgs.nixlore.dev>
+In-Reply-To: <22076.patch.be8079e5e7e6@nixpkgs.nixlore.dev>
+References: <22076@nixpkgs.nixlore.dev> <22076.patch.be8079e5e7e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22087/commits/08324d5355143f3bb2db315d754db1d926646d02
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22076#discussion_r97518896
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/smokeping.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
+> @@ -45,8 +45,13 @@ with lib;
+> [...]
+>  
+> -    # Allow sshd to be started manually through "start sshd".
+> -    services.openssh.enable = true;
+> +    # Allow sshd to be started manually through "systemctl start sshd".
+> +    services.openssh = {
+> +      enable = true;
+> +      # Allow password login to the installation, if the user sets a password via "passwd"
+> +      # It is save as root doesn't have a password by default and SSH is disabled by default
 
-diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
-index 04312c39062f..6648ada0c0de 100644
---- a/nixos/modules/services/networking/smokeping.nix
-+++ b/nixos/modules/services/networking/smokeping.nix
-@@ -273,7 +273,7 @@ in
-         message = "services.smokeping: sendmail and Mailhost cannot both be enabled.";
-       }
-     ];
--    security.setuidPrograms = [ "fping" ];
-+    security.setuidPrograms = [ "fping" "fping6" ];
-     environment.systemPackages = [ pkgs.fping ];
-     users.extraUsers = singleton {
-       name = cfg.user;
+`save` -> `safe`.
