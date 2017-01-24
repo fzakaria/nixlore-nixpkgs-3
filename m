@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] OCaml 4.04
-Date: Tue, 24 Jan 2017 21:38:19 +0000
-Message-ID: <22114.merged.1485293899@nixpkgs.nixlore.dev>
-In-Reply-To: <22114@nixpkgs.nixlore.dev>
-References: <22114@nixpkgs.nixlore.dev>
+Subject: Re: Allow "meta" and "src" to evaluate in broken derivations
+Date: Tue, 24 Jan 2017 21:39:29 +0000
+Message-ID: <22102.c274947341@nixpkgs.nixlore.dev>
+In-Reply-To: <22102@nixpkgs.nixlore.dev>
+References: <22102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22114
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22102#issuecomment-274947341
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54e97b8ec6348e5d3f11014aa1902d85a26db51f.
+Seems related to https://github.com/NixOS/nixpkgs/issues/7541
