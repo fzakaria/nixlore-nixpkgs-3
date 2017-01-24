@@ -1,15 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Coq package questions
-Date: Mon, 23 Jan 2017 16:27:32 +0000
-Message-ID: <14829.c274536885@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jan 2017 00:32:10 +0000
+Message-ID: <14829.c274663775@nixpkgs.nixlore.dev>
 In-Reply-To: <14829@nixpkgs.nixlore.dev>
 References: <14829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14829#issuecomment-274536885
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14829#issuecomment-274663775
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any progress on making mathcomp compile with Coq 8.6?
+No, for the time being I just backed out the dependency on it.
