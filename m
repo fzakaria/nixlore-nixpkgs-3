@@ -1,27 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Missing man pages
-Date: Tue, 24 Jan 2017 13:30:40 +0000
-Message-ID: <11501.c274802781@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jan 2017 14:05:58 +0000
+Message-ID: <11501.c274811047@nixpkgs.nixlore.dev>
 In-Reply-To: <11501@nixpkgs.nixlore.dev>
 References: <11501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11501#issuecomment-274802781
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11501#issuecomment-274811047
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, each option can choose the merge function.
+Possibly, though to me that would seem an overkill for this option.
 
-Yeah, exactly.
-`outputsToInstall :: [outputs] -> [outputs]`
-
-Then the user can say
-
-```
-outputsToInstall = old: old ++ [ "devdoc" ];
-outputsToInstall = const [ "out" "man" "devdoc" ];
-```
-
-or similar.
+I guess all options could be unified to `self: super: contents`, and then we would add simple combinators (like `const`, `mergeAttrs`, `appendList`).
