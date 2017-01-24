@@ -1,15 +1,15 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "jpierre03" <jpierre03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: quodlibet: Could not create default GStreamer pipeline
-Date: Tue, 24 Jan 2017 12:08:33 +0000
-Message-ID: <21927.c274786742@nixpkgs.nixlore.dev>
-In-Reply-To: <21927@nixpkgs.nixlore.dev>
-References: <21927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hubicfuse: 2.1.0 -> 3.0.0
+Date: Tue, 24 Jan 2017 12:25:34 +0000
+Message-ID: <22037.c274789919@nixpkgs.nixlore.dev>
+In-Reply-To: <22037@nixpkgs.nixlore.dev>
+References: <22037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21927#issuecomment-274786742
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22037#issuecomment-274789919
+X-GitHub-Login: jpierre03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same goes for nixpkgs master commit https://github.com/NixOS/nixpkgs/commit/a82810c7a7e62848b75739b1cccddca8f1363c75
+@lsix @LnL7  commit squashed and version fixed.
