@@ -1,20 +1,21 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Allow "meta" and "src" to evaluate in broken derivations
-Date: Tue, 24 Jan 2017 17:20:54 +0000
-Message-ID: <22102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apache-kafka service: change default brokerId to -1
+Date: Tue, 24 Jan 2017 17:33:39 +0000
+Message-ID: <22103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22102
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22103
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+A default of 0 means that if you deploy two NixOS boxes with the default configuration, the second will fail because the brokerId was already in use. Using -1 instead tells it to pick one automatically at first start.
 
-Occasionally we want to access attributes on derivations without actually building them. For instance, a Darwin-only derivation may want to share the same "src" attribute with a Linux-only derivation. Or we may want to determine what systems the platform builds on (see #21845).
+Fixes #22100 
 
-This may not be very easy to implement. Assertions abort evaluation, so perhaps we need something, else like a setup hook error?
+cc @ragnard @shlevy
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22102
+GitHub: https://github.com/NixOS/nixpkgs/pull/22103
+base-commit: ca8ab806bb159b4e60f0adaf4a10abbad3b7ae77
