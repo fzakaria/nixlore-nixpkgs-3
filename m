@@ -1,38 +1,31 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] aspectj: use sha256 hash
-Date: Tue, 24 Jan 2017 17:01:56 +0000
-Message-ID: <22101.patch.0f350299597d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] jikes: use sha256 hash
+Date: Tue, 24 Jan 2017 17:01:57 +0000
+Message-ID: <22101.patch.29be6e1685d1@nixpkgs.nixlore.dev>
 In-Reply-To: <22101@nixpkgs.nixlore.dev>
 References: <22101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22101/commits/0f350299597d9e8bb7c79655bdeef4bd19a7de4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22101/commits/29be6e1685d135c32d6ae9f5ceb0a2f3fe6b484e
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/aspectj/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/jikes/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/aspectj/default.nix b/pkgs/development/compilers/aspectj/default.nix
-index 264e76d038ca..f9e792260335 100644
---- a/pkgs/development/compilers/aspectj/default.nix
-+++ b/pkgs/development/compilers/aspectj/default.nix
-@@ -1,12 +1,12 @@
- {stdenv, fetchurl, jre}:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   name = "aspectj-1.5.2";
-   builder = ./builder.sh;
- 
+diff --git a/pkgs/development/compilers/jikes/default.nix b/pkgs/development/compilers/jikes/default.nix
+index 1423bc8d51ef..1e202160b3c5 100644
+--- a/pkgs/development/compilers/jikes/default.nix
++++ b/pkgs/development/compilers/jikes/default.nix
+@@ -4,7 +4,7 @@ stdenv.mkDerivation {
+   name = "jikes-1.22";
    src = fetchurl {
--    url = http://www.mirrorservice.org/sites/download.eclipse.org/eclipseMirror/technology/aspectj/aspectj-1.5.2.jar;
--    md5 = "64245d451549325147e3ca1ec4c9e57c";
-+    url = "http://archive.eclipse.org/tools/aspectj/${name}.jar";
-+    sha256 = "1b3mx248dc1xka1vgsl0jj4sm0nfjsqdcj9r9036mvixj1zj3nmh";
+     url = mirror://sourceforge/jikes/jikes-1.22.tar.bz2;
+-    md5 = "cda958c7fef6b43b803e1d1ef9afcb85";
++    sha256 = "1qqldrp74pzpy5ly421srqn30qppmm9cvjiqdngk8hf47dv2rc0c";
    };
  
-   inherit jre;
+   meta = {
