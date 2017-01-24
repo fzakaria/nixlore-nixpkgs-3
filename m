@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hexchat: 2.12.3 -> 2.12.4
-Date: Tue, 24 Jan 2017 12:59:19 +0000
-Message-ID: <22090.c274796491@nixpkgs.nixlore.dev>
-In-Reply-To: <22090@nixpkgs.nixlore.dev>
-References: <22090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Install ssh permitroot
+Date: Tue, 24 Jan 2017 13:25:36 +0000
+Message-ID: <22076.c274801689@nixpkgs.nixlore.dev>
+In-Reply-To: <22076@nixpkgs.nixlore.dev>
+References: <22076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22090#issuecomment-274796491
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22076#issuecomment-274801689
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo, thanks for your PR! By analyzing the history of the files in this pull request, we identified @aske, @jgeerds and @mogorman to be potential reviewers.
+@edolstra even if a user is added SSH has still to be manually started
