@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Install ssh permitroot
-Date: Tue, 24 Jan 2017 17:54:31 +0000
-Message-ID: <22076.c274882511@nixpkgs.nixlore.dev>
-In-Reply-To: <22076@nixpkgs.nixlore.dev>
-References: <22076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] journalbeat service: init at 5.1.2
+Date: Tue, 24 Jan 2017 17:56:49 +0000
+Message-ID: <22066.merged.1485280609@nixpkgs.nixlore.dev>
+In-Reply-To: <22066@nixpkgs.nixlore.dev>
+References: <22066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22076#issuecomment-274882511
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22066
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra Typo fixed
+Merged into master as ae4f2fd145d4d817e39c66f846f8e70b66c09aa6.
