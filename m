@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failure in stage-2-init
-Date: Fri, 20 Jan 2017 16:02:50 +0000
-Message-ID: <14199.closed.1484928170@nixpkgs.nixlore.dev>
-In-Reply-To: <14199@nixpkgs.nixlore.dev>
-References: <14199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmus: add gcc build dep for darwin
+Date: Tue, 24 Jan 2017 13:35:17 +0000
+Message-ID: <14204.c274803833@nixpkgs.nixlore.dev>
+In-Reply-To: <14204@nixpkgs.nixlore.dev>
+References: <14204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14199
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14204#issuecomment-274803833
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+cc @LnL7 any thoughts on this re darwin?
