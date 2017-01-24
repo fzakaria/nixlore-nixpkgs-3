@@ -1,27 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible2: 2.2.0.0 -> 2.2.1.0
-Date: Tue, 24 Jan 2017 00:53:13 +0000
-Message-ID: <22056.rc97453048@nixpkgs.nixlore.dev>
-In-Reply-To: <22056.rc97347410@nixpkgs.nixlore.dev>
-References: <22056@nixpkgs.nixlore.dev> <22056.rc97347410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: add kubeadm command
+Date: Tue, 24 Jan 2017 01:06:10 +0000
+Message-ID: <22071.merged.1485219970@nixpkgs.nixlore.dev>
+In-Reply-To: <22071@nixpkgs.nixlore.dev>
+References: <22071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22056#discussion_r97453048
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22071
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  };
-> +
-> +  ansible2_2 = generic {
-> +    version = "2.2.1.0";
-> +    sha256  = "0gz9i30pdmkchi936ijy873k8di6fmf3v5rv551hxyf0hjkjx8b3";
-> +  };
-> +
-> +  ansible  = ansible1;
-
-Agreed, should we make ansible2 default?
+Merged into master as 06ad459f5ba32fb5ee3a2414e52563e0ff2fadb1.
