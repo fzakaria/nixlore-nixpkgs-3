@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trustedGrub build broken
-Date: Tue, 24 Jan 2017 19:50:54 +0000
-Message-ID: <22099.c274918126@nixpkgs.nixlore.dev>
-In-Reply-To: <22099@nixpkgs.nixlore.dev>
-References: <22099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Somewhat saner cross-compiling through bootstrapping
+Date: Tue, 24 Jan 2017 19:52:32 +0000
+Message-ID: <22107.c274918673@nixpkgs.nixlore.dev>
+In-Reply-To: <22107@nixpkgs.nixlore.dev>
+References: <22107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22099#issuecomment-274918126
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22107#issuecomment-274918673
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be. Should this be worked around in the same way?
+Travis is backlogged, but I ran (the normal) tests locally and they pass. https://hydra.nixos.org/jobset/nixpkgs/sonarpulse-cross-tepid also checks out (no regressions).
