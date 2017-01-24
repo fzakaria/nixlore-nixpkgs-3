@@ -1,30 +1,29 @@
-From: =?utf-8?b?TWFyaXVzeiBgc2hkYCBHbGl3acWEc2tp?= <shd@nawia.net>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: create dataDir on PreStart
-Date: Tue, 24 Jan 2017 21:08:03 +0000
-Message-ID: <22112.patch.10bb180a754d@nixpkgs.nixlore.dev>
-In-Reply-To: <22112@nixpkgs.nixlore.dev>
-References: <22112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jwm: 1563 -> 1575
+Date: Tue, 24 Jan 2017 21:20:49 +0000
+Message-ID: <22113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22112/commits/10bb180a754dfa362afaad57ac6ce561d021b280
-X-GitHub-Login: shdpl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22113
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/syncthing.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Things done
 
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index dcdc203bdc62..0cf8a573d259 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -135,6 +135,7 @@ in {
-           Group = cfg.group;
-           PermissionsStartOnly = true;
-           ExecStart = "${cfg.package}/bin/syncthing -no-browser -home=${cfg.dataDir}";
-+          PreStart = "mkdir -m 0755 -p ${cfg.dataDir}";
-         };
-       };
- 
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22113
+base-commit: c9d5e5b34b734361c057a9415b80e0548eaedb3e
