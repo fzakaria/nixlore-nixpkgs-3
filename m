@@ -1,35 +1,30 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exercism: Broaden platforms to include darwin, etc
-Date: Tue, 24 Jan 2017 03:58:01 +0000
-Message-ID: <22080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exercism: Broaden platforms to include darwin, etc
+Date: Tue, 24 Jan 2017 03:58:02 +0000
+Message-ID: <22080.patch.be1b5c2a68e2@nixpkgs.nixlore.dev>
+In-Reply-To: <22080@nixpkgs.nixlore.dev>
+References: <22080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22080/commits/be1b5c2a68e25d9897f4713b93a680b96ba1f22f
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-wanna use exercism on my mac
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/exercism/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22080
-base-commit: d8464ef0e1204bfe6477367584c644e6697b265e
+diff --git a/pkgs/applications/misc/exercism/default.nix b/pkgs/applications/misc/exercism/default.nix
+index 6ccae9d53601..962d8f8b31f3 100644
+--- a/pkgs/applications/misc/exercism/default.nix
++++ b/pkgs/applications/misc/exercism/default.nix
+@@ -18,6 +18,6 @@ buildGoPackage rec {
+    homepage    = http://exercism.io/cli;
+    license     = licenses.mit;
+    maintainers = [ maintainers.rbasso ];
+-   platforms   = platforms.linux;
++   platforms   = platforms.unix;
+   };
+ }
