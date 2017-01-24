@@ -1,34 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Bye bye MD5
-Date: Tue, 24 Jan 2017 18:43:35 +0000
-Message-ID: <22101.c274896462@nixpkgs.nixlore.dev>
-In-Reply-To: <22101@nixpkgs.nixlore.dev>
-References: <22101@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] Somewhat saner cross-compiling through bootstrapping
+Date: Tue, 24 Jan 2017 18:52:19 +0000
+Message-ID: <22107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22101#issuecomment-274896462
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22107
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I can add a commit for that. Recently we had a MD5 usage warning on
-fetchurl but it was reverted because it generated too much noise. I suppose
-that now it can be adapted and re-introduced.
+#21915 got closed by mistake due to a force push. @shlevy I wrote docs so this should be ready to go unless we want someone to review the docs.
 
-On Tue, 24 Jan 2017, 18:03 Michael Raskin, <notifications@github.com> wrote:
+The docs have some explicit "to be written" sections. I consider that fine, and the docs rightfully WIP, because some stuff will change with future PRs and there is little point writing it just to rewrite it.
 
-> Yes we can put an assert in fetch*. Probably a good idea now… Do we want
-> to allow overriding the assert with a special parameter? Is there
-> a reason not to block MD5?
->
->
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/22101#issuecomment-274884978>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AAAMsKmD-Jk8g4AUqCWRD0_py-Ei1JlQks5rVjzpgaJpZM4LshY8>
-> .
->
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22107
+base-commit: 1625d8c99848a29c184511ed5f3789c69a259f5e
