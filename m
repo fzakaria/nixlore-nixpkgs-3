@@ -1,30 +1,18 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: trustedGrub build broken
-Date: Tue, 24 Jan 2017 16:53:40 +0000
-Message-ID: <22099@nixpkgs.nixlore.dev>
+Subject: Apache Kafka module has awkward default configuration for brokerId
+Date: Tue, 24 Jan 2017 17:01:25 +0000
+Message-ID: <22100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22099
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22100
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+[The default configuration](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/misc/apache-kafka.nix) makes `brokerId` default to 0, which means you can only run one node with the default and then it'll complain that the broker with that ID is already registered. -1 seems like a better default, since that tells Kafka to pick a broker ID automatically.
 
-TrustedGrub fails to build.
-```
-make[2]: *** [Makefile:7543: libgrubmods_a-grub_script.yy.o] Error 1
-```
-### Steps to reproduce
-```
-nix-build '<nixpkgs>' -A trustedGrub
-```
-## Technical details
-
-* System: 17.03pre98682.f673243 (Gorilla)
-* Nix version: 1.11.4
-* Nixpkgs version: 17.03pre98682.f673243
+cc @ragnard @shlevy
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22099
+GitHub: https://github.com/NixOS/nixpkgs/issues/22100
