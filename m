@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 19
-Date: Wed, 25 Jan 2017 13:08:29 +0000
-Message-ID: <22128.c275103554@nixpkgs.nixlore.dev>
-In-Reply-To: <22128@nixpkgs.nixlore.dev>
-References: <22128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Aarch64 (ARM64) support
+Date: Wed, 25 Jan 2017 13:09:25 +0000
+Message-ID: <22117.c275103712@nixpkgs.nixlore.dev>
+In-Reply-To: <22117@nixpkgs.nixlore.dev>
+References: <22117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22128#issuecomment-275103554
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22117#issuecomment-275103712
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Collapsed the done items. Almost half done :o
+Documented now.
