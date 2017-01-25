@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: no more need to expose `splicedPackages`
-Date: Wed, 25 Jan 2017 14:31:14 +0000
-Message-ID: <22133.merged.1485354674@nixpkgs.nixlore.dev>
-In-Reply-To: <22133@nixpkgs.nixlore.dev>
-References: <22133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: 2.7 -> 2.8, drop 2.7
+Date: Wed, 25 Jan 2017 14:34:04 +0000
+Message-ID: <22134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22133
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22134
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f47757aaf03dd43cc953bdcb30feb015e94bf22a.
+cc https://github.com/NixOS/nixpkgs/issues/22128 it _seems_ everything passes nicely with 2.8: https://prs.nix.gsc.io/eval/527?compare=master#tabs-now-succeed cc @fpletz @edolstra @globin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22134
+base-commit: 9ac6297b79b5004283a939ebdc451e8a8749af24
