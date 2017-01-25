@@ -1,39 +1,19 @@
-From: "k0001" <k0001@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Haskell: fix amazonka package suite dependencies
-Date: Wed, 25 Jan 2017 19:02:29 +0000
-Message-ID: <22143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: add asOf helper
+Date: Wed, 25 Jan 2017 19:11:12 +0000
+Message-ID: <22058.c275203024@nixpkgs.nixlore.dev>
+In-Reply-To: <22058@nixpkgs.nixlore.dev>
+References: <22058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22143
-X-GitHub-Login: k0001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22058#issuecomment-275203024
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+FWIW, the feature @copumpkin described would be amazing for my workflow.  I build over 2,000 packages in my main environment, and it's very hard to keep all of these working when other Nixers don't do their primary testing on Darwin.  Sure, Hydra catches it and eventually they get fixed, but much of the time, *something* in that set of 2,000 breaks, forcing me to delay updating until Hydra catches up. Thus, my complaints in ##nix-darwin.
 
-The many `amazonka*_1_4_5` packages depend on `amazonka*` 1.4.3 packages, but they should be depending on other `amazonka*_1_4_5` packages instead. The "amazonka package suite", if you will, is versioned as a whole, and it's expected that versions `1.4.5.*` of the `amazonka-*` packages are used everywhere when using the "amazonka package suite 1.4.5".
+If I could "freeze" the broken packages during an upgrade attempt, and then unfreeze them a few days later, it would be a much, much better solution than what I do now: which is to hack nixpkgs to undo whatever change broke those packages -- if I even can.  Plus, if I have something important coming up, like a demo at work, I could freeze the relevant packages without having to freeze the entire system.
 
-We currently have this in `hackage-packages.nix`, for example:
-
-```nix
-  "amazonka-autoscaling_1_4_5" = callPackage
-    ({ amazonka-core, amazonka-test, ...  # some other unrelated dependencies
-     }:
-     mkDerivation { ...
-```
-
-Yet, the `amazonka-core` and `amazonka-test` in in that very same package set refer to version `1.4.3` of these packages, not `1.4.5` as expected. So, cabal dependency resolution fails. Ideally, we should have this instead:
-
-
-```nix
-  "amazonka-autoscaling_1_4_5" = callPackage
-    ({ amazonka-core_1_4_5, amazonka-test_1_4_5, ...  # some other unrelated dependencies
-     }:
-     mkDerivation { ...
-```
-
-My question is: Where and how to fix this so that the fix is preserved across future automatically generated `hackage-package.nix`?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/22143
+I would rank such a feature very high on my wishlist; but the tarball importing @edolstra suggests is not something I'd use.  It sounds much too brittle and manual, compared to what @copumpkin has proposed.
