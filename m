@@ -1,17 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible2: 2.2.0.0 -> 2.2.1.0
-Date: Wed, 25 Jan 2017 06:52:33 +0000
-Message-ID: <22056.c275032867@nixpkgs.nixlore.dev>
-In-Reply-To: <22056@nixpkgs.nixlore.dev>
-References: <22056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Bye bye MD5
+Date: Wed, 25 Jan 2017 07:39:14 +0000
+Message-ID: <22101.rc97723223@nixpkgs.nixlore.dev>
+In-Reply-To: <22101.patch.c0d60b9dbee0@nixpkgs.nixlore.dev>
+References: <22101@nixpkgs.nixlore.dev> <22101.patch.c0d60b9dbee0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22056#issuecomment-275032867
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22101#discussion_r97723223
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg yep, go ahead. 
+> diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
+> @@ -40,22 +40,6 @@ let
+>      '';
+>    };
+>  
+> -  mkDictFromRedIRIS =
 
-Just remember that whenever you change from `buildPythonPackage` to `buildPythonApplication` you change the name of the package and thus break upgrading with `nix-env -u`.
+for future references: https://github.com/LibreOffice/dictionaries
