@@ -1,44 +1,49 @@
 From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] pythonPackages.husl: init -> 4.0.3
-Date: Wed, 25 Jan 2017 21:58:10 +0000
-Message-ID: <22147.patch.2e43da947761@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] pythonPackages.micawber: init -> 0.3.3
+Date: Wed, 25 Jan 2017 21:58:11 +0000
+Message-ID: <22147.patch.ff6b469a1312@nixpkgs.nixlore.dev>
 In-Reply-To: <22147@nixpkgs.nixlore.dev>
 References: <22147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22147/commits/2e43da947761af030263854faca7b8a049282119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22147/commits/ff6b469a13127e1df6b64ccd02b3419455a3091e
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 99196ad94e63..b611397741a0 100644
+index b611397741a0..b52f42e67f11 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12694,6 +12694,21 @@ in {
+@@ -14574,6 +14574,26 @@ in {
      };
    };
  
-+  husl = buildPythonPackage rec {
-+    pname    = "husl";
-+    name    = "${pname}-${version}";
-+    version = "4.0.3";
-+
-+    # ImportError: No module named tests
-+    doCheck = false;
++  micawber= self.buildPythonPackage rec {
++    pname = "micawber";
++    version = "0.3.3";
++    name = "${pname}-${version}";
 +
 +    src = pkgs.fetchurl {
-+      url = "mirror://pypi/h/husl/${name}.tar.gz";
-+      sha256 = "1fahd35yrpvdqzdd1r6r416d0csg4jbxwlkzm19sa750cljn47ca";
++      url = "mirror://pypi/m/${pname}/${name}.tar.gz";
++      sha256 = "18lna1bgzw4l3kqdi3nr1l557rj3wddrcj81x0rf8f4p87xsg9fq";
 +    };
 +
++    doCheck = false;
++
++    meta = {
++      description = "Small library for extracting rich content from urls";
++      homepage = "http://github.com/coleifer/micawber/";
++      license = licenses.mit;
++    };
 +  };
 +
-   hvac = buildPythonPackage rec {
-     name    = "hvac-${version}";
-     version = "0.2.15";
++
+   minimock = buildPythonPackage rec {
+     version = "1.2.8";
+     name = "minimock-${version}";
