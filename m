@@ -1,22 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Disable conntrack helper autoloading by default
-Date: Wed, 25 Jan 2017 01:24:56 +0000
-Message-ID: <22034.c274992796@nixpkgs.nixlore.dev>
-In-Reply-To: <22034@nixpkgs.nixlore.dev>
-References: <22034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] DNSChain: fix broken package and improve service
+Date: Wed, 25 Jan 2017 01:59:29 +0000
+Message-ID: <22041.c274998132@nixpkgs.nixlore.dev>
+In-Reply-To: <22041@nixpkgs.nixlore.dev>
+References: <22041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22034#issuecomment-274992796
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22041#issuecomment-274998132
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I did some testing and tweaking and came to the following conclusions:
+Looks like there is an error building this:
 
-  * `nf_conntrack` will get loaded automatically if it is required by an iptables rule. This happens when our firewall is enabled.
-  * If the firewall is disabled, `autoLoadConntrackHelpers` won't be respected anyway, so `nf_conntrack` wasn't loaded before and will not be loaded after this PR.
-
-To be sure `autoLoadConntrackHelpers` is even working if we should change our firewall logic, I've added code to add `nf_conntrack` to `boot.kernelModules` if `autoLoadConntrackHelpers` is enabled.
-
-The tests are still green and we're good to go. :beers:
+```
+output path ‘/nix/store/h7nj6knqxjvm401khn3mixzvjjdyraxd-native-dns-packet-307e77a’ has r:sha256 hash ‘0n03ll48g0w70xnxix0yc87nj7f765jkmhg5px92wr9a7fxsgapq’ when ‘0f87bfcwlqn3c7av3c6wl8dyvgnf0dzfdhrlrdmyi3pbdn827c1s’ was expected
+```
