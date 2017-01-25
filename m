@@ -1,23 +1,35 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghc: support building with integer-simple
-Date: Wed, 25 Jan 2017 09:00:28 +0000
-Message-ID: <22121.c275053608@nixpkgs.nixlore.dev>
-In-Reply-To: <22121@nixpkgs.nixlore.dev>
-References: <22121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lumina: 1.1.0-p1 -> 1.2.0-p1
+Date: Wed, 25 Jan 2017 09:14:42 +0000
+Message-ID: <22125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22121#issuecomment-275053608
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22125
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A few questions:
+###### Motivation for this change
 
-* Should we give names to the compilers build with integer-simple? Advantages are that we can then easily build them on hydra and users can more easily select those compilers without resorting to overriding. Maybe we can use a naming scheme like: `pkgs.haskell.compiler.ghc802.integer-simple` or `pkgs.haskell.compiler.integer-simple.ghc802`.
+Update the lumina desktop environment to version 1.2.0.
 
-* Secondly, should we also provide package sets for these compilers?
+[Changes](https://lumina-desktop.org/version-1-2-0-released/).
 
-* Finally, should we build these compilers and/or package sets on hydra or will this increase the load to much?
+###### Things done
 
-@peti any ideas?
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22125
+base-commit: eb0192b83cbaf637e740b0a150c285166e166285
