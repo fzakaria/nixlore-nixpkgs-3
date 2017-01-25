@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc-8.0.2: remove unused fetchFilteredPatch function
-Date: Wed, 25 Jan 2017 05:39:28 +0000
-Message-ID: <22118.merged.1485322768@nixpkgs.nixlore.dev>
-In-Reply-To: <22118@nixpkgs.nixlore.dev>
-References: <22118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ansible2: 2.2.0.0 -> 2.2.1.0
+Date: Wed, 25 Jan 2017 06:52:33 +0000
+Message-ID: <22056.c275032867@nixpkgs.nixlore.dev>
+In-Reply-To: <22056@nixpkgs.nixlore.dev>
+References: <22056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22118
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22056#issuecomment-275032867
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5c1b8eb6792287b33f8ec3a29b05a59563932ad.
+@peterhoeg yep, go ahead. 
+
+Just remember that whenever you change from `buildPythonPackage` to `buildPythonApplication` you change the name of the package and thus break upgrading with `nix-env -u`.
