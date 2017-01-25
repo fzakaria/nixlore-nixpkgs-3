@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink: 0.0.2 -> 0.3.0
-Date: Wed, 25 Jan 2017 18:12:51 +0000
-Message-ID: <22130.merged.1485367971@nixpkgs.nixlore.dev>
-In-Reply-To: <22130@nixpkgs.nixlore.dev>
-References: <22130@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell with `jre` pulls `jdk`
+Date: Wed, 25 Jan 2017 18:13:49 +0000
+Message-ID: <22140.c275187287@nixpkgs.nixlore.dev>
+In-Reply-To: <22140@nixpkgs.nixlore.dev>
+References: <22140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22130
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22140#issuecomment-275187287
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a939c4b21bd408f6fc07e23b2b98d6b73b0dec1.
+Actually, I'm not sure what I'm on, but I think this issue is a complete lie. I think the dependency goes the right way and we're all good.
