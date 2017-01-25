@@ -1,15 +1,34 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "benrob0329" <benrob0329@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgis: 2.2.1 -> 2.3.1
-Date: Wed, 25 Jan 2017 18:31:31 +0000
-Message-ID: <22126.merged.1485369091@nixpkgs.nixlore.dev>
-In-Reply-To: <22126@nixpkgs.nixlore.dev>
-References: <22126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minetest 0.4.14 -> 0.4.15
+Date: Wed, 25 Jan 2017 18:42:48 +0000
+Message-ID: <22141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22126
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22141
+X-GitHub-Login: benrob0329
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fa49a6351028e3f2bb1fc508dd6abb37b38c679.
+###### Motivation for this change
+Outdated version of Minetest.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22141
+base-commit: 9371acd80f1dfc99b58eee83895e7121457d305c
