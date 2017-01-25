@@ -1,15 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: installed terminfo does not load correctly when logging in to a zsh user over ssh
-Date: Wed, 25 Jan 2017 00:12:38 +0000
-Message-ID: <19785.c274980894@nixpkgs.nixlore.dev>
-In-Reply-To: <19785@nixpkgs.nixlore.dev>
-References: <19785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [17.03] Revert "gnome-session: enable debug"
+Date: Wed, 25 Jan 2017 16:03:45 +0000
+Message-ID: <19742.c275149098@nixpkgs.nixlore.dev>
+In-Reply-To: <19742@nixpkgs.nixlore.dev>
+References: <19742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19785#issuecomment-274980894
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19742#issuecomment-275149098
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Unode Thanks ! Feel free to submit a PR to the manual before me :-D.
+Why is this enabled at all in the nixpkgs tree, shouldn't people enable this when they are actually debugging?
