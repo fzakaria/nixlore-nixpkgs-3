@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] riemann: 0.2.9 -> 0.2.12
-Date: Wed, 25 Jan 2017 16:09:16 +0000
-Message-ID: <22135.merged.1485360556@nixpkgs.nixlore.dev>
-In-Reply-To: <22135@nixpkgs.nixlore.dev>
-References: <22135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python2Packages.legitfs: init at 0.3
+Date: Wed, 25 Jan 2017 16:09:45 +0000
+Message-ID: <22137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22135
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22137
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2262763b1a52ae383deeee3b062dd13e5721dbd1.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22137
+base-commit: 142696de884213e01cc518af813a20d2e2ece3cc
