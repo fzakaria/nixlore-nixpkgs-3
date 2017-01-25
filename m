@@ -1,34 +1,36 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atom: 1.13.0 -> 1.13.1
-Date: Wed, 25 Jan 2017 22:25:26 +0000
-Message-ID: <22152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atom: 1.13.0 -> 1.13.1
+Date: Wed, 25 Jan 2017 22:25:27 +0000
+Message-ID: <22152.patch.d258f054cd75@nixpkgs.nixlore.dev>
+In-Reply-To: <22152@nixpkgs.nixlore.dev>
+References: <22152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22152/commits/d258f054cd7594e9ac336011845ac8b16008a1b2
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/atom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22152
-base-commit: 152da4189329632298a29c7879b045a3204271d4
+diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
+index 8a0a5d0e0b2f..3acb64559fdc 100644
+--- a/pkgs/applications/editors/atom/default.nix
++++ b/pkgs/applications/editors/atom/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "atom-${version}";
+-  version = "1.13.0";
++  version = "1.13.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/atom/atom/releases/download/v${version}/atom-amd64.deb";
+-    sha256 = "17k4v5hibaq4zi86y1sjx09hqng4sm3lr024v2mjnhj65m2nhjb8";
++    sha256 = "0nkd0nrnnmln5fjs1c97dligzqp744j4y6lqanfbs9vrxms6mnq3";
+     name = "${name}.deb";
+   };
+ 
