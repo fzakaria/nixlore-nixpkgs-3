@@ -1,19 +1,47 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Aarch64 (ARM64) support
-Date: Wed, 25 Jan 2017 10:34:28 +0000
-Message-ID: <22117.r18368496@nixpkgs.nixlore.dev>
-In-Reply-To: <22117@nixpkgs.nixlore.dev>
-References: <22117@nixpkgs.nixlore.dev>
+Subject: Bundler installs gems using the wrong ruby
+Date: Wed, 25 Jan 2017 11:29:15 +0000
+Message-ID: <22127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22117#pullrequestreview-18368496
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22127
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
 
-This looks good to me though I'm not sure how to test without docs for how to build an image :)
+Bundler installs gems into the wrong directory as it uses the ruby on which it depends and ignores what you have chosen
 
-Reviewed-by: teh <teh@users.noreply.github.com>
+Cc: @zimbatm @cstrahan 
+
+### Steps to reproduce
+
+1. Install ruby_2_4 into the system environment
+2. Create a test directory ```mktemp -d``` and put the following files in:
+
+Gemfile:
+```ruby
+source 'https://rubygems.org'
+gem 'rake'
+```
+.envrc:
+```sh
+use nix -p bundler
+layout ruby
+```
+3. Now ```direnv allow``` and ```bundle install --path $GEM_HOME```.
+
+The problem is, that bundler has a dependency on ruby 2.3.3 (as of today) and so will install the gem into ```.direnv/ruby/ruby/2.3.3``` and not ```.direnv/ruby/ruby/2.4.0``` which means that trying to run ```rake -T```, you will get an error like "Your bundle is locked to rake (12.0.0), but that version could not be found..."
+
+Running ```bundle exec rake -T``` works, because ruby 2.3.3 is used.
+
+## Technical details
+
+* NixOS: 17.03.git.c33f79c16aM (Gorilla)
+* Nix: nix-env (Nix) 1.11.5
+* nixpkgs: 17.03.git.c33f79c16aM
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22127
