@@ -1,38 +1,35 @@
-From: "romildo" <malaquias@gmail.com>
+From: "thpham" <thpham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lumina: 1.1.0-p1 -> 1.2.0-p1
-Date: Wed, 25 Jan 2017 09:14:43 +0000
-Message-ID: <22125.patch.4963b5014ed3@nixpkgs.nixlore.dev>
-In-Reply-To: <22125@nixpkgs.nixlore.dev>
-References: <22125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgis: 2.2.1 -> 2.3.1
+Date: Wed, 25 Jan 2017 09:20:42 +0000
+Message-ID: <22126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22125/commits/4963b5014ed36b27cd57fad73e838da262d15931
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22126
+X-GitHub-Login: thpham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/lumina/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/lumina/default.nix b/pkgs/desktops/lumina/default.nix
-index dcacabc39c1e..f593bd144374 100644
---- a/pkgs/desktops/lumina/default.nix
-+++ b/pkgs/desktops/lumina/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "lumina-${version}";
--  version = "1.1.0-p1";
-+  version = "1.2.0-p1";
- 
-   src = fetchFromGitHub {
-     owner = "trueos";
-     repo = "lumina";
-     rev = "v${version}";
--    sha256 = "1kkb6v6p6w5mx1qdmcrq3r674k9ahpc6wlsb9pi2lq8qk9yaid0m";
-+    sha256 = "0k16lcpxp9avwkadbbyqficd1wxsmwian5ji38wyax76v22yq7p6";
-   };
- 
-   nativeBuildInputs = [
+update Postgis to the lastest version
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22126
+base-commit: f47757aaf03dd43cc953bdcb30feb015e94bf22a
