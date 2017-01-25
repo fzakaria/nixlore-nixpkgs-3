@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: add asOf helper
-Date: Wed, 25 Jan 2017 14:27:50 +0000
-Message-ID: <22058.closed.1485354470@nixpkgs.nixlore.dev>
-In-Reply-To: <22058@nixpkgs.nixlore.dev>
-References: <22058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: no more need to expose `splicedPackages`
+Date: Wed, 25 Jan 2017 14:28:52 +0000
+Message-ID: <22133.c275121561@nixpkgs.nixlore.dev>
+In-Reply-To: <22133@nixpkgs.nixlore.dev>
+References: <22133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22058
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22133#issuecomment-275121561
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Tested everything locally.
