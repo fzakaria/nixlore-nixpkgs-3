@@ -1,16 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-shell with `jre` pulls `jdk`
-Date: Wed, 25 Jan 2017 17:59:01 +0000
-Message-ID: <22140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] WIP: Add support for building Swift packages with deps
+Date: Wed, 25 Jan 2017 18:12:41 +0000
+Message-ID: <22138.c275186984@nixpkgs.nixlore.dev>
+In-Reply-To: <22138@nixpkgs.nixlore.dev>
+References: <22138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22140
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22138#issuecomment-275186984
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That means that your closure when depending on e.g., `openjdk` is actually _smaller_ than when you depend on `jre`, despite the latter ostensibly being a trimmed-down version of the former.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/22140
+Whoops, missed a file in original commit.  Fixed now.
