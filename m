@@ -1,15 +1,34 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "pradeepchhetri" <pradeepchhetri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Protect users when disabling users.mutableUsers
-Date: Wed, 25 Jan 2017 14:53:36 +0000
-Message-ID: <22082.c275128210@nixpkgs.nixlore.dev>
-In-Reply-To: <22082@nixpkgs.nixlore.dev>
-References: <22082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] riemann: 0.2.9 -> 0.2.12
+Date: Wed, 25 Jan 2017 15:12:43 +0000
+Message-ID: <22135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22082#issuecomment-275128210
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22135
+X-GitHub-Login: pradeepchhetri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wizeman 🤦‍♂️ Yes of course. Thanks for pointing it out. I edited the issue so people don't need to read our comments before it makes sense.
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22135
+base-commit: b79fa22b7ab65089bf9a28e15b582b0480d3ee99
