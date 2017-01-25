@@ -1,26 +1,31 @@
 From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/78] Adding setcap-wrapper functionality to Nix
-Date: Wed, 25 Jan 2017 21:09:28 +0000
-Message-ID: <16654.c275233644@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jan 2017 23:03:23 +0000
+Message-ID: <16654.c275260761@nixpkgs.nixlore.dev>
 In-Reply-To: <16654@nixpkgs.nixlore.dev>
 References: <16654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#issuecomment-275233644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#issuecomment-275260761
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current update:
-
-I fixed `smokeping` (see https://github.com/teh/nixpkgs/tree/parnell/setcap-wrappers). For reasons unknown building `sudo` breaks on my laptop when it tries to access `/usr/bin`, so I cloned the repo from above on the test machine and run:
+@ixmatus the build fails but it's not super clear to me why. AFAICT we have the correct `buildInputs`:
 
 ```
-git clone https://github.com/teh/nixpkgs
-cd nixpkgs
-git checkout parnell/setcap-wrappers 
-nixos-rebuild -I nixos=$PWD/nixos -I nixpkgs=$PWD switch
+In file included from /nix/store/fg3847kz4s4h71vz05hpyxp4kvs7izqd-permissions-wrapper.c:9:0:
+/nix/store/fg3847kz4s4h71vz05hpyxp4kvs7izqd-permissions-wrapper.c: In function 'main':
+/nix/store/fg3847kz4s4h71vz05hpyxp4kvs7izqd-permissions-wrapper.c:214:13: warning: implicit declaration of function 'make_caps_ambient' [-Wimplicit-function-declaration]
+     assert(!make_caps_ambient(selfPath));
+             ^
+/nix/store/fg3847kz4s4h71vz05hpyxp4kvs7izqd-permissions-wrapper.c: At top level:
+/nix/store/fg3847kz4s4h71vz05hpyxp4kvs7izqd-permissions-wrapper.c:29:15: warning: 'wrapperType' defined but not used [-Wunused-variable]
+ static char * wrapperType = "setuid";
+               ^
+/nix/store/4qkwbyayzvlsmwzj0y6mfw8awjf5fbd0-binutils-2.27/bin/ld: cannot find -lcap-ng
+/nix/store/4qkwbyayzvlsmwzj0y6mfw8awjf5fbd0-binutils-2.27/bin/ld: cannot find -lcap
+collect2: error: ld returned 1 exit status
+builder for ‘/nix/store/m4080gaxj7i8wf48qrzbnwmp9ww7r123-setuid-wrapper.drv’ failed with exit code 1
 ```
-
-which is still building (and will be for a while)
