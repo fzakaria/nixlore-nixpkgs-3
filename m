@@ -1,23 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python: setuptools no longer vendors its dependencies
-Date: Wed, 25 Jan 2017 17:28:01 +0000
-Message-ID: <22139@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 19
+Date: Wed, 25 Jan 2017 17:35:28 +0000
+Message-ID: <22128.c275176347@nixpkgs.nixlore.dev>
+In-Reply-To: <22128@nixpkgs.nixlore.dev>
+References: <22128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22139
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22128#issuecomment-275176347
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+As dar as I can tell [squid on 16.09](https://github.com/NixOS/nixpkgs/blob/release-16.09/pkgs/servers/squid/default.nix) is not vulnerable. It has the same version as master 3.5.23 and the issue only mentiones 3.4 and 3.5.0.1 through 3.5.1.
 
-From version 34 on setuptools no longer vendors its dependencies.
-https://github.com/pypa/setuptools/blob/master/CHANGES.rst#v3400
-
-This affects how we currently bootstrap setuptools. The recommended method is to install the setuptools wheel and the wheels of all its dependencies. Because all these dependencies end up in the 'global scope' during installation, I foresee issues when users would like to install other versions of the dependencies.
-
-The only solution I see is to always build packages that are dependencies of setuptools from wheels, and never from the source archives.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/22139
+EDIT: I just noticed it is ticked ;) Never mind.
