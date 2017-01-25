@@ -1,17 +1,16 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 19
-Date: Wed, 25 Jan 2017 17:35:28 +0000
-Message-ID: <22128.c275176347@nixpkgs.nixlore.dev>
-In-Reply-To: <22128@nixpkgs.nixlore.dev>
-References: <22128@nixpkgs.nixlore.dev>
+Subject: nix-shell with `jre` pulls `jdk`
+Date: Wed, 25 Jan 2017 17:59:01 +0000
+Message-ID: <22140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22128#issuecomment-275176347
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22140
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As dar as I can tell [squid on 16.09](https://github.com/NixOS/nixpkgs/blob/release-16.09/pkgs/servers/squid/default.nix) is not vulnerable. It has the same version as master 3.5.23 and the issue only mentiones 3.4 and 3.5.0.1 through 3.5.1.
+That means that your closure when depending on e.g., `openjdk` is actually _smaller_ than when you depend on `jre`, despite the latter ostensibly being a trimmed-down version of the former.
 
-EDIT: I just noticed it is ticked ;) Never mind.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22140
