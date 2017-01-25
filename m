@@ -1,46 +1,42 @@
 From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] pythonPackages.pyphen: init -> 0.9.4
-Date: Wed, 25 Jan 2017 21:58:15 +0000
-Message-ID: <22147.patch.c78ca9156023@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] pythonPackages.PyRSS2Gen: fix -> 1.0.0
+Date: Wed, 25 Jan 2017 21:58:16 +0000
+Message-ID: <22147.patch.0a679e35d9cc@nixpkgs.nixlore.dev>
 In-Reply-To: <22147@nixpkgs.nixlore.dev>
 References: <22147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22147/commits/c78ca915602330ec776b9c0e84e795070fb6abc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22147/commits/0a679e35d9cce9984b26df2f5267e5251469671b
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/top-level/python-packages.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6042f96b809c..fe475ac1f77e 100644
+index fe475ac1f77e..60df47341d89 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15513,6 +15513,23 @@ in {
-     };
-   };
+@@ -21160,13 +21160,17 @@ in {
+   });
  
-+  pyphen = self.buildPythonPackage rec {
-+    pname = "Pyphen";
-+    version = "0.9.4";
+   pyrss2gen = buildPythonPackage (rec {
+-    name = "PyRSS2Gen-1.0.0";
++    pname = "PyRSS2Gen";
++    version= "1.1";
 +    name = "${pname}-${version}";
-+
-+    src = pkgs.fetchurl {
-+      url = "mirror://pypi/P/${pname}/${name}.tar.gz";
-+      sha256 = "1mqb5jrigxipxzp1d8nbwkq0cfjw77pnn6hc4mp1yd2mn059mymb";
-+    };
-+
-+    meta = {
-+      description = "Hyphenate text using existing Hunspell hyphenation dictionaries";
-+      homepage = https://github.com/Kozea/Pyphen;
-+      license = licenses.gpl2Plus;
-+    };
-+  };
-+
-   monotonic = buildPythonPackage rec {
-     name = "monotonic-0.4";
  
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/P/PyRSS2Gen/${name}.tar.gz";
+-      sha256 = "4929d022713129401160fd47550d5158931e4ea6a7136b5d8dfe3b13ac16f2f0";
++      sha256 = "1rvf5jw9hknqz02rp1vg8abgb1lpa0bc65l7ylmlillqx7bswq3r";
+     };
+ 
++    propagatedBuildInputs = with self; [ feedparser six ];
++
+     meta = {
+       homepage = http://www.dalkescientific.om/Python/PyRSS2Gen.html;
+       description = "Library for generating RSS 2.0 feeds";
