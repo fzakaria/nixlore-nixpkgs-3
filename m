@@ -1,42 +1,42 @@
 From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] pythonPackages.PyRSS2Gen: fix -> 1.0.0
-Date: Wed, 25 Jan 2017 21:58:16 +0000
-Message-ID: <22147.patch.0a679e35d9cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] pythonPackages.ws4py: git-20130303 -> 0.3.5
+Date: Wed, 25 Jan 2017 21:58:17 +0000
+Message-ID: <22147.patch.786d6dbadd8d@nixpkgs.nixlore.dev>
 In-Reply-To: <22147@nixpkgs.nixlore.dev>
 References: <22147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22147/commits/0a679e35d9cce9984b26df2f5267e5251469671b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22147/commits/786d6dbadd8dcc57cdf2588c35f453befeb79a46
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fe475ac1f77e..60df47341d89 100644
+index 60df47341d89..62c114df3e99 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21160,13 +21160,17 @@ in {
-   });
+@@ -28816,14 +28816,13 @@ EOF
+   };
  
-   pyrss2gen = buildPythonPackage (rec {
--    name = "PyRSS2Gen-1.0.0";
-+    pname = "PyRSS2Gen";
-+    version= "1.1";
-+    name = "${pname}-${version}";
+   ws4py = buildPythonPackage rec {
++    pname = "ws4py";
++    version = "0.3.5";
+     name = "ws4py-${version}";
  
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/P/PyRSS2Gen/${name}.tar.gz";
--      sha256 = "4929d022713129401160fd47550d5158931e4ea6a7136b5d8dfe3b13ac16f2f0";
-+      sha256 = "1rvf5jw9hknqz02rp1vg8abgb1lpa0bc65l7ylmlillqx7bswq3r";
+-    version = "git-20130303";
+-
+-    src = pkgs.fetchgit {
+-      url = "https://github.com/Lawouach/WebSocket-for-Python.git";
+-      rev = "ace276500ca7e4c357595e3773be151d37bcd6e2";
+-      sha256 = "1g7nmhjjxjf6vx75dyzns8bpid3b5i02kakk2lh1i297b5rw2rjq";
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/w/${pname}/${name}.tar.gz";
++      sha256 = "1af79v1lh2njip4zmkm45772wp6nns7a6hk1d80adxi7423lmk64";
      };
  
-+    propagatedBuildInputs = with self; [ feedparser six ];
-+
-     meta = {
-       homepage = http://www.dalkescientific.om/Python/PyRSS2Gen.html;
-       description = "Library for generating RSS 2.0 feeds";
+     # python zip complains about old timestamps
