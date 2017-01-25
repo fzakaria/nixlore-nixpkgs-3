@@ -1,15 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "oleks" <oleks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minetest 0.4.14 -> 0.4.15
-Date: Wed, 25 Jan 2017 22:05:03 +0000
-Message-ID: <22141.c275247501@nixpkgs.nixlore.dev>
-In-Reply-To: <22141@nixpkgs.nixlore.dev>
-References: <22141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add EUPL v1.1 license
+Date: Wed, 25 Jan 2017 22:09:03 +0000
+Message-ID: <22148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22141#issuecomment-275247501
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22148
+X-GitHub-Login: oleks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+###### Motivation for this change
+Add EUPL v1.1 license.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22148
+base-commit: 152da4189329632298a29c7879b045a3204271d4
