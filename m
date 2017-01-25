@@ -1,40 +1,34 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] gd: 2.2.3 -> 2.2.4 for multiple CVEs
-Date: Wed, 25 Jan 2017 12:45:08 +0000
-Message-ID: <22131.patch.968ac46ac295@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] ppp: add patch to fix CVE-2015-3310
+Date: Wed, 25 Jan 2017 12:45:09 +0000
+Message-ID: <22131.patch.8047de7c5eac@nixpkgs.nixlore.dev>
 In-Reply-To: <22131@nixpkgs.nixlore.dev>
 References: <22131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22131/commits/968ac46ac2954b0d237364a1412bf3482f684788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22131/commits/8047de7c5eacdfdeb4a0267592c36f0f35c6f0b8
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes:
-
-  * CVE-2016-9317
-  * CVE-2016-6912
 ---
- pkgs/development/libraries/gd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/ppp/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/gd/default.nix b/pkgs/development/libraries/gd/default.nix
-index 724888b3b824..c87e344ae558 100644
---- a/pkgs/development/libraries/gd/default.nix
-+++ b/pkgs/development/libraries/gd/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/tools/networking/ppp/default.nix b/pkgs/tools/networking/ppp/default.nix
+index bc6b2b0e5ded..90a4b988c3f7 100644
+--- a/pkgs/tools/networking/ppp/default.nix
++++ b/pkgs/tools/networking/ppp/default.nix
+@@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
+       # Without nonpriv.patch, pppd --version doesn't work when not run as
+       # root.
+       ./nonpriv.patch
++      (fetchurl {
++        name = "CVE-2015-3310.patch";
++        url = "https://anonscm.debian.org/git/collab-maint/pkg-ppp.git/plain/debian/patches/rc_mksid-no-buffer-overflow?h=debian/2.4.7-1%2b4";
++        sha256 = "1dk00j7bg9nfgskw39fagnwv1xgsmyv0xnkd6n1v5gy0psw0lvqh";
++      })
+     ];
  
- stdenv.mkDerivation rec {
-   name = "gd-${version}";
--  version = "2.2.3";
-+  version = "2.2.4";
- 
-   src = fetchurl {
-     url = "https://github.com/libgd/libgd/releases/download/${name}/libgd-${version}.tar.xz";
--    sha256 = "0g3xz8jpz1pl2zzmssglrpa9nxiaa7rmcmvgpbrjz8k9cyynqsvl";
-+    sha256 = "1rp4v7n1dq38b92kl7gkvpvqqkw7nvdfnz6d5kip5klkxfki6zqk";
-   };
- 
-   hardeningDisable = [ "format" ];
+   buildInputs = [ libpcap ];
