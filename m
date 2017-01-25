@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 19
-Date: Wed, 25 Jan 2017 14:08:43 +0000
-Message-ID: <22128.c275116578@nixpkgs.nixlore.dev>
-In-Reply-To: <22128@nixpkgs.nixlore.dev>
-References: <22128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Aarch64 (ARM64) support
+Date: Wed, 25 Jan 2017 14:09:57 +0000
+Message-ID: <22117.c275116858@nixpkgs.nixlore.dev>
+In-Reply-To: <22117@nixpkgs.nixlore.dev>
+References: <22117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22128#issuecomment-275116578
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22117#issuecomment-275116858
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-👍 I collapsed the completed tasks.
+@dezgeg ah, that's right you did do that. Then it would just be a matter of those other per-pkg jobs, but sure the bootstrap job may subsume them.
