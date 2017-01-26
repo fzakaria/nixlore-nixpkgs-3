@@ -1,27 +1,27 @@
 From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/78] Adding setcap-wrapper functionality to Nix
-Date: Thu, 26 Jan 2017 11:26:33 +0000
-Message-ID: <16654.rc97975305@nixpkgs.nixlore.dev>
-In-Reply-To: <16654.patch.4aa0923009da@nixpkgs.nixlore.dev>
-References: <16654@nixpkgs.nixlore.dev> <16654.patch.4aa0923009da@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jan 2017 11:28:46 +0000
+Message-ID: <16654.rc97975632@nixpkgs.nixlore.dev>
+In-Reply-To: <16654.patch.c5f1f9a3b5bc@nixpkgs.nixlore.dev>
+References: <16654@nixpkgs.nixlore.dev> <16654.patch.c5f1f9a3b5bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#discussion_r97975305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#discussion_r97975632
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -92,13 +92,14 @@ fi
+> diff --git a/nixos/modules/programs/kbdlight.nix b/nixos/modules/programs/kbdlight.nix
+> @@ -11,6 +11,13 @@ in
 > [...]
-> +mkdir -m 0755 -p $mountPoint/var/permissions-wrappers
->  mkdir -m 0700 -p $mountPoint/root
->  mount --rbind /dev $mountPoint/dev
->  mount --rbind /proc $mountPoint/proc
->  mount --rbind /sys $mountPoint/sys
->  mount --rbind / $mountPoint/tmp/root
->  mount -t tmpfs -o "mode=0755" none $mountPoint/run
-> +mount -t tmpfs -o "mode=0755" none $mountPoint/var/permissions-wrappers
+>    config = mkIf cfg.enable {
+>      environment.systemPackages = [ pkgs.kbdlight ];
+> -    security.setuidPrograms = [ "kbdlight" ];
+> +
+> +    security.permissionsWrappers.setuid =
+> +    [ { program = "kbdlight";
+> +        source  = "${pkgs.kbdlight.out}/bin/kbdlight";
+> +        owner   = "root";
 
-similarly here: do we need this extra mount? If so, maybe add a comment above with an explanation?
+this program, source, owner, etc, pattern repeats so often that I'm wondering whether we can hide it in a function with sensible defaults .. any ideas?
