@@ -1,27 +1,21 @@
-From: "dasuxullebt" <dasuxullebt@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gbsplay: init at version 2016-12-17
-Date: Thu, 26 Jan 2017 00:07:54 +0000
-Message-ID: <22146.rc97908942@nixpkgs.nixlore.dev>
-In-Reply-To: <22146.rc97908226@nixpkgs.nixlore.dev>
-References: <22146@nixpkgs.nixlore.dev> <22146.rc97908226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] asterisk: 13.6.0 -> 13.13.1
+Date: Thu, 26 Jan 2017 00:08:19 +0000
+Message-ID: <22142.r18534587@nixpkgs.nixlore.dev>
+In-Reply-To: <22142@nixpkgs.nixlore.dev>
+References: <22142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22146#discussion_r97908942
-X-GitHub-Login: dasuxullebt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22142#pullrequestreview-18534587
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/gbsplay/default.nix b/pkgs/applications/audio/gbsplay/default.nix
-> @@ -11,26 +11,18 @@ stdenv.mkDerivation {
-> [...]
-> +     "--disable-nas" "--disable-dsound" "--disable-i18n" ];
->  
-> +  makeFlagsArray = [ "tests=" ];
->  
->    meta = with stdenv.lib; {
->      description = "gameboy sound player";
->      license = licenses.gpl1;
-> +    platforms = ["i686-linux" "x86_64-linux"];
+Approved.
 
-I have no way to tell whether it works on platforms other than x86 and x86_64. This code seems to do some lowlevel stuff, so it might not be portable.
+Thanks for stepping up as maintainer and testing the package!
+
+Does it make sense to backport this to 16.09?
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
