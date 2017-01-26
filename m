@@ -1,13 +1,13 @@
-From: "phryneas" <phryneas@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rambox: 0.4.5 -> 0.5.2
-Date: Thu, 26 Jan 2017 08:55:45 +0000
-Message-ID: <22168.rc97950734@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jan 2017 08:57:36 +0000
+Message-ID: <22168.rc97951019@nixpkgs.nixlore.dev>
 In-Reply-To: <22168.rc97949964@nixpkgs.nixlore.dev>
 References: <22168@nixpkgs.nixlore.dev> <22168.rc97949964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22168#discussion_r97950734
-X-GitHub-Login: phryneas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22168#discussion_r97951019
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -    patchelf --set-rpath "$out/share/rambox:${stdenv.lib.makeLibraryPath deps}" Rambox
 > +    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" rambox
 
-will do that. and of course, I forgot to create a branch for the pull request, so I'll have to open a second pull request in a second :)
+@phryneas Nix people will surely take the change from your master as well
