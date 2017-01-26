@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] illum: init at 0.4
-Date: Thu, 26 Jan 2017 14:08:13 +0000
-Message-ID: <22175.c275396152@nixpkgs.nixlore.dev>
-In-Reply-To: <22175@nixpkgs.nixlore.dev>
-References: <22175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fdk-aac: 0.1.4 -> 0.1.5
+Date: Thu, 26 Jan 2017 15:12:19 +0000
+Message-ID: <22162.merged.1485443539@nixpkgs.nixlore.dev>
+In-Reply-To: <22162@nixpkgs.nixlore.dev>
+References: <22162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22175#issuecomment-275396152
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22162
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dancek, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @offlinehacker and @bjornfor to be potential reviewers.
+Merged into master as bca9bcb3c3dd3b2e46f8e07db9a8326de01697c7.
