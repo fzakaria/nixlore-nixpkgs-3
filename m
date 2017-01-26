@@ -1,21 +1,27 @@
-From: "shanemikel" <shanemikel@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] Add a script that "diffs" nix environment generations
-Date: Wed, 25 Jan 2017 23:58:33 +0000
-Message-ID: <22156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gbsplay: init at version 2016-12-17
+Date: Thu, 26 Jan 2017 00:01:56 +0000
+Message-ID: <22146.rc97908226@nixpkgs.nixlore.dev>
+In-Reply-To: <22146.patch.c84c72063109@nixpkgs.nixlore.dev>
+References: <22146@nixpkgs.nixlore.dev> <22146.patch.c84c72063109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22156
-X-GitHub-Login: shanemikel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22146#discussion_r97908226
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+> diff --git a/pkgs/applications/audio/gbsplay/default.nix b/pkgs/applications/audio/gbsplay/default.nix
+> @@ -11,26 +11,18 @@ stdenv.mkDerivation {
+> [...]
+> +     "--disable-nas" "--disable-dsound" "--disable-i18n" ];
+>  
+> +  makeFlagsArray = [ "tests=" ];
+>  
+>    meta = with stdenv.lib; {
+>      description = "gameboy sound player";
+>      license = licenses.gpl1;
+> +    platforms = ["i686-linux" "x86_64-linux"];
 
-I found a script like this in matthiasbeyer/nixos-scripts, but it didn't seem to work.  I think it's a useful thing to have, and would like to see it eventually usable via the Nix CLI.  I saw this feature in Guix, and was impressed.  I think it should work for most, but it has a dependency on a coreutils command which isn't present on OSX out of the box (but is present in the nixpkgs coreutils package).
-
-Not sure how people will feel about the style.  Like any code, I try to abstract my Bash, which tends to be hackish and clunky.  Anyway, I think I found a nice way to do something like an import/include...  If y'all don't like it, I can just copy/paste the lib_bash/temp code directly into the script.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22156
-base-commit: ab6d358ebf897a5fe32323072efd266e91fb0784
+`platforms = platforms.linux/unix;` should generally fit better.
