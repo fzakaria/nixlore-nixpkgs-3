@@ -1,27 +1,19 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "k0001" <k0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services: ipfs: separate system units, add offline mode
-Date: Thu, 26 Jan 2017 23:29:47 +0000
-Message-ID: <22180.rc98116961@nixpkgs.nixlore.dev>
-In-Reply-To: <22180.rc98111945@nixpkgs.nixlore.dev>
-References: <22180@nixpkgs.nixlore.dev> <22180.rc98111945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add tips for resolving https issues in containers
+Date: Thu, 26 Jan 2017 23:30:43 +0000
+Message-ID: <22183.c275547104@nixpkgs.nixlore.dev>
+In-Reply-To: <22183@nixpkgs.nixlore.dev>
+References: <22183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22180#discussion_r98116961
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22183#issuecomment-275547104
+X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
-> @@ -104,31 +104,73 @@ in
-> [...]
-> +      path  = [ pkgs.ipfs ];
-> +
-> +      serviceConfig = {
-> +        ExecStart = "${ipfs}/bin/ipfs daemon ${ipfsFlags}";
-> +        User = cfg.user;
-> +        Group = cfg.group;
-> +        Restart = "on-failure";
-> +        RestartSec= 1;
+I've been bitten by this, so I'll appreciate a comment about this basic issue in the manual. Thanks!
 
-Fixed
+But I'd recommend going the other way around and do a recommendation based on the features these packages provide, and not on possible errors. For example, something like this:
+
+> If this container is expected to do any network interaction, it's likely that `cacert` and `iana_etc` will need to be mentioned here, as they provide CA certificates and the list of known network protocols often needed for this.
