@@ -1,17 +1,17 @@
-From: "DerTim1" <DerTim1@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asterisk: 13.6.0 -> 13.13.1
-Date: Thu, 26 Jan 2017 07:54:47 +0000
-Message-ID: <22142.r18568272@nixpkgs.nixlore.dev>
-In-Reply-To: <22142@nixpkgs.nixlore.dev>
-References: <22142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python2Packages.legitfs: init at 0.3
+Date: Thu, 26 Jan 2017 08:03:39 +0000
+Message-ID: <22137.r18569099@nixpkgs.nixlore.dev>
+In-Reply-To: <22137@nixpkgs.nixlore.dev>
+References: <22137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22142#pullrequestreview-18568272
-X-GitHub-Login: DerTim1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22137#pullrequestreview-18569099
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: DerTim1 <DerTim1@users.noreply.github.com>
+tests aren't run
