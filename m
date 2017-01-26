@@ -1,39 +1,41 @@
-From: "Cray Elliott" <MP2E@archlinux.us>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio: 0.15.2 -> 17.0.1
-Date: Thu, 26 Jan 2017 04:35:08 +0000
-Message-ID: <22157.patch.2598d77968fc@nixpkgs.nixlore.dev>
-In-Reply-To: <22157@nixpkgs.nixlore.dev>
-References: <22157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord: 0.0.13 -> 0.0.1
+Date: Thu, 26 Jan 2017 04:36:52 +0000
+Message-ID: <22158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22157/commits/2598d77968fc6a9f20a20831f12302ea49e3d93b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22158
 X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream version scheme change, this is the equivalent of 0.17.1
----
- pkgs/applications/video/obs-studio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Despite the version number confusion, this is a new version of
+discord-canary, but since the build is now public/official, the version
+number has been reset and the canary suffix has been dropped.
 
-diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-index 80676b3cd0af..8051d5ee3764 100644
---- a/pkgs/applications/video/obs-studio/default.nix
-+++ b/pkgs/applications/video/obs-studio/default.nix
-@@ -22,13 +22,13 @@ let
-   optional = stdenv.lib.optional;
- in stdenv.mkDerivation rec {
-   name = "obs-studio-${version}";
--  version = "0.15.2";
-+  version = "17.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "jp9000";
-     repo = "obs-studio";
-     rev = "${version}";
--    sha256 = "0vw203a1zj2npras589ml6gr5s11h9bhaica90plrh5ajayg0qwj";
-+    sha256 = "0x5lnl1xkmm8x4g0f8rma8ir1bcldz9sssj2fzkv80hn79h2cvxm";
-   };
- 
-   nativeBuildInputs = [ cmake
+Note that this means that the executable has been renamed from
+DiscordCanary to Discord
+
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] (nothing depends on discord) Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22158
+base-commit: 4276844cb0c6f1516f958bfe7096bd0d908d649e
