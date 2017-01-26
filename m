@@ -1,21 +1,44 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "DerTim1" <DerTim1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpfpm service: one service per pool for isolation
-Date: Thu, 26 Jan 2017 07:25:38 +0000
-Message-ID: <22154.c275323514@nixpkgs.nixlore.dev>
-In-Reply-To: <22154@nixpkgs.nixlore.dev>
-References: <22154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tsearch-extras: init at 0.2
+Date: Thu, 26 Jan 2017 07:33:22 +0000
+Message-ID: <22166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22154#issuecomment-275323514
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22166
+X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice!
+###### Motivation for this change
+Add Postgresql Plugin tsearch_extras (e.g. necessary for zulip)
 
-Couple of comments:
+Can e.g. be used with:
+```
+services.postgresql = {
+    enable = true;
+    package = pkgs.postgresql95;
+    dataDir = "/var/db/postgresql";
+    extraPlugins = [ pkgs.tsearch_extras ];
+  };
+```
 
-1) I imagine that the reason for not using instantiated services (phpfpm@foo.service) is due to NixOS's rather poor support for that, correct?
-2) It might make sense to stick them all into the same slice: ```Slice=phpfpm.slice``` to allow resource allocations for all workers
-3) Having a ```phpfpm.target``` that pulls in all the units and then have ```multi-user.target``` pull in ```phpfpm.target``` makes it a lot easier to stop/start all at one go
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [-] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22166
+base-commit: e63d15f1732b2a27c362d376337ecb231f638649
