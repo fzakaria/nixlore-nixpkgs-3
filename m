@@ -1,52 +1,36 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "mythmon" <mythmon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [replace] doesn't replace in rustBuildPackage
-Date: Thu, 26 Jan 2017 17:50:14 +0000
-Message-ID: <22177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix typo in pulseaudio.nix
+Date: Thu, 26 Jan 2017 18:02:21 +0000
+Message-ID: <22178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22177
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22178
+X-GitHub-Login: mythmon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+This is a small typo in the description of an option.
 
-The `[replace]` section of `Cargo.toml` is not handled by `buildRustPackage`, which issues the following warning (in my case, when replacing package `ring:0.6.2` with a local version):
-```
-warning: package replacement is not used: https://github.com/rust-lang/crates.io-index#ring:0.6.2
-```
-That section can be used to override a package with some locally fixed package.
+###### Things done
 
-This is not a big problem until one tries to quickly fix a bug in a dependency and `nixops` it into production.
+I don't expect any of this needs testing, since it is a simple string change.
 
-### Steps to reproduce
-
-Create a crate with the following `src/main.rs`:
-```
-extern crate ring;
-fn main() {}
-```
-Clone `http://github.com/briansmith/ring` at the root of the crate.
-And the following lines in `Cargo.toml`:
-```
-ring = "0.6.2"
-
-[replace]
-ring:0.6.2 = { path = "ring" }
-```
-Now package it with `rustBuildPackage`. The replacement is ignored.
-
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-16.09.1515.89c567c (Flounder)
-
-* Nix version: (run `nix-env --version`)
-nix-env (Nix) 1.11.6
-
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-17.03pre-git
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22177
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22178
+base-commit: e2a2f6d595d7df5ddeecbfed830692fd8ee68697
