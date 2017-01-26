@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dermetfan" <dermetfan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Always cross compile
-Date: Thu, 26 Jan 2017 18:37:58 +0000
-Message-ID: <21471.c275472504@nixpkgs.nixlore.dev>
-In-Reply-To: <21471@nixpkgs.nixlore.dev>
-References: <21471@nixpkgs.nixlore.dev>
+Subject: Re: broken package: Tiled
+Date: Thu, 26 Jan 2017 18:48:21 +0000
+Message-ID: <21540.c275475420@nixpkgs.nixlore.dev>
+In-Reply-To: <21540@nixpkgs.nixlore.dev>
+References: <21540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21471#issuecomment-275472504
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21540#issuecomment-275475420
+X-GitHub-Login: dermetfan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DavidEGrayson's work in https://github.com/DavidEGrayson/nixcrpkgs/ should greatly accelerate this!
+Seems to be fixed in `17.03pre98682.f673243` / f673243aff0bc9ae4d2e96ccd60124ff9fe5b103.
