@@ -1,27 +1,25 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/78] Adding setcap-wrapper functionality to Nix
-Date: Thu, 26 Jan 2017 08:53:50 +0000
-Message-ID: <16654.rc97950402@nixpkgs.nixlore.dev>
-In-Reply-To: <16654.rc97946349@nixpkgs.nixlore.dev>
-References: <16654@nixpkgs.nixlore.dev> <16654.rc97946349@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jan 2017 08:56:36 +0000
+Message-ID: <16654.c275337441@nixpkgs.nixlore.dev>
+In-Reply-To: <16654@nixpkgs.nixlore.dev>
+References: <16654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#discussion_r97950402
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#issuecomment-275337441
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/permissions-wrappers/permissions-wrapper.c b/nixos/modules/security/permissions-wrappers/permissions-wrapper.c
-> @@ -0,0 +1,224 @@
-> [...]
-> +
-> +// The SOURCE_PROG and WRAPPER_DIR macros are supplied at compile time
-> +// for a security reason: So they cannot be changed at runtime.
-> +static char * sourceProg = SOURCE_PROG;
-> +static char * wrapperDir = WRAPPER_DIR;
-> +
-> +// Make sure we have the WRAPPER_TYPE macro specified at compile
-> +// time...
+@ixmatus I see you found my branch with the fixes :) - the main invocation is from a current checkout of my or your branch:
 
-So, what will setcap wrapper do wrong if it is used as setuid wrapper? Why not have a single binary to copy as needed?
+```
+nixos-rebuild -I nixos=$PWD/nixos -I nixpkgs=$PWD switch
+```
+
+but I will also run tests later, e.g.:
+
+```
+cd nixos/tests && nix-build login.nix
+```
