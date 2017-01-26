@@ -1,21 +1,17 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "timbertson" <timbertson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dropbox crashes on first run
-Date: Thu, 26 Jan 2017 00:11:10 +0000
-Message-ID: <21148.c275273193@nixpkgs.nixlore.dev>
-In-Reply-To: <21148@nixpkgs.nixlore.dev>
-References: <21148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gup: 0.5.5 -> 0.6.0 and extract src into JSON
+Date: Thu, 26 Jan 2017 00:40:02 +0000
+Message-ID: <21516.c275277797@nixpkgs.nixlore.dev>
+In-Reply-To: <21516@nixpkgs.nixlore.dev>
+References: <21516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21148#issuecomment-275273193
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21516#issuecomment-275277797
+X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can reproduce:
- * NixOS `17.03pre98682.f673243 (Gorilla)`
- * built using nixpkgs `27ec407f4de6ad437cfada5b999bb68dbea28150`
+> Did you try `<nixpkgs>` when it is the full checkout that happens to be in `$NIX_PATH`?
 
-@ttuegel Here's the log with `strace`: [log.txt](https://github.com/NixOS/nixpkgs/files/731251/log.txt)
-
-Here's the same log as a gist: https://gist.github.com/siddharthist/27e54f892aba21363da471162b529e7a
+Yep, that works too. It just doesn't work if you're using the channel instead of a git checkout, since that's always going to live in /nix/store.
