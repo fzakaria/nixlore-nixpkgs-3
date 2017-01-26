@@ -1,12 +1,12 @@
 From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/78] Adding setcap-wrapper functionality to Nix
-Date: Thu, 26 Jan 2017 16:58:26 +0000
-Message-ID: <16654.rc98039376@nixpkgs.nixlore.dev>
-In-Reply-To: <16654.patch.264db4e30936@nixpkgs.nixlore.dev>
-References: <16654@nixpkgs.nixlore.dev> <16654.patch.264db4e30936@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jan 2017 17:04:42 +0000
+Message-ID: <16654.rc98040817@nixpkgs.nixlore.dev>
+In-Reply-To: <16654.rc98039376@nixpkgs.nixlore.dev>
+References: <16654@nixpkgs.nixlore.dev> <16654.rc98039376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#discussion_r98039376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#discussion_r98040817
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +      );
 > +
 
-This replaces two lines of code with 25 lines of code to apparently accomplish the same thing. That doesn't seem like an improvement...
+IMHO, this should be turned into an attrset with reasonable default so you can write:
+```
+security.permissionsWrappers.setuid.unix_chkpwd.source = "${pkgs.pam}/sbin/unix_chkpwd.orig";
+```
+Also not convinced that renaming `security.setuidPrograms` to `security.permissionsWrappers.setuid` is an improvement...
