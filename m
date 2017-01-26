@@ -1,23 +1,15 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell: fix amazonka package suite dependencies
-Date: Thu, 26 Jan 2017 23:33:30 +0000
-Message-ID: <22143.c275547638@nixpkgs.nixlore.dev>
-In-Reply-To: <22143@nixpkgs.nixlore.dev>
-References: <22143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] asterisk: 13.6.0 -> 13.13.1
+Date: Thu, 26 Jan 2017 23:40:03 +0000
+Message-ID: <22142.merged.1485474003@nixpkgs.nixlore.dev>
+In-Reply-To: <22142@nixpkgs.nixlore.dev>
+References: <22142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22143#issuecomment-275547638
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22142
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/haskell-modules/configuration-hackage2nix.yaml maybe?
-
-I ran
-
-```
-$ git grep amazonka | grep 1.4.3
-```
-
-and that's the only file that showed up. Nothing in cabal2nix either.
+Merged into release-16.09 as 73bd95dc43df92396c002f2e17e40fd2feca2058.
