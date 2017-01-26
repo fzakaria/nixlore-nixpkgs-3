@@ -1,35 +1,47 @@
-From: "Cray Elliott" <MP2E@archlinux.us>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chocolate-doom: 2.2.1 -> 2.3.0
-Date: Thu, 26 Jan 2017 04:38:06 +0000
-Message-ID: <22159.patch.d1043bf75b7b@nixpkgs.nixlore.dev>
-In-Reply-To: <22159@nixpkgs.nixlore.dev>
-References: <22159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mwprocapture: init at 1.2.3269
+Date: Thu, 26 Jan 2017 04:47:42 +0000
+Message-ID: <22160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22159/commits/d1043bf75b7b4c2b2eea2917ddb89d2400d52a2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22160
 X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/chocolate-doom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Looking for feedback as this is my first NixOS kernel module package.
 
-diff --git a/pkgs/games/chocolate-doom/default.nix b/pkgs/games/chocolate-doom/default.nix
-index 62b5bc8e6ddd..99f2b71b4495 100644
---- a/pkgs/games/chocolate-doom/default.nix
-+++ b/pkgs/games/chocolate-doom/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, autoreconfHook, pkgconfig, SDL, SDL_mixer, SDL_net, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "chocolate-doom-2.2.1";
-+  name = "chocolate-doom-2.3.0";
-   src = fetchurl {
-     url = "https://github.com/chocolate-doom/chocolate-doom/archive/${name}.tar.gz";
--    sha256 = "140xnz0vc14ypy30l6yxbb9s972g2ffwd4lbic54zp6ayd9414ma";
-+    sha256 = "0i57smxmbhxj0wgvxq845ba9zsn5nx5wmzkl71rdchyd4q5jmida";
-   };
-   buildInputs = [ autoreconfHook pkgconfig SDL SDL_mixer SDL_net ];
-   patchPhase = ''
+a driver for the Magewell Pro Capture family of pci-e cards.
+Also includes the mwcap-info and mwcap-control utilities, for
+changing pixel format settings on the card, among other things.
+Uses v4l2 for video output, alsa/pulse for audio output
+
+System configuration option to enable package:
+  hardware.mwProCapture.enable = true;
+
+###### Motivation for this change
+This allows anyone who owns a pci-e Magewell capture device to capture video or stream and may provide a good base for future capture card related packaging (which is admittedly niche)
+
+###### Things done
+Substituted all hardcoded paths with paths pointing to the correct nixpkgs store output
+Executables are patchelf'd and all dependencies are satisfied.
+Module has been tested with the 4.9 kernel series and works well
+
+###### Things to possibly be done
+Package the quickstart guide and the users manual somewhere as documentation? Currently nothing is done with these
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22160
+base-commit: 4276844cb0c6f1516f958bfe7096bd0d908d649e
