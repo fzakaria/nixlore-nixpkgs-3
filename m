@@ -1,15 +1,16 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "marcinfalkiewicz" <marcinfalkiewicz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GRUB install failure on recent master
-Date: Thu, 26 Jan 2017 09:43:45 +0000
-Message-ID: <21830.c275346539@nixpkgs.nixlore.dev>
-In-Reply-To: <21830@nixpkgs.nixlore.dev>
-References: <21830@nixpkgs.nixlore.dev>
+Subject: Re: `zfs-mount.service` doesn't have the correct dependencies
+Date: Thu, 26 Jan 2017 10:04:12 +0000
+Message-ID: <21929.c275350882@nixpkgs.nixlore.dev>
+In-Reply-To: <21929@nixpkgs.nixlore.dev>
+References: <21929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21830#issuecomment-275346539
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21929#issuecomment-275350882
+X-GitHub-Login: marcinfalkiewicz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin, no, I don't have that option specified anywhere at all.  Also, the error has since disappeared after moving to a fresher `master`.
+I'm running unstable branch and confirm, that it fixed my problems with services starting before ZFS pool was mounted.
+Especially _syncthing_ was problematic, because - if directories doesn't exist - it creates them on start, which forbids ZFS from mounting the pool.
