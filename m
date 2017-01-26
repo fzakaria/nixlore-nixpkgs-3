@@ -1,39 +1,34 @@
-From: "Tom Doggett" <nocoolnametom@gmail.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtv: 1.13.0 -> 1.14.1
-Date: Thu, 26 Jan 2017 23:52:47 +0000
-Message-ID: <22185.patch.5a3035c58709@nixpkgs.nixlore.dev>
-In-Reply-To: <22185@nixpkgs.nixlore.dev>
-References: <22185@nixpkgs.nixlore.dev>
+Subject: Package Request: CodeChecker
+Date: Thu, 26 Jan 2017 23:53:41 +0000
+Message-ID: <22186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22185/commits/5a3035c587092a691f34c476b5f66e4b4f764b3c
-X-GitHub-Login: nocoolnametom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22186
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/rtv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+CodeChecker is a static analysis tool which depends on build system support. From the readme:
 
-diff --git a/pkgs/applications/misc/rtv/default.nix b/pkgs/applications/misc/rtv/default.nix
-index e2af415e60a3..20f8df8da482 100644
---- a/pkgs/applications/misc/rtv/default.nix
-+++ b/pkgs/applications/misc/rtv/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, pkgs, lib, python, pythonPackages }:
- 
- pythonPackages.buildPythonApplication rec {
--  version = "1.13.0";
-+  version = "1.14.1";
-   name = "rtv-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "michael-lazar";
-     repo = "rtv";
-     rev = "v${version}";
--    sha256 = "0rxncbzb4a7zlfxmnn5jm6yvwviaaj0v220vwv82hkjiwcdjj8jf";
-+    sha256 = "03106sdsvj4zjjaqqg7qvm3n959plvy08a6n28ir1yf67kwzsx8a";
-   };
- 
-   propagatedBuildInputs = with pythonPackages; [
+CodeChecker is a static analysis infrastructure built on the LLVM/Clang Static Analyzer toolchain, replacing scan-build in a Linux or macOS (OS X) development environment.
+
+CodeChecker web interface for viewing discovered code defects
+
+Main features
+
+Support for multiple analyzers, currently Clang Static Analyzer and Clang-Tidy
+Store results of multiple large-scale analysis runs efficiently, either in a PostgreSQL or SQLite database
+Web application for viewing discovered code defects with a streamlined, easy experience
+Filterable (defect checker name, severity, source paths, ...) and comparable (calculates difference between two analyses of the project, showing which bugs have been fixed and which are newly introduced) result viewing
+Subsequent analysis runs only check and update results for modified files without analysing the entire project (depends on build toolchain support!)
+Suppression of known false positive results, either in configuration file or via annotation in source code, along with exclusion of entire source paths from analysis
+quickcheck mode shows analysis results on standard output
+Easily implementable Thrift-based server-client communication used for storing and querying of discovered defects
+Support for multiple bug visualisation frontends, such as the web application, a command-line tool and an Eclipse plugin
+
+https://github.com/Ericsson/CodeChecker
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22186
