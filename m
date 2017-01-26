@@ -1,31 +1,34 @@
-From: "Cray Elliott" <MP2E@archlinux.us>
+From: "gevans" <gevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mwprocapture: simplify x86_64 vs x86 test
-Date: Thu, 26 Jan 2017 04:47:45 +0000
-Message-ID: <22160.patch.d94705d96aa6@nixpkgs.nixlore.dev>
-In-Reply-To: <22160@nixpkgs.nixlore.dev>
-References: <22160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rcm: 1.3.0 -> 1.3.1
+Date: Thu, 26 Jan 2017 04:49:29 +0000
+Message-ID: <22161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22160/commits/d94705d96aa64313a7fd5515f88a1e01ed950a00
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22161
+X-GitHub-Login: gevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/mwprocapture/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/mwprocapture/default.nix b/pkgs/os-specific/linux/mwprocapture/default.nix
-index d83220d97c87..f09e9543c48d 100644
---- a/pkgs/os-specific/linux/mwprocapture/default.nix
-+++ b/pkgs/os-specific/linux/mwprocapture/default.nix
-@@ -8,7 +8,7 @@ assert (stdenv.system == "x86_64-linux") || (stdenv.system == "i686-linux");
- 
- let
-   bits =
--  if stdenv.system == "x86_64-linux" then "64"
-+  if stdenv.is64bit then "64"
-   else "32";
- 
-   libpath = stdenv.lib.makeLibraryPath [ stdenv.cc.cc stdenv.glibc alsaLib ];
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22161
+base-commit: 4276844cb0c6f1516f958bfe7096bd0d908d649e
