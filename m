@@ -1,36 +1,41 @@
-From: "Cray Elliott" <MP2E@archlinux.us>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fdk-aac: 0.1.4 -> 0.1.5
-Date: Thu, 26 Jan 2017 05:06:00 +0000
-Message-ID: <22162.patch.9b2e1621e2b5@nixpkgs.nixlore.dev>
-In-Reply-To: <22162@nixpkgs.nixlore.dev>
-References: <22162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg-full: 3.1.3 -> 3.2.2
+Date: Thu, 26 Jan 2017 05:11:36 +0000
+Message-ID: <22163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22162/commits/9b2e1621e2b556d02ef948a2df35b6ce01b58868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22163
 X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/fdk-aac/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Not sure if there's a specific reason ffmpeg is kept at the 3.1.x series :) I updated the ffmpeg-full package which doesn't seem to have anything which depends on it currently.
 
-diff --git a/pkgs/development/libraries/fdk-aac/default.nix b/pkgs/development/libraries/fdk-aac/default.nix
-index 12c21693a799..43a5eb2103dd 100644
---- a/pkgs/development/libraries/fdk-aac/default.nix
-+++ b/pkgs/development/libraries/fdk-aac/default.nix
-@@ -5,11 +5,11 @@
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "fdk-aac-${version}";
--  version = "0.1.4";
-+  version = "0.1.5";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/opencore-amr/fdk-aac/${name}.tar.gz";
--    sha256 = "1aqmzxri23q83wfmwbbashs27mq1mapvfirz5r9i7jkphrwgw42r";
-+    sha256 = "1msdkcf559agmpycd4bk0scm2s2h9jyzbnnw1yrfarxlcwm5jr11";
-   };
- 
-   configureFlags = [ ]
+also removed a few flags for features that have been entirely removed from
+ffmpeg
+
+removed:
+- faac
+- aacplus
+- incompatibleLibavAbi option
+
+please use fdk-aac or the built-in encoder for aac audio
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22163
+base-commit: 4276844cb0c6f1516f958bfe7096bd0d908d649e
