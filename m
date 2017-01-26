@@ -1,15 +1,17 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "dancek" <dancek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: FIX #21365 add libxml2 and libxslt paths
-Date: Thu, 26 Jan 2017 20:30:23 +0000
-Message-ID: <22069.c275504552@nixpkgs.nixlore.dev>
-In-Reply-To: <22069@nixpkgs.nixlore.dev>
-References: <22069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.13 -> 0.0.1
+Date: Thu, 26 Jan 2017 20:41:20 +0000
+Message-ID: <22158.r18718523@nixpkgs.nixlore.dev>
+In-Reply-To: <22158@nixpkgs.nixlore.dev>
+References: <22158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22069#issuecomment-275504552
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22158#pullrequestreview-18718523
+X-GitHub-Login: dancek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! :+1:
+Approved.
+
+Reviewed-by: dancek <dancek@users.noreply.github.com>
