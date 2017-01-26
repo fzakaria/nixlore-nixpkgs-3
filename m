@@ -1,36 +1,31 @@
-From: "mythmon" <mythmon@users.noreply.github.com>
+From: "Mike Cooper" <github@elem.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix typo in pulseaudio.nix
-Date: Thu, 26 Jan 2017 18:02:21 +0000
-Message-ID: <22178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix typo in pulseaudio.nix
+Date: Thu, 26 Jan 2017 18:02:22 +0000
+Message-ID: <22178.patch.eb8b7e7f1ed3@nixpkgs.nixlore.dev>
+In-Reply-To: <22178@nixpkgs.nixlore.dev>
+References: <22178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22178/commits/eb8b7e7f1ed3d668f433c952749798a9f750fe14
 X-GitHub-Login: mythmon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is a small typo in the description of an option.
-
-###### Things done
-
-I don't expect any of this needs testing, since it is a simple string change.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/pulseaudio.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22178
-base-commit: e2a2f6d595d7df5ddeecbfed830692fd8ee68697
+diff --git a/nixos/modules/config/pulseaudio.nix b/nixos/modules/config/pulseaudio.nix
+index d5cb4fce0f9d..eee8db376c84 100644
+--- a/nixos/modules/config/pulseaudio.nix
++++ b/nixos/modules/config/pulseaudio.nix
+@@ -108,7 +108,7 @@ in {
+         type = types.bool;
+         default = false;
+         description = ''
+-          Whether to include the 32-bit pulseaudio libraries in the systemn or not.
++          Whether to include the 32-bit pulseaudio libraries in the system or not.
+           This is only useful on 64-bit systems and currently limited to x86_64-linux.
+         '';
+       };
