@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GRUB install failure on recent master
-Date: Thu, 26 Jan 2017 00:10:44 +0000
-Message-ID: <21830.c275273132@nixpkgs.nixlore.dev>
-In-Reply-To: <21830@nixpkgs.nixlore.dev>
-References: <21830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] RFC: More common updater script implementations
+Date: Thu, 26 Jan 2017 00:34:22 +0000
+Message-ID: <21766.c275276897@nixpkgs.nixlore.dev>
+In-Reply-To: <21766@nixpkgs.nixlore.dev>
+References: <21766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21830#issuecomment-275273132
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21766#issuecomment-275276897
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have grub on an encrypted partition and have `boot.grub.enableCryptodisk = true;`?
+Any issues with the updated version?
