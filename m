@@ -1,10 +1,12 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Kevin Cox" <kevincox@kevincox.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Properly escape systemd environment options.
-Date: Fri, 27 Jan 2017 22:44:07 +0000
-Message-ID: <22214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: Properly escape environment options.
+Date: Fri, 27 Jan 2017 22:44:08 +0000
+Message-ID: <22214.patch.957a91f60a77@nixpkgs.nixlore.dev>
+In-Reply-To: <22214@nixpkgs.nixlore.dev>
+References: <22214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22214/commits/957a91f60a77560393fa453b107450800003274b
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,20 +20,20 @@ the result valid for systemd consumption.
 
 Examples of things that this fixes are environment variables with double
 quotes or newlines.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
 ---
+ nixos/modules/system/boot/systemd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22214
-base-commit: 4d059f6f276bfbfb97ab4cdde24cfacdc9e121ec
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index a2ee51669715..aad5e1665a8c 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -317,7 +317,7 @@ let
+           ${let env = cfg.globalEnvironment // def.environment;
+             in concatMapStrings (n:
+               let s = optionalString (env."${n}" != null)
+-                "Environment=\"${n}=${env.${n}}\"\n";
++                "Environment=${builtins.toJSON "${n}=${env.${n}}"}\n";
+               in if stringLength s >= 2048 then throw "The value of the environment variable ‘${n}’ in systemd service ‘${name}.service’ is too long." else s) (attrNames env)}
+           ${if def.reloadIfChanged then ''
+             X-ReloadIfChanged=true
