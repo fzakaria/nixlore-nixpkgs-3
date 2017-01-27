@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird, thunderbird-bin: 45.6.0 -> 45.7.0 [Critical security fix]
-Date: Fri, 27 Jan 2017 14:20:43 +0000
-Message-ID: <22202.c275675559@nixpkgs.nixlore.dev>
-In-Reply-To: <22202@nixpkgs.nixlore.dev>
-References: <22202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird, thunderbird-bin: 45.6.0 -> 45.7.0
+Date: Fri, 27 Jan 2017 14:21:58 +0000
+Message-ID: <22204.merged.1485526918@nixpkgs.nixlore.dev>
+In-Reply-To: <22204@nixpkgs.nixlore.dev>
+References: <22204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22202#issuecomment-275675559
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22204
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Made a PR #22204.
+Merged into release-16.09 as 1d91d71791edcfa4f90c591df39ae11147ee0f4c.
