@@ -1,15 +1,24 @@
-From: "apatil" <apatil@users.noreply.github.com>
+From: "tg-x" <tg-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musl: build musl-gcc
-Date: Fri, 27 Jan 2017 23:09:08 +0000
-Message-ID: <22212.c275799485@nixpkgs.nixlore.dev>
-In-Reply-To: <22212@nixpkgs.nixlore.dev>
-References: <22212@nixpkgs.nixlore.dev>
+Subject: allow multiple SOCKS service instances
+Date: Fri, 27 Jan 2017 23:10:16 +0000
+Message-ID: <22216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22212#issuecomment-275799485
-X-GitHub-Login: apatil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22216
+X-GitHub-Login: tg-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @rasendubi!
+Currently it is only possible to configure a single dante and nylon instance:
+
+- https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/dante.nix
+- https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/nylon.nix
+
+It would useful to allow multiple instances, just like in case of e.g. openvpn:
+
+- `services.dante.<name>...`
+- `services.nylon.<name>...`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22216
