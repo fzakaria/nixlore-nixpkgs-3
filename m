@@ -1,10 +1,12 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "Alexey Shmalko" <rasen.dubi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] musl: build musl-gcc
-Date: Fri, 27 Jan 2017 19:58:24 +0000
-Message-ID: <22212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] musl: build musl-gcc
+Date: Fri, 27 Jan 2017 19:58:25 +0000
+Message-ID: <22212.patch.e799e7b5d67f@nixpkgs.nixlore.dev>
+In-Reply-To: <22212@nixpkgs.nixlore.dev>
+References: <22212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22212/commits/e799e7b5d67faa93595d9b18bfc6210133854ebe
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,28 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 The build of the wrapper was disabled in 93e44be (#21023) and is not
 related to the CVE itself. (See comments in the mentioned PR.)
-
-###### Motivation for this change
-See discussion in #21023.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/musl/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-/cc @dtzWill @apatil
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22212
-base-commit: c466e31a0f5443975921e397283057d8acd6f8cb
+diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
+index dd12a18dc82d..54d6dbcb1ca4 100644
+--- a/pkgs/os-specific/linux/musl/default.nix
++++ b/pkgs/os-specific/linux/musl/default.nix
+@@ -22,7 +22,6 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--enable-shared"
+     "--enable-static"
+-    "--disable-gcc-wrapper"
+   ];
+ 
+   patches = [
