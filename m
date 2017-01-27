@@ -1,17 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QGIS doesnt run from NIX on Ubuntu
-Date: Fri, 27 Jan 2017 17:15:30 +0000
-Message-ID: <22176.c275719814@nixpkgs.nixlore.dev>
-In-Reply-To: <22176@nixpkgs.nixlore.dev>
-References: <22176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginx: Format the config file
+Date: Fri, 27 Jan 2017 17:31:51 +0000
+Message-ID: <22209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22176#issuecomment-275719814
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22209
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> installing the Nix supplied Python2Full package solves the problem.
+###### Motivation for this change
 
-Good to hear the problem is solved. I am surprised that it did solved it though.
+This makes nginx.conf human-readable.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22209
+base-commit: 66b6c2ce015eda95d9fe89052880fce52a7632c6
