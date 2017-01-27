@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libnl: 3.2.23 -> 2.3.29 to revert accidental downgrade.
-Date: Fri, 27 Jan 2017 22:49:42 +0000
-Message-ID: <22215.c275796325@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jan 2017 22:50:10 +0000
+Message-ID: <22215.c275796397@nixpkgs.nixlore.dev>
 In-Reply-To: <22215@nixpkgs.nixlore.dev>
 References: <22215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22215#issuecomment-275796325
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22215#issuecomment-275796397
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just did in b186574
+Excellent. Thanks again.
