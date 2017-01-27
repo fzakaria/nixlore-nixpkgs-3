@@ -1,19 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "solson" <solson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible2: 2.2.0.0 -> 2.2.1.0
-Date: Fri, 27 Jan 2017 02:56:34 +0000
-Message-ID: <22056.r18771564@nixpkgs.nixlore.dev>
-In-Reply-To: <22056@nixpkgs.nixlore.dev>
-References: <22056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sfml: 2.3 -> 2.4.1
+Date: Fri, 27 Jan 2017 03:04:19 +0000
+Message-ID: <22182.r18772050@nixpkgs.nixlore.dev>
+In-Reply-To: <22182@nixpkgs.nixlore.dev>
+References: <22182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22056#pullrequestreview-18771564
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22182#pullrequestreview-18772050
+X-GitHub-Login: solson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@FRidh LGTY? If you don't leave feedback in ~24hrs I'll go ahead and merge.
+Looks good to me.
 
-Reviewed-by: grahamc <grahamc@users.noreply.github.com>
+Reviewed-by: solson <solson@users.noreply.github.com>
