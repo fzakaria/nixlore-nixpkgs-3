@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesos broken due to dependency on libnl-3
-Date: Fri, 27 Jan 2017 22:46:28 +0000
-Message-ID: <22213.c275795684@nixpkgs.nixlore.dev>
-In-Reply-To: <22213@nixpkgs.nixlore.dev>
-References: <22213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Properly escape systemd environment options.
+Date: Fri, 27 Jan 2017 22:46:41 +0000
+Message-ID: <22214.c275795722@nixpkgs.nixlore.dev>
+In-Reply-To: <22214@nixpkgs.nixlore.dev>
+References: <22214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22213#issuecomment-275795684
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22214#issuecomment-275795722
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, ignore the first PR, picked the wrong branch.
+(If you get a message about me messing with you're description, sorry about that -- accidentally clicked on one of those check marks)
