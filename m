@@ -1,34 +1,28 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: CodeChecker
-Date: Thu, 26 Jan 2017 23:53:41 +0000
-Message-ID: <22186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx-config-formatter: Init at 2016-06-16
+Date: Fri, 27 Jan 2017 00:09:42 +0000
+Message-ID: <22179.rc98121822@nixpkgs.nixlore.dev>
+In-Reply-To: <22179.rc98061032@nixpkgs.nixlore.dev>
+References: <22179@nixpkgs.nixlore.dev> <22179.rc98061032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22186
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22179#discussion_r98121822
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CodeChecker is a static analysis tool which depends on build system support. From the readme:
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4697,6 +4697,25 @@ in {
+> [...]
+> +    installPhase = ''
+> +mkdir -p $out/bin
+> +cat <<EOF > $out/bin/nginxfmt
+> +#!${stdenv.shell}
+> +${pkgs.python3}/bin/python $src/nginxfmt.py "\$@"
+> +EOF
+> +chmod a+x $out/bin/nginxfmt
+> +'';
 
-CodeChecker is a static analysis infrastructure built on the LLVM/Clang Static Analyzer toolchain, replacing scan-build in a Linux or macOS (OS X) development environment.
-
-CodeChecker web interface for viewing discovered code defects
-
-Main features
-
-Support for multiple analyzers, currently Clang Static Analyzer and Clang-Tidy
-Store results of multiple large-scale analysis runs efficiently, either in a PostgreSQL or SQLite database
-Web application for viewing discovered code defects with a streamlined, easy experience
-Filterable (defect checker name, severity, source paths, ...) and comparable (calculates difference between two analyses of the project, showing which bugs have been fixed and which are newly introduced) result viewing
-Subsequent analysis runs only check and update results for modified files without analysing the entire project (depends on build toolchain support!)
-Suppression of known false positive results, either in configuration file or via annotation in source code, along with exclusion of entire source paths from analysis
-quickcheck mode shows analysis results on standard output
-Easily implementable Thrift-based server-client communication used for storing and querying of discovered defects
-Support for multiple bug visualisation frontends, such as the web application, a command-line tool and an Eclipse plugin
-
-https://github.com/Ericsson/CodeChecker
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/22186
+or use `makeWrapper`. 
+BTW, won't this create runtime dependency on source derivation? Better would be to copy the sole .py file and wrap it.
