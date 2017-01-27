@@ -1,27 +1,15 @@
-From: "DerTim1" <DerTim1@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgroonga: init at 1.1.9
-Date: Fri, 27 Jan 2017 08:29:17 +0000
-Message-ID: <22165.rc98160116@nixpkgs.nixlore.dev>
-In-Reply-To: <22165.rc98132503@nixpkgs.nixlore.dev>
-References: <22165@nixpkgs.nixlore.dev> <22165.rc98132503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.paste 1.7.5.1 -> 2.0.3
+Date: Fri, 27 Jan 2017 08:41:58 +0000
+Message-ID: <22195.c275615267@nixpkgs.nixlore.dev>
+In-Reply-To: <22195@nixpkgs.nixlore.dev>
+References: <22195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22165#discussion_r98160116
-X-GitHub-Login: DerTim1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22195#issuecomment-275615267
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/pgroonga/default.nix b/pkgs/servers/sql/postgresql/pgroonga/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    install -D pgroonga.so -t $out/lib/
-> +    install -D ./{pgroonga-*.sql,pgroonga.control} -t $out/share/extension
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "PGroonga is a PostgreSQL extension to use Groonga as the index. PostgreSQL supports full text search against languages that use only alphabet and digit. It means that PostgreSQL doesn't support full text search against Japanese, Chinese and so on. You can use super fast full text search feature against all languages by installing PGroonga into your PostgreSQL.";
-
-Thanks for your advice. I've fixed this and have done a rebase.
+I pushed ed67a10fcdd74c87dec8c82b08423ad4f5f636d0
