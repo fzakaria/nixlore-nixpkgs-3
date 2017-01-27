@@ -1,15 +1,15 @@
-From: "shanemikel" <shanemikel@users.noreply.github.com>
+From: "DerTim1" <DerTim1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Add a script that "diffs" nix environment generations
-Date: Fri, 27 Jan 2017 07:39:55 +0000
-Message-ID: <22156.closed.1485502795@nixpkgs.nixlore.dev>
-In-Reply-To: <22156@nixpkgs.nixlore.dev>
-References: <22156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsearch-extras: init at 0.2
+Date: Fri, 27 Jan 2017 07:40:37 +0000
+Message-ID: <22166.c275606513@nixpkgs.nixlore.dev>
+In-Reply-To: <22166@nixpkgs.nixlore.dev>
+References: <22166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22156
-X-GitHub-Login: shanemikel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22166#issuecomment-275606513
+X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased (removed dot at the end of meta.description)
