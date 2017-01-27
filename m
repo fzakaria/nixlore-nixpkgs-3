@@ -1,21 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Add a script that "diffs" nix environment generations
-Date: Fri, 27 Jan 2017 14:01:19 +0000
-Message-ID: <22156.rc98207061@nixpkgs.nixlore.dev>
-In-Reply-To: <22156@nixpkgs.nixlore.dev>
-References: <22156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird, thunderbird-bin: 45.6.0 -> 45.7.0 [Critical security fix]
+Date: Fri, 27 Jan 2017 14:01:52 +0000
+Message-ID: <22202.c275671512@nixpkgs.nixlore.dev>
+In-Reply-To: <22202@nixpkgs.nixlore.dev>
+References: <22202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22156#discussion_r98207061
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22202#issuecomment-275671512
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/lib_bash/temp b/maintainers/scripts/lib_bash/temp
-> @@ -0,0 +1,27 @@
-> +#!/bin/bash
-
-This probably shouldn't have a shebang if it's only meant to be sourced.
-
-If it should have a shebang, probably should have it match the one in nix-diff.sh at least.
+(Also: huge huge thank you for your regular and prompt attention to these packages, I deeply appreciate it!)
