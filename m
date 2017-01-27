@@ -2,14 +2,14 @@ From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qemu: 2.7 -> 2.8, drop 2.7
 Date: Fri, 27 Jan 2017 02:28:36 +0000
-Message-ID: <22134.c275574740@nixpkgs.nixlore.dev>
+Message-ID: <22134.closed.1485484116@nixpkgs.nixlore.dev>
 In-Reply-To: <22134@nixpkgs.nixlore.dev>
 References: <22134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22134#issuecomment-275574740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22134
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged / backported.
+Closed without merging.
