@@ -1,28 +1,19 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot use localedef
-Date: Fri, 27 Jan 2017 02:51:01 +0000
-Message-ID: <22192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ansible2: 2.2.0.0 -> 2.2.1.0
+Date: Fri, 27 Jan 2017 02:56:34 +0000
+Message-ID: <22056.r18771564@nixpkgs.nixlore.dev>
+In-Reply-To: <22056@nixpkgs.nixlore.dev>
+References: <22056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22192
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22056#pullrequestreview-18771564
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I tried to create new locale, but `localedef` fails hard.
-```
-$ localedef -i ru_RU -f CP1251 ru_RU.CP1251 --add-to-archive $PWD/locale-archive
-cannot create temporary file: /nix/store/jm1n87rp8vr90j9ahcrfzr57nc2r8vgf-glibc-2.24/lib/locale/locale-archive.wPgnbS: No such file or directory
-```
+Approved.
 
-@vrthra has investigated into this issue in https://github.com/NixOS/nixpkgs/issues/15910, but without proper resolution.
+@FRidh LGTY? If you don't leave feedback in ~24hrs I'll go ahead and merge.
 
-## Technical details
-
-* System: NixOS: 16.09.773.b8ede35
-* Nixpkgs version: "16.09.773.b8ede35"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/22192
+Reviewed-by: grahamc <grahamc@users.noreply.github.com>
