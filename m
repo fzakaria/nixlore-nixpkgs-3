@@ -1,26 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Add a script that "diffs" nix environment generations
-Date: Fri, 27 Jan 2017 14:04:25 +0000
-Message-ID: <22156.rc98207548@nixpkgs.nixlore.dev>
-In-Reply-To: <22156@nixpkgs.nixlore.dev>
-References: <22156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird, thunderbird-bin: 45.6.0 -> 45.7.0 [Critical security fix]
+Date: Fri, 27 Jan 2017 14:12:48 +0000
+Message-ID: <22202.c275673800@nixpkgs.nixlore.dev>
+In-Reply-To: <22202@nixpkgs.nixlore.dev>
+References: <22202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22156#discussion_r98207548
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22202#issuecomment-275673800
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/nix-diff.sh b/maintainers/scripts/nix-diff.sh
-> @@ -0,0 +1,71 @@
-> +#!/usr/bin/env bash
+> It seems this doesn't cleanly backport. Can you take a look at that?
 
-I see other scripts here using `/usr/bin/env bash` but perhaps this should be using a nix-shell shebang?
-The 'fetch-kde-qt.sh' script is a good example:
-
-https://github.com/NixOS/nixpkgs/blob/master/maintainers/scripts/fetch-kde-qt.sh#L1
-
-It also ensures you have whatever dependencies you need, like the coreutils bit you mention.
-
-Since this script uses nix tools already it seems safe to assume nix-shell is available :).
+OK, let me see...
