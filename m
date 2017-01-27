@@ -1,43 +1,35 @@
 From: "Tadas Barzdzius" <tadas@barzdzius.lt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rustfmt: 0.6.3 -> 0.7.1
-Date: Fri, 27 Jan 2017 11:25:00 +0000
-Message-ID: <22199.patch.641bb3b6c1ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rustRegistry: 2017-01-08 -> 2017-01-27
+Date: Fri, 27 Jan 2017 11:25:01 +0000
+Message-ID: <22199.patch.ad0ac4be7a3a@nixpkgs.nixlore.dev>
 In-Reply-To: <22199@nixpkgs.nixlore.dev>
 References: <22199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22199/commits/641bb3b6c1eca474835ed6294d812c76bf6aaee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22199/commits/ad0ac4be7a3a0387c8ef895c3147966a08d77694
 X-GitHub-Login: retrry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/rustfmt/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/rust-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/rustfmt/default.nix b/pkgs/development/tools/rust/rustfmt/default.nix
-index 9372b448cc71..ad2d01cc5720 100644
---- a/pkgs/development/tools/rust/rustfmt/default.nix
-+++ b/pkgs/development/tools/rust/rustfmt/default.nix
-@@ -4,16 +4,16 @@ with rustPlatform;
+diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
+index ea827651b2f9..e35153a36701 100644
+--- a/pkgs/top-level/rust-packages.nix
++++ b/pkgs/top-level/rust-packages.nix
+@@ -7,9 +7,9 @@
+ { runCommand, fetchFromGitHub, git }:
  
- buildRustPackage rec {
-   name = "rustfmt-${version}";
--  version = "0.6.3";
-+  version = "0.7.1";
+ let
+-  version = "2017-01-08";
+-  rev = "5ca2f329d51b9466d9bda79172e0135edaf15f30";
+-  sha256 = "19h3zyx83va00ssagqsk9h0c83ir9wqhn192xvk5k44m9648jvsh";
++  version = "2017-01-27";
++  rev = "6a73a15e27364a0c191d61d52406bebb7639b657";
++  sha256 = "1dklswbf3acfqid4vv7g2xpqc4gswjgh4ih9xjx3a0m3a69cw9lb";
  
    src = fetchFromGitHub {
-     owner = "rust-lang-nursery";
-     repo = "rustfmt";
--    rev = "61ab06a92eae355ed6447d85d3c416fb65e96bdb";
--    sha256 = "0fa16ycbvhyxs1b278q8jizrx9z0gis0ysjwk8fjws0282xsyvbk";
-+    rev = "907134c2d10c0f11608dc4820b023f8040ad655a";
-+    sha256 = "1sn590x6x93wjzkb78akqjim734hxynck3gmp8fx7gcrk5cch9mc";
-   };
- 
--  depsSha256 = "1qg04nzba30fqswjf97wf0slai6lhrsy0bfv648sqnrf50virx5h";
-+  depsSha256 = "1djpzgchl93radi52m89sjk2nbl9f4y15pwn4x78lqas0jlc6nlr";
- 
-   meta = with stdenv.lib; {
-     description = "A tool for formatting Rust code according to style guidelines";
+       inherit rev;
