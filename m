@@ -1,26 +1,34 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "pradeepchhetri" <pradeepchhetri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx-config-formatter: Init at 2016-06-16
-Date: Fri, 27 Jan 2017 14:36:12 +0000
-Message-ID: <22179.rc98213175@nixpkgs.nixlore.dev>
-In-Reply-To: <22179.rc98061227@nixpkgs.nixlore.dev>
-References: <22179@nixpkgs.nixlore.dev> <22179.rc98061227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zookeeper: 3.4.6 -> 3.4.9
+Date: Fri, 27 Jan 2017 14:43:15 +0000
+Message-ID: <22205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22179#discussion_r98213175
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22205
+X-GitHub-Login: pradeepchhetri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4697,6 +4697,25 @@ in {
->      };
->    };
->  
-> +  nginx-config-formatter = stdenv.mkDerivation rec {
-> +    version = "2016-06-16";
-> +    name = "nginx-config-formatter-${version}";
-> +
-> +    src = pkgs.fetchgit {
+###### Motivation for this change
 
-Done.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22205
+base-commit: 8a104aa085bbdea0b801bef787d9e77c043897b0
