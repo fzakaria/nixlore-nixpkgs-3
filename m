@@ -1,39 +1,71 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] setuptools bump to 35.0.0
-Date: Fri, 27 Jan 2017 17:58:53 +0000
-Message-ID: <22210.patch.978c2f1750f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] Python: mkPythonDerivation is no longer public
+Date: Fri, 27 Jan 2017 17:58:54 +0000
+Message-ID: <22210.patch.1fc6ecaaae4f@nixpkgs.nixlore.dev>
 In-Reply-To: <22210@nixpkgs.nixlore.dev>
 References: <22210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22210/commits/978c2f1750f6cf97bdd95196807b487cc89b4dac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22210/commits/1fc6ecaaae4fc0a9abd804865d3bc3d17fafee18
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/setuptools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../interpreters/python/build-python-package.nix       | 10 ++++++++--
+ pkgs/top-level/python-packages.nix                     |  5 +----
+ 2 files changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
-index 933d92a0c365..ad4b65185466 100644
---- a/pkgs/development/python-modules/setuptools/default.nix
-+++ b/pkgs/development/python-modules/setuptools/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/interpreters/python/build-python-package.nix b/pkgs/development/interpreters/python/build-python-package.nix
+index 7cf061657733..3ccd751700e3 100644
+--- a/pkgs/development/interpreters/python/build-python-package.nix
++++ b/pkgs/development/interpreters/python/build-python-package.nix
+@@ -5,10 +5,12 @@
  
- buildPythonPackage rec {
-   pname = "setuptools";
--  version = "34.3.2";
-+  version = "35.0.0";
-   name = "${pname}-${version}";
+ { lib
+ , python
+-, mkPythonDerivation
++, wrapPython
++, unzip
++, ensureNewerSourcesHook
++, setuptools
+ , bootstrapped-pip
+ , flit
+-, setuptools
+ , wheel
+ }:
  
-   format = "wheel";       # Wheel required for bootstrapping setuptools.
-   catchConflicts = false; # For bootstrapping
-   src = fetchPypi {
-     inherit pname version format;
--    sha256 = "6483f8412313ec787fa71379147a4605d3b1cc303c3648d02542a9160d3db72b";
-+    sha256 = "b427014a0cf196e57727e141899c20381051233094783aa6274780a100eb65d9";
-   };
+@@ -36,4 +38,8 @@ let
+     else if format == "other" then {}
+     else throw "Unsupported format ${format}";
  
-   propagatedBuildInputs = [ appdirs six packaging ];
++    mkPythonDerivation = import ./mk-python-derivation.nix {
++      inherit lib python wrapPython unzip ensureNewerSourcesHook setuptools;
++    };
++
+ in mkPythonDerivation ( attrs // formatspecific )
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 98bcc7fb6a13..13663dd8c1f0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -25,10 +25,7 @@ let
+ 
+   bootstrapped-pip = callPackage ../development/python-modules/bootstrapped-pip { };
+ 
+-  mkPythonDerivation = makeOverridable( callPackage ../development/interpreters/python/mk-python-derivation.nix {
+-  });
+   buildPythonPackage = makeOverridable (callPackage ../development/interpreters/python/build-python-package.nix {
+-    inherit mkPythonDerivation;
+     inherit bootstrapped-pip;
+     flit = self.flit;
+   });
+@@ -58,7 +55,7 @@ let
+ 
+ in {
+ 
+-  inherit python bootstrapped-pip pythonAtLeast pythonOlder isPy26 isPy27 isPy33 isPy34 isPy35 isPy36 isPyPy isPy3k mkPythonDerivation buildPythonPackage buildPythonApplication;
++  inherit python bootstrapped-pip pythonAtLeast pythonOlder isPy26 isPy27 isPy33 isPy34 isPy35 isPy36 isPyPy isPy3k buildPythonPackage buildPythonApplication;
+   inherit fetchPypi;
+ 
+   # helpers
