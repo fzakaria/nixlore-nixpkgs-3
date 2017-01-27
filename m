@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible2: 2.2.0.0 -> 2.2.1.0
-Date: Fri, 27 Jan 2017 09:18:37 +0000
-Message-ID: <22056.closed.1485508717@nixpkgs.nixlore.dev>
-In-Reply-To: <22056@nixpkgs.nixlore.dev>
-References: <22056@nixpkgs.nixlore.dev>
+Subject: Re: NixOS unstable not updating / hydra is down
+Date: Fri, 27 Jan 2017 09:19:18 +0000
+Message-ID: <22194.c275621421@nixpkgs.nixlore.dev>
+In-Reply-To: <22194@nixpkgs.nixlore.dev>
+References: <22194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22056
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22194#issuecomment-275621421
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yes, I'm trying to get a channel bump through, one test remaining.
