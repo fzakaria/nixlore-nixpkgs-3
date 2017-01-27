@@ -1,17 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing man pages
-Date: Tue, 24 Jan 2017 14:05:58 +0000
-Message-ID: <11501.c274811047@nixpkgs.nixlore.dev>
-In-Reply-To: <11501@nixpkgs.nixlore.dev>
-References: <11501@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Swift
+Date: Fri, 27 Jan 2017 14:49:17 +0000
+Message-ID: <11463.c275682139@nixpkgs.nixlore.dev>
+In-Reply-To: <11463@nixpkgs.nixlore.dev>
+References: <11463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11501#issuecomment-274811047
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11463#issuecomment-275682139
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly, though to me that would seem an overkill for this option.
+Testing/feedback/review requested, if you're interested:
 
-I guess all options could be unified to `self: super: contents`, and then we would add simple combinators (like `const`, `mergeAttrs`, `appendList`).
+Swift 3.1-dev: https://github.com/NixOS/nixpkgs/pull/22098
+WIP support for building Swift things with Nix:  https://github.com/NixOS/nixpkgs/issues/22138
