@@ -1,19 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QGIS doesnt run from NIX on Ubuntu
-Date: Fri, 27 Jan 2017 09:34:54 +0000
-Message-ID: <22176.c275624383@nixpkgs.nixlore.dev>
-In-Reply-To: <22176@nixpkgs.nixlore.dev>
-References: <22176@nixpkgs.nixlore.dev>
+Subject: Re: Bundler installs gems using the wrong ruby
+Date: Fri, 27 Jan 2017 09:45:51 +0000
+Message-ID: <22127.c275626487@nixpkgs.nixlore.dev>
+In-Reply-To: <22127@nixpkgs.nixlore.dev>
+References: <22127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22176#issuecomment-275624383
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22127#issuecomment-275626487
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qgis explicitly asks for the users' site-packages, I guess because it is a feature to install modules as a user. This is something that can always break because we can never guarantee that the users' Python is compatible with ours nor that the users' Python actually works :)
+I was looking for the pure nix way of doing - overriding the ruby dependency for bundler does indeed do the trick:
+```nix
+{ pkgs ? import <nixpkgs> {} }:
 
-The reason it eventually breaks is because it seems Ubuntu doesn't provide `_sysconfigdata_nd` where Python looks for it. Note that we actually also don't provide `_sysconfigdata_nd` (and I have no idea why not).
+let
+  ruby = pkgs.ruby_2_4;
+  bundler = pkgs.bundler.override { inherit ruby; };
 
-Furthermore, I saw we still use `prefix PYTHONPATH` in this expression...
+in pkgs.stdenv.mkDerivation rec {
+  name = "org";
+
+  buildInputs = [
+    bundler
+    ruby
+  ] ++ (with pkgs; [
+    gcc
+    libffi
+    nwdiag
+  ]);
+}
+```
+Thanks @zimbatm !
