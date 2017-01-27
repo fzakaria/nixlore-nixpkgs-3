@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "DerTim1" <DerTim1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS unstable not updating / hydra is down
-Date: Fri, 27 Jan 2017 07:55:46 +0000
-Message-ID: <22194.c275608483@nixpkgs.nixlore.dev>
-In-Reply-To: <22194@nixpkgs.nixlore.dev>
-References: <22194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgroonga: init at 1.1.9
+Date: Fri, 27 Jan 2017 08:29:17 +0000
+Message-ID: <22165.rc98160116@nixpkgs.nixlore.dev>
+In-Reply-To: <22165.rc98132503@nixpkgs.nixlore.dev>
+References: <22165@nixpkgs.nixlore.dev> <22165.rc98132503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22194#issuecomment-275608483
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22165#discussion_r98160116
+X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, nixos-unstable is over two weeks old now.
+> diff --git a/pkgs/servers/sql/postgresql/pgroonga/default.nix b/pkgs/servers/sql/postgresql/pgroonga/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    install -D pgroonga.so -t $out/lib/
+> +    install -D ./{pgroonga-*.sql,pgroonga.control} -t $out/share/extension
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "PGroonga is a PostgreSQL extension to use Groonga as the index. PostgreSQL supports full text search against languages that use only alphabet and digit. It means that PostgreSQL doesn't support full text search against Japanese, Chinese and so on. You can use super fast full text search feature against all languages by installing PGroonga into your PostgreSQL.";
+
+Thanks for your advice. I've fixed this and have done a rebase.
