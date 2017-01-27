@@ -1,31 +1,39 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx-config-formatter: Init at 2016-06-16
-Date: Fri, 27 Jan 2017 01:31:21 +0000
-Message-ID: <22179.rc98131041@nixpkgs.nixlore.dev>
-In-Reply-To: <22179.rc98061032@nixpkgs.nixlore.dev>
-References: <22179@nixpkgs.nixlore.dev> <22179.rc98061032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openjdk8: 8u122-04 -> 8u121-13
+Date: Fri, 27 Jan 2017 01:38:26 +0000
+Message-ID: <22189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22179#discussion_r98131041
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22189
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4697,6 +4697,25 @@ in {
-> [...]
-> +    installPhase = ''
-> +mkdir -p $out/bin
-> +cat <<EOF > $out/bin/nginxfmt
-> +#!${stdenv.shell}
-> +${pkgs.python3}/bin/python $src/nginxfmt.py "\$@"
-> +EOF
-> +chmod a+x $out/bin/nginxfmt
-> +'';
+###### Motivation for this change
+OK, so this is an odd one in terms of versioning :)
 
-makeWrapper, of course. D'oh.
+1) 8u121-13 is newer code than 8u122-04
+2) 8u122 does not exist anymore
+3) 8u122-04 was a preview tag, I am unsure we should use those in the first place
+4) This build is now on par with the release Oracle published for Java SE 8 this week
 
-But my original attempt was indented, and I ended up with EOF in the file. Not sure why; possibly tab/space confusion.
+###### Things done
 
-Don't have access to the machine this is on right now, though. I'll have another version up tomorrow.
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22189
+base-commit: d7756e906d095506d27c386d46b591a609a64c9c
