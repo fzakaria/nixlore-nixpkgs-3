@@ -1,64 +1,49 @@
-From: "Pradeep Chhetri" <pradeep.chhetri89@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vault: 0.6.3 -> 0.6.4
-Date: Sat, 28 Jan 2017 20:09:55 +0000
-Message-ID: <22237.patch.c0fd124f60e6@nixpkgs.nixlore.dev>
-In-Reply-To: <22237@nixpkgs.nixlore.dev>
-References: <22237@nixpkgs.nixlore.dev>
+Subject: jekyll build can't find jekyll-gist
+Date: Sat, 28 Jan 2017 20:13:18 +0000
+Message-ID: <22238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22237/commits/c0fd124f60e6ba363ba4f2e9fc83b4d31d464568
-X-GitHub-Login: pradeepchhetri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22238
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/vault/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+I want to use the program `jekyll` to build some websites, but i don't know how i can make jekyll find other libraries.
+```
+$ nix-env -iA nixos.ruby_2_2
+$ nix-env -i '.*jekyll.*'
+$ gem install jekyll-gist  jekyll-sitemap jekyll-paginate
+$ jekyll build
+Configuration file: /home/toogley/src/neomutt.github.io/_config.yml
+/nix/store/fqmibdyxg8pph4wwircdhn1s0ix0bnag-jekyll-3.0.1/lib/ruby/gems/2.2.0/gems/jekyll-3.0.1/lib/jekyll/plugin_manager.rb:30:in `require': cannot load such file -- jekyll-gist (LoadError)
+	from /nix/store/fqmibdyxg8pph4wwircdhn1s0ix0bnag-jekyll-3.0.1/lib/ruby/gems/2.2.0/gems/jekyll-3.0.1/lib/jekyll/plugin_manager.rb:30:in `block in require_gems'
+	from /nix/store/fqmibdyxg8pph4wwircdhn1s0ix0bnag-jekyll-3.0.1/lib/ruby/gems/2.2.0/gems/jekyll-3.0.1/lib/jekyll/plugin_manager.rb:27:in `each'
+	from /nix/store/fqmibdyxg8pph4wwircdhn1s0ix0bnag-jekyll-3.0.1/lib/ruby/gems/2.2.0/gems/jekyll-3.0.1/lib/jekyll/plugin_manager.rb:27:in `require_gems'
+	from /nix/store/fqmibdyxg8pph4wwircdhn1s0ix0bnag-jekyll-3.0.1/lib/ruby/gems/2.2.0/gems/jekyll-3.0.1/lib/jekyll/plugin_manager.rb:19:in `conscientious_require'
+	from /nix/store/fqmibdyxg8pph4wwircdhn1s0ix0bnag-jekyll-3.0.1/lib/ruby/gems/2.2.0/gems/jekyll-3.0.1/lib/jekyll/site.rb:97:in `setup'
+	from /nix/store/fqmibdyxg8pph4wwircdhn1s0ix0bnag-jekyll-3.0.1/lib/ruby/gems/2.2.0/gems/jekyll-3.0.1/lib/jekyll/site.rb:49:in `initialize'
+	from /nix/store/fqmibdyxg8pph4wwircdhn1s0ix0bnag-jekyll-3.0.1/lib/ruby/gems/2.2.0/gems/jekyll-3.0.1/lib/jekyll/commands/build.rb:30:in `new'
+	from /nix/store/fqmibdyxg8pph4wwircdhn1s0ix0bnag-jekyll-3.0.1/lib/ruby/gems/2.2.0/gems/jekyll-3.0.1/lib/jekyll/commands/build.rb:30:in `process'
+	from /nix/store/fqmibdyxg8pph4wwircdhn1s0ix0bnag-jekyll-3.0.1/lib/ruby/gems/2.2.0/gems/jekyll-3.0.1/lib/jekyll/commands/build.rb:18:in `block (2 levels) in init_with_program'
+	from /nix/store/fqmibdyxg8pph4wwircdhn1s0ix0bnag-jekyll-3.0.1/lib/ruby/gems/2.2.0/gems/mercenary-0.3.5/lib/mercenary/command.rb:220:in `call'
+	from /nix/store/fqmibdyxg8pph4wwircdhn1s0ix0bnag-jekyll-3.0.1/lib/ruby/gems/2.2.0/gems/mercenary-0.3.5/lib/mercenary/command.rb:220:in `block in execute'
+	from /nix/store/fqmibdyxg8pph4wwircdhn1s0ix0bnag-jekyll-3.0.1/lib/ruby/gems/2.2.0/gems/mercenary-0.3.5/lib/mercenary/command.rb:220:in `each'
+	from /nix/store/fqmibdyxg8pph4wwircdhn1s0ix0bnag-jekyll-3.0.1/lib/ruby/gems/2.2.0/gems/mercenary-0.3.5/lib/mercenary/command.rb:220:in `execute'
+	from /nix/store/fqmibdyxg8pph4wwircdhn1s0ix0bnag-jekyll-3.0.1/lib/ruby/gems/2.2.0/gems/mercenary-0.3.5/lib/mercenary/program.rb:42:in `go'
+	from /nix/store/fqmibdyxg8pph4wwircdhn1s0ix0bnag-jekyll-3.0.1/lib/ruby/gems/2.2.0/gems/mercenary-0.3.5/lib/mercenary.rb:19:in `program'
+	from /nix/store/fqmibdyxg8pph4wwircdhn1s0ix0bnag-jekyll-3.0.1/lib/ruby/gems/2.2.0/gems/jekyll-3.0.1/bin/jekyll:17:in `<top (required)>'
+	from /home/toogley/.nix-profile/bin/jekyll:18:in `load'
+	from /home/toogley/.nix-profile/bin/jekyll:18:in `<main>'
+```
+(using sudo for installing the gems also doesn't help)
 
-diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-index 96bb4cd482e9..1eea59b71f33 100644
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
-@@ -4,12 +4,12 @@ let
-   vaultBashCompletions = fetchFromGitHub {
-     owner = "iljaweis";
-     repo = "vault-bash-completion";
--    rev = "62c142e20929f930c893ebe3366350d735e81fbd";
--    sha256 = "0nfv10ykjq9751ijdyq728gjlgldm1lxvrar8kf6nz6rdfnnl2n5";
-+    rev = "e2f59b64be1fa5430fa05c91b6274284de4ea77c";
-+    sha256 = "10m75rp3hy71wlmnd88grmpjhqy0pwb9m8wm19l0f463xla54frd";
-   };
- in buildGoPackage rec {
-   name = "vault-${version}";
--  version = "0.6.3";
-+  version = "0.6.4";
- 
-   goPackagePath = "github.com/hashicorp/vault";
- 
-@@ -17,7 +17,7 @@ in buildGoPackage rec {
-     owner = "hashicorp";
-     repo = "vault";
-     rev = "v${version}";
--    sha256 = "0cbaws106v5dxqjii1s9rmk55pm6y34jls35iggpx0pp1dd433xy";
-+    sha256 = "0rrrzkza12zbbfc24q4q7ygfczq1j8ljsjagsa8vpp3375dflzdy";
-   };
- 
-   buildFlagsArray = ''
-@@ -26,7 +26,7 @@ in buildGoPackage rec {
-   '';
- 
-   postInstall = ''
--    mkdir -p $bin/share/bash-completion/completions/ 
-+    mkdir -p $bin/share/bash-completion/completions/
-     cp ${vaultBashCompletions}/vault-bash-completion.sh $bin/share/bash-completion/completions/vault
-   '';
- 
-@@ -34,6 +34,6 @@ in buildGoPackage rec {
-     homepage = https://www.vaultproject.io;
-     description = "A tool for managing secrets";
-     license = licenses.mpl20;
--    maintainers = with maintainers; [ rushmorem offline ];
-+    maintainers = with maintainers; [ rushmorem offline pradeepchhetri ];
-   };
- }
+## Technical details
+
+* System: `16.09.1587.b186574 (Flounder)`
+* Nix version: `nix-env (Nix) 1.11.6`
+* Nixpkgs version: `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22238
