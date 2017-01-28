@@ -1,56 +1,34 @@
-From: "Svein Ove Aas" <sveina@gmail.com>
+From: "pradeepchhetri" <pradeepchhetri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apache-httpd: Add 'extensions' config option
-Date: Sat, 28 Jan 2017 19:26:30 +0000
-Message-ID: <22236.patch.9b2d4a9fce1e@nixpkgs.nixlore.dev>
-In-Reply-To: <22236@nixpkgs.nixlore.dev>
-References: <22236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vault: 0.6.3 -> 0.6.4
+Date: Sat, 28 Jan 2017 20:09:54 +0000
+Message-ID: <22237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22236/commits/9b2d4a9fce1e1f001160f812f26494144d36d775
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22237
+X-GitHub-Login: pradeepchhetri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../web-servers/apache-httpd/mediawiki.nix         | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix b/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix
-index 1ed489bcb095..405dc0307fac 100644
---- a/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix
-+++ b/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix
-@@ -91,12 +91,16 @@ let
-     };
- 
-     skins = config.skins;
-+    extensions = config.extensions;
- 
-     buildPhase =
-       ''
-         for skin in $skins; do
-           cp -prvd $skin/* skins/
-         done
-+        for extension in $extensions; do
-+          cp -prvd $extension/* extensions/
-+        done
-       ''; # */
- 
-     installPhase =
-@@ -287,6 +291,16 @@ in
-         '';
-     };
- 
-+    extensions = mkOption {
-+      default = [];
-+      type = types.listOf types.path;
-+      description =
-+        ''
-+          List of paths whose content is copied to the 'extensions'
-+          subdirectory of the MediaWiki installation.
-+        '';
-+    };
-+
-     extraConfig = mkOption {
-       type = types.lines;
-       default = "";
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22237
+base-commit: 57625514f4da97b1682abcc9883be319cc352293
