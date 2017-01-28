@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Mark ihaskell as broken. Closes #22047."
-Date: Sat, 28 Jan 2017 10:20:13 +0000
-Message-ID: <22200.c275840036@nixpkgs.nixlore.dev>
-In-Reply-To: <22200@nixpkgs.nixlore.dev>
-References: <22200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NixOS: Respect nixpkgs.overlays
+Date: Sat, 28 Jan 2017 10:40:46 +0000
+Message-ID: <22221.r18971478@nixpkgs.nixlore.dev>
+In-Reply-To: <22221@nixpkgs.nixlore.dev>
+References: <22221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22200#issuecomment-275840036
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22221#pullrequestreview-18971478
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I now have some WIP on this, expecting a PR this weekend.  I hope to also address: #21845, #22102, #7541.
+Approved.
+
+Good catch, apparently I added the option without forwarding it to the nixpkgs call.
+
+Reviewed-by: nbp <nbp@users.noreply.github.com>
