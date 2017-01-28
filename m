@@ -1,53 +1,35 @@
-From: "yochai" <yochai@users.noreply.github.com>
+From: "jpierre03" <jpierre03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kdevplatform 5 fails to build on unstable
-Date: Sat, 28 Jan 2017 17:49:07 +0000
-Message-ID: <22233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl::List-Compare: 0.39 -> 0.53
+Date: Sat, 28 Jan 2017 17:54:22 +0000
+Message-ID: <22234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22233
-X-GitHub-Login: yochai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22234
+X-GitHub-Login: jpierre03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Trying to update unstable from 17.03.git.f673243 to f66d7823ece6fa4bf99e56fa4b4cb0ab16522839 (current nixos-unstable), while trying to build kdevelop 5 it will try to build kdevplatform and will fail with the following message:
+###### Motivation for this change
 
+Building nixos-unstable (http://hydra.hydra.prunetwork.fr/jobset/nixos/unstable-small#tabs-configuration) from fresh installed hydra without binarycache fails.
 
-```
-...
-Scanning dependencies of target kdevprojectfilter
-[ 96%] Building CXX object plugins/projectfilter/CMakeFiles/kdevprojectfilter.dir/projectfilterprovider.cpp.o
-[ 96%] Building CXX object plugins/projectfilter/CMakeFiles/kdevprojectfilter.dir/projectfilter.cpp.o
-[ 96%] Building CXX object plugins/projectfilter/CMakeFiles/kdevprojectfilter.dir/projectfilterdebug.cpp.o
-[ 96%] Building CXX object plugins/projectfilter/CMakeFiles/kdevprojectfilter.dir/filter.cpp.o
-[ 96%] Building CXX object plugins/projectfilter/CMakeFiles/kdevprojectfilter.dir/projectfilterconfigpage.cpp.o
-[ 96%] Building CXX object plugins/projectfilter/CMakeFiles/kdevprojectfilter.dir/filtermodel.cpp.o
-[ 96%] Building CXX object plugins/projectfilter/CMakeFiles/kdevprojectfilter.dir/comboboxdelegate.cpp.o
-[ 96%] Building CXX object plugins/projectfilter/CMakeFiles/kdevprojectfilter.dir/projectfiltersettings.cpp.o
-In file included from /tmp/nix-build-kdevplatform-5.0.3.drv-0/kdevplatform-5.0.3/build/plugins/projectfilter/projectfiltersettings.h:6:0,
-                 from /tmp/nix-build-kdevplatform-5.0.3.drv-0/kdevplatform-5.0.3/build/plugins/projectfilter/projectfiltersettings.cpp:4:
-/tmp/nix-build-kdevplatform-5.0.3.drv-0/kdevplatform-5.0.3/project/projectconfigskeleton.h: In constructor 'ProjectFilterSettings::ProjectFilterSettings(KSharedConfig::Ptr)':
-/tmp/nix-build-kdevplatform-5.0.3.drv-0/kdevplatform-5.0.3/project/projectconfigskeleton.h:66:15: error: 'KDevelop::ProjectConfigSkeleton::ProjectConfigSkeleton(KSharedConfigPtr)' is private
-      explicit ProjectConfigSkeleton( KSharedConfigPtr config );
-               ^
-/tmp/nix-build-kdevplatform-5.0.3.drv-0/kdevplatform-5.0.3/build/plugins/projectfilter/projectfiltersettings.cpp:47:45: error: within this context
-   : KDevelop::ProjectConfigSkeleton( config )
-                                             ^
-make[2]: *** [plugins/projectfilter/CMakeFiles/kdevprojectfilter.dir/build.make:244: plugins/projectfilter/CMakeFiles/kdevprojectfilter.dir/projectfiltersettings.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:12894: plugins/projectfilter/CMakeFiles/kdevprojectfilter.dir/all] Error 2
-make: *** [Makefile:139: all] Error 2
-builder for ‘/nix/store/qrngkxqy48z9nabhczlhfk8p67v87n9w-kdevplatform-5.0.3.drv’ failed with exit code 2
-cannot build derivation ‘/nix/store/brn7xbj3mwdg953gzj4d3whwzdy7hf6y-kdevelop-5.0.3.drv’: 1 dependencies couldn't be built
-...
-```
+A dependency is missing : http://hydra.hydra.prunetwork.fr/build/83  and can't be fetched (file not found)
 
-### Steps to reproduce
-As far as I can tell, try to install kdevelop on unstable.
+Something is strange in `perl-packages.nix`. Expected package version is 1.18 but fetch version is 0.39 https://github.com/NixOS/nixpkgs/blame/master/pkgs/top-level/perl-packages.nix#L389
 
+###### Things done
 
-## Technical details
-NixOS 17.03.git.f673243 -> f66d7823ece6fa4bf99e56fa4b4cb0ab16522839
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22233
+
+cc @rycee
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22234
+base-commit: 23894b77a7cd09975d8eca76d6b3ecadeac3aa6c
