@@ -1,19 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.math-classes: init at 2016-06-08
-Date: Sat, 28 Jan 2017 07:29:47 +0000
-Message-ID: <22149.c275832963@nixpkgs.nixlore.dev>
-In-Reply-To: <22149@nixpkgs.nixlore.dev>
-References: <22149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termite: unbreak by packaging vte-ng
+Date: Sat, 28 Jan 2017 07:58:19 +0000
+Message-ID: <22220.merged.1485590299@nixpkgs.nixlore.dev>
+In-Reply-To: <22220@nixpkgs.nixlore.dev>
+References: <22220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22149#issuecomment-275832963
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22220
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->     export COQPATH=$PWD/src
-
-You probably need to append your local path to the current list of coq
-search paths, as in `COQPATH=$PWD/src:$COQPATH`. Otherwise, it means
-that coq libraries are only searched in `./src`.
+Merged into master as 1d6c8538600abb49f39c54e53e7d2f399b02dfea.
