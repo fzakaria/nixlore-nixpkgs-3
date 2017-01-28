@@ -1,15 +1,15 @@
-From: "AtnNn" <AtnNn@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmTools: add Ubuntu 16.10 and Debian 9pre
-Date: Sat, 28 Jan 2017 10:20:41 +0000
-Message-ID: <22009.c275840053@nixpkgs.nixlore.dev>
-In-Reply-To: <22009@nixpkgs.nixlore.dev>
-References: <22009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rmilter: Fix a couple of bugs
+Date: Sat, 28 Jan 2017 13:33:26 +0000
+Message-ID: <21866.c275848398@nixpkgs.nixlore.dev>
+In-Reply-To: <21866@nixpkgs.nixlore.dev>
+References: <21866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22009#issuecomment-275840053
-X-GitHub-Login: AtnNn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21866#issuecomment-275848398
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry! Converted tabs to spaces and reformatted lists to match surrounding code.
+@fpletz  thank you. Your changes looks good.
