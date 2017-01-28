@@ -1,35 +1,41 @@
-From: "jpierre03" <jpierre03@users.noreply.github.com>
+From: "Jean-Pierre PRUNARET" <jean-pierre+git@prunetwork.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perl::List-Compare: 0.39 -> 0.53
-Date: Sat, 28 Jan 2017 17:54:22 +0000
-Message-ID: <22234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perl::List-Compare: 0.39 -> 0.53
+Date: Sat, 28 Jan 2017 17:54:23 +0000
+Message-ID: <22234.patch.794ee6d5bbe3@nixpkgs.nixlore.dev>
+In-Reply-To: <22234@nixpkgs.nixlore.dev>
+References: <22234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22234/commits/794ee6d5bbe3e142310562cd3e6b8020d979d475
 X-GitHub-Login: jpierre03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Building nixos-unstable (http://hydra.hydra.prunetwork.fr/jobset/nixos/unstable-small#tabs-configuration) from fresh installed hydra without binarycache fails.
-
-A dependency is missing : http://hydra.hydra.prunetwork.fr/build/83  and can't be fetched (file not found)
-
-Something is strange in `perl-packages.nix`. Expected package version is 1.18 but fetch version is 0.39 https://github.com/NixOS/nixpkgs/blame/master/pkgs/top-level/perl-packages.nix#L389
-
-###### Things done
-
-- Built on platform(s)
-   - [x] NixOS
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* previous name `List-Compare-1.18` linked to 0.39.tar.gz
 ---
+ pkgs/top-level/perl-packages.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-cc @rycee
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22234
-base-commit: 23894b77a7cd09975d8eca76d6b3ecadeac3aa6c
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 9d8bf6930782..875dd89c3f9a 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -386,11 +386,13 @@ let self = _self // overrides; _self = with self; {
+     buildInputs = [ TestNoWarnings Moo TypeTiny ];
+   };
+ 
+-  ListCompare = buildPerlPackage {
+-    name = "List-Compare-1.18";
++  ListCompare = buildPerlPackage rec {
++    # http://search.cpan.org/~jkeenan/ -> List-Compare lastest version
++    # https://github.com/jkeenan/list-compare
++    name = "List-Compare-0.53";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/J/JK/JKEENAN/List-Compare-0.39.tar.gz;
+-      sha256 = "1v4gn176faanzf1kr9axdp1220da7nkvz0d66mnk34nd0skjjxcl";
++      url = "mirror://cpan/authors/id/J/JK/JKEENAN/${name}.tar.gz";
++      sha256 = "0l451yqhx1hlm7f2c3bjsl3n8w6l1jngrxzyfm2d8d9iggv4zgzx";
+     };
+   };
+ 
