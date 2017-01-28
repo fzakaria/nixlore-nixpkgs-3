@@ -1,35 +1,56 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "Svein Ove Aas" <sveina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apache-httpd: Add 'extensions' config option for mediawiki
-Date: Sat, 28 Jan 2017 19:26:29 +0000
-Message-ID: <22236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apache-httpd: Add 'extensions' config option
+Date: Sat, 28 Jan 2017 19:26:30 +0000
+Message-ID: <22236.patch.9b2d4a9fce1e@nixpkgs.nixlore.dev>
+In-Reply-To: <22236@nixpkgs.nixlore.dev>
+References: <22236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22236/commits/9b2d4a9fce1e1f001160f812f26494144d36d775
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Being able to add additional extensions.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../web-servers/apache-httpd/mediawiki.nix         | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22236
-base-commit: 8d5b2e66bde8fa6e1f146b92ccb642dfd88e0a2f
+diff --git a/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix b/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix
+index 1ed489bcb095..405dc0307fac 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix
+@@ -91,12 +91,16 @@ let
+     };
+ 
+     skins = config.skins;
++    extensions = config.extensions;
+ 
+     buildPhase =
+       ''
+         for skin in $skins; do
+           cp -prvd $skin/* skins/
+         done
++        for extension in $extensions; do
++          cp -prvd $extension/* extensions/
++        done
+       ''; # */
+ 
+     installPhase =
+@@ -287,6 +291,16 @@ in
+         '';
+     };
+ 
++    extensions = mkOption {
++      default = [];
++      type = types.listOf types.path;
++      description =
++        ''
++          List of paths whose content is copied to the 'extensions'
++          subdirectory of the MediaWiki installation.
++        '';
++    };
++
+     extraConfig = mkOption {
+       type = types.lines;
+       default = "";
