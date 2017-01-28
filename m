@@ -1,15 +1,32 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl::List-Compare: 0.39 -> 0.53
-Date: Sat, 28 Jan 2017 18:10:25 +0000
-Message-ID: <22234.c275864246@nixpkgs.nixlore.dev>
-In-Reply-To: <22234@nixpkgs.nixlore.dev>
-References: <22234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mosh: use ssh from nixpkgs
+Date: Sat, 28 Jan 2017 18:32:43 +0000
+Message-ID: <22235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22234#issuecomment-275864246
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22235
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that is strange. Instead of your patch, though, I replaced the expression with the output of `nix-generate-from-cpan List::Compare` in 44eedb927a246706e98cb286a63ada032020b613. I hope it will work better for you know. Let me know if it doesn't and thanks for the report!
+###### Motivation for this change
+Improve purity of mosh.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22235
+base-commit: 588f4b7098465e49853a5d403b2b4e2fb8cc8257
