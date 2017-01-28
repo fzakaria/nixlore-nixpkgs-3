@@ -1,49 +1,36 @@
 From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] sortedcollections: init at 0.4.2
-Date: Sat, 28 Jan 2017 17:01:49 +0000
-Message-ID: <22232.patch.b90737aff315@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] cloudpickle: 0.2.1 -> 0.2.2
+Date: Sat, 28 Jan 2017 17:01:50 +0000
+Message-ID: <22232.patch.aaf5a2b80c51@nixpkgs.nixlore.dev>
 In-Reply-To: <22232@nixpkgs.nixlore.dev>
 References: <22232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22232/commits/b90737aff315d06732ee3ce2bc5ce54da6a6cf71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22232/commits/aaf5a2b80c5106ea78b5213d5259c260c43adf09
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8d54eef393a7..726e64844339 100644
+index 726e64844339..f36ce9fefc17 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14610,6 +14610,26 @@ in {
-     };
-   };
+@@ -3891,11 +3891,11 @@ in {
  
-+  sortedcollections = buildPythonPackage rec {
-+    name = "sortedcollections-${version}";
-+    version = "0.4.2";
-+
-+    src = pkgs.fetchurl {
-+      url = "mirror://pypi/s/sortedcollections/${name}.tar.gz";
-+      sha256 = "12dlzln9gyv8smsy2k6d6dmr0ywrpwyrr1cjy649ia5h1g7xdvwa";
-+    };
-+    buildInputs = [ self.sortedcontainers ];
-+
-+    # wants to test all python versions with tox:
-+    doCheck = false;
-+
-+    meta = {
-+      description = "Python Sorted Collections";
-+      homepage = http://www.grantjenks.com/docs/sortedcollections/;
-+      license = licenses.asl20;
-+    };
-+  };
-+
-   hyperframe = buildPythonPackage rec {
-     name = "hyperframe-${version}";
-     version = "4.0.1";
+   cloudpickle = buildPythonPackage rec {
+     name = "cloudpickle-${version}";
+-    version = "0.2.1";
++    version = "0.2.2";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/c/cloudpickle/${name}.tar.gz";
+-      sha256 = "0fsw28nmzrpk0g02y84d7pigkqr64a3x2jhhkfixplxfwravd97f";
++      sha256 = "0x4fbycipkhfax7lydaxcnc14g42g274qba17j51shr5gbq6m8lx";
+     };
+ 
+     buildInputs = with self; [ pytest mock ];
