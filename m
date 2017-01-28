@@ -1,101 +1,54 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] coqPackages.{ssreflect,mathcomp}: 1.6 -> 1.6.1
-Date: Sat, 28 Jan 2017 07:19:50 +0000
-Message-ID: <22223.patch.419576b279fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] coqPackages.coquelicot: 2.1.1 -> 2.1.2
+Date: Sat, 28 Jan 2017 07:19:51 +0000
+Message-ID: <22223.patch.744ed0179569@nixpkgs.nixlore.dev>
 In-Reply-To: <22223@nixpkgs.nixlore.dev>
 References: <22223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22223/commits/419576b279fe960684065e6f27df0677bdee67cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22223/commits/744ed01795696e62592b34817e49c3b8bae66b0a
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+keeping old 2.1.1 version for Coq-8.4,
+as newer versions of the library do not support older Coq versions
 ---
- pkgs/development/coq-modules/mathcomp/default.nix  | 11 +----------
- pkgs/development/coq-modules/mathcomp/generic.nix  |  7 ++-----
- pkgs/development/coq-modules/ssreflect/default.nix | 11 +----------
- 3 files changed, 4 insertions(+), 25 deletions(-)
+ .../coq-modules/coquelicot/default.nix        | 21 ++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/mathcomp/default.nix b/pkgs/development/coq-modules/mathcomp/default.nix
-index dba6a3abbea5..a80c934c6c19 100644
---- a/pkgs/development/coq-modules/mathcomp/default.nix
-+++ b/pkgs/development/coq-modules/mathcomp/default.nix
-@@ -1,20 +1,11 @@
- { callPackage, fetchurl, coq }:
+diff --git a/pkgs/development/coq-modules/coquelicot/default.nix b/pkgs/development/coq-modules/coquelicot/default.nix
+index a57686177c4e..a81b76849bce 100644
+--- a/pkgs/development/coq-modules/coquelicot/default.nix
++++ b/pkgs/development/coq-modules/coquelicot/default.nix
+@@ -1,11 +1,26 @@
+ { stdenv, fetchurl, which, coq, ssreflect }:
  
- let param =
--  let v16 = {
--    version = "1.6";
--    url = http://ssr.msr-inria.inria.fr/FTP/mathcomp-1.6.tar.gz;
--    sha256 = "0adr556032r1jkvphbpfvrrv041qk0yqb7a1xnbam52ji0mdl2w8";
--  }; v161 = {
-+  {
-     version = "1.6.1";
-     url = https://github.com/math-comp/math-comp/archive/mathcomp-1.6.1.tar.gz;
-     sha256 = "1j9ylggjzrxz1i2hdl2yhsvmvy5z6l4rprwx7604401080p5sgjw";
-   }; in
--{
--  "8.4" = v16;
--  "8.5" = v16;
--  "8.6" = v161;
--}."${coq.coq-version}"; in
+-stdenv.mkDerivation {
+-  name = "coq${coq.coq-version}-coquelicot-2.1.1";
+-  src = fetchurl {
++let param =
++  let
++  v2_1_1 = {
++    version = "2.1.1";
+     url = https://gforge.inria.fr/frs/download.php/file/35429/coquelicot-2.1.1.tar.gz;
+     sha256 = "1wxds73h26q03r2xiw8shplh97rsbim2i2s0r7af0fa490bp44km";
+   };
++  v2_1_2 = {
++    version = "2.1.2";
++    url = https://gforge.inria.fr/frs/download.php/file/36320/coquelicot-2.1.2.tar.gz;
++    sha256 = "09q9xbzyndx8i68hn3ir4pmzgqd1q33qpk3xghf2l849g8w3q5an";
++  };
++  in {
++  "8.4" = v2_1_1;
++  "8.5" = v2_1_2;
++  "8.6" = v2_1_2;
++}."${coq.coq-version}"; in
++
++stdenv.mkDerivation {
++  name = "coq${coq.coq-version}-coquelicot-${param.version}";
++  src = fetchurl { inherit (param) url sha256; };
  
- callPackage ./generic.nix {
-   name = "coq${coq.coq-version}-mathcomp-${param.version}";
-diff --git a/pkgs/development/coq-modules/mathcomp/generic.nix b/pkgs/development/coq-modules/mathcomp/generic.nix
-index 1c150c9e69fa..564cb6f65717 100644
---- a/pkgs/development/coq-modules/mathcomp/generic.nix
-+++ b/pkgs/development/coq-modules/mathcomp/generic.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, coq, ssreflect, ncurses, which
-+{ stdenv, fetchurl, coq, ncurses, which
- , graphviz, withDoc ? false
- , src, name
- }:
-@@ -10,7 +10,7 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = stdenv.lib.optionals withDoc [ graphviz ];
-   buildInputs = [ coq.ocaml coq.findlib coq.camlp5 ncurses which ];
--  propagatedBuildInputs = [ coq ssreflect ];
-+  propagatedBuildInputs = [ coq ];
- 
-   enableParallelBuilding = true;
- 
-@@ -24,9 +24,6 @@ stdenv.mkDerivation {
- 
-   installPhase = ''
-     make -f Makefile.coq COQLIB=$out/lib/coq/${coq.coq-version}/ install
--    rm -fr $out/lib/coq/${coq.coq-version}/user-contrib/mathcomp/ssreflect*
--    rm -fr $out/lib/coq/${coq.coq-version}/user-contrib/ssrmatching.cmi
--    rm -fr $out/share/coq/${coq.coq-version}/user-contrib/mathcomp/ssreflect*
-   '' + stdenv.lib.optionalString withDoc ''
-     make -f Makefile.coq install-doc DOCDIR=$out/share/coq/${coq.coq-version}/
-   '';
-diff --git a/pkgs/development/coq-modules/ssreflect/default.nix b/pkgs/development/coq-modules/ssreflect/default.nix
-index 18eafe5e9c2c..352b98ab88b9 100644
---- a/pkgs/development/coq-modules/ssreflect/default.nix
-+++ b/pkgs/development/coq-modules/ssreflect/default.nix
-@@ -1,20 +1,11 @@
- { callPackage, fetchurl, coq }:
- 
- let param =
--  let v16 = {
--    version = "1.6";
--    url = http://ssr.msr-inria.inria.fr/FTP/mathcomp-1.6.tar.gz;
--    sha256 = "0adr556032r1jkvphbpfvrrv041qk0yqb7a1xnbam52ji0mdl2w8";
--  }; v161 = {
-+  {
-     version = "1.6.1";
-     url = https://github.com/math-comp/math-comp/archive/mathcomp-1.6.1.tar.gz;
-     sha256 = "1j9ylggjzrxz1i2hdl2yhsvmvy5z6l4rprwx7604401080p5sgjw";
-   }; in
--{
--  "8.4" = v16;
--  "8.5" = v16;
--  "8.6" = v161;
--}."${coq.coq-version}"; in
- 
- callPackage ./generic.nix {
-   name = "coq${coq.coq-version}-ssreflect-${param.version}";
+   nativeBuildInputs = [ which ];
+   buildInputs = [ coq ];
