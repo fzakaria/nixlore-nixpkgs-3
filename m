@@ -1,15 +1,19 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "libmsgpack_1_4: remove"
-Date: Sat, 28 Jan 2017 12:05:45 +0000
-Message-ID: <22226.c275844521@nixpkgs.nixlore.dev>
-In-Reply-To: <22226@nixpkgs.nixlore.dev>
-References: <22226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: from 0.15.9 to 0.16.2
+Date: Sat, 28 Jan 2017 12:09:17 +0000
+Message-ID: <22224.r18972555@nixpkgs.nixlore.dev>
+In-Reply-To: <22224@nixpkgs.nixlore.dev>
+References: <22224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22226#issuecomment-275844521
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22224#pullrequestreview-18972555
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry missed that one, I'll check that again, and thanks for reverting in the meantime
+Approved.
+
+current version is 0.15.9
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
