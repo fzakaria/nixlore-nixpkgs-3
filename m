@@ -1,21 +1,27 @@
 From: "ixmatus" <ixmatus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/78] Adding setcap-wrapper functionality to Nix
-Date: Thu, 26 Jan 2017 17:34:27 +0000
-Message-ID: <16654.rc98047154@nixpkgs.nixlore.dev>
-In-Reply-To: <16654.rc97974925@nixpkgs.nixlore.dev>
-References: <16654@nixpkgs.nixlore.dev> <16654.rc97974925@nixpkgs.nixlore.dev>
+Date: Sat, 28 Jan 2017 02:56:21 +0000
+Message-ID: <16654.rc98322474@nixpkgs.nixlore.dev>
+In-Reply-To: <16654.rc97975305@nixpkgs.nixlore.dev>
+References: <16654@nixpkgs.nixlore.dev> <16654.rc97975305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#discussion_r98047154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#discussion_r98322474
 X-GitHub-Login: ixmatus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
-> @@ -169,7 +169,7 @@ in
->           ${cfg.extraInit}
->  
->           # The setuid wrappers override other bin directories.
+> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+> @@ -92,13 +92,14 @@ fi
+> [...]
+> +mkdir -m 0755 -p $mountPoint/var/permissions-wrappers
+>  mkdir -m 0700 -p $mountPoint/root
+>  mount --rbind /dev $mountPoint/dev
+>  mount --rbind /proc $mountPoint/proc
+>  mount --rbind /sys $mountPoint/sys
+>  mount --rbind / $mountPoint/tmp/root
+>  mount -t tmpfs -o "mode=0755" none $mountPoint/run
+> +mount -t tmpfs -o "mode=0755" none $mountPoint/var/permissions-wrappers
 
-I do think that's a good idea, comment-debt is as bad as tech-debt. Thank you for pointing this out.
+@teh yeah I do not think this is necessary. Thanks for pointing it out.
